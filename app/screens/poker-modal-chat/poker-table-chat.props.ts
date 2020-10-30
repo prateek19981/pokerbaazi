@@ -1,3 +1,5 @@
 export interface PokerTableChatProps {
-  isVisible: boolean, onBackdropPress: any, onModalHide: any, chatMessageDetails: any, onTextSubmitted: any
+  onBackdropPress: any,
+  onModalHide: any,
+  chatMessageDetails: any
 }

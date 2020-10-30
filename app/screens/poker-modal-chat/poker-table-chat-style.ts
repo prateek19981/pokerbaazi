@@ -35,6 +35,24 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   } as ViewStyle,
 
+  FlatList: {
+    marginBottom: 100
+  } as ViewStyle,
+
+  FlatListItemContainer: {
+    flexDirection: 'row',
+    margin: 20
+  } as ViewStyle,
+
+  OpponentChatContainer: {
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  ChatText: {
+    paddingTop: 5,
+    color: colors.palette.white
+  } as TextStyle,
+
   ActionSheetContainer: {
     height: Device.screenHeight,
     width: Device.screenWidth * 0.8,
