@@ -28,7 +28,7 @@ const chatPhrasesItems = ({ item, index }) => {
       style={[styles.ChatPhrasesContainer, index === 5 && styles.ChatOptionsRadius]}
       onPress={item.onPress}
     >
-      <Text style={styles.ChatPhrasesText}> {item.label} </Text>
+      <Text style={[styles.ChatPhrasesText, styles.TextAlign]}> {item.label} </Text>
       <PaperPlane style={styles.SendChatLogo} height={16} width={16} />
     </TouchableOpacity>
   )
@@ -46,7 +46,7 @@ const CancelButton = props => {
 
 export const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatProps, ref) => {
-    const { onModalHide, chatMessageDetails } = props
+    const { onModalHide, table, chatMessageDetails } = props
 
     const optionSheetRef = useRef(null)
     const actionSheetRef = useRef(null)
@@ -58,7 +58,6 @@ export const PokerModalChatComponent = memo(
     const store = useStores()
     const auth = store.AuthDetails
     const userId = auth.userId
-    const table = store.PokerTables.getActiveTable()
 
     const translateY = new Animated.Value(0)
 
@@ -76,12 +75,12 @@ export const PokerModalChatComponent = memo(
     }
 
     const chatPhrases = [
-      { id: 1, label: 'Thanks Bro', onPress: index => { onTextSubmitted('Thanks Bro'); closeActionSheet() }, },
-      { id: 2, label: 'I won. Wow!', onPress: index => { onTextSubmitted('I won. Wow!'); closeActionSheet() }, },
-      { id: 3, label: 'I wanna go all-in', onPress: index => { onTextSubmitted('I wanna go all-in'); closeActionSheet() }, },
-      { id: 4, label: 'Such a big fish', onPress: index => { onTextSubmitted('Such a big fish'); closeActionSheet() }, },
-      { id: 5, label: 'Lucky you', onPress: index => { onTextSubmitted('Lucky you'); closeActionSheet() }, },
-      { id: 6, label: 'Impossible Call !', onPress: index => { onTextSubmitted('Impossible Call !'); closeActionSheet() }, },
+      { id: 1, label: 'Thanks Bro', onPress: index => { onTextSubmitted('Thanks Bro'); closeActionSheet() } },
+      { id: 2, label: 'I won. Wow!', onPress: index => { onTextSubmitted('I won. Wow!'); closeActionSheet() } },
+      { id: 3, label: 'I wanna go all-in', onPress: index => { onTextSubmitted('I wanna go all-in'); closeActionSheet() } },
+      { id: 4, label: 'Such a big fish', onPress: index => { onTextSubmitted('Such a big fish'); closeActionSheet() } },
+      { id: 5, label: 'Lucky you', onPress: index => { onTextSubmitted('Lucky you'); closeActionSheet() } },
+      { id: 6, label: 'Impossible Call !', onPress: index => { onTextSubmitted('Impossible Call !'); closeActionSheet() } },
     ]
 
     const getAvatarIcon = avatarId => {
@@ -177,7 +176,11 @@ export const PokerModalChatComponent = memo(
     return (
       <SwipeModal
         ref={gameModalRef}
-        onBackdropPress={onModalHide}
+        onBackdropPress={() => {
+          onModalHide()
+          closeActionSheet()
+          closeOptionSheet()
+        }}
         onModalHide={onModalHide}
         animationOffset={-200}
         slideDirection={'right'}
@@ -193,7 +196,6 @@ export const PokerModalChatComponent = memo(
             onContentSizeChange={chatScrollToEnd}
             onLayout={chatScrollToEnd}
             keyExtractor={(item, index) => item.userName + index}
-            extraData={chatMessageDetails.length}
           />
           <Animated.View style={[styles.BottomView, { transform: [{ translateY }] }]}>
             <View style={styles.ChatActionContainer}>
@@ -232,15 +234,16 @@ export const PokerModalChatComponent = memo(
             onBackdropPress={closeActionSheet}
             showHeader={false}
             backdropColor={colors.palette.transparent}
-            containerStyle={styles.ActionSheetContainer}
+            containerStyle={styles.ChatPhrasesModal}
           >
             <FlatList
               data={chatPhrases}
+              scrollEnabled={false}
               keyExtractor={item => item.label}
               renderItem={chatPhrasesItems}
               ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
               ListFooterComponent={() => <CancelButton onCancel={closeActionSheet} />}
-              style={styles.ChatPhrasesFooter}
+              style={styles.ChatPhrasesFlatList}
             />
           </SwipeModal>
           <SwipeModal
@@ -249,10 +252,11 @@ export const PokerModalChatComponent = memo(
             onBackdropPress={closeOptionSheet}
             backdropColor={colors.palette.transparent}
             showHeader={false}
-            containerStyle={styles.ActionSheetContainer}
+            containerStyle={styles.CloseOptionModal}
           >
             <FlatList
               data={chatOptionsList}
+              scrollEnabled={false}
               keyExtractor={item => item.label}
               renderItem={chatOptions}
               ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}

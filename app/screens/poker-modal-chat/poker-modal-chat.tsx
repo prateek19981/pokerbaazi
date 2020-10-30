@@ -21,6 +21,7 @@ export const PokerModalChat: Component = observer(() => {
     <PokerModalChatComponent
       ref={chatModalRef}
       onModalHide={onModalHide}
+      table={table}
       chatMessageDetails={table.chatMessageDetails.slice()}
     />
   )

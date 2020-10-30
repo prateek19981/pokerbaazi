@@ -53,10 +53,11 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as TextStyle,
 
-  ActionSheetContainer: {
-    height: Device.screenHeight,
-    width: Device.screenWidth * 0.8,
-    alignSelf: 'flex-end',
+  ChatPhrasesModal: {
+    marginBottom: -120 * Device.tableScale
+  } as ViewStyle,
+
+  CloseOptionModal: {
     justifyContent: 'flex-end',
   } as ViewStyle,
 
@@ -127,6 +128,11 @@ export const styles = StyleSheet.create({
     marginBottom: 80 * Device.tableScale,
   },
 
+  ChatPhrasesFlatList: {
+    borderRadius: 13 * Device.tableScale,
+    marginHorizontal: 25 * Device.tableScale,
+  },
+
   ChatPhrasesContainer: {
     flex: 1,
     flexDirection: 'row',
@@ -173,5 +179,9 @@ export const styles = StyleSheet.create({
   ChatOptionsRadius: {
     borderBottomLeftRadius: 13,
     borderBottomRightRadius: 13,
+  },
+
+  TextAlign: {
+    textAlign: 'left',
   },
 })
