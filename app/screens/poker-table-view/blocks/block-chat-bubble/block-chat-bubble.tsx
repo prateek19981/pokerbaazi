@@ -125,7 +125,7 @@ export const BlockChatBubble: React.FunctionComponent<any> = memo(
 
     return (
       <>
-        {playerChatBubbles.map((point, key) => (
+        {playerChatBubbles && playerChatBubbles.map((point, key) => (
           <ChatBubble
             ref={ref => {
               chatBubbleRef[key] = ref
