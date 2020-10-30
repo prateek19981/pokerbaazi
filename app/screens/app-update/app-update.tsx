@@ -248,7 +248,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
         onLoad={() => setLoaded(true)}
       />
     </Animated.View>
-  ), [props.shouldPlayIntroVideo])
+  ), [props.shouldPlayIntroVideo, isUpdates])
 
   const componentContainer = useMemo(() => {
     return (

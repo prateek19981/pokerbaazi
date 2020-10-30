@@ -19,12 +19,8 @@ import { UseCase } from '../../views'
 import { images } from '../../../app/screens/poker-table-view/poker-table-view.images'
 
 const cardsArr = [
+  '3S', '4S', 'QH', 'AH', '8H',
   '3S', '4S', 'QH', 'AH', '8H'
-  // { card: '3S' },
-  // { card: '4S' },
-  // { card: 'QH' },
-  // { card: 'AH' },
-  // { card: '8H' },
 ]
 
 const userInfo = {
@@ -45,7 +41,7 @@ const randomUnique = (prev, min, max) => {
   return number
 }
 const numberOfSeats = 8
-const numberOfCards = 2
+const numberOfCards = 5
 const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
   const number = randomUnique(prev, 0, numberOfSeats - 1)
   prev.push(number)
@@ -609,24 +605,47 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="River"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(0, cardsArr)}
+                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 5))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(1875, cardsArr)}
+                onPress={() => cardsBetRef.current.open(1875, cardsArr.slice(0, 5))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(null, cardsArr)}
+                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 5))}
                 containerStyle={styles.ButtonContainer}
               />
             </View>
+            {/* <View style={styles.Column}>
+              <Button
+                title="Turn 2"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 8))}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="50%"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => cardsBetRef.current.open(1875, cardsArr.slice(0, 8))}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="null"
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 8))}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View> */}
             <Button
               title="Highlight"
               titleStyle={styles.TableButtonTitle}
