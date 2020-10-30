@@ -159,7 +159,6 @@ export const PokerModalTopupComponent = memo(
         animationOffset={-500}
         containerStyle={styles.SwipeModalWrapper}
       >
-        {/* {console.log('TopUp modal render')} */}
         <View style={styles.Container}>
           <View ref={errorFalseRef}>
             <View style={styles.Header}>

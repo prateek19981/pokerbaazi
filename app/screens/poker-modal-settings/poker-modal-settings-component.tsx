@@ -189,7 +189,6 @@ export const PokerModalSettingsComponent = memo(
         animationOffset={-300}
         containerStyle={styles.Modal}
       >
-        {/* {console.log('Settings modal render')} */}
         <View style={styles.Container}>
           <View style={styles.HeaderContainer}>
             <View style={styles.Nodge} />

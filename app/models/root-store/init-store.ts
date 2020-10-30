@@ -24,53 +24,20 @@ export async function createEnvironment() {
 
 let rootStore: RootStore
 
-// const setupInitialData = data => {
-//   return {
-//     ...data,
-//     AuthDetails: {
-//       ...data.AuthDetails,
-//       isSessionVerified: false,
-//       isLoggedIn: false,
-//     },
-//     PokerTables: {
-//       ...data.PokerTables,
-//       activeTable: null,
-//       openTables: [],
-//     },
-//     PokerModals: {},
-//   }
-// }
-
 export async function initStore() {
   if (!rootStore) {
     let dataFromStorage
-
     const env = await createEnvironment()
-
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
-
-      // Reset data in MST, assuming we're logged out
-      dataFromStorage.AuthDetails.isSessionVerified = false
-      dataFromStorage.AuthDetails.isLoggedIn = false
-      dataFromStorage.PokerTables.autoOpenTables = null
-      dataFromStorage.PokerTables.activeTable = null
-      dataFromStorage.PokerTables.openTables = []
-
       rootStore = RootStoreModel.create(dataFromStorage, env)
-
-      // rootStore = RootStoreModel.create(dataFromStorage, env)
-      // const postProcessedData = setupInitialData(dataFromStorage)
-
     } catch (e) {
       rootStore = RootStoreModel.create({}, env)
       config.IS_DEV && console.tron.error(e.message, null)
     }
-
     if (config.IS_DEV) {
       env.reactotron.setRootStore(rootStore, dataFromStorage)
     }
-
     onSnapshot(rootStore, snapshot => Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false))
   }
   return rootStore

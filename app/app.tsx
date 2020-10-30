@@ -1,5 +1,5 @@
 import './i18n'
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
 import { NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
@@ -11,7 +11,7 @@ import * as SecureStore from 'expo-secure-store'
 import { Device, Storage, initImages, initSounds, initVideo, setRootNavigation, useBackButtonHandler } from '@utils'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { AppNavigator, canExit, GuestNavigator } from '@navigation'
-import { AppUpdate, AutoLoadPokerTable } from '@screens'
+import { AppUpdate, SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
 import config from '@config'
 import { flow } from 'mobx-state-tree'
@@ -38,15 +38,37 @@ const App: React.FunctionComponent = observer(() => {
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
 
+  const appInitialize = useCallback(async () => {
+
+    await initFonts()
+    await initIcons()
+    await initSounds()
+    await initImages()
+    await initVideo()
+
+    rootTheme = rootThemeRef.current = await initTheme()
+    rootStore = rootStoreRef.current = await initStore()
+
+    if (!await rootStore.AuthDetails.check(true)) {
+      await rootStore.PokerTables.resetOpenTables(false)
+      await rootStore.resetNavState()
+    }
+
+    setCanRender(true)
+
+    return true
+
+  }, [])
+
   const appStateListener = useCallback(async (nextAppState: AppStateStatus) => {
 
     const appState = appStateRef.current
 
-    if (appState !== 'active' && nextAppState === 'active') {
+    if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
       await rootStore.AuthDetails.check()
     }
 
-    if (appState === 'active' && nextAppState !== 'active') {
+    if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
       await rootStore.AuthDetails.reset()
     }
 
@@ -56,23 +78,10 @@ const App: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
 
-    AppState.addEventListener('change', appStateListener)
-
-    ;(async () => {
-
-      await initFonts()
-      await initIcons()
-      await initSounds()
-      await initImages()
-      await initVideo()
-
-      rootTheme = rootThemeRef.current = await initTheme()
-      rootStore = rootStoreRef.current = await initStore()
-
-      await rootStore.AuthDetails.check()
-
-      setCanRender(true) // Go!
-
+    (async () => {
+      if (await appInitialize()) {
+        AppState.addEventListener('change', appStateListener)
+      }
     })()
 
     return () => { // Hmm, is this ever getting called?!
@@ -81,53 +90,54 @@ const App: React.FunctionComponent = observer(() => {
 
   }, [])
 
-  // Before we show the app, we have to wait for our state to be ready.
-  // In the meantime, don't render anything. This will be the background
-  // color set in native by rootView's background color. You can replace
-  // with your own loading component if you wish.
-  if (!canRender) return null
+  return useMemo(() => {
 
-  // Here we takeout the initial navigation state from root store and an action to perform
-  // when our app navigation state changes and store it in storage.
-  // const { onNavStateChange, initialNavState } = rootStore
+    // Before we show the app, we have to wait for our state to be ready.
+    // In the meantime, don't render anything. This will be the background
+    // color set in native by rootView's background color. You can replace
+    // with your own loading component if you wish.
+    if (!canRender) return null
 
-  // On Android we use immersive mode, where action bar won't show. Veriable
-  // initialWindowMetrics knows nothing about immersive mode and still thinks
-  // action bar is there. So, we help it improve.
-  if (Device.isAndroid) initialWindowMetrics.insets.bottom = 0
+    // On Android we use immersive mode, where action bar won't show. Veriable
+    // initialWindowMetrics knows nothing about immersive mode and still thinks
+    // action bar is there. So, we help it improve.
+    if (Device.isAndroid) initialWindowMetrics.insets.bottom = 0
 
-  // Get initial navigation state from AsyncStorage.
-  let initialState = rootStore.initialNavState()
+    // Otherwise, we're ready to render the app.
+    const isLoggedIn = rootStore.AuthDetails.isLoggedIn
 
-  // Whether to play intro video
-  const hasInitialState = !initialState
+    // Get initial navigation state from AsyncStorage.
+    let initialState = rootStore.initialNavState()
 
-  // We ignore initialState when player is sitting at at least one table.
-  // Then we open tables player is sitting at, in app-navigator.tsx:
-  if (rootStore.isPlayingTable) initialState = null
+    // Whether to play intro video.
+    const hasInitialState = !initialState
 
-  // We also ignore initialState in production, to precisely control app
-  // loading and initialization process. Maybe, we could reuse navigation
-  // persistence mechanism later in prod too.
-  if (!config.IS_DEV) initialState = null
+    // We ignore initialState when player is sitting at at least one table.
+    // Then we open tables player is sitting at, in app-navigator.tsx.
+    // This requires rootStore.PokerTables.autoOpenTables to be resolved!
+    if (rootStore.isPlayingTable) initialState = null
 
-  // Otherwise, we're ready to render the app.
-  // noinspection RequiredAttributes
-  const isLoggedIn = rootStore.AuthDetails.isLoggedIn
+    // FIXME: We need to understand exactly why following triggers two times during logout.
+    console.log('Re-rendering app.tsx')
 
-  return (
-    <ThemeProvider theme={rootTheme}>
-      <RootStoreProvider value={rootStore}>
-        <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
-          {isLoggedIn
-            ? <AppNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />
-            : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />}
-          <AutoLoadPokerTable ref={autoOpenRef} />
-          <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} onFinished={() => autoOpenRef.current && autoOpenRef.current.showTourneyAlerts() }/>
-        </SafeAreaProvider>
-      </RootStoreProvider>
-    </ThemeProvider>
-  )
+    return (
+      <ThemeProvider theme={rootTheme}>
+        <RootStoreProvider value={rootStore}>
+          <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
+            {isLoggedIn
+              ? <AppNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />
+              : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />}
+            <SetTables ref={autoOpenRef} />
+            <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} onFinished={() => autoOpenRef.current && autoOpenRef.current.showTourneyAlerts() }/>
+          </SafeAreaProvider>
+        </RootStoreProvider>
+      </ThemeProvider>
+    )
+
+  }, [
+    canRender, rootStore && rootStore.AuthDetails && rootStore.AuthDetails.isLoggedIn
+  ])
+
 })
 
 export default App
