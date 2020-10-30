@@ -59,7 +59,7 @@ export const PokerModalsModel = types
     },
   }))
   .actions(self => ({
-    setShowOpponentModal(value) {
+    setShowOpponentModal: (value) => {
       if (value) {
         self.showOpponentModal = {
           tableId: value.tableId + '',
@@ -82,44 +82,15 @@ export const PokerModalsModel = types
         }
       }
     },
-    setShowHandHistory(value) {
-      self.showHandHistory = value ? {} : null
-    },
 
-    setHideOpponentModal({ isVisible }) {
-      self.showOpponentModal.isVisible = isVisible
-    },
-
-    setShowThemeSettings(value) {
-      self.showThemeSettings = value ? {} : null
-    },
-
-    setShowTableSettings(value) {
-      self.showTableSettings = value ? {} : null
-    },
-
-    setShowPokerDrawer(value) {
-      self.showPokerDrawer = value ? {} : null
-    },
-
-    setShowChatDrawer(value) {
-      self.showChatDrawer = value ? {} : null
-    },
-    setShowMiniTourneyLobby(value) {
-      self.showMiniTourneyLobby = value ? {} : null
-    },
-    setShowGameStats(value) {
+    setShowGameStats: (value) => {
       self.showGameStats = {
         tableId: value && value.tableId + '',
         isVisible: value && value.isVisible,
       }
     },
 
-    setShowTopup(value) {
-      self.showTopup = value ? {} : null
-    },
-
-    setShowBuyIn(value) {
+    setShowBuyIn: (value) => {
       self.showBuyIn = {
         tableId: value && value.tableId + '',
         isVisible: value && value.isVisible,
@@ -127,15 +98,25 @@ export const PokerModalsModel = types
       }
     },
 
-    setCommonModal(tableId) {
-      self.showCommonModal.tableIdList.push(tableId)
-    },
+    setShowHandHistory: (value) => { self.showHandHistory = value ? {} : null },
 
-    hideCommonModal(tableId) {
-      self.showCommonModal.tableIdList = cast(self.showCommonModal.tableIdList.filter(id => tableId !== id))
-    },
+    setHideOpponentModal: ({ isVisible }) => { self.showOpponentModal.isVisible = isVisible },
 
-    isCommonModalVisible(tableId) {
-      return self.showCommonModal.tableIdList.includes(tableId)
-    },
+    setShowThemeSettings: (value) => { self.showThemeSettings = value ? {} : null },
+
+    setShowTableSettings: (value) => { self.showTableSettings = value ? {} : null },
+
+    setShowPokerDrawer: (value) => { self.showPokerDrawer = value ? {} : null },
+
+    setShowChatDrawer: (value) => { self.showChatDrawer = value ? {} : null },
+
+    setShowMiniTourneyLobby: (value) => { self.showMiniTourneyLobby = value ? {} : null },
+
+    setShowTopup: (value) => { self.showTopup = value ? {} : null },
+
+    setCommonModal: (tableId) => { self.showCommonModal.tableIdList.push(tableId) },
+
+    hideCommonModal: (tableId) => { self.showCommonModal.tableIdList = cast(self.showCommonModal.tableIdList.filter(id => tableId !== id)) },
+
+    isCommonModalVisible: (tableId) => { return self.showCommonModal.tableIdList.includes(tableId) },
   }))

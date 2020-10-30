@@ -39,9 +39,8 @@ const authViews = self => ({
   }
 })
 
-const authSessionActions = self => {
-
-  const login = flow(function*(username, password) {
+const authSessionActions = self => ({
+  login: flow(function*(username, password) {
 
     const loginRestApiResponse = yield self.env.api.login(username, password)
     if (loginRestApiResponse.kind !== 'ok' || !loginRestApiResponse.data) {
@@ -86,9 +85,9 @@ const authSessionActions = self => {
 
     return true
 
-  })
+  }),
 
-  const check = flow(function*(force = false) {
+  check: flow(function*(force = false) {
 
     if (!self.isVerified || force) {
 
@@ -133,9 +132,9 @@ const authSessionActions = self => {
     }
 
     return false
-  })
+  }),
 
-  const logout = flow(function*() {
+  logout: flow(function*() {
 
     yield self.reset(true, false)
 
@@ -151,9 +150,9 @@ const authSessionActions = self => {
 
     return true
 
-  })
+  }),
 
-  const eject = flow(function*() {
+  eject: flow(function*() {
 
     yield self.reset(true, true)
 
@@ -163,10 +162,10 @@ const authSessionActions = self => {
 
     return true
 
-  })
+  }),
 
   // Reset session validity e.g. when app is minimized
-  const reset = flow(function*(force = false, autoLogout = false) {
+  reset: flow(function*(force = false, autoLogout = false) {
     self.isVerified = false
     if (force) {
       self.sessionId = null
@@ -176,21 +175,11 @@ const authSessionActions = self => {
       self.isVerified = true
     }
   })
+})
+const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
 
-  return {
-    login,
-    check,
-    logout,
-    eject,
-    reset,
-  }
-}
-
-const authUserDataActions = self => {
-
-  const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
-
-  const saveCredentials = async (username: string, password: string) => {
+const authUserDataActions = self => ({
+  saveCredentials: async (username: string, password: string) => {
     const userCredentials = { username, password }
     const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)) || []
     const credentialListToSave = [
@@ -198,25 +187,19 @@ const authUserDataActions = self => {
       ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase())
     ]
     await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, true)
-  }
+  },
 
-  const getLastUsername = async (): Promise<string> => {
+  getLastUsername: async (): Promise<string> => {
     const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
     return credentialListFromStorage && credentialListFromStorage[0] ? credentialListFromStorage[0].username : ''
-  }
+  },
 
-  const getLastPassword = async (username: string): Promise<string> => {
+  getLastPassword: async (username: string): Promise<string> => {
     const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
     const userCredentials = credentialList && credentialList.find(item => item.username.toLowerCase() === username.toLowerCase())
     return userCredentials ? userCredentials.password : ''
   }
-
-  return {
-    saveCredentials,
-    getLastUsername,
-    getLastPassword,
-  }
-}
+})
 
 export const AuthStoreModel = types
   .model('Auth')

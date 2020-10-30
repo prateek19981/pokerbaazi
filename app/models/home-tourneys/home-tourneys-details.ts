@@ -128,76 +128,100 @@ export const HomeTourneysDetailsModel = types
       self.isLoading = false
 
     },
-    setRegStatus(data) {
+    setRegStatus: (data) => {
       self.isRegistered = data.isRegistered
       self.regMessage = data.regMessage
       self.isRegistrationDone = false
       self.tourneyStatus = self.tourneyStatus === 1 ? 2 : 0
     },
 
-    setRegMessage() {
+    setRegMessage: () => {
       self.regMessage = ''
     },
   }))
   .actions(self => {
     let tourneyConnector: TourneyConnector
+    return {
 
-    const afterCreate = () => {
-      // initialState = getSnapshot(self)
-    }
+      afterCreate: () => {
+        // initialState = getSnapshot(self)
+      },
 
-    const subscribe = flow(function*(tournamentId, serverId, gameType, serverUrl) {
-      self.isLoading = true
+      subscribe: flow(function* (tournamentId, serverId, gameType, serverUrl) {
+        self.isLoading = true
 
-      tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
-      const stakeDetailsListener = data => {
-        self.setData(data)
-      }
+        tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
+        const stakeDetailsListener = data => {
+          self.setData(data)
+        }
 
-      const mainTourneyDetailsListener = data => {
-        self.setData(data)
-      }
+        const mainTourneyDetailsListener = data => {
+          self.setData(data)
+        }
 
-      const unsubscribe = () => {
-        tourneyConnector.removeListener('tournamentStakeDetails', stakeDetailsListener)
-        tourneyConnector.removeListener('MainTourneyDetailsResponse', mainTourneyDetailsListener)
-        self.env.lobbyConnector && self.env.lobbyConnector.removeTourneyConnector(tourneyConnector)
-      }
+        const unsubscribe = () => {
+          tourneyConnector.removeListener('tournamentStakeDetails', stakeDetailsListener)
+          tourneyConnector.removeListener('MainTourneyDetailsResponse', mainTourneyDetailsListener)
+          self.env.lobbyConnector && self.env.lobbyConnector.removeTourneyConnector(tourneyConnector)
+        }
 
-      tourneyConnector.once('tournamentStakeDetails', stakeDetailsListener)
-      tourneyConnector.on('MainTourneyDetailsResponse', mainTourneyDetailsListener)
+        tourneyConnector.once('tournamentStakeDetails', stakeDetailsListener)
+        tourneyConnector.on('MainTourneyDetailsResponse', mainTourneyDetailsListener)
 
-      yield tourneyConnector.getSocket()
-      yield tourneyConnector.getDetails(tournamentId, serverId, gameType)
+        yield tourneyConnector.getSocket()
+        yield tourneyConnector.getDetails(tournamentId, serverId, gameType)
 
-      return unsubscribe
-    })
+        return unsubscribe
+      }),
 
-    const setTourneyRegistration = flow(function*(action, tournamentId, serverId, gameType, serverUrl) {
-      tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
+      setTourneyRegistration: flow(function* (action, tournamentId, serverId, gameType, serverUrl) {
+        tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
 
-      self.isRegistrationDone = true
+        self.isRegistrationDone = true
 
-      const tourneyRegListener = data => {
-        self.setRegStatus(data)
-      }
+        const tourneyRegListener = data => {
+          self.setRegStatus(data)
+        }
 
-      tourneyConnector.once('tourneyRegStatus', tourneyRegListener)
-      yield tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
+        tourneyConnector.once('tourneyRegStatus', tourneyRegListener)
+        yield tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
 
-      const unsubscribe = () => {
-        tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
-      }
+        const unsubscribe = () => {
+          tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
+        }
 
-      return unsubscribe
-    })
+        return unsubscribe
+      }),
 
-    const observeTable = flow(function*(roomId?: string) {
-      const tables = self.tableList.filter(table => roomId ? (table.tableId === roomId) : table.playerCount)
-      const table = tables[Math.floor(Math.random() * tables.length)]
-      if (table) {
-        const response = yield tourneyConnector.spectateTable(table.tableId, 2)
-        const { id, roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId, maxPlayers } = response || {}
+      observeTable: flow(function* (roomId?: string) {
+        const tables = self.tableList.filter(table => roomId ? (table.tableId === roomId) : table.playerCount)
+        const table = tables[Math.floor(Math.random() * tables.length)]
+        if (table) {
+          const response = yield tourneyConnector.spectateTable(table.tableId, 2)
+          const { id, roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId, maxPlayers } = response || {}
+          if (maxPlayers && maxPlayers <= 8) {
+            tourneyConnector.emit('observeTable', {
+              id,
+              roomId,
+              serverId,
+              tournamentId,
+              gameType,
+              lobbyId,
+              serverURL,
+              gameId,
+            })
+          } else {
+            // TODO : Remove alert after the 8 table implementation at BE
+            Alert.alert('Information', maxPlayers ? 'Unfortunately, current app doesn\'t support 9-player tables' : 'No Table found!')
+          }
+        } else {
+          Alert.alert('Information', 'No Table found!')
+        }
+      }),
+
+      joinMyTable: flow(function* (tournamentId: number, gameType: number) {
+        const tableInfo = yield tourneyConnector.reJoinTable(tournamentId, gameType)
+        const { id, roomId, serverId, lobbyId, serverURL, gameId, maxPlayers } = tableInfo || {}
         if (maxPlayers && maxPlayers <= 8) {
           tourneyConnector.emit('observeTable', {
             id,
@@ -213,47 +237,15 @@ export const HomeTourneysDetailsModel = types
           // TODO : Remove alert after the 8 table implementation at BE
           Alert.alert('Information', maxPlayers ? 'Unfortunately, current app doesn\'t support 9-player tables' : 'No Table found!')
         }
-      } else {
-        Alert.alert('Information', 'No Table found!')
+      }),
+
+      clearData: () => {
+        self.setData(initialState)
+      },
+
+      getTourneyConnector: (tournamentId, serverId, serverUrl) => {
+        return self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
       }
-    })
-
-    const joinMyTable = flow(function*(tournamentId: number, gameType: number) {
-      const tableInfo = yield tourneyConnector.reJoinTable(tournamentId, gameType)
-      const { id, roomId, serverId, lobbyId, serverURL, gameId, maxPlayers } = tableInfo || {}
-      if (maxPlayers && maxPlayers <= 8) {
-        tourneyConnector.emit('observeTable', {
-          id,
-          roomId,
-          serverId,
-          tournamentId,
-          gameType,
-          lobbyId,
-          serverURL,
-          gameId,
-        })
-      } else {
-        // TODO : Remove alert after the 8 table implementation at BE
-        Alert.alert('Information', maxPlayers ? 'Unfortunately, current app doesn\'t support 9-player tables' : 'No Table found!')
-      }
-    })
-
-    const clearData = () => {
-      self.setData(initialState)
-    }
-
-    const getTourneyConnector = (tournamentId, serverId, serverUrl) => {
-      return self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
-    }
-
-    return {
-      afterCreate,
-      clearData,
-      subscribe,
-      joinMyTable,
-      observeTable,
-      setTourneyRegistration,
-      getTourneyConnector,
     }
   })
 
