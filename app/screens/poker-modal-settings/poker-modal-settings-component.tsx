@@ -109,7 +109,7 @@ export const PokerModalSettingsComponent = memo(
         if (data && data.listSwitchItems) {
           data.listSwitchItems.forEach((ele, index) => {
             listSwitchItems[index] = ele
-            switchRefs[index].setValue(ele.isSelected)
+            switchRefs[index].setValue(ele.isSelected, false)
           })
 
           preFlopList.current = data.preFlop

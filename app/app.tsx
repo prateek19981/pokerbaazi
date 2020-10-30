@@ -12,7 +12,7 @@ import { flow } from 'mobx-state-tree'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { Device, Storage, initImages, initSounds, initVideo, setRootNavigation, useBackButtonHandler } from '@utils'
 import { AppNavigator, canExit, GuestNavigator } from '@navigation'
-import { AppUpdate, AutoLoadPokerTable } from '@screens'
+import { AppUpdate, SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
 import config from '@config'
 
@@ -179,7 +179,7 @@ const App: React.FunctionComponent = observer(() => {
             {isLoggedIn
               ? <AppNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />
               : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />}
-            <AutoLoadPokerTable ref={autoOpenRef} />
+            <SetTables ref={autoOpenRef} />
             <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} onFinished={() => autoOpenRef.current && autoOpenRef.current.showTourneyAlerts() }/>
           </SafeAreaProvider>
         </RootStoreProvider>
