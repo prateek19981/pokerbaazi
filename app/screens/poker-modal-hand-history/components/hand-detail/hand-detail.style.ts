@@ -3,11 +3,12 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   ScrollView: {
+    flex: 1,
     backgroundColor: colors.palette.black18,
   } as ViewStyle,
 
   ScrollContentContainer: {
-    flex: 1
+    // flex: 1
   } as ViewStyle,
 
   Container: {
