@@ -24,7 +24,7 @@ import {
   PokerGameTableChat
 } from '@screens'
 import { Story } from '../../views'
-import { LobbyReconnectingLoader } from '@components'
+import { TableBlocker } from '@components'
 
 interface TableModalsProps {
   visible: boolean
@@ -337,7 +337,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
         <PokerModalPlayerAction ref={userActionMain} onRaisePress={showRaiseActions} table={pokerTable} />
         <PokerModalPlayerRaiseAction ref={userActionRaise} onCloseModal={showMainActions} table={pokerTable} />
         <PokerModalPlayerAdvanceAction ref={userActionAdvance} onCloseModal={togglePlayerAdvanceActionModal} table={pokerTable} />
-        <LobbyReconnectingLoader ref={lobbyReconnectingLoaderRef} onPress ={() => toggleReconnectModal(false)}/>
+        <TableBlocker ref={lobbyReconnectingLoaderRef} onPress ={() => toggleReconnectModal(false)}/>
       </View>
     )
   }

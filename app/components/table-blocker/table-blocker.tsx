@@ -2,16 +2,16 @@ import * as React from 'react'
 import { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { ActivityIndicator, Image, TextInput, View } from 'react-native'
 
-import { styles } from './internet-reconnect.styles'
+import { styles } from './table-blocker.styles'
 import { colors, Icon } from '@theme'
-import { LobbyReconnectingLoaderProps } from './internet-reconnect.props'
+import { TableBlockerProps } from './table-blocker.props'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
-const LobbyReconnecting = forwardRef((props: LobbyReconnectingLoaderProps, ref) => {
+const TableBlockerComponent = forwardRef((props: TableBlockerProps, ref) => {
   const { message = 'Please wait...', onPress, onLoaderShow } = props
   const store = useStores()
   const swipeModalRef = useRef(null)
@@ -55,4 +55,4 @@ const LobbyReconnecting = forwardRef((props: LobbyReconnectingLoaderProps, ref) 
   )
 })
 
-export const LobbyReconnectingLoader = memo(LobbyReconnecting)
+export const TableBlocker = memo(TableBlockerComponent)

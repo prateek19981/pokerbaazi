@@ -9,7 +9,7 @@ import { PokerTableMainProps } from './poker-table-main.props'
 import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 
-import { LobbyReconnectingLoader } from '@components'
+import { TableBlocker } from '@components'
 
 import { PokerTableView } from './../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
@@ -96,7 +96,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <StatusBar hidden={true} />
 
-      <LobbyReconnectingLoader ref={blockerRef} />
+      <TableBlocker ref={blockerRef} />
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenDrawer()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />

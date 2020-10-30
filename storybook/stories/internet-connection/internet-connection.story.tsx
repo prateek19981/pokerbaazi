@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
 import { Button } from 'react-native-elements'
-import { InternetError, InternetSlow, LobbyReconnectingLoader } from '@components'
+import { InternetError, InternetSlow, TableBlocker } from '@components'
 import { StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { colors } from '../../../app/theme'
 import { useNavigation } from '@react-navigation/native'
@@ -53,7 +53,7 @@ export const InternetConnection: React.FunctionComponent = () => {
       case 1:
         return (
           <TouchableOpacity onPress={() => setIndexComponent(-1)} style={styles.DarkContainer}>
-            <LobbyReconnectingLoader ref={lobbyReconnectingLoaderRef} />
+            <TableBlocker ref={lobbyReconnectingLoaderRef} />
           </TouchableOpacity>
         )
       case 2:
