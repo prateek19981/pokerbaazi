@@ -169,4 +169,9 @@ export const styles = StyleSheet.create({
     height: 63 * Device.tableScale,
     justifyContent: 'flex-end',
   },
+
+  ChatOptionsRadius: {
+    borderBottomLeftRadius: 13,
+    borderBottomRightRadius: 13,
+  },
 })

@@ -5,8 +5,8 @@ import { SwipeModal, IconAvatar } from '@components'
 import { Device } from '@utils'
 import { colors, Icon } from '@theme'
 import { Entypo } from '@expo/vector-icons'
-import { styles } from './poker-table-chat-style'
-import { PokerTableChatProps } from './poker-table-chat.props'
+import { styles } from './poker-modal-chat-style'
+import { PokerModalChatProps } from './poker-modal-chat.props'
 import { useStores } from '@models'
 import SendButton from './assets/send-button.svg'
 import PaperPlane from './assets/send.svg'
@@ -14,7 +14,7 @@ import PaperPlane from './assets/send.svg'
 const chatOptions = ({ item, index }) => {
   return (
     <TouchableOpacity
-      style={[styles.ChatPhrasesContainer, index === 2 && { borderBottomLeftRadius: 13, borderBottomRightRadius: 13 }]}
+      style={[styles.ChatPhrasesContainer, index === 2 && styles.ChatOptionsRadius]}
       onPress={item.onPress}
     >
       <Text style={[styles.ChatPhrasesText, { marginLeft: 0 }]}> {item.label} </Text>
@@ -25,7 +25,7 @@ const chatOptions = ({ item, index }) => {
 const chatPhrasesItems = ({ item, index }) => {
   return (
     <TouchableOpacity
-      style={[styles.ChatPhrasesContainer, index === 5 && { borderBottomLeftRadius: 13, borderBottomRightRadius: 13 }]}
+      style={[styles.ChatPhrasesContainer, index === 5 && styles.ChatOptionsRadius]}
       onPress={item.onPress}
     >
       <Text style={styles.ChatPhrasesText}> {item.label} </Text>
@@ -44,9 +44,9 @@ const CancelButton = props => {
   )
 }
 
-export const PokerTableChatModal = memo(
-  forwardRef((props: PokerTableChatProps, ref) => {
-    const { onBackdropPress, onModalHide, chatMessageDetails } = props
+export const PokerModalChatComponent = memo(
+  forwardRef((props: PokerModalChatProps, ref) => {
+    const { onModalHide, chatMessageDetails } = props
 
     const optionSheetRef = useRef(null)
     const actionSheetRef = useRef(null)
@@ -177,14 +177,13 @@ export const PokerTableChatModal = memo(
     return (
       <SwipeModal
         ref={gameModalRef}
-        onBackdropPress={onBackdropPress}
+        onBackdropPress={onModalHide}
         onModalHide={onModalHide}
         animationOffset={-200}
         slideDirection={'right'}
         showHeader={false}
         containerStyle={styles.ModalContainer}
       >
-        {console.log('Chat Modal render')}
         <View style={styles.MainContainer}>
           <FlatList
             ref={chatList}
