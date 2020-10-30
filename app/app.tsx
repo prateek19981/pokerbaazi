@@ -135,7 +135,7 @@ const App: React.FunctionComponent = observer(() => {
     )
 
   }, [
-    canRender, rootStore && rootStore.AuthDetails.isLoggedIn
+    canRender, rootStore && rootStore.AuthDetails && rootStore.AuthDetails.isLoggedIn
   ])
 
 })
