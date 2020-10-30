@@ -69,9 +69,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     (async () => {
+
+      // TODO: Should handle situation when user wants to open more tables than available.
+
+      const openTableCount = store.PokerTables.openTables.length
       const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
       const openTablePromise = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
-      handleOpenTable(store.PokerTables.activeTable)
+
+      // Only change activeTable if at least one new table opened.
+      // Calling handleOpenTable without this condition would override
+      // activeTable restored from MST/AsyncStorage.
+      if (openTableCount < store.PokerTables.openTables.length) {
+        handleOpenTable(store.PokerTables.activeTable)
+      }
+
     })()
     return () => {
       if (store.PokerTables.activeTable) {

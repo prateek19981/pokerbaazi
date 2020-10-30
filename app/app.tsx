@@ -161,16 +161,16 @@ const App: React.FunctionComponent = observer(() => {
     if (rootStore.isPlayingTable) initialState = null
 
     // The moment of truth...
-    console.log(
-      Date.now(),
-      'useMemo - RENDER: ',
-      JSON.stringify({
-        activeTable: rootStore.PokerTables.activeTable ? '[TABLE]' : null,
-        openTables: rootStore.PokerTables.openTables.length,
-        isLoggedIn,
-        canRender,
-      }),
-    )
+    // console.log(
+    //   Date.now(),
+    //   'useMemo - RENDER: ',
+    //   JSON.stringify({
+    //     activeTable: rootStore.PokerTables.activeTable ? '[TABLE]' : null,
+    //     openTables: rootStore.PokerTables.openTables.length,
+    //     isLoggedIn,
+    //     canRender,
+    //   }),
+    // )
 
     return (
       <ThemeProvider theme={rootTheme}>
