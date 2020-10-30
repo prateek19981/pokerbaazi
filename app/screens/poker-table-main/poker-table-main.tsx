@@ -17,68 +17,77 @@ import { PokerTableModals } from './poker-table-modals'
 
 const Tab = createMaterialTopTabNavigator()
 
+const TABLE_INIT_MESSAGE = 'Initializing game table...'
+
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
 
-  useKeepAwake()
   const store = useStores()
   const navigation = useNavigation()
   const lobbyReconnectingLoaderRef = useRef(null)
 
-  const [forceShowBlocker, setForceShowBlocker] = useState(true)
+  // const [forceShowBlocker, setForceShowBlocker] = useState(true)
   const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-  const [isDataLoaded, setDataLoaded] = useState(false)
-  const [isBlockerVisible, setIsBlockerVisible] = useState(false)
+  // const [isDataLoaded, setDataLoaded] = useState(false)
+  // const [isBlockerVisible, setIsBlockerVisible] = useState(false)
 
-  const handleOpenDrawer = useRef(() => store.PokerModals.setShowPokerDrawer(true)).current
+  // console.log('openTableIds: ', JSON.stringify(openTableIds))
 
-  const handleOpenStats = useRef(() => store.PokerModals.setShowGameStats({ isVisible: true })).current
+  const handleOpenDrawer = () => store.PokerModals.setShowPokerDrawer(true)
 
-  const handleOpenTable = useRef(async (table) => {
-    requestAnimationFrame(() => { navigation.navigate(table.identifier) })
-  }).current
+  const handleOpenStats = () => {
+    if (store.PokerTables.activeTable.lobbyId === 1) {
+      store.PokerModals.setShowGameStats({ isVisible: true })
+    } else {
+      store.PokerModals.setShowMiniTourneyLobby(true)
+    }
+  }
+  const handleOpenTable = async (table) => {
+    requestAnimationFrame(() => {
+      // console.log('handleOpenTable - navigation.navigate causing the re-render')
+      navigation.navigate(table.identifier)
+    })
+  }
 
-  const handleJoinTable = useRef(async () => {
+  const handleJoinTable = async () => {
 
-    // Forcefully show blocker screen
-    setForceShowBlocker(false)
+    // Forcefully show blocker screen before similar table tab is shown
+    lobbyReconnectingLoaderRef.current.show(200, TABLE_INIT_MESSAGE)
 
     const table = await store.PokerTables.joinTable()
 
-    // Once similar table is open, we
-    // let blocker screen hide normally,
-    // once all tables are ready.
-    setForceShowBlocker(true)
-
     if (table) {
-      requestAnimationFrame(() => { navigation.navigate(table.identifier) })
+      requestAnimationFrame(() => {
+        // console.log('handleJoinTable - navigation.navigate causing the re-render')
+        navigation.navigate(table.identifier)
+      })
     } else {
       Alert.alert('Information', 'No similar table found!')
     }
-  }).current
+  }
 
   const onActiveScreenChange = (activeScreens: number[]) => {
     store.PokerTables.openTables.forEach((table, index) => {
       table.setShouldQueueEvents(!activeScreens.includes(index))
-      // TODO: Why aren't we executing a queue here? Queue is handled in the table view.
     })
   }
 
+  useKeepAwake()
+
   useEffect(() => {
-    const blockerVisible = (!store.PokerTables.areAllTablesReady || !forceShowBlocker)
+    const visible = !store.PokerTables.areAllTablesReady
     const duration = !store.PokerTables.hasOpenTables ? 0 : 200
-    const text = 'Initializing game table...'
-    if (blockerVisible) {
-      lobbyReconnectingLoaderRef.current.show(duration, text)
+    if (visible) {
+      lobbyReconnectingLoaderRef.current.show(duration, TABLE_INIT_MESSAGE)
     } else {
       lobbyReconnectingLoaderRef.current.hide(duration)
     }
-  }, [store.PokerTables.areAllTablesReady, forceShowBlocker])
+  }, [store.PokerTables.areAllTablesReady])
 
   useEffect(() => {
     (async () => {
       const result = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
       if (result[result.length - 1]) handleOpenTable(result[result.length - 1])
-      setDataLoaded(true)
+      // setDataLoaded(true)
     })()
     return () => {
       if (store.PokerTables.activeTable) {
@@ -87,9 +96,42 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }
   }, [])
 
-  const onLoaderShow = useCallback(() => {
-    !isBlockerVisible && setIsBlockerVisible(true)
-  }, [])
+  const tabNavigator = useMemo(() => {
+    return (
+      <Tab.Navigator
+        lazy={false}
+        backBehavior={'none'}
+        sceneContainerStyle={{ backgroundColor: colors.palette.black1A }}
+        // Commenting this out, since while at least one table is loading,
+        // our TabNavigator is behind the blocker screen. Eliminates re-render.
+        // swipeEnabled={store.PokerTables.areAllTablesReady}
+        tabBar={props => (
+          <PokerTableTabs
+            {...props}
+            handleOpenTable={handleOpenTable}
+            handleJoinSimilarTable={handleJoinTable}
+            onActiveScreenChange={onActiveScreenChange}
+          />
+        )}
+      >
+        {store.PokerTables.openTables.map((table, index) => (
+          <Tab.Screen key={table.identifier} name={table.identifier}>
+            {() => <PokerTableView table={table} />}
+          </Tab.Screen>
+        ))}
+      </Tab.Navigator>
+    )
+  }, [store.PokerTables.openTables.length])
+
+  // const onLoaderShow = useCallback(() => {
+  //   !isBlockerVisible && setIsBlockerVisible(true)
+  // }, [])
+
+  // console.log('RENDER', JSON.stringify({
+  //   // isBlockerVisible,
+  //   areAllTablesReady: store.PokerTables.areAllTablesReady,
+  //   openTables: store.PokerTables.openTables.length
+  // }))
 
   return (
     <View style={styles.Container}>
@@ -102,49 +144,22 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         // onPress={() => store.PokerTables.setBlockerVisible(false)}
       />
 
-      {
-        store.PokerTables.hasOpenTables && isDataLoaded
-          ? <>
-            {/* {console.log("POKER TABLE MAIN RENDER ------>", */}
-            {/*  JSON.stringify({ */}
-            {/*    // isDataLoaded, */}
-            {/*    // isBlockerVisible, */}
-            {/*    // openTables: store.PokerTables.openTables.length, */}
-            {/*    // hasOpenTables: store.PokerTables.hasOpenTables, */}
-            {/*    areAllTablesReady: store.PokerTables.areAllTablesReady, */}
-            {/*    // openTables: store.PokerTables.openTables */}
-            {/*  }))} */}
-            <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenDrawer}>
-              <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
-            </TouchableOpacity>
+      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenDrawer()}>
+        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
+      </TouchableOpacity>
 
-            <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStats}>
-              <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-            </TouchableOpacity>
+      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => handleOpenStats()}>
+        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+      </TouchableOpacity>
 
-            <Tab.Navigator
-              lazy={false}
-              backBehavior={'none'}
-              sceneContainerStyle={{ backgroundColor: colors.palette.black1A }}
-              swipeEnabled={store.PokerTables.areAllTablesReady}
-              tabBar={props => (
-                <PokerTableTabs
-                  {...props}
-                  handleOpenTable={handleOpenTable}
-                  handleJoinSimilarTable={handleJoinTable}
-                  onActiveScreenChange={onActiveScreenChange}
-                />
-              )}
-            >
-              {store.PokerTables.openTables.map((table, index) => (
-                <Tab.Screen key={table.identifier} name={table.identifier}>
-                  {() => <PokerTableView table={table} />}
-                </Tab.Screen>
-              ))}
-            </Tab.Navigator>
-            <PokerTableModals />
-          </> : null
-      }
+      {store.PokerTables.hasOpenTables && (
+        <>
+          {tabNavigator}
+          <PokerTableModals/>
+        </>
+      )}
+
+      {/* { isBlockerVisible && <PokerTableModals/> } */}
     </View>
   )
 })

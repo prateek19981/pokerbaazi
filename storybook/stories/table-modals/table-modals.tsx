@@ -10,7 +10,7 @@ import {
   PokerModalBuyIn,
   PokerModalCommon,
   PokerModalGameTableStats, PokerModalHandHistory,
-  PokerModalMiniTourney,
+  PokerModalMiniTourneyComponent,
   PokerModalPlayerDetails,
   PokerModalPlayerAction,
   PokerModalPlayerAdvanceAction,
@@ -330,7 +330,7 @@ export const TableModals: Component<TableModalsProps> = observer(props => {
         />
         <PokerModalTheme />
         <PokerModalCommon showCommonPopup={commonModalData} onCloseModal={hideCommonPopup} table={pokerTable}/>
-        <PokerModalMiniTourney visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)}/>
+        <PokerModalMiniTourneyComponent visible={showMiniLobbyPopup} onCloseModal={() => setMiniLobbyPopup(false)}/>
         <PokerModalSettings/>
         <PokerGameTableChat/>
         <PokerModalGameTableStats/>

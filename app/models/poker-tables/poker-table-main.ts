@@ -9,9 +9,7 @@ export const MAX_OPEN_TABLES = 3
 const pokerTableMainProps = {
   activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
-  playTables1: types.maybeNull(types.array(PokerTableIdModel)),
-  playTables2: types.maybeNull(types.array(PokerTableIdModel)),
-  // blockerVisible: false
+  autoOpenTables: types.maybeNull(types.array(PokerTableIdModel)),
 }
 
 const getTableHash = (table) => 'table+' + hash(`${table.roomId}-${table.tournamentId}-${table.serverId}-${table.lobbyId}`)
@@ -26,47 +24,14 @@ const pokerTableMainActions = self => {
     }
   }
 
-  const setPlayTables1 = flow(function*(value: any) {
-    self.playTables1 = value
-  })
+  const getPlayerOpenTables = flow(function*() {
+    self.autoOpenTables = null
 
-  const setPlayTables2 = flow(function*(value: any) {
-    self.playTables2 = value
-  })
-
-  const getUserOpenTableList = flow(function*() {
-
-    self.env.lobbyConnector.once('userOpenTableList', (tables) => {
-      self.setPlayTables1(tables)
-    })
-
-    self.env.lobbyConnector.once('userOpenOfcTableList', (tables) => {
-      self.setPlayTables2(tables)
-    })
-
-    // Auto-opening tournament alert (triggers when tournament stars)
-    self.env.lobbyConnector.on('userTourneyTableList', (table) => {
-      self.env.lobbyConnector.emit('openPokerTable', Array.isArray(table) ? table : [table])
-    })
-
-    const response = yield self.env.lobbyConnector.getUserOpenTableList(1)
-
-    // If for some reason we don't receive open tables in under 5 seconds,
-    // proceed to lobby assuming there are no open tables. This also help
-    // application load while new open-table feature isn't updated on the
-    // production backend.
-    // setTimeout(() => {
-    //   if (!self.autoOpenTables) {
-    //     // console.log('Setting blank tables')
-    //     self.setPlayTables1([])
-    //     self.setPlayTables2([])
-    //   }
-    // }, 5000)
-
-    // TODO: Remove once auto-open table is implemented in prod backend.
-    //
-    self.setPlayTables1([])
-    self.setPlayTables2([])
+    try {
+      self.autoOpenTables = yield self.env.lobbyConnector.getUserOpenTableList(1)
+    } catch (err) {
+      self.autoOpenTables = []
+    }
 
   })
 
@@ -93,7 +58,7 @@ const pokerTableMainActions = self => {
         }
       })
       self.openTables.push(openTable)
-      self.activeTable = openTable
+      self.setActiveTable(openTable)
       return openTable
     }
     return null
@@ -139,6 +104,7 @@ const pokerTableMainActions = self => {
     // self.activeTable = undefined
     if (self.openTables.find(openTable => openTable.identifier === table.identifier)) {
       self.activeTable = table
+      self.openTables.forEach(openTable => openTable.setShouldQueueEvents(openTable.identifier !== table.identifier))
     }
   }
 
@@ -146,13 +112,9 @@ const pokerTableMainActions = self => {
     return self.activeTable
   }
 
-  // const setBlockerVisible = (visible: boolean) => {
-  //   self.blockerVisible = visible
-  // }
-
   return {
     cleanTableEventHandlers,
-    getUserOpenTableList,
+    getPlayerOpenTables,
     checkTableConnections,
     openTable,
     joinTable,
@@ -160,9 +122,6 @@ const pokerTableMainActions = self => {
     setActiveTable,
     getActiveTable,
     removeGameTables,
-    // setBlockerVisible,
-    setPlayTables1,
-    setPlayTables2,
   }
 }
 
@@ -182,10 +141,6 @@ const pokerTableMainViews = self => ({
 
   get hasOpenTables() {
     return self.openTables.length > 0
-  },
-
-  get autoOpenTables() {
-    return self.playTables1 && self.playTables2 ? [...self.playTables1, ...self.playTables2] : null
   },
 
 })

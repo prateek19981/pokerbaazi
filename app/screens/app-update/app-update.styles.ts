@@ -56,6 +56,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FooterImage: {
+    position: 'absolute',
+    bottom: 0,
     resizeMode: 'contain',
     width: Device.windowWidth,
     height: 428 * (Device.windowWidth / 375),
@@ -63,17 +65,22 @@ export const styles = StyleSheet.create({
 
   ProgressBarContainer: {
     position: 'absolute',
-    top: 50,
-    left: 0,
-    right: 0,
+    paddingTop: 50,
+    height: Device.windowHeight,
+    width: Device.windowWidth,
     alignItems: 'center',
+    justifyContent: 'center',
   } as TextStyle,
 
   Confirm: {
     zIndex: 2,
-    flexDirection: 'row',
     position: 'absolute',
-    top: 50
+    paddingTop: 50,
+    height: Device.windowHeight,
+    width: Device.windowWidth,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
   } as ViewStyle,
 
   Button: {

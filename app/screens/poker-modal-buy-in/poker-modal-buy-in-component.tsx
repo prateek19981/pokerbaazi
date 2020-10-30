@@ -177,8 +177,10 @@ export const PokerModalBuyInComponent = memo(
 
     const onPressBuyIn = async () => {
       try {
+
         await joinGame(+buyInData.sliderContent, buyInData.itemsList[1].isActive)
         resetTimer()
+
       } catch (error) {
         console.error('Error at joinPlayerHandler: ', error)
       }

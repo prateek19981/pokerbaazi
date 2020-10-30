@@ -23,7 +23,6 @@ import {
 } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
-import { Button } from 'react-native-elements'
 import { Entypo } from '@expo/vector-icons'
 import ActionSheet from './components/action-sheet'
 import Modal from 'react-native-modal'
@@ -153,7 +152,7 @@ export const PokerTableChatModal = memo(forwardRef((props: PokerTableChatProps, 
 
   useEffect(() => {
     Keyboard.addListener('keyboardWillShow', (event) => {
-      timing(translateY, {
+      Animated.timing(translateY, {
         toValue: -1 * event.endCoordinates.height,
         duration: 2 * event.duration,
         easing: Easing.inOut(Easing.ease),
@@ -161,7 +160,7 @@ export const PokerTableChatModal = memo(forwardRef((props: PokerTableChatProps, 
       }).start()
     })
     Keyboard.addListener('keyboardWillHide', (event) => {
-      timing(translateY, {
+      Animated.timing(translateY, {
         toValue: 0,
         duration: event.duration,
         easing: Easing.inOut(Easing.ease),

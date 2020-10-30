@@ -28,6 +28,8 @@ export const PokerGameTableChat: Component = observer(() => {
   // useEffect(() => {
   // }, [table.chatMessageDetails.length])
 
+  // console.log('Chat messages', chatMessageDetails)
+
   return (
     <PokerTableChatModal
       ref = {gameChatModalRef}

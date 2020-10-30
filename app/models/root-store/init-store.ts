@@ -49,9 +49,19 @@ export async function initStore() {
 
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
+
+      // Reset data in MST, assuming we're logged out
+      dataFromStorage.AuthDetails.isSessionVerified = false
+      dataFromStorage.AuthDetails.isLoggedIn = false
+      dataFromStorage.PokerTables.autoOpenTables = null
+      dataFromStorage.PokerTables.activeTable = null
+      dataFromStorage.PokerTables.openTables = []
+
       rootStore = RootStoreModel.create(dataFromStorage, env)
+
+      // rootStore = RootStoreModel.create(dataFromStorage, env)
       // const postProcessedData = setupInitialData(dataFromStorage)
-      // rootStore = RootStoreModel.create(postProcessedData, env)
+
     } catch (e) {
       rootStore = RootStoreModel.create({}, env)
       config.IS_DEV && console.tron.error(e.message, null)
