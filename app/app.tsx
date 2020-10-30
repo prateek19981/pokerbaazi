@@ -12,7 +12,7 @@ import { flow } from 'mobx-state-tree'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { Device, Storage, initImages, initSounds, initVideo, setRootNavigation, useBackButtonHandler } from '@utils'
 import { AppNavigator, canExit, GuestNavigator } from '@navigation'
-import { AppUpdate, SetTables } from '@screens'
+import { AppUpdate, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
 import config from '@config'
 

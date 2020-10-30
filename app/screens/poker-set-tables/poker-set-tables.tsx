@@ -5,7 +5,7 @@ import { MAX_OPEN_TABLES } from '../../models/poker-tables/poker-table-main'
 import { observer } from 'mobx-react-lite'
 import { RootNavigation } from '@utils'
 
-export const SetTables = observer(
+export const PokerSetTables = observer(
   (props, ref) => {
     const store = useStores()
     const tourneyTables = useRef(null)

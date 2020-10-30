@@ -167,6 +167,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const triggerHandHistoryModal = () => {
     store.PokerModals.setShowHandHistory(true)
   }
+
   const animations = useMemo(() => {
     return (
       isTableReady && (

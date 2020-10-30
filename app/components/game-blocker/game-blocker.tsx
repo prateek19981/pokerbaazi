@@ -1,17 +1,16 @@
 import * as React from 'react'
 import { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { ActivityIndicator, Image, TextInput, View } from 'react-native'
-
-import { styles } from './table-blocker.styles'
-import { colors, Icon } from '@theme'
-import { TableBlockerProps } from './table-blocker.props'
-import { SwipeModal } from '../swipe-modal/swipe-modal'
 import { observer } from 'mobx-react-lite'
+import { SwipeModal } from '../swipe-modal/swipe-modal'
+import { styles } from './game-blocker.styles'
+import { GameBlockerProps } from './game-blocker.props'
 import { useStores } from '@models'
+import { colors, Icon } from '@theme'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
-const TableBlockerComponent = forwardRef((props: TableBlockerProps, ref) => {
+const GameBlockerComponent = forwardRef((props: GameBlockerProps, ref) => {
   const { message = 'Please wait...', onPress, onLoaderShow } = props
   const store = useStores()
   const swipeModalRef = useRef(null)
@@ -55,4 +54,4 @@ const TableBlockerComponent = forwardRef((props: TableBlockerProps, ref) => {
   )
 })
 
-export const TableBlocker = memo(TableBlockerComponent)
+export const GameBlocker = memo(GameBlockerComponent)
