@@ -41,7 +41,7 @@ const randomUnique = (prev, min, max) => {
   return number
 }
 const numberOfSeats = 8
-const numberOfCards = 5
+const numberOfCards = 2
 const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
   const number = randomUnique(prev, 0, numberOfSeats - 1)
   prev.push(number)

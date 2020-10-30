@@ -35,6 +35,12 @@ enum STEPS {
   END = 4250,
 }
 
+const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null).interpolate({
+  inputRange: [0, 1],
+  outputRange: [0, 1],
+  extrapolate: 'clamp',
+})
+
 export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
   forwardRef((props: OpenCardsProps, ref: Ref<OpenCardsRef>) => {
     const {
@@ -233,6 +239,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       }
 
       const getShadow = (card) => ({
+        backgroundColor: 'transparent',
         shadowColor: colors.palette.shadowColor,
         shadowOpacity: card.interpolate({
           inputRange: [0, 1],
@@ -271,9 +278,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         const id = index
         const card = getValue(id)
         const isOpen = geOpenValue(id)
-        const translateX = getTranslateX(id, card)
+        const translateX = Animated.multiply(getTranslateX(id, card), isReset)
         const opacity = Animated.multiply(getOpacity(id, card), isReset)
-        const isHighlight = Animated.multiply(highlight.enabled[index], highlight.main)
         const shadow = getShadow(
           isOpen.interpolate({
             inputRange: [0, 0.5, 1],
@@ -281,14 +287,32 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             extrapolate: 'clamp',
           })
         )
+        const isHighlight = and(
+          highlight.main,
+          highlight.enabled[index],
+          isOpen.interpolate({
+            inputRange: [0, 0.9, 1],
+            outputRange: [0, 0, 1],
+            extrapolate: 'clamp',
+          }),
+          notReset.interpolate({
+            inputRange: [0, 0.2],
+            outputRange: [1, 0],
+            extrapolate: 'clamp',
+          })
+        )
 
         const offsetY = 0
         const offsetX = id >= 4 ? Animated.multiply(size.width / 4, notReset) : 0
+        const scale = Animated.multiply(getScale(id, card), isReset)
+        const translateXLeft = Animated.multiply(notReset, x.initial)
+        const translateY = Animated.add(offsetY, getTranslateY(id, card))
+
         const transform = [
-          { translateX: Animated.multiply(notReset, x.initial) },
-          { translateX: Animated.add(Animated.multiply(translateX, isReset), offsetX) },
-          { translateY: Animated.add(offsetY, getTranslateY(id, card)) },
-          { scale: Animated.multiply(getScale(id, card), isReset) },
+          { translateX: translateXLeft },
+          { translateX: Animated.add(translateX, offsetX) },
+          { translateY },
+          { scale },
         ]
         return {
           isOpen,
@@ -390,7 +414,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       } else {
         main.setValue(1)
       }
-    }, [])
+    }, [cards])
 
     const reset = useCallback((time = 0) => {
       const { reset, timeline, highlight } = metadata
