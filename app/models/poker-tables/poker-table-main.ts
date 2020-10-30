@@ -45,7 +45,6 @@ const pokerTableMainActions = self => {
     const tableIdentifier = getTableHash(tableInfo)
     const existingTable = self.openTables.find(table => table.identifier === tableIdentifier)
     if (existingTable) {
-      console.log('Existing table: ', existingTable.identifier)
       return existingTable
     }
     if (self.canJoinTables) {
