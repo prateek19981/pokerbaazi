@@ -416,6 +416,7 @@ const pokerTableViewActions = self => {
         eventEmitter.on(eventType, params => callback(eventType, params))
       })
     },
+
     cleanEventHandler: () => {
       eventEmitter.removeAllListeners()
     },
@@ -432,7 +433,7 @@ const pokerTableViewActions = self => {
 
     getShouldQueueEvents: () => {
       return self.shouldQueueEvents
-    }
+    },
   }
 }
 

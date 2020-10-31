@@ -157,7 +157,7 @@ export const useGameModals = function(table) {
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
-  const modals = useMemo(() => (
+  const renderModals = useCallback(() => (
     <>
       <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table}/>
       <PokerModalJoinWaitingList ref={joinWaitingList} table={table}/>
@@ -171,6 +171,6 @@ export const useGameModals = function(table) {
   return {
     testBuyInModal,
     testUserTurnModal,
-    modals,
+    renderModals,
   }
 }

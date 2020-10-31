@@ -34,56 +34,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const store = useStores()
   const navigation = useNavigation()
   const blockerRef = useRef(null)
-  const [blockerVisible, setBlockerVisible] = useState(false)
-  const [canRenderTabs, setCanRenderTabs] = useState(false)
 
-  useEffect(() => {
+  const [canRender, setCanRender] = useState(false)
 
-    // Stay awake no matter what!
-    KeepAwake.activateKeepAwake()
-    setCanRenderTabs(true)
-    ;(async () => {
-
-      // TODO: Should handle situation when user wants to open more tables than available.
-
-      const openTableCount = store.PokerTables.openTables.length
-      const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-      const openTablePromise = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
-
-      setBlockerVisible(true)
-
-      // Only change activeTable if at least one new table opened.
-      // Calling handleOpenTable without this condition would override
-      // activeTable restored from MST/AsyncStorage.
-      // if (openTableCount < store.PokerTables.openTables.length) {
-      //   requestAnimationFrame(() => {
-      //     navigation.navigate(store.PokerTables.activeTable.identifier)
-      //   })
-      // }
-
-    })()
-
-    return () => {
-
-      // May take a nap if you like...
-      KeepAwake.deactivateKeepAwake()
-
-      if (store.PokerTables.activeTable) {
-        // TODO: Can we move this to PokerTableView somehow?
-        store.PokerTables.activeTable.setShouldQueueEvents(true)
-      }
-    }
-
+  const onActiveScreenChange = useCallback((activeScreens: number[]) => {
+    store.PokerTables.openTables.forEach((table, index) => {
+      table.setShouldQueueEvents(!activeScreens.includes(index))
+    })
   }, [])
 
-  useEffect(() => {
-    if (!store.PokerTables.areAllTablesReady) {
-      blockerRef.current.show(0, TABLE_INIT_MESSAGE)
-    } else {
-      navigation.navigate(store.PokerTables.activeTable.identifier)
-      blockerRef.current.hide(BLOCKER_FADE_DURATION)
+  const onComponentUnmount = useCallback(() => {
+    if (store.PokerTables.activeTable) {
+      store.PokerTables.activeTable.setShouldQueueEvents(true)
     }
-  }, [store.PokerTables.areAllTablesReady])
+  }, [])
 
   const handleOpenMenu = () => {
     store.PokerModals.setShowPokerMenu(true)
@@ -121,11 +85,44 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }
   }
 
-  const onActiveScreenChange = (activeScreens: number[]) => {
-    store.PokerTables.openTables.forEach((table, index) => {
-      table.setShouldQueueEvents(!activeScreens.includes(index))
-    })
-  }
+  useEffect(() => {
+
+    KeepAwake.activateKeepAwake()
+
+    ;(async () => {
+
+      const openTableCount = store.PokerTables.openTables.length
+      const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
+      const openTables = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
+
+      // Only change activeTable if at least one new table opened.
+      // Calling handleOpenTable without this condition would override
+      // activeTable restored from MST/AsyncStorage.
+      if (openTableCount < store.PokerTables.openTables.length) {
+        requestAnimationFrame(() => {
+          navigation.navigate(store.PokerTables.activeTable.identifier)
+        })
+      }
+
+      setCanRender(true)
+
+    })()
+
+    return () => {
+      KeepAwake.deactivateKeepAwake()
+      onComponentUnmount()
+    }
+
+  }, [])
+
+  useEffect(() => {
+    if (!store.PokerTables.areAllTablesReady) {
+      blockerRef.current.show(0, TABLE_INIT_MESSAGE)
+    } else {
+      navigation.navigate(store.PokerTables.activeTable.identifier)
+      blockerRef.current.hide(BLOCKER_FADE_DURATION)
+    }
+  }, [store.PokerTables.areAllTablesReady])
 
   return (
     <View style={styles.Container}>
@@ -142,16 +139,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      {store.PokerTables.hasOpenTables && canRenderTabs && (
+      {canRender && store.PokerTables.hasOpenTables && (
         <>
-
           <Tab.Navigator
             lazy={false}
             backBehavior={'none'}
-            sceneContainerStyle={{ backgroundColor: colors.palette.black1A }}
-            // Commenting this out, since while at least one table is loading,
-            // our TabNavigator is behind the blocker screen. Eliminates re-render.
-            // swipeEnabled={store.PokerTables.areAllTablesReady}
+            sceneContainerStyle={styles.TabSceneContainerStyle}
             tabBar={props => (
               <PokerTableTabs {...props}
                 handleOpenTable={handleOpenTable}
@@ -166,24 +159,21 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
               </Tab.Screen>
             ))}
           </Tab.Navigator>
-
         </>
       )}
 
-      {/* TODO: Can we only render modals AFTER showing blocker? */}
-
-      { blockerVisible &&
-      <>
-        <PokerModalMenu />{/* 135ms */}
-        <PokerModalBuyIn />{/* 135ms + 30ms */}
-        <PokerModalGameTableStats />{/* 135ms + 0ms */}
-        <PokerModalSettings />{/* 135ms + 50ms */}
-        <PokerModalTheme />{/* 135ms + 15ms */}
-        <PokerModalTopup />{/* 135ms + 30ms */}
-        <PokerModalChat/>{/* 135ms + 30ms */}
-        <PokerModalHandHistory />{/* 135ms + 10ms */}
-        <PokerModalPlayerDetails />{/* 135ms + 1965ms */}
-      </>
+      { canRender &&
+        <>
+          <PokerModalMenu />
+          <PokerModalBuyIn />
+          <PokerModalGameTableStats />
+          <PokerModalSettings />
+          <PokerModalTheme />
+          <PokerModalTopup />
+          <PokerModalChat/>
+          <PokerModalHandHistory />
+          <PokerModalPlayerDetails />
+        </>
       }
 
     </View>

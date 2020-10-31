@@ -24,90 +24,29 @@ import {
   BlockTiming,
   BlockWinner,
 } from './blocks'
+import { useGameBlocks } from './import/use-game-blocks'
 
 const PERIMETER_POINTS_COUNT = 500
 
 const SHIFT_SEATS_DURATION = 500
 
 export interface PokerTableViewProps {
-  // tableTabIndex: number
   table: any
 }
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
-  // const { tableTabIndex } = props
+
   const { table } = props
   const navigation = useNavigation()
-
-  const blocks = {
-    dealCards: useRef(null),
-    moveChips: useRef(null),
-    openCards: useRef(null),
-    playerImage: useRef(null),
-    playerBadge: useRef(null),
-    timing: useRef(null),
-    winner: useRef(null),
-    dealer: useRef(null),
-    chatBubble: useRef(null),
-    emoji: useRef(null)
-  }
-
   const store = useStores()
-  // const table = store.PokerTables.getTable(tableTabIndex)
-  const {
-    roomId,
-    isConnected,
-    isInitialized,
-    isDomReady,
-    isTableReady,
-    roomSpecs,
-    isSeated,
-    seatId,
-    shouldQueueEvents,
-  } = table || {}
 
   const points = useGamePoints(table)
-  const events = useGameEvents(table, points, blocks)
   const modals = useGameModals(table)
+  const blocks = useGameBlocks(table, points)
+  const events = useGameEvents(table, points, blocks)
   const tests = useGameTests(table, points, modals)
 
   const isBBFormat = store.PokerModals.getPokerTableSettings.isBBFormat
-
-  const onPlayerImagePress = useCallback(seatIdPressed => {
-
-    if (seatIdPressed === table.seatId) {
-      const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
-      store.PokerModals.setShowOpponentModal({
-        tableId: table.roomId + '',
-        isOpponent: false,
-        isVisible: true,
-        playerInfo: seatInfo,
-        seatId: seatIdPressed,
-      })
-    } else {
-      const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
-      if (!seatInfo) {
-        if (!isSeated) {
-
-          if (table.lobbyId === 1) {
-            store.PokerModals.setShowBuyIn({
-              tableId: roomId,
-              isVisible: true,
-              seatId: seatIdPressed,
-            })
-          }
-        }
-      } else {
-        store.PokerModals.setShowOpponentModal({
-          tableId: roomId,
-          isOpponent: true,
-          isVisible: true,
-          playerInfo: seatInfo,
-          seatId: seatIdPressed,
-        })
-      }
-    }
-  }, [table.seatInfoDataList])
 
   useEffect(() => {
     const onFocus = () => store.PokerTables.setActiveTable(table)
@@ -121,23 +60,23 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useEffect(() => {
-    roomId && table.initialize()
-  }, [roomId])
+    table.roomId && table.initialize()
+  }, [table.roomId])
 
   useEffect(() => {
-    if (isTableReady) {
+    if (table.isTableReady) {
       blocks.playerBadge.current && blocks.playerBadge.current.formatBalance(isBBFormat, table.bigBlind)
     }
-  }, [isBBFormat, isTableReady])
+  }, [isBBFormat, table.isTableReady])
 
   useEffect(() => {
-    if (isConnected && isInitialized && !isDomReady) {
+    if (table.isConnected && table.isInitialized && !table.isDomReady) {
 
       // Initialize points and blocks.
-      points.initialize(roomSpecs.numberOfSeats, roomSpecs.numberOfCards, PERIMETER_POINTS_COUNT)
+      points.initialize(table.roomSpecs.numberOfSeats, table.roomSpecs.numberOfCards, PERIMETER_POINTS_COUNT)
 
       // Set player seat rotation.
-      points.shiftSeats(seatId > -1 ? seatId : 0, 0, 0)
+      points.shiftSeats(table.seatId > -1 ? table.seatId : 0, 0, 0)
 
       // Pre-animate every varibale with zero duration.
       // This helps to avoid delay before first animation.
@@ -152,53 +91,34 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       // testsCase.addCallBack(events.processTableEvent)
     }
-  }, [isConnected, isInitialized, isDomReady])
+  }, [table.isConnected, table.isInitialized, table.isDomReady])
 
   useEffect(() => {
-    if (isTableReady && !shouldQueueEvents) {
+    if (table.isTableReady && !table.shouldQueueEvents) {
       // requestAnimationFrame(() => table.executeEventQueue())
       table.attachEventHandler(events.processTableEvent)
       table.executeEventQueue()
     } else {
       table.cleanEventHandler()
     }
-  }, [isTableReady, shouldQueueEvents])
+  }, [table.isTableReady, table.shouldQueueEvents])
 
   useEffect(() => {
-    if (isSeated && seatId >= 0) {
-      points.shiftSeats && points.shiftSeats(seatId, 0, SHIFT_SEATS_DURATION)
+    if (table.isSeated && table.seatId >= 0) {
+      points.shiftSeats && points.shiftSeats(table.seatId, 0, SHIFT_SEATS_DURATION)
     }
-  }, [isSeated])
+  }, [table.isSeated])
 
   const triggerHandHistoryModal = () => {
     store.PokerModals.setShowHandHistory(true)
   }
-
-  const animations = useMemo(() => {
-    return (
-      isTableReady && (
-        <>
-          <BlockMoveChips ref={blocks.moveChips} points={points}/>
-          <BlockOpenCards ref={blocks.openCards}/>
-          <BlockWinner ref={blocks.winner} points={points}/>
-          <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress}/>
-          <BlockTiming ref={blocks.timing} points={points}/>
-          <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress}/>
-          <BlockDealCards ref={blocks.dealCards} points={points}/>
-          <BlockDealer ref={blocks.dealer} points={points}/>
-          <BlockChatBubble ref={blocks.chatBubble} points={points}/>
-          <BlockEmoji ref={blocks.emoji} points={points}/>
-        </>
-      )
-    )
-  }, [isTableReady])
 
   return (
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
         <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
         <View style={styles.Animations}>
-          {animations}
+          {blocks.renderBlocks()}
           {/* {isTableReady && points.renderTestPoints()} */}
         </View>
         <TouchableOpacity style={styles.ButtonHand} onPress={triggerHandHistoryModal}>
@@ -209,7 +129,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         </TouchableOpacity>
       </View>
       {/* {isTableReady && tests.renderButtons()} */}
-      {modals.modals}
+      {modals.renderModals()}
     </View>
   )
 })

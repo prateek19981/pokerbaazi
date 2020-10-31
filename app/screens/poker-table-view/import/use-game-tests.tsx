@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 import { Button } from 'react-native-elements'
 import { colors } from '@theme'
@@ -64,7 +64,7 @@ export const useGameTests = (table, points, modals) => {
   const testBuyInModal = () => modals.testBuyInModal()
   const testUserTurnModal = () => modals.testUserTurnModal()
 
-  const renderButtons = () => (
+  const renderButtons = useCallback(() => (
     <>
       <View style={styles.TestButtonsContainer}>
         <Button buttonStyle={styles.TestButton} onPress={testShiftSeats} title="1"/>
@@ -72,10 +72,8 @@ export const useGameTests = (table, points, modals) => {
         <Button buttonStyle={styles.TestButton} onPress={testBuyInModal} title="3"/>
         <Button buttonStyle={styles.TestButton} onPress={testUserTurnModal} title="4"/>
       </View>
-
     </>
-
-  )
+  ), [])
 
   return {
     renderButtons,

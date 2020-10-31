@@ -9,6 +9,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black1A,
   } as ViewStyle,
 
+  TabSceneContainerStyle: {
+    backgroundColor: colors.palette.black1A
+  },
+
   TableTopMenuButtonMenu: {
     height: 40 * Device.tableScale,
     width: 40 * Device.tableScale,
