@@ -16,14 +16,6 @@ const getTableHash = (table) => 'table-' + hash(`${table.roomId}-${table.tournam
 
 const pokerTableMainActions = self => ({
 
-  cleanTableEventHandlers: () => {
-    for (let i = 0; i < self.openTables.length; i++) {
-      const table = self.openTables[i]
-      table.cleanEventHandler()
-      table.setDomReady(false)
-    }
-  },
-
   getPlayerOpenTables: flow(function*() {
     self.autoOpenTables = null
 
@@ -37,7 +29,9 @@ const pokerTableMainActions = self => ({
 
   }),
 
-  checkTableConnections: flow(function*() { self.openTables.forEach(async table => table.initialize()) }),
+  checkTableConnections: flow(function*() {
+    self.openTables.forEach(async table => table.initialize())
+  }),
 
   openTable: flow(function*(tableInfo: any) {
     const tableIdentifier = getTableHash(tableInfo)
@@ -69,9 +63,10 @@ const pokerTableMainActions = self => ({
   joinTable: flow(function*() {
     if (self.canJoinTables) {
       const similarTableInfo = yield self.env.lobbyConnector.getSimilarTable(self.openTables[self.openTables.length - 1])
-      if (similarTableInfo && !self.openTables.find(table => table.identifier === getTableHash(similarTableInfo))) {
+      const tableIdentifier = getTableHash(similarTableInfo)
+      if (similarTableInfo && !self.openTables.find(table => table.identifier === tableIdentifier)) {
         const similarTable = PokerTableViewModel.create({
-          identifier: getTableHash(similarTableInfo),
+          identifier: tableIdentifier,
           id: similarTableInfo
         })
         self.openTables.push(similarTable)
@@ -111,7 +106,18 @@ const pokerTableMainActions = self => ({
     }
   },
 
-  getActiveTable: () => { return self.activeTable }
+  getActiveTable: () => {
+    return self.activeTable
+  },
+
+  cleanTableEventHandlers: () => {
+    for (let i = 0; i < self.openTables.length; i++) {
+      const table = self.openTables[i]
+      table.cleanEventHandler()
+      table.setDomReady(false)
+    }
+  },
+
 })
 
 const pokerTableMainViews = self => ({
