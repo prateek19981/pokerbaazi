@@ -127,7 +127,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <StatusBar hidden={true} />
 
-      <GameBlocker ref={blockerRef} />
+      <GameBlocker ref={blockerRef} message={TABLE_INIT_MESSAGE}/>
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenMenu()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />

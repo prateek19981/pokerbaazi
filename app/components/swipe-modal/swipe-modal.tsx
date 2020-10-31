@@ -42,6 +42,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     onBackdropPress,
     avoidKeyboard,
     tag,
+    visibleInitially = false
   } = props
   const horizontal = slideDirection === 'left' || slideDirection === 'right'
   const isReversed = slideDirection === 'left' || slideDirection === 'top'
@@ -60,7 +61,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   const animationDurationRef = useRef(animationDuration)
   const setAnimationDuration = useRef((duration) => { animationDurationRef.current = duration }).current
 
-  const animatedValue = useRef(new Animated.Value(0)).current
+  const animatedValue = useRef(new Animated.Value(visibleInitially ? 1 : 0)).current
 
   const swipeDuration = useRef({
     x: 0,
@@ -255,7 +256,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
 
   return (
-    <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
+    <View ref={containerRef} style={[styles.Container, visibleInitially && { opacity: 1 }]} pointerEvents={'none'}>
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>

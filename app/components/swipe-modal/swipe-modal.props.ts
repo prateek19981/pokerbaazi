@@ -120,5 +120,10 @@ export interface SwipeModalProps {
   /**
    * Move the modal up if the keyboard is open. Default: false
    */
-  avoidKeyboard?: boolean
+  avoidKeyboard?: boolean,
+
+  /**
+   * Visible on load
+   */
+  visibleInitially?: boolean
 }
