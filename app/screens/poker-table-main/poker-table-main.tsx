@@ -34,12 +34,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const store = useStores()
   const navigation = useNavigation()
   const blockerRef = useRef(null)
+  const [canRenderTabs, setCanRenderTabs] = useState(false)
 
   useEffect(() => {
 
     // Stay awake no matter what!
     KeepAwake.activateKeepAwake()
-
+    setCanRenderTabs(true)
     ;(async () => {
 
       // TODO: Should handle situation when user wants to open more tables than available.
@@ -51,11 +52,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       // Only change activeTable if at least one new table opened.
       // Calling handleOpenTable without this condition would override
       // activeTable restored from MST/AsyncStorage.
-      if (openTableCount < store.PokerTables.openTables.length) {
-        requestAnimationFrame(() => {
-          navigation.navigate(store.PokerTables.activeTable.identifier)
-        })
-      }
+      // if (openTableCount < store.PokerTables.openTables.length) {
+      //   requestAnimationFrame(() => {
+      //     navigation.navigate(store.PokerTables.activeTable.identifier)
+      //   })
+      // }
 
     })()
 
@@ -76,6 +77,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (!store.PokerTables.areAllTablesReady) {
       blockerRef.current.show(0, TABLE_INIT_MESSAGE)
     } else {
+      navigation.navigate(store.PokerTables.activeTable.identifier)
       blockerRef.current.hide(BLOCKER_FADE_DURATION)
     }
   }, [store.PokerTables.areAllTablesReady])
@@ -137,7 +139,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      {store.PokerTables.hasOpenTables && (
+      {store.PokerTables.hasOpenTables && canRenderTabs && (
         <>
 
           <Tab.Navigator
