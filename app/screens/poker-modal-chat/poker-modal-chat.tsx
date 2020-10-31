@@ -2,11 +2,14 @@ import React, { FunctionComponent as Component, useCallback, useEffect, useRef }
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { PokerModalChatComponent } from './poker-modal-chat-component'
+import { Keyboard } from 'react-native'
 
 export const PokerModalChat: Component = observer(() => {
   const store = useStores()
   const chatModalRef = useRef(null)
   const table = store.PokerTables.getActiveTable()
+
+  const { chatMessageDetails = [], identifier } = table || {}
 
   const onModalHide = useCallback(() => {
     store.PokerModals.setShowChatDrawer(false)
@@ -17,12 +20,18 @@ export const PokerModalChat: Component = observer(() => {
       store.PokerModals.showChatDrawer ? chatModalRef.current.show() : chatModalRef.current.hide()
   }, [store.PokerModals.showChatDrawer])
 
+  const onSendPress = useCallback(text => {
+    if (text !== '') table.sendChatMessage(text)
+    Keyboard.dismiss()
+  }, [table])
+
   return (
     <PokerModalChatComponent
       ref={chatModalRef}
       onModalHide={onModalHide}
-      table={table}
-      chatMessageDetails={table && table.chatMessageDetails.slice()}
+      chatMessageDetails={[...chatMessageDetails]}
+      tableId={identifier}
+      onSendPress={onSendPress}
     />
   )
 })

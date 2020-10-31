@@ -1,36 +1,22 @@
-import { RangeSlider, SwipeModal } from '@components'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Button } from 'react-native-elements'
+import { RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-buy-in.styles'
 import { convertNumberToCommasKLC } from '@utils'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
-import { Button } from 'react-native-elements'
-import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
+import { PokerModalBuyInComponentProps } from './poker-modal-buy-in.props'
 
 const chips = require('./assets/chips.png')
 const checkboxIcon = require('./assets/checkbox-icon.png')
 
-const items = [
-  {
-    name: 'Auto Top-up',
-    isActive: false,
-  },
-  {
-    name: 'Auto Re-buy',
-    isActive: false,
-  },
-]
-
-interface PokerModalBuyInProps {
-  resetTimer: () => void
-  unReserveSeat: () => Promise<void>
-  joinGame: (arg1, arg2) => Promise<void>
-}
+const items = [{ name: 'Auto Top-up', isActive: false, }, { name: 'Auto Re-buy', isActive: false, }]
 
 export const PokerModalBuyInComponent = memo(
-  forwardRef((props: PokerModalBuyInProps, ref) => {
+  forwardRef((props: PokerModalBuyInComponentProps, ref) => {
     const { resetTimer, unReserveSeat, joinGame } = props
     const store = useStores()
     const navigation = useNavigation()

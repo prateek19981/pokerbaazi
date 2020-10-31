@@ -230,8 +230,7 @@ const pokerTableViewActions = self => {
     },
 
     setChatMessageDetails: (data) => {
-      const details = [...self.chatMessageDetails, data]
-      self.chatMessageDetails = details
+      self.chatMessageDetails.push(data)
     },
 
     getEventQueue: () => {
@@ -304,13 +303,15 @@ const pokerTableViewActions = self => {
         }
         case 'showSpinner': {
           if (data) {
-            const { seatId, userTurnOptions } = data
+            const { seatId, userTurnOptions, timerName } = data
             if (userTurnOptions && self.seatId === +seatId) {
-              self.userActions = {
-                callAmount: userTurnOptions.callAmount,
-                check: userTurnOptions.check,
-                fold: userTurnOptions.fold,
-                raised: userTurnOptions.raised,
+              if (timerName === 'TurnTime' || ((timerName === 'ExtraTime' || timerName === 'DisconnectedTime') && !self.userActions)) {
+                self.userActions = {
+                  callAmount: userTurnOptions.callAmount,
+                  check: userTurnOptions.check,
+                  fold: userTurnOptions.fold,
+                  raised: userTurnOptions.raised,
+                }
               }
               self.advanceActions = null
             } else {
