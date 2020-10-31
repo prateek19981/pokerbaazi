@@ -81,7 +81,7 @@ const authSessionActions = self => ({
     self.autoLogout = false
 
     // TODO: Can we move this outside of the AuthStore?
-    self.rootStore.PokerTables.getPlayerOpenTables()
+    self.rootStore.PokerTables.getAutoOpenTables()
 
     return true
 
@@ -116,7 +116,7 @@ const authSessionActions = self => ({
 
           // This call is moved to the auto-load-poker-table componennt
           // TODO: Can we move this outside of the AuthStore?
-          self.rootStore.PokerTables.getPlayerOpenTables()
+          self.rootStore.PokerTables.getAutoOpenTables()
 
           return true
 
