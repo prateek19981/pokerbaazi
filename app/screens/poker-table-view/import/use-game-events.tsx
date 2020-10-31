@@ -11,7 +11,7 @@ export const useGameEvents = (table, points, blocks) => {
   const play = useCallback((sound: string, timeout = 0) => {
     return setTimeout(() => {
       try {
-        table.shouldPlaySounds && AudioPlayer.playSound(sound)
+        table.shouldPlaySounds && !store.isAppMinimized && AudioPlayer.playSound(sound)
       } catch (err) {
         console.error('App is in background: ', err)
       }

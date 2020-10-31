@@ -23,7 +23,13 @@ const rootStoreProps = {
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
   HomeTourneysList: types.optional(HomeTourneysListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneysDetailsModel, {}),
-  NavigationState: types.frozen({ state: null })
+  NavigationState: types.frozen({ state: null }),
+}
+
+const rootStoreVolatileProps = self => {
+  return {
+    isAppMinimized: false,
+  }
 }
 
 const rootStoreViews = self => ({
@@ -34,6 +40,14 @@ const rootStoreViews = self => ({
     return self.AuthDetails.lobbyConnector
   },
 })
+
+const rootAppStateActions = self => {
+  return {
+    setAppMinimized: flow(function*(value: boolean) {
+      self.isAppMinimized = value
+    }),
+  }
+}
 
 const rootNavStateActions = self => {
   let routeName = null
@@ -47,14 +61,12 @@ const rootNavStateActions = self => {
       routeName = currentRouteName
       self.NavigationState = { state: navState }
     },
-
     initialNavState: () => {
       return self.NavigationState.state
     },
-
     resetNavState: flow(function*() {
       self.NavigationState = { state: null }
-    })
+    }),
   }
 }
 
@@ -62,7 +74,9 @@ export const RootStoreModel = types
   .model('RootStore')
   .extend(withEnvironment)
   .props(rootStoreProps)
+  .volatile(rootStoreVolatileProps)
   .views(rootStoreViews)
+  .actions(rootAppStateActions)
   .actions(rootNavStateActions)
 
 export interface RootStore extends Instance<typeof RootStoreModel> {}
