@@ -18,7 +18,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
     const waitingListMsgRef = useRef(null)
 
     const setVisible = useRef((visible: boolean) => {
-      containerRef.current && containerRef.current.setNativeProps({ display: visible ? 'flex' : 'none' })
+      containerRef.current && containerRef.current.setNativeProps({ display: visible ? 'flex' : 'none', pointerEvents: visible ? 'auto' : 'none' })
     }).current
 
     const start = useCallback(

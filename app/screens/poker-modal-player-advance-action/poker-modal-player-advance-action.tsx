@@ -18,7 +18,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const { table, onCloseModal } = props
   const store = useStores()
   const opacity = useRef(new Animated.Value(0)).current
-  const [isHidden, setIsHidden] = useState(false)
+  const containerRef = useRef(null)
   const advanceOptions = useRef(ADVANCE_OPTIONS).current
   const [buttonsData, setButtonsData] = useState([])
   const [selectedKey, setSelectedKey] = useState(-1)
@@ -26,7 +26,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const start = useCallback(
     (show: boolean) => {
       if (show) {
-        setIsHidden(false)
+        containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
       }
       Animated.timing(opacity, {
         toValue: show ? 1 : 0,
@@ -35,7 +35,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
         useNativeDriver: true,
       }).start(() => {
         if (!show) {
-          setIsHidden(true)
+          containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
           setButtonsData([])
           setSelectedKey(-1)
         }
@@ -79,7 +79,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   if (!buttonsData.length) return null
 
   return (
-    <View style={[styles.Container, isHidden && { display: 'none' }]}>
+    <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
       <Animated.View style={[styles.ButtonContainer, { opacity }]}>
         {buttonsData.map(button => (
           <CheckButtonGlow

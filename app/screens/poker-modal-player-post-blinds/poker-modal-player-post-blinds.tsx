@@ -8,15 +8,14 @@ import { CheckButtonGlow } from '@components'
 export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlayerPostBlindsProps> = memo(forwardRef((props, ref) => {
   const { table, onCloseModal } = props
   const store = useStores()
-
+  const containerRef = useRef(null)
   const opacity = useRef(new Animated.Value(0)).current
-  const [isHidden, setIsHidden] = useState(false)
   const [isChecked, setChecked] = useState(false)
 
   const start = useCallback(
     (show: boolean) => {
       if (show) {
-        setIsHidden(false)
+        containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
       }
 
       Animated.timing(opacity, {
@@ -26,7 +25,7 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
         useNativeDriver: true,
       }).start(() => {
         if (!show) {
-          setIsHidden(true)
+          containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
           setChecked(false)
         }
       })
@@ -50,7 +49,7 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   }, [isChecked])
 
   return (
-    <View style={[styles.Container, isHidden && { display: 'none' }]}>
+    <View ref={containerRef} style={styles.Container} pointerEvents={'none'} >
       <Animated.View style={[styles.ButtonContainer, { opacity }]}>
         <CheckButtonGlow
           containerStyle={styles.Button}

@@ -106,12 +106,12 @@ export const useGameModals = function(table, isDomReady) {
   })
 
   const showJoinWaitingList = useRef((waitingListUserIds) => {
-    joinWaitingList.current.show()
-    joinWaitingList.current.setData(waitingListUserIds)
+    joinWaitingList.current && joinWaitingList.current.show()
+    joinWaitingList.current && joinWaitingList.current.setData(waitingListUserIds)
   }).current
 
   const hideJoinWaitingList = useRef(() => {
-    joinWaitingList.current.hide()
+    joinWaitingList.current && joinWaitingList.current.hide()
   }).current
 
   useEffect(() => {
@@ -122,12 +122,12 @@ export const useGameModals = function(table, isDomReady) {
   }, [isSeated, isPlaying])
 
   useEffect(() => {
-    if (postBlindStatus && !isPlaying) {
+    if (isSeated && postBlindStatus && !isPlaying) {
       showPostBlinds(postBlindStatus)
     } else {
       hidePostBlinds()
     }
-  }, [postBlindStatus, isPlaying])
+  }, [postBlindStatus, isPlaying, isSeated])
 
   useEffect(() => {
     if (userActions) {
