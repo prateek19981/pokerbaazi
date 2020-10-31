@@ -13,7 +13,6 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
 import { useFocusEffect } from '@react-navigation/native'
 import { SwipeModal } from '@components'
-import { PokerTableChatProps } from '../poker-modal-chat/poker-table-chat.props'
 
 const tournamentId = 411670
 const serverId = 3
