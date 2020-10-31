@@ -1,6 +1,6 @@
 import React, { memo } from 'react'
 
-import { TableNavigator } from '../../navigation/table-navigator'
+import { PokerModalMenu } from '../poker-modal-menu/poker-modal-menu'
 import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
 import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
 import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
@@ -14,7 +14,7 @@ import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-m
 export const PokerTableModals: React.FunctionComponent = memo(() => {
   return (
     <>
-      <TableNavigator />{/* 135ms */}
+      <PokerModalMenu />{/* 135ms */}
       <PokerModalBuyIn />{/* 135ms + 30ms */}
       <PokerModalGameTableStats />{/* 135ms + 0ms */}
       <PokerModalSettings />{/* 135ms + 50ms */}

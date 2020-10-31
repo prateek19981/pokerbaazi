@@ -15,7 +15,10 @@ const Emoji = memo(
     const emojiContainerRef = useRef<Array<any>>([]).current
     const lottieRef = useRef([]).current
 
-    const [emojiSource, setEmojiSource] = useState(Preset.lottie[0].source)
+    const [emojiSource, setEmojiSource] = useState({
+      lottieSource: Preset.lottie[0].source,
+      stubImage: Preset.lottie[0].image,
+    })
     const opacity = useRef(new Animated.Value(0)).current
 
     const anim = useMemo(() => {
@@ -27,7 +30,10 @@ const Emoji = memo(
 
     const setEmojiId = useCallback(
       id => {
-        setEmojiSource(Preset.lottie[id].source)
+        setEmojiSource({
+          lottieSource: Preset.lottie[id].source,
+          stubImage: Preset.lottie[id].image,
+        })
       },
       [emojiSource],
     )
@@ -85,7 +91,8 @@ const Emoji = memo(
             ref={ref => {
               lottieRef[seatId] = ref
             }}
-            source={emojiSource}
+            source={emojiSource.lottieSource}
+            stubImage={emojiSource.stubImage}
             style={styles.LottieView}
             onAnimationFinish={hideEmoji}
           />
