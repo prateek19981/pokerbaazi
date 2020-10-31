@@ -37,7 +37,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const start = useCallback(
       (show: boolean) => {
-        // setVisible(show)
         if (show) {
           raiseActionRef.current.show()
           store.PokerModals.getPokerTableSettings.loadTableSettings().then(data => {
@@ -129,7 +128,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                     {raisePresetLabels.map((label, index) => {
                       return (
                         <Button
-                          key={label}
+                          key={label + index}
                           title={label}
                           containerStyle={styles.ButtonCommon}
                           buttonStyle={styles.ButtonRaiseCommon}

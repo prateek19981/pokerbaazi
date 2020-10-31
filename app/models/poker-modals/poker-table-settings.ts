@@ -85,16 +85,23 @@ export const PokerTableSettingsModel = types
       if (preset === 'preFlop') {
         raiseStep = self.table.bigBlind
         const value = Math.ceil(self.preFlopLabels[index] * raiseStep)
-        self.raiseLabel = (value > self.maxRaiseLabel || value < self.minRaiseLabel) ? self.raiseLabel : value
+
+        if (value > self.maxRaiseLabel) self.raiseLabel = self.maxRaiseLabel
+        else if (value < self.minRaiseLabel) self.raiseLabel = self.minRaiseLabel
+        else self.raiseLabel = value
+        // self.raiseLabel = (value > self.maxRaiseLabel || value < self.minRaiseLabel) ? self.raiseLabel : value
       } else {
         raiseStep = self.table.totalPotAmount
         const value = Math.ceil((self.postFlopLabels[index] / 100) * raiseStep)
-        self.raiseLabel = (value > self.maxRaiseLabel || value < self.minRaiseLabel) ? self.raiseLabel : value
+        if (value > self.maxRaiseLabel) self.raiseLabel = self.maxRaiseLabel
+        else if (value < self.minRaiseLabel) self.raiseLabel = self.minRaiseLabel
+        else self.raiseLabel = value
+        // self.raiseLabel = (value > self.maxRaiseLabel || value < self.minRaiseLabel) ? self.raiseLabel : value
       }
     },
 
     setRaiseLabelRange: (min, max) => {
-      self.minRaiseLabel = min
-      self.maxRaiseLabel = max
+      self.minRaiseLabel = Math.ceil(min)
+      self.maxRaiseLabel = Math.ceil(max)
     }
   }))

@@ -34,6 +34,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const store = useStores()
   const navigation = useNavigation()
   const blockerRef = useRef(null)
+  const [blockerVisible, setBlockerVisible] = useState(false)
   const [canRenderTabs, setCanRenderTabs] = useState(false)
 
   useEffect(() => {
@@ -48,6 +49,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       const openTableCount = store.PokerTables.openTables.length
       const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
       const openTablePromise = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
+
+      setBlockerVisible(true)
 
       // Only change activeTable if at least one new table opened.
       // Calling handleOpenTable without this condition would override
@@ -164,20 +167,25 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             ))}
           </Tab.Navigator>
 
-          {/* TODO: Can we only render modals AFTER showing blocker? */}
-
-          <PokerModalMenu />{/* 135ms */}
-          <PokerModalBuyIn />{/* 135ms + 30ms */}
-          <PokerModalGameTableStats />{/* 135ms + 0ms */}
-          <PokerModalSettings />{/* 135ms + 50ms */}
-          <PokerModalTheme />{/* 135ms + 15ms */}
-          <PokerModalTopup />{/* 135ms + 30ms */}
-          <PokerModalChat/>{/* 135ms + 30ms */}
-          <PokerModalHandHistory />{/* 135ms + 10ms */}
-          <PokerModalPlayerDetails />{/* 135ms + 1965ms */}
-
         </>
       )}
+
+      {/* TODO: Can we only render modals AFTER showing blocker? */}
+
+      { blockerVisible &&
+      <>
+        <PokerModalMenu />{/* 135ms */}
+        <PokerModalBuyIn />{/* 135ms + 30ms */}
+        <PokerModalGameTableStats />{/* 135ms + 0ms */}
+        <PokerModalSettings />{/* 135ms + 50ms */}
+        <PokerModalTheme />{/* 135ms + 15ms */}
+        <PokerModalTopup />{/* 135ms + 30ms */}
+        <PokerModalChat/>{/* 135ms + 30ms */}
+        <PokerModalHandHistory />{/* 135ms + 10ms */}
+        <PokerModalPlayerDetails />{/* 135ms + 1965ms */}
+      </>
+      }
+
     </View>
   )
 })

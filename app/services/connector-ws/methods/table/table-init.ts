@@ -61,7 +61,7 @@ const gameInitData = response => {
       tableId: response.roomId,
     },
     seatId: response.tableIndex,
-    isSeated: response.playerInGame,
+    isSeated: response.tableIndex !== -1,
     isPlaying: response.playing,
     dealerSeatId: util.getDealerSeatId(response.spectators.details),
     playerNotes: response.players,
