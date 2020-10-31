@@ -26,6 +26,7 @@ import { PokerTableTabs } from './poker-table-tabs'
 
 const Tab = createMaterialTopTabNavigator()
 
+const BLOCKER_FADE_DURATION = 200
 const TABLE_INIT_MESSAGE = 'Initializing game table...'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
@@ -37,7 +38,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useEffect(() => {
 
     // Stay awake no matter what!
-    console.log(Date.now(), 'Calling KeepAwake.activateKeepAwake()')
     KeepAwake.activateKeepAwake()
 
     ;(async () => {
@@ -52,7 +52,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       // Calling handleOpenTable without this condition would override
       // activeTable restored from MST/AsyncStorage.
       if (openTableCount < store.PokerTables.openTables.length) {
-        console.log(Date.now(), 'Detected new table - REDIRECTING (CAUSES RE-RENDER)')
         requestAnimationFrame(() => {
           navigation.navigate(store.PokerTables.activeTable.identifier)
         })
@@ -63,7 +62,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     return () => {
 
       // May take a nap if you like...
-      console.log(Date.now(), 'Calling KeepAwake.deactivateKeepAwake()')
       KeepAwake.deactivateKeepAwake()
 
       if (store.PokerTables.activeTable) {
@@ -76,11 +74,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     const visible = !store.PokerTables.areAllTablesReady
-    const duration = !store.PokerTables.hasOpenTables ? 0 : 200
+    const duration = !store.PokerTables.hasOpenTables ? 0 : BLOCKER_FADE_DURATION
     if (visible) {
       blockerRef.current.show(duration, TABLE_INIT_MESSAGE)
     } else {
-      blockerRef.current.hide(200)
+      blockerRef.current.hide(BLOCKER_FADE_DURATION)
     }
   }, [store.PokerTables.areAllTablesReady])
 
@@ -105,7 +103,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleJoinTable = async () => {
 
     // Forcefully show blocker screen before similar table tab is rendered
-    blockerRef.current.show(200, TABLE_INIT_MESSAGE)
+    blockerRef.current.show(BLOCKER_FADE_DURATION, TABLE_INIT_MESSAGE)
 
     const table = await store.PokerTables.joinTable()
 
@@ -114,7 +112,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         navigation.navigate(table.identifier)
       })
     } else {
-      Alert.alert('Information', 'No similar table found!', [{ onPress: () => blockerRef.current.hide(200) }])
+      Alert.alert('Information', 'No similar table found!', [{
+        onPress: () => blockerRef.current.hide(BLOCKER_FADE_DURATION)
+      }])
     }
   }
 
@@ -123,9 +123,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       table.setShouldQueueEvents(!activeScreens.includes(index))
     })
   }
-
-  // console.log('RENDER TABLES: ', store.PokerTables.openTables.map(table => table.identifier).join(', '))
-  console.log(Date.now(), 'Render tables: ', store.PokerTables.openTables.length)
 
   return (
     <View style={styles.Container}>
@@ -144,8 +141,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {store.PokerTables.hasOpenTables && (
         <>
-
-          {console.log(Date.now(), 'Rendering tables/modals')}
 
           <Tab.Navigator
             lazy={false}
@@ -169,7 +164,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             ))}
           </Tab.Navigator>
 
-          {/* Can we only render modals AFTER showing blocker? */}
+          {/* TODO: Can we only render modals AFTER showing blocker? */}
 
           <PokerModalMenu />{/* 135ms */}
           <PokerModalBuyIn />{/* 135ms + 30ms */}
