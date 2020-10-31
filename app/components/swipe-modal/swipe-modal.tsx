@@ -126,40 +126,43 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
       containerRef.current && containerRef.current.setNativeProps({ opacity: 1, pointerEvents: 'box-none' })
       onModalOpening && onModalOpening()
 
-      if (inOutAnimation === 'none') {
-        animatedValue.setValue(1)
-        onModalShow && onModalShow()
-      } else if (isSlide) {
-        Animated.spring(horizontal ? gestureX : gestureY, {
-          toValue: 0,
-          useNativeDriver: true,
-          stiffness: 1000,
-          damping: 500,
-          mass: 3,
-          overshootClamping: true,
-          restDisplacementThreshold: 0.01,
-          restSpeedThreshold: 0.01,
-        }).start(() => {
+      // NOTE: requestAnimationFrame call is required to eliminate janky fade-in animation.
+      requestAnimationFrame(() => {
+        if (inOutAnimation === 'none') {
+          animatedValue.setValue(1)
           onModalShow && onModalShow()
-        })
-      } else if (isSpring) {
-        Animated.spring(animatedValue, {
-          toValue: 1,
-          friction: 6,
-          useNativeDriver: true,
-        }).start(() => {
-          onModalShow && onModalShow()
-        })
-      } else {
-        Animated.timing(animatedValue, {
-          toValue: 1,
-          duration: animationInDuration || animationDurationRef.current,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start(() => {
-          onModalShow && onModalShow()
-        })
-      }
+        } else if (isSlide) {
+          Animated.spring(horizontal ? gestureX : gestureY, {
+            toValue: 0,
+            useNativeDriver: true,
+            stiffness: 1000,
+            damping: 500,
+            mass: 3,
+            overshootClamping: true,
+            restDisplacementThreshold: 0.01,
+            restSpeedThreshold: 0.01,
+          }).start(() => {
+            onModalShow && onModalShow()
+          })
+        } else if (isSpring) {
+          Animated.spring(animatedValue, {
+            toValue: 1,
+            friction: 6,
+            useNativeDriver: true,
+          }).start(() => {
+            onModalShow && onModalShow()
+          })
+        } else {
+          Animated.timing(animatedValue, {
+            toValue: 1,
+            duration: animationInDuration || animationDurationRef.current,
+            easing: Easing.inOut(Easing.ease),
+            useNativeDriver: true,
+          }).start(() => {
+            onModalShow && onModalShow()
+          })
+        }
+      })
     }
   }, [animationDurationRef.current, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow, onModalOpening])
 
@@ -168,38 +171,37 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
       _isVisible.current = false
       onModalClosing && onModalClosing()
 
-      if (inOutAnimation === 'none') {
-        animatedValue.setValue(0)
-        onModalHide && onModalHide()
-        containerRef.current && containerRef.current.setNativeProps({ opacity: 0, pointerEvents: 'none' })
-      } else {
-        let toValue
-        let duration
-
-        if (isSlide) {
-          toValue = maxGestureAnimationValue
-          duration = (horizontal ? swipeDuration.x : swipeDuration.y) || animationOutDuration || animationDurationRef.current
-          swipeDuration.x = 0
-          swipeDuration.y = 0
-        } else {
-          toValue = 0
-          duration = animationOutDuration || animationDurationRef.current
-        }
-
-        console.log(Date.now(), 'Hiding SwipeModal, duration = ', duration)
-
-        Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
-          toValue: toValue,
-          duration: duration,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start(() => {
-          console.log(Date.now(), 'Hiding SwipeModal complete')
+      // NOTE: requestAnimationFrame call is required to eliminate janky fade-out animation.
+      requestAnimationFrame(() => {
+        if (inOutAnimation === 'none') {
           animatedValue.setValue(0)
           onModalHide && onModalHide()
           containerRef.current && containerRef.current.setNativeProps({ opacity: 0, pointerEvents: 'none' })
-        })
-      }
+        } else {
+          let toValue
+          let duration
+
+          if (isSlide) {
+            toValue = maxGestureAnimationValue
+            duration = (horizontal ? swipeDuration.x : swipeDuration.y) || animationOutDuration || animationDurationRef.current
+            swipeDuration.x = 0
+            swipeDuration.y = 0
+          } else {
+            toValue = 0
+            duration = animationOutDuration || animationDurationRef.current
+          }
+          Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
+            toValue: toValue,
+            duration: duration,
+            easing: Easing.inOut(Easing.ease),
+            useNativeDriver: true,
+          }).start(() => {
+            // animatedValue.setValue(0)
+            onModalHide && onModalHide()
+            containerRef.current && containerRef.current.setNativeProps({ opacity: 0, pointerEvents: 'none' })
+          })
+        }
+      })
     }
   }, [
     animationDurationRef.current,

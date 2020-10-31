@@ -42,30 +42,28 @@ const pokerTableMainActions = self => ({
   openTable: flow(function*(tableInfo: any) {
     const tableIdentifier = getTableHash(tableInfo)
     const existingTable = self.openTables.find(table => table.identifier === tableIdentifier)
-    if (existingTable) {
-      return existingTable
-    }
-    if (self.canJoinTables) {
-      const openTable = PokerTableViewModel.create({
-        identifier: tableIdentifier,
-        id: {
-          id: tableInfo.id,
-          roomId: tableInfo.roomId,
-          gameId: tableInfo.gameId,
-          tournamentId: tableInfo.tournamentId,
-          serverId: tableInfo.serverId,
-          lobbyId: tableInfo.lobbyId,
-          gameType: tableInfo.gameType,
-          serverURL: tableInfo.serverURL,
-        }
-      })
+    if (existingTable) return existingTable
+    if (!self.canJoinTables) return null
 
-      self.openTables.push(openTable)
-      self.setActiveTable(openTable)
+    const openTable = PokerTableViewModel.create({
+      identifier: tableIdentifier,
+      id: {
+        id: tableInfo.id,
+        roomId: tableInfo.roomId,
+        gameId: tableInfo.gameId,
+        tournamentId: tableInfo.tournamentId,
+        serverId: tableInfo.serverId,
+        lobbyId: tableInfo.lobbyId,
+        gameType: tableInfo.gameType,
+        serverURL: tableInfo.serverURL,
+      }
+    })
 
-      return openTable
-    }
-    return null
+    self.openTables.push(openTable)
+    self.setActiveTable(openTable)
+
+    return openTable
+
   }),
 
   joinTable: flow(function*() {
