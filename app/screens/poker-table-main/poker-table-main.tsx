@@ -18,7 +18,7 @@ import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-hand-history'
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
-import { PokerModalMiniTourneyComponent } from '../poker-modal-mini-tourney/poker-modal-mini-tourney-component'
+import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
 import { GameBlocker } from '@components'
 import { PokerTableView } from './../poker-table-view/poker-table-view'
@@ -39,7 +39,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }
 
   const handleOpenStats = () => {
-    if (store.PokerTables.activeTable.lobbyId === 1) {
+    if (store.PokerTables.activeTable && store.PokerTables.activeTable.lobbyId === 1) {
       store.PokerModals.setShowGameStats({ isVisible: true })
     } else {
       store.PokerModals.setShowMiniTourneyLobby(true)
@@ -88,6 +88,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <PokerModalChat/>{/* 135ms + 30ms */}
         <PokerModalHandHistory />{/* 135ms + 10ms */}
         <PokerModalPlayerDetails />{/* 135ms + 1965ms */}
+        <PokerModalMiniTourney/>
       </>
     )
   }, [])
