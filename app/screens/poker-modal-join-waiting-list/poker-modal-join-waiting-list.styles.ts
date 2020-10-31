@@ -5,8 +5,9 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    width: Device.screenWidth,
     bottom: Device.verticalScale(10) - 5,
+    zIndex: 5,
+    alignSelf: 'center'
   },
   ButtonContainer: {
     alignItems: 'center',

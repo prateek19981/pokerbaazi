@@ -38,7 +38,7 @@ export * from './cashier-transfer-funds/cashier-transfer-funds'
 export * from './cashier-verify-account/cashier-verify-account'
 export * from './cashier-withdraw-funds/cashier-withdraw-funds'
 
-export * from './poker-drawer/poker-drawer'
+export * from './poker-modal-menu/poker-modal-menu'
 export * from './poker-modal-addon/poker-modal-addon'
 export * from './poker-modal-common/poker-modal-common'
 export * from './poker-modal-game-table-stats/poker-modal-game-table-stats'

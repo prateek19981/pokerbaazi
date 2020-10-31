@@ -132,29 +132,32 @@ export const PokerModalTopupComponent = memo(
     const changeText = (value: string | any | ((prevState: string) => string)) => {
       if (value.length < topUpData.sliderContent.toString().length || /^\d*$/.test(value)) {
         if (+value >= maxBuyInRef.current) {
-          topUpData.sliderContent = `${maxBuyInRef.current}`
+          setSliderContent(maxBuyInRef.current)
           inputRef.current && inputRef.current.setNativeProps({ text: `${topUpData.maxBuyIn}` })
           sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
         } else {
-          topUpData.sliderContent = value
+          setSliderContent(value)
           inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
           sliderRef.current && sliderRef.current.setValue(value)
         }
       }
     }
+
     const setSliderValue = (value: number) => {
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+    }
+
+    const closeModal = () => {
+      store.PokerModals.setShowTopup(false)
+      setSliderContent(topUpData.maxBuyIn)
+      sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
     }
 
     return (
       <SwipeModal
         ref={topUpRef}
-        onBackdropPress={() => {
-          store.PokerModals.setShowTopup(false)
-        }}
-        onModalHide={() => {
-          store.PokerModals.setShowTopup(false)
-        }}
+        onBackdropPress={closeModal}
+        onModalHide={closeModal}
         showHeader={false}
         animationOffset={-500}
         containerStyle={styles.SwipeModalWrapper}
@@ -211,8 +214,8 @@ export const PokerModalTopupComponent = memo(
                   ref={sliderRef}
                   horizontal={true}
                   type={'value'}
-                  sliderMin={topUpData.minBuyIn || 0}
-                  sliderMax={topUpData.maxBuyIn || 1}
+                  // sliderMin={topUpData.minBuyIn || 0}
+                  // sliderMax={topUpData.maxBuyIn || 1}
                   step={bigBlind}
                   handleSize={20}
                   barWidth={10}

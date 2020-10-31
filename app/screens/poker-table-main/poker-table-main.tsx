@@ -9,7 +9,7 @@ import { PokerTableMainProps } from './poker-table-main.props'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 
-import { TableNavigator } from '../../navigation/table-navigator'
+import { PokerModalMenu } from '../poker-modal-menu/poker-modal-menu'
 import { PokerModalSettings } from '../poker-modal-settings/poker-modal-settings'
 import { PokerModalTheme } from '../poker-modal-theme/poker-modal-theme'
 import { PokerModalGameTableStats } from '../poker-modal-game-table-stats/poker-modal-game-table-stats'
@@ -18,7 +18,7 @@ import { PokerModalBuyIn } from '../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-hand-history'
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
-import { PokerModalMiniTourneyComponent } from '../poker-modal-mini-tourney/poker-modal-mini-tourney-component'
+import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
 import { GameBlocker } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
@@ -84,8 +84,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }
   }, [store.PokerTables.areAllTablesReady])
 
-  const handleOpenDrawer = () => {
-    store.PokerModals.setShowPokerDrawer(true)
+  const handleOpenMenu = () => {
+    store.PokerModals.setShowPokerMenu(true)
   }
 
   const handleOpenStats = () => {
@@ -134,7 +134,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <GameBlocker ref={blockerRef} />
 
-      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenDrawer()}>
+      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenMenu()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
@@ -169,7 +169,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             ))}
           </Tab.Navigator>
 
-          <TableNavigator />{/* 135ms */}
+          {/* Can we only render modals AFTER showing blocker? */}
+
+          <PokerModalMenu />{/* 135ms */}
           <PokerModalBuyIn />{/* 135ms + 30ms */}
           <PokerModalGameTableStats />{/* 135ms + 0ms */}
           <PokerModalSettings />{/* 135ms + 50ms */}

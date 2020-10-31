@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo, useRef } from 'react'
+import React, { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef } from 'react'
 import { InteractionManager, View } from 'react-native'
 import { TourneyHeader } from './components/tourney-header/tourney-header'
 import { styles } from './poker-modal-mini-tourney.styles'
@@ -9,23 +9,29 @@ import { PrizeList } from './components/prize-list/prize-list'
 import { RankingList } from './components/ranking-list/ranking-list'
 import { TableList } from './components/table-list/table-list'
 import { BlindList } from './components/blind-list/blind-list'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
 import { useFocusEffect } from '@react-navigation/native'
 import { SwipeModal } from '@components'
+import { CustomisedTabBar } from './components/tab/tab'
+import { HandDetail, HandSummary } from '../poker-modal-hand-history/components'
 
 const tournamentId = 411670
 const serverId = 3
 const gameType = 2
 const serverUrl = 'prodtour3.pokerbaazi.com:80'
 
-export const PokerModalMiniTourneyComponent: Component<PokerModalMiniTourneyProps> = memo(props => {
+export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyProps, ref) => {
   const { visible, onCloseModal } = props
   const store = useStores()
   const unsubscribe = useRef(null)
   const MainTourneyDetails = store.HomeTourneysDetails
   const subscribe = MainTourneyDetails.subscribe
-  const Tab = useRef(createMaterialTopTabNavigator()).current
+  const pokerMiniTourneyModalRef = useRef(null)
+
+  useImperativeHandle(ref, () => ({
+    show: pokerMiniTourneyModalRef.current.show,
+    hide: pokerMiniTourneyModalRef.current.hide,
+  }))
 
   useFocusEffect(() => {
     if (props.visible) {
@@ -45,6 +51,7 @@ export const PokerModalMiniTourneyComponent: Component<PokerModalMiniTourneyProp
 
   return (
     <SwipeModal
+      ref = {pokerMiniTourneyModalRef}
       isVisible={visible}
       onBackdropPress={onCloseModal}
       onModalHide={onCloseModal}
@@ -55,23 +62,24 @@ export const PokerModalMiniTourneyComponent: Component<PokerModalMiniTourneyProp
     >
       <TourneyHeader />
       <View style={styles.BottomContainer}>
-        <Tab.Navigator
-          initialLayout={styles.BottomNavigator}
-          tabBarOptions={{
-            activeTintColor: colors.palette.white,
-            style: Device.isIOS ? styles.TabBarIOS : styles.TabBarAndroid,
-            indicatorStyle: styles.Indicator,
-            inactiveTintColor: colors.palette.white,
-            labelStyle: styles.TabBarLabel,
-            pressColor: colors.transparent,
+        <CustomisedTabBar
+          onTabPress={() => {}}
+          state={{
+            routes: [
+              { name: 'Ranking' },
+              { name: 'Prize' },
+              { name: 'Tables' },
+              { name: 'Blinds' },
+            ]
           }}
-        >
-          <Tab.Screen name="Ranking" component={RankingList} />
-          <Tab.Screen name="Prize" component={PrizeList} />
-          <Tab.Screen name="Tables" component={TableList} />
-          <Tab.Screen name="Blinds" component={BlindList} />
-        </Tab.Navigator>
+          tabs={[
+            { Tab: RankingList, props: { } },
+            { Tab: PrizeList, props: { } },
+            { Tab: TableList, props: { } },
+            { Tab: BlindList, props: { } },
+          ]}
+        />
       </View>
     </SwipeModal>
   )
-})
+}))

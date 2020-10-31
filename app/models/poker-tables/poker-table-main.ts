@@ -59,8 +59,10 @@ const pokerTableMainActions = self => ({
           serverURL: tableInfo.serverURL,
         }
       })
+
       self.openTables.push(openTable)
       self.setActiveTable(openTable)
+
       return openTable
     }
     return null

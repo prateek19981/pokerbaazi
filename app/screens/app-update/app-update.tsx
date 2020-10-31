@@ -176,10 +176,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
         toValue: 5,
         duration: timing.quick,
         useNativeDriver: true,
-      }).start(() => {
-        isFunction(props.onFinished) && props.onFinished()
-        setRemove(true)
-      })
+      }).start()
     })
   }, [timeline])
 
@@ -251,7 +248,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
   ), [props.shouldPlayIntroVideo, isUpdates])
 
   const componentContainer = useMemo(() => {
-    return (
+    return (!props.shouldPlayIntroVideo || isUpdates) && (
       <>
         <Animated.View style={[styles.Container, animation.Container]} />
         <Animated.Image
@@ -261,7 +258,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
         />
       </>
     )
-  }, [props.shouldPlayIntroVideo])
+  }, [props.shouldPlayIntroVideo, isUpdates])
 
   const componentUpdates = useMemo(() => isUpdates && (
     <>
@@ -284,7 +281,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
       </Animated.View>
       <Animated.Image style={[styles.FooterImage, animation.FooterImage]} source={tourneyDetails}/>
     </>
-  ), [isUpdates])
+  ), [isUpdates, isDownload, isForce])
 
   return remove ? null : (
     <>

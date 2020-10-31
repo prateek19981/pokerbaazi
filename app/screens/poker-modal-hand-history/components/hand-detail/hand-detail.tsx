@@ -1,11 +1,12 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './hand-detail.style'
 import { IconCard } from '@components'
 import { colors } from '@theme'
 import { HandSummaryProps } from '..'
 import { convertNumberToCommasKLC } from '@utils'
+import { ScrollView } from 'react-native-gesture-handler'
 
 const getActionColorTheme = (action) => {
   switch (action) {
@@ -71,7 +72,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
   }))
 
   return (
-    <ScrollView style={styles.ScrollView} contentContainerStyle={styles.ScrollContentContainer}>
+    <ScrollView style={styles.ScrollView}>
       <View style={styles.Container}>
         <View ref={noRecordAvailable} style={[styles.Center, { display: 'none' }]}>
           <Text style={styles.NoHandText}>

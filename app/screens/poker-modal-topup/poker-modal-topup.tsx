@@ -68,7 +68,7 @@ const PokerModalTopupInternal: Component = observer(() => {
       await table.topUpUserChips(topUp)
       isVisible && store.PokerModals.setShowTopup(false)
     },
-    [table],
+    [table, isVisible],
   )
 
   return <PokerModalTopupComponent ref={topUpModalRef} overrideTopUp={overrideTopUp} onPressTopUp={onPressTopUp} />

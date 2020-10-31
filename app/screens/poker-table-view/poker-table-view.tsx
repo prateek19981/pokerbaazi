@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useCallback, useRef } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
@@ -36,6 +37,7 @@ export interface PokerTableViewProps {
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
   // const { tableTabIndex } = props
   const { table } = props
+  const navigation = useNavigation()
 
   const blocks = {
     dealCards: useRef(null),
@@ -108,9 +110,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.seatInfoDataList])
 
   useEffect(() => {
+    const onFocus = () => store.PokerTables.setActiveTable(table)
+    navigation.addListener('focus', onFocus)
+
     return () => {
       table.setDomReady(false)
       table.cleanEventHandler()
+      navigation.removeListener('focus', onFocus)
     }
   }, [])
 

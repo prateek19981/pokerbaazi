@@ -7,13 +7,14 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
+import { ActivityIndicator, Image, Text, View } from 'react-native'
 import { styles } from './poker-modal-game-table-stats.styles'
 import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { PieChart, SwipeModal } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
+import { FlatList } from 'react-native-gesture-handler'
 
 const stats = require('./assets/stats.png')
 
@@ -148,8 +149,6 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
                 style={styles.FlatList}
                 data={profitLossData}
                 renderItem={renderListItem}
-                overScrollMode={'never'}
-                bounces={true}
                 keyExtractor={item => item.userName}
                 ListEmptyComponent={() => (
                   <Text style={styles.EmptyGameResultLabel}> No statistics available</Text>

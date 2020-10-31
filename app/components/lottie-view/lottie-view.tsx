@@ -25,6 +25,7 @@ export type ColorFilter = {
 
 export interface LottieProps {
   source: string | AnimationObject | { uri: string }
+  stubImage?: string | AnimationObject | { uri: string }
   progress?: number | Animated.Value | Animated.AnimatedInterpolation
   speed?: number
   duration?: number
@@ -47,6 +48,7 @@ export interface LottieProps {
 
 export const LottieView: React.FunctionComponent<LottieProps> = forwardRef((props, ref) => {
   const lottieRef = useRef(null)
+  const { stubImage } = props
 
   const getAction = useCallback(
     actionName => () => {
@@ -69,7 +71,7 @@ export const LottieView: React.FunctionComponent<LottieProps> = forwardRef((prop
 
   return config.IS_DEV ? (
     <View style={props.style}>
-      <Image style={{ width: '100%', height: '100%' }} source={stub} />
+      <Image style={{ width: '100%', height: '100%' }} source={stubImage || stub} />
     </View>
   ) : (
     // @ts-ignore

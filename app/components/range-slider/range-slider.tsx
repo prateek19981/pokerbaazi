@@ -6,6 +6,7 @@ import { PanGestureHandler, State, TapGestureHandler } from 'react-native-gestur
 import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
 import { colors } from '@theme'
+import { isNumber } from '@utils'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 
@@ -368,7 +369,7 @@ export const RangeSlider = React.memo(
     }, [valueMax])
 
     useEffect(() => {
-      setValue(value)
+      isNumber(value) && setValue(value)
     }, [animatedRangeMinX, animatedRangeMinY, horizontal, value])
 
     useEffect(() => {
