@@ -60,7 +60,6 @@ const pokerTableMainActions = self => ({
         }
       })
       self.openTables.push(openTable)
-      self.setActiveTable(openTable)
       return openTable
     }
     return null
