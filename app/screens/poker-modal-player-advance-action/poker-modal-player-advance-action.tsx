@@ -20,22 +20,24 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const opacity = useRef(new Animated.Value(0)).current
   const containerRef = useRef(null)
   const advanceOptions = useRef(ADVANCE_OPTIONS).current
+  const isVisible = useRef(false)
   const [buttonsData, setButtonsData] = useState([])
   const [selectedKey, setSelectedKey] = useState(-1)
 
   const start = useCallback(
     (show: boolean) => {
-      if (show) {
-        containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
+      isVisible.current = show
+      if (isVisible.current) {
+        containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
       }
       Animated.timing(opacity, {
-        toValue: show ? 1 : 0,
+        toValue: isVisible.current ? 1 : 0,
         duration: 50,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(() => {
-        if (!show) {
-          containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
+        if (!isVisible.current) {
+          containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
           setButtonsData([])
           setSelectedKey(-1)
         }
@@ -43,13 +45,16 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     },
     [opacity],
   )
-  const show = useRef(() => {
-    start(true)
-  }).current
 
-  const hide = useRef(() => {
-    start(false)
-  }).current
+  const advanceActionRequest = useCallback(action => {
+    const requestedkey = action.key === selectedKey ? -1 : action.key
+    setSelectedKey(requestedkey)
+    table.setUserAdvanceAction(requestedkey, action.amount)
+  }, [selectedKey])
+
+  const show = useRef(() => { start(true) }).current
+
+  const hide = useRef(() => { start(false) }).current
 
   const setData = useRef(actionData => {
     const { roundMaxBet, call, fold, advancedBetDetails, seatId, currentBetAmount } = actionData
@@ -69,12 +74,6 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide, setData }))
-
-  const advanceActionRequest = useCallback(action => {
-    const requestedkey = action.key === selectedKey ? -1 : action.key
-    setSelectedKey(requestedkey)
-    table.setUserAdvanceAction(requestedkey, action.amount)
-  }, [selectedKey])
 
   if (!buttonsData.length) return null
 

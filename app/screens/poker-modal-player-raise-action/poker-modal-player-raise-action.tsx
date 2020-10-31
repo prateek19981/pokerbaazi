@@ -51,13 +51,9 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       [store.PokerModals.getPokerTableSettings, raiseActionRef.current],
     )
 
-    const show = useRef(() => {
-      start(true)
-    }).current
+    const show = useRef(() => { start(true) }).current
 
-    const hide = useRef(() => {
-      start(false)
-    }).current
+    const hide = useRef(() => { start(false) }).current
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 

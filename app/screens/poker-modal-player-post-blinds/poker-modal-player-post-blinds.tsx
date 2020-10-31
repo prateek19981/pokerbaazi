@@ -9,22 +9,24 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   const { table, onCloseModal } = props
   const store = useStores()
   const containerRef = useRef(null)
+  const isVisible = useRef(false)
   const opacity = useRef(new Animated.Value(0)).current
   const [isChecked, setChecked] = useState(false)
 
   const start = useCallback(
     (show: boolean) => {
-      if (show) {
+      isVisible.current = show
+      if (isVisible.current) {
         containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
       }
 
       Animated.timing(opacity, {
-        toValue: show ? 1 : 0,
+        toValue: isVisible.current ? 1 : 0,
         duration: 50,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(() => {
-        if (!show) {
+        if (!isVisible.current) {
           containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
           setChecked(false)
         }
