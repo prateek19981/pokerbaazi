@@ -118,7 +118,7 @@ const App: React.FunctionComponent = observer(() => {
         // console.log(Date.now(), 'useEffect - appInitialize SKIP, now can clear open table state')
 
         // After logout or eject, we need to clear open
-        // table information, persisted in MST.
+        // table information, which is persisted in MST.
         if (!isLoggedIn && rootStore.PokerTables.hasOpenTables) {
           // console.log(Date.now(), 'useEffect - Clearing open tables information #2: ', rootStore.PokerTables.hasOpenTables)
           await rootStore.PokerTables.resetOpenTables(false)

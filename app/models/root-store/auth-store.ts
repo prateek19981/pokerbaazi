@@ -143,8 +143,6 @@ const authSessionActions = self => ({
     yield self.env.lobbyConnector.logout()
 
     if (result.kind === 'ok') {
-      // TODO: Can we move this outside of the AuthStore?
-      yield self.rootStore.PokerTables.resetOpenTables(true)
       getEnv(self).removeLobbyConnector()
     }
 
@@ -156,8 +154,6 @@ const authSessionActions = self => ({
 
     yield self.reset(true, true)
 
-    // TODO: Can we move this outside of the AuthStore?
-    yield self.rootStore.PokerTables.resetOpenTables(false)
     getEnv(self).removeLobbyConnector()
 
     return true
