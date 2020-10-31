@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 import { LottieView } from '@components'
 import Preset from '../../../poker-modal-player-details/poker-modal-player-details.presets'
 import { PlayerPoints } from '../../import/use-game-points'
@@ -9,9 +9,14 @@ import config from '@config'
 
 const Emoji = memo(
   forwardRef((props: EmojiProps, ref: any) => {
-    const { point, emojiAnimatedContainerRef, emojiContainerRef, lottieRef, hide, index } = props
+    const { point, seatId } = props
+
+    const emojiAnimatedContainerRef = useRef<Array<any>>([]).current
+    const emojiContainerRef = useRef<Array<any>>([]).current
+    const lottieRef = useRef([]).current
 
     const [emojiSource, setEmojiSource] = useState(Preset.lottie[0].source)
+    const opacity = useRef(new Animated.Value(0)).current
 
     const anim = useMemo(() => {
       const transform = [{ translateX: point.x }, { translateY: point.y }]
@@ -27,24 +32,62 @@ const Emoji = memo(
       [emojiSource],
     )
 
-    useImperativeHandle(ref, () => ({ setEmojiId }))
+    const hideEmoji = useRef(() => {
+      lottieRef[seatId] && lottieRef[seatId].pause()
+      lottieRef[seatId] && lottieRef[seatId].reset()
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'none' })
+      emojiContainerRef[seatId] && emojiContainerRef[seatId].setNativeProps({ display: 'none' })
+    }).current
+
+    const fadeOutEmoji = () => {
+      Animated.timing(opacity, {
+        toValue: 0,
+        duration: 75,
+        delay: 2000,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }).start(hideEmoji)
+    }
+
+    const fadeInEmoji = () => {
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: 75,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }).start(fadeOutEmoji)
+    }
+
+    const showEmoji = useRef(() => {
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'flex' })
+      emojiContainerRef[seatId] && emojiContainerRef[seatId].setNativeProps({ display: 'flex' })
+      fadeInEmoji()
+      lottieRef[seatId] && lottieRef[seatId].play()
+    }).current
+
+    useImperativeHandle(ref, () => ({ setEmojiId, hideEmoji, showEmoji }))
 
     return (
-      <Animated.View ref={ref => { emojiAnimatedContainerRef[index] = ref }} style={[styles.AnimatedContainer, { transform: anim.transform }]}>
+      <Animated.View
+        ref={ref => {
+          emojiAnimatedContainerRef[seatId] = ref
+        }}
+        style={[styles.AnimatedContainer, { transform: anim.transform, opacity: opacity }]}
+      >
         <View
           ref={ref => {
-            emojiContainerRef[index] = ref
+            emojiContainerRef[seatId] = ref
           }}
           style={styles.Container}
         >
           <LottieView
-            loop={false}
+            loop={true}
             ref={ref => {
-              lottieRef[index] = ref
+              lottieRef[seatId] = ref
             }}
             source={emojiSource}
             style={styles.LottieView}
-            onAnimationFinish={() => hide(index)}
+            onAnimationFinish={hideEmoji}
           />
         </View>
       </Animated.View>
@@ -55,25 +98,16 @@ const Emoji = memo(
 export const BlockEmoji: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockEmojiProps, ref: Ref<BlockEmojiRef>) => {
     const { points } = props
-    const emojiAnimatedContainerRef = useRef<Array<any>>([]).current
-    const emojiContainerRef = useRef<Array<any>>([]).current
+
     const emojiComponentRef = useRef<any>([]).current
-    const lottieRef = useRef([]).current
 
     const hide = useRef(seatId => {
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'none' })
-      emojiContainerRef[seatId] && emojiContainerRef[seatId].setNativeProps({ display: 'none' })
-      lottieRef[seatId] && lottieRef[seatId].pause()
+      emojiComponentRef[seatId] && emojiComponentRef[seatId].hideEmoji()
     }).current
 
     const show = useRef((seatId: number, emojiId: number) => {
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'flex' })
-      emojiContainerRef[seatId] && emojiContainerRef[seatId].setNativeProps({ display: 'flex' })
       emojiComponentRef[seatId] && emojiComponentRef[seatId].setEmojiId(emojiId)
-      lottieRef[seatId] && lottieRef[seatId].play()
-      config.IS_DEV && setTimeout(() => {
-        hide(seatId)
-      }, 2000)
+      emojiComponentRef[seatId] && emojiComponentRef[seatId].showEmoji()
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide }))
@@ -87,11 +121,7 @@ export const BlockEmoji: React.FunctionComponent<any> = memo(
             }}
             key={`player-emoji-${key}`}
             point={point}
-            emojiAnimatedContainerRef={emojiAnimatedContainerRef}
-            emojiContainerRef={emojiContainerRef}
-            lottieRef={lottieRef}
-            hide={hide}
-            index={key}
+            seatId={key}
           />
         ))}
       </>

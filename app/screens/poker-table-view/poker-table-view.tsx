@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useCallback, useRef } from 'react'
 import { Image, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { useFocusEffect } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
@@ -13,8 +13,10 @@ import { useGamePoints } from './import/use-game-points'
 import { useGameTests } from './import/use-game-tests'
 
 import {
+  BlockChatBubble,
   BlockDealCards,
   BlockDealer,
+  BlockEmoji,
   BlockMoveChips,
   BlockOpenCards,
   BlockPlayerBadge,
@@ -22,9 +24,6 @@ import {
   BlockTiming,
   BlockWinner,
 } from './blocks'
-import { BlockChatBubble } from './blocks/block-chat-bubble/block-chat-bubble'
-import { BlockEmoji } from './blocks/block-emoji/block-emoji'
-import { PokerModalHandHistory } from '..'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -38,6 +37,7 @@ export interface PokerTableViewProps {
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
   // const { tableTabIndex } = props
   const { table } = props
+  const navigation = useNavigation()
 
   const blocks = {
     dealCards: useRef(null),
@@ -110,9 +110,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.seatInfoDataList])
 
   useEffect(() => {
+    const onFocus = () => store.PokerTables.setActiveTable(table)
+    navigation.addListener('focus', onFocus)
+
     return () => {
       table.setDomReady(false)
       table.cleanEventHandler()
+      navigation.removeListener('focus', onFocus)
     }
   }, [])
 
@@ -166,14 +170,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
   }, [isSeated])
 
-  useFocusEffect(() => {
-    store.PokerTables.setActiveTable(table)
-    table.setShouldQueueEvents(false)
-  })
-
   const triggerHandHistoryModal = () => {
     store.PokerModals.setShowHandHistory(true)
   }
+
   const animations = useMemo(() => {
     return (
       isTableReady && (

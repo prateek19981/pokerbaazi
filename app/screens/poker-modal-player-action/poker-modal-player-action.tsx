@@ -18,12 +18,12 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     const hide = useRef(() => {
       actionsRef.current && actionsRef.current.hide()
-      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'none' })
+      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
     }).current
 
     const show = useRef(() => {
       actionsRef.current && actionsRef.current.show()
-      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex' })
+      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
     }).current
 
     const setData = useRef(userActions => setActionData(userActions)).current
@@ -46,7 +46,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     return (
-      <View style={styles.Container} ref={actionsContainerRef}>
+      <View style={styles.Container} ref={actionsContainerRef} pointerEvents={'none'}>
         <SwipeModal
           ref={actionsRef}
           enableSwipe={false}

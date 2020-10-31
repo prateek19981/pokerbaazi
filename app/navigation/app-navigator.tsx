@@ -168,10 +168,8 @@ const fadeModalConfig: NativeStackNavigationOptions = {
 // })
 
 const GuestStack = (props) => {
-  const store = useStores()
-  const initialRouteName = store.AuthDetails.autoLogout ? 'GuestAutoLogout' : null
   return (
-    <Stack.Navigator initialRouteName={initialRouteName} screenOptions={{ headerShown: false }}>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
       {!config.IS_RELEASE && (
         <>
           <Stack.Screen name="AppDebug" component={AppDebug}/>
@@ -193,8 +191,29 @@ const GuestStack = (props) => {
   )
 }
 
+const getGuestNavigatorState = (prevNavigationState, rootStore) => {
+  if (rootStore.AuthDetails.autoLogout) {
+    return {
+      routes: [
+        { name: 'AppDebug' },
+        { name: 'GuestAutoLogout' },
+      ]
+    }
+  }
+  return prevNavigationState
+}
+export const GuestNavigator = React.forwardRef<NavigationContainerRef,
+  Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
+    const rootStore = useStores()
+    return (
+      <NavigationContainer {...props} initialState={getGuestNavigatorState(props.initialState, rootStore)} ref={ref}>
+        <GuestStack {...props}/>
+      </NavigationContainer>
+    )
+  })
+GuestNavigator.displayName = 'GuestNavigator'
+
 const AppStack = (props) => {
-  const store = useStores()
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       {/* <Stack.Screen name="InitialRoute" component={InitialRoute} /> */}
@@ -243,7 +262,7 @@ const AppStack = (props) => {
   )
 }
 
-const getNavigationState = (prevNavigationState) => {
+const getAppNavigatorState = (prevNavigationState, rootStore) => {
   const prevRouteName = prevNavigationState && prevNavigationState.routes && prevNavigationState.routes[prevNavigationState.index].name
   if (prevRouteName && prevRouteName === 'GuestLoginPassword') {
     return {
@@ -258,24 +277,15 @@ const getNavigationState = (prevNavigationState) => {
 
 export const AppNavigator = React.forwardRef<NavigationContainerRef,
   Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
+    const rootStore = useStores()
     return (
-      <NavigationContainer {...props} initialState={getNavigationState(props.initialState)} ref={ref}>
+      <NavigationContainer {...props} initialState={getAppNavigatorState(props.initialState, rootStore)} ref={ref}>
         <AppStack />
       </NavigationContainer>
     )
   })
 
 AppNavigator.displayName = 'AppNavigator'
-
-export const GuestNavigator = React.forwardRef<NavigationContainerRef,
-  Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
-    return (
-      <NavigationContainer {...props} ref={ref}>
-        <GuestStack {...props}/>
-      </NavigationContainer>
-    )
-  })
-GuestNavigator.displayName = 'GuestNavigator'
 
 /**
  * A list of routes from which we're allowed to leave the app when

@@ -1,7 +1,7 @@
 import { Instance, types, flow, getEnv, getParent } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { Storage } from '@utils'
+import { Storage, RootNavigation } from '@utils'
 import { RootStore } from '@models'
 import { AppState, AppStateStatus } from 'react-native'
 
@@ -15,9 +15,9 @@ interface InterfaceUserData {
 }
 
 const authProps = {
-  isSessionVerified: false,
-  sessionId: '',
-  userId: -1,
+  isVerified: false,
+  sessionId: types.maybeNull(types.string),
+  userId: types.maybeNull(types.number),
   isLoggedIn: false,
   autoLogout: false,
   userNickname: '',
@@ -39,16 +39,12 @@ const authViews = self => ({
   }
 })
 
-const authSessionActions = self => {
-
-  const login = flow(function*(username, password) {
+const authSessionActions = self => ({
+  login: flow(function*(username, password) {
 
     const loginRestApiResponse = yield self.env.api.login(username, password)
     if (loginRestApiResponse.kind !== 'ok' || !loginRestApiResponse.data) {
-      /**
-       * If loginRestApiResponse is not a string that means its coming from api-problem
-       * and problem doesn't contain any error meassge
-       */
+      // If loginRestApiResponse is not a string, we should provide our own error message.
       const errorMessage = typeof loginRestApiResponse === 'string' ? loginRestApiResponse : 'Wrong username or password'
       throw new Error(errorMessage)
     }
@@ -75,116 +71,115 @@ const authSessionActions = self => {
 
     yield self.saveCredentials(username, password)
 
-    // This call is moved to the auto-load-poker-table componennt
-    // yield self.rootStore.PokerTables.getUserOpenTableList()
-
+    self.userNickname = loginSocketResponse.userName
+    self.avatarId = Number(loginSocketResponse.avatarNumber)
+    self.userLevel = loginSocketResponse.loyaltyLevelText
+    self.userBalance = Number(loginSocketResponse.realTotalBalance)
     self.sessionId = loginSocketResponse.sessionId
     self.userId = userId
     self.isLoggedIn = true
     self.autoLogout = false
 
-    self.userNickname = loginSocketResponse.userName
-    self.avatarId = Number(loginSocketResponse.avatarNumber)
-    self.userLevel = loginSocketResponse.loyaltyLevelText
-    self.userBalance = Number(loginSocketResponse.realTotalBalance)
+    // TODO: Can we move this outside of the AuthStore?
+    self.rootStore.PokerTables.getPlayerOpenTables()
 
     return true
 
-  })
+  }),
 
-  const check = flow(function*() {
+  check: flow(function*(force = false) {
 
-    if (self.sessionId && self.userId) {
+    if (!self.isVerified || force) {
 
-      const lobbyConnector = getEnv(self).getLobbyConnector({
-        SESSION_ID: self.sessionId,
-        USERNAME: self.userNickname,
-        USER_ID: self.userId,
-      })
+      self.isVerified = false
 
-      try {
+      if (self.sessionId && self.userId) {
 
-        // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
-        // What about using REST API for the same?
-        const lobbySocket = yield lobbyConnector.getSocket()
+        const lobbyConnector = getEnv(self).getLobbyConnector({
+          SESSION_ID: self.sessionId,
+          USERNAME: self.userNickname,
+          USER_ID: self.userId,
+        })
 
-        if (!lobbyConnector.listenerCount('logout'))
-          lobbyConnector.once('logout', () => self.eject())
+        try {
 
-        self.isLoggedIn = true
-        self.autoLogout = false
-        self.isSessionVerified = true
-        // This call is moved to the auto-load-poker-table componennt
-        // yield self.rootStore.PokerTables.getUserOpenTableList()
+          // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
+          // What about using REST API for the same?
+          const lobbySocket = yield lobbyConnector.getSocket()
 
-      } catch (err) {
+          if (!lobbyConnector.listenerCount('logout'))
+            lobbyConnector.once('logout', () => self.eject())
 
-        lobbyConnector.closeSocket()
+          self.isLoggedIn = true
+          self.autoLogout = false
+          self.isVerified = true
 
-        getEnv(self).removeLobbyConnector()
+          // This call is moved to the auto-load-poker-table componennt
+          // TODO: Can we move this outside of the AuthStore?
+          self.rootStore.PokerTables.getPlayerOpenTables()
 
-        self.sessionId = ''
-        self.userId = -1
-        self.isLoggedIn = false
-        self.autoLogout = false
-        self.isSessionVerified = true
+          return true
+
+        } catch (err) {
+
+          lobbyConnector.closeSocket()
+          getEnv(self).removeLobbyConnector()
+
+        }
       }
 
-    } else {
-      self.isSessionVerified = true
+      yield self.reset(true, false)
     }
-  })
 
-  const logout = flow(function*() {
+    return false
+  }),
 
-    self.sessionId = ''
-    self.userId = -1
-    self.isLoggedIn = false
-    self.autoLogout = false
-    self.isSessionVerified = true
+  logout: flow(function*() {
+
+    yield self.reset(true, false)
 
     const result = yield self.env.api.logout('')
 
     yield self.env.lobbyConnector.logout()
 
     if (result.kind === 'ok') {
-      yield self.rootStore.PokerTables.removeGameTables(true)
+      // TODO: Can we move this outside of the AuthStore?
+      yield self.rootStore.PokerTables.resetOpenTables(true)
       getEnv(self).removeLobbyConnector()
     }
 
-  })
+    return true
 
-  const eject = flow(function*() {
+  }),
 
-    self.sessionId = ''
-    self.userId = -1
-    self.isLoggedIn = false
-    self.autoLogout = true
+  eject: flow(function*() {
 
-    yield self.rootStore.PokerTables.removeGameTables(false)
+    yield self.reset(true, true)
+
+    // TODO: Can we move this outside of the AuthStore?
+    yield self.rootStore.PokerTables.resetOpenTables(false)
     getEnv(self).removeLobbyConnector()
 
-  })
+    return true
+
+  }),
 
   // Reset session validity e.g. when app is minimized
-  const reset = flow(function*() {
-    self.isSessionVerified = false
+  reset: flow(function*(force = false, autoLogout = false) {
+    self.isVerified = false
+    if (force) {
+      self.sessionId = null
+      self.userId = null
+      self.isLoggedIn = false
+      self.autoLogout = autoLogout
+      self.isVerified = true
+    }
   })
+})
+const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
 
-  return {
-    login,
-    check,
-    logout,
-    eject,
-    reset,
-  }
-}
-
-const authUserDataActions = self => {
-
-  const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
-
-  const saveCredentials = async (username: string, password: string) => {
+const authUserDataActions = self => ({
+  saveCredentials: async (username: string, password: string) => {
     const userCredentials = { username, password }
     const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)) || []
     const credentialListToSave = [
@@ -192,25 +187,19 @@ const authUserDataActions = self => {
       ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase())
     ]
     await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, true)
-  }
+  },
 
-  const getLastUsername = async (): Promise<string> => {
+  getLastUsername: async (): Promise<string> => {
     const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
     return credentialListFromStorage && credentialListFromStorage[0] ? credentialListFromStorage[0].username : ''
-  }
+  },
 
-  const getLastPassword = async (username: string): Promise<string> => {
+  getLastPassword: async (username: string): Promise<string> => {
     const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
     const userCredentials = credentialList && credentialList.find(item => item.username.toLowerCase() === username.toLowerCase())
     return userCredentials ? userCredentials.password : ''
   }
-
-  return {
-    saveCredentials,
-    getLastUsername,
-    getLastPassword,
-  }
-}
+})
 
 export const AuthStoreModel = types
   .model('Auth')

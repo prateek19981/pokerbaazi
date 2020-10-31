@@ -1,10 +1,11 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './hand-summary.style'
 import { IconCard } from '@components'
 import card from '../../../poker-table-view/blocks/block-open-cards/components/card'
 import { convertNumberToCommasKLC } from '@utils'
+import { ScrollView } from 'react-native-gesture-handler'
 
 export interface HandSummaryProps {
   handStrengthDetailsRef?: any
@@ -29,7 +30,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
   }))
 
   return (
-    <ScrollView style={styles.ScrollView} contentContainerStyle={styles.ScrollContentContainer}>
+    <ScrollView style={styles.ScrollView}>
       <View style={styles.Container}>
         <View ref={noRecordAvailable} style={[styles.Center, { display: 'none' }]}>
           <Text style={styles.NoHandText}>

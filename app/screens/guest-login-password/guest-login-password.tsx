@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import config from '@config'
 import { styles } from './guest-login-password.styles'
-import { validate } from '@utils'
+import { RootNavigation, validate } from '@utils'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
@@ -31,6 +31,7 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreenProps> = observer(({ route }) => {
   const store = useStores()
   const authDetails = store.AuthDetails
+  const pokerTables = store.PokerTables
   const navigation = useNavigation()
   const { username = '' } = route.params
   const [password, setPassword] = useState('')

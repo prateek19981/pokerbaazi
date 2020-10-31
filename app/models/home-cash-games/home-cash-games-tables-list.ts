@@ -38,20 +38,19 @@ export const HomeCashGamesTablesListModel = types
       return self.filterDetails.sortList(self.list)
     },
   }))
-  .actions(self => {
-    const setList = list => {
+  .actions(self => ({
+    setList: list => {
       self.list = list
       self.isLoading = false
-    }
+    },
 
-    const clearList = () => {
+    clearList: () => {
       self.list.clear()
     }
 
-    return { setList, clearList }
-  })
-  .actions(self => {
-    const getCashGameTableList = flow(function*(gameId: number, gameType: number, coinType: number, bigBlind: number) {
+  }))
+  .actions(self => ({
+    getCashGameTableList: flow(function*(gameId: number, gameType: number, coinType: number, bigBlind: number) {
       self.isLoading = true
 
       const listener = data => {
@@ -66,8 +65,7 @@ export const HomeCashGamesTablesListModel = types
       return unsubscribe
     })
 
-    return { getCashGameTableList }
-  })
+  }))
 
 type CashGamesTableListType = Instance<typeof HomeCashGamesTablesListModel>
 
