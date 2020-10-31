@@ -64,7 +64,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         navigation.navigate(table.identifier)
       })
     } else {
-      Alert.alert('Information', 'No similar table found!')
+      Alert.alert('Information', 'No similar table found!', [{ onPress: () => blockerRef.current.hide(200) }])
     }
   }
 

@@ -46,8 +46,7 @@ const CancelButton = props => {
 
 export const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatProps, ref) => {
-    const { onModalHide, table, chatMessageDetails } = props
-
+    const { onModalHide, onSendPress, chatMessageDetails } = props
     const optionSheetRef = useRef(null)
     const actionSheetRef = useRef(null)
     const inputText = useRef('')
@@ -61,11 +60,6 @@ export const PokerModalChatComponent = memo(
 
     const translateY = new Animated.Value(0)
 
-    const onTextSubmitted = text => {
-      if (text !== '') table.sendChatMessage(text)
-      Keyboard.dismiss()
-    }
-
     const closeActionSheet = () => {
       actionSheetRef.current.hide()
     }
@@ -75,12 +69,12 @@ export const PokerModalChatComponent = memo(
     }
 
     const chatPhrases = [
-      { id: 1, label: 'Thanks Bro', onPress: index => { onTextSubmitted('Thanks Bro'); closeActionSheet() } },
-      { id: 2, label: 'I won. Wow!', onPress: index => { onTextSubmitted('I won. Wow!'); closeActionSheet() } },
-      { id: 3, label: 'I wanna go all-in', onPress: index => { onTextSubmitted('I wanna go all-in'); closeActionSheet() } },
-      { id: 4, label: 'Such a big fish', onPress: index => { onTextSubmitted('Such a big fish'); closeActionSheet() } },
-      { id: 5, label: 'Lucky you', onPress: index => { onTextSubmitted('Lucky you'); closeActionSheet() } },
-      { id: 6, label: 'Impossible Call !', onPress: index => { onTextSubmitted('Impossible Call !'); closeActionSheet() } },
+      { id: 1, label: 'Thanks Bro', onPress: index => { onSendPress('Thanks Bro'); closeActionSheet() } },
+      { id: 2, label: 'I won. Wow!', onPress: index => { onSendPress('I won. Wow!'); closeActionSheet() } },
+      { id: 3, label: 'I wanna go all-in', onPress: index => { onSendPress('I wanna go all-in'); closeActionSheet() } },
+      { id: 4, label: 'Such a big fish', onPress: index => { onSendPress('Such a big fish'); closeActionSheet() } },
+      { id: 5, label: 'Lucky you', onPress: index => { onSendPress('Lucky you'); closeActionSheet() } },
+      { id: 6, label: 'Impossible Call !', onPress: index => { onSendPress('Impossible Call !'); closeActionSheet() } },
     ]
 
     const getAvatarIcon = avatarId => {
@@ -94,7 +88,7 @@ export const PokerModalChatComponent = memo(
     }
 
     const submitText = () => {
-      onTextSubmitted(inputText.current)
+      onSendPress(inputText.current)
       chatInputRef.current.clear()
       inputText.current = ''
     }
@@ -268,4 +262,5 @@ export const PokerModalChatComponent = memo(
       </SwipeModal>
     )
   }),
+  (prv, next) => prv.chatMessageDetails.length === next.chatMessageDetails.length && prv.tableId === next.tableId
 )

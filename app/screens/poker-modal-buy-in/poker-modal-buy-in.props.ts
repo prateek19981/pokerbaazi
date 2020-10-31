@@ -29,3 +29,9 @@ export interface PokerModalBuyInProps {
    */
   seatId: number
 }
+
+export interface PokerModalBuyInComponentProps {
+  resetTimer: () => void
+  unReserveSeat: () => Promise<void>
+  joinGame: (arg1, arg2) => Promise<void>
+}
