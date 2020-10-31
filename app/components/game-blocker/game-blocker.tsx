@@ -48,7 +48,13 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
           <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
         </View>
         <ActivityIndicator color={colors.palette.white} size={'large'}/>
-        <TextInput ref={blockTitleRef} defaultValue={message} editable={false} style={styles.LoadingText}/>
+        <TextInput
+          ref={blockTitleRef}
+          defaultValue={message}
+          editable={false}
+          style={styles.LoadingText}
+          underlineColorAndroid={null}
+        />
       </View>
     </SwipeModal>
   )

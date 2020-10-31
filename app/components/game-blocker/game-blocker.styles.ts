@@ -20,9 +20,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LoadingText: {
+    width: '80%',
     fontSize: 16,
     color: colors.palette.white,
     marginTop: 20,
+    textAlign: 'center',
   } as TextStyle,
 
   PokerBaaziImage: {

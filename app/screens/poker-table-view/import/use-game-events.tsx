@@ -7,38 +7,16 @@ export const useGameEvents = (table, points, blocks) => {
 
   const timerRef = useRef(null)
   const store = useStores()
-  const appState = useRef(AppState.currentState)
-  const [appStateVisible, setAppStateVisible] = useState(appState.current)
 
   const play = useCallback((sound: string, timeout = 0) => {
     return setTimeout(() => {
       try {
-        if (appState.current === "active")
-          table.shouldPlaySounds && AudioPlayer.playSound(sound)
+        table.shouldPlaySounds && AudioPlayer.playSound(sound)
       } catch (err) {
         console.error('App is in background: ', err)
       }
     }, timeout)
   }, [table])
-
-  const handleAppStateChange = (nextAppState) => {
-    if (
-      appState.current.match(/inactive|background/) &&
-      nextAppState === "active"
-    ) {
-    }
-
-    appState.current = nextAppState
-    setAppStateVisible(appState.current)
-  }
-
-  useEffect(() => {
-    AppState.addEventListener("change", handleAppStateChange)
-
-    return () => {
-      AppState.removeEventListener("change", handleAppStateChange)
-    }
-  }, [])
 
   const isSelectedBB = async () => {
     const data = await store.PokerModals.getPokerTableSettings.loadTableSettings()
@@ -56,6 +34,7 @@ export const useGameEvents = (table, points, blocks) => {
     // console.log('\x1b[36m%s\x1b[0m', `Event [${table.roomId}/${time}/${event}]: `, JSON.stringify(params))
 
     switch (event) {
+
       case 'flipCardAction': {
 
         blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
@@ -70,12 +49,15 @@ export const useGameEvents = (table, points, blocks) => {
           blocks.playerBadge.current && blocks.playerBadge.current.init(time, seatInfoDataList, isSelected, table.bigBlind)
           blocks.playerImage.current && blocks.playerImage.current.init(time, seatInfoDataList, isSelected, table.bigBlind)
         })
+
         break
 
       }
 
       case 'showStaticBackCards': {
+
         blocks.dealCards.current && blocks.dealCards.current.dealCards(time, Array.from(params.seatIndices), params.numberOfCards)
+
         break
 
       }
@@ -83,6 +65,7 @@ export const useGameEvents = (table, points, blocks) => {
       case 'openCards': {
 
         blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
+
         break
 
       }
@@ -101,6 +84,7 @@ export const useGameEvents = (table, points, blocks) => {
           clearTimeout(timerRef.current)
           blocks.timing.current && blocks.timing.current.hide()
         }
+
         break
 
       }
@@ -108,12 +92,14 @@ export const useGameEvents = (table, points, blocks) => {
       case 'dealCards': {
 
         const userCards = []
+
         if (params.currentUserSeatId && params.userCards && params.userCards.length > 0) {
           userCards.push({
             userCards: Array.from(params.userCards),
             seatId: params.currentUserSeatId
           })
         }
+
         const arraySeatIndices = Array.from(params.seatIndices)
 
         blocks.dealCards.current && blocks.dealCards.current.dealCards(
@@ -122,7 +108,9 @@ export const useGameEvents = (table, points, blocks) => {
           params.numberOfCards,
           userCards
         )
+
         play('cardsDeal')
+
         break
 
       }
@@ -130,13 +118,16 @@ export const useGameEvents = (table, points, blocks) => {
       case 'gameInitData': {
 
         blocks.dealer.current && blocks.dealer.current.show(time, params.dealerSeatId)
+
         break
 
       }
 
       case 'userJoinGame': {
+
         blocks.playerImage.current && blocks.playerImage.current.show(time, params)
         blocks.playerBadge.current && blocks.playerBadge.current.show(time, params)
+
         break
 
       }
@@ -154,6 +145,7 @@ export const useGameEvents = (table, points, blocks) => {
         const status = getCaption(params.status)
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
+
         break
 
       }
@@ -181,10 +173,12 @@ export const useGameEvents = (table, points, blocks) => {
         }
 
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, params.lastUserTurnAction)
+
         if (params.lastUserTurnAction === 'fold') {
           blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'fold')
           blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
         }
+
         break
 
       }
@@ -202,9 +196,11 @@ export const useGameEvents = (table, points, blocks) => {
         if (params.timerName === 'ExtraTime') {
           blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'extraTime')
         }
+
         if (params.timerName === 'DisconnectedTime') {
           blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'disconnected')
         }
+
         blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
 
         break
@@ -215,6 +211,7 @@ export const useGameEvents = (table, points, blocks) => {
 
         clearTimeout(timerRef.current)
         blocks.timing.current && blocks.timing.current.hide()
+
         break
 
       }
@@ -223,13 +220,14 @@ export const useGameEvents = (table, points, blocks) => {
 
         const { eventType, timestamp, ...rest } = params
         blocks.moveChips.current && blocks.moveChips.current.betChips(0, Object.values(rest))
+
         break
 
       }
 
       case 'betChips': {
-
         const { eventType, timestamp, ...rest } = params
+
         isSelectedBB().then((isSelected: boolean) => {
           blocks.playerBadge.current && blocks.playerBadge.current.balance([params], isSelected, table.bigBlind)
           blocks.moveChips.current && blocks.moveChips.current.betChips(0, [
@@ -240,13 +238,16 @@ export const useGameEvents = (table, points, blocks) => {
           ])
           play('betChips')
         })
+
         break
+
       }
 
       case 'collectTableChips': {
 
         blocks.moveChips.current.collectChips(0)
         play('collectionChips')
+
         break
 
       }
@@ -259,6 +260,7 @@ export const useGameEvents = (table, points, blocks) => {
 
         blocks.playerImage.current && blocks.playerImage.current.clean(time)
         blocks.playerBadge.current && blocks.playerBadge.current.clean(time)
+
         break
 
       }
@@ -268,15 +270,19 @@ export const useGameEvents = (table, points, blocks) => {
         if (params.potAmountList) {
           blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(params.isInitial ? time : 0, params.potAmountList)
         }
+
         break
 
       }
 
       case 'totalPotInfo': {
+
         if (params.totalPotAmount) {
           blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(params.totalPotAmount)
         }
+
         break
+
       }
 
       case 'winnerInfo': {
@@ -304,15 +310,21 @@ export const useGameEvents = (table, points, blocks) => {
             blocks.openCards.current && blocks.openCards.current.highlight(0, bestHandCards)
           }
         })
+
         break
+
       }
 
       case 'staticTableCards': {
+
         blocks.openCards.current && blocks.openCards.current.open(null, params.cards)
+
         break
+
       }
 
       case 'revealCards': {
+
         if (blocks.openCards.current) {
           const numberOfCards = params.cards.length
 
@@ -322,32 +334,42 @@ export const useGameEvents = (table, points, blocks) => {
 
           blocks.openCards.current.open(time, params.cards)
         }
+
         // blocks.openCards.current && blocks.openCards.current.open(0, params.cards)
         break
+
       }
 
       case 'topUpDetails': {
+
         isSelectedBB().then((isSelected: boolean) => {
           blocks.playerBadge.current && blocks.playerBadge.current.balance(params.balance, isSelected, table.bigBlind)
         })
+
         break
+
       }
 
       case 'showChatMessage': {
+
         if (params.seatId !== -1) blocks.chatBubble.current && blocks.chatBubble.current.show(params.seatId, params.message)
+
         break
+
       }
       case 'showSmiley': {
+
         blocks.emoji.current && blocks.emoji.current.show(params.smileySeatId, params.smileyId)
+
         break
+
       }
 
       default:
         break
     }
-  },
-  [table.isTableReady],
-  )
+
+  }, [table.isTableReady])
 
   return { processTableEvent }
 }
