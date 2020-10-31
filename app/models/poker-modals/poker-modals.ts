@@ -48,7 +48,7 @@ export const PokerModalsModel = types
     showGameStats: types.optional(GamePokerModalsCommonModel, {}),
     showBuyIn: types.optional(BuyInModalModel, {}),
     showCommonModal: types.optional(CommonModalModel, {}),
-    showPokerDrawer: types.maybeNull(EmptyModel),
+    showPokerMenu: types.maybeNull(EmptyModel),
     showChatDrawer: types.maybeNull(EmptyModel),
     showHandHistory: types.maybeNull(EmptyModel),
     showMiniTourneyLobby: types.maybeNull(EmptyModel)
@@ -106,7 +106,7 @@ export const PokerModalsModel = types
 
     setShowTableSettings: (value) => { self.showTableSettings = value ? {} : null },
 
-    setShowPokerDrawer: (value) => { self.showPokerDrawer = value ? {} : null },
+    setShowPokerMenu: (value) => { self.showPokerMenu = value ? {} : null },
 
     setShowChatDrawer: (value) => { self.showChatDrawer = value ? {} : null },
 

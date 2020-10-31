@@ -9,10 +9,11 @@ import { PrizeList } from './components/prize-list/prize-list'
 import { RankingList } from './components/ranking-list/ranking-list'
 import { TableList } from './components/table-list/table-list'
 import { BlindList } from './components/blind-list/blind-list'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
 import { useFocusEffect } from '@react-navigation/native'
 import { SwipeModal } from '@components'
+import { CustomisedTabBar } from './components/tab/tab'
+import { HandDetail, HandSummary } from '../poker-modal-hand-history/components'
 
 const tournamentId = 411670
 const serverId = 3
@@ -25,7 +26,6 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
   const unsubscribe = useRef(null)
   const MainTourneyDetails = store.HomeTourneysDetails
   const subscribe = MainTourneyDetails.subscribe
-  const Tab = useRef(createMaterialTopTabNavigator()).current
   const pokerMiniTourneyModalRef = useRef(null)
 
   useImperativeHandle(ref, () => ({
@@ -62,22 +62,23 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
     >
       <TourneyHeader />
       <View style={styles.BottomContainer}>
-        <Tab.Navigator
-          initialLayout={styles.BottomNavigator}
-          tabBarOptions={{
-            activeTintColor: colors.palette.white,
-            style: Device.isIOS ? styles.TabBarIOS : styles.TabBarAndroid,
-            indicatorStyle: styles.Indicator,
-            inactiveTintColor: colors.palette.white,
-            labelStyle: styles.TabBarLabel,
-            pressColor: colors.transparent,
+        <CustomisedTabBar
+          onTabPress={() => {}}
+          state={{
+            routes: [
+              { name: 'Ranking' },
+              { name: 'Prize' },
+              { name: 'Tables' },
+              { name: 'Blinds' },
+            ]
           }}
-        >
-          <Tab.Screen name="Ranking" component={RankingList} />
-          <Tab.Screen name="Prize" component={PrizeList} />
-          <Tab.Screen name="Tables" component={TableList} />
-          <Tab.Screen name="Blinds" component={BlindList} />
-        </Tab.Navigator>
+          tabs={[
+            { Tab: RankingList, props: { } },
+            { Tab: PrizeList, props: { } },
+            { Tab: TableList, props: { } },
+            { Tab: BlindList, props: { } },
+          ]}
+        />
       </View>
     </SwipeModal>
   )

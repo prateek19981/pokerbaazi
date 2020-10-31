@@ -9,7 +9,7 @@ import { PokerTableMainProps } from './poker-table-main.props'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 
-import { TableNavigator } from '../../navigation/table-navigator'
+import { PokerModalMenu } from '../poker-modal-menu/poker-modal-menu'
 import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
 import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
 import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
@@ -34,8 +34,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const navigation = useNavigation()
   const blockerRef = useRef(null)
 
-  const handleOpenDrawer = () => {
-    store.PokerModals.setShowPokerDrawer(true)
+  const handleOpenMenu = () => {
+    store.PokerModals.setShowPokerMenu(true)
   }
 
   const handleOpenStats = () => {
@@ -79,7 +79,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const modals = useMemo(() => {
     return (
       <>
-        <TableNavigator />{/* 135ms */}
+        <PokerModalMenu />{/* 135ms */}
         <PokerModalBuyIn />{/* 135ms + 30ms */}
         <PokerModalGameTableStats />{/* 135ms + 0ms */}
         <PokerModalSettings />{/* 135ms + 50ms */}
@@ -137,7 +137,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <GameBlocker ref={blockerRef} />
 
-      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenDrawer()}>
+      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenMenu()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 

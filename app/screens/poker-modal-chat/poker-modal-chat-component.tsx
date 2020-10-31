@@ -255,7 +255,7 @@ export const PokerModalChatComponent = memo(
               keyExtractor={item => item.label}
               renderItem={chatOptions}
               ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
-              ListFooterComponent={() => <CancelButton onCancel={closeActionSheet} />}
+              ListFooterComponent={() => <CancelButton onCancel={closeOptionSheet} />}
               style={styles.ChatPhrasesFooter}
             />
           </SwipeModal>
