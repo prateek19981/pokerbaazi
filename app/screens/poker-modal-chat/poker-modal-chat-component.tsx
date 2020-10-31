@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent as Component, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, } from 'react'
-import { Keyboard, Text, TextInput, View, FlatList, Animated, Easing, TouchableOpacity, } from 'react-native'
+import { Keyboard, Text, TextInput, View, Animated, Easing, TouchableOpacity, } from 'react-native'
+import { FlatList } from 'react-native-gesture-handler'
 import { SwipeModal, IconAvatar } from '@components'
 import { Device } from '@utils'
 import { colors, Icon } from '@theme'
