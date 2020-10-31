@@ -9,9 +9,10 @@ import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-hand-history'
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
-import { PokerModalMiniTourneyComponent } from '../poker-modal-mini-tourney/poker-modal-mini-tourney-component'
+import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
 export const PokerTableModals: React.FunctionComponent = memo(() => {
+  console.log('modals rendered')
   return (
     <>
       <TableNavigator />{/* 135ms */}
@@ -24,6 +25,7 @@ export const PokerTableModals: React.FunctionComponent = memo(() => {
       <PokerModalHandHistory />{/* 135ms + 10ms */}
       <PokerModalPlayerDetails />{/* 135ms + 1965ms */}
       <PokerGameTableChat/>
+      <PokerModalMiniTourney/>
     </>
   )
 })

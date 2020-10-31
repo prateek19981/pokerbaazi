@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo, useRef } from 'react'
+import React, { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef } from 'react'
 import { InteractionManager, View } from 'react-native'
 import { TourneyHeader } from './components/tourney-header/tourney-header'
 import { styles } from './poker-modal-mini-tourney.styles'
@@ -13,19 +13,26 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
 import { useFocusEffect } from '@react-navigation/native'
 import { SwipeModal } from '@components'
+import { PokerTableChatProps } from '../poker-modal-chat/poker-table-chat.props'
 
 const tournamentId = 411670
 const serverId = 3
 const gameType = 2
 const serverUrl = 'prodtour3.pokerbaazi.com:80'
 
-export const PokerModalMiniTourneyComponent: Component<PokerModalMiniTourneyProps> = memo(props => {
+export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyProps, ref) => {
   const { visible, onCloseModal } = props
   const store = useStores()
   const unsubscribe = useRef(null)
   const MainTourneyDetails = store.HomeTourneysDetails
   const subscribe = MainTourneyDetails.subscribe
   const Tab = useRef(createMaterialTopTabNavigator()).current
+  const pokerMiniTourneyModalRef = useRef(null)
+
+  useImperativeHandle(ref, () => ({
+    show: pokerMiniTourneyModalRef.current.show,
+    hide: pokerMiniTourneyModalRef.current.hide,
+  }))
 
   useFocusEffect(() => {
     if (props.visible) {
@@ -45,6 +52,7 @@ export const PokerModalMiniTourneyComponent: Component<PokerModalMiniTourneyProp
 
   return (
     <SwipeModal
+      ref = {pokerMiniTourneyModalRef}
       isVisible={visible}
       onBackdropPress={onCloseModal}
       onModalHide={onCloseModal}
@@ -74,4 +82,4 @@ export const PokerModalMiniTourneyComponent: Component<PokerModalMiniTourneyProp
       </View>
     </SwipeModal>
   )
-})
+}))
