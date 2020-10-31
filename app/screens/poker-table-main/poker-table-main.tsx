@@ -80,7 +80,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (visible) {
       blockerRef.current.show(duration, TABLE_INIT_MESSAGE)
     } else {
-      blockerRef.current.hide(duration)
+      blockerRef.current.hide(200)
     }
   }, [store.PokerTables.areAllTablesReady])
 
@@ -114,7 +114,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         navigation.navigate(table.identifier)
       })
     } else {
-      Alert.alert('Information', 'No similar table found!')
+      Alert.alert('Information', 'No similar table found!', [{ onPress: () => blockerRef.current.hide(200) }])
     }
   }
 
