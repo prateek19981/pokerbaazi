@@ -1,27 +1,27 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, StatusBar, TouchableOpacity, View } from 'react-native'
+import { Alert, StatusBar, TouchableOpacity, View, Text } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { useKeepAwake } from 'expo-keep-awake'
+import * as KeepAwake from 'expo-keep-awake'
 import { styles } from './poker-table-main.styles'
 import { PokerTableMainProps } from './poker-table-main.props'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 
 import { TableNavigator } from '../../navigation/table-navigator'
-import { PokerModalSettings } from './../poker-modal-settings/poker-modal-settings'
-import { PokerModalTheme } from './../poker-modal-theme/poker-modal-theme'
-import { PokerModalGameTableStats } from './../poker-modal-game-table-stats/poker-modal-game-table-stats'
+import { PokerModalSettings } from '../poker-modal-settings/poker-modal-settings'
+import { PokerModalTheme } from '../poker-modal-theme/poker-modal-theme'
+import { PokerModalGameTableStats } from '../poker-modal-game-table-stats/poker-modal-game-table-stats'
 import { PokerModalChat } from '../poker-modal-chat/poker-modal-chat'
-import { PokerModalBuyIn } from './../poker-modal-buy-in/poker-modal-buy-in'
+import { PokerModalBuyIn } from '../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
 import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-hand-history'
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
 import { PokerModalMiniTourneyComponent } from '../poker-modal-mini-tourney/poker-modal-mini-tourney-component'
 
 import { GameBlocker } from '@components'
-import { PokerTableView } from './../poker-table-view/poker-table-view'
+import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
 
 const Tab = createMaterialTopTabNavigator()
@@ -33,6 +33,56 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const store = useStores()
   const navigation = useNavigation()
   const blockerRef = useRef(null)
+
+  useEffect(() => {
+
+    // Stay awake no matter what!
+    console.log(Date.now(), 'Calling KeepAwake.activateKeepAwake()')
+    KeepAwake.activateKeepAwake()
+
+    ;(async () => {
+
+      // TODO: Should handle situation when user wants to open more tables than available.
+
+      const openTableCount = store.PokerTables.openTables.length
+      const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
+      const openTablePromise = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
+
+      // Only change activeTable if at least one new table opened.
+      // Calling handleOpenTable without this condition would override
+      // activeTable restored from MST/AsyncStorage.
+      if (openTableCount < store.PokerTables.openTables.length) {
+        console.log(Date.now(), 'Detected new table - REDIRECTING (CAUSES RE-RENDER)')
+        requestAnimationFrame(() => {
+          navigation.navigate(store.PokerTables.activeTable.identifier)
+        })
+      }
+
+    })()
+
+    return () => {
+
+      // May take a nap if you like...
+      console.log(Date.now(), 'Calling KeepAwake.deactivateKeepAwake()')
+      KeepAwake.deactivateKeepAwake()
+
+      if (store.PokerTables.activeTable) {
+        // TODO: Can we move this to PokerTableView somehow?
+        store.PokerTables.activeTable.setShouldQueueEvents(true)
+      }
+    }
+
+  }, [])
+
+  useEffect(() => {
+    const visible = !store.PokerTables.areAllTablesReady
+    const duration = !store.PokerTables.hasOpenTables ? 0 : 200
+    if (visible) {
+      blockerRef.current.show(duration, TABLE_INIT_MESSAGE)
+    } else {
+      blockerRef.current.hide(duration)
+    }
+  }, [store.PokerTables.areAllTablesReady])
 
   const handleOpenDrawer = () => {
     store.PokerModals.setShowPokerDrawer(true)
@@ -74,60 +124,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     })
   }
 
-  useKeepAwake()
-
-  const modals = useMemo(() => {
-    return (
-      <>
-        <TableNavigator />{/* 135ms */}
-        <PokerModalBuyIn />{/* 135ms + 30ms */}
-        <PokerModalGameTableStats />{/* 135ms + 0ms */}
-        <PokerModalSettings />{/* 135ms + 50ms */}
-        <PokerModalTheme />{/* 135ms + 15ms */}
-        <PokerModalTopup />{/* 135ms + 30ms */}
-        <PokerModalChat/>{/* 135ms + 30ms */}
-        <PokerModalHandHistory />{/* 135ms + 10ms */}
-        <PokerModalPlayerDetails />{/* 135ms + 1965ms */}
-      </>
-    )
-  }, [])
-
-  useEffect(() => {
-    (async () => {
-
-      // TODO: Should handle situation when user wants to open more tables than available.
-
-      const openTableCount = store.PokerTables.openTables.length
-      const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-      const openTablePromise = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
-
-      // Only change activeTable if at least one new table opened.
-      // Calling handleOpenTable without this condition would override
-      // activeTable restored from MST/AsyncStorage.
-      if (openTableCount < store.PokerTables.openTables.length) {
-        handleOpenTable(store.PokerTables.activeTable)
-      }
-
-    })()
-    return () => {
-      if (store.PokerTables.activeTable) {
-        // TODO: Can we move this to PokerTableView somehow?
-        store.PokerTables.activeTable.setShouldQueueEvents(true)
-      }
-    }
-  }, [])
-
-  useEffect(() => {
-    const visible = !store.PokerTables.areAllTablesReady
-    const duration = !store.PokerTables.hasOpenTables ? 0 : 200
-    if (visible) {
-      blockerRef.current.show(duration, TABLE_INIT_MESSAGE)
-    } else {
-      blockerRef.current.hide(duration)
-    }
-  }, [store.PokerTables.areAllTablesReady])
-
-  console.log('RENDER TABLES: ', store.PokerTables.openTables.map(table => table.identifier).join(', '))
+  // console.log('RENDER TABLES: ', store.PokerTables.openTables.map(table => table.identifier).join(', '))
+  console.log(Date.now(), 'Render tables: ', store.PokerTables.openTables.length)
 
   return (
     <View style={styles.Container}>
@@ -146,6 +144,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {store.PokerTables.hasOpenTables && (
         <>
+
+          {console.log(Date.now(), 'Rendering tables/modals')}
+
           <Tab.Navigator
             lazy={false}
             backBehavior={'none'}
@@ -167,7 +168,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
               </Tab.Screen>
             ))}
           </Tab.Navigator>
-          {modals}
+
+          <TableNavigator />{/* 135ms */}
+          <PokerModalBuyIn />{/* 135ms + 30ms */}
+          <PokerModalGameTableStats />{/* 135ms + 0ms */}
+          <PokerModalSettings />{/* 135ms + 50ms */}
+          <PokerModalTheme />{/* 135ms + 15ms */}
+          <PokerModalTopup />{/* 135ms + 30ms */}
+          <PokerModalChat/>{/* 135ms + 30ms */}
+          <PokerModalHandHistory />{/* 135ms + 10ms */}
+          <PokerModalPlayerDetails />{/* 135ms + 1965ms */}
+
         </>
       )}
     </View>

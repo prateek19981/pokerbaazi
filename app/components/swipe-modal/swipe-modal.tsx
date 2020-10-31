@@ -58,9 +58,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   const gestureX = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const gestureY = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const animationDurationRef = useRef(animationDuration)
-  const setAnimationDurationRef = useRef((duration) => {
-    animationDurationRef.current = duration
-  }).current
+  const setAnimationDuration = useRef((duration) => { animationDurationRef.current = duration }).current
 
   const animatedValue = useRef(new Animated.Value(0)).current
 
@@ -249,7 +247,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     isVisible ? show() : hide()
   }, [isVisible])
 
-  useImperativeHandle(ref, () => ({ show, hide, setAnimationDurationRef }))
+  useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
 
   return (
     <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>

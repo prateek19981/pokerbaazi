@@ -10,26 +10,27 @@ import { colors, Icon } from '@theme'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
-const GameBlockerComponent = forwardRef((props: GameBlockerProps, ref) => {
+export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
+
   const { message = 'Please wait...', onPress, onLoaderShow } = props
   const store = useStores()
   const swipeModalRef = useRef(null)
-  const messageRef = useRef(null)
-  const show = useRef((duration, text = message) => {
-    swipeModalRef.current.setAnimationDurationRef(duration)
-    messageRef.current.setNativeProps({ text })
+  const blockTitleRef = useRef(null)
+
+  const show = useRef((duration, message) => {
+    console.log(Date.now(), 'Calling GameBlocker::show()')
+    blockTitleRef.current.setNativeProps({ text: message })
+    swipeModalRef.current.setAnimationDuration(duration)
     swipeModalRef.current.show()
   }).current
 
   const hide = useRef((duration) => {
-    swipeModalRef.current.setAnimationDurationRef(duration)
+    console.log(Date.now(), 'Calling GameBlocker::hide()')
+    swipeModalRef.current.setAnimationDuration(duration)
     swipeModalRef.current.hide()
   }).current
 
-  useImperativeHandle(ref, () => ({
-    show,
-    hide
-  }))
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
     <SwipeModal
@@ -48,10 +49,8 @@ const GameBlockerComponent = forwardRef((props: GameBlockerProps, ref) => {
           <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
         </View>
         <ActivityIndicator color={colors.palette.white} size={'large'}/>
-        <TextInput ref={messageRef} editable={false} style={styles.LoadingText}/>
+        <TextInput ref={blockTitleRef} editable={false} style={styles.LoadingText}/>
       </View>
     </SwipeModal>
   )
-})
-
-export const GameBlocker = memo(GameBlockerComponent)
+}))
