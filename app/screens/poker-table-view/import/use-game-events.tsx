@@ -13,7 +13,7 @@ export const useGameEvents = (table, points, blocks) => {
       try {
         table.shouldPlaySounds && !store.isAppMinimized && AudioPlayer.playSound(sound)
       } catch (err) {
-        console.error('App is in background: ', err)
+        console.error('Cannot play sound, since app is in background: ', err)
       }
     }, timeout)
   }, [table])
