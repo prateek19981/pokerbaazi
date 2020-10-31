@@ -96,13 +96,13 @@ const pokerTableMainActions = self => ({
     }
   },
 
-  cleanTableEventHandlers: () => {
-    for (let i = 0; i < self.openTables.length; i++) {
-      const table = self.openTables[i]
-      table.cleanEventHandler()
-      table.setDomReady(false)
-    }
-  },
+  // cleanTableEventHandlers: () => {
+  //   for (let i = 0; i < self.openTables.length; i++) {
+  //     const table = self.openTables[i]
+  //     table.cleanEventHandler()
+  //     table.setDomReady(false)
+  //   }
+  // },
 
 })
 
