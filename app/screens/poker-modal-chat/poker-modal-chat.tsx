@@ -22,7 +22,7 @@ export const PokerModalChat: Component = observer(() => {
       ref={chatModalRef}
       onModalHide={onModalHide}
       table={table}
-      chatMessageDetails={table.chatMessageDetails.slice()}
+      chatMessageDetails={table && table.chatMessageDetails.slice()}
     />
   )
 })
