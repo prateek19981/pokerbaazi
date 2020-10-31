@@ -260,8 +260,8 @@ export const PokerModalBuyInComponent = memo(
                   ref={sliderRef}
                   horizontal={true}
                   type={'value'}
-                  sliderMin={buyInData.minBuyIn}
-                  sliderMax={buyInData.maxBuyIn}
+                  // sliderMin={buyInData.minBuyIn}
+                  // sliderMax={buyInData.maxBuyIn}
                   step={bigBlind || 1}
                   handleSize={20}
                   barWidth={10}
@@ -316,9 +316,7 @@ export const PokerModalBuyInComponent = memo(
             <TextInput ref={reserveSeatMsgRef} style={styles.Message} editable={false} pointerEvents={'none'} />
             <Button
               title={'OK'}
-              onPress={() => {
-                store.PokerModals.setShowBuyIn({ isVisible: false })
-              }}
+              onPress={() => store.PokerModals.setShowBuyIn({ isVisible: false }) }
             />
           </View>
         </View>
