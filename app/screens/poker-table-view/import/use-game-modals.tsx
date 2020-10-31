@@ -10,7 +10,7 @@ import { PokerModalJoinWaitingList } from '../../poker-modal-join-waiting-list/p
 
 const rebuyModalDescription = 'You need to add more chips to the table in order to continue.'
 
-export const useGameModals = function(table, isDomReady) {
+export const useGameModals = function(table) {
   const store = useStores()
   const {
     roomId: tableId,

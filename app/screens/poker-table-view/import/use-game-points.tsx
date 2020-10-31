@@ -517,7 +517,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   ref.current.pots = floatingPositions.pots
 }
 
-export const useGamePoints = (table, isDomReady): PlayerPoints => {
+export const useGamePoints = (table): PlayerPoints => {
   const points = useRef<PlayerPoints>({
     initialize: (numberOfSeats = 8, numberOfCards = 5, numberOfPoints = 500) => {
       initialize(points, numberOfSeats, numberOfCards, numberOfPoints)

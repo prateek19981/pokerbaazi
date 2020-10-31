@@ -18,12 +18,14 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
   const blockTitleRef = useRef(null)
 
   const show = useRef((duration, message) => {
+    console.log(Date.now(), 'GameBlocker::show: ', duration, message)
     blockTitleRef.current.setNativeProps({ text: message })
     swipeModalRef.current.setAnimationDuration(duration)
     swipeModalRef.current.show()
   }).current
 
   const hide = useRef((duration) => {
+    console.log(Date.now(), 'GameBlocker::hide: ', duration)
     swipeModalRef.current.setAnimationDuration(duration)
     swipeModalRef.current.hide()
   }).current

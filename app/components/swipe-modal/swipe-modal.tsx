@@ -186,12 +186,15 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
           duration = animationOutDuration || animationDurationRef.current
         }
 
+        console.log(Date.now(), 'Hiding SwipeModal, duration = ', duration)
+
         Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
           toValue: toValue,
           duration: duration,
           easing: Easing.inOut(Easing.ease),
           useNativeDriver: true,
         }).start(() => {
+          console.log(Date.now(), 'Hiding SwipeModal complete')
           animatedValue.setValue(0)
           onModalHide && onModalHide()
           containerRef.current && containerRef.current.setNativeProps({ opacity: 0, pointerEvents: 'none' })

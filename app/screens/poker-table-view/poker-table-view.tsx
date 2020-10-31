@@ -66,11 +66,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     shouldQueueEvents,
   } = table || {}
 
-  const points = useGamePoints(table, isDomReady)
-  const modals = useGameModals(table, isDomReady)
+  const points = useGamePoints(table)
+  const events = useGameEvents(table, points, blocks)
+  const modals = useGameModals(table)
   const tests = useGameTests(table, points, modals)
 
-  const onTableEvent = useGameEvents(table, blocks, points)
   const isBBFormat = store.PokerModals.getPokerTableSettings.isBBFormat
 
   const onPlayerImagePress = useCallback(seatIdPressed => {
@@ -150,14 +150,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       table.setDomReady(true)
 
-      // testsCase.addCallBack(onTableEvent)
+      // testsCase.addCallBack(events.processTableEvent)
     }
   }, [isConnected, isInitialized, isDomReady])
 
   useEffect(() => {
     if (isTableReady && !shouldQueueEvents) {
       // requestAnimationFrame(() => table.executeEventQueue())
-      table.attachEventHandler(onTableEvent)
+      table.attachEventHandler(events.processTableEvent)
       table.executeEventQueue()
     } else {
       table.cleanEventHandler()

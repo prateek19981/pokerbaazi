@@ -3,7 +3,7 @@ import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { AppState } from 'react-native'
 
-export const useGameEvents = (table, blocks, points) => {
+export const useGameEvents = (table, points, blocks) => {
 
   const timerRef = useRef(null)
   const store = useStores()
@@ -49,7 +49,7 @@ export const useGameEvents = (table, blocks, points) => {
     }
   }
 
-  return useCallback((event, params) => {
+  const processTableEvent = useCallback((event, params) => {
 
     const time = Date.now() - params.timestamp
 
@@ -348,4 +348,6 @@ export const useGameEvents = (table, blocks, points) => {
   },
   [table.isTableReady],
   )
+
+  return { processTableEvent }
 }

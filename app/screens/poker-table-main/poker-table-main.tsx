@@ -73,10 +73,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   useEffect(() => {
-    const visible = !store.PokerTables.areAllTablesReady
-    const duration = !store.PokerTables.hasOpenTables ? 0 : BLOCKER_FADE_DURATION
-    if (visible) {
-      blockerRef.current.show(duration, TABLE_INIT_MESSAGE)
+    if (!store.PokerTables.areAllTablesReady) {
+      blockerRef.current.show(0, TABLE_INIT_MESSAGE)
     } else {
       blockerRef.current.hide(BLOCKER_FADE_DURATION)
     }
