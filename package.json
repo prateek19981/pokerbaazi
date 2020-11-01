@@ -55,8 +55,8 @@
     "lodash.throttle": "4.1.1",
     "lottie-ios": "^3.1.8",
     "lottie-react-native": "~2.6.1",
-    "mobx": "5.15.4",
-    "mobx-react-lite": "^2.0.7",
+    "mobx": "5.15.7",
+    "mobx-react-lite": "2.2.2",
     "mobx-state-tree": "3.17.2",
     "ramda": "0.27.0",
     "react": "16.13.1",
@@ -72,6 +72,7 @@
     "react-native-progress": "^4.1.2",
     "react-native-reanimated": "~1.13.0",
     "react-native-redash": "^14.2.3",
+    "react-native-safe-area-context": "3.1.4",
     "react-native-screens": "~2.10.1",
     "react-native-size-matters": "^0.3.1",
     "react-native-splash-screen": "3.2.0",
@@ -89,8 +90,7 @@
     "sfs2x-api": "^1.7.17-a",
     "socket.io-client": "^2.3.0",
     "validate.js": "0.13.1",
-    "victory-native": "^35.0.1",
-    "react-native-safe-area-context": "3.1.4"
+    "victory-native": "^35.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.8.6",

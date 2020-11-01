@@ -40,22 +40,16 @@ const pokerTableViewActions = self => {
       self.getEventEmitter()
       const socket = yield self.connector.getSocket()
       yield self.connector.init(self.id.roomId, self.id.tournamentId, self.id.serverId, self.id.gameType)
-      self.isConnected = socket.connected
-      self.isInitialized = true
+      self.setConnected(socket.connected)
+      self.setInitialized(true)
     }),
 
     reInitialize: flow(function* () {
       const socket = yield self.connector.getSocket()
       yield self.connector.init(self.id.roomId, self.id.tournamentId, self.id.serverId, self.id.gameType)
-      self.isConnected = socket.connected
-      self.isInitialized = true
+      self.setConnected(socket.connected)
+      self.setInitialized(true)
     }),
-
-    setConnected: (isConnected: boolean) => {
-      if (self.isConnected !== isConnected) {
-        self.isConnected = isConnected
-      }
-    },
 
     onJoinSeat: data => { self.seatInfoDataList = { ...self.seatInfoDataList, [data.seatId]: data } },
 
@@ -407,10 +401,6 @@ const pokerTableViewActions = self => {
       }
     }),
 
-    setTableInitialized: initialized => {
-      self.isInitialized = initialized
-    },
-
     attachEventHandler: callback => {
       animationEvents.forEach(eventType => {
         eventEmitter.on(eventType, params => callback(eventType, params))
@@ -419,6 +409,14 @@ const pokerTableViewActions = self => {
 
     cleanEventHandler: () => {
       eventEmitter.removeAllListeners()
+    },
+
+    setConnected: (isConnected: boolean) => {
+      self.isConnected = isConnected
+    },
+
+    setInitialized: initialized => {
+      self.isInitialized = initialized
     },
 
     setDomReady: isDomReady => {
