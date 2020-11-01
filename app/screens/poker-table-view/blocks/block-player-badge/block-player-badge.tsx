@@ -18,7 +18,7 @@ const getBudgeStyle = turn => {
 
 const getBalance = user => {
   if (user && user.balance) {
-    if (user.isSelectedBB) {
+    if (user.useBigBlindFormat) {
       return convertNumberToCommasKLC(Math.round(user.balance / user.bigBlind)) + 'BB'
     } else {
       return convertNumberToCommasKLC(user.balance)
@@ -360,13 +360,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const init = (time, userList = [], isSelectedBB, bigBlind) => {
+  const init = (time, userList = [], useBigBlindFormat, bigBlind) => {
     visibleAction.setValue(1)
     userList.forEach(user => {
       const meta = metadata[user.seatId]
       if (meta) {
         meta.setName(user.userName)
-        meta.setBalance(getBalance({ ...user, isSelectedBB, bigBlind }))
+        meta.setBalance(getBalance({ ...user, useBigBlindFormat, bigBlind }))
         status(null, user.seatId, user.caption)
         meta.visible.setValue(1)
       }
@@ -391,18 +391,18 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const balance = (amounts = [], isSelectedBB, bigBlind) => {
+  const balance = (amounts = [], useBigBlindFormat, bigBlind) => {
     amounts.forEach(({ seatId, balance }) => {
       const meta = metadata[seatId]
-      meta && meta.setBalance(getBalance({ balance, isSelectedBB, bigBlind }))
+      meta && meta.setBalance(getBalance({ balance, useBigBlindFormat, bigBlind }))
     })
   }
 
-  const formatBalance = (isSelectedBB, bigBlind) => {
+  const formatBalance = (useBigBlindFormat, bigBlind) => {
     const newUser = [...users]
     users.forEach(({ seatId, balance }) => {
       if (seatId && newUser[seatId]) {
-        newUser[seatId] = Object.assign({}, newUser[seatId], { balance, isSelectedBB, bigBlind })
+        newUser[seatId] = Object.assign({}, newUser[seatId], { balance, useBigBlindFormat, bigBlind })
       }
     })
     InteractionManager.runAfterInteractions(() => {

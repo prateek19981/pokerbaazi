@@ -2,7 +2,9 @@ import React, { useCallback, useRef, useState, useEffect } from 'react'
 import { useStores } from '@models'
 import {
   BlockChatBubble,
-  BlockDealCards, BlockDealer, BlockEmoji,
+  BlockDealCards,
+  BlockDealer,
+  BlockEmoji,
   BlockMoveChips,
   BlockOpenCards,
   BlockPlayerBadge,

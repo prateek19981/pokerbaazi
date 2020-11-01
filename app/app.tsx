@@ -59,7 +59,11 @@ const App: React.FunctionComponent = observer(() => {
 
   const appCheckSession = async () => {
 
-    if (!await rootStore.AuthDetails.check(true)) {
+    // In production we don't persist session.
+    // Will remove after introducing new auth.
+    if (!config.IS_DEV) {
+      await rootStore.AuthDetails.reset(true)
+    } else if (!await rootStore.AuthDetails.check(true)) {
       await rootStore.PokerTables.resetOpenTables(false)
       await rootStore.resetNavState()
       isLoggedIn = false
@@ -94,33 +98,26 @@ const App: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
 
-    // console.log(Date.now(), 'useEffect - Attaching appStateListener')
     AppState.addEventListener('change', appStateListener)
 
     ;(async () => {
-
-      // console.log(Date.now(), 'useEffect - Before appInitialize, canRender: ', canRender)
 
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.
       if (!canRender && await appInitialize()) {
 
-        // console.log(Date.now(), 'useEffect - appInitialize OK, now calling appCheckSession')
         await appCheckSession()
 
-        // console.log(Date.now(), 'useEffect - Now setCanRender(true)!')
+        // rootStore.PokerTables.updateReady()
 
         // Now can render
         setCanRender(true)
 
       } else {
 
-        // console.log(Date.now(), 'useEffect - appInitialize SKIP, now can clear open table state')
-
         // After logout or eject, we need to clear open
         // table information, which is persisted in MST.
         if (!isLoggedIn && rootStore.PokerTables.hasOpenTables) {
-          // console.log(Date.now(), 'useEffect - Clearing open tables information #2: ', rootStore.PokerTables.hasOpenTables)
           await rootStore.PokerTables.resetOpenTables(false)
           await rootStore.resetNavState()
         }
@@ -130,7 +127,6 @@ const App: React.FunctionComponent = observer(() => {
     })()
 
     return () => { // Hmm, is this ever getting called?!
-      // console.log(Date.now(), 'useEffect - Detaching appStateListener')
       AppState.removeEventListener('change', appStateListener)
     }
 
@@ -162,18 +158,6 @@ const App: React.FunctionComponent = observer(() => {
     // Then we open tables player is sitting at, in app-navigator.tsx.
     // This requires rootStore.PokerTables.autoOpenTables to be resolved!
     if (rootStore.isPlayingTable) initialState = null
-
-    // The moment of truth...
-    // console.log(
-    //   Date.now(),
-    //   'useMemo - RENDER: ',
-    //   JSON.stringify({
-    //     activeTable: rootStore.PokerTables.activeTable ? '[TABLE]' : null,
-    //     openTables: rootStore.PokerTables.openTables.length,
-    //     isLoggedIn,
-    //     canRender,
-    //   }),
-    // )
 
     return (
       <ThemeProvider theme={rootTheme}>

@@ -7,6 +7,7 @@ import { hash } from '@utils'
 export const MAX_OPEN_TABLES = 3
 
 const pokerTableMainProps = {
+  allTablesReady: false,
   autoOpenTables: types.maybeNull(types.array(PokerTableIdModel)),
   activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
@@ -96,16 +97,27 @@ const pokerTableMainActions = self => ({
     }
   },
 
+  updateReady: (setValue = null) => {
+    const newValue = (setValue === null)
+      ? self.areAllTablesReady
+      : setValue
+    console.log('Inside updateReady: ', setValue, newValue)
+    if (self.allTablesReady !== newValue) {
+      self.allTablesReady = newValue
+      console.log('Setting self.allTablesReady to: ', newValue)
+    }
+  },
+
 })
 
 const pokerTableMainViews = self => ({
 
   get areAllTablesReady() {
-    let allTablesReady = !!self.openTables.length
+    let result = !!self.openTables.length
     self.openTables.forEach((table: any) => {
-      allTablesReady = allTablesReady && table.isTableReady
+      result = result && table.isTableReady
     })
-    return allTablesReady
+    return result
   },
 
   get canJoinTables() {

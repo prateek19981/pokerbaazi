@@ -60,7 +60,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       } else {
         screen && navigation.navigate(screen, params)
       }
-      // store.PokerTables.cleanTableEventHandlers()
     })
   }
 

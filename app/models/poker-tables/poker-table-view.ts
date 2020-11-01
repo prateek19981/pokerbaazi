@@ -459,6 +459,8 @@ const pokerTableViews = self => ({
 
   get gameVariant() { return getGameVariant(self.id.gameId).toUpperCase() },
 
+  get useBigBlindFormat() { return self.rootStore.PokerModals.getPokerTableSettings.useBigBlindFormat },
+
   get userId() { return getRoot<RootStore>(self).AuthDetails.userId },
 
   get hashId() { return self.id.id },

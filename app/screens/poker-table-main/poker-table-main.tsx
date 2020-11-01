@@ -74,7 +74,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const navigation = useNavigation()
   const blockerRef = useRef(null)
 
-  const [openTables, setOpenTables] = useState([])
   const [canRender, setCanRender] = useState(0)
 
   if (DEBUG_RERENDERS) {
@@ -98,25 +97,27 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }
   }, [])
 
-  const handleOpenMenu = () => {
+  const handleOpenMenu = useCallback(() => {
     store.PokerModals.setShowPokerMenu(true)
-  }
+  }, [])
 
-  const handleOpenStats = () => {
+  const handleOpenStats = useCallback(() => {
     if (store.PokerTables.activeTable.lobbyId === 1) {
       store.PokerModals.setShowGameStats({ isVisible: true })
     } else {
       store.PokerModals.setShowMiniTourneyLobby(true)
     }
-  }
+  }, [])
 
-  const handleOpenTable = async (table) => {
+  const handleOpenTable = useCallback(async (table) => {
     requestAnimationFrame(() => {
       navigation.navigate(table.identifier)
     })
-  }
+  }, [])
 
-  const handleJoinTable = async () => {
+  const handleJoinTable = useCallback(async () => {
+
+    // store.PokerTables.updateReady(false)
 
     DEBUG_RERENDERS && console.log(Date.now(), 'Showing blocker... (inside handleJoinTable)')
 
@@ -132,7 +133,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         onPress: () => blockerRef.current.hide(BLOCKER_FADE_DURATION)
       }])
     }
-  }
+  }, [])
 
   useEffect(() => {
 
@@ -141,6 +142,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     KeepAwake.activateKeepAwake()
 
     ;(async () => {
+
+      // store.PokerTables.updateReady(false)
 
       const openTableCount = store.PokerTables.openTables.length
       const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []

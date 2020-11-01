@@ -4,35 +4,20 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
+
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
+import { PokerTableViewProps } from './poker-table-view.props'
 
-import { useGameEvents } from './import/use-game-events'
-import { useGameModals } from './import/use-game-modals'
 import { useGamePoints } from './import/use-game-points'
+import { useGameModals } from './import/use-game-modals'
+import { useGameBlocks } from './import/use-game-blocks'
+import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 
-import {
-  BlockChatBubble,
-  BlockDealCards,
-  BlockDealer,
-  BlockEmoji,
-  BlockMoveChips,
-  BlockOpenCards,
-  BlockPlayerBadge,
-  BlockPlayerImage,
-  BlockTiming,
-  BlockWinner,
-} from './blocks'
-import { useGameBlocks } from './import/use-game-blocks'
-
 const PERIMETER_POINTS_COUNT = 500
-
 const SHIFT_SEATS_DURATION = 500
-
-export interface PokerTableViewProps {
-  table: any
-}
+const DEBUG_USING_TESTS = false
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
@@ -46,30 +31,24 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const events = useGameEvents(table, points, blocks)
   const tests = useGameTests(table, points, modals)
 
-  const isBBFormat = store.PokerModals.getPokerTableSettings.isBBFormat
+  const handleHandHistory = useCallback(() => {
+    store.PokerModals.setShowHandHistory(true)
+  }, [])
 
-  useEffect(() => {
-    const onFocus = () => store.PokerTables.setActiveTable(table)
-    navigation.addListener('focus', onFocus)
-
-    return () => {
-      table.setDomReady(false)
-      table.cleanEventHandler()
-      navigation.removeListener('focus', onFocus)
-    }
+  const handleChatSidebar = useCallback(() => {
+    store.PokerModals.setShowChatDrawer(true)
   }, [])
 
   useEffect(() => {
-    table.roomId && table.initialize()
-  }, [table.roomId])
 
-  useEffect(() => {
-    if (table.isTableReady) {
-      blocks.playerBadge.current && blocks.playerBadge.current.formatBalance(isBBFormat, table.bigBlind)
+    if (!table.isConnected && !table.isInitialized && !table.isDomReady) {
+
     }
-  }, [isBBFormat, table.isTableReady])
 
-  useEffect(() => {
+    if (table.isConnected && !table.isInitialized && !table.isDomReady) {
+
+    }
+
     if (table.isConnected && table.isInitialized && !table.isDomReady) {
 
       // Initialize points and blocks.
@@ -87,11 +66,25 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       points.shiftPoint(0, points.dealer[0])
       points.shiftPoint(0, points.dealer[1])
 
+      // Table is ready!
       table.setDomReady(true)
 
-      // testsCase.addCallBack(events.processTableEvent)
+      // Set ready state
+      store.PokerTables.updateReady()
+
     }
   }, [table.isConnected, table.isInitialized, table.isDomReady])
+
+  useEffect(() => {
+    const onFocus = () => store.PokerTables.setActiveTable(table)
+    navigation.addListener('focus', onFocus)
+
+    return () => {
+      table.setDomReady(false)
+      table.cleanEventHandler()
+      navigation.removeListener('focus', onFocus)
+    }
+  }, [])
 
   useEffect(() => {
     if (table.isTableReady && !table.shouldQueueEvents) {
@@ -104,14 +97,23 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.isTableReady, table.shouldQueueEvents])
 
   useEffect(() => {
+    table.roomId && table.initialize()
+  }, [table.roomId])
+
+  useEffect(() => {
+    if (table.isTableReady) {
+      blocks.playerBadge.current && blocks.playerBadge.current.formatBalance(
+        table.useBigBlindFormat,
+        table.bigBlind,
+      )
+    }
+  }, [table.isTableReady, table.useBigBlindFormat])
+
+  useEffect(() => {
     if (table.isSeated && table.seatId >= 0) {
       points.shiftSeats && points.shiftSeats(table.seatId, 0, SHIFT_SEATS_DURATION)
     }
   }, [table.isSeated])
-
-  const triggerHandHistoryModal = () => {
-    store.PokerModals.setShowHandHistory(true)
-  }
 
   return (
     <View style={styles.Container}>
@@ -119,17 +121,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
         <View style={styles.Animations}>
           {blocks.renderBlocks()}
-          {/* {isTableReady && points.renderTestPoints()} */}
+          {DEBUG_USING_TESTS && points.renderTestPoints()}
         </View>
-        <TouchableOpacity style={styles.ButtonHand} onPress={triggerHandHistoryModal}>
+        <TouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.ButtonChat} onPress={() => { store.PokerModals.setShowChatDrawer(true) }}>
+        <TouchableOpacity style={styles.ButtonChat} onPress={handleChatSidebar}>
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
         </TouchableOpacity>
       </View>
-      {/* {isTableReady && tests.renderButtons()} */}
       {modals.renderModals()}
+      {DEBUG_USING_TESTS && tests.renderButtons()}
     </View>
   )
 })
