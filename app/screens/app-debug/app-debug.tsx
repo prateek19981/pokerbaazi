@@ -1,12 +1,13 @@
 import * as React from 'react'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
-import { Image, ScrollView, StatusBar, Text, View } from 'react-native'
+import { Alert, Image, ScrollView, StatusBar, Text, View } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView } from '../../components'
 import { getVersion } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
+import AsyncStorage from '@react-native-community/async-storage'
 
 interface AppDebugProps {
   route: any
@@ -23,6 +24,16 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
   const authDetails = store.AuthDetails
 
   const version = getVersion()
+
+  const resetAsyncStorage = async () => {
+    try {
+      const keys = await AsyncStorage.getAllKeys()
+      await AsyncStorage.multiRemove(keys)
+      Alert.alert('Async storage cleared!')
+    } catch (err) {
+      console.log(`Error while resetting async-storage `, err)
+    }
+  }
 
   const startLinks = [
     {
@@ -42,6 +53,12 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
       path: 'Tests',
       title: 'Application Components',
       description: 'Basic application components tests',
+    },
+    {
+      enabled: true,
+      onPress: resetAsyncStorage,
+      title: 'Clear Async Storage',
+      description: 'Clean Async Storage',
     },
   ]
 
@@ -71,7 +88,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
               key={index}
               isTouchable={true}
               style={styles.Card}
-              onPress={() => navigation.navigate(item.path)}
+              onPress={item.path ? () => navigation.navigate(item.path) : item.onPress}
             >
               <Image style={styles.CardImage} source={door} />
               <View style={styles.CardContent}>

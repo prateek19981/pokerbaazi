@@ -46,6 +46,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   const authDetails = store.AuthDetails
   const [emailMobileUsername, setEmailMobileUsername] = useState('')
   const [errorMsgForEmailMobileUsername, setErrorMsgForEmailMobileUsername] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
 
   // const emailRef = useRef(null)
   //
@@ -70,10 +71,13 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
 
   const onSubmit = () => {
     Keyboard.dismiss()
+    setIsLoading(true)
     const error = validate(userNameConstraints, { emailMobileUsername })
     if (error && error.emailMobileUsername) {
+      setIsLoading(false)
       setErrorMsgForEmailMobileUsername(error.emailMobileUsername[0])
     } else {
+      setIsLoading(false)
       navigation.navigate('GuestLoginPassword', { username: emailMobileUsername })
     }
   }
@@ -152,6 +156,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
                 onChangeText={handleOnTextChange}
                 onSubmitEditing={onSubmit}
                 autoFocus={true}
+                editable={!isLoading}
               />
             </View>
             <View style={styles.LoginButtonWrapperContainer}>

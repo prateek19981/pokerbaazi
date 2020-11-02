@@ -126,6 +126,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
                     onChangeText={handleTextChange}
                     onSubmitEditing={onSubmit}
                     autoFocus={true}
+                    editable={!isLoading}
                   />
                 </View>
                 <View style={styles.LoginView}>
