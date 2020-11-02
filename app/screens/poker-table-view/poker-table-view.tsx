@@ -69,9 +69,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // Table is ready!
       table.setDomReady(true)
 
-      // Set ready state
-      store.PokerTables.updateReady()
-
     }
   }, [table.isConnected, table.isInitialized, table.isDomReady])
 
@@ -99,6 +96,22 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   useEffect(() => {
     table.roomId && table.initialize()
   }, [table.roomId])
+
+  useEffect(() => {
+    // Maximized
+    if (!store.isAppMinimized) {
+      console.log('Maximized: ', table.roomId)
+      if (!table.isConnected && !table.isInitialized && table.isDomReady) {
+        console.log('Calling table.reInitialize()...')
+        table.reInitialize()
+      }
+    } else {
+      console.log('Minimized: ', table.roomId)
+      table.connector.closeSocket()
+      table.setConnected(false)
+      table.setInitialized(false)
+    }
+  }, [store.isAppMinimized])
 
   useEffect(() => {
     if (table.isTableReady) {

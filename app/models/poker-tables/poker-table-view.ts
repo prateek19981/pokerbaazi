@@ -384,7 +384,7 @@ const pokerTableViewActions = self => {
         connector.on('postBlindStatus', self.setPostBlindStatus)
         connector.on('disconnect', () => self.setConnected(false))
         connector.on('connected', () => self.setConnected(true))
-        connector.on('reconnect', () => self.reInitialize())
+        // connector.on('reconnect', () => self.reInitialize())
         connector.on('showChatMessage', (data) => self.setChatMessageDetails(data))
 
       }

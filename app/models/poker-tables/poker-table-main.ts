@@ -97,16 +97,14 @@ const pokerTableMainActions = self => ({
     }
   },
 
-  updateReady: (setValue = null) => {
-    const newValue = (setValue === null)
-      ? self.areAllTablesReady
-      : setValue
-    console.log('Inside updateReady: ', setValue, newValue)
-    if (self.allTablesReady !== newValue) {
-      self.allTablesReady = newValue
-      console.log('Setting self.allTablesReady to: ', newValue)
-    }
-  },
+  // updateReady: (setValue = null) => {
+  //   const newValue = (setValue === null)
+  //     ? self.areAllTablesReady
+  //     : setValue
+  //   if (self.allTablesReady !== newValue) {
+  //     self.allTablesReady = newValue
+  //   }
+  // },
 
 })
 
