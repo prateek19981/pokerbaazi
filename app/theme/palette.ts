@@ -26,6 +26,7 @@ export const palette = {
 
   whiteFF: '#FFFAFA',
 
+  black00: '#000',
   black: '#1d1d1d',
   black11: '#11242E',
   black13: '#13181A',
@@ -168,6 +169,7 @@ export const palette = {
   redAE3: '#AE340F',
   redCC0: '#CC0000',
   redE85: '#E8563C',
+  redC6B: '#DB5C6B',
 
   yellow60: '#EFBD60',
   yellow42: '#EF9F42',

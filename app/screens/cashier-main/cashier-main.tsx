@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Animated, Easing, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
@@ -12,6 +12,7 @@ import { useStores } from '@models'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useNavigation } from '@react-navigation/native'
 import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
+import { Alert } from './component/alert/alert'
 
 const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
 const info = require('./assets/info.png')
@@ -23,12 +24,21 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   const [value, onChangeText] = useState('')
+  const [isAlertVisible, setAlertVisibility] = useState(false)
   let [isFieldActive, setIsFieldActive] = useState(false)
   const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
   const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthDetails
+
+  const hideAlert = useCallback(() => {
+    setAlertVisibility(false)
+  }, [])
+
+  const showAlert = useCallback(() => {
+    setAlertVisibility(true)
+  }, [])
 
   const handleFocus = () => {
     if (!isFieldActive) {
@@ -86,10 +96,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
                   source={cashGamesBuyInIcon}
                 />
                 <Text style={styles.ContentText}>Withdrawable</Text>
-                <Image
-                  style={styles.InfoIcon}
-                  source={chip}
-                />
+                <TouchableOpacity onPress={showAlert}>
+                  <Image
+                    style={styles.InfoIcon}
+                    source={chip}
+                  />
+                </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() => navigation.navigate('CashierVerifyAccount')}
                   activeOpacity={BUTTON_ACTIVE_OPACITY}
@@ -143,6 +155,15 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
             <Text style={styles.VerifyText}>Verify your account before making a withdrawal</Text>
           </View>
         </CardView>
+        <Alert
+          isVisible={isAlertVisible}
+          onBackdropPress={hideAlert}
+          onModalHide={hideAlert}
+          title={'Withdrawable Balance'}
+          message={`Withdrawable balance is the cash that you have won in PokerBaazi by playing cash games and tournaments.\n\nYou can use withdrawable balance along with bonus and deposit cash to pay for tournaments and cash games.`}
+          note={'You may withdraw your winnings anytime'}
+          onPress={hideAlert}
+        />
       </>
     )
   }
