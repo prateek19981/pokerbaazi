@@ -36,14 +36,14 @@ const authViews = self => ({
       USERNAME: self.userNickname,
       USER_ID: self.userId,
     })
-  }
+  },
 })
 
 const authSessionActions = self => ({
 
   login: flow(function*(username, password) {
 
-    const loginRestApiResponse = yield self.env.api.login(username, password)
+    const loginRestApiResponse = yield self.env.loginApi.login(username, password)
     if (loginRestApiResponse.kind !== 'ok' || !loginRestApiResponse.data) {
       // If loginRestApiResponse is not a string, we should provide our own error message.
       const errorMessage = typeof loginRestApiResponse === 'string' ? loginRestApiResponse : 'Wrong username or password'
@@ -51,8 +51,9 @@ const authSessionActions = self => ({
     }
 
     const { authToken, userId } = loginRestApiResponse.data
-    yield self.env.loginConnector.getSocket(authToken)
-    const loginSocketResponse = yield self.env.loginConnector.authenticate(username, password)
+    const connector = self.env.getLoginConnector()
+    yield connector.getSocket(authToken)
+    const loginSocketResponse = yield connector.authenticate(username, password)
     if (!loginSocketResponse.sessionId) {
       throw new Error('Login failed! Could not retrieve loginSocketResponse.sessionId.')
     }
@@ -133,7 +134,7 @@ const authSessionActions = self => ({
 
     yield self.reset(true, false)
 
-    const result = yield self.env.api.logout('')
+    const result = yield self.env.loginApi.logout('')
 
     yield self.env.lobbyConnector.logout()
 

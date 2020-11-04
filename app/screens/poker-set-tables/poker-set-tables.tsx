@@ -87,6 +87,7 @@ export const PokerSetTables = observer(
     useEffect(() => {
       (async() => {
         if (store.AuthDetails.isLoggedIn) {
+          const lobbyConnector = store.AuthDetails
           store.lobbyConnector.on('userTourneyTableList', handleTourneyStarting)
           const openTableIds = await store.PokerTables.fetchAutoOpenTables()
           if (openTableIds && openTableIds.length)

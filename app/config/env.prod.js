@@ -1,5 +1,3 @@
-import * as D from 'expo-device'
-
 module.exports = {
 
   // Auth API

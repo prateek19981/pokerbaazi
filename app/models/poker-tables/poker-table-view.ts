@@ -138,9 +138,10 @@ const pokerTableInitHooks = self => ({
       self.id.serverURL,
     )
 
-    self.connector.on('connected', () => self.setConnected(true) || self.setInitialize(false))
-    self.connector.on('reconnect', () => self.setConnected(true) || self.setInitialize(false))
-    self.connector.on('disconnect', () => self.setConnected(false) || self.setInitialize(false))
+    // FIXME: Shouldn't we also setHideBlocker(false)?
+    self.connector.on('connected', () => self.setConnected(true) || self.setInitialized(false))
+    self.connector.on('reconnect', () => self.setConnected(true) || self.setInitialized(false))
+    self.connector.on('disconnect', () => self.setConnected(false) || self.setInitialized(false))
 
     self.connector.on('leaveSeat', self.onFreeSeat)
     self.connector.on('userJoinGame', self.onJoinSeat)
@@ -173,7 +174,8 @@ const pokerTableInitHooks = self => ({
 
   beforeDetach: flow(function*() {
     // console.log('beforeDetach')
-  })
+  }),
+
 })
 
 const pokerTableViewActions = self => ({
