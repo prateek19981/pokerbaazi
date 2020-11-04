@@ -22,7 +22,8 @@ async function setUserRegistrationStatus(this: TourneyConnector, action, tournam
   }
 
   const response = await this._socket.emitAsync('request', request)
-  this.emit('tourneyRegStatus', getRegistrationDetails(response))
+  return getRegistrationDetails(response)
+  // this.emit('tourneyRegStatus', getRegistrationDetails(response))
 }
 
 export default {

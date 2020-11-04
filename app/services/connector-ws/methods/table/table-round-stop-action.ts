@@ -1,8 +1,5 @@
 function resetGameTable(response) {
-  return {
-    userCards: [],
-    isPlaying: false
-  }
+  return { userCards: [], isPlaying: false }
 }
 
 export default {
@@ -10,5 +7,5 @@ export default {
     triggerAction: 'RoundStopResponse',
     mobxEventName: 'resetGameTable',
     processMethod: resetGameTable,
-  }],
+  }]
 }

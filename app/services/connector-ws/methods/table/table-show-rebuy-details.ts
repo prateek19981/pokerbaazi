@@ -20,5 +20,5 @@ export default {
     triggerAction: 'RebuyAutoButtonResponse',
     mobxEventName: 'showReBuyDetails',
     processMethod: getRebuyDetails,
-  }],
+  }]
 }

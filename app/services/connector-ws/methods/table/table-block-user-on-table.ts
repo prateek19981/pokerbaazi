@@ -5,5 +5,5 @@ export default {
     triggerAction: 'IpBlockResponse',
     mobxEventName: 'blockUserOnTable',
     processMethod: blockUser,
-  }],
+  }]
 }

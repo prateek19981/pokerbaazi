@@ -3,5 +3,5 @@ export default {
     triggerAction: 'KenisisRakeAndLoyaltyTour',
     mobxEventName: 'kenisisRakeAndLoyaltyTour',
     processMethod: null,
-  }],
+  }]
 }

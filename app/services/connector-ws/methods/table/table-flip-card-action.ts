@@ -17,5 +17,5 @@ export default {
     triggerAction: 'FlipCardResponse',
     mobxEventName: 'flipCardAction',
     processMethod: getFlipCardsDetails,
-  }],
+  }]
 }

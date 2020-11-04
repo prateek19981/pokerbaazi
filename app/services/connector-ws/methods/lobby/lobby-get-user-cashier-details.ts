@@ -4,20 +4,11 @@ function getCashierDetails(response) {
   if (!response) return {}
 
   function getCashierDetailsParams() {
-    return [
-      'realTotalBalance',
-      'realWinBalance',
-      'realPromoBalance',
-      'realDepositBalance',
-      'rewardPointsPromoBalance',
-      'commissionWinBalance',
-      'loyaltyLevelNumber',
-      'playMoneyTotalBalance',
-    ]
+    return ['realTotalBalance', 'realWinBalance', 'realPromoBalance', 'realDepositBalance', 'rewardPointsPromoBalance', 'commissionWinBalance', 'loyaltyLevelNumber', 'playMoneyTotalBalance']
   }
 
   const res: any = {}
-  getCashierDetailsParams().map(ele => {
+  getCashierDetailsParams().forEach(ele => {
     res[ele] = response[ele]
   })
   res.loyaltyLevelName = response.loyaltyLevelText
@@ -38,7 +29,25 @@ async function getUserCashierDetails(this: LobbyConnector, gameType) {
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handleCashierDetails = (data: any) => {
+      clearTimeout(timeout)
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('cashierDetails', handleCashierDetails)
+
+      reject(new Error('Cashier details not received!'))
+    }, 5000)
+
+    this.once('cashierDetails', handleCashierDetails)
+  })
+
 }
 
 export default {
@@ -47,5 +56,5 @@ export default {
     triggerAction: 'BalanceRefreshResponse',
     mobxEventName: 'cashierDetails',
     processMethod: getCashierDetails,
-  }],
+  }]
 }

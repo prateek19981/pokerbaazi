@@ -15,7 +15,24 @@ async function gameRaiseAction(this: TableConnector, roomId, betAmount, gameType
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handleUserTurnDetails = (data: any) => {
+      clearTimeout(timeout)
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('lastUserTurnDetails', handleUserTurnDetails)
+
+      reject(new Error('User turn details not received!'))
+    }, 5000)
+
+    this.once('lastUserTurnDetails', handleUserTurnDetails)
+  })
 }
 
 export default {
@@ -36,5 +53,5 @@ export default {
     triggerAction: 'UserButtonActionResponse:Raise',
     mobxEventName: 'betChips',
     processMethod: util.getBetChips,
-  }],
+  }]
 }

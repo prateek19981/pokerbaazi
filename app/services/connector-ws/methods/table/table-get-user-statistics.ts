@@ -48,7 +48,12 @@ async function getUserStatistics(this: TableConnector, roomId, gameType) {
   }
 
   const response = await this._socket.emitAsync('request', request)
+
+  // TODO: Remove below events once integrated with poker-table-view model
+
   this.emit('userStatistics', getUserStatisticsData(response.classObj))
+
+  return getUserStatisticsData(response.classObj)
 }
 
 export default {

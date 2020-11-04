@@ -18,5 +18,5 @@ export default {
     triggerAction: 'UserButtonActionResponse:AllIn',
     mobxEventName: 'betChips',
     processMethod: util.getBetChips,
-  }],
+  }]
 }

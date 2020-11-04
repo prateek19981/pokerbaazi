@@ -19,15 +19,30 @@ async function updatePlayerNotes(this: TableConnector, userName, roomId, message
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handlePlayerNotesDetails = (data: any) => {
+      clearTimeout(timeout)
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('updatePlayerNotes', handlePlayerNotesDetails)
+
+      reject(new Error('Player notes details not received!'))
+    }, 5000)
+
+    this.once('updatePlayerNotes', handlePlayerNotesDetails)
+  })
 }
 
 export function getPlayerNotes(response) {
   if (!response) return {}
 
-  return {
-    playerNotes: response.players,
-  }
+  return { playerNotes: response.players }
 }
 
 export default {
@@ -36,5 +51,5 @@ export default {
     triggerAction: 'PlayerNotesResponse',
     mobxEventName: 'updatePlayerNotes',
     processMethod: getPlayerNotes,
-  }],
+  }]
 }

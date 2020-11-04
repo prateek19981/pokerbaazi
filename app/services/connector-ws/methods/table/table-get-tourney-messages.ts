@@ -17,5 +17,5 @@ export default {
     triggerAction: 'TournamentMessageResponse',
     mobxEventName: 'tourneyMessage',
     processMethod: getTourneyMessage,
-  }],
+  }]
 }

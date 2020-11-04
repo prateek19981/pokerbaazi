@@ -10,7 +10,7 @@ const params = [
   'showBBDetails',
   'showHandStrength',
   'showTableSwitching',
-  'seatPreference',
+  'seatPreferenceDetails',
   'autoMuck',
   'updatePlayerNotes',
 ]
@@ -51,7 +51,7 @@ const getPostBlindStatus = (response: any) => {
   return 0
 }
 
-const gameInitData = response => {
+const getGameInitData = response => {
   if (!response || !response.spectators || !response.spectators.details) return {}
 
   const spectators: any = Object.values(response.spectators.details)
@@ -104,11 +104,12 @@ const getRoomSpecs = (response) => {
 }
 
 const getThemeEngineObject = response => {
-  const res = {}
-  response &&
-    params.forEach(ele => {
-      res[ele] = response[ele]
-    })
+  const res: any = {}
+
+  response && params.forEach(ele => {
+    res[ele] = response[ele]
+  })
+
   return { themeEngineDetails: res }
 }
 
@@ -212,19 +213,13 @@ function getRemainingTime(response) {
 
 const getWaitingList = response => {
   if (!response) {
-    return {
-      waitingListUserIds: [],
-      waitingListEnabled: false,
-    }
+    return { waitingListUserIds: [], waitingListEnabled: false }
   }
-  return {
-    waitingListUserIds: response.waitingListUserId,
-    waitingListEnabled: response.waitingList,
-  }
+  return { waitingListUserIds: response.waitingListUserId, waitingListEnabled: response.waitingList }
 }
 
 function getInitData(this: TableConnector, response, gameType) {
-  if (!response) return true
+  if (!response) return {}
 
   const playerState = { seatId: Number(response.tableIndex), status: 0 }
 
@@ -232,28 +227,63 @@ function getInitData(this: TableConnector, response, gameType) {
   const nonRitTableCards = (response.timerResponse && util.splitCardsUtil(response.timerResponse.dealerCards)) || []
   const allTableCards = ritTableCards.concat(nonRitTableCards)
 
-  const dealCards = getDealCards(response)
+  // All data which contains the current state of game table
 
-  this.emit('seatInfo', util.getSeatInfo(response.spectators))
-  this.emit('roomSpecs', getRoomSpecs(response))
-  this.emit('themeEngine', getThemeEngineObject(response.themeEngineObject))
-  this.emit('gameInitData', gameInitData(response))
-  this.emit('potInfo', getPotInfo(response))
-  this.emit('totalPotInfo', util.getTotalPotInfo(response))
-  this.emit('waitListStatus', getWaitingList(response))
+  const seatInfo = util.getSeatInfo(response.spectators)
+  const roomSpecs = getRoomSpecs(response)
+  const themeEngine = getThemeEngineObject(response.themeEngineObject)
+  const gameInitData = getGameInitData(response)
+  const potInfo = getPotInfo(response)
+  const totalPotInfo = util.getTotalPotInfo(response)
+  const waitListStatus = getWaitingList(response)
 
-  response.spectators && this.emit('tableChips', getTableChips(response.spectators.details))
+  const tableChips = response.spectators ? getTableChips(response.spectators.details) : null
 
-  response.timerResponse && response.spectators && this.emit('showStaticBackCards', getStaticBackCards(response.spectators.details, response.gameId))
-  response.spectators && response.spectators.dealerCards && this.emit('staticTableCards', { cards: allTableCards })
-  dealCards.seatIndices.length && this.emit('dealCards', dealCards)
+  const playerStateChange = response.playerInGame ? playerState : null
+  const sitOutDetails = response.sitOutCheckBox ? getSitOutDetails(response.sitOutCheckBox) : null
 
-  response.playerInGame && this.emit('playerStateChange', playerState)
-  response.timerResponse && this.emit('showSpinner', getRemainingTime(response.timerResponse))
+  const dealCardsDetails = getDealCards(response)
+  const dealCards = dealCardsDetails.seatIndices.length ? getDealCards(response) : null
+  const timerDetails = response.timerResponse ? getRemainingTime(response.timerResponse) : null
 
-  response.sitOutCheckBox && this.emit('sitOutDetails', getSitOutDetails(response.sitOutCheckBox))
+  const showStaticBackCards = response.timerResponse && response.spectators ? getStaticBackCards(response.spectators.details, response.gameId) : null
+  const staticTableCards = response.spectators && response.spectators.dealerCards ? { cards: allTableCards } : null
 
-  return true
+  // TODO: Remove below events once integrated with poker-table-view model
+
+  this.emit('seatInfo', seatInfo)
+  this.emit('roomSpecs', roomSpecs)
+  this.emit('themeEngine', themeEngine)
+  this.emit('gameInitData', gameInitData)
+  this.emit('potInfo', potInfo)
+  this.emit('totalPotInfo', totalPotInfo)
+  this.emit('waitListStatus', waitListStatus)
+
+  response.spectators && this.emit('tableChips', tableChips)
+  response.timerResponse && response.spectators && this.emit('showStaticBackCards', showStaticBackCards)
+  response.spectators && response.spectators.dealerCards && this.emit('staticTableCards', staticTableCards)
+  dealCardsDetails.seatIndices.length && this.emit('dealCards', dealCardsDetails)
+  response.playerInGame && this.emit('playerStateChange', playerStateChange)
+  response.timerResponse && this.emit('showSpinner', timerDetails)
+  response.sitOutCheckBox && this.emit('sitOutDetails', sitOutDetails)
+
+  return {
+    seatInfo,
+    roomSpecs,
+    themeEngine,
+    gameInitData,
+    potInfo,
+    totalPotInfo,
+    waitListStatus,
+    tableChips,
+    showStaticBackCards,
+    staticTableCards,
+    playerStateChange,
+    sitOutDetails,
+    dealCardsDetails,
+    dealCards,
+    timerDetails,
+  }
 }
 
 async function init(this: TableConnector, roomId, tournamentId, serverId, gameType) {
@@ -271,7 +301,7 @@ async function init(this: TableConnector, roomId, tournamentId, serverId, gameTy
   }
 
   const response = await this._socket.emitAsync('request', request)
-  getInitData.call(this, response.classObj, gameType)
+  return getInitData.call(this, response.classObj, gameType)
 }
 
 export default {

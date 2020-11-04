@@ -1,15 +1,6 @@
 import { TableConnector } from '../../connector'
 
-async function setWaitForBigBlindState(
-  this: TableConnector,
-  roomId,
-  tournamentId,
-  serverId,
-  status,
-  tableIndex,
-  isAutoPost,
-  gameType,
-) {
+async function setWaitForBigBlindState(this: TableConnector, roomId, tournamentId, serverId, status, tableIndex, isAutoPost, gameType,) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -25,7 +16,24 @@ async function setWaitForBigBlindState(
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handlePostBBDetails = (data: any) => {
+      clearTimeout(timeout)
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('autoPostBB', handlePostBBDetails)
+
+      reject(new Error('Auto post BB details not received!'))
+    }, 5000)
+
+    this.once('autoPostBB', handlePostBBDetails)
+  })
 }
 
 function getBlindState(response) {
@@ -52,5 +60,5 @@ export default {
     triggerAction: 'WaitBBStateResponse',
     mobxEventName: 'playerStateChange',
     processMethod: getPlayerState,
-  }],
+  }]
 }

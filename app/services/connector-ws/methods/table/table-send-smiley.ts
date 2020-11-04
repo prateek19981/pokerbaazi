@@ -14,16 +14,28 @@ async function sendSmiley(this: TableConnector, roomId, smileyId, gameType) {
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handleShowSmileyDetails = (data: any) => {
+      clearTimeout(timeout)
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('showSmiley', handleShowSmileyDetails)
+
+      reject(new Error('Smiley details not received!'))
+    }, 5000)
+
+    this.once('showSmiley', handleShowSmileyDetails)
+  })
 }
 
 function getSmileyDetails(response) {
-  if (!response) {
-    return {
-      smileyId: -1,
-      smileySeatId: -1,
-    }
-  }
+  if (!response) return { smileyId: -1, smileySeatId: -1 }
 
   return {
     smileyId: Number(response.smilyId),
@@ -37,5 +49,5 @@ export default {
     triggerAction: 'SmilyResponse',
     mobxEventName: 'showSmiley',
     processMethod: getSmileyDetails,
-  }],
+  }]
 }

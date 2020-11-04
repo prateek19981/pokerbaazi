@@ -3,5 +3,5 @@ export default {
     triggerAction: 'UserSeatActionResponse:reservedtimeraction',
     mobxEventName: 'reservedTimerAction',
     processMethod: null,
-  }],
+  }]
 }

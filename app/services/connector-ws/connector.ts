@@ -225,6 +225,20 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     })
   }
 
+  connectSocket(url, params) {
+    return new Promise((resolve, reject) => {
+      if (!this._socket || !this._socket.connected) {
+        const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
+        socket.on('connect', () => {
+          // this.emit('connected')
+          this._socket = socket
+          resolve(this._socket)
+        })
+        socket.on('error', err => reject(err))
+      } else resolve(this._socket)
+    })
+  }
+
   closeSocket() {
     const socket = this._socket
     this._socket = null

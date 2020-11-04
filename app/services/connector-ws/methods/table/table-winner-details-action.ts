@@ -207,5 +207,5 @@ export default {
     triggerAction: 'WinnerResponse',
     mobxEventName: 'openCards',
     processMethod: getOpenCards,
-  }],
+  }]
 }

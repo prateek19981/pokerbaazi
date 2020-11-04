@@ -29,7 +29,12 @@ async function getUserTopUpAvailability(this: TableConnector, roomId, index, ove
   }
 
   const response = await this._socket.emitAsync('request', request)
+
+  // TODO: Remove below events once integrated with poker-table-view model
+
   this.emit('topUpAvailability', getTopUpAvailabilityData(response.classObj))
+
+  return getTopUpAvailabilityData(response.classObj)
 }
 
 export default {
@@ -38,5 +43,5 @@ export default {
     triggerAction: 'topUpLoadResponse',
     mobxEventName: 'topUpAvailability',
     processMethod: getTopUpAvailabilityData,
-  }],
+  }]
 }

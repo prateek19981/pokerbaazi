@@ -12,8 +12,26 @@ async function logout(this: LobbyConnector) {
     },
   }
 
-  await this._socket.emitAsync('request', request)
-  this.closeSocket()
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handleLogout = (data: any) => {
+      clearTimeout(timeout)
+      this.closeSocket()
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('logout', handleLogout)
+
+      reject(new Error('Logout failed!'))
+    }, 5000)
+
+    this.once('logout', handleLogout)
+  })
+
 }
 
 function logoutResponseHandler(data) {
@@ -26,5 +44,5 @@ export default {
     triggerAction: 'LogoutResponse',
     mobxEventName: 'logout',
     processMethod: logoutResponseHandler,
-  }],
+  }]
 }

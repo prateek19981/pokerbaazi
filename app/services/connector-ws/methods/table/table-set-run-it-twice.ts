@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-const extractInfo = response => {
+const getRitDetails = response => {
   return { runItTwice: response.classObj.rit }
 }
 
@@ -19,7 +19,8 @@ async function setRunItTwice(this: TableConnector, roomId, runItTwice, gameType)
   }
 
   const response = await this._socket.emitAsync('request', request)
-  this.emit('showRit', extractInfo(response))
+  return getRitDetails(response)
+  // this.emit('showRit', getRitDetails(response))
 }
 
 export default {

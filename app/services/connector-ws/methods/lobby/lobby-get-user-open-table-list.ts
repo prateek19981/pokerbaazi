@@ -29,7 +29,7 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
     },
   }
 
-  const result = new Promise((resolve, reject) => {
+  return new Promise((resolve, reject) => {
 
     this._socket.emitAsync('request', request).catch()
 
@@ -55,9 +55,8 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
       this.off('userOpenTableList', handleUserOpenTableList)
       this.off('userOpenOfcTableList', handleUserOpenOfcTableList)
 
-      // TODO: Replace with a rejection once this is in prod.
-      // reject(new Error('Played table response not received!'))
-      resolve([])
+      reject(new Error('Played table response not received!'))
+      // resolve([])
 
     }, 5000)
 
@@ -66,7 +65,6 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
 
   })
 
-  return result
 }
 
 export default {
@@ -79,5 +77,5 @@ export default {
     triggerAction: 'OfcCashGamePlayedTablesResponse',
     mobxEventName: 'userOpenOfcTableList',
     processMethod: userOpenTableListHandler,
-  }],
+  }]
 }

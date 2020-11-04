@@ -1,6 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
 import { HomeTourneysListItemModel } from './home-tourneys-list-item'
-// import { Tourneys } from '../tourneys'
 import { lobbyType, tourneyType } from '../constants'
 import { defaultFilterValues, HomeTourneysFilterModel } from './home-tourneys-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
@@ -96,7 +95,9 @@ export const HomeTourneysListModel = types
     },
 
     fetch: flow(function*() {
-      yield self.env.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
+      const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
+      // @ts-ignore
+      self.setList(response)
     }),
 
   }))
@@ -105,9 +106,9 @@ export const HomeTourneysListModel = types
       self.isLoading = true
       self.isTimeoutError = false
 
-      const groupListListener = data => {
-        self.setList(data)
-      }
+      // const groupListListener = data => {
+      //   self.setList(data)
+      // }
 
       const refreshTourneyListListener = data => {
         self.updateList(data)
@@ -115,12 +116,12 @@ export const HomeTourneysListModel = types
 
       const unsubscribe = () => {
         if (self.env.lobbyConnector) {
-          self.env.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
+          // self.env.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
           self.env.lobbyConnector.removeListener('refreshTourneyList', refreshTourneyListListener)
         }
       }
 
-      self.env.lobbyConnector.once('tourneyGroupListResponse', groupListListener)
+      // self.env.lobbyConnector.once('tourneyGroupListResponse', groupListListener)
       self.env.lobbyConnector.on('refreshTourneyList', refreshTourneyListListener)
       yield self.fetch()
 

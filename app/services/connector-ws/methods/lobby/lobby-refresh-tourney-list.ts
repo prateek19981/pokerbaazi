@@ -21,5 +21,5 @@ export default {
     triggerAction: 'TournamentRoomRefreshResponse',
     mobxEventName: 'refreshTourneyList',
     processMethod: getRefreshedTourneyList,
-  }],
+  }]
 }

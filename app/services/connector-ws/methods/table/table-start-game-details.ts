@@ -101,5 +101,5 @@ export default {
     triggerAction: 'StartGameResponse',
     mobxEventName: 'flopValue',
     processMethod: util.flopValueHandler,
-  }],
+  }]
 }

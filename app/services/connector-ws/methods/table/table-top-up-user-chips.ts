@@ -14,7 +14,24 @@ async function topUpUserChips(this: TableConnector, roomId, topUpAmount, gameTyp
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handleTopUpDetails = (data: any) => {
+      clearTimeout(timeout)
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('topUpDetails', handleTopUpDetails)
+
+      reject(new Error('Top up details not received!'))
+    }, 5000)
+
+    this.once('topUpDetails', handleTopUpDetails)
+  })
 }
 
 function getTopUpDetails(response) {
@@ -34,5 +51,5 @@ export default {
     triggerAction: 'TopupResponse',
     mobxEventName: 'topUpDetails',
     processMethod: getTopUpDetails,
-  }],
+  }]
 }

@@ -5,5 +5,5 @@ export default {
     triggerAction: 'RoomRefreshResponse',
     mobxEventName: 'refreshCashGameGroup',
     processMethod: parseCashGameGroupListData,
-  }],
+  }]
 }

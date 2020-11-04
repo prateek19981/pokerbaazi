@@ -15,7 +15,8 @@ async function rejoinTourneyTable(this: LobbyConnector, tournamentId, gameType) 
   }
 
   const response = await this._socket.emitAsync('request', request)
-  this.emit('joinTourneyTableResponse', response)
+  return response
+  // this.emit('joinTourneyTableResponse', response)
 }
 
 export default {

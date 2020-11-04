@@ -3,5 +3,5 @@ export default {
     triggerAction: 'NextRoundResponse',
     mobxEventName: 'gameReady',
     processMethod: null,
-  }],
+  }]
 }

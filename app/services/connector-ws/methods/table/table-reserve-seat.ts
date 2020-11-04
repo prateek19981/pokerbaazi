@@ -17,7 +17,24 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handleReserveSeatDetails = (data: any) => {
+      clearTimeout(timeout)
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('reserveSeat', handleReserveSeatDetails)
+
+      reject(new Error('Reserve seat details not received!'))
+    }, 5000)
+
+    this.once('reserveSeat', handleReserveSeatDetails)
+  })
 }
 
 function getReservedSeatDetails(response) {
@@ -76,5 +93,5 @@ export default {
     triggerAction: 'UserSeatActionResponse:reservedaction',
     mobxEventName: 'playerStateChange',
     processMethod: getPlayerState,
-  }],
+  }]
 }

@@ -14,7 +14,24 @@ async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handleWaitingListDetails = (data: any) => {
+      clearTimeout(timeout)
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('waitListStatus', handleWaitingListDetails)
+
+      reject(new Error('Waiting list details not received!'))
+    }, 5000)
+
+    this.once('waitListStatus', handleWaitingListDetails)
+  })
 }
 
 const getWaitingList = (response) => {
@@ -36,5 +53,5 @@ export default {
     triggerAction: 'WaitingListResponse',
     mobxEventName: 'waitListStatus',
     processMethod: getWaitingList,
-  }],
+  }]
 }

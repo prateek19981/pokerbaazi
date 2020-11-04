@@ -26,5 +26,5 @@ export default {
     triggerAction: 'TournamentGamePlayedTablesResponse',
     mobxEventName: 'userTourneyTableList',
     processMethod: userTourneyTableListHandler,
-  }],
+  }]
 }

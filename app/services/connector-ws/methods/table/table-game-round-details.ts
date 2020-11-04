@@ -88,5 +88,5 @@ export default {
     triggerAction: 'RoundResponse',
     mobxEventName: 'flopValue',
     processMethod: getFlopValue,
-  }],
+  }]
 }

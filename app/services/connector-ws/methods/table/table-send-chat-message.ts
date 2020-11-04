@@ -14,7 +14,24 @@ async function sendChatMessage(this: TableConnector, roomId, message, gameType) 
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handleChatMessageDetails = (data: any) => {
+      clearTimeout(timeout)
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('showChatMessage', handleChatMessageDetails)
+
+      reject(new Error('Chat message details not received!'))
+    }, 5000)
+
+    this.once('showChatMessage', handleChatMessageDetails)
+  })
 }
 
 function chatMessageDetails(response) {
@@ -36,5 +53,5 @@ export default {
     triggerAction: 'ChatMessageResponse',
     mobxEventName: 'showChatMessage',
     processMethod: chatMessageDetails,
-  }],
+  }]
 }

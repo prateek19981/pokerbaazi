@@ -17,5 +17,5 @@ export default {
     triggerAction: 'TournamentInfoResponse',
     mobxEventName: 'tournamentStakeDetails',
     processMethod: getTourneyStakeDetails,
-  }],
+  }]
 }

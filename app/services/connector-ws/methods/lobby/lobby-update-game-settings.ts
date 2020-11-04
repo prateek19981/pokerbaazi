@@ -4,17 +4,7 @@ function getGameSettings(response) {
   if (!response) return {}
 
   function getGameSettingsParams() {
-    return [
-      'avatarImage',
-      'soundType',
-      'backGroundType',
-      'tableType',
-      'backCardType',
-      'frontCardType',
-      'showBBDetails',
-      'showHandStrength',
-      'autoMuck',
-    ]
+    return ['avatarImage', 'soundType', 'backGroundType', 'tableType', 'backCardType', 'frontCardType', 'showBBDetails', 'showHandStrength', 'autoMuck']
   }
 
   const res: any = {}
@@ -54,7 +44,24 @@ async function updateGameSettings(this: LobbyConnector, config, gameType) {
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handleGameSettings = (data: any) => {
+      clearTimeout(timeout)
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('updatedGameSettings', handleGameSettings)
+
+      reject(new Error('Game settings not received!'))
+    }, 5000)
+
+    this.once('updatedGameSettings', handleGameSettings)
+  })
 }
 
 export default {
@@ -63,5 +70,5 @@ export default {
     triggerAction: 'ThemeEngineResponse',
     mobxEventName: 'updatedGameSettings',
     processMethod: getGameSettings,
-  }],
+  }]
 }

@@ -1,7 +1,6 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { TourneyConnector } from '@services'
-import { getGameVariant } from '../../utils/game'
 import { Alert } from 'react-native'
 
 const initialState = {
@@ -48,69 +47,10 @@ const initialState = {
   parentTourneyDetails: [],
   winnerList: [],
 }
-export const ParentTourneyModel = types.model('ParentTourney').props({
-  tourneyPlayerCount: types.number,
-  tourneyWinAmount: types.number,
-  tourneyStatus: types.number,
-  buyIn: types.number,
-  entryFee: types.number,
-  tourneyName: types.string,
-  tourneyStartTime: types.number,
-  serverURL: types.string,
-  serverId: types.string,
-  tourneyId: types.number,
-})
-
-export const TourneyPlayerEntryModel = types.model('TourneyPlayerEntry').props({
-  rank: types.maybeNull(types.number),
-  userName: types.maybeNull(types.string),
-  walletAmount: types.maybeNull(types.number),
-  bountyAmount: types.maybeNull(types.number),
-  status: types.maybeNull(types.number),
-})
-
-export const TourneyPrizeModel = types.model('MainTourneyDetails').props({
-  label: types.number,
-  value: types.string,
-  visible: types.boolean,
-})
-
-export const StakeDetailsModel = types.model('StakeDetails').props({
-  level: types.number,
-  levelPeriod: types.number,
-  smallBlind: types.number,
-  bigBlind: types.number,
-  ante: types.number,
-})
-
-export const TourneyTableModel = types.model('TourneyTable').props({
-  playerCount: types.number,
-  status: types.number,
-  maxStake: types.number,
-  minStake: types.number,
-  tournamentId: types.number,
-  tableId: types.number,
-  tableName: types.string,
-})
-
-export const WinnerListModel = types.model('WinnerList').props({
-  rank: types.number,
-  playerName: types.maybe(types.string),
-  winAmount: types.string,
-})
 
 export const HomeTourneysDetailsModel = types
   .model('MainTourneyDetails')
   .extend(withEnvironment)
-  .props({
-    // playerEntriesList: types.optional(types.array(TourneyPlayerEntryModel), []),
-    // tableList: types.optional(types.array(TourneyTableModel), []),
-    // satelliteTourneyList: types.optional(types.array(ParentTourneyModel), []),
-    // prizeList: types.optional(types.array(TourneyPrizeModel), []),
-    // stakeDetails: types.optional(types.array(StakeDetailsModel), []),
-    // parentTourneyDetails: types.optional(types.array(ParentTourneyModel), []),
-    // winnerList: types.optional(types.maybeNull(types.array(WinnerListModel)), []),
-  })
   .volatile(self => initialState)
   .views(self => ({
     get isVisible() {
@@ -143,14 +83,15 @@ export const HomeTourneysDetailsModel = types
     let tourneyConnector: TourneyConnector
     return {
 
-      afterCreate: () => {
-        // initialState = getSnapshot(self)
-      },
+      // afterCreate: () => {
+      //   // initialState = getSnapshot(self)
+      // },
 
       subscribe: flow(function* (tournamentId, serverId, gameType, serverUrl) {
         self.isLoading = true
 
         tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
+
         const stakeDetailsListener = data => {
           self.setData(data)
         }
@@ -169,7 +110,8 @@ export const HomeTourneysDetailsModel = types
         tourneyConnector.on('MainTourneyDetailsResponse', mainTourneyDetailsListener)
 
         yield tourneyConnector.getSocket()
-        yield tourneyConnector.getDetails(tournamentId, serverId, gameType)
+        const response = yield tourneyConnector.getDetails(tournamentId, serverId, gameType)
+        self.setData(response)
 
         return unsubscribe
       }),
@@ -179,18 +121,19 @@ export const HomeTourneysDetailsModel = types
 
         self.isRegistrationDone = true
 
-        const tourneyRegListener = data => {
-          self.setRegStatus(data)
-        }
+        // const tourneyRegListener = data => {
+        //   self.setRegStatus(data)
+        // }
 
-        tourneyConnector.once('tourneyRegStatus', tourneyRegListener)
-        yield tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
+        // tourneyConnector.once('tourneyRegStatus', tourneyRegListener)
+        const response = yield tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
+        self.setRegStatus(response)
 
-        const unsubscribe = () => {
-          tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
-        }
+        // const unsubscribe = () => {
+        //   tourneyConnector.removeListener('tourneyRegStatus', tourneyRegListener)
+        // }
 
-        return unsubscribe
+        // return unsubscribe
       }),
 
       observeTable: flow(function* (roomId?: string) {

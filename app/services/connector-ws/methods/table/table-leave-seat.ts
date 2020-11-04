@@ -15,15 +15,30 @@ async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  return new Promise((resolve, reject) => {
+    this._socket.emitAsync('request', request).catch()
+
+    let timeout = null
+
+    const handleUserLeaveSeatDetails = (data: any) => {
+      clearTimeout(timeout)
+      resolve(data)
+    }
+
+    timeout = setTimeout(() => {
+      this.off('leaveSeat', handleUserLeaveSeatDetails)
+
+      reject(new Error('User leave details not received!'))
+    }, 5000)
+
+    this.once('leaveSeat', handleUserLeaveSeatDetails)
+  })
 }
 
 export function getUserLeaveSeatDetails(response) {
   if (!response) return {}
 
-  return {
-    seatId: response.tableIndex,
-  }
+  return { seatId: response.tableIndex }
 }
 
 export default {
@@ -32,5 +47,5 @@ export default {
     triggerAction: 'UserStandActionResponse',
     mobxEventName: 'leaveSeat',
     processMethod: getUserLeaveSeatDetails,
-  }],
+  }]
 }

@@ -22,7 +22,12 @@ async function setUserShowCard(this: TableConnector, roomId, showCardNo1, showCa
   }
 
   const response = await this._socket.emitAsync('request', request)
+
+  // TODO: Remove below events once integrated with poker-table-view model
+
   this.emit('showCards', getUserShowCardsDetails(response.classObj))
+
+  return getUserShowCardsDetails(response.classObj)
 }
 
 export default {

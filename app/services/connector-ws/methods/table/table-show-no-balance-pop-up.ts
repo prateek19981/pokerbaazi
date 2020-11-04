@@ -14,7 +14,8 @@ async function showNoBalancePopUp(this: TableConnector, roomId, gameType) {
   }
 
   const response = await this._socket.emitAsync('request', request)
-  this.emit('showRebuy', response)
+  return response
+  // this.emit('showRebuy', response)
 }
 
 const getNoBalancePopUpDetails = response => {
@@ -30,5 +31,5 @@ export default {
     triggerAction: 'BurstPopupResponse',
     mobxEventName: 'showRebuy',
     processMethod: getNoBalancePopUpDetails,
-  }],
+  }]
 }

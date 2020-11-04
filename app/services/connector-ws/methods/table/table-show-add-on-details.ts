@@ -17,5 +17,5 @@ export default {
     triggerAction: 'AddonAutoButtonShowHideResponse',
     mobxEventName: 'showAddOnDetails',
     processMethod: getAddOnDetails,
-  }],
+  }]
 }

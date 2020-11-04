@@ -76,5 +76,5 @@ export default {
     triggerAction: 'SpectatorResponse',
     mobxEventName: 'flopValue',
     processMethod: util.flopValueHandler,
-  }],
+  }]
 }
