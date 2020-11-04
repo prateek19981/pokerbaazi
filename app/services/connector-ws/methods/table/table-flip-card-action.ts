@@ -1,4 +1,4 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 
 function getFlipCardsDetails(response) {
   if (!response || !response.flipPlayerCards) return { cards: [] }

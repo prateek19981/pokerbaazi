@@ -1,6 +1,6 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
-import { TourneyConnector } from '@services'
+import { TourneyTableConnector } from '@services'
 import { Alert } from 'react-native'
 
 const initialState = {
@@ -80,14 +80,14 @@ export const HomeTourneysDetailsModel = types
     },
   }))
   .actions(self => {
-    let tourneyConnector: TourneyConnector
+    let tourneyConnector: TourneyTableConnector
     return {
 
       // afterCreate: () => {
       //   // initialState = getSnapshot(self)
       // },
 
-      subscribe: flow(function* (tournamentId, serverId, gameType, serverUrl) {
+      subscribe: flow(function*(tournamentId, serverId, gameType, serverUrl) {
         self.isLoading = true
 
         tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
@@ -116,7 +116,7 @@ export const HomeTourneysDetailsModel = types
         return unsubscribe
       }),
 
-      setTourneyRegistration: flow(function* (action, tournamentId, serverId, gameType, serverUrl) {
+      setTourneyRegistration: flow(function*(action, tournamentId, serverId, gameType, serverUrl) {
         tourneyConnector = self.env.lobbyConnector.getTourneyConnector(tournamentId, serverId, serverUrl)
 
         self.isRegistrationDone = true
@@ -136,7 +136,7 @@ export const HomeTourneysDetailsModel = types
         // return unsubscribe
       }),
 
-      observeTable: flow(function* (roomId?: string) {
+      observeTable: flow(function*(roomId?: string) {
         const tables = self.tableList.filter(table => roomId ? (table.tableId === roomId) : table.playerCount)
         const table = tables[Math.floor(Math.random() * tables.length)]
         if (table) {
@@ -162,7 +162,7 @@ export const HomeTourneysDetailsModel = types
         }
       }),
 
-      joinMyTable: flow(function* (tournamentId: number, gameType: number) {
+      joinMyTable: flow(function*(tournamentId: number, gameType: number) {
         const tableInfo = yield tourneyConnector.reJoinTable(tournamentId, gameType)
         const { id, roomId, serverId, lobbyId, serverURL, gameId, maxPlayers } = tableInfo || {}
         if (maxPlayers && maxPlayers <= 8) {

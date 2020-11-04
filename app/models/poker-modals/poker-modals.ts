@@ -108,7 +108,7 @@ export const PokerModalsModel = types
 
     setShowPokerMenu: (value) => { self.showPokerMenu = value ? {} : null },
 
-    setShowChatDrawer: (value) => { self.showChatDrawer = value ? {} : null },
+    setShowChatSidebar: (value) => { self.showChatDrawer = value ? {} : null },
 
     setShowMiniTourneyLobby: (value) => { self.showMiniTourneyLobby = value ? {} : null },
 

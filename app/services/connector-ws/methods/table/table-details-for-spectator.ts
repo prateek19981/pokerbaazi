@@ -1,4 +1,4 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 
 function getNumberOfCards(res: any) {
   if (!res.details) return 0
@@ -66,12 +66,12 @@ export default {
   },
   {
     triggerAction: 'SpectatorResponse',
-    mobxEventName: 'totalPotInfo',
+    mobxEventName: 'potInfo',
     processMethod: getTotalPotInfo,
   }, {
     triggerAction: 'SpectatorResponse',
     mobxEventName: 'tableChips',
-    processMethod: util.getTableChips,
+    processMethod: util.getTableChipsDetails,
   }, {
     triggerAction: 'SpectatorResponse',
     mobxEventName: 'flopValue',

@@ -47,7 +47,6 @@ export const ROOM_DETAILS = 'roomDetails'
 export const GAME_INIT = 'gameInit'
 export const SEAT_INFO = 'seatInfo'
 export const POT_INFO = 'potInfo'
-export const TOTAL_POT_INFO = 'totalPotInfo'
 export const SEAT = 'seat'
 export const GAME_START = 'gameStart'
 export const HOLE_CARDS = 'holeCards'
@@ -57,7 +56,7 @@ export const DEALER_CARDS = 'dealerCards'
 export const WINNER_INFO = 'winnerInfo'
 export const GAME_READY = 'gameReady'
 export const HAND_STRENGTH = 'handStrengthDetails'
-export const WAIT_LIST_STATUS = 'waitListStatus'
+export const WAIT_LIST_STATUS = 'waitingList'
 export const PLAYER_INFO = 'playerInfo'
 export const REQUEST_STATUS = 'requestStatus'
 export const RESERVE_SEAT = 'reserveSeat'
@@ -80,7 +79,7 @@ export const STRADDLE = 'straddle'
 export const JOIN = 'join'
 export const QUIT_TABLE = 'quitTable'
 export const ROOM_DATA = 'roomData'
-export const ROOM_SPECS = 'roomSpecs'
+export const ROOM_SPECS = 'roomInfo'
 export const THEME_ENGINE = 'themeEngine'
 export const INITIAL = 'initial'
 export const STOP_SPINNER = 'stopSpinner'
@@ -138,7 +137,6 @@ export const events = [
   JOIN,
   ROOM_SPECS,
   THEME_ENGINE,
-  TOTAL_POT_INFO,
   INITIAL,
   STOP_SPINNER,
   COLLECT_TABLE_CHIPS,

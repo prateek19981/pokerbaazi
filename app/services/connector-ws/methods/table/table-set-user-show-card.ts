@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { RegularTableConnector } from '../../connector'
 
 const getUserShowCardsDetails = response => {
   if (!response) return []
@@ -6,7 +6,7 @@ const getUserShowCardsDetails = response => {
   return [response.showCardNo1, response.showCardNo2, response.showCardNo3, response.showCardNo4, response.showCardNo5]
 }
 
-async function setUserShowCard(this: TableConnector, roomId, showCardNo1, showCardNo2, gameType) {
+async function setUserShowCard(this: RegularTableConnector, roomId, showCardNo1, showCardNo2, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

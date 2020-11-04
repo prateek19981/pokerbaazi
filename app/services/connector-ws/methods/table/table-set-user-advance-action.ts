@@ -1,6 +1,6 @@
-import { TableConnector } from '../../connector'
+import { RegularTableConnector } from '../../connector'
 
-async function setUserAdvanceAction(this: TableConnector, roomId, checkKey, betAmount, gameType) {
+async function setUserAdvanceAction(this: RegularTableConnector, roomId, checkKey, betAmount, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

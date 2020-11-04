@@ -1,7 +1,7 @@
-import * as util from '../../utils/util-functions'
-import { TableConnector } from '../../connector'
+import * as util from './utils'
+import { RegularTableConnector } from '../../connector'
 
-async function gameRaiseAction(this: TableConnector, roomId, betAmount, gameType) {
+async function gameRaiseAction(this: RegularTableConnector, roomId, betAmount, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -39,8 +39,8 @@ export default {
   requestMethod: gameRaiseAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Raise',
-    mobxEventName: 'totalPotInfo',
-    processMethod: util.getTotalPotInfo,
+    mobxEventName: 'potInfo',
+    processMethod: util.getPotInfo,
   }, {
     triggerAction: 'UserButtonActionResponse:Raise',
     mobxEventName: 'lastUserTurnDetails',

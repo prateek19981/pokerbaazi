@@ -1,4 +1,4 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 
 function getPostBlindStatus(response: any) {
   if (!response.autoPostBB) return 0
@@ -91,12 +91,12 @@ export default {
     processMethod: getSeatIndices,
   }, {
     triggerAction: 'StartGameResponse',
-    mobxEventName: 'totalPotInfo',
+    mobxEventName: 'potInfo',
     processMethod: getTotalPotInfo,
   }, {
     triggerAction: 'StartGameResponse',
     mobxEventName: 'tableChips',
-    processMethod: util.getTableChips,
+    processMethod: util.getTableChipsDetails,
   }, {
     triggerAction: 'StartGameResponse',
     mobxEventName: 'flopValue',

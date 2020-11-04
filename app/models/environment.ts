@@ -1,4 +1,4 @@
-import { Api } from '../services/api'
+import { LoginApi } from '../services/login-api'
 import { LobbyConnector, LoginConnector } from '../services/connector-ws'
 import config from '@config'
 
@@ -6,14 +6,13 @@ const ReactotronDev = __DEV__ && require('../services/reactotron').Reactotron
 
 export class Environment {
   reactotron: typeof ReactotronDev
-  api: Api
+  loginApi: LoginApi
   loginConnector: LoginConnector
   lobbyConnector: LobbyConnector
 
   constructor() {
     if (__DEV__) this.reactotron = new ReactotronDev()
-    this.api = new Api(config)
-    this.loginConnector = new LoginConnector(config)
+    this.loginApi = new LoginApi(config)
   }
 
   getLoginConnector() {
@@ -38,6 +37,6 @@ export class Environment {
 
   async setup() {
     if (__DEV__) await this.reactotron.setup()
-    await this.api.setup()
+    await this.loginApi.setup()
   }
 }

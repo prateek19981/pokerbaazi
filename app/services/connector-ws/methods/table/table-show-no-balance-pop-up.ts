@@ -1,6 +1,6 @@
-import { TableConnector } from '../../connector'
+import { RegularTableConnector } from '../../connector'
 
-async function showNoBalancePopUp(this: TableConnector, roomId, gameType) {
+async function showNoBalancePopUp(this: RegularTableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

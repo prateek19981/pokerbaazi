@@ -14,8 +14,8 @@ export const useGameModals = function(table) {
   const store = useStores()
   const {
     roomId: tableId,
-    isConnected,
-    isInitialized,
+    connected,
+    initialized,
     isSeated,
     isPlaying,
     isFolded,
@@ -157,7 +157,7 @@ export const useGameModals = function(table) {
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
-  const renderModals = useCallback(() => (
+  const cachedModals = useMemo(() => (
     <>
       <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table}/>
       <PokerModalJoinWaitingList ref={joinWaitingList} table={table}/>
@@ -171,6 +171,6 @@ export const useGameModals = function(table) {
   return {
     testBuyInModal,
     testUserTurnModal,
-    renderModals,
+    renderModals: () => cachedModals,
   }
 }

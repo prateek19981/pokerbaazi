@@ -1,4 +1,4 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 
 const getUserTurnDetails = response => {
   if (!response) return null
@@ -23,7 +23,7 @@ export default {
   responseHandlers: [{
     triggerAction: 'TimeRemainResponse',
     mobxEventName: 'showSpinner',
-    processMethod: util.getRemainingTime,
+    processMethod: util.getRemainingTimeUserTurn,
   }, {
     triggerAction: 'TimeRemainResponse',
     mobxEventName: 'userTurnDetails',

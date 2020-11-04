@@ -19,12 +19,14 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
   },
+
   LogoText: {
     color: colors.palette.black,
     fontFamily: fonts.medium,
     fontSize: 24,
     lineHeight: 32,
   },
+
   LogoTextSuper: {
     color: colors.palette.black,
     fontFamily: fonts.medium,
@@ -35,15 +37,18 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
   },
+
   VersionBug: {
     marginTop: 24,
     marginBottom: 16,
   },
+
   VersionLabel: {
     color: colors.palette.lightGrey,
     fontFamily: fonts.regular,
     lineHeight: 24,
   },
+
   VersionValue: {
     color: colors.palette.orangeDarker,
     fontFamily: fonts.medium,
@@ -97,6 +102,43 @@ export const styles = StyleSheet.create({
   CardContentArrow: {
     marginTop: 4,
     marginLeft: 24,
+  },
+
+  ClearStore: {
+    width: '100%',
+    alignItems: 'center',
+  },
+
+  ClearStoreButton: {
+    marginTop: 32,
+    flexDirection: 'row',
+  },
+
+  ClearStoreIcon: {
+    marginRight: 6,
+  },
+
+  ClearStoreButtonText: {
+    color: colors.palette.blue,
+  },
+
+  ClearStoreAlert: {
+    position: 'absolute',
+    padding: 16,
+    top: 48,
+    flexDirection: 'row',
+  },
+
+  ClearStoreAlertIcon: {
+    width: 32,
+    height: 32,
+    marginRight: 8,
+  },
+
+  ClearStoreAlertText: {
+    fontSize: 20,
+    lineHeight: 32,
+    color: colors.palette.green22
   },
 
 })

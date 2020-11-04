@@ -40,6 +40,7 @@ const authViews = self => ({
 })
 
 const authSessionActions = self => ({
+
   login: flow(function*(username, password) {
 
     const loginRestApiResponse = yield self.env.api.login(username, password)
@@ -79,9 +80,7 @@ const authSessionActions = self => ({
     self.userId = userId
     self.isLoggedIn = true
     self.autoLogout = false
-
-    // TODO: Can we move this outside of the AuthStore?
-    self.rootStore.PokerTables.getAutoOpenTables()
+    self.isVerified = true
 
     return true
 
@@ -113,10 +112,6 @@ const authSessionActions = self => ({
           self.isLoggedIn = true
           self.autoLogout = false
           self.isVerified = true
-
-          // This call is moved to the auto-load-poker-table componennt
-          // TODO: Can we move this outside of the AuthStore?
-          self.rootStore.PokerTables.getAutoOpenTables()
 
           return true
 

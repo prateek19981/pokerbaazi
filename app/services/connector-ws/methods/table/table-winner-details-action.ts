@@ -1,4 +1,4 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 
 function getWinnerBalance(res) {
   if (!res) return []
@@ -83,8 +83,8 @@ function getWinnerDetails(response) {
       balance: getUserBalance(seatId),
       userBestHand: {
         userCards: getUserCards(Number(id), response),
-        tableCards: response.dealerWinCards ? util.getBestHandOrTableCards('tableCards', response) : null,
-        bestHandCards: response.dealerCards ? util.getBestHandOrTableCards('bestHandCards', response) : null,
+        tableCards: response.dealerWinCards ? util.getBestHandOrTableCards(response, 'tableCards') : null,
+        bestHandCards: response.dealerCards ? util.getBestHandOrTableCards(response, 'bestHandCards') : null,
         handRank: getHandRankAndInfo('handRank'),
         handInfo: getHandRankAndInfo('handInfo'),
       },

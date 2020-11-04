@@ -1,6 +1,6 @@
-import { TableConnector } from '../../connector'
+import { RegularTableConnector } from '../../connector'
 
-async function setAutoReBuy(this: TableConnector, roomId, rebuyTarget, gameType) {
+async function setAutoReBuy(this: RegularTableConnector, roomId, rebuyTarget, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

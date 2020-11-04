@@ -19,7 +19,7 @@ async function logout(this: LobbyConnector) {
 
     const handleLogout = (data: any) => {
       clearTimeout(timeout)
-      this.closeSocket()
+      this.socketClose()
       resolve(data)
     }
 

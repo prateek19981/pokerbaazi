@@ -1,4 +1,4 @@
-import { TableConnector } from '@services'
+import { RegularTableConnector } from '@services'
 
 const getUserStatisticsData = response => {
   if (!response) {
@@ -34,7 +34,7 @@ const getUserStatisticsData = response => {
   }
 }
 
-async function getUserStatistics(this: TableConnector, roomId, gameType) {
+async function getUserStatistics(this: RegularTableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

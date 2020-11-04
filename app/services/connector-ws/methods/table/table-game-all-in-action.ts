@@ -1,11 +1,11 @@
-import * as util from '../../utils/util-functions'
-import { TableConnector } from '../../connector'
+import * as util from './utils'
+import { RegularTableConnector } from '../../connector'
 
 export default {
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:AllIn',
-    mobxEventName: 'totalPotInfo',
-    processMethod: util.getTotalPotInfo,
+    mobxEventName: 'potInfo',
+    processMethod: util.getPotInfo,
   }, {
     triggerAction: 'UserButtonActionResponse:AllIn',
     mobxEventName: 'lastUserTurnDetails',

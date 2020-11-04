@@ -1,6 +1,6 @@
-import { TableConnector } from '../../connector'
+import { RegularTableConnector } from '../../connector'
 
-async function setStraddle(this: TableConnector, roomId, straddle, gameType) {
+async function setStraddle(this: RegularTableConnector, roomId, straddle, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

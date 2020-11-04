@@ -1,44 +1,23 @@
 import { ApiResponse, ApisauceInstance, create } from 'apisauce'
-import { getGeneralApiProblem } from './api-problem'
-import * as Types from './api.types'
+import { getGeneralApiProblem } from './login-api-problem'
+import * as Types from './login-api.types'
 
 export interface ApiConfig {
   API_URL: string
   API_TIMEOUT: number
 }
 
-/**
- * Manages all requests to the API.
- */
-export class Api {
-  /**
-   * The underlying apisauce instance which performs the requests.
-   */
+export class LoginApi {
+
   apisauce: ApisauceInstance
 
-  /**
-   * Configurable options.
-   */
   config: ApiConfig
 
-  /**
-   * Creates the api.
-   *
-   * @param config The configuration to use.
-   */
   constructor(config: ApiConfig) {
     this.config = config
   }
 
-  /**
-   * Sets up the API.  This will be called during the bootup
-   * sequence and will happen before the first React component
-   * is mounted.
-   *
-   * Be as quick as possible in here.
-   */
   setup() {
-    // construct the apisauce instance
     this.apisauce = create({
       baseURL: this.config.API_URL,
       timeout: this.config.API_TIMEOUT,
@@ -48,9 +27,6 @@ export class Api {
     })
   }
 
-  /**
-   * Gets a list of users.
-   */
   async getUsers(): Promise<Types.GetUsersResult> {
     // make the api call
     const response: ApiResponse<any> = await this.apisauce.get(`/users`)
@@ -77,10 +53,6 @@ export class Api {
       return { kind: 'bad-data' }
     }
   }
-
-  /**
-   * Gets a single user by ID
-   */
 
   async getUser(id: string): Promise<Types.GetUserResult> {
     // make the api call
@@ -135,4 +107,5 @@ export class Api {
     }
     return { kind: 'ok' }
   }
+
 }

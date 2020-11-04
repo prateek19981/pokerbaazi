@@ -1,6 +1,6 @@
-import { TableConnector } from '../../connector'
+import { RegularTableConnector } from '../../connector'
 
-async function sendChatMessage(this: TableConnector, roomId, message, gameType) {
+async function sendChatMessage(this: RegularTableConnector, roomId, message, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

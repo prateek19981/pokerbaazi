@@ -1,4 +1,4 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 
 function getPotInfo(response) {
   if (!response) return {}
@@ -38,8 +38,8 @@ function getHandStrengthDetails(response) {
   //     handList.push({
   //       userBestHand: {
   //         userCards: getUserCards(id),
-  //         tableCards: response.dealerWinCards ? util.getBestHandOrTableCards('tableCards', response) : null,
-  //         bestHandCards: response.dealerCards ? util.getBestHandOrTableCards('bestHandCards', response) : null,
+  //         tableCards: response.dealerWinCards ? util.getBestHandOrTableCards(response, 'tableCards') : null,
+  //         bestHandCards: response.dealerCards ? util.getBestHandOrTableCards(response, 'bestHandCards') : null,
   //         handRank: getHandRankAndInfo('handRank'),
   //         handInfo: getHandRankAndInfo('handInfo'),
   //       },

@@ -1,10 +1,10 @@
-import { TableConnector } from '../../connector'
+import { RegularTableConnector } from '../../connector'
 
 const getRitDetails = response => {
   return { runItTwice: response.classObj.rit }
 }
 
-async function setRunItTwice(this: TableConnector, roomId, runItTwice, gameType) {
+async function setRunItTwice(this: RegularTableConnector, roomId, runItTwice, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

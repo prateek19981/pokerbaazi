@@ -1,5 +1,6 @@
 import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
+import { hash } from '@utils'
 
 import loginAuthenticate from './methods/login/login-authenticate'
 
@@ -76,35 +77,14 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
-import { hash } from '@utils'
-import * as Device from 'expo-device'
 
 const DEFAULT_RESPONSE_TIMEOUT = 10000
-const MAX_TABLE_CONNECTIONS = 3
-const MAX_TOURNEY_CONNECTIONS = 3
-const MAX_DELAY_BETWEEN_RESPONSES = 10000
-
-const getUserAgent = () =>
-  `${Device.modelName} ${Device.manufacturer} ${Device.brand} (${Device.osName} ${Device.osVersion}; Build/${Device.osBuildId};)`
-
-const SOCKET_PARAMS = {
-  transports: ['websocket'],
-  multiplex: false,
-  reconnection: true, // whether to reconnect automatically
-  reconnectionAttempts: 20, // number of reconnection attempts before giving up
-  reconnectionDelay: 1000, // how long to initially wait before attempting a new reconnection
-  reconnectionDelayMax: 5000, // maximum amount of time to wait between reconnection attempts. Each attempt increases the reconnection delay by 2x along with a randomization factor
-  randomizationFactor: 0.5,
-
-  extraHeaders: {
-    'User-Agent': getUserAgent(),
-  },
-}
 
 export interface ConnectorConfig {
   OLD_LOBBY: string
   OLD_TABLE: string
   OLD_TOURNEY_TABLE: string
+  SOCKET_CONFIG: any
 }
 
 export interface SessionData {
@@ -121,7 +101,6 @@ export const animationEvents = [
   'potInfo',
   'showSpinner',
   'gameInitData',
-  'totalPotInfo',
   'collectTableChips',
   'dealCards',
   'stopSpinner',
@@ -147,6 +126,7 @@ export const animationEvents = [
 ]
 
 abstract class BaseConnector extends EventEmitter.EventEmitter {
+
   _config: ConnectorConfig
 
   _socket: SocketClient
@@ -164,87 +144,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return { }
   }
 
-  openSocket(url, params): SocketClient {
-    return new Promise((resolve, reject) => {
-      if (!this._socket || !this._socket.connected) {
-        const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
-
-        // socket.on('connect', data => console.log('connect: ', Date.now(), url))
-        // socket.on('reconnect', data => console.log('reconnect: ', Date.now(), url))
-        // socket.on('error', data => console.log('error: ', Date.now(), url))
-        // socket.on('disconnect', data => console.log('disconnect: ', Date.now(), url))
-        // socket.on('connect_error', data => console.log('connect_error: ', Date.now(), url))
-        // socket.on('connect_timeout', data => console.log('connect_timeout: ', Date.now(), url))
-        // socket.on('reconnect_attempt', data => console.log('reconnect_attempt: ', Date.now(), url))
-        // socket.on('reconnect_error', data => console.log('reconnect_error: ', Date.now(), url))
-        // socket.on('reconnect_failed', data => console.log('reconnect_failed: ', Date.now(), url))
-        // socket.on('reconnecting', data => console.log('reconnecting: ', Date.now(), url))
-        // socket.on('ping', data => console.log('ping: ', Date.now(), url))
-        // socket.on('pong', data => console.log('pong: ', Date.now(), url))
-
-        socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
-          return new Promise((resolve, reject) => {
-            const timer = setTimeout(
-              () => reject(new Error(`Request ${request.type} timed out: ${timeout}`)),
-              timeout,
-            )
-            if (socket.connected) {
-              socket.emit(eventName, request, (err, data) => {
-                clearTimeout(timer)
-                if (err) reject(err)
-                else {
-                  if (!data) resolve(true)
-                  try {
-                    resolve(JSON.parse(data))
-                  } catch (err) {
-                    resolve(true)
-                    // reject(new Error(`Error at ${request.type}: ${err} : ${data}`))
-                  }
-                }
-              })
-            } else {
-              clearTimeout(timer)
-              reject(new Error(`Error at ${request.type}: Socket is not connected`))
-            }
-          })
-        }
-
-        socket.on('error', err => reject(err))
-        socket.on('reconnect', data => this.emit('reconnect'))
-        socket.on('disconnect', reason => this.emit('disconnect'))
-        socket.on('response', data => this.handleAutoResponse(data))
-        socket.on('connect', () => {
-          this.emit('connected')
-          this._socket = socket
-          resolve(this._socket)
-        })
-
-      } else {
-        resolve(this._socket)
-      }
-    })
-  }
-
-  connectSocket(url, params) {
-    return new Promise((resolve, reject) => {
-      if (!this._socket || !this._socket.connected) {
-        const socket = SocketClient.connect(url, { ...SOCKET_PARAMS, ...params })
-        socket.on('connect', () => {
-          // this.emit('connected')
-          this._socket = socket
-          resolve(this._socket)
-        })
-        socket.on('error', err => reject(err))
-      } else resolve(this._socket)
-    })
-  }
-
-  closeSocket() {
-    const socket = this._socket
-    this._socket = null
-    return socket && socket.close()
-  }
-
   handleAutoResponse(data) {
 
     const json = JSON.parse(data)
@@ -257,13 +156,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
     const autoResponseModules = this.getAutoResponseModules()
 
-    // for (const method of autoResponseModules) {
-    //   for (const handler of method.responseHandlers) {
-    //     if (action === handler.triggerAction) {
-    //       this.emit(handler.mobxEventName, handler.processMethod && handler.processMethod(json.classObj))
-    //     }
-    //   }
-    // }
     const method = autoResponseModules[action]
     if (method) {
       for (const handler of method.responseHandlers) {
@@ -274,22 +166,94 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         }
       }
     }
+
     return false
+
   }
+
+  socketOpen(url, params): SocketClient {
+    return new Promise((resolve, reject) => {
+      if (!this._socket || !this._socket.connected) {
+
+        const ED = require('expo-device')
+        const UA = [
+         `${ED.modelName} `,
+         `${ED.manufacturer} `,
+         `${ED.brand} (`,
+         `${ED.osName} `,
+         `${ED.osVersion}; Build/`,
+         `${ED.osBuildId};)`,
+        ]
+
+        const socket = SocketClient.connect(url, {
+          extraHeaders: { 'User-Agent': UA.join('') },
+          ...this._config.SOCKET_CONFIG,
+          ...params,
+        })
+
+        socket.emitAsync = async (eventName, request, timeout = DEFAULT_RESPONSE_TIMEOUT) => {
+          return new Promise((resolve, reject) => {
+            const error = `Request ${request.type} timed out: ${timeout}`
+            const timer = setTimeout(() => reject(new Error(error)), timeout)
+            if (socket.connected) {
+              socket.emit(eventName, request, (err, data) => {
+                clearTimeout(timer)
+                if (err) reject(err)
+                else {
+                  if (!data) resolve(true)
+                  try {
+                    resolve(JSON.parse(data))
+                  } catch (err) {
+                    // FIXME: Is this correct? Why do we resolve to true after receiving invalid JSON?
+                    resolve(true)
+                    // reject(new Error(`Error at ${request.type}: ${err} : ${data}`))
+                  }
+                }
+              })
+            } else {
+              clearTimeout(timer)
+              reject(new Error(`Error at ${request.type}: Socket is not connected`))
+            }
+          })
+        }
+
+        socket.on('error', data => this.emit('error', data) || reject(data))
+        socket.on('connect', data => this.emit('connected', data) || resolve(socket))
+        socket.on('reconnect', data => this.emit('reconnect', data))
+        socket.on('disconnect', data => this.emit('disconnect', data))
+        socket.on('response', data => this.handleAutoResponse(data))
+
+        this._socket = socket
+
+      } else {
+        resolve(this._socket)
+      }
+    })
+  }
+
+  socketClose() {
+    const socket = this._socket
+    this._socket = null
+    return socket && socket.disconnect()
+  }
+
 }
 
 export class LoginConnector extends BaseConnector {
+
   authenticate = loginAuthenticate.requestMethod
 
   getSocket(authToken): SocketClient {
     const config = this.getConfig()
-    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + authToken } }
+    const params = { query: { cookie: 'authToken=' + authToken } }
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
-    return this.openSocket(url, params)
+    return this.socketOpen(url, params)
   }
+
 }
 
 export class LobbyConnector extends BaseConnector {
+
   logout = lobbyLogout.requestMethod
   getCashGameTableList = lobbyGetCashGameTableList.requestMethod
   getRegisteredTourneyList = lobbyGetRegisteredTourneyList.requestMethod
@@ -302,8 +266,6 @@ export class LobbyConnector extends BaseConnector {
   updateUserAvatar = lobbyUpdateUserAvatar.requestMethod
 
   private readonly _session: SessionData
-  private _tableConnectors = new Map()
-  private _tourneyConnectors = new Map()
 
   constructor(config, session: SessionData) {
     super(config)
@@ -312,15 +274,15 @@ export class LobbyConnector extends BaseConnector {
 
   getAutoResponseModules() {
     return {
-      RoomRefreshResponse: lobbyRefreshCashGameList,
-      BalanceRefreshResponse: lobbyGetUserCashierDetails,
-      ThemeEngineResponse: lobbyUpdateGameSettings,
-      TournamentRoomRefreshResponse: lobbyTourneyRefreshList,
-      CashGamePlayedTablesResponse: lobbyGetUserOpenTableList,
-      OfcCashGamePlayedTablesResponse: lobbyGetUserOpenTableList,
-      TournamentGamePlayedTablesResponse: lobbyGetUserTourneyTableList,
-      TournamentTableStartResponse: lobbyGetTourneyAllocatedTable,
-      LogoutResponse: lobbyLogout,
+      'RoomRefreshResponse': lobbyRefreshCashGameList,
+      'BalanceRefreshResponse': lobbyGetUserCashierDetails,
+      'ThemeEngineResponse': lobbyUpdateGameSettings,
+      'TournamentRoomRefreshResponse': lobbyTourneyRefreshList,
+      'CashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
+      'OfcCashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
+      'TournamentGamePlayedTablesResponse': lobbyGetUserTourneyTableList,
+      'TournamentTableStartResponse': lobbyGetTourneyAllocatedTable,
+      'LogoutResponse': lobbyLogout,
     }
   }
 
@@ -330,84 +292,25 @@ export class LobbyConnector extends BaseConnector {
 
   getSocket(): SocketClient {
     const config = this.getConfig()
-    const params = { ...SOCKET_PARAMS, query: { cookie: 'authToken=' + this._session.SESSION_ID } }
+    const params = { query: { cookie: 'authToken=' + this._session.SESSION_ID } }
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
-    return this.openSocket(url, params)
+    return this.socketOpen(url, params)
   }
 
-  getTableConnectorById = tableKeyHash => {
-    return this._tableConnectors.get(tableKeyHash)
-  }
-
-  getTableConnector = (roomId, tournamentId, serverId, lobbyId, serverURL) => {
-    const tableKeyHash = hash(`table-${roomId}-${tournamentId}-${serverId}-${lobbyId}`)
-    if (this._tableConnectors.get(tableKeyHash)) {
-      return this._tableConnectors.get(tableKeyHash)
-    }
-
-    // if (this._tableConnectors.size >= MAX_TABLE_CONNECTIONS) {
-    //   return console.warn(`Already created a maximum of ${MAX_TABLE_CONNECTIONS} table connections`)
-    // }
-
+  getRegularConnector = (roomId, tournamentId, serverId, lobbyId, serverURL) => {
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    const connector = new TableConnector(this.getConfig(), this, roomId, tournamentId, serverId, lobbyId, serverURL)
-    this._tableConnectors.set(connector.getId(), connector)
-    return connector
-  }
-
-  removeTableConnector = (connector: TableConnector) => {
-    if (this._tableConnectors.delete(connector.getId())) {
-      connector.closeSocket()
-      return connector
-    }
-    return false
+    return new RegularTableConnector(this.getConfig(), this, roomId, tournamentId, serverId, lobbyId, serverURL)
   }
 
   getTourneyConnector = (tournamentId, serverId, serverURL) => {
-    // if (this._tourneyConnectors.size >= MAX_TOURNEY_CONNECTIONS) {
-    //   return console.warn(`Already created a maximum of ${MAX_TOURNEY_CONNECTIONS} tourney connections`)
-    // }
-    const tourneyKeyHash = hash(`tourney-${tournamentId}-${serverId}`)
-
-    if (this._tourneyConnectors.get(tourneyKeyHash)) {
-      return this._tourneyConnectors.get(tourneyKeyHash)
-    }
-
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    const connector = new TourneyConnector(this.getConfig(), this, tournamentId, serverId, serverURL)
-    this._tourneyConnectors.set(connector.getId(), connector)
-    return connector
+    return new TourneyTableConnector(this.getConfig(), this, tournamentId, serverId, serverURL)
   }
 
-  removeTourneyConnector = (connector: TourneyConnector) => {
-    if (this._tourneyConnectors.delete(connector.getId())) {
-      connector.closeSocket()
-      return connector
-    }
-    return false
-  }
-
-  removeAllTourneyConnectors() {
-    for (const connector of this._tourneyConnectors.values()) {
-      connector.closeSocket()
-    }
-    this._tourneyConnectors.clear()
-  }
-
-  removeAllTableConnectors() {
-    for (const connector of this._tableConnectors.values()) {
-      connector.closeSocket()
-    }
-    this._tableConnectors.clear()
-  }
-
-  removeAllConnectors() {
-    this.removeAllTourneyConnectors()
-    this.removeAllTableConnectors()
-  }
 }
 
-export class TableConnector extends BaseConnector {
+export class RegularTableConnector extends BaseConnector {
+
   addOnUserChips = tableAddOnUserChips.requestMethod
   autoReBuyUserChips = tableAutoReBuyUserChips.requestMethod
   showNoBalancePopUp = tableShowNoBalancePopUp.requestMethod
@@ -465,28 +368,27 @@ export class TableConnector extends BaseConnector {
 
   getAutoResponseModules() {
     return {
-      SpectatorResponse: tableDetailsForSpectators,
-      FlipCardResponse: tableFlipCardAction,
-      RoundResponse: tableGameRoundDetails,
-      // tableNextRoundAction,
-      StateChangeResponse: tablePlayerStateChange,
-      ResetResponse: tableResetTableAction,
-      RoundStopResponse: tableRoundStopAction,
-      StartGameResponse: tableStartGameDetails,
-      TimeRemainResponse: tableUserTurnRemainingTime,
-      UserJoinActionResponse: tableJoinGame,
-      WaitingListResponse: tableJoinWaitingList,
-      UserStandActionResponse: tableLeaveSeat,
-      ChatMessageResponse: tableSendChatMessage,
-      SmilyResponse: tableSendSmiley,
-      WaitBBStateResponse: tableSetWaitForBigBlindState,
-      TopupResponse: tableTopUpUserChips,
-      PlayerNotesResponse: tableUpdatePlayerNotes,
-      SitOutResponse: tableUserSitOut,
-      WinnerResponse: tableWinnerDetailsAction,
-      IpBlockResponse: tableBlockUserOnTable,
-      BurstPopupResponse: tableShowNoBalancePopUp,
-      TournamentMessageResponse: tableGetTourneyMessage,
+      'SpectatorResponse': tableDetailsForSpectators,
+      'FlipCardResponse': tableFlipCardAction,
+      'RoundResponse': tableGameRoundDetails,
+      'StateChangeResponse': tablePlayerStateChange,
+      'ResetResponse': tableResetTableAction,
+      'RoundStopResponse': tableRoundStopAction,
+      'StartGameResponse': tableStartGameDetails,
+      'TimeRemainResponse': tableUserTurnRemainingTime,
+      'UserJoinActionResponse': tableJoinGame,
+      'WaitingListResponse': tableJoinWaitingList,
+      'UserStandActionResponse': tableLeaveSeat,
+      'ChatMessageResponse': tableSendChatMessage,
+      'SmilyResponse': tableSendSmiley,
+      'WaitBBStateResponse': tableSetWaitForBigBlindState,
+      'TopupResponse': tableTopUpUserChips,
+      'PlayerNotesResponse': tableUpdatePlayerNotes,
+      'SitOutResponse': tableUserSitOut,
+      'WinnerResponse': tableWinnerDetailsAction,
+      'IpBlockResponse': tableBlockUserOnTable,
+      'BurstPopupResponse': tableShowNoBalancePopUp,
+      'TournamentMessageResponse': tableGetTourneyMessage,
       'UserButtonActionResponse:Call': tableGameCallAction,
       'UserButtonActionResponse:Check': tableGameCheckAction,
       'UserButtonActionResponse:Fold': tableGameFoldAction,
@@ -501,28 +403,16 @@ export class TableConnector extends BaseConnector {
   }
 
   getSocket() {
-    const config = this.getConfig()
-    const params = {
-      ...SOCKET_PARAMS,
-      query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
-    }
-    const url =
-      ('wss://' + this._serverURL) +
-      '/ws/' +
-      (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
-    return this.openSocket(url, params)
+    const url = ('wss://' + this._serverURL + '/ws/') +
+                (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
+    const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID } }
+    return this.socketOpen(url, params)
   }
 
-  getId() {
-    return hash(`table-${this._roomId}-${this._tournamentId}-${this._serverId}-${this._lobbyId}`)
-  }
-
-  remove() {
-    this._lobbyConnector.removeTableConnector(this)
-  }
 }
 
-export class TourneyConnector extends BaseConnector {
+export class TourneyTableConnector extends BaseConnector {
+
   getDetails = tourneyGetDetails.requestMethod
   reJoinTable = tourneyRejoinTable.requestMethod
   setUserRegistrationStatus = tourneySetUserRegistrationStatus.requestMethod
@@ -547,28 +437,18 @@ export class TourneyConnector extends BaseConnector {
 
   getAutoResponseModules() {
     return {
-      TournamentDetailsResponse: tourneyGetDetails,
-      KenisisRakeAndLoyalty: tourneyRakeAndLoyalty,
-      KenisisRakeAndLoyaltyTour: tourneyRakeAndLoyaltyTour,
-      TournamentInfoResponse: tourneyStakeDetails,
-      UserTournamentStatusResponse: tourneyUserStatus
+      'TournamentDetailsResponse': tourneyGetDetails,
+      'KenisisRakeAndLoyalty': tourneyRakeAndLoyalty,
+      'KenisisRakeAndLoyaltyTour': tourneyRakeAndLoyaltyTour,
+      'TournamentInfoResponse': tourneyStakeDetails,
+      'UserTournamentStatusResponse': tourneyUserStatus
     }
   }
 
   getSocket() {
-    const params = {
-      ...SOCKET_PARAMS,
-      query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
-    }
     const url = 'wss://' + this._serverURL + '/ws/' + `${this._serverId}:${this._tournamentId}TD`
-    return this.openSocket(url, params)
+    const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID } }
+    return this.socketOpen(url, params)
   }
 
-  getId() {
-    return hash(`tourney-${this._tournamentId}-${this._serverId}`)
-  }
-
-  remove() {
-    this._lobbyConnector.removeTourneyConnector(this)
-  }
 }

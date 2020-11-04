@@ -98,7 +98,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
             <TouchableOpacity
               key={`tab-${index}`}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
-              accessibilityStates={isFocused ? ['selected'] : []}
+              // Commented out since TypeScript was complaining.
+              // accessibilityStates={isFocused ? ['selected'] : []}
               accessibilityLabel={options.tabBarAccessibilityLabel}
               testID={options.tabBarTestID}
               onPress={onPress}

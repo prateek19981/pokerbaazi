@@ -12,7 +12,7 @@ export const PokerModalChat: Component = observer(() => {
   const { chatMessageDetails = [], identifier } = table || {}
 
   const onModalHide = useCallback(() => {
-    store.PokerModals.setShowChatDrawer(false)
+    store.PokerModals.setShowChatSidebar(false)
   }, [])
 
   useEffect(() => {

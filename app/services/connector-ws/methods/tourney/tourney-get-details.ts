@@ -1,4 +1,4 @@
-import { TourneyConnector } from '../../connector'
+import { TourneyTableConnector } from '../../connector'
 
 /**
  *
@@ -135,7 +135,7 @@ function MainTourneyDetailsResponseHandler(data) {
   return res
 }
 
-async function getDetails(this: TourneyConnector, tournamentId, serverId, gameType) {
+async function getDetails(this: TourneyTableConnector, tournamentId, serverId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

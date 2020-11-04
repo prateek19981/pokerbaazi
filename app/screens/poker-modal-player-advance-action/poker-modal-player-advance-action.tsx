@@ -26,22 +26,24 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
 
   const start = useCallback(
     (show: boolean) => {
-      isVisible.current = show
-      if (isVisible.current) {
-        containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
-      }
-      Animated.timing(opacity, {
-        toValue: isVisible.current ? 1 : 0,
-        duration: 50,
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      }).start(() => {
-        if (!isVisible.current) {
-          containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
-          setButtonsData([])
-          setSelectedKey(-1)
+      if (isVisible.current !== show) {
+        isVisible.current = show
+        if (isVisible.current) {
+          containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
         }
-      })
+        Animated.timing(opacity, {
+          toValue: isVisible.current ? 1 : 0,
+          duration: 50,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }).start(() => {
+          if (!isVisible.current) {
+            containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
+            setButtonsData([])
+            setSelectedKey(-1)
+          }
+        })
+      }
     },
     [opacity],
   )

@@ -21,7 +21,7 @@ async function authenticate(this: LoginConnector, username, password) {
 
   const sessionResponse = await this._socket.emitAsync('request', request)
   this.emit('loginResponse', sessionResponse)
-  this.closeSocket()
+  this.socketClose()
   return sessionResponse.classObj
 }
 

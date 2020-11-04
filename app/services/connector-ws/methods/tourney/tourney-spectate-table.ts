@@ -1,6 +1,6 @@
-import { TourneyConnector } from '@services'
+import { TourneyTableConnector } from '@services'
 
-async function spectateTable(this: TourneyConnector, tableId, gameType) {
+async function spectateTable(this: TourneyTableConnector, tableId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

@@ -1,6 +1,6 @@
-import { TourneyConnector } from '../../connector'
+import { TourneyTableConnector } from '../../connector'
 
-async function reJoinTable(this: TourneyConnector, tournamentId, gameType) {
+async function reJoinTable(this: TourneyTableConnector, tournamentId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

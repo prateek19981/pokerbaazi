@@ -1,6 +1,6 @@
-import { TableConnector } from '../../connector'
+import { RegularTableConnector } from '../../connector'
 
-async function topUpUserChips(this: TableConnector, roomId, topUpAmount, gameType) {
+async function topUpUserChips(this: RegularTableConnector, roomId, topUpAmount, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

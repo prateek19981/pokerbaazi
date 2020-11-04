@@ -1,4 +1,4 @@
-import { GeneralApiProblem } from './api-problem'
+import { GeneralApiProblem } from './login-api-problem'
 
 export interface User {
   id: number

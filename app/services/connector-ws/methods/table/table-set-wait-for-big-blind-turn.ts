@@ -1,6 +1,6 @@
-import { TableConnector } from '../../connector'
+import { RegularTableConnector } from '../../connector'
 
-async function setWaitForBigBlindTurn(this: TableConnector, roomId, bbTarget, gameType) {
+async function setWaitForBigBlindTurn(this: RegularTableConnector, roomId, bbTarget, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

@@ -1,6 +1,6 @@
-import { TableConnector } from '../../connector'
+import { RegularTableConnector } from '../../connector'
 
-async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
+async function joinWaitingList(this: RegularTableConnector, roomId, gameType, add) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -25,12 +25,12 @@ async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
     }
 
     timeout = setTimeout(() => {
-      this.off('waitListStatus', handleWaitingListDetails)
+      this.off('waitingList', handleWaitingListDetails)
 
       reject(new Error('Waiting list details not received!'))
     }, 5000)
 
-    this.once('waitListStatus', handleWaitingListDetails)
+    this.once('waitingList', handleWaitingListDetails)
   })
 }
 
@@ -51,7 +51,7 @@ export default {
   requestMethod: joinWaitingList,
   responseHandlers: [{
     triggerAction: 'WaitingListResponse',
-    mobxEventName: 'waitListStatus',
+    mobxEventName: 'waitingList',
     processMethod: getWaitingList,
   }]
 }

@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { RegularTableConnector } from '../../connector'
 
 const getTopUpAvailabilityData = response => {
   if (!response) return {}
@@ -13,7 +13,7 @@ const getTopUpAvailabilityData = response => {
   }
 }
 
-async function getUserTopUpAvailability(this: TableConnector, roomId, index, override, gameType) {
+async function getUserTopUpAvailability(this: RegularTableConnector, roomId, index, override, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

@@ -1,4 +1,4 @@
-import { TourneyConnector } from '../../connector'
+import { TourneyTableConnector } from '../../connector'
 
 function getRegistrationDetails(response) {
   if (response.classObj.action === 'TournamentRegResponse') {
@@ -6,7 +6,7 @@ function getRegistrationDetails(response) {
   } else return { isRegistered: !response.classObj.success, regMessage: response.classObj.message }
 }
 
-async function setUserRegistrationStatus(this: TourneyConnector, action, tournamentId, serverId, gameType) {
+async function setUserRegistrationStatus(this: TourneyTableConnector, action, tournamentId, serverId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

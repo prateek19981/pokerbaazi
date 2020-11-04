@@ -271,12 +271,6 @@ export const useGameEvents = (table, points, blocks) => {
           blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(params.isInitial ? time : 0, params.potAmountList)
         }
 
-        break
-
-      }
-
-      case 'totalPotInfo': {
-
         if (params.totalPotAmount) {
           blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(params.totalPotAmount)
         }
