@@ -21,8 +21,7 @@ import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-mod
 import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
 import { GameBlocker } from '@components'
-// import { PokerTableView } from '../poker-table-view/poker-table-view'
-import { PokerTableViewTest } from '../poker-table-view/poker-table-view-test'
+import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
 
 import { trace, intercept, autorun, reaction, isObservable } from 'mobx'
@@ -231,7 +230,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         >
           {store.PokerTables.openTables.map((table, index) => (
             <Tab.Screen key={table.identifier} name={table.identifier}>
-              {() => <PokerTableViewTest table={table} />}
+              {() => <PokerTableView table={table} />}
             </Tab.Screen>
           ))}
         </Tab.Navigator>

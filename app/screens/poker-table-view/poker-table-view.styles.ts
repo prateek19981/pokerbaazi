@@ -83,4 +83,14 @@ export const styles = StyleSheet.create({
     height: '100%',
   } as ImageStyle,
 
+  CenteredText: {
+    position: 'absolute',
+    width: 150,
+    height: 18,
+    marginLeft: -75 * Device.tableScale + Device.tableWidth / 2,
+    marginTop: -9 * Device.tableScale + Device.tableHeight / 2,
+    textAlign: 'center',
+    color: colors.palette.whiteFF,
+  }
+
 })
