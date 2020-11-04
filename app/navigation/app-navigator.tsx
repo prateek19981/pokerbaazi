@@ -11,6 +11,7 @@ import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-
 import {
   AppDebug,
   BrowserView,
+  CashierAddCard,
   CashierAddCash,
   CashierMain,
   CashierTransactions,
@@ -84,6 +85,7 @@ export type RootParamList = {
   CashierTransferFunds: undefined
   CashierVerifyAccount: undefined
   CashierWithdrawFunds: undefined
+  CashierAddCard: undefined
   GuestAutoLogout: undefined
   GuestLoginUsername: undefined
   GuestLoginPassword: undefined
@@ -244,6 +246,8 @@ const AppStack = (props) => {
       <Stack.Screen name="CashierTransferFunds" component={CashierTransferFunds} options={mainScreenConfig}/>
       <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount} options={mainScreenConfig}/>
       <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds} options={mainScreenConfig}/>
+      <Stack.Screen name="CashierAddCard" component={CashierAddCard} options={mainScreenConfig}/>
+
       <Stack.Screen name="PokerTableMain" component={PokerTableMain} options={mainScreenConfig}/>
       <Stack.Screen name="PokerModalAddon" component={PokerModalAddon} options={mainScreenConfig}/>
       <Stack.Screen name="PokerModalCommon" component={PokerModalCommon} options={mainScreenConfig}/>
