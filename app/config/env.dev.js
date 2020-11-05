@@ -23,7 +23,7 @@ module.exports = {
   API_URL: 'https://prodmain.pokerbaazi.com:80',
   API_TIMEOUT: 10000,
 
-  // Socket config
+  // Socket config, see https://socket.io/docs/client-api/#new-Manager-url-options
   SOCKET_CONFIG: {
     transports: ['websocket'],
     multiplex: false,

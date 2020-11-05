@@ -115,7 +115,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   _socket: SocketClient
 
-  constructor(config: ConnectorConfig) {
+  protected constructor(config: ConnectorConfig) {
     super()
     this._config = config
   }
@@ -130,6 +130,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   handleAutoResponse(data) {
 
+    // FIXME: Should wrap following into a try/catch
     const json = JSON.parse(data)
 
     let action = json.classObj.action
