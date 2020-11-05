@@ -275,12 +275,12 @@ const pokerTableInitHooks = (self) => ({
 
     const TABLE_METHODS = [
       'sitOutDetails',
-      'gameInitData',
+      'tableInitData',
       'reserveSeat',
       'topUpDetails',
       'tableUsersProfitLoss',
       'userStatistics',
-      'roomInfo',
+      'tableInfo',
       'tourneyMessage',
       'joinedTableInfo',
       'showAddOnDetails',
