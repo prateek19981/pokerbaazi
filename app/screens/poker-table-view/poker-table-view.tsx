@@ -136,6 +136,9 @@ export const _PokerTableView: React.FunctionComponent<PokerTableViewProps> = obs
     }
   }, [table.isTableReady, table.shouldQueueEvents])
 
+  // FIXME: After maximizing or reconnection it should say 'Reconnecting'
+  // FIXME: Should NOT forcefully disconnect socket after minimize
+
   useEffect(() => {
     if (!store.isAppMinimized) {
       if (!table.connected && !table.initialized && table.spawnBlocks) {
