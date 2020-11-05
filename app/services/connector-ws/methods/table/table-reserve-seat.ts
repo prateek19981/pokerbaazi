@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
 
 let requestedSeatId = -1
 async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reserve) {
@@ -31,7 +31,7 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
       this.off('reserveSeat', handleReserveSeatDetails)
 
       reject(new Error('Reserve seat details not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('reserveSeat', handleReserveSeatDetails)
   })

@@ -79,7 +79,7 @@ const pokerTableVolatile = self => ({
   spawnBlocks: false,
   hideBlocker: false,
 
-  // FIXME: Provide a clean structure for all game atble fields.
+  // FIXME: Provide a clean structure for all game table fields.
 
   shouldQueueEvents: true,
   isSeatInfoReceived: false,
@@ -552,7 +552,8 @@ const pokerTableViewActions = self => ({
       }
       self.connector.removeAllListeners()
       self.connector.disconnect()
-      delete self.connector
+      // We will be deleting self.connector in beforeDetach
+      // delete self.connector
       self.alreadyOpen = false
     }
   }),

@@ -79,7 +79,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
               navigation.navigate('HomeCashGames')
               break
             case 'tournaments':
-              navigation.navigate('HomeTourneys')
+              navigation.navigate('HomeTourney')
               break
             default:
               break

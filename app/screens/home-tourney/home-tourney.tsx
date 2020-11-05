@@ -5,7 +5,7 @@ import { InteractionManager, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { ScreenHeader } from '../../components'
 
-import { styles } from './home-tourneys.styles'
+import { styles } from './home-tourney.styles'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { Device } from '@utils'
@@ -39,7 +39,7 @@ const customProps = {
   dropDownWidth: 213,
 }
 
-export const HomeTourneys: React.FunctionComponent<MainTourneyProps> = observer(props => {
+export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(props => {
   const unsubscribe = useRef(null)
   const store = useStores()
 

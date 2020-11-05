@@ -62,6 +62,8 @@ import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
 
+export const RESPONSE_TIMEOUT = 5000
+
 const DEFAULT_RESPONSE_TIMEOUT = 10000
 
 export interface ConnectorConfig {

@@ -1,4 +1,4 @@
-import { LobbyConnector } from '../../connector'
+import { LobbyConnector, RESPONSE_TIMEOUT } from '../../connector'
 
 function getGameSettings(response) {
   if (!response) return {}
@@ -58,7 +58,7 @@ async function updateGameSettings(this: LobbyConnector, config, gameType) {
       this.off('updatedGameSettings', handleGameSettings)
 
       reject(new Error('Game settings not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('updatedGameSettings', handleGameSettings)
   })

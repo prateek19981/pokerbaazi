@@ -2,27 +2,28 @@ import * as React from 'react'
 import { useEffect, useState } from 'react'
 import { Vibration, View } from 'react-native'
 
-import { styles } from '../../home-tourneys.styles'
+import { styles } from '../../home-tourney.styles'
 
-import { MainTourneysList } from '../../components/list/list'
 import { InternetError } from '../../../../components/internet-error/internet-error'
 import { LoadProgress } from '../../../../components/load-progress/load-progress'
+import { MainTourneysList } from '../../components/list/list'
+
 import { useIsFocused } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
-export interface TabSatellitesProps {
+export interface TabPplProps {
   navigation: any
 }
 
-export const TabSatellites: React.FunctionComponent<TabSatellitesProps> = observer((props) => {
+export const TabPpl: React.FunctionComponent<TabPplProps> = observer((props) => {
   const isFocused = useIsFocused()
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const [count, toggleItemVisiblity] = useState(0)
 
   const store = useStores()
   const tourney = store.HomeTourneysList
-  const { isLoading, satelliteList, fetch, isTimeoutError } = tourney
+  const { isLoading, nlpList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {
     if (isFocused) {
@@ -44,7 +45,7 @@ export const TabSatellites: React.FunctionComponent<TabSatellitesProps> = observ
         <LoadProgress visible={true}/>
       ) : (
         <MainTourneysList
-          tourneyList={satelliteList}
+          tourneyList={nlpList}
           getTourneyList={fetch}
           setPullToRefresh={setPullToRefresh}
           pullToRefresh={pullToRefresh}

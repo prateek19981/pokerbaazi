@@ -1,4 +1,4 @@
-import { LobbyConnector } from '../../connector'
+import { LobbyConnector, RESPONSE_TIMEOUT } from '../../connector'
 
 async function logout(this: LobbyConnector) {
 
@@ -27,7 +27,7 @@ async function logout(this: LobbyConnector) {
     timeout = setTimeout(() => {
       this.off('logout', handleLogout)
       reject(new Error('Logout failed!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('logout', handleLogout)
   })

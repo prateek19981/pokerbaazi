@@ -1,4 +1,4 @@
-import { LobbyConnector } from '../../connector'
+import { LobbyConnector, RESPONSE_TIMEOUT } from '../../connector'
 
 const userOpenTableListHandler = response => {
   if (response && response.tableDetails) {
@@ -58,7 +58,7 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
       reject(new Error('Played table response not received!'))
       // resolve([])
 
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('userOpenTableList', handleUserOpenTableList)
     this.once('userOpenOfcTableList', handleUserOpenOfcTableList)
