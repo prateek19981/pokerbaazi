@@ -1,5 +1,5 @@
 import * as util from './utils'
-import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
 async function gameRaiseAction(this: TableConnector, roomId, betAmount, gameType) {
   const lobbyConnector = this.getLobbyConnector()
@@ -15,24 +15,9 @@ async function gameRaiseAction(this: TableConnector, roomId, betAmount, gameType
     },
   }
 
-  return new Promise((resolve, reject) => {
-    this._socket.emitAsync('request', request).catch()
+  const response = await this._socket.emitAsync('request', request)
 
-    let timeout = null
-
-    const handleUserTurnDetails = (data: any) => {
-      clearTimeout(timeout)
-      resolve(data)
-    }
-
-    timeout = setTimeout(() => {
-      this.off('lastUserTurnDetails', handleUserTurnDetails)
-
-      reject(new Error('User turn details not received!'))
-    }, RESPONSE_TIMEOUT)
-
-    this.once('lastUserTurnDetails', handleUserTurnDetails)
-  })
+return true
 }
 
 export default {

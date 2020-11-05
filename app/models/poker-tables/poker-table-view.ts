@@ -298,7 +298,7 @@ const pokerTableInitHooks = (self) => ({
     ]
 
     // Updating PokerTableView fields
-    TABLE_METHODS.events.forEach((event: string) => {
+    TABLE_METHODS.forEach((event: string) => {
       self.connector.on(event, data => populateFieldsFromResponse(event, data))
     })
 
@@ -447,13 +447,13 @@ const pokerTableViewActions = (self) => ({
     yield self.connector.updatePlayerNotes(userName, self.id.roomId, message, color, type, self.id.gameType, clickAction)
   }),
 
-  setUserShowCard: flow(function*(showCardNo1: number, showCardNo2: number) {
-    yield self.connector.setUserShowCard(self.id.roomId, showCardNo1, showCardNo2, self.id.gameType)
-  }),
-
-  setStraddle: flow(function*(straddle: boolean) {
-    yield self.connector.setStraddle(self.id.roomId, straddle, self.id.gameType)
-  }),
+  // setUserShowCard: flow(function*(showCardNo1: number, showCardNo2: number) {
+  //   yield self.connector.setUserShowCard(self.id.roomId, showCardNo1, showCardNo2, self.id.gameType)
+  // }),
+  //
+  // setStraddle: flow(function*(straddle: boolean) {
+  //   yield self.connector.setStraddle(self.id.roomId, straddle, self.id.gameType)
+  // }),
 
   leaveSeat: flow(function*() {
     yield self.connector.leaveSeat(self.id.roomId, self.seatId, 1, self.id.gameType)
@@ -485,17 +485,17 @@ const pokerTableViewActions = (self) => ({
     yield self.connector.addOnUserChips(self.id.roomId, self.id.gameType)
   }),
 
-  reBuyAvailability: flow(function*(seatId) {
-    yield self.connector.reBuyAvailability(self.id.roomId, self.id.gameType, seatId)
-  }),
+  // reBuyAvailability: flow(function*(seatId) {
+  //   yield self.connector.reBuyAvailability(self.id.roomId, self.id.gameType, seatId)
+  // }),
 
-  setAutoAddOn: flow(function*(seatId) {
-    yield self.connector.setAutoAddOn(self.id.roomId, seatId, self.id.gameType)
-  }),
+  // setAutoAddOn: flow(function*(seatId) {
+  //   yield self.connector.setAutoAddOn(self.id.roomId, seatId, self.id.gameType)
+  // }),
 
-  autoReBuyUserChips: flow(function*(finalReBuy, doubleReBuy, leaveTourney) {
-    yield self.connector.autoReBuyUserChips(self.id.roomId, self.id.gameType, finalReBuy, doubleReBuy, leaveTourney)
-  }),
+  // autoReBuyUserChips: flow(function*(finalReBuy, doubleReBuy, leaveTourney) {
+  //   yield self.connector.autoReBuyUserChips(self.id.roomId, self.id.gameType, finalReBuy, doubleReBuy, leaveTourney)
+  // }),
 
   burstPopUp: flow(function*() {
     yield self.connector.showNoBalancePopUp(self.id.roomId, self.id.gameType)
@@ -506,17 +506,17 @@ const pokerTableViewActions = (self) => ({
     self.handStrengthDetails = response
   }),
 
-  getUserAddOnAvailability: flow(function*(seatId) {
-    yield self.connector.getUserAddOnAvailability(self.id.roomId, seatId, self.id.gameType)
-  }),
+  // getUserAddOnAvailability: flow(function*(seatId) {
+  //   yield self.connector.getUserAddOnAvailability(self.id.roomId, seatId, self.id.gameType)
+  // }),
 
   reBuyChips: flow(function*() {
     yield self.connector.reBuyChips(self.id.roomId, self.id.gameType)
   }),
 
-  setAutoReBuy: flow(function*(seatId) {
-    yield self.connector.setAutoReBuy(self.id.roomId, seatId, self.id.gameType)
-  }),
+  // setAutoReBuy: flow(function*(seatId) {
+  //   yield self.connector.setAutoReBuy(self.id.roomId, seatId, self.id.gameType)
+  // }),
 
   setWaitForBigBlindTurn: flow(function*(bbTarget: boolean) {
     yield self.connector.setWaitForBigBlindTurn(self.id.roomId, bbTarget, self.id.gameType)

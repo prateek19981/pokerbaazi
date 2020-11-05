@@ -139,17 +139,16 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'TournamentDetailsRequest',
-    classObj: {
+  const response = await this._socket.emitAsync
+  (
+    'TournamentDetailsRequest', {
       tournamentId: tournamentId,
       gameType: gameType,
       userId: session.USER_ID,
       sessionId: session.SESSION_ID,
     },
-  }
+  )
 
-  const response = await this._socket.emitAsync('request', request)
   return MainTourneyDetailsResponseHandler(response.classObj)
   // this.emit('mainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response.classObj))
 }

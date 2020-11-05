@@ -118,7 +118,7 @@ const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = (props) =
 
   const isPlaceholderVisible = !isMount || isLoading
 
-  // TODO: fix conditions
+  // FIXME: fix conditions
   return (
     <View style={styles.Container}>
       {isPlaceholderVisible ? (

@@ -10,18 +10,16 @@ async function getProfitLossDetails(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'UsersProfitLossRequest',
-    classObj: {
+  const response = await this._socket.emitAsync
+  (
+    'UsersProfitLossRequest', {
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
+  )
 
-  const response = await this._socket.emitAsync('request', request)
-
-  // TODO: Remove below event once integrated with poker-table-view model
+  // FIXME: Remove below event once integrated with poker-table-view model
 
   this.emit('tableUsersProfitLoss', getUserProfitLossDetails(response.classObj))
 

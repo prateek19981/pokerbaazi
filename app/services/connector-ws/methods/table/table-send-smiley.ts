@@ -1,4 +1,4 @@
-import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
 async function sendSmiley(this: TableConnector, roomId, smileyId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
@@ -14,24 +14,9 @@ async function sendSmiley(this: TableConnector, roomId, smileyId, gameType) {
     },
   }
 
-  return new Promise((resolve, reject) => {
-    this._socket.emitAsync('request', request).catch()
+  const response = await this._socket.emitAsync('request', request)
 
-    let timeout = null
-
-    const handleShowSmileyDetails = (data: any) => {
-      clearTimeout(timeout)
-      resolve(data)
-    }
-
-    timeout = setTimeout(() => {
-      this.off('showSmiley', handleShowSmileyDetails)
-
-      reject(new Error('Smiley details not received!'))
-    }, RESPONSE_TIMEOUT)
-
-    this.once('showSmiley', handleShowSmileyDetails)
-  })
+  return true
 }
 
 function getSmileyDetails(response) {

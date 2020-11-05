@@ -1,6 +1,5 @@
 import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
-import { hash } from '@utils'
 
 import loginAuthenticate from './methods/login/login-authenticate'
 
@@ -64,7 +63,7 @@ import tourneyUserStatus from './methods/tourney/tourney-user-status'
 
 export const DEFAULT_RESPONSE_TIMEOUT = 5000
 
-const DEFAULT_REQUEST_TIMEOUT = 10000
+export const DEFAULT_REQUEST_TIMEOUT = 5000
 
 export interface ConnectorConfig {
   OLD_LOBBY: string
@@ -113,39 +112,43 @@ export const animationEvents = [
 
 abstract class BaseConnector extends EventEmitter.EventEmitter {
 
-  _config: ConnectorConfig
+  private readonly _config: ConnectorConfig
 
-  _socket: SocketClient
+  protected _socket: SocketClient
 
   protected constructor(config: ConnectorConfig) {
     super()
     this._config = config
   }
 
-  getConfig(): ConnectorConfig {
+  protected getConfig(): ConnectorConfig {
     return this._config
   }
 
-  getAutoResponseModules() {
+  protected getAutoResponseModules() {
     return { }
   }
 
-  handleAutoResponse(data) {
+  private handleAutoResponse(data) {
 
-    // FIXME: Should wrap following into a try/catch
-    const json = JSON.parse(data)
+    let json = null
+    try {
+      json = JSON.parse(data)
+    } catch (err) {
+      console.warn('Could not parse auto response: ', data)
+      return false
+    }
 
     let action = json.classObj.action
-
     if (json.classObj.actionPerformed) {
       action += ':' + json.classObj.actionPerformed
     }
 
     const autoResponseModules = this.getAutoResponseModules()
 
-    const method = autoResponseModules[action]
-    if (method) {
-      for (const handler of method.responseHandlers) {
+    const handlerMethod = autoResponseModules[action]
+    if (handlerMethod) {
+      for (const handler of handlerMethod.responseHandlers) {
         let data = null
         if (handler.processMethod) { data = handler.processMethod(json.classObj) }
         if (action === handler.triggerAction && (data || !handler.processMethod)) {
@@ -154,15 +157,11 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       }
     }
 
-    return false
+    return true
 
   }
 
-  // IMPORTANT: There two methods, socketOpen and socketClose are only
-  // intended to be used by a derrived classes and not be exposed to the
-  // outside world.
-
-  socketOpen(url, params): SocketClient {
+  protected socketOpen(url, params): SocketClient {
     return new Promise((resolve, reject) => {
       if (!this._socket || !this._socket.connected) {
 
@@ -182,28 +181,31 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
           ...params,
         })
 
-        socket.emitAsync = async (eventName, request, timeout = DEFAULT_REQUEST_TIMEOUT) => {
+        socket.emitAsync = async (type, params, timeout = DEFAULT_REQUEST_TIMEOUT) => {
           return new Promise((resolve, reject) => {
+            const request = { type, classObj: params }
             const error = `Request ${request.type} timed out: ${timeout}`
             const timer = setTimeout(() => reject(new Error(error)), timeout)
             if (socket.connected) {
-              socket.emit(eventName, request, (err, data) => {
+              socket.emit('request', request, (err, data) => {
                 clearTimeout(timer)
-                if (err) reject(err)
-                else {
-                  if (!data) resolve(true)
+                if (err) {
+                  reject(err)
+                } else if (!data) {
+                  resolve(true)
+                } else {
                   try {
                     resolve(JSON.parse(data))
                   } catch (err) {
                     // FIXME: Is this correct? Why do we resolve to true after receiving invalid JSON?
-                    resolve(true)
-                    // reject(new Error(`Error at ${request.type}: ${err} : ${data}`))
+                    // resolve(true)
+                    reject(new Error(`Invalid JSON response at ${request.type}: ${data}`))
                   }
                 }
               })
             } else {
               clearTimeout(timer)
-              reject(new Error(`Error at ${request.type}: Socket is not connected`))
+              reject(new Error(`Socket is not connected at ${request.type}`))
             }
           })
         }
@@ -222,7 +224,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     })
   }
 
-  disconnect() {
+  public disconnect() {
     const socket = this._socket
     this._socket = null
     return socket && socket.disconnect()

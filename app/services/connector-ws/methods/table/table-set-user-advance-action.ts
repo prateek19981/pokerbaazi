@@ -15,7 +15,7 @@ async function setUserAdvanceAction(this: TableConnector, roomId, checkKey, betA
     },
   }
 
-  await this._socket.emitAsync('request', request)
+  const response = await this._socket.emitAsync('request', request)
 }
 
 export default {

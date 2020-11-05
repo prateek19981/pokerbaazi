@@ -31,11 +31,12 @@ const parseCashGameTableDetails = (data) => {
 }
 
 async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coinType, bigBlind) {
+
   const session = this.getSession()
 
-  const request = {
-    type: 'CashGameGroupTablesRequest',
-    classObj: {
+  const response = await this._socket.emitAsync
+  (
+    'CashGameGroupTablesRequest', {
       bigBlind: bigBlind,
       gameId: gameId,
       gameType: gameType,
@@ -43,11 +44,12 @@ async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coin
       sessionId: session.SESSION_ID,
       userId: session.USER_ID,
     }
-  }
+  )
 
-  const response = await this._socket.emitAsync('request', request)
-  return parseCashGameTableDetails(response)
   // this.emit('cashGameTableListResponse', parseCashGameTableDetails(response))
+
+  return parseCashGameTableDetails(response)
+
 }
 
 export default {

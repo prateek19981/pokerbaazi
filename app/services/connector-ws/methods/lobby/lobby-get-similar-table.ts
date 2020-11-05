@@ -3,9 +3,9 @@ import { LobbyConnector } from '../../connector'
 async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
   const session = this.getSession()
 
-  const request = {
-    type: 'SimilarTablesRequest',
-    classObj: {
+  const response = await this._socket.emitAsync
+  (
+    'SimilarTablesRequest', {
       gameType: tableInfo.gameType,
       lobbyId: tableInfo.lobbyId,
       ofcTable: false,
@@ -13,9 +13,7 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
       tableId: tableInfo.roomId,
       userId: session.USER_ID,
     },
-  }
-
-  const response = await this._socket.emitAsync('request', request)
+  )
 
   const table = response.classObj.tableDetailsObj
 

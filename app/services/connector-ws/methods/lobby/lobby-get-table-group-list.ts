@@ -62,18 +62,16 @@ export function parseTourneyGroupListData(data) {
 async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
   const session = this.getSession()
 
-  const request = {
-    type: 'TableRequest',
-    classObj: {
+  const response = await this._socket.emitAsync
+  (
+    'TableRequest', {
       lobbyId: lobbyId,
       gameId: 0,
       gameType: gameType,
       sessionId: session.SESSION_ID,
       userId: session.USER_ID,
     },
-  }
-
-  const response = await this._socket.emitAsync('request', request)
+  )
 
   if (lobbyId === 1) {
     // this.emit('cashGameGroupListResponse', parseCashGameGroupListData(response.classObj))

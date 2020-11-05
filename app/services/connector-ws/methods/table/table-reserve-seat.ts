@@ -1,7 +1,9 @@
-import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
 let requestedSeatId = -1
+
 async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reserve) {
+
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
   requestedSeatId = seatId
@@ -17,24 +19,10 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
     },
   }
 
-  return new Promise((resolve, reject) => {
-    this._socket.emitAsync('request', request).catch()
+  const response = await this._socket.emitAsync('request', request)
 
-    let timeout = null
+  return true
 
-    const handleReserveSeatDetails = (data: any) => {
-      clearTimeout(timeout)
-      resolve(data)
-    }
-
-    timeout = setTimeout(() => {
-      this.off('reserveSeat', handleReserveSeatDetails)
-
-      reject(new Error('Reserve seat details not received!'))
-    }, RESPONSE_TIMEOUT)
-
-    this.once('reserveSeat', handleReserveSeatDetails)
-  })
 }
 
 function getReservedSeatDetails(response) {

@@ -1,9 +1,10 @@
 import { LoginConnector } from '../../connector'
 
 async function authenticate(this: LoginConnector, username, password) {
-  const request = {
-    type: 'loginRequest',
-    classObj: {
+
+  const response = await this._socket.emitAsync
+  (
+    'loginRequest', {
       userName: username,
       password: password,
       language: '',
@@ -17,11 +18,10 @@ async function authenticate(this: LoginConnector, username, password) {
       appType: 1,
       deviceModel: 'NA',
     },
-  }
+  )
 
-  const sessionResponse = await this._socket.emitAsync('request', request)
-  this.emit('loginResponse', sessionResponse)
-  return sessionResponse.classObj
+  this.emit('loginResponse', response)
+  return response.classObj
 }
 
 export default {

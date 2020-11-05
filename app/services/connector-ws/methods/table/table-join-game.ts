@@ -45,9 +45,9 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'JoinTableRequest',
-    classObj: {
+  const response = await this._socket.emitAsync
+  (
+    'JoinTableRequest', {
       tempBalance: buyInAmount,
       tableIndex: seatId,
       autoBuyin: autoBuyIn,
@@ -55,16 +55,14 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
-
-  const response = await this._socket.emitAsync('request', request)
+  )
 
   const userJoinGame = getUserJoinData(response.classObj)
   const joinedTableInfo = getTableJoinInfo(response.classObj)
   const playerStateChange = stateChangeHandler(response.classObj)
   const postBlindStatus = getPostBlindStatus(response.classObj)
 
-  // TODO: Remove below events once integrated with poker-table-view model
+  // FIXME: Remove below events once integrated with poker-table-view model
 
   this.emit('userJoinGame', userJoinGame)
   this.emit('joinedTableInfo', joinedTableInfo)

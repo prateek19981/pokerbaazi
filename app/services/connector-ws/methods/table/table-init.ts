@@ -323,7 +323,7 @@ const getStaticBackCards = (response: any) => {
   return {}
 }
 
-const getInitData = (this: TableConnector, response: any, gameType: number) => {
+function getInitData(this: TableConnector, response: any, gameType: number) {
 
   const seatInfo = getSeatInfo(response)
   const tableInfo = getTableInfo(response)
@@ -375,21 +375,20 @@ const getInitData = (this: TableConnector, response: any, gameType: number) => {
   }
 }
 
-const init = async (this: TableConnector, roomId, tournamentId, serverId, gameType) => {
+async function init(this: TableConnector, roomId, tournamentId, serverId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'InitRequest',
-    classObj: {
+  const response = await this._socket.emitAsync
+  (
+    'InitRequest', {
       messageId: -1,
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
-    }
-  }
+    },
+  )
 
-  const response = await this._socket.emitAsync('request', request)
   return getInitData.call(this, response.classObj, gameType)
 }
 

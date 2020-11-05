@@ -12,7 +12,7 @@ import { Device } from '@utils'
 import { ScreenHeader } from '../screen-header/screen-header'
 import { colors } from '@theme'
 
-// TODO: Known problems:
+// FIXME: Known problems:
 //
 // 1. On Android react-navigation header is not detecting StatusBar SafeArea properly on reload (RR)
 // 2. On Android react-navigation header is not rendering title

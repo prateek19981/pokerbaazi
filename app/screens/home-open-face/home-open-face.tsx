@@ -4,7 +4,7 @@ import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from
 
 import { CardView, LoadProgress } from '../../components'
 
-// TODO: Use own buttons panel
+// FIXME: Use own buttons panel
 // import { MainTourneyFilterButtonsPanel } from '../../components'
 import { LobbyOfcList } from './components'
 
@@ -243,7 +243,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
       {blurModal()}
       <View style={styles.FilterButtonsPanelWrapper}>
         <View style={styles.FilterButtonsPanelContainer}>
-          {/* TODO: Use own filter buttons panel */}
+          {/* FIXME: Use own filter buttons panel */}
           {/* <MainTourneyFilterButtonsPanel */}
           {/*  filters={tournamentFilter} */}
           {/* /> */}
