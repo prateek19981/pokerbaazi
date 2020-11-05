@@ -4,8 +4,7 @@ async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'StandRequest', {
       tableIndex: seatId,
       isButtonTrigger: isButtonTriggered,

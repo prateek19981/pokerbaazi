@@ -4,8 +4,7 @@ async function reBuyChips(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'RebuyRequest', {
       roomId: roomId,
       sessionId: session.SESSION_ID,

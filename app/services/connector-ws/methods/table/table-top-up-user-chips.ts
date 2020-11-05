@@ -16,7 +16,7 @@ async function topUpUserChips(this: TableConnector, roomId, topUpAmount, gameTyp
 
   const response = await this._socket.emitAsync('request', request)
 
-return true
+  return true
 }
 
 function getTopUpDetails(response) {

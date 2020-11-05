@@ -8,18 +8,15 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
   const session = lobbyConnector.getSession()
   requestedSeatId = seatId
 
-  const request = {
-    type: 'ReservedRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'ReservedRequest', {
       tableIndex: seatId,
       reserve: reserve,
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
-
-  const response = await this._socket.emitAsync('request', request)
+  )
 
   return true
 

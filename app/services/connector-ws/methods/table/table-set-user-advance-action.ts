@@ -4,18 +4,15 @@ async function setUserAdvanceAction(this: TableConnector, roomId, checkKey, betA
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'AdvancedCheckUpdateAction',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'AdvancedCheckUpdateAction', {
       checkKey: checkKey,
       betAmount: betAmount,
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
-
-  const response = await this._socket.emitAsync('request', request)
+  )
 }
 
 export default {

@@ -10,8 +10,7 @@ async function getProfitLossDetails(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'UsersProfitLossRequest', {
       roomId: roomId,
       sessionId: session.SESSION_ID,

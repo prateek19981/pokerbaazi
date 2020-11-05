@@ -5,19 +5,16 @@ async function gameRaiseAction(this: TableConnector, roomId, betAmount, gameType
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'RaiseRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'RaiseRequest', {
       betAmount: betAmount,
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
+  )
 
-  const response = await this._socket.emitAsync('request', request)
-
-return true
+  return true
 }
 
 export default {

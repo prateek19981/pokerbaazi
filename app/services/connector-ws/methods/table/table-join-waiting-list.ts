@@ -4,8 +4,7 @@ async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'WaitingListRequest', {
       add: add,
       roomId: roomId,

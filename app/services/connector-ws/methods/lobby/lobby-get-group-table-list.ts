@@ -34,8 +34,7 @@ async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coin
 
   const session = this.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'CashGameGroupTablesRequest', {
       bigBlind: bigBlind,
       gameId: gameId,

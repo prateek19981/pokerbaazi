@@ -4,9 +4,8 @@ async function setWaitForBigBlindState(this: TableConnector, roomId, tournamentI
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'WaitBBStateRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'WaitBBStateRequest', {
       tableIndex: tableIndex,
       status: status ? 1 : 0,
       autoPostBBCheckBox: isAutoPost,
@@ -14,9 +13,7 @@ async function setWaitForBigBlindState(this: TableConnector, roomId, tournamentI
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
-
-  const response = await this._socket.emitAsync('request', request)
+  )
 
   return true
 }

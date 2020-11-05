@@ -2,8 +2,7 @@ import { LoginConnector } from '../../connector'
 
 async function authenticate(this: LoginConnector, username, password) {
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'loginRequest', {
       userName: username,
       password: password,

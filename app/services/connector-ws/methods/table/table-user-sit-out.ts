@@ -4,8 +4,7 @@ async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) 
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'SitoutRequest', {
       sitOut: sitOut,
       type: type,

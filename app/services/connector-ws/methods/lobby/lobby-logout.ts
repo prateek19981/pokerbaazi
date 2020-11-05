@@ -4,8 +4,7 @@ async function logout(this: LobbyConnector) {
 
   const session = this.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'LogoutRequest', {
       userId: session.USER_ID,
       sessionId: session.SESSION_ID,

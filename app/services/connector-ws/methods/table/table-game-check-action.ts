@@ -5,8 +5,7 @@ async function gameCheckAction(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'CheckRequest', {
       roomId: roomId,
       sessionId: session.SESSION_ID,

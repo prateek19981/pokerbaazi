@@ -17,8 +17,7 @@ async function getUserTopUpAvailability(this: TableConnector, roomId, index, ove
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'TopupLoadRequest', {
       tableIndex: index,
       override: override,

@@ -45,8 +45,7 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'JoinTableRequest', {
       tempBalance: buyInAmount,
       tableIndex: seatId,

@@ -20,8 +20,7 @@ const userOpenTableListHandler = (response) => {
 async function getUserOpenTableList(this: LobbyConnector, gameType) {
   const session = this.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'userPlayedTableRequest', {
       sessionId: session.SESSION_ID,
       userId: session.USER_ID,

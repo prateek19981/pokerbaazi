@@ -4,16 +4,13 @@ async function showNoBalancePopUp(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'BurstPopupRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'BurstPopupRequest', {
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
-
-  const response = await this._socket.emitAsync('request', request)
+  )
   return response
   // this.emit('showRebuy', response)
 }

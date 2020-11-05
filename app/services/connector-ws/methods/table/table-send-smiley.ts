@@ -4,17 +4,14 @@ async function sendSmiley(this: TableConnector, roomId, smileyId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'SmilyRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'SmilyRequest', {
       smilyId: smileyId,
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
-
-  const response = await this._socket.emitAsync('request', request)
+  )
 
   return true
 }

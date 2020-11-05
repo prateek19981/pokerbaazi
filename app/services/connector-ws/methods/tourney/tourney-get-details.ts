@@ -139,8 +139,7 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync
-  (
+  const response = await this._socket.emitAsync(
     'TournamentDetailsRequest', {
       tournamentId: tournamentId,
       gameType: gameType,

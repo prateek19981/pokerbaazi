@@ -4,9 +4,8 @@ async function updatePlayerNotes(this: TableConnector, userName, roomId, message
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'PlayerNotesRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'PlayerNotesRequest', {
       message: message,
       color: color,
       userName: userName,
@@ -17,9 +16,7 @@ async function updatePlayerNotes(this: TableConnector, userName, roomId, message
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
-
-  const response = await this._socket.emitAsync('request', request)
+  )
 
   return true
 }
