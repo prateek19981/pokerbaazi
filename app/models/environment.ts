@@ -23,7 +23,7 @@ export class Environment {
   }
 
   getLobbyConnector(sessionData) {
-    if (!this.lobbyConnector) {
+    if (!this.lobbyConnector && sessionData.SESSION_ID) {
       this.lobbyConnector = new LobbyConnector(config, sessionData)
     }
     return this.lobbyConnector
