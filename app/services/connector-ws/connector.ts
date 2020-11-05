@@ -19,8 +19,18 @@ import lobbyUpdateGameSettings from './methods/lobby/lobby-update-game-settings'
 import lobbyUpdateUserAvatar from './methods/lobby/lobby-update-user-avatar'
 import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
 
-import tableAddOnUserChips from './methods/table/table-add-on-user-chips'
-import tableAutoReBuyUserChips from './methods/table/table-auto-rebuy-user-chips'
+// import tableAddOnUserChips from './methods/table/table-add-on-user-chips'
+// import tableAutoReBuyUserChips from './methods/table/table-auto-rebuy-user-chips'
+// import tableGetUserAddOnAvailability from './methods/table/table-get-user-add-on-availability'
+// import tableGetTourneyMessage from './methods/table/table-get-tourney-messages'
+// import tableReBuyAvailability from './methods/table/table-check-rebuy-availability'
+// import tableSetAutoAddOn from './methods/table/table-set-auto-add-on'
+// import tableSetAutoReBuy from './methods/table/table-set-auto-rebuy'
+// import tableSetRunItTwice from './methods/table/table-set-run-it-twice'
+// import tableSetStraddle from './methods/table/table-set-straddle'
+// import tableSetUserShowCard from './methods/table/table-set-user-show-card'
+// import tableBlockUserOnTable from './methods/table/table-block-user-on-table'
+
 import tableShowNoBalancePopUp from './methods/table/table-show-no-balance-pop-up'
 import tableDetailsForSpectators from './methods/table/table-details-for-spectator'
 import tableFlipCardAction from './methods/table/table-flip-card-action'
@@ -33,17 +43,14 @@ import tableGameAllInAction from './methods/table/table-game-all-in-action'
 import tableGameRoundDetails from './methods/table/table-game-round-details'
 import tableGetGameHandHistory from './methods/table/table-get-game-hand-history'
 import tableGetProfitLossDetails from './methods/table/table-get-profit-loss-details'
-import tableGetUserAddOnAvailability from './methods/table/table-get-user-add-on-availability'
 import tableGetUserStatistics from './methods/table/table-get-user-statistics'
 import tableGetUserTopUpAvailability from './methods/table/table-get-user-top-up-availability'
-import tableGetTourneyMessage from './methods/table/table-get-tourney-messages'
 import tableInit from './methods/table/table-init'
 import tableJoinGame from './methods/table/table-join-game'
 import tableJoinWaitingList from './methods/table/table-join-waiting-list'
 import tableLeaveSeat from './methods/table/table-leave-seat'
 import tablePlayerStateChange from './methods/table/table-player-state-change'
 import tableQuit from './methods/table/table-quit'
-import tableReBuyAvailability from './methods/table/table-check-rebuy-availability'
 import tableReBuyChips from './methods/table/table-rebuy-chips'
 import tableReserveSeat from './methods/table/table-reserve-seat'
 import tableReserveSeatCancellation from './methods/table/table-reserve-seat-cancellation'
@@ -52,12 +59,7 @@ import tableResetTableAction from './methods/table/table-reset-table-action'
 import tableRoundStopAction from './methods/table/table-round-stop-action'
 import tableSendChatMessage from './methods/table/table-send-chat-message'
 import tableSendSmiley from './methods/table/table-send-smiley'
-import tableSetAutoAddOn from './methods/table/table-set-auto-add-on'
-import tableSetAutoReBuy from './methods/table/table-set-auto-rebuy'
-import tableSetRunItTwice from './methods/table/table-set-run-it-twice'
-import tableSetStraddle from './methods/table/table-set-straddle'
 import tableSetUserAdvanceAction from './methods/table/table-set-user-advance-action'
-import tableSetUserShowCard from './methods/table/table-set-user-show-card'
 import tableSetWaitForBigBlindState from './methods/table/table-set-wait-for-big-blind-state'
 import tableSetWaitForBigBlindTurn from './methods/table/table-set-wait-for-big-blind-turn'
 import tableStartGameDetails from './methods/table/table-start-game-details'
@@ -67,7 +69,6 @@ import tableUserSitOut from './methods/table/table-user-sit-out'
 import tableOtherUserSitOut from './methods/table/table-other-user-sit-out'
 import tableUserTurnRemainingTime from './methods/table/table-user-turn-remaining-time'
 import tableWinnerDetailsAction from './methods/table/table-winner-details-action'
-import tableBlockUserOnTable from './methods/table/table-block-user-on-table'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
 import tourneyRakeAndLoyalty from './methods/tourney/tourney-rake-and-loyalty'
@@ -326,8 +327,6 @@ export class LobbyConnector extends BaseConnector {
 
 export class RegularTableConnector extends BaseConnector {
 
-  addOnUserChips = tableAddOnUserChips.requestMethod
-  autoReBuyUserChips = tableAutoReBuyUserChips.requestMethod
   showNoBalancePopUp = tableShowNoBalancePopUp.requestMethod
   gameCallAction = tableGameCallAction.requestMethod
   gameCheckAction = tableGameCheckAction.requestMethod
@@ -335,7 +334,6 @@ export class RegularTableConnector extends BaseConnector {
   gameRaiseAction = tableGameRaiseAction.requestMethod
   getGameHandHistory = tableGetGameHandHistory.requestMethod
   getProfitLossDetails = tableGetProfitLossDetails.requestMethod
-  getUserAddOnAvailability = tableGetUserAddOnAvailability.requestMethod
   getUserStatistics = tableGetUserStatistics.requestMethod
   getUserTopUpAvailability = tableGetUserTopUpAvailability.requestMethod
   init = tableInit.requestMethod
@@ -343,22 +341,25 @@ export class RegularTableConnector extends BaseConnector {
   joinWaitingList = tableJoinWaitingList.requestMethod
   leaveSeat = tableLeaveSeat.requestMethod
   quit = tableQuit.requestMethod
-  reBuyAvailability = tableReBuyAvailability.requestMethod
   reBuyChips = tableReBuyChips.requestMethod
   reserveSeat = tableReserveSeat.requestMethod
   sendChatMessage = tableSendChatMessage.requestMethod
   sendSmiley = tableSendSmiley.requestMethod
-  setAutoAddOn = tableSetAutoAddOn.requestMethod
-  setAutoReBuy = tableSetAutoReBuy.requestMethod
-  setRunItTwice = tableSetRunItTwice.requestMethod
-  setStraddle = tableSetStraddle.requestMethod
   setUserAdvanceAction = tableSetUserAdvanceAction.requestMethod
-  setUserShowCard = tableSetUserShowCard.requestMethod
   setWaitForBigBlindState = tableSetWaitForBigBlindState.requestMethod
   setWaitForBigBlindTurn = tableSetWaitForBigBlindTurn.requestMethod
   topUpUserChips = tableTopUpUserChips.requestMethod
   updatePlayerNotes = tableUpdatePlayerNotes.requestMethod
   userSitOut = tableUserSitOut.requestMethod
+  // getUserAddOnAvailability = tableGetUserAddOnAvailability.requestMethod
+  // reBuyAvailability = tableReBuyAvailability.requestMethod
+  // setAutoAddOn = tableSetAutoAddOn.requestMethod
+  // setAutoReBuy = tableSetAutoReBuy.requestMethod
+  // setRunItTwice = tableSetRunItTwice.requestMethod
+  // setStraddle = tableSetStraddle.requestMethod
+  // setUserShowCard = tableSetUserShowCard.requestMethod
+  // addOnUserChips = tableAddOnUserChips.requestMethod
+  // autoReBuyUserChips = tableAutoReBuyUserChips.requestMethod
 
   private readonly _lobbyConnector: LobbyConnector
   private readonly _roomId: string
@@ -401,9 +402,9 @@ export class RegularTableConnector extends BaseConnector {
       'PlayerNotesResponse': tableUpdatePlayerNotes,
       'SitOutResponse': tableUserSitOut,
       'WinnerResponse': tableWinnerDetailsAction,
-      'IpBlockResponse': tableBlockUserOnTable,
+      // 'IpBlockResponse': tableBlockUserOnTable,
+      // 'TournamentMessageResponse': tableGetTourneyMessage,
       'BurstPopupResponse': tableShowNoBalancePopUp,
-      'TournamentMessageResponse': tableGetTourneyMessage,
       'UserButtonActionResponse:Call': tableGameCallAction,
       'UserButtonActionResponse:Check': tableGameCheckAction,
       'UserButtonActionResponse:Fold': tableGameFoldAction,
