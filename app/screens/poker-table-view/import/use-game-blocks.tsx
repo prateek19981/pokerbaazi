@@ -33,7 +33,7 @@ export const useGameBlocks = (table, points) => {
   const onPlayerImagePress = useCallback(seatIdPressed => {
 
     if (seatIdPressed === table.seatId) {
-      const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
+      const seatInfo = Object.values(table.allSeatsInfo).find((user: any) => user.seatId === seatIdPressed)
       store.PokerModals.setShowOpponentModal({
         tableId: table.roomId + '',
         isOpponent: false,
@@ -42,7 +42,7 @@ export const useGameBlocks = (table, points) => {
         seatId: seatIdPressed,
       })
     } else {
-      const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
+      const seatInfo = Object.values(table.allSeatsInfo).find((user: any) => user.seatId === seatIdPressed)
       if (!seatInfo) {
         if (!table.isSeated) {
           if (table.lobbyId === 1) {
@@ -63,7 +63,7 @@ export const useGameBlocks = (table, points) => {
         })
       }
     }
-  }, [table.seatInfoDataList])
+  }, [table.allSeatsInfo])
 
   const cachedBlocks = useMemo(() => {
     return table.connected && table.initialized && table.pointsReady && table.spawnBlocks && (

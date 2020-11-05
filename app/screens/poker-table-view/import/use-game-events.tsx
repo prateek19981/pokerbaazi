@@ -48,10 +48,10 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'seatInfo': {
 
-        const seatInfoDataList = Object.values(params.seatInfoDataList)
+        const allSeatsInfo = Object.values(params.allSeatsInfo)
         isSelectedBB().then((isSelected: boolean) => {
-          blocks.playerBadge.current && blocks.playerBadge.current.init(time, seatInfoDataList, isSelected, table.bigBlind)
-          blocks.playerImage.current && blocks.playerImage.current.init(time, seatInfoDataList, isSelected, table.bigBlind)
+          blocks.playerBadge.current && blocks.playerBadge.current.init(time, allSeatsInfo, isSelected, table.bigBlind)
+          blocks.playerImage.current && blocks.playerImage.current.init(time, allSeatsInfo, isSelected, table.bigBlind)
         })
 
         break
@@ -119,7 +119,7 @@ export const useGameEvents = (table, points, blocks) => {
 
       }
 
-      case 'gameInitData': {
+      case 'tableInitData': {
 
         blocks.dealer.current && blocks.dealer.current.show(time, params.dealerSeatId)
 

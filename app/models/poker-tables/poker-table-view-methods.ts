@@ -1,10 +1,10 @@
 export const SITOUT = 'sitOutDetails'
-export const GAME_INIT_DATA = 'gameInitData'
+export const TABLE_INIT_DATA = 'tableInitData'
 export const RESERVE_SEAT = 'reserveSeat'
 export const TOPUP = 'topUpDetails'
 export const USER_PROFIT_LOSS = 'tableUsersProfitLoss'
 export const USER_STATISTICS = 'userStatistics'
-export const ROOM_SPECS = 'roomInfo'
+export const TABLE_SPECS = 'tableInfo'
 export const TOURNEY_MESSAGE = 'tourneyMessage'
 export const JOINED_TABLE_INFO = 'joinedTableInfo'
 export const SHOW_ADD_ON_DETAILS = 'showAddOnDetails'
@@ -21,8 +21,8 @@ export const RESERVED_TIMER_ACTION = 'reservedTimerAction'
 export const WAIT_LIST_STATUS = 'waitingList'
 
 export const events = [
-  ROOM_SPECS,
-  GAME_INIT_DATA,
+  TABLE_SPECS,
+  TABLE_INIT_DATA,
   RESERVE_SEAT,
   TOPUP,
   USER_PROFIT_LOSS,

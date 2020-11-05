@@ -86,7 +86,7 @@ export const animationEvents = [
   'seatInfo',
   'potInfo',
   'showSpinner',
-  'gameInitData',
+  'tableInitData',
   'collectTableChips',
   'dealCards',
   'stopSpinner',

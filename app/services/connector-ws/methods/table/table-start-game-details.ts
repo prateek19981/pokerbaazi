@@ -83,7 +83,7 @@ export default {
     processMethod: util.getSeatInfo,
   }, {
     triggerAction: 'StartGameResponse',
-    mobxEventName: 'gameInitData',
+    mobxEventName: 'tableInitData',
     processMethod: getInitData,
   }, {
     triggerAction: 'StartGameResponse',

@@ -57,7 +57,7 @@ export default {
     processMethod: util.getSeatInfo,
   }, {
     triggerAction: 'SpectatorResponse',
-    mobxEventName: 'gameInitData',
+    mobxEventName: 'tableInitData',
     processMethod: getInitData,
   }, {
     triggerAction: 'SpectatorResponse',

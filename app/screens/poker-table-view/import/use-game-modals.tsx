@@ -20,7 +20,7 @@ export const useGameModals = function(table) {
     isPlaying,
     isFolded,
     isAutoPostBB,
-    seatInfoDataList,
+    allSeatsInfo,
     userActions,
     advanceActions,
     lastBetAmount,
