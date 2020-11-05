@@ -83,7 +83,7 @@ const pokerTableVolatile = (self) => ({
   isSeatInfoReceived: false,
   straddle: false,
   rit: false,
-  roomInfo: { numberOfSeats: 0 },
+  tableInfo: { numberOfSeats: 0 },
   playerNotes: types.frozen(),
   smallBlind: 0,
   bigBlind: 0,
@@ -107,7 +107,7 @@ const pokerTableVolatile = (self) => ({
   addedChips: 0,
   topUpMessage: '',
   eventQueue: [],
-  seatInfoDataList: {},
+  allSeatsInfo: {},
   totalPotAmount: 0,
   topUpMessageStatus: 0,
   currentTurnSeatId: -2,
@@ -139,8 +139,8 @@ const pokerTableInitHooks = (self) => ({
     self.connector.on('disconnect', () => self.setConnected(false) || self.setInitialized(false))
 
     const onJoinSeat = (data) => {
-      self.seatInfoDataList = {
-        ...self.seatInfoDataList,
+      self.allSeatsInfo = {
+        ...self.allSeatsInfo,
         [data.seatId]: data
       }
     }
@@ -157,14 +157,14 @@ const pokerTableInitHooks = (self) => ({
         self.postBlindStatus = 0
       }
 
-      const seatInfoDataList = { ...self.seatInfoDataList }
-      delete seatInfoDataList[data.seatId]
-      self.seatInfoDataList = seatInfoDataList
+      const allSeatsInfo = { ...self.allSeatsInfo }
+      delete allSeatsInfo[data.seatId]
+      self.allSeatsInfo = allSeatsInfo
 
     }
 
     const setPostBlindStatus = (data) => {
-      if (data && data.seatId === self.seatId && Object.entries(self.seatInfoDataList).length > 2 && self.lobbyId === 1) {
+      if (data && data.seatId === self.seatId && Object.entries(self.allSeatsInfo).length > 2 && self.lobbyId === 1) {
         self.postBlindStatus = data.postBlindStatus
       }
     }
@@ -184,8 +184,8 @@ const pokerTableInitHooks = (self) => ({
           if (self.isSeatInfoReceived !== true) {
             self.isSeatInfoReceived = true
           }
-          if ((self.seatId > -1) && data.seatInfoDataList) {
-            self.isFolded = data.seatInfoDataList[self.seatId] && data.seatInfoDataList[self.seatId].caption === 'fold'
+          if ((self.seatId > -1) && data.allSeatsInfo) {
+            self.isFolded = data.allSeatsInfo[self.seatId] && data.allSeatsInfo[self.seatId].caption === 'fold'
           }
           break
         }
@@ -275,12 +275,12 @@ const pokerTableInitHooks = (self) => ({
 
     const TABLE_METHODS = [
       'sitOutDetails',
-      'gameInitData',
+      'tableInitData',
       'reserveSeat',
       'topUpDetails',
       'tableUsersProfitLoss',
       'userStatistics',
-      'roomInfo',
+      'tableInfo',
       'tourneyMessage',
       'joinedTableInfo',
       'showAddOnDetails',

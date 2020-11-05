@@ -76,7 +76,7 @@ export const _PokerTableView: React.FunctionComponent<PokerTableViewProps> = obs
       if (table.connected && table.initialized && !table.pointsReady && !table.spawnBlocks) {
 
         // Initialize points and blocks.
-        points.initialize(table.roomInfo.numberOfSeats, table.roomInfo.numberOfCards, PERIMETER_POINTS_COUNT)
+        points.initialize(table.tableInfo.numberOfSeats, table.tableInfo.numberOfCards, PERIMETER_POINTS_COUNT)
 
         // Set player seat rotation.
         points.shiftSeats(table.seatId > -1 ? table.seatId : 0, 0, 0)
