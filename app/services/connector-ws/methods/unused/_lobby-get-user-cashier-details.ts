@@ -1,4 +1,4 @@
-import { LobbyConnector } from '../../connector'
+import { LobbyConnector, RESPONSE_TIMEOUT } from '../../connector'
 
 function getCashierDetails(response) {
   if (!response) return {}
@@ -43,7 +43,7 @@ async function getUserCashierDetails(this: LobbyConnector, gameType) {
       this.off('cashierDetails', handleCashierDetails)
 
       reject(new Error('Cashier details not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('cashierDetails', handleCashierDetails)
   })

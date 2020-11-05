@@ -1,5 +1,5 @@
 import * as util from './utils'
-import { TableConnector } from '../../connector'
+import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
 
 async function gameCallAction(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
@@ -28,7 +28,7 @@ async function gameCallAction(this: TableConnector, roomId, gameType) {
       this.off('lastUserTurnDetails', handleUserTurnDetails)
 
       reject(new Error('User turn details not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('lastUserTurnDetails', handleUserTurnDetails)
   })

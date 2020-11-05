@@ -1,56 +1,55 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
-import { InteractionManager, Vibration, View } from 'react-native'
+import { Vibration, View } from 'react-native'
 
-import { styles } from '../../home-tourneys.styles'
+import { styles } from '../../home-tourney.styles'
 
 import { MainTourneysList } from '../../components/list/list'
 
 import { InternetError } from '../../../../components/internet-error/internet-error'
 import { LoadProgress } from '../../../../components/load-progress/load-progress'
-
 import { useIsFocused } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
-export interface LobbyExploreScreenProps {
+export interface TabNpsProps {
   navigation: any
 }
 
-export const TabAll: React.FunctionComponent<LobbyExploreScreenProps> = observer((props) => {
+export const TabNps: React.FunctionComponent<TabNpsProps> = observer((props) => {
+  // const { store } = useStores()
   const isFocused = useIsFocused()
-  const [loader, setLoader] = useState(false)
   const [pullToRefresh, setPullToRefresh] = useState(false)
+  const [count, toggleItemVisiblity] = useState(0)
+
   const store = useStores()
   const tourney = store.HomeTourneysList
-  const { isLoading, filteredList, fetch, isTimeoutError } = tourney
+  const { isLoading, plsList, fetch, isTimeoutError } = tourney
 
   useEffect(() => {
-    let timeout
-    const task = InteractionManager.runAfterInteractions(() => {
-      timeout = setTimeout(() => {
-        setLoader(false)
-      }, 1000)
-      const unsubscribe = props.navigation.addListener('tabPress', e => {
-        Vibration.vibrate(200)
-      })
-      return unsubscribe
-    })
-    return () => {
-      timeout && clearTimeout(timeout)
-      return task.cancel()
+    if (isFocused) {
+      if (count === 0) {
+        toggleItemVisiblity(count + 1)
+      }
     }
-  }, [props.navigation])
+    const unsubscribe = props.navigation.addListener('tabPress', e => {
+      Vibration.vibrate(200)
+    })
+    return unsubscribe
+  }, [count, isFocused, props.navigation])
+
+  // const list = plsList.sort((a, b) => a.startTime - b.startTime)
+  // const sortedList = plsList.sort((a, b) => a.regStartTime - b.regStartTime)
 
   return (
     <View style={styles.ContentContainer}>
       {isTimeoutError ? (
         <InternetError connectionStatus={() => {}}/>
       ) : (isLoading && !pullToRefresh) ? (
-        <LoadProgress visible={loader}/>
+        <LoadProgress visible={true}/>
       ) : (
         <MainTourneysList
-          tourneyList={filteredList}
+          tourneyList={plsList}
           getTourneyList={fetch}
           setPullToRefresh={setPullToRefresh}
           pullToRefresh={pullToRefresh}

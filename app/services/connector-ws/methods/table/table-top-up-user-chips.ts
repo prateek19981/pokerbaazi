@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
 
 async function topUpUserChips(this: TableConnector, roomId, topUpAmount, gameType) {
   const lobbyConnector = this.getLobbyConnector()
@@ -28,7 +28,7 @@ async function topUpUserChips(this: TableConnector, roomId, topUpAmount, gameTyp
       this.off('topUpDetails', handleTopUpDetails)
 
       reject(new Error('Top up details not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('topUpDetails', handleTopUpDetails)
   })

@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
 
 async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) {
   const lobbyConnector = this.getLobbyConnector()
@@ -29,7 +29,7 @@ async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) 
       this.off('sitOutDetails', handleSitOutDetails)
 
       reject(new Error('Sit out details not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('sitOutDetails', handleSitOutDetails)
   })

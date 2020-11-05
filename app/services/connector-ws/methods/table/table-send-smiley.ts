@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
 
 async function sendSmiley(this: TableConnector, roomId, smileyId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
@@ -28,7 +28,7 @@ async function sendSmiley(this: TableConnector, roomId, smileyId, gameType) {
       this.off('showSmiley', handleShowSmileyDetails)
 
       reject(new Error('Smiley details not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('showSmiley', handleShowSmileyDetails)
   })

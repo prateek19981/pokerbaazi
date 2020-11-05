@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
 
 async function updatePlayerNotes(this: TableConnector, userName, roomId, message, color, type, gameType, clickAction) {
   const lobbyConnector = this.getLobbyConnector()
@@ -33,7 +33,7 @@ async function updatePlayerNotes(this: TableConnector, userName, roomId, message
       this.off('updatePlayerNotes', handlePlayerNotesDetails)
 
       reject(new Error('Player notes details not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('updatePlayerNotes', handlePlayerNotesDetails)
   })

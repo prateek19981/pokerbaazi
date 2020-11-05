@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
 
 async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered, gameType) {
   const lobbyConnector = this.getLobbyConnector()
@@ -29,7 +29,7 @@ async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered
       this.off('leaveSeat', handleUserLeaveSeatDetails)
 
       reject(new Error('User leave details not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('leaveSeat', handleUserLeaveSeatDetails)
   })

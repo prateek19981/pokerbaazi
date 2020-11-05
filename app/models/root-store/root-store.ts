@@ -3,8 +3,8 @@ import { withEnvironment } from '../extensions/with-environment'
 
 import { HomeCashGamesGroupsListModel } from '../home-cash-games/home-cash-games-list'
 import { HomeCashGamesTablesListModel } from '../home-cash-games/home-cash-games-tables-list'
-import { HomeTourneyListModel } from '../home-tourneys/home-tourney-list-list'
-import { HomeTourneyDetailsModel } from '../home-tourneys/home-tourney-details'
+import { HomeTourneyListModel } from '../home-tourney/home-tourney-list-list'
+import { HomeTourneyDetailsModel } from '../home-tourney/home-tourney-details'
 
 import { PokerModalsModel } from '../poker-modals/poker-modals'
 import { PokerTableMainModel } from '../poker-tables/poker-table-main'

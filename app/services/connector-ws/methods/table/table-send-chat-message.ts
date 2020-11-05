@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
 
 async function sendChatMessage(this: TableConnector, roomId, message, gameType) {
   const lobbyConnector = this.getLobbyConnector()
@@ -28,7 +28,7 @@ async function sendChatMessage(this: TableConnector, roomId, message, gameType) 
       this.off('showChatMessage', handleChatMessageDetails)
 
       reject(new Error('Chat message details not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('showChatMessage', handleChatMessageDetails)
   })

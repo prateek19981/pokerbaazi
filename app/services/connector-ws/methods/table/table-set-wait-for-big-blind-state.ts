@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
 
 async function setWaitForBigBlindState(this: TableConnector, roomId, tournamentId, serverId, status, tableIndex, isAutoPost, gameType,) {
   const lobbyConnector = this.getLobbyConnector()
@@ -30,7 +30,7 @@ async function setWaitForBigBlindState(this: TableConnector, roomId, tournamentI
       this.off('autoPostBB', handlePostBBDetails)
 
       reject(new Error('Auto post BB details not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('autoPostBB', handlePostBBDetails)
   })

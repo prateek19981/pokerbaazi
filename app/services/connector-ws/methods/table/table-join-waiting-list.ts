@@ -1,4 +1,4 @@
-import { TableConnector } from '../../connector'
+import { RESPONSE_TIMEOUT, TableConnector } from '../../connector'
 
 async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
   const lobbyConnector = this.getLobbyConnector()
@@ -28,7 +28,7 @@ async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
       this.off('waitingList', handleWaitingListDetails)
 
       reject(new Error('Waiting list details not received!'))
-    }, 5000)
+    }, RESPONSE_TIMEOUT)
 
     this.once('waitingList', handleWaitingListDetails)
   })
