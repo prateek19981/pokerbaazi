@@ -50,7 +50,7 @@ export const HomeCashGamesGroupsListModel = types
       self.isTimeoutError = false
       self.isLoading = true
 
-      const listener = data => {
+      const listener = (data) => {
         self.setList(data)
       }
 

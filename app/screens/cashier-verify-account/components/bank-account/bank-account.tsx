@@ -11,7 +11,7 @@ import { colors, Icon } from '@theme'
 export interface BankAccountScreenProps {
 }
 
-export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = props => {
+export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = (props) => {
   const [accountNumber, setAccountNumber] = useState('')
   const [ifscNumber, setIfscNumber] = useState('')
   const [bankName, setBankName] = useState('')

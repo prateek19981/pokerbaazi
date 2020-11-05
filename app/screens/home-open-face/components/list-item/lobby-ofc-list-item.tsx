@@ -12,7 +12,7 @@ export interface LobbyOfcListItemProps {
   item?: any
 }
 
-export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = props => {
+export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = (props) => {
   const { item } = props
 
   return (

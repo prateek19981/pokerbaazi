@@ -8,7 +8,7 @@ import { CheckBox } from 'react-native-elements'
 const buttonGlowImage = require('./assets/button-glow.png')
 const buttonNoGlowImage = require('./assets/button-no-glow.png')
 
-const CheckButton: React.FunctionComponent<CheckButtonGlowProps> = props => {
+const CheckButton: React.FunctionComponent<CheckButtonGlowProps> = (props) => {
   const { title = "Button", containerStyle, titleStyle, isChecked = true, onPress, } = props
 
   return (

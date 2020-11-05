@@ -10,13 +10,13 @@ const divider = require('./assets/divider.png')
 const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
-const getBudgeStyle = turn => {
+const getBudgeStyle = (turn) => {
   if (turn) {
     return styles[upperFirst(turn)]
   }
 }
 
-const getBalance = user => {
+const getBalance = (user) => {
   if (user && user.balance) {
     if (user.useBigBlindFormat) {
       return convertNumberToCommasKLC(Math.round(user.balance / user.bigBlind)) + 'BB'

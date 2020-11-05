@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-const getTableJoinInfo = response => {
+const getTableJoinInfo = (response) => {
   if (!response) return {}
 
   return {
@@ -33,7 +33,7 @@ function stateChangeHandler(data) {
   }
 }
 
-const getPostBlindStatus = response => {
+const getPostBlindStatus = (response) => {
   if (!response) return null
   return {
     seatId: response.tableIndex,

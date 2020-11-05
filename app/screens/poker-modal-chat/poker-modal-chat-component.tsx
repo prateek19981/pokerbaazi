@@ -35,7 +35,7 @@ const chatPhrasesItems = ({ item, index }) => {
   )
 }
 
-const CancelButton = props => {
+const CancelButton = (props) => {
   return (
     <View style={styles.ChatPhrasesFooterWrapper}>
       <TouchableOpacity onPress={props.onCancel} style={styles.ChatPhrasesFooterContainer}>
@@ -130,7 +130,7 @@ export const PokerModalChatComponent = memo(
       hide: gameModalRef.current.hide,
     }))
 
-    const onChangeText = text => {
+    const onChangeText = (text) => {
       inputText.current = text
     }
 

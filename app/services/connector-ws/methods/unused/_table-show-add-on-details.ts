@@ -1,4 +1,4 @@
-const getAddOnDetails = response => {
+const getAddOnDetails = (response) => {
   if (!response) return {}
   return {
     addon: response.addon,

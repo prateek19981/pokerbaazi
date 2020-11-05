@@ -93,11 +93,11 @@ export const HomeTourneyDetailsModel = types
 
         self.env.getTourneyConnector(tournamentId, serverId, serverUrl)
 
-        const stakeDetailsListener = data => {
+        const stakeDetailsListener = (data) => {
           self.setData(data)
         }
 
-        const mainTourneyDetailsListener = data => {
+        const mainTourneyDetailsListener = (data) => {
           self.setData(data)
         }
 

@@ -14,7 +14,7 @@ const pokerTableMainProps = {
 
 const getTableHash = (table) => 'table-' + hash(`${table.roomId}-${table.tournamentId}-${table.serverId}-${table.lobbyId}`)
 
-const pokerTableMainActions = self => ({
+const pokerTableMainActions = (self) => ({
 
   fetchAutoOpenTables: flow(function*() {
     try { return yield self.env.lobbyConnector.getUserOpenTableList(1) } catch (err) {}
@@ -92,17 +92,11 @@ const pokerTableMainActions = self => ({
     }
   },
 
-  // FIXME: Use a separate manually-updated variable to control re-renders.
-  // updateReadyState: () => {
-  //   self.tablesReady = self.shouldHideBlocker
-  // },
-
 })
 
-const pokerTableMainViews = self => ({
+const pokerTableMainViews = (self) => ({
 
   // NOTE: Reactive updates DO NOT COUNT VALUES!
-  // So, we need to use a separate field we control explicitly.
   get shouldHideBlocker() {
     let result = !!self.openTables.length
     self.openTables.forEach((table: any) => {

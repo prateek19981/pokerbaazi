@@ -14,7 +14,7 @@ import { TinyCarousel } from '../tiny-carousel/tiny-carousel'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 import { CardView } from '../../../../components'
 
-const getIcon = index => {
+const getIcon = (index) => {
   switch (index) {
     case 0:
       return <AllActiveIcon />

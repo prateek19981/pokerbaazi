@@ -101,7 +101,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
     }
   }, [authDetails, username])
 
-  const handleTextChange = text => {
+  const handleTextChange = (text) => {
     setPassword(text)
     errorMsgForPassword.length && setErrorMsgForPassword('')
   }

@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-const getTopUpAvailabilityData = response => {
+const getTopUpAvailabilityData = (response) => {
   if (!response) return {}
 
   return {

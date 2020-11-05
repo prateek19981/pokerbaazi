@@ -72,7 +72,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         },
       ]
 
-      const switchTo = preset => {
+      const switchTo = (preset) => {
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':

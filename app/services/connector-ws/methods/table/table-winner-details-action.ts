@@ -32,7 +32,7 @@ const getSeatId = (playerId, response) => {
 function getWinnerDetails(response) {
   if (!response) return {}
 
-  const getHandRankAndInfo = identifier => {
+  const getHandRankAndInfo = (identifier) => {
     if (!response.winType) return ''
     if (response.winType.indexOf('|') === -1) return response.winType
     else {
@@ -144,7 +144,7 @@ function getAutoMuckCards(response) {
   return { userCards }
 }
 
-const getUserShowCards = response => {
+const getUserShowCards = (response) => {
   if (!response.showCardDetails) return null
 
   return Object.entries(response.showCardDetails).map(user => {
@@ -152,7 +152,7 @@ const getUserShowCards = response => {
   })
 }
 
-const getOpenCards = response => {
+const getOpenCards = (response) => {
   const cards = []
   const { userCards } = getAutoMuckCards(response)
   const { winnerInfo } = getWinnerDetails(response)

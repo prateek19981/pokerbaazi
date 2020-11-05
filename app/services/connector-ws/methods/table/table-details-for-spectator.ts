@@ -8,7 +8,7 @@ function getNumberOfCards(res: any) {
   return cards.split(',').length
 }
 
-const getSeatIndices = res => {
+const getSeatIndices = (res) => {
   const indices = []
 
   for (const values in Object.values(res.details)) {
@@ -42,11 +42,11 @@ function getInitData(response) {
   return res
 }
 
-const flopValueHandler = response => {
+const flopValueHandler = (response) => {
   return { flopValue: 'preFlop' }
 }
 
-const getTotalPotInfo = response => {
+const getTotalPotInfo = (response) => {
   return { totalPotAmount: response.totalPotAmount }
 }
 

@@ -33,7 +33,7 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
     email: '',
   })
 
-  const handleTextChange = text => {
+  const handleTextChange = (text) => {
     setEmail(text)
     setFormState({ ...form, email: text })
     if (/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/.test(text)) {

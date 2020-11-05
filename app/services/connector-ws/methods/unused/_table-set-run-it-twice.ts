@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-const getRitDetails = response => {
+const getRitDetails = (response) => {
   return { runItTwice: response.classObj.rit }
 }
 

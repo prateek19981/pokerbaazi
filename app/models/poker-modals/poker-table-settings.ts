@@ -1,6 +1,8 @@
-import { flow, getParent, types } from 'mobx-state-tree'
+import { flow, types } from 'mobx-state-tree'
 import { Storage } from '@utils'
 import { RootStore } from '@models'
+import { withEnvironment } from '../extensions/with-environment'
+import { withRootStore } from '../extensions/with-root-store'
 
 const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
 
@@ -9,6 +11,8 @@ const fixedMax = 1000
 
 export const PokerTableSettingsModel = types
   .model('PokerTableSettings')
+  .extend(withEnvironment)
+  .extend(withRootStore)
   .props({
     raiseButtonsLabels: types.array(types.string),
     raiseLabel: 0,
@@ -21,7 +25,7 @@ export const PokerTableSettingsModel = types
   })
   .views(self => ({
     get table() {
-      return getParent<RootStore>(self, 2).PokerTables.getActiveTable()
+      return self.rootStore.PokerTables.getActiveTable()
     },
   }))
   .views(self => ({

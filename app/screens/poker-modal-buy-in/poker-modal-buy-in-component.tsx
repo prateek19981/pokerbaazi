@@ -133,7 +133,7 @@ export const PokerModalBuyInComponent = memo(
       }
     }).current
 
-    const updateActiveItems = index => {
+    const updateActiveItems = (index) => {
       const copyList = [...buyInData.itemsList]
       copyList[index].isActive = !buyInData.itemsList[index].isActive
 

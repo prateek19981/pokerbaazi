@@ -1,7 +1,7 @@
 import { LobbyConnector } from '../../connector'
 // import { hash } from '@utils'
 
-const parseCashGameTableDetails = data => {
+const parseCashGameTableDetails = (data) => {
   if (!data) return []
 
   const source = data.classObj.cashGameGroupTables

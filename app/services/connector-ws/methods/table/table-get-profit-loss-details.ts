@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-const getUserProfitLossDetails = response => {
+const getUserProfitLossDetails = (response) => {
   if (!response.usersProfitLossList) return { userProfitList: [] }
 
   return { userProfitList: response.usersProfitLossList }

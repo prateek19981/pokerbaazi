@@ -126,7 +126,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   }, [])
   // }, [item.gameType, item.serverId, item.serverURL, item.tournamentId, subscribe])
 
-  const renderIcon = source => <Image source={source} style={styles.LargeIcon} />
+  const renderIcon = (source) => <Image source={source} style={styles.LargeIcon} />
 
   const renderFooter = () => {
     return (

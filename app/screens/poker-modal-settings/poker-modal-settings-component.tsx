@@ -100,7 +100,7 @@ export const PokerModalSettingsComponent = memo(
       }
     }
 
-    const getSliderValue = items => {
+    const getSliderValue = (items) => {
       const selectedItem = items.find(item => item.isSelected === true)
       return selectedItem.value
     }

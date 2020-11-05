@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-const getUserShowCardsDetails = response => {
+const getUserShowCardsDetails = (response) => {
   if (!response) return []
 
   return [response.showCardNo1, response.showCardNo2, response.showCardNo3, response.showCardNo4, response.showCardNo5]

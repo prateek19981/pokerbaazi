@@ -26,13 +26,13 @@ const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
 }
 
-const rootStoreVolatileProps = self => {
+const rootStoreVolatileProps = (self) => {
   return {
     isAppMinimized: false,
   }
 }
 
-const rootStoreViews = self => ({
+const rootStoreViews = (self) => ({
   get isPlayingTable() {
     return self.PokerTables.autoOpenTables && self.PokerTables.autoOpenTables.length > 0
   },
@@ -41,7 +41,7 @@ const rootStoreViews = self => ({
   },
 })
 
-const rootAppStateActions = self => {
+const rootAppStateActions = (self) => {
   return {
     setAppMinimized: flow(function*(value: boolean) {
       self.isAppMinimized = value
@@ -49,7 +49,7 @@ const rootAppStateActions = self => {
   }
 }
 
-const rootNavStateActions = self => {
+const rootNavStateActions = (self) => {
   let routeName = null
   return {
     onNavStateChange: (navState) => {

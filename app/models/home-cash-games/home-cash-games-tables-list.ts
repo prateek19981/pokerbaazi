@@ -53,7 +53,7 @@ export const HomeCashGamesTablesListModel = types
     getCashGameTableList: flow(function*(gameId: number, gameType: number, coinType: number, bigBlind: number) {
       self.isLoading = true
 
-      // const listener = data => {
+      // const listener = (data) => {
       //   self.setList(data)
       // }
 

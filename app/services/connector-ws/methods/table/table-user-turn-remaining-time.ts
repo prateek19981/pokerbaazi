@@ -1,6 +1,6 @@
 import * as util from './utils'
 
-const getUserTurnDetails = response => {
+const getUserTurnDetails = (response) => {
   if (!response) return null
 
   return { currentTurnSeatId: response.tableIndex }

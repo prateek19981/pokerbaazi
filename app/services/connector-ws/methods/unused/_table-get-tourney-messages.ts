@@ -1,4 +1,4 @@
-const getTourneyMessage = data => {
+const getTourneyMessage = (data) => {
   return {
     tournamentMessageDetails: {
       remainingMinutes: data.remainingMinutes,

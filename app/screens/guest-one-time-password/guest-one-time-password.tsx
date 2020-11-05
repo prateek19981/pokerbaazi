@@ -21,7 +21,7 @@ export interface LoginOneTimePasswordScreenProps {
   route: any
 }
 
-export const Otp = props => {
+export const Otp = (props) => {
   const { shouldAutoFocus = true, username = '', password = '' } = props
   const store = useStores()
   const authDetails = store.AuthDetails
@@ -35,13 +35,13 @@ export const Otp = props => {
   const [value, setValue] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
 
-  const isFocus = index => {
+  const isFocus = (index) => {
     return hasFocus && index === input.length
       ? { borderColor: '#041B67', borderBottomWidth: 1 }
       : { borderBottomWidth: 1, borderColor: '#BFBFBF' }
   }
 
-  const changeText = value => {
+  const changeText = (value) => {
     flag && setFlag(false)
     if (/^\d*$/.test(value)) {
       setValue(value)

@@ -46,7 +46,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     !isMenuOpen && isShowDropDown && triggerDropDown(false)
   }, [isMenuOpen])
 
-  const updateActiveItems = index => {
+  const updateActiveItems = (index) => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
     setActiveItems(copyList)

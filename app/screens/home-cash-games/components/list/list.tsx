@@ -38,7 +38,7 @@ export interface HomeCashGamesListProps {
   groups: CashGamesGroupList
 }
 
-const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = props => {
+const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = (props) => {
   const { connected, groups = {} as CashGamesGroupList } = props
   const navigation = useNavigation()
 

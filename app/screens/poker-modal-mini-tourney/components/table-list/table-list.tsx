@@ -9,7 +9,7 @@ import { colors, Icon } from '@theme'
 
 const chips = require('./assets/chips.png')
 
-export const TableList: Component<TableListProps> = props => {
+export const TableList: Component<TableListProps> = (props) => {
   const store = useStores()
   const tableList = store.HomeTourneysDetails.tableList
 
