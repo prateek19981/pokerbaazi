@@ -63,12 +63,12 @@ export const _PokerTableView: React.FunctionComponent<PokerTableViewProps> = obs
     (async () => {
 
       // 01 - Connecting game table socket
-      if (!table.connected && !table.initialized && !table.pointsReady && !table.spawnBlocks) {
+      if (!table.connected && !table.initialized) {
         await table.connect()
       }
 
       // 02 - Initializing game table
-      if (table.connected && !table.initialized && !table.pointsReady && !table.spawnBlocks) {
+      if (table.connected && !table.initialized) {
         await table.initialize()
       }
 

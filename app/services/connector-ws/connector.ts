@@ -171,6 +171,10 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   }
 
+  // IMPORTANT: There two methods, socketOpen and socketClose are only
+  // intended to be used by a derrived classes and not be exposed to the
+  // outside world.
+
   socketOpen(url, params): SocketClient {
     return new Promise((resolve, reject) => {
       if (!this._socket || !this._socket.connected) {
@@ -235,6 +239,17 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     const socket = this._socket
     this._socket = null
     return socket && socket.disconnect()
+  }
+
+  // FIXME: Could implement connect/disconnect methods here.
+
+  // connect() {
+  //   this._socket = null
+  //   return this.getSocket()
+  // }
+
+  disconnect() {
+    return this._socket && this._socket.disconnect()
   }
 
 }

@@ -27,6 +27,10 @@ export const useGameEvents = (table, points, blocks) => {
     }
   }
 
+  // FIXME: Remove all cautious non-null ref checks. E.g.
+  //   `blocks.playerBadge.current && blocks.playerBadge.current.init...` ... turn into
+  //   `blocks.playerBadge.current.init...`
+
   const processTableEvent = useCallback((event, params) => {
 
     const time = Date.now() - params.timestamp

@@ -78,6 +78,8 @@ const pokerTableVolatile = self => ({
   spawnBlocks: false,
   hideBlocker: false,
 
+  // FIXME: Provide a clean structure for all game atble fields.
+
   shouldQueueEvents: true,
   isSeatInfoReceived: false,
   straddle: false,
@@ -120,7 +122,8 @@ const pokerTableVolatile = self => ({
   handStrengthDetails: {},
   postBlindStatus: 0,
   waitingListUserIds: [],
-  chatMessageDetails: []
+  chatMessageDetails: [],
+
 })
 
 const pokerTableInitHooks = self => ({
@@ -140,7 +143,6 @@ const pokerTableInitHooks = self => ({
 
     // FIXME: Shouldn't we also setHideBlocker(false)?
     self.connector.on('connected', () => self.setConnected(true) || self.setInitialized(false))
-    self.connector.on('reconnect', () => self.setConnected(true) || self.setInitialized(false))
     self.connector.on('disconnect', () => self.setConnected(false) || self.setInitialized(false))
 
     self.connector.on('leaveSeat', self.onFreeSeat)
@@ -211,6 +213,8 @@ const pokerTableViewActions = self => ({
   },
 
   connect: flow(function*() {
+
+    // FIXME: This method needs to be implemented.
     return yield self.connector.connect()
   }),
 
@@ -219,13 +223,21 @@ const pokerTableViewActions = self => ({
   }),
 
   initialize: flow(function*() {
-    yield self.connector.init(
+
+    // FIXME: How do we update our model?
+    //   - Eevent handlers or explicitly returning the result here and applying to an instance.
+    //   - While applying initial state to the model, we SHOULD NOT play animation.
+    //   - Should bypass event queue.
+
+    const initTableState = yield self.connector.init(
       self.id.roomId,
       self.id.tournamentId,
       self.id.serverId,
       self.id.gameType
     )
+
     self.setInitialized(true)
+
   }),
 
   onJoinSeat: data => {
