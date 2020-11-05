@@ -51,9 +51,9 @@ const authSessionActions = self => ({
     }
 
     const { authToken, userId } = loginRestApiResponse.data
-    const connector = self.env.getLoginConnector()
-    yield connector.getSocket(authToken)
-    const loginSocketResponse = yield connector.authenticate(username, password)
+    const loginConnector = self.env.getLoginConnector()
+    yield loginConnector.getSocket(authToken)
+    const loginSocketResponse = yield loginConnector.authenticate(username, password)
     if (!loginSocketResponse.sessionId) {
       throw new Error('Login failed! Could not retrieve loginSocketResponse.sessionId.')
     }
