@@ -134,13 +134,7 @@ const pokerTableInitHooks = self => ({
     // console.log('afterAttach')
 
     self.events = new EventEmitter.EventEmitter()
-    self.connector = self.env.lobbyConnector.getRegularConnector(
-      self.id.roomId,
-      self.id.tournamentId,
-      self.id.serverId,
-      self.id.lobbyId,
-      self.id.serverURL,
-    )
+    self.connector = self.env.getTableConnector(self.id)
 
     // FIXME: Shouldn't we also setHideBlocker(false)?
     self.connector.on('connected', () => self.setConnected(true) || self.setInitialized(false))
@@ -292,12 +286,14 @@ const pokerTableInitHooks = self => ({
     })
 
     // FIXME: Can we get rid of it?
-    self.socket = yield self.connector.getSocket()
+    self.socket = yield self.connector.connect()
 
   }),
 
   beforeDetach: flow(function*() {
     // console.log('beforeDetach')
+    self.connector.disconnect()
+    delete self.connector
   }),
 
 })
@@ -335,12 +331,12 @@ const pokerTableViewActions = self => ({
   },
 
   connect: flow(function*() {
-    // FIXME: This method needs to be implemented.
     return yield self.connector.connect()
   }),
 
   disconnect: flow(function*() {
-    return self.connector.disconnect()
+    self.connector.disconnect()
+    delete self.connector
   }),
 
   initialize: flow(function*() {
@@ -555,7 +551,8 @@ const pokerTableViewActions = self => ({
         yield self.quit()
       }
       self.connector.removeAllListeners()
-      self.env.lobbyConnector.removeRegularConnector(self.connector)
+      self.connector.disconnect()
+      delete self.connector
       self.alreadyOpen = false
     }
   }),

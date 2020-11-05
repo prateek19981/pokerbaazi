@@ -5,31 +5,14 @@ import { hash } from '@utils'
 import loginAuthenticate from './methods/login/login-authenticate'
 
 import lobbyLogout from './methods/lobby/lobby-logout'
-import lobbyGetCashGameTableList from './methods/lobby/lobby-get-cash-table-list'
-import lobbyGetRegisteredTourneyList from './methods/lobby/lobby-get-registered-tourney-list'
+import lobbyGetGroupTableList from './methods/lobby/lobby-get-group-table-list'
 import lobbyGetTableGroupList from './methods/lobby/lobby-get-table-group-list'
-import lobbyGetUserCashierDetails from './methods/lobby/lobby-get-user-cashier-details'
 import lobbyGetUserOpenTableList from './methods/lobby/lobby-get-user-open-table-list'
 import lobbyGetUserTourneyTableList from './methods/lobby/lobby-get-user-tourney-table-list'
 import lobbyGetTourneyAllocatedTable from './methods/lobby/lobby-get-tourney-allocated-table'
-import lobbyRejoinTourneyTable from './methods/lobby/lobby-rejoin-tourney-table'
 import lobbyGetSimilarTable from './methods/lobby/lobby-get-similar-table'
 import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
-import lobbyUpdateGameSettings from './methods/lobby/lobby-update-game-settings'
-import lobbyUpdateUserAvatar from './methods/lobby/lobby-update-user-avatar'
 import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
-
-// import tableAddOnUserChips from './methods/table/table-add-on-user-chips'
-// import tableAutoReBuyUserChips from './methods/table/table-auto-rebuy-user-chips'
-// import tableGetUserAddOnAvailability from './methods/table/table-get-user-add-on-availability'
-// import tableGetTourneyMessage from './methods/table/table-get-tourney-messages'
-// import tableReBuyAvailability from './methods/table/table-check-rebuy-availability'
-// import tableSetAutoAddOn from './methods/table/table-set-auto-add-on'
-// import tableSetAutoReBuy from './methods/table/table-set-auto-rebuy'
-// import tableSetRunItTwice from './methods/table/table-set-run-it-twice'
-// import tableSetStraddle from './methods/table/table-set-straddle'
-// import tableSetUserShowCard from './methods/table/table-set-user-show-card'
-// import tableBlockUserOnTable from './methods/table/table-block-user-on-table'
 
 import tableShowNoBalancePopUp from './methods/table/table-show-no-balance-pop-up'
 import tableDetailsForSpectators from './methods/table/table-details-for-spectator'
@@ -236,21 +219,10 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     })
   }
 
-  socketClose() {
+  disconnect() {
     const socket = this._socket
     this._socket = null
     return socket && socket.disconnect()
-  }
-
-  // FIXME: Could implement connect/disconnect methods here.
-
-  // connect() {
-  //   this._socket = null
-  //   return this.getSocket()
-  // }
-
-  disconnect() {
-    return this._socket && this._socket.disconnect()
   }
 
 }
@@ -259,9 +231,16 @@ export class LoginConnector extends BaseConnector {
 
   authenticate = loginAuthenticate.requestMethod
 
-  getSocket(authToken): SocketClient {
+  private readonly _authToken: string
+
+  constructor(config, authToken: string) {
+    super(config)
+    this._authToken = authToken
+  }
+
+  connect(): SocketClient {
     const config = this.getConfig()
-    const params = { query: { cookie: 'authToken=' + authToken } }
+    const params = { query: { cookie: 'authToken=' + this._authToken } }
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
     return this.socketOpen(url, params)
   }
@@ -271,15 +250,10 @@ export class LoginConnector extends BaseConnector {
 export class LobbyConnector extends BaseConnector {
 
   logout = lobbyLogout.requestMethod
-  getCashGameTableList = lobbyGetCashGameTableList.requestMethod
-  getRegisteredTourneyList = lobbyGetRegisteredTourneyList.requestMethod
+  getCashGameTableList = lobbyGetGroupTableList.requestMethod
   getTableGroupList = lobbyGetTableGroupList.requestMethod
-  getUserCashierDetails = lobbyGetUserCashierDetails.requestMethod
   getUserOpenTableList = lobbyGetUserOpenTableList.requestMethod
-  reJoinTourneyTable = lobbyRejoinTourneyTable.requestMethod
   getSimilarTable = lobbyGetSimilarTable.requestMethod
-  updateGameSettings = lobbyUpdateGameSettings.requestMethod
-  updateUserAvatar = lobbyUpdateUserAvatar.requestMethod
 
   private readonly _session: SessionData
 
@@ -291,8 +265,6 @@ export class LobbyConnector extends BaseConnector {
   getAutoResponseModules() {
     return {
       'RoomRefreshResponse': lobbyRefreshCashGameList,
-      'BalanceRefreshResponse': lobbyGetUserCashierDetails,
-      'ThemeEngineResponse': lobbyUpdateGameSettings,
       'TournamentRoomRefreshResponse': lobbyTourneyRefreshList,
       'CashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
       'OfcCashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
@@ -306,21 +278,11 @@ export class LobbyConnector extends BaseConnector {
     return this._session
   }
 
-  getSocket(): SocketClient {
+  connect(): SocketClient {
     const config = this.getConfig()
     const params = { query: { cookie: 'authToken=' + this._session.SESSION_ID } }
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
     return this.socketOpen(url, params)
-  }
-
-  getRegularConnector = (roomId, tournamentId, serverId, lobbyId, serverURL) => {
-    // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    return new TableConnector(this.getConfig(), this, roomId, tournamentId, serverId, lobbyId, serverURL)
-  }
-
-  getTourneyConnector = (tournamentId, serverId, serverURL) => {
-    // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    return new TourneyConnector(this.getConfig(), this, tournamentId, serverId, serverURL)
   }
 
 }
@@ -352,22 +314,13 @@ export class TableConnector extends BaseConnector {
   topUpUserChips = tableTopUpUserChips.requestMethod
   updatePlayerNotes = tableUpdatePlayerNotes.requestMethod
   userSitOut = tableUserSitOut.requestMethod
-  // getUserAddOnAvailability = tableGetUserAddOnAvailability.requestMethod
-  // reBuyAvailability = tableReBuyAvailability.requestMethod
-  // setAutoAddOn = tableSetAutoAddOn.requestMethod
-  // setAutoReBuy = tableSetAutoReBuy.requestMethod
-  // setRunItTwice = tableSetRunItTwice.requestMethod
-  // setStraddle = tableSetStraddle.requestMethod
-  // setUserShowCard = tableSetUserShowCard.requestMethod
-  // addOnUserChips = tableAddOnUserChips.requestMethod
-  // autoReBuyUserChips = tableAutoReBuyUserChips.requestMethod
 
   private readonly _lobbyConnector: LobbyConnector
   private readonly _roomId: string
   private readonly _tournamentId: string
   private readonly _serverId: string
   private readonly _lobbyId: number
-  private readonly _serverURL: string
+  private readonly _serverUrl: string
 
   constructor(config, lobbyConnector, roomId, tournamentId, serverId, lobbyId, serverURL?) {
     super(config)
@@ -376,7 +329,7 @@ export class TableConnector extends BaseConnector {
     this._tournamentId = tournamentId
     this._serverId = serverId
     this._lobbyId = lobbyId
-    this._serverURL = serverURL
+    this._serverUrl = serverURL
   }
 
   getLobbyConnector(): LobbyConnector {
@@ -403,8 +356,6 @@ export class TableConnector extends BaseConnector {
       'PlayerNotesResponse': tableUpdatePlayerNotes,
       'SitOutResponse': tableUserSitOut,
       'WinnerResponse': tableWinnerDetailsAction,
-      // 'IpBlockResponse': tableBlockUserOnTable,
-      // 'TournamentMessageResponse': tableGetTourneyMessage,
       'BurstPopupResponse': tableShowNoBalancePopUp,
       'UserButtonActionResponse:Call': tableGameCallAction,
       'UserButtonActionResponse:Check': tableGameCheckAction,
@@ -419,8 +370,8 @@ export class TableConnector extends BaseConnector {
     }
   }
 
-  getSocket() {
-    const url = ('wss://' + this._serverURL + '/ws/') +
+  connect() {
+    const url = ('wss://' + this._serverUrl + '/ws/') +
                 (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
     const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID } }
     return this.socketOpen(url, params)
@@ -439,14 +390,14 @@ export class TourneyConnector extends BaseConnector {
   private readonly _lobbyConnector: LobbyConnector
   private readonly _tournamentId: string
   private readonly _serverId: string
-  private readonly _serverURL: string
+  private readonly _serverUrl: string
 
   constructor(config, lobbyConnector, tournamentId, serverId, serverURL) {
     super(config)
     this._lobbyConnector = lobbyConnector
     this._tournamentId = tournamentId
     this._serverId = serverId
-    this._serverURL = serverURL
+    this._serverUrl = serverURL
   }
 
   getLobbyConnector(): LobbyConnector {
@@ -463,8 +414,8 @@ export class TourneyConnector extends BaseConnector {
     }
   }
 
-  getSocket() {
-    const url = 'wss://' + this._serverURL + '/ws/' + `${this._serverId}:${this._tournamentId}TD`
+  connect() {
+    const url = 'wss://' + this._serverUrl + '/ws/' + `${this._serverId}:${this._tournamentId}TD`
     const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID } }
     return this.socketOpen(url, params)
   }

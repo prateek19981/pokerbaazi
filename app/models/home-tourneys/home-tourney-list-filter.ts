@@ -85,7 +85,7 @@ export const defaultFilterValues = {
 /**
  * Cash games group filter model.
  */
-export const HomeTourneysFilterModel = types
+export const HomeTourneyFilterModel = types
   .model('TourneyFilter')
   .props({
     sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
@@ -300,4 +300,4 @@ export const HomeTourneysFilterModel = types
     },
   }))
 
-type TourneyFilterModelType = Instance<typeof HomeTourneysFilterModel>
+type TourneyFilterModelType = Instance<typeof HomeTourneyFilterModel>

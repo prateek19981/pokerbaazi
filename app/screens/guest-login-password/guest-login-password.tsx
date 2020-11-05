@@ -39,15 +39,22 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   const [isLoading, setIsloading] = useState<boolean>(false)
 
   const onSubmit = async () => {
+
     setIsloading(true)
     Keyboard.dismiss()
+
     const error = validate(passwordConstraints, { password })
+
     if (error && error.password) {
+
       setErrorMsgForPassword(error.password[0])
       setIsloading(false)
+
     } else {
-      try {
-        await authDetails.login(username, password)
+
+      const loginResult = await authDetails.login(username, password)
+
+      if (loginResult === true) {
 
         // SM:
         //
@@ -57,12 +64,17 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
         //
         // setIsloading(false)
 
-      } catch (err) {
-        setErrorMsgForPassword(err.message)
+      } else {
+
+        setErrorMsgForPassword(loginResult.message)
         setIsloading(false)
+
       }
+
       // RootNavigation.navigate('RedirectRoute')
+
     }
+
   }
 
   useEffect(() => {

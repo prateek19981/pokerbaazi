@@ -151,14 +151,14 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
 
   const response = await this._socket.emitAsync('request', request)
   return MainTourneyDetailsResponseHandler(response.classObj)
-  // this.emit('MainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response.classObj))
+  // this.emit('mainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response.classObj))
 }
 
 export default {
   requestMethod: getDetails,
   responseHandlers: [{
     triggerAction: 'TournamentDetailsResponse',
-    mobxEventName: 'MainTourneyDetailsResponse',
+    mobxEventName: 'mainTourneyDetailsResponse',
     processMethod: MainTourneyDetailsResponseHandler,
   }]
 }

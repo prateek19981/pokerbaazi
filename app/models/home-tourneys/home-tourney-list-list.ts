@@ -1,18 +1,18 @@
 import { flow, types } from 'mobx-state-tree'
-import { HomeTourneysListItemModel } from './home-tourneys-list-item'
+import { HomeTourneyListItemModel } from './home-tourney-list-item'
 import { lobbyType, tourneyType } from '../constants'
-import { defaultFilterValues, HomeTourneysFilterModel } from './home-tourneys-list-filter'
+import { defaultFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 
 /**
  * Tourney group list model.
  */
-export const HomeTourneysListModel = types
+export const HomeTourneyListModel = types
   .model('TourneyList')
   .extend(withEnvironment)
   .props({
-    list: types.optional(types.array(HomeTourneysListItemModel), []),
-    filterDetails: types.optional(HomeTourneysFilterModel, defaultFilterValues),
+    list: types.optional(types.array(HomeTourneyListItemModel), []),
+    filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues),
     isLoading: false,
     isTimeoutError: false,
   })

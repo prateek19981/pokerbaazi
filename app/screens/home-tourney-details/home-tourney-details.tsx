@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Image, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation } from '@react-navigation/native'
@@ -61,7 +61,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const unsubscribe = useRef(null)
 
   const MainTourneyDetails = store.HomeTourneysDetails
-  const subscribe = MainTourneyDetails.subscribe
+  const getTourneyDetails = MainTourneyDetails.getTourneyDetails
   const status = MainTourneyDetails.tourneyStatus
 
   const buttonDetails = Presets[status] && Presets[status]
@@ -82,32 +82,23 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [store.HomeTourneysDetails.regMessage])
 
-  const onButtonPress = () => {
-    const connector = MainTourneyDetails.getTourneyConnector(
-      item.tournamentId,
-      getServerId(item.serverId),
-      item.serverURL,
-    )
+  const onButtonPress = useCallback(async () => {
     switch (status) {
       case 4:
       case 11: {
-        connector.once('observeTable', tableInfo => {
-          navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
-        })
-        MainTourneyDetails.joinMyTable(item.tournamentId, item.gameType)
+        const tableInfo = await MainTourneyDetails.joinMyTable(item.tournamentId, item.gameType)
+        if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         break
       }
       case 9: {
-        connector.once('observeTable', tableInfo => {
-          navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
-        })
-        MainTourneyDetails.observeTable()
+        const tableInfo = await MainTourneyDetails.observeTable()
+        if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         break
       }
       default:
         navigation.navigate('HomeTourneyDetailsModal', { item })
     }
-  }
+  }, [])
 
   // useEffect(() => {
   //   return () => {
@@ -117,7 +108,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
-      unsubscribe.current = await subscribe(
+      unsubscribe.current = await getTourneyDetails(
         item.tournamentId,
         getServerId(item.serverId),
         item.gameType,
@@ -131,7 +122,9 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         unsubscribe.current()
       }
     }
-  }, [item.gameType, item.serverId, item.serverURL, item.tournamentId, subscribe])
+    // Removing deps to avoid disconnect/connect on every change
+  }, [])
+  // }, [item.gameType, item.serverId, item.serverURL, item.tournamentId, subscribe])
 
   const renderIcon = source => <Image source={source} style={styles.LargeIcon} />
 

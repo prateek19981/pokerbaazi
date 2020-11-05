@@ -1,9 +1,11 @@
 function getRefreshedTourneyList(data) {
-  const res = []
-  const details = data.roomRefreshList
-  for (const value of Object.values(details)) {
+
+  const result = []
+  const source = data.roomRefreshList
+
+  for (const value of Object.values(source)) {
     for (const tourneyId of Object.values(value)) {
-      res.push({
+      result.push({
         playerCount: tourneyId.tournamentPlayerCount,
         winAmount: tourneyId.tournamentWinAmount,
         status: tourneyId.tournamentStatus,
@@ -13,7 +15,7 @@ function getRefreshedTourneyList(data) {
     }
   }
 
-  return res
+  return result
 }
 
 export default {

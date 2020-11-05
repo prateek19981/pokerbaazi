@@ -28,17 +28,11 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   const HomeTourneysDetails = store.HomeTourneysDetails
   const tableList = HomeTourneysDetails.tableList
 
-  const onTablePress = useRef(item => {
-    const connector = HomeTourneysDetails.getTourneyConnector(
-      tourneyInfo.tournamentId,
-      getServerId(tourneyInfo.serverId),
-      tourneyInfo.serverURL,
-    )
-    connector.once('observeTable', tableInfo => {
+  const onTablePress = useCallback(async item => {
+    const tableInfo = await HomeTourneysDetails.observeTable(item.tableId)
+    if (tableInfo)
       navigation.navigate('PokerTableMain', { openTableIds: [tableInfo], isFromTourney: true })
-    })
-    HomeTourneysDetails.observeTable(item.tableId)
-  }).current
+  }, [tourneyInfo.tournamentId])
 
   const renderItem = useCallback(item => {
     const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]

@@ -1,6 +1,7 @@
 import { LobbyConnector } from '../../connector'
 
 async function logout(this: LobbyConnector) {
+
   const session = this.getSession()
 
   const request = {
@@ -13,19 +14,18 @@ async function logout(this: LobbyConnector) {
   }
 
   return new Promise((resolve, reject) => {
+
     this._socket.emitAsync('request', request).catch()
 
     let timeout = null
 
     const handleLogout = (data: any) => {
       clearTimeout(timeout)
-      this.socketClose()
       resolve(data)
     }
 
     timeout = setTimeout(() => {
       this.off('logout', handleLogout)
-
       reject(new Error('Logout failed!'))
     }, 5000)
 

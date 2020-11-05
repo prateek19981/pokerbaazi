@@ -51,7 +51,13 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   const register = async () => {
     const action = isRegistered ? 'UNREGISTER' : 'REGISTER'
     setLoading(true)
-    await setTourneyRegistration(action, route.params.item.tournamentId, getServerId(route.params.item.serverId), route.params.item.gameType, route.params.item.serverURL)
+    await setTourneyRegistration(
+      action,
+      route.params.item.tournamentId,
+      getServerId(route.params.item.serverId),
+      route.params.item.gameType,
+      route.params.item.serverURL
+    )
     setLoading(false)
 
     // TODO : Remove alert after the 8 table implementation at BE

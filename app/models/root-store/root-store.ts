@@ -3,8 +3,8 @@ import { withEnvironment } from '../extensions/with-environment'
 
 import { HomeCashGamesGroupsListModel } from '../home-cash-games/home-cash-games-list'
 import { HomeCashGamesTablesListModel } from '../home-cash-games/home-cash-games-tables-list'
-import { HomeTourneysListModel } from '../home-tourneys/home-tourneys-list-list'
-import { HomeTourneysDetailsModel } from '../home-tourneys/home-tourneys-details'
+import { HomeTourneyListModel } from '../home-tourneys/home-tourney-list-list'
+import { HomeTourneyDetailsModel } from '../home-tourneys/home-tourney-details'
 
 import { PokerModalsModel } from '../poker-modals/poker-modals'
 import { PokerTableMainModel } from '../poker-tables/poker-table-main'
@@ -21,8 +21,8 @@ const rootStoreProps = {
   PlayerStats: types.optional(PlayerStatsModel, {}),
   HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
-  HomeTourneysList: types.optional(HomeTourneysListModel, {}),
-  HomeTourneysDetails: types.optional(HomeTourneysDetailsModel, {}),
+  HomeTourneysList: types.optional(HomeTourneyListModel, {}),
+  HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   NavigationState: types.frozen({ state: null }),
 }
 
@@ -37,7 +37,7 @@ const rootStoreViews = self => ({
     return self.PokerTables.autoOpenTables && self.PokerTables.autoOpenTables.length > 0
   },
   get lobbyConnector() {
-    return self.AuthDetails.lobbyConnector
+    return self.env.lobbyConnector
   },
 })
 

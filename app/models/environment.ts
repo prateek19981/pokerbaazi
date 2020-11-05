@@ -1,23 +1,26 @@
 import { LoginApi } from '../services/login-api'
-import { LobbyConnector, LoginConnector } from '../services/connector-ws'
+import { LobbyConnector, LoginConnector, TableConnector, TourneyConnector } from '../services/connector-ws'
 import config from '@config'
 
 const ReactotronDev = __DEV__ && require('../services/reactotron').Reactotron
 
 export class Environment {
+
   reactotron: typeof ReactotronDev
   loginApi: LoginApi
   loginConnector: LoginConnector
   lobbyConnector: LobbyConnector
+  tourneyConnector: TourneyConnector
 
   constructor() {
-    if (__DEV__) this.reactotron = new ReactotronDev()
+    if (__DEV__)
+      this.reactotron = new ReactotronDev()
     this.loginApi = new LoginApi(config)
   }
 
-  getLoginConnector() {
-    if (!this.loginConnector) {
-      this.loginConnector = new LoginConnector(config)
+  getLoginConnector(authToken) {
+    if (!this.loginConnector && authToken) {
+      this.loginConnector = new LoginConnector(config, authToken)
     }
     return this.loginConnector
   }
@@ -29,12 +32,37 @@ export class Environment {
     return this.lobbyConnector
   }
 
-  removeLobbyConnector() {
-    this.lobbyConnector && (this.lobbyConnector = null)
+  getTableConnector(tableId) {
+    // Note that we're not storing tabel connector instances here, since this
+    // would require to maintain a map of [tableId -> connectorInstance].
+    return new TableConnector(
+      config,
+      this.lobbyConnector,
+      tableId.roomId,
+      tableId.tournamentId,
+      tableId.serverId,
+      tableId.lobbyId,
+      tableId.serverURL,
+    )
+  }
+
+  getTourneyConnector(tournamentId, serverId, serverUrl) {
+    if (!this.tourneyConnector && tournamentId && serverId && serverUrl) {
+      this.tourneyConnector = new TourneyConnector(
+        config,
+        this.lobbyConnector,
+        tournamentId,
+        serverId,
+        serverUrl,
+      )
+    }
+    return this.tourneyConnector
   }
 
   async setup() {
-    if (__DEV__) await this.reactotron.setup()
+    if (__DEV__)
+      await this.reactotron.setup()
     await this.loginApi.setup()
   }
+
 }

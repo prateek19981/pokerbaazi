@@ -13,8 +13,7 @@ async function updateUserAvatar(this: LobbyConnector, avatarNumber, gameType) {
     },
   }
 
-  const response = await this._socket.emitAsync('request', request)
-  return response
+  return await this._socket.emitAsync('request', request)
   // this.emit('avatarResponse', response)
 }
 
