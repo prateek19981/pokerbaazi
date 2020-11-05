@@ -53,7 +53,7 @@ const getNumberOfCards = (gameType: number) => {
   }
 }
 
-const getSeatIndices = res => {
+const getSeatIndices = (res) => {
   const indices = []
   let cards = []
   let seatId
@@ -72,7 +72,7 @@ const getSeatIndices = res => {
   return { seatIndices: indices, numberOfCards: getNumberOfCards(1), userCards: cards, currentUserSeatId: seatId }
 }
 
-const getTotalPotInfo = response => {
+const getTotalPotInfo = (response) => {
   return { totalPotAmount: response.totalPotAmount }
 }
 

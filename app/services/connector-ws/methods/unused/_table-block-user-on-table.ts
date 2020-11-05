@@ -1,4 +1,4 @@
-const blockUser = response => response
+const blockUser = (response) => response
 
 export default {
   responseHandlers: [{

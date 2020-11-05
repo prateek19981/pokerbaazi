@@ -1,7 +1,7 @@
 import { LobbyConnector } from '../../connector'
 import { hash } from '@utils'
 
-export const parseCashGameGroupListData = data => {
+export const parseCashGameGroupListData = (data) => {
   const result = []
   const source = data.cashGameGroupingDetails
   for (const coinType of Object.keys(source)) {

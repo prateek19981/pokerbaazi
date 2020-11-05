@@ -74,8 +74,8 @@ export const easing = {
     animatedValue.interpolate(easeOutCubicInterpolations)
 }
 
-const isUndefined = val => val === undefined
-const isNumber = num => typeof num === 'number'
+const isUndefined = (val) => val === undefined
+const isNumber = (num) => typeof num === 'number'
 
 export const useRequestAnimationFrames = () => {
   const requests = useRef({}).current

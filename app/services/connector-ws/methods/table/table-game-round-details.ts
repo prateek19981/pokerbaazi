@@ -11,7 +11,7 @@ function getPotInfo(response) {
 function getHandStrengthDetails(response) {
   if (!response) return {}
 
-  // const getHandRankAndInfo = identifier => {
+  // const getHandRankAndInfo = (identifier) => {
   //   if (response.winType && response.winType.indexOf('|') === -1) {
   //     return response.winType
   //   } else {
@@ -20,7 +20,7 @@ function getHandStrengthDetails(response) {
   //   }
   // }
   //
-  // const getUserCards = id => {
+  // const getUserCards = (id) => {
   //   let res: any = []
   //   for (const key in Object.keys(response.otherDetails)) {
   //     if (response.otherDetails[key].userId === id) {
@@ -61,7 +61,7 @@ function getDealerCardsDetails(response) {
   return { cards: resp }
 }
 
-const getFlopValue = response => {
+const getFlopValue = (response) => {
   if (!response) return { flopValue: 'preFlop' }
 
   return { flopValue: 'postFlop' }

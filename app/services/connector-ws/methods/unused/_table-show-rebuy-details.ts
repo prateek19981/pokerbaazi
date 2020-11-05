@@ -1,4 +1,4 @@
-const getRebuyDetails = response => {
+const getRebuyDetails = (response) => {
   if (!response) return {}
 
   return {

@@ -1,6 +1,6 @@
 import { hash } from '@utils'
 
-const parseCashGameGroupListData = data => {
+const parseCashGameGroupListData = (data) => {
 
   const result = []
   const source = data.cashGameGroupingDetails

@@ -30,7 +30,7 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
     setErrorMsgForMobile('')
   }
 
-  const handleTextChange = text => {
+  const handleTextChange = (text) => {
     if (/^\d*$/.test(text)) {
       setMobile(text)
     }

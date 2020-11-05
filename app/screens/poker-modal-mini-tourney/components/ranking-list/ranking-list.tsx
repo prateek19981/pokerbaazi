@@ -5,7 +5,7 @@ import { RankingListProps } from './ranking-list.props'
 import { useObserver } from 'mobx-react-lite'
 import { useStores } from '@models'
 
-export const RankingList: Component<RankingListProps> = props => {
+export const RankingList: Component<RankingListProps> = (props) => {
   const { bounty } = props
   const store = useStores()
   const playerEntriesList = store.HomeTourneysDetails.playerEntriesList

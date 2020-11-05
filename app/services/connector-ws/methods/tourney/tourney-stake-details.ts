@@ -1,4 +1,4 @@
-const getTourneyStakeDetails = response => {
+const getTourneyStakeDetails = (response) => {
   const data = response.tournamentStakeLevel
 
   const res: any = {

@@ -15,7 +15,7 @@ const getItemData = (item, isWinnerList) => {
   return { position, title, money, percents }
 }
 
-export const PrizeList: Component<GameTablePrizeListProps> = props => {
+export const PrizeList: Component<GameTablePrizeListProps> = (props) => {
   const store = useStores()
   const prizeList = store.HomeTourneysDetails.prizeList
   const winnerList = store.HomeTourneysDetails.winnerList

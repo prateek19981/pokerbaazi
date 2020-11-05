@@ -36,13 +36,13 @@ const maxRowStacks = 3
 const margin = 4 * Device.tableScale
 const horizontalMargin = 12
 
-const getPotInfo = i => {
+const getPotInfo = (i) => {
   const section = Math.floor(i / maxSectionStacks)
   const row = Math.floor((i - section * maxSectionStacks) / maxRowStacks) + section * maxRowStacks
   return { section, row }
 }
 
-const getChipType = index => {
+const getChipType = (index) => {
   switch (index % 7) {
     case 0: return IconChipTypes.Yellow
     case 1: return IconChipTypes.Default
@@ -503,7 +503,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       }
     }
 
-    const collectChips = time => {
+    const collectChips = (time) => {
       totalChipsAmounts.current.forEach(seatAmounts => {
         seatAmounts.push([])
       })

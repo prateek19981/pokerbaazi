@@ -28,17 +28,17 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = ({ route })
   const onSubmit = async () => {
     Keyboard.dismiss()
   }
-  const handleCardNumberTextChange = text => {
+  const handleCardNumberTextChange = (text) => {
     if (/^\d*$/.test(text)) {
       setCardNumber(text)
     }
     setErrorMsgForCardNumber('')
   }
-  const handleExpiryTextChanges = text => {
+  const handleExpiryTextChanges = (text) => {
     setExpiry(text)
     setErrorMsgForExpiry('')
   }
-  const handleCVVChanges = text => {
+  const handleCVVChanges = (text) => {
     setCVV(text)
     setErrorMsgForCVV('')
   }

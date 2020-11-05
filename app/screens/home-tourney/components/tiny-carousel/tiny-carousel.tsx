@@ -15,7 +15,7 @@ export interface TinyCarouselProps {
 
 const ENTRIES = ['banner-1', 'banner-2', 'banner-3']
 
-export const TinyCarousel: React.FunctionComponent<TinyCarouselProps> = props => {
+export const TinyCarousel: React.FunctionComponent<TinyCarouselProps> = (props) => {
   const width = Dimensions.get('window').width
 
   const renderTinyItem = () => (

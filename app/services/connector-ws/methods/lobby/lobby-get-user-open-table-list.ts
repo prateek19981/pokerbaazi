@@ -1,6 +1,6 @@
 import { LobbyConnector, RESPONSE_TIMEOUT } from '../../connector'
 
-const userOpenTableListHandler = response => {
+const userOpenTableListHandler = (response) => {
   if (response && response.tableDetails) {
     return response.tableDetails.map(table => ({
       id: table.tableId + '',

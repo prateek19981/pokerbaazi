@@ -18,7 +18,7 @@ async function showNoBalancePopUp(this: TableConnector, roomId, gameType) {
   // this.emit('showRebuy', response)
 }
 
-const getNoBalancePopUpDetails = response => {
+const getNoBalancePopUpDetails = (response) => {
   return {
     visible: !!response.showPopup,
     time: response.remainingTime,

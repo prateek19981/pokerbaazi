@@ -5,7 +5,7 @@ import { styles } from './pie-chart.styles'
 import Svg, { Circle } from 'react-native-svg'
 import { colors } from '@theme'
 
-const PieChartInternal: React.FunctionComponent<PieChartProps> = props => {
+const PieChartInternal: React.FunctionComponent<PieChartProps> = (props) => {
   const {
     radius = 70,
     strokeWidth = 10,

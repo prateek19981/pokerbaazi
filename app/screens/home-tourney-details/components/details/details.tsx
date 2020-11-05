@@ -22,7 +22,7 @@ export interface DetailsScreenProps {
   tourneyInfo: any
 }
 
-const getInFormat = value => [String(value).length === 1 ? `0${value}` : value]
+const getInFormat = (value) => [String(value).length === 1 ? `0${value}` : value]
 
 export const Details: React.FunctionComponent<DetailsScreenProps> = observer((props: DetailsScreenProps) => {
   const store = useStores()

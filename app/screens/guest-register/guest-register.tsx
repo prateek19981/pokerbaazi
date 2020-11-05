@@ -29,19 +29,19 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
     Keyboard.dismiss()
   }
 
-  const handleMobileTextChange = text => {
+  const handleMobileTextChange = (text) => {
     if (/^\d*$/.test(text)) {
       setMobile(text)
     }
     setErrorMsgForMobile('')
   }
 
-  const handleEmailTextChanges = text => {
+  const handleEmailTextChanges = (text) => {
     setEmail(text)
     setErrorMsgForEmail('')
   }
 
-  const handlePasswordChanges = text => {
+  const handlePasswordChanges = (text) => {
     setPassword(text)
     setErrorMsgForPassword('')
   }

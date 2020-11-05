@@ -13,7 +13,7 @@ const blindsIcon = require('./assets/cash-games-blinds-icon.png')
 const playersIcon = require('./assets/cash-games-players-icon.png')
 const buyInIcon = require('./assets/cash-games-buy-in-icon.png')
 
-const ListItemComponent: React.FunctionComponent<ListItemProps> = props => {
+const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, onPress, isPlaceholder } = props
   const {
     id = 0,

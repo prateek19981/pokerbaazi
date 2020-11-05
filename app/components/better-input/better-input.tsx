@@ -42,7 +42,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     useNativeDriver: true,
   }
 
-  const onChangeFocus = value => {
+  const onChangeFocus = (value) => {
     if (!isValue) {
       Animated.timing(animatedValue, {
         toValue: value ? 1 : 0,

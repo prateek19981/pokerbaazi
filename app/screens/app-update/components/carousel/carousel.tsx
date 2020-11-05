@@ -12,7 +12,7 @@ const {
   Value
 } = Animated
 
-export const Carousel: FunctionComponent<CarouselProps> = props => {
+export const Carousel: FunctionComponent<CarouselProps> = (props) => {
   const { style, data = [], autoplay = true } = props
 
   const isAnimated = data.length > 1

@@ -245,7 +245,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
     reset,
   }))
 
-  const getProgressValue = index => {
+  const getProgressValue = (index) => {
     switch (index) {
       case 4:
         return animatedValue.interpolate({
@@ -269,7 +269,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
   }
 
   const positionStyles = useMemo(() => {
-    const getAnimatedValue = index => {
+    const getAnimatedValue = (index) => {
       switch (index) {
         case 4:
           return animatedValue.interpolate({
@@ -292,7 +292,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
       }
     }
 
-    const getOpacity = index => {
+    const getOpacity = (index) => {
       const animatedValue = getAnimatedValue(index)
 
       switch (index) {
@@ -319,7 +319,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
       }
     }
 
-    const getScale = index => {
+    const getScale = (index) => {
       const animatedValue = getAnimatedValue(index)
       let inputRange = []
 
@@ -354,7 +354,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
       )
     }
 
-    const getTranslateX = index => {
+    const getTranslateX = (index) => {
       const animatedValue = getAnimatedValue(index)
 
       switch (index) {
@@ -397,7 +397,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(forw
       }
     }
 
-    const getTranslateY = index => {
+    const getTranslateY = (index) => {
       const animatedValue = getAnimatedValue(index)
 
       switch (index) {

@@ -119,4 +119,5 @@ export const PokerModalsModel = types
     hideCommonModal: (tableId) => { self.showCommonModal.tableIdList = cast(self.showCommonModal.tableIdList.filter(id => tableId !== id)) },
 
     isCommonModalVisible: (tableId) => { return self.showCommonModal.tableIdList.includes(tableId) },
+
   }))

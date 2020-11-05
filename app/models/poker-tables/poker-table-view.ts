@@ -1,6 +1,4 @@
-import { flow, getRoot, Instance, types } from 'mobx-state-tree'
-import { PokerTableViewTourneyMessageDetailsModel } from './poker-table-view-tourney-message-details'
-import * as TABLE_METHODS from './poker-table-view-methods'
+import { flow, Instance, types } from 'mobx-state-tree'
 import { TableConnector } from '@services'
 import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
@@ -65,13 +63,13 @@ const pokerTableProps = {
   id: PokerTableIdModel,
 }
 
-const pokerTableInstances = self => ({
+const pokerTableInstances = (self) => ({
   connector: TableConnector,
   events: EventEmitter.EventEmitter,
   socket: SocketClient,
 })
 
-const pokerTableVolatile = self => ({
+const pokerTableVolatile = (self) => ({
 
   connected: false,
   initialized: false,
@@ -113,7 +111,7 @@ const pokerTableVolatile = self => ({
   totalPotAmount: 0,
   topUpMessageStatus: 0,
   currentTurnSeatId: -2,
-  tournamentMessageDetails: types.optional(PokerTableViewTourneyMessageDetailsModel, {}),
+  tournamentMessageDetails: {},
   userCards: [],
   flopValue: types.optional(types.enumeration(['preFlop', 'postFlop']), 'preFlop'),
   isFolded: false,
@@ -127,7 +125,7 @@ const pokerTableVolatile = self => ({
 
 })
 
-const pokerTableInitHooks = self => ({
+const pokerTableInitHooks = (self) => ({
 
   afterAttach: flow(function*() {
 
@@ -242,13 +240,13 @@ const pokerTableInitHooks = self => ({
         case 'showRebuy': {
           self.userActions = null
           self.advanceActions = null
-          getRoot<RootStore>(self).PokerModals.setCommonModal(self.tableId)
+          self.rootStore.PokerModals.setCommonModal(self.tableId)
           break
         }
       }
     }
 
-    const animationEventsHandler = data => {
+    const animationEventsHandler = (data) => {
       data.timestamp = new Date().getTime()
       self.veryImportantUpdates(data)
       if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {
@@ -275,6 +273,30 @@ const pokerTableInitHooks = self => ({
       }
     }
 
+    const TABLE_METHODS = [
+      'sitOutDetails',
+      'gameInitData',
+      'reserveSeat',
+      'topUpDetails',
+      'tableUsersProfitLoss',
+      'userStatistics',
+      'roomInfo',
+      'tourneyMessage',
+      'joinedTableInfo',
+      'showAddOnDetails',
+      'topUpAvailability',
+      'dealCards',
+      'userTurnDetails',
+      'flopValue',
+      'updatePlayerNotes',
+      'resetGameTable',
+      'seatInfo',
+      'cancelReservedSeat',
+      'sitOutAction',
+      'reservedTimerAction',
+      'waitingList',
+    ]
+
     // Updating PokerTableView fields
     TABLE_METHODS.events.forEach((event: string) => {
       self.connector.on(event, data => populateFieldsFromResponse(event, data))
@@ -298,7 +320,7 @@ const pokerTableInitHooks = self => ({
 
 })
 
-const pokerTableViewActions = self => ({
+const pokerTableViewActions = (self) => ({
 
   setConnected: (value: boolean) => {
     self.connected = value
@@ -542,7 +564,7 @@ const pokerTableViewActions = self => ({
 
   // FIXME: Should call same way we are calling all other modals
   showBuyInPopUp: () => {
-    getRoot<RootStore>(self).PokerModals.setShowBuyIn({ tableId: self.id.roomId + '', isVisible: true, seatId: -1 })
+    self.rootStore.PokerModals.setShowBuyIn({ tableId: self.id.roomId + '', isVisible: true, seatId: -1 })
   },
 
   removeConnection: flow(function*(quitTable = false) {
@@ -570,7 +592,7 @@ const pokerTableViewActions = self => ({
 
 })
 
-const pokerTableViews = self => ({
+const pokerTableViews = (self) => ({
 
   get isTableActive() { return self.rootStore.PokerTables && self.rootStore.PokerTables.activeTable === self },
   get isTableReady() { return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker },
@@ -585,7 +607,7 @@ const pokerTableViews = self => ({
   get useBigBlindFormat() { return self.rootStore.PokerModals.getPokerTableSettings.useBigBlindFormat },
 
   // FIXME: We don't need to depend on the game table instance just to get userId
-  get userId() { return getRoot<RootStore>(self).AuthDetails.userId },
+  get userId() { return self.rootStore.AuthDetails.userId },
 
   get hashId() { return self.id.id },
   get roomId() { return self.id.roomId },

@@ -1,4 +1,4 @@
-const userTourneyTableListHandler = response => {
+const userTourneyTableListHandler = (response) => {
 
   const tables: any = []
   if (response && response.tableDetails) {

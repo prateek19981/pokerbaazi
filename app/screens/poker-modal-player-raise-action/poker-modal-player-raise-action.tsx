@@ -84,14 +84,14 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         setRaiseValue(raiseData.max)
       }
 
-      const onChangeText = text => {
+      const onChangeText = (text) => {
         const value = +text
         if (value >= raiseData.min && value <= raiseData.max) {
           setRaiseValue(+text)
         }
       }
 
-      const onSliderValueChange = value => {
+      const onSliderValueChange = (value) => {
         AudioPlayer.playSound('raiseBar').catch()
         setRaiseValue(getRaiseValueFromSliderValue(raiseData, value))
       }

@@ -90,7 +90,7 @@ export function useBackButtonHandler(
 //   const initialNavStateRef = useRef()
 //   const routeNameRef = useRef()
 //
-//   const onNavStateChange = state => {
+//   const onNavStateChange = (state) => {
 //     const previousRouteName = routeNameRef.current
 //     const currentRouteName = getActiveRouteName(state)
 //     if (previousRouteName !== currentRouteName) {

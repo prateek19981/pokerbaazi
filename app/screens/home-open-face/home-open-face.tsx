@@ -105,7 +105,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
     })
   })
 
-  const scrollToOffset = offset => {
+  const scrollToOffset = (offset) => {
     flatListRef.current !== null && flatListRef.current.scrollToOffset({ animated: false, offset })
   }
 
@@ -153,7 +153,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
     scrollToOffset(newOffset)
   }
 
-  const onScrollMomentum = e => {
+  const onScrollMomentum = (e) => {
     const contentOffset = e.nativeEvent.contentOffset.y
     contentOffsetY < contentOffset ? addingValuesInListOnEndReached() : loadMoreOnTop()
     contentOffsetY = contentOffset

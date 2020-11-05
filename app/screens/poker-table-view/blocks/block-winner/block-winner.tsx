@@ -343,7 +343,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
       })
     }
 
-    const hide = time => {
+    const hide = (time) => {
       if (animations.start && time < WINNING_HIDE_DURATION) {
         animationRequests.create('hide', () => {
           time > 0 && abort.setValue(time / WINNING_SHOW_DURATION)

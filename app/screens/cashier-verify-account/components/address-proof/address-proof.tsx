@@ -17,7 +17,7 @@ import { colors, Icon } from '@theme'
 
 export interface AddressProofScreenProps {}
 
-export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = props => {
+export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = (props) => {
   const [documentNumber, setDocumentNumber] = useState('')
   const documentRef = useRef(null)
   const documentType = ['Aadhaar', 'Others']

@@ -55,7 +55,7 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
     }
   }, [tourneyList])
 
-  const renderSectionTitle = title => {
+  const renderSectionTitle = (title) => {
     return (
       <View style={styles.Content}>
         {title === 0 && data[0].data.length ? (

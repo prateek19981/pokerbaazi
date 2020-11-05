@@ -14,7 +14,7 @@ const Tab = createMaterialTopTabNavigator()
 
 export interface VerifyAccountProps {}
 
-export const CashierVerifyAccount: React.FunctionComponent<VerifyAccountProps> = props => {
+export const CashierVerifyAccount: React.FunctionComponent<VerifyAccountProps> = (props) => {
   const width = device.screenWidth
 
   return (

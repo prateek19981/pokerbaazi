@@ -1,4 +1,4 @@
-import { Instance, types, flow, getEnv, getParent } from 'mobx-state-tree'
+import { Instance, types, flow } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { Storage, RootNavigation } from '@utils'
@@ -26,13 +26,13 @@ const authProps = {
   userLevel: 'Bronze',
 }
 
-const authViews = self => ({
+const authViews = (self) => ({
   get avatarImage() {
     return 'avatar-' + (self.avatarId % 8)
   },
 })
 
-const authSessionActions = self => ({
+const authSessionActions = (self) => ({
 
   login: flow(function*(username, password) {
 
@@ -177,7 +177,7 @@ const authSessionActions = self => ({
 
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
 
-const authUserDataActions = self => ({
+const authUserDataActions = (self) => ({
 
   saveCredentials: async (username: string, password: string) => {
     const userCredentials = { username, password }

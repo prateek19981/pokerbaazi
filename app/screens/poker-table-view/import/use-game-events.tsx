@@ -138,7 +138,7 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'playerStateChange': {
 
-        const getCaption = status => {
+        const getCaption = (status) => {
           if (status === 1) return 'WaitForBB'
           else if (status === 2) return 'Disconnected'
           else if (status === 3) return 'sitOut'

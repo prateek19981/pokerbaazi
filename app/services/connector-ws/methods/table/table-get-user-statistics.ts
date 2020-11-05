@@ -1,6 +1,6 @@
 import { TableConnector } from '@services'
 
-const getUserStatisticsData = response => {
+const getUserStatisticsData = (response) => {
   if (!response) {
     return {
       userGameStatisticsDetails: {

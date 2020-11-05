@@ -22,7 +22,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
       ref: useRef(null),
     }))
 
-    const playLottie = ref => {
+    const playLottie = (ref) => {
       timer.current = setTimeout(() => ref.play(), 5000)
     }
 

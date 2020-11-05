@@ -106,11 +106,11 @@ export const HomeTourneyListModel = types
       self.isLoading = true
       self.isTimeoutError = false
 
-      // const groupListListener = data => {
+      // const groupListListener = (data) => {
       //   self.setList(data)
       // }
 
-      const refreshTourneyListListener = data => {
+      const refreshTourneyListListener = (data) => {
         self.updateList(data)
       }
 
