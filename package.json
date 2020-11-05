@@ -89,8 +89,7 @@
     "semver": "^7.3.2",
     "sfs2x-api": "^1.7.17-a",
     "socket.io-client": "^2.3.0",
-    "validate.js": "0.13.1",
-    "victory-native": "^35.0.1"
+    "validate.js": "0.13.1"
   },
   "devDependencies": {
     "@babel/core": "^7.8.6",
