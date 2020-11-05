@@ -150,7 +150,8 @@ export const HomeTourneyDetailsModel = types
           console.warn('Could not pick a non-empty random table!')
         }
 
-        return null // FIXME: In the calling code show alert
+        // FIXME: In the calling code show alert
+        return null
       }),
 
       joinMyTable: flow(function*(tournamentId: number, gameType: number) {

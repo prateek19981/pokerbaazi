@@ -251,7 +251,8 @@ export const getPotInfo = (response: any) => {
   const ritPots = response.potBetOrderRit ? Object.values(response.potBetOrderRit) : []
 
   return {
-    isInitial: true, // FIXME: After removing getTotalPotInfo this needs to be refactored!
+    // FIXME: After removing getTotalPotInfo this needs to be refactored!
+    isInitial: true,
     totalPotAmount: response.potAmount,
     potAmountList: [...nonRitPots, ...ritPots]
   }
