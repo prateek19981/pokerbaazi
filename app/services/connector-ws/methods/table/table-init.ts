@@ -1,7 +1,7 @@
 import * as utils from './utils'
-import { RegularTableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
-function getInitData(this: RegularTableConnector, response, gameType) {
+function getInitData(this: TableConnector, response, gameType) {
 
   const seatInfo = utils.getSeatInfo(response)
   const roomInfo = utils.getRoomInfo(response)
@@ -53,7 +53,7 @@ function getInitData(this: RegularTableConnector, response, gameType) {
   }
 }
 
-async function init(this: RegularTableConnector, roomId, tournamentId, serverId, gameType) {
+async function init(this: TableConnector, roomId, tournamentId, serverId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

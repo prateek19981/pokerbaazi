@@ -1,6 +1,6 @@
-import { RegularTableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
-async function userSitOut(this: RegularTableConnector, roomId, sitOut, type, gameType) {
+async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

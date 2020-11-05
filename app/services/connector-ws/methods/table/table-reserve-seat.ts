@@ -1,7 +1,7 @@
-import { RegularTableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
 let requestedSeatId = -1
-async function reserveSeat(this: RegularTableConnector, roomId, seatId, gameType, reserve) {
+async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reserve) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
   requestedSeatId = seatId

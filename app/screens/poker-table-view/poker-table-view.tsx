@@ -119,7 +119,7 @@ export const _PokerTableView: React.FunctionComponent<PokerTableViewProps> = obs
   useEffect(() => {
     return () => {
       table.setSpawnBlocks(false)
-      table.cleanEventHandler()
+      table.detachEventHandler()
     }
   }, [])
 
@@ -132,7 +132,7 @@ export const _PokerTableView: React.FunctionComponent<PokerTableViewProps> = obs
       table.attachEventHandler(events.processTableEvent)
       table.executeEventQueue()
     } else {
-      table.cleanEventHandler()
+      table.detachEventHandler()
     }
   }, [table.isTableReady, table.shouldQueueEvents])
 

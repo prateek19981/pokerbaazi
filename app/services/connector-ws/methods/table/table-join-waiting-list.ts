@@ -1,6 +1,6 @@
-import { RegularTableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
-async function joinWaitingList(this: RegularTableConnector, roomId, gameType, add) {
+async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

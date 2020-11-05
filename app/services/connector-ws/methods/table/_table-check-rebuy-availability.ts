@@ -1,6 +1,6 @@
-import { RegularTableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
-async function reBuyAvailability(this: RegularTableConnector, roomId, gameType, tableIndex) {
+async function reBuyAvailability(this: TableConnector, roomId, gameType, tableIndex) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

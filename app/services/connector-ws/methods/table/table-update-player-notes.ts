@@ -1,6 +1,6 @@
-import { RegularTableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
-async function updatePlayerNotes(this: RegularTableConnector, userName, roomId, message, color, type, gameType, clickAction) {
+async function updatePlayerNotes(this: TableConnector, userName, roomId, message, color, type, gameType, clickAction) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

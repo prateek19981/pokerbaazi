@@ -1,7 +1,7 @@
 import * as util from './utils'
-import { RegularTableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
-async function gameFoldAction(this: RegularTableConnector, roomId, gameType) {
+async function gameFoldAction(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

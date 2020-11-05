@@ -1,4 +1,4 @@
-import { RegularTableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
 const getUserProfitLossDetails = response => {
   if (!response.usersProfitLossList) return { userProfitList: [] }
@@ -6,7 +6,7 @@ const getUserProfitLossDetails = response => {
   return { userProfitList: response.usersProfitLossList }
 }
 
-async function getProfitLossDetails(this: RegularTableConnector, roomId, gameType) {
+async function getProfitLossDetails(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

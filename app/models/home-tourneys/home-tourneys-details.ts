@@ -1,6 +1,6 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
-import { TourneyTableConnector } from '@services'
+import { TourneyConnector } from '@services'
 import { Alert } from 'react-native'
 
 const initialState = {
@@ -80,7 +80,7 @@ export const HomeTourneysDetailsModel = types
     },
   }))
   .actions(self => {
-    let tourneyConnector: TourneyTableConnector
+    let tourneyConnector: TourneyConnector
     return {
 
       // afterCreate: () => {

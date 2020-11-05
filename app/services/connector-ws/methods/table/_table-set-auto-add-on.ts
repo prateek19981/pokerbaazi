@@ -1,6 +1,6 @@
-import { RegularTableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 
-async function setAutoAddOn(this: RegularTableConnector, roomId, addonTarget, gameType) {
+async function setAutoAddOn(this: TableConnector, roomId, addonTarget, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

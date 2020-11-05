@@ -1,7 +1,7 @@
 import { flow, getRoot, Instance, types } from 'mobx-state-tree'
 import { PokerTableViewTourneyMessageDetailsModel } from './poker-table-view-tourney-message-details'
 import * as TABLE_METHODS from './poker-table-view-methods'
-import { RegularTableConnector } from '@services'
+import { TableConnector } from '@services'
 import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
 import { animationEvents } from './../../services/connector-ws/connector'
@@ -13,6 +13,7 @@ import { hash } from '@utils'
 
 const EVENT_MAX_AGE = 5000 // In miliseconds
 
+// Sit out options in a table drawer menu
 const sitOutMap = {
   sitOutAll: false,
   sitOutTourney: false,
@@ -65,7 +66,7 @@ const pokerTableProps = {
 }
 
 const pokerTableInstances = self => ({
-  connector: RegularTableConnector,
+  connector: TableConnector,
   events: EventEmitter.EventEmitter,
   socket: SocketClient,
 })
@@ -145,14 +146,117 @@ const pokerTableInitHooks = self => ({
     self.connector.on('connected', () => self.setConnected(true) || self.setInitialized(false))
     self.connector.on('disconnect', () => self.setConnected(false) || self.setInitialized(false))
 
-    self.connector.on('leaveSeat', self.onFreeSeat)
-    self.connector.on('userJoinGame', self.onJoinSeat)
-    self.connector.on('postBlindStatus', self.setPostBlindStatus)
-    self.connector.on('showChatMessage', (data) => self.setChatMessageDetails(data))
+    const onJoinSeat = (data) => {
+      self.seatInfoDataList = {
+        ...self.seatInfoDataList,
+        [data.seatId]: data
+      }
+    }
+
+    const onFreeSeat = (data) => {
+
+      if (data.seatId === self.seatId) {
+        self.isPlaying = false
+        self.isSeated = false
+        self.seatId = -1
+        self.topUpLoad = false
+        self.userCards = []
+        self.sitOutMap = sitOutMap
+        self.postBlindStatus = 0
+      }
+
+      const seatInfoDataList = { ...self.seatInfoDataList }
+      delete seatInfoDataList[data.seatId]
+      self.seatInfoDataList = seatInfoDataList
+
+    }
+
+    const setPostBlindStatus = (data) => {
+      if (data && data.seatId === self.seatId && Object.entries(self.seatInfoDataList).length > 2 && self.lobbyId === 1) {
+        self.postBlindStatus = data.postBlindStatus
+      }
+    }
+
+    const setChatMessageDetails = (data) => {
+      self.chatMessageDetails = [...self.chatMessageDetails, data]
+    }
+
+    self.connector.on('leaveSeat', onFreeSeat)
+    self.connector.on('userJoinGame', onJoinSeat)
+    self.connector.on('postBlindStatus', setPostBlindStatus)
+    self.connector.on('showChatMessage', (data) => setChatMessageDetails(data))
+
+    const veryImportantUpdates = (data) => {
+      switch (data.eventType) {
+        case 'seatInfo': {
+          if (self.isSeatInfoReceived !== true) {
+            self.isSeatInfoReceived = true
+          }
+          if ((self.seatId > -1) && data.seatInfoDataList) {
+            self.isFolded = data.seatInfoDataList[self.seatId] && data.seatInfoDataList[self.seatId].caption === 'fold'
+          }
+          break
+        }
+        case 'lastUserTurnDetails': {
+          if (data && (data.seatId === self.seatId)) {
+            self.userLastBetAmount = data.betAmount
+            self.isFolded = data.lastUserTurnAction === 'fold'
+          }
+          break
+        }
+        case 'advancePlayerAction': {
+          if (data && data.userAdvanceTurnOptions) {
+            const userAdvanceTurnOptions = data.userAdvanceTurnOptions
+            userAdvanceTurnOptions.currentBetAmount = self.userLastBetAmount
+            if (self.isPlaying && !self.isFolded && self.seatId !== +userAdvanceTurnOptions.seatId) {
+              self.advanceActions = userAdvanceTurnOptions
+              self.userActions = null
+            } else {
+              self.advanceActions = null
+            }
+          }
+          break
+        }
+        case 'showSpinner': {
+          if (data) {
+            const { seatId, userTurnOptions, timerName } = data
+            if (userTurnOptions && self.seatId === +seatId) {
+              if (timerName === 'TurnTime' || ((timerName === 'ExtraTime' || timerName === 'DisconnectedTime') && !self.userActions)) {
+                self.userActions = {
+                  callAmount: userTurnOptions.callAmount,
+                  check: userTurnOptions.check,
+                  fold: userTurnOptions.fold,
+                  raised: userTurnOptions.raised,
+                }
+              }
+              self.advanceActions = null
+            } else {
+              self.userActions = null
+            }
+          }
+          break
+        }
+        case 'winnerInfo': {
+          self.userActions = null
+          self.advanceActions = null
+          if (self.postBlindStatus) {
+            self.setWaitForBigBlindTurn(!!self.postBlindStatus)
+            self.setWaitForBigBlindState(true, self.postBlindStatus === 2)
+          }
+          break
+        }
+        case 'showRebuy': {
+          self.userActions = null
+          self.advanceActions = null
+          getRoot<RootStore>(self).PokerModals.setCommonModal(self.tableId)
+          break
+        }
+      }
+    }
 
     const animationEventsHandler = data => {
       data.timestamp = new Date().getTime()
-      self.updateTableData(data)
+      self.veryImportantUpdates(data)
       if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {
         self.addEventToQueue(data.eventType, data)
       } else {
@@ -160,9 +264,26 @@ const pokerTableInitHooks = self => ({
       }
     }
 
+    // FIXME: Get rid of this method.
+    const populateFieldsFromResponse = (identifier: string, data: any) => {
+      if (!data) return
+      if (identifier === 'topUpDetails' && !self.isSeated) return
+      else if (identifier === 'reservedTimerAction') self.showBuyInPopUp()
+      for (const [key, value] of Object.entries(data)) {
+        if (key === 'id') {
+          Object.keys(value).forEach(key => {
+            self.id[key] = value[key]
+          })
+          continue
+        }
+        if (key === 'totalPotAmount' && !value) continue
+        self[key] = value
+      }
+    }
+
     // Updating PokerTableView fields
     TABLE_METHODS.events.forEach((event: string) => {
-      self.connector.on(event, data => self.populateFieldsFromResponse(event, data))
+      self.connector.on(event, data => populateFieldsFromResponse(event, data))
     })
 
     // Animation-related events
@@ -170,6 +291,7 @@ const pokerTableInitHooks = self => ({
       self.connector.on(event, data => animationEventsHandler({ ...data, eventType: event }))
     })
 
+    // FIXME: Can we get rid of it?
     self.socket = yield self.connector.getSocket()
 
   }),
@@ -213,7 +335,6 @@ const pokerTableViewActions = self => ({
   },
 
   connect: flow(function*() {
-
     // FIXME: This method needs to be implemented.
     return yield self.connector.connect()
   }),
@@ -239,37 +360,6 @@ const pokerTableViewActions = self => ({
     self.setInitialized(true)
 
   }),
-
-  onJoinSeat: data => {
-    self.seatInfoDataList = {
-      ...self.seatInfoDataList,
-      [data.seatId]: data
-    }
-  },
-
-  onFreeSeat: data => {
-
-    if (data.seatId === self.seatId) {
-      self.isPlaying = false
-      self.isSeated = false
-      self.seatId = -1
-      self.topUpLoad = false
-      self.userCards = []
-      self.sitOutMap = sitOutMap
-      self.postBlindStatus = 0
-    }
-
-    const seatInfoDataList = { ...self.seatInfoDataList }
-    delete seatInfoDataList[data.seatId]
-    self.seatInfoDataList = seatInfoDataList
-
-  },
-
-  setPostBlindStatus: data => {
-    if (data && data.seatId === self.seatId && Object.entries(self.seatInfoDataList).length > 2 && self.lobbyId === 1) {
-      self.postBlindStatus = data.postBlindStatus
-    }
-  },
 
   joinWaitingList: flow(function*(add: boolean) {
     yield self.connector.joinWaitingList(self.id.roomId, self.id.gameType, add)
@@ -414,16 +504,6 @@ const pokerTableViewActions = self => ({
     yield self.connector.setWaitForBigBlindTurn(self.id.roomId, bbTarget, self.id.gameType)
   }),
 
-  setSeatInfoReceived: (isSeatInfoReceived: boolean) => {
-    if (self.isSeatInfoReceived !== isSeatInfoReceived) {
-      self.isSeatInfoReceived = isSeatInfoReceived
-    }
-  },
-
-  setChatMessageDetails: (data) => {
-    self.chatMessageDetails = [...self.chatMessageDetails, data]
-  },
-
   getEventQueue: () => {
     const currentTime = Date.now()
     return self.eventQueue.map(event => ({
@@ -463,95 +543,10 @@ const pokerTableViewActions = self => ({
   clearEventQueue: () => {
     self.eventQueue = []
   },
-  updateTableData: (data) => {
-    switch (data.eventType) {
-      case 'seatInfo': {
-        self.setSeatInfoReceived(true)
-        if ((self.seatId > -1) && data.seatInfoDataList) {
-          self.isFolded = data.seatInfoDataList[self.seatId] && data.seatInfoDataList[self.seatId].caption === 'fold'
-        }
-        break
-      }
-      case 'lastUserTurnDetails': {
-        if (data && (data.seatId === self.seatId)) {
-          self.userLastBetAmount = data.betAmount
-          self.isFolded = data.lastUserTurnAction === 'fold'
-        }
-        break
-      }
-      case 'advancePlayerAction': {
-        if (data && data.userAdvanceTurnOptions) {
-          const userAdvanceTurnOptions = data.userAdvanceTurnOptions
-          userAdvanceTurnOptions.currentBetAmount = self.userLastBetAmount
-          if (self.isPlaying && !self.isFolded && self.seatId !== +userAdvanceTurnOptions.seatId) {
-            self.advanceActions = userAdvanceTurnOptions
-            self.userActions = null
-          } else {
-            self.advanceActions = null
-          }
-        }
-        break
-      }
-      case 'showSpinner': {
-        if (data) {
-          const { seatId, userTurnOptions, timerName } = data
-          if (userTurnOptions && self.seatId === +seatId) {
-            if (timerName === 'TurnTime' || ((timerName === 'ExtraTime' || timerName === 'DisconnectedTime') && !self.userActions)) {
-              self.userActions = {
-                callAmount: userTurnOptions.callAmount,
-                check: userTurnOptions.check,
-                fold: userTurnOptions.fold,
-                raised: userTurnOptions.raised,
-              }
-            }
-            self.advanceActions = null
-          } else {
-            self.userActions = null
-          }
-        }
-        break
-      }
-      case 'winnerInfo': {
-        self.userActions = null
-        self.advanceActions = null
-        if (self.postBlindStatus) {
-          self.setWaitForBigBlindTurn(!!self.postBlindStatus)
-          self.setWaitForBigBlindState(true, self.postBlindStatus === 2)
-        }
-        break
-      }
-      case 'showRebuy': {
-        self.userActions = null
-        self.advanceActions = null
-        getRoot<RootStore>(self).PokerModals.setCommonModal(self.tableId)
-        break
-      }
-    }
-  },
 
+  // FIXME: Should call same way we are calling all other modals
   showBuyInPopUp: () => {
     getRoot<RootStore>(self).PokerModals.setShowBuyIn({ tableId: self.id.roomId + '', isVisible: true, seatId: -1 })
-  },
-
-  updatePokeTableId: (id) => {
-    Object.keys(id).forEach(key => {
-      self.id[key] = id[key]
-    })
-  },
-
-  // FIXME: Get rid of this method.
-  populateFieldsFromResponse: (identifier: string, data: any) => {
-    if (!data) return
-    if (identifier === 'topUpDetails' && !self.isSeated) return
-    else if (identifier === 'reservedTimerAction') self.showBuyInPopUp()
-    for (const [key, value] of Object.entries(data)) {
-      if (key === 'id') {
-        self.updatePokeTableId(value)
-        continue
-      }
-      if (key === 'totalPotAmount' && !value) continue
-      self[key] = value
-    }
   },
 
   removeConnection: flow(function*(quitTable = false) {
@@ -571,43 +566,36 @@ const pokerTableViewActions = self => ({
     })
   },
 
-  cleanEventHandler: () => {
+  detachEventHandler: () => {
     self.events.removeAllListeners()
   },
+
 })
 
 const pokerTableViews = self => ({
 
   get isTableActive() { return self.rootStore.PokerTables && self.rootStore.PokerTables.activeTable === self },
-
   get isTableReady() { return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker },
-
   get shouldPlaySounds() { return self.isTableActive && self.rootStore.PokerTables.shouldHideBlocker && !self.rootStore.PokerTables.blockerVisible },
 
   get tableTabCards() { return self.userCards ? (self.userCards.length ? self.userCards : null) : null },
-
   get tableTabTimer() { return self.seatId === self.currentTurnSeatId && self.isPlaying },
 
+  // FIXME: Initialize field in the constructor
   get gameVariant() { return getGameVariant(self.id.gameId).toUpperCase() },
 
   get useBigBlindFormat() { return self.rootStore.PokerModals.getPokerTableSettings.useBigBlindFormat },
 
+  // FIXME: We don't need to depend on the game table instance just to get userId
   get userId() { return getRoot<RootStore>(self).AuthDetails.userId },
 
   get hashId() { return self.id.id },
-
   get roomId() { return self.id.roomId },
-
   get gameId() { return self.id.gameId },
-
   get tournamentId() { return self.id.tournamentId },
-
   get serverId() { return self.id.serverId },
-
   get lobbyId() { return self.id.lobbyId },
-
   get gameType() { return self.id.gameType },
-
   get serverURL() { return self.id.serverURL },
 
 })

@@ -315,17 +315,18 @@ export class LobbyConnector extends BaseConnector {
 
   getRegularConnector = (roomId, tournamentId, serverId, lobbyId, serverURL) => {
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    return new RegularTableConnector(this.getConfig(), this, roomId, tournamentId, serverId, lobbyId, serverURL)
+    return new TableConnector(this.getConfig(), this, roomId, tournamentId, serverId, lobbyId, serverURL)
   }
 
   getTourneyConnector = (tournamentId, serverId, serverURL) => {
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    return new TourneyTableConnector(this.getConfig(), this, tournamentId, serverId, serverURL)
+    return new TourneyConnector(this.getConfig(), this, tournamentId, serverId, serverURL)
   }
 
 }
 
-export class RegularTableConnector extends BaseConnector {
+// This connector is used for both Cash Games and Tournament game tables!
+export class TableConnector extends BaseConnector {
 
   showNoBalancePopUp = tableShowNoBalancePopUp.requestMethod
   gameCallAction = tableGameCallAction.requestMethod
@@ -427,7 +428,8 @@ export class RegularTableConnector extends BaseConnector {
 
 }
 
-export class TourneyTableConnector extends BaseConnector {
+// This is an additional connector used in tournament tabels only.
+export class TourneyConnector extends BaseConnector {
 
   getDetails = tourneyGetDetails.requestMethod
   reJoinTable = tourneyRejoinTable.requestMethod

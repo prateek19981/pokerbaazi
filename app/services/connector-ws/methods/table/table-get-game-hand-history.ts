@@ -1,4 +1,4 @@
-import { RegularTableConnector } from '../../connector'
+import { TableConnector } from '../../connector'
 import { splitCardsUtil } from './utils'
 
 function getGameHandHistoryDetails(response: any) {
@@ -19,7 +19,7 @@ function getGameHandHistoryDetails(response: any) {
   return { handStrengthDetails }
 }
 
-async function getGameHandHistory(this: RegularTableConnector, roomId, gameType) {
+async function getGameHandHistory(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
