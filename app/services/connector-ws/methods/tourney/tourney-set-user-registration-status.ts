@@ -10,18 +10,16 @@ async function setUserRegistrationStatus(this: TourneyConnector, action, tournam
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'ScheduledTournmentRegRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'ScheduledTournmentRegRequest', {
       action: action,
       tournamentId: tournamentId,
       gameType: gameType,
       userId: session.USER_ID,
       sessionId: session.SESSION_ID,
     },
-  }
+  )
 
-  const response = await this._socket.emitAsync('request', request)
   return getRegistrationDetails(response)
   // this.emit('tourneyRegStatus', getRegistrationDetails(response))
 }
