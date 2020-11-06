@@ -1,33 +1,33 @@
 import { LobbyConnector } from '../../connector'
-// import { hash } from '@utils'
 
-const parseCashGameTableDetails = (data) => {
-  if (!data) return []
+function processCashGameTableDetails(this: LobbyConnector, response) {
+  let data = []
 
-  const source = data.classObj.cashGameGroupTables
-  return source.map(ele =>
-    // ele.runItTwiceTable === 0 &&
-    ({
-      id: ele.id + '',
-      // id: 'table-' + hash(`${ele.id}-${ele.tournamentId}-${ele.serverId}-${ele.lobbyId}`),
-      averageStack: ele.averageStack,
-      runItTwice: ele.runItTwiceTable !== 0,
-      currentPlayersCount: ele.currentPlayerCount,
-      maxPlayersCount: ele.maxPlayers,
-      roomId: ele.id,
-      tournamentId: ele.tournamentId,
-      serverId: parseInt(ele.serverId),
-      gameType: data.classObj.gameId,
-      isAnonymous: ele.anonymousTable !== 0,
-      straddle: ele.straddle !== 0,
-      tournamentName: ele.tournamentName,
-      serverURL: ele.serverURL,
-      smallBlind: data.classObj.smallBlind,
-      bigBlind: data.classObj.bigBlind,
-      lobbyId: data.classObj.lobbyId,
-    }),
-  )
+  if (response) {
+    const source = response.classObj.cashGameGroupTables
+    data = source.map(ele =>
+      ({
+        id: this.parseString(ele.id),
+        averageStack: this.parseInt(ele.averageStack),
+        runItTwice: ele.runItTwiceTable !== 0,
+        currentPlayersCount: this.parseInt(ele.currentPlayerCount),
+        maxPlayersCount: this.parseInt(ele.maxPlayers),
+        roomId: this.parseInt(ele.id),
+        tournamentId: this.parseInt(ele.tournamentId),
+        serverId: this.parseInt(ele.serverId),
+        gameType: this.parseInt(response.classObj.gameId),
+        isAnonymous: ele.anonymousTable !== 0,
+        straddle: ele.straddle !== 0,
+        tournamentName: this.parseString(ele.tournamentName),
+        serverURL: this.parseString(ele.serverURL),
+        smallBlind: this.parseInt(response.classObj.smallBlind),
+        bigBlind: this.parseInt(response.classObj.bigBlind),
+        lobbyId: this.parseInt(response.classObj.lobbyId),
+      }),
+    )
+  }
 
+  this.emit('cashGameTableListResponse', data)
 }
 
 async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coinType, bigBlind) {
@@ -41,14 +41,11 @@ async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coin
       gameType: gameType,
       coinType: coinType,
       sessionId: session.SESSION_ID,
-      userId: session.USER_ID,
+      userId: session.USER_ID
     }
   )
 
-  // this.emit('cashGameTableListResponse', parseCashGameTableDetails(response))
-
-  return parseCashGameTableDetails(response)
-
+  processCashGameTableDetails.call(this, response.classObj)
 }
 
 export default {

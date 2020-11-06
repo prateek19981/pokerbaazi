@@ -8,16 +8,16 @@ function processUserRaiseAction(this: TableConnector, data) {
   this.emit('betChips', util.getBetChips(data))
 }
 
-async function gameRaiseAction(this: TableConnector, roomId, betAmount, gameType) {
+async function gameRaiseAction(this: TableConnector, betAmount) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response: any = await this.emitAsync(
     'RaiseRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
       betAmount: betAmount,
-      roomId: roomId,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
     }, [{
       triggerAction: 'UserButtonActionResponse:Raise',
       processMethod: processUserRaiseAction,

@@ -17,21 +17,23 @@ function processWaitingList(this: TableConnector, response) {
   this.emit('waitingList', getWaitingList(response))
 }
 
-async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
+async function joinWaitingList(this: TableConnector, gameType, add) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response: any = await this.emitAsync(
     'WaitingListRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
       add: add,
-      roomId: roomId,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
     }, [{
       triggerAction: 'WaitingListResponse',
       processMethod: processWaitingList,
     }]
   )
+
+  return true
 }
 
 export default {

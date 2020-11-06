@@ -4,17 +4,17 @@ function processBBTarget(this: TableConnector, response) {
   this.emit('BBTargetResponse', response)
 }
 
-async function setWaitForBigBlindTurn(this: TableConnector, roomId, bbTarget, gameType) {
+async function setWaitForBigBlindTurn(this: TableConnector, bbTarget) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response: any = await this.emitAsync(
     'BBTargetRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
       bbTarget: bbTarget ? 1 : 0,
-      roomId: roomId,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
+    }
   )
 }
 

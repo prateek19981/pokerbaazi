@@ -1,18 +1,20 @@
-function getSitOutDetails(data) {
-  return { userSeatId: data.tableIndex, status: 3 }
+import { TableConnector } from '@services'
+
+function getSitOutDetails(this: TableConnector, data) {
+  return { userSeatId: this.parseInt(data.tableIndex), status: 3 }
 }
 
-function setSitOutState() {
+function setSitOutState(this: TableConnector) {
   return { isPlaying: false }
 }
 
-function getPostBlindStatus(data) {
+function getPostBlindStatus(this: TableConnector, data) {
   let status
   if (!data.autoPostBB) status = 0
   else if (data.autoPostBB && !data.autoPostBBButtonClicked) status = 1
   else status = 2
 
-  return { postBlindStatus: status, userSeatId: +data.tableIndex }
+  return { postBlindStatus: this.parseInt(status), userSeatId: this.parseInt(data.tableIndex) }
 }
 
 export default {

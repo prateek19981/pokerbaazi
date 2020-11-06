@@ -1,14 +1,16 @@
-function getPlayerState(data) {
+import { TableConnector } from '@services'
+
+function getPlayerState(this: TableConnector, data) {
   return { userSeatId: +data.tableIndex, status: 1 }
 }
 
-function getPostBlindStatus(data) {
+function getPostBlindStatus(this: TableConnector, data) {
   let status
   if (!data.autoPostBB) status = 0
   else if (data.autoPostBB && !data.autoPostBBButtonClicked) status = 1
   else status = 2
 
-  return { postBlindStatus: status, userSeatId: +data.tableIndex }
+  return { postBlindStatus: status, userSeatId: this.parseInt(data.tableIndex) }
 }
 
 export default {

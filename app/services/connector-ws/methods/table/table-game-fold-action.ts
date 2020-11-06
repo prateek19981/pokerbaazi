@@ -2,19 +2,19 @@ import * as util from './utils'
 import { TableConnector } from '../../connector'
 
 function processUserFoldAction(this: TableConnector, data) {
-  this.emit('lastUserTurnDetails', util.getUserActionDetails(data))
+  this.emit('lastUserTurnDetails', util.getUserActionDetails.call(this, data))
   this.emit('stopSpinner', data)
 }
 
-async function gameFoldAction(this: TableConnector, roomId, gameType) {
+async function gameFoldAction(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response: any = await this.emitAsync(
     'FoldRequest', {
-      roomId: roomId,
+      roomId: this._roomId,
+      gameType: this._gameType,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
     }, [{
       triggerAction: 'UserButtonActionResponse:Fold',
       processMethod: processUserFoldAction,

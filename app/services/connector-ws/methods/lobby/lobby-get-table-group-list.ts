@@ -1,7 +1,7 @@
 import { LobbyConnector } from '../../connector'
 import { hash } from '@utils'
 
-export const parseCashGameGroupListData = (data) => {
+export function parseCashGameGroupListData(data) {
   const result = []
   const source = data.cashGameGroupingDetails
   for (const coinType of Object.keys(source)) {
@@ -16,7 +16,7 @@ export const parseCashGameGroupListData = (data) => {
   return result.sort((a, b) => b.playersCount - a.playersCount)
 }
 
-export function parseTourneyGroupListData(data) {
+export function parseTourneyGroupListData(this: LobbyConnector, data) {
   const result = []
   const source = data.tournamentGroupingDetails
   for (const tournamentList of Object.values(source)) {
@@ -25,38 +25,50 @@ export function parseTourneyGroupListData(data) {
       const id = 'tourney-' + hash(`${details.coinType}-${details.gameId}-${details.id}`)
       result.push({
         id,
-        maxPlayers: details.tournamentMaxPlayers,
-        name: details.tournamentName,
-        playerCount: details.tournamentPlayerCount,
-        winAmount: details.tournamentWinAmount,
-        startTime: details.tournamentStartTime,
+        maxPlayers: this.parseInt(details.tournamentMaxPlayers),
+        name: this.parseString(details.tournamentName),
+        playerCount: this.parseInt(details.tournamentPlayerCount),
+        winAmount: this.parseFloat(details.tournamentWinAmount),
+        startTime: this.parseString(details.tournamentStartTime),
         featured: !!details.featured,
-        roomId: details.id,
-        type: details.subTabDetails,
-        gameType: details.gameType,
-        buyIn: details.buyIn,
-        regStartTime: details.regStartTime,
-        regEndTime: details.regEndTime,
-        serverURL: details.serverURL,
-        serverId: details.serverId,
-        lobbyId: details.lobbyId,
-        gameId: details.gameId,
-        coinType: details.coinType,
-        status: details.tournamentStatus,
+        roomId: this.parseInt(details.id),
+        type: this.parseInt(details.subTabDetails),
+        gameType: this.parseInt(details.gameType),
+        buyIn: this.parseInt(details.buyIn),
+        regStartTime: this.parseString(details.regStartTime),
+        regEndTime: this.parseString(details.regEndTime),
+        serverURL: this.parseString(details.serverURL),
+        serverId: this.parseInt(details.serverId),
+        lobbyId: this.parseInt(details.lobbyId),
+        gameId: this.parseInt(details.gameId),
+        coinType: this.parseInt(details.coinType),
+        status: this.parseInt(details.tournamentStatus),
         isRebuy: !!details.isRebuy,
         isAddon: !!details.isAddon,
         multiDay: details.multiDay,
         bpt: !!details.bpt,
         winTheButtons: !!details.winTheButton,
         timerTournament: !!details.timerTournament,
-        parentTournamentId: details.parentTournamentId,
-        tournamentId: details.id,
+        parentTournamentId: this.parseInt(details.parentTournamentId),
+        tournamentId: this.parseInt(details.id),
         bountyTournament: !!details.bountyTournament,
       })
     })
   }
 
   return result
+}
+
+function processCashGameGroupListData(this: LobbyConnector, response) {
+  this.emit('cashGameGroupListResponse', parseCashGameGroupListData.call(this, response.classObj))
+}
+
+function processTourneyGroupListData(this: LobbyConnector, response) {
+  this.emit('tourneyGroupListResponse', parseTourneyGroupListData.call(this, response.classObj))
+}
+
+function processOfcGroupListData(this: LobbyConnector, response) {
+  this.emit('ofcGroupListResponse', response)
 }
 
 async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
@@ -69,18 +81,13 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
       gameType: gameType,
       sessionId: session.SESSION_ID,
       userId: session.USER_ID,
-    },
+    }
   )
 
-  if (lobbyId === 1) {
-    // this.emit('cashGameGroupListResponse', parseCashGameGroupListData(response.classObj))
-    return parseCashGameGroupListData(response.classObj)
-  } else if (lobbyId === 2) {
-    // this.emit('tourneyGroupListResponse', parseTourneyGroupListData(response.classObj))
-    return parseTourneyGroupListData(response.classObj)
-  } else if (lobbyId === 10) this.emit('ofcGroupListResponse', response.classObj)
-  return response.classObj
-  // else this.emit('freeTourneyGroupListResponse', response.classObj)
+  if (lobbyId === 1) processCashGameGroupListData.call(this, response.classObj)
+  else if (lobbyId === 2) processTourneyGroupListData.call(this, response.classObj)
+  else if (lobbyId === 10) processOfcGroupListData.call(this, response.classObj)
+
 }
 
 export default {

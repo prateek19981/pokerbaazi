@@ -33,7 +33,6 @@ import tableJoinWaitingList from './methods/table/table-join-waiting-list'
 import tableLeaveSeat from './methods/table/table-leave-seat'
 import tablePlayerStateChange from './methods/table/table-player-state-change'
 import tableQuit from './methods/table/table-quit'
-import tableReBuyChips from './methods/table/table-rebuy-chips'
 import tableReserveSeat from './methods/table/table-reserve-seat'
 import tableReserveSeatCancellation from './methods/table/table-reserve-seat-cancellation'
 import tableReserveSeatTimerAction from './methods/table/table-reserve-seat-timer-action'
@@ -53,13 +52,10 @@ import tableUserTurnRemainingTime from './methods/table/table-user-turn-remainin
 import tableWinnerDetailsAction from './methods/table/table-winner-details-action'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
-import tourneyRakeAndLoyalty from './methods/tourney/tourney-rake-and-loyalty'
-import tourneyRakeAndLoyaltyTour from './methods/tourney/tourney-rake-and-loyalty-tour'
 import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
 import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user-registration-status'
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
-import tourneyUserStatus from './methods/tourney/tourney-user-status'
 
 export const REQUEST_TIMEOUT = 5000
 
@@ -248,6 +244,22 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return socket && socket.disconnect()
   }
 
+  public parseInt(value) {
+    return parseInt(value)
+  }
+
+  public parseFloat(value) {
+    return parseFloat(value)
+  }
+
+  public parseString(value) {
+    if ((value === undefined || value === null) && typeof value !== 'string') return ''
+    return String(value)
+  }
+
+  public parseObject(object) {
+
+  }
 }
 
 export class LoginConnector extends BaseConnector {
@@ -327,7 +339,6 @@ export class TableConnector extends BaseConnector {
   joinWaitingList = tableJoinWaitingList.requestMethod
   leaveSeat = tableLeaveSeat.requestMethod
   quit = tableQuit.requestMethod
-  reBuyChips = tableReBuyChips.requestMethod
   reserveSeat = tableReserveSeat.requestMethod
   sendChatMessage = tableSendChatMessage.requestMethod
   sendSmiley = tableSendSmiley.requestMethod
@@ -339,19 +350,24 @@ export class TableConnector extends BaseConnector {
   userSitOut = tableUserSitOut.requestMethod
 
   private readonly _lobbyConnector: LobbyConnector
-  private readonly _roomId: string
   private readonly _tournamentId: string
   private readonly _serverId: string
   private readonly _lobbyId: number
+  private readonly _gameId: number
   private readonly _serverUrl: string
 
-  constructor(config, lobbyConnector, roomId, tournamentId, serverId, lobbyId, serverURL?) {
+  protected readonly _gameType: number
+  protected readonly _roomId: string
+
+  constructor(config, lobbyConnector, roomId, tournamentId, serverId, lobbyId, gameId, gameType, serverURL?) {
     super(config)
     this._lobbyConnector = lobbyConnector
     this._roomId = roomId
     this._tournamentId = tournamentId
     this._serverId = serverId
     this._lobbyId = lobbyId
+    this._gameId = gameId
+    this._gameType = gameType
     this._serverUrl = serverURL
   }
 
@@ -430,10 +446,7 @@ export class TourneyConnector extends BaseConnector {
   getAutoResponseModules() {
     return {
       'TournamentDetailsResponse': tourneyGetDetails,
-      'KenisisRakeAndLoyalty': tourneyRakeAndLoyalty,
-      'KenisisRakeAndLoyaltyTour': tourneyRakeAndLoyaltyTour,
       'TournamentInfoResponse': tourneyStakeDetails,
-      'UserTournamentStatusResponse': tourneyUserStatus
     }
   }
 

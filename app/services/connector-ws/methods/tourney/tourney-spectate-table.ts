@@ -16,23 +16,23 @@ async function spectateTable(this: TourneyConnector, tableId, gameType) {
       userName: session.USERNAME,
       sessionId: session.SESSION_ID,
       userId: session.USER_ID,
-    },
+    }
   )
 
   if (response && response.classObj) {
     const table = response.classObj
 
-    return {
-      id: table.id + '',
-      roomId: +table.id,
-      gameId: table.gameId,
-      tournamentId: table.tournamentId,
-      serverId: +table.serverId,
-      lobbyId: table.lobbyId,
-      gameType: table.gameType,
-      serverURL: table.serverURL,
-      maxPlayers: table.maxPlayers
-    }
+    // return {
+    //   id: table.id + '',
+    //   roomId: +table.id,
+    //   gameId: table.gameId,
+    //   tournamentId: table.tournamentId,
+    //   serverId: +table.serverId,
+    //   lobbyId: table.lobbyId,
+    //   gameType: table.gameType,
+    //   serverURL: table.serverURL,
+    //   maxPlayers: table.maxPlayers
+    // }
   }
   return null
 

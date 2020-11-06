@@ -1,4 +1,6 @@
-const resetGameTable = () => {
+import { TableConnector } from '@services'
+
+function resetGameTable(this: TableConnector) {
   return { userCards: [], currentTurnSeatId: -1 }
 }
 

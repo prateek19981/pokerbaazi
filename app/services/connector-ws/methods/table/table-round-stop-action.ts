@@ -1,4 +1,6 @@
-function resetGameTable(response) {
+import { TableConnector } from '@services'
+
+function resetGameTable(this: TableConnector, response) {
   return { userCards: [], isPlaying: false }
 }
 

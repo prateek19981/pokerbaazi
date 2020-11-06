@@ -1,28 +1,28 @@
 import { TableConnector } from '../../connector'
 
-const getUserProfitLossDetails = (response) => {
+function getUserProfitLossDetails(this: TableConnector, response) {
   if (!response.usersProfitLossList) return { userProfitList: [] }
 
   return { userProfitList: response.usersProfitLossList }
 }
 
-async function getProfitLossDetails(this: TableConnector, roomId, gameType) {
+async function getProfitLossDetails(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response: any = await this.emitAsync(
     'UsersProfitLossRequest', {
-      roomId: roomId,
+      roomId: this._roomId,
+      gameType: this._gameType,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
+    }
   )
 
   // FIXME: Remove below event once integrated with poker-table-view model
 
   // this.emit('tableUsersProfitLoss', getUserProfitLossDetails(response.classObj))
 
-  return getUserProfitLossDetails(response.classObj)
+  // return getUserProfitLossDetails(response.classObj)
 }
 
 export default {

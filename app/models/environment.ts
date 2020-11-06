@@ -42,7 +42,9 @@ export class Environment {
       tableId.tournamentId,
       tableId.serverId,
       tableId.lobbyId,
-      tableId.serverURL,
+      tableId.gameId,
+      tableId.gameType,
+      tableId.serverURL
     )
   }
 

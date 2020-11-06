@@ -4,18 +4,18 @@ function processAdvancePlayerAction(this: TableConnector, response) {
   this.emit('advancePlayerAction', response)
 }
 
-async function setUserAdvanceAction(this: TableConnector, roomId, checkKey, betAmount, gameType) {
+async function setUserAdvanceAction(this: TableConnector, checkKey, betAmount) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response: any = await this.emitAsync(
     'AdvancedCheckUpdateAction', {
+      roomId: this._roomId,
+      gameType: this._gameType,
       checkKey: checkKey,
       betAmount: betAmount,
-      roomId: roomId,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
+    }
   )
 }
 

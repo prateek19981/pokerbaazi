@@ -1,5 +1,9 @@
 import { LoginConnector } from '../../connector'
 
+function processLoginDetails(this: LoginConnector, response) {
+  this.emit('loginResponse', response)
+}
+
 async function authenticate(this: LoginConnector, username, password) {
 
   const response: any = await this.emitAsync(
@@ -16,11 +20,10 @@ async function authenticate(this: LoginConnector, username, password) {
       deviceType: 1,
       appType: 1,
       deviceModel: 'NA',
-    },
+    }
   )
 
-  // this.emit('loginResponse', response)
-  return response.classObj
+  processLoginDetails.call(this, response)
 }
 
 export default {

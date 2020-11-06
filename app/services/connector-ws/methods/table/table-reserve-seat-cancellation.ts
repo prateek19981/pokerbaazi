@@ -1,9 +1,11 @@
-const cancelReservedSeat = () => {
+import { TableConnector } from '@services'
+
+function cancelReservedSeat(this: TableConnector) {
   return { isReserved: null, reserveSeatActionMessage: null }
 }
 
-const getPlayerState = (data) => {
-  return { userSeatId: Number(data.tableIndex), status: 0 }
+function getPlayerState(this: TableConnector, data) {
+  return { userSeatId: this.parseInt(data.tableIndex), status: 0 }
 }
 
 export default {

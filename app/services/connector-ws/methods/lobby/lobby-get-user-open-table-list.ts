@@ -1,5 +1,22 @@
 import { LobbyConnector } from '../../connector'
 
+function userOpenTableListHandler(this: LobbyConnector, response) {
+  let tableDetails = []
+  if (response && response.tableDetails) {
+    tableDetails = response.tableDetails.map(table => ({
+      id: this.parseString(table.tableId),
+      roomId: this.parseInt(table.tableId),
+      gameId: this.parseInt(table.gameId),
+      tournamentId: this.parseInt(table.tournamentId),
+      serverId: this.parseInt(table.serverId),
+      lobbyId: this.parseInt(table.lobbyId),
+      gameType: this.parseInt(table.gameType),
+      serverURL: this.parseString(table.serverURL),
+    }))
+  }
+  this.emit('userOpenTableList', tableDetails)
+}
+
 function processUserOpenTableList(this: LobbyConnector, response) {
   let tableDetails = []
   if (response && response.tableDetails) {
@@ -14,6 +31,7 @@ function processUserOpenTableList(this: LobbyConnector, response) {
       serverURL: table.serverURL,
     }))
   }
+
   this.emit('userOpenTableList', tableDetails)
 }
 

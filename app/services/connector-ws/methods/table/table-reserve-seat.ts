@@ -2,7 +2,7 @@ import { TableConnector } from '../../connector'
 
 let requestedSeatId = -1
 
-function getReservedSeatDetails(response) {
+function getReservedSeatDetails(this: TableConnector, response) {
   if (!response || (response.tableIndex !== requestedSeatId && !response.calledFromWaitList)) {
     return {
       isReserved: null,
@@ -17,16 +17,16 @@ function getReservedSeatDetails(response) {
 
   return {
     isReserved: !response.message,
-    reserveSeatActionMessage: response.message,
-    balance: response.balance,
+    reserveSeatActionMessage: this.parseString(response.message),
+    balance: this.parseInt(response.balance),
     reserveTimer: response.message ? 0 : response.reservedTimer,
-    minBuyIn: response.minBuyIn,
-    maxBuyIn: response.maxBuyIn,
-    reservedSeatId: response.tableIndex,
+    minBuyIn: this.parseInt(response.minBuyIn),
+    maxBuyIn: this.parseInt(response.maxBuyIn),
+    reservedSeatId: this.parseInt(response.tableIndex),
   }
 }
 
-function getAutoPostBBDetails(response) {
+function getAutoPostBBDetails(this: TableConnector, response) {
   if (!response) {
     return {
       autoPostBB: null,
@@ -40,8 +40,8 @@ function getAutoPostBBDetails(response) {
   }
 }
 
-function getPlayerState(data) {
-  return { userSeatId: data.tableIndex, status: 4 }
+function getPlayerState(this: TableConnector, data) {
+  return { userSeatId: this.parseInt(data.tableIndex), status: 4 }
 }
 
 function processReserveSeatAction(this: TableConnector, response) {
@@ -58,11 +58,11 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
 
   const response: any = await this.emitAsync(
     'ReservedRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
       tableIndex: seatId,
       reserve: reserve,
-      roomId: roomId,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
     }, [{
       triggerAction: 'UserSeatActionResponse:reservedaction',
       processMethod: processReserveSeatAction,

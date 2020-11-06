@@ -1,30 +1,30 @@
 import { TableConnector } from '../../connector'
 
-function getTopUpDetails(response) {
+function getTopUpDetails(this: TableConnector, response) {
   if (!response) return {}
 
   return {
-    addedChips: response.addedChip,
-    balance: response.balance,
-    topUpMessage: response.message,
-    userSeatId: Number(response.tableIndex),
+    addedChips: this.parseInt(response.addedChip),
+    balance: this.parseInt(response.balance),
+    topUpMessage: this.parseString(response.message),
+    userSeatId: this.parseInt(response.tableIndex),
   }
 }
 
 function processTopUpDetails(this: TableConnector, response) {
-  this.emit('topUpDetails', getTopUpDetails(response))
+  this.emit('topUpDetails', getTopUpDetails.call(this, response))
 }
 
-async function topUpUserChips(this: TableConnector, roomId, topUpAmount, gameType) {
+async function topUpUserChips(this: TableConnector, topUpAmount) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response: any = await this.emitAsync(
     'TopupRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
       topupAmount: topUpAmount,
-      roomId: roomId,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
     }, [{
       triggerAction: 'TopupResponse',
       processMethod: processTopUpDetails,

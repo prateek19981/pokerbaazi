@@ -1,26 +1,31 @@
 import { hash } from '@utils'
+import { LobbyConnector } from '@services'
 
-const parseCashGameGroupListData = (data) => {
+function processCashGameGroupListData(this: LobbyConnector, response) {
 
-  const result = []
-  const source = data.cashGameGroupingDetails
+  const data = []
 
-  for (const coinType of Object.keys(source)) {
-    for (const gameId of Object.keys(source[coinType])) {
-      for (const bigBlind of Object.keys(source[coinType][gameId])) {
-        const id = 'card-' + hash(`${coinType}-${gameId}-${bigBlind}`)
-        result.push({ id, ...source[coinType][gameId][bigBlind] })
+  if (response && response.cashGameGroupingDetails) {
+    const source = response.cashGameGroupingDetails
+
+    for (const coinType of Object.keys(source)) {
+      for (const gameId of Object.keys(source[coinType])) {
+        for (const bigBlind of Object.keys(source[coinType][gameId])) {
+          const id = 'card-' + hash(`${coinType}-${gameId}-${bigBlind}`)
+          data.push({ id, ...source[coinType][gameId][bigBlind] })
+        }
       }
     }
   }
 
-  return result.sort((a, b) => b.playersCount - a.playersCount)
+  data.sort((a, b) => b.playersCount - a.playersCount)
+
+  this.emit('refreshCashGameGroup', data)
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'RoomRefreshResponse',
-    mobxEventName: 'refreshCashGameGroup',
-    processMethod: parseCashGameGroupListData,
+    processMethod: processCashGameGroupListData,
   }]
 }
