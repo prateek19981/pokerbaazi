@@ -164,9 +164,9 @@ const getTableInitData = (response: any) => {
 
     if (response.spectators.details) {
       const spectators: any = Object.values(response.spectators.details)
-      for (const users of spectators) {
-        if (users.sb) res.smallBlindSeatId = +users.tableIndex
-        if (users.bb) res.bigBlindSeatId = +users.tableIndex
+      for (const user of spectators) {
+        if (user.sb) res.smallBlindSeatId = +user.tableIndex
+        if (user.bb) res.bigBlindSeatId = +user.tableIndex
       }
     } else {
       res.smallBlindSeatId = null
@@ -306,9 +306,9 @@ const getRemainingTimeInit = (response: any) => {
 }
 
 const getStaticBackCards = (response: any) => {
-  // FIXME: Why do we need this?
-  if (response.timerResponse)
-    return null
+  if (!response.timerResponse)
+    return {}
+
   if (response && response.spectators && response.spectators.details) {
     const source = response.spectators.details
     const backCards = []
@@ -318,8 +318,10 @@ const getStaticBackCards = (response: any) => {
         backCards.push(parseInt(response[value].tableIndex))
       }
     }
+
     return { seatIndices: backCards, numberOfCards: getNumberOfCards(response.gameId) }
   }
+
   return {}
 }
 
