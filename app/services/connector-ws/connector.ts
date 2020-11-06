@@ -257,9 +257,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return String(value)
   }
 
-  public parseObject(object) {
-
-  }
 }
 
 export class LoginConnector extends BaseConnector {
