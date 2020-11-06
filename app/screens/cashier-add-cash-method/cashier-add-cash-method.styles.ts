@@ -61,7 +61,7 @@ export const styles = StyleSheet.create({
     height: 50
   } as ViewStyle,
 
-  PayMethod:{
+  PayMethod: {
     marginTop: 12,
     marginHorizontal: 15,
     marginBottom: 35
@@ -89,7 +89,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey67
   } as ViewStyle,
 
-  MoreBankText:{
+  MoreBankText: {
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.medium,
