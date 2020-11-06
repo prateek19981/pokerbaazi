@@ -355,9 +355,8 @@ export class TableConnector extends BaseConnector {
   private readonly _lobbyId: number
   private readonly _gameId: number
   private readonly _serverUrl: string
-
-  protected readonly _gameType: number
-  protected readonly _roomId: string
+  private readonly _gameType: number
+  private readonly _roomId: string
 
   constructor(config, lobbyConnector, roomId, tournamentId, serverId, lobbyId, gameId, gameType, serverURL?) {
     super(config)
@@ -373,6 +372,14 @@ export class TableConnector extends BaseConnector {
 
   getLobbyConnector(): LobbyConnector {
     return this._lobbyConnector
+  }
+
+  get gameType() {
+    return this._gameType
+  }
+
+  get roomId() {
+    return this._roomId
   }
 
   getAutoResponseModules() {

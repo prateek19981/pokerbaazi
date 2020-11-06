@@ -8,11 +8,12 @@ function getWinnerBalance(this: TableConnector, res) {
   const seatInfo = []
 
   if (indices) {
-    for (const value in Object.values(res.otherDetails)) {
-      if (indices.indexOf(res.otherDetails[value].tableIndex + '') !== -1) {
+    const winnerInfo: any = Object.values(res.otherDetails)
+    for (const winner of winnerInfo) {
+      if (indices.indexOf(this.parseString(winner.tableIndex)) !== -1) {
         seatInfo.push({
-          seatId: this.parseInt(res.otherDetails[value].tableIndex),
-          amount: this.parseFloat(res.otherDetails[value].tempBetBalance),
+          seatId: this.parseInt(winner.tableIndex),
+          amount: this.parseFloat(winner.tempBetBalance),
         })
       }
     }
@@ -22,9 +23,11 @@ function getWinnerBalance(this: TableConnector, res) {
 }
 
 function getSeatId(this: TableConnector, playerId, response) {
-  for (const value in response.otherDetails) {
-    if (playerId === response.otherDetails[value].userId) {
-      return this.parseInt(response.otherDetails[value].tableIndex)
+
+  const userInfo: any = response.otherDetails
+  for (const user of userInfo) {
+    if (playerId === this.parseInt(userInfo.userId)) {
+      return this.parseInt(userInfo.tableIndex)
     }
   }
   return -1
@@ -42,13 +45,15 @@ function getWinnerDetails(this: TableConnector, response) {
     }
   }
 
-  function getUserCards(this: TableConnector, id, response) {
+  function getUserCards(this: TableConnector, userId, response) {
     let res = []
-    for (const key in Object.keys(response.otherDetails)) {
-      if (response.otherDetails[key].userId === id) {
-        res = util.splitCardsUtil.call(this, response.otherDetails[key].playersCards)
+    const userCards: any = Object.keys(response.otherDetails)
+    for (const card of userCards) {
+      if (this.parseInt(card.userId) === userId) {
+        res = util.splitCardsUtil.call(this, card.playersCards)
       }
     }
+
     return res
   }
 
@@ -66,7 +71,7 @@ function getWinnerDetails(this: TableConnector, response) {
     if (response.otherDetails) {
       const userDetails: any = Object.values(response.otherDetails)
       for (let i = 0; i < userDetails.length; i++) {
-        if (userDetails[i].tableIndex === this.parseInt(seatId)) {
+        if (this.parseInt(userDetails[i].tableIndex) === this.parseInt(seatId)) {
           return this.parseFloat(userDetails[i].tempBetBalance)
         }
       }
@@ -75,7 +80,7 @@ function getWinnerDetails(this: TableConnector, response) {
     return {}
   }
 
-  function getActualWinAmount(this: TableConnector,) { return response.gameProfit && response.gameProfit.split('|') }
+  function getActualWinAmount(this: TableConnector) { return response.gameProfit && response.gameProfit.split('|') }
 
   const winnerDataList = []
   const winnerList = []
@@ -132,15 +137,13 @@ function getAutoMuckCards(this: TableConnector, response) {
   if (!response) return { userCards: [] }
   const winningUserIds = response.userId ? response.userId.split('|') : -1
   const userCards = []
-  for (const key in Object.keys(response.otherDetails)) {
+  const userInfo: any = Object.keys(response.otherDetails)
+  for (const user of userInfo) {
     let res = []
-    if (
-      response.otherDetails[key].autoMuck === 0 &&
-      winningUserIds.indexOf(response.otherDetails[key].userId + '') === -1
-    ) {
-      res = util.splitCardsUtil.call(this, response.otherDetails[key].playersCards)
+    if (user.autoMuck === 0 && winningUserIds.indexOf(this.parseString(user.userId)) === -1) {
+      res = util.splitCardsUtil.call(this, user.playersCards)
       userCards.push({
-        seatId: this.parseInt(response.otherDetails[key].tableIndex),
+        seatId: this.parseInt(user.tableIndex),
         userCards: res,
       })
     }

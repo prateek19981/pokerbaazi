@@ -17,8 +17,8 @@ async function showNoBalancePopUp(this: TableConnector) {
 
   const response: any = await this.emitAsync(
     'BurstPopupRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'BurstPopupResponse',

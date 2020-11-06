@@ -1,7 +1,7 @@
 import { TableConnector } from '@services'
 
 function getPlayerState(this: TableConnector, data) {
-  return { seatId: +data.tableIndex, status: 1 }
+  return { seatId: this.parseInt(data.tableIndex), status: 1 }
 }
 
 function getPostBlindStatus(this: TableConnector, data) {

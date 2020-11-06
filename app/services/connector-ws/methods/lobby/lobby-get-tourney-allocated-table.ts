@@ -5,14 +5,14 @@ function processUserTourneyTableList(this: LobbyConnector, response) {
 
   if (response) {
     data = !(response.maxPlayers > 8) ? [{
-      id: response.id + '',
-      roomId: response.id,
-      gameId: response.gameId,
-      tournamentId: response.tournamentId,
-      serverId: +response.serverId,
-      lobbyId: response.lobbyId,
-      gameType: response.gameType,
-      serverURL: response.serverURL,
+      id: this.parseString(response.id),
+      roomId: this.parseInt(response.id),
+      gameId: this.parseInt(response.gameId),
+      tournamentId: this.parseInt(response.tournamentId),
+      serverId: this.parseInt(response.serverId),
+      lobbyId: this.parseInt(response.lobbyId),
+      gameType: this.parseInt(response.gameType),
+      serverURL: this.parseString(response.serverURL),
     }] : []
   }
 

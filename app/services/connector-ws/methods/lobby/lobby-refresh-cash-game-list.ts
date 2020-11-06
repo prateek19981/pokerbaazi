@@ -18,7 +18,7 @@ function processCashGameGroupListData(this: LobbyConnector, response) {
     }
   }
 
-  data.sort((a, b) => b.playersCount - a.playersCount)
+  data.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
 
   this.emit('refreshCashGameGroup', data)
 }

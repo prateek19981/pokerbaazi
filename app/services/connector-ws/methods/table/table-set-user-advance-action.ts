@@ -10,8 +10,8 @@ async function setUserAdvanceAction(this: TableConnector, checkKey, betAmount) {
 
   const response: any = await this.emitAsync(
     'AdvancedCheckUpdateAction', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       checkKey: checkKey,
       betAmount: betAmount,
       sessionId: session.SESSION_ID,

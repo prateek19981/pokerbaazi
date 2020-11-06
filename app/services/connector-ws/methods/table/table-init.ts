@@ -7,8 +7,8 @@ async function init(this: TableConnector) {
 
   const response: any = await this.emitAsync(
     'InitRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       messageId: -1,
       sessionId: session.SESSION_ID,
     }

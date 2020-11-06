@@ -54,8 +54,8 @@ async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
 
   const response: any = await this.emitAsync(
     'JoinTableRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       tempBalance: buyInAmount,
       tableIndex: seatId,
       autoBuyin: autoBuyIn,

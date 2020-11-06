@@ -46,14 +46,15 @@ export function splitCardsUtil(this: TableConnector, splitCards: any) {
 }
 
 export function getDealerSeatId(this: TableConnector, response: any) {
-  if (!response) return []
-  for (const values in Object.values(response)) {
-    if (response[values].d === true) {
-      return this.parseInt(response[values].tableIndex)
+  if (!response) return -1
+
+  const userInfo: any = Object.values(response)
+  for (const user of userInfo) {
+    if (user.d === true) {
+      return this.parseInt(user.tableIndex)
     }
   }
-  // Shouldn't return null
-  // See https://moonshinetechnology.atlassian.net/browse/PB-1456
+
   return 0
 }
 
@@ -74,18 +75,18 @@ export function getSeatInfo(this: TableConnector, response: any) {
 
     const resultSeatInfo = {}
 
-    for (const user in responseSeatInfo) {
-      const seatId = this.parseInt(responseSeatInfo[user].tableIndex)
+    for (const user of responseSeatInfo) {
+      const seatId = this.parseInt(user.tableIndex)
       if (seatId === -1) continue
-      const cards = responseSeatInfo[user].playersCards
+      const cards = user.playersCards
       resultSeatInfo[seatId] = {
         seatId,
-        balance: this.parseFloat(responseSeatInfo[user].tempBetBalance),
-        userName: this.parseString(responseSeatInfo[user].userName),
-        caption: getCaption.call(this, responseSeatInfo[user]),
-        avatarId: this.parseInt(responseSeatInfo[user].avatarNumber),
-        playerId: this.parseInt(responseSeatInfo[user].userId),
-        level: this.parseString(responseSeatInfo[user].tierLevelName),
+        balance: this.parseFloat(user.tempBetBalance),
+        userName: this.parseString(user.userName),
+        caption: getCaption.call(this, user),
+        avatarId: this.parseInt(user.avatarNumber),
+        playerId: this.parseInt(user.userId),
+        level: this.parseString(user.tierLevelName),
         cards: splitCardsUtil.call(this, cards),
       }
     }
@@ -138,7 +139,7 @@ export function getUserActionDetails(this: TableConnector, response: any) {
 
 export function getRemainingTimeUserTurn(this: TableConnector, response: any) {
   if (!response) return null
-  if (response.totalTimerValue !== response.timeCounter) return null
+  if (this.parseInt(response.totalTimerValue) !== this.parseInt(response.timeCounter)) return null
 
   const res: any = {}
 
@@ -215,7 +216,7 @@ export function getCards(this: TableConnector, cards: any) {
 
     const result = []
 
-    cards.split('~').toString().split(',').forEach(item => {
+    this.parseString(cards.split('~')).split(',').forEach(item => {
       if (item === 'card_back') {
         result.push('CB')
       } else if (item === '0' || item === '1') {
@@ -259,12 +260,12 @@ export function getPostBlindStatus(this: TableConnector, response: any) {
     const autoPostBB = response.autoPostBB
     const numberOfPlayersPlaying = Object.values(userDetails).length
 
-    for (const user in userDetails) {
-      if (userDetails[user].userId === userId) {
-        status = userDetails[user].status
+    for (const user of userDetails) {
+      if (user.userId === userId) {
+        status = user.status
 
         if (status === 1 && autoPostBB === 1) return 2
-        else if (!userDetails[user].tableCards && numberOfPlayersPlaying > 2 && autoPostBB === 1) return 2
+        else if (!user.tableCards && numberOfPlayersPlaying > 2 && autoPostBB === 1) return 2
         else if (status === 1 && (!autoPostBB || autoPostBB === 2)) return 1
         else return 0
       }
@@ -301,8 +302,8 @@ export function getTableInitData(this: TableConnector, response: any) {
         if (users.bb) res.bigBlindSeatId = this.parseInt(users.tableIndex)
       }
     } else {
-      res.smallBlindSeatId = null
-      res.bigBlindSeatId = null
+      res.smallBlindSeatId = -1
+      res.bigBlindSeatId = -1
     }
 
     if (response.playing && response.playerCards) res.userCards = getCards.call(this, response.playerCards)
@@ -384,7 +385,7 @@ export function getRemainingTimeInit(this: TableConnector, response: any) {
     const getUserTurnOptions = () => {
       const actionList = source.showList
       const showList: any = {}
-      showList.callAmount = source.callAmount
+      showList.callAmount = this.parseInt(source.callAmount)
       showList.fold = actionList.fold
       showList.check = actionList.check
       if (actionList.raised) {
@@ -405,7 +406,7 @@ export function getRemainingTimeInit(this: TableConnector, response: any) {
     result.seatId = this.parseString(source.tableIndex)
     result.totalValue = this.parseInt(source.totalTimerValue)
     result.timerName = getTimerName()
-    result.time = source.timeCounter
+    result.time = this.parseInt(source.timeCounter)
 
     if (source.playing)
       result.userTurnOptions = getUserTurnOptions()
@@ -423,10 +424,10 @@ export function getStaticBackCards(this: TableConnector, response: any) {
   if (response && response.spectators && response.spectators.details) {
     const source = response.spectators.details
     const backCards = []
-    for (const value in Object.values(response)) {
-      const user = response[value]
+    const userInfo: any = Object.values(response)
+    for (const user of userInfo) {
       if (parseInt(user.status) === 0 && !user.userFold && !user.isSitOut) {
-        backCards.push(parseInt(response[value].tableIndex))
+        backCards.push(parseInt(user.tableIndex))
       }
     }
     return { seatIndices: backCards, numberOfCards: getNumberOfCards.call(this, response.gameId) }

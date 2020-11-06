@@ -19,8 +19,8 @@ async function sendSmiley(this: TableConnector, smileyId) {
 
   const response: any = await this.emitAsync(
     'SmilyRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       smilyId: smileyId,
       sessionId: session.SESSION_ID,
     }, [{

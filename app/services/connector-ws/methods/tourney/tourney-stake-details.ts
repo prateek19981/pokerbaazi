@@ -4,11 +4,11 @@ function getTourneyStakeDetails(this: TourneyConnector, response) {
   const data = response.tournamentStakeLevel
 
   const res: any = {
-    rebuyInCount: response.rebuyCount,
-    rebuyEndLevel: response.rebuyEndLevel,
+    rebuyInCount: this.parseInt(response.rebuyCount),
+    rebuyEndLevel: this.parseInt(response.rebuyEndLevel),
     addonAvailable: !!response.addonAvailable,
     lateRegAvailable: !!response.lateRegAvailabl,
-    paidPlayers: response.playersPerTable,
+    paidPlayers: this.parseInt(response.playersPerTable),
   }
 
   data && (res.stakeDetails = Object.values(data))

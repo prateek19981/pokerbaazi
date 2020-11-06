@@ -16,8 +16,8 @@ async function updatePlayerNotes(this: TableConnector, userName, message, color,
 
   const response: any = await this.emitAsync(
     'PlayerNotesRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       message: message,
       color: color,
       userName: userName,

@@ -45,12 +45,12 @@ function getPlayerState(this: TableConnector, data) {
 }
 
 function processReserveSeatAction(this: TableConnector, response) {
-  this.emit('reserveSeat', getReservedSeatDetails(response))
-  this.emit('autoPostBigBlind', getAutoPostBBDetails(response))
-  this.emit('playerStateChange', getPlayerState(response))
+  this.emit('reserveSeat', getReservedSeatDetails.call(this, response))
+  this.emit('autoPostBigBlind', getAutoPostBBDetails.call(this, response))
+  this.emit('playerStateChange', getPlayerState.call(this, response))
 }
 
-async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reserve) {
+async function reserveSeat(this: TableConnector, seatId, reserve) {
 
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
@@ -58,8 +58,8 @@ async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reser
 
   const response: any = await this.emitAsync(
     'ReservedRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       tableIndex: seatId,
       reserve: reserve,
       sessionId: session.SESSION_ID,

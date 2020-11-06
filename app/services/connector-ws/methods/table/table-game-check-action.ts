@@ -12,8 +12,8 @@ async function gameCheckAction(this: TableConnector) {
 
   const response: any = await this.emitAsync(
     'CheckRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       sessionId: session.SESSION_ID,
     },
     [{

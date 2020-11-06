@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-function getTopUpAvailabilityData(this: TableConnector, response) {
+function processTopUpAvailability(this: TableConnector, response) {
   const data = !response ? {} : {
     balance: this.parseInt(response.balance),
     topUpLoad: response.topupLoad,
@@ -18,8 +18,8 @@ async function getUserTopUpAvailability(this: TableConnector, index, override) {
 
   const response: any = await this.emitAsync(
     'TopupLoadRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       tableIndex: index,
       override: override,
       sessionId: session.SESSION_ID,
@@ -30,7 +30,7 @@ async function getUserTopUpAvailability(this: TableConnector, index, override) {
 
   // this.emit('topUpAvailability', getTopUpAvailabilityData(response.classObj))
 
-  // return processTopUpAvailability.call(this, response.classObj)
+  return processTopUpAvailability.call(this, response.classObj)
 }
 
 export default {

@@ -21,10 +21,10 @@ function getUserStatisticsData(this: TableConnector, response) {
   return {
     userGameStatisticsDetails: {
       numberOfPlayedHands: this.parseInt(response.playedHands),
-      wonHands: response.wonHands,
+      wonHands: this.parseInt(response.wonHands),
       profit: this.parseInt(response.profit),
-      showDown: response.showDown,
-      noShowDown: response.noShowDown,
+      showDown: this.parseInt(response.showDown),
+      noShowDown: this.parseInt(response.noShowDown),
       flopSeen: this.parseInt(response.flopSeen),
       flopSeenOnSB: this.parseInt(response.flopSeenOnSB),
       flopSeenOnBB: this.parseInt(response.flopSeenOnBB),
@@ -40,8 +40,8 @@ async function getUserStatistics(this: TableConnector) {
 
   const response: any = await this.emitAsync(
     'UserStatisticsRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       sessionId: session.SESSION_ID,
     }
   )
