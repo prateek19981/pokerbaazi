@@ -1,21 +1,5 @@
 import { TableConnector } from '../../connector'
 
-async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
-  const lobbyConnector = this.getLobbyConnector()
-  const session = lobbyConnector.getSession()
-
-  const response = await this._socket.emitAsync(
-    'WaitingListRequest', {
-      add: add,
-      roomId: roomId,
-      sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
-  )
-
-  return true
-}
-
 const getWaitingList = (response) => {
   if (!response) {
     return {
@@ -29,11 +13,31 @@ const getWaitingList = (response) => {
   }
 }
 
+function processWaitingList(this: TableConnector, response) {
+  this.emit('waitingList', getWaitingList(response))
+}
+
+async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const response: any = await this.emitAsync(
+    'WaitingListRequest', {
+      add: add,
+      roomId: roomId,
+      sessionId: session.SESSION_ID,
+      gameType: gameType,
+    }, [{
+      triggerAction: 'WaitingListResponse',
+      processMethod: processWaitingList,
+    }]
+  )
+}
+
 export default {
   requestMethod: joinWaitingList,
   responseHandlers: [{
     triggerAction: 'WaitingListResponse',
-    mobxEventName: 'waitingList',
-    processMethod: getWaitingList,
+    processMethod: processWaitingList,
   }]
 }

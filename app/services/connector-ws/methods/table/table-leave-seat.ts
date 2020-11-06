@@ -1,10 +1,19 @@
 import { TableConnector } from '../../connector'
 
+export function getUserLeaveSeatDetails(response) {
+  if (!response) return {}
+  return { seatId: response.tableIndex }
+}
+
+function processLeaveSeat(this: TableConnector, response) {
+  this.emit('leaveSeat', getUserLeaveSeatDetails(response))
+}
+
 async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'StandRequest', {
       tableIndex: seatId,
       isButtonTrigger: isButtonTriggered,
@@ -12,23 +21,18 @@ async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
+    [{
+      triggerAction: 'UserStandActionResponse',
+      processMethod: processLeaveSeat,
+    }]
   )
-
   return true
-
-}
-
-export function getUserLeaveSeatDetails(response) {
-  if (!response) return {}
-
-  return { seatId: response.tableIndex }
 }
 
 export default {
   requestMethod: leaveSeat,
   responseHandlers: [{
     triggerAction: 'UserStandActionResponse',
-    mobxEventName: 'leaveSeat',
-    processMethod: getUserLeaveSeatDetails,
+    processMethod: processLeaveSeat,
   }]
 }

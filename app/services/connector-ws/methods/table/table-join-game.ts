@@ -2,7 +2,6 @@ import { TableConnector } from '../../connector'
 
 const getTableJoinInfo = (response) => {
   if (!response) return {}
-
   return {
     seatId: response.tableIndex,
     isSeated: true,
@@ -41,11 +40,18 @@ const getPostBlindStatus = (response) => {
   }
 }
 
+function processUserJoinGame(this: TableConnector, response) {
+  this.emit('userJoinGame', getUserJoinData(response))
+  this.emit('joinedTableInfo', getTableJoinInfo(response))
+  this.emit('playerStateChange', stateChangeHandler(response))
+  this.emit('postBlindStatus', getPostBlindStatus(response))
+}
+
 async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoBuyIn, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'JoinTableRequest', {
       tempBalance: buyInAmount,
       tableIndex: seatId,
@@ -56,36 +62,13 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
     },
   )
 
-  const userJoinGame = getUserJoinData(response.classObj)
-  const joinedTableInfo = getTableJoinInfo(response.classObj)
-  const playerStateChange = stateChangeHandler(response.classObj)
-  const postBlindStatus = getPostBlindStatus(response.classObj)
-
-  // FIXME: Remove below events once integrated with poker-table-view model
-
-  this.emit('userJoinGame', userJoinGame)
-  this.emit('joinedTableInfo', joinedTableInfo)
-  this.emit('playerStateChange', playerStateChange)
-  this.emit('postBlindStatus', postBlindStatus)
-
-  return {
-    userJoinGame,
-    joinedTableInfo,
-    playerStateChange,
-    postBlindStatus
-  }
-
+  processUserJoinGame.call(this, response)
 }
 
 export default {
   requestMethod: joinGame,
   responseHandlers: [{
     triggerAction: 'UserJoinActionResponse',
-    mobxEventName: 'userJoinGame',
-    processMethod: getUserJoinData,
-  }, {
-    triggerAction: 'UserJoinActionResponse',
-    mobxEventName: 'playerStateChange',
-    processMethod: stateChangeHandler,
+    processMethod: processUserJoinGame,
   }]
 }

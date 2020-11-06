@@ -1,22 +1,5 @@
 import { TableConnector } from '../../connector'
 
-async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) {
-  const lobbyConnector = this.getLobbyConnector()
-  const session = lobbyConnector.getSession()
-
-  const response = await this._socket.emitAsync(
-    'SitoutRequest', {
-      sitOut: sitOut,
-      type: type,
-      roomId: roomId,
-      sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
-  )
-
-  return true
-}
-
 function getSitOutDetails(response) {
   if (!response.sitOutCheckBox)
     return { sitOutMap: null }
@@ -32,11 +15,34 @@ function getSitOutDetails(response) {
   }
 }
 
+function processSitOutDetails(this: TableConnector, response) {
+  this.emit('sitOutDetails', getSitOutDetails(response))
+}
+
+async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const response: any = await this.emitAsync(
+    'SitoutRequest', {
+      sitOut: sitOut,
+      type: type,
+      roomId: roomId,
+      sessionId: session.SESSION_ID,
+      gameType: gameType,
+    }, [{
+      triggerAction: 'SitOutResponse',
+      processMethod: processSitOutDetails,
+    }]
+  )
+
+  return true
+}
+
 export default {
   requestMethod: userSitOut,
   responseHandlers: [{
     triggerAction: 'SitOutResponse',
-    mobxEventName: 'sitOutDetails',
-    processMethod: getSitOutDetails,
+    processMethod: processSitOutDetails,
   }]
 }

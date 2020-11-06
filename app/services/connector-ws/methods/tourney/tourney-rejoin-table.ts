@@ -1,11 +1,15 @@
 import { TourneyConnector } from '../../connector'
 
+function processReJoinTable(this: TourneyConnector, response) {
+  this.emit('reJoinTable', response)
+}
+
 async function reJoinTable(this: TourneyConnector, tournamentId, gameType) {
 
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'TournamentJoinNowTableRequest', {
       tournamentId: tournamentId,
       gameType: gameType,

@@ -23,7 +23,7 @@ async function getGameHandHistory(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'HandHistoryRequest', {
       roomId: roomId,
       sessionId: session.SESSION_ID,

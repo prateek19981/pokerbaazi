@@ -31,7 +31,7 @@ function getTourneyStatus(type, coinType, isLateReg, status, joinNow) {
   else return 0
 }
 
-function MainTourneyDetailsResponseHandler(data) {
+function processMainTourneyDetails(this: TourneyConnector, data) {
   if (!data) return {}
   const res: any = {}
 
@@ -131,15 +131,14 @@ function MainTourneyDetailsResponseHandler(data) {
   }
 
   res.isUserRegistered = data.isRegisteredUser === 'true'
-
-  return res
+  this.emit('mainTourneyDetailsResponse', res)
 }
 
 async function getDetails(this: TourneyConnector, tournamentId, serverId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'TournamentDetailsRequest', {
       tournamentId: tournamentId,
       gameType: gameType,
@@ -147,8 +146,7 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
       sessionId: session.SESSION_ID,
     },
   )
-
-  return MainTourneyDetailsResponseHandler(response.classObj)
+  processMainTourneyDetails.call(this, response.classObj)
   // this.emit('mainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response.classObj))
 }
 
@@ -156,7 +154,6 @@ export default {
   requestMethod: getDetails,
   responseHandlers: [{
     triggerAction: 'TournamentDetailsResponse',
-    mobxEventName: 'mainTourneyDetailsResponse',
-    processMethod: MainTourneyDetailsResponseHandler,
+    processMethod: processMainTourneyDetails,
   }]
 }

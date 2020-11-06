@@ -3,7 +3,7 @@ import { LobbyConnector } from '../../connector'
 async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
   const session = this.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'SimilarTablesRequest', {
       gameType: tableInfo.gameType,
       lobbyId: tableInfo.lobbyId,

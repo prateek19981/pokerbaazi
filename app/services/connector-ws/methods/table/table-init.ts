@@ -5,7 +5,7 @@ async function init(this: TableConnector, roomId, tournamentId, serverId, gameTy
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'InitRequest', {
       messageId: -1,
       roomId: roomId,

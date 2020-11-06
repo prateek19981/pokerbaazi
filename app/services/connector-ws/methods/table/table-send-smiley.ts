@@ -1,21 +1,5 @@
 import { TableConnector } from '../../connector'
 
-async function sendSmiley(this: TableConnector, roomId, smileyId, gameType) {
-  const lobbyConnector = this.getLobbyConnector()
-  const session = lobbyConnector.getSession()
-
-  const response = await this._socket.emitAsync(
-    'SmilyRequest', {
-      smilyId: smileyId,
-      roomId: roomId,
-      sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
-  )
-
-  return true
-}
-
 function getSmileyDetails(response) {
   if (!response) return { smileyId: -1, smileySeatId: -1 }
 
@@ -25,11 +9,33 @@ function getSmileyDetails(response) {
   }
 }
 
+function processShowSmiley(this: TableConnector, response) {
+  this.emit('showSmiley', getSmileyDetails(response))
+}
+
+async function sendSmiley(this: TableConnector, roomId, smileyId, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const response: any = await this.emitAsync(
+    'SmilyRequest', {
+      smilyId: smileyId,
+      roomId: roomId,
+      sessionId: session.SESSION_ID,
+      gameType: gameType,
+    }, [{
+      triggerAction: 'SmilyResponse',
+      processMethod: processShowSmiley,
+    }]
+  )
+
+  return true
+}
+
 export default {
   requestMethod: sendSmiley,
   responseHandlers: [{
     triggerAction: 'SmilyResponse',
-    mobxEventName: 'showSmiley',
-    processMethod: getSmileyDetails,
+    processMethod: processShowSmiley,
   }]
 }
