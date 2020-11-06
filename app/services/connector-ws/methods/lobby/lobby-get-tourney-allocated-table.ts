@@ -1,8 +1,10 @@
 import { LobbyConnector } from '@services'
 
-function userTourneyAllocatedTableHandler(this: LobbyConnector, response) {
+function processUserTourneyTableList(this: LobbyConnector, response) {
+  let data = null
+
   if (response) {
-    return !(response.maxPlayers > 8) ? [{
+    data = !(response.maxPlayers > 8) ? [{
       id: response.id + '',
       roomId: response.id,
       gameId: response.gameId,
@@ -14,13 +16,12 @@ function userTourneyAllocatedTableHandler(this: LobbyConnector, response) {
     }] : []
   }
 
-  return null
+  this.emit('userTourneyTableList', data)
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'TournamentTableStartResponse',
-    mobxEventName: 'userTourneyTableList',
-    processMethod: userTourneyAllocatedTableHandler,
+    processMethod: processUserTourneyTableList,
   }]
 }

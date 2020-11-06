@@ -6,11 +6,15 @@ function getRegistrationDetails(this: TourneyConnector, response) {
   } else return { isRegistered: !response.classObj.success, regMessage: response.classObj.message }
 }
 
+function processTourneyRegStatus(this: TourneyConnector, response) {
+  this.emit('tourneyRegStatus', getRegistrationDetails(response))
+}
+
 async function setUserRegistrationStatus(this: TourneyConnector, action, tournamentId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'ScheduledTournmentRegRequest', {
       action: action,
       tournamentId: tournamentId,

@@ -145,11 +145,10 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     const handlerMethod = autoResponseModules[action]
     if (handlerMethod) {
       for (const handler of handlerMethod.responseHandlers) {
-        let data = null
-        if (handler.processMethod) { data = handler.processMethod(json.classObj) }
-        if (action === handler.triggerAction && (data || !handler.processMethod)) {
-          this.emit(handler.mobxEventName, data)
-        }
+        handler.processMethod && handler.processMethod.call(this, json.classObj)
+        // if (action === handler.triggerAction && (data || !handler.processMethod)) {
+        //   this.emit(handler.mobxEventName, data)
+        // }
       }
     }
 
@@ -177,41 +176,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
           ...params,
         })
 
-        socket.emitAsync = async (type, params, timeout = REQUEST_TIMEOUT) => {
-          return new Promise((resolve, reject) => {
-            // maintain an internal table of event arrival statuses
-            // subscribe to all events
-            // start timer
-            // if timer expires - reject + detach handlers
-            // if all events arrive - resolve + detach handlers
-
-            const request = { type, classObj: params }
-            const error = `Request ${request.type} timed out: ${timeout}`
-            const timer = setTimeout(() => reject(new Error(error)), timeout)
-            if (socket.connected) {
-              socket.emit('request', request, (err, data) => {
-                clearTimeout(timer)
-                if (err) {
-                  reject(err)
-                } else if (!data) {
-                  resolve(true)
-                } else {
-                  try {
-                    resolve(JSON.parse(data))
-                  } catch (err) {
-                    // FIXME: Is this correct? Why do we resolve to true after receiving invalid JSON?
-                    // resolve(true)
-                    reject(new Error(`Invalid JSON response at ${request.type}: ${data}`))
-                  }
-                }
-              })
-            } else {
-              clearTimeout(timer)
-              reject(new Error(`Socket is not connected at ${request.type}`))
-            }
-          })
-        }
-
         socket.on('error', data => this.emit('error', data) || reject(data))
         socket.on('connect', data => this.emit('connected', data) || resolve(socket))
         socket.on('reconnect', data => this.emit('reconnect', data))
@@ -222,6 +186,54 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
       } else {
         resolve(this._socket)
+      }
+    })
+  }
+
+  public emitAsync = (type, params, waitEvents?, timeout = REQUEST_TIMEOUT) => {
+    return new Promise((resolve, reject) => {
+      // maintain an internal table of event arrival statuses
+      // subscribe to all events
+      // start timer
+      // if timer expires - reject + detach handlers
+      // if all events arrive - resolve + detach handlers
+
+      if (this._socket.connected) {
+        const request = { type, classObj: params }
+        let responseRemaining = 0
+        const responseHandler = (event, data) => {
+          // event.processMethod && event.processMethod(data)
+          !--responseRemaining && resolve(true)
+        }
+
+        if (waitEvents && waitEvents.length) {
+          responseRemaining = waitEvents.length
+          waitEvents.forEach(event => this._socket.once(event.triggerAction, responseHandler))
+        }
+
+        const timer = setTimeout(() => {
+          waitEvents.forEach(event => this._socket.removeListener(event.triggerAction, (data) => responseHandler(event, data)))
+          reject(new Error(`Request ${type} timed out: ${timeout}`))
+        }, timeout)
+
+        this._socket.emit('request', request, (err, data) => {
+          clearTimeout(timer)
+          if (err) {
+            reject(err)
+          } else if (!data) {
+            !responseRemaining && resolve(true)
+          } else {
+            try {
+              resolve(JSON.parse(data))
+            } catch (err) {
+              // FIXME: Is this correct? Why do we resolve to true after receiving invalid JSON?
+              // resolve(true)
+              reject(new Error(`Invalid JSON response at ${type}: ${data}`))
+            }
+          }
+        })
+      } else {
+        reject(new Error(`Socket is not connected at ${type}`))
       }
     })
   }

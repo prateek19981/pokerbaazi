@@ -1,10 +1,14 @@
 import { TableConnector } from '../../connector'
 
+function processQuitTable(this: TableConnector, response) {
+  this.emit('quitTable', { isSuccess: true })
+}
+
 async function quit(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'QuitTableRequest', {
       roomId: this._roomId,
       gameType: this._gameType,
@@ -12,7 +16,7 @@ async function quit(this: TableConnector) {
     }
   )
 
-  this.emit('quitTable', { isSuccess: true })
+  processQuitTable.call(this, response)
 }
 
 export default {

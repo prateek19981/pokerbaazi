@@ -41,11 +41,18 @@ function getPostBlindStatus(this: TableConnector, response) {
   }
 }
 
+function processUserJoinGame(this: TableConnector, response) {
+  this.emit('userJoinGame', getUserJoinData.call(this, response.classObj))
+  this.emit('joinedTableInfo', getTableJoinInfo.call(this, response.classObj))
+  this.emit('playerStateChange', stateChangeHandler.call(this, response.classObj))
+  this.emit('postBlindStatus', getPostBlindStatus.call(this, response.classObj))
+}
+
 async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'JoinTableRequest', {
       roomId: this._roomId,
       gameType: this._gameType,
@@ -56,36 +63,13 @@ async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
     }
   )
 
-  const userJoinGame = getUserJoinData.call(this, response.classObj)
-  const joinedTableInfo = getTableJoinInfo.call(this, response.classObj)
-  const playerStateChange = stateChangeHandler.call(this, response.classObj)
-  const postBlindStatus = getPostBlindStatus.call(this, response.classObj)
-
-  // FIXME: Remove below events once integrated with poker-table-view model
-
-  this.emit('userJoinGame', userJoinGame)
-  this.emit('joinedTableInfo', joinedTableInfo)
-  this.emit('playerStateChange', playerStateChange)
-  this.emit('postBlindStatus', postBlindStatus)
-
-  // return {
-  //   userJoinGame,
-  //   joinedTableInfo,
-  //   playerStateChange,
-  //   postBlindStatus
-  // }
-
+  processUserJoinGame.call(this, response)
 }
 
 export default {
   requestMethod: joinGame,
   responseHandlers: [{
     triggerAction: 'UserJoinActionResponse',
-    mobxEventName: 'userJoinGame',
-    processMethod: getUserJoinData,
-  }, {
-    triggerAction: 'UserJoinActionResponse',
-    mobxEventName: 'playerStateChange',
-    processMethod: stateChangeHandler,
+    processMethod: processUserJoinGame,
   }]
 }

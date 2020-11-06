@@ -2,26 +2,6 @@ import { TableConnector } from '../../connector'
 
 let requestedSeatId = -1
 
-async function reserveSeat(this: TableConnector, seatId, gameType, reserve) {
-
-  const lobbyConnector = this.getLobbyConnector()
-  const session = lobbyConnector.getSession()
-  requestedSeatId = seatId
-
-  const response = await this._socket.emitAsync(
-    'ReservedRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
-      tableIndex: seatId,
-      reserve: reserve,
-      sessionId: session.SESSION_ID,
-    }
-  )
-
-  return true
-
-}
-
 function getReservedSeatDetails(this: TableConnector, response) {
   if (!response || (response.tableIndex !== requestedSeatId && !response.calledFromWaitList)) {
     return {
@@ -64,19 +44,38 @@ function getPlayerState(this: TableConnector, data) {
   return { seatId: this.parseInt(data.tableIndex), status: 4 }
 }
 
+function processReserveSeatAction(this: TableConnector, response) {
+  this.emit('reserveSeat', getReservedSeatDetails(response))
+  this.emit('autoPostBigBlind', getAutoPostBBDetails(response))
+  this.emit('playerStateChange', getPlayerState(response))
+}
+
+async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reserve) {
+
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+  requestedSeatId = seatId
+
+  const response: any = await this.emitAsync(
+    'ReservedRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
+      tableIndex: seatId,
+      reserve: reserve,
+      sessionId: session.SESSION_ID,
+    }, [{
+      triggerAction: 'UserSeatActionResponse:reservedaction',
+      processMethod: processReserveSeatAction,
+    }]
+  )
+
+  return true
+
+}
 export default {
   requestMethod: reserveSeat,
   responseHandlers: [{
     triggerAction: 'UserSeatActionResponse:reservedaction',
-    mobxEventName: 'reserveSeat',
-    processMethod: getReservedSeatDetails,
-  }, {
-    triggerAction: 'UserSeatActionResponse:reservedaction',
-    mobxEventName: 'autoPostBigBlind',
-    processMethod: getAutoPostBBDetails,
-  }, {
-    triggerAction: 'UserSeatActionResponse:reservedaction',
-    mobxEventName: 'playerStateChange',
-    processMethod: getPlayerState,
+    processMethod: processReserveSeatAction,
   }]
 }

@@ -1,10 +1,14 @@
 import { TableConnector } from '../../connector'
 
+function processBBTarget(this: TableConnector, response) {
+  this.emit('BBTargetResponse', response)
+}
+
 async function setWaitForBigBlindTurn(this: TableConnector, bbTarget) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'BBTargetRequest', {
       roomId: this._roomId,
       gameType: this._gameType,

@@ -59,10 +59,22 @@ export function parseTourneyGroupListData(this: LobbyConnector, data) {
   return result
 }
 
+function processCashGameGroupListData(this: LobbyConnector, response) {
+  this.emit('cashGameGroupListResponse', parseCashGameGroupListData.call(this, response.classObj))
+}
+
+function processTourneyGroupListData(this: LobbyConnector, response) {
+  this.emit('tourneyGroupListResponse', parseTourneyGroupListData.call(this, response.classObj))
+}
+
+function processOfcGroupListData(this: LobbyConnector, response) {
+  this.emit('ofcGroupListResponse', response)
+}
+
 async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
   const session = this.getSession()
 
-  const response = await this._socket.emitAsync(
+  const response: any = await this.emitAsync(
     'TableRequest', {
       lobbyId: lobbyId,
       gameId: 0,
@@ -72,15 +84,10 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
     }
   )
 
-  if (lobbyId === 1) {
-    // this.emit('cashGameGroupListResponse', parseCashGameGroupListData(response.classObj))
-    // return parseCashGameGroupListData(response.classObj)
-  } else if (lobbyId === 2) {
-    // this.emit('tourneyGroupListResponse', parseTourneyGroupListData(response.classObj))
-    // return parseTourneyGroupListData(response.classObj)
-  } else if (lobbyId === 10) this.emit('ofcGroupListResponse', response.classObj)
-  // return response.classObj
-  // else this.emit('freeTourneyGroupListResponse', response.classObj)
+  if (lobbyId === 1) processCashGameGroupListData.call(this, response.classObj)
+  else if (lobbyId === 2) processTourneyGroupListData.call(this, response.classObj)
+  else if (lobbyId === 10) processOfcGroupListData.call(this, response.classObj)
+
 }
 
 export default {

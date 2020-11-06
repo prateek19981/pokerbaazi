@@ -1,22 +1,5 @@
 import { TableConnector } from '../../connector'
 
-async function sendChatMessage(this: TableConnector, message) {
-  const lobbyConnector = this.getLobbyConnector()
-  const session = lobbyConnector.getSession()
-
-  const response = await this._socket.emitAsync(
-    'ChatMessageRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
-      message: message,
-      sessionId: session.SESSION_ID,
-    }
-  )
-
-  return true
-
-}
-
 function chatMessageDetails(this: TableConnector, response) {
   if (!response) return {}
 
@@ -30,11 +13,34 @@ function chatMessageDetails(this: TableConnector, response) {
   }
 }
 
+function processChatMessages(this: TableConnector, response) {
+  this.emit('showChatMessage', chatMessageDetails.call(this, response))
+}
+
+async function sendChatMessage(this: TableConnector, message) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const response: any = await this.emitAsync(
+    'ChatMessageRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
+      message: message,
+      sessionId: session.SESSION_ID,
+    }, [{
+      triggerAction: 'ChatMessageResponse',
+      processMethod: processChatMessages,
+    }]
+  )
+
+  return true
+
+}
+
 export default {
   requestMethod: sendChatMessage,
   responseHandlers: [{
     triggerAction: 'ChatMessageResponse',
-    mobxEventName: 'showChatMessage',
-    processMethod: chatMessageDetails,
+    processMethod: processChatMessages,
   }]
 }

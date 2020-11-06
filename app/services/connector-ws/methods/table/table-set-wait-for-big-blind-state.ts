@@ -1,23 +1,5 @@
 import { TableConnector } from '../../connector'
 
-async function setWaitForBigBlindState(this: TableConnector, status, seatId) {
-  const lobbyConnector = this.getLobbyConnector()
-  const session = lobbyConnector.getSession()
-
-  const response = await this._socket.emitAsync(
-    'WaitBBStateRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
-      tableIndex: seatId,
-      status: status ? 1 : 0,
-      autoPostBBCheckBox: true,
-      sessionId: session.SESSION_ID,
-    }
-  )
-
-  return true
-}
-
 function getBlindState(this: TableConnector, response) {
   if (!response) return {}
 
@@ -33,15 +15,36 @@ function getPlayerState(this: TableConnector, data) {
   return { seatId: this.parseInt(data.tableIndex), status: data.status ? -2 : 1 }
 }
 
+function processWaitBBState(this: TableConnector, response) {
+  this.emit('autoPostBB', getBlindState.call(this, response))
+  this.emit('playerStateChange', getPlayerState.call(this, response))
+}
+
+async function setWaitForBigBlindState(this: TableConnector, status, seatId) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const response: any = await this.emitAsync(
+    'WaitBBStateRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
+      tableIndex: seatId,
+      status: status ? 1 : 0,
+      autoPostBBCheckBox: true,
+      sessionId: session.SESSION_ID,
+    }, [{
+      triggerAction: 'WaitBBStateResponse',
+      processMethod: processWaitBBState,
+    }]
+  )
+
+  return true
+}
+
 export default {
   requestMethod: setWaitForBigBlindState,
   responseHandlers: [{
     triggerAction: 'WaitBBStateResponse',
-    mobxEventName: 'autoPostBB',
-    processMethod: getBlindState,
-  }, {
-    triggerAction: 'WaitBBStateResponse',
-    mobxEventName: 'playerStateChange',
-    processMethod: getPlayerState,
+    processMethod: processWaitBBState,
   }]
 }

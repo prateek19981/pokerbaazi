@@ -1,21 +1,5 @@
 import { TableConnector } from '../../connector'
 
-async function showNoBalancePopUp(this: TableConnector) {
-  const lobbyConnector = this.getLobbyConnector()
-  const session = lobbyConnector.getSession()
-
-  const response = await this._socket.emitAsync(
-    'BurstPopupRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
-      sessionId: session.SESSION_ID,
-    }
-  )
-
-  // return response
-  // this.emit('showRebuy', response)
-}
-
 function getNoBalancePopUpDetails(this: TableConnector, response) {
   return {
     visible: !!response.showPopup,
@@ -23,11 +7,33 @@ function getNoBalancePopUpDetails(this: TableConnector, response) {
   }
 }
 
+function processBurstPopup(this: TableConnector, response) {
+  this.emit('showRebuy', getNoBalancePopUpDetails.call(this, response))
+}
+
+async function showNoBalancePopUp(this: TableConnector) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const response: any = await this.emitAsync(
+    'BurstPopupRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
+      sessionId: session.SESSION_ID,
+    }, [{
+      triggerAction: 'BurstPopupResponse',
+      processMethod: processBurstPopup,
+    }]
+  )
+
+  // return response
+  // this.emit('showRebuy', response)
+}
+
 export default {
   requestMethod: showNoBalancePopUp,
   responseHandlers: [{
     triggerAction: 'BurstPopupResponse',
-    mobxEventName: 'showRebuy',
-    processMethod: getNoBalancePopUpDetails,
+    processMethod: processBurstPopup,
   }]
 }
