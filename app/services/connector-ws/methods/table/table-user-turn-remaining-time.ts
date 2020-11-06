@@ -1,12 +1,13 @@
 import * as util from './utils'
+import { TableConnector } from '@services'
 
-const getUserTurnDetails = (response) => {
+function getUserTurnDetails(this: TableConnector, response) {
   if (!response) return null
 
-  return { currentTurnSeatId: response.tableIndex }
+  return { currentTurnSeatId: this.parseInt(response.tableIndex) }
 }
 
-function getAdvanceActionDetails(response) {
+function getAdvanceActionDetails(this: TableConnector, response) {
   if (!response.playing) return null
 
   const { showList, roundMaxBet, tableIndex: seatId, playing } = response || {}

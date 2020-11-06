@@ -1,6 +1,7 @@
 import * as util from './utils'
+import { TableConnector } from '@services'
 
-const getNumberOfCards = (response: any) => {
+function getNumberOfCards(this: TableConnector, response: any) {
   if (response && response.details) {
     const details: any = Object.values(response.details)[0]
     const cards: string = details.playersCards
@@ -10,33 +11,33 @@ const getNumberOfCards = (response: any) => {
   return 0
 }
 
-const getSeatIndices = (response: any) => {
+function getSeatIndices(this: TableConnector, response: any) {
   if (response && response.details) {
     const indices = []
 
     const usersDetails: any = Object.values(response.details)
     for (const user of usersDetails) {
       if (user.status === 0) {
-        indices.push(parseInt(user.tableIndex))
+        indices.push(this.parseInt(user.tableIndex))
       }
     }
 
-    return { seatIndices: indices, numberOfCards: getNumberOfCards(response) }
+    return { seatIndices: indices, numberOfCards: getNumberOfCards.call(this, response) }
   }
 
   return {}
 }
 
-const getTableData = (response: any) => {
+function getTableData(this: TableConnector, response: any) {
   if (response && response.details) {
 
     const res: any = {}
-    res.dealerSeatId = util.getDealerSeatId(response.details)
+    res.dealerSeatId = util.getDealerSeatId.call(this, response.details)
 
     const usersDetails: any = Object.values(response.details)
     for (const user of usersDetails) {
-      if (user.sb === true) res.smallBlindSeatId = parseInt(user.tableIndex)
-      if (user.bb === true) res.bigBlindSeatId = parseInt(user.tableIndex)
+      if (user.sb === true) res.smallBlindSeatId = this.parseInt(user.tableIndex)
+      if (user.bb === true) res.bigBlindSeatId = this.parseInt(user.tableIndex)
     }
 
     return res
@@ -45,12 +46,12 @@ const getTableData = (response: any) => {
   return {}
 }
 
-const flopValueHandler = () => {
+function flopValueHandler(this: TableConnector,) {
   return { flopValue: 'preFlop' }
 }
 
-const getTotalPotInfo = (response: any) => {
-  return { totalPotAmount: response.totalPotAmount }
+function getTotalPotInfo(this: TableConnector, response: any) {
+  return { totalPotAmount: this.parseInt(response.totalPotAmount) }
 }
 
 export default {

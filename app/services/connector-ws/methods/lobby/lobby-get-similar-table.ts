@@ -11,24 +11,23 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
       sessionId: session.SESSION_ID,
       tableId: tableInfo.roomId,
       userId: session.USER_ID,
-    },
+    }
   )
 
   const table = response.classObj.tableDetailsObj
 
-  return table
-    ? {
-      ...table,
-      // id: 'table-' + hash(`${table.id}-${table.tournamentId}-${table.serverId}-${table.lobbyId}`),
-      id: table.id + '',
-      roomId: table.id,
-      tournamentId: table.tournamentId,
-      serverId: +table.serverId,
-      lobbyId: table.lobbyId,
-      gameType: table.gameType,
-      serverURL: table.serverURL,
-    }
-    : null
+  // return table
+  //   ? {
+  //     ...table,
+  //     id: this.parseInt(table.id) + '',
+  //     roomId: this.parseInt(table.id),
+  //     tournamentId: this.parseInt(table.tournamentId),
+  //     serverId: this.parseInt(table.serverId),
+  //     lobbyId: this.parseInt(table.lobbyId),
+  //     gameType: this.parseInt(table.gameType),
+  //     serverURL: this.parseString(table.serverURL),
+  //   }
+  //   : null
 }
 
 export default {

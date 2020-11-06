@@ -1,27 +1,27 @@
 import { TableConnector } from '../../connector'
 
-async function updatePlayerNotes(this: TableConnector, userName, roomId, message, color, type, gameType, clickAction) {
+async function updatePlayerNotes(this: TableConnector, userName, message, color, type, gameType, clickAction) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response = await this._socket.emitAsync(
     'PlayerNotesRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
       message: message,
       color: color,
       userName: userName,
       type: type,
       action: 'PlayerNotesRequest',
       clickAction: clickAction,
-      roomId: roomId,
-      sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
+      sessionId: session.SESSION_ID
+    }
   )
 
   return true
 }
 
-export function getPlayerNotes(response) {
+function getPlayerNotes(this: TableConnector, response) {
   if (!response) return {}
 
   return { playerNotes: response.players }

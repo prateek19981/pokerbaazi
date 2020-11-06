@@ -1,6 +1,7 @@
 import * as util from './utils'
+import { TableConnector } from '@services'
 
-function getPotInfo(response) {
+function getPotInfo(this: TableConnector, response) {
   if (!response) return {}
 
   const nonRitPots = response.potBetOrder ? Object.values(response.potBetOrder) : []
@@ -8,7 +9,7 @@ function getPotInfo(response) {
   return { potAmountList: [...nonRitPots, ...ritPots] }
 }
 
-function getHandStrengthDetails(response) {
+function getHandStrengthDetails(this: TableConnector, response) {
   if (!response) return {}
 
   // const getHandRankAndInfo = (identifier) => {
@@ -48,20 +49,20 @@ function getHandStrengthDetails(response) {
   //
   // return { userBestHand: handList }
 
-  return { handStrength: response.handStrength }
+  return { handStrength: this.parseString(response.handStrength) }
 }
 
-function getDealerCardsDetails(response) {
+function getDealerCardsDetails(this: TableConnector, response) {
   if (!response) return []
 
   let resp = []
-  const array = util.splitCardsUtil(response.dealerCards)
+  const array = util.splitCardsUtil.call(this, response.dealerCards)
   resp = resp.concat(array)
 
   return { cards: resp }
 }
 
-const getFlopValue = (response) => {
+function getFlopValue(this: TableConnector, response) {
   if (!response) return { flopValue: 'preFlop' }
 
   return { flopValue: 'postFlop' }

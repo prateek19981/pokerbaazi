@@ -1,23 +1,23 @@
 import { TableConnector } from '../../connector'
 
-async function userSitOut(this: TableConnector, roomId, sitOut, type, gameType) {
+async function userSitOut(this: TableConnector, sitOut, type) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response = await this._socket.emitAsync(
     'SitoutRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
       sitOut: sitOut,
       type: type,
-      roomId: roomId,
-      sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
+      sessionId: session.SESSION_ID
+    }
   )
 
   return true
 }
 
-function getSitOutDetails(response) {
+function getSitOutDetails(this: TableConnector, response) {
   if (!response.sitOutCheckBox)
     return { sitOutMap: null }
 

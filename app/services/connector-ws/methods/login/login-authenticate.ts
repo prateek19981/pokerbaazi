@@ -16,7 +16,7 @@ async function authenticate(this: LoginConnector, username, password) {
       deviceType: 1,
       appType: 1,
       deviceModel: 'NA',
-    },
+    }
   )
 
   this.emit('loginResponse', response)

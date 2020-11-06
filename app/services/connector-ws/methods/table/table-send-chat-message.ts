@@ -1,15 +1,15 @@
 import { TableConnector } from '../../connector'
 
-async function sendChatMessage(this: TableConnector, roomId, message, gameType) {
+async function sendChatMessage(this: TableConnector, message) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response = await this._socket.emitAsync(
     'ChatMessageRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
       message: message,
-      roomId: roomId,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
     }
   )
 
@@ -17,16 +17,16 @@ async function sendChatMessage(this: TableConnector, roomId, message, gameType) 
 
 }
 
-function chatMessageDetails(response) {
+function chatMessageDetails(this: TableConnector, response) {
   if (!response) return {}
 
   return {
-    userName: response.userName,
-    userId: response.userId,
-    message: response.message,
+    userName: this.parseString(response.userName),
+    userId: this.parseInt(response.userId),
+    message: this.parseString(response.message),
     chatBubble: response.chatBubble,
-    avatarNumber: response.avatarNumber,
-    seatId: response.tableIndex,
+    avatarNumber: this.parseInt(response.avatarNumber),
+    seatId: this.parseInt(response.tableIndex),
   }
 }
 

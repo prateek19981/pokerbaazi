@@ -1,6 +1,6 @@
 import { TableConnector } from '@services'
 
-const getUserStatisticsData = (response) => {
+function getUserStatisticsData(this: TableConnector, response) {
   if (!response) {
     return {
       userGameStatisticsDetails: {
@@ -20,37 +20,37 @@ const getUserStatisticsData = (response) => {
 
   return {
     userGameStatisticsDetails: {
-      numberOfPlayedHands: response.playedHands,
+      numberOfPlayedHands: this.parseInt(response.playedHands),
       wonHands: response.wonHands,
-      profit: +response.profit,
+      profit: this.parseInt(response.profit),
       showDown: response.showDown,
       noShowDown: response.noShowDown,
-      flopSeen: response.flopSeen,
-      flopSeenOnSB: response.flopSeenOnSB,
-      flopSeenOnBB: response.flopSeenOnBB,
-      flopSeenOther: response.flopSeenOther,
-      totalBuyin: response.totalBuyin,
+      flopSeen: this.parseInt(response.flopSeen),
+      flopSeenOnSB: this.parseInt(response.flopSeenOnSB),
+      flopSeenOnBB: this.parseInt(response.flopSeenOnBB),
+      flopSeenOther: this.parseInt(response.flopSeenOther),
+      totalBuyin: this.parseInt(response.totalBuyin),
     },
   }
 }
 
-async function getUserStatistics(this: TableConnector, roomId, gameType) {
+async function getUserStatistics(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response = await this._socket.emitAsync(
     'UserStatisticsRequest', {
-      roomId: roomId,
+      roomId: this._roomId,
+      gameType: this._gameType,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
+    }
   )
 
   // FIXME: Remove below events once integrated with poker-table-view model
 
-  this.emit('userStatistics', getUserStatisticsData(response.classObj))
+  this.emit('userStatistics', getUserStatisticsData.call(this, response.classObj))
 
-  return getUserStatisticsData(response.classObj)
+  // return getUserStatisticsData(response.classObj)
 }
 
 export default {

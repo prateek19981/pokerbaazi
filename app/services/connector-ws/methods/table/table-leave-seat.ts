@@ -1,27 +1,27 @@
 import { TableConnector } from '../../connector'
 
-async function leaveSeat(this: TableConnector, roomId, seatId, isButtonTriggered, gameType) {
+async function leaveSeat(this: TableConnector, seatId) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response = await this._socket.emitAsync(
     'StandRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
+      isButtonTrigger: 1,
       tableIndex: seatId,
-      isButtonTrigger: isButtonTriggered,
-      roomId: roomId,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
+    }
   )
 
   return true
 
 }
 
-export function getUserLeaveSeatDetails(response) {
+export function getUserLeaveSeatDetails(this: TableConnector, response) {
   if (!response) return {}
 
-  return { seatId: response.tableIndex }
+  return { seatId: this.parseInt(response.tableIndex) }
 }
 
 export default {

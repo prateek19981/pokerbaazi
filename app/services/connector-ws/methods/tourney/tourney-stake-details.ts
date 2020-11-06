@@ -1,4 +1,6 @@
-const getTourneyStakeDetails = (response) => {
+import { TourneyConnector } from '@services'
+
+function getTourneyStakeDetails(this: TourneyConnector, response) {
   const data = response.tournamentStakeLevel
 
   const res: any = {
@@ -8,6 +10,7 @@ const getTourneyStakeDetails = (response) => {
     lateRegAvailable: !!response.lateRegAvailabl,
     paidPlayers: response.playersPerTable,
   }
+
   data && (res.stakeDetails = Object.values(data))
   return res
 }

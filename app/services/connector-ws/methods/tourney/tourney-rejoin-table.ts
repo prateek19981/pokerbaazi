@@ -17,17 +17,17 @@ async function reJoinTable(this: TourneyConnector, tournamentId, gameType) {
 
   if (response && response.classObj) {
     const table = response.classObj
-    return {
-      id: table.id + '',
-      roomId: +table.id,
-      gameId: table.gameId,
-      tournamentId: table.tournamentId,
-      serverId: +table.serverId,
-      lobbyId: table.lobbyId,
-      gameType: table.gameType,
-      serverURL: table.serverURL,
-      maxPlayers: table.maxPlayers
-    }
+    // return {
+    //   id: table.id + '',
+    //   roomId: +table.id,
+    //   gameId: table.gameId,
+    //   tournamentId: table.tournamentId,
+    //   serverId: +table.serverId,
+    //   lobbyId: table.lobbyId,
+    //   gameType: table.gameType,
+    //   serverURL: table.serverURL,
+    //   maxPlayers: table.maxPlayers
+    // }
   }
   return null
 }

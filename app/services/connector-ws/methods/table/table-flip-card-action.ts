@@ -1,12 +1,13 @@
 import * as util from './utils'
+import { TableConnector } from '@services'
 
-function getFlipCardsDetails(response) {
+function getFlipCardsDetails(this: TableConnector, response) {
   if (!response || !response.flipPlayerCards) return { cards: [] }
 
   const cards = Object.values(response.flipPlayerCards).map((user: any) => {
     return {
-      userCards: util.splitCardsUtil(user.playersCards),
-      seatId: Number(user.tableIndex),
+      userCards: util.splitCardsUtil.call(this, user.playersCards),
+      seatId: this.parseInt(user.tableIndex),
     }
   })
   return { cards }

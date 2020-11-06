@@ -1,6 +1,7 @@
 import { hash } from '@utils'
+import { LobbyConnector } from '@services'
 
-const parseCashGameGroupListData = (data) => {
+function parseCashGameGroupListData(this: LobbyConnector, data) {
 
   const result = []
   const source = data.cashGameGroupingDetails

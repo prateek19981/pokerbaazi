@@ -1,4 +1,6 @@
-const userTourneyAllocatedTableHandler = (response) => {
+import { LobbyConnector } from '@services'
+
+function userTourneyAllocatedTableHandler(this: LobbyConnector, response) {
   if (response) {
     return !(response.maxPlayers > 8) ? [{
       id: response.id + '',

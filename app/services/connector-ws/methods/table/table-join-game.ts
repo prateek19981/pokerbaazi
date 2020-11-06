@@ -1,65 +1,65 @@
 import { TableConnector } from '../../connector'
 
-const getTableJoinInfo = (response) => {
+function getTableJoinInfo(this: TableConnector, response) {
   if (!response) return {}
 
   return {
-    seatId: response.tableIndex,
+    seatId: this.parseInt(response.tableIndex),
     isSeated: true,
     ritCheckBox: response.ritCheckBox,
   }
 }
 
-function getUserJoinData(data) {
+function getUserJoinData(this: TableConnector, data) {
   if (!data) return {}
 
   return {
-    seatId: data.tableIndex,
+    seatId: this.parseInt(data.tableIndex),
     caption: 'WaitForBB',
-    balance: data.tempBetBalance,
-    userName: data.userName,
-    playerId: data.userId,
-    avatarId: data.avatarNumber,
-    level: data.tierLevelName,
+    balance: this.parseInt(data.tempBetBalance),
+    userName: this.parseString(data.userName),
+    playerId: this.parseInt(data.userId),
+    avatarId: this.parseInt(data.avatarNumber),
+    level: this.parseString(data.tierLevelName),
     cards: null,
   }
 }
 
-function stateChangeHandler(data) {
+function stateChangeHandler(this: TableConnector, data) {
   if (!data) return {}
   return {
-    seatId: data.tableIndex,
+    seatId: this.parseInt(data.tableIndex),
     status: 0,
   }
 }
 
-const getPostBlindStatus = (response) => {
+function getPostBlindStatus(this: TableConnector, response) {
   if (!response) return null
   return {
-    seatId: response.tableIndex,
+    seatId: this.parseInt(response.tableIndex),
     postBlindStatus: 1,
   }
 }
 
-async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoBuyIn, gameType) {
+async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response = await this._socket.emitAsync(
     'JoinTableRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
       tempBalance: buyInAmount,
       tableIndex: seatId,
       autoBuyin: autoBuyIn,
-      roomId: roomId,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
+    }
   )
 
-  const userJoinGame = getUserJoinData(response.classObj)
-  const joinedTableInfo = getTableJoinInfo(response.classObj)
-  const playerStateChange = stateChangeHandler(response.classObj)
-  const postBlindStatus = getPostBlindStatus(response.classObj)
+  const userJoinGame = getUserJoinData.call(this, response.classObj)
+  const joinedTableInfo = getTableJoinInfo.call(this, response.classObj)
+  const playerStateChange = stateChangeHandler.call(this, response.classObj)
+  const postBlindStatus = getPostBlindStatus.call(this, response.classObj)
 
   // FIXME: Remove below events once integrated with poker-table-view model
 
@@ -68,12 +68,12 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
   this.emit('playerStateChange', playerStateChange)
   this.emit('postBlindStatus', postBlindStatus)
 
-  return {
-    userJoinGame,
-    joinedTableInfo,
-    playerStateChange,
-    postBlindStatus
-  }
+  // return {
+  //   userJoinGame,
+  //   joinedTableInfo,
+  //   playerStateChange,
+  //   postBlindStatus
+  // }
 
 }
 

@@ -1,15 +1,15 @@
 import { TableConnector } from '../../connector'
 
-async function quit(this: TableConnector, roomId, gameType) {
+async function quit(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response = await this._socket.emitAsync(
     'QuitTableRequest', {
-      roomId: roomId,
+      roomId: this._roomId,
+      gameType: this._gameType,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
+    }
   )
 
   this.emit('quitTable', { isSuccess: true })

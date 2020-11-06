@@ -1,22 +1,22 @@
 import { TableConnector } from '../../connector'
 
-async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
+async function joinWaitingList(this: TableConnector, gameType, add) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response = await this._socket.emitAsync(
     'WaitingListRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
       add: add,
-      roomId: roomId,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
+    }
   )
 
   return true
 }
 
-const getWaitingList = (response) => {
+function getWaitingList(this: TableConnector, response) {
   if (!response) {
     return {
       waitingListUserIds: [],

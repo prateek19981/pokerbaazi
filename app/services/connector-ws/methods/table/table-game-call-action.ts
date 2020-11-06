@@ -1,16 +1,16 @@
 import * as util from './utils'
 import { TableConnector } from '../../connector'
 
-async function gameCallAction(this: TableConnector, roomId, gameType) {
+async function gameCallAction(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response = await this._socket.emitAsync(
     'CallRequest', {
-      roomId: roomId,
+      roomId: this._roomId,
+      gameType: this._gameType,
       sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
+    }
   )
 
   return true

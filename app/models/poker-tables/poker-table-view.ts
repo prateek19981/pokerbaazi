@@ -368,158 +368,145 @@ const pokerTableViewActions = (self) => ({
     //   - While applying initial state to the model, we SHOULD NOT play animation.
     //   - Should bypass event queue.
 
-    const initTableState = yield self.connector.init(
-      self.id.roomId,
-      self.id.tournamentId,
-      self.id.serverId,
-      self.id.gameType
-    )
+    const initTableState = yield self.connector.init()
 
     self.setInitialized(true)
 
   }),
 
   joinWaitingList: flow(function*(add: boolean) {
-    yield self.connector.joinWaitingList(self.id.roomId, self.id.gameType, add)
+    yield self.connector.joinWaitingList(add)
   }),
 
   reserveSeat: flow(function*(seatId: number, reserve: boolean) {
     self.showHideBuyIn = true
     self.reserveSeatActionMessage = ''
-    yield self.connector.reserveSeat(self.id.roomId, seatId, self.id.gameType, reserve)
+    yield self.connector.reserveSeat(seatId, reserve)
     !reserve && (self.reserveTimer = 0)
   }),
 
   joinGame: flow(function*(seatId: number, buyInAmount: number, autoBuyIn: boolean) {
-    yield self.connector.joinGame(self.id.roomId, seatId, buyInAmount, autoBuyIn, self.id.gameType)
+    yield self.connector.joinGame(seatId, buyInAmount, autoBuyIn)
   }),
 
   getUserStatistics: flow(function*() {
-    yield self.connector.getUserStatistics(self.id.roomId, self.id.gameType)
+    yield self.connector.getUserStatistics()
   }),
 
   getProfitLossDetails: flow(function*() {
-    yield self.connector.getProfitLossDetails(self.id.roomId, self.id.gameType)
+    yield self.connector.getProfitLossDetails()
   }),
 
   setUserAdvanceAction: flow(function*(checkKey: number, betAmount: number) {
-    yield self.connector.setUserAdvanceAction(self.id.roomId, checkKey, betAmount, self.id.gameType)
+    yield self.connector.setUserAdvanceAction(checkKey, betAmount)
   }),
 
   sendChatMessage: flow(function*(message: string) {
-    yield self.connector.sendChatMessage(self.id.roomId, message, self.id.gameType)
+    yield self.connector.sendChatMessage(message)
   }),
 
   sendSmiley: flow(function*(smileyId: number) {
-    yield self.connector.sendSmiley(self.id.roomId, smileyId, self.id.gameType)
+    yield self.connector.sendSmiley(smileyId)
   }),
 
   getUserTopUpAvailability: flow(function*(override: number) {
-    yield self.connector.getUserTopUpAvailability(self.id.roomId, self.seatId, override, self.id.gameType)
+    yield self.connector.getUserTopUpAvailability(self.seatId, override)
   }),
 
   topUpUserChips: flow(function*(topUpAmount: number) {
-    yield self.connector.topUpUserChips(self.id.roomId, topUpAmount, self.id.gameType)
+    yield self.connector.topUpUserChips(topUpAmount)
   }),
 
   setRunItTwice: flow(function* setRunItTwice(runItTwice: boolean) {
-    yield self.connector.setRunItTwice(self.id.roomId, runItTwice, self.id.gameType)
+    yield self.connector.setRunItTwice(runItTwice)
   }),
 
-  setWaitForBigBlindState: flow(function*(isAutoPost: boolean, status: boolean) {
-    yield self.connector.setWaitForBigBlindState(
-      self.id.roomId,
-      self.id.tournamentId,
-      self.id.serverId,
-      status,
-      self.seatId,
-      isAutoPost,
-      self.id.gameType,
-    )
+  setWaitForBigBlindState: flow(function*(status: boolean) {
+    yield self.connector.setWaitForBigBlindState(status, self.seatId)
     self.postBlindStatus = status ? 2 : 1
   }),
 
   userSitOut: flow(function*(doSitOut: boolean, sitOutType: number) {
-    yield self.connector.userSitOut(self.id.roomId, doSitOut, sitOutType, self.id.gameType)
+    yield self.connector.userSitOut(doSitOut, sitOutType)
   }),
 
   updatePlayerNotes: flow(function*(userName: string, message: string, type: string, color: string, clickAction: string) {
-    yield self.connector.updatePlayerNotes(userName, self.id.roomId, message, color, type, self.id.gameType, clickAction)
+    yield self.connector.updatePlayerNotes(userName, message, color, type, clickAction)
   }),
 
   // setUserShowCard: flow(function*(showCardNo1: number, showCardNo2: number) {
-  //   yield self.connector.setUserShowCard(self.id.roomId, showCardNo1, showCardNo2, self.id.gameType)
+  //   yield self.connector.setUserShowCard(showCardNo1, showCardNo2)
   // }),
   //
   // setStraddle: flow(function*(straddle: boolean) {
-  //   yield self.connector.setStraddle(self.id.roomId, straddle, self.id.gameType)
+  //   yield self.connector.setStraddle(straddle)
   // }),
 
   leaveSeat: flow(function*() {
-    yield self.connector.leaveSeat(self.id.roomId, self.seatId, 1, self.id.gameType)
+    yield self.connector.leaveSeat(self.seatId)
     self.isSeated = false
     self.isPlaying = false
   }),
 
   quit: flow(function*() {
-    yield self.connector.quit(self.id.roomId, self.id.gameType)
+    yield self.connector.quit()
   }),
 
   gameCallAction: flow(function*() {
-    yield self.connector.gameCallAction(self.id.roomId, self.id.gameType)
+    yield self.connector.gameCallAction()
   }),
 
   gameCheckAction: flow(function*() {
-    yield self.connector.gameCheckAction(self.id.roomId, self.id.gameType)
+    yield self.connector.gameCheckAction()
   }),
 
   gameRaiseAction: flow(function*(betAmount: number) {
-    yield self.connector.gameRaiseAction(self.id.roomId, betAmount, self.id.gameType)
+    yield self.connector.gameRaiseAction(betAmount)
   }),
 
   gameFoldAction: flow(function*() {
-    yield self.connector.gameFoldAction(self.id.roomId, self.id.gameType)
+    yield self.connector.gameFoldAction()
   }),
 
   addOnUserChips: flow(function*() {
-    yield self.connector.addOnUserChips(self.id.roomId, self.id.gameType)
+    yield self.connector.addOnUserChips()
   }),
 
   // reBuyAvailability: flow(function*(seatId) {
-  //   yield self.connector.reBuyAvailability(self.id.roomId, self.id.gameType, seatId)
+  //   yield self.connector.reBuyAvailability(seatId)
   // }),
 
   // setAutoAddOn: flow(function*(seatId) {
-  //   yield self.connector.setAutoAddOn(self.id.roomId, seatId, self.id.gameType)
+  //   yield self.connector.setAutoAddOn(seatId)
   // }),
 
   // autoReBuyUserChips: flow(function*(finalReBuy, doubleReBuy, leaveTourney) {
-  //   yield self.connector.autoReBuyUserChips(self.id.roomId, self.id.gameType, finalReBuy, doubleReBuy, leaveTourney)
+  //   yield self.connector.autoReBuyUserChips(finalReBuy, doubleReBuy, leaveTourney)
   // }),
 
   burstPopUp: flow(function*() {
-    yield self.connector.showNoBalancePopUp(self.id.roomId, self.id.gameType)
+    yield self.connector.showNoBalancePopUp()
   }),
 
   getGameHandHistory: flow(function*() {
-    const response = yield self.connector.getGameHandHistory(self.id.roomId, self.id.gameType)
+    const response = yield self.connector.getGameHandHistory()
     self.handStrengthDetails = response
   }),
 
   // getUserAddOnAvailability: flow(function*(seatId) {
-  //   yield self.connector.getUserAddOnAvailability(self.id.roomId, seatId, self.id.gameType)
+  //   yield self.connector.getUserAddOnAvailability(seatId)
   // }),
 
   reBuyChips: flow(function*() {
-    yield self.connector.reBuyChips(self.id.roomId, self.id.gameType)
+    yield self.connector.reBuyChips()
   }),
 
   // setAutoReBuy: flow(function*(seatId) {
-  //   yield self.connector.setAutoReBuy(self.id.roomId, seatId, self.id.gameType)
+  //   yield self.connector.setAutoReBuy(seatId)
   // }),
 
   setWaitForBigBlindTurn: flow(function*(bbTarget: boolean) {
-    yield self.connector.setWaitForBigBlindTurn(self.id.roomId, bbTarget, self.id.gameType)
+    yield self.connector.setWaitForBigBlindTurn(bbTarget)
   }),
 
   getEventQueue: () => {
