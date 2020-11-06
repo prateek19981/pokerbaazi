@@ -2,7 +2,7 @@ import { TableConnector } from '../../connector'
 import * as util from './utils'
 
 function processGameHandHistoryDetails(this: TableConnector, response: any) {
-  const data: any = { handStrengthDetails: {}}
+  const data: any = { handStrengthDetails: {} }
   if (response && response.data && response.data.hands) {
 
     for (const [key, value] of Object.entries(response.data.hands)) {
