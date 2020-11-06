@@ -136,12 +136,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     DEBUG_RERENDERS && console.log(Date.now(), 'Showing blocker... (inside handleJoinTable)')
 
     // Forcefully show blocker screen before similar table tab is rendered
+    // FIXME: What about showing/hiding game table blocker with re-renders only?
     blockerRef.current.show(BLOCKER_FADE_DURATION, TABLE_INIT_MESSAGE)
 
     const table = await store.PokerTables.joinTable()
 
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
+        // FIXME: What about showing/hiding game table blocker with re-renders only?
         onPress: () => blockerRef.current.hide(BLOCKER_FADE_DURATION)
       }])
     }
@@ -183,9 +185,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useEffect(() => {
     if (!store.PokerTables.shouldHideBlocker) {
       DEBUG_RERENDERS && console.log(Date.now(), 'Showing blocker...')
+      // FIXME: What about showing/hiding game table blocker with re-renders only?
       blockerRef.current.show(0, TABLE_INIT_MESSAGE)
     } else {
       DEBUG_RERENDERS && console.log(Date.now(), 'Hiding blocker...')
+      // FIXME: What about showing/hiding game table blocker with re-renders only?
       blockerRef.current.hide(BLOCKER_FADE_DURATION)
       requestAnimationFrame(() => {
         navigation.navigate(store.PokerTables.activeTable.identifier)
