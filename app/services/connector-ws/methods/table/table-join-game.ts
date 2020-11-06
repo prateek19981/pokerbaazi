@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-const getTableJoinInfo = response => {
+const getTableJoinInfo = (response) => {
   if (!response) return {}
 
   return {
@@ -33,7 +33,7 @@ function stateChangeHandler(data) {
   }
 }
 
-const getPostBlindStatus = response => {
+const getPostBlindStatus = (response) => {
   if (!response) return null
   return {
     seatId: response.tableIndex,
@@ -45,9 +45,8 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'JoinTableRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'JoinTableRequest', {
       tempBalance: buyInAmount,
       tableIndex: seatId,
       autoBuyin: autoBuyIn,
@@ -55,14 +54,27 @@ async function joinGame(this: TableConnector, roomId, seatId, buyInAmount, autoB
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
+  )
+
+  const userJoinGame = getUserJoinData(response.classObj)
+  const joinedTableInfo = getTableJoinInfo(response.classObj)
+  const playerStateChange = stateChangeHandler(response.classObj)
+  const postBlindStatus = getPostBlindStatus(response.classObj)
+
+  // FIXME: Remove below events once integrated with poker-table-view model
+
+  this.emit('userJoinGame', userJoinGame)
+  this.emit('joinedTableInfo', joinedTableInfo)
+  this.emit('playerStateChange', playerStateChange)
+  this.emit('postBlindStatus', postBlindStatus)
+
+  return {
+    userJoinGame,
+    joinedTableInfo,
+    playerStateChange,
+    postBlindStatus
   }
 
-  const response = await this._socket.emitAsync('request', request)
-
-  this.emit('userJoinGame', getUserJoinData(response.classObj))
-  this.emit('joinedTableInfo', getTableJoinInfo(response.classObj))
-  this.emit('playerStateChange', stateChangeHandler(response.classObj))
-  this.emit('postBlindStatus', getPostBlindStatus(response.classObj))
 }
 
 export default {
@@ -75,5 +87,5 @@ export default {
     triggerAction: 'UserJoinActionResponse',
     mobxEventName: 'playerStateChange',
     processMethod: stateChangeHandler,
-  }],
+  }]
 }

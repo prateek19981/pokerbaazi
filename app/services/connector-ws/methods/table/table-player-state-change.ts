@@ -10,5 +10,5 @@ export default {
     triggerAction: 'StateChangeResponse',
     mobxEventName: 'playerStateChange',
     processMethod: stateChangeHandler,
-  }],
+  }]
 }

@@ -1,6 +1,7 @@
 import * as React from 'react'
+import { useCallback, useRef } from 'react'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
-import { Alert, Image, ScrollView, StatusBar, Text, View } from 'react-native'
+import { Image, ScrollView, StatusBar, Text, View, TouchableOpacity, Animated } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView } from '../../components'
 import { getVersion } from '@utils'
@@ -8,16 +9,16 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import AsyncStorage from '@react-native-community/async-storage'
-
-interface AppDebugProps {
-  route: any
-}
+import { AppDebugProps } from './app-debug.props'
 
 const door = require('./assets/door.png')
 const bug = require('./assets/bug.png')
+const ready = require('./assets/ready.png')
 
 const testID = 'StartScreen'
+
 export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props => {
+
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
@@ -25,15 +26,60 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
 
   const version = getVersion()
 
-  const resetAsyncStorage = async () => {
+  const alertAnimation = useRef(new Animated.Value(0)).current
+
+  const alertOpacity = alertAnimation.interpolate({
+    inputRange: [0, 1, 2],
+    outputRange: [0, 1, 0],
+    extrapolate: 'clamp',
+  })
+
+  const alertScale = alertAnimation.interpolate({
+    inputRange: [0, 1, 2],
+    outputRange: [0.25, 1, 0.25],
+    extrapolate: 'clamp',
+  })
+
+  const alertTranslateY = alertAnimation.interpolate({
+    inputRange: [0, 1, 2],
+    outputRange: [-48, 0, 48],
+    extrapolate: 'clamp',
+  })
+
+  const alertStyle = {
+    opacity: alertOpacity,
+    transform: [{ scale: alertScale }, { translateY: alertTranslateY }]
+  }
+
+  const hideAlert = useCallback((delay = 0) => {
+    // alertAnimation.setValue(1)
+    Animated.timing(alertAnimation, {
+      toValue: 2,
+      duration: 250,
+      delay: delay,
+      useNativeDriver: true,
+    }).start(() => {})
+  }, [])
+
+  const showAlert = useCallback(() => {
+    alertAnimation.setValue(0)
+    Animated.timing(alertAnimation, {
+      toValue: 1,
+      duration: 250,
+      useNativeDriver: true,
+      // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    }).start(() => hideAlert(500))
+  }, [])
+
+  const resetAsyncStorage = useCallback(async () => {
     try {
       const keys = await AsyncStorage.getAllKeys()
       await AsyncStorage.multiRemove(keys)
-      Alert.alert('Async storage cleared!')
+      showAlert()
     } catch (err) {
-      console.log(`Error while resetting async-storage `, err)
+      console.error('Error while clearing async-storage: ', err)
     }
-  }
+  }, [])
 
   const startLinks = [
     {
@@ -53,12 +99,6 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
       path: 'Tests',
       title: 'Application Components',
       description: 'Basic application components tests',
-    },
-    {
-      enabled: true,
-      onPress: resetAsyncStorage,
-      title: 'Clear Async Storage',
-      description: 'Clean Async Storage',
     },
   ]
 
@@ -88,7 +128,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
               key={index}
               isTouchable={true}
               style={styles.Card}
-              onPress={item.path ? () => navigation.navigate(item.path) : item.onPress}
+              onPress={() => navigation.navigate(item.path)}
             >
               <Image style={styles.CardImage} source={door} />
               <View style={styles.CardContent}>
@@ -99,6 +139,20 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
             </CardView>
           ),
       )}
+
+      <View style={styles.ClearStore}>
+
+        <TouchableOpacity style={styles.ClearStoreButton} onPress={resetAsyncStorage} activeOpacity={0.2}>
+          <Text style={styles.ClearStoreButtonText}>Forcefully clear AsyncStorage</Text>
+        </TouchableOpacity>
+
+        <Animated.View style={[styles.ClearStoreAlert, alertStyle]} >
+          <Image style={styles.ClearStoreAlertIcon} source={ready} />
+          <Text style={styles.ClearStoreAlertText}>Ready!</Text>
+        </Animated.View>
+
+      </View>
+
     </ScrollView>
   )
 })

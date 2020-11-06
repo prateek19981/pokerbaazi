@@ -27,6 +27,10 @@ export const useGameEvents = (table, points, blocks) => {
     }
   }
 
+  // FIXME: Remove all cautious non-null ref checks. E.g.
+  //   `blocks.playerBadge.current && blocks.playerBadge.current.init...` ... turn into
+  //   `blocks.playerBadge.current.init...`
+
   const processTableEvent = useCallback((event, params) => {
 
     const time = Date.now() - params.timestamp
@@ -44,10 +48,10 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'seatInfo': {
 
-        const seatInfoDataList = Object.values(params.seatInfoDataList)
+        const allSeatsInfo = Object.values(params.allSeatsInfo)
         isSelectedBB().then((isSelected: boolean) => {
-          blocks.playerBadge.current && blocks.playerBadge.current.init(time, seatInfoDataList, isSelected, table.bigBlind)
-          blocks.playerImage.current && blocks.playerImage.current.init(time, seatInfoDataList, isSelected, table.bigBlind)
+          blocks.playerBadge.current && blocks.playerBadge.current.init(time, allSeatsInfo, isSelected, table.bigBlind)
+          blocks.playerImage.current && blocks.playerImage.current.init(time, allSeatsInfo, isSelected, table.bigBlind)
         })
 
         break
@@ -115,7 +119,7 @@ export const useGameEvents = (table, points, blocks) => {
 
       }
 
-      case 'gameInitData': {
+      case 'tableInitData': {
 
         blocks.dealer.current && blocks.dealer.current.show(time, params.dealerSeatId)
 
@@ -134,7 +138,7 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'playerStateChange': {
 
-        const getCaption = status => {
+        const getCaption = (status) => {
           if (status === 1) return 'WaitForBB'
           else if (status === 2) return 'Disconnected'
           else if (status === 3) return 'sitOut'
@@ -270,12 +274,6 @@ export const useGameEvents = (table, points, blocks) => {
         if (params.potAmountList) {
           blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(params.isInitial ? time : 0, params.potAmountList)
         }
-
-        break
-
-      }
-
-      case 'totalPotInfo': {
 
         if (params.totalPotAmount) {
           blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(params.totalPotAmount)

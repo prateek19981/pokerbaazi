@@ -78,22 +78,22 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current
 
-  const handleOnScroll = event => {}
+  const handleOnScroll = (event) => {}
 
   const ANIMATION_DURATION = 250
 
   React.useEffect(() => {
-    let unsubscribe = null
+    // let unsubscribe = null
     const task = InteractionManager.runAfterInteractions(async () => {
-      unsubscribe = await getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
+      await getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
     })
     return () => {
       task.cancel()
-      unsubscribe && unsubscribe()
+      // unsubscribe && unsubscribe()
     }
   }, [gameType, getCashGameTableList, item.bigBlind, item.coinType, item.gameId])
 
-  const getTableContentIcon = icon => {
+  const getTableContentIcon = (icon) => {
     if (icon === 'anonymous') {
       return <Anonymous height={17} width={16} />
     }

@@ -4,17 +4,16 @@ async function joinWaitingList(this: TableConnector, roomId, gameType, add) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'WaitingListRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'WaitingListRequest', {
       add: add,
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
+  )
 
-  await this._socket.emitAsync('request', request)
+  return true
 }
 
 const getWaitingList = (response) => {
@@ -34,7 +33,7 @@ export default {
   requestMethod: joinWaitingList,
   responseHandlers: [{
     triggerAction: 'WaitingListResponse',
-    mobxEventName: 'waitListStatus',
+    mobxEventName: 'waitingList',
     processMethod: getWaitingList,
-  }],
+  }]
 }

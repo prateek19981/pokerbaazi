@@ -2,7 +2,6 @@ import { flow, Instance, types } from 'mobx-state-tree'
 import { HomeCashGamesListItem, HomeCashGamesListItemModel } from './home-cash-games-list-item'
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
-// import { HomeCashGames } from '../cash-games'
 import { lobbyType } from '../constants'
 
 export const HomeCashGamesGroupsListModel = types
@@ -42,28 +41,29 @@ export const HomeCashGamesGroupsListModel = types
       self.list.clear()
     },
 
-    fetch: flow(function*() {
-      yield self.env.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
-    })
-
   })).actions(self => ({
+    fetch: flow(function*() {
+      const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
+      self.setList(response)
+    }),
     subscribe: flow(function*() {
       self.isTimeoutError = false
       self.isLoading = true
 
-      const listener = data => {
+      const listener = (data) => {
         self.setList(data)
       }
 
       const unsubscribe = () => {
         if (self.env.lobbyConnector) {
-          self.env.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+          // self.env.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
           self.env.lobbyConnector.removeListener('refreshCashGameGroup', listener)
         }
       }
 
-      self.env.lobbyConnector.once('cashGameGroupListResponse', listener)
+      // self.env.lobbyConnector.once('cashGameGroupListResponse', listener)
       self.env.lobbyConnector.on('refreshCashGameGroup', listener)
+      // @ts-ignore
       yield self.fetch()
 
       return unsubscribe

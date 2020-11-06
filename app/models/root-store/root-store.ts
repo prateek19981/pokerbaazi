@@ -3,8 +3,8 @@ import { withEnvironment } from '../extensions/with-environment'
 
 import { HomeCashGamesGroupsListModel } from '../home-cash-games/home-cash-games-list'
 import { HomeCashGamesTablesListModel } from '../home-cash-games/home-cash-games-tables-list'
-import { HomeTourneysListModel } from '../home-tourneys/home-tourneys-list-list'
-import { HomeTourneysDetailsModel } from '../home-tourneys/home-tourneys-details'
+import { HomeTourneyListModel } from '../home-tourney/home-tourney-list-list'
+import { HomeTourneyDetailsModel } from '../home-tourney/home-tourney-details'
 
 import { PokerModalsModel } from '../poker-modals/poker-modals'
 import { PokerTableMainModel } from '../poker-tables/poker-table-main'
@@ -21,27 +21,27 @@ const rootStoreProps = {
   PlayerStats: types.optional(PlayerStatsModel, {}),
   HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
-  HomeTourneysList: types.optional(HomeTourneysListModel, {}),
-  HomeTourneysDetails: types.optional(HomeTourneysDetailsModel, {}),
+  HomeTourneysList: types.optional(HomeTourneyListModel, {}),
+  HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   NavigationState: types.frozen({ state: null }),
 }
 
-const rootStoreVolatileProps = self => {
+const rootStoreVolatileProps = (self) => {
   return {
     isAppMinimized: false,
   }
 }
 
-const rootStoreViews = self => ({
+const rootStoreViews = (self) => ({
   get isPlayingTable() {
     return self.PokerTables.autoOpenTables && self.PokerTables.autoOpenTables.length > 0
   },
   get lobbyConnector() {
-    return self.AuthDetails.lobbyConnector
+    return self.env.lobbyConnector
   },
 })
 
-const rootAppStateActions = self => {
+const rootAppStateActions = (self) => {
   return {
     setAppMinimized: flow(function*(value: boolean) {
       self.isAppMinimized = value
@@ -49,7 +49,7 @@ const rootAppStateActions = self => {
   }
 }
 
-const rootNavStateActions = self => {
+const rootNavStateActions = (self) => {
   let routeName = null
   return {
     onNavStateChange: (navState) => {

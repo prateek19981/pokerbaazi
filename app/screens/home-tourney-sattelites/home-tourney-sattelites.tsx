@@ -11,7 +11,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { Device } from '@utils'
 
 import { useStores } from '@models'
-import { ListItem } from '../home-tourneys/components'
+import { ListItem } from '../home-tourney/components'
 import { useNavigation } from '@react-navigation/native'
 
 const Tab = createMaterialTopTabNavigator()

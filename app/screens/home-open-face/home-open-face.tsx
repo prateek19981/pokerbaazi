@@ -4,7 +4,7 @@ import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from
 
 import { CardView, LoadProgress } from '../../components'
 
-// TODO: Use own buttons panel
+// FIXME: Use own buttons panel
 // import { MainTourneyFilterButtonsPanel } from '../../components'
 import { LobbyOfcList } from './components'
 
@@ -105,7 +105,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
     })
   })
 
-  const scrollToOffset = offset => {
+  const scrollToOffset = (offset) => {
     flatListRef.current !== null && flatListRef.current.scrollToOffset({ animated: false, offset })
   }
 
@@ -153,7 +153,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
     scrollToOffset(newOffset)
   }
 
-  const onScrollMomentum = e => {
+  const onScrollMomentum = (e) => {
     const contentOffset = e.nativeEvent.contentOffset.y
     contentOffsetY < contentOffset ? addingValuesInListOnEndReached() : loadMoreOnTop()
     contentOffsetY = contentOffset
@@ -243,7 +243,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
       {blurModal()}
       <View style={styles.FilterButtonsPanelWrapper}>
         <View style={styles.FilterButtonsPanelContainer}>
-          {/* TODO: Use own filter buttons panel */}
+          {/* FIXME: Use own filter buttons panel */}
           {/* <MainTourneyFilterButtonsPanel */}
           {/*  filters={tournamentFilter} */}
           {/* /> */}

@@ -3,9 +3,7 @@ function getSitOutDetails(data) {
 }
 
 function setSitOutState() {
-  return {
-    isPlaying: false
-  }
+  return { isPlaying: false }
 }
 
 function getPostBlindStatus(data) {
@@ -31,5 +29,5 @@ export default {
     triggerAction: 'UserSeatActionResponse:sitaction',
     mobxEventName: 'postBlindStatus',
     processMethod: getPostBlindStatus,
-  }],
+  }]
 }

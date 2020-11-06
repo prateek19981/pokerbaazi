@@ -5,7 +5,7 @@ import { styles } from './load-progress.styles'
 import { colors } from '../../../app/theme'
 import { CardView } from '../card-view/card-view'
 
-export const LoadProgress: React.FunctionComponent<LoadProgressProps> = props => {
+export const LoadProgress: React.FunctionComponent<LoadProgressProps> = (props) => {
   const { visible } = props
 
   return (

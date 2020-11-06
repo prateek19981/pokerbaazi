@@ -9,7 +9,7 @@ import { convertNumberToCommasKLC } from '@utils'
 
 const cup = require('./assets/cup.png')
 
-export const TourneyHeader: Component<GameTableTournamentHeaderProps> = props => {
+export const TourneyHeader: Component<GameTableTournamentHeaderProps> = (props) => {
   const store = useStores()
 
   const MainTourneyDetails = store.HomeTourneysDetails

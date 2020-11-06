@@ -1,4 +1,4 @@
-const userTourneyTableListHandler = response => {
+const userTourneyTableListHandler = (response) => {
 
   const tables: any = []
   if (response && response.tableDetails) {
@@ -19,6 +19,7 @@ const userTourneyTableListHandler = response => {
   }
 
   return null
+
 }
 
 export default {
@@ -26,5 +27,5 @@ export default {
     triggerAction: 'TournamentGamePlayedTablesResponse',
     mobxEventName: 'userTourneyTableList',
     processMethod: userTourneyTableListHandler,
-  }],
+  }]
 }

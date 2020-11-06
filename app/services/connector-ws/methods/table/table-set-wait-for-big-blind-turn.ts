@@ -4,17 +4,14 @@ async function setWaitForBigBlindTurn(this: TableConnector, roomId, bbTarget, ga
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'BBTargetRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'BBTargetRequest', {
       bbTarget: bbTarget ? 1 : 0,
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
-
-  await this._socket.emitAsync('request', request)
+  )
 }
 
 export default {

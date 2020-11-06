@@ -35,7 +35,7 @@ export const update = new Updater({
 export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
   const player = useRef(null)
 
-  // TODO: Only use ONE animated variable to control all animations:
+  // FIXME: Only use ONE animated variable to control all animations:
   //  - Intro video play and fade out
   //  - Splash screen logo fade out
   //  - App update animation

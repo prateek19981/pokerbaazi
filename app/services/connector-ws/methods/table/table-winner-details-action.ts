@@ -1,4 +1,4 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 
 function getWinnerBalance(res) {
   if (!res) return []
@@ -32,7 +32,7 @@ const getSeatId = (playerId, response) => {
 function getWinnerDetails(response) {
   if (!response) return {}
 
-  const getHandRankAndInfo = identifier => {
+  const getHandRankAndInfo = (identifier) => {
     if (!response.winType) return ''
     if (response.winType.indexOf('|') === -1) return response.winType
     else {
@@ -83,8 +83,8 @@ function getWinnerDetails(response) {
       balance: getUserBalance(seatId),
       userBestHand: {
         userCards: getUserCards(Number(id), response),
-        tableCards: response.dealerWinCards ? util.getBestHandOrTableCards('tableCards', response) : null,
-        bestHandCards: response.dealerCards ? util.getBestHandOrTableCards('bestHandCards', response) : null,
+        tableCards: response.dealerWinCards ? util.getBestHandOrTableCards(response, 'tableCards') : null,
+        bestHandCards: response.dealerCards ? util.getBestHandOrTableCards(response, 'bestHandCards') : null,
         handRank: getHandRankAndInfo('handRank'),
         handInfo: getHandRankAndInfo('handInfo'),
       },
@@ -144,7 +144,7 @@ function getAutoMuckCards(response) {
   return { userCards }
 }
 
-const getUserShowCards = response => {
+const getUserShowCards = (response) => {
   if (!response.showCardDetails) return null
 
   return Object.entries(response.showCardDetails).map(user => {
@@ -152,7 +152,7 @@ const getUserShowCards = response => {
   })
 }
 
-const getOpenCards = response => {
+const getOpenCards = (response) => {
   const cards = []
   const { userCards } = getAutoMuckCards(response)
   const { winnerInfo } = getWinnerDetails(response)
@@ -207,5 +207,5 @@ export default {
     triggerAction: 'WinnerResponse',
     mobxEventName: 'openCards',
     processMethod: getOpenCards,
-  }],
+  }]
 }

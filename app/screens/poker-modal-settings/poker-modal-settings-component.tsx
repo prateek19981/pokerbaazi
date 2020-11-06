@@ -81,7 +81,7 @@ export const PokerModalSettingsComponent = memo(
       }
     }
 
-    // FIXME: Do not use loop everytime we update value - SY
+    // FIXME: Do not use loop everytime we update value.
     const setSliderValue = (value, items, identifier) => {
       if (identifier === 'preFlop') {
         preFlopList.current = items.map((item, index) => {
@@ -100,7 +100,7 @@ export const PokerModalSettingsComponent = memo(
       }
     }
 
-    const getSliderValue = items => {
+    const getSliderValue = (items) => {
       const selectedItem = items.find(item => item.isSelected === true)
       return selectedItem.value
     }

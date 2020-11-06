@@ -3,5 +3,5 @@ export default {
     triggerAction: 'UserTournamentStatusResponse',
     mobxEventName: 'tourneyUserStatus',
     processMethod: null,
-  }],
+  }]
 }

@@ -1,10 +1,9 @@
 import React, { useEffect, useMemo, useCallback, useRef } from 'react'
-import { Image, TouchableOpacity, View } from 'react-native'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 import { PokerTableViewProps } from './poker-table-view.props'
@@ -17,9 +16,29 @@ import { useGameTests } from './import/use-game-tests'
 
 const PERIMETER_POINTS_COUNT = 500
 const SHIFT_SEATS_DURATION = 500
-const DEBUG_USING_TESTS = false
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
+
+  const { table } = props
+  const navigation = useNavigation()
+  const store = useStores()
+
+  useEffect(() => {
+    table.setHideBlocker(true)
+  }, [])
+
+  return (
+    <View style={styles.Container}>
+      <View style={styles.TableContainer}>
+        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
+        <Text style={styles.CenteredText}>RoomId: {table.roomId}</Text>
+      </View>
+    </View>
+  )
+
+})
+
+export const _PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
   const { table } = props
   const navigation = useNavigation()
@@ -36,80 +55,97 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   const handleChatSidebar = useCallback(() => {
-    store.PokerModals.setShowChatDrawer(true)
+    store.PokerModals.setShowChatSidebar(true)
   }, [])
 
   useEffect(() => {
 
-    if (!table.isConnected && !table.isInitialized && !table.isDomReady) {
+    (async () => {
 
-    }
+      // 01 - Connecting game table socket
+      if (!table.connected && !table.initialized) {
+        await table.connect()
+      }
 
-    if (table.isConnected && !table.isInitialized && !table.isDomReady) {
+      // 02 - Initializing game table
+      if (table.connected && !table.initialized) {
+        await table.initialize()
+      }
 
-    }
+      // 03 - Initializing game points
+      if (table.connected && table.initialized && !table.pointsReady && !table.spawnBlocks) {
 
-    if (table.isConnected && table.isInitialized && !table.isDomReady) {
+        // Initialize points and blocks.
+        points.initialize(table.tableInfo.numberOfSeats, table.tableInfo.numberOfCards, PERIMETER_POINTS_COUNT)
 
-      // Initialize points and blocks.
-      points.initialize(table.roomSpecs.numberOfSeats, table.roomSpecs.numberOfCards, PERIMETER_POINTS_COUNT)
+        // Set player seat rotation.
+        points.shiftSeats(table.seatId > -1 ? table.seatId : 0, 0, 0)
 
-      // Set player seat rotation.
-      points.shiftSeats(table.seatId > -1 ? table.seatId : 0, 0, 0)
+        // Pre-animate every varibale with zero duration.
+        // This helps to avoid delay before first animation.
+        points.shiftPoint(0, points.timing[0])
+        points.shiftPoint(0, points.winner[0])
+        points.shiftPoint(0, points.winner[1])
+        points.shiftPoint(0, points.winner[2])
+        points.shiftPoint(0, points.dealer[0])
+        points.shiftPoint(0, points.dealer[1])
 
-      // Pre-animate every varibale with zero duration.
-      // This helps to avoid delay before first animation.
-      points.shiftPoint(0, points.timing[0])
-      points.shiftPoint(0, points.winner[0])
-      points.shiftPoint(0, points.winner[1])
-      points.shiftPoint(0, points.winner[2])
-      points.shiftPoint(0, points.dealer[0])
-      points.shiftPoint(0, points.dealer[1])
+        // Points are ready
+        table.setPointsReady(true)
 
-      // Table is ready!
-      table.setDomReady(true)
+      }
 
-    }
-  }, [table.isConnected, table.isInitialized, table.isDomReady])
+      // 04 - Rendering animation blocks
+      if (table.connected && table.initialized && table.pointsReady && !table.spawnBlocks) {
+
+        // Triggers a re-render during which animation blocks
+        // will be rendered and inserted into the DOM.
+        table.setSpawnBlocks(true)
+
+      }
+
+      // 05 - Everything's ready...
+      if (table.connected && table.initialized && table.pointsReady && table.spawnBlocks) {
+
+        // Hide blocker and GO!
+        table.setHideBlocker(true)
+
+      }
+
+    })()
+
+  }, [table.connected, table.initialized, table.pointsReady, table.spawnBlocks])
 
   useEffect(() => {
-    const onFocus = () => store.PokerTables.setActiveTable(table)
-    navigation.addListener('focus', onFocus)
-
     return () => {
-      table.setDomReady(false)
-      table.cleanEventHandler()
-      navigation.removeListener('focus', onFocus)
+      table.setSpawnBlocks(false)
+      table.detachEventHandler()
     }
   }, [])
+
+  useFocusEffect(() => {
+    store.PokerTables.setActiveTable(table)
+  })
 
   useEffect(() => {
     if (table.isTableReady && !table.shouldQueueEvents) {
-      // requestAnimationFrame(() => table.executeEventQueue())
       table.attachEventHandler(events.processTableEvent)
       table.executeEventQueue()
     } else {
-      table.cleanEventHandler()
+      table.detachEventHandler()
     }
   }, [table.isTableReady, table.shouldQueueEvents])
 
-  useEffect(() => {
-    table.roomId && table.initialize()
-  }, [table.roomId])
+  // FIXME: After maximizing or reconnection it should say 'Reconnecting'
+  // FIXME: Should NOT forcefully disconnect socket after minimize
 
   useEffect(() => {
-    // Maximized
     if (!store.isAppMinimized) {
-      console.log('Maximized: ', table.roomId)
-      if (!table.isConnected && !table.isInitialized && table.isDomReady) {
-        console.log('Calling table.reInitialize()...')
-        table.reInitialize()
+      if (!table.connected && !table.initialized && table.spawnBlocks) {
+        table.connect()
       }
     } else {
-      console.log('Minimized: ', table.roomId)
-      table.connector.closeSocket()
-      table.setConnected(false)
-      table.setInitialized(false)
+      table.disconnect()
     }
   }, [store.isAppMinimized])
 
@@ -131,20 +167,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   return (
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'}/>
-        <View style={styles.Animations}>
-          {blocks.renderBlocks()}
-          {DEBUG_USING_TESTS && points.renderTestPoints()}
-        </View>
+        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
+        <View style={styles.Animations}>{blocks.renderBlocks()}</View>
         <TouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
-          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
         <TouchableOpacity style={styles.ButtonChat} onPress={handleChatSidebar}>
-          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF}/>
+          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
       </View>
       {modals.renderModals()}
-      {DEBUG_USING_TESTS && tests.renderButtons()}
     </View>
   )
 })

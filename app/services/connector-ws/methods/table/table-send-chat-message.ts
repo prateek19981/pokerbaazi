@@ -4,17 +4,17 @@ async function sendChatMessage(this: TableConnector, roomId, message, gameType) 
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'ChatMessageRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'ChatMessageRequest', {
       message: message,
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
-    },
-  }
+    }
+  )
 
-  await this._socket.emitAsync('request', request)
+  return true
+
 }
 
 function chatMessageDetails(response) {
@@ -36,5 +36,5 @@ export default {
     triggerAction: 'ChatMessageResponse',
     mobxEventName: 'showChatMessage',
     processMethod: chatMessageDetails,
-  }],
+  }]
 }

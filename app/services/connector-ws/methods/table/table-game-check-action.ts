@@ -1,20 +1,19 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 import { TableConnector } from '../../connector'
 
 async function gameCheckAction(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'CheckRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'CheckRequest', {
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
+  )
 
-  await this._socket.emitAsync('request', request)
+  return true
 }
 
 export default {
@@ -27,5 +26,5 @@ export default {
     triggerAction: 'UserButtonActionResponse:Check',
     mobxEventName: 'stopSpinner',
     processMethod: null,
-  }],
+  }]
 }

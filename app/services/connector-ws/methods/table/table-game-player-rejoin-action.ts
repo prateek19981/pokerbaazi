@@ -1,5 +1,5 @@
 function getPlayerState(data) {
-  return { seatId: Number(data.tableIndex), status: 1 }
+  return { seatId: +data.tableIndex, status: 1 }
 }
 
 function getPostBlindStatus(data) {
@@ -20,5 +20,5 @@ export default {
     triggerAction: 'UserSeatActionResponse:backAction',
     mobxEventName: 'postBlindStatus',
     processMethod: getPostBlindStatus,
-  }],
+  }]
 }

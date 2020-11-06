@@ -13,7 +13,7 @@ const animateValue = new Animated.Value(0)
 const fadeValue = new Animated.Value(1)
 const AnimatedSvg = Animated.createAnimatedComponent(Svg)
 
-const PlaceholderView: React.FunctionComponent<PlaceholderProps> = props => {
+const PlaceholderView: React.FunctionComponent<PlaceholderProps> = (props) => {
   const {
     visible,
     placeholders,

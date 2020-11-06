@@ -85,15 +85,18 @@ export const PokerSetTables = observer(
     useImperativeHandle(ref, () => ({ showTourneyAlerts }))
 
     useEffect(() => {
-      if (store.AuthDetails.isLoggedIn) store.lobbyConnector.on('userTourneyTableList', handleTourneyStarting)
-      else store.lobbyConnector && store.lobbyConnector.removeListener('userTourneyTableList', handleTourneyStarting)
+      (async() => {
+        if (store.AuthDetails.isLoggedIn) {
+          store.lobbyConnector.on('userTourneyTableList', handleTourneyStarting)
+          const openTableIds = await store.PokerTables.fetchAutoOpenTables()
+          if (openTableIds && openTableIds.length)
+            RootNavigation.navigate('PokerTableMain', { openTableIds })
 
+        } else {
+          store.lobbyConnector && store.lobbyConnector.removeListener('userTourneyTableList', handleTourneyStarting)
+        }
+      })()
     }, [store.AuthDetails.isLoggedIn])
-
-    useEffect(() => {
-      const openTableIds = store.PokerTables.autoOpenTables
-      if (openTableIds && openTableIds.length) RootNavigation.navigate('PokerTableMain', { openTableIds })
-    }, [store.PokerTables.autoOpenTables])
 
     return null
 

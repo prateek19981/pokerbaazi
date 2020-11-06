@@ -1,4 +1,4 @@
-const userTourneyAllocatedTableHandler = response => {
+const userTourneyAllocatedTableHandler = (response) => {
   if (response) {
     return !(response.maxPlayers > 8) ? [{
       id: response.id + '',
@@ -20,5 +20,5 @@ export default {
     triggerAction: 'TournamentTableStartResponse',
     mobxEventName: 'userTourneyTableList',
     processMethod: userTourneyAllocatedTableHandler,
-  }],
+  }]
 }

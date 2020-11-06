@@ -4,9 +4,8 @@ async function updatePlayerNotes(this: TableConnector, userName, roomId, message
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'PlayerNotesRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'PlayerNotesRequest', {
       message: message,
       color: color,
       userName: userName,
@@ -17,17 +16,15 @@ async function updatePlayerNotes(this: TableConnector, userName, roomId, message
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
+  )
 
-  await this._socket.emitAsync('request', request)
+  return true
 }
 
 export function getPlayerNotes(response) {
   if (!response) return {}
 
-  return {
-    playerNotes: response.players,
-  }
+  return { playerNotes: response.players }
 }
 
 export default {
@@ -36,5 +33,5 @@ export default {
     triggerAction: 'PlayerNotesResponse',
     mobxEventName: 'updatePlayerNotes',
     processMethod: getPlayerNotes,
-  }],
+  }]
 }

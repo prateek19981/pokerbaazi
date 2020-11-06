@@ -30,7 +30,7 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
         </TouchableOpacity>
         <TouchableOpacity onPress={() => {
           navigation.goBack()
-          activeRoute === 'Tournaments' ? navigation.navigate('HomeTourneys') : navigation.replace('HomeTourneys')
+          activeRoute === 'Tournaments' ? navigation.navigate('HomeTourney') : navigation.replace('HomeTourney')
         }}>
           <Text style = {[styles.Text, activeRoute === 'Tournaments' && styles.ActiveText]} >Tournaments</Text>
         </TouchableOpacity>

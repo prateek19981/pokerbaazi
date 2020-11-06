@@ -7,27 +7,21 @@ import { hash } from '@utils'
 export const MAX_OPEN_TABLES = 3
 
 const pokerTableMainProps = {
-  allTablesReady: false,
-  autoOpenTables: types.maybeNull(types.array(PokerTableIdModel)),
+  // tablesReady: false,
   activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
 }
 
 const getTableHash = (table) => 'table-' + hash(`${table.roomId}-${table.tournamentId}-${table.serverId}-${table.lobbyId}`)
 
-const pokerTableMainActions = self => ({
+const pokerTableMainActions = (self) => ({
 
-  getAutoOpenTables: flow(function*() {
-    self.autoOpenTables = null
-    try {
-      self.autoOpenTables = yield self.env.lobbyConnector.getUserOpenTableList(1)
-    } catch (err) {
-      self.autoOpenTables = []
-    }
-    return self.autoOpenTables
+  fetchAutoOpenTables: flow(function*() {
+    try { return yield self.env.lobbyConnector.getUserOpenTableList(1) } catch (err) {}
+    return []
   }),
 
-  openTable: flow(function*(tableInfo: any) {
+  openTable: (tableInfo: any) => {
     const tableId = getTableHash(tableInfo)
     const existingTable = self.openTables.find(table => table.identifier === tableId)
     if (existingTable) return existingTable
@@ -48,7 +42,7 @@ const pokerTableMainActions = self => ({
     self.openTables.push(table)
     self.setActiveTable(table)
     return table
-  }),
+  },
 
   joinTable: flow(function*() {
     if (!self.canJoinTables) return null
@@ -90,30 +84,23 @@ const pokerTableMainActions = self => ({
   },
 
   setActiveTable: table => {
-    // self.activeTable = undefined
-    if (self.openTables.find(openTable => openTable.identifier === table.identifier)) {
-      self.activeTable = table
-      self.openTables.forEach(openTable => openTable.setShouldQueueEvents(openTable.identifier !== table.identifier))
+    if (self.activeTable !== table || self.activeTable.shouldQueueEvents) {
+      if (self.openTables.find(openTable => openTable.identifier === table.identifier)) {
+        self.activeTable = table
+        self.openTables.forEach(openTable => openTable.setShouldQueueEvents(openTable.identifier !== table.identifier))
+      }
     }
   },
 
-  // updateReady: (setValue = null) => {
-  //   const newValue = (setValue === null)
-  //     ? self.areAllTablesReady
-  //     : setValue
-  //   if (self.allTablesReady !== newValue) {
-  //     self.allTablesReady = newValue
-  //   }
-  // },
-
 })
 
-const pokerTableMainViews = self => ({
+const pokerTableMainViews = (self) => ({
 
-  get areAllTablesReady() {
+  // NOTE: Reactive updates DO NOT COUNT VALUES!
+  get shouldHideBlocker() {
     let result = !!self.openTables.length
     self.openTables.forEach((table: any) => {
-      result = result && table.isTableReady
+      result = result && table.hideBlocker
     })
     return result
   },

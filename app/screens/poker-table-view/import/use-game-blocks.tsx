@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState, useEffect } from 'react'
+import React, { useCallback, useRef, useState, useEffect, useMemo } from 'react'
 import { useStores } from '@models'
 import {
   BlockChatBubble,
@@ -33,7 +33,7 @@ export const useGameBlocks = (table, points) => {
   const onPlayerImagePress = useCallback(seatIdPressed => {
 
     if (seatIdPressed === table.seatId) {
-      const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
+      const seatInfo = Object.values(table.allSeatsInfo).find((user: any) => user.seatId === seatIdPressed)
       store.PokerModals.setShowOpponentModal({
         tableId: table.roomId + '',
         isOpponent: false,
@@ -42,10 +42,9 @@ export const useGameBlocks = (table, points) => {
         seatId: seatIdPressed,
       })
     } else {
-      const seatInfo = Object.values(table.seatInfoDataList).find((user: any) => user.seatId === seatIdPressed)
+      const seatInfo = Object.values(table.allSeatsInfo).find((user: any) => user.seatId === seatIdPressed)
       if (!seatInfo) {
         if (!table.isSeated) {
-
           if (table.lobbyId === 1) {
             store.PokerModals.setShowBuyIn({
               tableId: table.roomId,
@@ -64,30 +63,28 @@ export const useGameBlocks = (table, points) => {
         })
       }
     }
-  }, [table.seatInfoDataList])
+  }, [table.allSeatsInfo])
 
-  const renderBlocks = useCallback(() => {
-    return (
-      table.isTableReady && (
-        <>
-          <BlockMoveChips ref={blocks.moveChips} points={points}/>
-          <BlockOpenCards ref={blocks.openCards}/>
-          <BlockWinner ref={blocks.winner} points={points}/>
-          <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress}/>
-          <BlockTiming ref={blocks.timing} points={points}/>
-          <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress}/>
-          <BlockDealCards ref={blocks.dealCards} points={points}/>
-          <BlockDealer ref={blocks.dealer} points={points}/>
-          <BlockChatBubble ref={blocks.chatBubble} points={points}/>
-          <BlockEmoji ref={blocks.emoji} points={points}/>
-        </>
-      )
+  const cachedBlocks = useMemo(() => {
+    return table.connected && table.initialized && table.pointsReady && table.spawnBlocks && (
+      <>
+        <BlockMoveChips ref={blocks.moveChips} points={points} />
+        <BlockOpenCards ref={blocks.openCards} />
+        <BlockWinner ref={blocks.winner} points={points} />
+        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} />
+        <BlockTiming ref={blocks.timing} points={points} />
+        <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} />
+        <BlockDealCards ref={blocks.dealCards} points={points} />
+        <BlockDealer ref={blocks.dealer} points={points} />
+        <BlockChatBubble ref={blocks.chatBubble} points={points} />
+        <BlockEmoji ref={blocks.emoji} points={points} />
+      </>
     )
   }, [table.isTableReady])
 
   return {
     ...blocks,
-    renderBlocks,
+    renderBlocks: () => cachedBlocks
   }
 
 }

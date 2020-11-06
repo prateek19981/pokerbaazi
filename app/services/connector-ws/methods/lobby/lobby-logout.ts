@@ -1,23 +1,27 @@
 import { LobbyConnector } from '../../connector'
 
+function processLogout (this: LobbyConnector, data) {
+  this.emit('logout', data)
+}
+
 async function logout(this: LobbyConnector) {
+
   const session = this.getSession()
 
-  const request = {
-    type: 'LogoutRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'LogoutRequest', {
       userId: session.USER_ID,
       sessionId: session.SESSION_ID,
       gameType: 1,
-    },
-  }
+    }, [{
+      triggerAction: 'LogoutResponse',
+      mobxEventName: 'logout',
+      processMethod: processLogout,
+    }]
+  )
 
-  await this._socket.emitAsync('request', request)
-  this.closeSocket()
-}
+  return true
 
-function logoutResponseHandler(data) {
-  return data
 }
 
 export default {
@@ -25,6 +29,6 @@ export default {
   responseHandlers: [{
     triggerAction: 'LogoutResponse',
     mobxEventName: 'logout',
-    processMethod: logoutResponseHandler,
-  }],
+    processMethod: processLogout,
+  }]
 }

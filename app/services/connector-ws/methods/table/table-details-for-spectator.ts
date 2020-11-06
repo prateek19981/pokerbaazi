@@ -1,4 +1,4 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 
 function getNumberOfCards(res: any) {
   if (!res.details) return 0
@@ -8,7 +8,7 @@ function getNumberOfCards(res: any) {
   return cards.split(',').length
 }
 
-const getSeatIndices = res => {
+const getSeatIndices = (res) => {
   const indices = []
 
   for (const values in Object.values(res.details)) {
@@ -42,11 +42,11 @@ function getInitData(response) {
   return res
 }
 
-const flopValueHandler = response => {
+const flopValueHandler = (response) => {
   return { flopValue: 'preFlop' }
 }
 
-const getTotalPotInfo = response => {
+const getTotalPotInfo = (response) => {
   return { totalPotAmount: response.totalPotAmount }
 }
 
@@ -57,7 +57,7 @@ export default {
     processMethod: util.getSeatInfo,
   }, {
     triggerAction: 'SpectatorResponse',
-    mobxEventName: 'gameInitData',
+    mobxEventName: 'tableInitData',
     processMethod: getInitData,
   }, {
     triggerAction: 'SpectatorResponse',
@@ -66,15 +66,15 @@ export default {
   },
   {
     triggerAction: 'SpectatorResponse',
-    mobxEventName: 'totalPotInfo',
+    mobxEventName: 'potInfo',
     processMethod: getTotalPotInfo,
   }, {
     triggerAction: 'SpectatorResponse',
     mobxEventName: 'tableChips',
-    processMethod: util.getTableChips,
+    processMethod: util.getTableChipsDetails,
   }, {
     triggerAction: 'SpectatorResponse',
     mobxEventName: 'flopValue',
     processMethod: util.flopValueHandler,
-  }],
+  }]
 }

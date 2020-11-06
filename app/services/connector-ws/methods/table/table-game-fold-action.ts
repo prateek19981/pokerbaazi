@@ -1,20 +1,19 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 import { TableConnector } from '../../connector'
 
 async function gameFoldAction(this: TableConnector, roomId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'FoldRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'FoldRequest', {
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
+  )
 
-  await this._socket.emitAsync('request', request)
+  return true
 }
 
 export default {
@@ -27,5 +26,5 @@ export default {
     triggerAction: 'UserButtonActionResponse:Fold',
     mobxEventName: 'stopSpinner',
     processMethod: null,
-  }],
+  }]
 }

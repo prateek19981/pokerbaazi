@@ -1,23 +1,25 @@
 import { TableConnector } from '../../connector'
 
 let requestedSeatId = -1
+
 async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reserve) {
+
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
   requestedSeatId = seatId
 
-  const request = {
-    type: 'ReservedRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'ReservedRequest', {
       tableIndex: seatId,
       reserve: reserve,
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
+  )
 
-  await this._socket.emitAsync('request', request)
+  return true
+
 }
 
 function getReservedSeatDetails(response) {
@@ -76,5 +78,5 @@ export default {
     triggerAction: 'UserSeatActionResponse:reservedaction',
     mobxEventName: 'playerStateChange',
     processMethod: getPlayerState,
-  }],
+  }]
 }

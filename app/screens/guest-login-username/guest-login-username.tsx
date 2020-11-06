@@ -82,7 +82,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
     }
   }
 
-  const handleOnTextChange = text => {
+  const handleOnTextChange = (text) => {
     setEmailMobileUsername(text)
     setErrorMsgForEmailMobileUsername('')
   }

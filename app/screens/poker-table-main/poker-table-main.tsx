@@ -33,40 +33,54 @@ const BLOCKER_FADE_DURATION = 200
 
 const TABLE_INIT_MESSAGE = 'Initializing game table...'
 
-// Uncomment to debug re-rendering.
-// Remove all logs once resolved.
+// FIXME: Following scenarios should be supported:
+//   - Back to lobby
+//   - Switch table
+//   - Minimize/maximize
+//   - Disconnect
+//   - Force close
+//   - Live reload (IS_DEV)
+//   - Force reload (IS_DEV)
+
+// FIXME: Try eliminate excessive re-renders by:
+//   - by patching https://github.com/satya164/react-native-tab-view
+//   - by introducing a custom tab navigator (not part of the react navigation)
+//   - by optimizing shouldHideBlocker reactive behavior
+//     - use MobX's intercept (https://mobx.js.org/intercept-and-observe.html)
+//     - use a manually-updated custom reactive field (allows to eliminate 1-2 re-renders)
+// Uncomment to debug re-rendering. Remove all logs once resolved.
 const DEBUG_RERENDERS = false
 
 // - Enables MobX state tracing, shows what exactly triggers state updates
 // [mobx.trace] 'observer' tracing enabled
 // - Following is the very first render of out PokerTableMain = OK
-// 1604246764668 STARTING POKER-TABLE-MAIN:  {"canRender":false,"openTablesLength":0,"areAllTablesReady":false}
+// 1604246764668 STARTING POKER-TABLE-MAIN:  {"canRender":false,"openTablesLength":0,"shouldHideBlocker":false}
 // 1604246764669 Inside modals useMemo...
 // 1604246764669 Inside tables useMemo...
 // - Entering useEffect and opening all tables passed through params
 // 1604246764679 Mounting PokerTableMain...
 // 1604246764679 Opening tables:  [{"id":"103381","roomId":103381,"serverId":1,"tournamentId":417490,"gameType":1,"lobbyId":1,"serverURL":"prodcash.pokerbaazi.com:80","gameId":1}]
-// - Adding a table into openTables still triggers a re-render, since areAllTablesReady depends on it (openTables).
-// - Even though the return value of areAllTablesReady doesn't change, reactivity chain is still there!
-// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.areAllTablesReady'
+// - Adding a table into openTables still triggers a re-render, since shouldHideBlocker depends on it (openTables).
+// - Even though the return value of shouldHideBlocker doesn't change, reactivity chain is still there!
+// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.shouldHideBlocker'
 // 1604246764685 Showing blocker...
-// - Following excessive re-render comes directly from reactive updates of areAllTablesReady
-// 1604246764688 STARTING POKER-TABLE-MAIN:  {"canRender":false,"openTablesLength":1,"areAllTablesReady":false}
+// - Following excessive re-render comes directly from reactive updates of shouldHideBlocker
+// 1604246764688 STARTING POKER-TABLE-MAIN:  {"canRender":false,"openTablesLength":1,"shouldHideBlocker":false}
 // 1604246764689 Calling setCanRender(true)
 // - Following re-render comes from setCanRender(true) = OK
-// 1604246764689 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"areAllTablesReady":false}
+// 1604246764689 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"shouldHideBlocker":false}
 // 1604246764690 Inside modals useMemo...
 // 1604246764690 Rendering modals...
 // 1604246764690 Inside tables useMemo...
 // 1604246764690 Rendering tables...
-// 1604246764966 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"areAllTablesReady":false}
-// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.areAllTablesReady'
-// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.areAllTablesReady'
-// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.areAllTablesReady'
-// 1604246766156 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"areAllTablesReady":true}
+// 1604246764966 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"shouldHideBlocker":false}
+// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.shouldHideBlocker'
+// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.shouldHideBlocker'
+// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.shouldHideBlocker'
+// 1604246766156 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"shouldHideBlocker":true}
 // 1604246767416 Hiding blocker...
 // - Following re-render comes from `navigation.navigate(store.PokerTables.activeTable.identifier)`
-// 1604246767441 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"areAllTablesReady":true}
+// 1604246767441 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"shouldHideBlocker":true}
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
 
@@ -74,14 +88,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const navigation = useNavigation()
   const blockerRef = useRef(null)
 
-  const [canRender, setCanRender] = useState(0)
+  const [canRender, setCanRender] = useState(false)
 
   if (DEBUG_RERENDERS) {
     trace(true)
     console.log(Date.now(), '---> Rendering PokerTableMain: ', JSON.stringify({
       canRender,
       openTablesLength: store.PokerTables.openTables.length,
-      areAllTablesReady: store.PokerTables.areAllTablesReady,
+      shouldHideBlocker: store.PokerTables.shouldHideBlocker,
     }))
   }
 
@@ -126,9 +140,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
     const table = await store.PokerTables.joinTable()
 
-    if (table) {
-      setCanRender(Date.now())
-    } else {
+    if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
         onPress: () => blockerRef.current.hide(BLOCKER_FADE_DURATION)
       }])
@@ -150,11 +162,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       DEBUG_RERENDERS && console.log(Date.now(), 'Opening tables: ', JSON.stringify(openTableIds))
 
-      const openTables = await Promise.all(openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo)))
+      const openTables = openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo))
 
       DEBUG_RERENDERS && console.log(Date.now(), 'Calling setCanRender(true)')
 
-      setCanRender(Date.now())
+      setCanRender(true)
 
     })()
 
@@ -169,7 +181,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   useEffect(() => {
-    if (!store.PokerTables.areAllTablesReady) {
+    if (!store.PokerTables.shouldHideBlocker) {
       DEBUG_RERENDERS && console.log(Date.now(), 'Showing blocker...')
       blockerRef.current.show(0, TABLE_INIT_MESSAGE)
     } else {
@@ -179,7 +191,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         navigation.navigate(store.PokerTables.activeTable.identifier)
       })
     }
-  }, [store.PokerTables.areAllTablesReady])
+  }, [store.PokerTables.shouldHideBlocker])
 
   const modals = useMemo(() => {
     DEBUG_RERENDERS && console.log(Date.now(), 'Inside modals useMemo...')
@@ -201,7 +213,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const tables = useMemo(() => {
     DEBUG_RERENDERS && console.log(Date.now(), 'Inside tables useMemo...')
-    return !canRender ? null : (
+    return (!canRender || !store.PokerTables.openTables.length) ? null : (
       <>
         {DEBUG_RERENDERS && console.log(Date.now(), 'Rendering tables...')}
         <Tab.Navigator
@@ -224,7 +236,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         </Tab.Navigator>
       </>
     )
-  }, [canRender])
+  }, [canRender, store.PokerTables.openTables.length])
 
   return (
     <View style={styles.Container}>

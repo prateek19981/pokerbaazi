@@ -262,7 +262,7 @@ export const PlayerInfo = memo(
             </View>
           </View>
 
-          {/* TODO: Need to uncomment once we have data from server */}
+          {/* FIXME: Need to uncomment once we have data from server */}
           {/* <View style={styles.StatisticHeader}> */}
           {/*  <TouchableOpacity */}
           {/*    activeOpacity={1} */}

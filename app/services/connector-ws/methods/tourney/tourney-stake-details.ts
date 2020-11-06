@@ -1,4 +1,4 @@
-const getTourneyStakeDetails = response => {
+const getTourneyStakeDetails = (response) => {
   const data = response.tournamentStakeLevel
 
   const res: any = {
@@ -17,5 +17,5 @@ export default {
     triggerAction: 'TournamentInfoResponse',
     mobxEventName: 'tournamentStakeDetails',
     processMethod: getTourneyStakeDetails,
-  }],
+  }]
 }

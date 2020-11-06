@@ -108,7 +108,7 @@ export const PokerModalsModel = types
 
     setShowPokerMenu: (value) => { self.showPokerMenu = value ? {} : null },
 
-    setShowChatDrawer: (value) => { self.showChatDrawer = value ? {} : null },
+    setShowChatSidebar: (value) => { self.showChatDrawer = value ? {} : null },
 
     setShowMiniTourneyLobby: (value) => { self.showMiniTourneyLobby = value ? {} : null },
 
@@ -119,4 +119,5 @@ export const PokerModalsModel = types
     hideCommonModal: (tableId) => { self.showCommonModal.tableIdList = cast(self.showCommonModal.tableIdList.filter(id => tableId !== id)) },
 
     isCommonModalVisible: (tableId) => { return self.showCommonModal.tableIdList.includes(tableId) },
+
   }))

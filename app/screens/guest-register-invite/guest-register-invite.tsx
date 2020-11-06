@@ -27,24 +27,24 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
 
-  const handleTextChange = text => {
+  const handleTextChange = (text) => {
     setInviteCode(text)
     setErrorMsgForInviteCode('')
   }
 
-  const handleMobileChange = text => {
+  const handleMobileChange = (text) => {
     if (/^\d*$/.test(text)) {
       setMobile(text)
     }
     setErrorMsgForMobile('')
   }
 
-  const handleEmailTextChange = text => {
+  const handleEmailTextChange = (text) => {
     setEmail(text)
     setErrorMsgForEmail('')
   }
 
-  const handlePasswordChange = text => {
+  const handlePasswordChange = (text) => {
     setPassword(text)
     setErrorMsgForPassword('')
   }

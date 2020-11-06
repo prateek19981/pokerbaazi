@@ -1,11 +1,11 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 import { TableConnector } from '../../connector'
 
 export default {
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:AllIn',
-    mobxEventName: 'totalPotInfo',
-    processMethod: util.getTotalPotInfo,
+    mobxEventName: 'potInfo',
+    processMethod: util.getPotInfo,
   }, {
     triggerAction: 'UserButtonActionResponse:AllIn',
     mobxEventName: 'lastUserTurnDetails',
@@ -18,5 +18,5 @@ export default {
     triggerAction: 'UserButtonActionResponse:AllIn',
     mobxEventName: 'betChips',
     processMethod: util.getBetChips,
-  }],
+  }]
 }

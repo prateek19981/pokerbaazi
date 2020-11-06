@@ -1,4 +1,4 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 
 function getPostBlindStatus(response: any) {
   if (!response.autoPostBB) return 0
@@ -53,7 +53,7 @@ const getNumberOfCards = (gameType: number) => {
   }
 }
 
-const getSeatIndices = res => {
+const getSeatIndices = (res) => {
   const indices = []
   let cards = []
   let seatId
@@ -72,7 +72,7 @@ const getSeatIndices = res => {
   return { seatIndices: indices, numberOfCards: getNumberOfCards(1), userCards: cards, currentUserSeatId: seatId }
 }
 
-const getTotalPotInfo = response => {
+const getTotalPotInfo = (response) => {
   return { totalPotAmount: response.totalPotAmount }
 }
 
@@ -83,7 +83,7 @@ export default {
     processMethod: util.getSeatInfo,
   }, {
     triggerAction: 'StartGameResponse',
-    mobxEventName: 'gameInitData',
+    mobxEventName: 'tableInitData',
     processMethod: getInitData,
   }, {
     triggerAction: 'StartGameResponse',
@@ -91,15 +91,15 @@ export default {
     processMethod: getSeatIndices,
   }, {
     triggerAction: 'StartGameResponse',
-    mobxEventName: 'totalPotInfo',
+    mobxEventName: 'potInfo',
     processMethod: getTotalPotInfo,
   }, {
     triggerAction: 'StartGameResponse',
     mobxEventName: 'tableChips',
-    processMethod: util.getTableChips,
+    processMethod: util.getTableChipsDetails,
   }, {
     triggerAction: 'StartGameResponse',
     mobxEventName: 'flopValue',
     processMethod: util.flopValueHandler,
-  }],
+  }]
 }

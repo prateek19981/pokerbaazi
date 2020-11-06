@@ -1,7 +1,7 @@
 import { LobbyConnector } from '../../connector'
 import { hash } from '@utils'
 
-export const parseCashGameGroupListData = data => {
+export const parseCashGameGroupListData = (data) => {
   const result = []
   const source = data.cashGameGroupingDetails
   for (const coinType of Object.keys(source)) {
@@ -62,25 +62,25 @@ export function parseTourneyGroupListData(data) {
 async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
   const session = this.getSession()
 
-  const request = {
-    type: 'TableRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'TableRequest', {
       lobbyId: lobbyId,
       gameId: 0,
       gameType: gameType,
       sessionId: session.SESSION_ID,
       userId: session.USER_ID,
     },
-  }
-
-  const response = await this._socket.emitAsync('request', request)
+  )
 
   if (lobbyId === 1) {
-    this.emit('cashGameGroupListResponse', parseCashGameGroupListData(response.classObj))
+    // this.emit('cashGameGroupListResponse', parseCashGameGroupListData(response.classObj))
+    return parseCashGameGroupListData(response.classObj)
   } else if (lobbyId === 2) {
-    this.emit('tourneyGroupListResponse', parseTourneyGroupListData(response.classObj))
+    // this.emit('tourneyGroupListResponse', parseTourneyGroupListData(response.classObj))
+    return parseTourneyGroupListData(response.classObj)
   } else if (lobbyId === 10) this.emit('ofcGroupListResponse', response.classObj)
-  else this.emit('freeTourneyGroupListResponse', response.classObj)
+  return response.classObj
+  // else this.emit('freeTourneyGroupListResponse', response.classObj)
 }
 
 export default {

@@ -26,8 +26,8 @@ export const PokerModalGameTableStats: Component = observer(() => {
     })()
   }, [table, store.PokerModals.showGameStats.isVisible])
 
-  const { isSeated, roomSpecs } = table || {}
-  const time = roomSpecs && roomSpecs.antiBankingTime
+  const { isSeated, tableInfo } = table || {}
+  const time = tableInfo && tableInfo.antiBankingTime
 
   return (
     <PokerModalGameTableStatsComponent

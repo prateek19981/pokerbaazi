@@ -1,11 +1,8 @@
 const cancelReservedSeat = () => {
-  return {
-    isReserved: null,
-    reserveSeatActionMessage: null,
-  }
+  return { isReserved: null, reserveSeatActionMessage: null }
 }
 
-function getPlayerState(data) {
+const getPlayerState = (data) => {
   return { seatId: Number(data.tableIndex), status: 0 }
 }
 
@@ -18,5 +15,5 @@ export default {
     triggerAction: 'UserSeatActionResponse:reservedcancelaction',
     mobxEventName: 'playerStateChange',
     processMethod: getPlayerState,
-  }],
+  }]
 }

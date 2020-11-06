@@ -7,5 +7,5 @@ export default {
     triggerAction: 'ResetResponse',
     mobxEventName: 'resetGameTable',
     processMethod: resetGameTable,
-  }],
+  }]
 }

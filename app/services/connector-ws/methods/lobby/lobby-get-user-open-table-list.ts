@@ -1,6 +1,6 @@
 import { LobbyConnector } from '../../connector'
 
-const userOpenTableListHandler = response => {
+const userOpenTableListHandler = (response) => {
   if (response && response.tableDetails) {
     return response.tableDetails.map(table => ({
       id: table.tableId + '',
@@ -20,53 +20,16 @@ const userOpenTableListHandler = response => {
 async function getUserOpenTableList(this: LobbyConnector, gameType) {
   const session = this.getSession()
 
-  const request = {
-    type: 'userPlayedTableRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'userPlayedTableRequest', {
       sessionId: session.SESSION_ID,
       userId: session.USER_ID,
       gameType: gameType,
     },
-  }
+  )
 
-  const result = new Promise((resolve, reject) => {
+  return true
 
-    this._socket.emitAsync('request', request).catch()
-
-    let timeout = null
-
-    let autoResponseCount = 0
-    let userOpenTableList = []
-
-    const handler = (data) => {
-      autoResponseCount++
-      userOpenTableList = userOpenTableList.concat(data)
-      if (autoResponseCount >= 2) {
-        clearTimeout(timeout)
-        resolve(userOpenTableList)
-      }
-    }
-
-    const handleUserOpenTableList = handler
-    const handleUserOpenOfcTableList = handler
-
-    timeout = setTimeout(() => {
-
-      this.off('userOpenTableList', handleUserOpenTableList)
-      this.off('userOpenOfcTableList', handleUserOpenOfcTableList)
-
-      // TODO: Replace with a rejection once this is in prod.
-      // reject(new Error('Played table response not received!'))
-      resolve([])
-
-    }, 5000)
-
-    this.once('userOpenTableList', handleUserOpenTableList)
-    this.once('userOpenOfcTableList', handleUserOpenOfcTableList)
-
-  })
-
-  return result
 }
 
 export default {
@@ -79,5 +42,5 @@ export default {
     triggerAction: 'OfcCashGamePlayedTablesResponse',
     mobxEventName: 'userOpenOfcTableList',
     processMethod: userOpenTableListHandler,
-  }],
+  }]
 }

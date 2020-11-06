@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-const getTopUpAvailabilityData = response => {
+const getTopUpAvailabilityData = (response) => {
   if (!response) return {}
 
   return {
@@ -17,19 +17,21 @@ async function getUserTopUpAvailability(this: TableConnector, roomId, index, ove
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'TopupLoadRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'TopupLoadRequest', {
       tableIndex: index,
       override: override,
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
     },
-  }
+  )
 
-  const response = await this._socket.emitAsync('request', request)
+  // FIXME: Remove below events once integrated with poker-table-view model
+
   this.emit('topUpAvailability', getTopUpAvailabilityData(response.classObj))
+
+  return getTopUpAvailabilityData(response.classObj)
 }
 
 export default {
@@ -38,5 +40,5 @@ export default {
     triggerAction: 'topUpLoadResponse',
     mobxEventName: 'topUpAvailability',
     processMethod: getTopUpAvailabilityData,
-  }],
+  }]
 }

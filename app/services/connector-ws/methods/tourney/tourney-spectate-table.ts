@@ -4,9 +4,8 @@ async function spectateTable(this: TourneyConnector, tableId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'TournamentObserveTableRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'TournamentObserveTableRequest', {
       tournamentId: '',
       tableId: tableId,
       gameType: gameType,
@@ -14,9 +13,7 @@ async function spectateTable(this: TourneyConnector, tableId, gameType) {
       sessionId: session.SESSION_ID,
       userId: session.USER_ID,
     },
-  }
-
-  const response = await this._socket.emitAsync('request', request)
+  )
 
   if (response && response.classObj) {
     const table = response.classObj

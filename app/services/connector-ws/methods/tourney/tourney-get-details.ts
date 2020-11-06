@@ -45,8 +45,8 @@ function MainTourneyDetailsResponseHandler(data) {
     rank: ele.rank,
     walletAmount: ele.walletAmount,
     userName: ele.userName,
-    bountyAmount: ele.bountyAmount,
-    status: +ele.status,
+    bountyAmount: parseFloat(ele.bountyAmount),
+    status: parseInt(ele.status),
   }))
 
   const MainTourneyDetails: any = data.details
@@ -139,25 +139,24 @@ async function getDetails(this: TourneyConnector, tournamentId, serverId, gameTy
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const request = {
-    type: 'TournamentDetailsRequest',
-    classObj: {
+  const response = await this._socket.emitAsync(
+    'TournamentDetailsRequest', {
       tournamentId: tournamentId,
       gameType: gameType,
       userId: session.USER_ID,
       sessionId: session.SESSION_ID,
     },
-  }
+  )
 
-  const response = await this._socket.emitAsync('request', request)
-  this.emit('MainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response.classObj))
+  return MainTourneyDetailsResponseHandler(response.classObj)
+  // this.emit('mainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response.classObj))
 }
 
 export default {
   requestMethod: getDetails,
   responseHandlers: [{
     triggerAction: 'TournamentDetailsResponse',
-    mobxEventName: 'MainTourneyDetailsResponse',
+    mobxEventName: 'mainTourneyDetailsResponse',
     processMethod: MainTourneyDetailsResponseHandler,
-  }],
+  }]
 }

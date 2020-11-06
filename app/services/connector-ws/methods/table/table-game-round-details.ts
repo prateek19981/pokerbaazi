@@ -1,4 +1,4 @@
-import * as util from '../../utils/util-functions'
+import * as util from './utils'
 
 function getPotInfo(response) {
   if (!response) return {}
@@ -11,7 +11,7 @@ function getPotInfo(response) {
 function getHandStrengthDetails(response) {
   if (!response) return {}
 
-  // const getHandRankAndInfo = identifier => {
+  // const getHandRankAndInfo = (identifier) => {
   //   if (response.winType && response.winType.indexOf('|') === -1) {
   //     return response.winType
   //   } else {
@@ -20,7 +20,7 @@ function getHandStrengthDetails(response) {
   //   }
   // }
   //
-  // const getUserCards = id => {
+  // const getUserCards = (id) => {
   //   let res: any = []
   //   for (const key in Object.keys(response.otherDetails)) {
   //     if (response.otherDetails[key].userId === id) {
@@ -38,8 +38,8 @@ function getHandStrengthDetails(response) {
   //     handList.push({
   //       userBestHand: {
   //         userCards: getUserCards(id),
-  //         tableCards: response.dealerWinCards ? util.getBestHandOrTableCards('tableCards', response) : null,
-  //         bestHandCards: response.dealerCards ? util.getBestHandOrTableCards('bestHandCards', response) : null,
+  //         tableCards: response.dealerWinCards ? util.getBestHandOrTableCards(response, 'tableCards') : null,
+  //         bestHandCards: response.dealerCards ? util.getBestHandOrTableCards(response, 'bestHandCards') : null,
   //         handRank: getHandRankAndInfo('handRank'),
   //         handInfo: getHandRankAndInfo('handInfo'),
   //       },
@@ -61,7 +61,7 @@ function getDealerCardsDetails(response) {
   return { cards: resp }
 }
 
-const getFlopValue = response => {
+const getFlopValue = (response) => {
   if (!response) return { flopValue: 'preFlop' }
 
   return { flopValue: 'postFlop' }
@@ -88,5 +88,5 @@ export default {
     triggerAction: 'RoundResponse',
     mobxEventName: 'flopValue',
     processMethod: getFlopValue,
-  }],
+  }]
 }

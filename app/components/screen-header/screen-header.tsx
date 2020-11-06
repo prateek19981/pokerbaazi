@@ -9,7 +9,7 @@ import { styles } from './screen-header.styles'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
 
-const HeaderView: React.FunctionComponent<ScreenHeaderProps> = props => {
+const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const {
     containerStyle,
     title,
