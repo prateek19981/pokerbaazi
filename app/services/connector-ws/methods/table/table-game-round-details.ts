@@ -68,26 +68,17 @@ function getFlopValue(this: TableConnector, response) {
   return { flopValue: 'postFlop' }
 }
 
+function processRoundDetails(this: TableConnector, response) {
+  this.emit('collectTableChips', response)
+  this.emit('potInfo', getPotInfo.call(this, response))
+  this.emit('revealCards', getDealerCardsDetails.call(this, response))
+  this.emit('handStrengthDetails', getHandStrengthDetails.call(this, response))
+  this.emit('flopValue', getFlopValue.call(this, response))
+}
+
 export default {
   responseHandlers: [{
     triggerAction: 'RoundResponse',
-    mobxEventName: 'collectTableChips',
-    processMethod: null,
-  }, {
-    triggerAction: 'RoundResponse',
-    mobxEventName: 'potInfo',
-    processMethod: getPotInfo,
-  }, {
-    triggerAction: 'RoundResponse',
-    mobxEventName: 'revealCards',
-    processMethod: getDealerCardsDetails,
-  }, {
-    triggerAction: 'RoundResponse',
-    mobxEventName: 'handStrengthDetails',
-    processMethod: getHandStrengthDetails,
-  }, {
-    triggerAction: 'RoundResponse',
-    mobxEventName: 'flopValue',
-    processMethod: getFlopValue,
+    processMethod: processRoundDetails,
   }]
 }

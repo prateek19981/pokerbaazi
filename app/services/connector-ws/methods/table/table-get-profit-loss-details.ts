@@ -1,9 +1,12 @@
 import { TableConnector } from '../../connector'
 
-function getUserProfitLossDetails(this: TableConnector, response) {
-  if (!response.usersProfitLossList) return { userProfitList: [] }
+function processUserProfitLossDetails(this: TableConnector, response) {
+  const data = { userProfitList: [] }
+  if (response.usersProfitLossList) {
+    data.userProfitList = response.usersProfitLossList
+  }
+  this.emit('tableUsersProfitLoss', data)
 
-  return { userProfitList: response.usersProfitLossList }
 }
 
 async function getProfitLossDetails(this: TableConnector) {
@@ -17,12 +20,7 @@ async function getProfitLossDetails(this: TableConnector) {
       sessionId: session.SESSION_ID,
     }
   )
-
-  // FIXME: Remove below event once integrated with poker-table-view model
-
-  // this.emit('tableUsersProfitLoss', getUserProfitLossDetails(response.classObj))
-
-  // return getUserProfitLossDetails(response.classObj)
+  processUserProfitLossDetails.call(this, response.classObj)
 }
 
 export default {

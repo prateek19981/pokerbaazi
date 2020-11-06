@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-function getTopUpAvailabilityData(this: TableConnector, response) {
+function processTopUpAvailability(this: TableConnector, response) {
   const data = !response ? {} : {
     balance: this.parseInt(response.balance),
     topUpLoad: response.topupLoad,
@@ -26,11 +26,7 @@ async function getUserTopUpAvailability(this: TableConnector, index, override) {
     }
   )
 
-  // FIXME: Remove below events once integrated with poker-table-view model
-
-  // this.emit('topUpAvailability', getTopUpAvailabilityData(response.classObj))
-
-  // return processTopUpAvailability.call(this, response.classObj)
+  processTopUpAvailability.call(this, response.classObj)
 }
 
 export default {

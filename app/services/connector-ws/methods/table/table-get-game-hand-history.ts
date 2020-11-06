@@ -1,22 +1,22 @@
 import { TableConnector } from '../../connector'
 import * as util from './utils'
 
-function getGameHandHistoryDetails(this: TableConnector, response: any) {
-  if (!response || !response.data.hands) return {}
+function processGameHandHistoryDetails(this: TableConnector, response: any) {
+  const data: any = {}
+  if (response && response.data && response.data.hands) {
 
-  const handStrengthDetails: any = {}
-  const data: any = response.data.hands
-  for (const [key, value] of Object.entries(data)) {
-    const communityCards = util.splitCardsUtil.call(this, (value as any).communityCards.join())
-    const communityCardsRIT = util.splitCardsUtil.call(this, (value as any).communityCardsRIT.join())
-    const playerDetails = (value as any).playerDetails.map(player => {
-      const holeCards = util.splitCardsUtil.call(this, player.holeCards.join())
-      return { ...player, holeCards }
-    })
-    handStrengthDetails[key] = { ...(value as any), communityCards, communityCardsRIT, playerDetails }
+    data.handStrengthDetails = {}
+    for (const [key, value] of Object.entries(response.data.hands)) {
+      const communityCards = util.splitCardsUtil.call(this, (value as any).communityCards.join())
+      const communityCardsRIT = util.splitCardsUtil.call(this, (value as any).communityCardsRIT.join())
+      const playerDetails = (value as any).playerDetails.map(player => {
+        const holeCards = util.splitCardsUtil.call(this, player.holeCards.join())
+        return { ...player, holeCards }
+      })
+      data.handStrengthDetails[key] = { ...(value as any), communityCards, communityCardsRIT, playerDetails }
+    }
   }
-
-  return { handStrengthDetails }
+  this.emit('handHistoryResponse', data)
 }
 
 async function getGameHandHistory(this: TableConnector) {
@@ -30,8 +30,7 @@ async function getGameHandHistory(this: TableConnector) {
       sessionId: session.SESSION_ID,
     }
   )
-
-  // return getGameHandHistoryDetails(response.classObj)
+  processGameHandHistoryDetails.call(this, response.classObj)
 }
 
 export default {

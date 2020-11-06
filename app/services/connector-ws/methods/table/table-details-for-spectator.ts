@@ -54,31 +54,18 @@ function getTotalPotInfo(this: TableConnector, response: any) {
   return { totalPotAmount: this.parseInt(response.totalPotAmount) }
 }
 
+function processSpectatorDetails(this: TableConnector, response) {
+  this.emit('seatInfo', util.getSeatInfo.call(this, response))
+  this.emit('tableInitData', getTableData.call(this, response))
+  this.emit('dealCards', getSeatIndices.call(this, response))
+  this.emit('potInfo', getTotalPotInfo.call(this, response))
+  this.emit('tableChips', util.getTableChipsDetails.call(this, response))
+  this.emit('flopValue', flopValueHandler.call(this, response))
+}
+
 export default {
   responseHandlers: [{
     triggerAction: 'SpectatorResponse',
-    mobxEventName: 'seatInfo',
-    processMethod: util.getSeatInfo,
-  }, {
-    triggerAction: 'SpectatorResponse',
-    mobxEventName: 'tableInitData',
-    processMethod: getTableData,
-  }, {
-    triggerAction: 'SpectatorResponse',
-    mobxEventName: 'dealCards',
-    processMethod: getSeatIndices,
-  },
-  {
-    triggerAction: 'SpectatorResponse',
-    mobxEventName: 'potInfo',
-    processMethod: getTotalPotInfo,
-  }, {
-    triggerAction: 'SpectatorResponse',
-    mobxEventName: 'tableChips',
-    processMethod: util.getTableChipsDetails,
-  }, {
-    triggerAction: 'SpectatorResponse',
-    mobxEventName: 'flopValue',
-    processMethod: flopValueHandler,
+    processMethod: processSpectatorDetails,
   }]
 }

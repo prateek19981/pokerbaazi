@@ -20,18 +20,15 @@ function getAdvanceActionDetails(this: TableConnector, response) {
   }
 }
 
+function processTimeRemainDetails(this: TableConnector, response) {
+  this.emit('showSpinner', util.getRemainingTimeUserTurn.call(this, response))
+  this.emit('userTurnDetails', getUserTurnDetails.call(this, response))
+  this.emit('advancePlayerAction', getAdvanceActionDetails.call(this, response))
+}
+
 export default {
   responseHandlers: [{
     triggerAction: 'TimeRemainResponse',
-    mobxEventName: 'showSpinner',
-    processMethod: util.getRemainingTimeUserTurn,
-  }, {
-    triggerAction: 'TimeRemainResponse',
-    mobxEventName: 'userTurnDetails',
-    processMethod: getUserTurnDetails,
-  }, {
-    triggerAction: 'TimeRemainResponse',
-    mobxEventName: 'advancePlayerAction',
-    processMethod: getAdvanceActionDetails,
+    processMethod: processTimeRemainDetails,
   }]
 }

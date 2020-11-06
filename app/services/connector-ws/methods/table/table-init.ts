@@ -1,18 +1,7 @@
 import { TableConnector } from '../../connector'
 import * as util from './utils'
 
-async function init(this: TableConnector) {
-  const lobbyConnector = this.getLobbyConnector()
-  const session = lobbyConnector.getSession()
-
-  const response: any = await this.emitAsync(
-    'InitRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
-      messageId: -1,
-      sessionId: session.SESSION_ID,
-    }
-  )
+function processInitDetails(this: TableConnector, response) {
 
   const seatInfo = util.getSeatInfo.call(this, response)
   const tableInfo = util.getTableInfo.call(this, response)
@@ -48,30 +37,21 @@ async function init(this: TableConnector) {
   response.timerResponse && this.emit('showSpinner', timerDetails)
   response.sitOutCheckBox && this.emit('sitOutDetails', sitOutDetails)
 
-  // return {
-  //   seatInfo,
-  //   tableInfo,
-  //   tableInitData,
-  //   potInfo,
-  //   waitingList,
-  //   tableChips,
-  //   showStaticBackCards,
-  //   staticTableCards,
-  //   playerStateChange,
-  //   sitOutDetails,
-  //   dealCardsDetails,
-  //   timerDetails,
-  // }
+}
 
-  // getInitData.call(this, response.classObj)
+async function init(this: TableConnector) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
 
-  // return await this.waitAsync([
-  //   'seatInfo',
-  //   'tableInfo',
-  //   'tableInitData',
-  //   'potInfo',
-  //   'waitingList',
-  // ])
+  const response: any = await this.emitAsync(
+    'InitRequest', {
+      roomId: this._roomId,
+      gameType: this._gameType,
+      messageId: -1,
+      sessionId: session.SESSION_ID,
+    }
+  )
+  processInitDetails.call(this, response)
 }
 
 export default {

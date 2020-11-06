@@ -13,14 +13,14 @@ function getPostBlindStatus(this: TableConnector, data) {
   return { postBlindStatus: status, seatId: this.parseInt(data.tableIndex) }
 }
 
+function processUserBackAction(this: TableConnector, response) {
+  this.emit('playerStateChange', getPlayerState.call(this, response))
+  this.emit('postBlindStatus', getPostBlindStatus.call(this, response))
+}
+
 export default {
   responseHandlers: [{
     triggerAction: 'UserSeatActionResponse:backAction',
-    mobxEventName: 'playerStateChange',
-    processMethod: getPlayerState,
-  }, {
-    triggerAction: 'UserSeatActionResponse:backAction',
-    mobxEventName: 'postBlindStatus',
-    processMethod: getPostBlindStatus,
+    processMethod: processUserBackAction,
   }]
 }

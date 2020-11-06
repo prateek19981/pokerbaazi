@@ -191,26 +191,17 @@ function getOpenCards(this: TableConnector, response) {
   return { cards }
 }
 
+function processWinnerDetails(this: TableConnector, response) {
+  this.emit('collectTableChips', response)
+  this.emit('winnerBalance', getWinnerBalance.call(this, response))
+  this.emit('winnerInfo', getWinnerDetails.call(this, response))
+  this.emit('autoMuckCards', getAutoMuckCards.call(this, response))
+  this.emit('openCards', getOpenCards.call(this, response))
+}
+
 export default {
   responseHandlers: [{
     triggerAction: 'WinnerResponse',
-    mobxEventName: 'collectTableChips',
-    processMethod: null,
-  }, {
-    triggerAction: 'WinnerResponse',
-    mobxEventName: 'winnerBalance',
-    processMethod: getWinnerBalance,
-  }, {
-    triggerAction: 'WinnerResponse',
-    mobxEventName: 'winnerInfo',
-    processMethod: getWinnerDetails,
-  }, {
-    triggerAction: 'WinnerResponse',
-    mobxEventName: 'autoMuckCards',
-    processMethod: getAutoMuckCards,
-  }, {
-    triggerAction: 'WinnerResponse',
-    mobxEventName: 'openCards',
-    processMethod: getOpenCards,
+    processMethod: processWinnerDetails,
   }]
 }
