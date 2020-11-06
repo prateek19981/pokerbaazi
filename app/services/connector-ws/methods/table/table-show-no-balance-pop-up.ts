@@ -1,10 +1,14 @@
 import { TableConnector } from '../../connector'
 
 function getNoBalancePopUpDetails(this: TableConnector, response) {
-  return {
-    visible: !!response.showPopup,
-    time: this.parseString(response.remainingTime),
+  if (response) {
+    return {
+      visible: !!response.showPopup,
+      time: this.parseString(response.remainingTime),
+    }
   }
+
+  return {}
 }
 
 function processBurstPopup(this: TableConnector, response) {

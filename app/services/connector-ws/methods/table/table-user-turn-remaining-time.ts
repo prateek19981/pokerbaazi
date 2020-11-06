@@ -8,16 +8,18 @@ function getUserTurnDetails(this: TableConnector, response) {
 }
 
 function getAdvanceActionDetails(this: TableConnector, response) {
-  if (!response.playing) return null
+  if (response.playing) {
 
-  const { showList, roundMaxBet, tableIndex: seatId, playing } = response || {}
-  if (!showList) return { userAdvanceTurnOptions: {} }
+    const { showList, roundMaxBet, tableIndex: seatId, playing } = response || {}
+    if (!showList) return { userAdvanceTurnOptions: {} }
 
-  const { call, fold, advancedBetDetails } = showList
-  return {
-    userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId: seatId },
-    isPlaying: playing,
+    const { call, fold, advancedBetDetails } = showList
+    return {
+      userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId: seatId },
+      isPlaying: playing
+    }
   }
+  return null
 }
 
 export default {

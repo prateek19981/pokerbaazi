@@ -1,7 +1,7 @@
 import { LobbyConnector } from '../../connector'
 import { hash } from '@utils'
 
-export function parseCashGameGroupListData(data) {
+export function parseCashGameGroupListData(this: LobbyConnector, data) {
   const result = []
   const source = data.cashGameGroupingDetails
   for (const coinType of Object.keys(source)) {
@@ -13,7 +13,7 @@ export function parseCashGameGroupListData(data) {
     }
   }
 
-  return result.sort((a, b) => b.playersCount - a.playersCount)
+  return result.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
 }
 
 export function parseTourneyGroupListData(this: LobbyConnector, data) {

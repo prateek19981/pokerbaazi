@@ -19,7 +19,7 @@ function getReservedSeatDetails(this: TableConnector, response) {
     isReserved: !response.message,
     reserveSeatActionMessage: this.parseString(response.message),
     balance: this.parseInt(response.balance),
-    reserveTimer: response.message ? 0 : response.reservedTimer,
+    reserveTimer: response.message ? 0 : this.parseInt(response.reservedTimer),
     minBuyIn: this.parseInt(response.minBuyIn),
     maxBuyIn: this.parseInt(response.maxBuyIn),
     reservedSeatId: this.parseInt(response.tableIndex),
@@ -27,16 +27,16 @@ function getReservedSeatDetails(this: TableConnector, response) {
 }
 
 function getAutoPostBBDetails(this: TableConnector, response) {
-  if (!response) {
+  if (response) {
     return {
-      autoPostBB: null,
-      showAutoPostBB: null,
+      autoPostBB: response.autoPostBB,
+      showAutoPostBB: response.autoPostBBButtonClicked
     }
   }
 
   return {
-    autoPostBB: response.autoPostBB,
-    showAutoPostBB: response.autoPostBBButtonClicked,
+    autoPostBB: null,
+    showAutoPostBB: null,
   }
 }
 

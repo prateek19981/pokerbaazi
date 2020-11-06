@@ -1,8 +1,11 @@
 import { TableConnector } from '../../connector'
 
 export function getUserLeaveSeatDetails(this: TableConnector, response) {
-  if (!response) return {}
-  return { seatId: this.parseInt(response.tableIndex) }
+  if (response) {
+    return { seatId: this.parseInt(response.tableIndex) }
+  }
+
+  return {}
 }
 
 function processLeaveSeat(this: TableConnector, response) {

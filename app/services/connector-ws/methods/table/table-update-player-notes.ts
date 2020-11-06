@@ -1,9 +1,11 @@
 import { TableConnector } from '../../connector'
 
 function getPlayerNotes(this: TableConnector, response) {
-  if (!response) return {}
+  if (response) {
+    return { playerNotes: response.players }
+  }
 
-  return { playerNotes: response.players }
+  return {}
 }
 
 function processPlayerNotes(this: TableConnector, response) {

@@ -29,6 +29,6 @@ export default {
   requestMethod: gameCheckAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Check',
-    processMethod: processUserCheckAction,
+    processMethod: processUserCheckAction
   }]
 }

@@ -55,12 +55,13 @@ function getNumberOfCards(this: TableConnector, gameType: number) {
 }
 
 function getSeatIndices(this: TableConnector, res) {
-  const indices = []
-  let cards = []
+  const indices: number[] = []
+  let cards: string[] = []
   let seatId
 
   const tableIndex = this.parseInt(res.tableIndex)
   const userInfo: any = Object.values(res.details)
+
   for (const user of userInfo) {
     indices.push(this.parseInt(user.tableIndex))
     if (res.playing) {

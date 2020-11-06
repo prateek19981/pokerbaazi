@@ -31,6 +31,7 @@ function getTourneyStatus(this: TourneyConnector, type, coinType, isLateReg, sta
   else return 0
 }
 
+// @ts-ignore
 function processMainTourneyDetails(this: TourneyConnector, data) {
   if (!data) return {}
   const res: any = {}

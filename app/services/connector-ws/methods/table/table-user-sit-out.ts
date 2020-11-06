@@ -1,18 +1,19 @@
 import { TableConnector } from '../../connector'
 
 function getSitOutDetails(response) {
-  if (!response.sitOutCheckBox)
-    return { sitOutMap: null }
-
-  return {
-    sitOutMap: {
-      sitOutAll: !!response.sitOutCheckBox.sitOutAll,
-      sitOutTourney: !!response.sitOutCheckBox.sitOutTourney,
-      sitOutNextHand: !!response.sitOutCheckBox.sitOutNextHand,
-      sitOutNextBB: !!response.sitOutCheckBox.sitOutNextBB,
-      sitOutCash: !!response.sitOutCheckBox.sitOutCash,
-    },
+  if (response.sitOutCheckBox) {
+    return {
+      sitOutMap: {
+        sitOutAll: !!response.sitOutCheckBox.sitOutAll,
+        sitOutTourney: !!response.sitOutCheckBox.sitOutTourney,
+        sitOutNextHand: !!response.sitOutCheckBox.sitOutNextHand,
+        sitOutNextBB: !!response.sitOutCheckBox.sitOutNextBB,
+        sitOutCash: !!response.sitOutCheckBox.sitOutCash,
+      },
+    }
   }
+
+  return { sitOutMap: null }
 }
 
 function processSitOutDetails(this: TableConnector, response) {

@@ -1,16 +1,18 @@
 import { TableConnector } from '../../connector'
 
 function chatMessageDetails(this: TableConnector, response) {
-  if (!response) return {}
-
-  return {
-    userName: this.parseString(response.userName),
-    userId: this.parseInt(response.userId),
-    message: this.parseString(response.message),
-    chatBubble: response.chatBubble,
-    avatarNumber: this.parseInt(response.avatarNumber),
-    seatId: this.parseInt(response.tableIndex),
+  if (response) {
+    return {
+      userName: this.parseString(response.userName),
+      userId: this.parseInt(response.userId),
+      message: this.parseString(response.message),
+      chatBubble: response.chatBubble,
+      avatarNumber: this.parseInt(response.avatarNumber),
+      seatId: this.parseInt(response.tableIndex),
+    }
   }
+
+  return {}
 }
 
 function processChatMessages(this: TableConnector, response) {

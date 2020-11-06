@@ -1,9 +1,9 @@
 import { TableConnector } from '@services'
 
-function stateChangeHandler(this: TableConnector, data) {
+function stateChangeHandler(this: TableConnector, response) {
   return {
-    seatId: this.parseInt(data.tableIndex),
-    status: this.parseInt(data.status),
+    seatId: this.parseInt(response.tableIndex),
+    status: this.parseInt(response.status)
   }
 }
 

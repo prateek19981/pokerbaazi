@@ -1,15 +1,16 @@
 import { TableConnector } from '../../connector'
 
 const getWaitingList = (response) => {
-  if (!response) {
+  if (response) {
     return {
-      waitingListUserIds: [],
-      waitingListEnabled: false
+      waitingListUserIds: response.waitingListUserId,
+      waitingListEnabled: response.waitingListButton,
     }
   }
+
   return {
-    waitingListUserIds: response.waitingListUserId,
-    waitingListEnabled: response.waitingListButton,
+    waitingListUserIds: [],
+    waitingListEnabled: false
   }
 }
 

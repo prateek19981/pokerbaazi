@@ -1,5 +1,4 @@
 import * as util from './utils'
-import { TableConnector } from '../../connector'
 
 export default {
   responseHandlers: [{

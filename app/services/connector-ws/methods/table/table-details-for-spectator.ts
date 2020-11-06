@@ -4,7 +4,7 @@ import { TableConnector } from '@services'
 function getNumberOfCards(this: TableConnector, response: any) {
   if (response && response.details) {
     const details: any = Object.values(response.details)[0]
-    const cards: string = details.playersCards
+    const cards: string = this.parseString(details.playersCards)
     return cards.split(',').length
   }
 
@@ -13,11 +13,11 @@ function getNumberOfCards(this: TableConnector, response: any) {
 
 function getSeatIndices(this: TableConnector, response: any) {
   if (response && response.details) {
-    const indices = []
+    const indices: number[] = []
 
     const usersDetails: any = Object.values(response.details)
     for (const user of usersDetails) {
-      if (user.status === 0) {
+      if (this.parseInt(user.status) === 0) {
         indices.push(this.parseInt(user.tableIndex))
       }
     }

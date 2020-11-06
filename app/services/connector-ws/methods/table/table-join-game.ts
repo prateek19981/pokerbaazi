@@ -1,13 +1,15 @@
 import { TableConnector } from '../../connector'
 
 function getTableJoinInfo(this: TableConnector, response) {
-  if (!response) return {}
-
-  return {
-    seatId: this.parseInt(response.tableIndex),
-    isSeated: true,
-    ritCheckBox: response.ritCheckBox,
+  if (response) {
+    return {
+      seatId: this.parseInt(response.tableIndex),
+      isSeated: true,
+      ritCheckBox: response.ritCheckBox,
+    }
   }
+
+  return {}
 }
 
 function getUserJoinData(this: TableConnector, data) {
@@ -25,20 +27,20 @@ function getUserJoinData(this: TableConnector, data) {
   }
 }
 
-function stateChangeHandler(this: TableConnector, data) {
-  if (!data) return {}
-  return {
-    seatId: this.parseInt(data.tableIndex),
-    status: 0,
+function stateChangeHandler(this: TableConnector, response) {
+  if (response) {
+    return { seatId: this.parseInt(response.tableIndex), status: 0 }
   }
+
+  return {}
 }
 
 function getPostBlindStatus(this: TableConnector, response) {
-  if (!response) return null
-  return {
-    seatId: this.parseInt(response.tableIndex),
-    postBlindStatus: 1,
+  if (response) {
+    return { seatId: this.parseInt(response.tableIndex), postBlindStatus: 1 }
   }
+
+  return {}
 }
 
 function processUserJoinGame(this: TableConnector, response) {

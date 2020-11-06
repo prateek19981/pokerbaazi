@@ -1,9 +1,11 @@
 import { TableConnector } from '../../connector'
 
 function getUserProfitLossDetails(this: TableConnector, response) {
-  if (!response.usersProfitLossList) return { userProfitList: [] }
+  if (response.usersProfitLossList) {
+    return { userProfitList: response.usersProfitLossList }
+  }
 
-  return { userProfitList: response.usersProfitLossList }
+  return { userProfitList: [] }
 }
 
 async function getProfitLossDetails(this: TableConnector) {
