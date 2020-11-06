@@ -39,7 +39,7 @@ export const useGameBlocks = (table, points) => {
         isOpponent: false,
         isVisible: true,
         playerInfo: seatInfo,
-        seatId: seatIdPressed,
+        userSeatId: seatIdPressed,
       })
     } else {
       const seatInfo = Object.values(table.allSeatsInfo).find((user: any) => user.seatId === seatIdPressed)
@@ -49,7 +49,7 @@ export const useGameBlocks = (table, points) => {
             store.PokerModals.setShowBuyIn({
               tableId: table.roomId,
               isVisible: true,
-              seatId: seatIdPressed,
+              userSeatId: seatIdPressed,
             })
           }
         }
@@ -59,7 +59,7 @@ export const useGameBlocks = (table, points) => {
           isOpponent: true,
           isVisible: true,
           playerInfo: seatInfo,
-          seatId: seatIdPressed,
+          userSeatId: seatIdPressed,
         })
       }
     }

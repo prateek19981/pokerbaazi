@@ -1,5 +1,5 @@
 function getSitOutDetails(data) {
-  return { seatId: data.tableIndex, status: 3 }
+  return { userSeatId: data.tableIndex, status: 3 }
 }
 
 function setSitOutState() {
@@ -12,7 +12,7 @@ function getPostBlindStatus(data) {
   else if (data.autoPostBB && !data.autoPostBBButtonClicked) status = 1
   else status = 2
 
-  return { postBlindStatus: status, seatId: +data.tableIndex }
+  return { postBlindStatus: status, userSeatId: +data.tableIndex }
 }
 
 export default {

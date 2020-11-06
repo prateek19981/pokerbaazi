@@ -12,7 +12,7 @@ function getBlindState(response) {
 function getPlayerState(data) {
   // We set status = -2 because it will result in no badge on UI.
   // Need to do this because server send us unnecessary WaitBBStateResponse response
-  return { seatId: data.tableIndex, status: data.status ? -2 : 1 }
+  return { userSeatId: data.tableIndex, status: data.status ? -2 : 1 }
 }
 
 function processWaitBBState(this: TableConnector, response) {

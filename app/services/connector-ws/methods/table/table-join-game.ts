@@ -3,7 +3,7 @@ import { TableConnector } from '../../connector'
 const getTableJoinInfo = (response) => {
   if (!response) return {}
   return {
-    seatId: response.tableIndex,
+    userSeatId: response.tableIndex,
     isSeated: true,
     ritCheckBox: response.ritCheckBox,
   }
@@ -13,7 +13,7 @@ function getUserJoinData(data) {
   if (!data) return {}
 
   return {
-    seatId: data.tableIndex,
+    userSeatId: data.tableIndex,
     caption: 'WaitForBB',
     balance: data.tempBetBalance,
     userName: data.userName,
@@ -27,7 +27,7 @@ function getUserJoinData(data) {
 function stateChangeHandler(data) {
   if (!data) return {}
   return {
-    seatId: data.tableIndex,
+    userSeatId: data.tableIndex,
     status: 0,
   }
 }
@@ -35,7 +35,7 @@ function stateChangeHandler(data) {
 const getPostBlindStatus = (response) => {
   if (!response) return null
   return {
-    seatId: response.tableIndex,
+    userSeatId: response.tableIndex,
     postBlindStatus: 1,
   }
 }

@@ -5,7 +5,7 @@ export default async function reserveSeatRequest(seatId, reserveAnySeat, reserve
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
-      seatId: seatId,
+      userSeatId: seatId,
       reserveAnySeat: reserveAnySeat,
       reserve: reserve,
     })

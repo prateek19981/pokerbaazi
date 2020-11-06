@@ -3,7 +3,7 @@ const cancelReservedSeat = () => {
 }
 
 const getPlayerState = (data) => {
-  return { seatId: Number(data.tableIndex), status: 0 }
+  return { userSeatId: Number(data.tableIndex), status: 0 }
 }
 
 export default {

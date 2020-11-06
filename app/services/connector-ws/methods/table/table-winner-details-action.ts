@@ -10,7 +10,7 @@ function getWinnerBalance(res) {
     for (const value in Object.values(res.otherDetails)) {
       if (indices.indexOf(res.otherDetails[value].tableIndex + '') !== -1) {
         seatInfo.push({
-          seatId: Number(res.otherDetails[value].tableIndex),
+          userSeatId: Number(res.otherDetails[value].tableIndex),
           amount: res.otherDetails[value].tempBetBalance,
         })
       }
@@ -79,7 +79,7 @@ function getWinnerDetails(response) {
     const profit = getActualWinAmount()[index] ? getActualWinAmount()[index] : getActualWinAmount()[0]
     const seatId = getSeatId(Number(id), response)
     winnerList.push({
-      seatId,
+      seatId: userSeatId,
       balance: getUserBalance(seatId),
       userBestHand: {
         userCards: getUserCards(Number(id), response),
@@ -108,7 +108,7 @@ function getWinnerDetails(response) {
   winnerDataList.forEach(potWinnerDetails => {
     potWinnerDetails.winnerDetails.winnerList.forEach(user => {
       winnerInformation.push({
-        seatId: user.seatId,
+        userSeatId: user.seatId,
         profit: user.actualWinAmount,
         winAmount: user.winAmountFromPot,
         balance: user.balance,
@@ -135,7 +135,7 @@ function getAutoMuckCards(response) {
     ) {
       res = util.splitCardsUtil(response.otherDetails[key].playersCards)
       userCards.push({
-        seatId: response.otherDetails[key].tableIndex,
+        userSeatId: response.otherDetails[key].tableIndex,
         userCards: res,
       })
     }
@@ -148,7 +148,7 @@ const getUserShowCards = (response) => {
   if (!response.showCardDetails) return null
 
   return Object.entries(response.showCardDetails).map(user => {
-    return { cards: util.splitCardsUtil(user[1]), seatId: getSeatId(Number(user[0]), response) }
+    return { cards: util.splitCardsUtil(user[1]), userSeatId: getSeatId(Number(user[0]), response) }
   })
 }
 
@@ -160,7 +160,7 @@ const getOpenCards = (response) => {
 
   winnerInfo.forEach(info => {
     cards.push({
-      seatId: info.seatId,
+      userSeatId: info.seatId,
       userCards: info.userCards,
       winCards: info.winCards,
     })
@@ -168,7 +168,7 @@ const getOpenCards = (response) => {
 
   userCards.forEach(info => {
     cards.push({
-      seatId: info.seatId,
+      userSeatId: info.seatId,
       userCards: info.userCards,
       winCards: [],
     })
@@ -177,7 +177,7 @@ const getOpenCards = (response) => {
   showCards &&
     showCards.forEach(info => {
       cards.push({
-        seatId: info.seatId,
+        userSeatId: info.userSeatId,
         userCards: info.cards,
         winCards: [],
       })

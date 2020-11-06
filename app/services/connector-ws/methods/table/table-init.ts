@@ -30,7 +30,7 @@ async function init(this: TableConnector, roomId, tournamentId, serverId, gameTy
   const allTableCards = [...ritTableCards, ...nonRitTableCards]
   const staticTableCards = response.spectators && response.spectators.dealerCards ? { cards: allTableCards } : null
 
-  const playerStateChange = response.playerInGame ? { seatId: parseInt(response.tableIndex), status: 0 } : null
+  const playerStateChange = response.playerInGame ? { userSeatId: parseInt(response.tableIndex), status: 0 } : null
 
   // FIXME: Remove all events below once integrated with poker-table-view model.
 

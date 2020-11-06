@@ -14,7 +14,7 @@ function getAdvanceActionDetails(response) {
 
   const { call, fold, advancedBetDetails } = showList
   return {
-    userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId },
+    userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId: userSeatId },
     isPlaying: playing,
   }
 }

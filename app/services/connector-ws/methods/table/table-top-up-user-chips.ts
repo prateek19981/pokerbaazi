@@ -7,7 +7,7 @@ function getTopUpDetails(response) {
     addedChips: response.addedChip,
     balance: response.balance,
     topUpMessage: response.message,
-    seatId: Number(response.tableIndex),
+    userSeatId: Number(response.tableIndex),
   }
 }
 

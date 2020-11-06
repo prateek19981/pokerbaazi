@@ -1,5 +1,5 @@
 function getPlayerState(data) {
-  return { seatId: +data.tableIndex, status: 1 }
+  return { userSeatId: +data.tableIndex, status: 1 }
 }
 
 function getPostBlindStatus(data) {
@@ -8,7 +8,7 @@ function getPostBlindStatus(data) {
   else if (data.autoPostBB && !data.autoPostBBButtonClicked) status = 1
   else status = 2
 
-  return { postBlindStatus: status, seatId: +data.tableIndex }
+  return { postBlindStatus: status, userSeatId: +data.tableIndex }
 }
 
 export default {

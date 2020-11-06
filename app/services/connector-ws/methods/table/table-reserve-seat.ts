@@ -41,7 +41,7 @@ function getAutoPostBBDetails(response) {
 }
 
 function getPlayerState(data) {
-  return { seatId: data.tableIndex, status: 4 }
+  return { userSeatId: data.tableIndex, status: 4 }
 }
 
 function processReserveSeatAction(this: TableConnector, response) {

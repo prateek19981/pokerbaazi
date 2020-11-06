@@ -1,6 +1,6 @@
 function stateChangeHandler(data) {
   return {
-    seatId: data.tableIndex,
+    userSeatId: data.tableIndex,
     status: data.status,
   }
 }

@@ -77,7 +77,7 @@ export const getSeatInfo = (response: any) => {
       if (seatId === -1) continue
       const cards = responseSeatInfo[user].playersCards
       resultSeatInfo[seatId] = {
-        seatId,
+        seatId: userSeatId,
         balance: responseSeatInfo[user].tempBetBalance,
         userName: responseSeatInfo[user].userName,
         caption: getCaption(responseSeatInfo[user]),
@@ -101,7 +101,7 @@ export const getTableChipsDetails = (response: any) => {
     Object.keys(response.details).forEach(key => {
       if (+response.details[key].betAmount) {
         chipsInfo[key] = {
-          seatId: +response.details[key].tableIndex,
+          userSeatId: +response.details[key].tableIndex,
           amount: +response.details[key].betAmount,
         }
       }
@@ -126,7 +126,7 @@ export const getUserActionDetails = (response: any) => {
   if (!response) return {}
 
   return {
-    seatId: Number(response.tableIndex),
+    userSeatId: Number(response.tableIndex),
     lastUserTurnAction: response.actionPerformed.toLowerCase(),
     balance: Number(response.tempBetBalance),
     betAmount: response.betAmount,
@@ -181,7 +181,7 @@ export const getBestHandOrTableCards = (response: any, identifier) => {
 export const getBetChips = (response: any) => {
   if (!response) return {}
   return {
-    seatId: response.tableIndex,
+    userSeatId: response.tableIndex,
     betAmount: response.betAmount,
     balance: response.tempBetBalance,
   }
@@ -280,7 +280,7 @@ export const getTableInitData = (response: any) => {
         gameId: response.gameId,
         tableId: response.roomId,
       },
-      seatId: response.tableIndex,
+      userSeatId: response.tableIndex,
       isSeated: response.tableIndex !== -1,
       isPlaying: response.playing,
       dealerSeatId: getDealerSeatId(response),
@@ -321,7 +321,7 @@ export const getTableChips = (response: any) => {
       // FIXME: Use same code style across all files: field mapping and type conversion
       const amount = parseInt(chipsInfoResponse[key].betAmount)
       const seatId = parseInt(chipsInfoResponse[key].tableIndex)
-      if (amount) chipsInfoResult[key] = { seatId, amount }
+      if (amount) chipsInfoResult[key] = { seatId: userSeatId, amount }
     })
 
     return chipsInfoResult

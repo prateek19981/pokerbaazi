@@ -6,7 +6,7 @@ function getFlipCardsDetails(response) {
   const cards = Object.values(response.flipPlayerCards).map((user: any) => {
     return {
       userCards: util.splitCardsUtil(user.playersCards),
-      seatId: Number(user.tableIndex),
+      userSeatId: Number(user.tableIndex),
     }
   })
   return { cards }

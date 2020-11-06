@@ -9,7 +9,7 @@ function chatMessageDetails(response) {
     message: response.message,
     chatBubble: response.chatBubble,
     avatarNumber: response.avatarNumber,
-    seatId: response.tableIndex,
+    userSeatId: response.tableIndex,
   }
 }
 
