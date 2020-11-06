@@ -23,8 +23,8 @@ async function sendChatMessage(this: TableConnector, message) {
 
   const response: any = await this.emitAsync(
     'ChatMessageRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       message: message,
       sessionId: session.SESSION_ID,
     }, [{

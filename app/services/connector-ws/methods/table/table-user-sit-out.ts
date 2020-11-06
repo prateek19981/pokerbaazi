@@ -25,8 +25,8 @@ async function userSitOut(this: TableConnector, sitOut, type) {
 
   const response: any = await this.emitAsync(
     'SitoutRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       sitOut: sitOut,
       type: type,
       sessionId: session.SESSION_ID

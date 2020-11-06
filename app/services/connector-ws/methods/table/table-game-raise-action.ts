@@ -2,10 +2,10 @@ import * as util from './utils'
 import { TableConnector } from '../../connector'
 
 function processUserRaiseAction(this: TableConnector, data) {
-  this.emit('potInfo', util.getPotInfo(data))
-  this.emit('lastUserTurnDetails', util.getUserActionDetails(data))
+  this.emit('potInfo', util.getPotInfo.call(this, data))
+  this.emit('lastUserTurnDetails', util.getUserActionDetails.call(this, data))
   this.emit('stopSpinner', null)
-  this.emit('betChips', util.getBetChips(data))
+  this.emit('betChips', util.getBetChips.call(this, data))
 }
 
 async function gameRaiseAction(this: TableConnector, betAmount) {
@@ -14,8 +14,8 @@ async function gameRaiseAction(this: TableConnector, betAmount) {
 
   const response: any = await this.emitAsync(
     'RaiseRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       betAmount: betAmount,
       sessionId: session.SESSION_ID,
     }, [{

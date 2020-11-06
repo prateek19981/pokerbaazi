@@ -21,8 +21,8 @@ async function topUpUserChips(this: TableConnector, topUpAmount) {
 
   const response: any = await this.emitAsync(
     'TopupRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       topupAmount: topUpAmount,
       sessionId: session.SESSION_ID,
     }, [{

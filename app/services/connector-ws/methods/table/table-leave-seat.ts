@@ -15,8 +15,8 @@ async function leaveSeat(this: TableConnector, seatId) {
 
   const response: any = await this.emitAsync(
     'StandRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       isButtonTrigger: 1,
       tableIndex: seatId,
       sessionId: session.SESSION_ID,

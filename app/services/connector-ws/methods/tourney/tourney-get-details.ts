@@ -36,69 +36,69 @@ function processMainTourneyDetails(this: TourneyConnector, data) {
   const res: any = {}
 
   res.prizeList = data.tournamentPriceList.map(ele => ({
-    label: ele.lable,
+    label: this.parseString(ele.lable),
     visible: ele.visible === 'true',
-    value: String(ele.value),
+    value: this.parseString(ele.value),
   }))
 
   res.playerEntriesList = data.tournamentPlayerList.map(ele => ({
-    rank: ele.rank,
-    walletAmount: ele.walletAmount,
-    userName: ele.userName,
+    rank: this.parseInt(ele.rank),
+    walletAmount: this.parseFloat(ele.walletAmount),
+    userName: this.parseString(ele.userName),
     bountyAmount: parseFloat(ele.bountyAmount),
     status: parseInt(ele.status),
   }))
 
   const MainTourneyDetails: any = data.details
 
-  res.description = MainTourneyDetails.tournmentDesc
-  res.prizeAmount = MainTourneyDetails.tournmentPrize
-  res.reEntries = MainTourneyDetails.tournmentRebuyInCount
-  res.status = MainTourneyDetails.tournmentStatus
+  res.description = this.parseString(MainTourneyDetails.tournmentDesc)
+  res.prizeAmount = this.parseFloat(MainTourneyDetails.tournmentPrize)
+  res.reEntries = this.parseInt(MainTourneyDetails.tournmentRebuyInCount)
+  res.status = this.parseInt(MainTourneyDetails.tournmentStatus)
   res.buyIn = this.parseInt(MainTourneyDetails.tournmentBuyIn)
   res.startingStake = this.parseInt(MainTourneyDetails.startingStake)
   res.averageStake = this.parseInt(MainTourneyDetails.averageStake)
   res.breakIn = this.parseInt(MainTourneyDetails.nextBreak)
-  res.currentLevel = MainTourneyDetails.currentLevel
-  res.lateRegEndTime = MainTourneyDetails.lateRegEndTime
+  res.currentLevel = this.parseInt(MainTourneyDetails.currentLevel)
+  res.lateRegEndTime = this.parseString(MainTourneyDetails.lateRegEndTime)
   res.regButtonType = this.parseInt(MainTourneyDetails.tournmentRegButtonType)
-  res.regStartTime = MainTourneyDetails.regStartTime
-  res.tourneyStartTime = MainTourneyDetails.tournmentStartTime
-  res.lateRegEndLevel = MainTourneyDetails.lateRegEndLevel
+  res.regStartTime = this.parseString(MainTourneyDetails.regStartTime)
+  res.tourneyStartTime = this.parseString(MainTourneyDetails.tournmentStartTime)
+  res.lateRegEndLevel = this.parseInt(MainTourneyDetails.lateRegEndLevel)
   res.tourneyStatus = getTourneyStatus.call(this, data.registerType, MainTourneyDetails.tournmentCoinType, data.lateRegAvailable, MainTourneyDetails.tournmentStatus, data.joinNow)
   res.smallestStake = this.parseInt(MainTourneyDetails.smallestStake)
   res.largestStake = this.parseInt(MainTourneyDetails.largestStake)
-  res.nextLevel = MainTourneyDetails.nextLevel
-  res.entrants = MainTourneyDetails.tournmentRegPlayerCount
-  res.tourneyName = MainTourneyDetails.tournmentName
-  res.isBounty = !!this.parseInt(MainTourneyDetails.bountyTournament)
+  res.nextLevel = this.parseInt(MainTourneyDetails.nextLevel)
+  res.entrants = this.parseInt(MainTourneyDetails.tournmentRegPlayerCount)
+  res.tourneyName = this.parseString(MainTourneyDetails.tournmentName)
+  res.isBounty = !!MainTourneyDetails.bountyTournament
   res.lateRegAvailable = data.lateRegAvailable
 
-  MainTourneyDetails.nextLevelIn && (res.nextLevelIn = MainTourneyDetails.nextLevelIn)
+  MainTourneyDetails.nextLevelIn && (res.nextLevelIn = this.parseInt(MainTourneyDetails.nextLevelIn))
 
   data.tournamentTablesList &&
   (res.tableList = data.tournamentTablesList.map(el => ({
-    playerCount: el.currentPlayersCount,
-    status: el.status,
-    maxStake: el.largestStake,
-    minStake: el.smallestStake,
-    tournamentId: el.tournamentId,
-    tableId: el.tableId,
-    tableName: el.tableName,
+    playerCount: this.parseInt(el.currentPlayersCount),
+    status: this.parseInt(el.status),
+    maxStake: this.parseInt(el.largestStake),
+    minStake: this.parseInt(el.smallestStake),
+    tournamentId: this.parseInt(el.tournamentId),
+    tableId: this.parseInt(el.tableId),
+    tableName: this.parseString(el.tableName),
   })))
 
   if (data.childTournamentDetails) {
     res.satelliteTourneyList = data.childTournamentDetails.map(ele => ({
-      tourneyPlayerCount: ele.tournamentPlayerCount,
-      tourneyWinAmount: ele.tournamentWinAmount,
-      tourneyStatus: ele.tournamentStatus,
-      buyIn: ele.buyIn,
-      entryFee: ele.entryFee,
-      tourneyName: ele.tournamentName,
-      tourneyStartTime: ele.tournamentStartTime,
-      serverURL: ele.serverURL,
-      serverId: ele.serverId,
-      tourneyId: ele.id,
+      tourneyPlayerCount: this.parseInt(ele.tournamentPlayerCount),
+      tourneyWinAmount: this.parseFloat(ele.tournamentWinAmount),
+      tourneyStatus: this.parseInt(ele.tournamentStatus),
+      buyIn: this.parseInt(ele.buyIn),
+      entryFee: this.parseFloat(ele.entryFee),
+      tourneyName: this.parseString(ele.tournamentName),
+      tourneyStartTime: this.parseString(ele.tournamentStartTime),
+      serverURL: this.parseString(ele.serverURL),
+      serverId: this.parseInt(ele.serverId),
+      tourneyId: this.parseInt(ele.id),
     }))
     res.satelliteTourneyCount = data.childTournamentDetails.length
   } else res.satelliteTourneyList = []
@@ -107,9 +107,9 @@ function processMainTourneyDetails(this: TourneyConnector, data) {
 
   if (winnerList) {
     res.winnerList = winnerList.map(ele => ({
-      rank: ele.rank,
-      playerName: ele.userName,
-      winAmount: ele.prizeDetails,
+      rank: this.parseInt(ele.rank),
+      playerName: this.parseString(ele.userName),
+      winAmount: this.parseFloat(ele.prizeDetails),
     }))
   } else res.winnerList = null
 
@@ -117,16 +117,16 @@ function processMainTourneyDetails(this: TourneyConnector, data) {
 
   if (data.parentTournamentDetails) {
     res.parentTourneyDetails.push({
-      tourneyPlayerCount: data.parentTournamentDetails.tournamentPlayerCount,
-      tourneyWinAmount: data.parentTournamentDetails.tournamentWinAmount,
-      tourneyStatus: data.parentTournamentDetails.tournamentStatus,
-      buyIn: data.parentTournamentDetails.buyIn,
-      entryFee: data.parentTournamentDetails.entryFee,
-      tourneyName: data.parentTournamentDetails.tournamentName,
-      tourneyStartTime: data.parentTournamentDetails.tournamentStartTime,
-      serverURL: data.parentTournamentDetails.serverURL,
-      serverId: data.parentTournamentDetails.serverId,
-      tourneyId: data.parentTournamentDetails.id,
+      tourneyPlayerCount: this.parseInt(data.parentTournamentDetails.tournamentPlayerCount),
+      tourneyWinAmount: this.parseFloat(data.parentTournamentDetails.tournamentWinAmount),
+      tourneyStatus: this.parseInt(data.parentTournamentDetails.tournamentStatus),
+      buyIn: this.parseInt(data.parentTournamentDetails.buyIn),
+      entryFee: this.parseFloat(data.parentTournamentDetails.entryFee),
+      tourneyName: this.parseString(data.parentTournamentDetails.tournamentName),
+      tourneyStartTime: this.parseString(data.parentTournamentDetails.tournamentStartTime),
+      serverURL: this.parseString(data.parentTournamentDetails.serverURL),
+      serverId: this.parseInt(data.parentTournamentDetails.serverId),
+      tourneyId: this.parseInt(data.parentTournamentDetails.id),
     })
   }
 
@@ -146,6 +146,7 @@ async function getDetails(this: TourneyConnector, tournamentId, gameType) {
       sessionId: session.SESSION_ID,
     }
   )
+
   processMainTourneyDetails.call(this, response.classObj)
   // this.emit('mainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response.classObj))
 }

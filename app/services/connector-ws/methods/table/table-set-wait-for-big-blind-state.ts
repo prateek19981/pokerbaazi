@@ -26,8 +26,8 @@ async function setWaitForBigBlindState(this: TableConnector, status, seatId) {
 
   const response: any = await this.emitAsync(
     'WaitBBStateRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       tableIndex: seatId,
       status: status ? 1 : 0,
       autoPostBBCheckBox: true,

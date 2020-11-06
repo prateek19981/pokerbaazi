@@ -23,8 +23,8 @@ async function joinWaitingList(this: TableConnector, gameType, add) {
 
   const response: any = await this.emitAsync(
     'WaitingListRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       add: add,
       sessionId: session.SESSION_ID,
     }, [{

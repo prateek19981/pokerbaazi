@@ -10,8 +10,8 @@ async function setWaitForBigBlindTurn(this: TableConnector, bbTarget) {
 
   const response: any = await this.emitAsync(
     'BBTargetRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       bbTarget: bbTarget ? 1 : 0,
       sessionId: session.SESSION_ID,
     }

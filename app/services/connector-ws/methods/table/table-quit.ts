@@ -10,8 +10,8 @@ async function quit(this: TableConnector) {
 
   const response: any = await this.emitAsync(
     'QuitTableRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       sessionId: session.SESSION_ID,
     }
   )

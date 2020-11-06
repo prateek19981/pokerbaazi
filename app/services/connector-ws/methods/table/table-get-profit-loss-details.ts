@@ -15,8 +15,8 @@ async function getProfitLossDetails(this: TableConnector) {
 
   const response: any = await this.emitAsync(
     'UsersProfitLossRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       sessionId: session.SESSION_ID,
     }
   )

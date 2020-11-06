@@ -20,19 +20,19 @@ function getInitData(this: TableConnector, response) {
   }
 
   const res: any = {}
-
-  for (const entries in Object.keys(response.details)) {
-    if (response.details[entries].d === true) {
-      res.dealerSeatId = this.parseInt(response.details[entries].tableIndex)
+  const userInfo: any = Object.keys(response.details)
+  for (const user of userInfo) {
+    if (user.d === true) {
+      res.dealerSeatId = this.parseInt(user.tableIndex)
     }
-    if (response.details[entries].sb === true) {
-      res.smallBlindSeatId = this.parseInt(response.details[entries].tableIndex)
+    if (user.sb === true) {
+      res.smallBlindSeatId = this.parseInt(user.tableIndex)
     }
-    if (response.details[entries].bb === true) {
-      res.bigBlindSeatId = this.parseInt(response.details[entries].tableIndex)
+    if (user.bb === true) {
+      res.bigBlindSeatId = this.parseInt(user.tableIndex)
     }
-    // if (response.details[entries].straddle === true) {
-    //   res.straddleSeatId = response.details[entries].tableIndex
+    // if (user.straddle === true) {
+    //   res.straddleSeatId = this.parseInt(user.tableIndex)
     // }
   }
 
@@ -58,14 +58,16 @@ function getSeatIndices(this: TableConnector, res) {
   const indices = []
   let cards = []
   let seatId
+
   const tableIndex = this.parseInt(res.tableIndex)
-  for (const values in Object.values(res.details)) {
-    indices.push(this.parseInt(res.details[values].tableIndex))
+  const userInfo: any = Object.values(res.details)
+  for (const user of userInfo) {
+    indices.push(this.parseInt(user.tableIndex))
     if (res.playing) {
-      const userCards = util.splitCardsUtil.call(this, res.details[values].playersCards)
+      const userCards = util.splitCardsUtil.call(this, user.playersCards)
       if (userCards[0] !== 'CB') {
         cards = userCards
-        seatId = this.parseInt(res.details[values].tableIndex)
+        seatId = this.parseInt(user.tableIndex)
       }
     }
   }

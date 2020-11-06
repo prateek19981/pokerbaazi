@@ -18,8 +18,8 @@ async function getUserTopUpAvailability(this: TableConnector, index, override) {
 
   const response: any = await this.emitAsync(
     'TopupLoadRequest', {
-      roomId: this._roomId,
-      gameType: this._gameType,
+      roomId: this.roomId,
+      gameType: this.gameType,
       tableIndex: index,
       override: override,
       sessionId: session.SESSION_ID,

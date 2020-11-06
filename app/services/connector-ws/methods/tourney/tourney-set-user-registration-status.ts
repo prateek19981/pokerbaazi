@@ -2,12 +2,12 @@ import { TourneyConnector } from '../../connector'
 
 function getRegistrationDetails(this: TourneyConnector, response) {
   if (response.classObj.action === 'TournamentRegResponse') {
-    return { isRegistered: response.classObj.success, regMessage: response.classObj.message }
-  } else return { isRegistered: !response.classObj.success, regMessage: response.classObj.message }
+    return { isRegistered: response.classObj.success, regMessage: this.parseString(response.classObj.message) }
+  } else return { isRegistered: !response.classObj.success, regMessage: this.parseString(response.classObj.message) }
 }
 
 function processTourneyRegStatus(this: TourneyConnector, response) {
-  this.emit('tourneyRegStatus', getRegistrationDetails(response))
+  this.emit('tourneyRegStatus', getRegistrationDetails.call(this, response))
 }
 
 async function setUserRegistrationStatus(this: TourneyConnector, action, tournamentId, gameType) {

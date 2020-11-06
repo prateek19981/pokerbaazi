@@ -21,14 +21,14 @@ function processUserOpenTableList(this: LobbyConnector, response) {
   let tableDetails = []
   if (response && response.tableDetails) {
     tableDetails = response.tableDetails.map(table => ({
-      id: table.tableId + '',
-      roomId: table.tableId,
-      gameId: table.gameId,
-      tournamentId: table.tournamentId,
-      serverId: +table.serverId,
-      lobbyId: table.lobbyId,
-      gameType: table.gameType,
-      serverURL: table.serverURL,
+      id: this.parseString(table.id),
+      roomId: this.parseInt(table.id),
+      gameId: this.parseInt(table.gameId),
+      tournamentId: this.parseInt(table.tournamentId),
+      serverId: this.parseInt(table.serverId),
+      lobbyId: this.parseInt(table.lobbyId),
+      gameType: this.parseInt(table.gameType),
+      serverURL: this.parseString(table.serverURL),
     }))
   }
 
@@ -39,14 +39,14 @@ function processUserOpenOfcTableList(this: LobbyConnector, response) {
   let tableDetails = []
   if (response && response.tableDetails) {
     tableDetails = response.tableDetails.map(table => ({
-      id: table.tableId + '',
-      roomId: table.tableId,
-      gameId: table.gameId,
-      tournamentId: table.tournamentId,
-      serverId: +table.serverId,
-      lobbyId: table.lobbyId,
-      gameType: table.gameType,
-      serverURL: table.serverURL,
+      id: this.parseString(table.id),
+      roomId: this.parseInt(table.id),
+      gameId: this.parseInt(table.gameId),
+      tournamentId: this.parseInt(table.tournamentId),
+      serverId: this.parseInt(table.serverId),
+      lobbyId: this.parseInt(table.lobbyId),
+      gameType: this.parseInt(table.gameType),
+      serverURL: this.parseString(table.serverURL),
     }))
   }
   this.emit('userOpenTableList', tableDetails)
