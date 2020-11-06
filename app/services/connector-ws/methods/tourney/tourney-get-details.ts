@@ -45,8 +45,8 @@ function MainTourneyDetailsResponseHandler(data) {
     rank: ele.rank,
     walletAmount: ele.walletAmount,
     userName: ele.userName,
-    bountyAmount: ele.bountyAmount,
-    status: +ele.status,
+    bountyAmount: parseFloat(ele.bountyAmount),
+    status: parseInt(ele.status),
   }))
 
   const MainTourneyDetails: any = data.details

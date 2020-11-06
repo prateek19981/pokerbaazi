@@ -1,7 +1,18 @@
 import { TableConnector } from '../../connector'
 import * as util from './utils'
 
-function getInitData(this: TableConnector, response: any, gameType: number) {
+async function init(this: TableConnector, roomId, tournamentId, serverId, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const response = await this._socket.emitAsync(
+    'InitRequest', {
+      messageId: -1,
+      roomId: roomId,
+      sessionId: session.SESSION_ID,
+      gameType: gameType,
+    },
+  )
 
   const seatInfo = util.getSeatInfo(response)
   const tableInfo = util.getTableInfo(response)
@@ -37,36 +48,30 @@ function getInitData(this: TableConnector, response: any, gameType: number) {
   response.timerResponse && this.emit('showSpinner', timerDetails)
   response.sitOutCheckBox && this.emit('sitOutDetails', sitOutDetails)
 
-  return {
-    seatInfo,
-    tableInfo,
-    tableInitData,
-    potInfo,
-    waitingList,
-    tableChips,
-    showStaticBackCards,
-    staticTableCards,
-    playerStateChange,
-    sitOutDetails,
-    dealCardsDetails,
-    timerDetails,
-  }
-}
+  // return {
+  //   seatInfo,
+  //   tableInfo,
+  //   tableInitData,
+  //   potInfo,
+  //   waitingList,
+  //   tableChips,
+  //   showStaticBackCards,
+  //   staticTableCards,
+  //   playerStateChange,
+  //   sitOutDetails,
+  //   dealCardsDetails,
+  //   timerDetails,
+  // }
 
-async function init(this: TableConnector, roomId, tournamentId, serverId, gameType) {
-  const lobbyConnector = this.getLobbyConnector()
-  const session = lobbyConnector.getSession()
+  // getInitData.call(this, response.classObj, gameType)
 
-  const response = await this._socket.emitAsync(
-    'InitRequest', {
-      messageId: -1,
-      roomId: roomId,
-      sessionId: session.SESSION_ID,
-      gameType: gameType,
-    },
-  )
-
-  return getInitData.call(this, response.classObj, gameType)
+  // return await this.waitAsync([
+  //   'seatInfo',
+  //   'tableInfo',
+  //   'tableInitData',
+  //   'potInfo',
+  //   'waitingList',
+  // ])
 }
 
 export default {

@@ -1,4 +1,4 @@
-import { LobbyConnector, DEFAULT_RESPONSE_TIMEOUT } from '../../connector'
+import { LobbyConnector } from '../../connector'
 
 const userOpenTableListHandler = (response) => {
   if (response && response.tableDetails) {
