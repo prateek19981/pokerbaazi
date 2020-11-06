@@ -61,9 +61,9 @@ import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import tourneyUserStatus from './methods/tourney/tourney-user-status'
 
-export const DEFAULT_RESPONSE_TIMEOUT = 5000
+export const REQUEST_TIMEOUT = 5000
 
-export const DEFAULT_REQUEST_TIMEOUT = 5000
+export const RESPONSE_TIMEOUT = 5000
 
 export interface ConnectorConfig {
   OLD_LOBBY: string
@@ -181,8 +181,14 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
           ...params,
         })
 
-        socket.emitAsync = async (type, params, timeout = DEFAULT_REQUEST_TIMEOUT) => {
+        socket.emitAsync = async (type, params, timeout = REQUEST_TIMEOUT) => {
           return new Promise((resolve, reject) => {
+            // maintain an internal table of event arrival statuses
+            // subscribe to all events
+            // start timer
+            // if timer expires - reject + detach handlers
+            // if all events arrive - resolve + detach handlers
+
             const request = { type, classObj: params }
             const error = `Request ${request.type} timed out: ${timeout}`
             const timer = setTimeout(() => reject(new Error(error)), timeout)

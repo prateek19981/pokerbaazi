@@ -207,3 +207,227 @@ export const getWaitingList = (response: any) => {
     waitingListEnabled: response.waitingList || false
   }
 }
+
+export const getCards = (cards: any) => {
+  if (cards) {
+
+    const result = []
+
+    cards.split('~').toString().split(',').forEach(item => {
+      if (item === 'card_back') {
+        result.push('CB')
+      } else if (item === '0' || item === '1') {
+      } else {
+        const cards = item.split('_')
+        const suit = getSuit(cards[0])
+        const rank = parseInt(cards[1]) > 10 ? getRank(cards[1]) : cards[1]
+        result.push(rank + suit)
+      }
+    })
+
+    return result
+  }
+
+  return null
+}
+
+export const getTableInfo = (response: any) => {
+  if (response) {
+    return {
+      tableInfo: {
+        numberOfSeats: response.maxPlayers,
+        isAnonymous: response.anonymousTable,
+        ritCheckBox: response.ritCheckBox,
+        playerHandTime: response.playerHandTime,
+        antiBankingTime: response.antiBankingTime,
+        numberOfCards: getNumberOfCards(response.gameId),
+      }
+    }
+  }
+
+  return {}
+}
+
+export const getPostBlindStatus = (response: any) => {
+  if (response && response.spectators && response.spectators.details) {
+
+    let status = 0
+    const userDetails = response.spectators.details
+    const userId = response.userId
+    const autoPostBB = response.autoPostBB
+    const numberOfPlayersPlaying = Object.values(userDetails).length
+
+    for (const user in userDetails) {
+      if (userDetails[user].userId === userId) {
+        status = userDetails[user].status
+
+        if (status === 1 && autoPostBB === 1) return 2
+        else if (!userDetails[user].tableCards && numberOfPlayersPlaying > 2 && autoPostBB === 1) return 2
+        else if (status === 1 && (!autoPostBB || autoPostBB === 2)) return 1
+        else return 0
+      }
+    }
+  }
+
+  return 0
+}
+
+export const getTableInitData = (response: any) => {
+  if (response && response.spectators) {
+
+    const res: any = {
+      id: {
+        gameId: response.gameId,
+        tableId: response.roomId,
+      },
+      seatId: response.tableIndex,
+      isSeated: response.tableIndex !== -1,
+      isPlaying: response.playing,
+      dealerSeatId: getDealerSeatId(response),
+      playerNotes: response.players,
+      bigBlind: response.bigBlind,
+      smallBlind: response.smallBlind,
+      numberOfSeats: response.maxPlayers,
+    }
+
+    if (response.autoPostBB || response.autoPostBB === 0) { res.postBlindStatus = getPostBlindStatus(response) }
+
+    if (response.spectators.details) {
+      const spectators: any = Object.values(response.spectators.details)
+      for (const users of spectators) {
+        if (users.sb) res.smallBlindSeatId = +users.tableIndex
+        if (users.bb) res.bigBlindSeatId = +users.tableIndex
+      }
+    } else {
+      res.smallBlindSeatId = null
+      res.bigBlindSeatId = null
+    }
+
+    if (response.playing && response.playerCards) res.userCards = getCards(response.playerCards)
+
+    return res
+  }
+
+  return {}
+}
+
+export const getTableChips = (response: any) => {
+  if (response && response.spectators && response.spectators.details) {
+
+    const chipsInfoResponse = response.spectators.details
+    const chipsInfoResult: any = []
+
+    Object.keys(chipsInfoResponse).forEach(key => {
+      // FIXME: Use same code style across all files: field mapping and type conversion
+      const amount = parseInt(chipsInfoResponse[key].betAmount)
+      const seatId = parseInt(chipsInfoResponse[key].tableIndex)
+      if (amount) chipsInfoResult[key] = { seatId, amount }
+    })
+
+    return chipsInfoResult
+  }
+
+  return null
+}
+
+export const getSitOutDetails = (response: any) => {
+  if (response && response.sitOutCheckBox) {
+    return {
+      sitOutMap: {
+        sitOutAll: !!response.sitOutAll,
+        sitOutTourney: !!response.sitOutTourney,
+        sitOutNextHand: !!response.sitOutNextHand,
+        sitOutNextBB: !!response.sitOutNextBB,
+        sitOutCash: !!response.sitOutCash,
+      },
+    }
+  }
+  return null
+}
+
+export const getDealCards = (response: any) => {
+
+  const dealCards = {
+    isInitial: true,
+    userCards: [],
+    currentUserSeatId: -1,
+    numberOfCards: 0,
+    seatIndices: [],
+  }
+
+  if (response) {
+    dealCards.userCards = getCards(response.playerCards)
+    dealCards.currentUserSeatId = response.tableIndex
+    dealCards.numberOfCards = getNumberOfCards(response.gameId)
+
+    if (response.spectators && response.spectators.details) {
+      Object.values(response.spectators.details).forEach((user: any) => {
+        if (parseInt(user.status) === 0 && !user.userFold && !user.isSitOut) {
+          dealCards.seatIndices.push(parseInt(user.tableIndex))
+        }
+      })
+    }
+  }
+
+  return dealCards
+}
+
+export const getRemainingTimeInit = (response: any) => {
+
+  if (response && response.timerResponse) {
+
+    const source = response.timerResponse
+    const result: any = {}
+
+    const getUserTurnOptions = () => {
+      const actionList = source.showList
+      const showList: any = {}
+      showList.callAmount = source.callAmount
+      showList.fold = actionList.fold
+      showList.check = actionList.check
+      if (actionList.raised) {
+        showList.raised = {
+          min: actionList.scrollMinVal,
+          max: actionList.scrollMaxVal
+        }
+      } else showList.raised = null
+      return showList
+    }
+
+    const getTimerName = () => {
+      if (source.extraTime) return 'ExtraTime'
+      else if (source.disconnectExtraTime) return 'DisconnectedTime'
+      else return 'TurnTime'
+    }
+
+    result.seatId = source.tableIndex + ''
+    result.totalValue = source.totalTimerValue
+    result.timerName = getTimerName()
+    result.time = source.timeCounter
+
+    if (source.playing)
+      result.userTurnOptions = getUserTurnOptions()
+
+    return result
+  }
+
+  return null
+}
+
+export const getStaticBackCards = (response: any) => {
+  // FIXME: Why do we need this?
+  if (response.timerResponse)
+    return null
+  if (response && response.spectators && response.spectators.details) {
+    const source = response.spectators.details
+    const backCards = []
+    for (const value in Object.values(response)) {
+      const user = response[value]
+      if (parseInt(user.status) === 0 && !user.userFold && !user.isSitOut) {
+        backCards.push(parseInt(response[value].tableIndex))
+      }
+    }
+    return { seatIndices: backCards, numberOfCards: getNumberOfCards(response.gameId) }
+  }
+  return {}
+}

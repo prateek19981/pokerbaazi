@@ -10,7 +10,7 @@ async function sendChatMessage(this: TableConnector, roomId, message, gameType) 
       roomId: roomId,
       sessionId: session.SESSION_ID,
       gameType: gameType,
-    },
+    }
   )
 
   return true

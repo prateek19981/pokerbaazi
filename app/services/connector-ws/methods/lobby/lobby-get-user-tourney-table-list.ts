@@ -19,6 +19,7 @@ const userTourneyTableListHandler = (response) => {
   }
 
   return null
+
 }
 
 export default {
