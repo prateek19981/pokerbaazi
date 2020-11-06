@@ -80,7 +80,7 @@ export function getSeatInfo(this: TableConnector, response: any) {
       if (seatId === -1) continue
       const cards = user.playersCards
       resultSeatInfo[seatId] = {
-        seatId,
+        seatId: seatId,
         balance: this.parseFloat(user.tempBetBalance),
         userName: this.parseString(user.userName),
         caption: getCaption.call(this, user),

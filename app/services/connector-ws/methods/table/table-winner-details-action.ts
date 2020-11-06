@@ -89,7 +89,7 @@ function getWinnerDetails(this: TableConnector, response) {
     const profit = getActualWinAmount.call(this)[index] ? getActualWinAmount.call(this)[index] : getActualWinAmount.call(this)[0]
     const seatId = getSeatId.call(this, this.parseInt(id), response)
     winnerList.push({
-      seatId,
+      seatId: seatId,
       balance: getUserBalance.call(this, seatId),
       userBestHand: {
         userCards: getUserCards.call(this, this.parseInt(id), response),
@@ -185,7 +185,7 @@ function getOpenCards(this: TableConnector, response) {
   showCards &&
     showCards.forEach(info => {
       cards.push({
-        seatId: this.parseInt(info.seatId),
+        seatId: info.seatId,
         userCards: info.cards,
         winCards: [],
       })

@@ -15,7 +15,7 @@ function getAdvanceActionDetails(this: TableConnector, response) {
 
   const { call, fold, advancedBetDetails } = showList
   return {
-    userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId },
+    userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId: seatId },
     isPlaying: playing,
   }
 }
