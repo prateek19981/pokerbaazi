@@ -80,30 +80,18 @@ function getTotalPotInfo(this: TableConnector, response) {
   return { totalPotAmount: this.parseInt(response.totalPotAmount) }
 }
 
+function processStartGame(this: TableConnector, response) {
+  this.emit('seatInfo', util.getSeatInfo.call(this, response))
+  this.emit('tableInitData', getInitData.call(this, response))
+  this.emit('dealCards', getSeatIndices.call(this, response))
+  this.emit('potInfo', getTotalPotInfo.call(this, response))
+  this.emit('tableChips', util.getTableChipsDetails.call(this, response))
+  this.emit('flopValue', util.flopValueHandler.call(this, response))
+}
+
 export default {
   responseHandlers: [{
     triggerAction: 'StartGameResponse',
-    mobxEventName: 'seatInfo',
-    processMethod: util.getSeatInfo,
-  }, {
-    triggerAction: 'StartGameResponse',
-    mobxEventName: 'tableInitData',
-    processMethod: getInitData,
-  }, {
-    triggerAction: 'StartGameResponse',
-    mobxEventName: 'dealCards',
-    processMethod: getSeatIndices,
-  }, {
-    triggerAction: 'StartGameResponse',
-    mobxEventName: 'potInfo',
-    processMethod: getTotalPotInfo,
-  }, {
-    triggerAction: 'StartGameResponse',
-    mobxEventName: 'tableChips',
-    processMethod: util.getTableChipsDetails,
-  }, {
-    triggerAction: 'StartGameResponse',
-    mobxEventName: 'flopValue',
-    processMethod: util.flopValueHandler,
+    processMethod: processStartGame,
   }]
 }

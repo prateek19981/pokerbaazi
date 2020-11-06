@@ -8,14 +8,14 @@ function getPlayerState(this: TableConnector, data) {
   return { seatId: this.parseInt(data.tableIndex), status: 0 }
 }
 
+function processUserReserveCancellation(this: TableConnector, response) {
+  this.emit('cancelReservedSeat', cancelReservedSeat.call(this, response))
+  this.emit('playerStateChange', getPlayerState.call(this, response))
+}
+
 export default {
   responseHandlers: [{
     triggerAction: 'UserSeatActionResponse:reservedcancelaction',
-    mobxEventName: 'cancelReservedSeat',
-    processMethod: cancelReservedSeat,
-  }, {
-    triggerAction: 'UserSeatActionResponse:reservedcancelaction',
-    mobxEventName: 'playerStateChange',
-    processMethod: getPlayerState,
+    processMethod: processUserReserveCancellation,
   }]
 }

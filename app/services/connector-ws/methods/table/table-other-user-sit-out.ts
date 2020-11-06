@@ -25,19 +25,15 @@ function getPostBlindStatus(this: TableConnector, response) {
   return {}
 }
 
+function processUserSitAction(this: TableConnector, response) {
+  this.emit('playerStateChange', getSitOutDetails.call(this, response))
+  this.emit('sitOutAction', setSitOutState.call(this, response))
+  this.emit('postBlindStatus', getPostBlindStatus.call(this, response))
+}
+
 export default {
   responseHandlers: [{
     triggerAction: 'UserSeatActionResponse:sitaction',
-    mobxEventName: 'playerStateChange',
-    processMethod: getSitOutDetails,
-  }, {
-    triggerAction: 'UserSeatActionResponse:sitaction',
-    mobxEventName: 'sitOutAction',
-    processMethod: setSitOutState,
-  },
-  {
-    triggerAction: 'UserSeatActionResponse:sitaction',
-    mobxEventName: 'postBlindStatus',
-    processMethod: getPostBlindStatus,
+    processMethod: processUserSitAction,
   }]
 }

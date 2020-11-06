@@ -1,13 +1,13 @@
 import { TableConnector } from '@services'
 
-function resetGameTable(this: TableConnector) {
-  return { userCards: [], currentTurnSeatId: -1 }
+function processResetGameTable(this: TableConnector) {
+  const data = { userCards: [], currentTurnSeatId: -1 }
+  this.emit('resetGameTable', data)
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'ResetResponse',
-    mobxEventName: 'resetGameTable',
-    processMethod: resetGameTable,
+    processMethod: processResetGameTable,
   }]
 }

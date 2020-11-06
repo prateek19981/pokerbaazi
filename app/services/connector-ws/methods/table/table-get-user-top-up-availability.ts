@@ -26,11 +26,7 @@ async function getUserTopUpAvailability(this: TableConnector, index, override) {
     }
   )
 
-  // FIXME: Remove below events once integrated with poker-table-view model
-
-  // this.emit('topUpAvailability', getTopUpAvailabilityData(response.classObj))
-
-  return processTopUpAvailability.call(this, response.classObj)
+  processTopUpAvailability.call(this, response.classObj)
 }
 
 export default {

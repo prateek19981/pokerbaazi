@@ -1,25 +1,22 @@
 import * as util from './utils'
 import { TableConnector } from '@services'
 
-function getFlipCardsDetails(this: TableConnector, response) {
+function processFlipCardsDetails(this: TableConnector, response) {
+  const data = { cards: [] }
   if (response && response.flipPlayerCards) {
-    const cards = Object.values(response.flipPlayerCards).map((user: any) => {
+    data.cards = Object.values(response.flipPlayerCards).map((user: any) => {
       return {
         userCards: util.splitCardsUtil.call(this, user.playersCards),
-        seatId: this.parseInt(user.tableIndex)
+        seatId: this.parseInt(user.tableIndex),
       }
     })
-
-    return { cards }
   }
-
-  return { cards: [] }
+  this.emit('flipCardAction', data)
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'FlipCardResponse',
-    mobxEventName: 'flipCardAction',
-    processMethod: getFlipCardsDetails,
+    processMethod: processFlipCardsDetails,
   }]
 }

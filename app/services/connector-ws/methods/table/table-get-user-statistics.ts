@@ -1,37 +1,34 @@
 import { TableConnector } from '@services'
 
-function getUserStatisticsData(this: TableConnector, response) {
-  if (!response) {
-    return {
-      userGameStatisticsDetails: {
-        playedHands: -1,
-        wonHands: -1,
-        profit: -1,
-        showDown: -1,
-        noShowDown: -1,
-        flopSeen: -1,
-        flopSeenOnSB: -1,
-        flopSeenOnBB: -1,
-        flopSeenOther: -1,
-        totalBuyin: -1,
-      },
-    }
-  }
-
-  return {
+function processUserStatisticsData(this: TableConnector, response) {
+  const data = {
     userGameStatisticsDetails: {
-      numberOfPlayedHands: this.parseInt(response.playedHands),
-      wonHands: this.parseInt(response.wonHands),
-      profit: this.parseInt(response.profit),
-      showDown: this.parseInt(response.showDown),
-      noShowDown: this.parseInt(response.noShowDown),
-      flopSeen: this.parseInt(response.flopSeen),
-      flopSeenOnSB: this.parseInt(response.flopSeenOnSB),
-      flopSeenOnBB: this.parseInt(response.flopSeenOnBB),
-      flopSeenOther: this.parseInt(response.flopSeenOther),
-      totalBuyin: this.parseInt(response.totalBuyin),
+      numberOfPlayedHands: -1,
+      wonHands: -1,
+      profit: -1,
+      showDown: -1,
+      noShowDown: -1,
+      flopSeen: -1,
+      flopSeenOnSB: -1,
+      flopSeenOnBB: -1,
+      flopSeenOther: -1,
+      totalBuyin: -1,
     },
   }
+
+  data.userGameStatisticsDetails = {
+    numberOfPlayedHands: this.parseInt(response.playedHands),
+    wonHands: this.parseInt(response.wonHands),
+    profit: this.parseInt(response.profit),
+    showDown: this.parseInt(response.showDown),
+    noShowDown: this.parseInt(response.noShowDown),
+    flopSeen: this.parseInt(response.flopSeen),
+    flopSeenOnSB: this.parseInt(response.flopSeenOnSB),
+    flopSeenOnBB: this.parseInt(response.flopSeenOnBB),
+    flopSeenOther: this.parseInt(response.flopSeenOther),
+    totalBuyin: this.parseInt(response.totalBuyin),
+  }
+  this.emit('userStatisticsResponse', data)
 }
 
 async function getUserStatistics(this: TableConnector) {
@@ -46,11 +43,7 @@ async function getUserStatistics(this: TableConnector) {
     }
   )
 
-  // FIXME: Remove below events once integrated with poker-table-view model
-
-  // this.emit('userStatistics', getUserStatisticsData.call(this, response.classObj))
-
-  // return getUserStatisticsData(response.classObj)
+  processUserStatisticsData.call(this, response.classObj)
 }
 
 export default {
