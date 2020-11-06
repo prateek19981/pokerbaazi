@@ -1,0 +1,271 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+export const styles = StyleSheet.create({
+  Container: {
+    flex: 1,
+    backgroundColor: colors.palette.greyF2,
+  } as ViewStyle,
+
+  AddAmountContainer: {
+    height: 50,
+    backgroundColor: colors.palette.white,
+    flexDirection: 'row',
+    paddingHorizontal: 16,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16
+  } as ViewStyle,
+
+  NetBankingContainer: {
+    height: 125,
+    backgroundColor: colors.palette.white,
+    paddingTop: 12,
+    paddingLeft: 20,
+    paddingRight: 15,
+    marginBottom: 24
+  } as ViewStyle,
+
+  BanksWraper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderBottomColor: colors.palette.greyEB,
+    borderBottomWidth: 1,
+    paddingRight: 5,
+  } as ViewStyle,
+
+  BankImageConatiner: {
+    alignItems: 'center',
+  } as ViewStyle,
+
+  MoreBankWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 12,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  MoreOptionContainer: {
+    backgroundColor: colors.palette.white,
+    paddingRight: 15,
+    paddingLeft: 16,
+  } as ViewStyle,
+
+  MoreOptionWraper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderColor: colors.palette.greyEB,
+    height: 50
+  } as ViewStyle,
+
+  PayMethod:{
+    marginTop: 12,
+    marginHorizontal: 15,
+    marginBottom: 35
+  } as ViewStyle,
+
+  MethodRowWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 24
+  } as ViewStyle,
+
+  MethodImageWrapper: {
+    // flex: 1,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  OptionWrapper: {
+    minWidth: 52,
+  } as ViewStyle,
+
+  MoreOptionText: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey67
+  } as ViewStyle,
+
+  MoreBankText:{
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue67
+  } as TextStyle,
+
+  BankNameText: {
+    marginVertical: 7,
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey8F
+  } as TextStyle,
+
+  AddAmountText: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontFamily: fonts.regular,
+    color: colors.palette.black153
+  } as TextStyle,
+
+  AddAmountValue: {
+    fontSize: 18,
+    lineHeight: 25,
+    fontFamily: fonts.regular,
+    color: colors.palette.black153
+  } as TextStyle,
+
+  SectionTitleText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey67,
+    marginLeft: 15,
+    marginBottom: 9
+  } as TextStyle,
+
+  SaveCardSectionContainer: {
+    backgroundColor: colors.palette.white,
+    marginBottom: 29
+  } as ViewStyle,
+
+  AddNewCardContainer: {
+    paddingLeft: 16,
+    paddingRight: 15,
+    paddingVertical: 17,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  AddCradIconConatiner: {
+    height: 18,
+    width: 26,
+    borderRadius: 2,
+    borderWidth: 1,
+    borderColor: colors.palette.blue04,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 15
+  } as ViewStyle,
+
+  AddCardMethodContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  AddCardType: {
+    marginRight: 14
+  } as ImageStyle,
+
+  AddNewCardTittleText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.blue67
+  } as TextStyle,
+
+  AddNewCardDescriptionText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.grey8C,
+    marginVertical: 5
+  } as TextStyle,
+
+  ContentContainer: {
+    // flexGrow: 1,
+  },
+
+  Form: {
+    flex: 1,
+    marginTop: '1%',
+  } as ViewStyle,
+
+  KeyboardView: {
+    flex: 1,
+  },
+
+  AddedCardContainer: {
+    backgroundColor: colors.palette.white,
+    paddingVertical: 16,
+    marginLeft: 14,
+    marginRight: 18,
+    borderBottomColor: colors.palette.greyEB,
+    borderBottomWidth: 1
+  } as ViewStyle,
+
+  AddedCardCVVContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
+  AddedCardInfoContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  CardNumberCntainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  CardImageContainer: {
+    minWidth: 40,
+    alignItems: 'center',
+    marginRight: 14
+  } as ViewStyle,
+
+  RadioButton: {
+    height: 22,
+    width: 22,
+    borderRadius: 11,
+    borderWidth: 1,
+    borderColor: colors.palette.greyBB,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  CardNumberText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.black153,
+    lineHeight: 20,
+  } as TextStyle,
+
+  CVVText: {
+    textAlign: 'center',
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.black153
+  } as TextStyle,
+
+  CVVTextContainer: {
+    height: 35,
+    width: Device.horizontalScale(65),
+    borderWidth: 1,
+    borderColor: colors.palette.green22,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  PayButton: {
+    height: 35,
+    marginLeft: 14,
+    backgroundColor: colors.palette.green22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: Device.horizontalScale(194),
+    borderRadius: 2
+  } as ViewStyle,
+
+  PayButtonText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    lineHeight: 20,
+  } as TextStyle
+})

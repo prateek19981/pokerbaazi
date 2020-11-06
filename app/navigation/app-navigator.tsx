@@ -13,6 +13,7 @@ import {
   BrowserView,
   CashierAddCard,
   CashierAddCash,
+  CashierAddCashMethod,
   CashierMain,
   CashierTransactions,
   CashierTransferFunds,
@@ -81,6 +82,7 @@ export type RootParamList = {
   Storybook: undefined
   CashierMain: undefined
   CashierAddCash: undefined
+  CashierAddCashMethod: undefined
   CashierTransactions: undefined
   CashierTransferFunds: undefined
   CashierVerifyAccount: undefined
@@ -247,6 +249,7 @@ const AppStack = (props) => {
       <Stack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount} options={mainScreenConfig}/>
       <Stack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds} options={mainScreenConfig}/>
       <Stack.Screen name="CashierAddCard" component={CashierAddCard} options={mainScreenConfig}/>
+      <Stack.Screen name="CashierAddCashMethod" component={CashierAddCashMethod} options={mainScreenConfig}/>
 
       <Stack.Screen name="PokerTableMain" component={PokerTableMain} options={mainScreenConfig}/>
       <Stack.Screen name="PokerModalAddon" component={PokerModalAddon} options={mainScreenConfig}/>

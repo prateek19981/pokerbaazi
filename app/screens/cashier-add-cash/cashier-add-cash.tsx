@@ -98,7 +98,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           style={styles.AddCashButton}
           onPress={() => {
             Keyboard.dismiss()
-            goBackRoute === 'CashierMain' ? navigation.goBack() : navigation.navigate(goBackRoute)
+            navigation.navigate('CashierAddCashMethod')
+            // goBackRoute === 'CashierMain' ? navigation.goBack() : navigation.navigate(goBackRoute)
           }}
         >
           <Text style={styles.AddCashText}>ADD CASH</Text>
