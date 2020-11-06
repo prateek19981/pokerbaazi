@@ -7,7 +7,7 @@ function getFlipCardsDetails(this: TableConnector, response) {
   const cards = Object.values(response.flipPlayerCards).map((user: any) => {
     return {
       userCards: util.splitCardsUtil.call(this, user.playersCards),
-      userSeatId: this.parseInt(user.tableIndex),
+      seatId: this.parseInt(user.tableIndex),
     }
   })
   return { cards }

@@ -100,7 +100,7 @@ export const useGameEvents = (table, points, blocks) => {
         if (params.currentUserSeatId && params.userCards && params.userCards.length > 0) {
           userCards.push({
             userCards: Array.from(params.userCards),
-            userSeatId: params.currentUserSeatId
+            seatId: params.currentUserSeatId
           })
         }
 
@@ -236,7 +236,7 @@ export const useGameEvents = (table, points, blocks) => {
           blocks.playerBadge.current && blocks.playerBadge.current.balance([params], isSelected, table.bigBlind)
           blocks.moveChips.current && blocks.moveChips.current.betChips(0, [
             {
-              userSeatId: rest.seatId,
+              seatId: rest.seatId,
               amount: rest.betAmount,
             },
           ])

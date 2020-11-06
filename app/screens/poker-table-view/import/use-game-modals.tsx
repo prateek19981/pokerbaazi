@@ -155,7 +155,7 @@ export const useGameModals = function(table) {
   }, [waitingListEnabled, waitingListUserIds, isSeated])
 
   const testUserTurnModal = useRef(() => showMainActions()).current
-  const testBuyInModal = useRef(() => store.PokerModals.setShowBuyIn({ isVisible: true, userSeatId: 0 })).current
+  const testBuyInModal = useRef(() => store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
   const cachedModals = useMemo(() => (
     <>

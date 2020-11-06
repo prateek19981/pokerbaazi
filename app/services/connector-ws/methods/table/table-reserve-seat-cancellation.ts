@@ -5,7 +5,7 @@ function cancelReservedSeat(this: TableConnector) {
 }
 
 function getPlayerState(this: TableConnector, data) {
-  return { userSeatId: this.parseInt(data.tableIndex), status: 0 }
+  return { seatId: this.parseInt(data.tableIndex), status: 0 }
 }
 
 export default {

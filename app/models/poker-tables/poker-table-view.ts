@@ -92,7 +92,7 @@ const pokerTableViews = (self) => ({
   },
 
   get tableTabTimer() {
-    return self.userInGame && self.userSeatId === self.turnSeatId
+    return self.userInGame && self.seatId === self.turnSeatId
   },
 
 })

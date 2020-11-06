@@ -7,7 +7,7 @@ function getTopUpDetails(this: TableConnector, response) {
     addedChips: this.parseInt(response.addedChip),
     balance: this.parseInt(response.balance),
     topUpMessage: this.parseString(response.message),
-    userSeatId: this.parseInt(response.tableIndex),
+    seatId: this.parseInt(response.tableIndex),
   }
 }
 

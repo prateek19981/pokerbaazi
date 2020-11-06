@@ -1,7 +1,7 @@
 import { TableConnector } from '@services'
 
 function getPlayerState(this: TableConnector, data) {
-  return { userSeatId: +data.tableIndex, status: 1 }
+  return { seatId: +data.tableIndex, status: 1 }
 }
 
 function getPostBlindStatus(this: TableConnector, data) {
@@ -10,7 +10,7 @@ function getPostBlindStatus(this: TableConnector, data) {
   else if (data.autoPostBB && !data.autoPostBBButtonClicked) status = 1
   else status = 2
 
-  return { postBlindStatus: status, userSeatId: this.parseInt(data.tableIndex) }
+  return { postBlindStatus: status, seatId: this.parseInt(data.tableIndex) }
 }
 
 export default {

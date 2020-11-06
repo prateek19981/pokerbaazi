@@ -5,7 +5,7 @@ export default async function joinGameRequest(seatId, buyinAmount, room) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
-      userSeatId: seatId,
+      seatId: seatId,
       buyinAmount: buyinAmount,
     })
     data.putUtfString('data', params)

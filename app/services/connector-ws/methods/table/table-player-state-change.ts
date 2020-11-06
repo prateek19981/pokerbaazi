@@ -2,7 +2,7 @@ import { TableConnector } from '@services'
 
 function stateChangeHandler(this: TableConnector, data) {
   return {
-    userSeatId: this.parseInt(data.tableIndex),
+    seatId: this.parseInt(data.tableIndex),
     status: this.parseInt(data.status),
   }
 }

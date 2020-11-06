@@ -5,7 +5,7 @@ const EmptyModel = types.model('EmptyModel').props({})
 
 const OpponentModalModel = types.model('OpponentModal').props({
   tableId: '',
-  userSeatId: -1,
+  seatId: -1,
   isOpponent: false,
   isVisible: false,
   playerInfo: types.frozen({
@@ -17,7 +17,7 @@ const OpponentModalModel = types.model('OpponentModal').props({
 
 const BuyInModalModel = types.model('BuyInModal').props({
   tableId: '',
-  userSeatId: -1,
+  seatId: -1,
   isVisible: false,
 })
 
@@ -63,7 +63,7 @@ export const PokerModalsModel = types
       if (value) {
         self.showOpponentModal = {
           tableId: value.tableId + '',
-          userSeatId: value.seatId,
+          seatId: value.seatId,
           isOpponent: value.isOpponent,
           isVisible: value.isVisible,
           playerInfo: value.playerInfo,
@@ -71,7 +71,7 @@ export const PokerModalsModel = types
       } else {
         self.showOpponentModal = {
           tableId: '',
-          userSeatId: -1,
+          seatId: -1,
           isOpponent: null,
           isVisible: false,
           playerInfo: {
@@ -94,7 +94,7 @@ export const PokerModalsModel = types
       self.showBuyIn = {
         tableId: value && value.tableId + '',
         isVisible: value && value.isVisible,
-        userSeatId: value && value.seatId,
+        seatId: value && value.seatId,
       }
     },
 

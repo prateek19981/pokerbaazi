@@ -79,7 +79,7 @@ export function getSeatInfo(this: TableConnector, response: any) {
       if (seatId === -1) continue
       const cards = responseSeatInfo[user].playersCards
       resultSeatInfo[seatId] = {
-        seatId: userSeatId,
+        seatId: seatId,
         balance: this.parseFloat(responseSeatInfo[user].tempBetBalance),
         userName: this.parseString(responseSeatInfo[user].userName),
         caption: getCaption.call(this, responseSeatInfo[user]),
@@ -103,7 +103,7 @@ export function getTableChipsDetails(this: TableConnector, response: any) {
     Object.keys(response.details).forEach(key => {
       if (this.parseFloat(response.details[key].betAmount)) {
         chipsInfo[key] = {
-          userSeatId: this.parseInt(response.details[key].tableIndex),
+          seatId: this.parseInt(response.details[key].tableIndex),
           amount: this.parseFloat(response.details[key].betAmount),
         }
       }
@@ -128,7 +128,7 @@ export function getUserActionDetails(this: TableConnector, response: any) {
   if (!response) return {}
 
   return {
-    userSeatId: this.parseInt(response.tableIndex),
+    seatId: this.parseInt(response.tableIndex),
     lastUserTurnAction: this.parseString(response.actionPerformed.toLowerCase()),
     balance: this.parseInt(response.tempBetBalance),
     betAmount: this.parseFloat(response.betAmount),
@@ -183,7 +183,7 @@ export function getBestHandOrTableCards(this: TableConnector, response: any, ide
 export function getBetChips(this: TableConnector, response: any) {
   if (!response) return {}
   return {
-    userSeatId: this.parseInt(response.tableIndex),
+    seatId: this.parseInt(response.tableIndex),
     betAmount: this.parseFloat(response.betAmount),
     balance: this.parseFloat(response.tempBetBalance),
   }
@@ -282,7 +282,7 @@ export function getTableInitData(this: TableConnector, response: any) {
         gameId: this.parseInt(response.gameId),
         tableId: this.parseInt(response.roomId),
       },
-      userSeatId: this.parseInt(response.tableIndex),
+      seatId: this.parseInt(response.tableIndex),
       isSeated: response.tableIndex !== -1,
       isPlaying: response.playing,
       dealerSeatId: getDealerSeatId.call(this, response),
@@ -323,7 +323,7 @@ export function getTableChips(this: TableConnector, response: any) {
       // FIXME: Use same code style across all files: field mapping and type conversion
       const amount = parseInt(chipsInfoResponse[key].betAmount)
       const seatId = parseInt(chipsInfoResponse[key].tableIndex)
-      if (amount) chipsInfoResult[key] = { seatId: userSeatId, amount }
+      if (amount) chipsInfoResult[key] = { seatId, amount }
     })
 
     return chipsInfoResult

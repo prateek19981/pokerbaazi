@@ -4,7 +4,7 @@ function getTableJoinInfo(this: TableConnector, response) {
   if (!response) return {}
 
   return {
-    userSeatId: this.parseInt(response.tableIndex),
+    seatId: this.parseInt(response.tableIndex),
     isSeated: true,
     ritCheckBox: response.ritCheckBox,
   }
@@ -14,7 +14,7 @@ function getUserJoinData(this: TableConnector, data) {
   if (!data) return {}
 
   return {
-    userSeatId: this.parseInt(data.tableIndex),
+    seatId: this.parseInt(data.tableIndex),
     caption: 'WaitForBB',
     balance: this.parseInt(data.tempBetBalance),
     userName: this.parseString(data.userName),
@@ -28,7 +28,7 @@ function getUserJoinData(this: TableConnector, data) {
 function stateChangeHandler(this: TableConnector, data) {
   if (!data) return {}
   return {
-    userSeatId: this.parseInt(data.tableIndex),
+    seatId: this.parseInt(data.tableIndex),
     status: 0,
   }
 }
@@ -36,7 +36,7 @@ function stateChangeHandler(this: TableConnector, data) {
 function getPostBlindStatus(this: TableConnector, response) {
   if (!response) return null
   return {
-    userSeatId: this.parseInt(response.tableIndex),
+    seatId: this.parseInt(response.tableIndex),
     postBlindStatus: 1,
   }
 }

@@ -41,13 +41,13 @@ function getAutoPostBBDetails(this: TableConnector, response) {
 }
 
 function getPlayerState(this: TableConnector, data) {
-  return { userSeatId: this.parseInt(data.tableIndex), status: 4 }
+  return { seatId: this.parseInt(data.tableIndex), status: 4 }
 }
 
 function processReserveSeatAction(this: TableConnector, response) {
-  this.emit('reserveSeat', getReservedSeatDetails(response))
-  this.emit('autoPostBigBlind', getAutoPostBBDetails(response))
-  this.emit('playerStateChange', getPlayerState(response))
+  this.emit('reserveSeat', getReservedSeatDetails.call(this, response))
+  this.emit('autoPostBigBlind', getAutoPostBBDetails.call(this, response))
+  this.emit('playerStateChange', getPlayerState.call(this, response))
 }
 
 async function reserveSeat(this: TableConnector, roomId, seatId, gameType, reserve) {

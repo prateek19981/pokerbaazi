@@ -1,7 +1,7 @@
 import { TableConnector } from '@services'
 
 function getSitOutDetails(this: TableConnector, data) {
-  return { userSeatId: this.parseInt(data.tableIndex), status: 3 }
+  return { seatId: this.parseInt(data.tableIndex), status: 3 }
 }
 
 function setSitOutState(this: TableConnector) {
@@ -14,7 +14,7 @@ function getPostBlindStatus(this: TableConnector, data) {
   else if (data.autoPostBB && !data.autoPostBBButtonClicked) status = 1
   else status = 2
 
-  return { postBlindStatus: this.parseInt(status), userSeatId: this.parseInt(data.tableIndex) }
+  return { postBlindStatus: this.parseInt(status), seatId: this.parseInt(data.tableIndex) }
 }
 
 export default {
