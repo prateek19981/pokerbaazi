@@ -66,9 +66,11 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const exitTableHandler = async () => {
     store.PokerModals.setShowPokerMenu(false)
     requestAnimationFrame(async () => {
-      await store.PokerTables.exitTable(store.PokerTables.getActiveTable())
-      if (!store.PokerTables.hasOpenTables) navigation.navigate('LobbyNavigator')
-      else navigation.navigate(store.PokerTables.getActiveTable().identifier)
+      const table = store.PokerTables.getActiveTable()
+      await store.PokerTables.exitTable(table)
+      // if (!store.PokerTables.hasOpenTables) navigation.navigate('LobbyNavigator')
+      // else navigation.navigate(table.id)
+      navigation.navigate(!store.PokerTables.hasOpenTables ? 'LobbyNavigator' : table.id)
     })
   }
 

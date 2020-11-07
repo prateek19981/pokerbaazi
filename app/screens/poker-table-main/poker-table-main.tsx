@@ -195,7 +195,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       // FIXME: What about showing/hiding game table blocker with re-renders only?
       blockerRef.current.hide(BLOCKER_FADE_DURATION)
       requestAnimationFrame(() => {
-        navigation.navigate(store.PokerTables.activeTable.identifier)
+        navigation.navigate(store.PokerTables.activeTable.id)
       })
     }
   }, [store.PokerTables.shouldHideBlocker])
