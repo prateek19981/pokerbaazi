@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-const getWaitingList = (response) => {
+function getWaitingList(this: TableConnector, response) {
   if (response) {
     return {
       waitingListUserIds: response.waitingListUserId,
@@ -15,7 +15,7 @@ const getWaitingList = (response) => {
 }
 
 function processWaitingList(this: TableConnector, response) {
-  this.emit('waitingList', getWaitingList(response))
+  this.emit('waitingList', getWaitingList.call(this, response))
 }
 
 async function joinWaitingList(this: TableConnector, gameType, add) {

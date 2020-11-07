@@ -137,35 +137,36 @@ export function getUserActionDetails(this: TableConnector, response: any) {
   }
 }
 
+function getTimerName(this: TableConnector, response: any) {
+  if (response.extraTime) return 'ExtraTime'
+  else if (response.disconnectExtraTime) return 'DisconnectedTime'
+  else return 'TurnTime'
+}
+
+function getUserTurnOptions(this: TableConnector, response: any) {
+  const actionList = response.showList
+  const showList: any = {}
+
+  showList.callAmount = this.parseFloat(response.callAmount)
+  showList.fold = actionList.fold
+  showList.check = actionList.check
+  if (actionList.raised) {
+    showList.raised = { min: this.parseInt(actionList.scrollMinVal), max: this.parseInt(actionList.scrollMaxVal) }
+  } else showList.raised = null
+  return showList
+}
+
 export function getRemainingTimeUserTurn(this: TableConnector, response: any) {
   if (!response) return null
   if (this.parseInt(response.totalTimerValue) !== this.parseInt(response.timeCounter)) return null
 
   const res: any = {}
 
-  function getUserTurnOptions(this: TableConnector,) {
-    const actionList = response.showList
-    const showList: any = {}
-    showList.callAmount = this.parseFloat(response.callAmount)
-    showList.fold = actionList.fold
-    showList.check = actionList.check
-    if (actionList.raised) {
-      showList.raised = { min: actionList.scrollMinVal, max: actionList.scrollMaxVal }
-    } else showList.raised = null
-    return showList
-  }
-
-  function getTimerName(this: TableConnector,) {
-    if (response.extraTime) return 'ExtraTime'
-    else if (response.disconnectExtraTime) return 'DisconnectedTime'
-    else return 'TurnTime'
-  }
-
   res.seatId = this.parseString(response.tableIndex)
   res.totalValue = this.parseFloat(response.totalTimerValue)
-  res.timerName = getTimerName.call(this)
+  res.timerName = getTimerName.call(this, response)
   res.time = this.parseString(response.timeCounter)
-  if (response.playing) res.userTurnOptions = getUserTurnOptions.call(this)
+  if (response.playing) res.userTurnOptions = getUserTurnOptions.call(this, response)
 
   return res
 }
@@ -382,34 +383,13 @@ export function getRemainingTimeInit(this: TableConnector, response: any) {
     const source = response.timerResponse
     const result: any = {}
 
-    const getUserTurnOptions = () => {
-      const actionList = source.showList
-      const showList: any = {}
-      showList.callAmount = this.parseInt(source.callAmount)
-      showList.fold = actionList.fold
-      showList.check = actionList.check
-      if (actionList.raised) {
-        showList.raised = {
-          min: actionList.scrollMinVal,
-          max: actionList.scrollMaxVal
-        }
-      } else showList.raised = null
-      return showList
-    }
-
-    const getTimerName = () => {
-      if (source.extraTime) return 'ExtraTime'
-      else if (source.disconnectExtraTime) return 'DisconnectedTime'
-      else return 'TurnTime'
-    }
-
     result.seatId = this.parseString(source.tableIndex)
     result.totalValue = this.parseInt(source.totalTimerValue)
-    result.timerName = getTimerName()
+    result.timerName = getTimerName.call(this, source)
     result.time = this.parseInt(source.timeCounter)
 
     if (source.playing)
-      result.userTurnOptions = getUserTurnOptions()
+      result.userTurnOptions = getUserTurnOptions.call(this, source)
 
     return result
   }
@@ -418,9 +398,9 @@ export function getRemainingTimeInit(this: TableConnector, response: any) {
 }
 
 export function getStaticBackCards(this: TableConnector, response: any) {
-  // FIXME: Why do we need this?
   if (response.timerResponse)
     return null
+
   if (response && response.spectators && response.spectators.details) {
     const source = response.spectators.details
     const backCards = []
@@ -432,5 +412,6 @@ export function getStaticBackCards(this: TableConnector, response: any) {
     }
     return { seatIndices: backCards, numberOfCards: getNumberOfCards.call(this, response.gameId) }
   }
+
   return {}
 }
