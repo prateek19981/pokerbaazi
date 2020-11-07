@@ -1,18 +1,11 @@
 import * as util from './utils'
 import { TableConnector } from '@services'
 
-function getPotInfo(this: TableConnector, response) {
-  if (response && (response.potBetOrder || response.potBetOrderRit)) {
-
-    const nonRitPots = response.potBetOrder ? Object.values(response.potBetOrder) : []
-    const ritPots = response.potBetOrderRit ? Object.values(response.potBetOrderRit) : []
-    return { potAmountList: [...nonRitPots, ...ritPots] }
-  }
-
-  return { potAmountList: [] }
-}
-
 function getHandStrengthDetails(this: TableConnector, response) {
+  const data = {
+    handStrength: '',
+    timestamp: 0,
+  }
   if (response && response.handStrength) {
 
     // const getHandRankAndInfo = (identifier) => {
@@ -51,37 +44,43 @@ function getHandStrengthDetails(this: TableConnector, response) {
     //   })
     //
     // return { userBestHand: handList }
-
-    return { handStrength: this.parseString(response.handStrength) }
+    data.handStrength = this.parseString(response.handStrength)
+    data.timestamp = this.parseInt(response.timestamp)
   }
-
-  return {}
+  return data
 }
 
 function getDealerCardsDetails(this: TableConnector, response) {
-  if (response && response.dealerCards) {
-    let resp = []
-    const array = util.splitCardsUtil.call(this, response.dealerCards)
-    resp = resp.concat(array)
-
-    return { cards: resp }
+  const data = {
+    cards: [],
+    timestamp: 0,
   }
-
-  return { cards: [] }
+  if (response && response.dealerCards) {
+    data.cards = util.splitCardsUtil.call(this, response.dealerCards)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+  return data
 }
 
 function getFlopValue(this: TableConnector, response) {
-  if (response) return { flopValue: 'postFlop' }
-
-  return { flopValue: 'preFlop' }
+  const data = {
+    flopValue: 'preFlop',
+    timestamp: 0,
+  }
+  if (response) {
+    data.flopValue = 'postFlop'
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+  return data
 }
 
 function processRoundDetails(this: TableConnector, response) {
   this.emit('collectTableChips', response)
-  this.emit('potInfo', getPotInfo.call(this, response))
+  this.emit('potInfo', util.getPotInfo.call(this, response))
   this.emit('revealCards', getDealerCardsDetails.call(this, response))
   this.emit('handStrengthDetails', getHandStrengthDetails.call(this, response))
   this.emit('flopValue', getFlopValue.call(this, response))
+
 }
 
 export default {

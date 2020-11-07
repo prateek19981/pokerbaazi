@@ -1,19 +1,19 @@
 import { TableConnector } from '../../connector'
 
 function getWaitingList(this: TableConnector, response) {
-  if (response) {
-    const waitingListUserIds = response.waitingListUserId.map(item => this.parseInt(item))
-
-    return {
-      waitingListUserIds,
-      waitingListEnabled: response.waitingListButton
-    }
-  }
-
-  return {
+  const data: any = {
     waitingListUserIds: [],
-    waitingListEnabled: false
+    waitingListEnabled: false,
+    timestamp: 0
   }
+
+  if (response) {
+    data.waitingListUserIds = response.waitingListUserId.map(item => this.parseInt(item))
+    data.waitingListEnabled = response.waitingListButton
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  return data
 }
 
 function processWaitingList(this: TableConnector, response) {

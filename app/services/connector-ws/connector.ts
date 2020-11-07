@@ -142,6 +142,9 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       action += ':' + json.classObj.actionPerformed
     }
 
+    // Adding the timestamp of receiving the response
+    json.classObj.timestamp = Date.now()
+
     if (this._pendingResponses[action]) {
       this.emit(action, json.classObj)
     } else {

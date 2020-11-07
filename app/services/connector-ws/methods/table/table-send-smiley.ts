@@ -1,14 +1,14 @@
 import { TableConnector } from '../../connector'
 
 function getSmileyDetails(this: TableConnector, response) {
-  if (response) {
-    return {
-      smileyId: this.parseInt(response.smilyId),
-      smileySeatId: this.parseInt(response.tableIndex),
-    }
-  }
+  const data: any = { timestamp: 0, smileyId: -1, smileySeatId: -1 }
 
-  return { smileyId: -1, smileySeatId: -1 }
+  if (response) {
+    data.smileyId = this.parseInt(response.smilyId)
+    data.smileySeatId = this.parseInt(response.tableIndex)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+  return data
 }
 
 function processShowSmiley(this: TableConnector, response) {

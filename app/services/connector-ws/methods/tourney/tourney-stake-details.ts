@@ -1,7 +1,8 @@
 import { TourneyConnector } from '@services'
 
 function processTourneyStakeDetails(this: TourneyConnector, response) {
-  const data = null
+  const data: any = { timestamp: 0 }
+
   if (response) {
     const data: any = {
       rebuyInCount: this.parseInt(response.rebuyCount),
@@ -12,6 +13,7 @@ function processTourneyStakeDetails(this: TourneyConnector, response) {
     }
 
     response.tournamentStakeLevel && (data.stakeDetails = Object.values(response.tournamentStakeLevel))
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
   this.emit('tournamentStakeDetails', data)

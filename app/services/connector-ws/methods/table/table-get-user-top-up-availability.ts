@@ -1,13 +1,15 @@
 import { TableConnector } from '../../connector'
 
 function processTopUpAvailability(this: TableConnector, response) {
-  const data = !response ? {} : {
-    balance: this.parseInt(response.balance),
-    topUpLoad: response.topupLoad,
-    topUpAvailabilityMessage: this.parseString(response.message),
-    minBuyIn: this.parseInt(response.minimumBuyIn),
-    maxBuyIn: this.parseInt(response.maximumBuyIn),
-    topUpMessageStatus: this.parseString(response.header),
+  const data: any = { timestamp: 0 }
+  if (response) {
+    data.balance = this.parseInt(response.balance)
+    data.topUpLoad = response.topupLoad
+    data.topUpAvailabilityMessage = this.parseString(response.message)
+    data.minBuyIn = this.parseInt(response.minimumBuyIn)
+    data.maxBuyIn = this.parseInt(response.maximumBuyIn)
+    data.topUpMessageStatus = this.parseString(response.header)
+    data.timestamp = this.parseInt(response.timestamp)
   }
   this.emit('topUpAvailability', data)
 }

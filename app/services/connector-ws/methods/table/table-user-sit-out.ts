@@ -1,23 +1,24 @@
 import { TableConnector } from '../../connector'
 
-function getSitOutDetails(response) {
-  if (response.sitOutCheckBox) {
-    return {
-      sitOutMap: {
-        sitOutAll: !!response.sitOutCheckBox.sitOutAll,
-        sitOutTourney: !!response.sitOutCheckBox.sitOutTourney,
-        sitOutNextHand: !!response.sitOutCheckBox.sitOutNextHand,
-        sitOutNextBB: !!response.sitOutCheckBox.sitOutNextBB,
-        sitOutCash: !!response.sitOutCheckBox.sitOutCash,
-      },
+function getSitOutDetails(this: TableConnector, response) {
+  const data: any = { sitOutMap: null, timestamp: 0 }
+
+  if (response && response.sitOutCheckBox) {
+    data.sitOutMap = {
+      sitOutAll: !!response.sitOutCheckBox.sitOutAll,
+      sitOutTourney: !!response.sitOutCheckBox.sitOutTourney,
+      sitOutNextHand: !!response.sitOutCheckBox.sitOutNextHand,
+      sitOutNextBB: !!response.sitOutCheckBox.sitOutNextBB,
+      sitOutCash: !!response.sitOutCheckBox.sitOutCash,
     }
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return { sitOutMap: null }
+  return data
 }
 
 function processSitOutDetails(this: TableConnector, response) {
-  this.emit('sitOutDetails', getSitOutDetails(response))
+  this.emit('sitOutDetails', getSitOutDetails.call(this, response))
 }
 
 async function userSitOut(this: TableConnector, sitOut, type) {
