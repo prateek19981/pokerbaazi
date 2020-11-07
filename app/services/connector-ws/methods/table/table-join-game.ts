@@ -1,53 +1,64 @@
 import { TableConnector } from '../../connector'
 
 function getTableJoinInfo(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
   if (response) {
-    return {
-      seatId: this.parseInt(response.tableIndex),
-      isSeated: true,
-      ritCheckBox: response.ritCheckBox,
-    }
+    data.seatId = this.parseInt(response.tableIndex)
+    data.isSeated = true
+    data.ritCheckBox = response.ritCheckBox
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return {}
+  return data
 }
 
-function getUserJoinData(this: TableConnector, data) {
-  if (!data) return {}
+function getUserJoinData(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
 
-  return {
-    seatId: this.parseInt(data.tableIndex),
-    caption: 'WaitForBB',
-    balance: this.parseInt(data.tempBetBalance),
-    userName: this.parseString(data.userName),
-    playerId: this.parseInt(data.userId),
-    avatarId: this.parseInt(data.avatarNumber),
-    level: this.parseString(data.tierLevelName),
-    cards: null,
+  if (response) {
+    data.seatId = this.parseInt(response.tableIndex)
+    data.caption = 'WaitForBB'
+    data.balance = this.parseInt(response.tempBetBalance)
+    data.userName = this.parseString(response.userName)
+    data.playerId = this.parseInt(response.userId)
+    data.avatarId = this.parseInt(response.avatarNumber)
+    data.level = this.parseString(response.tierLevelName)
+    data.cards = null
+    data.timestamp = this.parseInt(response.timestamp)
   }
+  return data
 }
 
 function stateChangeHandler(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
   if (response) {
-    return { seatId: this.parseInt(response.tableIndex), status: 0 }
+    data.seatId = this.parseInt(response.tableIndex)
+    data.status = 0
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return {}
+  return data
 }
 
 function getPostBlindStatus(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
   if (response) {
-    return { seatId: this.parseInt(response.tableIndex), postBlindStatus: 1 }
+    data.seatId = this.parseInt(response.tableIndex)
+    data.postBlindStatus = 1
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return {}
+  return data
 }
 
 function processUserJoinGame(this: TableConnector, response) {
-  this.emit('userJoinGame', getUserJoinData.call(this, response.classObj))
-  this.emit('joinedTableInfo', getTableJoinInfo.call(this, response.classObj))
-  this.emit('playerStateChange', stateChangeHandler.call(this, response.classObj))
-  this.emit('postBlindStatus', getPostBlindStatus.call(this, response.classObj))
+  this.emit('userJoinGame', getUserJoinData.call(this, response))
+  this.emit('joinedTableInfo', getTableJoinInfo.call(this, response))
+  this.emit('playerStateChange', stateChangeHandler.call(this, response))
+  this.emit('postBlindStatus', getPostBlindStatus.call(this, response))
 }
 
 async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
@@ -65,7 +76,7 @@ async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
     }
   )
 
-  processUserJoinGame.call(this, response)
+  processUserJoinGame.call(this, response.classObj)
 }
 
 export default {

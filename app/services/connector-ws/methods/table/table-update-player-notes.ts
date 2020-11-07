@@ -1,11 +1,14 @@
 import { TableConnector } from '../../connector'
 
 function getPlayerNotes(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
   if (response) {
-    return { playerNotes: response.players }
+    data.playerNotes = response.players
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return {}
+  return data
 }
 
 function processPlayerNotes(this: TableConnector, response) {
@@ -32,8 +35,6 @@ async function updatePlayerNotes(this: TableConnector, userName, message, color,
       processMethod: processPlayerNotes,
     }]
   )
-
-  return true
 }
 
 export default {

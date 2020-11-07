@@ -2,24 +2,24 @@ import * as util from './utils'
 import { TableConnector } from '@services'
 
 function getUserTurnDetails(this: TableConnector, response) {
-  if (!response) return null
-
-  return { currentTurnSeatId: this.parseInt(response.tableIndex) }
+  const data: any = { timestamp: 0 }
+  if (response) {
+    data.currentTurnSeatId = this.parseInt(response.tableIndex)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+  return data
 }
 
 function getAdvanceActionDetails(this: TableConnector, response) {
-  if (response.playing) {
-
+  const data: any = { timestamp: 0, userAdvanceTurnOptions: {} }
+  if (response && response.playing && !response.showList) {
     const { showList, roundMaxBet, tableIndex: seatId, playing } = response || {}
-    if (!showList) return { userAdvanceTurnOptions: {} }
-
     const { call, fold, advancedBetDetails } = showList
-    return {
-      userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId: seatId },
-      isPlaying: playing
-    }
+    data.userAdvanceTurnOptions = { roundMaxBet, call, fold, advancedBetDetails, seatId: seatId }
+    data.isPlaying = playing
+    data.timestamp = this.parseInt(response.timestamp)
   }
-  return null
+  return data
 }
 
 function processTimeRemainDetails(this: TableConnector, response) {

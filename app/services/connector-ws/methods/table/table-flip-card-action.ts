@@ -2,7 +2,10 @@ import * as util from './utils'
 import { TableConnector } from '@services'
 
 function processFlipCardsDetails(this: TableConnector, response) {
-  const data = { cards: [] }
+  const data = {
+    cards: [],
+    timestamp: 0
+  }
   if (response && response.flipPlayerCards) {
     data.cards = Object.values(response.flipPlayerCards).map((user: any) => {
       return {
@@ -10,6 +13,7 @@ function processFlipCardsDetails(this: TableConnector, response) {
         seatId: this.parseInt(user.tableIndex),
       }
     })
+    data.timestamp = this.parseInt(response.timestamp)
   }
   this.emit('flipCardAction', data)
 }

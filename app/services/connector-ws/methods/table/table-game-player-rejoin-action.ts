@@ -1,16 +1,36 @@
 import { TableConnector } from '@services'
 
-function getPlayerState(this: TableConnector, data) {
-  return { seatId: this.parseInt(data.tableIndex), status: 1 }
+function getPlayerState(this: TableConnector, response) {
+  const data = {
+    seatId: -1,
+    status: 1,
+    timestamp: 0,
+  }
+  if (response) {
+    data.seatId = this.parseInt(response.tableIndex)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+  return data
 }
 
-function getPostBlindStatus(this: TableConnector, data) {
-  let status
-  if (!data.autoPostBB) status = 0
-  else if (data.autoPostBB && !data.autoPostBBButtonClicked) status = 1
-  else status = 2
+function getPostBlindStatus(this: TableConnector, response) {
+  const data = {
+    seatId: -1,
+    postBlindStatus: -1,
+    timestamp: 0,
+  }
+  if (response) {
+    let status
+    if (!response.autoPostBB) status = 0
+    else if (response.autoPostBB && !response.autoPostBBButtonClicked) status = 1
+    else status = 2
 
-  return { postBlindStatus: status, seatId: this.parseInt(data.tableIndex) }
+    data.seatId = this.parseInt(response.tableIndex)
+    data.postBlindStatus = status
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  return data
 }
 
 function processUserBackAction(this: TableConnector, response) {

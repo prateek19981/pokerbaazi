@@ -20,24 +20,6 @@ async function spectateTable(this: TourneyConnector, tableId, gameType) {
   )
 
   processSpectateTable.call(this, response.classObj)
-
-  // if (response && response.classObj) {
-  //   const table = response.classObj
-
-  // return {
-  //   id: table.id + '',
-  //   roomId: +table.id,
-  //   gameId: table.gameId,
-  //   tournamentId: table.tournamentId,
-  //   serverId: +table.serverId,
-  //   lobbyId: table.lobbyId,
-  //   gameType: table.gameType,
-  //   serverURL: table.serverURL,
-  //   maxPlayers: table.maxPlayers
-  // }
-  // }
-  return null
-
 }
 
 export default {

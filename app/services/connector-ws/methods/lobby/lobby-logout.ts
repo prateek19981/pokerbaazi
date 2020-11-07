@@ -1,6 +1,10 @@
 import { LobbyConnector } from '../../connector'
 
-function processLogout (this: LobbyConnector, data) {
+function processLogout (this: LobbyConnector, response) {
+  const data = {
+    logoutDetails: response,
+    timestamp: response.timestamp
+  }
   this.emit('logout', data)
 }
 
@@ -18,7 +22,6 @@ async function logout(this: LobbyConnector) {
       processMethod: processLogout,
     }]
   )
-  return true
 }
 
 export default {

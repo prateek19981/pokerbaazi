@@ -1,28 +1,41 @@
 import { TableConnector } from '@services'
 
 function getSitOutDetails(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
   if (response) {
-    return { seatId: this.parseInt(response.tableIndex), status: 3 }
+    data.seatId = this.parseInt(response.tableIndex)
+    data.status = 3
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return {}
+  return data
 }
 
-function setSitOutState(this: TableConnector) {
-  return { isPlaying: false }
+function setSitOutState(this: TableConnector, response) {
+  const data: any = {
+    isPlaying: false,
+    timestamp: response ? this.parseInt(response.timestamp) : 0
+  }
+
+  return data
 }
 
 function getPostBlindStatus(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
   if (response) {
     let status
     if (!response.autoPostBB) status = 0
     else if (response.autoPostBB && !response.autoPostBBButtonClicked) status = 1
     else status = 2
 
-    return { postBlindStatus: this.parseInt(status), seatId: this.parseInt(response.tableIndex) }
+    data.postBlindStatus = this.parseInt(status)
+    data.seatId = this.parseInt(response.tableIndex)
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return {}
+  return data
 }
 
 function processUserSitAction(this: TableConnector, response) {

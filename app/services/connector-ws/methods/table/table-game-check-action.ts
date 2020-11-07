@@ -1,9 +1,9 @@
 import * as util from './utils'
 import { TableConnector } from '../../connector'
 
-function processUserCheckAction(this: TableConnector, data) {
-  this.emit('lastUserTurnDetails', util.getUserActionDetails.call(this, data))
-  this.emit('stopSpinner', data)
+function processUserCheckAction(this: TableConnector, response) {
+  this.emit('lastUserTurnDetails', util.getUserActionDetails.call(this, response))
+  this.emit('stopSpinner', response)
 }
 
 async function gameCheckAction(this: TableConnector) {
@@ -21,8 +21,6 @@ async function gameCheckAction(this: TableConnector) {
       processMethod: processUserCheckAction,
     }]
   )
-
-  return true
 }
 
 export default {

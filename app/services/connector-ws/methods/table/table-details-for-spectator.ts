@@ -12,46 +12,64 @@ function getNumberOfCards(this: TableConnector, response: any) {
 }
 
 function getSeatIndices(this: TableConnector, response: any) {
+  const data = {
+    seatIndices: [],
+    numberOfCards: 0,
+    timestamp: 0
+  }
   if (response && response.details) {
-    const indices: number[] = []
-
     const usersDetails: any = Object.values(response.details)
     for (const user of usersDetails) {
       if (this.parseInt(user.status) === 0) {
-        indices.push(this.parseInt(user.tableIndex))
+        data.seatIndices.push(this.parseInt(user.tableIndex))
       }
     }
-
-    return { seatIndices: indices, numberOfCards: getNumberOfCards.call(this, response) }
+    data.numberOfCards = getNumberOfCards.call(this, response)
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return {}
+  return data
 }
 
 function getTableData(this: TableConnector, response: any) {
+  const data = {
+    tableDetails: {},
+    timestamp: 0
+  }
   if (response && response.details) {
-
-    const res: any = {}
-    res.dealerSeatId = util.getDealerSeatId.call(this, response.details)
-
+    const tableDetails: any = {}
+    tableDetails.dealerSeatId = util.getDealerSeatId.call(this, response.details)
     const usersDetails: any = Object.values(response.details)
     for (const user of usersDetails) {
-      if (user.sb === true) res.smallBlindSeatId = this.parseInt(user.tableIndex)
-      if (user.bb === true) res.bigBlindSeatId = this.parseInt(user.tableIndex)
+      if (user.sb === true) tableDetails.smallBlindSeatId = this.parseInt(user.tableIndex)
+      if (user.bb === true) tableDetails.bigBlindSeatId = this.parseInt(user.tableIndex)
     }
-
-    return res
+    data.tableDetails = data
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return {}
+  return data
 }
 
-function flopValueHandler(this: TableConnector,) {
-  return { flopValue: 'preFlop' }
+function flopValueHandler(this: TableConnector, response: any) {
+  const data = {
+    flopValue: 'preFlop',
+    timestamp: 0
+  }
+  if (response) { data.timestamp = this.parseInt(response.timestamp) }
+  return data
 }
 
 function getTotalPotInfo(this: TableConnector, response: any) {
-  return { totalPotAmount: this.parseInt(response.totalPotAmount) }
+  const data = {
+    totalPotAmount: 0,
+    timestamp: 0
+  }
+  if (response) {
+    data.totalPotAmount = this.parseInt(response.totalPotAmount)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+  return data
 }
 
 function processSpectatorDetails(this: TableConnector, response) {

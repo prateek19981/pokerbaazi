@@ -1,10 +1,14 @@
 import { LobbyConnector } from '@services'
 
 function processUserTourneyTableList(this: LobbyConnector, response) {
-  let data = null
+  const data = {
+    timestamp: 0,
+    userTourneyTableList: []
+  }
 
   if (response) {
-    data = !(response.maxPlayers > 8) ? [{
+    data.timestamp = this.parseInt(response.timestamp)
+    data.userTourneyTableList = !(response.maxPlayers > 8) ? [{
       id: this.parseString(response.id),
       roomId: this.parseInt(response.id),
       gameId: this.parseInt(response.gameId),

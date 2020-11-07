@@ -1,20 +1,26 @@
 import { TableConnector } from '../../connector'
 
 function getBlindState(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
   if (response) {
-    return {
-      autoPostBB: response.status === 1,
-      showAutoPostBB: response.gameResponse,
-    }
+    data.autoPostBB = response.status === 1
+    data.showAutoPostBB = response.gameResponse
   }
 
-  return {}
+  return data
 }
 
-function getPlayerState(this: TableConnector, data) {
+function getPlayerState(this: TableConnector, response) {
   // We set status = -2 because it will result in no badge on UI.
   // Need to do this because server send us unnecessary WaitBBStateResponse response
-  return { seatId: this.parseInt(data.tableIndex), status: this.parseInt(data.status) ? -2 : 1 }
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.seatId = this.parseInt(data.tableIndex)
+    data.status = this.parseInt(response.status) ? -2 : 1
+  }
+  return data
 }
 
 function processWaitBBState(this: TableConnector, response) {
@@ -39,8 +45,6 @@ async function setWaitForBigBlindState(this: TableConnector, status, seatId) {
       processMethod: processWaitBBState,
     }]
   )
-
-  return true
 }
 
 export default {
