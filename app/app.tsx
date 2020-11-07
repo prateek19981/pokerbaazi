@@ -159,6 +159,7 @@ const App: React.FunctionComponent = observer(() => {
     // This requires rootStore.PokerTables.autoOpenTables to be resolved!
     if (rootStore.isPlayingTable) initialState = null
 
+    // noinspection RequiredAttributes
     return (
       <ThemeProvider theme={rootTheme}>
         <RootStoreProvider value={rootStore}>

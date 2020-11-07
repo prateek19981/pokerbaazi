@@ -196,7 +196,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
               resizeMode={'contain'}
             />
           </Animated.View>
-          <Animated.View style={[styles.Edging, meta.glow]}></Animated.View>
+          <Animated.View style={[styles.Edging, meta.glow]}/>
         </Fragment>
       )
     })
