@@ -30,8 +30,6 @@ async function sendSmiley(this: TableConnector, smileyId) {
       processMethod: processShowSmiley,
     }]
   )
-
-  return true
 }
 
 export default {

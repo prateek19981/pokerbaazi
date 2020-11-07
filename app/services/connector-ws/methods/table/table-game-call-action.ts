@@ -23,7 +23,6 @@ async function gameCallAction(this: TableConnector) {
       processMethod: processUserCallAction,
     }]
   )
-  return true
 }
 
 export default {

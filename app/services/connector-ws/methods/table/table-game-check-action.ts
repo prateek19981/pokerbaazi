@@ -21,8 +21,6 @@ async function gameCheckAction(this: TableConnector) {
       processMethod: processUserCheckAction,
     }]
   )
-
-  return true
 }
 
 export default {

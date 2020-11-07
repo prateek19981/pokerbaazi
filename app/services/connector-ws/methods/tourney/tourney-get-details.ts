@@ -148,7 +148,6 @@ async function getDetails(this: TourneyConnector, tournamentId, gameType) {
   )
 
   processMainTourneyDetails.call(this, response.classObj)
-  // this.emit('mainTourneyDetailsResponse', MainTourneyDetailsResponseHandler(response.classObj))
 }
 
 export default {

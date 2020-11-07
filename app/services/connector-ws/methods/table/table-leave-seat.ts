@@ -29,9 +29,6 @@ async function leaveSeat(this: TableConnector, seatId) {
       processMethod: processLeaveSeat,
     }]
   )
-
-  return true
-
 }
 
 export default {

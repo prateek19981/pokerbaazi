@@ -39,8 +39,6 @@ async function setWaitForBigBlindState(this: TableConnector, status, seatId) {
       processMethod: processWaitBBState,
     }]
   )
-
-  return true
 }
 
 export default {

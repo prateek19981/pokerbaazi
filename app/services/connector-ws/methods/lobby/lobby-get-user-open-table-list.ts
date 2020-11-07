@@ -69,7 +69,6 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
       processMethod: processUserOpenOfcTableList,
     }]
   )
-  return response
 }
 
 export default {

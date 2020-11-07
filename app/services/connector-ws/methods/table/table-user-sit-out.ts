@@ -36,8 +36,6 @@ async function userSitOut(this: TableConnector, sitOut, type) {
       processMethod: processSitOutDetails,
     }]
   )
-
-  return true
 }
 
 export default {

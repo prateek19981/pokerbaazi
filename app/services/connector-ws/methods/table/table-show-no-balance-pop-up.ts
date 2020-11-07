@@ -29,9 +29,6 @@ async function showNoBalancePopUp(this: TableConnector) {
       processMethod: processBurstPopup,
     }]
   )
-
-  // return response
-  // this.emit('showRebuy', response)
 }
 
 export default {

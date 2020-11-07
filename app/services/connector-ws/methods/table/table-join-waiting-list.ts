@@ -35,8 +35,6 @@ async function joinWaitingList(this: TableConnector, gameType, add) {
       processMethod: processWaitingList,
     }]
   )
-
-  return true
 }
 
 export default {

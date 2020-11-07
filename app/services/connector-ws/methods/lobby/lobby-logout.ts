@@ -18,7 +18,6 @@ async function logout(this: LobbyConnector) {
       processMethod: processLogout,
     }]
   )
-  return true
 }
 
 export default {

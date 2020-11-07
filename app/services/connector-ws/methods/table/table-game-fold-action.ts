@@ -20,7 +20,6 @@ async function gameFoldAction(this: TableConnector) {
       processMethod: processUserFoldAction,
     }]
   )
-  return true
 }
 
 export default {

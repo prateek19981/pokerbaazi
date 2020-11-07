@@ -68,9 +68,6 @@ async function reserveSeat(this: TableConnector, seatId, reserve) {
       processMethod: processReserveSeatAction,
     }]
   )
-
-  return true
-
 }
 export default {
   requestMethod: reserveSeat,

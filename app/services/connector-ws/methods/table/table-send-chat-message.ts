@@ -34,9 +34,6 @@ async function sendChatMessage(this: TableConnector, message) {
       processMethod: processChatMessages,
     }]
   )
-
-  return true
-
 }
 
 export default {
