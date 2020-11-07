@@ -48,7 +48,6 @@ const pokerTableMainActions = (self) => ({
 
   exitTable: flow(function*(openTable: any, quitTable = true) {
     if (!openTable) openTable = self.activeTable
-    // yield openTable.removeConnection(quitTable)
     const remainingTables = self.openTables.filter(table => table !== openTable)
     self.activeTable = remainingTables[remainingTables.length - 1]
     detach(openTable)
@@ -56,12 +55,10 @@ const pokerTableMainActions = (self) => ({
 
   exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
-      // for (let i = 0; i < self.openTables.length; i++) {
-      //   yield self.openTables[i].removeConnection(quitTable)
-      // }
-      detach(self.openTables)
       self.activeTable = null
-      self.openTables = []
+      self.openTables.forEach(table => detach(table))
+      // detach(self.openTables)
+      // self.openTables = []
     }
   }),
 

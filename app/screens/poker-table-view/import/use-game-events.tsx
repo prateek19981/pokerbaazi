@@ -28,7 +28,7 @@ export const useGameEvents = (table, points, blocks) => {
   }
 
   // FIXME: Remove all cautious non-null ref checks. E.g.
-  //   `blocks.playerBadge.current && blocks.playerBadge.current.init...` ... turn into
+  //   `blocks.playerBadge.current.init...` ... turn into
   //   `blocks.playerBadge.current.init...`
 
   const processTableEvent = useCallback((event, params) => {
@@ -41,7 +41,7 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'flipCardAction': {
 
-        blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
+        blocks.dealCards.current.openCards(0, params.cards)
         break
 
       }
@@ -50,8 +50,8 @@ export const useGameEvents = (table, points, blocks) => {
 
         const allSeatsInfo = Object.values(params.allSeatsInfo)
         isSelectedBB().then((isSelected: boolean) => {
-          blocks.playerBadge.current && blocks.playerBadge.current.init(time, allSeatsInfo, isSelected, table.bigBlind)
-          blocks.playerImage.current && blocks.playerImage.current.init(time, allSeatsInfo, isSelected, table.bigBlind)
+          blocks.playerBadge.current.init(time, allSeatsInfo, isSelected, table.bigBlind)
+          blocks.playerImage.current.init(time, allSeatsInfo, isSelected, table.bigBlind)
         })
 
         break
@@ -60,7 +60,7 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'showStaticBackCards': {
 
-        blocks.dealCards.current && blocks.dealCards.current.dealCards(time, Array.from(params.seatIndices), params.numberOfCards)
+        blocks.dealCards.current.dealCards(time, Array.from(params.seatIndices), params.numberOfCards)
 
         break
 
@@ -68,7 +68,7 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'openCards': {
 
-        blocks.dealCards.current && blocks.dealCards.current.openCards(0, params.cards)
+        blocks.dealCards.current.openCards(0, params.cards)
 
         break
 
@@ -78,15 +78,15 @@ export const useGameEvents = (table, points, blocks) => {
 
         if (params.seatId === table.currentTurnSeatId) {
           clearTimeout(timerRef.current)
-          blocks.timing.current && blocks.timing.current.hide()
+          blocks.timing.current.hide()
         }
-        blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
-        blocks.playerImage.current && blocks.playerImage.current.hide(time, params.seatId)
-        blocks.playerBadge.current && blocks.playerBadge.current.hide(time, params.seatId)
+        blocks.dealCards.current.removeCards(0, params.seatId)
+        blocks.playerImage.current.hide(time, params.seatId)
+        blocks.playerBadge.current.hide(time, params.seatId)
 
         if (params.seatId === table.currentTurnSeatId) {
           clearTimeout(timerRef.current)
-          blocks.timing.current && blocks.timing.current.hide()
+          blocks.timing.current.hide()
         }
 
         break
@@ -106,7 +106,7 @@ export const useGameEvents = (table, points, blocks) => {
 
         const arraySeatIndices = Array.from(params.seatIndices)
 
-        blocks.dealCards.current && blocks.dealCards.current.dealCards(
+        blocks.dealCards.current.dealCards(
           time,
           arraySeatIndices,
           params.numberOfCards,
@@ -121,7 +121,7 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'tableInitData': {
 
-        blocks.dealer.current && blocks.dealer.current.show(time, params.dealerSeatId)
+        blocks.dealer.current.show(time, params.dealerSeatId)
 
         break
 
@@ -129,8 +129,8 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'userJoinGame': {
 
-        blocks.playerImage.current && blocks.playerImage.current.show(time, params)
-        blocks.playerBadge.current && blocks.playerBadge.current.show(time, params)
+        blocks.playerImage.current.show(time, params)
+        blocks.playerBadge.current.show(time, params)
 
         break
 
@@ -147,8 +147,8 @@ export const useGameEvents = (table, points, blocks) => {
         }
 
         const status = getCaption(params.status)
-        blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, status)
-        blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, status)
+        blocks.playerImage.current.status(time, params.seatId, status)
+        blocks.playerBadge.current.status(time, params.seatId, status)
 
         break
 
@@ -176,11 +176,11 @@ export const useGameEvents = (table, points, blocks) => {
           case 'allin': { break }
         }
 
-        blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, params.lastUserTurnAction)
+        blocks.playerBadge.current.status(time, params.seatId, params.lastUserTurnAction)
 
         if (params.lastUserTurnAction === 'fold') {
-          blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'fold')
-          blocks.dealCards.current && blocks.dealCards.current.removeCards(0, params.seatId)
+          blocks.playerImage.current.status(time, params.seatId, 'fold')
+          blocks.dealCards.current.removeCards(0, params.seatId)
         }
 
         break
@@ -198,14 +198,14 @@ export const useGameEvents = (table, points, blocks) => {
         // }, (Number(params.time) - 3) * 1000)
 
         if (params.timerName === 'ExtraTime') {
-          blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'extraTime')
+          blocks.playerBadge.current.status(time, params.seatId, 'extraTime')
         }
 
         if (params.timerName === 'DisconnectedTime') {
-          blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, 'disconnected')
+          blocks.playerBadge.current.status(time, params.seatId, 'disconnected')
         }
 
-        blocks.timing.current && blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
+        blocks.timing.current.show(time, Number(params.seatId), Number(params.time))
 
         break
 
@@ -214,7 +214,7 @@ export const useGameEvents = (table, points, blocks) => {
       case 'stopSpinner': {
 
         clearTimeout(timerRef.current)
-        blocks.timing.current && blocks.timing.current.hide()
+        blocks.timing.current.hide()
 
         break
 
@@ -223,7 +223,7 @@ export const useGameEvents = (table, points, blocks) => {
       case 'tableChips': {
 
         const { eventType, timestamp, ...rest } = params
-        blocks.moveChips.current && blocks.moveChips.current.betChips(0, Object.values(rest))
+        blocks.moveChips.current.betChips(0, Object.values(rest))
 
         break
 
@@ -233,8 +233,8 @@ export const useGameEvents = (table, points, blocks) => {
         const { eventType, timestamp, ...rest } = params
 
         isSelectedBB().then((isSelected: boolean) => {
-          blocks.playerBadge.current && blocks.playerBadge.current.balance([params], isSelected, table.bigBlind)
-          blocks.moveChips.current && blocks.moveChips.current.betChips(0, [
+          blocks.playerBadge.current.balance([params], isSelected, table.bigBlind)
+          blocks.moveChips.current.betChips(0, [
             {
               seatId: rest.seatId,
               amount: rest.betAmount,
@@ -258,12 +258,12 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'resetGameTable': {
 
-        blocks.dealCards.current && blocks.dealCards.current.resetCards(time)
-        blocks.moveChips.current && blocks.moveChips.current.reset()
-        blocks.openCards.current && blocks.openCards.current.reset(0)
+        blocks.dealCards.current.resetCards(time)
+        blocks.moveChips.current.reset()
+        blocks.openCards.current.reset(0)
 
-        blocks.playerImage.current && blocks.playerImage.current.clean(time)
-        blocks.playerBadge.current && blocks.playerBadge.current.clean(time)
+        blocks.playerImage.current.clean(time)
+        blocks.playerBadge.current.clean(time)
 
         break
 
@@ -272,11 +272,11 @@ export const useGameEvents = (table, points, blocks) => {
       case 'potInfo': {
 
         if (params.potAmountList) {
-          blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(params.isInitial ? time : 0, params.potAmountList)
+          blocks.moveChips.current.updatePotsAmounts(params.isInitial ? time : 0, params.potAmountList)
         }
 
         if (params.totalPotAmount) {
-          blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(params.totalPotAmount)
+          blocks.moveChips.current.updateTotalPotAmount(params.totalPotAmount)
         }
 
         break
@@ -286,10 +286,10 @@ export const useGameEvents = (table, points, blocks) => {
       case 'winnerInfo': {
 
         isSelectedBB().then((isSelected: boolean) => {
-          blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
-          blocks.playerBadge.current && blocks.playerBadge.current.balance(params.winnerInfo, isSelected, table.bigBlind)
-          blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
-          blocks.dealCards.current && blocks.dealCards.current.highlightCards(0, params.winnerInfo)
+          blocks.winner.current.show(time, params.winnerInfo)
+          blocks.playerBadge.current.balance(params.winnerInfo, isSelected, table.bigBlind)
+          blocks.moveChips.current.winChips(0, params.winnerInfo)
+          blocks.dealCards.current.highlightCards(0, params.winnerInfo)
           // isFocused && play&& AudioPlayer.playSound('
           play('win')
 
@@ -305,7 +305,7 @@ export const useGameEvents = (table, points, blocks) => {
               }
             })
 
-            blocks.openCards.current && blocks.openCards.current.highlight(0, bestHandCards)
+            blocks.openCards.current.highlight(0, bestHandCards)
           }
         })
 
@@ -315,7 +315,7 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'staticTableCards': {
 
-        blocks.openCards.current && blocks.openCards.current.open(null, params.cards)
+        blocks.openCards.current.open(null, params.cards)
 
         break
 
@@ -333,7 +333,7 @@ export const useGameEvents = (table, points, blocks) => {
           blocks.openCards.current.open(time, params.cards)
         }
 
-        // blocks.openCards.current && blocks.openCards.current.open(0, params.cards)
+        // blocks.openCards.current.open(0, params.cards)
         break
 
       }
@@ -341,7 +341,7 @@ export const useGameEvents = (table, points, blocks) => {
       case 'topUpDetails': {
 
         isSelectedBB().then((isSelected: boolean) => {
-          blocks.playerBadge.current && blocks.playerBadge.current.balance(params.balance, isSelected, table.bigBlind)
+          blocks.playerBadge.current.balance(params.balance, isSelected, table.bigBlind)
         })
 
         break
@@ -350,14 +350,14 @@ export const useGameEvents = (table, points, blocks) => {
 
       case 'showChatMessage': {
 
-        if (params.seatId !== -1) blocks.chatBubble.current && blocks.chatBubble.current.show(params.seatId, params.message)
+        if (params.seatId !== -1) blocks.chatBubble.current.show(params.seatId, params.message)
 
         break
 
       }
       case 'showSmiley': {
 
-        blocks.emoji.current && blocks.emoji.current.show(params.smileySeatId, params.smileyId)
+        blocks.emoji.current.show(params.smileySeatId, params.smileyId)
 
         break
 

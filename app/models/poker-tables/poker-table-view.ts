@@ -78,6 +78,52 @@ const pokerTableModelHooks = (self) => ({
       self.serverUrl,
     )
 
+    self.connector.on('connected', () => {
+      self.setConnected(true)
+      self.setInitialized(false)
+      self.setHideBlocker(true)
+    })
+
+    self.connector.on('disconnect', () => {
+      self.setConnected(false)
+      self.setInitialized(false)
+      self.setHideBlocker(false)
+    })
+
+    self.connector.connect()
+
+    // leaveSeat -> onJoinSeat
+    // userJoinGame -> onFreeSeat
+    // postBlindStatus -> setPostBlindStatus
+    // showChatMessage -> setChatMessageDetails
+    // seatInfo
+    // lastUserTurnDetails
+    // advancePlayerAction
+    // showSpinner
+    // winnerInfo
+    // showRebuy
+    // sitOutDetails
+    // tableInitData
+    // reserveSeat
+    // topUpDetails
+    // tableUsersProfitLoss
+    // userStatistics
+    // tableInfo
+    // tourneyMessage
+    // joinedTableInfo
+    // showAddOnDetails
+    // topUpAvailability
+    // dealCards
+    // userTurnDetails
+    // flopValue
+    // updatePlayerNotes
+    // resetGameTable
+    // seatInfo
+    // cancelReservedSeat
+    // sitOutAction
+    // reservedTimerAction
+    // waitingList
+
   }),
 
   beforeDestroy: flow(function*() {
