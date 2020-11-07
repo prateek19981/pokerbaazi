@@ -23,27 +23,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const navigation = useNavigation()
   const store = useStores()
 
-  useEffect(() => {
-    table.setHideBlocker(true)
-  }, [])
-
-  return (
-    <View style={styles.Container}>
-      <View style={styles.TableContainer}>
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
-        <Text style={styles.CenteredText}>RoomId: {table.roomId}</Text>
-      </View>
-    </View>
-  )
-
-})
-
-export const _PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
-
-  const { table } = props
-  const navigation = useNavigation()
-  const store = useStores()
-
   const points = useGamePoints(table)
   const modals = useGameModals(table)
   const blocks = useGameBlocks(table, points)
