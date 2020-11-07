@@ -3,7 +3,7 @@ import { hash } from '@utils'
 
 export function parseCashGameGroupListData(this: LobbyConnector, data) {
   const result = []
-  const source = data.cashGameGroupingDetails
+  const source = (data && data.cashGameGroupingDetails) || {}
   for (const coinType of Object.keys(source)) {
     for (const gameId of Object.keys(source[coinType])) {
       for (const bigBlind of Object.keys(source[coinType][gameId])) {
@@ -29,14 +29,14 @@ export function parseTourneyGroupListData(this: LobbyConnector, data) {
         name: this.parseString(details.tournamentName),
         playerCount: this.parseInt(details.tournamentPlayerCount),
         winAmount: this.parseFloat(details.tournamentWinAmount),
-        startTime: this.parseString(details.tournamentStartTime),
+        startTime: this.parseInt(details.tournamentStartTime),
         featured: !!details.featured,
         roomId: this.parseInt(details.id),
-        type: this.parseInt(details.subTabDetails),
+        type: [this.parseInt(details.subTabDetails)],
         gameType: this.parseInt(details.gameType),
         buyIn: this.parseInt(details.buyIn),
-        regStartTime: this.parseString(details.regStartTime),
-        regEndTime: this.parseString(details.regEndTime),
+        regStartTime: this.parseInt(details.regStartTime),
+        regEndTime: this.parseInt(details.regEndTime),
         serverURL: this.parseString(details.serverURL),
         serverId: this.parseInt(details.serverId),
         lobbyId: this.parseInt(details.lobbyId),
@@ -68,10 +68,12 @@ function processTourneyGroupListData(this: LobbyConnector, response) {
 }
 
 function processOfcGroupListData(this: LobbyConnector, response) {
-  this.emit('ofcGroupListResponse', response)
+  this.emit('ofcGroupListResponse', response.classObj)
 }
 
+// FIXME: Split this method into 3 separate methods!
 async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
+
   const session = this.getSession()
 
   const response: any = await this.emitAsync(
@@ -84,9 +86,9 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
     }
   )
 
-  if (lobbyId === 1) processCashGameGroupListData.call(this, response.classObj)
-  else if (lobbyId === 2) processTourneyGroupListData.call(this, response.classObj)
-  else if (lobbyId === 10) processOfcGroupListData.call(this, response.classObj)
+  if (lobbyId === 1) processCashGameGroupListData.call(this, response)
+  else if (lobbyId === 2) processTourneyGroupListData.call(this, response)
+  else if (lobbyId === 10) processOfcGroupListData.call(this, response)
 
 }
 

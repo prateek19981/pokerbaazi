@@ -62,7 +62,7 @@ function processMainTourneyDetails(this: TourneyConnector, data) {
   res.currentLevel = this.parseInt(MainTourneyDetails.currentLevel)
   res.lateRegEndTime = this.parseString(MainTourneyDetails.lateRegEndTime)
   res.regButtonType = this.parseInt(MainTourneyDetails.tournmentRegButtonType)
-  res.regStartTime = this.parseString(MainTourneyDetails.regStartTime)
+  res.regStartTime = this.parseInt(MainTourneyDetails.regStartTime)
   res.tourneyStartTime = this.parseString(MainTourneyDetails.tournmentStartTime)
   res.lateRegEndLevel = this.parseInt(MainTourneyDetails.lateRegEndLevel)
   res.tourneyStatus = getTourneyStatus.call(this, data.registerType, MainTourneyDetails.tournmentCoinType, data.lateRegAvailable, MainTourneyDetails.tournmentStatus, data.joinNow)
@@ -71,8 +71,8 @@ function processMainTourneyDetails(this: TourneyConnector, data) {
   res.nextLevel = this.parseInt(MainTourneyDetails.nextLevel)
   res.entrants = this.parseInt(MainTourneyDetails.tournmentRegPlayerCount)
   res.tourneyName = this.parseString(MainTourneyDetails.tournmentName)
-  res.isBounty = !!MainTourneyDetails.bountyTournament
-  res.lateRegAvailable = data.lateRegAvailable
+  res.isBounty = this.parseBool(MainTourneyDetails.bountyTournament)
+  res.lateRegAvailable = this.parseBool(data.lateRegAvailable)
 
   MainTourneyDetails.nextLevelIn && (res.nextLevelIn = this.parseInt(MainTourneyDetails.nextLevelIn))
 

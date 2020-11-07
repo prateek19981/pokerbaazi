@@ -50,12 +50,18 @@ const authSessionActions = (self) => ({
     self.env.loginConnector.disconnect()
     delete self.env.loginConnector
 
-    if (!loginSocketResponse.sessionId) {
+    // FIXME: Remove classObj from the returned value (everywhere)
+    if (
+      !loginSocketResponse ||
+      !loginSocketResponse.classObj ||
+      !loginSocketResponse.classObj.sessionId
+    ) {
       return new Error('Login failed! Could not retrieve loginSocketResponse.sessionId.')
     }
 
     self.env.getLobbyConnector({
-      SESSION_ID: loginSocketResponse.sessionId,
+      // FIXME: Remove classObj from the returned value (everywhere)
+      SESSION_ID: loginSocketResponse.classObj.sessionId,
       USERNAME: username,
       USER_ID: userId,
     })

@@ -16,7 +16,7 @@ const pokerTableMainActions = (self) => ({
     try {
       return yield self.env.lobbyConnector.getUserOpenTableList(1)
     } catch (err) {
-      console.warn('Could not fetch auto-open table info: ', err)
+      // console.warn('Could not fetch auto-open table info: ', err)
     }
     return []
   }),
