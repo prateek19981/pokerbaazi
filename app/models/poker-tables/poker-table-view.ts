@@ -12,7 +12,7 @@ const pokerTableProps = {
   serverId: types.integer,
   lobbyId: types.integer,
   gameType: types.integer,
-  serverURL: types.maybeNull(types.string),
+  serverUrl: types.maybeNull(types.string),
 }
 
 const pokerTableInstances = (self) => ({
@@ -28,8 +28,9 @@ const pokerTableInitState = (self) => ({
 })
 
 const pokerTableGameState = (self) => ({
-  numberOfSeats: 2,
-  numberOfCards: 2,
+  gameTitle: '',
+  gameNumberOfSeats: 2,
+  gameNumberOfCards: 2,
   openCards: [],
   userCards: [],
   userSeated: false,

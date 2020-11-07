@@ -64,7 +64,7 @@ const App: React.FunctionComponent = observer(() => {
     if (!config.IS_DEV) {
       await rootStore.AuthDetails.reset(true)
     } else if (!await rootStore.AuthDetails.check(true)) {
-      await rootStore.PokerTables.resetOpenTables(false)
+      await rootStore.PokerTables.exitAllTables(false)
       await rootStore.resetNavState()
       isLoggedIn = false
     } else {
@@ -118,7 +118,7 @@ const App: React.FunctionComponent = observer(() => {
         // After logout or eject, we need to clear open
         // table information, which is persisted in MST.
         if (!isLoggedIn && rootStore.PokerTables.hasOpenTables) {
-          await rootStore.PokerTables.resetOpenTables(false)
+          await rootStore.PokerTables.exitAllTables(false)
           await rootStore.resetNavState()
         }
 

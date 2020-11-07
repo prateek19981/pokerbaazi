@@ -190,7 +190,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     })
   }
 
-  protected emitAsync = (type, params, waitEvents?, timeout = REQUEST_TIMEOUT) => {
+  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
     return new Promise((resolve, reject) => {
       // maintain an internal table of event arrival statuses
       // subscribe to all events

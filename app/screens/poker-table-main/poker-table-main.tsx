@@ -125,7 +125,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleOpenTable = useCallback(async (table) => {
     requestAnimationFrame(() => {
-      navigation.navigate(table.identifier)
+      navigation.navigate(table.id)
     })
   }, [])
 
@@ -164,7 +164,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       DEBUG_RERENDERS && console.log(Date.now(), 'Opening tables: ', JSON.stringify(openTableIds))
 
-      const openTables = openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo))
+      // const openTables = openTableIds.map(tableInfo => await store.PokerTables.openTable(tableInfo))
+      for (let i = 0; i < openTableIds.length; i++) {
+        await store.PokerTables.openTable(openTableIds[i])
+      }
 
       DEBUG_RERENDERS && console.log(Date.now(), 'Calling setCanRender(true)')
 
@@ -233,7 +236,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           )}
         >
           {store.PokerTables.openTables.map((table, index) => (
-            <Tab.Screen key={table.identifier} name={table.identifier}>
+            <Tab.Screen key={table.id} name={table.id}>
               {() => <PokerTableView table={table} />}
             </Tab.Screen>
           ))}

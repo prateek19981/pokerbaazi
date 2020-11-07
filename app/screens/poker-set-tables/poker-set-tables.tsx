@@ -33,16 +33,14 @@ export const PokerSetTables = observer(
             ],
           )
         } else {
-          const buttons = store.PokerTables.openTables.map(
-            (table, index): AlertButton => ({
-              text: `Table-${index + 1}`,
-              onPress: () => {
-                store.PokerTables.exitTable(table)
-                RootNavigation.navigate('PokerTableMain', { openTableIds: table })
-              },
-              style: 'destructive',
-            }),
-          )
+          const buttons = store.PokerTables.openTables.map((table, index): AlertButton => ({
+            text: `Table-${index + 1}`,
+            onPress: () => {
+              store.PokerTables.exitTable(table)
+              RootNavigation.navigate('PokerTableMain', { openTableIds: table })
+            },
+            style: 'destructive',
+          }))
           Alert.alert(
             'Tournament starting',
             'The tournament is now starting. Would you like to replace one of your open tables with this tournament?',
@@ -87,7 +85,12 @@ export const PokerSetTables = observer(
     useEffect(() => {
       (async() => {
         if (store.AuthDetails.isLoggedIn) {
+
+          // Upon receiving this event, we should display a prompt asking
+          // user whether he wants to join tournament, which is starting.
           store.lobbyConnector.on('userTourneyTableList', handleTourneyStarting)
+
+          // Automatically open game tables, where user is currently playing.
           const openTableIds = await store.PokerTables.fetchAutoOpenTables()
           if (openTableIds && openTableIds.length)
             RootNavigation.navigate('PokerTableMain', { openTableIds })
