@@ -13,12 +13,13 @@ function processTourneyStakeDetails(this: TourneyConnector, response) {
 
     response.tournamentStakeLevel && (data.stakeDetails = Object.values(response.tournamentStakeLevel))
   }
+
   this.emit('tournamentStakeDetails', data)
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'TournamentInfoResponse',
-    processMethod: processTourneyStakeDetails,
+    processMethod: processTourneyStakeDetails
   }]
 }
