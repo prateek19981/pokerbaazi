@@ -24,6 +24,7 @@ async function setUserRegistrationStatus(this: TourneyConnector, action, tournam
     }
   )
 
+  processTourneyRegStatus.call(this, response.classObj)
   // return getRegistrationDetails(response)
   // this.emit('tourneyRegStatus', getRegistrationDetails(response))
 }

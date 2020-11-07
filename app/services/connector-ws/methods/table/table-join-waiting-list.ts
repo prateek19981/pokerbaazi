@@ -2,9 +2,11 @@ import { TableConnector } from '../../connector'
 
 function getWaitingList(this: TableConnector, response) {
   if (response) {
+    const waitingListUserIds = response.waitingListUserId.map(item => this.parseInt(item))
+
     return {
-      waitingListUserIds: response.waitingListUserId,
-      waitingListEnabled: response.waitingListButton,
+      waitingListUserIds,
+      waitingListEnabled: response.waitingListButton
     }
   }
 

@@ -36,8 +36,8 @@ export function splitCardsUtil(this: TableConnector, splitCards: any) {
     } else if (item === '0' || item === '1') {
     } else {
       const cards = item.split('_')
-      const suit = getSuit.call(this, cards[0])
-      const rank = this.parseInt(cards[1]) > 10 ? getRank.call(this, cards[1]) : cards[1]
+      const suit = getSuit.call(this, this.parseString(cards[0]))
+      const rank = this.parseInt(cards[1]) > 10 ? getRank.call(this, this.parseString(cards[1])) : this.parseString(cards[1])
       result.push(rank + suit)
     }
   })
@@ -223,8 +223,8 @@ export function getCards(this: TableConnector, cards: any) {
       } else if (item === '0' || item === '1') {
       } else {
         const cards = item.split('_')
-        const suit = getSuit.call(this, cards[0])
-        const rank = parseInt(cards[1]) > 10 ? getRank.call(this, cards[1]) : cards[1]
+        const suit = getSuit.call(this, this.parseString(cards[0]))
+        const rank = parseInt(cards[1]) > 10 ? getRank.call(this, this.parseString(cards[1])) : this.parseString(cards[1])
         result.push(rank + suit)
       }
     })

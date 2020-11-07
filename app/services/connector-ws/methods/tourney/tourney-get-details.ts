@@ -1,7 +1,6 @@
 import { TourneyConnector } from '../../connector'
 
 /**
- *
  * @param type = Type of tournament
  * observe = 0, register = 1, unRegister = 2, noChips = 3, joinNow = 4, noTickets = 5, lateReg = 6,
  * @param coinType = Type of coin
