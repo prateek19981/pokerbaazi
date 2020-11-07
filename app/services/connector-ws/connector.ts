@@ -204,7 +204,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         const responseHandler = (event, data) => {
           // event.processMethod && event.processMethod(data)
           if (!--responseRemaining) {
-            // TODO: Re-enable auto-response listening
+            // FIXME: Re-enable auto-response listening
             resolve(true)
           }
         }
@@ -242,6 +242,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public disconnect() {
+    this.removeAllListeners()
     const socket = this._socket
     this._socket = null
     return socket && socket.disconnect()
@@ -353,23 +354,23 @@ export class TableConnector extends BaseConnector {
   userSitOut = tableUserSitOut.requestMethod
 
   private readonly _lobbyConnector: LobbyConnector
-  private readonly _tournamentId: string
-  private readonly _serverId: string
-  private readonly _lobbyId: number
-  private readonly _gameId: number
-  private readonly _serverUrl: string
   private readonly _gameType: number
   private readonly _roomId: string
+  private readonly _gameId: number
+  private readonly _tournamentId: string
+  private readonly _lobbyId: number
+  private readonly _serverId: string
+  private readonly _serverUrl: string
 
-  constructor(config, lobbyConnector, roomId, tournamentId, serverId, lobbyId, gameId, gameType, serverURL?) {
+  constructor(config, lobbyConnector, gameType, roomId, gameId, tournamentId, lobbyId, serverId, serverURL?) {
     super(config)
     this._lobbyConnector = lobbyConnector
-    this._roomId = roomId
-    this._tournamentId = tournamentId
-    this._serverId = serverId
-    this._lobbyId = lobbyId
-    this._gameId = gameId
     this._gameType = gameType
+    this._roomId = roomId
+    this._gameId = gameId
+    this._tournamentId = tournamentId
+    this._lobbyId = lobbyId
+    this._serverId = serverId
     this._serverUrl = serverURL
   }
 

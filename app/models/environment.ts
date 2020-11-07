@@ -32,19 +32,19 @@ export class Environment {
     return this.lobbyConnector
   }
 
-  getTableConnector(tableId) {
+  getTableConnector(gameType, roomId, gameId, tournamentId, lobbyId, serverId, serverUrl) {
     // Note that we're not storing tabel connector instances here, since this
     // would require to maintain a map of [tableId -> connectorInstance].
     return new TableConnector(
       config,
       this.lobbyConnector,
-      tableId.roomId,
-      tableId.tournamentId,
-      tableId.serverId,
-      tableId.lobbyId,
-      tableId.gameId,
-      tableId.gameType,
-      tableId.serverURL
+      gameType,
+      roomId,
+      gameId,
+      tournamentId,
+      lobbyId,
+      serverId,
+      serverUrl,
     )
   }
 
