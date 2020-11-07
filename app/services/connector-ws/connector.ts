@@ -110,7 +110,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   private readonly _config: ConnectorConfig
 
-  protected _socket: SocketClient
+  private _socket: SocketClient
 
   protected constructor(config: ConnectorConfig) {
     super()
@@ -190,7 +190,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     })
   }
 
-  public emitAsync = (type, params, waitEvents?, timeout = REQUEST_TIMEOUT) => {
+  protected emitAsync = (type, params, waitEvents?, timeout = REQUEST_TIMEOUT) => {
     return new Promise((resolve, reject) => {
       // maintain an internal table of event arrival statuses
       // subscribe to all events
@@ -203,7 +203,10 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         let responseRemaining = 0
         const responseHandler = (event, data) => {
           // event.processMethod && event.processMethod(data)
-          !--responseRemaining && resolve(true)
+          if (!--responseRemaining) {
+            // TODO: Re-enable auto-response listening
+            resolve(true)
+          }
         }
 
         if (waitEvents && waitEvents.length) {
@@ -221,7 +224,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
           if (err) {
             reject(err)
           } else if (!data) {
-            !responseRemaining && resolve(true)
+            if (!responseRemaining) resolve(true)
           } else {
             try {
               resolve(JSON.parse(data))
@@ -244,17 +247,20 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return socket && socket.disconnect()
   }
 
-  public parseInt(value) {
-    return parseInt(value)
+  public parseInt(value, defaultValue = 0): number {
+    return (value === undefined || value === null) ? defaultValue : parseInt(value)
   }
 
-  public parseFloat(value) {
-    return parseFloat(value)
+  public parseFloat(value, defaultValue = 0.0): number {
+    return (value === undefined || value === null) ? defaultValue : parseFloat(value)
   }
 
-  public parseString(value) {
-    if ((value === undefined || value === null) && typeof value !== 'string') return ''
-    return String(value)
+  public parseString(value, defaultValue = ''): string {
+    return (value === undefined || value === null) ? defaultValue : String(value)
+  }
+
+  public parseBool(value, defaultValue = false): boolean {
+    return (value === undefined || value === null) ? defaultValue : !!value
   }
 
 }

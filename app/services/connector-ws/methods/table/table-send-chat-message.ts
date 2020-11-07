@@ -6,7 +6,7 @@ function chatMessageDetails(this: TableConnector, response) {
       userName: this.parseString(response.userName),
       userId: this.parseInt(response.userId),
       message: this.parseString(response.message),
-      chatBubble: response.chatBubble,
+      chatBubble: this.parseBool(response.chatBubble),
       avatarNumber: this.parseInt(response.avatarNumber),
       seatId: this.parseInt(response.tableIndex),
     }

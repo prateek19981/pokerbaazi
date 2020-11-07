@@ -8,6 +8,7 @@ function processCashGameTableDetails(this: LobbyConnector, response) {
     data = source.map(ele =>
       ({
         id: this.parseString(ele.id),
+        // id: this.makeId('table', ele.id), // will return 'table-12345789456'
         averageStack: this.parseInt(ele.averageStack),
         runItTwice: ele.runItTwiceTable !== 0,
         currentPlayersCount: this.parseInt(ele.currentPlayerCount),

@@ -307,6 +307,10 @@ const pokerTableInitHooks = (self) => ({
       self.connector.on(event, data => animationEventsHandler({ ...data, eventType: event }))
     })
 
+    // self.connector.attachEventHandler((event, params) => {
+    //   // ...
+    // })
+
     // FIXME: Can we get rid of it?
     self.socket = yield self.connector.connect()
 
@@ -374,66 +378,66 @@ const pokerTableViewActions = (self) => ({
 
   }),
 
-  joinWaitingList: flow(function*(add: boolean) {
-    yield self.connector.joinWaitingList(add)
-  }),
-
-  reserveSeat: flow(function*(seatId: number, reserve: boolean) {
-    self.showHideBuyIn = true
-    self.reserveSeatActionMessage = ''
-    yield self.connector.reserveSeat(seatId, reserve)
-    !reserve && (self.reserveTimer = 0)
-  }),
-
-  joinGame: flow(function*(seatId: number, buyInAmount: number, autoBuyIn: boolean) {
-    yield self.connector.joinGame(seatId, buyInAmount, autoBuyIn)
-  }),
-
-  getUserStatistics: flow(function*() {
-    yield self.connector.getUserStatistics()
-  }),
-
-  getProfitLossDetails: flow(function*() {
-    yield self.connector.getProfitLossDetails()
-  }),
-
-  setUserAdvanceAction: flow(function*(checkKey: number, betAmount: number) {
-    yield self.connector.setUserAdvanceAction(checkKey, betAmount)
-  }),
-
-  sendChatMessage: flow(function*(message: string) {
-    yield self.connector.sendChatMessage(message)
-  }),
-
-  sendSmiley: flow(function*(smileyId: number) {
-    yield self.connector.sendSmiley(smileyId)
-  }),
-
-  getUserTopUpAvailability: flow(function*(override: number) {
-    yield self.connector.getUserTopUpAvailability(self.seatId, override)
-  }),
-
-  topUpUserChips: flow(function*(topUpAmount: number) {
-    yield self.connector.topUpUserChips(topUpAmount)
-  }),
-
-  setRunItTwice: flow(function* setRunItTwice(runItTwice: boolean) {
-    yield self.connector.setRunItTwice(runItTwice)
-  }),
-
-  setWaitForBigBlindState: flow(function*(status: boolean) {
-    yield self.connector.setWaitForBigBlindState(status, self.seatId)
-    self.postBlindStatus = status ? 2 : 1
-  }),
-
-  userSitOut: flow(function*(doSitOut: boolean, sitOutType: number) {
-    yield self.connector.userSitOut(doSitOut, sitOutType)
-  }),
-
-  updatePlayerNotes: flow(function*(userName: string, message: string, type: string, color: string, clickAction: string) {
-    yield self.connector.updatePlayerNotes(userName, message, color, type, clickAction)
-  }),
-
+  // joinWaitingList: flow(function*(add: boolean) {
+  //   yield self.connector.joinWaitingList(add)
+  // }),
+  //
+  // reserveSeat: flow(function*(seatId: number, reserve: boolean) {
+  //   self.showHideBuyIn = true
+  //   self.reserveSeatActionMessage = ''
+  //   yield self.connector.reserveSeat(seatId, reserve)
+  //   !reserve && (self.reserveTimer = 0)
+  // }),
+  //
+  // joinGame: flow(function*(seatId: number, buyInAmount: number, autoBuyIn: boolean) {
+  //   yield self.connector.joinGame(seatId, buyInAmount, autoBuyIn)
+  // }),
+  //
+  // getUserStatistics: flow(function*() {
+  //   yield self.connector.getUserStatistics()
+  // }),
+  //
+  // getProfitLossDetails: flow(function*() {
+  //   yield self.connector.getProfitLossDetails()
+  // }),
+  //
+  // setUserAdvanceAction: flow(function*(checkKey: number, betAmount: number) {
+  //   yield self.connector.setUserAdvanceAction(checkKey, betAmount)
+  // }),
+  //
+  // sendChatMessage: flow(function*(message: string) {
+  //   yield self.connector.sendChatMessage(message)
+  // }),
+  //
+  // sendSmiley: flow(function*(smileyId: number) {
+  //   yield self.connector.sendSmiley(smileyId)
+  // }),
+  //
+  // getUserTopUpAvailability: flow(function*(override: number) {
+  //   yield self.connector.getUserTopUpAvailability(self.seatId, override)
+  // }),
+  //
+  // topUpUserChips: flow(function*(topUpAmount: number) {
+  //   yield self.connector.topUpUserChips(topUpAmount)
+  // }),
+  //
+  // setRunItTwice: flow(function* setRunItTwice(runItTwice: boolean) {
+  //   yield self.connector.setRunItTwice(runItTwice)
+  // }),
+  //
+  // setWaitForBigBlindState: flow(function*(status: boolean) {
+  //   yield self.connector.setWaitForBigBlindState(status, self.seatId)
+  //   self.postBlindStatus = status ? 2 : 1
+  // }),
+  //
+  // userSitOut: flow(function*(doSitOut: boolean, sitOutType: number) {
+  //   yield self.connector.userSitOut(doSitOut, sitOutType)
+  // }),
+  //
+  // updatePlayerNotes: flow(function*(userName: string, message: string, type: string, color: string, clickAction: string) {
+  //   yield self.connector.updatePlayerNotes(userName, message, color, type, clickAction)
+  // }),
+  //
   // setUserShowCard: flow(function*(showCardNo1: number, showCardNo2: number) {
   //   yield self.connector.setUserShowCard(showCardNo1, showCardNo2)
   // }),
@@ -441,73 +445,73 @@ const pokerTableViewActions = (self) => ({
   // setStraddle: flow(function*(straddle: boolean) {
   //   yield self.connector.setStraddle(straddle)
   // }),
-
-  leaveSeat: flow(function*() {
-    yield self.connector.leaveSeat(self.seatId)
-    self.isSeated = false
-    self.isPlaying = false
-  }),
-
-  quit: flow(function*() {
-    yield self.connector.quit()
-  }),
-
-  gameCallAction: flow(function*() {
-    yield self.connector.gameCallAction()
-  }),
-
-  gameCheckAction: flow(function*() {
-    yield self.connector.gameCheckAction()
-  }),
-
-  gameRaiseAction: flow(function*(betAmount: number) {
-    yield self.connector.gameRaiseAction(betAmount)
-  }),
-
-  gameFoldAction: flow(function*() {
-    yield self.connector.gameFoldAction()
-  }),
-
-  addOnUserChips: flow(function*() {
-    yield self.connector.addOnUserChips()
-  }),
-
+  //
+  // leaveSeat: flow(function*() {
+  //   yield self.connector.leaveSeat(self.seatId)
+  //   self.isSeated = false
+  //   self.isPlaying = false
+  // }),
+  //
+  // quit: flow(function*() {
+  //   yield self.connector.quit()
+  // }),
+  //
+  // gameCallAction: flow(function*() {
+  //   yield self.connector.gameCallAction()
+  // }),
+  //
+  // gameCheckAction: flow(function*() {
+  //   yield self.connector.gameCheckAction()
+  // }),
+  //
+  // gameRaiseAction: flow(function*(betAmount: number) {
+  //   yield self.connector.gameRaiseAction(betAmount)
+  // }),
+  //
+  // gameFoldAction: flow(function*() {
+  //   yield self.connector.gameFoldAction()
+  // }),
+  //
+  // addOnUserChips: flow(function*() {
+  //   yield self.connector.addOnUserChips()
+  // }),
+  //
   // reBuyAvailability: flow(function*(seatId) {
   //   yield self.connector.reBuyAvailability(seatId)
   // }),
-
+  //
   // setAutoAddOn: flow(function*(seatId) {
   //   yield self.connector.setAutoAddOn(seatId)
   // }),
-
+  //
   // autoReBuyUserChips: flow(function*(finalReBuy, doubleReBuy, leaveTourney) {
   //   yield self.connector.autoReBuyUserChips(finalReBuy, doubleReBuy, leaveTourney)
   // }),
-
-  burstPopUp: flow(function*() {
-    yield self.connector.showNoBalancePopUp()
-  }),
-
-  getGameHandHistory: flow(function*() {
-    const response = yield self.connector.getGameHandHistory()
-    self.handStrengthDetails = response
-  }),
-
+  //
+  // burstPopUp: flow(function*() {
+  //   yield self.connector.showNoBalancePopUp()
+  // }),
+  //
+  // getGameHandHistory: flow(function*() {
+  //   const response = yield self.connector.getGameHandHistory()
+  //   self.handStrengthDetails = response
+  // }),
+  //
   // getUserAddOnAvailability: flow(function*(seatId) {
   //   yield self.connector.getUserAddOnAvailability(seatId)
   // }),
-
-  reBuyChips: flow(function*() {
-    yield self.connector.reBuyChips()
-  }),
-
+  //
+  // reBuyChips: flow(function*() {
+  //   yield self.connector.reBuyChips()
+  // }),
+  //
   // setAutoReBuy: flow(function*(seatId) {
   //   yield self.connector.setAutoReBuy(seatId)
   // }),
-
-  setWaitForBigBlindTurn: flow(function*(bbTarget: boolean) {
-    yield self.connector.setWaitForBigBlindTurn(bbTarget)
-  }),
+  //
+  // setWaitForBigBlindTurn: flow(function*(bbTarget: boolean) {
+  //   yield self.connector.setWaitForBigBlindTurn(bbTarget)
+  // }),
 
   getEventQueue: () => {
     const currentTime = Date.now()
@@ -568,9 +572,11 @@ const pokerTableViewActions = (self) => ({
   }),
 
   attachEventHandler: callback => {
-    animationEvents.forEach(eventType => {
-      self.events.on(eventType, params => callback(eventType, params))
-    })
+
+    self.events.on('animation-event', (eventType, params) => callback(eventType, params))
+    // animationEvents.forEach(eventType => {
+    //   self.events.on(eventType, params => callback(eventType, params))
+    // })
   },
 
   detachEventHandler: () => {

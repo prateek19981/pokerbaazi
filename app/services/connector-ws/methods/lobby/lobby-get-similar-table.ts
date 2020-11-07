@@ -7,7 +7,7 @@ function processSimilarTable(this: LobbyConnector, response) {
   if (table) {
     data = {
       ...table,
-      id: this.parseInt(table.id) + '',
+      id: this.parseString(table.id),
       roomId: this.parseInt(table.id),
       tournamentId: this.parseInt(table.tournamentId),
       serverId: this.parseInt(table.serverId),

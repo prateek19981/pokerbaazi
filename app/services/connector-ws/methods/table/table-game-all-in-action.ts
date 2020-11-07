@@ -1,4 +1,5 @@
 import * as util from './utils'
+import { TableConnector } from '@services'
 
 function processUserAllInAction(this: TableConnector, response) {
   this.emit('potInfo', util.getPotInfo)
