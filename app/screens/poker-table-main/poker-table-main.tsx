@@ -75,13 +75,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const onActiveScreenChange = useCallback((activeScreens: number[]) => {
     store.PokerTables.openTables.forEach((table, index) => {
-      table.setShouldQueueEvents(!activeScreens.includes(index))
+      table.setQueueEvents(!activeScreens.includes(index))
     })
   }, [])
 
   const onComponentUnmount = useCallback(() => {
     if (store.PokerTables.activeTable) {
-      store.PokerTables.activeTable.setShouldQueueEvents(true)
+      store.PokerTables.activeTable.setQueueEvents(true)
     }
   }, [])
 

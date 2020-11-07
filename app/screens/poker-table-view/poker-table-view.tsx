@@ -17,7 +17,7 @@ import { useGameTests } from './import/use-game-tests'
 const PERIMETER_POINTS_COUNT = 500
 const SHIFT_SEATS_DURATION = 500
 
-// Game table lifecycle:
+// FIXME: Implement following EXPLICIT table lifecycle flow:
 //
 // - 01. Accepting tableId(s) as a parameter to PokerTableMain
 // - 02. Create new PokerTableView model instances and add them to openTables

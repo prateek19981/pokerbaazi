@@ -20,67 +20,10 @@ const sitOutMap = {
   sitOutCash: false,
 }
 
-// FIXME: Implement following EXPLICIT table lifecycle flow:
-//
-//   - 01. Accepting tableId(s) as a parameter to PokerTableMain
-//   - 02. Create new PokerTableView model instances and add them to openTables
-//   - 03. Attach event listeneres to the connector instance
-//     - 04. Connect game table socket -> setConnected(true)
-//       - 05. Attach event listeneres to PokerTableView instance
-//         - 06. Send game table init request -> setInitialized(true)
-//           - 07. Create animation blocks -> setSpawnBlocks(true)
-//             - 08. Execute queued table events (captured after init and before dom ready, no sounds, no animation)
-//               - 09. Apply all event with sounds and animations in a loop
-//             - 10. Enable queueing of events
-//           - 11. Detach all animation blocks from the DOM (TBD)
-//         - 12. Send table quit request
-//       - 13. Detach event listeners from PokerTableView instance
-//     - 14. Disconnect game table socket
-//   - 15. Detach event listeneres from the connector instance
-//   - 16. Terminate/detach PokerTableView instance
-
-// FIXME: Add encode/decode actions to/from base64(JSON.stringify).
-//  - Make sure we don't decode multiple times to extract specific values
-//  - CACHE (maybe, in volatile state).
-//  - HOOKS (https://mobx-state-tree.js.org/overview/hooks)
-//
-export const PokerTableIdModel = types.model('PokerTableIdModel', {
-  id: types.string,
-  roomId: types.integer,
-  gameId: types.integer,
-  tournamentId: types.integer,
-  serverId: types.integer,
-  lobbyId: types.integer,
-  gameType: types.integer,
-  serverURL: types.maybe(types.string),
-})
-
-const pokerTableProps = {
-
-  // FIXME: Can we mold these two into one?
-  //   https://mobx-state-tree.js.org/concepts/references
-  identifier: types.identifier,
-  id: PokerTableIdModel,
-}
-
-const pokerTableInstances = (self) => ({
-  connector: TableConnector,
-  events: EventEmitter.EventEmitter,
-  socket: SocketClient,
-})
-
 const pokerTableVolatile = (self) => ({
-
-  connected: false,
-  initialized: false,
-  pointsReady: false,
-  spawnBlocks: false,
-  hideBlocker: false,
 
   // FIXME: Provide a clean structure for all game table fields.
 
-  shouldQueueEvents: true,
-  isSeatInfoReceived: false,
   straddle: false,
   rit: false,
   tableInfo: { numberOfSeats: 0 },
@@ -110,7 +53,7 @@ const pokerTableVolatile = (self) => ({
   allSeatsInfo: {},
   totalPotAmount: 0,
   topUpMessageStatus: 0,
-  currentTurnSeatId: -2,
+  // currentTurnSeatId: -2,
   tournamentMessageDetails: {},
   userCards: [],
   flopValue: types.optional(types.enumeration(['preFlop', 'postFlop']), 'preFlop'),
@@ -121,7 +64,7 @@ const pokerTableVolatile = (self) => ({
   handStrengthDetails: {},
   postBlindStatus: 0,
   waitingListUserIds: [],
-  chatMessageDetails: [],
+  // chatMessageDetails: [],
 
 })
 
@@ -346,7 +289,7 @@ const pokerTableViewActions = (self) => ({
     self.hideBlocker = value
   },
 
-  setShouldQueueEvents: (shouldQueueEvents: boolean) => {
+  setQueueEvents: (shouldQueueEvents: boolean) => {
     if (shouldQueueEvents !== self.shouldQueueEvents) {
       self.shouldQueueEvents = shouldQueueEvents
     }
@@ -558,19 +501,6 @@ const pokerTableViewActions = (self) => ({
     self.rootStore.PokerModals.setShowBuyIn({ tableId: self.id.roomId + '', isVisible: true, seatId: -1 })
   },
 
-  removeConnection: flow(function*(quitTable = false) {
-    if (self.connector) {
-      if (quitTable) {
-        yield self.quit()
-      }
-      self.connector.removeAllListeners()
-      self.connector.disconnect()
-      // We will be deleting self.connector in beforeDetach
-      // delete self.connector
-      self.alreadyOpen = false
-    }
-  }),
-
   attachEventHandler: callback => {
 
     self.events.on('animation-event', (eventType, params) => callback(eventType, params))
@@ -587,13 +517,6 @@ const pokerTableViewActions = (self) => ({
 
 const pokerTableViews = (self) => ({
 
-  get isTableActive() { return self.rootStore.PokerTables && self.rootStore.PokerTables.activeTable === self },
-  get isTableReady() { return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker },
-  get shouldPlaySounds() { return self.isTableActive && self.rootStore.PokerTables.shouldHideBlocker && !self.rootStore.PokerTables.blockerVisible },
-
-  get tableTabCards() { return self.userCards ? (self.userCards.length ? self.userCards : null) : null },
-  get tableTabTimer() { return self.seatId === self.currentTurnSeatId && self.isPlaying },
-
   // FIXME: Initialize field in the constructor
   get gameVariant() { return getGameVariant(self.id.gameId).toUpperCase() },
 
@@ -602,26 +525,4 @@ const pokerTableViews = (self) => ({
   // FIXME: We don't need to depend on the game table instance just to get userId
   get userId() { return self.rootStore.AuthDetails.userId },
 
-  get hashId() { return self.id.id },
-  get roomId() { return self.id.roomId },
-  get gameId() { return self.id.gameId },
-  get tournamentId() { return self.id.tournamentId },
-  get serverId() { return self.id.serverId },
-  get lobbyId() { return self.id.lobbyId },
-  get gameType() { return self.id.gameType },
-  get serverURL() { return self.id.serverURL },
-
 })
-
-export const PokerTableViewModel = types
-  .model('PokerTableView')
-  .extend(withEnvironment)
-  .extend(withRootStore)
-  .volatile(pokerTableInstances)
-  .props(pokerTableProps)
-  .volatile(pokerTableVolatile)
-  .actions(pokerTableInitHooks)
-  .actions(pokerTableViewActions)
-  .views(pokerTableViews)
-
-export interface PokerTableView extends Instance<typeof PokerTableViewModel> {}

@@ -6,13 +6,13 @@ import { withRootStore } from '../extensions/with-root-store'
 
 const pokerTableProps = {
   id: types.identifier,
+  gameType: types.integer,
   roomId: types.integer,
   gameId: types.integer,
-  tournamentId: types.integer,
-  serverId: types.integer,
+  tourneyId: types.integer,
   lobbyId: types.integer,
-  gameType: types.integer,
-  serverUrl: types.maybeNull(types.string),
+  serverId: types.integer,
+  serverUrl: types.string,
 }
 
 const pokerTableInstances = (self) => ({
@@ -25,29 +25,114 @@ const pokerTableInitState = (self) => ({
   pointsReady: false,
   spawnBlocks: false,
   hideBlocker: false,
+  queueEvents: true,
 })
 
 const pokerTableGameState = (self) => ({
+
+  // Table state (constants)
   gameTitle: '',
   gameNumberOfSeats: 2,
   gameNumberOfCards: 2,
+  gameMinBuyIn: 0,
+  gameMaxBuyIn: 0,
+
+  // Table options (constants)
+  gameOptionRit: false,
+
+  // Table event queue
+  eventQueue: [],
+
+  // Table UI (show/hide, etc.)
+  showRitCheckbox: false,
+  showBuyInModal: false,
+  chatHistory: [],
+  handHistory: [],
+
+  // Game state (core params)
+  userSeats: [],
   openCards: [],
   userCards: [],
   userSeated: false,
   userInGame: false,
   userSeatId: null,
   turnSeatId: null,
-  playerInfo: [],
+
+  // Game state (boolean flags)
+  hasRit: false,
+  hasStraddle: false,
+
 })
 
-const pokerTableStateHooks = (self) => ({
+const pokerTableModelHooks = (self) => ({
 
-  afterAttach: flow(function*() {
-    // Nothing here...
+  afterCreate: flow(function*() {
+
+    self.connector = self.env.getTableConnector(
+      self.gameType,
+      self.roomId,
+      self.gameId,
+      self.tourneyId,
+      self.lobbyId,
+      self.serverId,
+      self.serverUrl,
+    )
+
+    self.connector.on('connected', () => {
+      self.setConnected(true)
+      self.setInitialized(false)
+      self.setHideBlocker(true)
+    })
+
+    self.connector.on('disconnect', () => {
+      self.setConnected(false)
+      self.setInitialized(false)
+      self.setHideBlocker(false)
+    })
+
+    self.connector.connect()
+
+    // leaveSeat -> onJoinSeat
+    // userJoinGame -> onFreeSeat
+    // postBlindStatus -> setPostBlindStatus
+    // showChatMessage -> setChatMessageDetails
+    // seatInfo
+    // lastUserTurnDetails
+    // advancePlayerAction
+    // showSpinner
+    // winnerInfo
+    // showRebuy
+    // sitOutDetails
+    // tableInitData
+    // reserveSeat
+    // topUpDetails
+    // tableUsersProfitLoss
+    // userStatistics
+    // tableInfo
+    // tourneyMessage
+    // joinedTableInfo
+    // showAddOnDetails
+    // topUpAvailability
+    // dealCards
+    // userTurnDetails
+    // flopValue
+    // updatePlayerNotes
+    // resetGameTable
+    // seatInfo
+    // cancelReservedSeat
+    // sitOutAction
+    // reservedTimerAction
+    // waitingList
+
   }),
 
-  beforeDetach: flow(function*() {
-    // Nothing here...
+  beforeDestroy: flow(function*() {
+
+    // FIXME: Do we need a condition here?
+    //   E.g. `if (self.userSeated || self.userInGame)`
+    yield self.connector.quit()
+    self.connector.disconnect()
+
   }),
 
 })
@@ -74,9 +159,9 @@ const pokerTableSetActions = (self) => ({
     self.hideBlocker = value
   },
 
-  setShouldQueueEvents: (value: boolean) => {
-    if (value !== self.shouldQueueEvents) {
-      self.shouldQueueEvents = value
+  setQueueEvents: (value: boolean) => {
+    if (value !== self.queueEvents) {
+      self.queueEvents = value
     }
   },
 
@@ -86,6 +171,18 @@ const pokerTableViews = (self) => ({
 
   get c(): TableConnector {
     return self.connector
+  },
+
+  get isReady() {
+    return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker
+  },
+
+  get isActive() {
+    return self.rootStore.PokerTables.activeTable === self
+  },
+
+  get isAudible() {
+    return self.isActive && self.rootStore.PokerTables.shouldHideBlocker && !self.rootStore.PokerTables.blockerVisible
   },
 
   get tableTabCards() {
@@ -106,7 +203,7 @@ export const PokerTableViewModel = types
   .volatile(pokerTableInstances)
   .volatile(pokerTableInitState)
   .volatile(pokerTableGameState)
-  .actions(pokerTableStateHooks)
+  .actions(pokerTableModelHooks)
   .actions(pokerTableSetActions)
   .views(pokerTableViews)
 

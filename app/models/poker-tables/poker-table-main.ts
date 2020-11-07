@@ -48,7 +48,6 @@ const pokerTableMainActions = (self) => ({
 
   exitTable: flow(function*(openTable: any, quitTable = true) {
     if (!openTable) openTable = self.activeTable
-    yield openTable.removeConnection(quitTable)
     const remainingTables = self.openTables.filter(table => table !== openTable)
     self.activeTable = remainingTables[remainingTables.length - 1]
     detach(openTable)
@@ -56,12 +55,10 @@ const pokerTableMainActions = (self) => ({
 
   exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
-      for (let i = 0; i < self.openTables.length; i++) {
-        yield self.openTables[i].removeConnection(quitTable)
-      }
-      detach(self.openTables)
       self.activeTable = null
-      self.openTables = []
+      self.openTables.forEach(table => detach(table))
+      // detach(self.openTables)
+      // self.openTables = []
     }
   }),
 
@@ -73,7 +70,7 @@ const pokerTableMainActions = (self) => ({
     if (self.activeTable !== table || self.activeTable.shouldQueueEvents) {
       if (self.openTables.find(openTable => openTable.id === table.id)) {
         self.activeTable = table
-        self.openTables.forEach(openTable => openTable.setShouldQueueEvents(openTable.id !== table.id))
+        self.openTables.forEach(openTable => openTable.setQueueEvents(openTable.id !== table.id))
       }
     }
   },
@@ -82,7 +79,15 @@ const pokerTableMainActions = (self) => ({
 
 const pokerTableMainViews = (self) => ({
 
-  // NOTE: Reactive updates DOESN'T COUNT VALUES!
+  // IMPORTANT: Reactive updates DOESN'T COUNT VALUES!
+  // This means that under the hood MobX will invalidate reactive state
+  // everytime hideBlocker of any table changes. Even though resulting
+  // value is still the same. For example, if we have 3 tables loading:
+  // - false false false => false (initial reactive state)
+  // - false true false => false (invalidate state)
+  // - true true false => false (invalidate state)
+  // - true true true => false (invalidate state + reactive update shouldHideBlocker)
+  //
   get shouldHideBlocker() {
     let result = !!self.openTables.length
     self.openTables.forEach((table: any) => {
