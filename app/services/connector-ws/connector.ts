@@ -112,6 +112,8 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   private _socket: SocketClient
 
+  private _pendingResponses: {}
+
   protected constructor(config: ConnectorConfig) {
     super()
     this._config = config
@@ -132,7 +134,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       json = JSON.parse(data)
     } catch (err) {
       console.warn('Could not parse auto response: ', data)
-      return false
+      return
     }
 
     let action = json.classObj.action
@@ -140,20 +142,20 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       action += ':' + json.classObj.actionPerformed
     }
 
-    const autoResponseModules = this.getAutoResponseModules()
+    if (this._pendingResponses[action]) {
+      this.emit(action, json.classObj)
+    } else {
+      const autoResponseModules = this.getAutoResponseModules()
 
-    const handlerMethod = autoResponseModules[action]
-    if (handlerMethod) {
-      for (const handler of handlerMethod.responseHandlers) {
-        handler.processMethod && handler.processMethod.call(this, json.classObj)
-        // if (action === handler.triggerAction && (data || !handler.processMethod)) {
-        //   this.emit(handler.mobxEventName, data)
-        // }
+      const handlerMethod = autoResponseModules[action]
+      if (handlerMethod) {
+        for (const handler of handlerMethod.responseHandlers) {
+          if (action === handler.triggerAction) {
+            handler.processMethod && handler.processMethod.call(this, json.classObj)
+          }
+        }
       }
     }
-
-    return true
-
   }
 
   protected socketOpen(url, params): SocketClient {
@@ -202,20 +204,26 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         const request = { type, classObj: params }
         let responseRemaining = 0
         const responseHandler = (event, data) => {
-          // event.processMethod && event.processMethod(data)
           if (!--responseRemaining) {
-            // TODO: Re-enable auto-response listening
+            this._pendingResponses[event] = false
+            event.processMethod && event.processMethod(data)
             resolve(true)
           }
         }
 
         if (waitEvents && waitEvents.length) {
           responseRemaining = waitEvents.length
-          waitEvents.forEach(event => this._socket.once(event.triggerAction, responseHandler))
+          waitEvents.forEach(event => {
+            this._pendingResponses[event] = true
+            this.once(event.triggerAction, responseHandler)
+          })
         }
 
         const timer = setTimeout(() => {
-          waitEvents.forEach(event => this._socket.removeListener(event.triggerAction, (data) => responseHandler(event, data)))
+          waitEvents.forEach(event => {
+            this._pendingResponses[event] = false
+            this.removeListener(event.triggerAction, (data) => responseHandler(event, data))
+          })
           reject(new Error(`Request ${type} timed out: ${timeout}`))
         }, timeout)
 
