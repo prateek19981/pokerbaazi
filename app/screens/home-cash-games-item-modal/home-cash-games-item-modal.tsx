@@ -21,7 +21,6 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './home-cash-games-item-modal.styles'
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import Presets from './home-cash-games-item-modal.presets'
-import { getGameVariant } from '../../utils/game'
 import { convertNumberToCommasKLC } from '@utils'
 
 import BlindsIcon from './assets/blinds-icon.svg'
@@ -73,7 +72,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const getCashGameTableList = store.HomeCashGamesTables.getCashGameTableList
 
   const badgeColors = gameId && Presets[gameId]
-  const gameVariant = gameId ? getGameVariant(gameId) : ' '
+  const gameVariant = gameId ? store.HomeCashGamesTables.getGameVariant(gameId) : ' '
   const scrollViewRef = React.useRef(null)
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current

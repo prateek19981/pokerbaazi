@@ -2,12 +2,12 @@ import React, { memo } from 'react'
 import { Image, Text, View } from 'react-native'
 
 import { CardView } from '../../../../components'
-import { getGameVariant } from '../../../../utils/game'
 
 import { styles } from './list-item.styles'
 import Presets from './list-item.presets'
 import { ListItemProps } from './list-item.props'
 import { convertNumberToCommasKLC } from '@utils'
+import { useStores } from '@models'
 
 const blindsIcon = require('./assets/cash-games-blinds-icon.png')
 const playersIcon = require('./assets/cash-games-players-icon.png')
@@ -26,6 +26,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
     gameVariant = '-'
   } = item
 
+  const store = useStores()
   const getContentValue = (item) => {
     if (item) {
       return (`${convertNumberToCommasKLC(smallBlind, true, false, false)}/${convertNumberToCommasKLC(bigBlind, true, false, false)}`)
@@ -86,7 +87,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
         </CardView>
         {!isPlaceholder && (
           <View style={[styles.GameTypeBadge, Presets[gameId]]}>
-            <Text style={styles.GameTypeBadgeText}>{item && getGameVariant(gameId).toUpperCase()}</Text>
+            <Text style={styles.GameTypeBadgeText}>{item && store.HomeCashGamesTables.getGameVariant(gameId).toUpperCase()}</Text>
           </View>
         )}
       </View>

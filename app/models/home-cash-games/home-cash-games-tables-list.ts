@@ -37,6 +37,8 @@ export const HomeCashGamesTablesListModel = types
 
       return self.filterDetails.sortList(self.list)
     },
+
+    getGameVariant(gameId) { return self.env.lobbyConnector.getGameVariant(String(gameId)).toUpperCase() },
   }))
   .actions(self => ({
     setList: list => {

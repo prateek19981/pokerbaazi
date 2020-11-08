@@ -17,6 +17,7 @@ function getWinnerBalance(this: TableConnector, response) {
         }
       }
     }
+
     data.timestamp = this.parseInt(response.timestamp)
   }
 
@@ -215,7 +216,7 @@ function getOpenCards(this: TableConnector, response) {
 }
 
 function processWinnerDetails(this: TableConnector, response) {
-  this.emit('auto-collect-table-chips', response)
+  this.emit('auto-collect-table-chips', null)
   this.emit('auto-winner-balance', getWinnerBalance.call(this, response))
   this.emit('auto-winner-info', getWinnerDetails.call(this, response))
   this.emit('auto-auto-muck-cards', getAutoMuckCards.call(this, response))
