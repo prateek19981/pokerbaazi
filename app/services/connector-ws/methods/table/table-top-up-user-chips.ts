@@ -1,18 +1,21 @@
 import { TableConnector } from '../../connector'
 
 function getTopUpDetails(this: TableConnector, response) {
-  if (!response) return {}
-
-  return {
-    addedChips: this.parseInt(response.addedChip),
-    balance: this.parseInt(response.balance),
-    topUpMessage: this.parseString(response.message),
-    seatId: this.parseInt(response.tableIndex),
+  if (response) {
+    return {
+      addedChips: this.parseInt(response.addedChip),
+      balance: this.parseInt(response.balance),
+      topUpMessage: this.parseString(response.message),
+      seatId: this.parseInt(response.tableIndex)
+    }
   }
+
+  return {}
 }
 
-function processTopUpDetails(this: TableConnector, response) {
-  this.emit('topUpDetails', getTopUpDetails.call(this, response))
+function processTopUpDetails(this: TableConnector, response, isAutoResponse) {
+  const eventType = isAutoResponse ? 'auto' : 'game'
+  this.emit(`${eventType}-top-up-details`, getTopUpDetails.call(this, response))
 }
 
 async function topUpUserChips(this: TableConnector, topUpAmount) {
@@ -27,17 +30,15 @@ async function topUpUserChips(this: TableConnector, topUpAmount) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'TopupResponse',
-      processMethod: processTopUpDetails,
+      processMethod: processTopUpDetails.bind(false)
     }]
   )
-
-  return true
 }
 
 export default {
   requestMethod: topUpUserChips,
   responseHandlers: [{
     triggerAction: 'TopupResponse',
-    processMethod: processTopUpDetails,
+    processMethod: processTopUpDetails.bind(true)
   }]
 }

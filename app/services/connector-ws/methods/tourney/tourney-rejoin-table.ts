@@ -1,7 +1,7 @@
 import { TourneyConnector } from '../../connector'
 
 function processReJoinTable(this: TourneyConnector, response) {
-  this.emit('reJoinTable', response)
+  this.emit('game-re-join-table', response)
 }
 
 async function reJoinTable(this: TourneyConnector, tournamentId, gameType) {
@@ -15,7 +15,7 @@ async function reJoinTable(this: TourneyConnector, tournamentId, gameType) {
       gameType: gameType,
       userId: session.USER_ID,
       userName: session.USERNAME,
-      sessionId: session.SESSION_ID,
+      sessionId: session.SESSION_ID
     }
   )
 
@@ -35,7 +35,6 @@ async function reJoinTable(this: TourneyConnector, tournamentId, gameType) {
   //   maxPlayers: table.maxPlayers
   // }
   // }
-  return null
 }
 
 export default {

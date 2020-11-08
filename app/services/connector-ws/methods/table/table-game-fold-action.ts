@@ -1,9 +1,11 @@
 import * as util from './utils'
 import { TableConnector } from '../../connector'
 
-function processUserFoldAction(this: TableConnector, data) {
-  this.emit('lastUserTurnDetails', util.getUserActionDetails.call(this, data))
-  this.emit('stopSpinner', data)
+function processUserFoldAction(this: TableConnector, response, isAutoResponse) {
+  const eventType = isAutoResponse ? 'auto' : 'game'
+
+  this.emit(`${eventType}-last-user-turn-details`, util.getUserActionDetails.call(this, response))
+  this.emit(`${eventType}-stop-spinner`, null)
 }
 
 async function gameFoldAction(this: TableConnector) {
@@ -17,16 +19,16 @@ async function gameFoldAction(this: TableConnector) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'UserButtonActionResponse:Fold',
-      processMethod: processUserFoldAction,
+      processMethod: processUserFoldAction.bind(false)
     }]
   )
-  return true
+
 }
 
 export default {
   requestMethod: gameFoldAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Fold',
-    processMethod: processUserFoldAction,
+    processMethod: processUserFoldAction.bind(true)
   }]
 }

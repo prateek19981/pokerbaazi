@@ -2,35 +2,43 @@ import * as util from './utils'
 import { TableConnector } from '@services'
 
 function getUserTurnDetails(this: TableConnector, response) {
-  if (!response) return null
+  if (response) {
+    return { currentTurnSeatId: this.parseInt(response.tableIndex) }
+  }
 
-  return { currentTurnSeatId: this.parseInt(response.tableIndex) }
+  return {}
 }
 
 function getAdvanceActionDetails(this: TableConnector, response) {
-  if (response.playing) {
+  if (response && response.playing) {
 
-    const { showList, roundMaxBet, tableIndex: seatId, playing } = response || {}
-    if (!showList) return { userAdvanceTurnOptions: {} }
+    if (!response.showList) return { userAdvanceTurnOptions: {} }
 
-    const { call, fold, advancedBetDetails } = showList
+    const seatId = this.parseInt(response.tableIndex)
+    const playing = this.parseBool(response.playing)
+    const call = this.parseBool(response.showList.call)
+    const fold = this.parseBool(response.showList.fold)
+    const roundMaxBet = this.parseFloat(response.roundMaxBet)
+    const advancedBetDetails = this.parseFloat(response.showList.advancedBetDetails[response.loggedInUserId])
+
     return {
-      userAdvanceTurnOptions: { roundMaxBet, call, fold, advancedBetDetails, seatId: seatId },
+      userAdvanceTurnOptions: { roundMaxBet, call, fold, seatId, advancedBetDetails },
       isPlaying: playing
     }
   }
-  return null
+
+  return {}
 }
 
 function processTimeRemainDetails(this: TableConnector, response) {
-  this.emit('showSpinner', util.getRemainingTimeUserTurn.call(this, response))
-  this.emit('userTurnDetails', getUserTurnDetails.call(this, response))
-  this.emit('advancePlayerAction', getAdvanceActionDetails.call(this, response))
+  this.emit('auto-show-spinner', util.getRemainingTimeUserTurn.call(this, response))
+  this.emit('auto-user-turn-details', getUserTurnDetails.call(this, response))
+  this.emit('auto-advance-player-action', getAdvanceActionDetails.call(this, response))
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'TimeRemainResponse',
-    processMethod: processTimeRemainDetails,
+    processMethod: processTimeRemainDetails
   }]
 }

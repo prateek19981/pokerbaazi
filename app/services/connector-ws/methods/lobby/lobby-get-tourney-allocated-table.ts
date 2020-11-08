@@ -1,10 +1,10 @@
 import { LobbyConnector } from '@services'
 
 function processUserTourneyTableList(this: LobbyConnector, response) {
-  let data = null
+  let data = []
 
   if (response) {
-    data = !(response.maxPlayers > 8) ? [{
+    data = !(this.parseInt(response.maxPlayers) > 8) ? [{
       id: this.parseString(response.id),
       roomId: this.parseInt(response.id),
       gameId: this.parseInt(response.gameId),
@@ -16,12 +16,12 @@ function processUserTourneyTableList(this: LobbyConnector, response) {
     }] : []
   }
 
-  this.emit('userTourneyTableList', data)
+  this.emit('auto-user-tourney-table-list', data)
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'TournamentTableStartResponse',
-    processMethod: processUserTourneyTableList,
+    processMethod: processUserTourneyTableList
   }]
 }

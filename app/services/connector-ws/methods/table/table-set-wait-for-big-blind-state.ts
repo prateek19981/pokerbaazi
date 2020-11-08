@@ -1,25 +1,26 @@
 import { TableConnector } from '../../connector'
 
-function getBlindState(this: TableConnector, response) {
-  if (response) {
-    return {
-      autoPostBB: response.status === 1,
-      showAutoPostBB: response.gameResponse,
-    }
-  }
-
-  return {}
-}
+// function getBlindState(this: TableConnector, response) {
+//   if (response) {
+//     return {
+//       autoPostBB: response.status === 1,
+//       showAutoPostBB: response.gameResponse,
+//     }
+//   }
+//
+//   return {}
+// }
 
 function getPlayerState(this: TableConnector, data) {
   // We set status = -2 because it will result in no badge on UI.
-  // Need to do this because server send us unnecessary WaitBBStateResponse response
+  // Server send us unnecessary WaitBBStateResponse response.
   return { seatId: this.parseInt(data.tableIndex), status: this.parseInt(data.status) ? -2 : 1 }
 }
 
-function processWaitBBState(this: TableConnector, response) {
-  this.emit('autoPostBB', getBlindState.call(this, response))
-  this.emit('playerStateChange', getPlayerState.call(this, response))
+function processWaitBBState(this: TableConnector, response, isAutoResponse) {
+  const eventType = isAutoResponse ? 'auto' : 'game'
+  // this.emit(`${eventType}-autoPostBB`, getBlindState.call(this, response))
+  this.emit(`${eventType}-player-state-change`, getPlayerState.call(this, response))
 }
 
 async function setWaitForBigBlindState(this: TableConnector, status, seatId) {
@@ -36,7 +37,7 @@ async function setWaitForBigBlindState(this: TableConnector, status, seatId) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'WaitBBStateResponse',
-      processMethod: processWaitBBState,
+      processMethod: processWaitBBState.bind(false)
     }]
   )
 
@@ -47,6 +48,6 @@ export default {
   requestMethod: setWaitForBigBlindState,
   responseHandlers: [{
     triggerAction: 'WaitBBStateResponse',
-    processMethod: processWaitBBState,
+    processMethod: processWaitBBState.bind(true)
   }]
 }

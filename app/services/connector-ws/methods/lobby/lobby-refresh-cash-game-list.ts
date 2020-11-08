@@ -7,7 +7,7 @@ function processCashGameGroupListData(this: LobbyConnector, response) {
 
   if (response && response.cashGameGroupingDetails) {
     const source = response.cashGameGroupingDetails
-
+    // Todo: Field conversion.
     for (const coinType of Object.keys(source)) {
       for (const gameId of Object.keys(source[coinType])) {
         for (const bigBlind of Object.keys(source[coinType][gameId])) {
@@ -16,16 +16,16 @@ function processCashGameGroupListData(this: LobbyConnector, response) {
         }
       }
     }
+
+    data.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
   }
 
-  data.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
-
-  this.emit('refreshCashGameGroup', data)
+  this.emit('auto-refresh-cash-game-group', data)
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'RoomRefreshResponse',
-    processMethod: processCashGameGroupListData,
+    processMethod: processCashGameGroupListData
   }]
 }

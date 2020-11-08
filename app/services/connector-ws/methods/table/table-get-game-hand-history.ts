@@ -3,19 +3,24 @@ import * as util from './utils'
 
 function processGameHandHistoryDetails(this: TableConnector, response: any) {
   const data: any = { handStrengthDetails: {} }
+
   if (response && response.data && response.data.hands) {
 
-    for (const [key, value] of Object.entries(response.data.hands)) {
-      const communityCards = util.splitCardsUtil.call(this, (value as any).communityCards.join())
-      const communityCardsRIT = util.splitCardsUtil.call(this, (value as any).communityCardsRIT.join())
-      const playerDetails = (value as any).playerDetails.map(player => {
-        const holeCards = util.splitCardsUtil.call(this, player.holeCards.join())
+    const hands: any = Object.entries(response.data.hands)
+    for (const [key, value] of hands) {
+      const communityCards = util.splitCardsUtil.call(this, this.parseString(value.communityCards.join()))
+      const communityCardsRIT = util.splitCardsUtil.call(this, this.parseString(value.communityCardsRIT.join()))
+      const playerDetails = value.playerDetails.map(player => {
+        const holeCards = util.splitCardsUtil.call(this, this.parseString(player.holeCards.join()))
+
         return { ...player, holeCards }
       })
-      data.handStrengthDetails[key] = { ...(value as any), communityCards, communityCardsRIT, playerDetails }
+
+      data.handStrengthDetails[key] = { ...value, communityCards, communityCardsRIT, playerDetails }
     }
   }
-  this.emit('handHistoryResponse', data)
+
+  this.emit('game-hand-history-response', data)
 }
 
 async function getGameHandHistory(this: TableConnector) {
@@ -26,13 +31,13 @@ async function getGameHandHistory(this: TableConnector) {
     'HandHistoryRequest', {
       roomId: this.roomId,
       gameType: this.gameType,
-      sessionId: session.SESSION_ID,
+      sessionId: session.SESSION_ID
     }
   )
+
   processGameHandHistoryDetails.call(this, response.classObj)
 }
 
 export default {
-  requestMethod: getGameHandHistory,
-  // triggerAction: 'handHistoryResponse',
+  requestMethod: getGameHandHistory
 }

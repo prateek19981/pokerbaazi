@@ -1,15 +1,20 @@
 import { TableConnector } from '../../connector'
 
 function processTopUpAvailability(this: TableConnector, response) {
-  const data = !response ? {} : {
-    balance: this.parseInt(response.balance),
-    topUpLoad: response.topupLoad,
-    topUpAvailabilityMessage: this.parseString(response.message),
-    minBuyIn: this.parseInt(response.minimumBuyIn),
-    maxBuyIn: this.parseInt(response.maximumBuyIn),
-    topUpMessageStatus: this.parseString(response.header),
+  let data = {}
+
+  if (response) {
+    data = {
+      topUpLoad: this.parseBool(response.topupLoad),
+      balance: this.parseInt(response.balance),
+      minBuyIn: this.parseInt(response.minimumBuyIn),
+      maxBuyIn: this.parseInt(response.maximumBuyIn),
+      topUpAvailabilityMessage: this.parseString(response.message),
+      topUpMessageStatus: this.parseString(response.header)
+    }
   }
-  this.emit('topUpAvailability', data)
+
+  this.emit('game-top-up-availability', data)
 }
 
 async function getUserTopUpAvailability(this: TableConnector, index, override) {
@@ -30,9 +35,5 @@ async function getUserTopUpAvailability(this: TableConnector, index, override) {
 }
 
 export default {
-  requestMethod: getUserTopUpAvailability,
-  responseHandlers: [{
-    triggerAction: 'topUpLoadResponse',
-    processMethod: processTopUpAvailability,
-  }]
+  requestMethod: getUserTopUpAvailability
 }

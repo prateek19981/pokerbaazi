@@ -1,26 +1,26 @@
 import { TableConnector } from '@services'
 
-function getPlayerState(this: TableConnector, data) {
-  return { seatId: this.parseInt(data.tableIndex), status: 1 }
+function getPlayerState(this: TableConnector, response) {
+  return { seatId: this.parseInt(response.tableIndex), status: 1 }
 }
 
-function getPostBlindStatus(this: TableConnector, data) {
+function getPostBlindStatus(this: TableConnector, response) {
   let status
-  if (!data.autoPostBB) status = 0
-  else if (data.autoPostBB && !data.autoPostBBButtonClicked) status = 1
+  if (!this.parseBool(response.autoPostBB)) status = 0
+  else if (this.parseBool(response.autoPostBB) && !this.parseBool(response.autoPostBBButtonClicked)) status = 1
   else status = 2
 
-  return { postBlindStatus: status, seatId: this.parseInt(data.tableIndex) }
+  return { postBlindStatus: this.parseInt(status), seatId: this.parseInt(response.tableIndex) }
 }
 
 function processUserBackAction(this: TableConnector, response) {
-  this.emit('playerStateChange', getPlayerState.call(this, response))
-  this.emit('postBlindStatus', getPostBlindStatus.call(this, response))
+  this.emit('auto-player-state-change', getPlayerState.call(this, response))
+  this.emit('auto-post-blind-status', getPostBlindStatus.call(this, response))
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'UserSeatActionResponse:backAction',
-    processMethod: processUserBackAction,
+    processMethod: processUserBackAction
   }]
 }

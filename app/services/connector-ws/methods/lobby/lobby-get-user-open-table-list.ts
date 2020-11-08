@@ -1,7 +1,10 @@
 import { LobbyConnector } from '../../connector'
 
+// TODO: Ask BJ why there are two same methods here.
+
 function userOpenTableListHandler(this: LobbyConnector, response) {
   let tableDetails = []
+
   if (response && response.tableDetails) {
     tableDetails = response.tableDetails.map(table => ({
       id: this.parseString(table.tableId),
@@ -14,11 +17,13 @@ function userOpenTableListHandler(this: LobbyConnector, response) {
       serverURL: this.parseString(table.serverURL),
     }))
   }
-  this.emit('userOpenTableList', tableDetails)
+
+  this.emit('auto-user-open-table-list', tableDetails)
 }
 
 function processUserOpenTableList(this: LobbyConnector, response) {
   let tableDetails = []
+
   if (response && response.tableDetails) {
     tableDetails = response.tableDetails.map(table => ({
       id: this.parseString(table.id),
@@ -32,11 +37,12 @@ function processUserOpenTableList(this: LobbyConnector, response) {
     }))
   }
 
-  this.emit('userOpenTableList', tableDetails)
+  this.emit('auto-user-open-table-list', tableDetails)
 }
 
 function processUserOpenOfcTableList(this: LobbyConnector, response) {
   let tableDetails = []
+
   if (response && response.tableDetails) {
     tableDetails = response.tableDetails.map(table => ({
       id: this.parseString(table.id),
@@ -49,7 +55,8 @@ function processUserOpenOfcTableList(this: LobbyConnector, response) {
       serverURL: this.parseString(table.serverURL),
     }))
   }
-  this.emit('userOpenTableList', tableDetails)
+
+  this.emit('auto-user-open-table-list', tableDetails)
 }
 
 async function getUserOpenTableList(this: LobbyConnector, gameType) {
@@ -63,22 +70,14 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
     },
     [{
       triggerAction: 'CashGamePlayedTablesResponse',
-      processMethod: processUserOpenTableList,
+      processMethod: processUserOpenTableList
     }, {
       triggerAction: 'OfcCashGamePlayedTablesResponse',
-      processMethod: processUserOpenOfcTableList,
+      processMethod: processUserOpenOfcTableList
     }]
   )
-  return response
 }
 
 export default {
-  requestMethod: getUserOpenTableList,
-  responseHandlers: [{
-    triggerAction: 'CashGamePlayedTablesResponse',
-    processMethod: processUserOpenTableList,
-  }, {
-    triggerAction: 'OfcCashGamePlayedTablesResponse',
-    processMethod: processUserOpenOfcTableList,
-  }]
+  requestMethod: getUserOpenTableList
 }

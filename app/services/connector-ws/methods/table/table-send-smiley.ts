@@ -4,15 +4,16 @@ function getSmileyDetails(this: TableConnector, response) {
   if (response) {
     return {
       smileyId: this.parseInt(response.smilyId),
-      smileySeatId: this.parseInt(response.tableIndex),
+      smileySeatId: this.parseInt(response.tableIndex)
     }
   }
 
-  return { smileyId: -1, smileySeatId: -1 }
+  return {}
 }
 
-function processShowSmiley(this: TableConnector, response) {
-  this.emit('showSmiley', getSmileyDetails.call(this, response))
+function processShowSmiley(this: TableConnector, response, isAutoResponse) {
+  const eventType = isAutoResponse ? 'auto' : 'game'
+  this.emit(`${eventType}-show-smiley`, getSmileyDetails.call(this, response))
 }
 
 async function sendSmiley(this: TableConnector, smileyId) {
@@ -27,7 +28,7 @@ async function sendSmiley(this: TableConnector, smileyId) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'SmilyResponse',
-      processMethod: processShowSmiley,
+      processMethod: processShowSmiley.bind(false)
     }]
   )
 
@@ -38,6 +39,6 @@ export default {
   requestMethod: sendSmiley,
   responseHandlers: [{
     triggerAction: 'SmilyResponse',
-    processMethod: processShowSmiley,
+    processMethod: processShowSmiley.bind(true)
   }]
 }

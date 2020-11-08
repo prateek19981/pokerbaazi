@@ -1,23 +1,24 @@
 import { TableConnector } from '../../connector'
 
-function getSitOutDetails(response) {
-  if (response.sitOutCheckBox) {
+function getSitOutDetails(this: TableConnector, response) {
+  if (response && response.sitOutCheckBox) {
     return {
       sitOutMap: {
-        sitOutAll: !!response.sitOutCheckBox.sitOutAll,
-        sitOutTourney: !!response.sitOutCheckBox.sitOutTourney,
-        sitOutNextHand: !!response.sitOutCheckBox.sitOutNextHand,
-        sitOutNextBB: !!response.sitOutCheckBox.sitOutNextBB,
-        sitOutCash: !!response.sitOutCheckBox.sitOutCash,
-      },
+        sitOutAll: this.parseBool(response.sitOutCheckBox.sitOutAll),
+        sitOutTourney: this.parseBool(response.sitOutCheckBox.sitOutTourney),
+        sitOutNextHand: this.parseBool(response.sitOutCheckBox.sitOutNextHand),
+        sitOutNextBB: this.parseBool(response.sitOutCheckBox.sitOutNextBB),
+        sitOutCash: this.parseBool(response.sitOutCheckBox.sitOutCash)
+      }
     }
   }
 
   return { sitOutMap: null }
 }
 
-function processSitOutDetails(this: TableConnector, response) {
-  this.emit('sitOutDetails', getSitOutDetails(response))
+function processSitOutDetails(this: TableConnector, response, isAutoResponse) {
+  const eventType = isAutoResponse ? 'auto' : 'game'
+  this.emit(`${eventType}-sitOut-details`, getSitOutDetails.call(this, response))
 }
 
 async function userSitOut(this: TableConnector, sitOut, type) {
@@ -33,17 +34,15 @@ async function userSitOut(this: TableConnector, sitOut, type) {
       sessionId: session.SESSION_ID
     }, [{
       triggerAction: 'SitOutResponse',
-      processMethod: processSitOutDetails,
+      processMethod: processSitOutDetails.bind(false)
     }]
   )
-
-  return true
 }
 
 export default {
   requestMethod: userSitOut,
   responseHandlers: [{
     triggerAction: 'SitOutResponse',
-    processMethod: processSitOutDetails,
+    processMethod: processSitOutDetails.bind(true)
   }]
 }

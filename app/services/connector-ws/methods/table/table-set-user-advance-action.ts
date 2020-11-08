@@ -1,7 +1,7 @@
 import { TableConnector } from '../../connector'
 
 function processAdvancePlayerAction(this: TableConnector, response) {
-  this.emit('advancePlayerAction', response)
+  this.emit('game-advance-player-action', { isSuccess: true })
 }
 
 async function setUserAdvanceAction(this: TableConnector, checkKey, betAmount) {
@@ -14,12 +14,11 @@ async function setUserAdvanceAction(this: TableConnector, checkKey, betAmount) {
       gameType: this.gameType,
       checkKey: checkKey,
       betAmount: betAmount,
-      sessionId: session.SESSION_ID,
+      sessionId: session.SESSION_ID
     }
   )
 }
 
 export default {
-  requestMethod: setUserAdvanceAction,
-  // triggerAction: 'advancePlayerActionResponse',
+  requestMethod: setUserAdvanceAction
 }

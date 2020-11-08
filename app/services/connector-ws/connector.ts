@@ -34,8 +34,6 @@ import tableLeaveSeat from './methods/table/table-leave-seat'
 import tablePlayerStateChange from './methods/table/table-player-state-change'
 import tableQuit from './methods/table/table-quit'
 import tableReserveSeat from './methods/table/table-reserve-seat'
-import tableReserveSeatCancellation from './methods/table/table-reserve-seat-cancellation'
-import tableReserveSeatTimerAction from './methods/table/table-reserve-seat-timer-action'
 import tableResetTableAction from './methods/table/table-reset-table-action'
 import tableRoundStopAction from './methods/table/table-round-stop-action'
 import tableSendChatMessage from './methods/table/table-send-chat-message'
@@ -257,6 +255,10 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return String(value)
   }
 
+  public parseBool(value) {
+    return value
+  }
+
 }
 
 export class LoginConnector extends BaseConnector {
@@ -379,6 +381,10 @@ export class TableConnector extends BaseConnector {
     return this._roomId
   }
 
+  get gameId() {
+    return this._gameId
+  }
+
   getAutoResponseModules() {
     return {
       'SpectatorResponse': tableDetailsForSpectators,
@@ -406,10 +412,10 @@ export class TableConnector extends BaseConnector {
       'UserButtonActionResponse:Raise': tableGameRaiseAction,
       'UserButtonActionResponse:AllIn': tableGameAllInAction,
       'UserSeatActionResponse:sitaction': tableOtherUserSitOut,
-      'UserSeatActionResponse:reservedaction': tableReserveSeat,
       'UserSeatActionResponse:backAction': tableGamePlayerRejoinAction,
-      'UserSeatActionResponse:reservedcancelaction': tableReserveSeatCancellation,
-      'UserSeatActionResponse:reservedtimeraction': tableReserveSeatTimerAction,
+      'UserSeatActionResponse:reservedaction': tableReserveSeat,
+      'UserSeatActionResponse:reservedcancelaction': tableReserveSeat,
+      'UserSeatActionResponse:reservedtimeraction': tableReserveSeat,
     }
   }
 

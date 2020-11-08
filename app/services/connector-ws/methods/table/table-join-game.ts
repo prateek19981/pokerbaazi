@@ -5,26 +5,28 @@ function getTableJoinInfo(this: TableConnector, response) {
     return {
       seatId: this.parseInt(response.tableIndex),
       isSeated: true,
-      ritCheckBox: response.ritCheckBox,
+      ritCheckBox: this.parseBool(response.ritCheckBox)
     }
   }
 
   return {}
 }
 
-function getUserJoinData(this: TableConnector, data) {
-  if (!data) return {}
-
-  return {
-    seatId: this.parseInt(data.tableIndex),
-    caption: 'WaitForBB',
-    balance: this.parseInt(data.tempBetBalance),
-    userName: this.parseString(data.userName),
-    playerId: this.parseInt(data.userId),
-    avatarId: this.parseInt(data.avatarNumber),
-    level: this.parseString(data.tierLevelName),
-    cards: null,
+function getUserJoinData(this: TableConnector, response) {
+  if (response) {
+    return {
+      seatId: this.parseInt(response.tableIndex),
+      caption: 'WaitForBB',
+      balance: this.parseInt(response.tempBetBalance),
+      userName: this.parseString(response.userName),
+      playerId: this.parseInt(response.userId),
+      avatarId: this.parseInt(response.avatarNumber),
+      level: this.parseString(response.tierLevelName),
+      cards: null
+    }
   }
+
+  return {}
 }
 
 function stateChangeHandler(this: TableConnector, response) {
@@ -43,11 +45,15 @@ function getPostBlindStatus(this: TableConnector, response) {
   return {}
 }
 
-function processUserJoinGame(this: TableConnector, response) {
-  this.emit('userJoinGame', getUserJoinData.call(this, response.classObj))
-  this.emit('joinedTableInfo', getTableJoinInfo.call(this, response.classObj))
-  this.emit('playerStateChange', stateChangeHandler.call(this, response.classObj))
-  this.emit('postBlindStatus', getPostBlindStatus.call(this, response.classObj))
+function processUserJoinGame(this: TableConnector, response, isAutoResponse) {
+  const eventType = isAutoResponse ? 'auto' : 'game'
+  this.emit(`${eventType}-user-join-game`, getUserJoinData.call(this, response.classObj))
+  this.emit(`${eventType}-player-state-change`, stateChangeHandler.call(this, response.classObj))
+
+  if (!isAutoResponse) {
+    this.emit(`${eventType}-joined-table-info`, getTableJoinInfo.call(this, response.classObj))
+    this.emit(`${eventType}-post-blind-status`, getPostBlindStatus.call(this, response.classObj))
+  }
 }
 
 async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
@@ -61,17 +67,17 @@ async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
       tempBalance: buyInAmount,
       tableIndex: seatId,
       autoBuyin: autoBuyIn,
-      sessionId: session.SESSION_ID,
+      sessionId: session.SESSION_ID
     }
   )
 
-  processUserJoinGame.call(this, response)
+  processUserJoinGame.call(this, response, false)
 }
 
 export default {
   requestMethod: joinGame,
   responseHandlers: [{
     triggerAction: 'UserJoinActionResponse',
-    processMethod: processUserJoinGame,
+    processMethod: processUserJoinGame.bind(true)
   }]
 }

@@ -1,7 +1,7 @@
 import { LoginConnector } from '../../connector'
 
 function processLoginDetails(this: LoginConnector, response) {
-  this.emit('loginResponse', response)
+  this.emit('game-login-response', response)
 }
 
 async function authenticate(this: LoginConnector, username, password) {
@@ -19,7 +19,7 @@ async function authenticate(this: LoginConnector, username, password) {
       mobileRequest: 0,
       deviceType: 1,
       appType: 1,
-      deviceModel: 'NA',
+      deviceModel: 'NA'
     }
   )
 
@@ -27,5 +27,5 @@ async function authenticate(this: LoginConnector, username, password) {
 }
 
 export default {
-  requestMethod: authenticate,
+  requestMethod: authenticate
 }

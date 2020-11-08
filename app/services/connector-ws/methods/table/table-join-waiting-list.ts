@@ -2,11 +2,9 @@ import { TableConnector } from '../../connector'
 
 function getWaitingList(this: TableConnector, response) {
   if (response) {
-    const waitingListUserIds = response.waitingListUserId.map(item => this.parseInt(item))
-
     return {
-      waitingListUserIds,
-      waitingListEnabled: response.waitingListButton
+      waitingListUserIds: response.waitingListUserId.map(item => this.parseInt(item)),
+      waitingListEnabled: this.parseBool(response.waitingListButton)
     }
   }
 
@@ -16,8 +14,9 @@ function getWaitingList(this: TableConnector, response) {
   }
 }
 
-function processWaitingList(this: TableConnector, response) {
-  this.emit('waitingList', getWaitingList.call(this, response))
+function processWaitingList(this: TableConnector, response, isAutoResponse) {
+  const eventType = isAutoResponse ? 'auto' : 'game'
+  this.emit(`${eventType}-waiting-list`, getWaitingList.call(this, response))
 }
 
 async function joinWaitingList(this: TableConnector, gameType, add) {
@@ -32,7 +31,7 @@ async function joinWaitingList(this: TableConnector, gameType, add) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'WaitingListResponse',
-      processMethod: processWaitingList,
+      processMethod: processWaitingList.bind(false)
     }]
   )
 
@@ -43,6 +42,6 @@ export default {
   requestMethod: joinWaitingList,
   responseHandlers: [{
     triggerAction: 'WaitingListResponse',
-    processMethod: processWaitingList,
+    processMethod: processWaitingList.bind(true)
   }]
 }

@@ -1,7 +1,9 @@
 import { TableConnector } from '../../connector'
 
 function processQuitTable(this: TableConnector, response) {
-  this.emit('quitTable', { isSuccess: true })
+  if (response) {
+    this.emit('game-quit-table', { isSuccess: true })
+  }
 }
 
 async function quit(this: TableConnector) {
@@ -12,7 +14,7 @@ async function quit(this: TableConnector) {
     'QuitTableRequest', {
       roomId: this.roomId,
       gameType: this.gameType,
-      sessionId: session.SESSION_ID,
+      sessionId: session.SESSION_ID
     }
   )
 
@@ -20,6 +22,5 @@ async function quit(this: TableConnector) {
 }
 
 export default {
-  requestMethod: quit,
-  // triggerAction: 'quitTableResponse',
+  requestMethod: quit
 }

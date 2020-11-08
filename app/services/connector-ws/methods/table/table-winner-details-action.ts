@@ -2,8 +2,8 @@ import * as util from './utils'
 import { TableConnector } from '@services'
 
 function getWinnerBalance(this: TableConnector, response) {
-  if (response) {
-    const indices = response.tableIndex && response.tableIndex.split('|')
+  if (response && response.otherDetails) {
+    const indices = this.parseString(response.tableIndex) && this.parseString(response.tableIndex).split('|')
     const seatInfo = []
 
     if (indices) {
@@ -12,7 +12,7 @@ function getWinnerBalance(this: TableConnector, response) {
         if (indices.indexOf(this.parseString(winner.tableIndex)) !== -1) {
           seatInfo.push({
             seatId: this.parseInt(winner.tableIndex),
-            amount: this.parseFloat(winner.tempBetBalance),
+            amount: this.parseFloat(winner.tempBetBalance)
           })
         }
       }
@@ -43,10 +43,11 @@ function getWinnerDetails(this: TableConnector, response) {
   if (!response) return {}
 
   function getHandRankAndInfo(this: TableConnector, identifier) {
-    if (!response.winType) return ''
-    if (response.winType.indexOf('|') === -1) return this.parseString(response.winType)
+    const winType = this.parseString(response.winType)
+    if (!winType) return ''
+    if (winType.indexOf('|') === -1) return winType
     else {
-      const split = response.winType.split('|')
+      const split = winType.split('|')
       return identifier === 'handRank' ? split[0] : split[1]
     }
   }
@@ -210,16 +211,16 @@ function getOpenCards(this: TableConnector, response) {
 }
 
 function processWinnerDetails(this: TableConnector, response) {
-  this.emit('collectTableChips', response)
-  this.emit('winnerBalance', getWinnerBalance.call(this, response))
-  this.emit('winnerInfo', getWinnerDetails.call(this, response))
-  this.emit('autoMuckCards', getAutoMuckCards.call(this, response))
-  this.emit('openCards', getOpenCards.call(this, response))
+  this.emit('auto-collect-table-chips', response)
+  this.emit('auto-winner-balance', getWinnerBalance.call(this, response))
+  this.emit('auto-winner-info', getWinnerDetails.call(this, response))
+  this.emit('auto-auto-muck-cards', getAutoMuckCards.call(this, response))
+  this.emit('auto-open-cards', getOpenCards.call(this, response))
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'WinnerResponse',
-    processMethod: processWinnerDetails,
+    processMethod: processWinnerDetails
   }]
 }

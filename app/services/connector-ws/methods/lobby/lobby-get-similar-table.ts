@@ -1,13 +1,12 @@
 import { LobbyConnector } from '../../connector'
 
 function processSimilarTable(this: LobbyConnector, response) {
-  const table = response.tableDetailsObj
   let data = null
 
-  if (table) {
+  if (response && response.tableDetailsObj) {
+    const table = response.tableDetailsObj
     data = {
-      ...table,
-      id: this.parseInt(table.id) + '',
+      id: this.parseString(table.id),
       roomId: this.parseInt(table.id),
       tournamentId: this.parseInt(table.tournamentId),
       serverId: this.parseInt(table.serverId),
@@ -17,7 +16,7 @@ function processSimilarTable(this: LobbyConnector, response) {
     }
   }
 
-  this.emit('similarTable', data)
+  this.emit('game-similar-table', data)
 }
 
 async function getSimilarTable(this: LobbyConnector, tableInfo: any) {

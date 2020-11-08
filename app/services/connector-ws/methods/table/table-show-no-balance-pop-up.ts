@@ -3,16 +3,17 @@ import { TableConnector } from '../../connector'
 function getNoBalancePopUpDetails(this: TableConnector, response) {
   if (response) {
     return {
-      visible: !!response.showPopup,
-      time: this.parseString(response.remainingTime),
+      visible: this.parseBool(response.showPopup),
+      time: this.parseString(response.remainingTime)
     }
   }
 
   return {}
 }
 
-function processBurstPopup(this: TableConnector, response) {
-  this.emit('showRebuy', getNoBalancePopUpDetails.call(this, response))
+function processBurstPopup(this: TableConnector, response, isAutoResponse) {
+  const eventType = isAutoResponse ? 'auto' : 'game'
+  this.emit(`${eventType}-show-rebuy`, getNoBalancePopUpDetails.call(this, response))
 }
 
 async function showNoBalancePopUp(this: TableConnector) {
@@ -26,18 +27,15 @@ async function showNoBalancePopUp(this: TableConnector) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'BurstPopupResponse',
-      processMethod: processBurstPopup,
+      processMethod: processBurstPopup.bind(false)
     }]
   )
-
-  // return response
-  // this.emit('showRebuy', response)
 }
 
 export default {
   requestMethod: showNoBalancePopUp,
   responseHandlers: [{
     triggerAction: 'BurstPopupResponse',
-    processMethod: processBurstPopup,
+    processMethod: processBurstPopup.bind(true)
   }]
 }
