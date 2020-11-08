@@ -194,7 +194,7 @@ const pokerTableInitHooks = (self) => ({
       if (self.shouldQueueEvents || !self.isTableReady || !self.isSeatInfoReceived) {
         self.addEventToQueue(data.eventType, data)
       } else {
-        self.events.emit(data.eventType, data)
+        self.events.fireEvent(data.eventType, data)
       }
     }
 
@@ -488,7 +488,7 @@ const pokerTableViewActions = (self) => ({
     } else {
       self.eventQueue = self.getEventQueue().filter(event => {
         if (!event.eventData.timestamp) {
-          self.events.emit(event.eventType, event.eventData)
+          self.events.fireEvent(event.eventType, event.eventData)
           return false
         }
         return true
@@ -501,7 +501,7 @@ const pokerTableViewActions = (self) => ({
   executeEventQueue: () => {
     if (self.isTableReady && !self.shouldQueueEvents && self.isSeatInfoReceived) {
       self.getEventQueue().forEach(event => {
-        self.events.emit(event.eventType, event.eventData)
+        self.events.fireEvent(event.eventType, event.eventData)
       })
       self.clearEventQueue()
     }

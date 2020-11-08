@@ -18,7 +18,7 @@ function processUserStatisticsData(this: TableConnector, response) {
     }
   }
 
-  this.emit('game-user-statistics-response', data)
+  this.fireEvent('game-user-statistics-response', data)
 }
 
 async function getUserStatistics(this: TableConnector) {

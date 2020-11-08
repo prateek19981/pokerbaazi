@@ -14,7 +14,7 @@ function getNoBalancePopUpDetails(this: TableConnector, response) {
 
 function processBurstPopup(this: TableConnector, response, isAutoResponse) {
   const eventType = isAutoResponse ? 'auto' : 'game'
-  this.emit(`${eventType}-show-rebuy`, getNoBalancePopUpDetails.call(this, response))
+  this.fireEvent(`${eventType}-show-rebuy`, getNoBalancePopUpDetails.call(this, response))
 }
 
 async function showNoBalancePopUp(this: TableConnector) {

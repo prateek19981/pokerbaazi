@@ -2,7 +2,7 @@ import { TableConnector } from '../../connector'
 
 function processQuitTable(this: TableConnector, response) {
   if (response) {
-    this.emit('game-quit-table', { isSuccess: true })
+    this.fireEvent('game-quit-table', { isSuccess: true })
   }
 }
 

@@ -13,7 +13,7 @@ function getSmileyDetails(this: TableConnector, response) {
 
 function processShowSmiley(this: TableConnector, response, isAutoResponse) {
   const eventType = isAutoResponse ? 'auto' : 'game'
-  this.emit(`${eventType}-show-smiley`, getSmileyDetails.call(this, response))
+  this.fireEvent(`${eventType}-show-smiley`, getSmileyDetails.call(this, response))
 }
 
 async function sendSmiley(this: TableConnector, smileyId) {

@@ -4,8 +4,8 @@ import { TableConnector } from '../../connector'
 function processUserFoldAction(this: TableConnector, response, isAutoResponse) {
   const eventType = isAutoResponse ? 'auto' : 'game'
 
-  this.emit(`${eventType}-last-user-turn-details`, util.getUserActionDetails.call(this, response))
-  this.emit(`${eventType}-stop-spinner`, null)
+  this.fireEvent(`${eventType}-last-user-turn-details`, util.getUserActionDetails.call(this, response))
+  this.fireEvent(`${eventType}-stop-spinner`, null)
 }
 
 async function gameFoldAction(this: TableConnector) {

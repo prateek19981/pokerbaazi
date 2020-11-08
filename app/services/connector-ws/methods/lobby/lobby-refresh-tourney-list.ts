@@ -22,7 +22,7 @@ function processRefreshedTourneyList(this: LobbyConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.emit('auto-refresh-tourney-list', data)
+  this.fireEvent('auto-refresh-tourney-list', data)
 }
 
 export default {

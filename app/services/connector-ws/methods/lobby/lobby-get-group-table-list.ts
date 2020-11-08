@@ -27,7 +27,7 @@ function processCashGameTableDetails(this: LobbyConnector, response) {
     )
   }
 
-  this.emit('game-cash-game-table-list-response', data)
+  this.fireEvent('game-cash-game-table-list-response', data)
 }
 
 async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coinType, bigBlind) {

@@ -22,7 +22,7 @@ function processUserTourneyTableListHandler(this: LobbyConnector, response) {
     )
   }
 
-  this.emit('auto-user-tourney-table-list', data)
+  this.fireEvent('auto-user-tourney-table-list', data)
 }
 
 export default {

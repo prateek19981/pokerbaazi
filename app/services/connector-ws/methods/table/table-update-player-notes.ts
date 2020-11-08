@@ -20,7 +20,7 @@ function getPlayerNotes(this: TableConnector, response) {
 }
 
 function processPlayerNotes(this: TableConnector, response) {
-  this.emit('game-update-player-notes', getPlayerNotes.call(this, response))
+  this.fireEvent('game-update-player-notes', getPlayerNotes.call(this, response))
 }
 
 async function updatePlayerNotes(this: TableConnector, userName, message, color, type, clickAction) {

@@ -34,8 +34,8 @@ function getPostBlindStatus(this: TableConnector, response) {
 }
 
 function processUserBackAction(this: TableConnector, response) {
-  this.emit('auto-player-state-change', getPlayerState.call(this, response))
-  this.emit('auto-post-blind-status', getPostBlindStatus.call(this, response))
+  this.fireEvent('auto-player-state-change', getPlayerState.call(this, response))
+  this.fireEvent('auto-post-blind-status', getPostBlindStatus.call(this, response))
 }
 
 export default {

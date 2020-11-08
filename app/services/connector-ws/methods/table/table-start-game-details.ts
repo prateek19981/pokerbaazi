@@ -92,12 +92,12 @@ function getTotalPotInfo(this: TableConnector, response) {
 }
 
 function processStartGame(this: TableConnector, response) {
-  this.emit('auto-seat-info', util.getSeatInfo.call(this, response))
-  this.emit('auto-table-init-data', getInitData.call(this, response))
-  this.emit('auto-deal-cards', getSeatIndices.call(this, response))
-  this.emit('auto-pot-info', getTotalPotInfo.call(this, response))
-  this.emit('auto-table-chips', util.getTableChipsDetails.call(this, response))
-  this.emit('auto-flop-value', util.flopValueHandler.call(this, response))
+  this.fireEvent('auto-seat-info', util.getSeatInfo.call(this, response))
+  this.fireEvent('auto-table-init-data', getInitData.call(this, response))
+  this.fireEvent('auto-deal-cards', getSeatIndices.call(this, response))
+  this.fireEvent('auto-pot-info', getTotalPotInfo.call(this, response))
+  this.fireEvent('auto-table-chips', util.getTableChipsDetails.call(this, response))
+  this.fireEvent('auto-flop-value', util.flopValueHandler.call(this, response))
 }
 
 export default {

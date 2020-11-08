@@ -14,7 +14,7 @@ function getTopUpDetails(this: TableConnector, response) {
 
 function processTopUpDetails(this: TableConnector, response, isAutoResponse) {
   const eventType = isAutoResponse ? 'auto' : 'game'
-  this.emit(`${eventType}-top-up-details`, getTopUpDetails.call(this, response))
+  this.fireEvent(`${eventType}-top-up-details`, getTopUpDetails.call(this, response))
 }
 
 async function topUpUserChips(this: TableConnector, topUpAmount) {

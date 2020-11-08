@@ -19,7 +19,7 @@ function getSitOutDetails(this: TableConnector, response) {
 
 function processSitOutDetails(this: TableConnector, response, isAutoResponse) {
   const eventType = isAutoResponse ? 'auto' : 'game'
-  this.emit(`${eventType}-sitOut-details`, getSitOutDetails.call(this, response))
+  this.fireEvent(`${eventType}-sitOut-details`, getSitOutDetails.call(this, response))
 }
 
 async function userSitOut(this: TableConnector, sitOut, type) {

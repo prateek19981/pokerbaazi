@@ -17,7 +17,7 @@ export function getUserLeaveSeatDetails(this: TableConnector, response, isAutoRe
 
 function processLeaveSeat(this: TableConnector, response, isAutoResponse) {
   const eventType = isAutoResponse ? 'auto' : 'game'
-  this.emit(`${eventType}-leave-seat`, getUserLeaveSeatDetails.call(this, response, isAutoResponse))
+  this.fireEvent(`${eventType}-leave-seat`, getUserLeaveSeatDetails.call(this, response, isAutoResponse))
 }
 
 async function leaveSeat(this: TableConnector, seatId) {

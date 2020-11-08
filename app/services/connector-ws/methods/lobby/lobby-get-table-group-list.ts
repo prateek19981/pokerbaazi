@@ -69,15 +69,15 @@ export function parseTourneyGroupListData(this: LobbyConnector, response) {
 }
 
 function processCashGameGroupListData(this: LobbyConnector, response) {
-  this.emit('game-cash-game-group-list-response', parseCashGameGroupListData.call(this, response.classObj))
+  this.fireEvent('game-cash-game-group-list-response', parseCashGameGroupListData.call(this, response.classObj))
 }
 
 function processTourneyGroupListData(this: LobbyConnector, response) {
-  this.emit('game-tourney-group-list-response', parseTourneyGroupListData.call(this, response.classObj))
+  this.fireEvent('game-tourney-group-list-response', parseTourneyGroupListData.call(this, response.classObj))
 }
 
 function processOfcGroupListData(this: LobbyConnector, response) {
-  this.emit('game-ofc-group-list-response', response)
+  this.fireEvent('game-ofc-group-list-response', response)
 }
 
 // FIXME: Split this method into 3 separate methods!

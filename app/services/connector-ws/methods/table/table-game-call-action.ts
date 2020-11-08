@@ -4,10 +4,10 @@ import { TableConnector } from '../../connector'
 function processUserCallAction(this: TableConnector, response, isAutoResponse) {
   const eventType = isAutoResponse ? 'auto' : 'game'
 
-  this.emit(`${eventType}-pot-info`, util.getPotInfo.call(this, response))
-  this.emit(`${eventType}-last-user-turn-details`, util.getUserActionDetails.call(this, response))
-  this.emit(`${eventType}-stop-spinner`, null)
-  this.emit(`${eventType}-bet-chips`, util.getBetChips.call(this, response))
+  this.fireEvent(`${eventType}-pot-info`, util.getPotInfo.call(this, response))
+  this.fireEvent(`${eventType}-last-user-turn-details`, util.getUserActionDetails.call(this, response))
+  this.fireEvent(`${eventType}-stop-spinner`, null)
+  this.fireEvent(`${eventType}-bet-chips`, util.getBetChips.call(this, response))
 }
 
 async function gameCallAction(this: TableConnector) {

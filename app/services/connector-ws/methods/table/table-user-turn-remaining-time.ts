@@ -27,9 +27,9 @@ function getAdvanceActionDetails(this: TableConnector, response) {
 }
 
 function processTimeRemainDetails(this: TableConnector, response) {
-  this.emit('auto-show-spinner', util.getRemainingTimeUserTurn.call(this, response))
-  this.emit('auto-user-turn-details', getUserTurnDetails.call(this, response))
-  this.emit('auto-advance-player-action', getAdvanceActionDetails.call(this, response))
+  this.fireEvent('auto-show-spinner', util.getRemainingTimeUserTurn.call(this, response))
+  this.fireEvent('auto-user-turn-details', getUserTurnDetails.call(this, response))
+  this.fireEvent('auto-advance-player-action', getAdvanceActionDetails.call(this, response))
 }
 
 export default {

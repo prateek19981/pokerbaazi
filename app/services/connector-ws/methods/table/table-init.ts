@@ -26,25 +26,25 @@ function processInitDetails(this: TableConnector, response) {
 
     // FIXME: Remove all events below once integrated with poker-table-view model.
 
-    this.emit('game-seat-info', seatInfo)
-    this.emit('game-table-info', tableInfo)
-    this.emit('game-table-init-data', tableInitData)
-    this.emit('game-pot-info', potInfo)
-    this.emit('game-waiting-list', waitingList)
+    this.fireEvent('game-seat-info', seatInfo)
+    this.fireEvent('game-table-info', tableInfo)
+    this.fireEvent('game-table-init-data', tableInitData)
+    this.fireEvent('game-pot-info', potInfo)
+    this.fireEvent('game-waiting-list', waitingList)
 
-    response.spectators && this.emit('game-table-chips', tableChips)
-    response.timerResponse && response.spectators && this.emit('game-show-static-back-cards', showStaticBackCards)
-    response.spectators && response.spectators.dealerCards && this.emit('game-static-table-cards', staticTableCards)
-    dealCardsDetails.seatIndices.length && this.emit('deal-cards', dealCardsDetails)
-    response.playerInGame && this.emit('game-player-state-change', playerStateChange)
-    response.timerResponse && this.emit('game-show-spinner', timerDetails)
-    response.sitOutCheckBox && this.emit('game-sit-out-details', sitOutDetails)
+    response.spectators && this.fireEvent('game-table-chips', tableChips)
+    response.timerResponse && response.spectators && this.fireEvent('game-show-static-back-cards', showStaticBackCards)
+    response.spectators && response.spectators.dealerCards && this.fireEvent('game-static-table-cards', staticTableCards)
+    dealCardsDetails.seatIndices.length && this.fireEvent('deal-cards', dealCardsDetails)
+    response.playerInGame && this.fireEvent('game-player-state-change', playerStateChange)
+    response.timerResponse && this.fireEvent('game-show-spinner', timerDetails)
+    response.sitOutCheckBox && this.fireEvent('game-sit-out-details', sitOutDetails)
     if (response.winnerResponse) {
-      this.emit('game-winner-info', winnerInfo)
-      this.emit('game-collect-table-chips', null)
-      this.emit('game-winner-balance', winnerBalance)
-      this.emit('game-muck-cards', autoMuckCards)
-      this.emit('auto-open-cards', openCards)
+      this.fireEvent('game-winner-info', winnerInfo)
+      this.fireEvent('game-collect-table-chips', null)
+      this.fireEvent('game-winner-balance', winnerBalance)
+      this.fireEvent('game-muck-cards', autoMuckCards)
+      this.fireEvent('auto-open-cards', openCards)
     }
   }
 }

@@ -6,7 +6,7 @@ function processLogout (this: LobbyConnector, response, isAutoResponse) {
     timestamp: response.timestamp
   }
   const eventType = isAutoResponse ? 'auto' : 'game'
-  this.emit(`${eventType}-logout`, data)
+  this.fireEvent(`${eventType}-logout`, data)
 }
 
 async function logout(this: LobbyConnector) {

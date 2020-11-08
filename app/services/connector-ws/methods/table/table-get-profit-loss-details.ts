@@ -13,7 +13,7 @@ function processUserProfitLossDetails(this: TableConnector, response) {
 
   }
 
-  this.emit('game-table-users-profit-loss', data)
+  this.fireEvent('game-table-users-profit-loss', data)
 
 }
 

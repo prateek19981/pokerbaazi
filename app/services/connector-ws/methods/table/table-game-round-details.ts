@@ -48,11 +48,11 @@ function getFlopValue(this: TableConnector, response) {
 }
 
 function processRoundDetails(this: TableConnector, response) {
-  this.emit('auto-collect-table-chips', null)
-  this.emit('auto-pot-info', getPotInfo.call(this, response))
-  this.emit('auto-reveal-cards', getDealerCardsDetails.call(this, response))
-  this.emit('auto-hand-strength-details', getHandStrengthDetails.call(this, response))
-  this.emit('auto-flop-value', getFlopValue.call(this, response))
+  this.fireEvent('auto-collect-table-chips', null)
+  this.fireEvent('auto-pot-info', getPotInfo.call(this, response))
+  this.fireEvent('auto-reveal-cards', getDealerCardsDetails.call(this, response))
+  this.fireEvent('auto-hand-strength-details', getHandStrengthDetails.call(this, response))
+  this.fireEvent('auto-flop-value', getFlopValue.call(this, response))
 
 }
 

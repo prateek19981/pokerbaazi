@@ -56,12 +56,12 @@ function getPostBlindStatus(this: TableConnector, response) {
 
 function processUserJoinGame(this: TableConnector, response, isAutoResponse) {
   const eventType = isAutoResponse ? 'auto' : 'game'
-  this.emit(`${eventType}-user-join-game`, getUserJoinData.call(this, response.classObj))
-  this.emit(`${eventType}-player-state-change`, stateChangeHandler.call(this, response.classObj))
+  this.fireEvent(`${eventType}-user-join-game`, getUserJoinData.call(this, response.classObj))
+  this.fireEvent(`${eventType}-player-state-change`, stateChangeHandler.call(this, response.classObj))
 
   if (!isAutoResponse) {
-    this.emit(`${eventType}-joined-table-info`, getTableJoinInfo.call(this, response.classObj))
-    this.emit(`${eventType}-post-blind-status`, getPostBlindStatus.call(this, response.classObj))
+    this.fireEvent(`${eventType}-joined-table-info`, getTableJoinInfo.call(this, response.classObj))
+    this.fireEvent(`${eventType}-post-blind-status`, getPostBlindStatus.call(this, response.classObj))
   }
 }
 

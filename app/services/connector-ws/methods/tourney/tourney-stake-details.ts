@@ -25,7 +25,7 @@ function processTourneyStakeDetails(this: TourneyConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.emit('auto-tournament-stake-details', data)
+  this.fireEvent('auto-tournament-stake-details', data)
 }
 
 export default {

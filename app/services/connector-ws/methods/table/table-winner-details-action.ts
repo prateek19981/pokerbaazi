@@ -221,11 +221,11 @@ function getOpenCards(this: TableConnector, response) {
 }
 
 function processWinnerDetails(this: TableConnector, response) {
-  this.emit('auto-collect-table-chips', null)
-  this.emit('auto-winner-balance', getWinnerBalance.call(this, response))
-  this.emit('auto-winner-info', getWinnerDetails.call(this, response))
-  this.emit('auto-auto-muck-cards', getAutoMuckCards.call(this, response))
-  this.emit('auto-open-cards', getOpenCards.call(this, response))
+  this.fireEvent('auto-collect-table-chips', null)
+  this.fireEvent('auto-winner-balance', getWinnerBalance.call(this, response))
+  this.fireEvent('auto-winner-info', getWinnerDetails.call(this, response))
+  this.fireEvent('auto-auto-muck-cards', getAutoMuckCards.call(this, response))
+  this.fireEvent('auto-open-cards', getOpenCards.call(this, response))
 }
 
 export default {

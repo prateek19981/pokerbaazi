@@ -16,7 +16,7 @@ function processFlipCardsDetails(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.emit('auto-flip-card-action', data)
+  this.fireEvent('auto-flip-card-action', data)
 }
 
 export default {

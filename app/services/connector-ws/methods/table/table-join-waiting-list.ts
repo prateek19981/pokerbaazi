@@ -18,7 +18,7 @@ function getWaitingList(this: TableConnector, response) {
 
 function processWaitingList(this: TableConnector, response, isAutoResponse) {
   const eventType = isAutoResponse ? 'auto' : 'game'
-  this.emit(`${eventType}-waiting-list`, getWaitingList.call(this, response))
+  this.fireEvent(`${eventType}-waiting-list`, getWaitingList.call(this, response))
 }
 
 async function joinWaitingList(this: TableConnector, gameType, add) {

@@ -12,7 +12,7 @@ function processTopUpAvailability(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.emit('game-top-up-availability', data)
+  this.fireEvent('game-top-up-availability', data)
 }
 
 async function getUserTopUpAvailability(this: TableConnector, seatId, override) {
