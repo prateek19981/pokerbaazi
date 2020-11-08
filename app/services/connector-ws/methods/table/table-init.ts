@@ -13,6 +13,10 @@ function processInitDetails(this: TableConnector, response) {
     const dealCardsDetails = util.getDealCards.call(this, response)
     const timerDetails = util.getRemainingTimeInit.call(this, response)
     const showStaticBackCards = util.getStaticBackCards.call(this, response)
+    const winnerInfo = util.getWinnerInfo.call(this, response)
+    const winnerBalance = util.getWinnerBalance.call(this, response)
+    const autoMuckCards = util.getAutoMuckCards.call(this, response)
+    const openCards = util.getOpenCards.call(this, response)
 
     const ritTableCards = (response.timerResponse && util.getCards.call(this, this.parseString(response.timerResponse.dealerCardsRit))) || []
     const nonRitTableCards = (response.timerResponse && util.getCards.call(this, this.parseString(response.timerResponse.dealerCards))) || []
@@ -35,6 +39,13 @@ function processInitDetails(this: TableConnector, response) {
     response.playerInGame && this.emit('game-player-state-change', playerStateChange)
     response.timerResponse && this.emit('game-show-spinner', timerDetails)
     response.sitOutCheckBox && this.emit('game-sit-out-details', sitOutDetails)
+    if (response.winnerResponse) {
+      this.emit('game-winner-info', winnerInfo)
+      this.emit('game-collect-table-chips', null)
+      this.emit('game-winner-balance', winnerBalance)
+      this.emit('game-muck-cards', autoMuckCards)
+      this.emit('auto-open-cards', openCards)
+    }
   }
 }
 

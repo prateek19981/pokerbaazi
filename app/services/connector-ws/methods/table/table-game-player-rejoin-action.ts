@@ -26,7 +26,7 @@ function getPostBlindStatus(this: TableConnector, response) {
     else status = 2
 
     data.seatId = this.parseInt(response.tableIndex)
-    data.postBlindStatus = status
+    data.postBlindStatus = this.parseInt(status)
     data.timestamp = this.parseInt(response.timestamp)
   }
 

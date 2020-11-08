@@ -105,6 +105,13 @@ export const animationEvents = [
   'flipCardAction',
 ]
 
+const gameVariantLabels = [
+  { key: '1', title: 'Hold\'em' },
+  { key: '2', title: 'PLO' },
+  { key: '17', title: '5 PLO' },
+  { key: '18', title: 'Texas 6+' },
+]
+
 abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   private readonly _config: ConnectorConfig
@@ -281,6 +288,11 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   public getId(prefix: string, value: string) {
     return hash(`${prefix}-${value}`)
+  }
+
+  public getGameVariant(gameId: string) {
+    const label = gameVariantLabels.find((item) => item.key === gameId)
+    return label ? label.title : ''
   }
 
   public fireEvent(event, params) {

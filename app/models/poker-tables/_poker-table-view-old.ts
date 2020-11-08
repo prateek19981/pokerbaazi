@@ -5,7 +5,6 @@ import EventEmitter from 'events'
 import { animationEvents } from './../../services/connector-ws/connector'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { getGameVariant } from '../../utils/game'
 import { RootStore } from '@models'
 import { hash } from '@utils'
 
@@ -534,7 +533,7 @@ const pokerTableViewActions = (self) => ({
 const pokerTableViews = (self) => ({
 
   // FIXME: Initialize field in the constructor
-  get gameVariant() { return getGameVariant(self.id.gameId).toUpperCase() },
+  get gameVariant() { return self.c.getGameVariant(String(self.id.gameId)).toUpperCase() },
 
   get useBigBlindFormat() { return self.rootStore.PokerModals.getPokerTableSettings.useBigBlindFormat },
 
