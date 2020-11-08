@@ -43,8 +43,10 @@ export const HomeCashGamesGroupsListModel = types
 
   })).actions(self => ({
     fetch: flow(function*() {
-      const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
-      self.setList(response)
+      // FIXME: Resolve this ambuguity: we have both auto-response and returned value.
+      // const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
+      // self.setList(response)
+      yield self.env.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
     }),
     subscribe: flow(function*() {
       self.isTimeoutError = false
@@ -56,13 +58,14 @@ export const HomeCashGamesGroupsListModel = types
 
       const unsubscribe = () => {
         if (self.env.lobbyConnector) {
-          // self.env.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
+          self.env.lobbyConnector.removeListener('cashGameGroupListResponse', listener)
           self.env.lobbyConnector.removeListener('refreshCashGameGroup', listener)
         }
       }
 
-      // self.env.lobbyConnector.once('cashGameGroupListResponse', listener)
+      self.env.lobbyConnector.on('cashGameGroupListResponse', listener)
       self.env.lobbyConnector.on('refreshCashGameGroup', listener)
+
       // @ts-ignore
       yield self.fetch()
 

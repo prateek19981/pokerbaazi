@@ -18,7 +18,7 @@ const initialState = {
   isRegistrationDone: true,
   currentLevel: '',
   lateRegEndTime: 0,
-  regStartTime: '',
+  regStartTime: 0,
   regButtonType: 0,
   satelliteTourneyCount: 0,
   isRegistered: false,

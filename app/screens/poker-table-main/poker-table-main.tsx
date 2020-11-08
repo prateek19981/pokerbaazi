@@ -34,53 +34,27 @@ const BLOCKER_FADE_DURATION = 200
 const TABLE_INIT_MESSAGE = 'Initializing game table...'
 
 // FIXME: Following scenarios should be supported:
-//   - Back to lobby
-//   - Switch table
-//   - Minimize/maximize
-//   - Disconnect
-//   - Force close
-//   - Live reload (IS_DEV)
-//   - Force reload (IS_DEV)
+//
+// - Back to lobby
+// - Switch table
+// - Minimize/maximize
+// - Disconnect
+// - Force close
+// - Live reload (IS_DEV)
+// - Force reload (IS_DEV)
+//
 
 // FIXME: Try eliminate excessive re-renders by:
-//   - by patching https://github.com/satya164/react-native-tab-view
-//   - by introducing a custom tab navigator (not part of the react navigation)
-//   - by optimizing shouldHideBlocker reactive behavior
-//     - use MobX's intercept (https://mobx.js.org/intercept-and-observe.html)
-//     - use a manually-updated custom reactive field (allows to eliminate 1-2 re-renders)
+//
+// - by patching https://github.com/satya164/react-native-tab-view
+// - by introducing a custom tab navigator (not part of the react navigation)
+// - by optimizing shouldHideBlocker reactive behavior
+//   - use MobX's intercept (https://mobx.js.org/intercept-and-observe.html)
+//   - use a manually-updated custom reactive field (allows to eliminate 1-2 re-renders)
 // Uncomment to debug re-rendering. Remove all logs once resolved.
-const DEBUG_RERENDERS = false
+//
 
-// - Enables MobX state tracing, shows what exactly triggers state updates
-// [mobx.trace] 'observer' tracing enabled
-// - Following is the very first render of out PokerTableMain = OK
-// 1604246764668 STARTING POKER-TABLE-MAIN:  {"canRender":false,"openTablesLength":0,"shouldHideBlocker":false}
-// 1604246764669 Inside modals useMemo...
-// 1604246764669 Inside tables useMemo...
-// - Entering useEffect and opening all tables passed through params
-// 1604246764679 Mounting PokerTableMain...
-// 1604246764679 Opening tables:  [{"id":"103381","roomId":103381,"serverId":1,"tournamentId":417490,"gameType":1,"lobbyId":1,"serverURL":"prodcash.pokerbaazi.com:80","gameId":1}]
-// - Adding a table into openTables still triggers a re-render, since shouldHideBlocker depends on it (openTables).
-// - Even though the return value of shouldHideBlocker doesn't change, reactivity chain is still there!
-// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.shouldHideBlocker'
-// 1604246764685 Showing blocker...
-// - Following excessive re-render comes directly from reactive updates of shouldHideBlocker
-// 1604246764688 STARTING POKER-TABLE-MAIN:  {"canRender":false,"openTablesLength":1,"shouldHideBlocker":false}
-// 1604246764689 Calling setCanRender(true)
-// - Following re-render comes from setCanRender(true) = OK
-// 1604246764689 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"shouldHideBlocker":false}
-// 1604246764690 Inside modals useMemo...
-// 1604246764690 Rendering modals...
-// 1604246764690 Inside tables useMemo...
-// 1604246764690 Rendering tables...
-// 1604246764966 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"shouldHideBlocker":false}
-// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.shouldHideBlocker'
-// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.shouldHideBlocker'
-// [mobx.trace] 'observer' is invalidated due to a change in: 'ObservableObject@33.shouldHideBlocker'
-// 1604246766156 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"shouldHideBlocker":true}
-// 1604246767416 Hiding blocker...
-// - Following re-render comes from `navigation.navigate(store.PokerTables.activeTable.identifier)`
-// 1604246767441 STARTING POKER-TABLE-MAIN:  {"canRender":true,"openTablesLength":1,"shouldHideBlocker":true}
+const DEBUG_RERENDERS = false
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
 
@@ -101,13 +75,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const onActiveScreenChange = useCallback((activeScreens: number[]) => {
     store.PokerTables.openTables.forEach((table, index) => {
-      table.setShouldQueueEvents(!activeScreens.includes(index))
+      table.setQueueEvents(!activeScreens.includes(index))
     })
   }, [])
 
   const onComponentUnmount = useCallback(() => {
     if (store.PokerTables.activeTable) {
-      store.PokerTables.activeTable.setShouldQueueEvents(true)
+      store.PokerTables.activeTable.setQueueEvents(true)
     }
   }, [])
 
@@ -125,7 +99,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleOpenTable = useCallback(async (table) => {
     requestAnimationFrame(() => {
-      navigation.navigate(table.identifier)
+      navigation.navigate(table.id)
     })
   }, [])
 
@@ -164,7 +138,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       DEBUG_RERENDERS && console.log(Date.now(), 'Opening tables: ', JSON.stringify(openTableIds))
 
-      const openTables = openTableIds.map(tableInfo => store.PokerTables.openTable(tableInfo))
+      // const openTables = openTableIds.map(tableInfo => await store.PokerTables.openTable(tableInfo))
+      for (let i = 0; i < openTableIds.length; i++) {
+        await store.PokerTables.openTable(openTableIds[i])
+      }
 
       DEBUG_RERENDERS && console.log(Date.now(), 'Calling setCanRender(true)')
 
@@ -192,7 +169,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       // FIXME: What about showing/hiding game table blocker with re-renders only?
       blockerRef.current.hide(BLOCKER_FADE_DURATION)
       requestAnimationFrame(() => {
-        navigation.navigate(store.PokerTables.activeTable.identifier)
+        navigation.navigate(store.PokerTables.activeTable.id)
       })
     }
   }, [store.PokerTables.shouldHideBlocker])
@@ -233,7 +210,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           )}
         >
           {store.PokerTables.openTables.map((table, index) => (
-            <Tab.Screen key={table.identifier} name={table.identifier}>
+            <Tab.Screen key={table.id} name={table.id}>
               {() => <PokerTableView table={table} />}
             </Tab.Screen>
           ))}

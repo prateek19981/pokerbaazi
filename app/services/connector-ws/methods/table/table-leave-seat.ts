@@ -1,11 +1,14 @@
 import { TableConnector } from '../../connector'
 
-function getUserLeaveSeatDetails(this: TableConnector, response) {
+export function getUserLeaveSeatDetails(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
   if (response) {
-    return { seatId: this.parseInt(response.tableIndex) }
+    data.seatId = this.parseInt(response.tableIndex)
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return {}
+  return data
 }
 
 function processLeaveSeat(this: TableConnector, response, isAutoResponse) {
@@ -27,7 +30,7 @@ async function leaveSeat(this: TableConnector, seatId) {
     },
     [{
       triggerAction: 'UserStandActionResponse',
-      processMethod: processLeaveSeat.bind(false)
+      processMethod: processLeaveSeat.bind(false),
     }]
   )
 }

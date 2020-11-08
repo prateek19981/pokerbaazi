@@ -25,8 +25,6 @@ async function gameRaiseAction(this: TableConnector, betAmount) {
       processMethod: processUserRaiseAction.bind(false)
     }]
   )
-
-  return true
 }
 
 export default {

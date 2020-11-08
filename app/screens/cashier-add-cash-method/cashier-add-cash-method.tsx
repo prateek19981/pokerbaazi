@@ -217,7 +217,7 @@ const AnimatedCVVInputBox = ({ shouldShow }) => {
       { opacity: animatedValue }
     ]}>
       <View style={styles.CVVTextContainer}>
-        <TextInput placeholder={'CVV'} style={styles.CVVText}></TextInput>
+        <TextInput placeholder={'CVV'} style={styles.CVVText}/>
       </View>
       <TouchableOpacity style={styles.PayButton}>
         <Text style={styles.PayButtonText}>PAY</Text>

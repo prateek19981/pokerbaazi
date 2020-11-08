@@ -80,7 +80,9 @@ function processOfcGroupListData(this: LobbyConnector, response) {
   this.emit('game-ofc-group-list-response', response)
 }
 
+// FIXME: Split this method into 3 separate methods!
 async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
+
   const session = this.getSession()
 
   const response: any = await this.emitAsync(

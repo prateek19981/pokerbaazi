@@ -1,18 +1,19 @@
 import { TableConnector } from '../../connector'
 
 function chatMessageDetails(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
   if (response) {
-    return {
-      userName: this.parseString(response.userName),
-      userId: this.parseInt(response.userId),
-      message: this.parseString(response.message),
-      chatBubble: this.parseBool(response.chatBubble),
-      avatarNumber: this.parseInt(response.avatarNumber),
-      seatId: this.parseInt(response.tableIndex)
-    }
+    data.userName = this.parseString(response.userName)
+    data.userId = this.parseInt(response.userId)
+    data.message = this.parseString(response.message)
+    data.chatBubble = this.parseBool(response.chatBubble)
+    data.avatarNumber = this.parseInt(response.avatarNumber)
+    data.seatId = this.parseInt(response.tableIndex)
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return {}
+  return data
 }
 
 function processChatMessages(this: TableConnector, response, isAutoResponse) {

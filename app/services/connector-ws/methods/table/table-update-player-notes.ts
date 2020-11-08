@@ -1,23 +1,22 @@
 import { TableConnector } from '../../connector'
 
 function getPlayerNotes(this: TableConnector, response) {
-  const playerNotes: any = {}
-  if (response) {
+  const data: any = { timestamp: 0 }
 
+  if (response) {
     const playersInfo: any = Object.entries(response.players)
     for (const [key, value] of playersInfo) {
-      playerNotes[key] = {
+      data.playerNotes[key] = {
         color: this.parseString(value.color),
         date: this.parseString(value.date),
         message: this.parseString(value.message),
         name: this.parseString(value.name)
       }
     }
-
-    return { playerNotes }
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return { playerNotes }
+  return data
 }
 
 function processPlayerNotes(this: TableConnector, response) {

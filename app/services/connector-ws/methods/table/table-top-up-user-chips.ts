@@ -1,16 +1,15 @@
 import { TableConnector } from '../../connector'
 
 function getTopUpDetails(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
   if (response) {
-    return {
-      addedChips: this.parseInt(response.addedChip),
-      balance: this.parseInt(response.balance),
-      topUpMessage: this.parseString(response.message),
-      seatId: this.parseInt(response.tableIndex)
-    }
+    data.addedChips = this.parseInt(response.addedChip)
+    data.balance = this.parseInt(response.balance)
+    data.topUpMessage = this.parseString(response.message)
+    data.seatId = this.parseInt(response.tableIndex)
+    data.timestamp = this.parseInt(response.timestamp)
   }
-
-  return {}
+  return data
 }
 
 function processTopUpDetails(this: TableConnector, response, isAutoResponse) {

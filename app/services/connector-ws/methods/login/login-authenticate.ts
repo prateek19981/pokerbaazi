@@ -1,9 +1,5 @@
 import { LoginConnector } from '../../connector'
 
-function processLoginDetails(this: LoginConnector, response) {
-  this.emit('game-login-response', response)
-}
-
 async function authenticate(this: LoginConnector, username, password) {
 
   const response: any = await this.emitAsync(
@@ -23,7 +19,9 @@ async function authenticate(this: LoginConnector, username, password) {
     }
   )
 
-  processLoginDetails.call(this, response)
+  // Exceptional case - should return value
+  return response
+
 }
 
 export default {

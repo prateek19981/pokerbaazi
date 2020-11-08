@@ -9,7 +9,7 @@ interface PokerModalHandHistoryProps {}
 export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = observer(() => {
 
   const store = useStores()
-  const table = store.PokerTables.getActiveTable() || {}
+  const table = store.PokerTables.getActiveTable()
   const handHistoryRef = useRef(null)
 
   useEffect(() => {

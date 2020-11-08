@@ -70,6 +70,7 @@ export const HomeTourneyListModel = types
     },
   }))
   .actions(self => ({
+
     setList: list => {
       self.list = list
       self.filterDetails.setBuyInRange(list)
@@ -97,7 +98,7 @@ export const HomeTourneyListModel = types
     fetch: flow(function*() {
       const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
       // @ts-ignore
-      self.setList(response)
+      // self.setList(response)
     }),
 
   }))
@@ -106,9 +107,9 @@ export const HomeTourneyListModel = types
       self.isLoading = true
       self.isTimeoutError = false
 
-      // const groupListListener = (data) => {
-      //   self.setList(data)
-      // }
+      const groupListListener = (data) => {
+        self.setList(data)
+      }
 
       const refreshTourneyListListener = (data) => {
         self.updateList(data)
@@ -116,13 +117,14 @@ export const HomeTourneyListModel = types
 
       const unsubscribe = () => {
         if (self.env.lobbyConnector) {
-          // self.env.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
+          self.env.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
           self.env.lobbyConnector.removeListener('refreshTourneyList', refreshTourneyListListener)
         }
       }
 
-      // self.env.lobbyConnector.once('tourneyGroupListResponse', groupListListener)
+      self.env.lobbyConnector.on('tourneyGroupListResponse', groupListListener)
       self.env.lobbyConnector.on('refreshTourneyList', refreshTourneyListListener)
+
       yield self.fetch()
 
       return unsubscribe

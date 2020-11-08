@@ -9,7 +9,7 @@ export const HomeTourneyListItemModel = types.model('TourneyListItem').props({
   regStartTime: 0,
   regEndTime: 0,
   serverURL: '',
-  serverId: '2',
+  serverId: 2,
   playerCount: 32,
   winAmount: 0,
   lobbyId: 2,

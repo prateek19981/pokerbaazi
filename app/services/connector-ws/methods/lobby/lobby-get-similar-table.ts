@@ -12,7 +12,7 @@ function processSimilarTable(this: LobbyConnector, response) {
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
-      serverURL: this.parseString(table.serverURL),
+      serverURL: this.parseString(table.serverURL)
     }
   }
 
@@ -29,7 +29,7 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
       ofcTable: false,
       sessionId: session.SESSION_ID,
       tableId: tableInfo.roomId,
-      userId: session.USER_ID,
+      userId: session.USER_ID
     }
   )
 
@@ -37,5 +37,5 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
 }
 
 export default {
-  requestMethod: getSimilarTable,
+  requestMethod: getSimilarTable
 }

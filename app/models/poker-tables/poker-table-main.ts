@@ -1,57 +1,44 @@
-import { detach, flow, getIdentifier, Instance, types } from 'mobx-state-tree'
+import { Instance, detach, flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
-import { PokerTableViewModel, PokerTableIdModel } from '../poker-tables/poker-table-view'
-import { hash } from '@utils'
+import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 
 export const MAX_OPEN_TABLES = 3
 
 const pokerTableMainProps = {
-  // tablesReady: false,
   activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
 }
 
-const getTableHash = (table) => 'table-' + hash(`${table.roomId}-${table.tournamentId}-${table.serverId}-${table.lobbyId}`)
-
 const pokerTableMainActions = (self) => ({
 
   fetchAutoOpenTables: flow(function*() {
-    try { return yield self.env.lobbyConnector.getUserOpenTableList(1) } catch (err) {}
+    try {
+      return yield self.env.lobbyConnector.getUserOpenTableList(1)
+    } catch (err) {
+      // console.warn('Could not fetch auto-open table info: ', err)
+    }
     return []
   }),
 
-  openTable: (tableInfo: any) => {
-    const tableId = getTableHash(tableInfo)
-    const existingTable = self.openTables.find(table => table.identifier === tableId)
-    if (existingTable) return existingTable
+  openTable: flow(function*(tableInfo: any) {
     if (!self.canJoinTables) return null
-    const table = PokerTableViewModel.create({
-      identifier: tableId,
-      id: {
-        id: tableInfo.id,
-        roomId: tableInfo.roomId,
-        gameId: tableInfo.gameId,
-        tournamentId: tableInfo.tournamentId,
-        serverId: tableInfo.serverId,
-        lobbyId: tableInfo.lobbyId,
-        gameType: tableInfo.gameType,
-        serverURL: tableInfo.serverURL,
-      }
-    })
+    const sameTable = self.openTables.find(table => table.id === tableInfo.id)
+    if (sameTable) return sameTable
+    const table = PokerTableViewModel.create(tableInfo) // FIXME: Check tableInfo contains serverUrl and not serverURL
     self.openTables.push(table)
     self.setActiveTable(table)
     return table
-  },
+  }),
 
   joinTable: flow(function*() {
     if (!self.canJoinTables) return null
-    const tableInfo = yield self.env.lobbyConnector.getSimilarTable(self.openTables[self.openTables.length - 1])
-    const tableId = getTableHash(tableInfo)
-    const existingTable = self.openTables.find(table => table.identifier === tableId)
-    if (existingTable) return null
+    if (!self.activeTable) return null
+    const tableInfo = yield self.env.lobbyConnector.getSimilarTable(self.activeTable)
+    const sameTable = self.openTables.find(table => table.id === tableInfo.id)
+    if (sameTable) return null
     if (tableInfo) {
-      const table = PokerTableViewModel.create({ identifier: tableId, id: tableInfo })
+      const table = PokerTableViewModel.create(tableInfo) // FIXME: Check tableInfo contains serverUrl and not serverURL
       self.openTables.push(table)
       self.setActiveTable(table)
       return table
@@ -59,23 +46,19 @@ const pokerTableMainActions = (self) => ({
     return null
   }),
 
-  exitTable: flow(function*(table: any) {
-    if (!table) table = self.activeTable
-    yield table.removeConnection(true)
-
-    const remainingTables = self.openTables.filter(openTable => openTable !== table)
+  exitTable: flow(function*(openTable: any, quitTable = true) {
+    if (!openTable) openTable = self.activeTable
+    const remainingTables = self.openTables.filter(table => table !== openTable)
     self.activeTable = remainingTables[remainingTables.length - 1]
-    detach(table)
+    detach(openTable)
   }),
 
-  resetOpenTables: flow(function*(quitTable = false) {
+  exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
-      for (let i = 0; i < self.openTables.length; i++) {
-        yield self.openTables[i].removeConnection(quitTable)
-      }
-      detach(self.openTables)
       self.activeTable = null
-      self.openTables = []
+      self.openTables.forEach(table => detach(table))
+      // detach(self.openTables)
+      // self.openTables = []
     }
   }),
 
@@ -83,11 +66,11 @@ const pokerTableMainActions = (self) => ({
     return self.activeTable
   },
 
-  setActiveTable: table => {
+  setActiveTable: (table) => {
     if (self.activeTable !== table || self.activeTable.shouldQueueEvents) {
-      if (self.openTables.find(openTable => openTable.identifier === table.identifier)) {
+      if (self.openTables.find(openTable => openTable.id === table.id)) {
         self.activeTable = table
-        self.openTables.forEach(openTable => openTable.setShouldQueueEvents(openTable.identifier !== table.identifier))
+        self.openTables.forEach(openTable => openTable.setQueueEvents(openTable.id !== table.id))
       }
     }
   },
@@ -96,7 +79,15 @@ const pokerTableMainActions = (self) => ({
 
 const pokerTableMainViews = (self) => ({
 
-  // NOTE: Reactive updates DO NOT COUNT VALUES!
+  // IMPORTANT: Reactive updates DOESN'T COUNT VALUES!
+  // This means that under the hood MobX will invalidate reactive state
+  // everytime hideBlocker of any table changes. Even though resulting
+  // value is still the same. For example, if we have 3 tables loading:
+  // - false false false => false (initial reactive state)
+  // - false true false => false (invalidate state)
+  // - true true false => false (invalidate state)
+  // - true true true => false (invalidate state + reactive update shouldHideBlocker)
+  //
   get shouldHideBlocker() {
     let result = !!self.openTables.length
     self.openTables.forEach((table: any) => {

@@ -108,7 +108,9 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   private readonly _config: ConnectorConfig
 
-  protected _socket: SocketClient
+  private _socket: SocketClient
+
+  private _pendingResponses: {}
 
   protected constructor(config: ConnectorConfig) {
     super()
@@ -130,7 +132,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       json = JSON.parse(data)
     } catch (err) {
       console.warn('Could not parse auto response: ', data)
-      return false
+      return
     }
 
     let action = json.classObj.action
@@ -138,20 +140,23 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       action += ':' + json.classObj.actionPerformed
     }
 
-    const autoResponseModules = this.getAutoResponseModules()
+    // Adding the timestamp of receiving the response
+    json.classObj.timestamp = Date.now()
 
-    const handlerMethod = autoResponseModules[action]
-    if (handlerMethod) {
-      for (const handler of handlerMethod.responseHandlers) {
-        handler.processMethod && handler.processMethod.call(this, json.classObj)
-        // if (action === handler.triggerAction && (data || !handler.processMethod)) {
-        //   this.emit(handler.mobxEventName, data)
-        // }
+    if (this._pendingResponses[action]) {
+      this.emit(action, json.classObj)
+    } else {
+      const autoResponseModules = this.getAutoResponseModules()
+
+      const handlerMethod = autoResponseModules[action]
+      if (handlerMethod) {
+        for (const handler of handlerMethod.responseHandlers) {
+          if (action === handler.triggerAction) {
+            handler.processMethod && handler.processMethod.call(this, json.classObj)
+          }
+        }
       }
     }
-
-    return true
-
   }
 
   protected socketOpen(url, params): SocketClient {
@@ -188,7 +193,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     })
   }
 
-  public emitAsync = (type, params, waitEvents?, timeout = REQUEST_TIMEOUT) => {
+  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
     return new Promise((resolve, reject) => {
       // maintain an internal table of event arrival statuses
       // subscribe to all events
@@ -200,17 +205,26 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         const request = { type, classObj: params }
         let responseRemaining = 0
         const responseHandler = (event, data) => {
-          // event.processMethod && event.processMethod(data)
-          !--responseRemaining && resolve(true)
+          if (!--responseRemaining) {
+            this._pendingResponses[event] = false
+            event.processMethod && event.processMethod(data)
+            resolve(true)
+          }
         }
 
         if (waitEvents && waitEvents.length) {
           responseRemaining = waitEvents.length
-          waitEvents.forEach(event => this._socket.once(event.triggerAction, responseHandler))
+          waitEvents.forEach(event => {
+            this._pendingResponses[event] = true
+            this.once(event.triggerAction, responseHandler)
+          })
         }
 
         const timer = setTimeout(() => {
-          waitEvents.forEach(event => this._socket.removeListener(event.triggerAction, (data) => responseHandler(event, data)))
+          waitEvents.forEach(event => {
+            this._pendingResponses[event] = false
+            this.removeListener(event.triggerAction, (data) => responseHandler(event, data))
+          })
           reject(new Error(`Request ${type} timed out: ${timeout}`))
         }, timeout)
 
@@ -219,7 +233,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
           if (err) {
             reject(err)
           } else if (!data) {
-            !responseRemaining && resolve(true)
+            if (!responseRemaining) resolve(true)
           } else {
             try {
               resolve(JSON.parse(data))
@@ -237,26 +251,26 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public disconnect() {
+    this.removeAllListeners()
     const socket = this._socket
     this._socket = null
     return socket && socket.disconnect()
   }
 
-  public parseInt(value) {
-    return parseInt(value)
+  public parseInt(value, defaultValue = 0): number {
+    return (value === undefined || value === null) ? defaultValue : parseInt(value)
   }
 
-  public parseFloat(value) {
-    return parseFloat(value)
+  public parseFloat(value, defaultValue = 0.0): number {
+    return (value === undefined || value === null) ? defaultValue : parseFloat(value)
   }
 
-  public parseString(value) {
-    if ((value === undefined || value === null) && typeof value !== 'string') return ''
-    return String(value)
+  public parseString(value, defaultValue = ''): string {
+    return (value === undefined || value === null) ? defaultValue : String(value)
   }
 
-  public parseBool(value) {
-    return value
+  public parseBool(value, defaultValue = false): boolean {
+    return (value === undefined || value === null) ? defaultValue : !!value
   }
 
 }
@@ -349,23 +363,23 @@ export class TableConnector extends BaseConnector {
   userSitOut = tableUserSitOut.requestMethod
 
   private readonly _lobbyConnector: LobbyConnector
-  private readonly _tournamentId: string
-  private readonly _serverId: string
-  private readonly _lobbyId: number
-  private readonly _gameId: number
-  private readonly _serverUrl: string
   private readonly _gameType: number
   private readonly _roomId: string
+  private readonly _gameId: number
+  private readonly _tournamentId: string
+  private readonly _lobbyId: number
+  private readonly _serverId: string
+  private readonly _serverUrl: string
 
-  constructor(config, lobbyConnector, roomId, tournamentId, serverId, lobbyId, gameId, gameType, serverURL?) {
+  constructor(config, lobbyConnector, gameType, roomId, gameId, tournamentId, lobbyId, serverId, serverURL?) {
     super(config)
     this._lobbyConnector = lobbyConnector
-    this._roomId = roomId
-    this._tournamentId = tournamentId
-    this._serverId = serverId
-    this._lobbyId = lobbyId
-    this._gameId = gameId
     this._gameType = gameType
+    this._roomId = roomId
+    this._gameId = gameId
+    this._tournamentId = tournamentId
+    this._lobbyId = lobbyId
+    this._serverId = serverId
     this._serverUrl = serverURL
   }
 

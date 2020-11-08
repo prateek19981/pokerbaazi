@@ -1,6 +1,10 @@
 import { LobbyConnector } from '../../connector'
 
-function processLogout (this: LobbyConnector, data, isAutoResponse) {
+function processLogout (this: LobbyConnector, response, isAutoResponse) {
+  const data = {
+    logoutDetails: response,
+    timestamp: response.timestamp
+  }
   const eventType = isAutoResponse ? 'auto' : 'game'
   this.emit(`${eventType}-logout`, data)
 }
@@ -19,7 +23,6 @@ async function logout(this: LobbyConnector) {
       processMethod: processLogout.bind(false)
     }]
   )
-  return true
 }
 
 export default {

@@ -1,12 +1,12 @@
 import { TableConnector } from '@services'
 
 function processPlayerStateChange(this: TableConnector, response) {
-  let data = {}
+  const data: any = { timestamp: 0 }
+
   if (response) {
-    data = {
-      seatId: this.parseInt(response.tableIndex),
-      status: this.parseInt(response.status),
-    }
+    data.seatId = this.parseInt(response.tableIndex)
+    data.status = this.parseInt(response.status)
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
   this.emit('auto-player-state-change', data)

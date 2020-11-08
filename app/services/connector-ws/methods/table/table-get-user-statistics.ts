@@ -1,7 +1,7 @@
 import { TableConnector } from '@services'
 
 function processUserStatisticsData(this: TableConnector, response) {
-  const data = { userGameStatisticsDetails: { } }
+  const data = { userGameStatisticsDetails: {} }
 
   if (response) {
     data.userGameStatisticsDetails = {

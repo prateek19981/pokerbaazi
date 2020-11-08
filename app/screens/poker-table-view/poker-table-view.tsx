@@ -17,28 +17,26 @@ import { useGameTests } from './import/use-game-tests'
 const PERIMETER_POINTS_COUNT = 500
 const SHIFT_SEATS_DURATION = 500
 
+// FIXME: Implement following EXPLICIT table lifecycle flow:
+//
+// - 01. Accepting tableId(s) as a parameter to PokerTableMain
+// - 02. Create new PokerTableView model instances and add them to openTables
+// - 03. Attach event listeneres to the connector instance
+//   - 04. Connect game table socket -> setConnected(true)
+//     - 05. Attach event listeneres to PokerTableView instance
+//       - 06. Send game table init request -> setInitialized(true)
+//         - 07. Create animation blocks -> setSpawnBlocks(true)
+//           - 08. Execute queued table events (captured after init and before dom ready, no sounds, no animation)
+//             - 09. Apply all event with sounds and animations in a loop
+//           - 10. Enable queueing of events
+//         - 11. Detach all animation blocks from the DOM (TBD)
+//       - 12. Send table quit request
+//     - 13. Detach event listeners from PokerTableView instance
+//   - 14. Disconnect game table socket
+// - 15. Detach event listeneres from the connector instance
+// - 16. Terminate/detach PokerTableView instance
+
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
-
-  const { table } = props
-  const navigation = useNavigation()
-  const store = useStores()
-
-  useEffect(() => {
-    table.setHideBlocker(true)
-  }, [])
-
-  return (
-    <View style={styles.Container}>
-      <View style={styles.TableContainer}>
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
-        <Text style={styles.CenteredText}>RoomId: {table.roomId}</Text>
-      </View>
-    </View>
-  )
-
-})
-
-export const _PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
   const { table } = props
   const navigation = useNavigation()
@@ -76,7 +74,7 @@ export const _PokerTableView: React.FunctionComponent<PokerTableViewProps> = obs
       if (table.connected && table.initialized && !table.pointsReady && !table.spawnBlocks) {
 
         // Initialize points and blocks.
-        points.initialize(table.tableInfo.numberOfSeats, table.tableInfo.numberOfCards, PERIMETER_POINTS_COUNT)
+        points.initialize(table.gameNumberOfSeats, table.gameNumberOfCards, PERIMETER_POINTS_COUNT)
 
         // Set player seat rotation.
         points.shiftSeats(table.seatId > -1 ? table.seatId : 0, 0, 0)

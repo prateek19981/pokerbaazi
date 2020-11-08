@@ -1,11 +1,15 @@
 import { LobbyConnector } from '@services'
 
 function processUserTourneyTableListHandler(this: LobbyConnector, response) {
-  const data: any = []
+  const data = {
+    userTourneyTableList: [],
+    timestamp: 0
+  }
 
   if (response && response.tableDetails) {
-    response.tableDetails.forEach(table => !(this.parseInt(table.maxPlayers) > 8) &&
-      data.push({
+    data.timestamp = this.parseInt(response.timestamp)
+    response.tableDetails.forEach(table => !(table.maxPlayers > 8) &&
+      data.userTourneyTableList.push({
         id: this.parseString(table.tableId),
         roomId: this.parseInt(table.tableId),
         gameId: this.parseInt(table.gameId),

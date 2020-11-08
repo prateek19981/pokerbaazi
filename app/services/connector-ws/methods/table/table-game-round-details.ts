@@ -12,26 +12,39 @@ function getPotInfo(this: TableConnector, response) {
 }
 
 function getHandStrengthDetails(this: TableConnector, response) {
-  if (response && response.handStrength) {
-    return { handStrength: this.parseString(response.handStrength) }
+  const data = {
+    handStrength: '',
+    timestamp: 0,
   }
-
-  return {}
+  if (response && this.parseString(response.handStrength)) {
+    data.handStrength = this.parseString(response.handStrength)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+  return data
 }
 
 function getDealerCardsDetails(this: TableConnector, response) {
-  if (response && response.dealerCards) {
-    const cards = util.splitCardsUtil.call(this, this.parseString(response.dealerCards))
-    return { cards }
+  const data = {
+    cards: [],
+    timestamp: 0,
   }
-
-  return { cards: [] }
+  if (response && this.parseString(response.dealerCards)) {
+    data.cards = util.splitCardsUtil.call(this, this.parseString(response.dealerCards))
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+  return data
 }
 
 function getFlopValue(this: TableConnector, response) {
-  if (response) return { flopValue: 'postFlop' }
-
-  return { flopValue: 'preFlop' }
+  const data = {
+    flopValue: 'preFlop',
+    timestamp: 0,
+  }
+  if (response) {
+    data.flopValue = 'postFlop'
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+  return data
 }
 
 function processRoundDetails(this: TableConnector, response) {
@@ -40,6 +53,7 @@ function processRoundDetails(this: TableConnector, response) {
   this.emit('auto-reveal-cards', getDealerCardsDetails.call(this, response))
   this.emit('auto-hand-strength-details', getHandStrengthDetails.call(this, response))
   this.emit('auto-flop-value', getFlopValue.call(this, response))
+
 }
 
 export default {

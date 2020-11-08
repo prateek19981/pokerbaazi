@@ -22,8 +22,8 @@ function processCashGameTableDetails(this: LobbyConnector, response) {
         serverURL: this.parseString(table.serverURL),
         smallBlind: this.parseInt(response.smallBlind),
         bigBlind: this.parseInt(response.bigBlind),
-        lobbyId: this.parseInt(response.lobbyId),
-      }),
+        lobbyId: this.parseInt(response.lobbyId)
+      })
     )
   }
 
@@ -49,5 +49,5 @@ async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coin
 }
 
 export default {
-  requestMethod: getCashGameTableList,
+  requestMethod: getCashGameTableList
 }

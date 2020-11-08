@@ -1,17 +1,19 @@
 import { TableConnector } from '../../connector'
 
 function getWaitingList(this: TableConnector, response) {
-  if (response) {
-    return {
-      waitingListUserIds: response.waitingListUserId.map(item => this.parseInt(item)),
-      waitingListEnabled: this.parseBool(response.waitingListButton)
-    }
+  const data: any = {
+    waitingListUserIds: [],
+    waitingListEnabled: false,
+    timestamp: 0
   }
 
-  return {
-    waitingListUserIds: [],
-    waitingListEnabled: false
+  if (response) {
+    data.waitingListUserIds = response.waitingListUserId.map(item => this.parseInt(item))
+    data.waitingListEnabled = this.parseBool(response.waitingListButton)
+    data.timestamp = this.parseInt(response.timestamp)
   }
+
+  return data
 }
 
 function processWaitingList(this: TableConnector, response, isAutoResponse) {
@@ -31,11 +33,9 @@ async function joinWaitingList(this: TableConnector, gameType, add) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'WaitingListResponse',
-      processMethod: processWaitingList.bind(false)
+      processMethod: processWaitingList.bind(false),
     }]
   )
-
-  return true
 }
 
 export default {
