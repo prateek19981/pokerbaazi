@@ -40,7 +40,7 @@ export interface CashGamesModalProps {
         tournamentId: number
         serverId: string
         gameType: number
-        serverURL: string
+        serverUrl: string
         name: string
       }
     }
@@ -112,7 +112,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         item.tournamentId,
         getServerId(item.serverId),
         item.gameType,
-        item.serverURL,
+        item.serverUrl,
       )
     })
 

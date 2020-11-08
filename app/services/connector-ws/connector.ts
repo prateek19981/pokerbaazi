@@ -275,6 +275,9 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return (value === undefined || value === null) ? defaultValue : !!value
   }
 
+  public fireEvent(event, params) {
+    this.emit('mobx', event, params)
+  }
 }
 
 export class LoginConnector extends BaseConnector {
@@ -373,7 +376,7 @@ export class TableConnector extends BaseConnector {
   private readonly _serverId: string
   private readonly _serverUrl: string
 
-  constructor(config, lobbyConnector, gameType, roomId, gameId, tournamentId, lobbyId, serverId, serverURL?) {
+  constructor(config, lobbyConnector, gameType, roomId, gameId, tournamentId, lobbyId, serverId, serverUrl?) {
     super(config)
     this._lobbyConnector = lobbyConnector
     this._gameType = gameType
@@ -382,7 +385,7 @@ export class TableConnector extends BaseConnector {
     this._tournamentId = tournamentId
     this._lobbyId = lobbyId
     this._serverId = serverId
-    this._serverUrl = serverURL
+    this._serverUrl = serverUrl
   }
 
   getLobbyConnector(): LobbyConnector {
@@ -453,12 +456,12 @@ export class TourneyConnector extends BaseConnector {
   private readonly _serverId: string
   private readonly _serverUrl: string
 
-  constructor(config, lobbyConnector, tournamentId, serverId, serverURL) {
+  constructor(config, lobbyConnector, tournamentId, serverId, serverUrl) {
     super(config)
     this._lobbyConnector = lobbyConnector
     this._tournamentId = tournamentId
     this._serverId = serverId
-    this._serverUrl = serverURL
+    this._serverUrl = serverUrl
   }
 
   getLobbyConnector(): LobbyConnector {

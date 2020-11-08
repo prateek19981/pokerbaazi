@@ -16,7 +16,7 @@ function processUserTourneyTableList(this: LobbyConnector, response) {
       serverId: this.parseInt(response.serverId),
       lobbyId: this.parseInt(response.lobbyId),
       gameType: this.parseInt(response.gameType),
-      serverURL: this.parseString(response.serverURL),
+      serverUrl: this.parseString(response.serverURL),
     }] : []
   }
 

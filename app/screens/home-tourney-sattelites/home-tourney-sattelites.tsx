@@ -58,7 +58,7 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
               status: item.tourneyStatus,
               tournamentId: item.tourneyId,
               serverId: item.serverId,
-              serverURL: item.serverURL,
+              serverUrl: item.serverUrl,
               name: item.tourneyName,
             },
           })

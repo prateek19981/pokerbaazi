@@ -13,7 +13,7 @@ function processSimilarTable(this: LobbyConnector, response) {
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
-      serverURL: this.parseString(table.serverURL),
+      serverUrl: this.parseString(table.serverURL),
     }
   }
 

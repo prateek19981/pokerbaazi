@@ -1,6 +1,7 @@
 import { TourneyConnector } from '@services'
 
 function processSpectateTable(this: TourneyConnector, response) {
+  // TODO : Needs to be add processing logic.
   this.emit('spectateTable', response)
 }
 

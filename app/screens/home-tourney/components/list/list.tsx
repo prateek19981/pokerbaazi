@@ -94,7 +94,7 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
               tournamentId: item.tournamentId,
               serverId: item.serverId,
               gameType: item.gameType,
-              serverURL: item.serverURL,
+              serverUrl: item.serverUrl,
               name: item.name,
             },
           })

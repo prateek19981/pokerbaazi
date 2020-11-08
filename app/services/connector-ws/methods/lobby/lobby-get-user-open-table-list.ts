@@ -11,7 +11,7 @@ function userOpenTableListHandler(this: LobbyConnector, response) {
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
-      serverURL: this.parseString(table.serverURL),
+      serverUrl: this.parseString(table.serverURL),
     }))
   }
   this.emit('userOpenTableList', tableDetails)
@@ -28,7 +28,7 @@ function processUserOpenTableList(this: LobbyConnector, response) {
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
-      serverURL: this.parseString(table.serverURL),
+      serverUrl: this.parseString(table.serverURL),
     }))
   }
 
@@ -46,7 +46,7 @@ function processUserOpenOfcTableList(this: LobbyConnector, response) {
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
-      serverURL: this.parseString(table.serverURL),
+      serverUrl: this.parseString(table.serverURL),
     }))
   }
   this.emit('userOpenTableList', tableDetails)

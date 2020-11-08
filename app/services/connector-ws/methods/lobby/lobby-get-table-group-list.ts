@@ -37,7 +37,7 @@ export function parseTourneyGroupListData(this: LobbyConnector, data) {
         buyIn: this.parseInt(details.buyIn),
         regStartTime: this.parseInt(details.regStartTime),
         regEndTime: this.parseInt(details.regEndTime),
-        serverURL: this.parseString(details.serverURL),
+        serverUrl: this.parseString(details.serverURL),
         serverId: this.parseInt(details.serverId),
         lobbyId: this.parseInt(details.lobbyId),
         gameId: this.parseInt(details.gameId),

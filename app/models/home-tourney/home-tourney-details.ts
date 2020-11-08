@@ -140,9 +140,10 @@ export const HomeTourneyDetailsModel = types
 
           const table = tables[Math.floor(Math.random() * tables.length)]
           const tableInfo = yield self.env.tourneyConnector.spectateTable(table.tableId, 2)
-          const { id, roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId, maxPlayers } = tableInfo || {}
+          // TODO : Needs to be checked 'serverURL' from 'tableInfo'.
+          const { id, roomId, serverId, tournamentId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
           if (maxPlayers && maxPlayers <= 8) {
-            return { id, roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId }
+            return { id, roomId, serverId, tournamentId, gameType, lobbyId, serverUrl, gameId }
           } else {
             console.warn('Current app does not support 9-player tables!')
           }
@@ -156,9 +157,10 @@ export const HomeTourneyDetailsModel = types
 
       joinMyTable: flow(function*(tournamentId: number, gameType: number) {
         const tableInfo = yield self.env.tourneyConnector.reJoinTable(tournamentId, gameType)
-        const { id, roomId, serverId, lobbyId, serverURL, gameId, maxPlayers } = tableInfo || {}
+        // TODO : Needs to be checked 'serverURL' from 'tableInfo'.
+        const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
         if (maxPlayers && maxPlayers <= 8) {
-          return { id, roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId }
+          return { id, roomId, serverId, tournamentId, gameType, lobbyId, serverUrl, gameId }
         } else {
           console.warn('Current app does not support 9-player tables!')
         }

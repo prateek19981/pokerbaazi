@@ -1,6 +1,7 @@
 import { TourneyConnector } from '../../connector'
 
 function processReJoinTable(this: TourneyConnector, response) {
+  // TODO : Needs to be add processing logic.
   this.emit('reJoinTable', response)
 }
 

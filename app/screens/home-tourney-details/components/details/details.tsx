@@ -227,7 +227,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                       status: tourney.tourneyStatus,
                       tournamentId: tourney.tourneyId,
                       serverId: tourney.serverId,
-                      serverURL: tourney.serverURL,
+                      serverUrl: tourney.serverUrl,
                       name: tourney.tourneyName,
                     },
                   })

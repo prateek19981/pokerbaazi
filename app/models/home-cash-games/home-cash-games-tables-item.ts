@@ -19,7 +19,7 @@ export const HomeCashGamesTablesItemModel = types.model('HomeCashGamesTablesItem
   smallBlind: 0,
   bigBlind: 0,
   lobbyId: 1,
-  serverURL: '',
+  serverUrl: '',
 })
 
 type CashGamesTableItemType = Instance<typeof HomeCashGamesTablesItemModel>

@@ -95,7 +95,7 @@ function processMainTourneyDetails(this: TourneyConnector, response) {
         entryFee: this.parseFloat(ele.entryFee),
         tourneyName: this.parseString(ele.tournamentName),
         tourneyStartTime: this.parseString(ele.tournamentStartTime),
-        serverURL: this.parseString(ele.serverURL),
+        serverUrl: this.parseString(ele.serverURL),
         serverId: this.parseInt(ele.serverId),
         tourneyId: this.parseInt(ele.id),
       }))
@@ -123,7 +123,7 @@ function processMainTourneyDetails(this: TourneyConnector, response) {
         entryFee: this.parseFloat(response.parentTournamentDetails.entryFee),
         tourneyName: this.parseString(response.parentTournamentDetails.tournamentName),
         tourneyStartTime: this.parseString(response.parentTournamentDetails.tournamentStartTime),
-        serverURL: this.parseString(response.parentTournamentDetails.serverURL),
+        serverUrl: this.parseString(response.parentTournamentDetails.serverURL),
         serverId: this.parseInt(response.parentTournamentDetails.serverId),
         tourneyId: this.parseInt(response.parentTournamentDetails.id),
       })

@@ -20,7 +20,7 @@ function processCashGameTableDetails(this: LobbyConnector, response) {
         isAnonymous: ele.anonymousTable !== 0,
         straddle: ele.straddle !== 0,
         tournamentName: this.parseString(ele.tournamentName),
-        serverURL: this.parseString(ele.serverURL),
+        serverUrl: this.parseString(ele.serverURL),
         smallBlind: this.parseInt(response.classObj.smallBlind),
         bigBlind: this.parseInt(response.classObj.bigBlind),
         lobbyId: this.parseInt(response.classObj.lobbyId),
