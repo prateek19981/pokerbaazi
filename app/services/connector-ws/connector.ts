@@ -112,7 +112,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   private _socket: SocketClient
 
-  private _pendingResponses: {}
+  protected _pendingResponses = {}
 
   protected constructor(config: ConnectorConfig) {
     super()
@@ -151,7 +151,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       const autoResponseModules = this.getAutoResponseModules()
 
       const handlerMethod = autoResponseModules[action]
-      if (handlerMethod) {
+      if (handlerMethod && handlerMethod.responseHandlers) {
         for (const handler of handlerMethod.responseHandlers) {
           if (action === handler.triggerAction) {
             handler.processMethod && handler.processMethod.call(this, json.classObj)
@@ -206,26 +206,31 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       if (this._socket.connected) {
         const request = { type, classObj: params }
         let responseRemaining = 0
+        const cumulativeResponse = {}
+
         const responseHandler = (event, data) => {
+          this._pendingResponses[event.triggerAction] = false
+          const eventResponse = event.processMethod && event.processMethod.call(this, data)
+          if (eventResponse) {
+            cumulativeResponse[event.triggerAction] = eventResponse
+          }
           if (!--responseRemaining) {
-            this._pendingResponses[event] = false
-            event.processMethod && event.processMethod(data)
-            resolve(true)
+            resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
           }
         }
 
         if (waitEvents && waitEvents.length) {
           responseRemaining = waitEvents.length
           waitEvents.forEach(event => {
-            this._pendingResponses[event] = true
-            this.once(event.triggerAction, responseHandler)
+            this._pendingResponses[event.triggerAction] = true
+            this.once(event.triggerAction, (data) => responseHandler(event, data))
           })
         }
 
         const timer = setTimeout(() => {
           waitEvents.forEach(event => {
-            this._pendingResponses[event] = false
-            this.removeListener(event.triggerAction, (data) => responseHandler(event, data))
+            this._pendingResponses[event.triggerAction] = false
+            this.removeAllListeners(event.triggerAction)
           })
           reject(new Error(`Request ${type} timed out: ${timeout}`))
         }, timeout)
@@ -238,7 +243,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
             if (!responseRemaining) resolve(true)
           } else {
             try {
-              resolve(JSON.parse(data))
+              if (!responseRemaining)resolve(JSON.parse(data))
             } catch (err) {
               // FIXME: Is this correct? Why do we resolve to true after receiving invalid JSON?
               // resolve(true)

@@ -4,7 +4,7 @@ function processCashGameTableDetails(this: LobbyConnector, response) {
   let data = []
 
   if (response) {
-    const source = response.classObj.cashGameGroupTables
+    const source = response.cashGameGroupTables
     data = source.map(ele =>
       ({
         id: this.parseString(ele.id),
@@ -16,14 +16,14 @@ function processCashGameTableDetails(this: LobbyConnector, response) {
         roomId: this.parseInt(ele.id),
         tournamentId: this.parseInt(ele.tournamentId),
         serverId: this.parseInt(ele.serverId),
-        gameType: this.parseInt(response.classObj.gameId),
+        gameType: this.parseInt(response.gameId),
         isAnonymous: ele.anonymousTable !== 0,
         straddle: ele.straddle !== 0,
         tournamentName: this.parseString(ele.tournamentName),
         serverUrl: this.parseString(ele.serverURL),
-        smallBlind: this.parseInt(response.classObj.smallBlind),
-        bigBlind: this.parseInt(response.classObj.bigBlind),
-        lobbyId: this.parseInt(response.classObj.lobbyId),
+        smallBlind: this.parseInt(response.smallBlind),
+        bigBlind: this.parseInt(response.bigBlind),
+        lobbyId: this.parseInt(response.lobbyId),
       }),
     )
   }

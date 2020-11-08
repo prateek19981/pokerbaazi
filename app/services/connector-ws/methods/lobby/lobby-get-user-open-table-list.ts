@@ -1,26 +1,9 @@
 import { LobbyConnector } from '../../connector'
 
-function userOpenTableListHandler(this: LobbyConnector, response) {
-  let tableDetails = []
-  if (response && response.tableDetails) {
-    tableDetails = response.tableDetails.map(table => ({
-      id: this.parseString(table.tableId),
-      roomId: this.parseInt(table.tableId),
-      gameId: this.parseInt(table.gameId),
-      tournamentId: this.parseInt(table.tournamentId),
-      serverId: this.parseInt(table.serverId),
-      lobbyId: this.parseInt(table.lobbyId),
-      gameType: this.parseInt(table.gameType),
-      serverUrl: this.parseString(table.serverURL),
-    }))
-  }
-  this.emit('userOpenTableList', tableDetails)
-}
-
 function processUserOpenTableList(this: LobbyConnector, response) {
-  let tableDetails = []
+  let openTableList = []
   if (response && response.tableDetails) {
-    tableDetails = response.tableDetails.map(table => ({
+    openTableList = response.tableDetails.map(table => ({
       id: this.parseString(table.id),
       roomId: this.parseInt(table.id),
       gameId: this.parseInt(table.gameId),
@@ -31,25 +14,7 @@ function processUserOpenTableList(this: LobbyConnector, response) {
       serverUrl: this.parseString(table.serverURL),
     }))
   }
-
-  this.emit('userOpenTableList', tableDetails)
-}
-
-function processUserOpenOfcTableList(this: LobbyConnector, response) {
-  let tableDetails = []
-  if (response && response.tableDetails) {
-    tableDetails = response.tableDetails.map(table => ({
-      id: this.parseString(table.id),
-      roomId: this.parseInt(table.id),
-      gameId: this.parseInt(table.gameId),
-      tournamentId: this.parseInt(table.tournamentId),
-      serverId: this.parseInt(table.serverId),
-      lobbyId: this.parseInt(table.lobbyId),
-      gameType: this.parseInt(table.gameType),
-      serverUrl: this.parseString(table.serverURL),
-    }))
-  }
-  this.emit('userOpenTableList', tableDetails)
+  return openTableList
 }
 
 async function getUserOpenTableList(this: LobbyConnector, gameType) {
@@ -66,9 +31,13 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
       processMethod: processUserOpenTableList,
     }, {
       triggerAction: 'OfcCashGamePlayedTablesResponse',
-      processMethod: processUserOpenOfcTableList,
+      processMethod: processUserOpenTableList,
     }]
   )
+  const openTables = []
+  if (response.CashGamePlayedTablesResponse) openTables.push(...response.CashGamePlayedTablesResponse)
+  if (response.OfcCashGamePlayedTablesResponse) openTables.push(...response.OfcCashGamePlayedTablesResponse)
+  return openTables
 }
 
 export default {
@@ -78,6 +47,6 @@ export default {
     processMethod: processUserOpenTableList,
   }, {
     triggerAction: 'OfcCashGamePlayedTablesResponse',
-    processMethod: processUserOpenOfcTableList,
+    processMethod: processUserOpenTableList,
   }]
 }
