@@ -9,12 +9,12 @@ function processPlayerStateChange(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.emit('playerStateChange', data)
+  this.emit('auto-player-state-change', data)
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'StateChangeResponse',
-    processMethod: processPlayerStateChange,
+    processMethod: processPlayerStateChange
   }]
 }

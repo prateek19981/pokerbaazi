@@ -37,7 +37,7 @@ export interface CashGamesModalProps {
     params: {
       item: {
         status: number
-        tournamentId: number
+        tourneyId: number
         serverId: string
         gameType: number
         serverUrl: string
@@ -86,7 +86,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     switch (status) {
       case 4:
       case 11: {
-        const tableInfo = await MainTourneyDetails.joinMyTable(item.tournamentId, item.gameType)
+        const tableInfo = await MainTourneyDetails.joinMyTable(item.tourneyId, item.gameType)
         if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         break
       }
@@ -109,7 +109,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
       unsubscribe.current = await getTourneyDetails(
-        item.tournamentId,
+        item.tourneyId,
         getServerId(item.serverId),
         item.gameType,
         item.serverUrl,

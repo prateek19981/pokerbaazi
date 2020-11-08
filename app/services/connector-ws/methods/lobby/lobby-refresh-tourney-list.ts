@@ -15,19 +15,19 @@ function processRefreshedTourneyList(this: LobbyConnector, response) {
           winAmount: this.parseFloat(tourneyId.tournamentWinAmount),
           status: this.parseInt(tourneyId.tournamentStatus),
           type: [this.parseInt(tourneyId.subTabDetails)],
-          tournamentId: this.parseInt(tourneyId.id),
+          tourneyId: this.parseInt(tourneyId.id),
         })
       }
     }
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.emit('refreshTourneyList', data)
+  this.emit('auto-refresh-tourney-list', data)
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'TournamentRoomRefreshResponse',
-    processMethod: processRefreshedTourneyList,
+    processMethod: processRefreshedTourneyList
   }]
 }

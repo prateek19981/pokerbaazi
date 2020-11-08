@@ -32,17 +32,17 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     const onFoldPress = async () => {
       hide()
-      await table.gameFoldAction()
+      await table.c.gameFoldAction()
     }
 
     const onCallPress = async () => {
       hide()
-      await table.gameCallAction()
+      await table.c.gameCallAction()
     }
 
     const onCheckPress = async () => {
       hide()
-      await table.gameCheckAction()
+      await table.c.gameCheckAction()
     }
 
     return (

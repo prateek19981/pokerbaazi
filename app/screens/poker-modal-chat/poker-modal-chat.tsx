@@ -21,7 +21,7 @@ export const PokerModalChat: Component = observer(() => {
   }, [store.PokerModals.showChatDrawer])
 
   const onSendPress = useCallback(text => {
-    if (text !== '') table.sendChatMessage(text)
+    if (text !== '') table.c.sendChatMessage(text)
     Keyboard.dismiss()
   }, [table])
 

@@ -222,7 +222,7 @@ export const PokerModalTopupComponent = memo(
                   snapping={true}
                   activeColor={colors.palette.black27}
                   inActiveColor={colors.palette.yellow42}
-                  value={+topUpData.sliderContent}
+                  value={parseInt(topUpData.sliderContent)}
                   onValueChange={setSliderValue}
                   debounceDelay={16}
                 />
@@ -236,7 +236,7 @@ export const PokerModalTopupComponent = memo(
                 <TouchableOpacity
                   activeOpacity={activeOpacity}
                   style={styles.TopUpButton}
-                  onPress={() => onPressTopUp(+topUpData.sliderContent)}
+                  onPress={() => onPressTopUp(parseInt(topUpData.sliderContent))}
                 >
                   <Text style={styles.TopUpButtonText}>Top-up</Text>
                 </TouchableOpacity>

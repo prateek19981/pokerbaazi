@@ -84,7 +84,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const leaveSeatHandler = async () => {
     store.PokerModals.setShowPokerMenu(false)
     requestAnimationFrame(async () => {
-      await table.leaveSeat()
+      await table.c.leaveSeat(table.seatId)
     })
   }
 
@@ -104,7 +104,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   }
 
   const updateStepAwayData = async (type: number, sitOut: boolean) => {
-    await table.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
+    await table.c.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
   }
 
   useEffect(() => {

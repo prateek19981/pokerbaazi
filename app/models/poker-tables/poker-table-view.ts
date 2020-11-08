@@ -164,7 +164,6 @@ const pokerTableSetActions = (self) => ({
       self.queueEvents = value
     }
   },
-
 })
 
 const pokerTableViews = (self) => ({

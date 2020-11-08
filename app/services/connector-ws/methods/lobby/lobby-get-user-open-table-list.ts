@@ -4,10 +4,10 @@ function processUserOpenTableList(this: LobbyConnector, response) {
   let openTableList = []
   if (response && response.tableDetails) {
     openTableList = response.tableDetails.map(table => ({
-      id: this.parseString(table.id),
+      id: this.getId('table', this.parseString(response.id)),
       roomId: this.parseInt(table.id),
       gameId: this.parseInt(table.gameId),
-      tournamentId: this.parseInt(table.tournamentId),
+      tourneyId: this.parseInt(table.tournamentId),
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
@@ -28,7 +28,7 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
     },
     [{
       triggerAction: 'CashGamePlayedTablesResponse',
-      processMethod: processUserOpenTableList,
+      processMethod: processUserOpenTableList
     }, {
       triggerAction: 'OfcCashGamePlayedTablesResponse',
       processMethod: processUserOpenTableList,

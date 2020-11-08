@@ -5,7 +5,7 @@ export interface PokerTableMainProps {
         id?: string
         roomId?: number
         serverId?: number
-        tournamentId?: number
+        tourneyId?: number
         gameType?: number
         lobbyId?: number
         gameVariant?: string

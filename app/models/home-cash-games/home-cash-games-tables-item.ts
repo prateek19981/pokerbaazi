@@ -10,7 +10,7 @@ export const HomeCashGamesTablesItemModel = types.model('HomeCashGamesTablesItem
   currentPlayersCount: 0,
   maxPlayersCount: 0,
   roomId: 0,
-  tournamentId: 0,
+  tourneyId: 0,
   serverId: 0,
   gameType: 1,
   isAnonymous: false,

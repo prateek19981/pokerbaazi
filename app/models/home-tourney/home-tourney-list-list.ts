@@ -81,7 +81,7 @@ export const HomeTourneyListModel = types
     updateList: list => {
       for (let i = 0; i < list.length; i++) {
         for (let j = 0; j < self.list.length; j++) {
-          if (list[i].tournamentId === self.list[j].tournamentId) {
+          if (list[i].tourneyId === self.list[j].tourneyId) {
             self.list[j].playerCount = list[i].playerCount
             self.list[j].winAmount = list[i].winAmount
             self.list[j].type = list[i].type

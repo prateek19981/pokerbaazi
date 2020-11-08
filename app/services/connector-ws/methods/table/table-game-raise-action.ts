@@ -1,11 +1,13 @@
 import * as util from './utils'
 import { TableConnector } from '../../connector'
 
-function processUserRaiseAction(this: TableConnector, response) {
-  this.emit('potInfo', util.getPotInfo.call(this, response))
-  this.emit('lastUserTurnDetails', util.getUserActionDetails.call(this, response))
-  this.emit('stopSpinner', response)
-  this.emit('betChips', util.getBetChips.call(this, response))
+function processUserRaiseAction(this: TableConnector, response, isAutoResponse) {
+  const eventType = isAutoResponse ? 'auto' : 'game'
+
+  this.emit(`${eventType}-pot-info`, util.getPotInfo.call(this, response))
+  this.emit(`${eventType}-last-user-turn-details`, util.getUserActionDetails.call(this, response))
+  this.emit(`${eventType}-stop-spinner`, null)
+  this.emit(`${eventType}-bet-chips`, util.getBetChips.call(this, response))
 }
 
 async function gameRaiseAction(this: TableConnector, betAmount) {
@@ -20,7 +22,7 @@ async function gameRaiseAction(this: TableConnector, betAmount) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'UserButtonActionResponse:Raise',
-      processMethod: processUserRaiseAction,
+      processMethod: processUserRaiseAction.bind(false)
     }]
   )
 }
@@ -29,6 +31,6 @@ export default {
   requestMethod: gameRaiseAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Raise',
-    processMethod: processUserRaiseAction,
+    processMethod: processUserRaiseAction.bind(true)
   }]
 }

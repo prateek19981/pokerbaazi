@@ -32,7 +32,7 @@ const PokerModalTopupInternal: Component = observer(() => {
     (async () => {
       if (isVisible && table) {
         topUpModalRef.current.setIsLoading(true)
-        await table.getUserTopUpAvailability(0)
+        await table.c.getUserTopUpAvailability(table.seatId, 0)
       }
     })()
   }, [table, isVisible])
@@ -41,7 +41,6 @@ const PokerModalTopupInternal: Component = observer(() => {
     if (topUpLoad !== undefined && maxBuyIn) {
       sliderContent.current = `${maxBuyIn}`
       topUpModalRef.current.setTopUpInput(maxBuyIn)
-      // inputRef.current && inputRef.current.setNativeProps({ text: `${maxBuyIn}` })
       topUpModalRef.current.setTopUpLoad(topUpLoad)
       topUpModalRef.current.setIsLoading(false)
     }
@@ -59,13 +58,13 @@ const PokerModalTopupInternal: Component = observer(() => {
     }
   }, [isVisible])
 
-  const overrideTopUp = useCallback(() => {
-    table.getUserTopUpAvailability(1)
+  const overrideTopUp = useCallback(async () => {
+    await table.c.getUserTopUpAvailability(table.seatId, 1)
   }, [table])
 
   const onPressTopUp = useCallback(
     async topUp => {
-      await table.topUpUserChips(topUp)
+      await table.c.topUpUserChips(topUp)
       isVisible && store.PokerModals.setShowTopup(false)
     },
     [table, isVisible],

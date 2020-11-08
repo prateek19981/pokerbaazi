@@ -1,6 +1,7 @@
 import { TableConnector } from '../../connector'
 
 function processBBTarget(this: TableConnector, response) {
+  // TODO: Does this request even send any response?
   this.emit('BBTargetResponse', response)
 }
 
@@ -19,6 +20,5 @@ async function setWaitForBigBlindTurn(this: TableConnector, bbTarget) {
 }
 
 export default {
-  requestMethod: setWaitForBigBlindTurn,
-  // triggerAction: 'BBTargetResponse',
+  requestMethod: setWaitForBigBlindTurn
 }

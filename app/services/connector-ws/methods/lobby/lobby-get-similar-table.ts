@@ -1,23 +1,22 @@
 import { LobbyConnector } from '../../connector'
 
 function processSimilarTable(this: LobbyConnector, response) {
-  const table = response.tableDetailsObj
   let data = null
 
-  if (table) {
+  if (response && response.tableDetailsObj) {
+    const table = response.tableDetailsObj
     data = {
-      ...table,
-      id: this.parseString(table.id),
+      id: this.getId('table', this.parseString(table.id)),
       roomId: this.parseInt(table.id),
-      tournamentId: this.parseInt(table.tournamentId),
+      tourneyId: this.parseInt(table.tournamentId),
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
-      serverUrl: this.parseString(table.serverURL),
+      serverUrl: this.parseString(table.serverURL)
     }
   }
 
-  this.emit('similarTable', data)
+  this.emit('game-similar-table', data)
 }
 
 async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
@@ -30,7 +29,7 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
       ofcTable: false,
       sessionId: session.SESSION_ID,
       tableId: tableInfo.roomId,
-      userId: session.USER_ID,
+      userId: session.USER_ID
     }
   )
 
@@ -38,5 +37,5 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
 }
 
 export default {
-  requestMethod: getSimilarTable,
+  requestMethod: getSimilarTable
 }

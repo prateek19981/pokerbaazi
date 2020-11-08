@@ -27,6 +27,6 @@ export const HomeTourneyListItemModel = types.model('TourneyListItem').props({
   timerTournament: false,
   parentTournamentId: 0,
   bountyTournament: false,
-  tournamentId: 0,
+  tourneyId: 0,
   multiDay: 0,
 })

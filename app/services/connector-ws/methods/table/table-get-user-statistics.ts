@@ -1,34 +1,24 @@
 import { TableConnector } from '@services'
 
 function processUserStatisticsData(this: TableConnector, response) {
-  const data = {
-    userGameStatisticsDetails: {
-      numberOfPlayedHands: -1,
-      wonHands: -1,
-      profit: -1,
-      showDown: -1,
-      noShowDown: -1,
-      flopSeen: -1,
-      flopSeenOnSB: -1,
-      flopSeenOnBB: -1,
-      flopSeenOther: -1,
-      totalBuyin: -1,
-    },
+  const data = { userGameStatisticsDetails: {} }
+
+  if (response) {
+    data.userGameStatisticsDetails = {
+      numberOfPlayedHands: this.parseInt(response.playedHands),
+      wonHands: this.parseInt(response.wonHands),
+      profit: this.parseInt(response.profit),
+      showDown: this.parseInt(response.showDown),
+      noShowDown: this.parseInt(response.noShowDown),
+      flopSeen: this.parseInt(response.flopSeen),
+      flopSeenOnSB: this.parseInt(response.flopSeenOnSB),
+      flopSeenOnBB: this.parseInt(response.flopSeenOnBB),
+      flopSeenOther: this.parseInt(response.flopSeenOther),
+      totalBuyin: this.parseInt(response.totalBuyin)
+    }
   }
 
-  data.userGameStatisticsDetails = {
-    numberOfPlayedHands: this.parseInt(response.playedHands),
-    wonHands: this.parseInt(response.wonHands),
-    profit: this.parseInt(response.profit),
-    showDown: this.parseInt(response.showDown),
-    noShowDown: this.parseInt(response.noShowDown),
-    flopSeen: this.parseInt(response.flopSeen),
-    flopSeenOnSB: this.parseInt(response.flopSeenOnSB),
-    flopSeenOnBB: this.parseInt(response.flopSeenOnBB),
-    flopSeenOther: this.parseInt(response.flopSeenOther),
-    totalBuyin: this.parseInt(response.totalBuyin),
-  }
-  this.emit('userStatisticsResponse', data)
+  this.emit('game-user-statistics-response', data)
 }
 
 async function getUserStatistics(this: TableConnector) {
@@ -47,6 +37,5 @@ async function getUserStatistics(this: TableConnector) {
 }
 
 export default {
-  requestMethod: getUserStatistics,
-  // triggerAction: 'userStatisticsResponse',
+  requestMethod: getUserStatistics
 }

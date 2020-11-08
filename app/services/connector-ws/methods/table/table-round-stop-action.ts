@@ -7,12 +7,12 @@ function processResetGameTable(this: TableConnector, response) {
     data.currentTurnSeatId = -1
     data.timestamp = this.parseInt(response.timestamp)
   }
-  this.emit('resetGameTable', data)
+  this.emit('auto-reset-game-table', data)
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'RoundStopResponse',
-    processMethod: processResetGameTable,
+    processMethod: processResetGameTable
   }]
 }

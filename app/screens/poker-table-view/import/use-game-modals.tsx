@@ -92,7 +92,7 @@ export const useGameModals = function(table) {
 
   const leaveSeatAction = useRef(() => {
     closeCommonModal()
-    table.leaveSeat()
+    table.c.leaveSeat(table.seatId)
   }).current
 
   const commonModalData = useRef({

@@ -2,7 +2,7 @@ import { TourneyConnector } from '@services'
 
 function processSpectateTable(this: TourneyConnector, response) {
   // TODO : Needs to be add processing logic.
-  this.emit('spectateTable', response)
+  this.emit('game-spectate-table', response)
 }
 
 async function spectateTable(this: TourneyConnector, tableId, gameType) {
@@ -24,5 +24,5 @@ async function spectateTable(this: TourneyConnector, tableId, gameType) {
 }
 
 export default {
-  requestMethod: spectateTable,
+  requestMethod: spectateTable
 }

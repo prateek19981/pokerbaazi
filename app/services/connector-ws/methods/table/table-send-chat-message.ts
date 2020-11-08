@@ -16,8 +16,9 @@ function chatMessageDetails(this: TableConnector, response) {
   return data
 }
 
-function processChatMessages(this: TableConnector, response) {
-  this.emit('showChatMessage', chatMessageDetails.call(this, response))
+function processChatMessages(this: TableConnector, response, isAutoResponse) {
+  const eventType = isAutoResponse ? 'auto' : 'game'
+  this.emit(`${eventType}-show-chat-message`, chatMessageDetails.call(this, response))
 }
 
 async function sendChatMessage(this: TableConnector, message) {
@@ -32,7 +33,7 @@ async function sendChatMessage(this: TableConnector, message) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'ChatMessageResponse',
-      processMethod: processChatMessages,
+      processMethod: processChatMessages.bind(false)
     }]
   )
 }
@@ -41,6 +42,6 @@ export default {
   requestMethod: sendChatMessage,
   responseHandlers: [{
     triggerAction: 'ChatMessageResponse',
-    processMethod: processChatMessages,
+    processMethod: processChatMessages.bind(true)
   }]
 }

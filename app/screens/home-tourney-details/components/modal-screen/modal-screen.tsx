@@ -15,7 +15,7 @@ export interface ModalScreenProps {
     params: {
       item: {
         status: number
-        tournamentId: number
+        tourneyId: number
         serverId: string
         gameType: number
         serverUrl: string
@@ -53,7 +53,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
     setLoading(true)
     await setTourneyRegistration(
       action,
-      route.params.item.tournamentId,
+      route.params.item.tourneyId,
       getServerId(route.params.item.serverId),
       route.params.item.gameType,
       route.params.item.serverUrl

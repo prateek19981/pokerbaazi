@@ -1,16 +1,6 @@
 import * as util from './utils'
 import { TableConnector } from '@services'
 
-function getNumberOfCards(this: TableConnector, response: any) {
-  if (response && response.details) {
-    const details: any = Object.values(response.details)[0]
-    const cards: string = this.parseString(details.playersCards)
-    return cards.split(',').length
-  }
-
-  return 0
-}
-
 function getSeatIndices(this: TableConnector, response: any) {
   const data = {
     seatIndices: [],
@@ -24,7 +14,8 @@ function getSeatIndices(this: TableConnector, response: any) {
         data.seatIndices.push(this.parseInt(user.tableIndex))
       }
     }
-    data.numberOfCards = getNumberOfCards.call(this, response)
+
+    data.numberOfCards = util.getNumberOfCards.call(this, this.gameId)
     data.timestamp = this.parseInt(response.timestamp)
   }
 
@@ -41,8 +32,8 @@ function getTableData(this: TableConnector, response: any) {
     tableDetails.dealerSeatId = util.getDealerSeatId.call(this, response.details)
     const usersDetails: any = Object.values(response.details)
     for (const user of usersDetails) {
-      if (user.sb === true) tableDetails.smallBlindSeatId = this.parseInt(user.tableIndex)
-      if (user.bb === true) tableDetails.bigBlindSeatId = this.parseInt(user.tableIndex)
+      if (this.parseBool(user.sb)) tableDetails.smallBlindSeatId = this.parseInt(user.tableIndex)
+      if (this.parseBool(user.bb)) tableDetails.bigBlindSeatId = this.parseInt(user.tableIndex)
     }
     data.tableDetails = data
     data.timestamp = this.parseInt(response.timestamp)
@@ -73,17 +64,17 @@ function getTotalPotInfo(this: TableConnector, response: any) {
 }
 
 function processSpectatorDetails(this: TableConnector, response) {
-  this.emit('seatInfo', util.getSeatInfo.call(this, response))
-  this.emit('tableInitData', getTableData.call(this, response))
-  this.emit('dealCards', getSeatIndices.call(this, response))
-  this.emit('potInfo', getTotalPotInfo.call(this, response))
-  this.emit('tableChips', util.getTableChipsDetails.call(this, response))
-  this.emit('flopValue', flopValueHandler.call(this, response))
+  this.emit('auto-seat-info', util.getSeatInfo.call(this, response))
+  this.emit('auto-table-init-data', getTableData.call(this, response))
+  this.emit('auto-deal-cards', getSeatIndices.call(this, response))
+  this.emit('auto-pot-info', getTotalPotInfo.call(this, response))
+  this.emit('auto-table-chips', util.getTableChipsDetails.call(this, response))
+  this.emit('auto-flop-value', flopValueHandler.call(this, response))
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'SpectatorResponse',
-    processMethod: processSpectatorDetails,
+    processMethod: processSpectatorDetails
   }]
 }

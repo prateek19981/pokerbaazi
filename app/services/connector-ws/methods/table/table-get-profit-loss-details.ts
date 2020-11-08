@@ -2,17 +2,18 @@ import { TableConnector } from '../../connector'
 
 function processUserProfitLossDetails(this: TableConnector, response) {
   const data = { userProfitList: [] }
+
   if (response.usersProfitLossList) {
-    const userProfitList = response.usersProfitLossList.map(item => ({
-      profit: this.parseFloat(item.profit),
+    data.userProfitList = response.usersProfitLossList.map(item => ({
       userName: this.parseString(item.userName),
       userId: this.parseInt(item.userId),
+      profit: this.parseFloat(item.profit),
       buyIn: this.parseFloat(item.buyIn)
     }))
-    data.userProfitList = userProfitList
+
   }
 
-  this.emit('tableUsersProfitLoss', data)
+  this.emit('game-table-users-profit-loss', data)
 
 }
 
@@ -24,7 +25,7 @@ async function getProfitLossDetails(this: TableConnector) {
     'UsersProfitLossRequest', {
       roomId: this.roomId,
       gameType: this.gameType,
-      sessionId: session.SESSION_ID,
+      sessionId: session.SESSION_ID
     }
   )
 
@@ -32,6 +33,5 @@ async function getProfitLossDetails(this: TableConnector) {
 }
 
 export default {
-  requestMethod: getProfitLossDetails,
-  // triggerAction: 'userProfitLossResponse',
+  requestMethod: getProfitLossDetails
 }

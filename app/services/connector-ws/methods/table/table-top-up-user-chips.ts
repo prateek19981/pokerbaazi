@@ -12,8 +12,9 @@ function getTopUpDetails(this: TableConnector, response) {
   return data
 }
 
-function processTopUpDetails(this: TableConnector, response) {
-  this.emit('topUpDetails', getTopUpDetails.call(this, response))
+function processTopUpDetails(this: TableConnector, response, isAutoResponse) {
+  const eventType = isAutoResponse ? 'auto' : 'game'
+  this.emit(`${eventType}-top-up-details`, getTopUpDetails.call(this, response))
 }
 
 async function topUpUserChips(this: TableConnector, topUpAmount) {
@@ -28,7 +29,7 @@ async function topUpUserChips(this: TableConnector, topUpAmount) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'TopupResponse',
-      processMethod: processTopUpDetails,
+      processMethod: processTopUpDetails.bind(false)
     }]
   )
 }
@@ -37,6 +38,6 @@ export default {
   requestMethod: topUpUserChips,
   responseHandlers: [{
     triggerAction: 'TopupResponse',
-    processMethod: processTopUpDetails,
+    processMethod: processTopUpDetails.bind(true)
   }]
 }

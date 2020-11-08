@@ -51,7 +51,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const advanceActionRequest = useCallback(action => {
     const requestedkey = action.key === selectedKey ? -1 : action.key
     setSelectedKey(requestedkey)
-    table.setUserAdvanceAction(requestedkey, action.amount)
+    table.c.setUserAdvanceAction(requestedkey, action.amount)
   }, [selectedKey])
 
   const show = useRef(() => { start(true) }).current
@@ -67,8 +67,8 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     } else {
       buttons.push(advanceOptions.FOLD)
     }
-    if (advancedBetDetails && advancedBetDetails[store.AuthDetails.userId] > 0) {
-      advanceOptions.CALL.amount = advancedBetDetails[store.AuthDetails.userId]
+    if (advancedBetDetails) {
+      advanceOptions.CALL.amount = advancedBetDetails
       buttons.push(advanceOptions.CALL)
     }
     buttons.push(advanceOptions.CALL_ANY)

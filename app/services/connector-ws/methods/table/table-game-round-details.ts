@@ -1,49 +1,22 @@
 import * as util from './utils'
 import { TableConnector } from '@services'
 
+function getPotInfo(this: TableConnector, response) {
+  if (response) {
+    const nonRitPots = Object.values(response.potBetOrder || {}).map(pot => this.parseInt(pot))
+    const ritPots = Object.values(response.potBetOrderRit || {}).map(pot => this.parseInt(pot))
+    return { potAmountList: [...nonRitPots, ...ritPots] }
+  }
+
+  return { potAmountList: [] }
+}
+
 function getHandStrengthDetails(this: TableConnector, response) {
   const data = {
     handStrength: '',
     timestamp: 0,
   }
-  if (response && response.handStrength) {
-
-    // const getHandRankAndInfo = (identifier) => {
-    //   if (response.winType && response.winType.indexOf('|') === -1) {
-    //     return response.winType
-    //   } else {
-    //     const split = response.winType.split('|')
-    //     return identifier === 'handRank' ? split[0] : split[1]
-    //   }
-    // }
-    //
-    // const getUserCards = (id) => {
-    //   let res: any = []
-    //   for (const key in Object.keys(response.otherDetails)) {
-    //     if (response.otherDetails[key].userId === id) {
-    //       res = res.concat(util.splitCardsUtil(response.otherDetails[key].playersCards))
-    //     }
-    //   }
-    //
-    //   return res
-    // }
-    //
-    // const handList = []
-    // const handListUserId = response.userId && response.userId.split('|')
-    // handListUserId &&
-    //   handListUserId.map(id => {
-    //     handList.push({
-    //       userBestHand: {
-    //         userCards: getUserCards(id),
-    //         tableCards: response.dealerWinCards ? util.getBestHandOrTableCards(response, 'tableCards') : null,
-    //         bestHandCards: response.dealerCards ? util.getBestHandOrTableCards(response, 'bestHandCards') : null,
-    //         handRank: getHandRankAndInfo('handRank'),
-    //         handInfo: getHandRankAndInfo('handInfo'),
-    //       },
-    //     })
-    //   })
-    //
-    // return { userBestHand: handList }
+  if (response && this.parseString(response.handStrength)) {
     data.handStrength = this.parseString(response.handStrength)
     data.timestamp = this.parseInt(response.timestamp)
   }
@@ -55,8 +28,8 @@ function getDealerCardsDetails(this: TableConnector, response) {
     cards: [],
     timestamp: 0,
   }
-  if (response && response.dealerCards) {
-    data.cards = util.splitCardsUtil.call(this, response.dealerCards)
+  if (response && this.parseString(response.dealerCards)) {
+    data.cards = util.splitCardsUtil.call(this, this.parseString(response.dealerCards))
     data.timestamp = this.parseInt(response.timestamp)
   }
   return data
@@ -75,17 +48,17 @@ function getFlopValue(this: TableConnector, response) {
 }
 
 function processRoundDetails(this: TableConnector, response) {
-  this.emit('collectTableChips', response)
-  this.emit('potInfo', util.getPotInfo.call(this, response))
-  this.emit('revealCards', getDealerCardsDetails.call(this, response))
-  this.emit('handStrengthDetails', getHandStrengthDetails.call(this, response))
-  this.emit('flopValue', getFlopValue.call(this, response))
+  this.emit('auto-collect-table-chips', null)
+  this.emit('auto-pot-info', getPotInfo.call(this, response))
+  this.emit('auto-reveal-cards', getDealerCardsDetails.call(this, response))
+  this.emit('auto-hand-strength-details', getHandStrengthDetails.call(this, response))
+  this.emit('auto-flop-value', getFlopValue.call(this, response))
 
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'RoundResponse',
-    processMethod: processRoundDetails,
+    processMethod: processRoundDetails
   }]
 }

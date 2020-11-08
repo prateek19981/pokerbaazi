@@ -2,8 +2,8 @@ import * as util from './utils'
 import { TableConnector } from '@services'
 
 function getPostBlindStatus(this: TableConnector, response: any) {
-  if (!response.autoPostBB) return 0
-  else if (response.autoPostBB && !response.autoPostBBButtonClicked) return 1
+  if (!this.parseBool(response.autoPostBB)) return 0
+  else if (this.parseBool(response.autoPostBB) && !this.parseBool(response.autoPostBBButtonClicked)) return 1
   else return 2
 }
 
@@ -21,13 +21,13 @@ function getInitData(this: TableConnector, response) {
   if (response) {
     const userInfo: any = Object.keys(response.details)
     for (const user of userInfo) {
-      if (user.d === true) {
+      if (this.parseBool(user.d)) {
         data.dealerSeatId = this.parseInt(user.tableIndex)
       }
-      if (user.sb === true) {
+      if (this.parseBool(user.sb)) {
         data.smallBlindSeatId = this.parseInt(user.tableIndex)
       }
-      if (user.bb === true) {
+      if (this.parseBool(user.bb)) {
         data.bigBlindSeatId = this.parseInt(user.tableIndex)
       }
       // if (user.straddle === true) {
@@ -60,17 +60,22 @@ function getSeatIndices(this: TableConnector, response) {
   if (response) {
     data.seatIndices = []
     const userInfo: any = Object.values(response.details)
+
+    // TODO: We do not get user cards everytime on game start, test following logic to debug this.
+
     for (const user of userInfo) {
       data.seatIndices.push(this.parseInt(user.tableIndex))
-      if (response.playing) {
-        const userCards = util.splitCardsUtil.call(this, user.playersCards)
+      // We do not have our own seatId or userId expicitly mentioned in this response, that's why we need to loop through all player details
+      // and find the player where we do not have 'CB' as cards, those will be our cards to show in the game.
+      if (this.parseBool(response.playing)) {
+        const userCards = util.splitCardsUtil.call(this, this.parseString(user.playersCards))
         if (userCards[0] !== 'CB') {
           data.userCards = userCards
           data.currentUserSeatId = this.parseInt(user.tableIndex)
         }
       }
     }
-    data.numberOfCards = getNumberOfCards.call(this, 1)
+    data.numberOfCards = getNumberOfCards.call(this, this.gameId)
     data.timestamp = this.parseInt(response.timestamp)
 
   }
@@ -87,17 +92,17 @@ function getTotalPotInfo(this: TableConnector, response) {
 }
 
 function processStartGame(this: TableConnector, response) {
-  this.emit('seatInfo', util.getSeatInfo.call(this, response))
-  this.emit('tableInitData', getInitData.call(this, response))
-  this.emit('dealCards', getSeatIndices.call(this, response))
-  this.emit('potInfo', getTotalPotInfo.call(this, response))
-  this.emit('tableChips', util.getTableChipsDetails.call(this, response))
-  this.emit('flopValue', util.flopValueHandler.call(this, response))
+  this.emit('auto-seat-info', util.getSeatInfo.call(this, response))
+  this.emit('auto-table-init-data', getInitData.call(this, response))
+  this.emit('auto-deal-cards', getSeatIndices.call(this, response))
+  this.emit('auto-pot-info', getTotalPotInfo.call(this, response))
+  this.emit('auto-table-chips', util.getTableChipsDetails.call(this, response))
+  this.emit('auto-flop-value', util.flopValueHandler.call(this, response))
 }
 
 export default {
   responseHandlers: [{
     triggerAction: 'StartGameResponse',
-    processMethod: processStartGame,
+    processMethod: processStartGame
   }]
 }

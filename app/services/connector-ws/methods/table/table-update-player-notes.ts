@@ -4,7 +4,15 @@ function getPlayerNotes(this: TableConnector, response) {
   const data: any = { timestamp: 0 }
 
   if (response) {
-    data.playerNotes = response.players
+    const playersInfo: any = Object.entries(response.players)
+    for (const [key, value] of playersInfo) {
+      data.playerNotes[key] = {
+        color: this.parseString(value.color),
+        date: this.parseString(value.date),
+        message: this.parseString(value.message),
+        name: this.parseString(value.name)
+      }
+    }
     data.timestamp = this.parseInt(response.timestamp)
   }
 
@@ -12,10 +20,10 @@ function getPlayerNotes(this: TableConnector, response) {
 }
 
 function processPlayerNotes(this: TableConnector, response) {
-  this.emit('updatePlayerNotes', getPlayerNotes.call(this, response))
+  this.emit('game-update-player-notes', getPlayerNotes.call(this, response))
 }
 
-async function updatePlayerNotes(this: TableConnector, userName, message, color, type, gameType, clickAction) {
+async function updatePlayerNotes(this: TableConnector, userName, message, color, type, clickAction) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -32,15 +40,11 @@ async function updatePlayerNotes(this: TableConnector, userName, message, color,
       sessionId: session.SESSION_ID
     }, [{
       triggerAction: 'PlayerNotesResponse',
-      processMethod: processPlayerNotes,
+      processMethod: processPlayerNotes
     }]
   )
 }
 
 export default {
-  requestMethod: updatePlayerNotes,
-  responseHandlers: [{
-    triggerAction: 'PlayerNotesResponse',
-    processMethod: processPlayerNotes,
-  }]
+  requestMethod: updatePlayerNotes
 }

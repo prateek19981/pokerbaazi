@@ -1,23 +1,23 @@
 import { TourneyConnector } from '../../connector'
 
 function getRegistrationDetails(this: TourneyConnector, response) {
-  return (response.classObj.action === 'TournamentRegResponse')
-    ? { isRegistered: response.classObj.success, regMessage: this.parseString(response.classObj.message) }
-    : { isRegistered: !response.classObj.success, regMessage: this.parseString(response.classObj.message) }
+  if (response.action === 'TournamentRegResponse') {
+    return { isRegistered: this.parseBool(response.success), regMessage: this.parseString(response.message) }
+  } else return { isRegistered: !this.parseBool(response.success), regMessage: this.parseString(response.message) }
 }
 
 function processTourneyRegStatus(this: TourneyConnector, response) {
-  this.emit('tourneyRegStatus', getRegistrationDetails.call(this, response))
+  this.emit('game-tourney-reg-status', getRegistrationDetails.call(this, response))
 }
 
-async function setUserRegistrationStatus(this: TourneyConnector, action, tournamentId, gameType) {
+async function setUserRegistrationStatus(this: TourneyConnector, action, tourneyId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response: any = await this.emitAsync(
     'ScheduledTournmentRegRequest', {
       action: action,
-      tournamentId: tournamentId,
+      tournamentId: tourneyId,
       gameType: gameType,
       userId: session.USER_ID,
       sessionId: session.SESSION_ID,
@@ -28,5 +28,5 @@ async function setUserRegistrationStatus(this: TourneyConnector, action, tournam
 }
 
 export default {
-  requestMethod: setUserRegistrationStatus,
+  requestMethod: setUserRegistrationStatus
 }
