@@ -123,7 +123,9 @@ const pokerTableModelHooks = (self) => ({
     // sitOutAction
     // reservedTimerAction
     // waitingList
-
+    self.connector.attachEventHandler((event, data) => {
+      console.log(event, JSON.stringify(data))
+    })
   }),
 
   beforeDestroy: flow(function*() {
@@ -131,6 +133,7 @@ const pokerTableModelHooks = (self) => ({
     // FIXME: Do we need a condition here?
     //   E.g. `if (self.userSeated || self.userInGame)`
     yield self.connector.quit()
+    self.connector.detachEventHandler()
     self.connector.disconnect()
 
   }),

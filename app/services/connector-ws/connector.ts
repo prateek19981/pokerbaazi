@@ -296,7 +296,15 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public fireEvent(event, params) {
-    this.emit('mobx', event, params)
+    return this.emit('mobx', event, params)
+  }
+
+  public attachEventHandler(eventHandler: (event: string, data: any) => void) {
+    this.on('mobx', eventHandler)
+  }
+
+  public detachEventHandler() {
+    this.removeAllListeners()
   }
 }
 
