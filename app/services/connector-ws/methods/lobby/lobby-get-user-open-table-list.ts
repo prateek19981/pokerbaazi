@@ -7,10 +7,10 @@ function userOpenTableListHandler(this: LobbyConnector, response) {
 
   if (response && response.tableDetails) {
     tableDetails = response.tableDetails.map(table => ({
-      id: this.parseString(table.tableId),
+      id: this.getId('table', this.parseString(response.tableId)),
       roomId: this.parseInt(table.tableId),
       gameId: this.parseInt(table.gameId),
-      tournamentId: this.parseInt(table.tournamentId),
+      tourneyId: this.parseInt(table.tournamentId),
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
@@ -26,10 +26,10 @@ function processUserOpenTableList(this: LobbyConnector, response) {
 
   if (response && response.tableDetails) {
     tableDetails = response.tableDetails.map(table => ({
-      id: this.parseString(table.id),
+      id: this.getId('table', this.parseString(response.id)),
       roomId: this.parseInt(table.id),
       gameId: this.parseInt(table.gameId),
-      tournamentId: this.parseInt(table.tournamentId),
+      tourneyId: this.parseInt(table.tournamentId),
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
@@ -45,10 +45,10 @@ function processUserOpenOfcTableList(this: LobbyConnector, response) {
 
   if (response && response.tableDetails) {
     tableDetails = response.tableDetails.map(table => ({
-      id: this.parseString(table.id),
+      id: this.getId('table', this.parseString(response.id)),
       roomId: this.parseInt(table.id),
       gameId: this.parseInt(table.gameId),
-      tournamentId: this.parseInt(table.tournamentId),
+      tourneyId: this.parseInt(table.tournamentId),
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),

@@ -296,6 +296,9 @@ export function getTableInitData(this: TableConnector, response: any) {
         name: this.parseString(value.name)
       }
     }
+
+    // TODO: Should we use getId function here also on tranforming 'id' param?
+
     const res: any = {
       id: {
         gameId: this.parseInt(response.gameId),

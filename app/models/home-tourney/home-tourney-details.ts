@@ -87,11 +87,11 @@ export const HomeTourneyDetailsModel = types
       //   // initialState = getSnapshot(self)
       // },
 
-      getTourneyDetails: flow(function*(tournamentId, serverId, gameType, serverUrl) {
+      getTourneyDetails: flow(function*(tourneyId, serverId, gameType, serverUrl) {
 
         self.isLoading = true
 
-        self.env.getTourneyConnector(tournamentId, serverId, serverUrl)
+        self.env.getTourneyConnector(tourneyId, serverId, serverUrl)
 
         const stakeDetailsListener = (data) => {
           self.setData(data)
@@ -106,7 +106,7 @@ export const HomeTourneyDetailsModel = types
 
         yield self.env.tourneyConnector.connect()
 
-        const response = yield self.env.tourneyConnector.getDetails(tournamentId, serverId, gameType)
+        const response = yield self.env.tourneyConnector.getDetails(tourneyId, serverId, gameType)
 
         self.setData(response)
 
@@ -118,13 +118,13 @@ export const HomeTourneyDetailsModel = types
 
       }),
 
-      setTourneyRegistration: flow(function*(action, tournamentId, serverId, gameType, serverUrl) {
+      setTourneyRegistration: flow(function*(action, tourneyId, serverId, gameType, serverUrl) {
 
-        self.env.getTourneyConnector(tournamentId, serverId, serverUrl)
+        self.env.getTourneyConnector(tourneyId, serverId, serverUrl)
 
         self.isRegistrationDone = true
 
-        const response = yield self.env.tourneyConnector.setUserRegistrationStatus(action, tournamentId, serverId, gameType)
+        const response = yield self.env.tourneyConnector.setUserRegistrationStatus(action, tourneyId, serverId, gameType)
 
         self.setRegStatus(response)
 
@@ -140,9 +140,9 @@ export const HomeTourneyDetailsModel = types
 
           const table = tables[Math.floor(Math.random() * tables.length)]
           const tableInfo = yield self.env.tourneyConnector.spectateTable(table.tableId, 2)
-          const { id, roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId, maxPlayers } = tableInfo || {}
+          const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverURL, gameId, maxPlayers } = tableInfo || {}
           if (maxPlayers && maxPlayers <= 8) {
-            return { id, roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId }
+            return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverURL, gameId }
           } else {
             console.warn('Current app does not support 9-player tables!')
           }
@@ -154,11 +154,11 @@ export const HomeTourneyDetailsModel = types
         return null
       }),
 
-      joinMyTable: flow(function*(tournamentId: number, gameType: number) {
-        const tableInfo = yield self.env.tourneyConnector.reJoinTable(tournamentId, gameType)
+      joinMyTable: flow(function*(tourneyId: number, gameType: number) {
+        const tableInfo = yield self.env.tourneyConnector.reJoinTable(tourneyId, gameType)
         const { id, roomId, serverId, lobbyId, serverURL, gameId, maxPlayers } = tableInfo || {}
         if (maxPlayers && maxPlayers <= 8) {
-          return { id, roomId, serverId, tournamentId, gameType, lobbyId, serverURL, gameId }
+          return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverURL, gameId }
         } else {
           console.warn('Current app does not support 9-player tables!')
         }

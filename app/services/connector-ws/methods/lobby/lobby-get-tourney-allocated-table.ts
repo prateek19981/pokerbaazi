@@ -9,10 +9,10 @@ function processUserTourneyTableList(this: LobbyConnector, response) {
   if (response) {
     data.timestamp = this.parseInt(response.timestamp)
     data.userTourneyTableList = !(this.parseInt(response.maxPlayers) > 8) ? [{
-      id: this.parseString(response.id),
+      id: this.getId('table', this.parseString(response.id)),
       roomId: this.parseInt(response.id),
       gameId: this.parseInt(response.gameId),
-      tournamentId: this.parseInt(response.tournamentId),
+      tourneyId: this.parseInt(response.tournamentId),
       serverId: this.parseInt(response.serverId),
       lobbyId: this.parseInt(response.lobbyId),
       gameType: this.parseInt(response.gameType),

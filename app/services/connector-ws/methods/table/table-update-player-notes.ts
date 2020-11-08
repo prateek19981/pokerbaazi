@@ -23,7 +23,7 @@ function processPlayerNotes(this: TableConnector, response) {
   this.emit('game-update-player-notes', getPlayerNotes.call(this, response))
 }
 
-async function updatePlayerNotes(this: TableConnector, userName, message, color, type, gameType, clickAction) {
+async function updatePlayerNotes(this: TableConnector, userName, message, color, type, clickAction) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 

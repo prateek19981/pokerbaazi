@@ -15,11 +15,11 @@ export const PokerModalRebuy: Component<PokerModalRebuyProps> = observer(props =
   const authDetails = store.AuthDetails
   const table = store.PokerTables.getActiveTable()
   const sendRebuyReq = async () => {
-    await table.reBuyChips()
+    await table.c.reBuyChips()
     onCloseModal && onCloseModal()
   }
   const sendDoubleRebuyReq = async () => {
-    // await table.autoReBuyUserChips()
+    // await table.c.autoReBuyUserChips()
     onCloseModal && onCloseModal()
   }
   useEffect(() => {

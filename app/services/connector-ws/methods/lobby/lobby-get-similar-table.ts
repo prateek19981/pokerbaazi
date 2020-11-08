@@ -6,9 +6,9 @@ function processSimilarTable(this: LobbyConnector, response) {
   if (response && response.tableDetailsObj) {
     const table = response.tableDetailsObj
     data = {
-      id: this.parseString(table.id),
+      id: this.getId('table', this.parseString(table.id)),
       roomId: this.parseInt(table.id),
-      tournamentId: this.parseInt(table.tournamentId),
+      tourneyId: this.parseInt(table.tournamentId),
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),

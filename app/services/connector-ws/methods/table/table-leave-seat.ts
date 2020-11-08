@@ -1,11 +1,15 @@
 import { TableConnector } from '../../connector'
 
-export function getUserLeaveSeatDetails(this: TableConnector, response) {
+export function getUserLeaveSeatDetails(this: TableConnector, response, isAutoResponse) {
   const data: any = { timestamp: 0 }
 
   if (response) {
     data.seatId = this.parseInt(response.tableIndex)
     data.timestamp = this.parseInt(response.timestamp)
+    if (!isAutoResponse) {
+      data.isSeated = false
+      data.isPlaying = false
+    }
   }
 
   return data
@@ -13,7 +17,7 @@ export function getUserLeaveSeatDetails(this: TableConnector, response) {
 
 function processLeaveSeat(this: TableConnector, response, isAutoResponse) {
   const eventType = isAutoResponse ? 'auto' : 'game'
-  this.emit(`${eventType}-leave-seat`, getUserLeaveSeatDetails.call(this, response))
+  this.emit(`${eventType}-leave-seat`, getUserLeaveSeatDetails.call(this, response, isAutoResponse))
 }
 
 async function leaveSeat(this: TableConnector, seatId) {

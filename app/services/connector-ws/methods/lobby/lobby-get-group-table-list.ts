@@ -7,13 +7,13 @@ function processCashGameTableDetails(this: LobbyConnector, response) {
     const source = response.cashGameGroupTables
     data = source.map(table =>
       ({
-        id: this.parseString(table.id),
+        id: this.getId('table', this.parseString(table.id)),
         averageStack: this.parseInt(table.averageStack),
         runItTwice: this.parseInt(table.runItTwiceTable) !== 0,
         currentPlayersCount: this.parseInt(table.currentPlayerCount),
         maxPlayersCount: this.parseInt(table.maxPlayers),
         roomId: this.parseInt(table.id),
-        tournamentId: this.parseInt(table.tournamentId),
+        tourneyId: this.parseInt(table.tournamentId),
         serverId: this.parseInt(table.serverId),
         gameType: this.parseInt(response.gameId),
         isAnonymous: this.parseInt(table.anonymousTable) !== 0,

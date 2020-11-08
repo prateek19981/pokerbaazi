@@ -56,7 +56,7 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
           navigation.navigate('HomeTourneyDetails', {
             item: {
               status: item.tourneyStatus,
-              tournamentId: item.tourneyId,
+              tourneyId: item.tourneyId,
               serverId: item.serverId,
               serverURL: item.serverURL,
               name: item.tourneyName,

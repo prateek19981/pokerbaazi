@@ -15,7 +15,7 @@ function processTopUpAvailability(this: TableConnector, response) {
   this.emit('game-top-up-availability', data)
 }
 
-async function getUserTopUpAvailability(this: TableConnector, index, override) {
+async function getUserTopUpAvailability(this: TableConnector, seatId, override) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -23,7 +23,7 @@ async function getUserTopUpAvailability(this: TableConnector, index, override) {
     'TopupLoadRequest', {
       roomId: this.roomId,
       gameType: this.gameType,
-      tableIndex: index,
+      tableIndex: seatId,
       override: override,
       sessionId: session.SESSION_ID,
     }

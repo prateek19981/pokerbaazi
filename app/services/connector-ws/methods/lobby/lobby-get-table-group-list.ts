@@ -10,11 +10,12 @@ export function parseCashGameGroupListData(this: LobbyConnector, response) {
     for (const coinType of Object.keys(source)) {
       for (const gameId of Object.keys(source[coinType])) {
         for (const bigBlind of Object.keys(source[coinType][gameId])) {
-          const id = 'card-' + hash(`${coinType}-${gameId}-${bigBlind}`)
+          const id = this.getId('card', `${coinType}-${gameId}-${bigBlind}`)
           result.push({ id, ...source[coinType][gameId][bigBlind] })
         }
       }
     }
+
     result.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
   }
 
@@ -30,9 +31,8 @@ export function parseTourneyGroupListData(this: LobbyConnector, response) {
     for (const tourneyList of Object.values(source)) {
       // @ts-ignore
       tourneyList.forEach(tourney => {
-        const id = 'tourney-' + hash(`${tourney.coinType}-${tourney.gameId}-${tourney.id}`)
         result.push({
-          id,
+          id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
           maxPlayers: this.parseInt(tourney.tournamentMaxPlayers),
           playerCount: this.parseInt(tourney.tournamentPlayerCount),
           roomId: this.parseInt(tourney.id),
@@ -46,7 +46,7 @@ export function parseTourneyGroupListData(this: LobbyConnector, response) {
           status: this.parseInt(tourney.tournamentStatus),
           multiDay: this.parseInt(tourney.multiDay),
           parentTournamentId: this.parseInt(tourney.parentTournamentId),
-          tournamentId: this.parseInt(tourney.id),
+          tourneyId: this.parseInt(tourney.id),
           name: this.parseString(tourney.tournamentName),
           startTime: this.parseString(tourney.tournamentStartTime),
           regStartTime: this.parseString(tourney.regStartTime),

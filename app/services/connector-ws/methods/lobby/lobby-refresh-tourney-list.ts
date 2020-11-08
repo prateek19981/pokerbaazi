@@ -15,7 +15,7 @@ function processRefreshedTourneyList(this: LobbyConnector, response) {
           winAmount: this.parseFloat(tourneyId.tournamentWinAmount),
           status: this.parseInt(tourneyId.tournamentStatus),
           type: [this.parseInt(tourneyId.subTabDetails)],
-          tournamentId: this.parseInt(tourneyId.id),
+          tourneyId: this.parseInt(tourneyId.id),
         })
       }
     }

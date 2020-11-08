@@ -10,14 +10,14 @@ function processTourneyRegStatus(this: TourneyConnector, response) {
   this.emit('game-tourney-reg-status', getRegistrationDetails.call(this, response))
 }
 
-async function setUserRegistrationStatus(this: TourneyConnector, action, tournamentId, gameType) {
+async function setUserRegistrationStatus(this: TourneyConnector, action, tourneyId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response: any = await this.emitAsync(
     'ScheduledTournmentRegRequest', {
       action: action,
-      tournamentId: tournamentId,
+      tournamentId: tourneyId,
       gameType: gameType,
       userId: session.USER_ID,
       sessionId: session.SESSION_ID,

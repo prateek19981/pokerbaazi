@@ -4,14 +4,14 @@ function processReJoinTable(this: TourneyConnector, response) {
   this.emit('game-re-join-table', response)
 }
 
-async function reJoinTable(this: TourneyConnector, tournamentId, gameType) {
+async function reJoinTable(this: TourneyConnector, tourneyId, gameType) {
 
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response: any = await this.emitAsync(
     'TournamentJoinNowTableRequest', {
-      tournamentId: tournamentId,
+      tournamentId: tourneyId,
       gameType: gameType,
       userId: session.USER_ID,
       userName: session.USERNAME,

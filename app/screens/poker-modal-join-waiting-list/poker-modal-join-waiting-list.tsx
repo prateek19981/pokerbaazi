@@ -59,7 +59,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const onJoinWaitListPress = useCallback(() => {
-      table.joinWaitingList(!isChecked)
+      table.c.joinWaitingList(!isChecked)
       setChecked(!isChecked)
     }, [isChecked])
 

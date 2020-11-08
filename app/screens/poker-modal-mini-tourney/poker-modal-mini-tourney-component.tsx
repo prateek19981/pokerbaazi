@@ -15,7 +15,7 @@ import { SwipeModal } from '@components'
 import { CustomisedTabBar } from './components/tab/tab'
 import { HandDetail, HandSummary } from '../poker-modal-hand-history/components'
 
-const tournamentId = 411670
+const tourneyId = 411670
 const serverId = 3
 const gameType = 2
 const serverUrl = 'prodtour3.pokerbaazi.com:80'
@@ -36,7 +36,7 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
   useFocusEffect(() => {
     if (props.visible) {
       const task = InteractionManager.runAfterInteractions(async () => {
-        unsubscribe.current = await getTourneyDetails(tournamentId, serverId, gameType, serverUrl)
+        unsubscribe.current = await getTourneyDetails(tourneyId, serverId, gameType, serverUrl)
       })
 
       return () => {

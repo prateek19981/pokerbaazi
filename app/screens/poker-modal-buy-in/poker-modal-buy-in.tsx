@@ -20,11 +20,14 @@ const PokerModalBuyInInternal: Component = observer(() => {
   }).current
 
   const unReserveSeat = useCallback(async () => {
-    await table.reserveSeat(store.PokerModals.showBuyIn.seatId, false)
+    table.setShowHideBuyIn(true)
+    table.setReserveSeatActionMessage('')
+    await table.c.reserveSeat(store.PokerModals.showBuyIn.seatId, false)
+    table.setReserveTimer(0)
   }, [table])
 
   const joinGame = useCallback(async (buyIn, extraParam) => {
-    await table.joinGame(table.reservedSeatId, buyIn, extraParam)
+    await table.c.joinGame(table.reservedSeatId, buyIn, extraParam)
   }, [table])
 
   useEffect(() => {
@@ -43,7 +46,9 @@ const PokerModalBuyInInternal: Component = observer(() => {
         if (store.PokerModals.showBuyIn.seatId !== -1) {
           buyInModalRef.current.setIsLoading(true)
           isLoading.current = true
-          await table.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
+          table.setShowHideBuyIn(true)
+          table.setReserveSeatActionMessage('')
+          await table.c.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
         }
       } else {
         resetTimer()

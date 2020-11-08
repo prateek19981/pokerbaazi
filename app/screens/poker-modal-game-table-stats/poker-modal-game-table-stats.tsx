@@ -14,9 +14,9 @@ export const PokerModalGameTableStats: Component = observer(() => {
       if (table && store.PokerModals.showGameStats.isVisible) {
         gameStatsModalRef.current && gameStatsModalRef.current.show()
         gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader(true)
-        await table.getProfitLossDetails()
+        await table.c.getProfitLossDetails()
         if (table.isSeated) {
-          await table.getUserStatistics()
+          await table.c.getUserStatistics()
         }
 
         gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader(false)

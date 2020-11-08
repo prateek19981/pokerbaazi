@@ -80,11 +80,11 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   const savePlayerNotes = useCallback(() => {
     table &&
-      table.updatePlayerNotes(
+      table.c.updatePlayerNotes(
         currentUserName.current,
         playerNote.current,
-        'add',
         colorLiterals[activeColorIndex.current],
+        'add',
         'ADD_PLAYER',
       )
     initialPlayerNote.current = playerNote.current
@@ -110,7 +110,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const smileyHandler = useCallback(
     (smileyId, index) => {
       hideModal()
-      table.sendSmiley(smileyId)
+      table.c.sendSmiley(smileyId)
     },
     [table],
   )

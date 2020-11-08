@@ -81,7 +81,7 @@ function processMainTourneyDetails(this: TourneyConnector, response) {
       status: this.parseInt(el.status),
       maxStake: this.parseInt(el.largestStake),
       minStake: this.parseInt(el.smallestStake),
-      tournamentId: this.parseInt(el.tournamentId),
+      tourneyId: this.parseInt(el.tournamentId),
       tableId: this.parseInt(el.tableId),
       tableName: this.parseString(el.tableName),
     })))
@@ -136,13 +136,13 @@ function processMainTourneyDetails(this: TourneyConnector, response) {
   this.emit('game-main-tourney-details-response', data)
 }
 
-async function getDetails(this: TourneyConnector, tournamentId, gameType) {
+async function getDetails(this: TourneyConnector, tourneyId, gameType) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const response: any = await this.emitAsync(
     'TournamentDetailsRequest', {
-      tournamentId: tournamentId,
+      tournamentId: tourneyId,
       gameType: gameType,
       userId: session.USER_ID,
       sessionId: session.SESSION_ID

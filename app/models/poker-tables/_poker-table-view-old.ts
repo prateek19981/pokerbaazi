@@ -456,6 +456,22 @@ const pokerTableViewActions = (self) => ({
   //   yield self.connector.setWaitForBigBlindTurn(bbTarget)
   // }),
 
+  setShowHideBuyIn(value: boolean) {
+    self.showHideBuyIn = value
+  },
+
+  setReserveSeatActionMessage(value: string) {
+    self.reserveSeatActionMessage = value
+  },
+
+  setReserveTimer(value: number) {
+    self.reserveTimer = value
+  },
+
+  setPostBlindStatus(status: number) {
+    self.postBlindStatus = status
+  },
+
   getEventQueue: () => {
     const currentTime = Date.now()
     return self.eventQueue.map(event => ({

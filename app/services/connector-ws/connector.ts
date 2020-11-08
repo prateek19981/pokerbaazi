@@ -54,6 +54,7 @@ import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
 import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user-registration-status'
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
+import { hash } from '@utils'
 
 export const REQUEST_TIMEOUT = 5000
 
@@ -273,6 +274,9 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return (value === undefined || value === null) ? defaultValue : !!value
   }
 
+  public getId(prefix: string, value: string) {
+    return hash(`${prefix}-${value}`)
+  }
 }
 
 export class LoginConnector extends BaseConnector {
@@ -366,18 +370,18 @@ export class TableConnector extends BaseConnector {
   private readonly _gameType: number
   private readonly _roomId: string
   private readonly _gameId: number
-  private readonly _tournamentId: string
+  private readonly _tourneyId: string
   private readonly _lobbyId: number
   private readonly _serverId: string
   private readonly _serverUrl: string
 
-  constructor(config, lobbyConnector, gameType, roomId, gameId, tournamentId, lobbyId, serverId, serverURL?) {
+  constructor(config, lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverURL?) {
     super(config)
     this._lobbyConnector = lobbyConnector
     this._gameType = gameType
     this._roomId = roomId
     this._gameId = gameId
-    this._tournamentId = tournamentId
+    this._tourneyId = tourneyId
     this._lobbyId = lobbyId
     this._serverId = serverId
     this._serverUrl = serverURL
@@ -435,7 +439,7 @@ export class TableConnector extends BaseConnector {
 
   connect() {
     const url = ('wss://' + this._serverUrl + '/ws/') +
-                (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tournamentId}T${this._roomId}`)
+                (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tourneyId}T${this._roomId}`)
     const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID } }
     return this.socketOpen(url, params)
   }
@@ -451,14 +455,14 @@ export class TourneyConnector extends BaseConnector {
   spectateTable = tourneySpectateTable.requestMethod
 
   private readonly _lobbyConnector: LobbyConnector
-  private readonly _tournamentId: string
+  private readonly _tourneyId: string
   private readonly _serverId: string
   private readonly _serverUrl: string
 
-  constructor(config, lobbyConnector, tournamentId, serverId, serverURL) {
+  constructor(config, lobbyConnector, tourneyId, serverId, serverURL) {
     super(config)
     this._lobbyConnector = lobbyConnector
-    this._tournamentId = tournamentId
+    this._tourneyId = tourneyId
     this._serverId = serverId
     this._serverUrl = serverURL
   }
@@ -475,7 +479,7 @@ export class TourneyConnector extends BaseConnector {
   }
 
   connect() {
-    const url = 'wss://' + this._serverUrl + '/ws/' + `${this._serverId}:${this._tournamentId}TD`
+    const url = 'wss://' + this._serverUrl + '/ws/' + `${this._serverId}:${this._tourneyId}TD`
     const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID } }
     return this.socketOpen(url, params)
   }

@@ -32,7 +32,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     const tableInfo = await HomeTourneysDetails.observeTable(item.tableId)
     if (tableInfo)
       navigation.navigate('PokerTableMain', { openTableIds: [tableInfo], isFromTourney: true })
-  }, [tourneyInfo.tournamentId])
+  }, [tourneyInfo.tourneyId])
 
   const renderItem = useCallback(item => {
     const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]

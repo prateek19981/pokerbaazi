@@ -225,7 +225,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                   navigation.navigate('HomeTourneyDetails', {
                     item: {
                       status: tourney.tourneyStatus,
-                      tournamentId: tourney.tourneyId,
+                      tourneyId: tourney.tourneyId,
                       serverId: tourney.serverId,
                       serverURL: tourney.serverURL,
                       name: tourney.tourneyName,
