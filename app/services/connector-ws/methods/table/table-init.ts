@@ -4,7 +4,6 @@ import * as util from '../../utils'
 function processInitDetails(this: TableConnector, response) {
   if (response) {
     const seatInfo = util.getSeatInfo.call(this, response)
-    const tableInfo = util.getTableInfo.call(this, response)
     const tableInitData = util.getTableInitData.call(this, response)
     const potInfo = util.getPotInfo.call(this, response)
     const waitingList = util.getWaitingList.call(this, response)
@@ -24,34 +23,33 @@ function processInitDetails(this: TableConnector, response) {
     const playerStateChange = response.playerInGame ? { seatId: parseInt(response.tableIndex), status: 0 } : null
 
     // FIXME: Add MST update in JSON-Patch format
-    // FIXME: Add missing fields to PokerTbaleView model
+    // FIXME: Add missing fields to PokerTableView model
 
-    // this.fireEvent('game-table-init', {
-    //   seatInfo,
-    //   tableInfo,
-    //   tableInitData,
-    //   potInfo,
-    //   waitingList,
-    //   tableChips,
-    //   sitOutDetails,
-    //   dealCardsDetails,
-    //   timerDetails,
-    //   showStaticBackCards,
-    //   winnerInfo,
-    //   winnerBalance,
-    //   autoMuckCards,
-    //   openCards,
-    //   ritTableCards,
-    //   nonRitTableCards,
-    //   staticTableCards,
-    //   playerStateChange,
-    // })
+    this.fireEvent('table-init', {
+      seatInfo,
+      tableInitData,
+      potInfo,
+      waitingList,
+      tableChips,
+      sitOutDetails,
+      dealCardsDetails,
+      timerDetails,
+      showStaticBackCards,
+      winnerInfo,
+      winnerBalance,
+      autoMuckCards,
+      openCards,
+      ritTableCards,
+      nonRitTableCards,
+      staticTableCards,
+      playerStateChange,
+    })
 
-    // this.fireEvent('game-seat-info', seatInfo)
-    // this.fireEvent('game-table-info', tableInfo)
-    // this.fireEvent('game-table-init-data', tableInitData)
-    // this.fireEvent('game-pot-info', potInfo)
-    // this.fireEvent('game-waiting-list', waitingList)
+    // this.fireEvent('table-seat-info', seatInfo)
+    // this.fireEvent('table-table-info', tableInfo)
+    // this.fireEvent('table-table-init-data', tableInitData)
+    // this.fireEvent('table-pot-info', potInfo)
+    // this.fireEvent('table-waiting-list', waitingList)
     //
     // response.spectators && this.fireEvent('game-table-chips', tableChips)
     // response.timerResponse && response.spectators && this.fireEvent('game-show-static-back-cards', showStaticBackCards)

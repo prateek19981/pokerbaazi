@@ -343,6 +343,11 @@ export function getTableInitData(this: TableConnector, response: any) {
       smallBlind: this.parseInt(response.smallBlind),
       numberOfSeats: this.parseInt(response.maxPlayers),
       gameVariant: getGameVariant(this.parseString(response.gameId)),
+      isAnonymous: this.parseBool(response.anonymousTable),
+      ritCheckBox: this.parseBool(response.ritCheckBox),
+      playerHandTime: this.parseString(response.playerHandTime),
+      antiBankingTime: this.parseString(response.antiBankingTime),
+      numberOfCards: getNumberOfCards.call(this, response.gameId),
       playerNotes
     }
 
@@ -374,7 +379,6 @@ export function getTableChips(this: TableConnector, response: any) {
     const chipsInfoResult: any = []
 
     Object.keys(chipsInfoResponse).forEach(key => {
-      // FIXME: Use same code style across all files: field mapping and type conversion
       const amount = parseInt(chipsInfoResponse[key].betAmount)
       const seatId = parseInt(chipsInfoResponse[key].tableIndex)
       if (amount) chipsInfoResult[key] = { seatId, amount }
