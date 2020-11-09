@@ -19,7 +19,7 @@ async function gameFoldAction(this: TableConnector) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'UserButtonActionResponse:Fold',
-      processMethod: processUserFoldAction.bind(false)
+      processMethod: processUserFoldAction
     }]
   )
 
@@ -29,6 +29,6 @@ export default {
   requestMethod: gameFoldAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Fold',
-    processMethod: processUserFoldAction.bind(true)
+    processMethod: processUserFoldAction
   }]
 }

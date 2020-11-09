@@ -43,7 +43,7 @@ async function setWaitForBigBlindState(this: TableConnector, status, seatId) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'WaitBBStateResponse',
-      processMethod: processWaitBBState.bind(false)
+      processMethod: processWaitBBState
     }]
   )
 }
@@ -52,6 +52,6 @@ export default {
   requestMethod: setWaitForBigBlindState,
   responseHandlers: [{
     triggerAction: 'WaitBBStateResponse',
-    processMethod: processWaitBBState.bind(true)
+    processMethod: processWaitBBState
   }]
 }

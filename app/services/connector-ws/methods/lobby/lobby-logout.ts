@@ -5,7 +5,6 @@ function processLogout (this: LobbyConnector, response, isAutoResponse) {
     logoutDetails: response,
     timestamp: response.timestamp
   }
-
   const eventType = isAutoResponse ? 'lobby-auto' : 'lobby'
   this.fireEvent(`${eventType}-logout`, data)
 }

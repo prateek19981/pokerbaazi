@@ -22,7 +22,7 @@ async function gameRaiseAction(this: TableConnector, betAmount) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'UserButtonActionResponse:Raise',
-      processMethod: processUserRaiseAction.bind(false)
+      processMethod: processUserRaiseAction
     }]
   )
 }
@@ -31,6 +31,6 @@ export default {
   requestMethod: gameRaiseAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Raise',
-    processMethod: processUserRaiseAction.bind(true)
+    processMethod: processUserRaiseAction
   }]
 }

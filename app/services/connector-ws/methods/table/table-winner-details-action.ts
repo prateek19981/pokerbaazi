@@ -63,7 +63,8 @@ function getWinnerDetails(this: TableConnector, response) {
 
   if (response) {
     const winnersInfo = []
-    const winningUserId = (this.parseString(response.userId) + this.parseString(response.userIdRit)).split('|')
+    const winningUserId = this.parseString(response.userId).split('|')
+    winningUserId.push(...this.parseString(response.userIdRit).split('|'))
 
     data.winnerInfo = winningUserId.map((userId, index) => {
       const { seatId, balance, userCards } = getSeatId.call(this, this.parseInt(userId), response)

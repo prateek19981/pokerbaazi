@@ -35,7 +35,7 @@ async function leaveSeat(this: TableConnector, seatId) {
     },
     [{
       triggerAction: 'UserStandActionResponse',
-      processMethod: processLeaveSeat.bind(false)
+      processMethod: processLeaveSeat
     }]
   )
 }
@@ -44,6 +44,6 @@ export default {
   requestMethod: leaveSeat,
   responseHandlers: [{
     triggerAction: 'UserStandActionResponse',
-    processMethod: processLeaveSeat.bind(true)
+    processMethod: processLeaveSeat
   }]
 }

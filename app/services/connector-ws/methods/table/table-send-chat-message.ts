@@ -33,7 +33,7 @@ async function sendChatMessage(this: TableConnector, message) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'ChatMessageResponse',
-      processMethod: processChatMessages.bind(false)
+      processMethod: processChatMessages
     }]
   )
 }
@@ -42,6 +42,6 @@ export default {
   requestMethod: sendChatMessage,
   responseHandlers: [{
     triggerAction: 'ChatMessageResponse',
-    processMethod: processChatMessages.bind(true)
+    processMethod: processChatMessages
   }]
 }

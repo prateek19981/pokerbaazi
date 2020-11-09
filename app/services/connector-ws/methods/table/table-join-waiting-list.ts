@@ -33,7 +33,7 @@ async function joinWaitingList(this: TableConnector, gameType, add) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'WaitingListResponse',
-      processMethod: processWaitingList.bind(false),
+      processMethod: processWaitingList,
     }]
   )
 }
@@ -42,6 +42,6 @@ export default {
   requestMethod: joinWaitingList,
   responseHandlers: [{
     triggerAction: 'WaitingListResponse',
-    processMethod: processWaitingList.bind(true)
+    processMethod: processWaitingList
   }]
 }

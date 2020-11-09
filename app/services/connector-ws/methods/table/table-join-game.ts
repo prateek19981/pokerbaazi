@@ -88,6 +88,6 @@ export default {
   requestMethod: joinGame,
   responseHandlers: [{
     triggerAction: 'UserJoinActionResponse',
-    processMethod: processUserJoinGame.bind(true)
+    processMethod: processUserJoinGame
   }]
 }

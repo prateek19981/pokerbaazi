@@ -1,4 +1,4 @@
-import { Instance, flow, types, applyPatch } from 'mobx-state-tree'
+import { Instance, flow, types } from 'mobx-state-tree'
 import { TableConnector } from '@services'
 import { RootStore } from '@models'
 import { withEnvironment } from '../extensions/with-environment'
@@ -82,7 +82,8 @@ const pokerTableModelHooks = (self) => ({
     self.connector.removeAllListeners('model')
   },
 
-  afterCreate: flow(function*() {
+  // We have to use 'afterAttach' instead of 'afterCreate' to use the 'self.env'
+  afterAttach: flow(function*() {
 
     self.connector = self.env.getTableConnector(
       self.gameType,
@@ -170,6 +171,9 @@ const pokerTableSetActions = (self) => ({
   testChangeArray: () => { self.testArray.push(Date.now()) },
   testChangeObject: () => { self.testObject[Date.now()] = Date.now() },
 
+  connect: () => {
+    self.connector.connect()
+  },
   setConnected: (value: boolean) => {
     self.connected = value
   },

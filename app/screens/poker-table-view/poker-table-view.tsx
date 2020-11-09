@@ -57,7 +57,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useEffect(() => {
-
     (async () => {
 
       // 01 - Connecting game table socket
@@ -67,7 +66,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       // 02 - Initializing game table
       if (table.connected && !table.initialized) {
-        await table.initialize()
+        // await table.initialize()
       }
 
       // 03 - Initializing game points
@@ -117,7 +116,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   useEffect(() => {
     return () => {
       table.setSpawnBlocks(false)
-      table.detachEventHandler()
+      table.c.detachEventHandler()
     }
   }, [])
 
@@ -130,7 +129,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       table.attachEventHandler(events.processTableEvent)
       table.executeEventQueue()
     } else {
-      table.detachEventHandler()
+      table.c.detachEventHandler()
     }
   }, [table.isTableReady, table.shouldQueueEvents])
 
