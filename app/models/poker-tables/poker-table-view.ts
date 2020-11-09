@@ -28,7 +28,19 @@ const pokerTableInitState = (self) => ({
   queueEvents: true,
 })
 
+this.fireEvent('table-update', {
+  gameTitle: 'New title'
+})
+
+this.fireEvent('table-update', {
+  gameNumberOfSeats: 5,
+  gameNumberOfCards: 4,
+})
+
 const pokerTableGameState = (self) => ({
+
+  // Table event queue
+  eventQueue: [],
 
   // Table state (constants)
   gameTitle: '',
@@ -40,10 +52,7 @@ const pokerTableGameState = (self) => ({
   // Table options (constants)
   gameOptionRit: false,
 
-  // Table event queue
-  eventQueue: [],
-
-  // Table UI (show/hide, etc.)
+  // Table UI flags / info
   showRitCheckbox: false,
   showBuyInModal: false,
   chatHistory: [],
@@ -123,9 +132,11 @@ const pokerTableModelHooks = (self) => ({
     // sitOutAction
     // reservedTimerAction
     // waitingList
+
     self.connector.attachEventHandler((event, data) => {
       console.log(event, JSON.stringify(data))
     })
+
   }),
 
   beforeDestroy: flow(function*() {

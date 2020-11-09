@@ -60,7 +60,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
     )
     setLoading(false)
 
-    // TODO : Remove alert after the 8 table implementation at BE
+    // FIXME: Remove alert after the 8 table implementation at BE
     Alert.alert('Information', "Unfortunately, current app doesn't support 9-player tables. If you get assigned a 9-player table, it won't be open.",
       [{ text: "Ok", onPress: close }])
   }

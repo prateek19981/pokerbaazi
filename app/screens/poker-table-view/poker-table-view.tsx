@@ -175,6 +175,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         </TouchableOpacity>
       </View>
       {modals.renderModals()}
+      {tests.renderButtons()}
     </View>
   )
 })

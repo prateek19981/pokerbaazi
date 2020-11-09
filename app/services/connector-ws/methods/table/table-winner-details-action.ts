@@ -151,7 +151,7 @@ function getWinnerDetails(this: TableConnector, response) {
   return data
 }
 
-// TODO : Following fuction logic needs to be confirmed
+// FIXME: Following fuction logic needs to be confirmed
 function getAutoMuckCards(this: TableConnector, response) {
   const data: any = { timestamp: 0, userCards: [] }
 

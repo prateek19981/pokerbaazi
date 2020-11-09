@@ -287,7 +287,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public getId(prefix: string, value: string) {
-    return hash(`${prefix}-${value}`)
+    return `${prefix}-${hash(value)}`
   }
 
   public getGameVariant(gameId: string) {

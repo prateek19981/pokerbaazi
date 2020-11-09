@@ -140,7 +140,7 @@ export const HomeTourneyDetailsModel = types
 
           const table = tables[Math.floor(Math.random() * tables.length)]
           const tableInfo = yield self.env.tourneyConnector.spectateTable(table.tableId, 2)
-          // TODO : Needs to be checked 'serverURL' from 'tableInfo'.
+          // FIXME: Needs to be checked 'serverURL' from 'tableInfo'.
           const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
           if (maxPlayers && maxPlayers <= 8) {
             return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
@@ -157,7 +157,7 @@ export const HomeTourneyDetailsModel = types
 
       joinMyTable: flow(function*(tourneyId: number, gameType: number) {
         const tableInfo = yield self.env.tourneyConnector.reJoinTable(tourneyId, gameType)
-        // TODO : Needs to be checked 'serverURL' from 'tableInfo'.
+        // FIXME: Needs to be checked 'serverURL' from 'tableInfo'.
         const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
         if (maxPlayers && maxPlayers <= 8) {
           return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }

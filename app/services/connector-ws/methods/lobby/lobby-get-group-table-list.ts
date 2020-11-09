@@ -22,7 +22,7 @@ function processCashGameTableDetails(this: LobbyConnector, response) {
         serverUrl: this.parseString(table.serverURL),
         smallBlind: this.parseInt(response.smallBlind),
         bigBlind: this.parseInt(response.bigBlind),
-        lobbyId: this.parseInt(response.lobbyId)
+        lobbyId: this.parseInt(response.lobbyId),
       })
     )
   }

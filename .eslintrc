@@ -52,6 +52,7 @@
     "quote-props": 0,
     "padded-blocks": 0,
     "func-call-spacing": 0,
+    "dot-notation": 0,
     "no-unexpected-multiline": 0,
     "react/no-unescaped-entities": 0,
     "react/prop-types": 0,

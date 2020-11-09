@@ -1,7 +1,7 @@
 import { TableConnector } from '../../connector'
 
 function processBBTarget(this: TableConnector, response) {
-  // TODO: Does this request even send any response?
+  // FIXME: Does this request even send any response?
   this.fireEvent('BBTargetResponse', response)
 }
 

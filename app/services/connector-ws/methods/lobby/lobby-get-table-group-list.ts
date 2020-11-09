@@ -5,7 +5,7 @@ export function parseCashGameGroupListData(this: LobbyConnector, response) {
   const result = []
 
   if (response && response.cashGameGroupingDetails) {
-    // Todo: Field conversion.
+    // FIXME: Field conversion.
     const source = response.cashGameGroupingDetails
     for (const coinType of Object.keys(source)) {
       for (const gameId of Object.keys(source[coinType])) {
