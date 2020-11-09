@@ -86,8 +86,8 @@ export function getSeatInfo(this: TableConnector, response: any) {
   }
 
   if (response && response.spectators && response.spectators.details) {
-
-    for (const user of response.spectators.details) {
+    const source: any = Object.values(response.spectators.details)
+    for (const user of source) {
       const seatId = this.parseInt(user.tableIndex)
       if (seatId === -1) continue
       const cards = this.parseString(user.playersCards)
@@ -250,6 +250,7 @@ export function getWaitingList(this: TableConnector, response: any) {
       waitingListEnabled: this.parseBool(response.waitingListButton)
     }
   }
+
   return {}
 }
 
@@ -298,10 +299,10 @@ export function getPostBlindStatus(this: TableConnector, response: any) {
   if (response && response.spectators && response.spectators.details) {
 
     let status = 0
-    const userDetails = response.spectators.details
+    const userDetails: any = Object.values(response.spectators.details)
     const userId = this.parseInt(response.userId)
     const autoPostBB = this.parseInt(response.autoPostBB)
-    const numberOfPlayersPlaying = this.parseInt(Object.values(userDetails).length)
+    const numberOfPlayersPlaying = this.parseInt(userDetails.length)
 
     for (const user of userDetails) {
       if (this.parseInt(user.userId) === userId) {
@@ -320,14 +321,18 @@ export function getPostBlindStatus(this: TableConnector, response: any) {
 
 export function getTableInitData(this: TableConnector, response: any) {
   if (response && response.spectators) {
+    const source = response.spectators.details
     const playerNotes = {}
-    const playersInfo: any = Object.entries(response.players)
-    for (const [key, value] of playersInfo) {
-      playerNotes[key] = {
-        color: this.parseString(value.color),
-        date: this.parseString(value.date),
-        message: this.parseString(value.message),
-        name: this.parseString(value.name)
+
+    if (response.players) {
+      const playersInfo: any = Object.entries(response.players)
+      for (const [key, value] of playersInfo) {
+        playerNotes[key] = {
+          color: this.parseString(value.color),
+          date: this.parseString(value.date),
+          message: this.parseString(value.message),
+          name: this.parseString(value.name)
+        }
       }
     }
 
@@ -341,7 +346,7 @@ export function getTableInitData(this: TableConnector, response: any) {
       seatId: this.parseInt(response.tableIndex),
       isSeated: this.parseInt(response.tableIndex) !== -1,
       isPlaying: this.parseBool(response.playing),
-      dealerSeatId: getDealerSeatId.call(this, response),
+      dealerSeatId: getDealerSeatId.call(this, source),
       bigBlind: this.parseInt(response.bigBlind),
       smallBlind: this.parseInt(response.smallBlind),
       numberOfSeats: this.parseInt(response.maxPlayers),
@@ -356,8 +361,8 @@ export function getTableInitData(this: TableConnector, response: any) {
 
     if (this.parseBool(response.autoPostBB) || this.parseInt(response.autoPostBB) === 0) { res.postBlindStatus = getPostBlindStatus.call(this, response) }
 
-    if (response.spectators.details) {
-      const spectators: any = Object.values(response.spectators.details)
+    if (source) {
+      const spectators: any = Object.values(source)
       for (const users of spectators) {
         if (this.parseBool(users.sb)) res.smallBlindSeatId = this.parseInt(users.tableIndex)
         if (this.parseBool(users.bb)) res.bigBlindSeatId = this.parseInt(users.tableIndex)
@@ -390,7 +395,7 @@ export function getTableChips(this: TableConnector, response: any) {
     return chipsInfoResult
   }
 
-  return null
+  return {}
 }
 
 export function getSitOutDetails(this: TableConnector, response: any) {
@@ -406,7 +411,7 @@ export function getSitOutDetails(this: TableConnector, response: any) {
     }
   }
 
-  return null
+  return {}
 }
 
 export function getDealCards(this: TableConnector, response: any) {
@@ -454,22 +459,24 @@ export function getRemainingTimeInit(this: TableConnector, response: any) {
     return result
   }
 
-  return null
+  return {}
 }
 
 export function getStaticBackCards(this: TableConnector, response: any) {
-  if (response.timerResponse)
-    return null
+  if (!response.timerResponse)
+    return {}
 
   if (response && response.spectators && response.spectators.details) {
     const source = response.spectators.details
     const seatIndices = []
-    const userInfo: any = Object.values(response)
+    const userInfo: any = Object.values(source)
+
     for (const user of userInfo) {
       if (parseInt(user.status) === 0 && !this.parseBool(user.userFold) && !this.parseBool(user.isSitOut)) {
         seatIndices.push(parseInt(user.tableIndex))
       }
     }
+
     return { seatIndices, numberOfCards: getNumberOfCards.call(this, this.parseInt(response.gameId)) }
   }
 

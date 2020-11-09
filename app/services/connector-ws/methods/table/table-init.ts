@@ -19,8 +19,8 @@ function processInitDetails(this: TableConnector, response) {
 
     const ritTableCards = (response.timerResponse && util.getCards.call(this, this.parseString(response.timerResponse.dealerCardsRit))) || []
     const nonRitTableCards = (response.timerResponse && util.getCards.call(this, this.parseString(response.timerResponse.dealerCards))) || []
-    const staticTableCards = response.spectators && response.spectators.dealerCards ? { cards: [...ritTableCards, ...nonRitTableCards] } : null
-    const playerStateChange = response.playerInGame ? { seatId: parseInt(response.tableIndex), status: 0 } : null
+    const staticTableCards = response.spectators && response.spectators.dealerCards ? { cards: [...ritTableCards, ...nonRitTableCards] } : { cards: [] }
+    const playerStateChange = response.playerInGame ? { seatId: parseInt(response.tableIndex), status: 0 } : {}
 
     // FIXME: Add MST update in JSON-Patch format
     // FIXME: Add missing fields to PokerTableView model
