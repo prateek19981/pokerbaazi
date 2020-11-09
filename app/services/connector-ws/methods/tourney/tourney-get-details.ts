@@ -58,7 +58,7 @@ function processMainTourneyDetails(this: TourneyConnector, response) {
     data.startingStake = this.parseInt(mainTourneyDetails.startingStake)
     data.averageStake = this.parseInt(mainTourneyDetails.averageStake)
     data.breakIn = this.parseInt(mainTourneyDetails.nextBreak)
-    data.currentLevel = this.parseInt(mainTourneyDetails.currentLevel)
+    data.currentLevel = this.parseString(mainTourneyDetails.currentLevel)
     data.lateRegEndTime = this.parseString(mainTourneyDetails.lateRegEndTime)
     data.regButtonType = this.parseInt(mainTourneyDetails.tournmentRegButtonType)
     data.regStartTime = this.parseString(mainTourneyDetails.regStartTime)

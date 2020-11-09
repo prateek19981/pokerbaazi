@@ -82,33 +82,30 @@ export const HomeTourneyDetailsModel = types
   .actions(self => {
 
     return {
-
-      // afterCreate: () => {
-      //   // initialState = getSnapshot(self)
-      // },
-
       getTourneyDetails: flow(function*(tourneyId, serverId, gameType, serverUrl) {
 
         self.isLoading = true
 
         self.env.getTourneyConnector(tourneyId, serverId, serverUrl)
 
-        const stakeDetailsListener = (data) => {
-          self.setData(data)
+        // const stakeDetailsListener = (event, data) => {
+        //   self.setData(data)
+        // }
+
+        const mainTourneyDetailsListener = (event, data) => {
+          if (event === 'tourney-main-tourney-details-response' || event === 'tourney-auto-stake-details') {
+            self.setData(data)
+          }
         }
 
-        const mainTourneyDetailsListener = (data) => {
-          self.setData(data)
-        }
+        // FIXME: Register 'tourney-auto-stake-details' as once not on.
 
-        self.env.tourneyConnector.once('tournamentStakeDetails', stakeDetailsListener)
-        self.env.tourneyConnector.on('mainTourneyDetailsResponse', mainTourneyDetailsListener)
+        // self.env.tourneyConnector.on('tourney-auto-stake-details', stakeDetailsListener)
+        self.env.tourneyConnector.on('connector', mainTourneyDetailsListener)
 
         yield self.env.tourneyConnector.connect()
 
-        const response = yield self.env.tourneyConnector.getDetails(tourneyId, gameType)
-
-        self.setData(response)
+        yield self.env.tourneyConnector.getDetails(tourneyId, gameType)
 
         return () => {
           self.env.tourneyConnector.removeAllListeners()

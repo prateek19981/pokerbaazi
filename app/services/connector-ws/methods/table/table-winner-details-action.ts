@@ -50,9 +50,9 @@ function getSeatId(this: TableConnector, playerId, response) {
 // FIXME: Fix getWinType
 
 function getWinType(this: TableConnector, response) {
-  if (response.winType || response.winTypeRit) {
-    const winType = this.parseString(response.winType) + this.parseString(response.winTypeRit)
-    return winType.split('|')[1]
+  if (response) {
+    const winType = this.parseString(response.winTypeRit) || this.parseString(response.winType)
+    return winType.split('|')[0].split("_").join(" ").toUpperCase()
   }
 
   return null

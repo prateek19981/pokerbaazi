@@ -86,6 +86,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
       </Tooltip>
     </>
   )
+
   return (
     <View style={styles.Container}>
       <ScreenHeader

@@ -4,13 +4,11 @@ function processTourneyStakeDetails(this: TourneyConnector, response) {
   const data: any = { timestamp: 0 }
 
   if (response) {
-    const data: any = {
-      rebuyInCount: this.parseInt(response.rebuyCount),
-      rebuyEndLevel: this.parseInt(response.rebuyEndLevel),
-      addonAvailable: this.parseBool(response.addonAvailable),
-      lateRegAvailable: this.parseBool(response.lateRegAvailabl),
-      paidPlayers: this.parseInt(response.playersPerTable)
-    }
+    data.rebuyInCount = this.parseInt(response.rebuyCount)
+    data.rebuyEndLevel = this.parseInt(response.rebuyEndLevel)
+    data.addonAvailable = this.parseBool(response.addonAvailable)
+    data.lateRegAvailable = this.parseBool(response.lateRegAvailabl)
+    data.paidPlayers = this.parseInt(response.playersPerTable)
 
     if (response.tournamentStakeLevel) {
       const tourneyStakeLevel: any = Object.values(response.tournamentStakeLevel)
