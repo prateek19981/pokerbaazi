@@ -22,6 +22,8 @@ export const _useGameEventsOld = (table, points, blocks) => {
 
     const time = Date.now() - params.timestamp
 
+    table.update(event, params)
+
     console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
 
     switch (event) {

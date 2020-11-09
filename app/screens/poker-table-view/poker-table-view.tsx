@@ -126,7 +126,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     if (table.isTableReady && !table.shouldQueueEvents) {
-      table.attachEventHandler(events.processTableEvent)
+      table.c.attachEventHandler(events.processTableEvent)
       table.executeEventQueue()
     } else {
       table.c.detachEventHandler()

@@ -2,7 +2,9 @@ import { TableConnector } from '../../connector'
 import * as util from '../../utils'
 
 function processInitDetails(this: TableConnector, response) {
+
   if (response) {
+
     const seatInfo = util.getSeatInfo.call(this, response)
     const tableInitData = util.getTableInitData.call(this, response)
     const potInfo = util.getPotInfo.call(this, response)
@@ -65,6 +67,7 @@ function processInitDetails(this: TableConnector, response) {
     //   this.fireEvent('table-open-cards', openCards)
     // }
   }
+
 }
 
 async function init(this: TableConnector) {

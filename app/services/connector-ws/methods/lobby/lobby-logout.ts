@@ -1,6 +1,6 @@
 import { LobbyConnector } from '../../connector'
 
-function processLogout (this: LobbyConnector, response, isAutoResponse) {
+function processLogout(this: LobbyConnector, response, isAutoResponse) {
   const data = {
     logoutDetails: response,
     timestamp: response.timestamp
