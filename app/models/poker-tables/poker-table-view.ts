@@ -30,6 +30,13 @@ const pokerTableInitState = (self) => ({
 
 const pokerTableGameState = (self) => ({
 
+  testValue: '',
+  testArray: [],
+  testObject: {},
+
+  // Table event queue
+  eventQueue: [],
+
   // Table state (constants)
   gameTitle: '',
   gameNumberOfSeats: 2,
@@ -40,10 +47,7 @@ const pokerTableGameState = (self) => ({
   // Table options (constants)
   gameOptionRit: false,
 
-  // Table event queue
-  eventQueue: [],
-
-  // Table UI (show/hide, etc.)
+  // Table UI flags / info
   showRitCheckbox: false,
   showBuyInModal: false,
   chatHistory: [],
@@ -123,9 +127,11 @@ const pokerTableModelHooks = (self) => ({
     // sitOutAction
     // reservedTimerAction
     // waitingList
+
     self.connector.attachEventHandler((event, data) => {
       console.log(event, JSON.stringify(data))
     })
+
   }),
 
   beforeDestroy: flow(function*() {
@@ -141,6 +147,18 @@ const pokerTableModelHooks = (self) => ({
 })
 
 const pokerTableSetActions = (self) => ({
+
+  testChangeValue: () => {
+    self.testValue = Date.now() + ''
+  },
+
+  testChangeArray: () => {
+    self.testArray.push(Date.now())
+  },
+
+  testChangeObject: () => {
+    self.testObject['key-' + Date.now()] = (Date.now())
+  },
 
   setConnected: (value: boolean) => {
     self.connected = value

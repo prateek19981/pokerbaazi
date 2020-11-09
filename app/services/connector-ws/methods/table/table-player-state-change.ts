@@ -9,7 +9,7 @@ function processPlayerStateChange(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('auto-player-state-change', data)
+  this.fireEvent('table-auto-player-state-change', data)
 }
 
 export default {

@@ -1,8 +1,8 @@
-import * as util from './utils'
+import * as util from '../../utils'
 import { TableConnector } from '../../connector'
 
 function processUserCheckAction(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'auto' : 'game'
+  const eventType = isAutoResponse ? 'table-auto' : 'table'
 
   this.fireEvent(`${eventType}-last-user-turn-details`, util.getUserActionDetails.call(this, response))
   this.fireEvent(`${eventType}-stop-spinner`, null)

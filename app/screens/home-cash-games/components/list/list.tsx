@@ -68,7 +68,7 @@ const ListComponent: React.FunctionComponent<HomeCashGamesListProps> = (props) =
         navigation.navigate('HomeCashGamesItemModal', { item })
       }
     },
-    [navigation, self],
+    [navigation, self]
   )
 
   const onAnimationFinished = useCallback(() => {

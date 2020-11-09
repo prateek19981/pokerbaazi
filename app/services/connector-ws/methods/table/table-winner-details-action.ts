@@ -1,4 +1,4 @@
-import * as util from './utils'
+import * as util from '../../utils'
 import { TableConnector } from '@services'
 
 function getWinnerBalance(this: TableConnector, response) {
@@ -39,6 +39,22 @@ function getSeatId(this: TableConnector, playerId, response) {
 
   return -1
 }
+
+// function getWinnerDetails(this: TableConnector, response) {
+//   const data: any = { timestamp: 0 }
+//   // seatId
+//   // profit
+//   // winAmount
+//   // balance
+//   // winnerHandInfo
+//   // userCards
+//   // bestHandCards
+//   // winCards
+//   if (response) {
+//     const winnersInfo = []
+//     const winningUserId = response.userId.split('|')
+//   }
+// }
 
 function getWinnerDetails(this: TableConnector, response) {
   const data: any = { timestamp: 0 }
@@ -151,7 +167,7 @@ function getWinnerDetails(this: TableConnector, response) {
   return data
 }
 
-// TODO : Following fuction logic needs to be confirmed
+// FIXME: Following fuction logic needs to be confirmed
 function getAutoMuckCards(this: TableConnector, response) {
   const data: any = { timestamp: 0, userCards: [] }
 
@@ -224,11 +240,11 @@ function getOpenCards(this: TableConnector, response) {
 }
 
 function processWinnerDetails(this: TableConnector, response) {
-  this.fireEvent('auto-collect-table-chips', null)
-  this.fireEvent('auto-winner-balance', getWinnerBalance.call(this, response))
-  this.fireEvent('auto-winner-info', getWinnerDetails.call(this, response))
-  this.fireEvent('auto-auto-muck-cards', getAutoMuckCards.call(this, response))
-  this.fireEvent('auto-open-cards', getOpenCards.call(this, response))
+  this.fireEvent('table-auto-collect-table-chips', null)
+  this.fireEvent('table-auto-winner-balance', getWinnerBalance.call(this, response))
+  this.fireEvent('table-auto-winner-info', getWinnerDetails.call(this, response))
+  this.fireEvent('table-auto-auto-muck-cards', getAutoMuckCards.call(this, response))
+  this.fireEvent('table-auto-open-cards', getOpenCards.call(this, response))
 }
 
 export default {

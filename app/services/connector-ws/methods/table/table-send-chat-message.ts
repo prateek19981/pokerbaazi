@@ -17,7 +17,7 @@ function chatMessageDetails(this: TableConnector, response) {
 }
 
 function processChatMessages(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'auto' : 'game'
+  const eventType = isAutoResponse ? 'table-auto' : 'table'
   this.fireEvent(`${eventType}-show-chat-message`, chatMessageDetails.call(this, response))
 }
 

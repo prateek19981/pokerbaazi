@@ -1,4 +1,5 @@
 import { LobbyConnector } from '../../connector'
+import { getGameVariant } from '../../utils'
 
 function processCashGameTableDetails(this: LobbyConnector, response, isAutoResponse) {
   let data = []
@@ -22,12 +23,13 @@ function processCashGameTableDetails(this: LobbyConnector, response, isAutoRespo
         serverUrl: this.parseString(table.serverURL),
         smallBlind: this.parseInt(response.smallBlind),
         bigBlind: this.parseInt(response.bigBlind),
-        lobbyId: this.parseInt(response.lobbyId)
+        lobbyId: this.parseInt(response.lobbyId),
+        gameVariant: this.parseString(getGameVariant(this.parseString(table.gameId)))
       })
     )
   }
 
-  if (isAutoResponse) this.fireEvent('game-cash-game-table-list-response', data)
+  if (isAutoResponse) this.fireEvent('lobby-cash-game-table-list-response', data)
   return data
 }
 

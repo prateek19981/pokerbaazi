@@ -1,7 +1,7 @@
 import { TableConnector } from '../../connector'
 
 function processAdvancePlayerAction(this: TableConnector, response) {
-  this.fireEvent('game-advance-player-action', { isSuccess: true })
+  this.fireEvent('table-advance-player-action', { isSuccess: true })
 }
 
 async function setUserAdvanceAction(this: TableConnector, checkKey, betAmount) {

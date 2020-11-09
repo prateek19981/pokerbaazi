@@ -4,7 +4,7 @@ import { hash } from '@utils'
 export function parseCashGameGroupListData(this: LobbyConnector, response) {
   const result = []
   if (response && response.cashGameGroupingDetails) {
-    // Todo: Field conversion.
+    // FIXME: Field conversion.
     const source = response.cashGameGroupingDetails
     for (const coinType of Object.keys(source)) {
       for (const gameId of Object.keys(source[coinType])) {
@@ -68,15 +68,15 @@ export function parseTourneyGroupListData(this: LobbyConnector, response) {
 }
 
 function processCashGameGroupListData(this: LobbyConnector, response) {
-  this.fireEvent('game-cash-game-group-list-response', parseCashGameGroupListData.call(this, response.classObj))
+  this.fireEvent('lobby-cash-game-group-list-response', parseCashGameGroupListData.call(this, response.classObj))
 }
 
 function processTourneyGroupListData(this: LobbyConnector, response) {
-  this.fireEvent('game-tourney-group-list-response', parseTourneyGroupListData.call(this, response.classObj))
+  this.fireEvent('lobby-tourney-group-list-response', parseTourneyGroupListData.call(this, response.classObj))
 }
 
 function processOfcGroupListData(this: LobbyConnector, response) {
-  this.fireEvent('game-ofc-group-list-response', response)
+  this.fireEvent('lobby-ofc-group-list-response', response)
 }
 
 // FIXME: Split this method into 3 separate methods!

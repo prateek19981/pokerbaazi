@@ -15,7 +15,7 @@ function getTopUpDetails(this: TableConnector, response) {
 }
 
 function processTopUpDetails(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'auto' : 'game'
+  const eventType = isAutoResponse ? 'table-auto' : 'table'
   this.fireEvent(`${eventType}-top-up-details`, getTopUpDetails.call(this, response))
 }
 

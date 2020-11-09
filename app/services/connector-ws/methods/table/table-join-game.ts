@@ -56,7 +56,7 @@ function getPostBlindStatus(this: TableConnector, response) {
 }
 
 function processUserJoinGame(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'auto' : 'game'
+  const eventType = isAutoResponse ? 'table-auto' : 'table'
   this.fireEvent(`${eventType}-user-join-game`, getUserJoinData.call(this, response.classObj))
   this.fireEvent(`${eventType}-player-state-change`, stateChangeHandler.call(this, response.classObj))
 

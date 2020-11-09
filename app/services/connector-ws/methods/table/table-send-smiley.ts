@@ -12,7 +12,7 @@ function getSmileyDetails(this: TableConnector, response) {
 }
 
 function processShowSmiley(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'auto' : 'game'
+  const eventType = isAutoResponse ? 'table-auto' : 'table'
   this.fireEvent(`${eventType}-show-smiley`, getSmileyDetails.call(this, response))
 }
 

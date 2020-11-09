@@ -24,7 +24,7 @@ function processRefreshedTourneyList(this: LobbyConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('auto-refresh-tourney-list', data)
+  this.fireEvent('lobby-auto-refresh-tourney-list', data)
 }
 
 export default {

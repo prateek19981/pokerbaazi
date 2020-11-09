@@ -24,7 +24,7 @@ function getPlayerState(this: TableConnector, response) {
 }
 
 function processWaitBBState(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'auto' : 'game'
+  const eventType = isAutoResponse ? 'table-auto' : 'table'
   // this.fireEvent(`${eventType}-autoPostBB`, getBlindState.call(this, response))
   this.fireEvent(`${eventType}-player-state-change`, getPlayerState.call(this, response))
 }

@@ -20,7 +20,7 @@ function processUserTourneyTableList(this: LobbyConnector, response) {
     }] : []
   }
 
-  this.fireEvent('auto-user-tourney-table-list', data)
+  this.fireEvent('lobby-auto-user-tourney-table-list', data)
 }
 
 export default {

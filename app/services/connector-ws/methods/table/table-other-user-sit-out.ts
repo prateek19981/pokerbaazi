@@ -39,9 +39,9 @@ function getPostBlindStatus(this: TableConnector, response) {
 }
 
 function processUserSitAction(this: TableConnector, response) {
-  this.fireEvent('auto-player-state-change', getSitOutDetails.call(this, response))
-  this.fireEvent('auto-sit-out-action', setSitOutState.call(this, response))
-  this.fireEvent('auto-post-blind-status', getPostBlindStatus.call(this, response))
+  this.fireEvent('table-auto-player-state-change', getSitOutDetails.call(this, response))
+  this.fireEvent('table-auto-sit-out-action', setSitOutState.call(this, response))
+  this.fireEvent('table-auto-post-blind-status', getPostBlindStatus.call(this, response))
 }
 
 export default {

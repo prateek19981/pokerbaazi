@@ -7,7 +7,7 @@ function getRegistrationDetails(this: TourneyConnector, response) {
 }
 
 function processTourneyRegStatus(this: TourneyConnector, response) {
-  this.fireEvent('game-tourney-reg-status', getRegistrationDetails.call(this, response))
+  this.fireEvent('tourney-reg-status', getRegistrationDetails.call(this, response))
 }
 
 async function setUserRegistrationStatus(this: TourneyConnector, action, tourneyId, gameType) {

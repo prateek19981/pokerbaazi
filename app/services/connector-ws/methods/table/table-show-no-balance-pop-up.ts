@@ -13,7 +13,7 @@ function getNoBalancePopUpDetails(this: TableConnector, response) {
 }
 
 function processBurstPopup(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'auto' : 'game'
+  const eventType = isAutoResponse ? 'table-auto' : 'table'
   this.fireEvent(`${eventType}-show-rebuy`, getNoBalancePopUpDetails.call(this, response))
 }
 

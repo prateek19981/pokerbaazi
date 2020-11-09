@@ -9,7 +9,7 @@ function processCashGameGroupListData(this: LobbyConnector, response) {
 
   if (response && response.cashGameGroupingDetails) {
     const source = response.cashGameGroupingDetails
-    // Todo: Field conversion.
+    // FIXME: Field conversion.
     for (const coinType of Object.keys(source)) {
       for (const gameId of Object.keys(source[coinType])) {
         for (const bigBlind of Object.keys(source[coinType][gameId])) {
@@ -23,7 +23,7 @@ function processCashGameGroupListData(this: LobbyConnector, response) {
     data.cashGameGroupList.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
   }
 
-  this.fireEvent('auto-refresh-cash-game-group', data)
+  this.fireEvent('lobby-auto-refresh-cash-game-group', data)
 }
 
 export default {

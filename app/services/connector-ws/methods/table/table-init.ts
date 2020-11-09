@@ -1,5 +1,5 @@
 import { TableConnector } from '../../connector'
-import * as util from './utils'
+import * as util from '../../utils'
 
 function processInitDetails(this: TableConnector, response) {
   if (response) {
@@ -21,30 +21,53 @@ function processInitDetails(this: TableConnector, response) {
     const ritTableCards = (response.timerResponse && util.getCards.call(this, this.parseString(response.timerResponse.dealerCardsRit))) || []
     const nonRitTableCards = (response.timerResponse && util.getCards.call(this, this.parseString(response.timerResponse.dealerCards))) || []
     const staticTableCards = response.spectators && response.spectators.dealerCards ? { cards: [...ritTableCards, ...nonRitTableCards] } : null
-
     const playerStateChange = response.playerInGame ? { seatId: parseInt(response.tableIndex), status: 0 } : null
 
-    this.fireEvent('game-seat-info', seatInfo)
-    this.fireEvent('game-table-info', tableInfo)
-    this.fireEvent('game-table-init-data', tableInitData)
-    this.fireEvent('game-pot-info', potInfo)
-    this.fireEvent('game-waiting-list', waitingList)
+    // FIXME: Add MST update in JSON-Patch format
+    // FIXME: Add missing fields to PokerTbaleView model
 
-    response.spectators && this.fireEvent('game-table-chips', tableChips)
-    response.timerResponse && response.spectators && this.fireEvent('game-show-static-back-cards', showStaticBackCards)
-    response.spectators && response.spectators.dealerCards && this.fireEvent('game-static-table-cards', staticTableCards)
-    dealCardsDetails.seatIndices.length && this.fireEvent('deal-cards', dealCardsDetails)
-    response.playerInGame && this.fireEvent('game-player-state-change', playerStateChange)
-    response.timerResponse && this.fireEvent('game-show-spinner', timerDetails)
-    response.sitOutCheckBox && this.fireEvent('game-sit-out-details', sitOutDetails)
+    // this.fireEvent('game-table-init', {
+    //   seatInfo,
+    //   tableInfo,
+    //   tableInitData,
+    //   potInfo,
+    //   waitingList,
+    //   tableChips,
+    //   sitOutDetails,
+    //   dealCardsDetails,
+    //   timerDetails,
+    //   showStaticBackCards,
+    //   winnerInfo,
+    //   winnerBalance,
+    //   autoMuckCards,
+    //   openCards,
+    //   ritTableCards,
+    //   nonRitTableCards,
+    //   staticTableCards,
+    //   playerStateChange,
+    // })
 
-    if (response.winnerResponse) {
-      this.fireEvent('game-winner-info', winnerInfo)
-      this.fireEvent('game-collect-table-chips', null)
-      this.fireEvent('game-winner-balance', winnerBalance)
-      this.fireEvent('game-muck-cards', autoMuckCards)
-      this.fireEvent('auto-open-cards', openCards)
-    }
+    // this.fireEvent('game-seat-info', seatInfo)
+    // this.fireEvent('game-table-info', tableInfo)
+    // this.fireEvent('game-table-init-data', tableInitData)
+    // this.fireEvent('game-pot-info', potInfo)
+    // this.fireEvent('game-waiting-list', waitingList)
+    //
+    // response.spectators && this.fireEvent('game-table-chips', tableChips)
+    // response.timerResponse && response.spectators && this.fireEvent('game-show-static-back-cards', showStaticBackCards)
+    // response.spectators && response.spectators.dealerCards && this.fireEvent('game-static-table-cards', staticTableCards)
+    // dealCardsDetails.seatIndices.length && this.fireEvent('deal-cards', dealCardsDetails)
+    // response.playerInGame && this.fireEvent('game-player-state-change', playerStateChange)
+    // response.timerResponse && this.fireEvent('game-show-spinner', timerDetails)
+    // response.sitOutCheckBox && this.fireEvent('game-sit-out-details', sitOutDetails)
+    //
+    // if (response.winnerResponse) {
+    //   this.fireEvent('game-winner-info', winnerInfo)
+    //   this.fireEvent('game-collect-table-chips', null)
+    //   this.fireEvent('game-winner-balance', winnerBalance)
+    //   this.fireEvent('game-muck-cards', autoMuckCards)
+    //   this.fireEvent('auto-open-cards', openCards)
+    // }
   }
 }
 
