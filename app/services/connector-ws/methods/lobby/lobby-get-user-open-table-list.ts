@@ -37,12 +37,10 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
   )
 
   const openTables = []
-  if (response.CashGamePlayedTablesResponse) openTables.push(...response.CashGamePlayedTablesResponse)
-  if (response.OfcCashGamePlayedTablesResponse) openTables.push(...response.OfcCashGamePlayedTablesResponse)
+  if (response['CashGamePlayedTablesResponse']) openTables.push(...response['CashGamePlayedTablesResponse'])
+  if (response['OfcCashGamePlayedTablesResponse']) openTables.push(...response['OfcCashGamePlayedTablesResponse'])
   return openTables
 }
-
-// TODO: Ask BJ, can we remove below both triggerAction?
 
 export default {
   requestMethod: getUserOpenTableList,

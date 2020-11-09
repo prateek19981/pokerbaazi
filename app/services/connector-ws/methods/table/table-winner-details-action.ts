@@ -40,134 +40,134 @@ function getSeatId(this: TableConnector, playerId, response) {
   return -1
 }
 
-function getWinnerDetails(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
-  // seatId
-  // profit
-  // winAmount
-  // balance
-  // winnerHandInfo
-  // userCards
-  // bestHandCards
-  // winCards
-  if (response) {
-    const winnersInfo = []
-    const winningUserId = response.userId.split('|')
-  }
-}
-
 // function getWinnerDetails(this: TableConnector, response) {
 //   const data: any = { timestamp: 0 }
-//
-//   function getHandRankAndInfo(this: TableConnector, identifier) {
-//     const winType = this.parseString(response.winType)
-//     if (!winType) return ''
-//     if (winType.indexOf('|') === -1) return winType
-//     else {
-//       const split = winType.split('|')
-//       return identifier === 'handRank' ? this.parseString(split[0]) : this.parseString(split[1])
-//     }
-//   }
-//
-//   function getUserCards(this: TableConnector, userId, response) {
-//     let res: string[] = []
-//     const userInfo: any = Object.keys(response.otherDetails)
-//
-//     for (const user of userInfo) {
-//       if (this.parseInt(user.userId) === userId) {
-//         res = util.splitCardsUtil.call(this, user.playersCards)
-//       }
-//     }
-//
-//     return res
-//   }
-//
-//   function getWinType(this: TableConnector,) {
-//     if (response.winType) {
-//       const winType = this.parseString(response.winType)
-//       if (winType.indexOf('|') === -1) return winType
-//       else {
-//         return winType.split('|')[1]
-//       }
-//     }
-//
-//     return null
-//   }
-//
-//   function getWinAmountFromPot(this: TableConnector,) { return response.winAmountNoRake && response.winAmountNoRake.split('|') }
-//
-//   function getUserBalance(this: TableConnector, seatId) {
-//     if (response.otherDetails) {
-//       const userDetails: any = Object.values(response.otherDetails)
-//       for (let i = 0; i < userDetails.length; i++) {
-//         if (this.parseInt(userDetails[i].tableIndex) === this.parseInt(seatId)) {
-//           return this.parseFloat(userDetails[i].tempBetBalance)
-//         }
-//       }
-//     }
-//
-//     return {}
-//   }
-//
-//   function getActualWinAmount(this: TableConnector) { return this.parseString(response.gameProfit) && this.parseString(response.gameProfit).split('|') }
-//
+//   // seatId
+//   // profit
+//   // winAmount
+//   // balance
+//   // winnerHandInfo
+//   // userCards
+//   // bestHandCards
+//   // winCards
 //   if (response) {
-//     const winnerDataList = []
-//     const winnerList = []
+//     const winnersInfo = []
 //     const winningUserId = response.userId.split('|')
-//     winningUserId.map((id, index) => {
-//       const profit = getActualWinAmount.call(this)[index] ? getActualWinAmount.call(this)[index] : getActualWinAmount.call(this)[0]
-//       const seatId = getSeatId.call(this, this.parseInt(id), response)
-//       winnerList.push({
-//         seatId,
-//         balance: getUserBalance.call(this, seatId),
-//         userBestHand: {
-//           userCards: getUserCards.call(this, this.parseInt(id), response),
-//           tableCards: response.dealerWinCards ? util.getBestHandOrTableCards.call(this, response, 'tableCards') : [],
-//           bestHandCards: response.dealerCards ? util.getBestHandOrTableCards.call(this, response, 'bestHandCards') : [],
-//           handRank: getHandRankAndInfo.call(this, 'handRank'),
-//           handInfo: getHandRankAndInfo.call(this, 'handInfo')
-//         },
-//         winAmountFromPot: getWinAmountFromPot.call(this)[index],
-//         actualWinAmount: Math.round((this.parseInt(Math.abs(profit)) + Number.EPSILON) * 100) / 100
-//       })
-//     })
-//
-//     winnerDataList.push({
-//       potId: 0,
-//       potAmount: this.parseFloat(response.potAmount),
-//       potAmountAfterRake: this.parseFloat(response.winAmount),
-//       winnerDetails: {
-//         winnerList: winnerList,
-//         kickerCards: [],
-//         winnersHandInfo: getWinType.call(this)
-//       }
-//     })
-//
-//     data.winnerInfo = []
-//     winnerDataList.forEach(potWinnerDetails => {
-//       potWinnerDetails.winnerDetails.winnerList.forEach(user => {
-//         data.winnerInfo.push({
-//           seatId: this.parseInt(user.seatId),
-//           profit: this.parseFloat(user.actualWinAmount),
-//           winAmount: this.parseFloat(user.winAmountFromPot),
-//           balance: this.parseFloat(user.balance),
-//           winnerHandInfo: this.parseString(potWinnerDetails.winnerDetails.winnersHandInfo),
-//           userCards: user.userBestHand.userCards ? user.userBestHand.userCards : [],
-//           bestHandCards: user.userBestHand.bestHandCards ? user.userBestHand.bestHandCards : [],
-//           winCards: user.userBestHand.tableCards ? user.userBestHand.tableCards : []
-//         })
-//       })
-//     })
-//
-//     data.rit = this.parseBool(response.runItTwice)
-//     data.timestamp = this.parseInt(response.timestamp)
 //   }
-//
-//   return data
 // }
 
-// TODO : Following fuction logic needs to be confirmed
+function getWinnerDetails(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
+  function getHandRankAndInfo(this: TableConnector, identifier) {
+    const winType = this.parseString(response.winType)
+    if (!winType) return ''
+    if (winType.indexOf('|') === -1) return winType
+    else {
+      const split = winType.split('|')
+      return identifier === 'handRank' ? this.parseString(split[0]) : this.parseString(split[1])
+    }
+  }
+
+  function getUserCards(this: TableConnector, userId, response) {
+    let res: string[] = []
+    const userInfo: any = Object.keys(response.otherDetails)
+
+    for (const user of userInfo) {
+      if (this.parseInt(user.userId) === userId) {
+        res = util.splitCardsUtil.call(this, user.playersCards)
+      }
+    }
+
+    return res
+  }
+
+  function getWinType(this: TableConnector,) {
+    if (response.winType) {
+      const winType = this.parseString(response.winType)
+      if (winType.indexOf('|') === -1) return winType
+      else {
+        return winType.split('|')[1]
+      }
+    }
+
+    return null
+  }
+
+  function getWinAmountFromPot(this: TableConnector,) { return response.winAmountNoRake && response.winAmountNoRake.split('|') }
+
+  function getUserBalance(this: TableConnector, seatId) {
+    if (response.otherDetails) {
+      const userDetails: any = Object.values(response.otherDetails)
+      for (let i = 0; i < userDetails.length; i++) {
+        if (this.parseInt(userDetails[i].tableIndex) === this.parseInt(seatId)) {
+          return this.parseFloat(userDetails[i].tempBetBalance)
+        }
+      }
+    }
+
+    return {}
+  }
+
+  function getActualWinAmount(this: TableConnector) { return this.parseString(response.gameProfit) && this.parseString(response.gameProfit).split('|') }
+
+  if (response) {
+    const winnerDataList = []
+    const winnerList = []
+    const winningUserId = response.userId.split('|')
+    winningUserId.map((id, index) => {
+      const profit = getActualWinAmount.call(this)[index] ? getActualWinAmount.call(this)[index] : getActualWinAmount.call(this)[0]
+      const seatId = getSeatId.call(this, this.parseInt(id), response)
+      winnerList.push({
+        seatId,
+        balance: getUserBalance.call(this, seatId),
+        userBestHand: {
+          userCards: getUserCards.call(this, this.parseInt(id), response),
+          tableCards: response.dealerWinCards ? util.getBestHandOrTableCards.call(this, response, 'tableCards') : [],
+          bestHandCards: response.dealerCards ? util.getBestHandOrTableCards.call(this, response, 'bestHandCards') : [],
+          handRank: getHandRankAndInfo.call(this, 'handRank'),
+          handInfo: getHandRankAndInfo.call(this, 'handInfo')
+        },
+        winAmountFromPot: getWinAmountFromPot.call(this)[index],
+        actualWinAmount: Math.round((this.parseInt(Math.abs(profit)) + Number.EPSILON) * 100) / 100
+      })
+    })
+
+    winnerDataList.push({
+      potId: 0,
+      potAmount: this.parseFloat(response.potAmount),
+      potAmountAfterRake: this.parseFloat(response.winAmount),
+      winnerDetails: {
+        winnerList: winnerList,
+        kickerCards: [],
+        winnersHandInfo: getWinType.call(this)
+      }
+    })
+
+    data.winnerInfo = []
+    winnerDataList.forEach(potWinnerDetails => {
+      potWinnerDetails.winnerDetails.winnerList.forEach(user => {
+        data.winnerInfo.push({
+          seatId: this.parseInt(user.seatId),
+          profit: this.parseFloat(user.actualWinAmount),
+          winAmount: this.parseFloat(user.winAmountFromPot),
+          balance: this.parseFloat(user.balance),
+          winnerHandInfo: this.parseString(potWinnerDetails.winnerDetails.winnersHandInfo),
+          userCards: user.userBestHand.userCards ? user.userBestHand.userCards : [],
+          bestHandCards: user.userBestHand.bestHandCards ? user.userBestHand.bestHandCards : [],
+          winCards: user.userBestHand.tableCards ? user.userBestHand.tableCards : []
+        })
+      })
+    })
+
+    data.rit = this.parseBool(response.runItTwice)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  return data
+}
+
+// FIXME: Following fuction logic needs to be confirmed
 function getAutoMuckCards(this: TableConnector, response) {
   const data: any = { timestamp: 0, userCards: [] }
 

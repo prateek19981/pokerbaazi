@@ -328,7 +328,7 @@ export function getTableInitData(this: TableConnector, response: any) {
       }
     }
 
-    // TODO: Should we use getId function here also on tranforming 'id' param?
+    // FIXME: Should we use getId function here also on tranforming 'id' param?
 
     const res: any = {
       id: {

@@ -62,7 +62,7 @@ function getSeatIndices(this: TableConnector, response) {
     data.seatIndices = []
     const userInfo: any = Object.values(response.details)
 
-    // TODO: We do not get user cards everytime on game start, test following logic to debug this.
+    // FIXME: We do not get user cards everytime on game start, test following logic to debug this.
 
     for (const user of userInfo) {
       data.seatIndices.push(this.parseInt(user.tableIndex))

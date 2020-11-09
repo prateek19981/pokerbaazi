@@ -9,7 +9,7 @@ function processCashGameGroupListData(this: LobbyConnector, response) {
 
   if (response && response.cashGameGroupingDetails) {
     const source = response.cashGameGroupingDetails
-    // Todo: Field conversion.
+    // FIXME: Field conversion.
     for (const coinType of Object.keys(source)) {
       for (const gameId of Object.keys(source[coinType])) {
         for (const bigBlind of Object.keys(source[coinType][gameId])) {
