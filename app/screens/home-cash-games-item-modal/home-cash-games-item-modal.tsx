@@ -1,15 +1,6 @@
 import * as React from 'react'
 import { useRef } from 'react'
-import {
-  ActivityIndicator,
-  Alert,
-  Animated,
-  FlatList,
-  InteractionManager,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { Header } from 'react-native-elements'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
@@ -33,18 +24,9 @@ import Rit from './assets/rit-icon.svg'
 import { colors, Icon } from '@theme'
 
 const arrFilters = [
-  {
-    title: 'Heads Up',
-    key: 'headsUp',
-  },
-  {
-    title: 'Run it twice',
-    key: 'runItTwice',
-  },
-  {
-    title: 'Hide full tables',
-    key: 'hideFullTables',
-  },
+  { title: 'Heads Up', key: 'headsUp' },
+  { title: 'Run it twice', key: 'runItTwice' },
+  { title: 'Hide full tables', key: 'hideFullTables' }
 ]
 
 enum lobbyId {

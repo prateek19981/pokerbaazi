@@ -49,10 +49,7 @@ export const useGameTests = (table, points, modals) => {
   const testValue = useCallback(() => table.testChangeValue(), [])
   const testArray = useCallback(() => table.testChangeArray(), [])
   const testObject = useCallback(() => table.testChangeObject(), [])
-  const testInit = useCallback(async () => {
-    const result = await table.c.init()
-    console.log('Init result: ', JSON.stringify(result))
-  }, [])
+  const testInit = useCallback(async () => { await table.c.init() }, [])
 
   const renderButtons = useCallback(() => (
     <>

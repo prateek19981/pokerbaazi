@@ -12,7 +12,7 @@ function processInitDetails(this: TableConnector, response) {
     const dealCardsDetails = util.getDealCards.call(this, response)
     const timerDetails = util.getRemainingTimeInit.call(this, response)
     const showStaticBackCards = util.getStaticBackCards.call(this, response)
-    const winnerInfo = util.getWinnerInfo.call(this, response)
+    const winnerInfo = util.getWinnerDetails.call(this, response)
     const winnerBalance = util.getWinnerBalance.call(this, response)
     const autoMuckCards = util.getAutoMuckCards.call(this, response)
     const openCards = util.getOpenCards.call(this, response)
@@ -37,12 +37,11 @@ function processInitDetails(this: TableConnector, response) {
       showStaticBackCards,
       winnerInfo,
       winnerBalance,
-      autoMuckCards,
       openCards,
       ritTableCards,
       nonRitTableCards,
       staticTableCards,
-      playerStateChange,
+      playerStateChange
     })
 
     // this.fireEvent('table-seat-info', seatInfo)
@@ -51,20 +50,19 @@ function processInitDetails(this: TableConnector, response) {
     // this.fireEvent('table-pot-info', potInfo)
     // this.fireEvent('table-waiting-list', waitingList)
     //
-    // response.spectators && this.fireEvent('game-table-chips', tableChips)
-    // response.timerResponse && response.spectators && this.fireEvent('game-show-static-back-cards', showStaticBackCards)
-    // response.spectators && response.spectators.dealerCards && this.fireEvent('game-static-table-cards', staticTableCards)
+    // response.spectators && this.fireEvent('table-table-chips', tableChips)
+    // response.timerResponse && response.spectators && this.fireEvent('table-show-static-back-cards', showStaticBackCards)
+    // response.spectators && response.spectators.dealerCards && this.fireEvent('table-static-table-cards', staticTableCards)
     // dealCardsDetails.seatIndices.length && this.fireEvent('deal-cards', dealCardsDetails)
-    // response.playerInGame && this.fireEvent('game-player-state-change', playerStateChange)
-    // response.timerResponse && this.fireEvent('game-show-spinner', timerDetails)
-    // response.sitOutCheckBox && this.fireEvent('game-sit-out-details', sitOutDetails)
+    // response.playerInGame && this.fireEvent('table-player-state-change', playerStateChange)
+    // response.timerResponse && this.fireEvent('table-show-spinner', timerDetails)
+    // response.sitOutCheckBox && this.fireEvent('table-sit-out-details', sitOutDetails)
     //
     // if (response.winnerResponse) {
-    //   this.fireEvent('game-winner-info', winnerInfo)
-    //   this.fireEvent('game-collect-table-chips', null)
-    //   this.fireEvent('game-winner-balance', winnerBalance)
-    //   this.fireEvent('game-muck-cards', autoMuckCards)
-    //   this.fireEvent('auto-open-cards', openCards)
+    //   this.fireEvent('table-winner-info', winnerInfo)
+    //   this.fireEvent('table-collect-table-chips', null)
+    //   this.fireEvent('table-winner-balance', winnerBalance)
+    //   this.fireEvent('table-open-cards', openCards)
     // }
   }
 }
