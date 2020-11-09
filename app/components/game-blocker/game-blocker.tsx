@@ -10,10 +10,6 @@ import { colors, Icon } from '@theme'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
-// FIXME: Add "Could not connect!" message + retry button to blocker screen
-// FIXME: Do not show blocker upon minimize
-// FIXME: Blocker should be semitransparent while minimizing and disconnecting
-
 export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
 
   const { message = 'Please wait...', onPress, onLoaderShow } = props

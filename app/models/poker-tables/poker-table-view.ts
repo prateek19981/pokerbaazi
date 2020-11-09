@@ -1,4 +1,4 @@
-import { Instance, flow, types } from 'mobx-state-tree'
+import { Instance, flow, types, applyPatch } from 'mobx-state-tree'
 import { TableConnector } from '@services'
 import { RootStore } from '@models'
 import { withEnvironment } from '../extensions/with-environment'
@@ -70,6 +70,18 @@ const pokerTableGameState = (self) => ({
 
 const pokerTableModelHooks = (self) => ({
 
+  fireEvent: (event, params) => {
+    return self.emit('model', event, params)
+  },
+
+  attachEventHandler: (eventHandler: (event: string, params: any) => void) => {
+    self.connector.on('model', eventHandler)
+  },
+
+  detachEventHandler: () => {
+    self.connector.removeAllListeners('model')
+  },
+
   afterCreate: flow(function*() {
 
     self.connector = self.env.getTableConnector(
@@ -92,6 +104,13 @@ const pokerTableModelHooks = (self) => ({
       self.setConnected(false)
       self.setInitialized(false)
       self.setHideBlocker(false)
+    })
+
+    self.connector.attachEventHandler((event, params) => {
+      console.log('Model received an event: ', event, params)
+      // applyPatch(self, params) // Apply updates
+      self.applyPatch(params)
+      self.fireEvent(event, params) // Pass through
     })
 
     self.connector.connect()
@@ -128,9 +147,9 @@ const pokerTableModelHooks = (self) => ({
     // reservedTimerAction
     // waitingList
 
-    self.connector.attachEventHandler((event, data) => {
-      console.log(event, JSON.stringify(data))
-    })
+    // self.connector.attachEventHandler((event, data) => {
+    //   console.log(event, JSON.stringify(data))
+    // })
 
   }),
 
@@ -139,7 +158,6 @@ const pokerTableModelHooks = (self) => ({
     // FIXME: Do we need a condition here?
     //   E.g. `if (self.userSeated || self.userInGame)`
     yield self.connector.quit()
-    self.connector.detachEventHandler()
     self.connector.disconnect()
 
   }),
@@ -148,17 +166,9 @@ const pokerTableModelHooks = (self) => ({
 
 const pokerTableSetActions = (self) => ({
 
-  testChangeValue: () => {
-    self.testValue = Date.now() + ''
-  },
-
-  testChangeArray: () => {
-    self.testArray.push(Date.now())
-  },
-
-  testChangeObject: () => {
-    self.testObject['key-' + Date.now()] = (Date.now())
-  },
+  testChangeValue: () => { self.testValue = Date.now() + '' },
+  testChangeArray: () => { self.testArray.push(Date.now()) },
+  testChangeObject: () => { self.testObject[Date.now()] = Date.now() },
 
   setConnected: (value: boolean) => {
     self.connected = value
@@ -185,6 +195,7 @@ const pokerTableSetActions = (self) => ({
       self.queueEvents = value
     }
   },
+
 })
 
 const pokerTableViews = (self) => ({

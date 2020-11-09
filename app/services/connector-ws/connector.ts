@@ -284,16 +284,17 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public fireEvent(event, params) {
-    return this.emit('mobx', event, params)
+    return this.emit('connector', event, params)
   }
 
-  public attachEventHandler(eventHandler: (event: string, data: any) => void) {
-    this.on('mobx', eventHandler)
+  public attachEventHandler(eventHandler: (event: string, params: any) => void) {
+    this.on('connector', eventHandler)
   }
 
   public detachEventHandler() {
-    this.removeAllListeners()
+    this.removeAllListeners('connector')
   }
+
 }
 
 export class LoginConnector extends BaseConnector {
