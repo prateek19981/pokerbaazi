@@ -91,7 +91,7 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
           navigation.navigate('HomeTourneyDetails', {
             item: {
               status: item.status,
-              tourneyId: item.tournamentId,
+              tourneyId: item.tourneyId,
               serverId: item.serverId,
               gameType: item.gameType,
               serverUrl: item.serverUrl,

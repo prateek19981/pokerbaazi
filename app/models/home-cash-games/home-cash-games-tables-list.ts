@@ -55,19 +55,21 @@ export const HomeCashGamesTablesListModel = types
     getCashGameTableList: flow(function*(gameId: number, gameType: number, coinType: number, bigBlind: number) {
       self.isLoading = true
 
-      // const listener = (data) => {
-      //   self.setList(data)
-      // }
-
-      // self.env.lobbyConnector.once('cashGameTableListResponse', listener)
-
       const response = yield self.env.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
       self.setList(response)
 
-      // const unsubscribe = () => {
-      //   self.env.lobbyConnector.removeListener('cashGameTableListResponse', listener)
-      // }
-      // return unsubscribe
+      const listener = (event, data) => {
+        if (event === 'game-cash-game-table-list-response') {
+          self.setList(data)
+        }
+      }
+
+      self.env.lobbyConnector.on('mobx', listener)
+
+      const unsubscribe = () => {
+        self.env.lobbyConnector.removeListener('cashGameTableListResponse', listener)
+      }
+      return unsubscribe
     })
 
   }))

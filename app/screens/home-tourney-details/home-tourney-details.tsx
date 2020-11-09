@@ -61,7 +61,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const unsubscribe = useRef(null)
 
   const MainTourneyDetails = store.HomeTourneysDetails
-  const getTourneyDetails = MainTourneyDetails.getTourneyDetails
   const status = MainTourneyDetails.tourneyStatus
 
   const buttonDetails = Presets[status] && Presets[status]
@@ -108,9 +107,9 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
-      unsubscribe.current = await getTourneyDetails(
+      unsubscribe.current = await MainTourneyDetails.getTourneyDetails(
         item.tourneyId,
-        getServerId(item.serverId),
+        item.serverId,
         item.gameType,
         item.serverUrl,
       )

@@ -1,6 +1,6 @@
 import { LobbyConnector } from '../../connector'
 
-function processCashGameTableDetails(this: LobbyConnector, response) {
+function processCashGameTableDetails(this: LobbyConnector, response, isAutoResponse) {
   let data = []
 
   if (response && response.cashGameGroupTables) {
@@ -27,13 +27,13 @@ function processCashGameTableDetails(this: LobbyConnector, response) {
     )
   }
 
-  this.fireEvent('game-cash-game-table-list-response', data)
+  if (isAutoResponse) this.fireEvent('game-cash-game-table-list-response', data)
+  return data
 }
 
 async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coinType, bigBlind) {
 
   const session = this.getSession()
-
   const response: any = await this.emitAsync(
     'CashGameGroupTablesRequest', {
       bigBlind: bigBlind,
@@ -45,7 +45,9 @@ async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coin
     }
   )
 
-  processCashGameTableDetails.call(this, response.classObj)
+  const data = processCashGameTableDetails.call(this, response.classObj)
+
+  return data
 }
 
 export default {

@@ -95,14 +95,15 @@ export const HomeTourneyListModel = types
       self.list.clear()
     },
 
-    fetch: flow(function*() {
-      const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
-      // @ts-ignore
-      // self.setList(response)
-    }),
-
   }))
   .actions(self => ({
+    fetch: flow(function*() {
+      const result = yield self.env.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
+      self.setList(result)
+    }),
+  }))
+  .actions(self => ({
+
     subscribe: flow(function*() {
       self.isLoading = true
       self.isTimeoutError = false

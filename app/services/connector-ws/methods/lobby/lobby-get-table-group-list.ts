@@ -3,7 +3,6 @@ import { hash } from '@utils'
 
 export function parseCashGameGroupListData(this: LobbyConnector, response) {
   const result = []
-
   if (response && response.cashGameGroupingDetails) {
     // Todo: Field conversion.
     const source = response.cashGameGroupingDetails
@@ -48,9 +47,9 @@ export function parseTourneyGroupListData(this: LobbyConnector, response) {
           parentTournamentId: this.parseInt(tourney.parentTournamentId),
           tourneyId: this.parseInt(tourney.id),
           name: this.parseString(tourney.tournamentName),
-          startTime: this.parseString(tourney.tournamentStartTime),
-          regStartTime: this.parseString(tourney.regStartTime),
-          regEndTime: this.parseString(tourney.regEndTime),
+          startTime: this.parseInt(tourney.tournamentStartTime),
+          regStartTime: this.parseInt(tourney.regStartTime),
+          regEndTime: this.parseInt(tourney.regEndTime),
           serverUrl: this.parseString(tourney.serverURL),
           featured: this.parseBool(tourney.featured),
           isRebuy: this.parseBool(tourney.isRebuy),
@@ -94,11 +93,10 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
       userId: session.USER_ID
     }
   )
-
-  if (lobbyId === 1) processCashGameGroupListData.call(this, response.classObj)
-  else if (lobbyId === 2) processTourneyGroupListData.call(this, response.classObj)
-  else if (lobbyId === 10) processOfcGroupListData.call(this, response.classObj)
-
+  if (lobbyId === 1) return parseCashGameGroupListData.call(this, response.classObj)
+  else if (lobbyId === 2) return parseTourneyGroupListData.call(this, response.classObj)
+  else if (lobbyId === 10) return processOfcGroupListData.call(this, response.classObj)
+  return []
 }
 
 export default {

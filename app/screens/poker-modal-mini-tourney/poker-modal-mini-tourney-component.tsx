@@ -24,8 +24,6 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
   const { visible, onCloseModal } = props
   const store = useStores()
   const unsubscribe = useRef(null)
-  const MainTourneyDetails = store.HomeTourneysDetails
-  const getTourneyDetails = MainTourneyDetails.getTourneyDetails
   const pokerMiniTourneyModalRef = useRef(null)
 
   useImperativeHandle(ref, () => ({
@@ -36,7 +34,7 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
   useFocusEffect(() => {
     if (props.visible) {
       const task = InteractionManager.runAfterInteractions(async () => {
-        unsubscribe.current = await getTourneyDetails(tourneyId, serverId, gameType, serverUrl)
+        unsubscribe.current = await store.HomeTourneysDetails.getTourneyDetails(tourneyId, serverId, gameType, serverUrl)
       })
 
       return () => {

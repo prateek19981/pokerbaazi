@@ -54,7 +54,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
     await setTourneyRegistration(
       action,
       route.params.item.tourneyId,
-      getServerId(route.params.item.serverId),
+      route.params.item.serverId,
       route.params.item.gameType,
       route.params.item.serverUrl
     )

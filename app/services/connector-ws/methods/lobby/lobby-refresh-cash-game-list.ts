@@ -13,7 +13,7 @@ function processCashGameGroupListData(this: LobbyConnector, response) {
     for (const coinType of Object.keys(source)) {
       for (const gameId of Object.keys(source[coinType])) {
         for (const bigBlind of Object.keys(source[coinType][gameId])) {
-          const id = this.getId('card-', `${coinType}-${gameId}-${bigBlind}`)
+          const id = this.getId('card', `${coinType}-${gameId}-${bigBlind}`)
           data.cashGameGroupList.push({ id, ...source[coinType][gameId][bigBlind] })
         }
       }
