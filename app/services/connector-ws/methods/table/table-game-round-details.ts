@@ -16,10 +16,12 @@ function getHandStrengthDetails(this: TableConnector, response) {
     handStrength: '',
     timestamp: 0,
   }
+
   if (response && this.parseString(response.handStrength)) {
     data.handStrength = this.parseString(response.handStrength)
     data.timestamp = this.parseInt(response.timestamp)
   }
+
   return data
 }
 
@@ -28,10 +30,12 @@ function getDealerCardsDetails(this: TableConnector, response) {
     cards: [],
     timestamp: 0,
   }
+
   if (response && this.parseString(response.dealerCards)) {
     data.cards = util.splitCardsUtil.call(this, this.parseString(response.dealerCards))
     data.timestamp = this.parseInt(response.timestamp)
   }
+
   return data
 }
 
@@ -40,10 +44,12 @@ function getFlopValue(this: TableConnector, response) {
     flopValue: 'preFlop',
     timestamp: 0,
   }
+
   if (response) {
     data.flopValue = 'postFlop'
     data.timestamp = this.parseInt(response.timestamp)
   }
+
   return data
 }
 

@@ -59,7 +59,7 @@ export function parseTourneyGroupListData(this: LobbyConnector, response) {
           winTheButtons: this.parseBool(tourney.winTheButton),
           timerTournament: this.parseBool(tourney.timerTournament),
           bountyTournament: this.parseBool(tourney.bountyTournament),
-          winAmount: this.parseFloat(tourney.tournamentWinAmount),
+          winAmount: this.parseFloat(tourney.tournamentWinAmount)
         })
       })
     }
@@ -91,7 +91,7 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
       gameId: 0,
       gameType: gameType,
       sessionId: session.SESSION_ID,
-      userId: session.USER_ID,
+      userId: session.USER_ID
     }
   )
 

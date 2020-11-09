@@ -11,6 +11,7 @@ function getSitOutDetails(this: TableConnector, response) {
       sitOutNextBB: this.parseBool(response.sitOutCheckBox.sitOutNextBB),
       sitOutCash: this.parseBool(response.sitOutCheckBox.sitOutCash)
     }
+
     data.timestamp = this.parseInt(response.timestamp)
   }
 

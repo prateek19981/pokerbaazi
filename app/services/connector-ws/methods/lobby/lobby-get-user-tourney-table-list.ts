@@ -8,7 +8,7 @@ function processUserTourneyTableListHandler(this: LobbyConnector, response) {
 
   if (response && response.tableDetails) {
     data.timestamp = this.parseInt(response.timestamp)
-    response.tableDetails.forEach(table => !(table.maxPlayers > 8) &&
+    response.tableDetails.forEach(table => !(this.parseInt(table.maxPlayers) > 8) &&
       data.userTourneyTableList.push({
         id: this.getId('table', this.parseString(response.tableId)),
         roomId: this.parseInt(table.tableId),

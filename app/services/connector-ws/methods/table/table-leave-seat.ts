@@ -6,6 +6,7 @@ export function getUserLeaveSeatDetails(this: TableConnector, response, isAutoRe
   if (response) {
     data.seatId = this.parseInt(response.tableIndex)
     data.timestamp = this.parseInt(response.timestamp)
+
     if (!isAutoResponse) {
       data.isSeated = false
       data.isPlaying = false
@@ -34,7 +35,7 @@ async function leaveSeat(this: TableConnector, seatId) {
     },
     [{
       triggerAction: 'UserStandActionResponse',
-      processMethod: processLeaveSeat.bind(false),
+      processMethod: processLeaveSeat.bind(false)
     }]
   )
 }

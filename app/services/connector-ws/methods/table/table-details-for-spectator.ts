@@ -7,6 +7,7 @@ function getSeatIndices(this: TableConnector, response: any) {
     numberOfCards: 0,
     timestamp: 0
   }
+
   if (response && response.details) {
     const usersDetails: any = Object.values(response.details)
     for (const user of usersDetails) {
@@ -27,6 +28,7 @@ function getTableData(this: TableConnector, response: any) {
     tableDetails: {},
     timestamp: 0
   }
+
   if (response && response.details) {
     const tableDetails: any = {}
     tableDetails.dealerSeatId = util.getDealerSeatId.call(this, response.details)
@@ -35,6 +37,7 @@ function getTableData(this: TableConnector, response: any) {
       if (this.parseBool(user.sb)) tableDetails.smallBlindSeatId = this.parseInt(user.tableIndex)
       if (this.parseBool(user.bb)) tableDetails.bigBlindSeatId = this.parseInt(user.tableIndex)
     }
+
     data.tableDetails = data
     data.timestamp = this.parseInt(response.timestamp)
   }
@@ -47,6 +50,7 @@ function flopValueHandler(this: TableConnector, response: any) {
     flopValue: 'preFlop',
     timestamp: 0
   }
+
   if (response) { data.timestamp = this.parseInt(response.timestamp) }
   return data
 }
@@ -56,10 +60,12 @@ function getTotalPotInfo(this: TableConnector, response: any) {
     totalPotAmount: 0,
     timestamp: 0
   }
+
   if (response) {
     data.totalPotAmount = this.parseInt(response.totalPotAmount)
     data.timestamp = this.parseInt(response.timestamp)
   }
+
   return data
 }
 

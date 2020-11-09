@@ -2,6 +2,7 @@ import { TableConnector } from '../../connector'
 
 function getTopUpDetails(this: TableConnector, response) {
   const data: any = { timestamp: 0 }
+
   if (response) {
     data.addedChips = this.parseInt(response.addedChip)
     data.balance = this.parseInt(response.balance)
@@ -9,6 +10,7 @@ function getTopUpDetails(this: TableConnector, response) {
     data.seatId = this.parseInt(response.tableIndex)
     data.timestamp = this.parseInt(response.timestamp)
   }
+
   return data
 }
 

@@ -14,7 +14,7 @@ async function setWaitForBigBlindTurn(this: TableConnector, bbTarget) {
       roomId: this.roomId,
       gameType: this.gameType,
       bbTarget: bbTarget ? 1 : 0,
-      sessionId: session.SESSION_ID,
+      sessionId: session.SESSION_ID
     }
   )
 }

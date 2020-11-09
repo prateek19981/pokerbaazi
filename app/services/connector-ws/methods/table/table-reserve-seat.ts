@@ -14,7 +14,7 @@ function getReservedSeatDetails(this: TableConnector, response) {
     timestamp: 0
   }
 
-  if (response && this.parseInt(response.tableIndex) === requestedSeatId && this.parseBool(response.calledFromWaitList)) {
+  if (response && response.calledFromWaitList && this.parseInt(response.tableIndex) === requestedSeatId) {
     data.isReserved = !this.parseBool(response.message)
     data.reserveSeatActionMessage = this.parseString(response.message)
     data.balance = this.parseInt(response.balance)

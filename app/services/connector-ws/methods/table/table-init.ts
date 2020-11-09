@@ -24,8 +24,6 @@ function processInitDetails(this: TableConnector, response) {
 
     const playerStateChange = response.playerInGame ? { seatId: parseInt(response.tableIndex), status: 0 } : null
 
-    // FIXME: Remove all events below once integrated with poker-table-view model.
-
     this.fireEvent('game-seat-info', seatInfo)
     this.fireEvent('game-table-info', tableInfo)
     this.fireEvent('game-table-init-data', tableInitData)
@@ -39,6 +37,7 @@ function processInitDetails(this: TableConnector, response) {
     response.playerInGame && this.fireEvent('game-player-state-change', playerStateChange)
     response.timerResponse && this.fireEvent('game-show-spinner', timerDetails)
     response.sitOutCheckBox && this.fireEvent('game-sit-out-details', sitOutDetails)
+
     if (response.winnerResponse) {
       this.fireEvent('game-winner-info', winnerInfo)
       this.fireEvent('game-collect-table-chips', null)

@@ -13,6 +13,7 @@ function getPlayerNotes(this: TableConnector, response) {
         name: this.parseString(value.name)
       }
     }
+
     data.timestamp = this.parseInt(response.timestamp)
   }
 

@@ -103,17 +103,17 @@ function getWinnerDetails(this: TableConnector, response) {
       const profit = getActualWinAmount.call(this)[index] ? getActualWinAmount.call(this)[index] : getActualWinAmount.call(this)[0]
       const seatId = getSeatId.call(this, this.parseInt(id), response)
       winnerList.push({
-        seatId: seatId,
+        seatId,
         balance: getUserBalance.call(this, seatId),
         userBestHand: {
           userCards: getUserCards.call(this, this.parseInt(id), response),
           tableCards: response.dealerWinCards ? util.getBestHandOrTableCards.call(this, response, 'tableCards') : [],
           bestHandCards: response.dealerCards ? util.getBestHandOrTableCards.call(this, response, 'bestHandCards') : [],
           handRank: getHandRankAndInfo.call(this, 'handRank'),
-          handInfo: getHandRankAndInfo.call(this, 'handInfo'),
+          handInfo: getHandRankAndInfo.call(this, 'handInfo')
         },
         winAmountFromPot: getWinAmountFromPot.call(this)[index],
-        actualWinAmount: Math.round((this.parseInt(Math.abs(profit)) + Number.EPSILON) * 100) / 100,
+        actualWinAmount: Math.round((this.parseInt(Math.abs(profit)) + Number.EPSILON) * 100) / 100
       })
     })
 
@@ -124,8 +124,8 @@ function getWinnerDetails(this: TableConnector, response) {
       winnerDetails: {
         winnerList: winnerList,
         kickerCards: [],
-        winnersHandInfo: getWinType.call(this),
-      },
+        winnersHandInfo: getWinType.call(this)
+      }
     })
 
     data.winnerInfo = []
@@ -139,13 +139,15 @@ function getWinnerDetails(this: TableConnector, response) {
           winnerHandInfo: this.parseString(potWinnerDetails.winnerDetails.winnersHandInfo),
           userCards: user.userBestHand.userCards ? user.userBestHand.userCards : [],
           bestHandCards: user.userBestHand.bestHandCards ? user.userBestHand.bestHandCards : [],
-          winCards: user.userBestHand.tableCards ? user.userBestHand.tableCards : [],
+          winCards: user.userBestHand.tableCards ? user.userBestHand.tableCards : []
         })
       })
     })
+
     data.rit = this.parseBool(response.runItTwice)
     data.timestamp = this.parseInt(response.timestamp)
   }
+
   return data
 }
 
@@ -164,6 +166,7 @@ function getAutoMuckCards(this: TableConnector, response) {
         })
       }
     }
+
     data.timestamp = this.parseInt(response.timestamp)
   }
 
@@ -194,7 +197,7 @@ function getOpenCards(this: TableConnector, response) {
       data.cards.push({
         seatId: this.parseInt(info.seatId),
         userCards: info.userCards,
-        winCards: info.winCards,
+        winCards: info.winCards
       })
     })
 
@@ -202,7 +205,7 @@ function getOpenCards(this: TableConnector, response) {
       data.cards.push({
         seatId: this.parseInt(info.seatId),
         userCards: info.userCards,
-        winCards: [],
+        winCards: []
       })
     })
 
@@ -210,7 +213,7 @@ function getOpenCards(this: TableConnector, response) {
       data.cards.push({
         seatId: this.parseInt(info.seatId),
         userCards: info.cards,
-        winCards: [],
+        winCards: []
       })
     })
 

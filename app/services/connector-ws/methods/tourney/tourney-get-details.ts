@@ -45,7 +45,7 @@ function processMainTourneyDetails(this: TourneyConnector, response) {
       walletAmount: this.parseFloat(ele.walletAmount),
       userName: this.parseString(ele.userName),
       bountyAmount: parseFloat(ele.bountyAmount),
-      status: parseInt(ele.status),
+      status: parseInt(ele.status)
     }))
 
     const mainTourneyDetails: any = response.details
@@ -83,7 +83,7 @@ function processMainTourneyDetails(this: TourneyConnector, response) {
       minStake: this.parseInt(el.smallestStake),
       tourneyId: this.parseInt(el.tournamentId),
       tableId: this.parseInt(el.tableId),
-      tableName: this.parseString(el.tableName),
+      tableName: this.parseString(el.tableName)
     })))
 
     if (response.childTournamentDetails) {
@@ -97,7 +97,7 @@ function processMainTourneyDetails(this: TourneyConnector, response) {
         tourneyStartTime: this.parseString(ele.tournamentStartTime),
         serverUrl: this.parseString(ele.serverURL),
         serverId: this.parseInt(ele.serverId),
-        tourneyId: this.parseInt(ele.id),
+        tourneyId: this.parseInt(ele.id)
       }))
       data.satelliteTourneyCount = this.parseInt(response.childTournamentDetails.length)
     } else data.satelliteTourneyList = []
@@ -108,7 +108,7 @@ function processMainTourneyDetails(this: TourneyConnector, response) {
       data.winnerList = winnerList.map(ele => ({
         rank: this.parseInt(ele.rank),
         playerName: this.parseString(ele.userName),
-        winAmount: this.parseFloat(ele.prizeDetails),
+        winAmount: this.parseFloat(ele.prizeDetails)
       }))
     } else data.winnerList = null
 
@@ -125,14 +125,14 @@ function processMainTourneyDetails(this: TourneyConnector, response) {
         tourneyStartTime: this.parseString(response.parentTournamentDetails.tournamentStartTime),
         serverUrl: this.parseString(response.parentTournamentDetails.serverURL),
         serverId: this.parseInt(response.parentTournamentDetails.serverId),
-        tourneyId: this.parseInt(response.parentTournamentDetails.id),
+        tourneyId: this.parseInt(response.parentTournamentDetails.id)
       })
     }
 
     data.isUserRegistered = this.parseString(response.isRegisteredUser) === 'true'
     data.timestamp = this.parseInt(response.timestamp)
-
   }
+
   this.fireEvent('game-main-tourney-details-response', data)
 }
 

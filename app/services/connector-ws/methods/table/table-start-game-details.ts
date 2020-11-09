@@ -35,7 +35,7 @@ function getInitData(this: TableConnector, response) {
       // }
     }
 
-    if (response.autoPostBB || response.autoPostBB === 0) { (data.postBlindStatus = getPostBlindStatus.call(this, response)) }
+    if (this.parseBool(response.autoPostBB) || this.parseInt(response.autoPostBB) === 0) { (data.postBlindStatus = getPostBlindStatus.call(this, response)) }
 
     data.isPlaying = true
     data.timestamp = this.parseInt(response.timestamp)
@@ -57,6 +57,7 @@ function getNumberOfCards(this: TableConnector, gameType: number) {
 
 function getSeatIndices(this: TableConnector, response) {
   const data: any = { timestamp: 0 }
+
   if (response) {
     data.seatIndices = []
     const userInfo: any = Object.values(response.details)
@@ -75,6 +76,7 @@ function getSeatIndices(this: TableConnector, response) {
         }
       }
     }
+
     data.numberOfCards = getNumberOfCards.call(this, this.gameId)
     data.timestamp = this.parseInt(response.timestamp)
 
@@ -84,10 +86,12 @@ function getSeatIndices(this: TableConnector, response) {
 
 function getTotalPotInfo(this: TableConnector, response) {
   const data: any = { timestamp: 0 }
+
   if (response) {
     data.totalPotAmount = this.parseInt(response.totalPotAmount)
     data.timestamp = this.parseInt(response.timestamp)
   }
+
   return data
 }
 

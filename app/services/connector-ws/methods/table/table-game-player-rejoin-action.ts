@@ -6,10 +6,12 @@ function getPlayerState(this: TableConnector, response) {
     status: 1,
     timestamp: 0,
   }
+
   if (response) {
     data.seatId = this.parseInt(response.tableIndex)
     data.timestamp = this.parseInt(response.timestamp)
   }
+
   return data
 }
 
@@ -19,6 +21,7 @@ function getPostBlindStatus(this: TableConnector, response) {
     postBlindStatus: -1,
     timestamp: 0,
   }
+
   if (response) {
     let status
     if (!this.parseBool(response.autoPostBB)) status = 0

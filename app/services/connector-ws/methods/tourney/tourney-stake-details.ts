@@ -22,6 +22,7 @@ function processTourneyStakeDetails(this: TourneyConnector, response) {
         ante: this.parseInt(item.ante)
       }))
     }
+
     data.timestamp = this.parseInt(response.timestamp)
   }
 

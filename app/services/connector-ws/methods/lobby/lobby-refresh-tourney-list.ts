@@ -5,6 +5,7 @@ function processRefreshedTourneyList(this: LobbyConnector, response) {
     userTourneyList: [],
     timestamp: 0
   }
+
   if (response && response.roomRefreshList) {
     const source = response.roomRefreshList
 
@@ -19,6 +20,7 @@ function processRefreshedTourneyList(this: LobbyConnector, response) {
         })
       }
     }
+
     data.timestamp = this.parseInt(response.timestamp)
   }
 

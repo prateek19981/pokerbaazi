@@ -3,15 +3,18 @@ import { TableConnector } from '@services'
 
 function getUserTurnDetails(this: TableConnector, response) {
   const data: any = { timestamp: 0 }
+
   if (response) {
     data.currentTurnSeatId = this.parseInt(response.tableIndex)
     data.timestamp = this.parseInt(response.timestamp)
   }
+
   return data
 }
 
 function getAdvanceActionDetails(this: TableConnector, response) {
   const data: any = { timestamp: 0, userAdvanceTurnOptions: {} }
+
   if (response && response.playing) {
     if (!this.parseBool(response.showList)) return { userAdvanceTurnOptions: {} }
     const seatId = this.parseInt(response.tableIndex)
@@ -23,6 +26,7 @@ function getAdvanceActionDetails(this: TableConnector, response) {
     data.isPlaying = this.parseBool(response.playing)
     data.timestamp = this.parseInt(response.timestamp)
   }
+
   return data
 }
 

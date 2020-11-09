@@ -11,9 +11,10 @@ function processUserOpenTableList(this: LobbyConnector, response) {
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
-      serverUrl: this.parseString(table.serverURL),
+      serverUrl: this.parseString(table.serverURL)
     }))
   }
+
   return openTableList
 }
 
@@ -31,7 +32,7 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
       processMethod: processUserOpenTableList
     }, {
       triggerAction: 'OfcCashGamePlayedTablesResponse',
-      processMethod: processUserOpenTableList,
+      processMethod: processUserOpenTableList
     }]
   )
   const openTables = []
@@ -40,13 +41,15 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
   return openTables
 }
 
+// TODO: Ask BJ, can we remove below two triggerAction?
+
 export default {
   requestMethod: getUserOpenTableList,
   responseHandlers: [{
     triggerAction: 'CashGamePlayedTablesResponse',
-    processMethod: processUserOpenTableList,
+    processMethod: processUserOpenTableList
   }, {
     triggerAction: 'OfcCashGamePlayedTablesResponse',
-    processMethod: processUserOpenTableList,
+    processMethod: processUserOpenTableList
   }]
 }

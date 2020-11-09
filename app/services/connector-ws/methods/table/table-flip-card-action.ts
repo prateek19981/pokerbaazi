@@ -6,6 +6,7 @@ function processFlipCardsDetails(this: TableConnector, response) {
     cards: [],
     timestamp: 0
   }
+
   if (response && response.flipPlayerCards) {
     data.cards = Object.values(response.flipPlayerCards).map((user: any) => {
       return {
@@ -13,6 +14,7 @@ function processFlipCardsDetails(this: TableConnector, response) {
         seatId: this.parseInt(user.tableIndex)
       }
     })
+
     data.timestamp = this.parseInt(response.timestamp)
   }
 

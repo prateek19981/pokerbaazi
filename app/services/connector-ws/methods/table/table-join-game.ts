@@ -27,6 +27,7 @@ function getUserJoinData(this: TableConnector, response) {
     data.cards = null
     data.timestamp = this.parseInt(response.timestamp)
   }
+
   return data
 }
 
