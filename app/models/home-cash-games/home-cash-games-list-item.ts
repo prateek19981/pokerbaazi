@@ -8,6 +8,7 @@ export const HomeCashGamesListItemModel = types.model('HomeCashGamesListItemMode
   smallBlind: 0,
   playersCount: 0,
   minBuyIn: 0,
+  gameVariant: ''
 })
 
 export interface HomeCashGamesListItem extends Instance<typeof HomeCashGamesListItemModel> {}

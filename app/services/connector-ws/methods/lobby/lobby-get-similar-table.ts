@@ -16,7 +16,7 @@ function processSimilarTable(this: LobbyConnector, response) {
     }
   }
 
-  this.fireEvent('game-similar-table', data)
+  this.fireEvent('lobby-similar-table', data)
 }
 
 async function getSimilarTable(this: LobbyConnector, tableInfo: any) {

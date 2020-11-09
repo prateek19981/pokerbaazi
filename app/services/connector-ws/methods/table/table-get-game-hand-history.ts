@@ -1,5 +1,5 @@
 import { TableConnector } from '../../connector'
-import * as util from './utils'
+import * as util from '../../utils'
 
 function processGameHandHistoryDetails(this: TableConnector, response: any) {
   const data: any = { handStrengthDetails: {} }
@@ -20,7 +20,7 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
     }
   }
 
-  this.fireEvent('game-hand-history-response', data)
+  this.fireEvent('table-hand-history-response', data)
 }
 
 async function getGameHandHistory(this: TableConnector) {

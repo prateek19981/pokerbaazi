@@ -1,4 +1,4 @@
-import * as util from './utils'
+import * as util from '../../utils'
 import { TableConnector } from '@services'
 
 function getUserTurnDetails(this: TableConnector, response) {
@@ -31,9 +31,9 @@ function getAdvanceActionDetails(this: TableConnector, response) {
 }
 
 function processTimeRemainDetails(this: TableConnector, response) {
-  this.fireEvent('auto-show-spinner', util.getRemainingTimeUserTurn.call(this, response))
-  this.fireEvent('auto-user-turn-details', getUserTurnDetails.call(this, response))
-  this.fireEvent('auto-advance-player-action', getAdvanceActionDetails.call(this, response))
+  this.fireEvent('table-auto-show-spinner', util.getRemainingTimeUserTurn.call(this, response))
+  this.fireEvent('table-auto-user-turn-details', getUserTurnDetails.call(this, response))
+  this.fireEvent('table-auto-advance-player-action', getAdvanceActionDetails.call(this, response))
 }
 
 export default {

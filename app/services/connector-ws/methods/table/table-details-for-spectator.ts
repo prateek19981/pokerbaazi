@@ -1,4 +1,4 @@
-import * as util from './utils'
+import * as util from '../../utils'
 import { TableConnector } from '@services'
 
 function getSeatIndices(this: TableConnector, response: any) {
@@ -70,12 +70,12 @@ function getTotalPotInfo(this: TableConnector, response: any) {
 }
 
 function processSpectatorDetails(this: TableConnector, response) {
-  this.fireEvent('auto-seat-info', util.getSeatInfo.call(this, response))
-  this.fireEvent('auto-table-init-data', getTableData.call(this, response))
-  this.fireEvent('auto-deal-cards', getSeatIndices.call(this, response))
-  this.fireEvent('auto-pot-info', getTotalPotInfo.call(this, response))
-  this.fireEvent('auto-table-chips', util.getTableChipsDetails.call(this, response))
-  this.fireEvent('auto-flop-value', flopValueHandler.call(this, response))
+  this.fireEvent('table-auto-seat-info', util.getSeatInfo.call(this, response))
+  this.fireEvent('table-auto-table-init-data', getTableData.call(this, response))
+  this.fireEvent('table-auto-deal-cards', getSeatIndices.call(this, response))
+  this.fireEvent('table-auto-pot-info', getTotalPotInfo.call(this, response))
+  this.fireEvent('table-auto-table-chips', util.getTableChipsDetails.call(this, response))
+  this.fireEvent('table-auto-flop-value', flopValueHandler.call(this, response))
 }
 
 export default {

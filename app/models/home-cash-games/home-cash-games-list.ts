@@ -13,9 +13,6 @@ export const HomeCashGamesGroupsListModel = types
     isLoading: true,
     isTimeoutError: false,
   })
-  .volatile(self => ({
-    // list: [] as HomeCashGamesListItem[],
-  }))
   .views(self => ({
     get filteredList() {
       const filteredListData = self.list.filter(item => {
@@ -29,7 +26,6 @@ export const HomeCashGamesGroupsListModel = types
       return filteredListData
     },
 
-    getGameVariant(gameId) { return self.env.lobbyConnector.getGameVariant(String(gameId)).toUpperCase() },
   }))
   .actions(self => ({
     setList: list => {
@@ -41,7 +37,7 @@ export const HomeCashGamesGroupsListModel = types
 
     clearList: () => {
       self.list.clear()
-    },
+    }
 
   })).actions(self => ({
     fetch: flow(function*() {

@@ -68,19 +68,19 @@ function getPlayerStateOnReserve(this: TableConnector, response) {
 }
 
 function processReserveSeatAction(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'auto' : 'game'
+  const eventType = isAutoResponse ? 'table-auto' : 'table'
   this.fireEvent(`${eventType}-reserve-seat`, getReservedSeatDetails.call(this, response))
   this.fireEvent(`${eventType}-player-state-change`, getPlayerStateOnReserve.call(this, response))
   // this.fireEvent(`${eventType}-auto-post-big-blind`, getAutoPostBBDetails.call(this, response))
 }
 
 function processUserReservedTimerAction(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'auto' : 'game'
+  const eventType = isAutoResponse ? 'table-auto' : 'table'
   this.fireEvent(`${eventType}-reserved-timer-action`, response)
 }
 
 function processUserReserveCancellation(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'auto' : 'game'
+  const eventType = isAutoResponse ? 'table-auto' : 'table'
   this.fireEvent(`${eventType}-cancel-reserved-seat`, cancelReservedSeat.call(this, response))
   this.fireEvent(`${eventType}-player-state-change`, getPlayerStateOnCancellation.call(this, response))
 }

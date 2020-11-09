@@ -62,7 +62,7 @@ enum lobbyId {
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
-  const { gameId } = item || {}
+  const { gameId, gameVariant } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -72,7 +72,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const getCashGameTableList = store.HomeCashGamesTables.getCashGameTableList
 
   const badgeColors = gameId && Presets[gameId]
-  const gameVariant = gameId ? store.HomeCashGamesTables.getGameVariant(gameId) : ' '
   const scrollViewRef = React.useRef(null)
 
   const buttons = useRef(arrFilters.map(({ key }) => new Animated.Value(filters[key] ? 1 : 0))).current

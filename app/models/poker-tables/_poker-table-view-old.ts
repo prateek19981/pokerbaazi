@@ -63,6 +63,7 @@ const pokerTableVolatile = (self) => ({
   handStrengthDetails: {},
   postBlindStatus: 0,
   waitingListUserIds: [],
+  gameVariant: ''
   // chatMessageDetails: [],
 
 })
@@ -533,7 +534,7 @@ const pokerTableViewActions = (self) => ({
 const pokerTableViews = (self) => ({
 
   // FIXME: Initialize field in the constructor
-  get gameVariant() { return self.c.getGameVariant(String(self.id.gameId)).toUpperCase() },
+  get gameVariant() { return self.gameVariant },
 
   get useBigBlindFormat() { return self.rootStore.PokerModals.getPokerTableSettings.useBigBlindFormat },
 

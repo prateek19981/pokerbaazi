@@ -2,7 +2,7 @@ import { TourneyConnector } from '../../connector'
 
 function processReJoinTable(this: TourneyConnector, response) {
   // TODO : Needs to be add processing logic.
-  this.fireEvent('game-re-join-table', response)
+  this.fireEvent('tourney-re-join-table', response)
 }
 
 async function reJoinTable(this: TourneyConnector, tourneyId, gameType) {
