@@ -230,16 +230,16 @@ function getOpenCards(this: TableConnector, response) {
   const data: any = { timestamp: 0, cards: [] }
   if (response) {
     const { userCards } = getAutoMuckCards.call(this, response)
-    const { winnerInfo } = getWinnerDetails.call(this, response)
+    // const { winnerInfo } = getWinnerDetails.call(this, response)
     const showCards = getUserShowCards.call(this, response)
 
-    winnerInfo.forEach(info => {
-      data.cards.push({
-        seatId: this.parseInt(info.seatId),
-        userCards: info.userCards,
-        winCards: info.winCards
-      })
-    })
+    // winnerInfo.forEach(info => {
+    //   data.cards.push({
+    //     seatId: this.parseInt(info.seatId),
+    //     userCards: info.userCards,
+    //     winCards: info.winCards
+    //   })
+    // })
 
     userCards.forEach(info => {
       data.cards.push({
