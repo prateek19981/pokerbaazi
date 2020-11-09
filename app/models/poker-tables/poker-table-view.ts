@@ -30,10 +30,6 @@ const pokerTableInitState = (self) => ({
 
 const pokerTableGameState = (self) => ({
 
-  testValue: '',
-  testArray: [],
-  testObject: {},
-
   // Table event queue
   eventQueue: [],
 
@@ -70,20 +66,7 @@ const pokerTableGameState = (self) => ({
 
 const pokerTableModelHooks = (self) => ({
 
-  fireEvent: (event, params) => {
-    return self.emit('model', event, params)
-  },
-
-  attachEventHandler: (eventHandler: (event: string, params: any) => void) => {
-    self.connector.on('model', eventHandler)
-  },
-
-  detachEventHandler: () => {
-    self.connector.removeAllListeners('model')
-  },
-
-  // We have to use 'afterAttach' instead of 'afterCreate' to use the 'self.env'
-  afterAttach: flow(function*() {
+  afterCreate: flow(function*() {
 
     self.connector = self.env.getTableConnector(
       self.gameType,
@@ -105,13 +88,6 @@ const pokerTableModelHooks = (self) => ({
       self.setConnected(false)
       self.setInitialized(false)
       self.setHideBlocker(false)
-    })
-
-    self.connector.attachEventHandler((event, params) => {
-      console.log('Model received an event: ', event, params)
-      // applyPatch(self, params) // Apply updates
-      self.applyPatch(params)
-      self.fireEvent(event, params) // Pass through
     })
 
     self.connector.connect()
@@ -167,13 +143,6 @@ const pokerTableModelHooks = (self) => ({
 
 const pokerTableSetActions = (self) => ({
 
-  testChangeValue: () => { self.testValue = Date.now() + '' },
-  testChangeArray: () => { self.testArray.push(Date.now()) },
-  testChangeObject: () => { self.testObject[Date.now()] = Date.now() },
-
-  connect: () => {
-    self.connector.connect()
-  },
   setConnected: (value: boolean) => {
     self.connected = value
   },

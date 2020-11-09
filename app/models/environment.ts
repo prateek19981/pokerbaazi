@@ -27,6 +27,7 @@ export class Environment {
 
   getLobbyConnector(sessionData) {
     if (!this.lobbyConnector && sessionData.SESSION_ID) {
+      console.log('Creatign a lobby instance!')
       this.lobbyConnector = new LobbyConnector(config, sessionData)
     }
     return this.lobbyConnector
