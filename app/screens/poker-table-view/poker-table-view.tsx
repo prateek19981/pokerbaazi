@@ -11,7 +11,7 @@ import { PokerTableViewProps } from './poker-table-view.props'
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
-import { useGameEvents } from './import/use-game-events'
+import { _useGameEventsOld } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 
 const PERIMETER_POINTS_COUNT = 500
@@ -45,7 +45,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const points = useGamePoints(table)
   const modals = useGameModals(table)
   const blocks = useGameBlocks(table, points)
-  const events = useGameEvents(table, points, blocks)
+  const events = _useGameEventsOld(table, points, blocks)
   const tests = useGameTests(table, points, modals)
 
   const handleHandHistory = useCallback(() => {
@@ -134,9 +134,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
   }, [table.isTableReady, table.shouldQueueEvents])
 
-  // FIXME: After maximizing or reconnection it should say 'Reconnecting'
-  // FIXME: Should NOT forcefully disconnect socket after minimize
-
   useEffect(() => {
     if (!store.isAppMinimized) {
       if (!table.connected && !table.initialized && table.spawnBlocks) {
@@ -178,4 +175,5 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       {tests.renderButtons()}
     </View>
   )
+
 })
