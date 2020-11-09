@@ -20,7 +20,7 @@ async function gameCheckAction(this: TableConnector) {
     },
     [{
       triggerAction: 'UserButtonActionResponse:Check',
-      processMethod: processUserCheckAction.bind(false)
+      processMethod: processUserCheckAction
     }]
   )
 
@@ -30,6 +30,6 @@ export default {
   requestMethod: gameCheckAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Check',
-    processMethod: processUserCheckAction.bind(true)
+    processMethod: processUserCheckAction
   }]
 }

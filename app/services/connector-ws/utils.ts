@@ -244,10 +244,13 @@ export function getPotInfo(this: TableConnector, response: any) {
 }
 
 export function getWaitingList(this: TableConnector, response: any) {
-  return {
-    waitingListUserIds: response.waitingListUserId.map(item => this.parseInt(item)),
-    waitingListEnabled: this.parseBool(response.waitingListButton)
+  if (response && response.waitingListUserId) {
+    return {
+      waitingListUserIds: response.waitingListUserId.map(item => this.parseInt(item)),
+      waitingListEnabled: this.parseBool(response.waitingListButton)
+    }
   }
+  return {}
 }
 
 export function getCards(this: TableConnector, cards: any) {
@@ -594,7 +597,8 @@ export function getWinnerDetails(this: TableConnector, response) {
   if (response && response.winnerResponse) {
     const source = response.winnerResponse
     const winnersInfo = []
-    const winningUserId = (this.parseString(source.userId) + this.parseString(source.userIdRit)).split('|')
+    const winningUserId = this.parseString(response.userId).split('|')
+    winningUserId.push(...this.parseString(response.userIdRit).split('|'))
 
     data.winnerInfo = winningUserId.map((userId, index) => {
       const { seatId, balance, userCards } = getWinnerInfo.call(this, this.parseInt(userId), source)

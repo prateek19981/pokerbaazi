@@ -31,7 +31,7 @@ async function topUpUserChips(this: TableConnector, topUpAmount) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'TopupResponse',
-      processMethod: processTopUpDetails.bind(false)
+      processMethod: processTopUpDetails
     }]
   )
 }
@@ -40,6 +40,6 @@ export default {
   requestMethod: topUpUserChips,
   responseHandlers: [{
     triggerAction: 'TopupResponse',
-    processMethod: processTopUpDetails.bind(true)
+    processMethod: processTopUpDetails
   }]
 }

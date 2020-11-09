@@ -36,7 +36,7 @@ async function userSitOut(this: TableConnector, sitOut, type) {
       sessionId: session.SESSION_ID
     }, [{
       triggerAction: 'SitOutResponse',
-      processMethod: processSitOutDetails.bind(false)
+      processMethod: processSitOutDetails
     }]
   )
 }
@@ -45,6 +45,6 @@ export default {
   requestMethod: userSitOut,
   responseHandlers: [{
     triggerAction: 'SitOutResponse',
-    processMethod: processSitOutDetails.bind(true)
+    processMethod: processSitOutDetails
   }]
 }

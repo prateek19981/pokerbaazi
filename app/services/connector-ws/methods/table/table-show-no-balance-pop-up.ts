@@ -28,7 +28,7 @@ async function showNoBalancePopUp(this: TableConnector) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'BurstPopupResponse',
-      processMethod: processBurstPopup.bind(false)
+      processMethod: processBurstPopup
     }]
   )
 }
@@ -37,6 +37,6 @@ export default {
   requestMethod: showNoBalancePopUp,
   responseHandlers: [{
     triggerAction: 'BurstPopupResponse',
-    processMethod: processBurstPopup.bind(true)
+    processMethod: processBurstPopup
   }]
 }

@@ -28,7 +28,7 @@ async function sendSmiley(this: TableConnector, smileyId) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'SmilyResponse',
-      processMethod: processShowSmiley.bind(false)
+      processMethod: processShowSmiley
     }]
   )
 }
@@ -37,6 +37,6 @@ export default {
   requestMethod: sendSmiley,
   responseHandlers: [{
     triggerAction: 'SmilyResponse',
-    processMethod: processShowSmiley.bind(true)
+    processMethod: processShowSmiley
   }]
 }

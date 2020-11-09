@@ -22,7 +22,7 @@ async function gameCallAction(this: TableConnector) {
     },
     [{
       triggerAction: 'UserButtonActionResponse:Call',
-      processMethod: processUserCallAction.bind(false)
+      processMethod: processUserCallAction
     }]
   )
 }
@@ -31,6 +31,6 @@ export default {
   requestMethod: gameCallAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Call',
-    processMethod: processUserCallAction.bind(true)
+    processMethod: processUserCallAction
   }]
 }

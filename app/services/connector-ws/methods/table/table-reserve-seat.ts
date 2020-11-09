@@ -100,13 +100,13 @@ async function reserveSeat(this: TableConnector, seatId, reserve) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'UserSeatActionResponse:reservedaction',
-      processMethod: processReserveSeatAction.bind(false)
+      processMethod: processReserveSeatAction
     }, {
       triggerAction: 'UserSeatActionResponse:reservedcancelaction',
-      processMethod: processUserReserveCancellation.bind(false)
+      processMethod: processUserReserveCancellation
     }, {
       triggerAction: 'UserSeatActionResponse:reservedtimeraction',
-      processMethod: processUserReservedTimerAction.bind(false)
+      processMethod: processUserReservedTimerAction
     }]
   )
 }
@@ -114,12 +114,12 @@ export default {
   requestMethod: reserveSeat,
   responseHandlers: [{
     triggerAction: 'UserSeatActionResponse:reservedaction',
-    processMethod: processReserveSeatAction.bind(true)
+    processMethod: processReserveSeatAction
   }, {
     triggerAction: 'UserSeatActionResponse:reservedcancelaction',
-    processMethod: processUserReserveCancellation.bind(true)
+    processMethod: processUserReserveCancellation
   }, {
     triggerAction: 'UserSeatActionResponse:reservedtimeraction',
-    processMethod: processUserReservedTimerAction.bind(true)
+    processMethod: processUserReservedTimerAction
   }]
 }

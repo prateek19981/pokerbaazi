@@ -153,7 +153,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       if (handlerMethod && handlerMethod.responseHandlers) {
         for (const handler of handlerMethod.responseHandlers) {
           if (action === handler.triggerAction) {
-            handler.processMethod && handler.processMethod.call(this, json.classObj)
+            handler.processMethod && handler.processMethod.call(this, json.classObj, true)
           }
         }
       }
@@ -180,10 +180,10 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
           ...params,
         })
 
-        socket.on('error', data => this.fireEvent('error', data) || reject(data))
-        socket.on('connect', data => this.fireEvent('connected', data) || resolve(socket))
-        socket.on('reconnect', data => this.fireEvent('reconnect', data))
-        socket.on('disconnect', data => this.fireEvent('disconnect', data))
+        socket.on('error', data => this.emit('error', data) || reject(data))
+        socket.on('connect', data => this.emit('connected', data) || resolve(socket))
+        socket.on('reconnect', data => this.emit('reconnect', data))
+        socket.on('disconnect', data => this.emit('disconnect', data))
         socket.on('response', data => this.handleAutoResponse(data))
 
         this._socket = socket
@@ -209,7 +209,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
         const responseHandler = (event, data) => {
           this._pendingResponses[event.triggerAction] = false
-          const eventResponse = event.processMethod && event.processMethod.call(this, data)
+          const eventResponse = event.processMethod && event.processMethod.call(this, data, false)
           if (eventResponse) {
             cumulativeResponse[event.triggerAction] = eventResponse
           }
