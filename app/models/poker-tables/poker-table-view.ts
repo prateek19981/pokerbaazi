@@ -28,16 +28,11 @@ const pokerTableInitState = (self) => ({
   queueEvents: true,
 })
 
-this.fireEvent('table-update', {
-  gameTitle: 'New title'
-})
-
-this.fireEvent('table-update', {
-  gameNumberOfSeats: 5,
-  gameNumberOfCards: 4,
-})
-
 const pokerTableGameState = (self) => ({
+
+  testValue: '',
+  testArray: [],
+  testObject: {},
 
   // Table event queue
   eventQueue: [],
@@ -152,6 +147,18 @@ const pokerTableModelHooks = (self) => ({
 })
 
 const pokerTableSetActions = (self) => ({
+
+  testChangeValue: () => {
+    self.testValue = Date.now() + ''
+  },
+
+  testChangeArray: () => {
+    self.testArray.push(Date.now())
+  },
+
+  testChangeObject: () => {
+    self.testObject['key-' + Date.now()] = (Date.now())
+  },
 
   setConnected: (value: boolean) => {
     self.connected = value

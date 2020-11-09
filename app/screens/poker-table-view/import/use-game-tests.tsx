@@ -46,14 +46,16 @@ const styles = StyleSheet.create({
 
 export const useGameTests = (table, points, modals) => {
 
-  const test = () => {
-    console.log('Test works!')
-  }
+  const testValue = useCallback(() => table.testChangeValue(), [])
+  const testArray = useCallback(() => table.testChangeArray(), [])
+  const testObject = useCallback(() => table.testChangeObject(), [])
 
   const renderButtons = useCallback(() => (
     <>
       <View style={styles.TestButtonsContainer}>
-        <Button buttonStyle={styles.TestButton} onPress={test} title="TEST"/>
+        <Button buttonStyle={styles.TestButton} onPress={testValue} title="Test Value" />
+        <Button buttonStyle={styles.TestButton} onPress={testArray} title="Test Array" />
+        <Button buttonStyle={styles.TestButton} onPress={testObject} title="Test Object" />
       </View>
     </>
   ), [])
