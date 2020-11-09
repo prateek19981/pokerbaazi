@@ -49,6 +49,10 @@ export const useGameTests = (table, points, modals) => {
   const testValue = useCallback(() => table.testChangeValue(), [])
   const testArray = useCallback(() => table.testChangeArray(), [])
   const testObject = useCallback(() => table.testChangeObject(), [])
+  const testInit = useCallback(async () => {
+    const result = await table.c.init()
+    console.log('Init result: ', JSON.stringify(result))
+  }, [])
 
   const renderButtons = useCallback(() => (
     <>
@@ -56,6 +60,7 @@ export const useGameTests = (table, points, modals) => {
         <Button buttonStyle={styles.TestButton} onPress={testValue} title="Test Value" />
         <Button buttonStyle={styles.TestButton} onPress={testArray} title="Test Array" />
         <Button buttonStyle={styles.TestButton} onPress={testObject} title="Test Object" />
+        <Button buttonStyle={styles.TestButton} onPress={testInit} title="Test Init" />
       </View>
     </>
   ), [])
