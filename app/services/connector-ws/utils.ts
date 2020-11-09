@@ -494,8 +494,8 @@ function getSeatId(this: TableConnector, playerId, response) {
 
 function getWinnerInfo(this: TableConnector, playerId, response) {
   if (response && (response.otherDetails || response.otherDetailsRit)) {
-    const userInfo: any = response.otherDetails || {}
-    const userInfoRit: any = response.otherDetailsRit || {}
+    const userInfo: any = Object.values(response.otherDetails) || []
+    const userInfoRit: any = Object.values(response.otherDetailsRit) || []
 
     for (const user of userInfo) {
       if (playerId === this.parseInt(userInfo.userId)) {
@@ -591,19 +591,28 @@ function getWinType(this: TableConnector, response) {
   return null
 }
 
+function getConcatedRitValues(this: TableConnector, value, ritValue) {
+  if (value) {
+    const result = this.parseString(value) ? this.parseString(value).split('|') : []
+    const resultRit = this.parseString(ritValue) ? this.parseString(ritValue).split('|') : []
+    return [...result, ...resultRit]
+  }
+
+  return []
+}
+
 export function getWinnerDetails(this: TableConnector, response) {
   const data: any = { timestamp: 0, winnerInfo: [] }
 
   if (response && response.winnerResponse) {
     const source = response.winnerResponse
     const winnersInfo = []
-    const winningUserId = this.parseString(response.userId).split('|')
-    winningUserId.push(...this.parseString(response.userIdRit).split('|'))
+    const winningUserId = getConcatedRitValues.call(this, response.userId, response.userIdRit)
 
     data.winnerInfo = winningUserId.map((userId, index) => {
       const { seatId, balance, userCards } = getWinnerInfo.call(this, this.parseInt(userId), source)
-      const profit = (this.parseString(source.gameProfit) + this.parseString(source.gameProfitRit)).split('|')[seatId]
-      const winAmount = (this.parseString(source.winAmountNoRake) + this.parseString(source.winAmountNoRakeRit)).split('|')[seatId]
+      const profit = getConcatedRitValues.call(this, response.gameProfit, response.gameProfitRit)[index] || 0
+      const winAmount = getConcatedRitValues.call(this, response.winAmountNoRake, response.winAmountNoRakeRit)[index] || 0
       const bestHandCards = getBestHandOrTableCards.call(this, source, 'bestHandCards')
       const winCards = getBestHandOrTableCards.call(this, source, 'tableCards')
       const winnerHandInfo = getWinType.call(this, source)

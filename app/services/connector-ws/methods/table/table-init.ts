@@ -80,7 +80,7 @@ async function init(this: TableConnector) {
     }
   )
 
-  processInitDetails.call(this, response)
+  processInitDetails.call(this, response.classObj)
 }
 
 export default {

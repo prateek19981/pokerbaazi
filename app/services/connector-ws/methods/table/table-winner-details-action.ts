@@ -26,8 +26,8 @@ function getWinnerBalance(this: TableConnector, response) {
 
 function getSeatId(this: TableConnector, playerId, response) {
   if (response && (response.otherDetails || response.otherDetailsRit)) {
-    const userInfo: any = response.otherDetails || {}
-    const userInfoRit: any = response.otherDetailsRit || {}
+    const userInfo: any = Object.values(response.otherDetails) || []
+    const userInfoRit: any = Object.values(response.otherDetailsRit) || []
 
     for (const user of userInfo) {
       if (playerId === this.parseInt(userInfo.userId)) {
@@ -58,18 +58,27 @@ function getWinType(this: TableConnector, response) {
   return null
 }
 
+function getConcatedRitValues(this: TableConnector, value, ritValue) {
+  if (value) {
+    const result = this.parseString(value) ? this.parseString(value).split('|') : []
+    const resultRit = this.parseString(ritValue) ? this.parseString(ritValue).split('|') : []
+    return [...result, ...resultRit]
+  }
+
+  return []
+}
+
 function getWinnerDetails(this: TableConnector, response) {
   const data: any = { timestamp: 0, winnerInfo: [] }
 
   if (response) {
     const winnersInfo = []
-    const winningUserId = this.parseString(response.userId).split('|')
-    winningUserId.push(...this.parseString(response.userIdRit).split('|'))
+    const winningUserId = getConcatedRitValues.call(this, response.userId, response.userIdRit)
 
     data.winnerInfo = winningUserId.map((userId, index) => {
       const { seatId, balance, userCards } = getSeatId.call(this, this.parseInt(userId), response)
-      const profit = (this.parseString(response.gameProfit) + this.parseString(response.gameProfitRit)).split('|')[seatId]
-      const winAmount = (this.parseString(response.winAmountNoRake) + this.parseString(response.winAmountNoRakeRit)).split('|')[seatId]
+      const profit = getConcatedRitValues.call(this, response.gameProfit, response.gameProfitRit)[index] || 0
+      const winAmount = getConcatedRitValues.call(this, response.winAmountNoRake, response.winAmountNoRakeRit)[index] || 0
       const bestHandCards = util.getBestHandOrTableCards.call(this, response, 'bestHandCards')
       const winCards = util.getBestHandOrTableCards.call(this, response, 'tableCards')
       const winnerHandInfo = getWinType.call(this, response)
@@ -268,8 +277,7 @@ function getOpenCards(this: TableConnector, response) {
 function processWinnerDetails(this: TableConnector, response) {
   this.fireEvent('table-auto-collect-table-chips', null)
   this.fireEvent('table-auto-winner-balance', getWinnerBalance.call(this, response))
-  // this.fireEvent('table-auto-winner-info', getWinnerDetails.call(this, response))
-  // this.fireEvent('table-auto-auto-muck-cards', getAutoMuckCards.call(this, response))
+  this.fireEvent('table-auto-winner-info', getWinnerDetails.call(this, response))
   this.fireEvent('table-auto-open-cards', getOpenCards.call(this, response))
 }
 

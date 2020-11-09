@@ -284,6 +284,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public fireEvent(event, params) {
+    params && console.log(event, JSON.stringify(params))
     return this.emit('connector', event, params)
   }
 
