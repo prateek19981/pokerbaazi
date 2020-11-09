@@ -1,16 +1,26 @@
 import { LobbyConnector } from '../../connector'
 import { hash } from '@utils'
+import { getGameVariant } from '../../utils'
 
 export function parseCashGameGroupListData(this: LobbyConnector, response) {
   const result = []
   if (response && response.cashGameGroupingDetails) {
-    // FIXME: Field conversion.
     const source = response.cashGameGroupingDetails
     for (const coinType of Object.keys(source)) {
       for (const gameId of Object.keys(source[coinType])) {
         for (const bigBlind of Object.keys(source[coinType][gameId])) {
           const id = this.getId('card', `${coinType}-${gameId}-${bigBlind}`)
-          result.push({ id, ...source[coinType][gameId][bigBlind] })
+          const tableInfo = source[coinType][gameId][bigBlind]
+          result.push({
+            id,
+            gameId: this.parseInt(gameId),
+            coinType: this.parseInt(coinType),
+            bigBlind: this.parseInt(bigBlind),
+            smallBlind: this.parseInt(tableInfo.smallBlind),
+            playersCount: this.parseInt(tableInfo.playersCount),
+            minBuyIn: this.parseInt(tableInfo.minBuyIn),
+            gameVariant: getGameVariant(this.parseString(gameId))
+          })
         }
       }
     }
