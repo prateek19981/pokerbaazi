@@ -22,9 +22,13 @@ import { HandDetail, HandSummary, CustomisedTabBar, HandDetailProps } from './co
 import LeftArrowIcon from './assets/left-arrow.svg'
 import RightArrowIcon from './assets/right-arrow.svg'
 import { Device } from '@utils'
+import { translate } from '../../i18n'
 
 export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
+
   const store = useStores()
+  const table = store.PokerTables.getActiveTable()
+
   const tabsRef = useRef([]).current
   const activeTabIndex = useRef(0)
   const handStrengthDetailsRef = useRef({})
@@ -119,7 +123,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
               <View style={styles.StakeContainer} >
                 <TextInput editable={false} style={styles.StakeText}>Stakes </TextInput>
                 <TextInput editable={false} style={styles.IdText}>
-                  {`(${props.smallBlind}/${props.bigBlind} ${props.gameVariant})`}
+                  ({props.smallBlind}/{props.bigBlind} {translate(`gameVariants.variant-${table.gameId}`).toUpperCase()})
                 </TextInput>
               </View>
               <View style={styles.IdContainer}>

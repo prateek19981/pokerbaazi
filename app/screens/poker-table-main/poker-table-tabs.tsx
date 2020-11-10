@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef } from 'react'
 import { TabsProps } from './poker-table-tabs.props'
 import { styles } from './poker-table-tabs.styles'
 import { PokerTableView } from './../../models/poker-tables/poker-table-view'
-
+import { translate } from '../../i18n'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import Reanimated, {
@@ -131,7 +131,7 @@ export const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props
                 ))}
               </View>
             ) : (
-              <Text style={styles.PokerTableTabsButtonTitle}>{table.gameVariant}</Text>
+              <Text style={styles.PokerTableTabsButtonTitle}>{translate(`gameVariants.variant-${table.gameId}`).toUpperCase()}</Text>
             )}
           </TouchableOpacity>
         )

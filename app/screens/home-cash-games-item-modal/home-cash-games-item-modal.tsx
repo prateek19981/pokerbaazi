@@ -22,6 +22,7 @@ import Features from './assets/features-icon.svg'
 import Rit from './assets/rit-icon.svg'
 
 import { colors, Icon } from '@theme'
+import { translate } from '../../i18n/translate'
 
 const arrFilters = [
   { title: 'Heads Up', key: 'headsUp' },
@@ -44,7 +45,7 @@ enum lobbyId {
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
-  const { gameId, gameVariant } = item || {}
+  const { gameId } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -96,7 +97,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{`${gameVariant.toUpperCase()}`}</Text>
+      <Text style={styles.TitleText}>{translate(`gameVariants.variant-${gameId}`).toUpperCase()}</Text>
     </View>
   )
 

@@ -8,6 +8,7 @@ import { Text } from 'react-native'
 import { CashierMain, LobbyDrawer, LobbyExploreStub, LobbyHome, LobbyMoreStub, LobbyRewardsStub } from '../screens'
 
 import { colors } from '@theme'
+import { BottomTabBarOptions } from '@react-navigation/bottom-tabs/src/types'
 
 const screenWidth = Device.screenWidth
 
@@ -79,10 +80,15 @@ const LobbyDrawerNavigator = () => {
     <Drawer.Navigator
       drawerStyle={drawerStyle}
       drawerContentOptions={drawerContentOptions}
-      drawerContent={props => <LobbyDrawer/>}
-      drawerType={'back'}
+      drawerContent={props => <LobbyDrawer />}
+      drawerType={'front'}
+      openByDefault={false}
     >
-      <Drawer.Screen name="lobby-drawer" component={LobbyTabsNavigator}/>
+      <Drawer.Screen
+        name="lobby-drawer"
+        component={LobbyTabsNavigator}
+        options={{headerShown: false}}
+      />
     </Drawer.Navigator>
   )
 }

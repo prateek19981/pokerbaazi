@@ -5,5 +5,4 @@ export interface TabsProps {
   handleOpenTable?: (route: any) => void
   handleJoinSimilarTable?: () => void
   onActiveScreenChange?: (activeScreens: number[]) => void
-  gameVariant?: string
 }

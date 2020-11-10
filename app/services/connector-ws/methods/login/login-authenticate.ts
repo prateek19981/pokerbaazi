@@ -20,7 +20,7 @@ async function authenticate(this: LoginConnector, username, password) {
   )
 
   // Exceptional case - should return value
-  return response
+  return response.classObj ? response.classObj : null
 
 }
 

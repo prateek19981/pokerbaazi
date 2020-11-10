@@ -1,5 +1,4 @@
 import { LobbyConnector } from '../../connector'
-import { getGameVariant } from '../../utils'
 
 function processCashGameTableDetails(this: LobbyConnector, response, isAutoResponse) {
   let data = []
@@ -24,7 +23,6 @@ function processCashGameTableDetails(this: LobbyConnector, response, isAutoRespo
         smallBlind: this.parseInt(response.smallBlind),
         bigBlind: this.parseInt(response.bigBlind),
         lobbyId: this.parseInt(response.lobbyId),
-        gameVariant: getGameVariant(this.parseString(table.gameId))
       })
     )
   }

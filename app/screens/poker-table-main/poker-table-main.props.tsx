@@ -8,7 +8,6 @@ export interface PokerTableMainProps {
         tourneyId?: number
         gameType?: number
         lobbyId?: number
-        gameVariant?: string
         serverUrl?: string
         isFromTourney?: false
       }[]

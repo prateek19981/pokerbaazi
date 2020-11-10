@@ -7,6 +7,7 @@ import React, { forwardRef, FunctionComponent as Component, memo, useImperativeH
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { translate } from '../../i18n'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips.png')
@@ -27,7 +28,7 @@ export const PokerModalTopupComponent = memo(
     const store = useStores()
     const navigation = useNavigation()
     const table = store.PokerTables.getActiveTable()
-    const { smallBlind, bigBlind, gameVariant } = table || {}
+    const { smallBlind, bigBlind } = table || {}
 
     const topUpRef = useRef(null)
     const inputRef = useRef<TextInput>(null)
@@ -170,7 +171,7 @@ export const PokerModalTopupComponent = memo(
                 <Image source={chips} />
                 <Text style={styles.Title}>
                   {smallBlind}/{bigBlind}
-                  ({gameVariant})
+                  ({translate(`gameVariants.variant-${table.gameId}`).toUpperCase()})
                 </Text>
               </View>
             </View>

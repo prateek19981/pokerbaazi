@@ -1,6 +1,5 @@
 import { LobbyConnector } from '../../connector'
 import { hash } from '@utils'
-import { getGameVariant } from '../../utils'
 
 export function parseCashGameGroupListData(this: LobbyConnector, response) {
   const result = []
@@ -19,7 +18,6 @@ export function parseCashGameGroupListData(this: LobbyConnector, response) {
             smallBlind: this.parseInt(tableInfo.smallBlind),
             playersCount: this.parseInt(tableInfo.playersCount),
             minBuyIn: this.parseInt(tableInfo.minBuyIn),
-            gameVariant: getGameVariant(this.parseString(gameId))
           })
         }
       }

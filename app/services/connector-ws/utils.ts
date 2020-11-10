@@ -25,18 +25,6 @@ export function getNumberOfCards(this: TableConnector, gameId: number) {
   }
 }
 
-export function getGameVariant(gameId: string) {
-  const gameVariantLabels = [
-    { key: '1', title: 'Hold\'em' },
-    { key: '2', title: 'PLO' },
-    { key: '17', title: '5 PLO' },
-    { key: '18', title: 'Texas 6+' },
-  ]
-
-  const label = gameVariantLabels.find((item) => item.key === gameId)
-  return label ? label.title : ''
-}
-
 export function splitCardsUtil(this: TableConnector, splitCards: any) {
   const result = []
   if (splitCards) {
@@ -350,7 +338,6 @@ export function getTableInitData(this: TableConnector, response: any) {
       bigBlind: this.parseInt(response.bigBlind),
       smallBlind: this.parseInt(response.smallBlind),
       numberOfSeats: this.parseInt(response.maxPlayers),
-      gameVariant: getGameVariant(this.parseString(response.gameId)),
       isAnonymous: this.parseBool(response.anonymousTable),
       ritCheckBox: this.parseBool(response.ritCheckBox),
       playerHandTime: this.parseString(response.playerHandTime),

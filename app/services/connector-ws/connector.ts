@@ -387,7 +387,6 @@ export class TableConnector extends BaseConnector {
 
   private readonly _lobbyConnector: LobbyConnector
   private readonly _gameType: number
-  private readonly _gameVariant: string
   private readonly _roomId: string
   private readonly _gameId: number
   private readonly _tourneyId: string
@@ -395,11 +394,10 @@ export class TableConnector extends BaseConnector {
   private readonly _serverId: string
   private readonly _serverUrl: string
 
-  constructor(config, lobbyConnector, gameType, gameVariant, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl?) {
+  constructor(config, lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl?) {
     super(config)
     this._lobbyConnector = lobbyConnector
     this._gameType = gameType
-    this._gameVariant = gameVariant
     this._roomId = roomId
     this._gameId = gameId
     this._tourneyId = tourneyId

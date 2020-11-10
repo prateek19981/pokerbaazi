@@ -2,6 +2,7 @@ import * as React from 'react'
 import { FunctionComponent, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
+import { translate } from '../../i18n/translate'
 
 import { IconHeader, InternetError } from '../../components'
 import { colors, Icon } from '@theme'
