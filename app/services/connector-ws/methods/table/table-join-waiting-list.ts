@@ -1,5 +1,6 @@
 import { TableConnector } from '../../connector'
 
+// FIXME: Shouldn't this live in utils?
 function getWaitingList(this: TableConnector, response) {
   const data: any = {
     waitingListUserIds: [],

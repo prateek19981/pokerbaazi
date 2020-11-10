@@ -12,11 +12,13 @@ function processSimilarTable(this: LobbyConnector, response) {
       serverId: this.parseInt(table.serverId),
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
+      gameId: this.parseInt(table.gameId),
       serverUrl: this.parseString(table.serverURL)
     }
   }
 
-  this.fireEvent('lobby-similar-table', data)
+  // this.fireEvent('lobby-similar-table', data)
+  return data
 }
 
 async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
@@ -33,7 +35,9 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
     }
   )
 
-  processSimilarTable.call(this, response.classObj)
+  console.log('response: ', response)
+
+  return processSimilarTable.call(this, response.classObj)
 }
 
 export default {

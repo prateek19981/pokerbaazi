@@ -11,7 +11,7 @@ import { PokerTableViewProps } from './poker-table-view.props'
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
-import { _useGameEventsOld } from './import/use-game-events'
+import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 
 const PERIMETER_POINTS_COUNT = 500
@@ -20,21 +20,19 @@ const SHIFT_SEATS_DURATION = 500
 // FIXME: Implement following EXPLICIT table lifecycle flow:
 //
 // - 01. Accepting tableId(s) as a parameter to PokerTableMain
-// - 02. Create new PokerTableView model instances and add them to openTables
+// - 02. Create new PokerTableView model instance(s) and add them to openTables
 // - 03. Attach event listeneres to the connector instance
 //   - 04. Connect game table socket -> setConnected(true)
-//     - 05. Attach event listeneres to PokerTableView instance
-//       - 06. Send game table init request -> setInitialized(true)
-//         - 07. Create animation blocks -> setSpawnBlocks(true)
-//           - 08. Execute queued table events (captured after init and before dom ready, no sounds, no animation)
-//             - 09. Apply all event with sounds and animations in a loop
-//           - 10. Enable queueing of events
-//         - 11. Detach all animation blocks from the DOM (TBD)
-//       - 12. Send table quit request
-//     - 13. Detach event listeners from PokerTableView instance
-//   - 14. Disconnect game table socket
-// - 15. Detach event listeneres from the connector instance
-// - 16. Terminate/detach PokerTableView instance
+//     - 05. Send game table init request -> setInitialized(true)
+//       - 06. Create animation blocks -> setSpawnBlocks(true)
+//         - 07. Execute queued table events (captured after init and before dom ready, no sounds, no animation)
+//           - 08. Apply all event with sounds and animations [LOOP]
+//         - 09. Enable queueing of events
+//       - 10. Detach all animation blocks from the DOM (TBD)
+//     - 11. Send table quit request
+//   - 12. Disconnect game table socket
+// - 13. Detach event listeneres from the connector instance
+// - 14. Terminate/detach PokerTableView instance
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
@@ -45,7 +43,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const points = useGamePoints(table)
   const modals = useGameModals(table)
   const blocks = useGameBlocks(table, points)
-  const events = _useGameEventsOld(table, points, blocks)
+  const events = useGameEvents(table, points, blocks)
   const tests = useGameTests(table, points, modals)
 
   const handleHandHistory = useCallback(() => {
@@ -56,21 +54,39 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     store.PokerModals.setShowChatSidebar(true)
   }, [])
 
+  useFocusEffect(() => {
+    store.PokerTables.setActiveTable(table)
+  })
+
   useEffect(() => {
+    table.c.attachEventHandler((event, params) => {
+      table.updateMain(event, params)
+      events.handleMain(event, params)
+    })
+    return () => {
+      table.c.detachEventHandler()
+    }
+  }, [])
+
+  useEffect(() => {
+
     (async () => {
 
       // 01 - Connecting game table socket
       if (!table.connected && !table.initialized) {
+        console.log('01 - Connecting game table socket')
         await table.connect()
       }
 
       // 02 - Initializing game table
       if (table.connected && !table.initialized) {
-        // await table.initialize()
+        console.log('02 - Initializing game table')
+        await table.initialize()
       }
 
       // 03 - Initializing game points
       if (table.connected && table.initialized && !table.pointsReady && !table.spawnBlocks) {
+        console.log('03 - Initializing game points')
 
         // Initialize points and blocks.
         points.initialize(table.gameNumberOfSeats, table.gameNumberOfCards, PERIMETER_POINTS_COUNT)
@@ -113,23 +129,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   }, [table.connected, table.initialized, table.pointsReady, table.spawnBlocks])
 
-  useEffect(() => {
-    return () => {
-      table.setSpawnBlocks(false)
-      table.c.detachEventHandler()
-    }
-  }, [])
-
-  useFocusEffect(() => {
-    store.PokerTables.setActiveTable(table)
-  })
+  /*
 
   useEffect(() => {
     if (table.isTableReady && !table.shouldQueueEvents) {
-      table.c.attachEventHandler(events.processTableEvent)
       table.executeEventQueue()
-    } else {
-      table.c.detachEventHandler()
     }
   }, [table.isTableReady, table.shouldQueueEvents])
 
@@ -158,6 +162,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
   }, [table.isSeated])
 
+  */
+
   return (
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
@@ -171,7 +177,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         </TouchableOpacity>
       </View>
       {modals.renderModals()}
-      {tests.renderButtons()}
+      {/* {tests.renderButtons()} */}
     </View>
   )
 

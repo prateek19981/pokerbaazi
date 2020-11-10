@@ -49,7 +49,7 @@ const tabBarOptions = {
   style: {
     justifyContent: 'flex-start',
   },
-}
+} as BottomTabBarOptions
 
 const getTabOptions = (icon, label) => {
   return {
@@ -87,7 +87,7 @@ const LobbyDrawerNavigator = () => {
       <Drawer.Screen
         name="lobby-drawer"
         component={LobbyTabsNavigator}
-        options={{headerShown: false}}
+        options={{ headerShown: false }}
       />
     </Drawer.Navigator>
   )

@@ -38,7 +38,7 @@ function getTableData(this: TableConnector, response: any) {
       if (this.parseBool(user.bb)) tableDetails.bigBlindSeatId = this.parseInt(user.tableIndex)
     }
 
-    data.tableDetails = data
+    data.tableDetails = tableDetails
     data.timestamp = this.parseInt(response.timestamp)
   }
 

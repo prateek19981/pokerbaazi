@@ -4,6 +4,36 @@ import { RootStore } from '@models'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 
+const PokerTableEventModel = types.model({
+  event: types.string,
+  params: types.frozen(),
+  timestamp: types.integer,
+})
+
+const PokerTableChatHistoryItemModel = types.model({
+  timestamp: types.integer,
+})
+
+const PokerTableHandHistoryItemModel = types.model({
+  timestamp: types.integer,
+})
+
+const PokerTableUserNoteModel = types.model({
+  color: types.integer,
+  alias: types.string,
+  notes: types.string,
+})
+
+const PokerTableUserSeatModel = types.model({
+  seatId: types.integer,
+  avatar: types.number,
+  alias: types.string,
+  stake: types.number, // balance
+  level: types.string,
+  state: types.maybeNull(types.string), // caption
+  cards: types.array(types.string),
+})
+
 const pokerTableProps = {
   id: types.identifier,
   gameType: types.integer,
@@ -31,42 +61,44 @@ const pokerTableInitState = (self) => ({
 const pokerTableGameState = (self) => ({
 
   // Table event queue
-  eventQueue: [],
+  eventQueue: types.array(PokerTableEventModel),
 
   // Table state (constants)
-  gameTitle: '',
-  gameNumberOfSeats: 2,
-  gameNumberOfCards: 2,
-  gameMinBuyIn: 0,
-  gameMaxBuyIn: 0,
+  gameTitle: types.string,
+  gameNumberOfSeats: types.integer,
+  gameNumberOfCards: types.integer,
+  gameMinBuyIn: types.number,
+  gameMaxBuyIn: types.number,
 
   // Table options (constants)
-  gameOptionRit: false,
+  gameOptionRit: types.boolean,
 
   // Table UI flags / info
-  showRitCheckbox: false,
-  showBuyInModal: false,
-  chatHistory: [],
-  handHistory: [],
+  showRitCheckbox: types.boolean,
+  showBuyInModal: types.boolean,
+  chatHistory: types.array(PokerTableChatHistoryItemModel),
+  handHistory: types.array(PokerTableHandHistoryItemModel),
 
   // Game state (core params)
-  userSeats: [],
-  openCards: [],
+  userNotes: types.array(PokerTableUserNoteModel),
+  userSeats: types.array(PokerTableUserSeatModel),
+  openCards: types.array(types.string),
   userCards: [],
-  userSeated: false,
-  userInGame: false,
-  userSeatId: null,
-  turnSeatId: null,
+  userSeated: types.boolean,
+  userInGame: types.boolean,
+  userSeatId: types.maybeNull(types.integer),
+  turnSeatId: types.maybeNull(types.integer),
+  dealSeatId: types.maybeNull(types.integer),
 
   // Game state (boolean flags)
-  hasRit: false,
-  hasStraddle: false,
+  hasRit: types.boolean,
+  hasStraddle: types.boolean,
 
 })
 
 const pokerTableModelHooks = (self) => ({
 
-  afterCreate: flow(function*() {
+  afterAttach: flow(function*() {
 
     self.connector = self.env.getTableConnector(
       self.gameType,
@@ -90,7 +122,7 @@ const pokerTableModelHooks = (self) => ({
       self.setHideBlocker(false)
     })
 
-    self.connector.connect()
+    // self.connector.connect()
 
     // leaveSeat -> onJoinSeat
     // userJoinGame -> onFreeSeat
@@ -130,13 +162,22 @@ const pokerTableModelHooks = (self) => ({
 
   }),
 
-  beforeDestroy: flow(function*() {
+  beforeDetach: flow(function*() {
 
     // FIXME: Do we need a condition here?
     //   E.g. `if (self.userSeated || self.userInGame)`
     yield self.connector.quit()
     self.connector.disconnect()
 
+  }),
+
+  connect: flow(function*() {
+    yield self.connector.connect()
+  }),
+
+  initialize: flow(function*() {
+    yield self.connector.init()
+    self.setInitialized(true)
   }),
 
 })
@@ -168,6 +209,22 @@ const pokerTableSetActions = (self) => ({
       self.queueEvents = value
     }
   },
+
+})
+
+const pokerTableUpdateMain = (self) => ({
+
+  updateMain: flow(function*(event, params) {
+
+    if (event === 'table-init') {
+      console.log(`Event [${self.id}/${event}]: `, params)
+
+      self.gameNumberOfSeats = params.tableInitData.numberOfSeats
+      self.gameNumberOfCards = params.tableInitData.numberOfCards
+
+    }
+
+  }),
 
 })
 
@@ -209,6 +266,7 @@ export const PokerTableViewModel = types
   .volatile(pokerTableGameState)
   .actions(pokerTableModelHooks)
   .actions(pokerTableSetActions)
+  .actions(pokerTableUpdateMain)
   .views(pokerTableViews)
 
 export interface PokerTableView extends Instance<typeof PokerTableViewModel> {}
