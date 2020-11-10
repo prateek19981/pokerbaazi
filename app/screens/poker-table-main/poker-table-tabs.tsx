@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react'
 import { TabsProps } from './poker-table-tabs.props'
 import { styles } from './poker-table-tabs.styles'
-import { PokerTableViewOld } from './../../models/poker-tables/poker-table-view'
+import { PokerTableView } from './../../models/poker-tables/poker-table-view'
 
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -88,7 +88,7 @@ export const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props
   return (
     <View style={styles.PokerTableTabs}>
 
-      {store.PokerTables.openTables.map((table: PokerTableViewOld, index: number) => {
+      {store.PokerTables.openTables.map((table: PokerTableView, index: number) => {
         const isFocused = state.index === index
         const range = store.PokerTables.openTables.map((_, i) => i)
 
@@ -98,7 +98,7 @@ export const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props
 
         return (
           <TouchableOpacity
-            key={table.hashId}
+            key={table.id}
             activeOpacity={1}
             disabled={isFocused}
             onPress={() => handleOpenTable(table)}

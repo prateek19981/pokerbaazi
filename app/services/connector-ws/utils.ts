@@ -30,7 +30,7 @@ export function getGameVariant(gameId: string) {
     { key: '1', title: 'Hold\'em' },
     { key: '2', title: 'PLO' },
     { key: '17', title: '5 PLO' },
-    { key: '18', title: 'Texas 6+' }
+    { key: '18', title: 'Texas 6+' },
   ]
 
   const label = gameVariantLabels.find((item) => item.key === gameId)

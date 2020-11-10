@@ -56,7 +56,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title }, index) => (
-        <TouchableOpacity key={`-${index}`} activeOpacity={buttonActiveOpacity} style={styles.DropDownItem}>
+        <TouchableOpacity key={`key-${index}`} activeOpacity={buttonActiveOpacity} style={styles.DropDownItem}>
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
         </TouchableOpacity>

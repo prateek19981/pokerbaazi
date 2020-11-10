@@ -21,9 +21,11 @@ export const HomeCashGamesTablesListModel = types
           if (self.filterDetails.headsUp) {
             isAllowed = self.filterDetails.getHeadsUpFilteredResult(item)
           }
+
           if (isAllowed && self.filterDetails.runItTwice) {
             isAllowed = self.filterDetails.getRunItTwiceFilteredResult(item)
           }
+
           if (isAllowed && self.filterDetails.hideFullTables) {
             isAllowed = self.filterDetails.getHideFullTablesFilteredResult(item)
           }

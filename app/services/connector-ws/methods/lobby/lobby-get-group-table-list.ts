@@ -24,7 +24,7 @@ function processCashGameTableDetails(this: LobbyConnector, response, isAutoRespo
         smallBlind: this.parseInt(response.smallBlind),
         bigBlind: this.parseInt(response.bigBlind),
         lobbyId: this.parseInt(response.lobbyId),
-        gameVariant: this.parseString(getGameVariant(this.parseString(table.gameId)))
+        gameVariant: getGameVariant(this.parseString(table.gameId))
       })
     )
   }

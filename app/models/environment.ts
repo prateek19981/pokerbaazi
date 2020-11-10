@@ -27,19 +27,19 @@ export class Environment {
 
   getLobbyConnector(sessionData) {
     if (!this.lobbyConnector && sessionData.SESSION_ID) {
-      console.log('Creatign a lobby instance!')
       this.lobbyConnector = new LobbyConnector(config, sessionData)
     }
     return this.lobbyConnector
   }
 
-  getTableConnector(gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl) {
+  getTableConnector(gameType, gameVariant, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl) {
     // Note that we're not storing tabel connector instances here, since this
     // would require to maintain a map of [tableId -> connectorInstance].
     return new TableConnector(
       config,
       this.lobbyConnector,
       gameType,
+      gameVariant,
       roomId,
       gameId,
       tourneyId,
