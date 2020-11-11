@@ -13,12 +13,47 @@ const logoIcon = require('./assets/pokerbaazi-logo.png')
 
 enum DURATION {
   BUTTON_SHOW = 150,
-  BUTTON_HIDE = 150
+  BUTTON_HIDE = 150,
+  BLOCKER_FADE_DURATION = 200
+}
+
+const TABLE_INIT_MESSAGE = 'Initializing game table...'
+
+export enum GAME_BLOCKER_STEPS {
+  INIT = 'INIT',
+  JOIN = 'JOIN',
+  NOT_CONNECT = 'NOT_CONNECT',
+  RECONNECT = 'RECONNECT'
+}
+
+const metadata =  {
+  [GAME_BLOCKER_STEPS.INIT]: {
+    show: true,
+    duration: 0,
+    message: TABLE_INIT_MESSAGE,
+    opacity:  1
+  },
+  [GAME_BLOCKER_STEPS.JOIN]: {
+    show: true,
+    duration: DURATION.BLOCKER_FADE_DURATION,
+    message: TABLE_INIT_MESSAGE,
+    opacity:  1
+  },
+  [GAME_BLOCKER_STEPS.NOT_CONNECT]: {
+    message: 'Could not connect!',
+    button: true
+  },
+  [GAME_BLOCKER_STEPS.RECONNECT]: {
+    show: true,
+    duration: DURATION.BLOCKER_FADE_DURATION,
+    message: 'Reconnect game table...',
+    opacity:  0.8
+  }
 }
 
 export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
 
-  const { message = 'Please wait...', onPress, onBack, onReconnect, onLoaderShow } = props
+  const { message = TABLE_INIT_MESSAGE, onPress, onBack, onReconnect, onLoaderShow } = props
   const store = useStores()
   const swipeModalRef = useRef(null)
   const blockTitleRef = useRef(null)
@@ -39,12 +74,15 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       useNativeDriver: true,
     }).start()
   }
-
-  const show = useRef((duration, message, opacity = 1) => {
-    blockTitleRef.current.setNativeProps({ text: message })
-    swipeModalRef.current.setAnimationDuration(duration)
-    swipeModalRef.current.show()
-    backgroundRef.current.setNativeProps({ opacity: Math.min(Math.max(opacity, 0), 1) })
+  const show = useRef((key: string) => {
+    const meta = metadata[key]
+    if (!meta) {
+      return meta
+    }
+    meta.message && blockTitleRef.current.setNativeProps({ text: meta.message })
+    meta.duration && swipeModalRef.current.setAnimationDuration(meta.duration)
+    meta.show && swipeModalRef.current.show()
+    meta.button && buttonShow()
   }).current
 
   const hide = useRef((duration) => {
@@ -52,12 +90,8 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
     swipeModalRef.current.hide()
   }).current
 
-  const abort = useRef((message = 'Unknown error') => {
-    blockTitleRef.current.setNativeProps({ text: message })
-    buttonShow()
-  }).current
 
-  useImperativeHandle(ref, () => ({ abort, show, hide }))
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   const back = useCallback(() => {
     onBack && onBack()
