@@ -26,18 +26,18 @@ export enum GAME_BLOCKER_STEPS {
   RECONNECT = 'RECONNECT'
 }
 
-const metadata =  {
+const metadata = {
   [GAME_BLOCKER_STEPS.INIT]: {
     show: true,
     duration: 0,
     message: TABLE_INIT_MESSAGE,
-    opacity:  1
+    opacity: 1
   },
   [GAME_BLOCKER_STEPS.JOIN]: {
     show: true,
     duration: DURATION.BLOCKER_FADE_DURATION,
     message: TABLE_INIT_MESSAGE,
-    opacity:  1
+    opacity: 1
   },
   [GAME_BLOCKER_STEPS.NOT_CONNECT]: {
     message: 'Could not connect!',
@@ -47,7 +47,7 @@ const metadata =  {
     show: true,
     duration: DURATION.BLOCKER_FADE_DURATION,
     message: 'Reconnect game table...',
-    opacity:  0.8
+    opacity: 0.8
   }
 }
 
@@ -89,7 +89,6 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
     swipeModalRef.current.setAnimationDuration(duration)
     swipeModalRef.current.hide()
   }).current
-
 
   useImperativeHandle(ref, () => ({ show, hide }))
 

@@ -31,7 +31,6 @@ const Tab = createMaterialTopTabNavigator()
 
 const BLOCKER_FADE_DURATION = 200
 
-
 // FIXME: Following scenarios should be supported:
 //
 // - Back to lobby
