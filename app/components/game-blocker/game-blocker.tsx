@@ -77,7 +77,7 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
   const show = useRef((key: string) => {
     const meta = metadata[key]
     if (!meta) {
-      return meta
+      return null
     }
     meta.message && blockTitleRef.current.setNativeProps({ text: meta.message })
     meta.duration && swipeModalRef.current.setAnimationDuration(meta.duration)
