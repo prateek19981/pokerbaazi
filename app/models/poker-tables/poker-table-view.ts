@@ -235,9 +235,11 @@ const pokerTableModelHooks = (self) => ({
 
     console.log('PokerTableView::beforeDetach: ', self.roomId)
 
-    // FIXME: Do we need a condition here?
-    //   E.g. `if (self.userSeated || self.userInGame)`
-    yield self.connector.quit()
+    // Tell server player is leaving, but only
+    // if player is sitting at the game table.
+    if (self.userSeated || self.userInGame)
+      yield self.connector.quit()
+
     self.connector.disconnect()
 
   }),
