@@ -74,6 +74,19 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useEffect(() => {
+    if (!store.isAppMinimized) {
+
+      console.log('Maximized app, ')
+      console.log(' table is: ', table.connected ? 'connected' : 'disconnected')
+      console.log(' table is: ', table.initialized ? 'initialized' : 'uninitialized')
+
+      // if (!table.connected && !table.initialized && table.spawnBlocks) {
+      //   table.connect()
+      // }
+    }
+  }, [store.isAppMinimized])
+
+  useEffect(() => {
 
     (async () => {
 
@@ -98,7 +111,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 03 - Initializing game points
       else if (table.connected && table.initialized && !table.pointsReady && !table.spawnBlocks) {
 
-        console.log('03 - Initializing game points: ', table.pointsReady)
+        console.log('03 - Initializing game points')
 
         // Initialize points and blocks.
         points.initialize(table.gameNumberOfSeats, table.gameNumberOfCards, PERIMETER_POINTS_COUNT)
@@ -154,16 +167,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.isTableReady, table.shouldQueueEvents])
 
   useEffect(() => {
-    if (!store.isAppMinimized) {
-      if (!table.connected && !table.initialized && table.spawnBlocks) {
-        table.connect()
-      }
-    } else {
-      table.disconnect()
-    }
-  }, [store.isAppMinimized])
-
-  useEffect(() => {
     if (table.isTableReady) {
       blocks.playerBadge.current && blocks.playerBadge.current.formatBalance(
         table.useBigBlindFormat,
@@ -193,7 +196,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         </TouchableOpacity>
       </View>
       {modals.renderModals()}
-      {/* {tests.renderButtons()} */}
+      {tests.renderButtons()}
     </View>
   )
 
