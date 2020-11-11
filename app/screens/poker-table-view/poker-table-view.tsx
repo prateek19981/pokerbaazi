@@ -62,8 +62,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     table.c.attachEventHandler((event, params) => {
 
       // FIXME: These two lines will show ALL inconsistencies in events
-      const time = Date.now() - params.timestamp
-      console.log(`Event [${table.id}/${params.timestamp}/${event}]: `)
+      // const time = Date.now() - params.timestamp
+      // console.log(`Event [${table.id}/${params.timestamp}/${event}]: `, params)
 
       table.updateMain(event, params)
       events.handleMain(event, params)
