@@ -29,8 +29,6 @@ import { onPatch } from 'mobx-state-tree'
 
 const Tab = createMaterialTopTabNavigator()
 
-const BLOCKER_FADE_DURATION = 200
-
 // FIXME: Following scenarios should be supported:
 //
 // - Back to lobby
@@ -99,7 +97,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
-        onPress: () => blockerRef.current.hide(BLOCKER_FADE_DURATION)
+        onPress: () => blockerRef.current.hide()
       }])
     }
   }, [])
@@ -139,7 +137,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (!store.PokerTables.shouldHideBlocker) {
       blockerRef.current.show(GAME_BLOCKER_STEPS.INIT)
     } else {
-      blockerRef.current.hide(BLOCKER_FADE_DURATION)
+      blockerRef.current.hide()
       requestAnimationFrame(() => {
         navigation.navigate(store.PokerTables.activeTable.id)
       })

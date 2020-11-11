@@ -23,6 +23,9 @@ export const useGameEvents = (table, points, blocks) => {
     // const time = params && params.timestamp ? Date.now() - params.timestamp : null
 
     if (event === 'table-init') {
+      // 1. Update static (non-animated) table state (images, badges, D-icon, open cards, total pot, bank)
+      // 2. Winner animation (if relevant)
+      // 3. Spinner animation (if relevant)
     }
 
   }, [table.isTableReady])
