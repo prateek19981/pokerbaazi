@@ -29,7 +29,6 @@ export enum GAME_BLOCKER_STEPS {
 const metadata = {
   [GAME_BLOCKER_STEPS.INIT]: {
     show: true,
-    duration: 0,
     message: TABLE_INIT_MESSAGE,
     opacity: 1
   },
@@ -45,7 +44,6 @@ const metadata = {
   },
   [GAME_BLOCKER_STEPS.RECONNECT]: {
     show: true,
-    duration: DURATION.BLOCKER_FADE_DURATION,
     message: 'Reconnect game table...',
     opacity: 0.8
   }
