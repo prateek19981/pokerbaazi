@@ -42,6 +42,7 @@
   },
   "rules": {
     "comma-dangle": 0,
+    "brace-style": 0,
     "generator-star-spacing": 0,
     "no-undef": 0,
     "no-unused-vars": 0,
