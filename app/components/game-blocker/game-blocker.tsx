@@ -66,7 +66,6 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
     onReconnect && onReconnect()
     buttonHide()
   }, [])
-  
 
   return (
     <SwipeModal
@@ -97,7 +96,7 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
           <TouchableOpacity style={styles.Button} onPress={back} activeOpacity={1}>
             <Text style={styles.ButtonText}>Back</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.Button} onPress={reconnect} activeOpacity={1}> 
+          <TouchableOpacity style={styles.Button} onPress={reconnect} activeOpacity={1}>
             <Text style={styles.ButtonText}>Try again</Text>
           </TouchableOpacity>
         </Animated.View>
