@@ -130,8 +130,9 @@ function processMainTourneyDetails(this: TourneyConnector, response) {
     }
 
     data.isUserRegistered = this.parseString(response.isRegisteredUser) === 'true'
-    data.timestamp = this.parseInt(response.timestamp)
   }
+
+  data.timestamp = this.parseInt(response.timestamp)
 
   this.fireEvent('tourney-main-tourney-details-response', data)
 }

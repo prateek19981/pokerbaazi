@@ -1,26 +1,39 @@
 import { TableConnector } from '../../connector'
 
 function getSitOutDetails(this: TableConnector, response) {
-  const data: any = { sitOutMap: null, timestamp: 0 }
-
   if (response && response.sitOutCheckBox) {
-    data.sitOutMap = {
+    return {
       sitOutAll: this.parseBool(response.sitOutCheckBox.sitOutAll),
       sitOutTourney: this.parseBool(response.sitOutCheckBox.sitOutTourney),
       sitOutNextHand: this.parseBool(response.sitOutCheckBox.sitOutNextHand),
       sitOutNextBB: this.parseBool(response.sitOutCheckBox.sitOutNextBB),
       sitOutCash: this.parseBool(response.sitOutCheckBox.sitOutCash)
     }
+  }
 
+  return {}
+}
+
+function processSitOutDetails(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.sitOutoptions = getSitOutDetails.call(this, response)
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return data
+  this.fireEvent('table-sitOut-details', getSitOutDetails.call(this, response))
 }
 
-function processSitOutDetails(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'table-auto' : 'table'
-  this.fireEvent(`${eventType}-sitOut-details`, getSitOutDetails.call(this, response))
+function processAutoSitOutDetails(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.sitOutoptions = getSitOutDetails.call(this, response)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent('table-auto-sitOut-details', getSitOutDetails.call(this, response))
 }
 
 async function userSitOut(this: TableConnector, sitOut, type) {
@@ -45,6 +58,6 @@ export default {
   requestMethod: userSitOut,
   responseHandlers: [{
     triggerAction: 'SitOutResponse',
-    processMethod: processSitOutDetails
+    processMethod: processAutoSitOutDetails
   }]
 }

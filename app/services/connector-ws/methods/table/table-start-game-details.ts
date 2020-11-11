@@ -15,7 +15,6 @@ function getInitData(this: TableConnector, response) {
     isPlaying: false,
     postBlindStatus: 0,
     // straddleSeatId: -1,
-    timestamp: 0,
   }
 
   if (response) {
@@ -38,7 +37,6 @@ function getInitData(this: TableConnector, response) {
     if (this.parseBool(response.autoPostBB) || this.parseInt(response.autoPostBB) === 0) { (data.postBlindStatus = getPostBlindStatus.call(this, response)) }
 
     data.isPlaying = true
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
   return data
@@ -56,7 +54,7 @@ function getNumberOfCards(this: TableConnector, gameType: number) {
 }
 
 function getSeatIndices(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+  const data: any = {}
 
   if (response) {
     data.seatIndices = []
@@ -78,30 +76,32 @@ function getSeatIndices(this: TableConnector, response) {
     }
 
     data.numberOfCards = getNumberOfCards.call(this, this.gameId)
-    data.timestamp = this.parseInt(response.timestamp)
-
-  }
-  return data
-}
-
-function getTotalPotInfo(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
-
-  if (response) {
-    data.totalPotAmount = this.parseInt(response.totalPotAmount)
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
   return data
 }
 
 function processStartGame(this: TableConnector, response) {
-  this.fireEvent('table-auto-seat-info', util.getSeatInfo.call(this, response))
-  this.fireEvent('table-auto-table-init-data', getInitData.call(this, response))
-  this.fireEvent('table-auto-deal-cards', getSeatIndices.call(this, response))
-  this.fireEvent('table-auto-pot-info', getTotalPotInfo.call(this, response))
-  this.fireEvent('table-auto-table-chips', util.getTableChipsDetails.call(this, response))
-  this.fireEvent('table-auto-flop-value', util.flopValueHandler.call(this, response))
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.allSeatsInfo = util.getSeatInfo.call(this, response)
+    data.tableData = getInitData.call(this, response)
+    data.seatIndices = getSeatIndices.call(this, response)
+    data.tableChips = util.getTableChipsDetails.call(this, response)
+    data.totalPotInfo = this.parseInt(response.totalPotAmount)
+    data.timestamp = this.parseInt(response.timestamp)
+    data.flopValue = 'preFlop'
+  }
+
+  this.fireEvent('table-auto-start-game', data)
+
+  // this.fireEvent('table-auto-seat-info', util.getSeatInfo.call(this, response))
+  // this.fireEvent('table-auto-table-init-data', getInitData.call(this, response))
+  // this.fireEvent('table-auto-deal-cards', getSeatIndices.call(this, response))
+  // this.fireEvent('table-auto-pot-info', getTotalPotInfo.call(this, response))
+  // this.fireEvent('table-auto-table-chips', util.getTableChipsDetails.call(this, response))
+  // this.fireEvent('table-auto-flop-value', util.flopValueHandler.call(this, response))
 }
 
 export default {

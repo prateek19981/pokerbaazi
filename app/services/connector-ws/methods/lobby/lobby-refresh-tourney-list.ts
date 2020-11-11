@@ -20,9 +20,9 @@ function processRefreshedTourneyList(this: LobbyConnector, response) {
         })
       }
     }
-
-    data.timestamp = this.parseInt(response.timestamp)
   }
+
+  data.timestamp = this.parseInt(response.timestamp)
 
   this.fireEvent('lobby-auto-refresh-tourney-list', data)
 }

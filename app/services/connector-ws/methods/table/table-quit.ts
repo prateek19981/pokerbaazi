@@ -18,7 +18,7 @@ async function quit(this: TableConnector) {
     }
   )
 
-  processQuitTable.call(this, response)
+  processQuitTable.call(this, response.classObj)
 }
 
 export default {

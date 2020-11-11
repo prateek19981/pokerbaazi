@@ -1,11 +1,28 @@
 import * as util from '../../utils'
 import { TableConnector } from '../../connector'
 
+// Here we stop spinner animation.
 function processUserCheckAction(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'table-auto' : 'table'
+  const data: any = { timestamp: 0 }
 
-  this.fireEvent(`${eventType}-last-user-turn-details`, util.getUserActionDetails.call(this, response))
-  this.fireEvent(`${eventType}-stop-spinner`, null)
+  if (response) {
+    data.userAction = util.getUserActionDetails.call(this, response)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent('table-check-action', data)
+}
+
+function processAutoUserCheckAction(this: TableConnector, response, isAutoResponse) {
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.userAction = util.getUserActionDetails.call(this, response)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent('table-auto-check-action', data)
+  // this.fireEvent(`${eventType}-stop-spinner`, null)
 }
 
 async function gameCheckAction(this: TableConnector) {
@@ -30,6 +47,6 @@ export default {
   requestMethod: gameCheckAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Check',
-    processMethod: processUserCheckAction
+    processMethod: processAutoUserCheckAction
   }]
 }

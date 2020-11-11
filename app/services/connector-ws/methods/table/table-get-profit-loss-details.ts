@@ -1,7 +1,7 @@
 import { TableConnector } from '../../connector'
 
 function processUserProfitLossDetails(this: TableConnector, response) {
-  const data = { userProfitList: [] }
+  const data = { userProfitList: [], timestamp: 0 }
 
   if (response.usersProfitLossList) {
     data.userProfitList = response.usersProfitLossList.map(item => ({
@@ -11,6 +11,7 @@ function processUserProfitLossDetails(this: TableConnector, response) {
       buyIn: this.parseFloat(item.buyIn)
     }))
 
+    data.timestamp = this.parseInt(response.timestamp)
   }
 
   this.fireEvent('table-table-users-profit-loss', data)

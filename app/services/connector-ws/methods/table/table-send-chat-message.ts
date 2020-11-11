@@ -1,24 +1,44 @@
 import { TableConnector } from '../../connector'
 
 function chatMessageDetails(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+  const data: any = {}
 
   if (response) {
     data.userName = this.parseString(response.userName)
     data.userId = this.parseInt(response.userId)
     data.message = this.parseString(response.message)
-    data.chatBubble = this.parseBool(response.chatBubble)
+    // data.chatBubble = this.parseBool(response.chatBubble)
     data.avatarNumber = this.parseInt(response.avatarNumber)
     data.seatId = this.parseInt(response.tableIndex)
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
   return data
 }
 
-function processChatMessages(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'table-auto' : 'table'
-  this.fireEvent(`${eventType}-show-chat-message`, chatMessageDetails.call(this, response))
+function processChatMessages(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.chatMessageDetails = chatMessageDetails.call(this, response)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent(`table-show-chat-message`, chatMessageDetails.call(this, response))
+
+  // this.fireEvent(`${eventType}-show-chat-message`, chatMessageDetails.call(this, response))
+}
+
+function processAutoChatMessages(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.chatMessageDetails = chatMessageDetails.call(this, response)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent(`table-auto-show-chat-message`, chatMessageDetails.call(this, response))
+
+  // this.fireEvent(`${eventType}-show-chat-message`, chatMessageDetails.call(this, response))
 }
 
 async function sendChatMessage(this: TableConnector, message) {
@@ -42,6 +62,6 @@ export default {
   requestMethod: sendChatMessage,
   responseHandlers: [{
     triggerAction: 'ChatMessageResponse',
-    processMethod: processChatMessages
+    processMethod: processAutoChatMessages
   }]
 }

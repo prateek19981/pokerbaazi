@@ -2,7 +2,13 @@ import { TableConnector } from '../../connector'
 
 function processBBTarget(this: TableConnector, response) {
   // FIXME: Does this request even send any response?
-  this.fireEvent('table-bb-target-response', response)
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent('table-bb-target-response', data)
 }
 
 async function setWaitForBigBlindTurn(this: TableConnector, bbTarget) {

@@ -242,11 +242,13 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
             if (!responseRemaining) resolve(true)
           } else {
             try {
-              if (!responseRemaining)resolve(JSON.parse(data))
+              if (!responseRemaining) {
+                data = JSON.parse(data)
+                data.classObj.timestamp = Date.now()
+                resolve(data)
+              }
             } catch (err) {
-              // FIXME: Is this correct? Why do we resolve to true after receiving invalid JSON?
-              // resolve(true)
-              reject(new Error(`Invalid JSON response at ${type}: ${data}`))
+              reject(new Error(`Invalid JSON response at ${type}: ${err}`))
             }
           }
         })

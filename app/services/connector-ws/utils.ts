@@ -68,10 +68,7 @@ function getCaption(this: TableConnector, user) {
 }
 
 export function getSeatInfo(this: TableConnector, response: any) {
-  const data = {
-    allSeatsInfo: {},
-    timestamp: 0
-  }
+  const data: any = {}
 
   if (response && response.spectators && response.spectators.details) {
     const source: any = Object.values(response.spectators.details)
@@ -79,7 +76,7 @@ export function getSeatInfo(this: TableConnector, response: any) {
       const seatId = this.parseInt(user.tableIndex)
       if (seatId === -1) continue
       const cards = this.parseString(user.playersCards)
-      data.allSeatsInfo[seatId] = {
+      data[seatId] = {
         seatId,
         balance: this.parseFloat(user.tempBetBalance),
         userName: this.parseString(user.userName),
@@ -90,40 +87,23 @@ export function getSeatInfo(this: TableConnector, response: any) {
         cards: splitCardsUtil.call(this, cards)
       }
     }
-
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
   return data
 }
 
 export function getTableChipsDetails(this: TableConnector, response: any) {
-  const data = {
-    chipsInfo: [],
-    timestamp: 0
-  }
+  const data = {}
 
   if (response && response.details) {
     Object.keys(response.details).forEach(key => {
       if (this.parseFloat(response.details[key].betAmount)) {
-        data.chipsInfo[key] = {
+        data[key] = {
           seatId: this.parseInt(response.details[key].tableIndex),
           amount: this.parseFloat(response.details[key].betAmount)
         }
       }
     })
-
-    data.timestamp = this.parseInt(response.timestamp)
-  }
-
-  return data
-}
-
-export function flopValueHandler(this: TableConnector, response: any) {
-  const data: any = { timestamp: 0, flopValue: 'preFlop' }
-
-  if (response) {
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
   return data
@@ -135,7 +115,7 @@ export function getUserActionDetails(this: TableConnector, response: any) {
     lastUserTurnAction: '',
     balance: 0,
     betAmount: 0,
-    userName: ''
+    userName: '',
   }
 
   if (response) {
@@ -173,16 +153,21 @@ function getUserTurnOptions(this: TableConnector, response: any) {
 }
 
 export function getRemainingTimeUserTurn(this: TableConnector, response: any) {
-  const data: any = { timestamp: 0 }
+  const data: any = {}
 
   if (response) {
-    if (this.parseInt(response.totalTimerValue) !== this.parseInt(response.timeCounter)) return null
+    if (this.parseInt(response.totalTimerValue) !== this.parseInt(response.timeCounter)) {
+      return data
+    }
+
     data.seatId = this.parseString(response.tableIndex)
     data.totalValue = this.parseFloat(response.totalTimerValue)
     data.timerName = getTimerName.call(this, response)
     data.time = this.parseString(response.timeCounter)
-    if (this.parseBool(response.playing)) data.userTurnOptions = getUserTurnOptions.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
+
+    if (this.parseBool(response.playing)) {
+      data.userTurnOptions = getUserTurnOptions.call(this, response)
+    }
   }
 
   return data
@@ -203,29 +188,26 @@ export function getBestHandOrTableCards(this: TableConnector, response: any, ide
 }
 
 export function getBetChips(this: TableConnector, response: any) {
+  const data: any = {}
   if (response) {
-    return {
-      seatId: this.parseInt(response.tableIndex),
-      betAmount: this.parseFloat(response.betAmount),
-      balance: this.parseFloat(response.tempBetBalance)
-    }
+    data.seatId = this.parseInt(response.tableIndex)
+    data.betAmount = this.parseFloat(response.betAmount)
+    data.balance = this.parseFloat(response.tempBetBalance)
   }
 
-  return {}
+  return data
 }
 
 export function getPotInfo(this: TableConnector, response: any) {
   const data = {
     totalPotAmount: 0,
     potAmountList: [],
-    timestamp: 0
   }
 
   if (response) {
     data.totalPotAmount = this.parseFloat(response.potAmount)
     data.potAmountList = Object.values(response.potBetOrder || {}).map(pot => this.parseInt(pot))
     data.potAmountList = Object.values(response.potBetOrderRit || {}).map(pot => this.parseInt(pot))
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
   return data
@@ -316,10 +298,9 @@ export function getTableInitData(this: TableConnector, response: any) {
       const playersInfo: any = Object.entries(response.players)
       for (const [key, value] of playersInfo) {
         playerNotes[key] = {
+          username: this.parseString(value.name),
           color: this.parseString(value.color),
-          date: this.parseString(value.date),
-          message: this.parseString(value.message),
-          name: this.parseString(value.name)
+          message: this.parseString(value.message)
         }
       }
     }
@@ -388,13 +369,11 @@ export function getTableChips(this: TableConnector, response: any) {
 export function getSitOutDetails(this: TableConnector, response: any) {
   if (response && response.sitOutCheckBox) {
     return {
-      sitOutMap: {
-        sitOutAll: this.parseBool(response.sitOutAll),
-        sitOutTourney: this.parseBool(response.sitOutTourney),
-        sitOutNextHand: this.parseBool(response.sitOutNextHand),
-        sitOutNextBB: this.parseBool(response.sitOutNextBB),
-        sitOutCash: this.parseBool(response.sitOutCash)
-      }
+      sitOutAll: this.parseBool(response.sitOutAll),
+      sitOutTourney: this.parseBool(response.sitOutTourney),
+      sitOutNextHand: this.parseBool(response.sitOutNextHand),
+      sitOutNextBB: this.parseBool(response.sitOutNextBB),
+      sitOutCash: this.parseBool(response.sitOutCash)
     }
   }
 
@@ -404,7 +383,7 @@ export function getSitOutDetails(this: TableConnector, response: any) {
 export function getDealCards(this: TableConnector, response: any) {
 
   const dealCards = {
-    isInitial: true,
+    isInitial: true, // FIXME: Why this field?
     userCards: [],
     currentUserSeatId: -1,
     numberOfCards: 0,
@@ -429,11 +408,11 @@ export function getDealCards(this: TableConnector, response: any) {
 }
 
 export function getRemainingTimeInit(this: TableConnector, response: any) {
+  const result: any = {}
 
   if (response && response.timerResponse) {
 
     const source = response.timerResponse
-    const result: any = {}
 
     result.seatId = this.parseString(source.tableIndex)
     result.totalValue = this.parseInt(source.totalTimerValue)
@@ -442,11 +421,9 @@ export function getRemainingTimeInit(this: TableConnector, response: any) {
 
     if (this.parseBool(source.playing))
       result.userTurnOptions = getUserTurnOptions.call(this, source)
-
-    return result
   }
 
-  return {}
+  return result
 }
 
 export function getStaticBackCards(this: TableConnector, response: any) {
@@ -518,7 +495,7 @@ function getWinnerInfo(this: TableConnector, playerId, response) {
 }
 
 export function getWinnerBalance(this: TableConnector, response) {
-  const data: any = { timestamp: 0, seatInfo: [] }
+  const data: any = []
 
   if (response && response.winnerResponse) {
     const indices = this.parseBool(response.tableIndex) && this.parseString(response.tableIndex).split('|')
@@ -526,15 +503,13 @@ export function getWinnerBalance(this: TableConnector, response) {
       const winnerInfo: any = Object.values(response.spectators.details)
       for (const winner of winnerInfo) {
         if (indices.indexOf(this.parseString(winner.tableIndex)) !== -1) {
-          data.seatInfo.push({
+          data.push({
             seatId: this.parseInt(winner.tableIndex),
             amount: this.parseFloat(winner.tempBetBalance)
           })
         }
       }
     }
-
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
   return data
@@ -554,10 +529,9 @@ export function getAutoMuckCards(this: TableConnector, response) {
         })
       }
     }
-
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
+  data.timestamp = this.parseInt(response.timestamp)
   return data
 }
 
@@ -596,14 +570,12 @@ function getConcatedRitValues(this: TableConnector, value, ritValue) {
 }
 
 export function getWinnerDetails(this: TableConnector, response) {
-  const data: any = { timestamp: 0, winnerInfo: [] }
-
   if (response && response.winnerResponse) {
     const source = response.winnerResponse
     const winnersInfo = []
     const winningUserId = getConcatedRitValues.call(this, response.userId, response.userIdRit)
 
-    data.winnerInfo = winningUserId.map((userId, index) => {
+    const data = winningUserId.map((userId, index) => {
       const { seatId, balance, userCards } = getWinnerInfo.call(this, this.parseInt(userId), source)
       const profit = getConcatedRitValues.call(this, response.gameProfit, response.gameProfitRit)[index] || 0
       const winAmount = getConcatedRitValues.call(this, response.winAmountNoRake, response.winAmountNoRakeRit)[index] || 0
@@ -612,22 +584,20 @@ export function getWinnerDetails(this: TableConnector, response) {
       const winnerHandInfo = getWinType.call(this, source)
       return { seatId, profit, winAmount, balance, userCards, bestHandCards, winCards, winnerHandInfo }
     })
-
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return data
+  return []
 }
 
 export function getOpenCards(this: TableConnector, response) {
-  const data: any = { timestamp: 0, cards: [] }
+  const data: any = []
   if (response && response.winnerResponse) {
     const { userCards } = getAutoMuckCards.call(this, response)
     const { winnerInfo } = getWinnerInfo.call(this, response)
     const showCards = getUserShowCards.call(this, response)
 
     winnerInfo.forEach(info => {
-      data.cards.push({
+      data.push({
         seatId: this.parseInt(info.seatId),
         userCards: info.userCards,
         winCards: info.winCards
@@ -635,7 +605,7 @@ export function getOpenCards(this: TableConnector, response) {
     })
 
     userCards.forEach(info => {
-      data.cards.push({
+      data.push({
         seatId: this.parseInt(info.seatId),
         userCards: info.userCards,
         winCards: []
@@ -643,15 +613,14 @@ export function getOpenCards(this: TableConnector, response) {
     })
 
     showCards && showCards.forEach(info => {
-      data.cards.push({
+      data.push({
         seatId: this.parseInt(info.seatId),
         userCards: info.cards,
         winCards: []
       })
     })
-
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
+  data.timestamp = this.parseInt(response.timestamp)
   return data
 }

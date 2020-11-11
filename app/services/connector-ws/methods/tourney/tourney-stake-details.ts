@@ -20,9 +20,9 @@ function processTourneyStakeDetails(this: TourneyConnector, response) {
         ante: this.parseInt(item.ante)
       }))
     }
-
-    data.timestamp = this.parseInt(response.timestamp)
   }
+
+  data.timestamp = this.parseInt(response.timestamp)
 
   this.fireEvent('tourney-auto-stake-details', data)
 }

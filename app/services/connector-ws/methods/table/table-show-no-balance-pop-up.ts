@@ -1,20 +1,40 @@
 import { TableConnector } from '../../connector'
 
 function getNoBalancePopUpDetails(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+  const data: any = {}
 
   if (response) {
     data.visible = this.parseBool(response.showPopup)
     data.time = this.parseString(response.remainingTime)
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
   return data
 }
 
-function processBurstPopup(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'table-auto' : 'table'
-  this.fireEvent(`${eventType}-show-rebuy`, getNoBalancePopUpDetails.call(this, response))
+function processBurstPopup(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.noBalanceDetails = getNoBalancePopUpDetails.call(this, response)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent('table-show-rebuy', data)
+
+  // this.fireEvent(`${eventType}-show-rebuy`, getNoBalancePopUpDetails.call(this, response))
+}
+
+function processAutoBurstPopup(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.noBalanceDetails = getNoBalancePopUpDetails.call(this, response)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent('table-show-rebuy', data)
+
+  // this.fireEvent(`${eventType}-show-rebuy`, getNoBalancePopUpDetails.call(this, response))
 }
 
 async function showNoBalancePopUp(this: TableConnector) {
@@ -37,6 +57,6 @@ export default {
   requestMethod: showNoBalancePopUp,
   responseHandlers: [{
     triggerAction: 'BurstPopupResponse',
-    processMethod: processBurstPopup
+    processMethod: processAutoBurstPopup
   }]
 }
