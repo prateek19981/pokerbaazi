@@ -227,18 +227,17 @@ const pokerTableSetActions = (self) => ({
 
 const pokerTableUpdateMain = (self) => ({
 
-  updateMain: flow(function*(event, params) {
+  updateMain: (event, params) => {
 
     if (event === 'table-init') {
-      // FIXME: Should apply initResponse as follows:
-      applyPatch(self, params)
 
-      // FIXME: Should remove these two lines (applyPatch)
+      // FIXME: Should replace these two lines with applyPatch
       self.gameNumberOfSeats = params.tableInitData.numberOfSeats
       self.gameNumberOfCards = params.tableInitData.numberOfCards
+      // applyPatch(self, params)
     }
 
-  }),
+  },
 
 })
 

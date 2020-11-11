@@ -54,8 +54,6 @@ const TABLE_INIT_MESSAGE = 'Initializing game table...'
 // Uncomment to debug re-rendering. Remove all logs once resolved.
 //
 
-const DEBUG_RERENDERS = false
-
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
 
   const store = useStores()
@@ -63,15 +61,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const blockerRef = useRef(null)
 
   const [canRender, setCanRender] = useState(false)
-
-  if (DEBUG_RERENDERS) {
-    trace(true)
-    console.log(Date.now(), '---> Rendering PokerTableMain: ', JSON.stringify({
-      canRender,
-      openTablesLength: store.PokerTables.openTables.length,
-      shouldHideBlocker: store.PokerTables.shouldHideBlocker,
-    }))
-  }
 
   const onActiveScreenChange = useCallback((activeScreens: number[]) => {
     store.PokerTables.openTables.forEach((table, index) => {
@@ -105,19 +94,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleJoinTable = useCallback(async () => {
 
-    // store.PokerTables.updateReady(false)
-
-    DEBUG_RERENDERS && console.log(Date.now(), 'Showing blocker... (inside handleJoinTable)')
-
     // Forcefully show blocker screen before similar table tab is rendered
-    // FIXME: What about showing/hiding game table blocker with re-renders only?
     blockerRef.current.show(BLOCKER_FADE_DURATION, TABLE_INIT_MESSAGE)
 
     const table = await store.PokerTables.joinTable()
 
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
-        // FIXME: What about showing/hiding game table blocker with re-renders only?
         onPress: () => blockerRef.current.hide(BLOCKER_FADE_DURATION)
       }])
     }
@@ -125,33 +108,28 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
 
-    DEBUG_RERENDERS && console.log(Date.now(), 'Mounting PokerTableMain...')
-
     KeepAwake.activateKeepAwake()
 
     ;(async () => {
 
-      // store.PokerTables.updateReady(false)
-
       const openTableCount = store.PokerTables.openTables.length
       const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
+      const openTablePromises = openTableIds.map(async tableInfo => await store.PokerTables.openTable(tableInfo))
 
-      DEBUG_RERENDERS && console.log(Date.now(), 'Opening tables: ', JSON.stringify(openTableIds))
+      // Wait till all tables open (create instances of PokerTableView)
+      await Promise.all(openTablePromises)
 
-      // const openTables = openTableIds.map(tableInfo => await store.PokerTables.openTable(tableInfo))
-      for (let i = 0; i < openTableIds.length; i++) {
-        await store.PokerTables.openTable(openTableIds[i])
-      }
+      console.log('Opened TABLES!')
 
-      DEBUG_RERENDERS && console.log(Date.now(), 'Calling setCanRender(true)')
+      // for (let i = 0; i < openTableIds.length; i++) {
+      //   await store.PokerTables.openTable(openTableIds[i])
+      // }
 
       setCanRender(true)
 
     })()
 
     return () => {
-
-      DEBUG_RERENDERS && console.log(Date.now(), 'Unmounting PokerTableMain...')
 
       KeepAwake.deactivateKeepAwake()
       onComponentUnmount()
@@ -161,12 +139,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     if (!store.PokerTables.shouldHideBlocker) {
-      DEBUG_RERENDERS && console.log(Date.now(), 'Showing blocker...')
-      // FIXME: What about showing/hiding game table blocker with re-renders only?
       blockerRef.current.show(0, TABLE_INIT_MESSAGE)
     } else {
-      DEBUG_RERENDERS && console.log(Date.now(), 'Hiding blocker...')
-      // FIXME: What about showing/hiding game table blocker with re-renders only?
       blockerRef.current.hide(BLOCKER_FADE_DURATION)
       requestAnimationFrame(() => {
         navigation.navigate(store.PokerTables.activeTable.id)
@@ -175,10 +149,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [store.PokerTables.shouldHideBlocker])
 
   const modals = useMemo(() => {
-    DEBUG_RERENDERS && console.log(Date.now(), 'Inside modals useMemo...')
     return !canRender ? null : (
       <>
-        {DEBUG_RERENDERS && console.log(Date.now(), 'Rendering modals...')}
         <PokerModalMenu />
         <PokerModalBuyIn />
         <PokerModalGameTableStats />
@@ -193,10 +165,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [canRender])
 
   const tables = useMemo(() => {
-    DEBUG_RERENDERS && console.log(Date.now(), 'Inside tables useMemo...')
     return (!canRender || !store.PokerTables.openTables.length) ? null : (
       <>
-        {DEBUG_RERENDERS && console.log(Date.now(), 'Rendering tables...')}
         <Tab.Navigator
           lazy={false}
           backBehavior={'none'}
