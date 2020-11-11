@@ -151,7 +151,7 @@ const pokerTableGameState = (self) => ({
   userState: types.string,
   turnSeatId: types.maybeNull(types.integer),
   dealSeatId: types.maybeNull(types.integer),
-  flopState: types.string
+  flopState: types.string,
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
@@ -174,6 +174,10 @@ const pokerTableModelHooks = (self) => ({
       self.serverId,
       self.serverUrl,
     )
+
+    self.connector.on('error', (data) => {
+      console.log('Connection error: ', data)
+    })
 
     self.connector.on('connected', () => {
       self.setConnected(true)
@@ -252,29 +256,27 @@ const pokerTableModelHooks = (self) => ({
 const pokerTableSetActions = (self) => ({
 
   setConnected: (value: boolean) => {
-    self.connected = value
+    if (self.connected !== value) self.connected = value
   },
 
   setInitialized: (value: boolean) => {
-    self.initialized = value
+    if (self.initialized !== value) self.initialized = value
   },
 
   setPointsReady: (value: boolean) => {
-    self.pointsReady = value
+    if (self.pointsReady !== value) self.pointsReady = value
   },
 
   setSpawnBlocks: (value: boolean) => {
-    self.spawnBlocks = value
+    if (self.spawnBlocks !== value) self.spawnBlocks = value
   },
 
   setHideBlocker: (value: boolean) => {
-    self.hideBlocker = value
+    if (self.hideBlocker !== value) self.hideBlocker = value
   },
 
   setQueueEvents: (value: boolean) => {
-    if (value !== self.queueEvents) {
-      self.queueEvents = value
-    }
+    if (value !== self.queueEvents) self.queueEvents = value
   },
 
 })

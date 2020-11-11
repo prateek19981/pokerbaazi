@@ -36,9 +36,10 @@ const SHIFT_SEATS_DURATION = 500
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
-  const { table } = props
   const navigation = useNavigation()
   const store = useStores()
+  const { table } = props
+  // const table = props.table ? props.table : store.PokerTables.activeTable
 
   const points = useGamePoints(table)
   const modals = useGameModals(table)
@@ -59,6 +60,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   })
 
   useEffect(() => {
+
     table.c.attachEventHandler((event, params) => {
 
       // FIXME: These two lines will show ALL inconsistencies in events
@@ -68,9 +70,30 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       table.updateMain(event, params) // Update game table model state
       events.handleMain(event, params) // Update game table and start animation
     })
+
     return () => {
+
+      console.log('Unmounting PokerTableView')
+
+      // When our game table screen unmounts, we should stop event handling ASAP,
+      // before DOM stops being unavailable and this results in an exception.
       table.c.detachEventHandler()
+
+      // When our game table screen unmounts, we should re-enable event queueing,
+      // so that events get queued while we re-create game table DOM next time.
+      // Note that initially events get queued after we create a fresh instance of
+      // PokerTableView, for the same purpose.
+      table.setQueueEvents(true)
+
+      // When our game table screen unmounts, we should update game table model flags
+      // to match screen initialization state. Game table socket and initialization
+      // state remains intact, as well as socket connection.
+      table.setPointsReady(false)
+      table.setSpawnBlocks(false)
+      table.setHideBlocker(false)
+
     }
+
   }, [])
 
   useEffect(() => {

@@ -61,15 +61,18 @@ export const useGameTests = function(table, points, modals) {
   }, [])
 
   const handleExit = useCallback(async () => {
-    store.AuthDetails.logout()
+    const table = store.PokerTables.getActiveTable()
+    await store.PokerTables.exitTable(table)
+    navigation.navigate(!store.PokerTables.hasOpenTables ? 'LobbyNavigator' : table.id)
+
   }, [])
 
   const renderButtons = useCallback(() => (
     <>
       <View style={styles.TestButtonsContainer}>
         <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" />
-        <Button buttonStyle={styles.TestButton} onPress={handleBack} title="Back" />
         <Button buttonStyle={styles.TestButton} onPress={handleExit} title="Exit" />
+        <Button buttonStyle={styles.TestButton} onPress={handleBack} title="Back" />
       </View>
     </>
   ), [])
