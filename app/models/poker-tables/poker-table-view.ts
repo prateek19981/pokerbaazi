@@ -18,13 +18,45 @@ const PokerTableChatHistoryItemModel = types.model({
   timestamp: types.integer,
 })
 
+const PokerTableHandHistoryPlayerDetails = types.model({
+  username: types.string,
+  winningAmount: types.integer,
+  winType: types.string,
+  cardFlip: types.boolean,
+  userCards: types.array(types.string),
+  userPosition: types.string
+})
+
+const PokerTableHandHistoryUserAction = types.model({
+  username: types.string,
+  userAction: types.string,
+  userPosition: types.string,
+  amount: types.integer,
+  time: types.string
+})
+
+const PokerTableHandHistoryRoundDetails = types.model({
+  preFlop: types.array(PokerTableHandHistoryUserAction),
+  flop: types.array(PokerTableHandHistoryUserAction),
+  turn: types.array(PokerTableHandHistoryUserAction),
+  river: types.array(PokerTableHandHistoryUserAction)
+})
+
 const PokerTableHandHistoryItemModel = types.model({
+  handId: types.integer,
+  numberOfPlayers: types.integer,
+  hasRit: types.boolean,
+  numberOfHoleCards: types.integer,
+  communityCards: types.array(types.string),
+  communityCardsRIT: types.array(types.string),
+  playerDetails: types.array(PokerTableHandHistoryPlayerDetails),
+  roundDetails: PokerTableHandHistoryRoundDetails,
   timestamp: types.integer,
 })
 
 const PokerTableUserNoteModel = types.model({
-  color: types.integer,
   username: types.string,
+  color: types.integer,
   notes: types.string,
 })
 
@@ -44,6 +76,12 @@ const PokerTableSitOutModel = types.model({
   sitOutNextHand: types.boolean,
   sitOutNextBB: types.boolean,
   sitOutCash: types.boolean,
+})
+
+const WaitingListDetailsModel = types.model({
+  showCheckbox: types.boolean,
+  joined: types.boolean,
+  userPosition: types.integer
 })
 
 const pokerTableProps = {
@@ -84,28 +122,32 @@ const pokerTableGameState = (self) => ({
 
   // Table options (constants)
   gameOptionRit: types.boolean,
+  gameOptionStraddle: types.boolean,
 
   // Table UI flags / info
   showRitCheckbox: types.boolean,
-  showBuyInModal: types.boolean,
+  showStraddleCheckbox: types.boolean,
+  // showBuyInModal: types.boolean, // This flag should be in poker-modals.
   sitOutOptions: PokerTableSitOutModel,
   chatHistory: types.array(PokerTableChatHistoryItemModel),
   handHistory: types.array(PokerTableHandHistoryItemModel),
+  waitingList: types.array(WaitingListDetailsModel),
 
   // Game state (core params)
   userNotes: types.array(PokerTableUserNoteModel),
   userSeats: types.array(PokerTableUserSeatModel),
   openCards: types.array(types.string),
-  userCards: [],
+  userCards: types.array(types.string),
   userSeated: types.boolean,
   userInGame: types.boolean,
   userSeatId: types.maybeNull(types.integer),
+  userState: types.string,
   turnSeatId: types.maybeNull(types.integer),
   dealSeatId: types.maybeNull(types.integer),
 
   // Game state (boolean flags)
-  hasRit: types.boolean,
-  hasStraddle: types.boolean,
+  // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
+  // hasStraddle: types.boolean, // Conflicting with gameOptionStraddle && showStraddleCheckbox.
 
 })
 

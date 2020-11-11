@@ -26,9 +26,10 @@ function processCashGameGroupListData(this: LobbyConnector, response) {
       }
     }
 
-    data.timestamp = this.parseInt(response.timestamp)
     data.cashGameGroupList.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
   }
+
+  data.timestamp = this.parseInt(response.timestamp)
 
   this.fireEvent('lobby-auto-refresh-cash-game-group', data)
 }

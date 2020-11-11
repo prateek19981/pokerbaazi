@@ -1,13 +1,34 @@
 import * as util from '../../utils'
 import { TableConnector } from '../../connector'
 
-function processUserRaiseAction(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'table-auto' : 'table'
+function processUserRaiseAction(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
 
-  this.fireEvent(`${eventType}-pot-info`, util.getPotInfo.call(this, response))
-  this.fireEvent(`${eventType}-last-user-turn-details`, util.getUserActionDetails.call(this, response))
-  this.fireEvent(`${eventType}-stop-spinner`, null)
-  this.fireEvent(`${eventType}-bet-chips`, util.getBetChips.call(this, response))
+  if (response) {
+    data.potInfo = util.getPotInfo.call(this, response)
+    data.userAction = util.getUserActionDetails.call(this, response)
+    data.betChipsDetails = util.getBetChips.call(this, response)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent('table-raise-action', data)
+
+  // this.fireEvent(`${eventType}-stop-spinner`, null)
+}
+
+function processAutoUserRaiseAction(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.potInfo = util.getPotInfo.call(this, response)
+    data.userAction = util.getUserActionDetails.call(this, response)
+    data.betChipsDetails = util.getBetChips.call(this, response)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent('table-auto-raise-action', data)
+
+  // this.fireEvent(`${eventType}-stop-spinner`, null)
 }
 
 async function gameRaiseAction(this: TableConnector, betAmount) {
@@ -31,6 +52,6 @@ export default {
   requestMethod: gameRaiseAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Raise',
-    processMethod: processUserRaiseAction
+    processMethod: processAutoUserRaiseAction
   }]
 }

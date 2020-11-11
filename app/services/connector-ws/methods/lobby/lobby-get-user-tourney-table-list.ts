@@ -7,7 +7,6 @@ function processUserTourneyTableListHandler(this: LobbyConnector, response) {
   }
 
   if (response && response.tableDetails) {
-    data.timestamp = this.parseInt(response.timestamp)
     response.tableDetails.forEach(table => !(this.parseInt(table.maxPlayers) > 8) &&
       data.userTourneyTableList.push({
         id: this.getId('table', this.parseString(response.tableId)),
@@ -22,6 +21,7 @@ function processUserTourneyTableListHandler(this: LobbyConnector, response) {
     )
   }
 
+  data.timestamp = this.parseInt(response.timestamp)
   this.fireEvent('lobby-auto-user-tourney-table-list', data)
 }
 

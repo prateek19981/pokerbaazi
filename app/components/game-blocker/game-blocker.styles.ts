@@ -1,18 +1,25 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
+
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
-    // position: 'absolute',
+    height: Device.screenHeight,
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 2,
+  } as ViewStyle,
+
+  Background: {
     top: 0,
     bottom: 0,
     left: 0,
     right: 0,
-    // paddingTop: '25%',
-    alignItems: 'center',
-    // backgroundColor: colors.palette.black50,
-    zIndex: 2,
-  } as ViewStyle,
+    position: 'absolute',
+    backgroundColor: colors.palette.black,
+    zIndex: 0,
+  },
 
   RowContainer: {
     flexDirection: 'row',
@@ -31,9 +38,26 @@ export const styles = StyleSheet.create({
     height: 63,
     width: 72,
   } as ImageStyle,
-  Modal: {
-    justifyContent: 'center',
-    flex: 1,
-    backgroundColor: colors.palette.black,
+
+  ButtonContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
+  Button: {
+    margin: 10,
+    paddingTop: 5,
+    paddingBottom: 5,
+    paddingLeft: 10,
+    paddingRight: 10,
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: colors.palette.blue06,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ButtonText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+  }
 })

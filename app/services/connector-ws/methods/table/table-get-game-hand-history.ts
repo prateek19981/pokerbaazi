@@ -2,7 +2,7 @@ import { TableConnector } from '../../connector'
 import * as util from '../../utils'
 
 function processGameHandHistoryDetails(this: TableConnector, response: any) {
-  const data: any = { handStrengthDetails: {} }
+  const data: any = { handStrengthDetails: {}, timestamp: 0 }
 
   if (response && response.data && response.data.hands) {
 
@@ -17,6 +17,7 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
       })
 
       data.handStrengthDetails[key] = { ...value, communityCards, communityCardsRIT, playerDetails }
+      data.timestamp = this.parseInt(response.timestamp)
     }
   }
 

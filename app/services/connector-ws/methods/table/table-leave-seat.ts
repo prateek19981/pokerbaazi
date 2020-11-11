@@ -1,24 +1,27 @@
 import { TableConnector } from '../../connector'
 
-export function getUserLeaveSeatDetails(this: TableConnector, response, isAutoResponse) {
+function processLeaveSeat(this: TableConnector, response) {
   const data: any = { timestamp: 0 }
 
   if (response) {
-    data.seatId = this.parseInt(response.tableIndex)
+    data.leaveSeatDetails = this.parseInt(response.tableIndex)
+    data.isSeated = false
+    data.isPlaying = false
     data.timestamp = this.parseInt(response.timestamp)
-
-    if (!isAutoResponse) {
-      data.isSeated = false
-      data.isPlaying = false
-    }
   }
 
-  return data
+  this.fireEvent('table-leave-seat', data)
 }
 
-function processLeaveSeat(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'table-auto' : 'table'
-  this.fireEvent(`${eventType}-leave-seat`, getUserLeaveSeatDetails.call(this, response, isAutoResponse))
+function processAutoLeaveSeat(this: TableConnector, response) {
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.leaveSeatDetails = this.parseInt(response.tableIndex)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent('table-auto-leave-seat', data)
 }
 
 async function leaveSeat(this: TableConnector, seatId) {
@@ -44,6 +47,6 @@ export default {
   requestMethod: leaveSeat,
   responseHandlers: [{
     triggerAction: 'UserStandActionResponse',
-    processMethod: processLeaveSeat
+    processMethod: processAutoLeaveSeat
   }]
 }

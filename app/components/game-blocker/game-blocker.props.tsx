@@ -4,4 +4,6 @@ export interface GameBlockerProps {
   onPress?: () => void
   onLoaderShow?: () => void
   animationDuration?: number,
+  onBack?: () => void,
+  onReconnect?: () => void,
 }

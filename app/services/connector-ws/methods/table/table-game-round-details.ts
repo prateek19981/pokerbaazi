@@ -1,64 +1,61 @@
 import * as util from '../../utils'
 import { TableConnector } from '@services'
 
+// Here we have collect table chips aniamtion.
 function getPotInfo(this: TableConnector, response) {
+
   if (response) {
     const nonRitPots = Object.values(response.potBetOrder || {}).map(pot => this.parseInt(pot))
     const ritPots = Object.values(response.potBetOrderRit || {}).map(pot => this.parseInt(pot))
-    return { potAmountList: [...nonRitPots, ...ritPots] }
+    const data = [...nonRitPots, ...ritPots]
   }
 
-  return { potAmountList: [] }
+  return {}
 }
 
 function getHandStrengthDetails(this: TableConnector, response) {
-  const data = {
-    handStrength: '',
-    timestamp: 0,
-  }
-
   if (response && this.parseString(response.handStrength)) {
-    data.handStrength = this.parseString(response.handStrength)
-    data.timestamp = this.parseInt(response.timestamp)
+    const data = this.parseString(response.handStrength)
   }
 
-  return data
+  return {}
 }
 
 function getDealerCardsDetails(this: TableConnector, response) {
-  const data = {
-    cards: [],
-    timestamp: 0,
-  }
 
   if (response && this.parseString(response.dealerCards)) {
-    data.cards = util.splitCardsUtil.call(this, this.parseString(response.dealerCards))
-    data.timestamp = this.parseInt(response.timestamp)
+    const data = util.splitCardsUtil.call(this, this.parseString(response.dealerCards))
   }
 
-  return data
+  return {}
 }
 
 function getFlopValue(this: TableConnector, response) {
-  const data = {
-    flopValue: 'preFlop',
-    timestamp: 0,
-  }
-
   if (response) {
-    data.flopValue = 'postFlop'
-    data.timestamp = this.parseInt(response.timestamp)
+    return 'postFlop'
   }
 
-  return data
+  return 'preFlop'
 }
 
 function processRoundDetails(this: TableConnector, response) {
-  this.fireEvent('table-auto-collect-table-chips', null)
-  this.fireEvent('table-auto-pot-info', getPotInfo.call(this, response))
-  this.fireEvent('table-auto-reveal-cards', getDealerCardsDetails.call(this, response))
-  this.fireEvent('table-auto-hand-strength-details', getHandStrengthDetails.call(this, response))
-  this.fireEvent('table-auto-flop-value', getFlopValue.call(this, response))
+  const data: any = { timestamp: 0 }
+
+  if (response) {
+    data.potInfo = getPotInfo.call(this, response)
+    data.tableCards = getDealerCardsDetails.call(this, response)
+    data.handStrengthDetails = getHandStrengthDetails.call(this, response)
+    data.flopValue = getFlopValue.call(this, response)
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent('table-auto-round-details', data)
+
+  // this.fireEvent('table-auto-collect-table-chips', null)
+  // this.fireEvent('table-auto-pot-info', getPotInfo.call(this, response))
+  // this.fireEvent('table-auto-reveal-cards', getDealerCardsDetails.call(this, response))
+  // this.fireEvent('table-auto-hand-strength-details', getHandStrengthDetails.call(this, response))
+  // this.fireEvent('table-auto-flop-value', getFlopValue.call(this, response))
 
 }
 

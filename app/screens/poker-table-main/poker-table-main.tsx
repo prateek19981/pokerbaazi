@@ -20,7 +20,7 @@ import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-h
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
 import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
-import { GameBlocker } from '@components'
+import { GameBlocker, GAME_BLOCKER_STEPS } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
 
@@ -30,8 +30,6 @@ import { onPatch } from 'mobx-state-tree'
 const Tab = createMaterialTopTabNavigator()
 
 const BLOCKER_FADE_DURATION = 200
-
-const TABLE_INIT_MESSAGE = 'Initializing game table...'
 
 // FIXME: Following scenarios should be supported:
 //
@@ -95,7 +93,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleJoinTable = useCallback(async () => {
 
     // Forcefully show blocker screen before similar table tab is rendered
-    blockerRef.current.show(BLOCKER_FADE_DURATION, TABLE_INIT_MESSAGE)
+    blockerRef.current.show(GAME_BLOCKER_STEPS.JOIN)
 
     const table = await store.PokerTables.joinTable()
 
@@ -139,7 +137,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     if (!store.PokerTables.shouldHideBlocker) {
-      blockerRef.current.show(0, TABLE_INIT_MESSAGE)
+      blockerRef.current.show(GAME_BLOCKER_STEPS.INIT)
     } else {
       blockerRef.current.hide(BLOCKER_FADE_DURATION)
       requestAnimationFrame(() => {
@@ -194,7 +192,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <StatusBar hidden={true} />
 
-      <GameBlocker ref={blockerRef} message={TABLE_INIT_MESSAGE}/>
+      <GameBlocker ref={blockerRef} />
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenMenu()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />

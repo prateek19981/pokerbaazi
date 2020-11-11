@@ -1,25 +1,45 @@
 import { TableConnector } from '../../connector'
 
-// FIXME: Shouldn't this live in utils?
-function getWaitingList(this: TableConnector, response) {
+function processWaitingList(this: TableConnector, response) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const data: any = {
-    waitingListUserIds: [],
-    waitingListEnabled: false,
+    userPosition: -1,
+    showCheckbox: false,
+    joined: false,
     timestamp: 0
   }
 
   if (response) {
-    data.waitingListUserIds = response.waitingListUserId.map(item => this.parseInt(item))
-    data.waitingListEnabled = this.parseBool(response.waitingListButton)
+    data.userPosition = response.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
+    data.showCheckbox = this.parseBool(response.waitingListButton)
+    data.joined = data.userPosition >= 0
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  return data
+  this.fireEvent(`table-waiting-list`, data)
 }
 
-function processWaitingList(this: TableConnector, response, isAutoResponse) {
-  const eventType = isAutoResponse ? 'table-auto' : 'table'
-  this.fireEvent(`${eventType}-waiting-list`, getWaitingList.call(this, response))
+function processAutoWaitingList(this: TableConnector, response) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const data: any = {
+    userPosition: -1,
+    showCheckbox: false,
+    joined: false,
+    timestamp: 0
+  }
+
+  if (response) {
+    data.userPosition = response.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
+    data.showCheckbox = this.parseBool(response.waitingListButton)
+    data.joined = data.userPosition >= 0
+    data.timestamp = this.parseInt(response.timestamp)
+  }
+
+  this.fireEvent(`table-auto-waiting-list`, data)
 }
 
 async function joinWaitingList(this: TableConnector, gameType, add) {
@@ -34,7 +54,7 @@ async function joinWaitingList(this: TableConnector, gameType, add) {
       sessionId: session.SESSION_ID,
     }, [{
       triggerAction: 'WaitingListResponse',
-      processMethod: processWaitingList,
+      processMethod: processWaitingList
     }]
   )
 }

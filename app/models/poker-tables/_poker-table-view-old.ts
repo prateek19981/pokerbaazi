@@ -139,11 +139,11 @@ const pokerTableInitHooks = (self) => ({
           break
         }
         case 'advancePlayerAction': {
-          if (data && data.userAdvanceTurnOptions) {
-            const userAdvanceTurnOptions = data.userAdvanceTurnOptions
-            userAdvanceTurnOptions.currentBetAmount = self.userLastBetAmount
-            if (self.isPlaying && !self.isFolded && self.seatId !== +userAdvanceTurnOptions.seatId) {
-              self.advanceActions = userAdvanceTurnOptions
+          if (data && data.userAdvanceActions) {
+            const userAdvanceActions = data.userAdvanceActions
+            userAdvanceActions.currentBetAmount = self.userLastBetAmount
+            if (self.isPlaying && !self.isFolded && self.seatId !== +userAdvanceActions.seatId) {
+              self.advanceActions = userAdvanceActions
               self.userActions = null
             } else {
               self.advanceActions = null
