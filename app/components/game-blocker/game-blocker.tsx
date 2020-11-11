@@ -22,6 +22,7 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
   const store = useStores()
   const swipeModalRef = useRef(null)
   const blockTitleRef = useRef(null)
+  const backgroundRef = useRef(null)
   const button = useAnimatedValue(0)
 
   const buttonShow = () => {
@@ -39,10 +40,11 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
     }).start()
   }
 
-  const show = useRef((duration, message) => {
+  const show = useRef((duration, message, opacity = 1) => {
     blockTitleRef.current.setNativeProps({ text: message })
     swipeModalRef.current.setAnimationDuration(duration)
     swipeModalRef.current.show()
+    backgroundRef.current.setNativeProps({ opacity: Math.min(Math.max(opacity, 0), 1) })
   }).current
 
   const hide = useRef((duration) => {
@@ -75,31 +77,33 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       showHeader={false}
       enableSwipe={false}
       inOutAnimation={'fade'}
-      containerStyle={styles.Modal}
       visibleInitially={true}
     >
-      <View style={styles.Container}>
-        <View style={styles.RowContainer}>
-          <Image style={styles.PokerBaaziImage} source={logoIcon}/>
-          <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
+      <>
+        <View ref={backgroundRef} style={styles.Background} />
+        <View style={styles.Container}>
+          <View style={styles.RowContainer}>
+            <Image style={styles.PokerBaaziImage} source={logoIcon}/>
+            <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
+          </View>
+          <ActivityIndicator color={colors.palette.white} size={'large'}/>
+          <TextInput
+            ref={blockTitleRef}
+            defaultValue={message}
+            editable={false}
+            style={styles.LoadingText}
+            underlineColorAndroid={null}
+          />
+          <Animated.View style={[styles.ButtonContainer, { opacity: button }]}>
+            <TouchableOpacity style={styles.Button} onPress={back} activeOpacity={1}>
+              <Text style={styles.ButtonText}>Back</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.Button} onPress={reconnect} activeOpacity={1}>
+              <Text style={styles.ButtonText}>Try again</Text>
+            </TouchableOpacity>
+          </Animated.View>
         </View>
-        <ActivityIndicator color={colors.palette.white} size={'large'}/>
-        <TextInput
-          ref={blockTitleRef}
-          defaultValue={message}
-          editable={false}
-          style={styles.LoadingText}
-          underlineColorAndroid={null}
-        />
-        <Animated.View style={[styles.ButtonContainer, { opacity: button }]}>
-          <TouchableOpacity style={styles.Button} onPress={back} activeOpacity={1}>
-            <Text style={styles.ButtonText}>Back</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.Button} onPress={reconnect} activeOpacity={1}>
-            <Text style={styles.ButtonText}>Try again</Text>
-          </TouchableOpacity>
-        </Animated.View>
-      </View>
+      </>
     </SwipeModal>
   )
 }))
