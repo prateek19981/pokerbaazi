@@ -21,7 +21,7 @@ function processTopUpDetails(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent(`table-top-up-details`, getTopUpDetails.call(this, response))
+  this.fireEvent(`table-top-up-details`, data)
 }
 
 function processAutoTopUpDetails(this: TableConnector, response) {
@@ -32,7 +32,7 @@ function processAutoTopUpDetails(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent(`table-auto-top-up-details`, getTopUpDetails.call(this, response))
+  this.fireEvent(`table-auto-top-up-details`, data)
 }
 
 async function topUpUserChips(this: TableConnector, topUpAmount) {

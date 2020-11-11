@@ -62,6 +62,7 @@ const PokerTableUserNoteModel = types.model({
 
 const PokerTableUserSeatModel = types.model({
   seatId: types.integer,
+  userId: types.number,
   avatarId: types.number,
   username: types.string,
   stake: types.number, // balance
@@ -119,14 +120,20 @@ const pokerTableGameState = (self) => ({
   gameNumberOfCards: types.integer,
   gameMinBuyIn: types.number,
   gameMaxBuyIn: types.number,
+  gameAntiBankingTime: types.number,
+  gameAnonymous: types.boolean,
+  gameBigBlind: types.number,
+  gameSmallBlind: types.number,
 
   // Table options (constants)
   gameOptionRit: types.boolean,
   gameOptionStraddle: types.boolean,
+  gameShowPostBlind: types.boolean,
 
   // Table UI flags / info
   showRitCheckbox: types.boolean,
   showStraddleCheckbox: types.boolean,
+  showPostBlindCheckbox: types.boolean,
   // showBuyInModal: types.boolean, // This flag should be in poker-modals.
   sitOutOptions: PokerTableSitOutModel,
   chatHistory: types.array(PokerTableChatHistoryItemModel),
@@ -144,6 +151,7 @@ const pokerTableGameState = (self) => ({
   userState: types.string,
   turnSeatId: types.maybeNull(types.integer),
   dealSeatId: types.maybeNull(types.integer),
+  flopState: types.string
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
@@ -274,9 +282,9 @@ const pokerTableUpdateMain = (self) => ({
     if (event === 'table-init') {
 
       // FIXME: Should replace these two lines with applyPatch
-      self.gameNumberOfSeats = params.tableInitData.numberOfSeats
-      self.gameNumberOfCards = params.tableInitData.numberOfCards
-      // applyPatch(self, params)
+      // self.gameNumberOfSeats = params.gameNumberOfSeats
+      // self.gameNumberOfCards = params.gameNumberOfCards
+      applyPatch(self, params.patch)
     }
 
   },
