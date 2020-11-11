@@ -20,7 +20,7 @@ export const useGameEvents = (table, points, blocks) => {
 
   const handleMain = useCallback((event, params) => {
 
-    const time = params && params.timestamp ? Date.now() - params.timestamp : null
+    // const time = params && params.timestamp ? Date.now() - params.timestamp : null
 
     if (event === 'table-init') {
     }

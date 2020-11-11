@@ -1,4 +1,4 @@
-import { Instance, flow, types } from 'mobx-state-tree'
+import { Instance, flow, types, applyPatch } from 'mobx-state-tree'
 import { TableConnector } from '@services'
 import { RootStore } from '@models'
 import { withEnvironment } from '../extensions/with-environment'
@@ -11,6 +11,10 @@ const PokerTableEventModel = types.model({
 })
 
 const PokerTableChatHistoryItemModel = types.model({
+  seatId: types.integer,
+  avatarId: types.number,
+  username: types.string,
+  message: types.string,
   timestamp: types.integer,
 })
 
@@ -20,18 +24,26 @@ const PokerTableHandHistoryItemModel = types.model({
 
 const PokerTableUserNoteModel = types.model({
   color: types.integer,
-  alias: types.string,
+  username: types.string,
   notes: types.string,
 })
 
 const PokerTableUserSeatModel = types.model({
   seatId: types.integer,
-  avatar: types.number,
-  alias: types.string,
+  avatarId: types.number,
+  username: types.string,
   stake: types.number, // balance
   level: types.string,
   state: types.maybeNull(types.string), // caption
   cards: types.array(types.string),
+})
+
+const PokerTableSitOutModel = types.model({
+  sitOutAll: types.boolean,
+  sitOutTourney: types.boolean,
+  sitOutNextHand: types.boolean,
+  sitOutNextBB: types.boolean,
+  sitOutCash: types.boolean,
 })
 
 const pokerTableProps = {
@@ -76,6 +88,7 @@ const pokerTableGameState = (self) => ({
   // Table UI flags / info
   showRitCheckbox: types.boolean,
   showBuyInModal: types.boolean,
+  sitOutOptions: PokerTableSitOutModel,
   chatHistory: types.array(PokerTableChatHistoryItemModel),
   handHistory: types.array(PokerTableHandHistoryItemModel),
 
@@ -217,11 +230,12 @@ const pokerTableUpdateMain = (self) => ({
   updateMain: flow(function*(event, params) {
 
     if (event === 'table-init') {
-      console.log(`Event [${self.id}/${event}]: `, params)
+      // FIXME: Should apply initResponse as follows:
+      applyPatch(self, params)
 
+      // FIXME: Should remove these two lines (applyPatch)
       self.gameNumberOfSeats = params.tableInitData.numberOfSeats
       self.gameNumberOfCards = params.tableInitData.numberOfCards
-
     }
 
   }),
