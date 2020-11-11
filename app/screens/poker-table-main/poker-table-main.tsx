@@ -104,18 +104,19 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
 
+    console.log('Mounting PokerTableMain')
+
     KeepAwake.activateKeepAwake()
 
     ;(async () => {
 
       const openTableCount = store.PokerTables.openTables.length
       const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-      const openTablePromises = openTableIds.map(async tableInfo => await store.PokerTables.openTable(tableInfo))
+      const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
 
-      // Wait till all tables open (create instances of PokerTableView)
-      await Promise.all(openTablePromises)
+      await Promise.all(openTablePromises) // Wait till all tables open
 
-      console.log('Opened TABLES!')
+      console.log('Opened TABLES: ', openTableIds.map(id => id.roomId).join(', '), store.PokerTables.openTables.length)
 
       // for (let i = 0; i < openTableIds.length; i++) {
       //   await store.PokerTables.openTable(openTableIds[i])
@@ -126,6 +127,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     })()
 
     return () => {
+
+      console.log('Unmounting PokerTableMain')
 
       KeepAwake.deactivateKeepAwake()
       onComponentUnmount()
