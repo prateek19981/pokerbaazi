@@ -1,8 +1,8 @@
 import React, { useRef, memo } from 'react'
-import { Alert, Animated, Text, View, TouchableOpacity } from 'react-native'
+import { Alert, Animated, Text, View } from 'react-native'
 import { CardViewProps } from './card-view.props'
 import { styles, shadow } from './card-view.styles'
-// import { TouchableOpacity } from 'react-native-gesture-handler'
+import { TouchableOpacity } from 'react-native-gesture-handler'
 
 const MIN_ELEVATION = 1
 const MAX_ELEVATION = 20
