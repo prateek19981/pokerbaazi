@@ -63,7 +63,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       // FIXME: These two lines will show ALL inconsistencies in events
       // const time = Date.now() - params.timestamp
-      // console.log(`Event [${table.id}/${time}/${event}]: `, params)
+      // console.log(`Event [${table.id}/${params.timestamp}/${event}]: `, params)
 
       table.updateMain(event, params) // Update game table model state
       events.handleMain(event, params) // Update game table and start animation
