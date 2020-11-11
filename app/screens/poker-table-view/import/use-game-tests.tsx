@@ -2,6 +2,8 @@ import React, { useCallback } from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 import { Button } from 'react-native-elements'
 import { colors } from '@theme'
+import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
 
 const styles = StyleSheet.create({
   TestButtonsContainer: {
@@ -27,11 +29,12 @@ const styles = StyleSheet.create({
   } as ViewStyle,
 
   TestButton: {
-    width: 20,
+    // width: 20,
     height: 20,
     marginVertical: 5,
     marginHorizontal: 5,
-    padding: 0,
+    paddingHorizontal: 5,
+    paddingVertical: 0,
   } as ViewStyle,
 
   TestPlayerButton: {
@@ -44,20 +47,29 @@ const styles = StyleSheet.create({
   } as ViewStyle,
 })
 
-export const useGameTests = (table, points, modals) => {
+export const useGameTests = function(table, points, modals) {
 
-  const test = useCallback(async () => {
+  const navigation = useNavigation()
+  const store = useStores()
 
+  const handleTest = useCallback(async () => {
     console.log('Requesting table init')
+  }, [])
 
-    await table.c.init()
+  const handleBack = useCallback(async () => {
+    navigation.navigate('LobbyNavigator')
+  }, [])
 
+  const handleExit = useCallback(async () => {
+    store.AuthDetails.logout()
   }, [])
 
   const renderButtons = useCallback(() => (
     <>
       <View style={styles.TestButtonsContainer}>
-        <Button buttonStyle={styles.TestButton} onPress={test} title="Test!" />
+        <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" />
+        <Button buttonStyle={styles.TestButton} onPress={handleBack} title="Back" />
+        <Button buttonStyle={styles.TestButton} onPress={handleExit} title="Exit" />
       </View>
     </>
   ), [])

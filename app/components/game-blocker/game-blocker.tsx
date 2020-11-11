@@ -83,7 +83,7 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
     meta.button && buttonShow()
   }).current
 
-  const hide = useRef((duration) => {
+  const hide = useRef((duration = DURATION.BLOCKER_FADE_DURATION) => {
     swipeModalRef.current.setAnimationDuration(duration)
     swipeModalRef.current.hide()
   }).current

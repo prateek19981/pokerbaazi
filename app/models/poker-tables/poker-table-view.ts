@@ -163,6 +163,8 @@ const pokerTableModelHooks = (self) => ({
 
   afterAttach: flow(function*() {
 
+    console.log('PokerTableView::afterAttach')
+
     self.connector = self.env.getTableConnector(
       self.gameType,
       self.roomId,
@@ -226,6 +228,8 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   beforeDetach: flow(function*() {
+
+    console.log('PokerTableView::beforeDetach')
 
     // FIXME: Do we need a condition here?
     //   E.g. `if (self.userSeated || self.userInGame)`
