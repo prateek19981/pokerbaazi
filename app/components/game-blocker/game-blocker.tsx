@@ -1,21 +1,43 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { ActivityIndicator, Image, TextInput, View } from 'react-native'
+import { forwardRef, memo, useImperativeHandle, useCallback, useRef } from 'react'
+import { Animated, ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View, } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 import { styles } from './game-blocker.styles'
 import { GameBlockerProps } from './game-blocker.props'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
+import { useAnimatedValue } from '@utils'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
+enum DURATION {
+  BUTTON_SHOW = 150,
+  BUTTON_HIDE = 150
+}
+
 export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
 
-  const { message = 'Please wait...', onPress, onLoaderShow } = props
+  const { message = 'Please wait...', onPress, onBack, onReconnect, onLoaderShow } = props
   const store = useStores()
   const swipeModalRef = useRef(null)
   const blockTitleRef = useRef(null)
+  const button = useAnimatedValue(0)
+
+  const buttonShow = () => {
+    Animated.timing(button, {
+      toValue: 1,
+      duration: DURATION.BUTTON_SHOW,
+      useNativeDriver: true,
+    }).start()
+  }
+  const buttonHide = () => {
+    Animated.timing(button, {
+      toValue: 0,
+      duration: DURATION.BUTTON_HIDE,
+      useNativeDriver: true,
+    }).start()
+  }
 
   const show = useRef((duration, message) => {
     blockTitleRef.current.setNativeProps({ text: message })
@@ -28,7 +50,23 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
     swipeModalRef.current.hide()
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  const abort = useRef((message = 'Unknown error') => {
+    blockTitleRef.current.setNativeProps({ text: message })
+    buttonShow()
+  }).current
+
+  useImperativeHandle(ref, () => ({ abort, show, hide }))
+
+  const back = useCallback(() => {
+    onBack && onBack()
+    buttonHide()
+  }, [])
+
+  const reconnect = useCallback(() => {
+    onReconnect && onReconnect()
+    buttonHide()
+  }, [])
+  
 
   return (
     <SwipeModal
@@ -55,6 +93,14 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
           style={styles.LoadingText}
           underlineColorAndroid={null}
         />
+        <Animated.View style={[styles.ButtonContainer, { opacity: button }]}>
+          <TouchableOpacity style={styles.Button} onPress={back} activeOpacity={1}>
+            <Text style={styles.ButtonText}>Back</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.Button} onPress={reconnect} activeOpacity={1}> 
+            <Text style={styles.ButtonText}>Try again</Text>
+          </TouchableOpacity>
+        </Animated.View>
       </View>
     </SwipeModal>
   )

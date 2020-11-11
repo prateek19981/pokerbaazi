@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -36,4 +36,25 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.black,
   },
+  ButtonContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  Button: {
+    margin: 10,
+    paddingTop: 5,
+    paddingBottom: 5,
+    paddingLeft: 10,
+    paddingRight: 10,
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: colors.palette.blue06,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ButtonText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+  }
 })
