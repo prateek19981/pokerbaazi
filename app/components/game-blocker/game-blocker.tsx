@@ -59,7 +59,6 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
 
   const back = useCallback(() => {
     onBack && onBack()
-    buttonHide()
   }, [])
 
   const reconnect = useCallback(() => {
