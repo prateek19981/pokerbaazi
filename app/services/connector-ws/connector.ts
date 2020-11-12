@@ -284,10 +284,10 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public disconnect() {
-    this.removeAllListeners()
-    const socket = this._socket
+    const result = this._socket && this._socket.disconnect()
     this._socket = null
-    return socket && socket.disconnect()
+    // this.removeAllListeners()
+    return result
   }
 
   public parseInt(value, defaultValue = 0): number {
@@ -316,7 +316,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public attachEventHandler(eventHandler: (event: string, params: any) => void) {
-    console.log('')
     this.on('connector', eventHandler)
   }
 

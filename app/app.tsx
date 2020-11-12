@@ -85,11 +85,18 @@ const App: React.FunctionComponent = observer(() => {
       // so need to make sure our session is still valid.
       await rootStore.AuthDetails.check()
 
+      // Recover game table connections
+      await rootStore.PokerTables.reconnectAllTables()
+
     }
 
     if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
-      await rootStore.setAppMinimized(true)
+
+      console.log('Disconnecting all tables...')
+      rootStore.PokerTables.openTables.forEach(table => table.c.disconnect())
+
       await rootStore.AuthDetails.reset()
+      await rootStore.setAppMinimized(true)
     }
 
     appStateRef.current = nextAppState

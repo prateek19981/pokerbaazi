@@ -110,19 +110,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
 
-    // Note that this handler triggers not only when we maximize the app,
-    // but also when we open our game table. In both cases we connect our
-    // socket if it's not yet connected.
-    if (!store.isAppMinimized) {
-      if (!table.connected && !table.initialized && table.spawnBlocks) {
-        console.log('Connecting socket: ', table.roomId)
-        table.connect()
-      }
-    }
-
-  }, [store.isAppMinimized])
-
-  useEffect(() => {
+    // We should not do anything if app is minimized
+    if (store.isAppMinimized) return
 
     (async () => {
 
@@ -192,7 +181,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     })()
 
-  }, [table.connected, table.initialized, table.pointsReady, table.spawnBlocks])
+  }, [store.isAppMinimized, table.connected, table.initialized, table.pointsReady, table.spawnBlocks])
 
   /*
 

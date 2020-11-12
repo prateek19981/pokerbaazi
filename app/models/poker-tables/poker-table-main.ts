@@ -63,6 +63,10 @@ const pokerTableMainActions = (self) => ({
     }
   }),
 
+  reconnectAllTables: flow(function*() {
+    return yield Promise.all(self.openTables.map(async table => await table.connect()))
+  }),
+
   getActiveTable: () => {
     return self.activeTable
   },

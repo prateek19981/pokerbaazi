@@ -61,8 +61,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   // This monitors game table tab switching, tracks in-between-tables state
   // and supports 60-FPS accuracy. In case user is swiping in-between tables,
   // two tables will play animations simultaneously, so there is an illusion
-  // or inifinitely playing animations. As soon as the last pixel of a table
-  // becomes invisible, that screen immediately switches into a queued mode.
+  // of an inifinitely playing animations. Once the last pixel of any table
+  // becomes invisible, that table immediately switches into a queued mode.
   const onActiveScreenChange = useCallback((activeScreens: number[]) => {
     store.PokerTables.openTables.forEach((table, index) => {
       table.setQueueEvents(!activeScreens.includes(index))
@@ -99,6 +99,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         onPress: () => blockerRef.current.hide()
       }])
     }
+
   }, [])
 
   useEffect(() => {
@@ -116,10 +117,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       await Promise.all(openTablePromises) // Wait till all tables open
 
       console.log('Opened TABLES: ', openTableIds.map(id => id.roomId).join(', '), store.PokerTables.openTables.length)
-
-      // for (let i = 0; i < openTableIds.length; i++) {
-      //   await store.PokerTables.openTable(openTableIds[i])
-      // }
 
       setCanRender(true)
 
