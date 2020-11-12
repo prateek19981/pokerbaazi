@@ -35,6 +35,7 @@ const pokerTableMainActions = (self) => ({
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null
     const tableInfo = yield self.env.lobbyConnector.getSimilarTable(self.activeTable)
+    if (!tableInfo) return null // Sometimes getSimilarTable returns null
     const sameTable = self.openTables.find(table => table.id === tableInfo.id)
     if (sameTable) return null
     if (tableInfo) {
@@ -91,7 +92,7 @@ const pokerTableMainViews = (self) => ({
   get shouldHideBlocker() {
     let result = !!self.openTables.length
     self.openTables.forEach((table: any) => {
-      result = result && table.hideBlocker
+      result = result && table.isReady
     })
     return result
   },
