@@ -67,9 +67,13 @@ export const useGameEvents = (table, points, blocks) => {
         if (gamePots.totalPotAmount) {
           blocks.moveChips.current.updateTotalPotAmount(gamePots.totalPotAmount)
         }
+
         // >>>>>> Chips
         blocks.moveChips.current.betChips(null, gameChips)
-        // D-icon, winier, timing
+        // winier, timing
+
+        // >>>>>> emoji
+        // blocks.emoji.current.show(params.smileySeatId, params.smileyId)
       }, 2000)
     }
 
