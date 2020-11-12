@@ -283,13 +283,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     })
   }
 
-  public disconnect() {
-    this.removeAllListeners()
-    const socket = this._socket
-    this._socket = null
-    return socket && socket.disconnect()
-  }
-
   public parseInt(value, defaultValue = 0): number {
     return (value === undefined || value === null) ? defaultValue : parseInt(value)
   }
@@ -315,13 +308,19 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
     return this.emit('connector', event, params)
   }
 
+  // Allows to hook into socket events when game table screen mounts
   public attachEventHandler(eventHandler: (event: string, params: any) => void) {
-    console.log('')
     this.on('connector', eventHandler)
   }
 
+  // Detaches socket event listener when game table screen unmounts
   public detachEventHandler() {
     this.removeAllListeners('connector')
+  }
+
+  public disconnect() {
+    this._socket && this._socket.disconnect()
+    this._socket = null
   }
 
 }

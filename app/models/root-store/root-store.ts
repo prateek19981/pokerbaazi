@@ -26,11 +26,9 @@ const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
 }
 
-const rootStoreVolatileProps = (self) => {
-  return {
-    isAppMinimized: false,
-  }
-}
+const rootStoreVolatileProps = (self) => ({
+  isAppMinimized: false,
+})
 
 const rootStoreViews = (self) => ({
   get isPlayingTable() {
@@ -44,7 +42,8 @@ const rootStoreViews = (self) => ({
 const rootAppStateActions = (self) => {
   return {
     setAppMinimized: flow(function*(value: boolean) {
-      self.isAppMinimized = value
+      if (self.isAppMinimized !== value)
+        self.isAppMinimized = value
     }),
   }
 }

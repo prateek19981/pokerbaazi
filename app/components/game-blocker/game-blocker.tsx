@@ -12,40 +12,40 @@ import { useAnimatedValue } from '@utils'
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
 enum DURATION {
-  BUTTON_SHOW = 150,
-  BUTTON_HIDE = 150,
-  BLOCKER_FADE_DURATION = 200
+  BUTTON_SHOW = 75,
+  BUTTON_HIDE = 75,
+  BLOCKER_FADE = 75
 }
 
 const TABLE_INIT_MESSAGE = 'Initializing game table...'
 
-export enum GAME_BLOCKER_STEPS {
-  INIT = 'INIT',
+export enum GAME_BLOCKER_CONFIG {
+  INITIALIZING = 'INITIALIZING',
   JOIN = 'JOIN',
-  NOT_CONNECT = 'NOT_CONNECT',
-  RECONNECT = 'RECONNECT'
+  COUND_NOT_CONNECT = 'COUND_NOT_CONNECT',
+  RECONNECTING = 'RECONNECTING'
 }
 
 const metadata = {
-  [GAME_BLOCKER_STEPS.INIT]: {
+  [GAME_BLOCKER_CONFIG.INITIALIZING]: {
     show: true,
     message: TABLE_INIT_MESSAGE,
     opacity: 1
   },
-  [GAME_BLOCKER_STEPS.JOIN]: {
+  [GAME_BLOCKER_CONFIG.JOIN]: {
     show: true,
-    duration: DURATION.BLOCKER_FADE_DURATION,
+    duration: DURATION.BLOCKER_FADE,
     message: TABLE_INIT_MESSAGE,
     opacity: 1
   },
-  [GAME_BLOCKER_STEPS.NOT_CONNECT]: {
+  [GAME_BLOCKER_CONFIG.COUND_NOT_CONNECT]: {
     message: 'Could not connect!',
     button: true
   },
-  [GAME_BLOCKER_STEPS.RECONNECT]: {
+  [GAME_BLOCKER_CONFIG.RECONNECTING]: {
     show: true,
-    message: 'Reconnect game table...',
-    opacity: 0.8
+    message: 'Reconnecting...',
+    opacity: 0.35
   }
 }
 
@@ -72,18 +72,20 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       useNativeDriver: true,
     }).start()
   }
+
   const show = useRef((key: string) => {
     const meta = metadata[key]
     if (!meta) {
       return null
     }
+    console.log('Using message: ', meta.message)
     meta.message && blockTitleRef.current.setNativeProps({ text: meta.message })
     meta.duration && swipeModalRef.current.setAnimationDuration(meta.duration)
     meta.show && swipeModalRef.current.show()
     meta.button && buttonShow()
   }).current
 
-  const hide = useRef((duration = DURATION.BLOCKER_FADE_DURATION) => {
+  const hide = useRef((duration = DURATION.BLOCKER_FADE) => {
     swipeModalRef.current.setAnimationDuration(duration)
     swipeModalRef.current.hide()
   }).current
@@ -111,7 +113,7 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       visibleInitially={true}
     >
       <>
-        <View ref={backgroundRef} style={styles.Background} />
+        {/* <View ref={backgroundRef} style={styles.Background} /> */}
         <View style={styles.Container}>
           <View style={styles.RowContainer}>
             <Image style={styles.PokerBaaziImage} source={logoIcon}/>
