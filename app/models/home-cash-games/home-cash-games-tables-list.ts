@@ -53,10 +53,13 @@ export const HomeCashGamesTablesListModel = types
 
   }))
   .actions(self => ({
+
     getCashGameTableList: flow(function*(gameId: number, gameType: number, coinType: number, bigBlind: number) {
+
       self.isLoading = true
 
       const response = yield self.env.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
+
       self.setList(response)
 
       const listener = (event, data) => {
@@ -65,12 +68,10 @@ export const HomeCashGamesTablesListModel = types
         }
       }
 
+      // FIXME: Should rewrite following into emitAsync, so that we don't need to explciitly unsubscribe.
       self.env.lobbyConnector.on('mobx', listener)
+      return () => self.env.lobbyConnector.removeListener('mobx', listener)
 
-      const unsubscribe = () => {
-        self.env.lobbyConnector.removeListener('cashGameTableListResponse', listener)
-      }
-      return unsubscribe
     })
 
   }))

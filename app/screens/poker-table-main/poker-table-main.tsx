@@ -136,6 +136,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (!store.PokerTables.shouldHideBlocker) {
       blockerRef.current.show(GAME_BLOCKER_STEPS.INIT)
     } else {
+      console.log('Hiding blocker...')
       blockerRef.current.hide()
       requestAnimationFrame(() => {
         navigation.navigate(store.PokerTables.activeTable.id)
