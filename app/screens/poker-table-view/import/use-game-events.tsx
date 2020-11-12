@@ -35,16 +35,45 @@ export const useGameEvents = (table, points, blocks) => {
       // 1. Update static (non-animated) table state (images, badges, D-icon, open cards, total pot, bank)
       // 2. Winner animation (if relevant)
       // 3. Spinner animation (if relevant)
-      // console.log('Table:', params)
+
+      // >>>>>> User Badge, Image, Label
       isSelectedBB().then((isSelected: boolean) => {
         blocks.playerBadge.current && blocks.playerBadge.current.init(null, params.userSeats, isSelected, table.bigBlind)
-        blocks.playerImage.current.init(null, params.userSeats)
+        blocks.playerImage.current && blocks.playerImage.current.init(null, params.userSeats)
       })
 
-    }
-    // console.log(event, params)
+      // >>>>>> Open Cards Table
+      // params.openCards[0] - Wrong
+      blocks.openCards.current && blocks.openCards.current.open(null, params.openCards[0])
+  
+ 
+      // >>>>>> Deal Cards User
+      const userCards = []
+      if (params.userSeatId > 0 && params.userCards.length > 0) {
+        userCards.push({
+          userCards: Array.from(params.userCards),
+          seatId: params.userSeatId
+        })
+      }
+      const seatIndices = params.userSeats.filter(user => user.cards.length > 0).map(user => user.seatId)
+      blocks.dealCards.current && blocks.dealCards.current.dealCards(null,  seatIndices, params.gameNumberOfCards, userCards)
+ 
 
-  }, [table.isTableReady])
+      // >>>>>> Pot
+      if (params.potInfo.potAmountList.length) {
+        blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(null, params.potInfo.potAmountList)
+      }
+
+      if (params.potInfo.totalPotAmount) {
+        blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(params.totalPotAmount)
+      }
+      // console.log(blocks.openCards.current)
+      console.log('>>>>>>>>>>>>>',
+        table.connected, table.initialized, table.pointsReady, table.spawnBlocks)
+    }
+
+
+  }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
   return {
     handleMain
