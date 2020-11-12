@@ -30,7 +30,7 @@ function getUserCaption(this: TableConnector, user: any) {
   }
 }
 
-function formatCards(this: TableConnector, cards: any) {
+function getFormattedCards(this: TableConnector, cards: any) {
   const result = []
 
   if (cards) {
@@ -75,7 +75,7 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
         return {
           seatId: this.parseInt(user.tableIndex),
           balance: this.parseFloat(userInfo.tempBetBalance),
-          userCards: formatCards.call(this, this.parseString(user.playersCards))
+          userCards: getFormattedCards.call(this, this.parseString(user.playersCards))
         }
       }
     }
@@ -85,7 +85,7 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
         return {
           seatId: this.parseInt(user.tableIndex),
           balance: this.parseFloat(userInfo.tempBetBalance),
-          userCards: formatCards.call(this, this.parseString(user.playersCards))
+          userCards: getFormattedCards.call(this, this.parseString(user.playersCards))
         }
       }
     }
@@ -132,7 +132,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
       const state = getUserCaption.call(this, user)
 
       const userCards = this.parseString(user.playersCards)
-      const cards = formatCards.call(this, userCards)
+      const cards = getFormattedCards.call(this, userCards)
 
       result.push({
         seatId,
@@ -173,8 +173,8 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
   const cards = []
 
   if (source.timerResponse) {
-    const ritCards = formatCards.call(this, this.parseString(source.timerResponse.dealerCardsRit))
-    const nonRitCards = formatCards.call(this, this.parseString(source.timerResponse.dealerCards))
+    const ritCards = getFormattedCards.call(this, this.parseString(source.timerResponse.dealerCardsRit))
+    const nonRitCards = getFormattedCards.call(this, this.parseString(source.timerResponse.dealerCards))
     cards.push(...ritCards, ...nonRitCards)
   }
 
@@ -200,7 +200,7 @@ function getTurnOptions(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { }
 
-  if (source.timerResponse.showList) {
+  if (source.timerResponse.showList && source.timerResponse.playing) {
     const actionsValues = source.timerResponse.showList
 
     result.callAmount = this.parseFloat(source.timerResponse.callAmount)
@@ -313,7 +313,7 @@ function getUserCardsInfo(this: TableConnector, response: any) {
     const userInfo: any = Object.values(source.spectators.details)
     for (const user of userInfo) {
       if (!this.parseBool(user.userFold) && !this.parseBool(user.isSitOut) && this.parseBool(user.playersCards) && this.parseInt(user.tableIndex) >= 0) {
-        result[parseInt(user.tableIndex)] = formatCards.call(this, this.parseString(user.playersCards))
+        result[parseInt(user.tableIndex)] = getFormattedCards.call(this, this.parseString(user.playersCards))
       }
     }
   }
@@ -372,8 +372,8 @@ function getWinnerInfo(this: TableConnector, response: any) {
       const winnerAmount = getConcatenatedRitValues.call(this, this.parseString(source.winAmountNoRake), this.parseString(source.winAmountNoRakeRit), index)
       const winnerHand = getWinType.call(this, winnerInfo)
 
-      const bestHandCards = formatCards.call(this, this.parseString(winnerInfo.dealerWinCards))
-      const winCards = formatCards.call(this, this.parseString(winnerInfo.dealerCards))
+      const bestHandCards = getFormattedCards.call(this, this.parseString(winnerInfo.dealerWinCards))
+      const winCards = getFormattedCards.call(this, this.parseString(winnerInfo.dealerCards))
 
       return { seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards, winnerHand }
     }))
@@ -406,11 +406,11 @@ function getUserStateInfo(this: TableConnector, response: any) {
   const userSeats = getUserSeatInfo.call(this, response)
   const userSeatId = this.parseInt(response.tableIndex)
 
-  return { userState: userSeats.find(user => this.parseInt(user.seatId) === userSeatId)?.state || '' }
+  return userSeats.find(user => this.parseInt(user.seatId) === userSeatId)?.state || ''
 }
 
 function processInitDetails(this: TableConnector, response: any) {
-  const result: any = { gameState: {}, animationState: {}, uiState: {} }
+  const result: any = { gameState: {}, animationState: {}, uiState: {}, timestamp: 0 }
 
   const gamePots = getPotInfo.call(this, response)
   const gameSpinner = getSpinnerInfo.call(this, response)
@@ -474,6 +474,8 @@ function processInitDetails(this: TableConnector, response: any) {
 
   result.animationState.gameSpinner = gameSpinner
   result.animationState.gameWinner = gameWinner
+
+  result.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-init', result)
 }
