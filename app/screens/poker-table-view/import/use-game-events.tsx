@@ -45,8 +45,7 @@ export const useGameEvents = (table, points, blocks) => {
       // >>>>>> Open Cards Table
       // params.openCards[0] - Wrong
       blocks.openCards.current && blocks.openCards.current.open(null, params.openCards[0])
-  
- 
+
       // >>>>>> Deal Cards User
       const userCards = []
       if (params.userSeatId > 0 && params.userCards.length > 0) {
@@ -56,8 +55,7 @@ export const useGameEvents = (table, points, blocks) => {
         })
       }
       const seatIndices = params.userSeats.filter(user => user.cards.length > 0).map(user => user.seatId)
-      blocks.dealCards.current && blocks.dealCards.current.dealCards(null,  seatIndices, params.gameNumberOfCards, userCards)
- 
+      blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seatIndices, params.gameNumberOfCards, userCards)
 
       // >>>>>> Pot
       if (params.potInfo.potAmountList.length) {
@@ -71,7 +69,6 @@ export const useGameEvents = (table, points, blocks) => {
       console.log('>>>>>>>>>>>>>',
         table.connected, table.initialized, table.pointsReady, table.spawnBlocks)
     }
-
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
