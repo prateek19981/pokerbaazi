@@ -416,6 +416,7 @@ function getUserStateInfo(this: TableConnector, response: any) {
 }
 
 function processInitDetails(this: TableConnector, response: any) {
+
   const result: any = {
     gameState: {},
     animationState: {},
@@ -461,16 +462,13 @@ function processInitDetails(this: TableConnector, response: any) {
   result.gameState.userSeatId = userSeatId
   result.gameState.dealSeatId = dealSeatId
   result.gameState.turnSeatId = gameSpinner.turnSeatId
-
   result.gameState.openCards = openCards
   result.gameState.userCards = userCards
   result.gameState.gameNumberOfSeats = gameNumberOfSeats
   result.gameState.gameNumberOfCards = gameNumberOfCards
-
   result.gameState.userSeats = userSeats
   result.gameState.userSeated = userSeated
   result.gameState.userInGame = userInGame
-
   result.gameState.userNotes = userNotes
   result.gameState.userState = userState
   result.gameState.flopState = flopState
@@ -499,7 +497,7 @@ function processInitDetails(this: TableConnector, response: any) {
   result.animationState.gameSpinner = gameSpinner
   result.animationState.gameWinner = gameWinner
 
-  result.timestamp = response.classObj.timestamp
+  result.timestamp = Date.now()
 
   this.fireEvent('table-init', result)
 }
