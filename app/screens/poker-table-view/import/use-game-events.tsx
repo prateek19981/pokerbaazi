@@ -32,41 +32,48 @@ export const useGameEvents = (table, points, blocks) => {
     const time = Date.now() - params.timestamp
 
     if (event === 'table-init') {
-      const { openCards, userSeatId, userCards, gamePots, gameNumberOfCards, userSeats } = params.gameState
-      // 1. Update static (non-animated) table state (images, badges, D-icon, open cards, total pot, bank)
-      // 2. Winner animation (if relevant)
-      // 3. Spinner animation (if relevant)
+      setTimeout(() => {
+        const { openCards, gameChips, userSeatId, userCards, gamePots, gameNumberOfCards, userSeats } = params.gameState
+        // 1. Update static (non-animated) table state (images, badges, D-icon, open cards, total pot, bank)
+        // 2. Winner animation (if relevant)
+        // 3. Spinner animation (if relevant)
 
-      // >>>>>> User Badge, Image, Label
-      isSelectedBB().then((isSelected: boolean) => {
-        blocks.playerBadge.current && blocks.playerBadge.current.init(null, userSeats, isSelected, table.bigBlind)
-        blocks.playerImage.current && blocks.playerImage.current.init(null, userSeats)
-      })
-
-      // >>>>>> Open Cards Table
-      // params.openCards[0] - Wrong
-      blocks.openCards.current && blocks.openCards.current.open(null, openCards[0])
-
-      // >>>>>> Deal Cards User
-      const userOpenCards = []
-      if (userSeatId > 0 && userCards.length > 0) {
-        userOpenCards.push({
-          userCards: Array.from(userCards),
-          seatId: userSeatId
+        // >>>>>> User Badge, Image, Label
+        isSelectedBB().then((isSelected: boolean) => {
+          blocks.playerBadge.current.init(null, userSeats, isSelected, table.bigBlind)
+          blocks.playerImage.current.init(null, userSeats)
         })
-      }
-      const seatIndices = Array.from(userSeats).filter(user => user.cards.length > 0).map(user => user.seatId)
-      blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seatIndices, gameNumberOfCards, userOpenCards)
 
-      // >>>>>> Pot
-      if (gamePots.splitPotAmountList.length) {
-        blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(null, gamePots.splitPotAmountList)
-      }
+        // >>>>>> Open Cards Table
+        // params.openCards[0] - Wrong
+        blocks.openCards.current.open(null, openCards[0])
 
-      if (gamePots.totalPotAmount) {
-        blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(gamePots.totalPotAmount)
-      }
-      // console.log(blocks.openCards.current)
+        // >>>>>> Deal Cards User
+        const userOpenCards = []
+        if (userSeatId > 0 && userCards.length > 0) {
+          userOpenCards.push({
+            userCards: Array.from(userCards),
+            seatId: userSeatId
+          })
+        }
+        const seatIndices = Array.from(userSeats).filter(user => user.cards.length > 0).map(user => user.seatId)
+        blocks.dealCards.current.dealCards(null, seatIndices, gameNumberOfCards, userOpenCards)
+
+        // >>>>>> Pot
+        if (gamePots.splitPotAmountList.length) {
+          blocks.moveChips.current.updatePotsAmounts(null, gamePots.splitPotAmountList)
+        }
+
+        if (gamePots.totalPotAmount) {
+          blocks.moveChips.current.updateTotalPotAmount(gamePots.totalPotAmount)
+        }
+        // gameChips
+
+        blocks.moveChips.current.betChips(null, Object.values(gameChips))
+
+        // D-icon, chip
+        // winer, spinerr
+      }, 2000)
     }
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
