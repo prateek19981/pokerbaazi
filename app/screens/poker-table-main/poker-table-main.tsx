@@ -131,7 +131,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     if (!store.PokerTables.isReady) {
-      console.log('Showing blocker...', store.PokerTables.isReconnecting)
+      // console.log('Showing blocker...', store.PokerTables.isReconnecting)
       blockerRef.current.show
       (
         store.PokerTables.isReconnecting
@@ -139,7 +139,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           : GAME_BLOCKER_CONFIG.INITIALIZING
       )
     } else {
-      console.log('Hiding blocker...')
+      // console.log('Hiding blocker...')
       blockerRef.current.hide()
       requestAnimationFrame(() => {
         navigation.navigate(store.PokerTables.activeTable.id)
@@ -171,6 +171,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           removeClippedSubviews={false}
           backBehavior={'none'}
           sceneContainerStyle={styles.TabSceneContainerStyle}
+          timingConfig={{ duration: 150 }}
           tabBar={props => (
             <PokerTableTabs {...props}
               handleOpenTable={handleOpenTable}

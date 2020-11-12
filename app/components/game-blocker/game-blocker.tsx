@@ -45,7 +45,7 @@ const metadata = {
   [GAME_BLOCKER_CONFIG.RECONNECTING]: {
     show: true,
     message: 'Reconnecting...',
-    opacity: 0.8
+    opacity: 0.35
   }
 }
 
@@ -113,7 +113,7 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       visibleInitially={true}
     >
       <>
-        <View ref={backgroundRef} style={styles.Background} />
+        {/* <View ref={backgroundRef} style={styles.Background} /> */}
         <View style={styles.Container}>
           <View style={styles.RowContainer}>
             <Image style={styles.PokerBaaziImage} source={logoIcon}/>

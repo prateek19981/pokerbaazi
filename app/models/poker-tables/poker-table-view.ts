@@ -192,13 +192,13 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('connected', () => {
-      console.log('Table connected: ', self.roomId)
+      // console.log('Table connected: ', self.roomId)
       self.setConnected(true)
       self.setInitialized(false)
     })
 
     self.connector.on('disconnect', () => {
-      console.log('Table disconnect: ', self.roomId)
+      // console.log('Table disconnect: ', self.roomId)
       self.setConnected(false)
       self.setInitialized(false)
     })
