@@ -45,9 +45,10 @@ export const useGameEvents = (table, points, blocks) => {
         })
 
         // >>>>>> Open Cards Table
-        // params.openCards[0] - Wrong
-        blocks.openCards.current.open(null, openCards[0])
-
+        if (openCards.length > 0) {
+          blocks.openCards.current.open(null, openCards)
+        }
+        
         // >>>>>> Deal Cards User
         const userOpenCards = []
         if (userSeatId > 0 && userCards.length > 0) {
@@ -83,6 +84,8 @@ export const useGameEvents = (table, points, blocks) => {
         if (gameWinner) {
           blocks.winner.current.show(time, gameWinner)
         }
+
+        console.log(params)
 
       }, 2000)
     }
