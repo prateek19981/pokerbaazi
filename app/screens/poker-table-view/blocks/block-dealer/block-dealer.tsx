@@ -80,9 +80,7 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
     toggleRef.current = toggle
   }
 
-  useImperativeHandle(ref, () => ({
-    show, hide
-  }))
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   const dealerIcons = points.dealer.map((point, key) => {
     const opacity = opacitys[key]

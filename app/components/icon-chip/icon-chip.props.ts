@@ -18,5 +18,6 @@ export type IconChipMap = {
 export interface IconChipProps {
     type?: IconChipTypes
     animated?: boolean
-    style?: StyleProp<ViewStyle> | Animated.AnimatedProps<StyleProp<ViewStyle>>
+    style?: StyleProp<ViewStyle> | Animated.AnimatedProps<StyleProp<ViewStyle>> |
+      Array<StyleProp<ViewStyle>> | Array<Animated.AnimatedProps<StyleProp<ViewStyle>>>
 }

@@ -2,80 +2,86 @@ import { TableConnector } from '../../connector'
 import * as util from '../../utils'
 import { getNumberOfCards } from '../../utils'
 
-function createPatch(this: TableConnector, data) {
-  return Object.keys(data).map(key => ({
-    op: 'replace',
-    path: `/${key}`,
-    value: data[key]
-  }))
-}
+// FIXME: Move into utils, make geneic
+// function createPatch(this: TableConnector, data) {
+//   return Object.keys(data).map(key => ({
+//     op: 'replace',
+//     path: `/${key}`,
+//     value: data[key]
+//   }))
+// }
 
 function processInitDetails(this: TableConnector, response) {
-  const result: any = {}
 
-  // Here we can have two animations, spinner and winner animations.
+  const result: any = { timestamp: Date.now() }
 
-  if (response) {
-    const data: any = { timestamp: 0 }
+  // FIXME: Only pass response into utility methods instead of classObj (read classObj internally)
+  // FIXME: Pass arguments to getGameTitleInit consistently, read response.classObj.gameId internally
+  // FIXME: Apply result to PokerTableView via applySnapshot (or use populateFieldsFromResponse)
+  // FIXME: Normalize userCards, rename getCardsInit -> getUserCardsInit
+  // FIXME: Pass response to getFlopStateInit, not openCards
+  // FIXME: Create a method for userState, e.g. getUserState()
+  // FIXME: Avoid creating one parse method per field/value
+  // FIXME: Merge dealCards -> openCards
+  // FIXME: Remove getGameTitleInit, might use a gameTitle view + translate call instead
+  // FIXME: The showRitCheckbox and showStraddleCheckbox are missing in initResponse
+  // FIXME: Split all fields into 3 groups: auto-update game state (PokerTableView model), animations, game UI state
+  // FIXME: Rename turnInfo -> spinnerInfo
+  // FIXME: Move/copy all processing/utility methods to table-init.ts
 
-    data.gameTitle = util.getGameTitleInit.call(this)
+  const classObj = response.classObj
 
-    data.userSeats = util.getSeatInfoInit.call(this, response)
-    data.openCards = util.getOpenCardsInit.call(this, response)
-    data.userCards = util.getCardsInit.call(this, response)
-    data.userSeated = this.parseInt(response.tableIndex) !== -1
-    data.userInGame = this.parseBool(response.playing)
-    data.userSeatId = this.parseInt(response.tableIndex)
+  const turnInfo = util.getTurnDetailsInit.call(this, classObj)
+  const postBlindDetails = util.getGameShowPostBlindInit.call(this, classObj)
+  const gameTitle = util.getGameTitleInit.call(this)
+  const userSeats = util.getSeatInfoInit.call(this, classObj)
+  const openCards = util.getOpenCardsInit.call(this, classObj)
+  const userCards = util.getCardsInit.call(this, classObj)
+  const dealCards = util.getDealCardsInit.call(this, classObj)
 
-    data.gameBigBlind = this.parseInt(response.bigBlind)
-    data.gameSmallBlind = this.parseInt(response.smallBlind)
-    data.gameNumberOfSeats = this.parseInt(response.maxPlayers)
-    data.gameAnonymous = this.parseBool(response.anonymousTable)
-    data.gameOptionRit = this.parseBool(response.ritCheckBox)
-    data.gameAntiBankingTime = this.parseInt(response.antiBankingTime)
-    data.gameNumberOfCards = util.getNumberOfCards.call(this, response.gameId)
-    data.userState = data.userSeats.find(user => user.seatId === data.seatId)?.state || ''
-    data.dealSeatId = util.getDealerSeatIdInit.call(this, response)
-    data.userNotes = util.getUserNotesInit.call(this, response)
+  const potInfo = util.getPotInfo.call(this, classObj)
+  const tableChips = util.getTableChips.call(this, classObj)
+  const winnerInfo = util.getWinnerDetails.call(this, classObj)
 
-    // getTurnDetails contains information about spinner animation.
-    const turnDetails = util.getTurnDetailsInit.call(this, response)
-    data.turnSeatId = turnDetails.turnSeatId
+  result.gameTitle = gameTitle // FIXME: Make it a view + update usages
+  result.openCards = openCards
+  result.userSeats = userSeats
+  result.userCards = userCards
+  result.potInfo = potInfo
+  result.tableChips = tableChips
 
-    const postBlindDetails = util.getGameShowPostBlindInit.call(this, response)
-    data.gamePostBlind = postBlindDetails.gamePostBlind
-    data.showPostBlindCheckbox = postBlindDetails.showPostBlindCheckbox
+  result.userSeated = this.parseInt(classObj.tableIndex) >= 0
+  result.userInGame = this.parseBool(classObj.playing)
+  result.userSeatId = this.parseInt(classObj.tableIndex)
+  result.gameBigBlind = this.parseInt(classObj.bigBlind)
+  result.gameSmallBlind = this.parseInt(classObj.smallBlind)
+  result.gameNumberOfSeats = this.parseInt(classObj.maxPlayers)
+  result.gameAnonymous = this.parseBool(classObj.anonymousTable)
+  result.gameOptionRit = this.parseBool(classObj.ritCheckBox)
+  result.gameAntiBankingTime = this.parseInt(classObj.antiBankingTime)
 
-    data.waitingList = util.getWaitingListInit.call(this, response)
-    data.sitOutOptions = util.getSitOutDetailsInit.call(this, response)
-    data.flopState = util.getFlopStateInit.call(this, data.openCards)
+  result.gameNumberOfCards = util.getNumberOfCards.call(this, classObj.gameId)
+  result.userState = userSeats.find(user => user.seatId === result.userSeatId)?.state || ''
+  result.dealSeatId = util.getDealerSeatIdInit.call(this, classObj)
+  result.userNotes = util.getUserNotesInit.call(this, classObj)
+  result.turnSeatId = turnInfo.turnSeatId
 
-    // Following details are accquired from init response but not needed in poker-table-view.
-    const potInfo = util.getPotInfo.call(this, response)
-    const tableChips = util.getTableChips.call(this, response)
-    const winnerInfo = util.getWinnerDetails.call(this, response)
-    const winnerBalance = util.getWinnerBalance.call(this, response)
-    const openCards = util.getOpenCards.call(this, response)
-    const dealCardsDetails = util.getDealCardsInit.call(this, response)
+  result.gamePostBlind = postBlindDetails.gamePostBlind
+  result.showPostBlindCheckbox = postBlindDetails.showPostBlindCheckbox
+  result.waitingList = util.getWaitingListInit.call(this, classObj)
+  result.sitOutOptions = util.getSitOutDetailsInit.call(this, classObj)
+  result.flopState = util.getFlopStateInit.call(this, openCards)
 
-    result.data = data
-    result.patch = createPatch.call(this, data)
-
-    // Following fields are used for animation only and these fields are not required in poker-table-view model.
-    result.data.potInfo = potInfo
-    result.data.tableChips = tableChips
-    result.data.dealCardsDetails = dealCardsDetails
-    result.data.winnerInfo = winnerInfo
-    result.data.winnerBalance = winnerBalance
-    result.data.openCards = openCards
-
-    result.timestamp = this.parseInt(response.timestamp)
-  }
+  // Following fields are used for animation only
+  // and are not required in poker-table-view model.
+  result.turnInfo = turnInfo
+  result.winnerInfo = winnerInfo
 
   this.fireEvent('table-init', result)
 }
 
 async function init(this: TableConnector) {
+
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -83,12 +89,13 @@ async function init(this: TableConnector) {
     'InitRequest', {
       roomId: this.roomId,
       gameType: this.gameType,
+      sessionId: session.SESSION_ID,
       messageId: -1,
-      sessionId: session.SESSION_ID
     }
   )
 
-  processInitDetails.call(this, response.classObj)
+  processInitDetails.call(this, response)
+
 }
 
 export default {

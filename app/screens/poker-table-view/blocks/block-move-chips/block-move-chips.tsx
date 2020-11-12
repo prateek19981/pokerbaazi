@@ -291,7 +291,13 @@ const Chip: React.FunctionComponent<ChipProps> = memo((props: ChipProps) => {
         animated={true}
         style={[styles.Image, animatedBetStyle.image]}
       />
-      <AnimatedTextInput ref={amountRef} style={[styles.Text, animatedBetStyle.text]} editable={false} underlineColorAndroid={null}/>
+      <AnimatedTextInput
+        ref={amountRef}
+        // @ts-ignore
+        style={[styles.Text, animatedBetStyle.text]}
+        editable={false}
+        underlineColorAndroid={null}
+      />
     </Animated.View>
   )
 },
@@ -334,7 +340,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       chips: initialChips.map((index) => {
         const amountCache = { current: null }
         const amountRef = { current: null }
-        const setAmount = (amount: string) => {
+        const setAmount = (amount: number) => {
           if (amountRef.current) {
             amountCache.current = amount
             const text = `${convertNumberToCommasKLC(amount)} `
@@ -353,7 +359,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       pots: initialPots.map((_, i) => {
         const amountCache = { current: null }
         const amountRef = { current: null }
-        const setAmount = (amount: string) => {
+        const setAmount = (amount: number) => {
           if (amountRef.current) {
             amountCache.current = amount
             const text = `${convertNumberToCommasKLC(amount)} `
@@ -713,17 +719,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       })
     }
 
-    useImperativeHandle(ref, () => {
-      return {
-        bank,
-        betChips,
-        collectChips,
-        winChips,
-        updatePotsAmounts,
-        updateTotalPotAmount,
-        reset,
-      }
-    })
+    useImperativeHandle(ref, () => ({ bank, betChips, collectChips, winChips, updatePotsAmounts, updateTotalPotAmount, reset }))
 
     const potsPositions = useMemo(() => {
       const rows = []

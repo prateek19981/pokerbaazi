@@ -171,10 +171,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
-    useImperativeHandle(ref, () => ({
-      hide,
-      show,
-    }))
+    useImperativeHandle(ref, () => ({ hide, show }))
 
     const components = metadata.map((meta, key) => {
       return (

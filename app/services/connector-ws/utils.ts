@@ -761,9 +761,7 @@ export function getTurnDetailsInit(this: TableConnector, response) {
     const source = response.timerResponse
     data.timerName = getTimerName.call(this, source)
     data.time = this.parseInt(source.timeCounter)
-
-    if (this.parseBool(source.playing))
-      data.userTurnOptions = getUserTurnOptions.call(this, source)
+    data.userTurnOptions = getUserTurnOptions.call(this, source)
     data.turnSeatId = this.parseInt(source.tableIndex)
   }
 

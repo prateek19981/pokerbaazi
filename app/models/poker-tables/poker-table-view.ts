@@ -145,6 +145,7 @@ const pokerTableGameState = (self) => ({
   userSeats: types.array(PokerTableUserSeatModel),
   openCards: types.array(types.string),
   userCards: types.array(types.string),
+  // dealCards: types.array(types.string),
   userSeated: types.boolean,
   userInGame: types.boolean,
   userSeatId: types.maybeNull(types.integer),
