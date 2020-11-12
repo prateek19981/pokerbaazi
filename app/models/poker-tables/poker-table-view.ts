@@ -291,8 +291,8 @@ const pokerTableUpdateMain = (self) => ({
     if (event === 'table-init') {
 
       // FIXME: Should replace these two lines with applyPatch
-      // self.gameNumberOfSeats = params.gameNumberOfSeats
-      // self.gameNumberOfCards = params.gameNumberOfCards
+      self.gameNumberOfSeats = params.gameNumberOfSeats
+      self.gameNumberOfCards = params.gameNumberOfCards
       applyPatch(self, params.patch)
     }
 

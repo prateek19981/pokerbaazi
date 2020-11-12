@@ -67,7 +67,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // const time = Date.now() - params.timestamp
       // console.log(`Event [${table.id}/${params.timestamp}/${event}]: `, params)
 
-      table.updateMain(event, params) // Update game table model state
+      try {
+        table.updateMain(event, params) // Update game table model state
+      } catch (err) {}       
       // modals.updateMain(event, params)
       events.handleMain(event, params) // Update game table and start animation
     })
@@ -136,7 +138,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       else if (table.connected && table.initialized && !table.pointsReady && !table.spawnBlocks) {
 
         console.log(table.roomId, ' - 03 - Initializing game points')
-
         // Initialize points and blocks.
         points.initialize(table.gameNumberOfSeats, table.gameNumberOfCards, PERIMETER_POINTS_COUNT)
 
