@@ -248,7 +248,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
                 resolve(data)
               }
             } catch (err) {
-              reject(new Error(`Invalid JSON response at ${type}: ${err}`))
+              reject(new Error(`Invalid JSON response at ${type}: ${err} ${data}`))
             }
           }
         })

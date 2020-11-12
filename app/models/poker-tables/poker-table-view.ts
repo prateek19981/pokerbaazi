@@ -236,13 +236,6 @@ const pokerTableModelHooks = (self) => ({
 
     console.log('PokerTableView::beforeDetach: ', self.roomId)
 
-    // Tell server player is leaving, but only
-    // if player is sitting at the game table.
-    if (self.userSeated || self.userInGame)
-      yield self.connector.quit()
-
-    self.connector.disconnect()
-
   }),
 
   connect: flow(function*() {
@@ -288,12 +281,13 @@ const pokerTableUpdateMain = (self) => ({
 
   updateMain: (event, params) => {
 
+    const time = Date.now() - params.timestamp
+
     if (event === 'table-init') {
 
-      // FIXME: Should replace these two lines with applyPatch
-      // self.gameNumberOfSeats = params.gameNumberOfSeats
-      // self.gameNumberOfCards = params.gameNumberOfCards
-      applyPatch(self, params.patch)
+      self.gameNumberOfSeats = params.gameNumberOfSeats
+      self.gameNumberOfCards = params.gameNumberOfCards
+
     }
 
   },

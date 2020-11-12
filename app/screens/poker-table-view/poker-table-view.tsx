@@ -55,9 +55,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     store.PokerModals.setShowChatSidebar(true)
   }, [])
 
-  useFocusEffect(() => {
+  useFocusEffect(useCallback(() => {
     store.PokerTables.setActiveTable(table)
-  })
+  }, []))
 
   useEffect(() => {
 
@@ -68,11 +68,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // console.log(`Event [${table.id}/${params.timestamp}/${event}]: `, params)
 
       table.updateMain(event, params) // Update game table model state
-      // modals.updateMain(event, params)
       events.handleMain(event, params) // Update game table and start animation
+
     })
 
-    return () => {
+    return async () => {
 
       console.log('Unmounting PokerTableView')
 
@@ -93,21 +93,33 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       table.setSpawnBlocks(false)
       table.setHideBlocker(false)
 
+      // Tell server player is leaving, but only
+      // if player is sitting at the game table.
+      if (table.userSeated || table.userInGame) {
+        // Note that table quit request is returning a corrupt JSON,
+        // so we need to wrap this into a try/catch. Issue has been
+        // reported to the backend team.
+        try { await table.c.quit() } catch (err) {}
+      }
+
+      table.c.disconnect()
+
     }
 
   }, [])
 
   useEffect(() => {
+
+    // Note that this handler triggers not only when we maximize the app,
+    // but also when we open our game table. In both cases we connect our
+    // socket if it's not yet connected.
     if (!store.isAppMinimized) {
-
-      console.log('Maximized app, ')
-      console.log(' table is: ', table.connected ? 'connected' : 'disconnected')
-      console.log(' table is: ', table.initialized ? 'initialized' : 'uninitialized')
-
       if (!table.connected && !table.initialized && table.spawnBlocks) {
+        console.log('Connecting socket: ', table.roomId)
         table.connect()
       }
     }
+
   }, [store.isAppMinimized])
 
   useEffect(() => {

@@ -20,7 +20,7 @@ export const useGameEvents = (table, points, blocks) => {
 
   const handleMain = useCallback((event, params) => {
 
-    // const time = params && params.timestamp ? Date.now() - params.timestamp : null
+    const time = Date.now() - params.timestamp
 
     if (event === 'table-init') {
       // 1. Update static (non-animated) table state (images, badges, D-icon, open cards, total pot, bank)
