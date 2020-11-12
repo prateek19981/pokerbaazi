@@ -12,9 +12,9 @@ import { useAnimatedValue } from '@utils'
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
 enum DURATION {
-  BUTTON_SHOW = 150,
-  BUTTON_HIDE = 150,
-  BLOCKER_FADE_DURATION = 200
+  BUTTON_SHOW = 75,
+  BUTTON_HIDE = 75,
+  BLOCKER_FADE = 75
 }
 
 const TABLE_INIT_MESSAGE = 'Initializing game table...'
@@ -34,7 +34,7 @@ const metadata = {
   },
   [GAME_BLOCKER_CONFIG.JOIN]: {
     show: true,
-    duration: DURATION.BLOCKER_FADE_DURATION,
+    duration: DURATION.BLOCKER_FADE,
     message: TABLE_INIT_MESSAGE,
     opacity: 1
   },
@@ -85,7 +85,7 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
     meta.button && buttonShow()
   }).current
 
-  const hide = useRef((duration = DURATION.BLOCKER_FADE_DURATION) => {
+  const hide = useRef((duration = DURATION.BLOCKER_FADE) => {
     swipeModalRef.current.setAnimationDuration(duration)
     swipeModalRef.current.hide()
   }).current
