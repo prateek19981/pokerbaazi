@@ -37,10 +37,10 @@ export const useGameEvents = (table, points, blocks) => {
       // 3. Spinner animation (if relevant)
       // console.log('Table:', params)
       isSelectedBB().then((isSelected: boolean) => {
-        blocks.playerBadge.current && blocks.playerBadge.current.init(null, params.userSeats, isSelected,table.bigBlind)
+        blocks.playerBadge.current && blocks.playerBadge.current.init(null, params.userSeats, isSelected, table.bigBlind)
         blocks.playerImage.current.init(null, params.userSeats)
       })
-    
+
     }
     // console.log(event, params)
 

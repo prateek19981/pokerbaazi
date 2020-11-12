@@ -69,7 +69,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       try {
         table.updateMain(event, params) // Update game table model state
-      } catch (err) {}       
+      } catch (err) {}
       // modals.updateMain(event, params)
       events.handleMain(event, params) // Update game table and start animation
     })
