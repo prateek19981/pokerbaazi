@@ -370,7 +370,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           seats[seat] && seats[seat].visible.setValue(1)
           Array(cards).fill(0).map((_, card) => {
             const id = seat + card * points.numberOfSeats
-            prev.push({ id, value: index + card * seatIndices.length, })
+            prev.push({ id, value: index + points.numberOfCards * seatIndices.length, })
           })
           return prev
         }, [])
