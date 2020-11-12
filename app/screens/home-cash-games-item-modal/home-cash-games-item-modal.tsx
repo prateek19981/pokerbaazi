@@ -43,6 +43,8 @@ enum lobbyId {
   ofc,
 }
 
+const ANIMATION_DURATION = 250
+
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
   const { gameId } = item || {}
@@ -61,16 +63,15 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const handleOnScroll = (event) => {}
 
-  const ANIMATION_DURATION = 250
-
   React.useEffect(() => {
-    // let unsubscribe = null
+    // FIXME: Can we get rid of this unsubscribe calback?
+    let unsubscribe = null
     const task = InteractionManager.runAfterInteractions(async () => {
-      await getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
+      unsubscribe = await getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
     })
     return () => {
       task.cancel()
-      // unsubscribe && unsubscribe()
+      unsubscribe && unsubscribe()
     }
   }, [gameType, getCashGameTableList, item.bigBlind, item.coinType, item.gameId])
 

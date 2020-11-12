@@ -136,27 +136,31 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       return
     }
 
-    let action = json.classObj.action
-    if (json.classObj.actionPerformed) {
-      action += ':' + json.classObj.actionPerformed
-    }
+    if (json.classObj) {
+      let action = json.classObj.action
+      if (json.classObj.actionPerformed) {
+        action += ':' + json.classObj.actionPerformed
+      }
 
-    // Adding the timestamp of receiving the response
-    json.classObj.timestamp = Date.now()
+      // Adding the timestamp of receiving the response
+      json.classObj.timestamp = Date.now()
 
-    if (this._pendingResponses[action]) {
-      this.emit(action, json.classObj)
-    } else {
-      const autoResponseModules = this.getAutoResponseModules()
+      if (this._pendingResponses[action]) {
+        this.emit(action, json.classObj)
+      } else {
+        const autoResponseModules = this.getAutoResponseModules()
 
-      const handlerMethod = autoResponseModules[action]
-      if (handlerMethod && handlerMethod.responseHandlers) {
-        for (const handler of handlerMethod.responseHandlers) {
-          if (action === handler.triggerAction) {
-            handler.processMethod && handler.processMethod.call(this, json.classObj, true)
+        const handlerMethod = autoResponseModules[action]
+        if (handlerMethod && handlerMethod.responseHandlers) {
+          for (const handler of handlerMethod.responseHandlers) {
+            if (action === handler.triggerAction) {
+              handler.processMethod && handler.processMethod.call(this, json.classObj, true)
+            }
           }
         }
       }
+    } else {
+      console.warn('Did not get classObj in response: ', data)
     }
   }
 
@@ -196,6 +200,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
     return new Promise((resolve, reject) => {
+
       // maintain an internal table of event arrival statuses
       // subscribe to all events
       // start timer
@@ -203,58 +208,78 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       // if all events arrive - resolve + detach handlers
 
       if (this._socket.connected) {
+
         const request = { type, classObj: params }
-        let responseRemaining = 0
         const cumulativeResponse = {}
 
-        const responseHandler = (event, data) => {
-          this._pendingResponses[event.triggerAction] = false
-          const eventResponse = event.processMethod && event.processMethod.call(this, data, false)
-          if (eventResponse) {
-            cumulativeResponse[event.triggerAction] = eventResponse
-          }
-          if (!--responseRemaining) {
-            resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
-          }
-        }
+        const waitForResponses = waitEvents && waitEvents.length
 
-        if (waitEvents && waitEvents.length) {
-          responseRemaining = waitEvents.length
+        let responseTimer
+
+        if (waitForResponses) {
+
+          let responsesRemaining = waitEvents.length
+
+          const responseHandler = (event, data) => {
+            this._pendingResponses[event.triggerAction] = false
+            const eventResponse = event.processMethod && event.processMethod.call(this, data, false)
+            if (eventResponse) {
+              cumulativeResponse[event.triggerAction] = eventResponse
+            }
+            if (!--responsesRemaining) {
+              clearTimeout(responseTimer)
+              resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
+            }
+          }
+
           waitEvents.forEach(event => {
             this._pendingResponses[event.triggerAction] = true
             this.once(event.triggerAction, (data) => responseHandler(event, data))
           })
+
+          responseTimer = setTimeout(() => {
+            waitEvents.forEach(event => {
+              this._pendingResponses[event.triggerAction] = false
+              this.removeAllListeners(event.triggerAction)
+            })
+            reject(new Error(`Request ${type} timed out: ${timeout}`))
+          }, timeout)
+
+        } else {
+
+          responseTimer = setTimeout(() => {
+            reject(new Error(`Request ${type} timed out: ${timeout}`))
+          }, timeout)
+
         }
 
-        const timer = setTimeout(() => {
-          waitEvents.forEach(event => {
-            this._pendingResponses[event.triggerAction] = false
-            this.removeAllListeners(event.triggerAction)
-          })
-          reject(new Error(`Request ${type} timed out: ${timeout}`))
-        }, timeout)
-
         this._socket.emit('request', request, (err, data) => {
-          clearTimeout(timer)
+          if (!waitForResponses) clearTimeout(responseTimer)
           if (err) {
             reject(err)
           } else if (!data) {
-            if (!responseRemaining) resolve(true)
+            if (!waitForResponses) resolve(true)
           } else {
             try {
-              if (!responseRemaining) {
+              if (!waitForResponses) {
                 data = JSON.parse(data)
-                data.classObj.timestamp = Date.now()
-                resolve(data)
+                if (data.classObj) {
+                  data.classObj.timestamp = Date.now()
+                  resolve(data)
+                } else {
+                  reject(new Error(`Did not get classObj in response ${type}: ${data}`))
+                }
               }
             } catch (err) {
-              reject(new Error(`Invalid JSON response at ${type}: ${err}`))
+              reject(new Error(`Invalid JSON response at ${type}: ${err} ${data}`))
             }
           }
         })
+
       } else {
         reject(new Error(`Socket is not connected at ${type}`))
       }
+
     })
   }
 
@@ -291,6 +316,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public attachEventHandler(eventHandler: (event: string, params: any) => void) {
+    console.log('')
     this.on('connector', eventHandler)
   }
 
