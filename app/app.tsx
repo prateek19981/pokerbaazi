@@ -85,18 +85,18 @@ const App: React.FunctionComponent = observer(() => {
       // so need to make sure our session is still valid.
       await rootStore.AuthDetails.check()
 
-      // Recover game table connections
-      await rootStore.PokerTables.reconnectAllTables()
-
     }
 
     if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
 
-      console.log('Disconnecting all tables...')
-      rootStore.PokerTables.openTables.forEach(table => table.c.disconnect())
-
       await rootStore.AuthDetails.reset()
       await rootStore.setAppMinimized(true)
+
+      // DEBUG: Uncomment following to disconnect socket right after minimize and see how it's gonna restore
+      // connection after app maximize.
+      // console.log('[app.tsx] Before DISCONNECTING all tables: ', rootStore.PokerTables.openTables.length)
+      // rootStore.PokerTables.openTables.forEach(table => table.c.disconnect())
+
     }
 
     appStateRef.current = nextAppState

@@ -311,6 +311,10 @@ const pokerTableViews = (self) => ({
     return self.connector
   },
 
+  get isReconnecting() {
+    return !self.connected && self.hideBlocker
+  },
+
   get isReady() {
     return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker
   },
@@ -320,7 +324,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isAudible() {
-    return self.isActive && self.rootStore.PokerTables.shouldHideBlocker && !self.rootStore.PokerTables.blockerVisible
+    return self.isActive && self.rootStore.PokerTables.isReady && !self.rootStore.PokerTables.blockerVisible
   },
 
   get tableTabCards() {

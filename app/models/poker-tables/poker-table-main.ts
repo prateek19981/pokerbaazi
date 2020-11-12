@@ -63,10 +63,6 @@ const pokerTableMainActions = (self) => ({
     }
   }),
 
-  reconnectAllTables: flow(function*() {
-    return yield Promise.all(self.openTables.map(async table => await table.connect()))
-  }),
-
   getActiveTable: () => {
     return self.activeTable
   },
@@ -91,12 +87,20 @@ const pokerTableMainViews = (self) => ({
   // - false false false => false (initial reactive state)
   // - false true false => false (invalidate state)
   // - true true false => false (invalidate state)
-  // - true true true => false (invalidate state + reactive update shouldHideBlocker)
+  // - true true true => false (invalidate state + reactive update isReady)
   //
-  get shouldHideBlocker() {
+  get isReady() {
     let result = !!self.openTables.length
     self.openTables.forEach((table: any) => {
       result = result && table.isReady
+    })
+    return result
+  },
+
+  get isReconnecting() {
+    let result = false
+    self.openTables.forEach((table: any) => {
+      result = result || table.isReconnecting
     })
     return result
   },

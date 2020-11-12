@@ -19,32 +19,32 @@ enum DURATION {
 
 const TABLE_INIT_MESSAGE = 'Initializing game table...'
 
-export enum GAME_BLOCKER_STEPS {
-  INIT = 'INIT',
+export enum GAME_BLOCKER_CONFIG {
+  INITIALIZING = 'INITIALIZING',
   JOIN = 'JOIN',
-  NOT_CONNECT = 'NOT_CONNECT',
-  RECONNECT = 'RECONNECT'
+  COUND_NOT_CONNECT = 'COUND_NOT_CONNECT',
+  RECONNECTING = 'RECONNECTING'
 }
 
 const metadata = {
-  [GAME_BLOCKER_STEPS.INIT]: {
+  [GAME_BLOCKER_CONFIG.INITIALIZING]: {
     show: true,
     message: TABLE_INIT_MESSAGE,
     opacity: 1
   },
-  [GAME_BLOCKER_STEPS.JOIN]: {
+  [GAME_BLOCKER_CONFIG.JOIN]: {
     show: true,
     duration: DURATION.BLOCKER_FADE_DURATION,
     message: TABLE_INIT_MESSAGE,
     opacity: 1
   },
-  [GAME_BLOCKER_STEPS.NOT_CONNECT]: {
+  [GAME_BLOCKER_CONFIG.COUND_NOT_CONNECT]: {
     message: 'Could not connect!',
     button: true
   },
-  [GAME_BLOCKER_STEPS.RECONNECT]: {
+  [GAME_BLOCKER_CONFIG.RECONNECTING]: {
     show: true,
-    message: 'Reconnect game table...',
+    message: 'Reconnecting...',
     opacity: 0.8
   }
 }
@@ -72,11 +72,13 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       useNativeDriver: true,
     }).start()
   }
+
   const show = useRef((key: string) => {
     const meta = metadata[key]
     if (!meta) {
       return null
     }
+    console.log('Using message: ', meta.message)
     meta.message && blockTitleRef.current.setNativeProps({ text: meta.message })
     meta.duration && swipeModalRef.current.setAnimationDuration(meta.duration)
     meta.show && swipeModalRef.current.show()
