@@ -354,11 +354,11 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       })
     }
 
-    const dealCards = (time, seatIndices, cards, cardUser = []) => {
+    const dealCards = (time, seatIndices, cardUser = []) => {
       if (dealingStatus.current !== 0) {
         return null
       }
-      const cardsCount = seatIndices.length * cards
+      const cardsCount = seatIndices.length * points.numberOfCards
       const duration = DEALING_DURATION * cardsCount
       dealingStatus.current = 1
       visibleCount.setValue(cardsCount === 0 ? 1 : cardsCount)

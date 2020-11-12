@@ -33,7 +33,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-init') {
       setTimeout(() => {
-        const { openCards, gameChips, userSeatId, userCards, gamePots, gameNumberOfCards, userSeats } = params.gameState
+        const { openCards, gameChips, userSeatId, userCards, gamePots, userSeats } = params.gameState
         // 1. Update static (non-animated) table state (images, badges, D-icon, open cards, total pot, bank)
         // 2. Winner animation (if relevant)
         // 3. Spinner animation (if relevant)
@@ -48,7 +48,7 @@ export const useGameEvents = (table, points, blocks) => {
         if (openCards.length > 0) {
           blocks.openCards.current.open(null, openCards)
         }
-        
+
         // >>>>>> Deal Cards User
         const userOpenCards = []
         if (userSeatId > 0 && userCards.length > 0) {
@@ -58,7 +58,7 @@ export const useGameEvents = (table, points, blocks) => {
           })
         }
         const seatIndices = Array.from(userSeats).filter(user => user.cards.length > 0).map(user => user.seatId)
-        blocks.dealCards.current.dealCards(null, seatIndices, gameNumberOfCards, userOpenCards)
+        blocks.dealCards.current.dealCards(null, seatIndices, userOpenCards)
 
         // >>>>>> Pot
         if (gamePots.splitPotAmountList.length) {
@@ -84,8 +84,6 @@ export const useGameEvents = (table, points, blocks) => {
         if (gameWinner) {
           blocks.winner.current.show(time, gameWinner)
         }
-
-        console.log(params)
 
       }, 2000)
     }
