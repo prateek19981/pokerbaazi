@@ -412,7 +412,7 @@ function getUserStateInfo(this: TableConnector, response: any) {
 function processInitDetails(this: TableConnector, response: any) {
   const result: any = { gameState: {}, animationState: {}, uiState: {} }
 
-  const potAmountList = getPotInfo.call(this, response)
+  const gamePots = getPotInfo.call(this, response)
   const gameSpinner = getSpinnerInfo.call(this, response)
   const userSeats = getUserSeatInfo.call(this, response)
   const userNotes = getUserNotesInfo.call(this, response)
@@ -429,13 +429,11 @@ function processInitDetails(this: TableConnector, response: any) {
   const gameWinner = getWinnerInfo.call(this, response)
   const userState = getUserStateInfo.call(this, response)
 
-  const { gamePostBlind, gameShowPostBlindCheckbox } = getPostBlindInfo.call(this, response)
-  const { userSeated, userInGame, userSeatId, gameBigBlind, gameSmallBlind, gameNumberOfSeats, gameAnonymous, gameOptionRit, gameAntiBankingTime } = getGameStateInfo.call(this, response)
+  const { gameShowPostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
+  const { userSeated, userInGame, userSeatId, gameBigBlind, gameSmallBlind, gameNumberOfSeats, gameAnonymous, gameOptionRit, gameAntiBankingTime, gameOptionStraddle } = getGameStateInfo.call(this, response)
 
   // Game states
 
-  result.gameState.userSeatId = userSeatId
-  result.gameState.dealSeatId = dealSeatId
   result.gameState.userSeatId = userSeatId
   result.gameState.dealSeatId = dealSeatId
   result.gameState.turnSeatId = gameSpinner.turnSeatId
@@ -455,9 +453,10 @@ function processInitDetails(this: TableConnector, response: any) {
   result.gameState.gameNumberOfSeats = gameNumberOfSeats
   result.gameState.gameAnonymous = gameAnonymous
   result.gameState.gameOptionRit = gameOptionRit
-  result.gameState.gamePostBlind = gamePostBlind
-  result.gameState.gameShowPostBlindCheckbox = gameShowPostBlindCheckbox
-  result.gameState.potAmountList = potAmountList
+  result.gameState.gameOptionStraddle = gameOptionStraddle
+  result.gameState.gameShowPostBlind = gameShowPostBlind
+  result.gameState.showPostBlindCheckbox = showPostBlindCheckbox
+  result.gameState.gamePots = gamePots
   result.gameState.waitingList = waitingList
   result.gameState.sitOutOptions = sitOutOptions
 

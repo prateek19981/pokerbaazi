@@ -79,10 +79,20 @@ const PokerTableSitOutModel = types.model({
   sitOutCash: types.boolean,
 })
 
-const WaitingListDetailsModel = types.model({
+const PokerTableWaitingListDetailsModel = types.model({
   showCheckbox: types.boolean,
   joined: types.boolean,
-  userPosition: types.integer
+  userPosition: types.integer,
+})
+
+const PokerTablePotsDetailsModel = types.model({
+  totalPotAmount: types.integer,
+  splitPotAmountList: types.array(types.integer),
+})
+
+const PokerTableGameChipsDetailsModel = types.model({
+  seatId: types.integer,
+  amount: types.integer,
 })
 
 const pokerTableProps = {
@@ -115,7 +125,6 @@ const pokerTableGameState = (self) => ({
   eventQueue: types.array(PokerTableEventModel),
 
   // Table state (constants)
-  gameTitle: types.string,
   gameNumberOfSeats: types.integer,
   gameNumberOfCards: types.integer,
   gameMinBuyIn: types.number,
@@ -124,6 +133,7 @@ const pokerTableGameState = (self) => ({
   gameAnonymous: types.boolean,
   gameBigBlind: types.number,
   gameSmallBlind: types.number,
+  gameChips: types.array(PokerTableGameChipsDetailsModel),
 
   // Table options (constants)
   gameOptionRit: types.boolean,
@@ -138,7 +148,8 @@ const pokerTableGameState = (self) => ({
   sitOutOptions: PokerTableSitOutModel,
   chatHistory: types.array(PokerTableChatHistoryItemModel),
   handHistory: types.array(PokerTableHandHistoryItemModel),
-  waitingList: types.array(WaitingListDetailsModel),
+  waitingList: types.array(PokerTableWaitingListDetailsModel),
+  gamePots: types.array(PokerTablePotsDetailsModel),
 
   // Game state (core params)
   userNotes: types.array(PokerTableUserNoteModel),
@@ -293,7 +304,8 @@ const pokerTableUpdateMain = (self) => ({
       // FIXME: Should replace these two lines with applyPatch
       // self.gameNumberOfSeats = params.gameNumberOfSeats
       // self.gameNumberOfCards = params.gameNumberOfCards
-      applyPatch(self, params.patch)
+
+      // applyPatch(self, params.patch)
     }
 
   },
