@@ -171,7 +171,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           removeClippedSubviews={false}
           backBehavior={'none'}
           sceneContainerStyle={styles.TabSceneContainerStyle}
-          timingConfig={{ duration: 150 }}
+          timingConfig={{ duration: 200 }}
           tabBar={props => (
             <PokerTableTabs {...props}
               handleOpenTable={handleOpenTable}
