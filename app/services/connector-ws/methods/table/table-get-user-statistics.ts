@@ -1,10 +1,10 @@
 import { TableConnector } from '@services'
 
 function processUserStatisticsData(this: TableConnector, response) {
-  const data = { userGameStatisticsDetails: {}, timestamp: 0 }
+  const data = { gameStats: {}, timestamp: 0 }
 
   if (response) {
-    data.userGameStatisticsDetails = {
+    data.gameStats = {
       numberOfPlayedHands: this.parseInt(response.playedHands),
       wonHands: this.parseInt(response.wonHands),
       profit: this.parseInt(response.profit),
@@ -20,7 +20,7 @@ function processUserStatisticsData(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  // this.fireEvent('table-user-statistics-response', data)
+  this.fireEvent('table-user-statistics-response', data)
 }
 
 async function getUserStatistics(this: TableConnector) {

@@ -96,6 +96,25 @@ const PokerTableGameChipsDetailsModel = types.model({
   amount: types.integer,
 })
 
+const PokerTableProfitLossModel = types.model({
+  userName: types.string,
+  userId: types.number,
+  profit: types.number,
+  buyIn: types.number
+})
+const PokerTableStatsModel = types.model({
+  numberOfPlayedHands: types.number,
+  wonHands: types.number,
+  profit: types.number,
+  showDown: types.number,
+  noShowDown: types.number,
+  flopSeen: types.number,
+  flopSeenOnSB: types.number,
+  flopSeenOnBB: types.number,
+  flopSeenOther: types.number,
+  totalBuyin: types.number,
+})
+
 const pokerTableProps = {
   id: types.identifier,
   gameType: types.integer,
@@ -176,32 +195,38 @@ const pokerTableGameState = (self) => ({
   // showBuyInModal: types.boolean, // This flag should be in poker-modals.
 
   /** @param sitOutOptionsout options: {PokerTableSitOutModel} */
-  sitOutOptions: PokerTableSitOutModel,
+  sitOutOptions: {},
 
   /** @param chatHistory: {PokerTableChatHistoryItemModel[]} */
-  chatHistory: types.array(PokerTableChatHistoryItemModel),
+  chatHistory: [],
 
   /** @param handHistory: {PokerTableHandHistoryItemModel[]} */
-  handHistory: types.array(PokerTableHandHistoryItemModel),
+  handHistory: [],
 
   /** @param waitingList: {PokerTableWaitingListDetailsModel[]} */
-  waitingList: types.array(PokerTableWaitingListDetailsModel),
+  waitingList: [],
 
   /** @param gamePots: {PokerTablePotsDetailsModel[]} */
-  gamePots: types.array(PokerTablePotsDetailsModel),
+  gamePots: [],
 
   // Game state (core params)
   /** @param userNotes: {PokerTableUserSeatModel[]} */
-  userNotes: [], // types.array(PokerTableUserSeatModel),
+  userNotes: [],
 
   /** @param userSeats: {PokerTableUserSeatModel[]} */
-  userSeats: [], // types.array(PokerTableUserSeatModel)
+  userSeats: [],
+
+  /** @param gameStats: {PokerTableProfitLossModel} */
+  userProfitLossList: [],
+
+  /** @param gameStats: {PokerTableStatsModel} */
+  gameStats: {},
 
   /** @param openCards: {types.string[]} */
-  openCards: [], // types.array(types.string)
+  openCards: [],
 
   /** @param userCards: {types.string[]} */
-  userCards: [], // types.array(types.string)
+  userCards: [],
 
   // dealCards: types.array(types.string),
 
@@ -226,7 +251,7 @@ const pokerTableGameState = (self) => ({
   /** @param flopState: {types.string} */
   flopState: types.string,
 
-  /** @param Reserve seat message: {types.string} */
+  /** @param reserveSeatMessage: {types.string} */
   reserveSeatMessage: types.string,
 
   // Game state (boolean flags)
@@ -361,13 +386,14 @@ const pokerTableUpdateMain = (self) => ({
 
     const time = Date.now() - params.timestamp
 
+    if (params) {
+      Object.keys(params).forEach(key => { self[key] = params[key] })
+    }
+
     if (event === 'table-init') {
 
-      if (params) {
-        Object.keys(params).forEach(key => { self[key] = params[key] })
-      }
-      self.gameNumberOfSeats = params.gameNumberOfSeats
-      self.gameNumberOfCards = params.gameNumberOfCards
+      // self.gameNumberOfSeats = params.gameNumberOfSeats
+      // self.gameNumberOfCards = params.gameNumberOfCards
 
     }
 
