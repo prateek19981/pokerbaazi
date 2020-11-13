@@ -187,7 +187,7 @@ function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { }
 
-  if (source.timerResponse.showList && source.timerResponse.playing) {
+  if (source.timerResponse && source.timerResponse.showList && source.timerResponse.playing) {
     const actionsValues = source.timerResponse.showList
 
     result.callAmount = this.parseFloat(source.timerResponse.callAmount)

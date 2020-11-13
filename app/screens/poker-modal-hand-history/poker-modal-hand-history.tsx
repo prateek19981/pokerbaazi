@@ -14,14 +14,14 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
 
   useEffect(() => {
     (async () => {
-      if (table && store.PokerModals.showHandHistory) {
+      if (table && store.PokerTables.showHandHistory) {
         handHistoryRef.current.show()
         await table.c.getGameHandHistory()
       } else {
         handHistoryRef.current.hide()
       }
     })()
-  }, [table, store.PokerModals.showHandHistory])
+  }, [table, store.PokerTables.showHandHistory])
 
   return (
     <PokerModalHandHistoryComponent

@@ -10,16 +10,15 @@ export const PokerModalMiniTourney: Component = observer(() => {
   const pokerTableModalRef = useRef(null)
   const miniTounreyRef = useRef(null)
 
-  // console.log('value of tourney', store.PokerModals.showMiniTourneyLobby)
   useEffect(() => {
     (async () => {
 
-      if (table && store.PokerModals.showMiniTourneyLobby) {
+      if (table && store.PokerTables.showMiniTourneyLobby) {
         miniTounreyRef.current.show()
       }
 
     })()
-  }, [table, store.PokerModals.showMiniTourneyLobby])
+  }, [table, store.PokerTables.showMiniTourneyLobby])
 
   const { isSeated, tableInfo } = table || {}
   const time = tableInfo && tableInfo.antiBankingTime
@@ -27,8 +26,8 @@ export const PokerModalMiniTourney: Component = observer(() => {
   return (
     <PokerModalMiniTourneyComponent
       ref={miniTounreyRef}
-      visible={!!store.PokerModals.showMiniTourneyLobby}
-      onCloseModal={() => store.PokerModals.setShowMiniTourneyLobby(false)}
+      visible={!!store.PokerTables.showMiniTourneyLobby}
+      onCloseModal={() => store.PokerTables.setShowMiniTourneyLobby(false)}
     />
   )
 })

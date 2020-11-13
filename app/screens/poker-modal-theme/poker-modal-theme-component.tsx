@@ -124,8 +124,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
     await Storage.save('themeItemsList', themeItemsList, true)
     await Storage.save('cardsItemsList', cardsItemsList, true)
     await Storage.save('cardBackItemsList', cardBackItemsList, true)
-    store.PokerModals.showThemeSettings &&
-    store.PokerModals.setShowThemeSettings(false)
+    store.PokerTables.setShowThemeSettings(false)
   }
 
   const resetThemes = async () => {
@@ -241,7 +240,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
     )
   }
   const hideModal = useRef(() => {
-    store.PokerModals.setShowThemeSettings(false)
+    store.PokerTables.setShowThemeSettings(false)
   }).current
 
   useEffect(() => {

@@ -23,12 +23,11 @@ interface PokerModalMenuProps {}
 
 export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = observer(props => {
   const store = useStores()
-
   return (
     <SwipeModal
-      isVisible={!!store.PokerModals.showPokerMenu}
-      onBackdropPress={() => store.PokerModals.setShowPokerMenu(false)}
-      onModalHide={() => store.PokerModals.setShowPokerMenu(false)}
+      isVisible={store.PokerTables.showPokerMenu.isVisible}
+      onBackdropPress={() => store.PokerTables.setShowPokerMenu(false)}
+      onModalHide={() => store.PokerTables.setShowPokerMenu(false)}
       slideDirection={'left'}
       showHeader={false}
       animationOffset={-200}

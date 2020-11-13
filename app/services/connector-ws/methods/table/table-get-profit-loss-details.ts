@@ -21,7 +21,6 @@ function processUserProfitLossDetails(this: TableConnector, response) {
 async function getProfitLossDetails(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
-
   const response: any = await this.emitAsync(
     'UsersProfitLossRequest', {
       roomId: this.roomId,

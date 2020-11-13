@@ -48,11 +48,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const tests = useGameTests(table, points, modals)
 
   const handleHandHistory = useCallback(() => {
-    store.PokerModals.setShowHandHistory(true)
+    store.PokerTables.setShowHandHistory(true)
   }, [])
 
   const handleChatSidebar = useCallback(() => {
-    store.PokerModals.setShowChatSidebar(true)
+    store.PokerTables.setShowChatSidebar(true)
   }, [])
 
   useFocusEffect(useCallback(() => {

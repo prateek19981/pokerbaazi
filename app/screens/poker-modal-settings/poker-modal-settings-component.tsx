@@ -106,7 +106,7 @@ export const PokerModalSettingsComponent = memo(
     }
 
     useEffect(() => {
-      store.PokerModals.getPokerTableSettings.loadTableSettings().then(data => {
+      store.PokerTables.loadTableSettings().then(data => {
         if (data && data.listSwitchItems) {
           data.listSwitchItems.forEach((ele, index) => {
             listSwitchItems[index] = ele
@@ -145,11 +145,11 @@ export const PokerModalSettingsComponent = memo(
           })
         })
       })
-    }, [store.PokerModals.getPokerTableSettings])
+    }, [store.PokerTables.pokerTableSettings])
 
     const saveModalSettings = async () => {
       const tableSettings = { listSwitchItems, preFlop: preFlopList.current, postFlop: postFlopList.current }
-      await store.PokerModals.getPokerTableSettings.saveTableSettings(tableSettings)
+      await store.PokerTables.saveTableSettings(tableSettings)
     }
 
     const _renderListItem = ({ item, index }) => {
@@ -179,11 +179,11 @@ export const PokerModalSettingsComponent = memo(
         ref={settingsRef}
         onBackdropPress={async () => {
           await saveModalSettings()
-          store.PokerModals.setShowTableSettings(false)
+          store.PokerTables.setShowTableSettings(false)
         }}
         onModalHide={async () => {
           await saveModalSettings()
-          store.PokerModals.setShowTableSettings(false)
+          store.PokerTables.setShowTableSettings(false)
         }}
         showHeader={false}
         animationOffset={-300}

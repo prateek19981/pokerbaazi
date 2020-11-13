@@ -148,7 +148,7 @@ export const PokerModalTopupComponent = memo(
     }
 
     const closeModal = () => {
-      store.PokerModals.setShowTopup(false)
+      store.PokerTables.setShowTopup(false)
       setSliderContent(topUpData.maxBuyIn)
       sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
     }
@@ -190,7 +190,7 @@ export const PokerModalTopupComponent = memo(
                     activeOpacity={0.3}
                     style={styles.AddCashButton}
                     onPress={() => {
-                      store.PokerModals.showTopup && store.PokerModals.setShowTopup(false)
+                      store.PokerTables.showTopup && store.PokerTables.setShowTopup(false)
                       navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
                     }}
                   >
@@ -261,7 +261,7 @@ export const PokerModalTopupComponent = memo(
               <TouchableOpacity
                 activeOpacity={activeOpacity}
                 onPress={() => {
-                  store.PokerModals.setShowTopup(false)
+                  store.PokerTables.setShowTopup(false)
                 }}
                 style={[styles.TopUpButton, styles.ButtonWidth]}
               >

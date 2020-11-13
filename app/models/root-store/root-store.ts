@@ -6,7 +6,6 @@ import { HomeCashGamesTablesListModel } from '../home-cash-games/home-cash-games
 import { HomeTourneyListModel } from '../home-tourney/home-tourney-list-list'
 import { HomeTourneyDetailsModel } from '../home-tourney/home-tourney-details'
 
-import { PokerModalsModel } from '../poker-modals/poker-modals'
 import { PokerTableMainModel } from '../poker-tables/poker-table-main'
 import { AuthStoreModel } from './auth-store'
 import { PlayerStatsModel } from './player-stats'
@@ -16,7 +15,6 @@ import config from '@config'
 
 const rootStoreProps = {
   AuthDetails: types.optional(AuthStoreModel, {}),
-  PokerModals: types.optional(PokerModalsModel, {}),
   PokerTables: types.optional(PokerTableMainModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),
   HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),

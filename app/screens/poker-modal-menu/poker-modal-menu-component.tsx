@@ -31,7 +31,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const authDetails = store.AuthDetails
   const table = store.PokerTables.getActiveTable()
   const { isSeated, sitOutMap = {} } = table || {}
-  const isMenuOpen = store.PokerModals.showPokerMenu
+  const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
 
   const [isShowDropDown, triggerDropDown] = useState(false)
   const [itemsList, setActiveItems] = useState([])
@@ -53,7 +53,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   }
 
   const onPressNavigateToScreen = (screen = null, params = {}) => {
-    store.PokerModals.setShowPokerMenu(false)
+    store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(() => {
       if (screen && screen === 'goBack') {
         navigation.goBack()
@@ -64,7 +64,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   }
 
   const exitTableHandler = async () => {
-    store.PokerModals.setShowPokerMenu(false)
+    store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(async () => {
       const table = store.PokerTables.getActiveTable()
       await store.PokerTables.exitTable(table)
@@ -75,31 +75,30 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   }
 
   const onThemeSettingsPress = () => {
-    store.PokerModals.setShowPokerMenu(false)
+    store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(() => {
-      store.PokerModals.setShowThemeSettings(true)
+      store.PokerTables.setShowThemeSettings(true)
     })
   }
 
   const leaveSeatHandler = async () => {
-    store.PokerModals.setShowPokerMenu(false)
+    store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(async () => {
       await table.c.leaveSeat(table.seatId)
     })
   }
 
   const onTableSettingsPress = () => {
-    store.PokerModals.setShowPokerMenu(false)
+    store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(() => {
-      store.PokerModals.setShowTableSettings(true)
-      // showTableSettings && showTableSettings()
+      store.PokerTables.setShowTableSettings(true)
     })
   }
 
   const onTopUpPress = () => {
-    store.PokerModals.setShowPokerMenu(false)
+    store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(() => {
-      store.PokerModals.setShowTopup(true)
+      store.PokerTables.setShowTopup(true)
     })
   }
 
