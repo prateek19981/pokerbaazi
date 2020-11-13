@@ -309,6 +309,12 @@ const pokerTableUpdateMain = (self) => ({
 
     }
 
+    if (event === 'table-ui') {
+
+      // Update game-table UI flags and values
+
+    }
+
   },
 
 })
