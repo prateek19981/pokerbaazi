@@ -363,8 +363,8 @@ const pokerTableUpdateMain = (self) => ({
 
     if (event === 'table-init') {
 
-      if (params && params.gameState) {
-        Object.keys(params.gameState).forEach(key => { self[key] = params.gameState[key] })
+      if (params) {
+        Object.keys(params).forEach(key => { self[key] = params[key] })
       }
       self.gameNumberOfSeats = params.gameNumberOfSeats
       self.gameNumberOfCards = params.gameNumberOfCards
