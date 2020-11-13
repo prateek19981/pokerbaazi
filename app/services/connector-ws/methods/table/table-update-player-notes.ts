@@ -2,9 +2,8 @@ import { TableConnector } from '../../connector'
 
 function getPlayerNotes(this: TableConnector, response) {
   const data: any = {}
-
-  if (response) {
-    const playersInfo: any = Object.entries(response.players)
+  if (response && response.classObj) {
+    const playersInfo: any = Object.entries(response.classObj.players)
     for (const [key, value] of playersInfo) {
       data[key] = {
         color: this.parseString(value.color),

@@ -153,8 +153,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <PokerModalMenu />
         <PokerModalSettings />
         <PokerModalTheme />
+        <PokerModalPlayerDetails />
         {/* <PokerModalGameTableStats /> */}
-        {/* <PokerModalPlayerDetails /> */}
         {/* <PokerModalBuyIn /> */}
         {/* <PokerModalTopup /> */}
         {/* <PokerModalChat/> */}

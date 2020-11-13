@@ -26,7 +26,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const { seatId, isVisible } = store.PokerTables.showOpponentModal
   const userInfo = table.userSeats.find(user => user.seatId === seatId)
   const { level, avatarId, username } = userInfo || {}
-  const isOpponent = seatId === table.userSeatId
+  const isOpponent = seatId !== table.userSeatId
 
   const playerInfoModalRef = useRef(null)
   const notesInputModalRef = useRef(null)
@@ -95,18 +95,16 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   const getPlayerNote = useCallback(() => {
     const playerNotes = table && table.userNotes
-    if (playerNotes) {
-      if (username) {
-        const playerNote = playerNotes[username]
-        const { message, color } = playerNote || {}
-        initialPlayerNote.current = message || ''
-        setPlayerNote(message)
-        setColorActive(colorLiterals.findIndex(cl => color === cl))
-      } else {
-        setPlayerNote('')
-      }
+    if (playerNotes && playerNotes.length && username) {
+      const playerNote = playerNotes.find(playerNote => playerNote.username === username)
+      const { message, color } = playerNote || {}
+      initialPlayerNote.current = message || ''
+      setPlayerNote(message)
+      setColorActive(colorLiterals.findIndex(cl => color === cl))
+    } else {
+      setPlayerNote('')
     }
-  }, [table])
+  }, [username])
 
   const smileyHandler = useCallback(
     (smileyId, index) => {
