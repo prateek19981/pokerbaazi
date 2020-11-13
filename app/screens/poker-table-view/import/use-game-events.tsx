@@ -70,7 +70,9 @@ export const useGameEvents = (table, points, blocks) => {
         }
 
         // >>>>>> Chips
-        blocks.moveChips.current.betChips(null, gameChips)
+        if (gameChips.length > 0) {
+          blocks.moveChips.current.betChips(null, gameChips)
+        }
 
         // >>>>>> emoji
         // blocks.emoji.current.show(params.smileySeatId, params.smileyId)
