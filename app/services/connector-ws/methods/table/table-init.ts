@@ -505,9 +505,14 @@ function processInitDetails(this: TableConnector, response: any) {
   result.animationState.gameSpinner = gameSpinner
   result.animationState.gameWinner = gameWinner
 
-  result.timestamp = Date.now()
+  result.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-init', result)
+
+  // FIXME: Make it 100% identical with regular winner/spinner animations
+  // this.fireEvent('table-spinner', gameSpinner)
+  // this.fireEvent('table-winner', gameWinner)
+
 }
 
 async function init(this: TableConnector) {
