@@ -137,7 +137,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       else if (table.connected && table.initialized && !table.pointsReady && !table.spawnBlocks) {
 
         console.log(table.roomId, '- 03 - Initializing game points')
- 
+
         // Initialize points and blocks.
         //  points.initialize(table.gameNumberOfSeats, table.gameNumberOfCards, PERIMETER_POINTS_COUNT)
         points.initialize(8, 2, PERIMETER_POINTS_COUNT)
