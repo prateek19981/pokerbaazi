@@ -1,30 +1,29 @@
 import { TourneyConnector } from '@services'
 
 function processTourneyStakeDetails(this: TourneyConnector, response: any) {
-  const data: any = { }
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.rebuyInCount = this.parseInt(response.rebuyCount)
-    data.rebuyEndLevel = this.parseInt(response.rebuyEndLevel)
-    data.addonAvailable = this.parseBool(response.addonAvailable)
-    data.lateRegAvailable = this.parseBool(response.lateRegAvailabl)
-    data.paidPlayers = this.parseInt(response.playersPerTable)
+  result.rebuyInCount = this.parseInt(source.rebuyCount)
+  result.rebuyEndLevel = this.parseInt(source.rebuyEndLevel)
+  result.addonAvailable = this.parseBool(source.addonAvailable)
+  result.lateRegAvailable = this.parseBool(source.lateRegAvailabl)
+  result.paidPlayers = this.parseInt(source.playersPerTable)
 
-    if (response.tournamentStakeLevel) {
-      const tourneyStakeLevel: any = Object.values(response.tournamentStakeLevel)
-      data.stakeDetails = tourneyStakeLevel.map(item => ({
-        level: this.parseInt(item.level),
-        levelPeriod: this.parseInt(item.levelPeriod),
-        smallBlind: this.parseInt(item.smallBlind),
-        bigBlind: this.parseInt(item.bigBlind),
-        ante: this.parseInt(item.ante)
-      }))
-    }
+  if (source.tournamentStakeLevel) {
+    const tourneyStakeLevel: any = Object.values(source.tournamentStakeLevel)
+    result.stakeDetails = tourneyStakeLevel.map(item => ({
+      level: this.parseInt(item.level),
+      levelPeriod: this.parseInt(item.levelPeriod),
+      smallBlind: this.parseInt(item.smallBlind),
+      bigBlind: this.parseInt(item.bigBlind),
+      ante: this.parseInt(item.ante)
+    }))
   }
 
-  data.timestamp = this.parseInt(response.timestamp)
+  result.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent('tourney-auto-stake-details', data)
+  this.fireEvent('tourney-auto-stake-details', result)
 }
 
 export default {
