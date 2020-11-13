@@ -319,7 +319,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
           points.shiftPoint(winner.seatId, meta.point)
           meta.amount.current &&
             meta.amount.current.setNativeProps({
-              text: `+${convertNumberToCommasKLC(winner.profit, false, false, false)}`,
+              text: `+${convertNumberToCommasKLC(winner.winnerProfit, false, false, false)}`,
             })
           meta.visible.setValue(1)
         }

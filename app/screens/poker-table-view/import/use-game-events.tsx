@@ -73,23 +73,19 @@ export const useGameEvents = (table, points, blocks) => {
         if (gameChips.length > 0) {
           blocks.moveChips.current.betChips(null, gameChips)
         }
+       
 
-        // >>>>>> emoji
-        // blocks.emoji.current.show(params.smileySeatId, params.smileyId)
-
-        // const { gameWinner, gameSpinner } = params.animationState
-        // >>>>>> Timing
-        // if (gameSpinner) {
-        //   blocks.timing.current.show(time, gameSpinner.turnSeatId, gameSpinner.timerTime)
-        // }
-
-        // if (gameWinner.winnerInfo.length > 0) {
-        //   console.log(gameWinner)
-        //   blocks.winner.current.show(time, gameWinner.winnerInfo)
-        // }
-
-      }, 2000)
+      }, 3000)
     }
+ 
+    if (event === 'table-spinner' && params.spinnerInfo) {
+      blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
+    }
+
+    if (event === 'table-winner' &&  params.winnerInfo.length > 0) {
+      blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
+    }
+
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
