@@ -82,7 +82,7 @@ export const useGameEvents = (table, points, blocks) => {
         if (gameSpinner) {
           blocks.timing.current.show(time, Number(gameSpinner.turnSeatId), Number(gameSpinner.timerTime))
         }
-
+        // >>>>>> Winner
         if (gameWinner.length > 0) {
           console.log(gameWinner)
           blocks.winner.current.show(time, gameWinner)
