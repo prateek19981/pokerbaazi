@@ -354,11 +354,11 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       })
     }
 
-    const dealCards = (time, seatIndices, cards, cardUser = []) => {
+    const dealCards = (time, seatIndices, cardUser = []) => {
       if (dealingStatus.current !== 0) {
         return null
       }
-      const cardsCount = seatIndices.length * cards
+      const cardsCount = seatIndices.length * points.numberOfCards
       const duration = DEALING_DURATION * cardsCount
       dealingStatus.current = 1
       visibleCount.setValue(cardsCount === 0 ? 1 : cardsCount)
@@ -368,9 +368,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         .sort()
         .reduce((prev, seat, index) => {
           seats[seat] && seats[seat].visible.setValue(1)
-          Array(cards).fill(0).map((_, card) => {
-            const id = seat + card * points.numberOfSeats
-            prev.push({ id, value: index + card * seatIndices.length, })
+          Array(points.numberOfCards).fill(0).map((_, card) => {
+            const id = seat + points.numberOfCards * points.numberOfSeats
+            prev.push({ id, value: index + points.numberOfCards * seatIndices.length, })
           })
           return prev
         }, [])

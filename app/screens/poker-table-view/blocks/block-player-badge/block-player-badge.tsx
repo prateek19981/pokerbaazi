@@ -17,11 +17,11 @@ const getBudgeStyle = (turn) => {
 }
 
 const getBalance = (user) => {
-  if (user && user.balance) {
+  if (user && user.stake) {
     if (user.useBigBlindFormat) {
-      return convertNumberToCommasKLC(Math.round(user.balance / user.bigBlind)) + 'BB'
+      return convertNumberToCommasKLC(Math.round(user.stake / user.bigBlind)) + 'BB'
     } else {
-      return convertNumberToCommasKLC(user.balance)
+      return convertNumberToCommasKLC(user.stake)
     }
   } else {
     return '0'
@@ -336,8 +336,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const show = (time, user) => {
     const meta = metadata[user.seatId]
     if (meta) {
-      status(time, user.seatId, user.caption)
-      meta.setName(user.userName)
+      status(time, user.seatId, user.state)
+      meta.setName(user.username)
       meta.setBalance(getBalance(user))
 
       if (time < DURATION_SHOW) {
@@ -365,9 +365,9 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     userList.forEach(user => {
       const meta = metadata[user.seatId]
       if (meta) {
-        meta.setName(user.userName)
+        meta.setName(user.username)
         meta.setBalance(getBalance({ ...user, useBigBlindFormat, bigBlind }))
-        status(null, user.seatId, user.caption)
+        status(null, user.seatId, user.state)
         meta.visible.setValue(1)
       }
     })
