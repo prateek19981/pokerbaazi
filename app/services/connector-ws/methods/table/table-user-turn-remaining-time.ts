@@ -93,7 +93,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
 
   // Animation event
 
-  this.fireEvent('table-game-spinner', gameSpinner)
+  this.fireEvent('table-spinner', gameSpinner)
 
 }
 

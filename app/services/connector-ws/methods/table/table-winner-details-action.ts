@@ -204,7 +204,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
 
   // Animation event
 
-  this.fireEvent('table-game-winner', gameWinner)
+  this.fireEvent('table-winner', gameWinner)
 
 }
 
