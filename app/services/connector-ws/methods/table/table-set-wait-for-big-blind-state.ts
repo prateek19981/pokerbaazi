@@ -23,7 +23,7 @@ function processWaitBBState(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-player-state-change', data)
+  // this.fireEvent('table-player-state-change', data)
   // this.fireEvent(`${eventType}-player-state-change`, getPlayerState.call(this, response))
 }
 
@@ -36,7 +36,7 @@ function processAutoWaitBBState(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-player-state-change', data)
+  // this.fireEvent('table-auto-player-state-change', data)
   // this.fireEvent(`${eventType}-player-state-change`, getPlayerState.call(this, response))
 }
 

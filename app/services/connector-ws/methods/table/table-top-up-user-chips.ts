@@ -21,7 +21,7 @@ function processTopUpDetails(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent(`table-top-up-details`, data)
+  // this.fireEvent(`table-top-up-details`, data)
 }
 
 function processAutoTopUpDetails(this: TableConnector, response) {

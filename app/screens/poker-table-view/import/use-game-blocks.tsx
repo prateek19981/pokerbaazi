@@ -32,36 +32,15 @@ export const useGameBlocks = (table, points) => {
 
   const onPlayerImagePress = useCallback(seatIdPressed => {
 
-    if (seatIdPressed === table.seatId) {
-      const seatInfo = Object.values(table.allSeatsInfo).find((user: any) => user.seatId === seatIdPressed)
-      store.PokerModals.setShowOpponentModal({
-        tableId: table.roomId + '',
-        isOpponent: false,
-        isVisible: true,
-        playerInfo: seatInfo,
-        seatId: seatIdPressed,
-      })
-    } else {
-      const seatInfo = Object.values(table.allSeatsInfo).find((user: any) => user.seatId === seatIdPressed)
-      if (!seatInfo) {
-        if (!table.isSeated) {
-          if (table.lobbyId === 1) {
-            store.PokerModals.setShowBuyIn({
-              tableId: table.roomId,
-              isVisible: true,
-              seatId: seatIdPressed,
-            })
-          }
+    const seatInfo = table.userSeats.find((user: any) => user.seatId === seatIdPressed)
+    if (!seatInfo) {
+      if (!table.isSeated) {
+        if (table.lobbyId === 1) {
+          store.PokerTables.setShowBuyIn({ isVisible: true, seatId: seatIdPressed })
         }
-      } else {
-        store.PokerModals.setShowOpponentModal({
-          tableId: table.roomId,
-          isOpponent: true,
-          isVisible: true,
-          playerInfo: seatInfo,
-          seatId: seatIdPressed,
-        })
       }
+    } else {
+      store.PokerTables.setShowOpponentModal({ isVisible: true, seatId: seatIdPressed })
     }
   }, [table.allSeatsInfo])
 

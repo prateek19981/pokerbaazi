@@ -1,14 +1,31 @@
-import { Instance, detach, flow, types } from 'mobx-state-tree'
+import { Instance, detach, flow, types, cast } from 'mobx-state-tree'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
+import { Storage } from '@utils'
 
 export const MAX_OPEN_TABLES = 3
 
-const pokerTableMainProps = {
-  activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
-  openTables: types.array(PokerTableViewModel),
-}
+const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
+const fixedMin = 0
+const fixedMax = 1000
+
+const PokerModalsModel = types.model({
+  seatId: -1,
+  isVisible: false,
+  message: ''
+})
+
+const PokerTableSettingsModel = types.model({
+  raiseButtonsLabels: types.array(types.string),
+  raiseLabel: 0,
+  minRaiseLabel: 0,
+  maxRaiseLabel: 0,
+  preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
+  postFlopLabels: types.optional(types.array(types.number), [20, 50, 75]),
+  raisestep: 1,
+  useBigBlindFormat: false,
+})
 
 const pokerTableMainActions = (self) => ({
 
@@ -68,7 +85,7 @@ const pokerTableMainActions = (self) => ({
   },
 
   setActiveTable: (table) => {
-    if (self.activeTable !== table || self.activeTable.shouldQueueEvents) {
+    if (self.activeTable !== table || self.activeTable.queueEvents) {
       if (self.openTables.find(openTable => openTable.id === table.id)) {
         self.activeTable = table
         self.openTables.forEach(openTable => openTable.setQueueEvents(openTable.id !== table.id))
@@ -105,14 +122,144 @@ const pokerTableMainViews = (self) => ({
     return result
   },
 
-  get canJoinTables() {
-    return self.openTables.length < MAX_OPEN_TABLES
+  get canJoinTables() { return self.openTables.length < MAX_OPEN_TABLES },
+
+  get hasOpenTables() { return self.openTables.length > 0 },
+
+  get raiseValue() { return self.raiseLabel },
+
+  getRaisePresetLabels() {
+    if (self.activeTable) {
+      const flop = self.activeTable.flopValue
+      if (flop === 'preFlop') return self.pokerTableSettings.preFlopLabels.map(ele => ele + 'BB')
+      else return self.pokerTableSettings.postFlopLabels.map(ele => ele + '%')
+    }
+    return []
   },
 
-  get hasOpenTables() {
-    return self.openTables.length > 0
+})
+
+const pokerTableMainProps = {
+  activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
+  openTables: types.array(PokerTableViewModel),
+}
+
+const pokerTableModalProps = {
+  pokerTableSettings: types.optional(PokerTableSettingsModel, {}),
+  showThemeSettings: types.optional(PokerModalsModel, {}),
+  showTableSettings: types.optional(PokerModalsModel, {}),
+  showTopup: types.optional(PokerModalsModel, {}),
+  showOpponentModal: types.optional(PokerModalsModel, {}),
+  showGameStats: types.optional(PokerModalsModel, {}),
+  showBuyIn: types.optional(PokerModalsModel, {}),
+  showCommonModal: types.optional(PokerModalsModel, {}),
+  showPokerMenu: types.optional(PokerModalsModel, {}),
+  showChatDrawer: types.optional(PokerModalsModel, {}),
+  showHandHistory: types.optional(PokerModalsModel, {}),
+  showMiniTourneyLobby: types.optional(PokerModalsModel, {})
+}
+
+const pokerTableModalActions = self => ({
+  setShowOpponentModal: (value) => {
+    self.showOpponentModal.isVisible = value.isVisible
+    if (value.isVisible) self.showOpponentModal.seatId = value.seatId
   },
 
+  setShowBuyIn: (value) => {
+    self.showBuyIn.isVisible = value.isVisible
+    if (value.isVisible) self.showBuyIn.seatId = value.seatId
+  },
+
+  setShowGameStats: (value) => { self.showGameStats.isVisible = !!value },
+
+  setShowHandHistory: (value) => { self.showHandHistory.isVisible = !!value },
+
+  setShowThemeSettings: (value) => { self.showThemeSettings.isVisible = !!value },
+
+  setShowTableSettings: (value) => { self.showTableSettings.isVisible = !!value },
+
+  setShowPokerMenu: (value) => { self.showPokerMenu.isVisible = !!value },
+
+  setShowChatSidebar: (value) => { self.showChatDrawer.isVisible = !!value },
+
+  setShowMiniTourneyLobby: (value) => { self.showMiniTourneyLobby.isVisible = !!value },
+
+  setShowTopup: (value) => { self.showTopup.isVisible = !!value },
+
+  //
+  // setCommonModal: (tableId) => { self.showCommonModal.tableIdList.push(tableId) },
+  //
+  // hideCommonModal: (tableId) => { self.showCommonModal.tableIdList = cast(self.showCommonModal.tableIdList.filter(id => tableId !== id)) },
+
+  // isCommonModalVisible: (tableId) => { return self.showCommonModal.tableIdList.includes(tableId) },
+})
+
+const pokerTableSettingsActions = self => ({
+  saveTableSettings: flow(function*(tableSettings: any) {
+    const { listSwitchItems, preFlop, postFlop } = tableSettings
+
+    self.preFlopLabels = preFlop.map(ele => Number(ele.value))
+    self.postFlopLabels = postFlop.map(ele => Number(ele.value))
+    self.useBigBlindFormat = tableSettings.listSwitchItems[1].isSelected
+
+    const updatedData = yield Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
+    const isTableSettingsSame = JSON.stringify(updatedData) === JSON.stringify(tableSettings)
+    if (!isTableSettingsSame) {
+      updatedData && (tableSettings = Object.assign(updatedData, tableSettings))
+      yield Storage.save(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings, false)
+    }
+  }),
+
+  loadTableSettings: flow(function*() {
+    const loadedTableSettingsData = yield Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
+    return loadedTableSettingsData || null
+  }),
+
+  getSliderValueFromRaiseValue: (rangeMinMaxValue, value) => {
+    const { min, max } = rangeMinMaxValue
+
+    const factor = fixedMax / (max - min)
+    return Math.ceil(factor * (value - min))
+  },
+
+  getRaiseValueFromSliderValue: (rangeMinMaxValue, value) => {
+    const { min, max } = rangeMinMaxValue
+
+    const factor = (max - min) / fixedMax
+    return Math.ceil(factor * value + min)
+  },
+
+  onSliderIncrease: () => { self.raiseLabel = Math.ceil(self.raiseLabel + self.table.bigBlind) },
+
+  onSliderDecrease: () => { self.raiseLabel = Math.ceil(self.raiseLabel - self.table.bigBlind) },
+
+  setRaiseValue: value => { self.raiseLabel = Math.ceil(value) },
+
+  onRaisePresetPress: index => {
+    let raiseStep
+    const preset = self.table.flopValue
+    if (preset === 'preFlop') {
+      raiseStep = self.table.bigBlind
+      const value = Math.ceil(self.preFlopLabels[index] * raiseStep)
+
+      if (value > self.maxRaiseLabel) self.raiseLabel = self.maxRaiseLabel
+      else if (value < self.minRaiseLabel) self.raiseLabel = self.minRaiseLabel
+      else self.raiseLabel = value
+      // self.raiseLabel = (value > self.maxRaiseLabel || value < self.minRaiseLabel) ? self.raiseLabel : value
+    } else {
+      raiseStep = self.table.totalPotAmount
+      const value = Math.ceil((self.postFlopLabels[index] / 100) * raiseStep)
+      if (value > self.maxRaiseLabel) self.raiseLabel = self.maxRaiseLabel
+      else if (value < self.minRaiseLabel) self.raiseLabel = self.minRaiseLabel
+      else self.raiseLabel = value
+      // self.raiseLabel = (value > self.maxRaiseLabel || value < self.minRaiseLabel) ? self.raiseLabel : value
+    }
+  },
+
+  setRaiseLabelRange: (min, max) => {
+    self.minRaiseLabel = Math.ceil(min)
+    self.maxRaiseLabel = Math.ceil(max)
+  }
 })
 
 export const PokerTableMainModel = types
@@ -122,5 +269,9 @@ export const PokerTableMainModel = types
   .props(pokerTableMainProps)
   .views(pokerTableMainViews)
   .actions(pokerTableMainActions)
+  // Game table modals related props and actions
+  .props(pokerTableModalProps)
+  .actions(pokerTableModalActions)
+  .actions(pokerTableSettingsActions)
 
 export interface PokerTableMain extends Instance<typeof PokerTableMainModel> {}

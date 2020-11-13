@@ -10,7 +10,7 @@ function processLeaveSeat(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-leave-seat', data)
+  // this.fireEvent('table-leave-seat', data)
 }
 
 function processAutoLeaveSeat(this: TableConnector, response) {
@@ -21,7 +21,7 @@ function processAutoLeaveSeat(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-leave-seat', data)
+  // this.fireEvent('table-auto-leave-seat', data)
 }
 
 async function leaveSeat(this: TableConnector, seatId) {

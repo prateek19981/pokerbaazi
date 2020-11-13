@@ -23,6 +23,11 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const store = useStores()
   const table = store.PokerTables.getActiveTable()
 
+  const { seatId, isVisible } = store.PokerTables.showOpponentModal
+  const userInfo = table.userSeats.find(user => user.seatId === seatId)
+  const { level, avatarId, username } = userInfo || {}
+  const isOpponent = seatId !== table.userSeatId
+
   const playerInfoModalRef = useRef(null)
   const notesInputModalRef = useRef(null)
   const initialPlayerNote = useRef('')
@@ -34,9 +39,6 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const playerNoteTextRef = useRef(null)
   const editNotesEnabled = useRef(true)
   const lottiesRef = useRef([]).current
-
-  const { playerInfo, isOpponent, isVisible } = store.PokerModals.showOpponentModal
-  const { userName, level, avatarId } = playerInfo
 
   const setPlayerNote = useRef(note => {
     playerNote.current = note || ''
@@ -75,7 +77,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     editNotesEnabled.current = true
     playerInfoModalRef.current && playerInfoModalRef.current.hide()
     notesInputModalRef.current && notesInputModalRef.current.hide()
-    store.PokerModals.setHideOpponentModal({ isVisible: false })
+    store.PokerTables.setShowOpponentModal({ isVisible: false })
   }).current
 
   const savePlayerNotes = useCallback(() => {
@@ -92,20 +94,17 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   }, [table])
 
   const getPlayerNote = useCallback(() => {
-    const playerNotes = table && table.playerNotes
-    if (playerNotes) {
-      const player = store.PokerModals.showOpponentModal.playerInfo
-      if (player) {
-        const playerNote = playerNotes[player.userName]
-        const { message, color } = playerNote || {}
-        initialPlayerNote.current = message || ''
-        setPlayerNote(message)
-        setColorActive(colorLiterals.findIndex(cl => color === cl))
-      } else {
-        setPlayerNote('')
-      }
+    const playerNotes = table && table.userNotes
+    if (playerNotes && playerNotes.length && username) {
+      const playerNote = playerNotes.find(playerNote => playerNote.username === username)
+      const { message, color } = playerNote || {}
+      initialPlayerNote.current = message || ''
+      setPlayerNote(message)
+      setColorActive(colorLiterals.findIndex(cl => color === cl))
+    } else {
+      setPlayerNote('')
     }
-  }, [table])
+  }, [username])
 
   const smileyHandler = useCallback(
     (smileyId, index) => {
@@ -127,10 +126,10 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   }, [isVisible])
 
   useEffect(() => {
-    currentUserName.current = userName
-    playerInfoModalRef.current.setUserName(userName)
-    notesInputModalRef.current.setUserName(userName)
-  }, [userName])
+    currentUserName.current = username
+    playerInfoModalRef.current.setUserName(username)
+    notesInputModalRef.current.setUserName(username)
+  }, [username])
 
   useEffect(() => {
     playerInfoModalRef.current.setIsOpponent(isOpponent)

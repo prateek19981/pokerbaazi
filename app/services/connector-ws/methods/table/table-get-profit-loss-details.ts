@@ -14,14 +14,13 @@ function processUserProfitLossDetails(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-table-users-profit-loss', data)
+  // this.fireEvent('table-users-profit-loss', data)
 
 }
 
 async function getProfitLossDetails(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
-
   const response: any = await this.emitAsync(
     'UsersProfitLossRequest', {
       roomId: this.roomId,

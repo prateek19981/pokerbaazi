@@ -3,6 +3,7 @@ import { TableConnector } from '../../connector'
 function processWaitingList(this: TableConnector, response) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
+  const source = response.classObj
 
   const data: any = {
     userPosition: -1,
@@ -11,20 +12,18 @@ function processWaitingList(this: TableConnector, response) {
     timestamp: 0
   }
 
-  if (response) {
-    data.userPosition = response.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
-    data.showCheckbox = this.parseBool(response.waitingListButton)
-    data.joined = data.userPosition >= 0
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  data.userPosition = source.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
+  data.showCheckbox = this.parseBool(source.waitingListButton)
+  data.joined = data.userPosition >= 0
+  data.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent(`table-waiting-list`, data)
+  // this.fireEvent(`table-waiting-list`, data)
 }
 
 function processAutoWaitingList(this: TableConnector, response) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
-
+  const source = response.classObj
   const data: any = {
     userPosition: -1,
     showCheckbox: false,
@@ -32,14 +31,12 @@ function processAutoWaitingList(this: TableConnector, response) {
     timestamp: 0
   }
 
-  if (response) {
-    data.userPosition = response.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
-    data.showCheckbox = this.parseBool(response.waitingListButton)
-    data.joined = data.userPosition >= 0
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  data.userPosition = source.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
+  data.showCheckbox = this.parseBool(source.waitingListButton)
+  data.joined = data.userPosition >= 0
+  data.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent(`table-auto-waiting-list`, data)
+  // this.fireEvent(`table-auto-waiting-list`, data)
 }
 
 async function joinWaitingList(this: TableConnector, gameType, add) {
@@ -63,6 +60,6 @@ export default {
   requestMethod: joinWaitingList,
   responseHandlers: [{
     triggerAction: 'WaitingListResponse',
-    processMethod: processWaitingList
+    processMethod: processAutoWaitingList
   }]
 }

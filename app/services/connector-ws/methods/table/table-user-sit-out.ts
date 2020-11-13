@@ -22,7 +22,7 @@ function processSitOutDetails(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-sitOut-details', getSitOutDetails.call(this, response))
+  // this.fireEvent('table-sitOut-details', getSitOutDetails.call(this, response))
 }
 
 function processAutoSitOutDetails(this: TableConnector, response) {
@@ -33,7 +33,7 @@ function processAutoSitOutDetails(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-sitOut-details', getSitOutDetails.call(this, response))
+  // this.fireEvent('table-auto-sitOut-details', getSitOutDetails.call(this, response))
 }
 
 async function userSitOut(this: TableConnector, sitOut, type) {

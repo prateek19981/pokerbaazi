@@ -2,9 +2,8 @@ import { TableConnector } from '../../connector'
 
 function getPlayerNotes(this: TableConnector, response) {
   const data: any = {}
-
-  if (response) {
-    const playersInfo: any = Object.entries(response.players)
+  if (response && response.classObj) {
+    const playersInfo: any = Object.entries(response.classObj.players)
     for (const [key, value] of playersInfo) {
       data[key] = {
         color: this.parseString(value.color),
@@ -26,7 +25,7 @@ function processPlayerNotes(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-update-player-notes', getPlayerNotes.call(this, response))
+  // this.fireEvent('table-update-player-notes', getPlayerNotes.call(this, response))
 }
 
 async function updatePlayerNotes(this: TableConnector, userName, message, color, type, clickAction) {

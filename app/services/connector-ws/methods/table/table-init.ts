@@ -183,11 +183,11 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
   return 0
 }
 
-function getTurnOptions(this: TableConnector, response: any) {
+function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { }
 
-  if (source.timerResponse.showList && source.timerResponse.playing) {
+  if (source.timerResponse && source.timerResponse.playing && source.timerResponse.showList) {
     const actionsValues = source.timerResponse.showList
 
     result.callAmount = this.parseFloat(source.timerResponse.callAmount)
@@ -216,17 +216,34 @@ function getTimerName(this: TableConnector, response: any) {
   }
 }
 
+function getAdvanceTurnInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  if (source.timerResponse && source.timerResponse.playing && source.timerResponse.showList) {
+    const data = source.timerResponse
+    const seatId = this.parseInt(data.tableIndex)
+    const call = this.parseBool(data.showList.call)
+    const fold = this.parseBool(data.showList.fold)
+    const roundMaxBet = this.parseFloat(data.roundMaxBet)
+    const advancedBetDetails = this.parseFloat(data.showList.advancedBetDetails[this.parseString(response.loggedInUserId)])
+
+    return { roundMaxBet, call, fold, advancedBetDetails, seatId }
+  }
+
+  return { }
+}
+
 function getSpinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result: any = { spinnerInfo: { }, timestamp: 0 }
 
   if (source.timerResponse) {
-    result.timerName = getTimerName.call(this, response)
-    result.timerTime = this.parseInt(source.timerResponse.timeCounter)
-
-    result.turnOptions = getTurnOptions.call(this, response)
-    result.turnSeatId = this.parseInt(source.timerResponse.tableIndex)
+    result.spinnerInfo.timerName = getTimerName.call(this, response)
+    result.spinnerInfo.timerTime = this.parseInt(source.timerResponse.timeCounter)
+    result.spinnerInfo.turnSeatId = this.parseInt(source.timerResponse.tableIndex)
   }
+
+  result.timestamp = source.timestamp
 
   return result
 }
@@ -313,14 +330,12 @@ function getFlopStateInfo(this: TableConnector, response: any) {
   return openCards.length > 0 ? 'postFlop' : 'preFlop'
 }
 
-function getPotInfo(this: TableConnector, response: any) {
+function getSplitPotsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { totalPotAmount: 0, splitPotAmountList: [] }
+  const result = []
 
-  result.totalPotAmount = this.parseFloat(source.potAmount)
-
-  Object.values(source.potBetOrder || { }).forEach(pot => result.splitPotAmountList.push(this.parseInt(pot)))
-  Object.values(source.potBetOrderRit || { }).forEach(pot => result.splitPotAmountList.push(this.parseInt(pot)))
+  Object.values(source.potBetOrder || { }).forEach(pot => result.push(this.parseInt(pot)))
+  Object.values(source.potBetOrderRit || { }).forEach(pot => result.push(this.parseInt(pot)))
 
   return result
 }
@@ -347,17 +362,17 @@ function getGameChipsInfo(this: TableConnector, response: any) {
 
 function getWinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = []
+  const result = { winnerInfo: [], timestamp: 0 }
 
   if (source.winnerResponse) {
     const winnerInfo = source.winnerResponse
     const winningUserIds = getWinningUserIds.call(this, this.parseString(winnerInfo.userId), this.parseString(winnerInfo.userIdRit))
 
-    result.push(...winningUserIds.map((userId, index) => {
+    result.winnerInfo.push(...winningUserIds.map((userId, index) => {
       const { seatId, balance, userCards } = getUserInfo.call(this, this.parseInt(userId), winnerInfo)
+      const winnerHand = getWinType.call(this, winnerInfo)
       const winnerProfit = getConcatenatedRitValues.call(this, this.parseString(winnerInfo.gameProfit), this.parseString(winnerInfo.gameProfitRit), index)
       const winnerAmount = getConcatenatedRitValues.call(this, this.parseString(winnerInfo.winAmountNoRake), this.parseString(winnerInfo.winAmountNoRakeRit), index)
-      const winnerHand = getWinType.call(this, winnerInfo)
 
       const bestHandCards = getFormattedCards.call(this, this.parseString(winnerInfo.dealerWinCards))
       const winCards = getFormattedCards.call(this, this.parseString(winnerInfo.dealerCards))
@@ -365,6 +380,8 @@ function getWinnerInfo(this: TableConnector, response: any) {
       return { seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards, winnerHand }
     }))
   }
+
+  result.timestamp = source.timestamp
 
   return result
 }
@@ -383,14 +400,15 @@ function getGameStateInfo(this: TableConnector, response: any) {
     userSeatId: this.parseInt(source.tableIndex),
     gameBigBlind: this.parseInt(source.bigBlind),
     gameSmallBlind: this.parseInt(source.smallBlind),
+    gameTotalPotAmount: this.parseFloat(source.potAmount),
     gameNumberOfSeats: this.parseInt(source.maxPlayers),
     gameNumberOfCards: gameNumberOfCards,
     gameAnonymous: this.parseBool(source.anonymousTable),
     gameOptionRit: this.parseBool(source.ritCheckBox),
-    gameOptionStraddle: this.parseBool(source.isStraddle),
+    gameOptionStraddle: this.parseBool(source.straddle),
+    showRitCheckbox: this.parseBool(source.runItTwiceTable),
+    showStraddleCheckbox: this.parseBool(source.isStraddle),
     gameAntiBankingTime: this.parseInt(source.antiBankingTime)
-    // showRitCheckbox
-    // showStraddleCheckbox
   }
 }
 
@@ -405,15 +423,12 @@ function getUserStateInfo(this: TableConnector, response: any) {
 }
 
 function processInitDetails(this: TableConnector, response: any) {
-  const result: any = {
-    gameState: {},
-    animationState: {},
-    uiState: {},
-    timestamp: 0
-  }
 
-  const gamePots = getPotInfo.call(this, response)
+  const gameState: any = { timestamp: 0 }
+  const uiState: any = { timestamp: 0 }
+
   const gameSpinner = getSpinnerInfo.call(this, response)
+  const gameSplitPots = getSplitPotsInfo.call(this, response)
   const userSeats = getUserSeatInfo.call(this, response)
   const userNotes = getUserNotesInfo.call(this, response)
   const openCards = getOpenCardsInfo.call(this, response)
@@ -425,6 +440,8 @@ function processInitDetails(this: TableConnector, response: any) {
   const waitingList = getWaitingListInfo.call(this, response)
   const gameWinner = getWinnerInfo.call(this, response)
   const userState = getUserStateInfo.call(this, response)
+  const userTurnOptions = getTurnInfo.call(this, response)
+  const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
 
   const {
     gameShowPostBlind,
@@ -437,41 +454,43 @@ function processInitDetails(this: TableConnector, response: any) {
     userSeatId,
     gameBigBlind,
     gameSmallBlind,
+    gameTotalPotAmount,
     gameNumberOfSeats,
     gameNumberOfCards,
     gameAnonymous,
     gameOptionRit,
     gameAntiBankingTime,
-    gameOptionStraddle
+    gameOptionStraddle,
+    showRitCheckbox,
+    showStraddleCheckbox
   } = getGameStateInfo.call(this, response)
 
   // Game states
 
-  result.gameState.userSeatId = userSeatId
-  result.gameState.dealSeatId = dealSeatId
-  result.gameState.turnSeatId = gameSpinner.turnSeatId
-
-  result.gameState.openCards = openCards
-  result.gameState.userCards = userCards
-  result.gameState.gameNumberOfSeats = gameNumberOfSeats
-  result.gameState.gameNumberOfCards = gameNumberOfCards
-
-  result.gameState.userSeats = userSeats
-  result.gameState.userSeated = userSeated
-  result.gameState.userInGame = userInGame
-
-  result.gameState.userNotes = userNotes
-  result.gameState.userState = userState
-  result.gameState.flopState = flopState
-  result.gameState.gameChips = gameChips
-  result.gameState.gameAnonymous = gameAnonymous
-  result.gameState.gameOptionRit = gameOptionRit
-  result.gameState.gameOptionStraddle = gameOptionStraddle
-  result.gameState.gameShowPostBlind = gameShowPostBlind
-  result.gameState.showPostBlindCheckbox = showPostBlindCheckbox
-  result.gameState.gamePots = gamePots
-  result.gameState.waitingList = waitingList
-  result.gameState.sitOutOptions = sitOutOptions
+  gameState.userSeatId = userSeatId
+  gameState.dealSeatId = dealSeatId
+  gameState.turnSeatId = gameSpinner.spinnerInfo.turnSeatId
+  gameState.openCards = openCards
+  gameState.userCards = userCards
+  gameState.gameNumberOfSeats = gameNumberOfSeats
+  gameState.gameNumberOfCards = gameNumberOfCards
+  gameState.userSeats = userSeats
+  gameState.userSeated = userSeated
+  gameState.userInGame = userInGame
+  gameState.userNotes = userNotes
+  gameState.userState = userState
+  gameState.flopState = flopState
+  gameState.gameChips = gameChips
+  gameState.gameAnonymous = gameAnonymous
+  gameState.gameOptionRit = gameOptionRit
+  gameState.gameOptionStraddle = gameOptionStraddle
+  gameState.showRitCheckbox = showRitCheckbox
+  gameState.showStraddleCheckbox = showStraddleCheckbox
+  gameState.gameTotalPotAmount = gameTotalPotAmount
+  gameState.gameSplitPots = gameSplitPots
+  gameState.waitingList = waitingList
+  gameState.sitOutOptions = sitOutOptions
+  gameState.timestamp = response.classObj.timestamp
 
   // UI states
 
@@ -479,18 +498,22 @@ function processInitDetails(this: TableConnector, response: any) {
   // result.uiState.gamePostBlind = gamePostBlind
   // result.uiState.gameShowPostBlindCheckbox = gameShowPostBlindCheckbox
 
-  result.uiState.gameBigBlind = gameBigBlind
-  result.uiState.gameSmallBlind = gameSmallBlind
-  result.uiState.gameAntiBankingTime = gameAntiBankingTime
+  uiState.gameShowPostBlind = gameShowPostBlind
+  uiState.showPostBlindCheckbox = showPostBlindCheckbox
+  uiState.userTurnOptions = userTurnOptions
+  uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
+  uiState.gameBigBlind = gameBigBlind
+  uiState.gameSmallBlind = gameSmallBlind
+  uiState.gameAntiBankingTime = gameAntiBankingTime
+  uiState.timestamp = response.classObj.timestamp
 
-  // Animation states
+  this.fireEvent('table-init', gameState)
+  this.fireEvent('table-ui', uiState)
 
-  result.animationState.gameSpinner = gameSpinner
-  result.animationState.gameWinner = gameWinner
+  // Animation events
 
-  result.timestamp = response.classObj.timestamp
-
-  this.fireEvent('table-init', result)
+  this.fireEvent('table-spinner', gameSpinner)
+  this.fireEvent('table-winner', gameWinner)
 }
 
 async function init(this: TableConnector) {

@@ -13,7 +13,7 @@ function processTopUpAvailability(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-top-up-availability', data)
+  // this.fireEvent('table-top-up-availability', data)
 }
 
 function processAutoTopUpAvailability(this: TableConnector, response) {
@@ -29,7 +29,7 @@ function processAutoTopUpAvailability(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-top-up-availability', data)
+  // this.fireEvent('table-auto-top-up-availability', data)
 }
 
 async function getUserTopUpAvailability(this: TableConnector, seatId, override) {

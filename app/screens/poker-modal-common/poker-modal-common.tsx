@@ -9,7 +9,7 @@ const PokerModal: Component<ModalCommonProps> = observer(props => {
   const store = useStores()
   const tableId = table && table.tableId
   const isVisible = tableId
-    ? store.PokerModals.showCommonModal.isVisible(tableId)
+    ? store.PokerTables.showCommonModal.isVisible(tableId)
     : store.HomeTourneysDetails.isVisible
 
   const commonModalRef = useRef(null)

@@ -19,7 +19,7 @@ function processBurstPopup(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-show-rebuy', data)
+  // this.fireEvent('table-show-rebuy', data)
 
   // this.fireEvent(`${eventType}-show-rebuy`, getNoBalancePopUpDetails.call(this, response))
 }
@@ -32,7 +32,7 @@ function processAutoBurstPopup(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-show-rebuy', data)
+  // this.fireEvent('table-show-rebuy', data)
 
   // this.fireEvent(`${eventType}-show-rebuy`, getNoBalancePopUpDetails.call(this, response))
 }

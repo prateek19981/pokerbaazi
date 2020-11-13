@@ -9,7 +9,7 @@ function processResetGameTable(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-reset-game-table', data)
+  // this.fireEvent('table-auto-reset-game-table', data)
 }
 
 export default {

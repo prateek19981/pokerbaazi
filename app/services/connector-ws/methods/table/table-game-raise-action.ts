@@ -1,34 +1,68 @@
-import * as util from '../../utils'
 import { TableConnector } from '../../connector'
 
-function processUserRaiseAction(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function getUserActionInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.potInfo = util.getPotInfo.call(this, response)
-    data.userAction = util.getUserActionDetails.call(this, response)
-    data.betChipsDetails = util.getBetChips.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.turnSeatId = this.parseInt(source.tableIndex)
+  result.turnAction = this.parseString(source.actionPerformed).toLowerCase()
+  result.timestamp = source.timestamp
 
-  this.fireEvent('table-raise-action', data)
-
-  // this.fireEvent(`${eventType}-stop-spinner`, null)
+  return result
 }
 
-function processAutoUserRaiseAction(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function getBetChipsInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.potInfo = util.getPotInfo.call(this, response)
-    data.userAction = util.getUserActionDetails.call(this, response)
-    data.betChipsDetails = util.getBetChips.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.turnSeatId = this.parseInt(source.tableIndex)
+  result.betAmount = this.parseFloat(source.betAmount)
+  result.balance = this.parseInt(source.tempBetBalance)
+  result.timestamp = source.timestamp
 
-  this.fireEvent('table-auto-raise-action', data)
+  return result
+}
 
-  // this.fireEvent(`${eventType}-stop-spinner`, null)
+function processUserRaiseAction(this: TableConnector, response: any) {
+
+  const gameState: any = { timestamp: 0 }
+
+  const userAction = getUserActionInfo.call(this, response)
+  const betChips = getBetChipsInfo.call(this, response)
+  const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
+
+  gameState.gameTotalPotAmount = gameTotalPotAmount
+  gameState.timestamp = response.classObj.timestamp
+
+  this.fireEvent('table-game-pot', gameState)
+
+  // Animation events
+  // Here we stop spinner animation
+
+  this.fireEvent('table-user-action', userAction)
+  this.fireEvent('table-bet-chips', betChips)
+
+}
+
+function processAutoUserRaiseAction(this: TableConnector, response: any) {
+
+  const gameState: any = { timestamp: 0 }
+
+  const userAction = getUserActionInfo.call(this, response)
+  const betChips = getBetChipsInfo.call(this, response)
+  const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
+
+  gameState.gameTotalPotAmount = gameTotalPotAmount
+  gameState.timestamp = response.classObj.timestamp
+
+  this.fireEvent('table-auto-game-pot', gameState)
+
+  // Animation events
+  // Here we stop spinner animation
+
+  this.fireEvent('table-user-action', userAction)
+  this.fireEvent('table-bet-chips', betChips)
+
 }
 
 async function gameRaiseAction(this: TableConnector, betAmount) {

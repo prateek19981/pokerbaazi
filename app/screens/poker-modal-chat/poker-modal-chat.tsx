@@ -12,13 +12,13 @@ export const PokerModalChat: Component = observer(() => {
   const { chatMessageDetails = [], identifier } = table || {}
 
   const onModalHide = useCallback(() => {
-    store.PokerModals.setShowChatSidebar(false)
+    store.PokerTables.setShowChatSidebar(false)
   }, [])
 
   useEffect(() => {
     if (chatModalRef.current)
-      store.PokerModals.showChatDrawer ? chatModalRef.current.show() : chatModalRef.current.hide()
-  }, [store.PokerModals.showChatDrawer])
+      store.PokerTables.showChatDrawer ? chatModalRef.current.show() : chatModalRef.current.hide()
+  }, [store.PokerTables.showChatDrawer])
 
   const onSendPress = useCallback(text => {
     if (text !== '') table.c.sendChatMessage(text)

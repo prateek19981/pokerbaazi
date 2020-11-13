@@ -70,14 +70,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleOpenMenu = useCallback(() => {
-    store.PokerModals.setShowPokerMenu(true)
+    store.PokerTables.setShowPokerMenu(true)
   }, [])
 
   const handleOpenStats = useCallback(() => {
     if (store.PokerTables.activeTable.lobbyId === 1) {
-      store.PokerModals.setShowGameStats({ isVisible: true })
+      store.PokerTables.setShowGameStats({ isVisible: true })
     } else {
-      store.PokerModals.setShowMiniTourneyLobby(true)
+      store.PokerTables.setShowMiniTourneyLobby(true)
     }
   }, [])
 
@@ -151,14 +151,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     return !canRender ? null : (
       <>
         <PokerModalMenu />
-        <PokerModalBuyIn />
-        <PokerModalGameTableStats />
         <PokerModalSettings />
         <PokerModalTheme />
-        <PokerModalTopup />
-        <PokerModalChat/>
-        <PokerModalHandHistory />
         <PokerModalPlayerDetails />
+        {/* <PokerModalGameTableStats /> */}
+        {/* <PokerModalBuyIn /> */}
+        {/* <PokerModalTopup /> */}
+        {/* <PokerModalChat/> */}
+        {/* <PokerModalHandHistory /> */}
       </>
     )
   }, [canRender])
@@ -205,7 +205,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      {/* {modals} */}
+      {modals}
 
       {tables}
 

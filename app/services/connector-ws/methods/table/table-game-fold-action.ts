@@ -1,29 +1,25 @@
-import * as util from '../../utils'
 import { TableConnector } from '../../connector'
 
-// Here we stop spinner animation.
-function processUserFoldAction(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function getUserActionInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.userAction = util.getUserActionDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.turnSeatId = this.parseInt(source.tableIndex)
+  result.turnAction = this.parseString(source.actionPerformed).toLowerCase()
+  result.timestamp = source.timestamp
 
-  this.fireEvent('table-fold-action', data)
-  // this.fireEvent(`${eventType}-stop-spinner`, null)
+  return result
 }
 
-function processAutoUserFoldAction(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processUserFoldAction(this: TableConnector, response) {
 
-  if (response) {
-    data.userAction = util.getUserActionDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  const userAction = getUserActionInfo.call(this, response)
 
-  this.fireEvent('table-auto-fold-action', data)
-  // this.fireEvent(`${eventType}-stop-spinner`, null)
+  // Animation event
+  // Here we stop spinner animation
+
+  this.fireEvent('table-user-action', userAction)
+
 }
 
 async function gameFoldAction(this: TableConnector) {
@@ -47,6 +43,6 @@ export default {
   requestMethod: gameFoldAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Fold',
-    processMethod: processAutoUserFoldAction
+    processMethod: processUserFoldAction
   }]
 }

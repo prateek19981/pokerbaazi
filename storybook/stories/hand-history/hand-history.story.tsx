@@ -36,7 +36,7 @@ storiesOf('Poker Story', module).add('Hand History', () => {
           title={'Hand History'}
           containerStyle={styles.MarkupButton}
           onPress={() => {
-            store.PokerModals.setShowHandHistory(true)
+            store.PokerTables.setShowHandHistory(true)
           }}
         />
       </UseCase>

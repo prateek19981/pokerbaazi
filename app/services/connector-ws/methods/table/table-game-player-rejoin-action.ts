@@ -41,7 +41,8 @@ function processUserBackAction(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-user-rejoin-action', data)
+  // this.fireEvent('table-auto-user-rejoin-action', data)
+
   // this.fireEvent('table-auto-player-state-change', getPlayerState.call(this, response))
   // this.fireEvent('table-auto-post-blind-status', getPostBlindStatus.call(this, response))
 }
