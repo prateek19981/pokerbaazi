@@ -20,7 +20,7 @@ import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-h
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
 import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
-import { GameBlocker, GAME_BLOCKER_STEPS } from '@components'
+import { GameBlocker, GAME_BLOCKER_CONFIG } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
 
@@ -44,7 +44,7 @@ const Tab = createMaterialTopTabNavigator()
 //
 // - by patching https://github.com/satya164/react-native-tab-view
 // - by introducing a custom tab navigator (not part of the react navigation)
-// - by optimizing shouldHideBlocker reactive behavior
+// - by optimizing isReady reactive behavior
 //   - use MobX's intercept (https://mobx.js.org/intercept-and-observe.html)
 //   - use a manually-updated custom reactive field (allows to eliminate 1-2 re-renders)
 // Uncomment to debug re-rendering. Remove all logs once resolved.
@@ -61,8 +61,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   // This monitors game table tab switching, tracks in-between-tables state
   // and supports 60-FPS accuracy. In case user is swiping in-between tables,
   // two tables will play animations simultaneously, so there is an illusion
-  // or inifinitely playing animations. As soon as the last pixel of a table
-  // becomes invisible, that screen immediately switches into a queued mode.
+  // of an inifinitely playing animations. Once the last pixel of any table
+  // becomes invisible, that table immediately switches into a queued mode.
   const onActiveScreenChange = useCallback((activeScreens: number[]) => {
     store.PokerTables.openTables.forEach((table, index) => {
       table.setQueueEvents(!activeScreens.includes(index))
@@ -90,7 +90,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleJoinTable = useCallback(async () => {
 
     // Forcefully show blocker screen before similar table tab is rendered
-    blockerRef.current.show(GAME_BLOCKER_STEPS.JOIN)
+    blockerRef.current.show(GAME_BLOCKER_CONFIG.JOIN)
 
     const table = await store.PokerTables.joinTable()
 
@@ -99,6 +99,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         onPress: () => blockerRef.current.hide()
       }])
     }
+
   }, [])
 
   useEffect(() => {
@@ -117,10 +118,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       console.log('Opened TABLES: ', openTableIds.map(id => id.roomId).join(', '), store.PokerTables.openTables.length)
 
-      // for (let i = 0; i < openTableIds.length; i++) {
-      //   await store.PokerTables.openTable(openTableIds[i])
-      // }
-
       setCanRender(true)
 
     })()
@@ -133,16 +130,22 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   useEffect(() => {
-    if (!store.PokerTables.shouldHideBlocker) {
-      blockerRef.current.show(GAME_BLOCKER_STEPS.INIT)
+    if (!store.PokerTables.isReady) {
+      // console.log('Showing blocker...', store.PokerTables.isReconnecting)
+      blockerRef.current.show
+      (
+        store.PokerTables.isReconnecting
+          ? GAME_BLOCKER_CONFIG.RECONNECTING
+          : GAME_BLOCKER_CONFIG.INITIALIZING
+      )
     } else {
-      console.log('Hiding blocker...')
+      // console.log('Hiding blocker...')
       blockerRef.current.hide()
       requestAnimationFrame(() => {
         navigation.navigate(store.PokerTables.activeTable.id)
       })
     }
-  }, [store.PokerTables.shouldHideBlocker])
+  }, [store.PokerTables.isReady])
 
   const modals = useMemo(() => {
     return !canRender ? null : (
@@ -168,6 +171,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           removeClippedSubviews={false}
           backBehavior={'none'}
           sceneContainerStyle={styles.TabSceneContainerStyle}
+          timingConfig={{ duration: 200 }}
           tabBar={props => (
             <PokerTableTabs {...props}
               handleOpenTable={handleOpenTable}

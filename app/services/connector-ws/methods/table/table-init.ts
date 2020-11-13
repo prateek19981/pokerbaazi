@@ -103,19 +103,19 @@ function getWinningUserIds(this: TableConnector, userId: string, userIdRit: stri
   return [...result, ...resultRit]
 }
 
-function getNumberOfCardsInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-  const gameId = this.parseInt(source.gameId)
-
-  switch (gameId) {
-    case 2:
-      return 4
-    case 17:
-      return 5
-    default:
-      return 2
-  }
-}
+// function getNumberOfCardsInfo(this: TableConnector, response: any) {
+//   const source = response.classObj
+//   const gameId = this.parseInt(source.gameId)
+//
+//   switch (gameId) {
+//     case 2:
+//       return 4
+//     case 17:
+//       return 5
+//     default:
+//       return 2
+//   }
+// }
 
 function getUserSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
@@ -385,6 +385,11 @@ function getWinnerInfo(this: TableConnector, response: any) {
 function getGameStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
+  const gameId = this.parseInt(source.gameId)
+  let gameNumberOfCards = 2
+  if (gameId === 2) gameNumberOfCards = 4
+  if (gameId === 17) gameNumberOfCards = 5
+
   return {
     userSeated: this.parseInt(source.tableIndex) >= 0,
     userInGame: this.parseBool(source.playing),
@@ -392,6 +397,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameBigBlind: this.parseInt(source.bigBlind),
     gameSmallBlind: this.parseInt(source.smallBlind),
     gameNumberOfSeats: this.parseInt(source.maxPlayers),
+    gameNumberOfCards: gameNumberOfCards,
     gameAnonymous: this.parseBool(source.anonymousTable),
     gameOptionRit: this.parseBool(source.ritCheckBox),
     gameOptionStraddle: this.parseBool(source.isStraddle),
@@ -410,17 +416,19 @@ function getUserStateInfo(this: TableConnector, response: any) {
 }
 
 function processInitDetails(this: TableConnector, response: any) {
-  const result: any = { gameState: {}, animationState: {}, uiState: {}, timestamp: 0 }
+  const result: any = {
+    gameState: {},
+    animationState: {},
+    uiState: {},
+    timestamp: 0
+  }
 
   const gamePots = getPotInfo.call(this, response)
   const gameSpinner = getSpinnerInfo.call(this, response)
   const userSeats = getUserSeatInfo.call(this, response)
   const userNotes = getUserNotesInfo.call(this, response)
-
   const openCards = getOpenCardsInfo.call(this, response)
   const userCards = getUserCardsInfo.call(this, response)
-  const gameNumberOfCards = getNumberOfCardsInfo.call(this, response)
-
   const gameChips = getGameChipsInfo.call(this, response)
   const flopState = getFlopStateInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
@@ -429,8 +437,24 @@ function processInitDetails(this: TableConnector, response: any) {
   const gameWinner = getWinnerInfo.call(this, response)
   const userState = getUserStateInfo.call(this, response)
 
-  const { gameShowPostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
-  const { userSeated, userInGame, userSeatId, gameBigBlind, gameSmallBlind, gameNumberOfSeats, gameAnonymous, gameOptionRit, gameAntiBankingTime, gameOptionStraddle } = getGameStateInfo.call(this, response)
+  const {
+    gameShowPostBlind,
+    showPostBlindCheckbox
+  } = getPostBlindInfo.call(this, response)
+
+  const {
+    userSeated,
+    userInGame,
+    userSeatId,
+    gameBigBlind,
+    gameSmallBlind,
+    gameNumberOfSeats,
+    gameNumberOfCards,
+    gameAnonymous,
+    gameOptionRit,
+    gameAntiBankingTime,
+    gameOptionStraddle
+  } = getGameStateInfo.call(this, response)
 
   // Game states
 
@@ -440,6 +464,7 @@ function processInitDetails(this: TableConnector, response: any) {
 
   result.gameState.openCards = openCards
   result.gameState.userCards = userCards
+  result.gameState.gameNumberOfSeats = gameNumberOfSeats
   result.gameState.gameNumberOfCards = gameNumberOfCards
 
   result.gameState.userSeats = userSeats
@@ -450,7 +475,6 @@ function processInitDetails(this: TableConnector, response: any) {
   result.gameState.userState = userState
   result.gameState.flopState = flopState
   result.gameState.gameChips = gameChips
-  result.gameState.gameNumberOfSeats = gameNumberOfSeats
   result.gameState.gameAnonymous = gameAnonymous
   result.gameState.gameOptionRit = gameOptionRit
   result.gameState.gameOptionStraddle = gameOptionStraddle

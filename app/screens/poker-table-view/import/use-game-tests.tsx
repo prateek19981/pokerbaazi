@@ -53,7 +53,8 @@ export const useGameTests = function(table, points, modals) {
   const store = useStores()
 
   const handleTest = useCallback(async () => {
-    console.log('Requesting table init')
+    console.log('Disconnecting table socket - ', table.roomId)
+    table.c.disconnect()
   }, [])
 
   const handleBack = useCallback(async () => {

@@ -35,8 +35,6 @@ async function getSimilarTable(this: LobbyConnector, tableInfo: any) {
     }
   )
 
-  console.log('response: ', response)
-
   return processSimilarTable.call(this, response.classObj)
 }
 
