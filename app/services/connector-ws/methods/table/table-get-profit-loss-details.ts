@@ -14,7 +14,7 @@ function processUserProfitLossDetails(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-table-users-profit-loss', data)
+  // this.fireEvent('table-users-profit-loss', data)
 
 }
 

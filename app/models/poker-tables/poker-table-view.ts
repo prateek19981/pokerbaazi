@@ -366,8 +366,8 @@ const pokerTableUpdateMain = (self) => ({
       if (params && params.gameState) {
         Object.keys(params.gameState).forEach(key => { self[key] = params.gameState[key] })
       }
-      self.gameNumberOfSeats = params.gameState.gameNumberOfSeats
-      self.gameNumberOfCards = params.gameState.gameNumberOfCards
+      self.gameNumberOfSeats = params.gameNumberOfSeats
+      self.gameNumberOfCards = params.gameNumberOfCards
 
     }
 

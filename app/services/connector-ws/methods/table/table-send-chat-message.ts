@@ -23,7 +23,7 @@ function processChatMessages(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent(`table-show-chat-message`, chatMessageDetails.call(this, response))
+  // this.fireEvent(`table-show-chat-message`, chatMessageDetails.call(this, response))
 
   // this.fireEvent(`${eventType}-show-chat-message`, chatMessageDetails.call(this, response))
 }
@@ -36,7 +36,7 @@ function processAutoChatMessages(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent(`table-auto-show-chat-message`, chatMessageDetails.call(this, response))
+  // this.fireEvent(`table-auto-show-chat-message`, chatMessageDetails.call(this, response))
 
   // this.fireEvent(`${eventType}-show-chat-message`, chatMessageDetails.call(this, response))
 }

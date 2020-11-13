@@ -34,15 +34,18 @@ function getTurnInfo(this: TableConnector, response: any) {
 
 function getSpinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result: any = { spinnerInfo: { }, timestamp: 0 }
 
   if (this.parseInt(source.totalTimerValue) !== this.parseInt(source.timeCounter)) {
+    result.timestamp = source.timestamp
     return result
   }
 
-  result.timerName = getTimerName.call(this, response)
-  result.timerTime = this.parseInt(source.timeCounter)
-  result.turnSeatId = this.parseInt(source.tableIndex)
+  result.spinnerInfo.timerName = getTimerName.call(this, response)
+  result.spinnerInfo.timerTime = this.parseInt(source.timeCounter)
+  result.spinnerInfo.turnSeatId = this.parseInt(source.tableIndex)
+
+  result.timestamp = source.timestamp
 
   return result
 }
@@ -65,11 +68,8 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
 
 function processTimeRemainDetails(this: TableConnector, response: any) {
 
-  const result: any = {
-    gameState: {},
-    uiState: {},
-    timestamp: 0
-  }
+  const gameState: any = { timestamp: 0 }
+  const uiState: any = { timestamp: 0 }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const userTurnOptions = getTurnInfo.call(this, response)
@@ -78,18 +78,20 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
 
   // Game state
 
-  result.gameState.turnSeatId = turnSeatId
+  gameState.turnSeatId = turnSeatId
+  gameState.timestamp = response.classObj.timestamp
 
   // UI state
 
-  result.uiState.userTurnOptions = userTurnOptions
-  result.uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
-
-  result.timestamp = response.classObj.timestamp
+  uiState.userTurnOptions = userTurnOptions
+  uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
+  uiState.timestamp = response.classObj.timestamp
 
   // FIXME: Discuss how and from where to limit 'table-auto-user-turn-details'.
 
-  this.fireEvent('table-auto-user-turn-details', result)
+  // this.fireEvent('table-auto-user-turn-details', result)
+
+  // this.fireEvent('table-ui', uiState)
 
   // Animation event
 

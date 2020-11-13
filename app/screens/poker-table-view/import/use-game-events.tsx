@@ -33,7 +33,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-init') {
       setTimeout(() => {
-        const { openCards, gameChips, userSeatId, userCards, gamePots, userSeats } = params.gameState
+        const { openCards, gameChips, userSeatId, userCards, gamePots, userSeats } = params
         // 1. Update static (non-animated) table state (images, badges, D-icon, open cards, total pot, bank)
         // 2. Winner animation (if relevant)
         // 3. Spinner animation (if relevant)
@@ -77,16 +77,16 @@ export const useGameEvents = (table, points, blocks) => {
         // >>>>>> emoji
         // blocks.emoji.current.show(params.smileySeatId, params.smileyId)
 
-        const { gameWinner, gameSpinner } = params.animationState
+        // const { gameWinner, gameSpinner } = params.animationState
         // >>>>>> Timing
-        if (gameSpinner) {
-          blocks.timing.current.show(time, gameSpinner.turnSeatId, gameSpinner.timerTime)
-        }
+        // if (gameSpinner) {
+        //   blocks.timing.current.show(time, gameSpinner.turnSeatId, gameSpinner.timerTime)
+        // }
 
-        if (gameWinner.length > 0) {
-          console.log(gameWinner)
-          blocks.winner.current.show(time, gameWinner)
-        }
+        // if (gameWinner.winnerInfo.length > 0) {
+        //   console.log(gameWinner)
+        //   blocks.winner.current.show(time, gameWinner.winnerInfo)
+        // }
 
       }, 2000)
     }

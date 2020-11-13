@@ -94,7 +94,7 @@ function processStartGame(this: TableConnector, response) {
     data.flopValue = 'preFlop'
   }
 
-  this.fireEvent('table-auto-start-game', data)
+  // this.fireEvent('table-auto-start-game', data)
 
   // this.fireEvent('table-auto-seat-info', util.getSeatInfo.call(this, response))
   // this.fireEvent('table-auto-table-init-data', getInitData.call(this, response))

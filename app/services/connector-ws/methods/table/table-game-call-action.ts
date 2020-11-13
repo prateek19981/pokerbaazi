@@ -12,7 +12,7 @@ function processUserCallAction(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-call-action', data)
+  // this.fireEvent('table-call-action', data)
 
   // this.fireEvent('table-pot-info', util.getPotInfo.call(this, response))
   // this.fireEvent('table-last-user-turn-details', util.getUserActionDetails.call(this, response))
@@ -30,7 +30,7 @@ function processAutoUserCallAction(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-call-action', data)
+  // this.fireEvent('table-auto-call-action', data)
 
   // this.fireEvent('table-auto-pot-info', util.getPotInfo.call(this, response))
   // this.fireEvent('table-auto-last-user-turn-details', util.getUserActionDetails.call(this, response))

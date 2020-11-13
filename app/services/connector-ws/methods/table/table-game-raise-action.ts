@@ -11,7 +11,7 @@ function processUserRaiseAction(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-raise-action', data)
+  // this.fireEvent('table-raise-action', data)
 
   // this.fireEvent(`${eventType}-stop-spinner`, null)
 }
@@ -26,7 +26,7 @@ function processAutoUserRaiseAction(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-raise-action', data)
+  // this.fireEvent('table-auto-raise-action', data)
 
   // this.fireEvent(`${eventType}-stop-spinner`, null)
 }

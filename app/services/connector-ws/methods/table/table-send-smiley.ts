@@ -19,7 +19,7 @@ function processShowSmiley(this: TableConnector, response, isAutoResponse) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-show-smiley', data)
+  // this.fireEvent('table-show-smiley', data)
 
   // this.fireEvent(`${eventType}-show-smiley`, getSmileyDetails.call(this, response))
 }
@@ -32,7 +32,7 @@ function processAutoShowSmiley(this: TableConnector, response, isAutoResponse) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-show-smiley', data)
+  // this.fireEvent('table-show-smiley', data)
 
   // this.fireEvent(`${eventType}-show-smiley`, getSmileyDetails.call(this, response))
 }

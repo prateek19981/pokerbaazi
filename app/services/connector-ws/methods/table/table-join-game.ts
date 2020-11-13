@@ -63,7 +63,7 @@ function processUserJoinGame(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-user-join-game', data)
+  // this.fireEvent('table-user-join-game', data)
 
   // this.fireEvent(`${eventType}-user-join-game`, getUserJoinData.call(this, response))
   // this.fireEvent(`${eventType}-player-state-change`, stateChangeHandler.call(this, response))
@@ -83,7 +83,7 @@ function processAutoUserJoinGame(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-user-join-game', data)
+  // this.fireEvent('table-user-join-game', data)
 
   // this.fireEvent(`${eventType}-user-join-game`, getUserJoinData.call(this, response))
   // this.fireEvent(`${eventType}-player-state-change`, stateChangeHandler.call(this, response))
