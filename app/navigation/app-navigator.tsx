@@ -206,20 +206,22 @@ const getGuestNavigatorState = (prevNavigationState, rootStore) => {
   }
   return prevNavigationState
 }
-export const GuestNavigator = React.forwardRef<NavigationContainerRef,
-  Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
-    const rootStore = useStores()
-    return (
-      <NavigationContainer {...props} initialState={getGuestNavigatorState(props.initialState, rootStore)} ref={ref}>
-        <GuestStack {...props}/>
-      </NavigationContainer>
-    )
-  })
+
+export const GuestNavigator = React.forwardRef<NavigationContainerRef, Partial<React.ComponentProps<typeof NavigationContainer>>>((props, ref) => {
+  const rootStore = useStores()
+  return (
+    <NavigationContainer {...props} initialState={getGuestNavigatorState(props.initialState, rootStore)} ref={ref}>
+      <GuestStack {...props}/>
+    </NavigationContainer>
+  )
+})
+
 GuestNavigator.displayName = 'GuestNavigator'
 
 const AppStack = (props) => {
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
+
       {/* <Stack.Screen name="InitialRoute" component={InitialRoute} /> */}
 
       {!config.IS_RELEASE && (
@@ -265,6 +267,7 @@ const AppStack = (props) => {
       <Stack.Screen name="PokerModalTourneyBreak" component={PokerModalTourneyBreak} options={mainScreenConfig}/>
       <Stack.Screen name="PokerModalBuyIn" component={PokerModalBuyIn} options={mainScreenConfig}/>
       <Stack.Screen name="BrowserView" component={BrowserView} options={mainScreenConfig}/>
+
     </Stack.Navigator>
   )
 }
