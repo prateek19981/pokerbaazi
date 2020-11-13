@@ -304,8 +304,8 @@ const pokerTableUpdateMain = (self) => ({
 
     if (event === 'table-init') {
 
-      self.gameNumberOfSeats = params.gameNumberOfSeats
-      self.gameNumberOfCards = params.gameNumberOfCards
+      self.gameNumberOfSeats = params.gameState.gameNumberOfSeats
+      self.gameNumberOfCards = params.gameState.gameNumberOfCards
 
     }
 

@@ -68,7 +68,7 @@ const pokerTableMainActions = (self) => ({
   },
 
   setActiveTable: (table) => {
-    if (self.activeTable !== table || self.activeTable.shouldQueueEvents) {
+    if (self.activeTable !== table || self.activeTable.queueEvents) {
       if (self.openTables.find(openTable => openTable.id === table.id)) {
         self.activeTable = table
         self.openTables.forEach(openTable => openTable.setQueueEvents(openTable.id !== table.id))

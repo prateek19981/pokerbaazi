@@ -105,7 +105,7 @@ export const animationEvents = [
   'flipCardAction',
 ]
 
-abstract class BaseConnector extends EventEmitter.EventEmitter {
+export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   private readonly _config: ConnectorConfig
 
