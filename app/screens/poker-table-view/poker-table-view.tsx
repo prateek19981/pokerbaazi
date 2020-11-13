@@ -48,11 +48,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const tests = useGameTests(table, points, modals)
 
   const handleHandHistory = useCallback(() => {
-    store.PokerModals.setShowHandHistory(true)
+    store.PokerTables.setShowHandHistory(true)
   }, [])
 
   const handleChatSidebar = useCallback(() => {
-    store.PokerModals.setShowChatSidebar(true)
+    store.PokerTables.setShowChatSidebar(true)
   }, [])
 
   useFocusEffect(useCallback(() => {
@@ -64,8 +64,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     table.c.attachEventHandler((event, params) => {
 
       // FIXME: These two lines will show ALL inconsistencies in events
-      // const time = Date.now() - params.timestamp
-      // console.log(`Event [${table.id}/${params.timestamp}/${event}]: `, params)
+      const time = Date.now() - params.timestamp
+      console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
 
       table.updateMain(event, params) // Update game table model state
       events.handleMain(event, params) // Update game table and start animation
@@ -110,8 +110,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
 
-    // We should not do anything if app is minimized
-    if (store.isAppMinimized) return
+    // Do nothing if minimized
+    if (store.isAppMinimized)
+      return
 
     (async () => {
 
@@ -139,8 +140,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         console.log(table.roomId, '- 03 - Initializing game points')
 
         // Initialize points and blocks.
-        //  points.initialize(table.gameNumberOfSeats, table.gameNumberOfCards, PERIMETER_POINTS_COUNT)
-        points.initialize(8, 2, PERIMETER_POINTS_COUNT)
+        points.initialize(table.gameNumberOfSeats, table.gameNumberOfCards, PERIMETER_POINTS_COUNT)
 
         // Set player seat rotation.
         points.shiftSeats(table.seatId > -1 ? table.seatId : 0, 0, 0)
@@ -187,10 +187,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   /*
 
   useEffect(() => {
-    if (table.isTableReady && !table.shouldQueueEvents) {
+    if (table.isTableReady && !table.queueEvents) {
       table.executeEventQueue()
     }
-  }, [table.isTableReady, table.shouldQueueEvents])
+  }, [table.isTableReady, table.queueEvents])
 
   useEffect(() => {
     if (table.isTableReady) {

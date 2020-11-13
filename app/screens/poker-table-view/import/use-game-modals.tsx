@@ -82,12 +82,12 @@ export const useGameModals = function(table) {
   }).current
 
   const closeCommonModal = useCallback(() => {
-    store.PokerModals.hideCommonModal(tableId)
+    store.PokerTables.hideCommonModal(tableId)
   }, [tableId])
 
   const topUpAction = useRef(() => {
     closeCommonModal()
-    store.PokerModals.setShowTopup(true)
+    store.PokerTables.setShowTopup(true)
   }).current
 
   const leaveSeatAction = useRef(() => {
@@ -155,7 +155,7 @@ export const useGameModals = function(table) {
   }, [waitingListEnabled, waitingListUserIds, isSeated])
 
   const testUserTurnModal = useRef(() => showMainActions()).current
-  const testBuyInModal = useRef(() => store.PokerModals.setShowBuyIn({ isVisible: true, seatId: 0 })).current
+  const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
   const cachedModals = useMemo(() => (
     <>

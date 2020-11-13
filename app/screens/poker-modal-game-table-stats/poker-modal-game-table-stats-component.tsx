@@ -110,8 +110,8 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
     <SwipeModal
       ref={gameStatsModalRef}
       tag={'PokerModalGameTableStats'}
-      onBackdropPress={() => { store.PokerModals.setShowGameStats({ isVisible: false }) }}
-      onModalHide={() => { store.PokerModals.setShowGameStats({ isVisible: false }) }}
+      onBackdropPress={() => { store.PokerTables.setShowGameStats(false) }}
+      onModalHide={() => { store.PokerTables.setShowGameStats(false) }}
       showHeader={false}
       horizontal={true}
       slideDirection={'right'}

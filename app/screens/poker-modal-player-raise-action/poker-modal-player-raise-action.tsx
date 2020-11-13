@@ -17,7 +17,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const raiseActionRef = useRef(null)
     const raiseLabelRef = useRef(null)
 
-    const { loadTableSettings, setRaiseValue, setRaiseLabelRange } = store.PokerModals.getPokerTableSettings
+    const { setRaiseValue, setRaiseLabelRange } = store.PokerTables
 
     const setData = useRef((minValue, maxValue) => {
       raiseData.min = minValue
@@ -26,29 +26,14 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       setRaiseValue(minValue)
     }).current
 
-    const loadModalSettingsAsync = useCallback(async () => {
-      try {
-        const loadedModalSettingsData = await loadTableSettings()
-        return loadedModalSettingsData || null
-      } catch (e) {
-        return null
+    const start = useRef((show: boolean) => {
+      if (show) {
+        raiseActionRef.current.show()
+        store.PokerTables.loadTableSettings()
+      } else {
+        raiseActionRef.current.hide()
       }
-    }, [loadTableSettings])
-
-    const start = useCallback(
-      (show: boolean) => {
-        if (show) {
-          raiseActionRef.current.show()
-          store.PokerModals.getPokerTableSettings.loadTableSettings().then(data => {
-            // if (data) {
-            //   const { preFlop, postFlop } = data
-            //   setTableSettingsData({ preFlop, postFlop })
-            // }
-          })
-        } else raiseActionRef.current.hide()
-      },
-      [store.PokerModals.getPokerTableSettings, raiseActionRef.current],
-    )
+    }).current
 
     const show = useRef(() => { start(true) }).current
 
@@ -71,7 +56,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         raiseValue,
         getSliderValueFromRaiseValue,
         getRaiseValueFromSliderValue,
-      } = store.PokerModals.getPokerTableSettings
+      } = store.PokerTables
 
       const raisePresetLabels = getRaisePresetLabels()
 

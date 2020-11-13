@@ -19,7 +19,7 @@ export const useGameEvents = (table, points, blocks) => {
   }, [table])
 
   const isSelectedBB = async () => {
-    const data = await store.PokerModals.getPokerTableSettings.loadTableSettings()
+    const data = await store.PokerTables.loadTableSettings()
     if (data) {
       return data.listSwitchItems[1].isSelected
     } else {
@@ -57,7 +57,7 @@ export const useGameEvents = (table, points, blocks) => {
             seatId: userSeatId
           })
         }
-        const seatIndices = Array.from(userSeats).filter(user => user.cards.length > 0).map(user => user.seatId)
+        const seatIndices = Array.from(userSeats).filter((user: any) => user.cards.length > 0).map((user: any) => user.seatId)
         blocks.dealCards.current.dealCards(null, seatIndices, userOpenCards)
 
         // >>>>>> Pot

@@ -122,56 +122,112 @@ const pokerTableInitState = (self) => ({
 
 const pokerTableGameState = (self) => ({
 
-  // Table event queue
-  //
-  // [{
-  //   event: types.string,
-  //   params: types.frozen(),
-  //   timestamp: types.integer,
-  // }]
-  //
+  /** @param eventQueue: {PokerTableEventModel[]} */
   eventQueue: [],
 
   // Table state (constants)
-  gameNumberOfSeats: types.integer,
-  gameNumberOfCards: types.integer,
-  gameMinBuyIn: types.number,
-  gameMaxBuyIn: types.number,
-  gameAntiBankingTime: types.number,
-  gameAnonymous: types.boolean,
-  gameBigBlind: types.number,
-  gameSmallBlind: types.number,
+  /** @param gameNumberOfSeats: {types.integer} */
+  gameNumberOfSeats: 0,
+
+  /** @param gameNumberOfCards: {types.integer} */
+  gameNumberOfCards: 0,
+
+  /** @param gameMinBuyIn: {types.number} */
+  gameMinBuyIn: 0,
+
+  /** @param gameMaxBuyIn: {types.number} */
+  gameMaxBuyIn: 0,
+
+  /** @param gameAntiBankingTime: {types.number} */
+  gameAntiBankingTime: 0,
+
+  /** @param gameAnonymous: {types.boolean} */
+  gameAnonymous: false,
+
+  /** @param gameBigBlind: {types.number} */
+  gameBigBlind: 0,
+
+  /** @param gameSmallBlind: {types.number} */
+  gameSmallBlind: 0,
+
+  /** @param gameChips: {PokerTableGameChipsDetailsModel[]} */
   gameChips: types.array(PokerTableGameChipsDetailsModel),
 
   // Table options (constants)
-  gameOptionRit: types.boolean,
-  gameOptionStraddle: types.boolean,
-  gameShowPostBlind: types.boolean,
+  /** @param gameOptionRit: {types.boolean} */
+  gameOptionRit: false,
+
+  /** @param gameOptionStraddle: {types.boolean} */
+  gameOptionStraddle: false,
+
+  /** @param gameShowPostBlind: {types.boolean} */
+  gameShowPostBlind: false,
 
   // Table UI flags / info
-  showRitCheckbox: types.boolean,
-  showStraddleCheckbox: types.boolean,
-  showPostBlindCheckbox: types.boolean,
+  /** @param showRitCheckbox: {types.boolean} */
+  showRitCheckbox: false,
+
+  /** @param showStraddleCheckbox: {types.boolean} */
+  showStraddleCheckbox: false,
+
+  /** @param showPostBlindCheckbox: {types.boolean} */
+  showPostBlindCheckbox: false,
+
   // showBuyInModal: types.boolean, // This flag should be in poker-modals.
+
+  /** @param sitOutOptionsout options: {PokerTableSitOutModel} */
   sitOutOptions: PokerTableSitOutModel,
+
+  /** @param chatHistory: {PokerTableChatHistoryItemModel[]} */
   chatHistory: types.array(PokerTableChatHistoryItemModel),
+
+  /** @param handHistory: {PokerTableHandHistoryItemModel[]} */
   handHistory: types.array(PokerTableHandHistoryItemModel),
+
+  /** @param waitingList: {PokerTableWaitingListDetailsModel[]} */
   waitingList: types.array(PokerTableWaitingListDetailsModel),
+
+  /** @param gamePots: {PokerTablePotsDetailsModel[]} */
   gamePots: types.array(PokerTablePotsDetailsModel),
 
   // Game state (core params)
-  userNotes: types.array(PokerTableUserNoteModel),
-  userSeats: types.array(PokerTableUserSeatModel),
-  openCards: types.array(types.string),
-  userCards: types.array(types.string),
+  /** @param userNotes: {PokerTableUserSeatModel[]} */
+  userNotes: [], // types.array(PokerTableUserSeatModel),
+
+  /** @param userSeats: {PokerTableUserSeatModel[]} */
+  userSeats: [], // types.array(PokerTableUserSeatModel)
+
+  /** @param openCards: {types.string[]} */
+  openCards: [], // types.array(types.string)
+
+  /** @param userCards: {types.string[]} */
+  userCards: [], // types.array(types.string)
+
   // dealCards: types.array(types.string),
-  userSeated: types.boolean,
-  userInGame: types.boolean,
-  userSeatId: types.maybeNull(types.integer),
+
+  /** @param userSeated: {types.boolean} */
+  userSeated: false,
+
+  /** @param userInGame: {types.boolean} */
+  userInGame: false,
+
+  /** @param userSeatId: {types.integer} */
+  userSeatId: -1,
+
+  /** @param userState: {types.string} */
   userState: types.string,
-  turnSeatId: types.maybeNull(types.integer),
-  dealSeatId: types.maybeNull(types.integer),
+
+  /** @param turnSeatId: {types.integer} */
+  turnSeatId: -1,
+
+  /** @param dealSeatId: {types.integer} */
+  dealSeatId: -1,
+
+  /** @param flopState: {types.string} */
   flopState: types.string,
+
+  /** @param Reserve seat message: {types.string} */
+  reserveSeatMessage: types.string,
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
@@ -294,6 +350,9 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.queueEvents) self.queueEvents = value
   },
 
+  setReserveSeatMessage: (value: string) => {
+    if (value !== self.reserveSeatMessage) self.reserveSeatMessage = value
+  }
 })
 
 const pokerTableUpdateMain = (self) => ({
@@ -304,8 +363,17 @@ const pokerTableUpdateMain = (self) => ({
 
     if (event === 'table-init') {
 
-      self.gameNumberOfSeats = params.gameNumberOfSeats
-      self.gameNumberOfCards = params.gameNumberOfCards
+      if (params && params.gameState) {
+        Object.keys(params.gameState).forEach(key => { self[key] = params.gameState[key] })
+      }
+      self.gameNumberOfSeats = params.gameState.gameNumberOfSeats
+      self.gameNumberOfCards = params.gameState.gameNumberOfCards
+
+    }
+
+    if (event === 'table-ui') {
+
+      // Update game-table UI flags and values
 
     }
 

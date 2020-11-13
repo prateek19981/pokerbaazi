@@ -105,7 +105,7 @@ export const animationEvents = [
   'flipCardAction',
 ]
 
-abstract class BaseConnector extends EventEmitter.EventEmitter {
+export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   private readonly _config: ConnectorConfig
 
@@ -206,7 +206,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       // start timer
       // if timer expires - reject + detach handlers
       // if all events arrive - resolve + detach handlers
-
       if (this._socket.connected) {
 
         const request = { type, classObj: params }

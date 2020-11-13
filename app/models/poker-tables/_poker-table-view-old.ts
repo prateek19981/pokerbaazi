@@ -182,7 +182,7 @@ const pokerTableInitHooks = (self) => ({
         case 'showRebuy': {
           self.userActions = null
           self.advanceActions = null
-          self.rootStore.PokerModals.setCommonModal(self.tableId)
+          self.rootStore.PokerTables.setCommonModal(self.tableId)
           break
         }
       }
@@ -513,7 +513,7 @@ const pokerTableViewActions = (self) => ({
 
   // FIXME: Should call same way we are calling all other modals
   showBuyInPopUp: () => {
-    self.rootStore.PokerModals.setShowBuyIn({ tableId: self.id.roomId + '', isVisible: true, seatId: -1 })
+    self.rootStore.PokerTables.setShowBuyIn({ tableId: self.id.roomId + '', isVisible: true, seatId: -1 })
   },
 
   attachEventHandler: callback => {
@@ -532,7 +532,7 @@ const pokerTableViewActions = (self) => ({
 
 const pokerTableViews = (self) => ({
 
-  get useBigBlindFormat() { return self.rootStore.PokerModals.getPokerTableSettings.useBigBlindFormat },
+  get useBigBlindFormat() { return self.rootStore.PokerTables.getPokerTableSettings.useBigBlindFormat },
 
   // FIXME: We don't need to depend on the game table instance just to get userId
   get userId() { return self.rootStore.AuthDetails.userId },

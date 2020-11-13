@@ -11,7 +11,7 @@ export const PokerModalTheme: Component = observer(() => {
   const store = useStores()
 
   const themeModalRef = useRef(null)
-  const isVisible = store.PokerModals.showThemeSettings
+  const isVisible = store.PokerTables.showThemeSettings.isVisible
   useEffect(() => {
     if (themeModalRef.current) {
       isVisible ? themeModalRef.current.show() : themeModalRef.current.hide()

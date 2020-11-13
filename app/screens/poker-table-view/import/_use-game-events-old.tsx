@@ -19,7 +19,7 @@ export const _useGameEventsOld = (table, points, blocks) => {
   }, [table])
 
   const isSelectedBB = async () => {
-    const data = await store.PokerModals.getPokerTableSettings.loadTableSettings()
+    const data = await store.PokerTables.loadTableSettings()
     if (data) {
       return data.listSwitchItems[1].isSelected
     } else {

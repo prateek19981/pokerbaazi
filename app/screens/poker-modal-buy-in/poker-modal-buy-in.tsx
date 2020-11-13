@@ -7,8 +7,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
   const store = useStores()
   const buyInModalRef = useRef(null)
   const table = store.PokerTables.getActiveTable()
-  const isVisible = store.PokerModals.showBuyIn.isVisible
-  const modalData = store.PokerModals
+  const isVisible = store.PokerTables.showBuyIn.isVisible
   const timer = useRef(null)
   const isLoading = useRef<boolean>(true)
   const { minBuyIn, maxBuyIn, balance, reserveTimer, smallBlind, bigBlind, reserveSeatActionMessage = '' } = table || {}
@@ -16,13 +15,13 @@ const PokerModalBuyInInternal: Component = observer(() => {
   const resetTimer = useRef(() => {
     buyInModalRef.current.setCountDown(0)
     timer.current && clearInterval(timer.current)
-    store.PokerModals.showBuyIn.isVisible && store.PokerModals.setShowBuyIn({ isVisible: false })
+    store.PokerTables.setShowBuyIn({ isVisible: false })
   }).current
 
   const unReserveSeat = useCallback(async () => {
-    table.setShowHideBuyIn(true)
-    table.setReserveSeatActionMessage('')
-    await table.c.reserveSeat(store.PokerModals.showBuyIn.seatId, false)
+    store.PokerTables.setShowBuyIn({ isVisible: false })
+    table.setReserveSeatMessage('')
+    await table.c.reserveSeat(store.PokerTables.showBuyIn.seatId, false)
     table.setReserveTimer(0)
   }, [table])
 
@@ -43,18 +42,18 @@ const PokerModalBuyInInternal: Component = observer(() => {
   useEffect(() => {
     (async () => {
       if (isVisible) {
-        if (store.PokerModals.showBuyIn.seatId !== -1) {
+        if (store.PokerTables.showBuyIn.seatId !== -1) {
           buyInModalRef.current.setIsLoading(true)
           isLoading.current = true
-          table.setShowHideBuyIn(true)
-          table.setReserveSeatActionMessage('')
-          await table.c.reserveSeat(store.PokerModals.showBuyIn.seatId, true)
+          store.PokerTables.setShowBuyIn({ isVisible: true })
+          table.setReserveSeatMessage('')
+          await table.c.reserveSeat(store.PokerTables.showBuyIn.seatId, true)
         }
       } else {
         resetTimer()
       }
     })()
-  }, [isVisible, store.PokerModals, table])
+  }, [isVisible, table])
 
   useEffect(() => {
     return () => {
