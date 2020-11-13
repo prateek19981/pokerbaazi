@@ -183,7 +183,7 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
   return 0
 }
 
-function getTurnOptions(this: TableConnector, response: any) {
+function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { }
 
@@ -216,6 +216,23 @@ function getTimerName(this: TableConnector, response: any) {
   }
 }
 
+function getAdvanceTurnInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  if (source.timerResponse && source.timerResponse.playing && source.timerResponse.showList) {
+    const data = source.timerResponse
+    const seatId = this.parseInt(data.tableIndex)
+    const call = this.parseBool(data.showList.call)
+    const fold = this.parseBool(data.showList.fold)
+    const roundMaxBet = this.parseFloat(data.roundMaxBet)
+    const advancedBetDetails = this.parseFloat(data.showList.advancedBetDetails[this.parseString(response.loggedInUserId)])
+
+    return { roundMaxBet, call, fold, advancedBetDetails, seatId }
+  }
+
+  return { }
+}
+
 function getSpinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { }
@@ -223,8 +240,6 @@ function getSpinnerInfo(this: TableConnector, response: any) {
   if (source.timerResponse) {
     result.timerName = getTimerName.call(this, response)
     result.timerTime = this.parseInt(source.timerResponse.timeCounter)
-
-    result.turnOptions = getTurnOptions.call(this, response)
     result.turnSeatId = this.parseInt(source.timerResponse.tableIndex)
   }
 
@@ -425,6 +440,8 @@ function processInitDetails(this: TableConnector, response: any) {
   const waitingList = getWaitingListInfo.call(this, response)
   const gameWinner = getWinnerInfo.call(this, response)
   const userState = getUserStateInfo.call(this, response)
+  const userTurnOptions = getTurnInfo.call(this, response)
+  const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
 
   const {
     gameShowPostBlind,
@@ -479,6 +496,8 @@ function processInitDetails(this: TableConnector, response: any) {
   // result.uiState.gamePostBlind = gamePostBlind
   // result.uiState.gameShowPostBlindCheckbox = gameShowPostBlindCheckbox
 
+  result.uiState.userTurnOptions = userTurnOptions
+  result.uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
   result.uiState.gameBigBlind = gameBigBlind
   result.uiState.gameSmallBlind = gameSmallBlind
   result.uiState.gameAntiBankingTime = gameAntiBankingTime
