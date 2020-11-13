@@ -428,7 +428,7 @@ const pokerTableViews = (self) => ({
   },
 
   get tableTabCards() {
-    return self.userCards && self.userCards.length ? self.userCards : null
+    return self.userCards && self.userCards.length && self.userInGame ? self.userCards[self.seatId] : null
   },
 
   get tableTabTimer() {
