@@ -77,16 +77,16 @@ export const useGameEvents = (table, points, blocks) => {
         // >>>>>> emoji
         // blocks.emoji.current.show(params.smileySeatId, params.smileyId)
 
-        const { gameWinner, gameSpinner } = params.animationState
-        // >>>>>> Timing
-        if (gameSpinner) {
-          blocks.timing.current.show(time, Number(gameSpinner.turnSeatId), Number(gameSpinner.timerTime))
-        }
-        // >>>>>> Winner
-        if (gameWinner.length > 0) {
-          console.log(gameWinner)
-          blocks.winner.current.show(time, gameWinner)
-        }
+        // const { gameWinner, gameSpinner } = params.animationState
+        // // >>>>>> Timing
+        // if (gameSpinner) {
+        //   blocks.timing.current.show(time, Number(gameSpinner.turnSeatId), Number(gameSpinner.timerTime))
+        // }
+        // // >>>>>> Winner
+        // if (gameWinner.length > 0) {
+        //   console.log(gameWinner)
+        //   blocks.winner.current.show(time, gameWinner)
+        // }
 
       }, 2000)
     }
