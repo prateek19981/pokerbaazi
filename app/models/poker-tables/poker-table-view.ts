@@ -123,7 +123,14 @@ const pokerTableInitState = (self) => ({
 const pokerTableGameState = (self) => ({
 
   // Table event queue
-  eventQueue: types.array(PokerTableEventModel),
+  //
+  // [{
+  //   event: types.string,
+  //   params: types.frozen(),
+  //   timestamp: types.integer,
+  // }]
+  //
+  eventQueue: [],
 
   // Table state (constants)
   gameNumberOfSeats: types.integer,

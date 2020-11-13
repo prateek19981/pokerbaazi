@@ -420,6 +420,7 @@ function getUserStateInfo(this: TableConnector, response: any) {
 }
 
 function processInitDetails(this: TableConnector, response: any) {
+
   const result: any = {
     gameState: {},
     uiState: {},
@@ -504,8 +505,8 @@ function processInitDetails(this: TableConnector, response: any) {
 
   // Animation events
 
-  this.fireEvent('table-game-spinner', gameSpinner)
-  this.fireEvent('table-game-winner', gameWinner)
+  this.fireEvent('table-spinner', gameSpinner)
+  this.fireEvent('table-winner', gameWinner)
 }
 
 async function init(this: TableConnector) {

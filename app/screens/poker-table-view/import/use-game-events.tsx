@@ -80,7 +80,7 @@ export const useGameEvents = (table, points, blocks) => {
         const { gameWinner, gameSpinner } = params.animationState
         // >>>>>> Timing
         if (gameSpinner) {
-          blocks.timing.current.show(time, Number(gameSpinner.turnSeatId), Number(gameSpinner.timerTime))
+          blocks.timing.current.show(time, gameSpinner.turnSeatId, gameSpinner.timerTime)
         }
 
         if (gameWinner.length > 0) {
