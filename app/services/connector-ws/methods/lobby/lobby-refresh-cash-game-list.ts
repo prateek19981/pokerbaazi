@@ -2,18 +2,19 @@ import { hash } from '@utils'
 import { LobbyConnector } from '@services'
 
 function processCashGameGroupListData(this: LobbyConnector, response) {
-  const data = {
+  const source = response.classObj
+  const result = {
     cashGameGroupList: [],
     timestamp: 0
   }
 
-  if (response && response.cashGameGroupingDetails) {
-    const source = response.cashGameGroupingDetails
-    for (const coinType of Object.keys(source)) {
-      for (const gameId of Object.keys(source[coinType])) {
-        for (const bigBlind of Object.keys(source[coinType][gameId])) {
-          const tableInfo = source[coinType][gameId][bigBlind]
-          data.cashGameGroupList.push({
+  if (source.cashGameGroupingDetails) {
+    const data = source.cashGameGroupingDetails
+    for (const coinType of Object.keys(data)) {
+      for (const gameId of Object.keys(data[coinType])) {
+        for (const bigBlind of Object.keys(data[coinType][gameId])) {
+          const tableInfo = data[coinType][gameId][bigBlind]
+          result.cashGameGroupList.push({
             id: this.getId('card', `${coinType}-${gameId}-${bigBlind}`),
             gameId: this.parseInt(gameId),
             coinType: this.parseInt(coinType),
@@ -26,12 +27,12 @@ function processCashGameGroupListData(this: LobbyConnector, response) {
       }
     }
 
-    data.cashGameGroupList.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
+    result.cashGameGroupList.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
   }
 
-  data.timestamp = this.parseInt(response.timestamp)
+  result.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent('lobby-auto-refresh-cash-game-group', data)
+  this.fireEvent('lobby-auto-refresh-cash-game-group', result)
 }
 
 export default {

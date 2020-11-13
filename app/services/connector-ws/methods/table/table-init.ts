@@ -1,4 +1,5 @@
 import { TableConnector } from '../../connector'
+import { union } from 'lodash'
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -55,20 +56,20 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getWinType(this: TableConnector, winnerInfo: any) {
   const winType = this.parseString(winnerInfo.winTypeRit) || this.parseString(winnerInfo.winType)
-  return winType.split('|')[0].split("_").join(" ").toUpperCase()
+  const result = winType.split('|')[0].split("_").join(" ").toUpperCase()
+
+  return result
 }
 
 function getConcatenatedRitValues(this: TableConnector, value: string, ritValue: string, index: number) {
   const result = value ? value.split('|') : []
   const resultRit = ritValue ? ritValue.split('|') : []
   return [...result, ...resultRit][index]
-
 }
 
 function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
   if (winnerInfo.otherDetails || winnerInfo.otherDetailsRit) {
-    const userInfo: any = Object.values(winnerInfo.otherDetails) || []
-    const userInfoRit: any = Object.values(winnerInfo.otherDetailsRit) || []
+    const userInfo: any = union(Object.values(winnerInfo.otherDetails) || [], Object.values(winnerInfo.otherDetailsRit) || [])
 
     for (const user of userInfo) {
       if (playerId === this.parseInt(user.userId)) {
@@ -80,20 +81,20 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
       }
     }
 
-    for (const user of userInfoRit) {
-      if (playerId === this.parseInt(user.userId)) {
-        return {
-          seatId: this.parseInt(user.tableIndex),
-          balance: this.parseFloat(userInfo.tempBetBalance),
-          userCards: getFormattedCards.call(this, this.parseString(user.playersCards))
-        }
-      }
-    }
+    // for (const user of userInfoRit) {
+    //   if (playerId === this.parseInt(user.userId)) {
+    //     return {
+    //       seatId: this.parseInt(user.tableIndex),
+    //       balance: this.parseFloat(userInfo.tempBetBalance),
+    //       userCards: getFormattedCards.call(this, this.parseString(user.playersCards))
+    //     }
+    //   }
+    // }
 
-    return -1
+    return { }
   }
 
-  return -1
+  return { }
 }
 
 function getWinningUserIds(this: TableConnector, userId: string, userIdRit: string) {
@@ -102,20 +103,6 @@ function getWinningUserIds(this: TableConnector, userId: string, userIdRit: stri
 
   return [...result, ...resultRit]
 }
-
-// function getNumberOfCardsInfo(this: TableConnector, response: any) {
-//   const source = response.classObj
-//   const gameId = this.parseInt(source.gameId)
-//
-//   switch (gameId) {
-//     case 2:
-//       return 4
-//     case 17:
-//       return 5
-//     default:
-//       return 2
-//   }
-// }
 
 function getUserSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
@@ -364,7 +351,7 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
   if (source.winnerResponse) {
     const winnerInfo = source.winnerResponse
-    const winningUserIds = getWinningUserIds.call(this, this.parseString(source.userId), this.parseString(source.userIdRit))
+    const winningUserIds = getWinningUserIds.call(this, this.parseString(winnerInfo.userId), this.parseString(winnerInfo.userIdRit))
 
     result.push(...winningUserIds.map((userId, index) => {
       const { seatId, balance, userCards } = getUserInfo.call(this, this.parseInt(userId), winnerInfo)
@@ -409,10 +396,12 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
 function getUserStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const userSeats = getUserSeatInfo.call(this, response)
-  const userSeatId = this.parseInt(response.tableIndex)
 
-  return userSeats.find(user => this.parseInt(user.seatId) === userSeatId)?.state || ''
+  const userSeats = getUserSeatInfo.call(this, response)
+  const userSeatId = this.parseInt(source.tableIndex)
+  const result = userSeats.find(user => this.parseInt(user.seatId) === userSeatId)?.state || ''
+
+  return result
 }
 
 function processInitDetails(this: TableConnector, response: any) {

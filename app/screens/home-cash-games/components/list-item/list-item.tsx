@@ -8,7 +8,6 @@ import Presets from './list-item.presets'
 import { ListItemProps } from './list-item.props'
 import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
-import { translate } from '../../../../i18n'
 
 const blindsIcon = require('./assets/cash-games-blinds-icon.png')
 const playersIcon = require('./assets/cash-games-players-icon.png')
@@ -24,6 +23,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
     smallBlind = 1,
     playersCount = 0,
     minBuyIn = 0,
+    gameTitle
   } = item
 
   const store = useStores()
@@ -87,7 +87,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
         </CardView>
         {!isPlaceholder && (
           <View style={[styles.GameTypeBadge, Presets[gameId]]}>
-            <Text style={styles.GameTypeBadgeText}>{translate(`gameVariants.variant-${item.gameId}`).toUpperCase()}</Text>
+            <Text style={styles.GameTypeBadgeText}>{gameTitle}</Text>
           </View>
         )}
       </View>

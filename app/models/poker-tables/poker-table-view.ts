@@ -3,6 +3,7 @@ import { TableConnector } from '@services'
 import { RootStore } from '@models'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
+import { translate } from '../../i18n'
 
 const PokerTableEventModel = types.model({
   event: types.string,
@@ -333,6 +334,10 @@ const pokerTableViews = (self) => ({
 
   get tableTabTimer() {
     return self.userInGame && self.seatId === self.turnSeatId
+  },
+
+  get gameTitle() {
+    return translate(`gameVariants.variant-${self.gameId}`).toUpperCase()
   },
 
 })

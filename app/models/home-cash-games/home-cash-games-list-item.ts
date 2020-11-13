@@ -1,4 +1,5 @@
 import { Instance, types } from 'mobx-state-tree'
+import { translate } from '../../i18n'
 
 export const HomeCashGamesListItemModel = types.model('HomeCashGamesListItemModel', {
   id: types.identifier,
@@ -9,5 +10,10 @@ export const HomeCashGamesListItemModel = types.model('HomeCashGamesListItemMode
   playersCount: 0,
   minBuyIn: 0,
 })
+  .views(self => ({
+    get gameTitle() {
+      return translate(`gameVariants.variant-${self.gameId}`).toUpperCase()
+    }
+  }))
 
 export interface HomeCashGamesListItem extends Instance<typeof HomeCashGamesListItemModel> {}

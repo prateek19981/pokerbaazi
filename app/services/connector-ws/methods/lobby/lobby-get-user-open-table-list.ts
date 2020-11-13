@@ -1,10 +1,12 @@
 import { LobbyConnector } from '../../connector'
 
 function processUserOpenTableList(this: LobbyConnector, response) {
+  const source = response.classObj
   let openTableList = []
-  if (response && response.tableDetails) {
-    openTableList = response.tableDetails.map(table => ({
-      id: this.getId('table', this.parseString(response.id)),
+
+  if (source.tableDetails) {
+    openTableList = source.tableDetails.map(table => ({
+      id: this.getId('table', this.parseString(source.id)),
       roomId: this.parseInt(table.id),
       gameId: this.parseInt(table.gameId),
       tourneyId: this.parseInt(table.tournamentId),
