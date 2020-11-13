@@ -1,6 +1,6 @@
 import { TourneyConnector } from '@services'
 
-function processSpectateTable(this: TourneyConnector, response) {
+function processSpectateTable(this: TourneyConnector, response: any) {
   // FIXME : Needs to be add processing logic.
   this.fireEvent('tourney-spectate-table', response)
 }

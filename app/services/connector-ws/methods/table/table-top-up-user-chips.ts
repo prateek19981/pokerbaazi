@@ -1,38 +1,33 @@
 import { TableConnector } from '../../connector'
 
-function getTopUpDetails(this: TableConnector, response) {
-  const data: any = {}
+function getTopUpDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.addedChips = this.parseInt(response.addedChip)
-    data.balance = this.parseInt(response.balance)
-    data.topUpMessage = this.parseString(response.message)
-    data.seatId = this.parseInt(response.tableIndex)
-  }
+  result.addedChips = this.parseInt(source.addedChip)
+  result.balance = this.parseInt(source.balance)
+  result.seatId = this.parseInt(source.tableIndex)
+  result.topUpMessage = this.parseString(source.message)
 
-  return data
+  return result
 }
 
-function processTopUpDetails(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processTopUpDetails(this: TableConnector, response: any) {
+  const result: any = { }
 
-  if (response) {
-    data.topUpDetails = getTopUpDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.topUpDetails = getTopUpDetails.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
-  // this.fireEvent(`table-top-up-details`, data)
+  // this.fireEvent(`table-top-up-details`, result)
 }
 
-function processAutoTopUpDetails(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processAutoTopUpDetails(this: TableConnector, response: any) {
+  const result: any = { }
 
-  if (response) {
-    data.topUpDetails = getTopUpDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.topUpDetails = getTopUpDetails.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
-  this.fireEvent(`table-auto-top-up-details`, data)
+  // this.fireEvent(`table-auto-top-up-details`, result)
 }
 
 async function topUpUserChips(this: TableConnector, topUpAmount) {

@@ -30,8 +30,8 @@ function getTourneyStatus(this: TourneyConnector, type, coinType, isLateReg, sta
   else return 0
 }
 
-function processMainTourneyDetails(this: TourneyConnector, response) {
-  const data: any = { timestamp: 0 }
+function processMainTourneyDetails(this: TourneyConnector, response: any) {
+  const data: any = { }
 
   if (response) {
     data.prizeList = response.tournamentPriceList.map(ele => ({

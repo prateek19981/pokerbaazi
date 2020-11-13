@@ -1,11 +1,8 @@
 import { LobbyConnector } from '@services'
 
-function processRefreshedTourneyList(this: LobbyConnector, response) {
+function processRefreshedTourneyList(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = {
-    userTourneyList: [],
-    timestamp: 0
-  }
+  const result = { userTourneyList: [] }
 
   if (source.roomRefreshList) {
     const data = source.roomRefreshList

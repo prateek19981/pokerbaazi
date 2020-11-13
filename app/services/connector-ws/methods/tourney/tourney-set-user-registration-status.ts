@@ -1,12 +1,12 @@
 import { TourneyConnector } from '../../connector'
 
-function getRegistrationDetails(this: TourneyConnector, response) {
+function getRegistrationDetails(this: TourneyConnector, response: any) {
   if (response.action === 'TournamentRegResponse') {
     return { isRegistered: this.parseBool(response.success), regMessage: this.parseString(response.message) }
   } else return { isRegistered: !this.parseBool(response.success), regMessage: this.parseString(response.message) }
 }
 
-function processTourneyRegStatus(this: TourneyConnector, response) {
+function processTourneyRegStatus(this: TourneyConnector, response: any) {
   this.fireEvent('tourney-reg-status', getRegistrationDetails.call(this, response))
 }
 

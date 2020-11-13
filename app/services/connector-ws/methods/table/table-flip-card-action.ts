@@ -1,24 +1,65 @@
-import * as util from '../../utils'
 import { TableConnector } from '@services'
 
-function processFlipCardsDetails(this: TableConnector, response) {
-  const data = {
-    cards: [],
-    timestamp: 0
-  }
+function getCardRank(this: TableConnector, rank: string) {
+  if (rank === '11') return 'J'
+  else if (rank === '12') return 'Q'
+  else if (rank === '13') return 'K'
+  else return 'A'
+}
 
-  if (response && response.flipPlayerCards) {
-    data.cards = Object.values(response.flipPlayerCards).map((user: any) => {
-      return {
-        userCards: util.splitCardsUtil.call(this, this.parseString(user.playersCards)),
-        seatId: this.parseInt(user.tableIndex)
+function getCardSuit(this: TableConnector, suit: string) {
+  if (suit === 'heart') return 'H'
+  else if (suit === 'spade') return 'S'
+  else if (suit === 'club') return 'C'
+  else return 'D'
+}
+
+function getFormattedCards(this: TableConnector, cards: any) {
+  const result = []
+
+  if (cards) {
+    cards.split('~').toString().split(',').forEach(item => {
+
+      item = this.parseString(item)
+
+      if (item === 'card_back') {
+        result.push('CB')
+      } else if (item === '0' || item === '1') {
+      } else {
+        const cardsSplitted = item.split('_')
+        const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
+        const cardRank = this.parseInt(cardsSplitted[1]) > 10 ? getCardRank.call(this, this.parseString(cardsSplitted[1])) : this.parseString(cardsSplitted[1])
+        result.push(cardRank + cardSuit)
       }
     })
-
-    data.timestamp = this.parseInt(response.timestamp)
   }
 
-  // this.fireEvent('table-auto-flip-card-action', data)
+  return result
+}
+
+function getUserCardsInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { userCards: [] }
+
+  if (source.flipPlayerCards) {
+    const userInfo: any = Object.values(source.flipPlayerCards)
+    for (const user of userInfo) {
+      result.userCards[parseInt(user.tableIndex)] = getFormattedCards.call(this, this.parseString(user.playersCards))
+    }
+  }
+
+  result.timestamp = source.timestamp
+
+  return result
+}
+
+function processFlipCardsDetails(this: TableConnector, response: any) {
+
+  const flipCards = getUserCardsInfo.call(this, response)
+
+  // Animation event
+
+  // this.fireEvent('table-flip-card', flipCards)
 }
 
 export default {

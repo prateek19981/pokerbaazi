@@ -1,12 +1,9 @@
 import { hash } from '@utils'
 import { LobbyConnector } from '@services'
 
-function processCashGameGroupListData(this: LobbyConnector, response) {
+function processCashGameGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = {
-    cashGameGroupList: [],
-    timestamp: 0
-  }
+  const result = { cashGameGroupList: [] }
 
   if (source.cashGameGroupingDetails) {
     const data = source.cashGameGroupingDetails

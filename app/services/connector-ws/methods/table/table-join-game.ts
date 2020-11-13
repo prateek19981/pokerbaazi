@@ -1,69 +1,63 @@
 import { TableConnector } from '../../connector'
 
-function getTableJoinInfo(this: TableConnector, response) {
-  const data: any = {}
+function getTableJoinInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.seatId = this.parseInt(response.tableIndex)
-    data.isSeated = true
-    data.ritCheckBox = this.parseBool(response.ritCheckBox)
-  }
+  result.seatId = this.parseInt(source.tableIndex)
+  result.isSeated = true
+  result.ritCheckBox = this.parseBool(source.ritCheckBox)
 
-  return data
+  return result
 }
 
-function getUserJoinData(this: TableConnector, response) {
-  const data: any = {}
+function getUserJoinData(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.seatId = this.parseInt(response.tableIndex)
-    data.caption = 'WaitForBB' // FIXME: 'WaitForBB' caption only for cash games not for tournaments.
-    data.balance = this.parseInt(response.tempBetBalance)
-    data.userName = this.parseString(response.userName)
-    data.playerId = this.parseInt(response.userId)
-    data.avatarId = this.parseInt(response.avatarNumber)
-    data.level = this.parseString(response.tierLevelName)
-    data.cards = null
-  }
+  result.seatId = this.parseInt(source.tableIndex)
+  result.state = 'WaitForBB' // FIXME: 'WaitForBB' caption only for cash games not for tournaments.
+  result.stake = this.parseInt(source.tempBetBalance)
+  result.username = this.parseString(source.userName)
+  result.userId = this.parseInt(source.userId)
+  result.avatarId = this.parseInt(source.avatarNumber)
+  result.level = this.parseString(source.tierLevelName)
+  result.cards = []
 
-  return data
+  return result
 }
 
-function stateChangeHandler(this: TableConnector, response) {
-  const data: any = {}
+function stateChangeHandler(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.seatId = this.parseInt(response.tableIndex)
-    data.status = 0
-  }
+  result.seatId = this.parseInt(source.tableIndex)
+  result.status = 'none'
 
-  return data
+  return result
 }
 
-function getPostBlindStatus(this: TableConnector, response) {
-  const data: any = {}
+function getPostBlindStatus(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.seatId = this.parseInt(response.tableIndex)
-    data.postBlindStatus = 1
-  }
+  result.seatId = this.parseInt(source.tableIndex)
+  result.postBlindStatus = 1
 
-  return data
+  return result
 }
 
-function processUserJoinGame(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processUserJoinGame(this: TableConnector, response: any) {
+  const result: any = { }
 
-  if (response) {
-    data.userJoindetails = getUserJoinData.call(this, response)
-    data.userState = stateChangeHandler.call(this, response)
+  result.userJoindetails = getUserJoinData.call(this, response)
+  result.userState = stateChangeHandler.call(this, response)
 
-    data.joinedTableDetails = getTableJoinInfo.call(this, response)
-    data.postBlindStatus = getPostBlindStatus.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.joinedTableDetails = getTableJoinInfo.call(this, response)
+  result.postBlindStatus = getPostBlindStatus.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
-  // this.fireEvent('table-user-join-game', data)
+  // this.fireEvent('table-user-join-game', result)
 
   // this.fireEvent(`${eventType}-user-join-game`, getUserJoinData.call(this, response))
   // this.fireEvent(`${eventType}-player-state-change`, stateChangeHandler.call(this, response))
@@ -74,24 +68,18 @@ function processUserJoinGame(this: TableConnector, response) {
   // }
 }
 
-function processAutoUserJoinGame(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processAutoUserJoinGame(this: TableConnector, response: any) {
+  const result: any = { }
 
-  if (response) {
-    data.userJoindetails = getUserJoinData.call(this, response)
-    data.userState = stateChangeHandler.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.userJoindetails = getUserJoinData.call(this, response)
+  result.userState = stateChangeHandler.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
-  // this.fireEvent('table-user-join-game', data)
+  // this.fireEvent('table-user-join-game', result)
 
   // this.fireEvent(`${eventType}-user-join-game`, getUserJoinData.call(this, response))
   // this.fireEvent(`${eventType}-player-state-change`, stateChangeHandler.call(this, response))
   //
-  // if (!isAutoResponse) {
-  //   this.fireEvent(`${eventType}-joined-table-info`, getTableJoinInfo.call(this, response))
-  //   this.fireEvent(`${eventType}-post-blind-status`, getPostBlindStatus.call(this, response))
-  // }
 }
 
 async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
@@ -109,7 +97,7 @@ async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
     }
   )
 
-  processUserJoinGame.call(this, response.classObj, false)
+  processUserJoinGame.call(this, response)
 }
 
 export default {

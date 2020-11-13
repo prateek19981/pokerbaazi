@@ -1,38 +1,33 @@
 import { TableConnector } from '../../connector'
 
-function getNoBalancePopUpDetails(this: TableConnector, response) {
-  const data: any = {}
+function getNoBalancePopUpDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.visible = this.parseBool(response.showPopup)
-    data.time = this.parseString(response.remainingTime)
-  }
+  result.visible = this.parseBool(source.showPopup)
+  result.time = this.parseString(source.remainingTime)
 
-  return data
+  return result
 }
 
-function processBurstPopup(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processBurstPopup(this: TableConnector, response: any) {
+  const result: any = { }
 
-  if (response) {
-    data.noBalanceDetails = getNoBalancePopUpDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.noBalanceDetails = getNoBalancePopUpDetails.call(this, response)
+  result.timestamp = response.classObj.timestamp
 
-  // this.fireEvent('table-show-rebuy', data)
+  // this.fireEvent('table-show-rebuy', result)
 
   // this.fireEvent(`${eventType}-show-rebuy`, getNoBalancePopUpDetails.call(this, response))
 }
 
-function processAutoBurstPopup(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processAutoBurstPopup(this: TableConnector, response: any) {
+  const result: any = { }
 
-  if (response) {
-    data.noBalanceDetails = getNoBalancePopUpDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.noBalanceDetails = getNoBalancePopUpDetails.call(this, response)
+  result.timestamp = response.classObj.timestamp
 
-  // this.fireEvent('table-show-rebuy', data)
+  // this.fireEvent('table-show-rebuy', result)
 
   // this.fireEvent(`${eventType}-show-rebuy`, getNoBalancePopUpDetails.call(this, response))
 }

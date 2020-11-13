@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-function processWaitingList(this: TableConnector, response) {
+function processWaitingList(this: TableConnector, response: any) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
   const source = response.classObj
@@ -9,32 +9,31 @@ function processWaitingList(this: TableConnector, response) {
     userPosition: -1,
     showCheckbox: false,
     joined: false,
-    timestamp: 0
   }
 
   data.userPosition = source.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
   data.showCheckbox = this.parseBool(source.waitingListButton)
   data.joined = data.userPosition >= 0
-  data.timestamp = this.parseInt(source.timestamp)
+  data.timestamp = source.timestamp
 
   // this.fireEvent(`table-waiting-list`, data)
 }
 
-function processAutoWaitingList(this: TableConnector, response) {
+function processAutoWaitingList(this: TableConnector, response: any) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
+
   const source = response.classObj
   const data: any = {
     userPosition: -1,
     showCheckbox: false,
     joined: false,
-    timestamp: 0
   }
 
   data.userPosition = source.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
   data.showCheckbox = this.parseBool(source.waitingListButton)
   data.joined = data.userPosition >= 0
-  data.timestamp = this.parseInt(source.timestamp)
+  data.timestamp = source.timestamp
 
   // this.fireEvent(`table-auto-waiting-list`, data)
 }

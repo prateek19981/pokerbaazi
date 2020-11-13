@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-// function processQuitTable(this: TableConnector, response) {
+// function processQuitTable(this: TableConnector, response: any) {
 //   if (response) {
 //     this.fireEvent('table-quit-table', { isSuccess: true })
 //   }

@@ -25,7 +25,7 @@ function getBetChipsInfo(this: TableConnector, response: any) {
 
 function processUserCallAction(this: TableConnector, response: any) {
 
-  const gameState: any = { timestamp: 0 }
+  const gameState: any = { }
 
   const userAction = getUserActionInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
@@ -46,7 +46,7 @@ function processUserCallAction(this: TableConnector, response: any) {
 
 function processAutoUserCallAction(this: TableConnector, response: any) {
 
-  const gameState: any = { timestamp: 0 }
+  const gameState: any = { }
 
   const userAction = getUserActionInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)

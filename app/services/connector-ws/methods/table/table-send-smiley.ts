@@ -1,38 +1,33 @@
 import { TableConnector } from '../../connector'
 
-function getSmileyDetails(this: TableConnector, response) {
-  const data: any = { smileyId: -1, smileySeatId: -1 }
+function getSmileyDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { smileyId: -1, smileySeatId: -1 }
 
-  if (response) {
-    data.smileyId = this.parseInt(response.smilyId)
-    data.smileySeatId = this.parseInt(response.tableIndex)
-  }
+  result.smileyId = this.parseInt(source.smilyId)
+  result.smileySeatId = this.parseInt(source.tableIndex)
 
-  return data
+  return result
 }
 
 function processShowSmiley(this: TableConnector, response, isAutoResponse) {
-  const data: any = { timestamp: 0 }
+  const result: any = { }
 
-  if (response) {
-    data.smileyDetails = getSmileyDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.smileyDetails = getSmileyDetails.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
-  // this.fireEvent('table-show-smiley', data)
+  // this.fireEvent('table-show-smiley', result)
 
   // this.fireEvent(`${eventType}-show-smiley`, getSmileyDetails.call(this, response))
 }
 
 function processAutoShowSmiley(this: TableConnector, response, isAutoResponse) {
-  const data: any = { timestamp: 0 }
+  const result: any = { }
 
-  if (response) {
-    data.smileyDetails = getSmileyDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.smileyDetails = getSmileyDetails.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
-  // this.fireEvent('table-show-smiley', data)
+  // this.fireEvent('table-show-smiley', result)
 
   // this.fireEvent(`${eventType}-show-smiley`, getSmileyDetails.call(this, response))
 }

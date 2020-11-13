@@ -1,7 +1,7 @@
 import { LobbyConnector } from '../../connector'
 import { hash } from '@utils'
 
-export function parseCashGameGroupListData(this: LobbyConnector, response) {
+export function parseCashGameGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
   const result = []
 
@@ -31,7 +31,7 @@ export function parseCashGameGroupListData(this: LobbyConnector, response) {
   return result
 }
 
-export function parseTourneyGroupListData(this: LobbyConnector, response) {
+export function parseTourneyGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
   const result = []
 
@@ -78,15 +78,15 @@ export function parseTourneyGroupListData(this: LobbyConnector, response) {
   return result
 }
 
-function processCashGameGroupListData(this: LobbyConnector, response) {
+function processCashGameGroupListData(this: LobbyConnector, response: any) {
   this.fireEvent('lobby-cash-game-group-list-response', parseCashGameGroupListData.call(this, response))
 }
 
-function processTourneyGroupListData(this: LobbyConnector, response) {
+function processTourneyGroupListData(this: LobbyConnector, response: any) {
   this.fireEvent('lobby-tourney-group-list-response', parseTourneyGroupListData.call(this, response))
 }
 
-function processOfcGroupListData(this: LobbyConnector, response) {
+function processOfcGroupListData(this: LobbyConnector, response: any) {
   this.fireEvent('lobby-ofc-group-list-response', response)
 }
 

@@ -68,8 +68,8 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
 
 function processTimeRemainDetails(this: TableConnector, response: any) {
 
-  const gameState: any = { timestamp: 0 }
-  const uiState: any = { timestamp: 0 }
+  const gameState: any = { }
+  const uiState: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const userTurnOptions = getTurnInfo.call(this, response)

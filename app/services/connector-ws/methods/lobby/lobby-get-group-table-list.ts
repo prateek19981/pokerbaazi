@@ -1,6 +1,6 @@
 import { LobbyConnector } from '../../connector'
 
-function processCashGameTableDetails(this: LobbyConnector, response) {
+function processCashGameTableDetails(this: LobbyConnector, response: any) {
   const source = response.classObj
   let result = []
 

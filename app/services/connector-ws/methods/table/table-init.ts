@@ -424,8 +424,8 @@ function getUserStateInfo(this: TableConnector, response: any) {
 
 function processInitDetails(this: TableConnector, response: any) {
 
-  const gameState: any = { timestamp: 0 }
-  const uiState: any = { timestamp: 0 }
+  const gameState: any = { }
+  const uiState: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const gameSplitPots = getSplitPotsInfo.call(this, response)

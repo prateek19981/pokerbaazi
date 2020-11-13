@@ -11,7 +11,7 @@ function getUserActionInfo(this: TableConnector, response: any) {
   return result
 }
 
-function processUserFoldAction(this: TableConnector, response) {
+function processUserFoldAction(this: TableConnector, response: any) {
 
   const userAction = getUserActionInfo.call(this, response)
 

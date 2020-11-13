@@ -1,6 +1,6 @@
 import { LobbyConnector } from '../../connector'
 
-function processLogout(this: LobbyConnector, response) {
+function processLogout(this: LobbyConnector, response: any) {
   const source = response.classObj
   const result = {
     logoutDetails: source,
@@ -10,7 +10,7 @@ function processLogout(this: LobbyConnector, response) {
   this.fireEvent(`lobby-logout`, result)
 }
 
-function processAutoLogout(this: LobbyConnector, response) {
+function processAutoLogout(this: LobbyConnector, response: any) {
   const source = response.classObj
   const result = {
     logoutDetails: source,

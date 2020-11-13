@@ -1,6 +1,6 @@
 import { TourneyConnector } from '../../connector'
 
-function processReJoinTable(this: TourneyConnector, response) {
+function processReJoinTable(this: TourneyConnector, response: any) {
   // FIXME : Needs to be add processing logic.
   this.fireEvent('tourney-re-join-table', response)
 }

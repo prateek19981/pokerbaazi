@@ -1,43 +1,33 @@
 import { TableConnector } from '../../connector'
 
-function getPlayerState(this: TableConnector, response) {
-  // We set status = -2 because it will result in no badge on UI.
+function getPlayerState(this: TableConnector, response: any) {
   // Server send us unnecessary WaitBBStateResponse response.
-  const data: any = { timestamp: 0 }
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.seatId = this.parseInt(data.tableIndex)
-    data.status = this.parseInt(response.status) ? -2 : 1
-  }
+  result.seatId = this.parseInt(source.tableIndex)
+  result.status = this.parseInt(source.status) ? -2 : 1
+  result.timestamp = source.timestamp
 
-  data.timestamp = this.parseInt(response.timestamp)
-  return data
+  return result
 }
 
-function processWaitBBState(this: TableConnector, response) {
+function processWaitBBState(this: TableConnector, response: any) {
+  const result: any = { }
 
-  const data: any = { timestamp: 0 }
+  result.userState = getPlayerState.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
-  if (response) {
-    data.userState = getPlayerState.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
-
-  // this.fireEvent('table-player-state-change', data)
-  // this.fireEvent(`${eventType}-player-state-change`, getPlayerState.call(this, response))
+  // this.fireEvent('table-player-state-change', result)
 }
 
-function processAutoWaitBBState(this: TableConnector, response) {
+function processAutoWaitBBState(this: TableConnector, response: any) {
+  const result: any = { }
 
-  const data: any = { timestamp: 0 }
+  result.userState = getPlayerState.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
-  if (response) {
-    data.userState = getPlayerState.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
-
-  // this.fireEvent('table-auto-player-state-change', data)
-  // this.fireEvent(`${eventType}-player-state-change`, getPlayerState.call(this, response))
+  // this.fireEvent('table-auto-player-state-change', result)
 }
 
 async function setWaitForBigBlindState(this: TableConnector, status, seatId) {

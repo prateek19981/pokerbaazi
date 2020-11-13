@@ -1,12 +1,10 @@
 import { TableConnector } from '../../connector'
 
-function processAdvancePlayerAction(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processAdvancePlayerAction(this: TableConnector, response: any) {
+  const data: any = { }
 
-  if (response) {
-    data.isSuccess = true
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  data.isSuccess = true
+  data.timestamp = this.parseInt(response.classObj.timestamp)
 
   // this.fireEvent('table-advance-player-action', { isSuccess: true })
 }

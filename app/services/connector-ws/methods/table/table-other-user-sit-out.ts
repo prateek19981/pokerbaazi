@@ -1,38 +1,28 @@
 import { TableConnector } from '@services'
 
-function setSitOutState(this: TableConnector, response) {
-  const data: any = {
-    isPlaying: false,
-  }
+function getPostBlindStatus(this: TableConnector, response: any) {
+  const source = response.classObj
 
-  return data
+  let status = -1
+  if (!this.parseBool(source.autoPostBB)) status = 0
+  else if (this.parseBool(source.autoPostBB) && !this.parseBool(source.autoPostBBButtonClicked)) status = 1
+  else status = 2
+
+  return status
+
 }
 
-function getPostBlindStatus(this: TableConnector, response) {
-  if (response) {
-    let status
-    if (!this.parseBool(response.autoPostBB)) status = 0
-    else if (this.parseBool(response.autoPostBB) && !this.parseBool(response.autoPostBBButtonClicked)) status = 1
-    else status = 2
+function processUserSitAction(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-    return this.parseInt(status)
-  }
+  result.userState = 'sitOut'
+  // result.isPlaying = false // FIXME: isPlaying will be false when we chooses to sit out.
+  result.postBlindStatus = getPostBlindStatus.call(this, response)
+  result.seatId = this.parseInt(source.tableIndex)
+  result.timestamp = source.timestamp
 
-  return -1
-}
-
-function processUserSitAction(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
-
-  if (response) {
-    data.userState = 3
-    // data.isPlaying = false // FIXME: isPlaying will be false when we chooses to sit out.
-    data.postBlindStatus = getPostBlindStatus.call(this, response)
-    data.seatId = this.parseInt(response.tableIndex)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
-
-  // this.fireEvent('table-auto-sit-out', data)
+  // this.fireEvent('table-auto-sit-out', result)
 
   // this.fireEvent('table-auto-player-state-change', getSitOutDetails.call(this, response))
   // this.fireEvent('table-auto-sit-out-action', setSitOutState.call(this, response))

@@ -1,107 +1,208 @@
-import * as util from '../../utils'
 import { TableConnector } from '@services'
 
-function getPostBlindStatus(this: TableConnector, response: any) {
-  if (!this.parseBool(response.autoPostBB)) return 0
-  else if (this.parseBool(response.autoPostBB) && !this.parseBool(response.autoPostBBButtonClicked)) return 1
-  else return 2
-}
+function getPostBlindInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { gamePostBlind: false, showPostBlindCheckbox: false }
 
-function getInitData(this: TableConnector, response) {
-  const data: any = {
-    dealerSeatId: -1,
-    smallBlindSeatId: -1,
-    bigBlindSeatId: -1,
-    isPlaying: false,
-    postBlindStatus: 0,
-    // straddleSeatId: -1,
+  if (this.parseBool(source.autoPostBB) && !this.parseBool(source.autoPostBBButtonClicked)) {
+    result.gamePostBlind = true
+  } else {
+    result.showPostBlindCheckbox = true
   }
 
-  if (response) {
-    const userInfo: any = Object.keys(response.details)
+  return result
+}
+
+function getGameStateInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  return {
+    userSeated: this.parseInt(source.tableIndex) >= 0,
+    userInGame: this.parseBool(source.playerInGame),
+    userSeatId: this.parseInt(source.tableIndex),
+    gameTotalPotAmount: this.parseFloat(source.totalPotAmount),
+    flopState: 'preFlop'
+  }
+}
+
+function getCardRank(this: TableConnector, rank: string) {
+  if (rank === '11') return 'J'
+  else if (rank === '12') return 'Q'
+  else if (rank === '13') return 'K'
+  else return 'A'
+}
+
+function getCardSuit(this: TableConnector, suit: string) {
+  if (suit === 'heart') return 'H'
+  else if (suit === 'spade') return 'S'
+  else if (suit === 'club') return 'C'
+  else return 'D'
+}
+
+function getUserCaption(this: TableConnector, user: any) {
+  if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
+    return 'WaitForBB'
+  } else if (this.parseInt(user.status) === 2) {
+    return 'disconnected'
+  } else if (this.parseBool(user.isSitOut)) {
+    return 'sitOut'
+  } else if (this.parseBool(user.userFold)) {
+    return 'fold'
+  } else if (this.parseString(user.userAction)) {
+    return user.userAction.toLowerCase()
+  } else {
+    return 'none'
+  }
+}
+
+function getFormattedCards(this: TableConnector, cards: any) {
+  const result = []
+
+  if (cards) {
+    cards.split('~').toString().split(',').forEach(item => {
+
+      item = this.parseString(item)
+
+      if (item === 'card_back') {
+        result.push('CB')
+      } else if (item === '0' || item === '1') {
+      } else {
+        const cardsSplitted = item.split('_')
+        const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
+        const cardRank = this.parseInt(cardsSplitted[1]) > 10 ? getCardRank.call(this, this.parseString(cardsSplitted[1])) : this.parseString(cardsSplitted[1])
+        result.push(cardRank + cardSuit)
+      }
+    })
+  }
+
+  return result
+}
+
+function getUserCardsInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = []
+
+  if (source.details) {
+    const userInfo: any = Object.values(source.details)
+    for (const user of userInfo) {
+      if (!this.parseBool(user.userFold) && !this.parseBool(user.isSitOut) && this.parseBool(user.playersCards) && this.parseInt(user.tableIndex) >= 0) {
+        result[parseInt(user.tableIndex)] = getFormattedCards.call(this, this.parseString(user.playersCards))
+      }
+    }
+  }
+
+  return result
+}
+
+function getUserSeatInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = []
+
+  if (source.spectators && source.spectators.details) {
+    const userInfo: any = Object.values(source.spectators.details)
+
+    for (const user of userInfo) {
+      const seatId = this.parseInt(user.tableIndex)
+
+      if (seatId === -1) continue
+
+      const state = getUserCaption.call(this, user)
+
+      const userCards = this.parseString(user.playersCards)
+      const cards = getFormattedCards.call(this, userCards)
+
+      result.push({
+        seatId,
+        userId: this.parseInt(user.userId),
+        avatarId: this.parseInt(user.avatarNumber),
+        username: this.parseString(user.userName),
+        stake: this.parseFloat(user.tempBetBalance),
+        level: this.parseString(user.tierLevelName),
+        state,
+        cards
+      })
+    }
+  }
+
+  return result
+}
+
+function getDealerSeatIdInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  if (source.details) {
+    const userInfo: any = Object.values(source.details)
     for (const user of userInfo) {
       if (this.parseBool(user.d)) {
-        data.dealerSeatId = this.parseInt(user.tableIndex)
+        return this.parseInt(user.tableIndex)
       }
-      if (this.parseBool(user.sb)) {
-        data.smallBlindSeatId = this.parseInt(user.tableIndex)
-      }
-      if (this.parseBool(user.bb)) {
-        data.bigBlindSeatId = this.parseInt(user.tableIndex)
-      }
-      // if (user.straddle === true) {
-      //   res.straddleSeatId = this.parseInt(user.tableIndex)
-      // }
     }
-
-    if (this.parseBool(response.autoPostBB) || this.parseInt(response.autoPostBB) === 0) { (data.postBlindStatus = getPostBlindStatus.call(this, response)) }
-
-    data.isPlaying = true
   }
 
-  return data
+  return 0
 }
 
-function getNumberOfCards(this: TableConnector, gameType: number) {
-  switch (gameType) {
-    case 1:
-      return 2
-    case 2:
-      return 4
-    default:
-      return 5
-  }
-}
+function getGameChipsInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = []
 
-function getSeatIndices(this: TableConnector, response) {
-  const data: any = {}
+  if (source.details) {
 
-  if (response) {
-    data.seatIndices = []
-    const userInfo: any = Object.values(response.details)
-
-    // FIXME: We do not get user cards everytime on game start, test following logic to debug this.
+    const userInfo: any = Object.values(source.details)
 
     for (const user of userInfo) {
-      data.seatIndices.push(this.parseInt(user.tableIndex))
-      // We do not have our own seatId or userId expicitly mentioned in this response, that's why we need to loop through all player details
-      // and find the player where we do not have 'CB' as cards, those will be our cards to show in the game.
-      if (this.parseBool(response.playing)) {
-        const userCards = util.splitCardsUtil.call(this, this.parseString(user.playersCards))
-        if (userCards[0] !== 'CB') {
-          data.userCards = userCards
-          data.currentUserSeatId = this.parseInt(user.tableIndex)
-        }
+      const amount = parseFloat(user.betAmount)
+      const seatId = parseInt(user.tableIndex)
+      if (amount) {
+        result.push({ seatId, amount })
       }
     }
-
-    data.numberOfCards = getNumberOfCards.call(this, this.gameId)
   }
 
-  return data
+  return result
 }
 
-function processStartGame(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processStartGame(this: TableConnector, response: any) {
+  const gameState: any = { }
+  const uiState: any = { }
 
-  if (response) {
-    data.allSeatsInfo = util.getSeatInfo.call(this, response)
-    data.tableData = getInitData.call(this, response)
-    data.seatIndices = getSeatIndices.call(this, response)
-    data.tableChips = util.getTableChipsDetails.call(this, response)
-    data.totalPotInfo = this.parseInt(response.totalPotAmount)
-    data.timestamp = this.parseInt(response.timestamp)
-    data.flopValue = 'preFlop'
-  }
+  const userSeats = getUserSeatInfo.call(this, response)
+  const dealSeatId = getDealerSeatIdInfo.call(this, response)
+  const userCards = getUserCardsInfo.call(this, response)
+  const gameChips = getGameChipsInfo.call(this, response)
 
-  // this.fireEvent('table-auto-start-game', data)
+  const {
+    gameShowPostBlind,
+    showPostBlindCheckbox
+  } = getPostBlindInfo.call(this, response)
 
-  // this.fireEvent('table-auto-seat-info', util.getSeatInfo.call(this, response))
-  // this.fireEvent('table-auto-table-init-data', getInitData.call(this, response))
-  // this.fireEvent('table-auto-deal-cards', getSeatIndices.call(this, response))
-  // this.fireEvent('table-auto-pot-info', getTotalPotInfo.call(this, response))
-  // this.fireEvent('table-auto-table-chips', util.getTableChipsDetails.call(this, response))
-  // this.fireEvent('table-auto-flop-value', util.flopValueHandler.call(this, response))
+  const {
+    userSeated,
+    userInGame,
+    userSeatId,
+    flopState,
+    gameTotalPotAmount
+  } = getGameStateInfo.call(this, response)
+
+  gameState.userSeatId = userSeatId
+  gameState.dealSeatId = dealSeatId
+  gameState.userCards = userCards
+  gameState.userSeats = userSeats
+  gameState.userSeated = userSeated
+  gameState.userInGame = userInGame
+  gameState.flopState = flopState
+  gameState.gameChips = gameChips
+  gameState.gameTotalPotAmount = gameTotalPotAmount
+  gameState.timestamp = response.classObj.timestamp
+
+  uiState.gameShowPostBlind = gameShowPostBlind
+  uiState.showPostBlindCheckbox = showPostBlindCheckbox
+  uiState.timestamp = response.classObj.timestamp
+
+  // this.fireEvent('table-game', gameState)
+
+  // this.fireEvent('table-ui', uiState)
+
 }
 
 export default {

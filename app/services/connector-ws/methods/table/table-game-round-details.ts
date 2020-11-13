@@ -1,61 +1,108 @@
-import * as util from '../../utils'
 import { TableConnector } from '@services'
 
-// Here we have collect table chips aniamtion.
-function getPotInfo(this: TableConnector, response) {
-
-  if (response) {
-    const nonRitPots = Object.values(response.potBetOrder || {}).map(pot => this.parseInt(pot))
-    const ritPots = Object.values(response.potBetOrderRit || {}).map(pot => this.parseInt(pot))
-    const data = [...nonRitPots, ...ritPots]
-  }
-
-  return {}
+function getCardRank(this: TableConnector, rank: string) {
+  if (rank === '11') return 'J'
+  else if (rank === '12') return 'Q'
+  else if (rank === '13') return 'K'
+  else return 'A'
 }
 
-function getHandStrengthDetails(this: TableConnector, response) {
-  if (response && this.parseString(response.handStrength)) {
-    const data = this.parseString(response.handStrength)
-  }
-
-  return {}
+function getCardSuit(this: TableConnector, suit: string) {
+  if (suit === 'heart') return 'H'
+  else if (suit === 'spade') return 'S'
+  else if (suit === 'club') return 'C'
+  else return 'D'
 }
 
-function getDealerCardsDetails(this: TableConnector, response) {
+function getFormattedCards(this: TableConnector, cards: any) {
+  const result = []
 
-  if (response && this.parseString(response.dealerCards)) {
-    const data = util.splitCardsUtil.call(this, this.parseString(response.dealerCards))
+  if (cards) {
+    cards.split('~').toString().split(',').forEach(item => {
+
+      item = this.parseString(item)
+
+      if (item === 'card_back') {
+        result.push('CB')
+      } else if (item === '0' || item === '1') {
+      } else {
+        const cardsSplitted = item.split('_')
+        const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
+        const cardRank = this.parseInt(cardsSplitted[1]) > 10 ? getCardRank.call(this, this.parseString(cardsSplitted[1])) : this.parseString(cardsSplitted[1])
+        result.push(cardRank + cardSuit)
+      }
+    })
   }
 
-  return {}
+  return result
 }
 
-function getFlopValue(this: TableConnector, response) {
-  if (response) {
-    return 'postFlop'
-  }
+function getSplitPotsInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = []
 
-  return 'preFlop'
+  Object.values(source.potBetOrder || { }).forEach(pot => result.push(this.parseInt(pot)))
+  Object.values(source.potBetOrderRit || { }).forEach(pot => result.push(this.parseInt(pot)))
+
+  return result
 }
 
-function processRoundDetails(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function getHandStrengthInfo(this: TableConnector, response: any) {
+  const source = response.classObj
 
-  if (response) {
-    data.potInfo = getPotInfo.call(this, response)
-    data.tableCards = getDealerCardsDetails.call(this, response)
-    data.handStrengthDetails = getHandStrengthDetails.call(this, response)
-    data.flopValue = getFlopValue.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
+  if (source.handStrength) {
+    return this.parseString(source.handStrength)
   }
 
-  // this.fireEvent('table-auto-round-details', data)
+  return ''
+}
 
-  // this.fireEvent('table-auto-collect-table-chips', null)
-  // this.fireEvent('table-auto-pot-info', getPotInfo.call(this, response))
-  // this.fireEvent('table-auto-reveal-cards', getDealerCardsDetails.call(this, response))
-  // this.fireEvent('table-auto-hand-strength-details', getHandStrengthDetails.call(this, response))
-  // this.fireEvent('table-auto-flop-value', getFlopValue.call(this, response))
+function getOpenCardsInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { openCards: { } }
+
+  if (source.dealerCards) {
+    result.openCards = getFormattedCards.call(this, this.parseString(source.dealerCards))
+  }
+
+  result.timestamp = source.timestamp
+
+  return result
+}
+
+function getFlopInfo(this: TableConnector, response: any) {
+  return 'postFlop'
+}
+
+function processRoundDetails(this: TableConnector, response: any) {
+  const gameState: any = { }
+  const uiState: any = { }
+  // const animationState: any = { }
+
+  const gameSplitPots = getSplitPotsInfo.call(this, response)
+  const openCards = getOpenCardsInfo.call(this, response)
+  const handStrength = getHandStrengthInfo.call(this, response)
+  const flopValue = getFlopInfo.call(this, response)
+
+  gameState.gameSplitPots = gameSplitPots
+  gameState.timestamp = response.classObj.timestamp
+  // gameState.openCards = openCards // FIXME: Do we need this in model also?
+
+  uiState.handStrength = handStrength
+  uiState.flopValue = flopValue
+  uiState.timestamp = response.classObj.timestamp
+
+  // animationState.timestamp = this.parseInt(response.classObj.timestamp)
+
+  this.fireEvent('table-game', gameState)
+
+  this.fireEvent('table-ui', uiState)
+
+  // Animation event
+  // Here we have collect table chips aniamtion
+
+  this.fireEvent('table-reveal-cards', openCards)
+  // this.fireEvent('table-collect-chips', animationState) // FIXME: Do we need to emit this animation event ?
 
 }
 

@@ -1,7 +1,7 @@
 import { TourneyConnector } from '@services'
 
-function processTourneyStakeDetails(this: TourneyConnector, response) {
-  const data: any = { timestamp: 0 }
+function processTourneyStakeDetails(this: TourneyConnector, response: any) {
+  const data: any = { }
 
   if (response) {
     data.rebuyInCount = this.parseInt(response.rebuyCount)

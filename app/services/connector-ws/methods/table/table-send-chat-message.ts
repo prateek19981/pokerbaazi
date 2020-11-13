@@ -1,40 +1,35 @@
 import { TableConnector } from '../../connector'
 
-function chatMessageDetails(this: TableConnector, response) {
-  const data: any = {}
+function chatMessageDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.userName = this.parseString(response.userName)
-    data.userId = this.parseInt(response.userId)
-    data.message = this.parseString(response.message)
-    // data.chatBubble = this.parseBool(response.chatBubble)
-    data.avatarNumber = this.parseInt(response.avatarNumber)
-    data.seatId = this.parseInt(response.tableIndex)
-  }
+  result.username = this.parseString(source.userName)
+  result.userId = this.parseInt(source.userId)
+  result.message = this.parseString(source.message)
+  // result.chatBubble = this.parseBool(source.chatBubble)
+  result.avatarId = this.parseInt(source.avatarNumber)
+  result.seatId = this.parseInt(source.tableIndex)
 
-  return data
+  return result
 }
 
-function processChatMessages(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processChatMessages(this: TableConnector, response: any) {
+  const result: any = { }
 
-  if (response) {
-    data.chatMessageDetails = chatMessageDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.chatMessageDetails = chatMessageDetails.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
   // this.fireEvent(`table-show-chat-message`, chatMessageDetails.call(this, response))
 
   // this.fireEvent(`${eventType}-show-chat-message`, chatMessageDetails.call(this, response))
 }
 
-function processAutoChatMessages(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processAutoChatMessages(this: TableConnector, response: any) {
+  const result: any = { }
 
-  if (response) {
-    data.chatMessageDetails = chatMessageDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.chatMessageDetails = chatMessageDetails.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
   // this.fireEvent(`table-auto-show-chat-message`, chatMessageDetails.call(this, response))
 

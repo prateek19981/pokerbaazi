@@ -1,35 +1,33 @@
 import { TableConnector } from '../../connector'
 
-function processTopUpAvailability(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processTopUpAvailability(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.balance = this.parseInt(response.balance)
-    data.topUpLoad = this.parseBool(response.topupLoad)
-    data.topUpAvailabilityMessage = this.parseString(response.message)
-    data.minBuyIn = this.parseInt(response.minimumBuyIn)
-    data.maxBuyIn = this.parseInt(response.maximumBuyIn)
-    data.topUpMessageStatus = this.parseString(response.header)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.balance = this.parseInt(source.balance)
+  result.topUpLoad = this.parseBool(response.topupLoad)
+  result.topUpAvailabilityMessage = this.parseString(response.message)
+  result.minBuyIn = this.parseInt(response.minimumBuyIn)
+  result.maxBuyIn = this.parseInt(response.maximumBuyIn)
+  result.topUpMessageStatus = this.parseString(response.header)
+  result.timestamp = this.parseInt(response.timestamp)
 
-  // this.fireEvent('table-top-up-availability', data)
+  // this.fireEvent('table-top-up-availability', result)
 }
 
-function processAutoTopUpAvailability(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processAutoTopUpAvailability(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.balance = this.parseInt(response.balance)
-    data.topUpLoad = this.parseBool(response.topupLoad)
-    data.topUpAvailabilityMessage = this.parseString(response.message)
-    data.minBuyIn = this.parseInt(response.minimumBuyIn)
-    data.maxBuyIn = this.parseInt(response.maximumBuyIn)
-    data.topUpMessageStatus = this.parseString(response.header)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.balance = this.parseInt(source.balance)
+  result.topUpLoad = this.parseBool(source.topupLoad)
+  result.topUpAvailabilityMessage = this.parseString(source.message)
+  result.minBuyIn = this.parseInt(source.minimumBuyIn)
+  result.maxBuyIn = this.parseInt(source.maximumBuyIn)
+  result.topUpMessageStatus = this.parseString(source.header)
+  result.timestamp = source.timestamp
 
-  // this.fireEvent('table-auto-top-up-availability', data)
+  // this.fireEvent('table-auto-top-up-availability', result)
 }
 
 async function getUserTopUpAvailability(this: TableConnector, seatId, override) {
@@ -49,7 +47,6 @@ async function getUserTopUpAvailability(this: TableConnector, seatId, override) 
     }]
   )
 
-  // processTopUpAvailability.call(this, response.classObj)
 }
 
 export default {

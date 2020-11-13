@@ -1,6 +1,6 @@
 import { LobbyConnector } from '../../connector'
 
-function processSimilarTable(this: LobbyConnector, response) {
+function processSimilarTable(this: LobbyConnector, response: any) {
   const source = response.classObj
   let data = null
 

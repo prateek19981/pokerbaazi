@@ -1,6 +1,6 @@
 import { LobbyConnector } from '../../connector'
 
-function processUserOpenTableList(this: LobbyConnector, response) {
+function processUserOpenTableList(this: LobbyConnector, response: any) {
   const source = response.classObj
   let openTableList = []
 

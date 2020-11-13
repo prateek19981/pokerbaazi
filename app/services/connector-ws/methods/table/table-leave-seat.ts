@@ -1,27 +1,24 @@
 import { TableConnector } from '../../connector'
 
-function processLeaveSeat(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processLeaveSeat(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.leaveSeatDetails = this.parseInt(response.tableIndex)
-    data.isSeated = false
-    data.isPlaying = false
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.leaveSeatId = this.parseInt(source.tableIndex)
+  result.userInGame = false
+  result.userSeatId = false
+  result.timestamp = source.timestamp
 
-  // this.fireEvent('table-leave-seat', data)
+  // this.fireEvent('table-leave-seat', result)
 }
 
-function processAutoLeaveSeat(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processAutoLeaveSeat(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.leaveSeatDetails = this.parseInt(response.tableIndex)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.leaveSeatId = this.parseInt(source.tableIndex)
 
-  // this.fireEvent('table-auto-leave-seat', data)
+  // this.fireEvent('table-auto-leave-seat', result)
 }
 
 async function leaveSeat(this: TableConnector, seatId) {

@@ -1,37 +1,37 @@
 import { TableConnector } from '../../connector'
 
-function getSitOutDetails(this: TableConnector, response) {
-  if (response && response.sitOutCheckBox) {
+function getSitOutDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  if (source.sitOutCheckBox) {
+    const data = source.sitOutCheckBox
+
     return {
-      sitOutAll: this.parseBool(response.sitOutCheckBox.sitOutAll),
-      sitOutTourney: this.parseBool(response.sitOutCheckBox.sitOutTourney),
-      sitOutNextHand: this.parseBool(response.sitOutCheckBox.sitOutNextHand),
-      sitOutNextBB: this.parseBool(response.sitOutCheckBox.sitOutNextBB),
-      sitOutCash: this.parseBool(response.sitOutCheckBox.sitOutCash)
+      sitOutAll: this.parseBool(data.sitOutAll),
+      sitOutTourney: this.parseBool(data.sitOutTourney),
+      sitOutNextHand: this.parseBool(data.sitOutNextHand),
+      sitOutNextBB: this.parseBool(data.sitOutNextBB),
+      sitOutCash: this.parseBool(data.sitOutCash)
     }
   }
 
-  return {}
+  return { }
 }
 
-function processSitOutDetails(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processSitOutDetails(this: TableConnector, response: any) {
+  const result: any = { }
 
-  if (response) {
-    data.sitOutoptions = getSitOutDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.sitOutoptions = getSitOutDetails.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
   // this.fireEvent('table-sitOut-details', getSitOutDetails.call(this, response))
 }
 
-function processAutoSitOutDetails(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processAutoSitOutDetails(this: TableConnector, response: any) {
+  const result: any = { }
 
-  if (response) {
-    data.sitOutoptions = getSitOutDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.sitOutoptions = getSitOutDetails.call(this, response)
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
   // this.fireEvent('table-auto-sitOut-details', getSitOutDetails.call(this, response))
 }

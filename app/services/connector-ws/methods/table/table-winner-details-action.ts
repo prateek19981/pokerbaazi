@@ -191,7 +191,7 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
 
 function processWinnerDetails(this: TableConnector, response: any) {
 
-  const gameState: any = { timestamp: 0 }
+  const gameState: any = { }
 
   const gameWinner = getWinnerInfo.call(this, response)
   const userCards = getOpenCardsInfo.call(this, response)

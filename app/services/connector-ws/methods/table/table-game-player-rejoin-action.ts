@@ -1,50 +1,43 @@
 import { TableConnector } from '@services'
 
-function getPlayerState(this: TableConnector, response) {
-  const data = {
-    seatId: -1,
-    status: 1,
-  }
+function getUserStateInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { seatId: -1, status: 'none' }
 
-  if (response) {
-    data.seatId = this.parseInt(response.tableIndex)
-  }
+  result.seatId = this.parseInt(source.tableIndex)
 
-  return data
+  return result
 }
 
-function getPostBlindStatus(this: TableConnector, response) {
-  const data = {
-    seatId: -1,
-    postBlindStatus: -1,
+function getPostBlindInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { gamePostBlind: false, showPostBlindCheckbox: false }
+
+  if (this.parseBool(source.autoPostBB) && !this.parseBool(source.autoPostBBButtonClicked)) {
+    result.gamePostBlind = true
+  } else {
+    result.showPostBlindCheckbox = true
   }
 
-  if (response) {
-    let status
-    if (!this.parseBool(response.autoPostBB)) status = 0
-    else if (this.parseBool(response.autoPostBB) && !this.parseBool(response.autoPostBBButtonClicked)) status = 1
-    else status = 2
-
-    data.seatId = this.parseInt(response.tableIndex)
-    data.postBlindStatus = this.parseInt(status)
-  }
-
-  return data
+  return result
 }
 
-function processUserBackAction(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function processUserBackAction(this: TableConnector, response: any) {
 
-  if (response) {
-    data.playerState = getPlayerState.call(this, response)
-    data.postBlindStatus = getPostBlindStatus.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  const gameState: any = { }
 
-  // this.fireEvent('table-auto-user-rejoin-action', data)
+  const userState = getUserStateInfo.call(this, response)
+  const { gameShowPostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
 
-  // this.fireEvent('table-auto-player-state-change', getPlayerState.call(this, response))
-  // this.fireEvent('table-auto-post-blind-status', getPostBlindStatus.call(this, response))
+  gameState.gameShowPostBlind = gameShowPostBlind
+  gameState.showPostBlindCheckbox = showPostBlindCheckbox
+  gameState.userState = userState
+  gameState.timestamp = response.classObj.timestamp
+
+  // Here some player state will be changed and post blind status will be updated
+
+  // this.fireEvent('table-game', gameState)
+
 }
 
 export default {
