@@ -76,9 +76,9 @@ const authSessionActions = (self) => ({
 
     // if (!self.env.lobbyConnector.listenerCount('logout'))
     //   self.env.lobbyConnector.once('logout', () => self.eject())
-    
+
     self.env.lobbyConnector.attachEventHandler(event => event === 'lobby-auto-logout' && self.eject())
-    
+
     yield self.saveCredentials(username, password)
 
     self.userNickname = loginSocketResponse.userName
@@ -125,7 +125,7 @@ const authSessionActions = (self) => ({
 
         // if (!self.env.lobbyConnector.listenerCount('logout'))
         //   self.env.lobbyConnector.once('logout', () => self.eject())
-        
+
         self.env.lobbyConnector.attachEventHandler(event => event === 'lobby-auto-logout' && self.eject())
 
         self.isLoggedIn = true
