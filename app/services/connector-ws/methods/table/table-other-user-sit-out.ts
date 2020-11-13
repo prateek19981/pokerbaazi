@@ -32,7 +32,7 @@ function processUserSitAction(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-sit-out', data)
+  // this.fireEvent('table-auto-sit-out', data)
 
   // this.fireEvent('table-auto-player-state-change', getSitOutDetails.call(this, response))
   // this.fireEvent('table-auto-sit-out-action', setSitOutState.call(this, response))

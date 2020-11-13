@@ -10,7 +10,8 @@ function processUserFoldAction(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-fold-action', data)
+  // this.fireEvent('table-fold-action', data)
+
   // this.fireEvent(`${eventType}-stop-spinner`, null)
 }
 
@@ -22,7 +23,8 @@ function processAutoUserFoldAction(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-fold-action', data)
+  // this.fireEvent('table-auto-fold-action', data)
+
   // this.fireEvent(`${eventType}-stop-spinner`, null)
 }
 

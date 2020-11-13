@@ -54,7 +54,7 @@ function processUserAllInAction(this: TableConnector, response: any) {
   data.betChipsDetails = getBetChips.call(this, response)
   data.timestamp = this.parseInt(response.timestamp)
 
-  this.fireEvent('table-auto-all-in-action', data)
+  // this.fireEvent('table-auto-all-in-action', data)
 
   // this.fireEvent('table-auto-pot-info', util.getPotInfo.call(this, response))
   // this.fireEvent('table-auto-last-user-turn-details', util.getUserActionDetails.call(this, response))

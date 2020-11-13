@@ -26,7 +26,7 @@ function processPlayerNotes(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-update-player-notes', getPlayerNotes.call(this, response))
+  // this.fireEvent('table-update-player-notes', getPlayerNotes.call(this, response))
 }
 
 async function updatePlayerNotes(this: TableConnector, userName, message, color, type, clickAction) {

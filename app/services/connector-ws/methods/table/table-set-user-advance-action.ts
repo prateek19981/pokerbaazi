@@ -8,7 +8,7 @@ function processAdvancePlayerAction(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-advance-player-action', { isSuccess: true })
+  // this.fireEvent('table-advance-player-action', { isSuccess: true })
 }
 
 async function setUserAdvanceAction(this: TableConnector, checkKey, betAmount) {

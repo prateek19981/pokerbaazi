@@ -10,7 +10,7 @@ function processUserCheckAction(this: TableConnector, response, isAutoResponse) 
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-check-action', data)
+  // this.fireEvent('table-check-action', data)
 }
 
 function processAutoUserCheckAction(this: TableConnector, response, isAutoResponse) {
@@ -21,7 +21,8 @@ function processAutoUserCheckAction(this: TableConnector, response, isAutoRespon
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-check-action', data)
+  // this.fireEvent('table-auto-check-action', data)
+
   // this.fireEvent(`${eventType}-stop-spinner`, null)
 }
 

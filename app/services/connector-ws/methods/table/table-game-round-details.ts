@@ -49,7 +49,7 @@ function processRoundDetails(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-round-details', data)
+  // this.fireEvent('table-auto-round-details', data)
 
   // this.fireEvent('table-auto-collect-table-chips', null)
   // this.fireEvent('table-auto-pot-info', getPotInfo.call(this, response))

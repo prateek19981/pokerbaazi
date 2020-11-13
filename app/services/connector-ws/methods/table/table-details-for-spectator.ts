@@ -71,7 +71,7 @@ function processSpectatorDetails(this: TableConnector, response) {
   // this.fireEvent('table-auto-table-chips', util.getTableChipsDetails.call(this, response))
   // this.fireEvent('table-auto-flop-value', flopValueHandler.call(this, response))
 
-  this.fireEvent('table-auto-init', result)
+  // this.fireEvent('table-auto-init', result)
 }
 
 export default {

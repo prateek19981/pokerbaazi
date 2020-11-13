@@ -8,7 +8,7 @@ function processBBTarget(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-bb-target-response', data)
+  // this.fireEvent('table-bb-target-response', data)
 }
 
 async function setWaitForBigBlindTurn(this: TableConnector, bbTarget) {

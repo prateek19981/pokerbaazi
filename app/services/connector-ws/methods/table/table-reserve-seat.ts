@@ -83,7 +83,7 @@ function processReserveSeatAction(this: TableConnector, response, isAutoResponse
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-reserve-seat', data)
+  // this.fireEvent('table-reserve-seat', data)
 
   // this.fireEvent(`${eventType}-reserve-seat`, getReservedSeatDetails.call(this, response))
   // this.fireEvent(`${eventType}-player-state-change`, getPlayerStateOnReserve.call(this, response))
@@ -99,7 +99,7 @@ function processAutoReserveSeatAction(this: TableConnector, response, isAutoResp
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-reserve-seat', data)
+  // this.fireEvent('table-auto-reserve-seat', data)
 
   // this.fireEvent(`${eventType}-reserve-seat`, getReservedSeatDetails.call(this, response))
   // this.fireEvent(`${eventType}-player-state-change`, getPlayerStateOnReserve.call(this, response))
@@ -113,7 +113,7 @@ function processUserReservedTimerAction(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent(`table-reserved-timer-action`, data)
+  // this.fireEvent(`table-reserved-timer-action`, data)
 }
 
 function processAutoUserReservedTimerAction(this: TableConnector, response) {
@@ -123,7 +123,7 @@ function processAutoUserReservedTimerAction(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent(`table-reserved-timer-action`, data)
+  // this.fireEvent(`table-reserved-timer-action`, data)
 }
 
 function processUserReserveCancellation(this: TableConnector, response) {
@@ -135,7 +135,7 @@ function processUserReserveCancellation(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-cancel-reserved-seat', data)
+  // this.fireEvent('table-cancel-reserved-seat', data)
 
   // this.fireEvent(`${eventType}-cancel-reserved-seat`, cancelReservedSeat.call(this, response))
   // this.fireEvent(`${eventType}-player-state-change`, getPlayerStateOnCancellation.call(this, response))
@@ -150,7 +150,7 @@ function processUserAutoReserveCancellation(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-auto-cancel-reserved-seat', data)
+  // this.fireEvent('table-auto-cancel-reserved-seat', data)
 
   // this.fireEvent(`${eventType}-cancel-reserved-seat`, cancelReservedSeat.call(this, response))
   // this.fireEvent(`${eventType}-player-state-change`, getPlayerStateOnCancellation.call(this, response))

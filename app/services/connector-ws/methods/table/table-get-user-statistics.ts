@@ -20,7 +20,7 @@ function processUserStatisticsData(this: TableConnector, response) {
     data.timestamp = this.parseInt(response.timestamp)
   }
 
-  this.fireEvent('table-user-statistics-response', data)
+  // this.fireEvent('table-user-statistics-response', data)
 }
 
 async function getUserStatistics(this: TableConnector) {

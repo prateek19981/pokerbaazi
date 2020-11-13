@@ -17,7 +17,7 @@ function processWaitingList(this: TableConnector, response) {
   data.joined = data.userPosition >= 0
   data.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent(`table-waiting-list`, data)
+  // this.fireEvent(`table-waiting-list`, data)
 }
 
 function processAutoWaitingList(this: TableConnector, response) {
@@ -36,7 +36,7 @@ function processAutoWaitingList(this: TableConnector, response) {
   data.joined = data.userPosition >= 0
   data.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent(`table-auto-waiting-list`, data)
+  // this.fireEvent(`table-auto-waiting-list`, data)
 }
 
 async function joinWaitingList(this: TableConnector, gameType, add) {
