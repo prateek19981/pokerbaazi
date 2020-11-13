@@ -503,8 +503,12 @@ function processInitDetails(this: TableConnector, response: any) {
 
   this.fireEvent('table-init', result)
 
+  // FIXME: Add table-ui event
+  // this.fireEvent('table-ui', result) // UI flags and values
+
   // Animation events
 
+  // FIXME: Add timestamps
   this.fireEvent('table-spinner', gameSpinner)
   this.fireEvent('table-winner', gameWinner)
 }

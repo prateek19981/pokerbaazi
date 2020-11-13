@@ -57,7 +57,7 @@ export const useGameEvents = (table, points, blocks) => {
             seatId: userSeatId
           })
         }
-        const seatIndices = Array.from(userSeats).filter(user => user.cards.length > 0).map(user => user.seatId)
+        const seatIndices = Array.from(userSeats).filter((user: any) => user.cards.length > 0).map((user: any) => user.seatId)
         blocks.dealCards.current.dealCards(null, seatIndices, userOpenCards)
 
         // >>>>>> Pot
