@@ -1,25 +1,24 @@
 import { LobbyConnector } from '@services'
 
 function processUserTourneyTableList(this: LobbyConnector, response) {
+  const source = response.classObj
   const data = {
     timestamp: 0,
     userTourneyTableList: []
   }
 
-  if (response) {
-    data.userTourneyTableList = !(this.parseInt(response.maxPlayers) > 8) ? [{
-      id: this.getId('table', this.parseString(response.id)),
-      roomId: this.parseInt(response.id),
-      gameId: this.parseInt(response.gameId),
-      tourneyId: this.parseInt(response.tournamentId),
-      serverId: this.parseInt(response.serverId),
-      lobbyId: this.parseInt(response.lobbyId),
-      gameType: this.parseInt(response.gameType),
-      serverUrl: this.parseString(response.serverURL)
-    }] : []
-  }
+  data.userTourneyTableList = !(this.parseInt(source.maxPlayers) > 8) ? [{
+    id: this.getId('table', this.parseString(source.id)),
+    roomId: this.parseInt(source.id),
+    gameId: this.parseInt(source.gameId),
+    tourneyId: this.parseInt(source.tournamentId),
+    serverId: this.parseInt(source.serverId),
+    lobbyId: this.parseInt(source.lobbyId),
+    gameType: this.parseInt(source.gameType),
+    serverUrl: this.parseString(source.serverURL)
+  }] : []
 
-  data.timestamp = this.parseInt(response.timestamp)
+  data.timestamp = this.parseInt(source.timestamp)
 
   this.fireEvent('lobby-auto-user-tourney-table-list', data)
 }

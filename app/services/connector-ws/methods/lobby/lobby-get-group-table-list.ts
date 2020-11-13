@@ -1,11 +1,11 @@
 import { LobbyConnector } from '../../connector'
 
-function processCashGameTableDetails(this: LobbyConnector, response, isAutoResponse) {
-  let data = []
+function processCashGameTableDetails(this: LobbyConnector, response) {
+  const source = response.classObj
+  let result = []
 
-  if (response && response.cashGameGroupTables) {
-    const source = response.cashGameGroupTables
-    data = source.map(table =>
+  if (source.cashGameGroupTables) {
+    result = source.cashGameGroupTables.map(table =>
       ({
         id: this.getId('table', this.parseString(table.id)),
         averageStack: this.parseInt(table.averageStack),
@@ -15,20 +15,20 @@ function processCashGameTableDetails(this: LobbyConnector, response, isAutoRespo
         roomId: this.parseInt(table.id),
         tourneyId: this.parseInt(table.tournamentId),
         serverId: this.parseInt(table.serverId),
-        gameType: this.parseInt(response.gameId),
+        gameType: this.parseInt(source.gameId),
         isAnonymous: this.parseInt(table.anonymousTable) !== 0,
         straddle: this.parseInt(table.straddle) !== 0,
         tournamentName: this.parseString(table.tournamentName),
         serverUrl: this.parseString(table.serverURL),
-        smallBlind: this.parseInt(response.smallBlind),
-        bigBlind: this.parseInt(response.bigBlind),
-        lobbyId: this.parseInt(response.lobbyId),
+        smallBlind: this.parseInt(source.smallBlind),
+        bigBlind: this.parseInt(source.bigBlind),
+        lobbyId: this.parseInt(source.lobbyId),
       })
     )
   }
 
-  if (isAutoResponse) this.fireEvent('lobby-cash-game-table-list-response', data)
-  return data
+  this.fireEvent('lobby-cash-game-table-list-response', result)
+  return result
 }
 
 async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coinType, bigBlind) {
@@ -45,7 +45,7 @@ async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coin
     }
   )
 
-  const data = processCashGameTableDetails.call(this, response.classObj)
+  const data = processCashGameTableDetails.call(this, response)
 
   return data
 }

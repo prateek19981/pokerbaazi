@@ -110,6 +110,7 @@ export function getTableChipsDetails(this: TableConnector, response: any) {
 }
 
 export function getUserActionDetails(this: TableConnector, response: any) {
+  const source = response.classObj
   const data = {
     seatId: -1,
     lastUserTurnAction: '',
@@ -118,13 +119,11 @@ export function getUserActionDetails(this: TableConnector, response: any) {
     userName: '',
   }
 
-  if (response) {
-    data.seatId = this.parseInt(response.tableIndex)
-    data.lastUserTurnAction = this.parseString(response.actionPerformed.toLowerCase())
-    data.balance = this.parseInt(response.tempBetBalance)
-    data.betAmount = this.parseFloat(response.betAmount)
-    data.userName = this.parseString(response.userName)
-  }
+  data.seatId = this.parseInt(source.tableIndex)
+  data.lastUserTurnAction = this.parseString(source.actionPerformed.toLowerCase())
+  data.balance = this.parseInt(source.tempBetBalance)
+  data.betAmount = this.parseFloat(source.betAmount)
+  data.userName = this.parseString(source.userName)
 
   return data
 }
