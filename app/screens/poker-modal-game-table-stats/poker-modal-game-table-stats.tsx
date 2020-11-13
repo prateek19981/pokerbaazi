@@ -7,13 +7,12 @@ export const PokerModalGameTableStats: Component = observer(() => {
   const store = useStores()
   const table = store.PokerTables.getActiveTable()
   const isVisible = store.PokerTables.showGameStats.isVisible
-  const { userSeated, gameAntiBankingTime } = table || {}
+  const { userSeated, gameAntiBankingTime, gameStats, userProfitLossList } = table || {}
 
   const gameStatsModalRef = useRef(null)
 
   useEffect(() => {
     (async () => {
-      console.log(table && table.connected, isVisible)
       if (table && table.connected && isVisible) {
         gameStatsModalRef.current && gameStatsModalRef.current.show()
         gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader(true)
@@ -31,10 +30,10 @@ export const PokerModalGameTableStats: Component = observer(() => {
 
   return (
     <PokerModalGameTableStatsComponent
-      ref = {gameStatsModalRef}
+      ref={gameStatsModalRef}
       userName={store.AuthDetails.userNickname}
-      userStats={table && table.userGameStatisticsDetails}
-      profitLossData={table && table.userProfitList}
+      userStats={gameStats}
+      profitLossData={userProfitLossList}
       isSeated={userSeated}
       time={gameAntiBankingTime}
     />

@@ -183,8 +183,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           ...this._config.SOCKET_CONFIG,
           ...params,
         })
-
-        socket.on('error', data => this.emit('error', data) || reject(data))
+        socket.on('error', data => this.emit('error', new Error(data)) && reject(data))
         socket.on('connect', data => this.emit('connected', data) || resolve(socket))
         socket.on('reconnect', data => this.emit('reconnect', data))
         socket.on('disconnect', data => this.emit('disconnect', data))
