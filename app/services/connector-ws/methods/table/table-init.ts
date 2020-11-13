@@ -370,9 +370,9 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
     result.push(...winningUserIds.map((userId, index) => {
       const { seatId, balance, userCards } = getUserInfo.call(this, this.parseInt(userId), winnerInfo)
+      const winnerHand = getWinType.call(this, winnerInfo)
       const winnerProfit = getConcatenatedRitValues.call(this, this.parseString(winnerInfo.gameProfit), this.parseString(winnerInfo.gameProfitRit), index)
       const winnerAmount = getConcatenatedRitValues.call(this, this.parseString(winnerInfo.winAmountNoRake), this.parseString(winnerInfo.winAmountNoRakeRit), index)
-      const winnerHand = getWinType.call(this, winnerInfo)
 
       const bestHandCards = getFormattedCards.call(this, this.parseString(winnerInfo.dealerWinCards))
       const winCards = getFormattedCards.call(this, this.parseString(winnerInfo.dealerCards))
@@ -423,7 +423,6 @@ function processInitDetails(this: TableConnector, response: any) {
 
   const result: any = {
     gameState: {},
-    animationState: {},
     uiState: {},
     timestamp: 0
   }
@@ -482,8 +481,6 @@ function processInitDetails(this: TableConnector, response: any) {
   result.gameState.gameAnonymous = gameAnonymous
   result.gameState.gameOptionRit = gameOptionRit
   result.gameState.gameOptionStraddle = gameOptionStraddle
-  result.gameState.gameShowPostBlind = gameShowPostBlind
-  result.gameState.showPostBlindCheckbox = showPostBlindCheckbox
   result.gameState.gamePots = gamePots
   result.gameState.waitingList = waitingList
   result.gameState.sitOutOptions = sitOutOptions
@@ -494,25 +491,22 @@ function processInitDetails(this: TableConnector, response: any) {
   // result.uiState.gamePostBlind = gamePostBlind
   // result.uiState.gameShowPostBlindCheckbox = gameShowPostBlindCheckbox
 
+  result.uiState.gameShowPostBlind = gameShowPostBlind
+  result.uiState.showPostBlindCheckbox = showPostBlindCheckbox
   result.uiState.userTurnOptions = userTurnOptions
   result.uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
   result.uiState.gameBigBlind = gameBigBlind
   result.uiState.gameSmallBlind = gameSmallBlind
   result.uiState.gameAntiBankingTime = gameAntiBankingTime
 
-  // Animation states
-
-  result.animationState.gameSpinner = gameSpinner
-  result.animationState.gameWinner = gameWinner
-
   result.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-init', result)
 
-  // FIXME: Make it 100% identical with regular winner/spinner animations
-  // this.fireEvent('table-spinner', gameSpinner)
-  // this.fireEvent('table-winner', gameWinner)
+  // Animation events
 
+  this.fireEvent('table-spinner', gameSpinner)
+  this.fireEvent('table-winner', gameWinner)
 }
 
 async function init(this: TableConnector) {

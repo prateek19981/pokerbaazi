@@ -103,6 +103,7 @@ function getWinnerInfo(this: TableConnector, response: any) {
     const winnerHand = getWinType.call(this, source)
     const winnerProfit = getConcatenatedRitValues.call(this, this.parseString(source.gameProfit), this.parseString(source.gameProfitRit), index)
     const winnerAmount = getConcatenatedRitValues.call(this, this.parseString(source.winAmountNoRake), this.parseString(source.winAmountNoRakeRit), index)
+
     const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCards))
     const winCards = getFormattedCards.call(this, this.parseString(source.dealerCards))
 
@@ -188,14 +189,22 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
 
 function processWinnerDetails(this: TableConnector, response: any) {
 
-  const result: any = { }
+  const result: any = {
+    gameState: {},
+    timestamp: 0
+  }
 
-  result.gameWinner = getWinnerInfo.call(this, response)
-  result.openCards = getOpenCardsInfo.call(this, response)
+  const gameWinner = getWinnerInfo.call(this, response)
+  const userCards = getOpenCardsInfo.call(this, response)
 
-  result.timestamp = this.parseInt(response.timestamp)
+  result.gameState.userCards = userCards
+  result.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-auto-winner-declared', result)
+  this.fireEvent('table-auto-user-cards', result)
+
+  // Animation event
+
+  this.fireEvent('table-winner', gameWinner)
 
 }
 

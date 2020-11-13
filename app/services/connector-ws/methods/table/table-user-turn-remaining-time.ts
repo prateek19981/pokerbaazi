@@ -40,10 +40,9 @@ function getSpinnerInfo(this: TableConnector, response: any) {
     return result
   }
 
-  result.seatId = this.parseString(source.tableIndex)
-  result.totalValue = this.parseFloat(source.totalTimerValue)
-  result.time = this.parseString(source.timeCounter)
   result.timerName = getTimerName.call(this, response)
+  result.timerTime = this.parseInt(source.timeCounter)
+  result.turnSeatId = this.parseInt(source.tableIndex)
 
   return result
 }
@@ -66,10 +65,8 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
 
 function processTimeRemainDetails(this: TableConnector, response: any) {
 
-  const source = response.classObj
   const result: any = {
     gameState: {},
-    animationState: {},
     uiState: {},
     timestamp: 0
   }
@@ -77,7 +74,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
   const gameSpinner = getSpinnerInfo.call(this, response)
   const userTurnOptions = getTurnInfo.call(this, response)
   const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
-  const turnSeatId = this.parseInt(source.tableIndex)
+  const turnSeatId = this.parseInt(response.classObj.tableIndex)
 
   // Game state
 
@@ -88,15 +85,15 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
   result.uiState.userTurnOptions = userTurnOptions
   result.uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
 
-  // Animation state
-
-  result.animationState.gameSpinner = gameSpinner
-
-  result.timestamp = this.parseInt(source.timestamp)
+  result.timestamp = response.classObj.timestamp
 
   // FIXME: Discuss how and from where to limit 'table-auto-user-turn-details'.
 
   this.fireEvent('table-auto-user-turn-details', result)
+
+  // Animation event
+
+  this.fireEvent('table-spinner', gameSpinner)
 
 }
 
