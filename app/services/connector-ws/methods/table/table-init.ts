@@ -368,8 +368,8 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
     result.push(...winningUserIds.map((userId, index) => {
       const { seatId, balance, userCards } = getUserInfo.call(this, this.parseInt(userId), winnerInfo)
-      const winnerProfit = getConcatenatedRitValues.call(this, this.parseString(source.gameProfit), this.parseString(source.gameProfitRit), index)
-      const winnerAmount = getConcatenatedRitValues.call(this, this.parseString(source.winAmountNoRake), this.parseString(source.winAmountNoRakeRit), index)
+      const winnerProfit = getConcatenatedRitValues.call(this, this.parseString(winnerInfo.gameProfit), this.parseString(winnerInfo.gameProfitRit), index)
+      const winnerAmount = getConcatenatedRitValues.call(this, this.parseString(winnerInfo.winAmountNoRake), this.parseString(winnerInfo.winAmountNoRakeRit), index)
       const winnerHand = getWinType.call(this, winnerInfo)
 
       const bestHandCards = getFormattedCards.call(this, this.parseString(winnerInfo.dealerWinCards))
@@ -394,7 +394,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameNumberOfSeats: this.parseInt(source.maxPlayers),
     gameAnonymous: this.parseBool(source.anonymousTable),
     gameOptionRit: this.parseBool(source.ritCheckBox),
-    gameOptionStraddle: this.parseBool(source.straddleCheckBox),
+    gameOptionStraddle: this.parseBool(source.isStraddle),
     gameAntiBankingTime: this.parseInt(source.antiBankingTime)
     // showRitCheckbox
     // showStraddleCheckbox
