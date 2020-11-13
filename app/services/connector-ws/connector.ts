@@ -146,7 +146,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
       json.classObj.timestamp = Date.now()
 
       if (this._pendingResponses[action]) {
-        this.emit(action, json.classObj)
+        this.emit(action, json)
       } else {
         const autoResponseModules = this.getAutoResponseModules()
 
@@ -154,7 +154,7 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
         if (handlerMethod && handlerMethod.responseHandlers) {
           for (const handler of handlerMethod.responseHandlers) {
             if (action === handler.triggerAction) {
-              handler.processMethod && handler.processMethod.call(this, json.classObj, true)
+              handler.processMethod && handler.processMethod.call(this, json, true)
             }
           }
         }
@@ -304,7 +304,6 @@ abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   public fireEvent(event, params) {
-    // params && console.log(event, JSON.stringify(params))
     return this.emit('connector', event, params)
   }
 

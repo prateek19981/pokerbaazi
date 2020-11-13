@@ -22,7 +22,6 @@ import Features from './assets/features-icon.svg'
 import Rit from './assets/rit-icon.svg'
 
 import { colors, Icon } from '@theme'
-import { translate } from '../../i18n/translate'
 
 const arrFilters = [
   { title: 'Heads Up', key: 'headsUp' },
@@ -98,7 +97,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{translate(`gameVariants.variant-${gameId}`).toUpperCase()}</Text>
+      <Text style={styles.TitleText}>{item.gameTitle}</Text>
     </View>
   )
 

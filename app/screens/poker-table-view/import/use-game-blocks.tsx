@@ -80,7 +80,7 @@ export const useGameBlocks = (table, points) => {
         <BlockEmoji ref={blocks.emoji} points={points} />
       </>
     )
-  }, [table.isTableReady])
+  }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
   return {
     ...blocks,

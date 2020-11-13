@@ -6,6 +6,7 @@ export interface HomeCashGamesItemInterface {
   smallBlind?: number,
   playersCount?: number,
   minBuyIn?: number,
+  gameTitle? : string
 }
 
 export interface ListItemProps {

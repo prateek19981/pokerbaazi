@@ -287,7 +287,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         const meta = metadata[user.seatId]
         if (meta) {
           newUsers[user.seatId] = user
-          status(time, user.seatId, user.caption)
+          status(time, user.seatId, user.state)
           meta.visible.setValue(1)
         }
       })

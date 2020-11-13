@@ -1,30 +1,31 @@
 import { LobbyConnector } from '@services'
 
 function processRefreshedTourneyList(this: LobbyConnector, response) {
-  const data = {
+  const source = response.classObj
+  const result = {
     userTourneyList: [],
     timestamp: 0
   }
 
-  if (response && response.roomRefreshList) {
-    const source = response.roomRefreshList
+  if (source.roomRefreshList) {
+    const data = source.roomRefreshList
 
-    for (const value of Object.values(source)) {
+    for (const value of Object.values(data)) {
       for (const tourneyId of Object.values(value)) {
-        data.userTourneyList.push({
+        result.userTourneyList.push({
           playerCount: this.parseInt(tourneyId.tournamentPlayerCount),
           winAmount: this.parseFloat(tourneyId.tournamentWinAmount),
           status: this.parseInt(tourneyId.tournamentStatus),
           type: [this.parseInt(tourneyId.subTabDetails)],
-          tourneyId: this.parseInt(tourneyId.id),
+          tourneyId: this.parseInt(tourneyId.id)
         })
       }
     }
   }
 
-  data.timestamp = this.parseInt(response.timestamp)
+  result.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent('lobby-auto-refresh-tourney-list', data)
+  this.fireEvent('lobby-auto-refresh-tourney-list', result)
 }
 
 export default {

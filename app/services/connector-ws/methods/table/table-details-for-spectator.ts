@@ -2,35 +2,37 @@ import * as util from '../../utils'
 import { TableConnector } from '@services'
 
 function getSeatIndices(this: TableConnector, response: any) {
-  const data = {
+  const source = response.classObj
+  const result = {
     seatIndices: [],
     numberOfCards: 0,
   }
 
-  if (response && response.details) {
-    const usersDetails: any = Object.values(response.details)
+  if (source.details) {
+    const usersDetails: any = Object.values(source.details)
     for (const user of usersDetails) {
       if (this.parseInt(user.status) === 0) {
-        data.seatIndices.push(this.parseInt(user.tableIndex))
+        result.seatIndices.push(this.parseInt(user.tableIndex))
       }
     }
 
-    data.numberOfCards = util.getNumberOfCards.call(this, this.gameId)
+    result.numberOfCards = util.getNumberOfCards.call(this, this.gameId)
   }
 
-  return data
+  return result
 }
 
 function getTableData(this: TableConnector, response: any) {
+  const source = response.classObj
   const data: any = {}
 
-  if (response && response.details) {
-    data.dealerSeatId = util.getDealerSeatId.call(this, response.details)
-    const usersDetails: any = Object.values(response.details)
-    for (const user of usersDetails) {
-      if (this.parseBool(user.sb)) data.smallBlindSeatId = this.parseInt(user.tableIndex)
-      if (this.parseBool(user.bb)) data.bigBlindSeatId = this.parseInt(user.tableIndex)
-    }
+  if (source.details) {
+    data.dealerSeatId = util.getDealerSeatId.call(this, source.details)
+    // const usersDetails: any = Object.values(source.details)
+    // for (const user of usersDetails) {
+    //   if (this.parseBool(user.sb)) data.smallBlindSeatId = this.parseInt(user.tableIndex)
+    //   if (this.parseBool(user.bb)) data.bigBlindSeatId = this.parseInt(user.tableIndex)
+    // }
   }
 
   return data
@@ -51,16 +53,16 @@ function getTotalPotInfo(this: TableConnector, response: any) {
 }
 
 function processSpectatorDetails(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
-  if (response) {
-    data.allSeatsInfo = util.getSeatInfo.call(this, response)
-    data.tableInitData = getTableData.call(this, response)
-    data.seatIndices = getSeatIndices.call(this, response)
-    data.potInfo = getTotalPotInfo.call(this, response)
-    data.tableChips = util.getTableChipsDetails.call(this, response)
-    data.flopValue = flopValueHandler.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  const result: any = {}
+
+  result.allSeatsInfo = util.getSeatInfo.call(this, response)
+  result.tableInitData = getTableData.call(this, response)
+  result.seatIndices = getSeatIndices.call(this, response)
+  result.potInfo = getTotalPotInfo.call(this, response)
+  result.tableChips = util.getTableChipsDetails.call(this, response)
+  result.flopValue = flopValueHandler.call(this, response)
+
+  result.timestamp = this.parseInt(response.classObj.timestamp)
 
   // this.fireEvent('table-auto-seat-info', util.getSeatInfo.call(this, response))
   // this.fireEvent('table-auto-table-init-data', getTableData.call(this, response))
@@ -69,7 +71,7 @@ function processSpectatorDetails(this: TableConnector, response) {
   // this.fireEvent('table-auto-table-chips', util.getTableChipsDetails.call(this, response))
   // this.fireEvent('table-auto-flop-value', flopValueHandler.call(this, response))
 
-  this.fireEvent('table-auto-init', data)
+  this.fireEvent('table-auto-init', result)
 }
 
 export default {

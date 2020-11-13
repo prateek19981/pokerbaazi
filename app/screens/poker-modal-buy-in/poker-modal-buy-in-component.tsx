@@ -4,7 +4,6 @@ import { Button } from 'react-native-elements'
 import { RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-buy-in.styles'
 import { convertNumberToCommasKLC } from '@utils'
-import { translate } from '../../i18n'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
@@ -23,7 +22,7 @@ export const PokerModalBuyInComponent = memo(
     const navigation = useNavigation()
 
     const table = store.PokerTables.getActiveTable()
-    const { smallBlind, bigBlind } = table || {}
+    const { smallBlind, bigBlind, gameTitle } = table || {}
     const buyInData = useRef({
       minBuyIn: 0,
       maxBuyIn: 0,
@@ -202,7 +201,7 @@ export const PokerModalBuyInComponent = memo(
                 <Image source={chips} />
                 <Text style={styles.Title}>
                   {smallBlind}/{bigBlind}
-                  ({translate(`gameVariants.variant-${table.gameId}`).toUpperCase()})
+                  ({gameTitle})
                 </Text>
               </View>
             </View>
