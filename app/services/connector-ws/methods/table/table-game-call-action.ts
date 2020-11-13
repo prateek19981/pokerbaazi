@@ -1,41 +1,68 @@
-import * as util from '../../utils'
 import { TableConnector } from '../../connector'
 
-// Here we stop spinner animation.
-function processUserCallAction(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function getUserActionInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.potInfo = util.getPotInfo.call(this, response)
-    data.userAction = util.getUserActionDetails.call(this, response)
-    data.betChipsDetails = util.getBetChips.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.turnSeatId = this.parseInt(source.tableIndex)
+  result.turnAction = this.parseString(source.actionPerformed).toLowerCase()
+  result.timestamp = source.timestamp
 
-  // this.fireEvent('table-call-action', data)
-
-  // this.fireEvent('table-pot-info', util.getPotInfo.call(this, response))
-  // this.fireEvent('table-last-user-turn-details', util.getUserActionDetails.call(this, response))
-  // // this.fireEvent('table-stop-spinner`, null)
-  // this.fireEvent('table-bet-chips', util.getBetChips.call(this, response))
+  return result
 }
 
-function processAutoUserCallAction(this: TableConnector, response) {
-  const data: any = { timestamp: 0 }
+function getBetChipsInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.potInfo = util.getPotInfo.call(this, response)
-    data.userAction = util.getUserActionDetails.call(this, response)
-    data.betChipsDetails = util.getBetChips.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.turnSeatId = this.parseInt(source.tableIndex)
+  result.betAmount = this.parseFloat(source.betAmount)
+  result.balance = this.parseInt(source.tempBetBalance)
+  result.timestamp = source.timestamp
 
-  // this.fireEvent('table-auto-call-action', data)
+  return result
+}
 
-  // this.fireEvent('table-auto-pot-info', util.getPotInfo.call(this, response))
-  // this.fireEvent('table-auto-last-user-turn-details', util.getUserActionDetails.call(this, response))
-  // // this.fireEvent('table-auto-stop-spinner`, null)
-  // this.fireEvent('table-auto-bet-chips', util.getBetChips.call(this, response))
+function processUserCallAction(this: TableConnector, response: any) {
+
+  const gameState: any = { timestamp: 0 }
+
+  const userAction = getUserActionInfo.call(this, response)
+  const betChips = getBetChipsInfo.call(this, response)
+  const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
+
+  gameState.gameTotalPotAmount = gameTotalPotAmount
+  gameState.timestamp = response.classObj.timestamp
+
+  this.fireEvent('table-game-pot', gameState)
+
+  // Animation events
+  // Here we stop spinner animation
+
+  this.fireEvent('table-user-action', userAction)
+  this.fireEvent('table-bet-chips', betChips)
+
+}
+
+function processAutoUserCallAction(this: TableConnector, response: any) {
+
+  const gameState: any = { timestamp: 0 }
+
+  const userAction = getUserActionInfo.call(this, response)
+  const betChips = getBetChipsInfo.call(this, response)
+  const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
+
+  gameState.gameTotalPotAmount = gameTotalPotAmount
+  gameState.timestamp = response.classObj.timestamp
+
+  this.fireEvent('table-auto-game-pot', gameState)
+
+  // Animation events
+  // Here we stop spinner animation
+
+  this.fireEvent('table-user-action', userAction)
+  this.fireEvent('table-bet-chips', betChips)
+
 }
 
 async function gameCallAction(this: TableConnector) {

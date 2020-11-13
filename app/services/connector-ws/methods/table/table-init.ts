@@ -330,14 +330,12 @@ function getFlopStateInfo(this: TableConnector, response: any) {
   return openCards.length > 0 ? 'postFlop' : 'preFlop'
 }
 
-function getPotInfo(this: TableConnector, response: any) {
+function getSplitPotsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { totalPotAmount: 0, splitPotAmountList: [] }
+  const result = []
 
-  result.totalPotAmount = this.parseFloat(source.potAmount)
-
-  Object.values(source.potBetOrder || { }).forEach(pot => result.splitPotAmountList.push(this.parseInt(pot)))
-  Object.values(source.potBetOrderRit || { }).forEach(pot => result.splitPotAmountList.push(this.parseInt(pot)))
+  Object.values(source.potBetOrder || { }).forEach(pot => result.push(this.parseInt(pot)))
+  Object.values(source.potBetOrderRit || { }).forEach(pot => result.push(this.parseInt(pot)))
 
   return result
 }
@@ -402,6 +400,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     userSeatId: this.parseInt(source.tableIndex),
     gameBigBlind: this.parseInt(source.bigBlind),
     gameSmallBlind: this.parseInt(source.smallBlind),
+    gameTotalPotAmount: this.parseFloat(source.potAmount),
     gameNumberOfSeats: this.parseInt(source.maxPlayers),
     gameNumberOfCards: gameNumberOfCards,
     gameAnonymous: this.parseBool(source.anonymousTable),
@@ -428,8 +427,8 @@ function processInitDetails(this: TableConnector, response: any) {
   const gameState: any = { timestamp: 0 }
   const uiState: any = { timestamp: 0 }
 
-  const gamePots = getPotInfo.call(this, response)
   const gameSpinner = getSpinnerInfo.call(this, response)
+  const gameSplitPots = getSplitPotsInfo.call(this, response)
   const userSeats = getUserSeatInfo.call(this, response)
   const userNotes = getUserNotesInfo.call(this, response)
   const openCards = getOpenCardsInfo.call(this, response)
@@ -455,6 +454,7 @@ function processInitDetails(this: TableConnector, response: any) {
     userSeatId,
     gameBigBlind,
     gameSmallBlind,
+    gameTotalPotAmount,
     gameNumberOfSeats,
     gameNumberOfCards,
     gameAnonymous,
@@ -486,7 +486,8 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.gameOptionStraddle = gameOptionStraddle
   gameState.showRitCheckbox = showRitCheckbox
   gameState.showStraddleCheckbox = showStraddleCheckbox
-  gameState.gamePots = gamePots
+  gameState.gameTotalPotAmount = gameTotalPotAmount
+  gameState.gameSplitPots = gameSplitPots
   gameState.waitingList = waitingList
   gameState.sitOutOptions = sitOutOptions
   gameState.timestamp = response.classObj.timestamp

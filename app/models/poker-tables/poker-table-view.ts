@@ -86,11 +86,6 @@ const PokerTableWaitingListDetailsModel = types.model({
   userPosition: types.integer,
 })
 
-const PokerTablePotsDetailsModel = types.model({
-  totalPotAmount: types.integer,
-  splitPotAmountList: types.array(types.integer),
-})
-
 const PokerTableGameChipsDetailsModel = types.model({
   seatId: types.integer,
   amount: types.integer,
@@ -187,8 +182,8 @@ const pokerTableGameState = (self) => ({
   /** @param waitingList: {PokerTableWaitingListDetailsModel[]} */
   waitingList: types.array(PokerTableWaitingListDetailsModel),
 
-  /** @param gamePots: {PokerTablePotsDetailsModel[]} */
-  gamePots: types.array(PokerTablePotsDetailsModel),
+  /** @param gameSplitPots: {types.integer[]} */
+  gameSplitPots: [], // types.array(types.integer)
 
   // Game state (core params)
   /** @param userNotes: {PokerTableUserSeatModel[]} */
@@ -204,6 +199,9 @@ const pokerTableGameState = (self) => ({
   userCards: [], // types.array(types.string)
 
   // dealCards: types.array(types.string),
+
+  /** @param gameTotalPotAmount: {types.integer} */
+  gameTotalPotAmount: -1,
 
   /** @param userSeated: {types.boolean} */
   userSeated: false,
@@ -363,11 +361,12 @@ const pokerTableUpdateMain = (self) => ({
 
     if (event === 'table-init') {
 
-      if (params && params.gameState) {
-        Object.keys(params.gameState).forEach(key => { self[key] = params.gameState[key] })
+      if (params) {
+        Object.keys(params).forEach(key => { self[key] = params[key] })
       }
-      self.gameNumberOfSeats = params.gameState.gameNumberOfSeats
-      self.gameNumberOfCards = params.gameState.gameNumberOfCards
+
+      self.gameNumberOfSeats = params.gameNumberOfSeats
+      self.gameNumberOfCards = params.gameNumberOfCards
 
     }
 
