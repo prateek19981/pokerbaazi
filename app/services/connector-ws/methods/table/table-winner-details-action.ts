@@ -199,7 +199,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
   gameState.userCards = userCards
   gameState.timestamp = response.classObj.timestamp
 
-  // this.fireEvent('table-auto-user-cards', result)
+  // this.fireEvent('table-auto-user-cards', gameState)
 
   // Animation event
 

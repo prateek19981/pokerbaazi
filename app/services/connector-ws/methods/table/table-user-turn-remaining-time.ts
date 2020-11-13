@@ -89,7 +89,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
 
   // FIXME: Discuss how and from where to limit 'table-auto-user-turn-details'.
 
-  // this.fireEvent('table-auto-user-turn-details', result)
+  // this.fireEvent('table-auto-user-turn-details', gameState)
 
   // this.fireEvent('table-ui', uiState)
 

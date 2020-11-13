@@ -74,8 +74,10 @@ const authSessionActions = (self) => ({
 
     }
 
-    if (!self.env.lobbyConnector.listenerCount('logout'))
-      self.env.lobbyConnector.once('logout', () => self.eject())
+    // if (!self.env.lobbyConnector.listenerCount('logout'))
+    //   self.env.lobbyConnector.once('logout', () => self.eject())
+
+    self.env.lobbyConnector.attachEventHandler(event => event === 'lobby-auto-logout' && self.eject())
 
     yield self.saveCredentials(username, password)
 
@@ -121,8 +123,10 @@ const authSessionActions = (self) => ({
 
         }
 
-        if (!self.env.lobbyConnector.listenerCount('logout'))
-          self.env.lobbyConnector.once('logout', () => self.eject())
+        // if (!self.env.lobbyConnector.listenerCount('logout'))
+        //   self.env.lobbyConnector.once('logout', () => self.eject())
+
+        self.env.lobbyConnector.attachEventHandler(event => event === 'lobby-auto-logout' && self.eject())
 
         self.isLoggedIn = true
         self.autoLogout = false

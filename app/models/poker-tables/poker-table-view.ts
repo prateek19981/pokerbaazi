@@ -86,11 +86,6 @@ const PokerTableWaitingListDetailsModel = types.model({
   userPosition: types.integer,
 })
 
-const PokerTablePotsDetailsModel = types.model({
-  totalPotAmount: types.integer,
-  splitPotAmountList: types.array(types.integer),
-})
-
 const PokerTableGameChipsDetailsModel = types.model({
   seatId: types.integer,
   amount: types.integer,
@@ -206,8 +201,8 @@ const pokerTableGameState = (self) => ({
   /** @param waitingList: {PokerTableWaitingListDetailsModel[]} */
   waitingList: [],
 
-  /** @param gamePots: {PokerTablePotsDetailsModel[]} */
-  gamePots: [],
+  /** @param gameSplitPots: {types.integer[]} */
+  gameSplitPots: [], // types.array(types.integer)
 
   // Game state (core params)
   /** @param userNotes: {PokerTableUserSeatModel[]} */
@@ -229,6 +224,9 @@ const pokerTableGameState = (self) => ({
   userCards: [],
 
   // dealCards: types.array(types.string),
+
+  /** @param gameTotalPotAmount: {types.integer} */
+  gameTotalPotAmount: -1,
 
   /** @param userSeated: {types.boolean} */
   userSeated: false,

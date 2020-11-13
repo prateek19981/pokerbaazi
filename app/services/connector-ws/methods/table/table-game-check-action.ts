@@ -1,29 +1,24 @@
-import * as util from '../../utils'
 import { TableConnector } from '../../connector'
 
-// Here we stop spinner animation.
-function processUserCheckAction(this: TableConnector, response, isAutoResponse) {
-  const data: any = { timestamp: 0 }
+function getUserActionInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
 
-  if (response) {
-    data.userAction = util.getUserActionDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  result.turnSeatId = this.parseInt(source.tableIndex)
+  result.turnAction = this.parseString(source.actionPerformed).toLowerCase()
+  result.timestamp = source.timestamp
 
-  // this.fireEvent('table-check-action', data)
+  return result
 }
 
-function processAutoUserCheckAction(this: TableConnector, response, isAutoResponse) {
-  const data: any = { timestamp: 0 }
+function processUserCheckAction(this: TableConnector, response: any) {
 
-  if (response) {
-    data.userAction = util.getUserActionDetails.call(this, response)
-    data.timestamp = this.parseInt(response.timestamp)
-  }
+  const userAction = getUserActionInfo.call(this, response)
 
-  // this.fireEvent('table-auto-check-action', data)
+  // Animation event
+  // Here we stop spinner animation
 
-  // this.fireEvent(`${eventType}-stop-spinner`, null)
+  this.fireEvent('table-user-action', userAction)
 }
 
 async function gameCheckAction(this: TableConnector) {
@@ -48,6 +43,6 @@ export default {
   requestMethod: gameCheckAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Check',
-    processMethod: processAutoUserCheckAction
+    processMethod: processUserCheckAction
   }]
 }
