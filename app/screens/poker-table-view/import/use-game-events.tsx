@@ -73,19 +73,17 @@ export const useGameEvents = (table, points, blocks) => {
         if (gameChips.length > 0) {
           blocks.moveChips.current.betChips(null, gameChips)
         }
-       
 
       }, 3000)
     }
- 
+
     if (event === 'table-spinner' && params.spinnerInfo) {
       blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
 
-    if (event === 'table-winner' &&  params.winnerInfo.length > 0) {
+    if (event === 'table-winner' && params.winnerInfo.length > 0) {
       blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
     }
-
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
