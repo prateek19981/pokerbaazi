@@ -109,14 +109,10 @@ export const useGameEvents = (table, points, blocks) => {
     if (event === 'table-bet-chips') {
       isSelectedBB().then((isSelected: boolean) => {
         blocks.playerBadge.current.balance([{
-          seatId: params.turnSeatId,
-          balance: params.balance,
+          seatId: params.turnSeatId, balance: params.balance,
         }], isSelected, table.bigBlind)
         blocks.moveChips.current.betChips(0, [
-          {
-            seatId: params.turnSeatId,
-            amount: params.betAmount,
-          },
+          { seatId: params.turnSeatId, amount: params.betAmount },
         ])
       })
 
