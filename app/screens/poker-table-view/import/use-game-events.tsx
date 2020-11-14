@@ -79,10 +79,47 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-spinner' && params.spinnerInfo) {
       blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
+      if (params.spinnerInfo.timerName === 'ExtraTime') {
+        blocks.playerBadge.current.status(time, params.spinnerInfo.seatId, 'extraTime')
+      }
+
+      if (params.spinnerInfo.timerName === 'DisconnectedTime') {
+        blocks.playerBadge.current.status(time, params.spinnerInfo.seatId, 'disconnected')
+      }
+
     }
 
     if (event === 'table-winner' && params.winnerInfo.length > 0) {
       blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
+    }
+
+    if (event === 'table-user-action') {
+      blocks.playerBadge.current.status(time, params.turnSeatId, params.turnAction)
+
+      if (params.turnSeatId === 'fold') {
+        blocks.playerImage.current.status(time, params.turnSeatId, 'fold')
+        blocks.dealCards.current.removeCards(time, params.turnSeatId)
+      }
+    }
+
+    if (event === 'table-reveal-cards') {
+      blocks.openCards.current.open(time, params.openCards)
+    }
+
+    if (event === 'table-bet-chips') {
+      isSelectedBB().then((isSelected: boolean) => {
+        blocks.playerBadge.current.balance([{
+          seatId: params.turnSeatId,
+          balance: params.balance,
+        }], isSelected, table.bigBlind)
+        blocks.moveChips.current.betChips(0, [
+          {
+            seatId: params.turnSeatId,
+            amount: params.betAmount,
+          },
+        ])
+      })
+
     }
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
