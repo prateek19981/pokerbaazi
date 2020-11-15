@@ -31,7 +31,7 @@ export const AnimatedList = ({
     getItemAnimatedStyle,
     isAnimating,
     animatedData,
-  } = useAnimatedList(data, {
+  } = useAnimatedList([...data], {
     layoutHeight: layoutHeight.current - layoutMargin,
     height: itemHeight,
     shouldAnimate,
