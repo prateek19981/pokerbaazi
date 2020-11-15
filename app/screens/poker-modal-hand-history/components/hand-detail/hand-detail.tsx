@@ -21,17 +21,17 @@ const getActionColorTheme = (action) => {
 }
 
 const RoundNameText = {
-  'FLOP': 'Flop',
-  'PRE FLOP': 'Preflop',
-  'RIVER': 'River',
-  'TURN': 'Turn'
+  'preFlop': 'Preflop',
+  'flop': 'Flop',
+  'turn': 'Turn',
+  'river': 'River'
 }
 
 const FrontCardCount = {
-  'PRE FLOP': 0,
-  'FLOP': 3,
-  'TURN': 4,
-  'RIVER': 5
+  'preFlop': 0,
+  'flop': 3,
+  'turn': 4,
+  'river': 5
 }
 
 const playerActionText = (action) => {
@@ -49,27 +49,20 @@ const playerActionText = (action) => {
 }
 
 export interface HandDetailProps {
-  handStrengthDetailsRef?: any
+  handHistoryRef?: any
 }
 
 export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
-  const [handID, setHandID] = useState('')
-  let { roundDetails = {}, communityCards = [] } = props.handStrengthDetailsRef.current?.[handID] || {}
+  const [handIndex, setHandIndex] = useState('')
+  let { roundDetails = {}, communityCards = [] } = props.handHistoryRef.current?.[handIndex] || {}
+
   roundDetails = Object.entries(roundDetails)
   const noRecordAvailable = useRef(null)
-  const updateHandID = useRef((id) => {
-    setHandID(id)
-  }).current
+  const updateHandIndex = useRef((index) => { setHandIndex(index) }).current
 
-  const setNoRecordAvailable = (bool) => {
-    noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' })
-  }
+  const setNoRecordAvailable = (bool) => { noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' }) }
 
-  useImperativeHandle(ref, () => ({
-    updateHandID,
-    currentHandID: handID,
-    setNoRecordAvailable
-  }))
+  useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
   return (
     <ScrollView style={styles.ScrollView}>
@@ -96,24 +89,24 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
               </View>
               <View style={styles.ItemInfoContainer}>
                 {roundInfo.map((infoRow, indexRow) => {
-                  const { backgroundColor } = getActionColorTheme(infoRow.ACTION)
+                  const { backgroundColor } = getActionColorTheme(infoRow.userAction)
                   return (
                     <View key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
                       <View style={styles.InfoRowLeftBox}>
                         <View style={styles.EventTextContainer}>
-                          <Text style={styles.EventText}>{infoRow.POSITION}</Text>
+                          <Text style={styles.EventText}>{infoRow.userPosition}</Text>
                         </View>
                       </View>
                       <View style={styles.InfoRowRightBox}>
                         <View style={styles.PlayerEventInfo} >
                           <View style={styles.PlayerNameConatiner}>
-                            <Text numberOfLines={1} style={styles.ItemText} >{infoRow.USERNAME}</Text>
+                            <Text numberOfLines={1} style={styles.ItemText} >{infoRow.username}</Text>
                           </View>
                           <View style={[styles.ActionTextContainer, { backgroundColor }]}>
-                            <Text style={styles.EventText}>{playerActionText(infoRow.ACTION)}</Text>
+                            <Text style={styles.EventText}>{playerActionText(infoRow.userAction)}</Text>
                           </View>
                         </View>
-                        <Text style={styles.ItemText} >{+infoRow.AMOUNT}</Text>
+                        <Text style={styles.ItemText} >{infoRow.amount}</Text>
                       </View>
                     </View>
                   )

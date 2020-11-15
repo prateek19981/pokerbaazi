@@ -27,41 +27,40 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
 
   const store = useStores()
   const table = store.PokerTables.getActiveTable()
-
+  const { handHistory, smallBlind, bigBlind } = props
+  const handHistoryRef = useRef({})
   const tabsRef = useRef([]).current
   const activeTabIndex = useRef(0)
-  const handStrengthDetailsRef = useRef({})
-  const handsId = useRef([])
   const currentHandIndex = useRef(0)
-  const headerHandIDTextRef = useRef(null)
+
+  const headerHandIdTextRef = useRef(null)
   const footerRecordIndexRef = useRef(null)
   const swipeModalRef = useRef(null)
   const loaderRef = useRef(null)
 
   const updateNewRecord = (newIndex) => {
-    tabsRef[activeTabIndex.current].updateHandID(handsId.current[newIndex])
-    headerHandIDTextRef.current.setNativeProps({ text: handsId.current[newIndex] })
-    footerRecordIndexRef.current.setNativeProps({ text: `${handsId.current.length - newIndex} / ${handsId.current.length}` })
+    tabsRef[activeTabIndex.current].updateHandIndex(newIndex)
+    headerHandIdTextRef.current.setNativeProps({ text: `${handHistory[newIndex].handId}` })
+    footerRecordIndexRef.current.setNativeProps({ text: `${handHistory.length - newIndex} / ${handHistory.length}` })
   }
 
   useEffect(() => {
-    if (props.handStrengthDetails) {
+    if (handHistory) {
       loaderRef.current.setNativeProps({ display: 'none' })
-      handStrengthDetailsRef.current = props.handStrengthDetails
-      handsId.current = Object.keys(handStrengthDetailsRef.current)
-      if (handsId.current.length === 0) {
-        tabsRef[activeTabIndex.current].setNoRecordAvailable(true)
-      } else {
+      handHistoryRef.current = handHistory
+      if (handHistory.length) {
         tabsRef[activeTabIndex.current].setNoRecordAvailable(false)
+        updateNewRecord(currentHandIndex.current)
+      } else {
+        tabsRef[activeTabIndex.current].setNoRecordAvailable(true)
       }
-      updateNewRecord(currentHandIndex.current)
     } else {
       loaderRef.current.setNativeProps({ display: 'flex' })
     }
-  }, [props.handStrengthDetails])
+  }, [handHistory.length])
 
   const goToPreviousHand = () => {
-    if (currentHandIndex.current < handsId.current.length - 1) {
+    if (currentHandIndex.current < handHistory.length - 1) {
       const nextIndex = currentHandIndex.current + 1
       updateNewRecord(nextIndex)
       currentHandIndex.current = nextIndex
@@ -77,13 +76,13 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
   }
 
   const onTabPress = (index) => {
-    if (activeTabIndex.current !== index && tabsRef[index].currentHandID !== handsId.current[currentHandIndex.current]) {
-      if (handsId.current.length === 0) {
-        !!props.handStrengthDetails && tabsRef[index].setNoRecordAvailable(true)
+    if (activeTabIndex.current !== index && tabsRef[index].handIndex !== currentHandIndex.current) {
+      if (handHistory.length === 0) {
+        !!handHistory.length && tabsRef[index].setNoRecordAvailable(true)
       } else {
         tabsRef[index].setNoRecordAvailable(false)
       }
-      tabsRef[index].updateHandID(handsId.current[currentHandIndex.current])
+      tabsRef[index].updateHandIndex(currentHandIndex.current)
     }
     activeTabIndex.current = index
   }
@@ -96,13 +95,9 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
   return (
     <SwipeModal
       ref={swipeModalRef}
-      onBackdropPress={() => {
-        store.PokerTables.setShowHandHistory(false)
-      }}
+      onBackdropPress={() => store.PokerTables.setShowHandHistory(false)}
       horizontal={true}
-      onModalHide={() => {
-        store.PokerTables.setShowHandHistory(false)
-      }}
+      onModalHide={() => store.PokerTables.setShowHandHistory(false)}
       animationOffset={-100}
       slideDirection={'left'}
       showHeader={false}
@@ -122,12 +117,12 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
               <View style={styles.StakeContainer} >
                 <TextInput editable={false} style={styles.StakeText}>Stakes </TextInput>
                 <TextInput editable={false} style={styles.IdText}>
-                  ({props.smallBlind}/{props.bigBlind} {table.gameTitle})
+                  ({smallBlind}/{bigBlind} {table.gameTitle})
                 </TextInput>
               </View>
               <View style={styles.IdContainer}>
                 <TextInput editable={false} style={styles.StakeText}>Hand ID </TextInput>
-                <TextInput ref={headerHandIDTextRef} editable={false} style={styles.IdText}/>
+                <TextInput ref={headerHandIdTextRef} editable={false} style={styles.IdText}/>
               </View>
             </View>
           </View>
@@ -141,8 +136,8 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
                 ]
               }}
               tabs={[
-                { Tab: HandSummary, props: { ref: (ref) => { tabsRef[0] = ref }, handStrengthDetailsRef } },
-                { Tab: HandDetail, props: { ref: (ref) => { tabsRef[1] = ref }, handStrengthDetailsRef } },
+                { Tab: HandSummary, props: { ref: (ref) => { tabsRef[0] = ref }, handHistoryRef } },
+                { Tab: HandDetail, props: { ref: (ref) => { tabsRef[1] = ref }, handHistoryRef } },
               ]}
             />
             <View ref={loaderRef} style={[styles.AbsoluteCenter, { display: 'none' }]}>

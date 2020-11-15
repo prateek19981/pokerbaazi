@@ -25,7 +25,8 @@ const PokerTableHandHistoryPlayerDetails = types.model({
   winType: types.string,
   cardFlip: types.boolean,
   userCards: types.array(types.string),
-  userPosition: types.string
+  userPosition: types.string,
+  holeCards: types.array(types.string),
 })
 
 const PokerTableHandHistoryUserAction = types.model({
@@ -52,7 +53,7 @@ const PokerTableHandHistoryItemModel = types.model({
   communityCardsRIT: types.array(types.string),
   playerDetails: types.array(PokerTableHandHistoryPlayerDetails),
   roundDetails: PokerTableHandHistoryRoundDetails,
-  timestamp: types.integer,
+  totalPot: types.integer
 })
 
 const PokerTableUserNoteModel = types.model({
