@@ -7,7 +7,6 @@ function chatMessageDetails(this: TableConnector, response: any) {
   result.username = this.parseString(source.userName)
   result.userId = this.parseInt(source.userId)
   result.message = this.parseString(source.message)
-  // result.chatBubble = this.parseBool(source.chatBubble)
   result.avatarId = this.parseInt(source.avatarNumber)
   result.seatId = this.parseInt(source.tableIndex)
 
@@ -20,9 +19,7 @@ function processChatMessages(this: TableConnector, response: any) {
   result.chatMessageDetails = chatMessageDetails.call(this, response)
   result.timestamp = this.parseInt(response.classObj.timestamp)
 
-  // this.fireEvent(`table-show-chat-message`, chatMessageDetails.call(this, response))
-
-  // this.fireEvent(`${eventType}-show-chat-message`, chatMessageDetails.call(this, response))
+  this.fireEvent(`table-show-chat-message`, result)
 }
 
 function processAutoChatMessages(this: TableConnector, response: any) {
@@ -31,9 +28,7 @@ function processAutoChatMessages(this: TableConnector, response: any) {
   result.chatMessageDetails = chatMessageDetails.call(this, response)
   result.timestamp = this.parseInt(response.classObj.timestamp)
 
-  // this.fireEvent(`table-auto-show-chat-message`, chatMessageDetails.call(this, response))
-
-  // this.fireEvent(`${eventType}-show-chat-message`, chatMessageDetails.call(this, response))
+  this.fireEvent(`table-auto-show-chat-message`, result)
 }
 
 async function sendChatMessage(this: TableConnector, message) {

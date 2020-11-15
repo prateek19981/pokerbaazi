@@ -391,9 +391,8 @@ const pokerTableUpdateMain = (self) => ({
 
     if (event === 'table-init') {
 
-      // self.gameNumberOfSeats = params.gameNumberOfSeats
-      // self.gameNumberOfCards = params.gameNumberOfCards
-
+    } else if (event === 'table-show-chat-message' || event === 'table-auto-show-chat-message') {
+      self.chatHistory = [...self.chatHistory, params.chatMessageDetails]
     }
 
     if (event === 'table-ui') {
