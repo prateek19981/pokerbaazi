@@ -47,12 +47,15 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   }).current
 
   const setColorActive = useRef(index => {
-    colorRefs[index] && colorRefs[index].setNativeProps({ opacity: 1 })
-    colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 0 })
-    activeColorIndex.current = index
-    const color = colorLiterals[activeColorIndex.current] || colors.palette.whiteFF
-    playerNoteRef.current && playerNoteRef.current.setNativeProps({ style: { color } })
-    playerNoteTextRef.current && playerNoteTextRef.current.setNativeProps({ style: { color } })
+    if (index >= 0) {
+      colorRefs[index] && colorRefs[index].setNativeProps({ opacity: 1 })
+      colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 0 })
+
+      activeColorIndex.current = index
+      const color = colorLiterals[activeColorIndex.current] || colors.palette.whiteFF
+      playerNoteRef.current && playerNoteRef.current.setNativeProps({ style: { color } })
+      playerNoteTextRef.current && playerNoteTextRef.current.setNativeProps({ style: { color } })
+    }
   }).current
 
   const editPlayerNotes = useRef(() => {
@@ -116,8 +119,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   useEffect(() => {
     if (isVisible) {
-      colorRefs.forEach(color => color.setNativeProps({ opacity: 0 }))
-      colorRefs[0] && colorRefs[0].setNativeProps({ opacity: 1 })
+      colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
       showPlayerInfo()
       getPlayerNote()
     } else {

@@ -339,6 +339,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
+  ColorTickImage: {
+    opacity: 0
+  },
+
   StaticText: {
     color: colors.palette.grey9A,
     lineHeight: 14,
