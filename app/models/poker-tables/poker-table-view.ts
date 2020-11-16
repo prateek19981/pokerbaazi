@@ -221,8 +221,8 @@ const pokerTableGameState = (self) => ({
   /** @param openCards: {types.string[]} */
   openCards: [],
 
-  // /** @param userCards: {types.string[]} */
-  // userCards: [],
+  /** @param userCards: {types.string[]} */
+  userCards: [],
 
   // dealCards: types.array(types.string),
 
@@ -423,7 +423,9 @@ const pokerTableUpdateMain = (self) => ({
   },
 
   updateModel(data) {
-    Object.keys(data).forEach(key => { self[key] = data[key] })
+    if (data) {
+      Object.keys(data).forEach(key => { self[key] = data[key] })
+    }
   },
 
 })
@@ -451,7 +453,7 @@ const pokerTableViews = (self) => ({
   },
 
   get tableTabCards() {
-    return self.userCards && self.userCards.length && self.userInGame ? self.userCards[self.seatId] : null
+    return self.userInGame ? self.userSeats.find(user => user.seatId === self.userSeatId).cards : null
   },
 
   get tableTabTimer() {
