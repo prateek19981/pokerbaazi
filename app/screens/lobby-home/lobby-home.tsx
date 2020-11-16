@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
-import { Animated, InteractionManager, StatusBar, TouchableOpacity, View , Text } from 'react-native'
+import { Animated, InteractionManager, StatusBar, TouchableOpacity, View, Text } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
 import { DrawerActions, TabActions, useIsFocused, useNavigation } from '@react-navigation/native'
 
@@ -159,7 +159,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
           renderItem={renderTinyItem}
           renderPagination={renderTinyPagination}
         />
-      </CardView> 
+      </CardView>
       <Carousel
         width={mainCarousel.width}
         itemWidth={mainCarousel.itemWidth}
