@@ -66,7 +66,7 @@ export const useGameBlocks = (table, points) => {
       duration: DURATION.SHOW,
       useNativeDriver: true,
     }).start()
-  } 
+  }
 
   const cachedBlocks = useMemo(() => {
     return table.connected && table.initialized && table.pointsReady && table.spawnBlocks && (
