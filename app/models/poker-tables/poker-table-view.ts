@@ -227,7 +227,7 @@ const pokerTableGameState = (self) => ({
   // dealCards: types.array(types.string),
 
   /** @param gameTotalPotAmount: {types.integer} */
-  gameTotalPotAmount: -1,
+  gameTotalPotAmount: null,
 
   /** @param userSeated: {types.boolean} */
   userSeated: false,
@@ -236,19 +236,19 @@ const pokerTableGameState = (self) => ({
   userInGame: false,
 
   /** @param userSeatId: {types.integer} */
-  userSeatId: -1,
+  userSeatId: null,
 
   /** @param userState: {types.string} */
   userState: types.string,
 
   /** @param turnSeatId: {types.integer} */
-  turnSeatId: -1,
+  turnSeatId: null,
 
   /** @param dealSeatId: {types.integer} */
-  dealSeatId: -1,
+  dealSeatId: null,
 
   /** @param flopState: {types.string} */
-  flopState: '',
+  flopState: null,
 
   /** @param userStake: {types.number} */
   userStake: 0,
