@@ -5,7 +5,6 @@ import { styles } from './block-dealer.styles'
 import { AnimationDealerProps, AnimationDealerRef } from './block-dealer.props'
 import { useRequestAnimationFrames, isNumber, useAnimatedValue } from '@utils'
 
-
 export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props: AnimationDealerProps, ref: Ref<AnimationDealerRef>) => {
   const {
     points,

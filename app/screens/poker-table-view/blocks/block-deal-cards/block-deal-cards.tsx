@@ -6,7 +6,6 @@ import { DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
 import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 
-
 const trunc = (v) => Animated.subtract(v, Animated.modulo(v, 1))
 const modo = (a, n) => Animated.subtract(a, Animated.multiply(n, trunc(Animated.divide(a, n))))
 

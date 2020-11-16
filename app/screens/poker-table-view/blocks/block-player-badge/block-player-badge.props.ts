@@ -25,7 +25,6 @@ interface Duration {
     clean: number
 }
 
-
 export interface AnimationPlayerBadgeProps {
     ref: Ref<AnimatedPlayerBadgeRef>
     points: PlayerPoints

@@ -49,7 +49,6 @@ interface Seat {
   amount: number
 }
 
-
 export interface MoveChipsProps {
   ref?: Ref<{
     betChips: (time: number, seats: Seat[]) => void

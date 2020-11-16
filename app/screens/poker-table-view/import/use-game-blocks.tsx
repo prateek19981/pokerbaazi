@@ -47,7 +47,7 @@ export const useGameBlocks = (table, points) => {
   }, [table.allSeatsInfo])
 
   const cachedBlocks = useMemo(() => {
- 
+
     return table.connected && table.initialized && table.pointsReady && table.spawnBlocks && (
       <>
         <BlockMoveChips ref={blocks.moveChips} points={points} duration={durationBlocks.MoveChips}/>

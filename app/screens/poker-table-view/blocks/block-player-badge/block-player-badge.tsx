@@ -28,7 +28,6 @@ const getBalance = (user) => {
   }
 }
 
-
 const labels = [{
   title: 'Call',
   value: 'call',
