@@ -102,7 +102,9 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
       result.handHistory.push(historyItem)
     }
   }
-  this.fireEvent('table-hand-history-response', result)
+
+  return result
+  // this.fireEvent('table-hand-history-response', result)
 }
 
 async function getGameHandHistory(this: TableConnector) {

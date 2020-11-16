@@ -23,9 +23,9 @@ function getTurnInfo(this: TableConnector, response: any) {
     result.check = this.parseBool(actionList.check)
 
     if (this.parseBool(actionList.raised)) {
-      result.raised = { min: this.parseInt(actionList.scrollMinVal), max: this.parseInt(actionList.scrollMaxVal) }
+      result.raise = { min: this.parseInt(actionList.scrollMinVal), max: this.parseInt(actionList.scrollMaxVal) }
     } else {
-      result.raised = null
+      result.raise = null
     }
   }
 
@@ -55,12 +55,12 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
 
   if (source.playing && source.showList) {
     const seatId = this.parseInt(source.tableIndex)
-    const call = this.parseBool(source.showList.call)
+    const callAmount = this.parseBool(source.showList.call)
     const fold = this.parseBool(source.showList.fold)
     const roundMaxBet = this.parseFloat(source.roundMaxBet)
     const advanceBet = this.parseFloat(source.showList.advancedBetDetails[this.parseString(source.loggedInUserId)])
 
-    return { roundMaxBet, call, fold, advanceBet, seatId }
+    return { roundMaxBet, callAmount, fold, advanceBet, seatId }
   }
 
   return { }
@@ -91,7 +91,8 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
 
   // this.fireEvent('table-auto-user-turn-details', gameState)
 
-  // this.fireEvent('table-ui', uiState)
+  this.fireEvent('table-game-state', uiState)
+  this.fireEvent('table-ui-state', uiState)
 
   // Animation event
 

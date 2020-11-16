@@ -73,6 +73,25 @@ const PokerTableUserSeatModel = types.model({
   cards: types.array(types.string),
 })
 
+const PokerTableUserRaiseOption = types.model({
+  min: types.number,
+  max: types.number,
+})
+
+const PokerTableUserTurnOptions = types.model({
+  callAmount: types.number,
+  fold: types.boolean,
+  check: types.boolean,
+  raise: PokerTableUserRaiseOption,
+})
+
+const PokerTableUserAdvanceTurnOptions = types.model({
+  callAmount: types.number,
+  fold: types.number,
+  roundMaxBet: types.number,
+  advanceBet: types.number,
+})
+
 const PokerTableSitOutModel = types.model({
   sitOutAll: types.boolean,
   sitOutTourney: types.boolean,
@@ -98,6 +117,7 @@ const PokerTableProfitLossModel = types.model({
   profit: types.number,
   buyIn: types.number
 })
+
 const PokerTableStatsModel = types.model({
   numberOfPlayedHands: types.number,
   wonHands: types.number,
@@ -188,6 +208,9 @@ const pokerTableGameState = (self) => ({
   /** @param showPostBlindCheckbox: {types.boolean} */
   showPostBlindCheckbox: false,
 
+  /** @param gameshowRebuy: {types.boolean} */
+  gameshowRebuy: false,
+
   // showBuyInModal: types.boolean, // This flag should be in poker-modals.
 
   /** @param sitOutOptionsout options: {PokerTableSitOutModel} */
@@ -199,8 +222,8 @@ const pokerTableGameState = (self) => ({
   /** @param handHistory: {PokerTableHandHistoryItemModel[]} */
   handHistory: [],
 
-  /** @param waitingList: {PokerTableWaitingListDetailsModel[]} */
-  waitingList: [],
+  /** @param waitingList: {types.integer} */
+  userWaitingPosition: null,
 
   /** @param gamePots: {types.integer[]} */
   gamePots: [], // types.array(types.integer)
@@ -240,6 +263,12 @@ const pokerTableGameState = (self) => ({
 
   /** @param userState: {types.string} */
   userState: types.string,
+
+  /** @param userTurnOptions: {PokerTableUserTurnOptions} */
+  userTurnOptions: null,
+
+  /** @param userAdvanceTurnOptions: {PokerTableUserAdvanceTurnOptions} */
+  userAdvanceTurnOptions: null,
 
   /** @param turnSeatId: {types.integer} */
   turnSeatId: null,
@@ -457,7 +486,7 @@ const pokerTableViews = (self) => ({
   },
 
   get tableTabTimer() {
-    return self.userInGame && self.seatId === self.turnSeatId
+    return self.userInGame && self.userSeatId === self.turnSeatId
   },
 
   get gameTitle() {
