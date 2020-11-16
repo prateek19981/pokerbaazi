@@ -19,6 +19,8 @@ export const useGameEvents = (table, points, blocks) => {
   }, [table])
 
   const isSelectedBB = async () => {
+    // FIXME: Load table settings from async storage in PokerTableMainModel::afterAttach
+    // FIXME: Make sure that all settings update in PokerTableMainModel before saving
     const data = await store.PokerTables.loadTableSettings()
     if (data) {
       return data.listSwitchItems[1].isSelected
@@ -78,7 +80,9 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-spinner' && params.spinnerInfo) {
+
       blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
+
       if (params.spinnerInfo.timerName === 'ExtraTime') {
         blocks.playerBadge.current.status(time, params.spinnerInfo.seatId, 'extraTime')
       }
@@ -90,7 +94,9 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-winner' && params.winnerInfo.length > 0) {
+
       blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
+
     }
 
     if (event === 'table-user-action') {
