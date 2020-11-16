@@ -149,9 +149,6 @@ function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any
   const autoMuckCards = getAutoMuckCards.call(this, response)
   const showCards = getUserShowCards.call(this, response)
 
-  console.log('autoMuckCards', JSON.stringify(autoMuckCards))
-  console.log('showCards', JSON.stringify(showCards))
-
   winnerInfo.forEach(winner => {
     result.push({
       seatId: this.parseInt(winner.seatId),
