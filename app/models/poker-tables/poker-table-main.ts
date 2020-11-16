@@ -13,7 +13,6 @@ const fixedMax = 1000
 const PokerModalsModel = types.model({
   seatId: -1,
   isVisible: false,
-  message: ''
 })
 
 const PokerTableSettingsModel = types.model({
@@ -167,7 +166,11 @@ const pokerTableModalActions = self => ({
 
   setShowBuyIn: (value) => {
     self.showBuyIn.isVisible = value.isVisible
-    if (value.isVisible) self.showBuyIn.seatId = value.seatId
+    if (value.isVisible) {
+      self.activeTable.reserveSeatMessage = ''
+      self.activeTable.reserveSeatTimer = 0
+      self.showBuyIn.seatId = value.seatId
+    }
   },
 
   setShowGameStats: (value) => { self.showGameStats.isVisible = !!value },

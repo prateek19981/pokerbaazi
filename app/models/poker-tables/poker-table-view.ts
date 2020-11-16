@@ -248,10 +248,16 @@ const pokerTableGameState = (self) => ({
   dealSeatId: -1,
 
   /** @param flopState: {types.string} */
-  flopState: types.string,
+  flopState: '',
+
+  /** @param userStake: {types.number} */
+  userStake: 0,
 
   /** @param reserveSeatMessage: {types.string} */
-  reserveSeatMessage: types.string,
+  reserveSeatMessage: '',
+
+  /** @param reserveTimer: {types.number} */
+  reserveSeatTimer: 0,
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.

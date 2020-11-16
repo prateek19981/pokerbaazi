@@ -4,34 +4,25 @@ let requestedSeatId = -1
 
 function getReservedSeatDetails(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = {
-    isReserved: null,
-    reserveSeatActionMessage: null,
-    balance: -1,
-    reserveTimer: 0,
-    minBuyIn: -1,
-    maxBuyIn: -1,
-    reservedSeatId: -1,
-  }
+  const result: any = {}
 
-  if (source.calledFromWaitList && this.parseInt(source.tableIndex) === requestedSeatId) {
-    result.isReserved = !this.parseBool(source.message)
-    result.reserveSeatActionMessage = this.parseString(source.message)
-    result.balance = this.parseInt(source.balance)
-    result.reserveTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
-    result.minBuyIn = this.parseInt(source.minBuyIn)
-    result.maxBuyIn = this.parseInt(source.maxBuyIn)
+  if (this.parseInt(source.tableIndex) === requestedSeatId) {
+    result.reserveSeatMessage = this.parseString(source.message)
+    result.userStake = this.parseInt(source.balance)
+    result.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
+    result.gameMinBuyIn = this.parseInt(source.minBuyIn)
+    result.gameMaxBuyIn = this.parseInt(source.maxBuyIn)
     result.reservedSeatId = this.parseInt(source.tableIndex)
+    result.timestamp = this.parseInt(source.timestamp)
   }
-
   return result
 }
 
 function cancelReservedSeat(this: TableConnector, response: any) {
   const result: any = { }
 
-  result.isReserved = null
-  result.reserveSeatActionMessage = null
+  result.reserveSeatTimer = 0
+  result.reserveSeatMessage = ''
 
   return result
 }
@@ -57,17 +48,12 @@ function getPlayerStateOnReserve(this: TableConnector, response: any) {
 }
 
 function processReserveSeatAction(this: TableConnector, response: any) {
-  const result: any = { }
 
-  result.reservedSeatDetails = getReservedSeatDetails.call(this, response)
-  result.userState = getPlayerStateOnReserve.call(this, response)
-  result.timestamp = this.parseInt(response.classObj.timestamp)
+  this.fireEvent('table-reserve-seat', getReservedSeatDetails.call(this, response))
 
-  // this.fireEvent('table-reserve-seat', result)
-
-  // this.fireEvent(`${eventType}-reserve-seat`, getReservedSeatDetails.call(this, response))
-  // this.fireEvent(`${eventType}-player-state-change`, getPlayerStateOnReserve.call(this, response))
-  // this.fireEvent(`${eventType}-auto-post-big-blind`, getAutoPostBBDetails.call(this, response))
+  // this.fireEvent(`table-reserve-seat`, getReservedSeatDetails.call(this, response))
+  // this.fireEvent(`table-player-state-change`, getPlayerStateOnReserve.call(this, response))
+  // this.fireEvent(`table-auto-post-big-blind`, getAutoPostBBDetails.call(this, response))
 }
 
 function processAutoReserveSeatAction(this: TableConnector, response: any) {
@@ -139,17 +125,9 @@ async function reserveSeat(this: TableConnector, seatId, reserve) {
       tableIndex: seatId,
       reserve: reserve,
       sessionId: session.SESSION_ID,
-    }, [{
-      triggerAction: 'UserSeatActionResponse:reservedaction',
-      processMethod: processReserveSeatAction
-    }, {
-      triggerAction: 'UserSeatActionResponse:reservedcancelaction',
-      processMethod: processUserReserveCancellation
-    }, {
-      triggerAction: 'UserSeatActionResponse:reservedtimeraction',
-      processMethod: processUserReservedTimerAction
-    }]
+    }
   )
+  processReserveSeatAction.call(this, response)
 }
 
 export default {
