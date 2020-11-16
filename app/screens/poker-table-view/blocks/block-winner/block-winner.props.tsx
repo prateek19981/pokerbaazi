@@ -12,11 +12,7 @@ export interface BlockWinnerRef {
 }
 
 interface Duration {
-  start: number,
-  show: number,
-  particles: number,
-  hide: number,
-  end: number,
+  [key: string]: number,
 }
 
 export interface BlockWinnerProps {

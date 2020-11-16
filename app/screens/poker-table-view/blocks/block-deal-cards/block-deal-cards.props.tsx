@@ -14,14 +14,11 @@ export interface DealCardProps {
   seatID: number,
   cardNumber: number,
 }
+
 interface Duration {
-  open: number,
-  scale: number,
-  highlight: number,
-  remove: number,
-  reset: number,
-  dealing: number
+  [key: string]: number,
 }
+
 export interface DealCardsProps {
   ref?: Ref<{
     dealCards: any

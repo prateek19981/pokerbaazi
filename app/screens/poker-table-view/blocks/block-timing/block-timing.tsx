@@ -122,7 +122,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         animationRequests.create('hide', () => {
           Animated.timing(meta.abort, {
             toValue: 1,
-            duration: duration.hide,
+            duration: duration.TIMING_HIDE,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
@@ -136,7 +136,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     }
 
     const show = (time = 0, userPositionId = 0, seconds = 0) => {
-      const DURATION_TIMING = seconds * 1000
+      const durationShow = seconds * 1000
       onShowAnimationStart && onShowAnimationStart()
       if (userPositionId !== positionId.current) {
         hide()
@@ -150,12 +150,12 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
 
       if (meta) {
         animationRequests.create('show', () => {
-          meta.ms.setValue(DURATION_TIMING)
-          if (isNumber(time) && time < DURATION_TIMING) {
-            time > 0 && meta.progress.setValue(time / DURATION_TIMING)
+          meta.ms.setValue(durationShow)
+          if (isNumber(time) && time < durationShow) {
+            time > 0 && meta.progress.setValue(time / durationShow)
             Animated.timing(meta.progress, {
               toValue: 1,
-              duration: DURATION_TIMING - time,
+              duration: durationShow - time,
               useNativeDriver: true,
               easing: Easing.linear,
             }).start(({ finished }) => {

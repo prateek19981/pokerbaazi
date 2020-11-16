@@ -5,21 +5,7 @@ import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
 
 type AnimatedValue = Animated.AnimatedInterpolation | Animated.AnimatedValue
 interface Duration {
-  chip: {
-    start: number,
-    bet: number,
-    collection: number,
-    win: number,
-  },
-  bump: {
-    start: number,
-    bump: number,
-  },
-  pots: {
-    hidden: number,
-    active: number,
-    bump: number,
-  }
+  [key: string]: number,
 }
 
 export interface PotProps {

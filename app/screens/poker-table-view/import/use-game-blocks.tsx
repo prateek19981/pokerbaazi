@@ -13,7 +13,7 @@ import {
   BlockWinner,
 } from '../blocks'
 
-import { durationBlocks } from '../poker-table-view.config'
+import { DURATION_BLOCKS } from '../poker-table-view.config'
 
 export const useGameBlocks = (table, points) => {
 
@@ -50,14 +50,14 @@ export const useGameBlocks = (table, points) => {
 
     return table.connected && table.initialized && table.pointsReady && table.spawnBlocks && (
       <>
-        <BlockMoveChips ref={blocks.moveChips} points={points} duration={durationBlocks.MoveChips}/>
-        <BlockOpenCards ref={blocks.openCards} duration={durationBlocks.OpenCards} />
-        <BlockWinner ref={blocks.winner} points={points} duration={durationBlocks.Winner}/>
-        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={durationBlocks.PlayerImage}/>
-        <BlockTiming ref={blocks.timing} points={points} duration={durationBlocks.Timing} />
-        <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={durationBlocks.PlayerBadge}/>
-        <BlockDealCards ref={blocks.dealCards} points={points} duration={durationBlocks.DealCards} />
-        <BlockDealer ref={blocks.dealer} points={points} duration={durationBlocks.Dealer} />
+        <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS}/>
+        <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>
+        <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>
+        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>
+        <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>
+        <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>
+        <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS}/>
+        <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>
         <BlockChatBubble ref={blocks.chatBubble} points={points} />
         <BlockEmoji ref={blocks.emoji} points={points} />
       </>

@@ -6,8 +6,7 @@ export interface AnimationDealerRef {
     hide: (time: number) => void
 }
 interface Duration {
-    show: number,
-    hide: number
+    [key: string]: number,
 }
 export interface AnimationDealerProps {
     ref?: Ref<{AnimationDealerRef}>,

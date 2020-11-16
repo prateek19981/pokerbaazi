@@ -236,24 +236,24 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       meta.statusName = statusName
     }
 
-    if (isNumber(time) && time < duration.hide) {
+    if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
       onStatusAnimationStart && onStatusAnimationStart()
 
       if (time > 0) {
-        current && current.setValue(time / duration.hide)
-        prev && prev.setValue(1 - (time / duration.show))
+        current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
+        prev && prev.setValue(1 - (time / duration.PLAYER_BADGE_SHOW))
       }
 
       const toggle = [
         current && Animated.timing(current, {
           toValue: 1,
-          duration: duration.hide - time,
+          duration: duration.PLAYER_BADGE_HIDE - time,
           easing: Easing.linear,
           useNativeDriver: true
         }),
         prev && Animated.timing(prev, {
           toValue: 0,
-          duration: duration.show - time,
+          duration: duration.PLAYER_BADGE_SHOW - time,
           useNativeDriver: true,
           easing: Easing.linear
         }),
@@ -277,13 +277,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const cleanStatus = () => {
       metadata.forEach((_, seatId) => status(null, seatId, 'none'))
     }
-    if (isNumber(time) && time < duration.clean) {
+    if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {
       animationRequests.create('hide', () => {
-        const start = 1 - (time / duration.clean)
+        const start = 1 - (time / duration.PLAYER_BADGE_CLEAN)
         time > 0 && visibleAction.setValue(start)
         Animated.timing(visibleAction, {
           toValue: 0,
-          duration: duration.clean - time,
+          duration: duration.PLAYER_BADGE_CLEAN - time,
           useNativeDriver: true,
           easing: Easing.linear,
         }).start(() => {
@@ -304,14 +304,14 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         meta.nameRef.current && meta.nameRef.current.setNativeProps('')
         meta.balanceRef.current && meta.balanceRef.current.setNativeProps('0')
       }
-      if (isNumber(time) && time < duration.hide) {
+      if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
         onHideAnimationStart && onHideAnimationStart()
         animationRequests.create('hide', () => {
-          const start = 1 - (time / duration.hide)
+          const start = 1 - (time / duration.PLAYER_BADGE_HIDE)
           time > 0 && meta.visible.setValue(start)
           Animated.timing(meta.visible, {
             toValue: 0,
-            duration: duration.hide - time,
+            duration: duration.PLAYER_BADGE_HIDE - time,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
@@ -335,13 +335,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       meta.setName(user.username)
       meta.setBalance(getBalance(user))
 
-      if (isNumber(time) && time < duration.show) {
+      if (isNumber(time) && time < duration.PLAYER_BADGE_SHOW) {
         onShowAnimationStart && onShowAnimationStart()
         animationRequests.create('show', () => {
-          time > 0 && meta.visible.setValue(time / duration.show)
+          time > 0 && meta.visible.setValue(time / duration.PLAYER_BADGE_SHOW)
           Animated.timing(meta.visible, {
             toValue: 1,
-            duration: duration.show - time,
+            duration: duration.PLAYER_BADGE_SHOW - time,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
@@ -367,13 +367,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       }
     })
 
-    if (isNumber(time) && time < duration.init) {
+    if (isNumber(time) && time < duration.PLAYER_BADGE_INIT) {
       onInitAnimationStart && onInitAnimationStart()
-      time > 0 && visibleAll.setValue(time / duration.init)
+      time > 0 && visibleAll.setValue(time / duration.PLAYER_BADGE_INIT)
       animationRequests.create('init', () => {
         Animated.timing(visibleAll, {
           toValue: 1,
-          duration: duration.init - time,
+          duration: duration.PLAYER_BADGE_INIT - time,
           useNativeDriver: true,
           easing: Easing.linear,
         }).start(() => {

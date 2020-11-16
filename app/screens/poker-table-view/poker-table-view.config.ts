@@ -1,71 +1,55 @@
 const WINNING_SHOW_DURATION = 5000
 const WINNING_HIDE_DURATION = 50
 
-export const durationBlocks = {
-  PlayerBadge: {
-    init: 200,
-    show: 200,
-    hide: 200,
-    clean: 150
-  },
-  PlayerImage: {
-    init: 150,
-    status: 150,
-    clean: 150,
-    show: 150,
-    hide: 150
-  },
-  DealCards: {
-    open: 150,
-    scale: 75,
-    highlight: 150,
-    remove: 75,
-    reset: 75,
-    dealing: 75
-  },
-  Timing: {
-    hide: 150
-  },
-  Dealer: {
-    show: 200,
-    hide: 200
-  },
-  OpenCards: {
-    highlight: 100,
-    start: 0,
-    flopPosition: 500,
-    flop: 1250,
-    turnPosition: 1750,
-    turn: 2500,
-    riverPosition: 3000,
-    river: 3750,
-    end: 4250,
-    resetStart: 0,
-    resetEnd: 500,
-  },
-  Winner: {
-    start: 0,
-    show: 250,
-    particles: 2000,
-    hide: WINNING_SHOW_DURATION - WINNING_HIDE_DURATION,
-    end: WINNING_SHOW_DURATION,
-  },
-  MoveChips: {
-    chip: {
-      start: 0,
-      bet: 150,
-      collection: 650,
-      win: 1150,
-    },
-    bump: {
-      start: 0,
-      bump: 50,
-    },
-    pots: {
-      hidden: 0,
-      active: 200,
-      bump: 250,
-    }
+export const DURATION_BLOCKS = {
+  PLAYER_BADGE_INIT: 200,
+  PLAYER_BADGE_SHOW: 200,
+  PLAYER_BADGE_HIDE: 200,
+  PLAYER_BADGE_CLEAN: 150,
 
-  }
+  PLAYER_IMAGE_INIT: 150,
+  PLAYER_IMAGE_STATUS: 150,
+  PLAYER_IMAGE_CLEAN: 150,
+  PLAYER_IMAGE_SHOW: 150,
+  PLAYER_IMAGE_HIDE: 150,
+
+  DEAL_CARDS_OPEN: 150,
+  DEAL_CARDS_SCALE: 75,
+  DEAL_CARDS_HIGHLIGHT: 150,
+  DEAL_CARDS_REMOVE: 75,
+  DEAL_CARDS_RESET: 75,
+  DEAL_CARDS_DEALING: 75,
+
+  TIMING_HIDE: 150,
+
+  DEALER_SHOW: 200,
+  DEALER_HIDE: 200,
+
+  WINNER_START: 0,
+  WINNER_SHOW: 250,
+  WINNER_PARTICLES: 2000,
+  WINNER_HIDE: WINNING_SHOW_DURATION - WINNING_HIDE_DURATION,
+  WINNER_END: WINNING_SHOW_DURATION,
+
+  OPEN_CARDS_HIGHLIGHT: 100,
+  OPEN_CARDS_START: 0,
+  OPEN_CARDS_FLOP_POSITION: 500,
+  OPEN_CARDS_FLOP: 1250,
+  OPEN_CARDS_TURN_POSITION: 1750,
+  OPEN_CARDS_TURN: 2500,
+  OPEN_CARDS_RIVER_POSITION: 3000,
+  OPEN_CARDS_RIVER: 3750,
+  OPEN_CARDS_END: 4250,
+  OPEN_CARDS_RESET_START: 0,
+  OPEN_CARDS_RESET_END: 500,
+
+  MOVE_CHIPS_CHIP_START: 0,
+  MOVE_CHIPS_CHIP_BET: 150,
+  MOVE_CHIPS_CHIP_COLLECTION: 650,
+  MOVE_CHIPS_CHIP_WIN: 1150,
+  MOVE_CHIPS_BUMP_START: 0,
+  MOVE_CHIPS_BUMP_BUMP: 50,
+  MOVE_CHIPS_POTS_HIDDEN: 0,
+  MOVE_CHIPS_POTS_ACTIVE: 200,
+  MOVE_CHIPS_POTS_BUMP: 250,
 }

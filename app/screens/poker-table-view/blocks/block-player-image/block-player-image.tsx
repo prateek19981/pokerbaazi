@@ -218,21 +218,21 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         const prev = meta.status[meta.statusName]
         meta.statusName = statusName
 
-        if (isNumber(time) && time < duration.status) {
+        if (isNumber(time) && time < duration.PLAYER_IMAGE_STATUS) {
           if (time > 0) {
-            current && current.setValue(time / duration.status)
-            prev && prev.setValue(time / duration.status)
+            current && current.setValue(time / duration.PLAYER_IMAGE_STATUS)
+            prev && prev.setValue(time / duration.PLAYER_IMAGE_STATUS)
           }
           const toggle = [
             current && Animated.timing(current, {
               toValue: 1,
-              duration: duration.status - time,
+              duration: duration.PLAYER_IMAGE_STATUS - time,
               easing: Easing.linear,
               useNativeDriver: true
             }),
             prev && Animated.timing(prev, {
               toValue: 0,
-              duration: duration.status - time,
+              duration: duration.PLAYER_IMAGE_STATUS - time,
               useNativeDriver: true,
               easing: Easing.linear
             }),
@@ -257,13 +257,13 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }
 
     const clean = (time) => {
-      if (isNumber(time) && time < duration.clean) {
+      if (isNumber(time) && time < duration.PLAYER_IMAGE_CLEAN) {
         animationRequests.create('hide', () => {
-          const start = 1 - (time / duration.clean)
+          const start = 1 - (time / duration.PLAYER_IMAGE_CLEAN)
           time > 0 && visibleAction.setValue(start)
           Animated.timing(visibleAction, {
             toValue: 0,
-            duration: duration.clean - time,
+            duration: duration.PLAYER_IMAGE_CLEAN - time,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
@@ -291,13 +291,13 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       InteractionManager.runAfterInteractions(() => {
         setUsers(newUsers)
       })
-      if (isNumber(time) && time < duration.init) {
+      if (isNumber(time) && time < duration.PLAYER_IMAGE_INIT) {
         onInitAnimationStart && onInitAnimationStart()
-        time > 0 && visibleAll.setValue(time / duration.init)
+        time > 0 && visibleAll.setValue(time / duration.PLAYER_IMAGE_INIT)
         animationRequests.create('init', () => {
           Animated.timing(visibleAll, {
             toValue: 1,
-            duration: duration.init - time,
+            duration: duration.PLAYER_IMAGE_INIT - time,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
@@ -319,12 +319,12 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         InteractionManager.runAfterInteractions(() => {
           setUsers(newUsers)
         })
-        if (isNumber(time) && time < duration.show) {
+        if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
           animationRequests.create('show', () => {
-            time > 0 && meta.visible.setValue(time / duration.show)
+            time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
             Animated.timing(meta.visible, {
               toValue: 1,
-              duration: duration.show - time,
+              duration: duration.PLAYER_IMAGE_SHOW - time,
               useNativeDriver: true,
               easing: Easing.linear,
             }).start(() => {
@@ -342,14 +342,14 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       const newUsers = [...users]
       const meta = metadata[seatId]
       if (meta) {
-        if (isNumber(time) && time < duration.hide) {
-          const start = 1 - (time / duration.hide)
+        if (isNumber(time) && time < duration.PLAYER_IMAGE_HIDE) {
+          const start = 1 - (time / duration.PLAYER_IMAGE_HIDE)
           time > 0 && meta.visible.setValue(start)
           onHideAnimationStart && onHideAnimationStart()
           animationRequests.create('hide', () => {
             Animated.timing(meta.visible, {
               toValue: 0,
-              duration: duration.hide - time,
+              duration: duration.PLAYER_IMAGE_HIDE - time,
               useNativeDriver: true,
               easing: Easing.linear,
             }).start(() => {

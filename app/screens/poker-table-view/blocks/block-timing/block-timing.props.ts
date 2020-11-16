@@ -6,7 +6,7 @@ export interface BlockTimingRef {
     show: (time: number, seatId: number, seconds: number) => void
 }
 interface Duration {
-    hide: number
+    [key: string]: number,
 }
 
 export interface BlockTimingProps {

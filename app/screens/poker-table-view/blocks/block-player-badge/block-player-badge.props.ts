@@ -19,10 +19,7 @@ export interface AnimatedPlayerBadgeRef {
 }
 
 interface Duration {
-    init: number,
-    show: number,
-    hide: number,
-    clean: number
+    [key: string]: number,
 }
 
 export interface AnimationPlayerBadgeProps {

@@ -10,17 +10,7 @@ export interface OpenCardsRef{
 }
 
 interface Duration {
-    highlight: number,
-    start: number,
-    flopPosition: number,
-    flop: number,
-    turnPosition: number,
-    turn: number,
-    riverPosition: number,
-    river: number,
-    end: number,
-    resetStart: number,
-    resetEnd: number,
+    [key: string]: number,
 }
 
 export interface OpenCardsProps {

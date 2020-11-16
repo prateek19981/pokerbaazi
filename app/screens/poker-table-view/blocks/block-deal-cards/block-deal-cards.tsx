@@ -210,12 +210,12 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
         if (seat && cards.length > 0) {
           isCurrentUser && seat.isCurrentUser.setValue(1)
-          if (isNumber(time) && time < duration.scale) {
-            time > 0 && seat.open.setValue(time / duration.scale / 0.5)
+          if (isNumber(time) && time < duration.DEAL_CARDS_SCALE) {
+            time > 0 && seat.open.setValue(time / duration.DEAL_CARDS_SCALE / 0.5)
             scaleAnims.push(
               Animated.timing(seat.open, {
                 toValue: 0.5,
-                duration: duration.scale - time,
+                duration: duration.DEAL_CARDS_SCALE - time,
                 useNativeDriver: true,
                 easing: Easing.linear,
               }),
@@ -224,7 +224,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             seat.open.setValue(0.5)
           }
 
-          const durationCards = duration.open + (duration.open - time)
+          const durationCards = duration.DEAL_CARDS_OPEN + (duration.DEAL_CARDS_OPEN - time)
 
           if (isNumber(time) && time < durationCards) {
             time > 0 && seat.open.setValue(time / durationCards)
@@ -278,13 +278,13 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           }
         })
       })
-      if (isNumber(time) && time < duration.highlight) {
+      if (isNumber(time) && time < duration.DEAL_CARDS_HIGHLIGHT) {
         onHighlightAnimationStart && onHighlightAnimationStart()
         animationRequests.create('status', () => {
-          time > 0 && highlightAll.setValue(time / duration.highlight)
+          time > 0 && highlightAll.setValue(time / duration.DEAL_CARDS_HIGHLIGHT)
           Animated.timing(highlightAll, {
             toValue: 1,
-            duration: duration.highlight - time,
+            duration: duration.DEAL_CARDS_HIGHLIGHT - time,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => onHighlightAnimationEnd && onHighlightAnimationEnd())
@@ -302,15 +302,15 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       if (!seats[seatId]) {
         return null
       }
-      if (isNumber(time) && time < duration.remove) {
+      if (isNumber(time) && time < duration.DEAL_CARDS_REMOVE) {
         onRemoveAnimationStart && onRemoveAnimationStart()
         animationRequests.create('removeCards', () => {
-          const start = 1 - (time / duration.remove)
+          const start = 1 - (time / duration.DEAL_CARDS_REMOVE)
           time > 0 && seat.visible.setValue(start)
 
           Animated.timing(seat.visible, {
             toValue: 0,
-            duration: duration.remove - time,
+            duration: duration.DEAL_CARDS_REMOVE - time,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
@@ -331,7 +331,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       animationRequests.create('resetCards', () => {
         Animated.timing(visibleToggle, {
           toValue: 0,
-          duration: duration.reset - time,
+          duration: duration.DEAL_CARDS_RESET - time,
           useNativeDriver: true,
           easing: Easing.linear
         }).start(() => {
@@ -354,7 +354,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         return null
       }
       const cardsCount = seatIndices.length * points.numberOfCards
-      const durationCards = duration.dealing * cardsCount
+      const durationCards = duration.DEAL_CARDS_DEALING * cardsCount
       dealingStatus.current = 1
       visibleCount.setValue(cardsCount === 0 ? 1 : cardsCount)
       visibleToggle.setValue(1)

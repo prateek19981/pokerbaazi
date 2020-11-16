@@ -35,12 +35,12 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
     toggleRef.current = (toggleRef.current && 3 - toggleRef.current) || 1
     points.shiftPoint(seatId, points.dealer[toggleRef.current - 1])
     onShowAnimationStart && onShowAnimationStart()
-    if (isNumber(time) && time < duration.show) {
+    if (isNumber(time) && time < duration.DEALER_SHOW) {
       animationRequests.create('show', () => {
-        dealer.setValue(toggleRef.current - (1 - (time / duration.show)))
+        dealer.setValue(toggleRef.current - (1 - (time / duration.DEALER_SHOW)))
         Animated.timing(dealer, {
           toValue: toggleRef.current,
-          duration: duration.show - time,
+          duration: duration.DEALER_SHOW - time,
           useNativeDriver: true,
         }).start(() => {
           animationRequests.clear('status')
@@ -55,17 +55,17 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
   const hide = (time) => {
     const toggle = toggleRef.current <= 1 ? 0 : 3
     onHideAnimationStart && onHideAnimationStart()
-    if (isNumber(time) && time < duration.hide) {
+    if (isNumber(time) && time < duration.DEALER_HIDE) {
       if (toggleRef.current !== toggle) {
         animationRequests.create('hide', () => {
           dealer.setValue(
             toggle <= 1
-              ? (time / duration.hide)
-              : (toggle - (1 - (time / duration.hide)))
+              ? (time / duration.DEALER_HIDE)
+              : (toggle - (1 - (time / duration.DEALER_HIDE)))
           )
           Animated.timing(dealer, {
             toValue: toggle,
-            duration: duration.hide - time,
+            duration: duration.DEALER_HIDE - time,
             useNativeDriver: true,
           }).start(() => {
             animationRequests.clear('status')
