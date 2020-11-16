@@ -18,31 +18,20 @@ export const useGameEvents = (table, points, blocks) => {
     }, timeout)
   }, [table])
 
-  const isSelectedBB = async () => {
-    const data = await store.PokerTables.loadTableSettings()
-    if (data) {
-      return data.listSwitchItems[1].isSelected
-    } else {
-      return false
-    }
-  }
-
   const handleMain = useCallback((event, params) => {
 
     const time = Date.now() - params.timestamp
 
     if (event === 'table-init') {
       setTimeout(() => {
-        const { openCards, gameChips, userSeatId, userCards, gameTotalPotAmount, gameSplitPots, userSeats } = params
+        const { openCards, gameChips, userSeatId, userCards, gameTotalPotAmount, gamePots, userSeats } = params
         // 1. Update static (non-animated) table state (images, badges, D-icon, open cards, total pot, bank)
         // 2. Winner animation (if relevant)
         // 3. Spinner animation (if relevant)
 
         // >>>>>> User Badge, Image, Label
-        isSelectedBB().then((isSelected: boolean) => {
-          blocks.playerBadge.current.init(null, userSeats, isSelected, table.bigBlind)
-          blocks.playerImage.current.init(null, userSeats)
-        })
+        blocks.playerBadge.current.init(null, userSeats, store.PokerTables.isBBSelected, table.bigBlind)
+        blocks.playerImage.current.init(null, userSeats)
 
         // >>>>>> Open Cards Table
         if (openCards.length > 0) {
@@ -61,8 +50,8 @@ export const useGameEvents = (table, points, blocks) => {
         blocks.dealCards.current.dealCards(null, seatIndices, userOpenCards)
 
         // >>>>>> Pot
-        if (gameSplitPots.length) {
-          blocks.moveChips.current.updatePotsAmounts(null, gameSplitPots)
+        if (gamePots.length) {
+          blocks.moveChips.current.updatePotsAmounts(null, gamePots)
         }
 
         if (gameTotalPotAmount) {
@@ -78,7 +67,9 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-spinner' && params.spinnerInfo) {
+
       blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
+
       if (params.spinnerInfo.timerName === 'ExtraTime') {
         blocks.playerBadge.current.status(time, params.spinnerInfo.seatId, 'extraTime')
       }
@@ -90,7 +81,9 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-winner' && params.winnerInfo.length > 0) {
+
       blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
+
     }
 
     if (event === 'table-user-action') {
@@ -107,15 +100,12 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-bet-chips') {
-      isSelectedBB().then((isSelected: boolean) => {
-        blocks.playerBadge.current.balance([{
-          seatId: params.turnSeatId, balance: params.balance,
-        }], isSelected, table.bigBlind)
-        blocks.moveChips.current.betChips(0, [
-          { seatId: params.turnSeatId, amount: params.betAmount },
-        ])
-      })
-
+      blocks.playerBadge.current.balance([{
+        seatId: params.turnSeatId, balance: params.balance,
+      }], store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.moveChips.current.betChips(0, [
+        { seatId: params.turnSeatId, amount: params.betAmount },
+      ])
     }
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])

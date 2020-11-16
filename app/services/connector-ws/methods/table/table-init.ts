@@ -81,16 +81,6 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
       }
     }
 
-    // for (const user of userInfoRit) {
-    //   if (playerId === this.parseInt(user.userId)) {
-    //     return {
-    //       seatId: this.parseInt(user.tableIndex),
-    //       balance: this.parseFloat(userInfo.tempBetBalance),
-    //       userCards: getFormattedCards.call(this, this.parseString(user.playersCards))
-    //     }
-    //   }
-    // }
-
     return { }
   }
 
@@ -309,18 +299,88 @@ function getSitOutInfo(this: TableConnector, response: any) {
   return { }
 }
 
-function getUserCardsInfo(this: TableConnector, response: any) {
-  const source = response.classObj
+// function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any) {
+//   const source = response.classObj
+//   const result = []
+//
+//   if (source.spectators && source.spectators.details) {
+//     const userInfo: any = Object.values(source.spectators.details)
+//     for (const user of userInfo) {
+//       if (!this.parseBool(user.userFold) && !this.parseBool(user.isSitOut) && this.parseBool(user.playersCards) && this.parseInt(user.tableIndex) >= 0) {
+//         result[parseInt(user.tableIndex)] = getFormattedCards.call(this, this.parseString(user.playersCards))
+//       }
+//     }
+//   }
+//
+//   return result
+// }
+
+function getAutoMuckCardsInfo(this: TableConnector, response: any) {
+  const source = response.classObj.winnerResponse
   const result = []
 
-  if (source.spectators && source.spectators.details) {
-    const userInfo: any = Object.values(source.spectators.details)
-    for (const user of userInfo) {
-      if (!this.parseBool(user.userFold) && !this.parseBool(user.isSitOut) && this.parseBool(user.playersCards) && this.parseInt(user.tableIndex) >= 0) {
-        result[parseInt(user.tableIndex)] = getFormattedCards.call(this, this.parseString(user.playersCards))
-      }
+  const winningUserIds = getWinningUserIds.call(this, this.parseString(source.userId), this.parseString(source.userIdRit))
+  const userInfo: any = union(Object.values(source.otherDetails) || [], Object.values(source.otherDetailsRit) || [])
+
+  for (const user of userInfo) {
+    if (this.parseInt(user.autoMuck) === 0 && winningUserIds.indexOf(this.parseString(user.userId)) === -1) {
+      result.push({
+        seatId: this.parseInt(user.tableIndex),
+        cards: getFormattedCards.call(this, this.parseString(user.playersCards))
+      })
     }
   }
+
+  return result
+}
+
+function getSeatIdInfo(this: TableConnector, playerId: number, response: any) {
+  const source = response.classObj.winnerResponse
+
+  if (source.otherDetails || source.otherDetailsRit) {
+    const userInfo: any = union(Object.values(source.otherDetails) || [], Object.values(source.otherDetailsRit) || [])
+
+    for (const user of userInfo) {
+      if (playerId === this.parseInt(user.userId)) {
+        return { seatId: this.parseInt(user.tableIndex) }
+      }
+    }
+
+    return -1
+  }
+
+  return -1
+}
+
+function getUserShowCardsInfo(this: TableConnector, response: any) {
+  const source = response.classObj.winnerResponse
+  const result = []
+
+  if (source.showCardDetails) {
+    return Object.entries(source.showCardDetails).map(user => ({
+      seatId: getSeatIdInfo.call(this, this.parseInt(user[0]), response),
+      cards: getFormattedCards.call(this, this.parseString(user[1]))
+    }))
+  }
+
+  return result
+}
+
+function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any) {
+  const result = []
+
+  const autoMuckCards = getAutoMuckCardsInfo.call(this, response)
+  const showCards = getUserShowCardsInfo.call(this, response)
+
+  winnerInfo.forEach(winner => {
+    result.push({
+      seatId: this.parseInt(winner.seatId),
+      cards: winner.userCards
+    })
+  })
+
+  result.push(...autoMuckCards)
+  result.push(...showCards)
 
   return result
 }
@@ -362,7 +422,7 @@ function getGameChipsInfo(this: TableConnector, response: any) {
 
 function getWinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { winnerInfo: [], timestamp: 0 }
+  const result = { winnerInfo: [], userCards: [], timestamp: 0 }
 
   if (source.winnerResponse) {
     const winnerInfo = source.winnerResponse
@@ -379,6 +439,9 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
       return { seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards, winnerHand }
     }))
+
+    const userCards = getUserCardsInfo.call(this, result.winnerInfo, response)
+    result.userCards = userCards
   }
 
   result.timestamp = source.timestamp
@@ -428,11 +491,11 @@ function processInitDetails(this: TableConnector, response: any) {
   const uiState: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
-  const gameSplitPots = getSplitPotsInfo.call(this, response)
+  const gamePots = getSplitPotsInfo.call(this, response)
   const userSeats = getUserSeatInfo.call(this, response)
   const userNotes = getUserNotesInfo.call(this, response)
   const openCards = getOpenCardsInfo.call(this, response)
-  const userCards = getUserCardsInfo.call(this, response)
+  // const userCards = getUserCardsInfo.call(this, response)
   const gameChips = getGameChipsInfo.call(this, response)
   const flopState = getFlopStateInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
@@ -471,7 +534,7 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.dealSeatId = dealSeatId
   gameState.turnSeatId = gameSpinner.spinnerInfo.turnSeatId
   gameState.openCards = openCards
-  gameState.userCards = userCards
+  // gameState.userCards = userCards
   gameState.gameNumberOfSeats = gameNumberOfSeats
   gameState.gameNumberOfCards = gameNumberOfCards
   gameState.userSeats = userSeats
@@ -487,7 +550,7 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.showRitCheckbox = showRitCheckbox
   gameState.showStraddleCheckbox = showStraddleCheckbox
   gameState.gameTotalPotAmount = gameTotalPotAmount
-  gameState.gameSplitPots = gameSplitPots
+  gameState.gamePots = gamePots
   gameState.waitingList = waitingList
   gameState.sitOutOptions = sitOutOptions
   gameState.timestamp = response.classObj.timestamp

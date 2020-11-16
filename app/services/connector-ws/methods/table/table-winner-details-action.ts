@@ -91,30 +91,6 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
   return { }
 }
 
-function getWinnerInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-  const result = { winnerInfo: [], timestamp: 0 }
-
-  const winnerInfo = []
-  const winningUserId = getWinningUserIds.call(this, this.parseString(source.userId), this.parseString(source.userIdRit))
-
-  result.winnerInfo.push(...winningUserId.map((userId, index) => {
-    const { seatId, balance, userCards } = getUserInfo.call(this, this.parseInt(userId), source)
-    const winnerHand = getWinType.call(this, source)
-    const winnerProfit = getConcatenatedRitValues.call(this, this.parseString(source.gameProfit), this.parseString(source.gameProfitRit), index)
-    const winnerAmount = getConcatenatedRitValues.call(this, this.parseString(source.winAmountNoRake), this.parseString(source.winAmountNoRakeRit), index)
-
-    const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCards))
-    const winCards = getFormattedCards.call(this, this.parseString(source.dealerCards))
-
-    return { seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards, winnerHand }
-  }))
-
-  result.timestamp = source.timestamp
-
-  return result
-}
-
 function getAutoMuckCards(this: TableConnector, response: any) {
   const source = response.classObj
   const result = []
@@ -166,18 +142,17 @@ function getUserShowCards(this: TableConnector, response: any) {
   return result
 }
 
-function getOpenCardsInfo(this: TableConnector, response: any) {
+function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any) {
   const source = response.classObj
   const result = []
 
   const autoMuckCards = getAutoMuckCards.call(this, response)
   const showCards = getUserShowCards.call(this, response)
-  const { winnerInfo } = getWinnerInfo.call(this, response)
 
   winnerInfo.forEach(winner => {
     result.push({
       seatId: this.parseInt(winner.seatId),
-      cards: [...winner.userCards, ...winner.winCards],
+      cards: winner.userCards
     })
   })
 
@@ -187,17 +162,42 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getWinnerInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { winnerInfo: [], userCards: [], timestamp: 0 }
+
+  const winningUserId = getWinningUserIds.call(this, this.parseString(source.userId), this.parseString(source.userIdRit))
+
+  result.winnerInfo.push(...winningUserId.map((userId, index) => {
+    const { seatId, balance, userCards } = getUserInfo.call(this, this.parseInt(userId), source)
+    const winnerHand = getWinType.call(this, source)
+    const winnerProfit = getConcatenatedRitValues.call(this, this.parseString(source.gameProfit), this.parseString(source.gameProfitRit), index)
+    const winnerAmount = getConcatenatedRitValues.call(this, this.parseString(source.winAmountNoRake), this.parseString(source.winAmountNoRakeRit), index)
+
+    const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCards))
+    const winCards = getFormattedCards.call(this, this.parseString(source.dealerCards))
+
+    return { seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards, winnerHand }
+  }))
+
+  const userCards = getUserCardsInfo.call(this, result.winnerInfo, response)
+
+  result.userCards = userCards
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 // Here we show winner animation.
 
 function processWinnerDetails(this: TableConnector, response: any) {
 
-  const gameState: any = { }
+  // const gameState: any = { }
 
   const gameWinner = getWinnerInfo.call(this, response)
-  const userCards = getOpenCardsInfo.call(this, response)
 
-  gameState.userCards = userCards
-  gameState.timestamp = response.classObj.timestamp
+  // gameState.userCards = userCards
+  // gameState.timestamp = response.classObj.timestamp
 
   // this.fireEvent('table-auto-user-cards', gameState)
 

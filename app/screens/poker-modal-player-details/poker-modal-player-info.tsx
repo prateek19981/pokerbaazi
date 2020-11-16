@@ -171,12 +171,7 @@ export const PlayerInfo = memo(
               activeOpacity={1}
               style={[styles.ColorTag, { backgroundColor: colour }]}
             >
-              <Image
-                ref={ref => {
-                  colorRefs[index] = ref
-                }}
-                source={colorTickGameTable}
-              />
+              <Image ref={ref => { colorRefs[index] = ref }} source={colorTickGameTable} style={styles.ColorTickImage}/>
             </TouchableOpacity>
           )
         })}
@@ -185,13 +180,7 @@ export const PlayerInfo = memo(
 
     const renderItem = ({ item, index }) => (
       <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => smileyHandler(item.id, index)} onFocus={(e) => {}}>
-        <Image
-          ref={ref => {
-            lottiesRef[index] = ref
-          }}
-          style={styles.LottieIcon}
-          source={item.image}
-        />
+        <Image ref={ref => { lottiesRef[index] = ref }} style={styles.LottieIcon} source={item.image} />
       </TouchableOpacity>
     )
 

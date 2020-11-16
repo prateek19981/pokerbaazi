@@ -42,17 +42,18 @@ async function getUserTopUpAvailability(this: TableConnector, seatId, override) 
       override: override,
       sessionId: session.SESSION_ID,
     }, [{
-      triggerAction: 'topUpLoadResponse',
+      triggerAction: 'TopUpLoadResponse',
       processMethod: processTopUpAvailability
     }]
   )
 
+  return response
 }
 
 export default {
   requestMethod: getUserTopUpAvailability,
   responseHandlers: [{
-    triggerAction: 'topUpLoadResponse',
+    triggerAction: 'TopUpLoadResponse',
     processMethod: processAutoTopUpAvailability
   }]
 }

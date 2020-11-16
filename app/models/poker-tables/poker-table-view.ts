@@ -202,8 +202,8 @@ const pokerTableGameState = (self) => ({
   /** @param waitingList: {PokerTableWaitingListDetailsModel[]} */
   waitingList: [],
 
-  /** @param gameSplitPots: {types.integer[]} */
-  gameSplitPots: [], // types.array(types.integer)
+  /** @param gamePots: {types.integer[]} */
+  gamePots: [], // types.array(types.integer)
 
   // Game state (core params)
   /** @param userNotes: {PokerTableUserSeatModel[]} */
@@ -399,6 +399,19 @@ const pokerTableUpdateMain = (self) => ({
 
     } else if (event === 'table-show-chat-message' || event === 'table-auto-show-chat-message') {
       self.chatHistory = [...self.chatHistory, params.chatMessageDetails]
+    } else if (event === 'table-winner') {
+      const { userCards } = params
+
+      if (userCards.length) {
+        userCards.forEach(cardsInfo => {
+          self.userSeats.forEach((user, index) => {
+            if (user.seatId === cardsInfo.seatId) {
+              self.userSeats[index].cards = cardsInfo.cards
+            }
+          })
+        })
+      }
+
     }
 
     if (event === 'table-ui') {
@@ -407,6 +420,12 @@ const pokerTableUpdateMain = (self) => ({
 
     }
 
+  },
+
+  updateModel(data) {
+    if (data) {
+      Object.keys(data).forEach(key => { self[key] = data[key] })
+    }
   },
 
 })
@@ -434,7 +453,7 @@ const pokerTableViews = (self) => ({
   },
 
   get tableTabCards() {
-    return self.userCards && self.userCards.length && self.userInGame ? self.userCards[self.seatId] : null
+    return self.userInGame ? self.userSeats.find(user => user.seatId === self.userSeatId).cards : null
   },
 
   get tableTabTimer() {

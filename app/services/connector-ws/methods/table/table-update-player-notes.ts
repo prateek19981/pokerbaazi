@@ -47,6 +47,8 @@ async function updatePlayerNotes(this: TableConnector, userName, message, color,
       processMethod: processPlayerNotes
     }]
   )
+
+  return response
 }
 
 export default {

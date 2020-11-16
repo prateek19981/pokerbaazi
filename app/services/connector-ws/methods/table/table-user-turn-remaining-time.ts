@@ -17,7 +17,7 @@ function getTurnInfo(this: TableConnector, response: any) {
   const result: any = { }
 
   if (source.playing && source.showList) {
-    const actionList = response.showList
+    const actionList = source.showList
     result.callAmount = this.parseFloat(source.callAmount)
     result.fold = this.parseBool(actionList.fold)
     result.check = this.parseBool(actionList.check)

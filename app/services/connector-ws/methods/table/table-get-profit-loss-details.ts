@@ -31,7 +31,7 @@ async function getProfitLossDetails(this: TableConnector) {
     }
   )
 
-  processUserProfitLossDetails.call(this, response)
+  return processUserProfitLossDetails.call(this, response)
 }
 
 export default {

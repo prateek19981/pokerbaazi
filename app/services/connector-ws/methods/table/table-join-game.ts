@@ -97,7 +97,7 @@ async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
     }
   )
 
-  processUserJoinGame.call(this, response)
+  return processUserJoinGame.call(this, response)
 }
 
 export default {

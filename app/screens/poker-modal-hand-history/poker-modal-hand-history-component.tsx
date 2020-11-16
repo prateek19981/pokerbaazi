@@ -1,14 +1,5 @@
 import * as React from 'react'
-import {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from 'react'
+import { forwardRef, FunctionComponent as Component, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { Text, TouchableOpacity, View, TextInput, ActivityIndicator, StyleSheet } from 'react-native'
 import { Button } from 'react-native-elements'
 import { observer } from 'mobx-react-lite'

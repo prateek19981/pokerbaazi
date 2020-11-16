@@ -127,7 +127,8 @@ async function reserveSeat(this: TableConnector, seatId, reserve) {
       sessionId: session.SESSION_ID,
     }
   )
-  processReserveSeatAction.call(this, response)
+
+  return getReservedSeatDetails.call(this, response)
 }
 
 export default {
