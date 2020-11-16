@@ -47,7 +47,7 @@ const CancelButton = (props) => {
 
 export const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatProps, ref) => {
-    const { onModalHide, onSendPress, chatMessageDetails } = props
+    const { onModalHide, onSendPress, chatHistory } = props
     const optionSheetRef = useRef(null)
     const actionSheetRef = useRef(null)
     const inputText = useRef('')
@@ -144,9 +144,9 @@ export const PokerModalChatComponent = memo(
       if (item.userId !== userId) {
         return (
           <View style={styles.FlatListItemContainer}>
-            <IconAvatar icon={getAvatarIcon(item.avatarNumber)} style={styles.AvatarStyle} />
+            <IconAvatar icon={getAvatarIcon(item.avatarId)} style={styles.AvatarStyle} />
             <View style={[styles.BalloonSelf, { backgroundColor: colors.palette.gray39 }]}>
-              <Text style={{ color: colors.palette.white20 }}>{item.userName}</Text>
+              <Text style={{ color: colors.palette.white20 }}>{item.username}</Text>
               <Text style={styles.ChatText}>{item.message}</Text>
               <View style={[styles.ArrowContainer, styles.ArrowLeftContainer]}>
                 <View style={styles.ArrowLeft} />
@@ -186,11 +186,11 @@ export const PokerModalChatComponent = memo(
           <FlatList
             ref={chatList}
             style={styles.FlatList}
-            data={chatMessageDetails}
+            data={chatHistory}
             renderItem={renderItem}
             onContentSizeChange={chatScrollToEnd}
             onLayout={chatScrollToEnd}
-            keyExtractor={(item, index) => item.userName + index}
+            keyExtractor={(item, index) => item.username + index}
           />
           <Animated.View style={[styles.BottomView, { transform: [{ translateY }] }]}>
             <View style={styles.ChatActionContainer}>
@@ -263,5 +263,5 @@ export const PokerModalChatComponent = memo(
       </SwipeModal>
     )
   }),
-  (prv, next) => prv.chatMessageDetails.length === next.chatMessageDetails.length && prv.tableId === next.tableId
+  (prv, next) => prv.chatHistory.length === next.chatHistory.length && prv.tableId === next.tableId
 )

@@ -1,6 +1,6 @@
 export interface PokerModalChatProps {
   onModalHide: any,
-  chatMessageDetails: any
+  chatHistory: any
   onSendPress: any
   tableId: any
 }

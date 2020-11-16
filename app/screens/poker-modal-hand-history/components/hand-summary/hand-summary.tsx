@@ -8,26 +8,17 @@ import { convertNumberToCommasKLC } from '@utils'
 import { ScrollView } from 'react-native-gesture-handler'
 
 export interface HandSummaryProps {
-  handStrengthDetailsRef?: any
+  handHistoryRef?: any
 }
 
 export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
-  const [handID, setHandID] = useState('')
-  const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [] } = props.handStrengthDetailsRef.current?.[handID] || {}
+  const [handIndex, setHandIndex] = useState(-1)
+  const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [] } = props.handHistoryRef.current[handIndex] || {}
   const noRecordAvailable = useRef(null)
-  const updateHandID = useRef((id) => {
-    setHandID(id)
-  }).current
+  const updateHandIndex = useRef((index) => { setHandIndex(index) }).current
 
-  const setNoRecordAvailable = (bool) => {
-    noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' })
-  }
-
-  useImperativeHandle(ref, () => ({
-    updateHandID,
-    currentHandID: handID,
-    setNoRecordAvailable
-  }))
+  const setNoRecordAvailable = (bool) => { noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' }) }
+  useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
   return (
     <ScrollView style={styles.ScrollView}>
@@ -55,7 +46,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
               </View>
             </View>
             <View style={styles.RightHeaderBox}>
-              <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(+totalPot)}</Text>
+              <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot)}</Text>
               <Text style={styles.TotalPotText}>Total Pot</Text>
             </View>
           </View>
@@ -66,14 +57,14 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
               <View style={styles.ItemLeftBox} >
                 <View style={styles.PlayerNameContainer}>
                   <View style={styles.HandTypeContainer}>
-                    <Text style={styles.PositionText}>{item.playerPosition}</Text>
+                    <Text style={styles.PositionText}>{item.userPosition}</Text>
                   </View>
                   <Text numberOfLines={1} style={styles.ItemText}>{item.username}</Text>
                 </View>
                 <HoleCards holeCards={item.holeCards}/>
               </View>
               <View style={styles.ItemRightBox}>
-                <Text style={[styles.PointText, +item.winnings < -1 ? styles.RedText : styles.GreenText]}>{`${+item.winnings >= 0 ? '+' : '-'}`}{convertNumberToCommasKLC(Math.abs(+item.winnings))}</Text>
+                <Text style={[styles.PointText, +item.winnings < -1 ? styles.RedText : styles.GreenText]}>{`${item.winningAmount >= 0 ? '+' : '-'}`}{convertNumberToCommasKLC(Math.abs(item.winningAmount))}</Text>
                 <Text style={styles.WinTypeText}>{item.winType}</Text>
               </View>
             </View>

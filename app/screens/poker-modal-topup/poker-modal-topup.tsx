@@ -14,7 +14,7 @@ const PokerModalTopupInternal: Component = observer(() => {
 
   const table = store.PokerTables.getActiveTable()
   const { topUpLoad, balance, minBuyIn, maxBuyIn, topUpAvailabilityMessage, topUpMessageStatus } = table || {}
-  const isVisible = store.PokerTables.showTopup
+  const isVisible = store.PokerTables.showTopup.isVisible
 
   useEffect(() => {
     if (balance || balance === 0) topUpModalRef.current.setBalance(balance)
@@ -70,7 +70,12 @@ const PokerModalTopupInternal: Component = observer(() => {
     [table, isVisible],
   )
 
-  return <PokerModalTopupComponent ref={topUpModalRef} overrideTopUp={overrideTopUp} onPressTopUp={onPressTopUp} />
+  return (
+    <PokerModalTopupComponent
+      ref={topUpModalRef}
+      overrideTopUp={overrideTopUp}
+      onPressTopUp={onPressTopUp} />
+  )
 })
 
 export const PokerModalTopup = memo(PokerModalTopupInternal)

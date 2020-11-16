@@ -16,18 +16,20 @@ Image.resolveAssetSource(sliderThumb)
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
   onPressTopUp: (arg) => void
+  gameBigBlind: number
+  gameSmallBlind: number
+  gameTitle: string
 }
 
 const activeOpacity = 0.6
 
 export const PokerModalTopupComponent = memo(
   forwardRef((props: PokerModalTopUpProps, ref) => {
-    const { overrideTopUp, onPressTopUp } = props
+    const { overrideTopUp, onPressTopUp, gameBigBlind, gameSmallBlind, gameTitle } = props
 
     const store = useStores()
     const navigation = useNavigation()
     const table = store.PokerTables.getActiveTable()
-    const { smallBlind, bigBlind, gameTitle } = table || {}
 
     const topUpRef = useRef(null)
     const inputRef = useRef<TextInput>(null)
@@ -169,7 +171,7 @@ export const PokerModalTopupComponent = memo(
               <View style={styles.TitleContainer}>
                 <Image source={chips} />
                 <Text style={styles.Title}>
-                  {smallBlind}/{bigBlind}
+                  {gameSmallBlind}/{gameBigBlind}
                   ({gameTitle})
                 </Text>
               </View>
@@ -216,13 +218,13 @@ export const PokerModalTopupComponent = memo(
                   type={'value'}
                   // sliderMin={topUpData.minBuyIn || 0}
                   // sliderMax={topUpData.maxBuyIn || 1}
-                  step={bigBlind}
+                  step={gameBigBlind || 1}
                   handleSize={20}
                   barWidth={10}
                   snapping={true}
                   activeColor={colors.palette.black27}
                   inActiveColor={colors.palette.yellow42}
-                  value={parseInt(topUpData.sliderContent)}
+                  value={+topUpData.sliderContent}
                   onValueChange={setSliderValue}
                   debounceDelay={16}
                 />
@@ -236,7 +238,7 @@ export const PokerModalTopupComponent = memo(
                 <TouchableOpacity
                   activeOpacity={activeOpacity}
                   style={styles.TopUpButton}
-                  onPress={() => onPressTopUp(parseInt(topUpData.sliderContent))}
+                  onPress={() => onPressTopUp(+topUpData.sliderContent)}
                 >
                   <Text style={styles.TopUpButtonText}>Top-up</Text>
                 </TouchableOpacity>

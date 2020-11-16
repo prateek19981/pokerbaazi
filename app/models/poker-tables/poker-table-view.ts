@@ -25,7 +25,8 @@ const PokerTableHandHistoryPlayerDetails = types.model({
   winType: types.string,
   cardFlip: types.boolean,
   userCards: types.array(types.string),
-  userPosition: types.string
+  userPosition: types.string,
+  holeCards: types.array(types.string),
 })
 
 const PokerTableHandHistoryUserAction = types.model({
@@ -52,7 +53,7 @@ const PokerTableHandHistoryItemModel = types.model({
   communityCardsRIT: types.array(types.string),
   playerDetails: types.array(PokerTableHandHistoryPlayerDetails),
   roundDetails: PokerTableHandHistoryRoundDetails,
-  timestamp: types.integer,
+  totalPot: types.integer
 })
 
 const PokerTableUserNoteModel = types.model({
@@ -247,10 +248,16 @@ const pokerTableGameState = (self) => ({
   dealSeatId: -1,
 
   /** @param flopState: {types.string} */
-  flopState: types.string,
+  flopState: '',
+
+  /** @param userStake: {types.number} */
+  userStake: 0,
 
   /** @param reserveSeatMessage: {types.string} */
-  reserveSeatMessage: types.string,
+  reserveSeatMessage: '',
+
+  /** @param reserveTimer: {types.number} */
+  reserveSeatTimer: 0,
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
@@ -390,9 +397,8 @@ const pokerTableUpdateMain = (self) => ({
 
     if (event === 'table-init') {
 
-      // self.gameNumberOfSeats = params.gameNumberOfSeats
-      // self.gameNumberOfCards = params.gameNumberOfCards
-
+    } else if (event === 'table-show-chat-message' || event === 'table-auto-show-chat-message') {
+      self.chatHistory = [...self.chatHistory, params.chatMessageDetails]
     }
 
     if (event === 'table-ui') {

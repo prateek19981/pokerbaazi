@@ -1,5 +1,5 @@
 export interface PokerModalHandHistoryComponentProps {
-  handStrengthDetails: any
+  handHistory: any
   smallBlind: any
   bigBlind: any
 }

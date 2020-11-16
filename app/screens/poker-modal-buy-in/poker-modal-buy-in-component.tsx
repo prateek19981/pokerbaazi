@@ -17,12 +17,10 @@ const items = [{ name: 'Auto Top-up', isActive: false, }, { name: 'Auto Re-buy',
 
 export const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
-    const { resetTimer, unReserveSeat, joinGame } = props
+    const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameTitle } = props
     const store = useStores()
     const navigation = useNavigation()
 
-    const table = store.PokerTables.getActiveTable()
-    const { smallBlind, bigBlind, gameTitle } = table || {}
     const buyInData = useRef({
       minBuyIn: 0,
       maxBuyIn: 0,
@@ -173,7 +171,7 @@ export const PokerModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
-      if (table && buyInData.reserveTimer) {
+      if (buyInData.reserveTimer) {
         resetTimer()
         await unReserveSeat()
         setSliderContent(buyInData.maxBuyIn)
@@ -200,7 +198,7 @@ export const PokerModalBuyInComponent = memo(
               <View style={styles.TitleContainer}>
                 <Image source={chips} />
                 <Text style={styles.Title}>
-                  {smallBlind}/{bigBlind}
+                  {`${gameSmallBlind}/${gameBigBlind} `}
                   ({gameTitle})
                 </Text>
               </View>
@@ -260,9 +258,7 @@ export const PokerModalBuyInComponent = memo(
                   ref={sliderRef}
                   horizontal={true}
                   type={'value'}
-                  // sliderMin={buyInData.minBuyIn}
-                  // sliderMax={buyInData.maxBuyIn}
-                  step={bigBlind || 1}
+                  step={gameBigBlind || 1}
                   handleSize={20}
                   barWidth={10}
                   snapping={true}
