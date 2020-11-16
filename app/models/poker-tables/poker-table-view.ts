@@ -202,8 +202,8 @@ const pokerTableGameState = (self) => ({
   /** @param waitingList: {PokerTableWaitingListDetailsModel[]} */
   waitingList: [],
 
-  /** @param gameSplitPots: {types.integer[]} */
-  gameSplitPots: [], // types.array(types.integer)
+  /** @param gamePots: {types.integer[]} */
+  gamePots: [], // types.array(types.integer)
 
   // Game state (core params)
   /** @param userNotes: {PokerTableUserSeatModel[]} */
@@ -221,8 +221,8 @@ const pokerTableGameState = (self) => ({
   /** @param openCards: {types.string[]} */
   openCards: [],
 
-  /** @param userCards: {types.string[]} */
-  userCards: [],
+  // /** @param userCards: {types.string[]} */
+  // userCards: [],
 
   // dealCards: types.array(types.string),
 
@@ -421,6 +421,22 @@ const pokerTableUpdateMain = (self) => ({
     }
 
   },
+
+  setTopUpInitDetails(data) {
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+  },
+
+  setTopUpConfirmationDetails(data) {
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+  },
+
+  setReserveSeatDetails(data) {
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+  },
+
+  setJoinGameDetails(data) {
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+  }
 
 })
 

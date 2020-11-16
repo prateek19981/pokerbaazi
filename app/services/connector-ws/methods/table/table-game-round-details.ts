@@ -79,12 +79,12 @@ function processRoundDetails(this: TableConnector, response: any) {
   const uiState: any = { }
   // const animationState: any = { }
 
-  const gameSplitPots = getSplitPotsInfo.call(this, response)
+  const gamePots = getSplitPotsInfo.call(this, response)
   const openCards = getOpenCardsInfo.call(this, response)
   const handStrength = getHandStrengthInfo.call(this, response)
   const flopState = getFlopInfo.call(this, response)
 
-  gameState.gameSplitPots = gameSplitPots
+  gameState.gamePots = gamePots
   gameState.timestamp = response.classObj.timestamp
   gameState.flopState = flopState
   // gameState.openCards = openCards // FIXME: Do we need this in model also?

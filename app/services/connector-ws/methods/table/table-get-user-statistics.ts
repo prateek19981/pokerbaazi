@@ -20,7 +20,6 @@ function processUserStatisticsData(this: TableConnector, response: any) {
   result.timestamp = source.timestamp
 
   // this.fireEvent('table-user-statistics-response', result)
-  this.fireEvent('table-user-statistics-response', result)
 
 }
 
@@ -36,7 +35,7 @@ async function getUserStatistics(this: TableConnector) {
     }
   )
 
-  processUserStatisticsData.call(this, response)
+  return processUserStatisticsData.call(this, response)
 }
 
 export default {

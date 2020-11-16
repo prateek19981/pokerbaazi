@@ -45,6 +45,8 @@ async function topUpUserChips(this: TableConnector, topUpAmount) {
       processMethod: processTopUpDetails
     }]
   )
+
+  return response
 }
 
 export default {

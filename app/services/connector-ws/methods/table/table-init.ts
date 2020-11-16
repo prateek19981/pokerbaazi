@@ -491,7 +491,7 @@ function processInitDetails(this: TableConnector, response: any) {
   const uiState: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
-  const gameSplitPots = getSplitPotsInfo.call(this, response)
+  const gamePots = getSplitPotsInfo.call(this, response)
   const userSeats = getUserSeatInfo.call(this, response)
   const userNotes = getUserNotesInfo.call(this, response)
   const openCards = getOpenCardsInfo.call(this, response)
@@ -550,7 +550,7 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.showRitCheckbox = showRitCheckbox
   gameState.showStraddleCheckbox = showStraddleCheckbox
   gameState.gameTotalPotAmount = gameTotalPotAmount
-  gameState.gameSplitPots = gameSplitPots
+  gameState.gamePots = gamePots
   gameState.waitingList = waitingList
   gameState.sitOutOptions = sitOutOptions
   gameState.timestamp = response.classObj.timestamp

@@ -13,7 +13,7 @@ const PokerModalTopupInternal: Component = observer(() => {
   const sliderRef = useRef(null)
 
   const table = store.PokerTables.getActiveTable()
-  const { topUpLoad, balance, minBuyIn, maxBuyIn, topUpAvailabilityMessage, topUpMessageStatus } = table || {}
+  const { topUpLoad, balance, minBuyIn, maxBuyIn, topUpAvailabilityMessage, topUpMessageStatus, gameBigBlind, gameSmallBlind, gameTitle } = table || {}
   const isVisible = store.PokerTables.showTopup.isVisible
 
   useEffect(() => {
@@ -32,7 +32,8 @@ const PokerModalTopupInternal: Component = observer(() => {
     (async () => {
       if (isVisible && table) {
         topUpModalRef.current.setIsLoading(true)
-        await table.c.getUserTopUpAvailability(table.seatId, 0)
+        const data = await table.c.getUserTopUpAvailability(table.seatId, 0)
+        table.setTopUpInitDetails(data)
       }
     })()
   }, [table, isVisible])
@@ -59,12 +60,14 @@ const PokerModalTopupInternal: Component = observer(() => {
   }, [isVisible])
 
   const overrideTopUp = useCallback(async () => {
-    await table.c.getUserTopUpAvailability(table.seatId, 1)
+    const data = await table.c.getUserTopUpAvailability(table.seatId, 1)
+    table.setTopUpInitDetails(data)
   }, [table])
 
   const onPressTopUp = useCallback(
     async topUp => {
-      await table.c.topUpUserChips(topUp)
+      const data = await table.c.topUpUserChips(topUp)
+      table.setTopUpConfirmationDetails(data)
       isVisible && store.PokerTables.setShowTopup(false)
     },
     [table, isVisible],
@@ -74,7 +77,11 @@ const PokerModalTopupInternal: Component = observer(() => {
     <PokerModalTopupComponent
       ref={topUpModalRef}
       overrideTopUp={overrideTopUp}
-      onPressTopUp={onPressTopUp} />
+      onPressTopUp={onPressTopUp}
+      gameBigBlind = {gameBigBlind}
+      gameSmallBlind = {gameSmallBlind}
+      gameTitle={gameTitle}
+    />
   )
 })
 

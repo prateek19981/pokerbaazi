@@ -116,7 +116,8 @@ async function getGameHandHistory(this: TableConnector) {
       sessionId: session.SESSION_ID
     }
   )
-  processGameHandHistoryDetails.call(this, response)
+
+  return processGameHandHistoryDetails.call(this, response)
 }
 
 export default {
