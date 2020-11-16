@@ -29,7 +29,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const start = useRef((show: boolean) => {
       if (show) {
         raiseActionRef.current.show()
-        store.PokerTables.loadTableSettings()
       } else {
         raiseActionRef.current.hide()
       }
@@ -47,7 +46,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       const raiseStep = table ? table.bigBlind || 1 : 1
 
       const {
-        loadTableSettings,
         getRaisePresetLabels,
         onRaisePresetPress,
         onSliderIncrease,

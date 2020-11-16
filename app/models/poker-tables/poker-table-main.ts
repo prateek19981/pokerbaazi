@@ -6,7 +6,6 @@ import { Storage } from '@utils'
 
 export const MAX_OPEN_TABLES = 3
 
-const ASYNC_STORAGE_TABLE_SETTINGS = 'TABLE_SETTINGS'
 const fixedMin = 0
 const fixedMax = 1000
 
@@ -16,14 +15,12 @@ const PokerModalsModel = types.model({
 })
 
 const PokerTableSettingsModel = types.model({
-  raiseButtonsLabels: types.array(types.string),
   raiseLabel: 0,
   minRaiseLabel: 0,
   maxRaiseLabel: 0,
   preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
   postFlopLabels: types.optional(types.array(types.number), [20, 50, 75]),
-  raisestep: 1,
-  useBigBlindFormat: false,
+  currentSettings: types.frozen()
 })
 
 const pokerTableMainActions = (self) => ({
@@ -135,6 +132,10 @@ const pokerTableMainViews = (self) => ({
     }
     return []
   },
+  get isBBSelected() {
+    return self.pokerTableSettings.currentSettings &&
+      self.pokerTableSettings.currentSettings.listSwitchItems[1].isSelected
+  }
 
 })
 
@@ -203,19 +204,7 @@ const pokerTableSettingsActions = self => ({
 
     self.preFlopLabels = preFlop.map(ele => Number(ele.value))
     self.postFlopLabels = postFlop.map(ele => Number(ele.value))
-    self.useBigBlindFormat = tableSettings.listSwitchItems[1].isSelected
-
-    const updatedData = yield Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
-    const isTableSettingsSame = JSON.stringify(updatedData) === JSON.stringify(tableSettings)
-    if (!isTableSettingsSame) {
-      updatedData && (tableSettings = Object.assign(updatedData, tableSettings))
-      yield Storage.save(ASYNC_STORAGE_TABLE_SETTINGS, tableSettings, false)
-    }
-  }),
-
-  loadTableSettings: flow(function*() {
-    const loadedTableSettingsData = yield Storage.load(ASYNC_STORAGE_TABLE_SETTINGS, false)
-    return loadedTableSettingsData || null
+    self.pokerTableSettings.currentSettings = tableSettings
   }),
 
   getSliderValueFromRaiseValue: (rangeMinMaxValue, value) => {
