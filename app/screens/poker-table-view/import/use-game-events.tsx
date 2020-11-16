@@ -67,7 +67,9 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-spinner' && params.spinnerInfo) {
+
       blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
+
       if (params.spinnerInfo.timerName === 'ExtraTime') {
         blocks.playerBadge.current.status(time, params.spinnerInfo.seatId, 'extraTime')
       }
@@ -79,7 +81,9 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-winner' && params.winnerInfo.length > 0) {
+
       blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
+
     }
 
     if (event === 'table-user-action') {

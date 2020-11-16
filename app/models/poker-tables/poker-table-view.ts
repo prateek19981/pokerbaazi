@@ -399,6 +399,19 @@ const pokerTableUpdateMain = (self) => ({
 
     } else if (event === 'table-show-chat-message' || event === 'table-auto-show-chat-message') {
       self.chatHistory = [...self.chatHistory, params.chatMessageDetails]
+    } else if (event === 'table-winner') {
+      const { userCards } = params
+
+      if (userCards.length) {
+        userCards.forEach(cardsInfo => {
+          self.userSeats.forEach((user, index) => {
+            if (user.seatId === cardsInfo.seatId) {
+              self.userSeats[index].cards = cardsInfo.cards
+            }
+          })
+        })
+      }
+
     }
 
     if (event === 'table-ui') {

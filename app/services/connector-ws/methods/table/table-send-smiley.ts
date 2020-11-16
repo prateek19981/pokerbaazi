@@ -10,7 +10,7 @@ function getSmileyDetails(this: TableConnector, response: any) {
   return result
 }
 
-function processShowSmiley(this: TableConnector, response, isAutoResponse) {
+function processShowSmiley(this: TableConnector, response: any) {
   const result: any = { }
 
   result.smileyDetails = getSmileyDetails.call(this, response)
@@ -21,7 +21,7 @@ function processShowSmiley(this: TableConnector, response, isAutoResponse) {
   // this.fireEvent(`${eventType}-show-smiley`, getSmileyDetails.call(this, response))
 }
 
-function processAutoShowSmiley(this: TableConnector, response, isAutoResponse) {
+function processAutoShowSmiley(this: TableConnector, response: any) {
   const result: any = { }
 
   result.smileyDetails = getSmileyDetails.call(this, response)
@@ -32,7 +32,7 @@ function processAutoShowSmiley(this: TableConnector, response, isAutoResponse) {
   // this.fireEvent(`${eventType}-show-smiley`, getSmileyDetails.call(this, response))
 }
 
-async function sendSmiley(this: TableConnector, smileyId) {
+async function sendSmiley(this: TableConnector, smileyId: number) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
