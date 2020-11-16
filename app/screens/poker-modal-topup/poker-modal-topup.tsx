@@ -33,7 +33,7 @@ const PokerModalTopupInternal: Component = observer(() => {
       if (isVisible && table) {
         topUpModalRef.current.setIsLoading(true)
         const data = await table.c.getUserTopUpAvailability(table.seatId, 0)
-        table.setTopUpInitDetails(data)
+        table.updateModel(data)
       }
     })()
   }, [table, isVisible])
@@ -61,13 +61,13 @@ const PokerModalTopupInternal: Component = observer(() => {
 
   const overrideTopUp = useCallback(async () => {
     const data = await table.c.getUserTopUpAvailability(table.seatId, 1)
-    table.setTopUpInitDetails(data)
+    table.updateModel(data)
   }, [table])
 
   const onPressTopUp = useCallback(
     async topUp => {
       const data = await table.c.topUpUserChips(topUp)
-      table.setTopUpConfirmationDetails(data)
+      table.updateModel(data)
       isVisible && store.PokerTables.setShowTopup(false)
     },
     [table, isVisible],

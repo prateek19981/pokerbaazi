@@ -422,21 +422,9 @@ const pokerTableUpdateMain = (self) => ({
 
   },
 
-  setTopUpInitDetails(data) {
+  updateModel(data) {
     Object.keys(data).forEach(key => { self[key] = data[key] })
   },
-
-  setTopUpConfirmationDetails(data) {
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-  },
-
-  setReserveSeatDetails(data) {
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-  },
-
-  setJoinGameDetails(data) {
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-  }
 
 })
 
