@@ -13,12 +13,12 @@ const PokerModalTopupInternal: Component = observer(() => {
   const sliderRef = useRef(null)
 
   const table = store.PokerTables.getActiveTable()
-  const { topUpLoad, balance, minBuyIn, maxBuyIn, topUpAvailabilityMessage, topUpMessageStatus } = table || {}
+  const { topUpLoad, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, topUpMessageStatus, gameBigBlind, gameSmallBlind, gameTitle } = table || {}
   const isVisible = store.PokerTables.showTopup.isVisible
 
   useEffect(() => {
-    if (balance || balance === 0) topUpModalRef.current.setBalance(balance)
-  }, [balance])
+    if (userStake || userStake === 0) topUpModalRef.current.setBalance(userStake)
+  }, [userStake])
 
   useEffect(() => {
     topUpModalRef.current.setTopUpAvailabilityMessage(topUpAvailabilityMessage)
@@ -38,19 +38,19 @@ const PokerModalTopupInternal: Component = observer(() => {
   }, [table, isVisible])
 
   useEffect(() => {
-    if (topUpLoad !== undefined && maxBuyIn) {
-      sliderContent.current = `${maxBuyIn}`
-      topUpModalRef.current.setTopUpInput(maxBuyIn)
+    if (topUpLoad !== undefined && gameMaxBuyIn) {
+      sliderContent.current = `${gameMaxBuyIn}`
+      topUpModalRef.current.setTopUpInput(gameMaxBuyIn)
       topUpModalRef.current.setTopUpLoad(topUpLoad)
       topUpModalRef.current.setIsLoading(false)
     }
-  }, [maxBuyIn, topUpLoad, isVisible])
+  }, [gameMaxBuyIn, topUpLoad, isVisible])
 
   useEffect(() => {
-    minBuyIn && topUpModalRef.current.setMinBuyInRef(minBuyIn)
-    maxBuyIn && topUpModalRef.current.setMaxBuyInRef(maxBuyIn)
-    minBuyIn && maxBuyIn && topUpModalRef.current.setBuyInData(minBuyIn, maxBuyIn)
-  }, [maxBuyIn, minBuyIn])
+    gameMinBuyIn && topUpModalRef.current.setMinBuyInRef(gameMinBuyIn)
+    gameMaxBuyIn && topUpModalRef.current.setMaxBuyInRef(gameMaxBuyIn)
+    gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setBuyInData(gameMinBuyIn, gameMaxBuyIn)
+  }, [gameMaxBuyIn, gameMinBuyIn])
 
   useEffect(() => {
     if (topUpModalRef.current) {
@@ -74,7 +74,10 @@ const PokerModalTopupInternal: Component = observer(() => {
     <PokerModalTopupComponent
       ref={topUpModalRef}
       overrideTopUp={overrideTopUp}
-      onPressTopUp={onPressTopUp} />
+      onPressTopUp={onPressTopUp}
+      gameBigBlind={gameBigBlind}
+      gameSmallBlind={gameSmallBlind}
+      gameTitle={gameTitle} />
   )
 })
 
