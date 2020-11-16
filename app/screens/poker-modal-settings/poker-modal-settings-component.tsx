@@ -106,46 +106,45 @@ export const PokerModalSettingsComponent = memo(
     }
 
     useEffect(() => {
-      store.PokerTables.loadTableSettings().then(data => {
-        if (data && data.listSwitchItems) {
-          data.listSwitchItems.forEach((ele, index) => {
-            listSwitchItems[index] = ele
-            switchRefs[index].setValue(ele.isSelected, false)
-          })
-
-          preFlopList.current = data.preFlop
-          postFlopList.current = data.postFlop
-        }
-
-        preFlopList.current.forEach((item, index) => {
-          if (item.isSelected) {
-            preFlopSliderRef.current.setValue(item.value)
-          }
-          preFlopInputRef[index].setNativeProps({ text: `${item.value}BB` })
-          if (item.isSelected)
-            preFlop[index].setNativeProps({
-              style: { borderColor: colors.palette.blue },
-            })
-          else preFlop[index].setNativeProps({
-            style: { borderColor: colors.palette.grey },
-          })
+      const data = store.PokerTables.pokerTableSettings.currentSettings
+      if (data && data.listSwitchItems) {
+        data.listSwitchItems.forEach((ele, index) => {
+          listSwitchItems[index] = ele
+          switchRefs[index].setValue(ele.isSelected, false)
         })
 
-        postFlopList.current.forEach((item, index) => {
-          if (item.isSelected) {
-            postFlopSliderRef.current.setValue(item.value)
-          }
-          postFlopInputRef[index].setNativeProps({ text: `${item.value}%` })
-          if (item.isSelected)
-            postFlop[index].setNativeProps({
-              style: { borderColor: colors.palette.blue },
-            })
-          else postFlop[index].setNativeProps({
-            style: { borderColor: colors.palette.grey },
+        preFlopList.current = data.preFlop
+        postFlopList.current = data.postFlop
+      }
+
+      preFlopList.current.forEach((item, index) => {
+        if (item.isSelected) {
+          preFlopSliderRef.current.setValue(item.value)
+        }
+        preFlopInputRef[index].setNativeProps({ text: `${item.value}BB` })
+        if (item.isSelected)
+          preFlop[index].setNativeProps({
+            style: { borderColor: colors.palette.blue },
           })
+        else preFlop[index].setNativeProps({
+          style: { borderColor: colors.palette.grey },
         })
       })
-    }, [store.PokerTables.pokerTableSettings])
+
+      postFlopList.current.forEach((item, index) => {
+        if (item.isSelected) {
+          postFlopSliderRef.current.setValue(item.value)
+        }
+        postFlopInputRef[index].setNativeProps({ text: `${item.value}%` })
+        if (item.isSelected)
+          postFlop[index].setNativeProps({
+            style: { borderColor: colors.palette.blue },
+          })
+        else postFlop[index].setNativeProps({
+          style: { borderColor: colors.palette.grey },
+        })
+      })
+    }, [store.PokerTables.pokerTableSettings.currentSettings])
 
     const saveModalSettings = async () => {
       const tableSettings = { listSwitchItems, preFlop: preFlopList.current, postFlop: postFlopList.current }

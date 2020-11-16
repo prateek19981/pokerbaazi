@@ -18,15 +18,6 @@ export const useGameEvents = (table, points, blocks) => {
     }, timeout)
   }, [table])
 
-  const isSelectedBB = async () => {
-    const data = await store.PokerTables.loadTableSettings()
-    if (data) {
-      return data.listSwitchItems[1].isSelected
-    } else {
-      return false
-    }
-  }
-
   const handleMain = useCallback((event, params) => {
 
     const time = Date.now() - params.timestamp
@@ -39,10 +30,8 @@ export const useGameEvents = (table, points, blocks) => {
         // 3. Spinner animation (if relevant)
 
         // >>>>>> User Badge, Image, Label
-        isSelectedBB().then((isSelected: boolean) => {
-          blocks.playerBadge.current.init(null, userSeats, isSelected, table.bigBlind)
-          blocks.playerImage.current.init(null, userSeats)
-        })
+        blocks.playerBadge.current.init(null, userSeats, store.PokerTables.isBBSelected, table.bigBlind)
+        blocks.playerImage.current.init(null, userSeats)
 
         // >>>>>> Open Cards Table
         if (openCards.length > 0) {
@@ -107,15 +96,12 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-bet-chips') {
-      isSelectedBB().then((isSelected: boolean) => {
-        blocks.playerBadge.current.balance([{
-          seatId: params.turnSeatId, balance: params.balance,
-        }], isSelected, table.bigBlind)
-        blocks.moveChips.current.betChips(0, [
-          { seatId: params.turnSeatId, amount: params.betAmount },
-        ])
-      })
-
+      blocks.playerBadge.current.balance([{
+        seatId: params.turnSeatId, balance: params.balance,
+      }], store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.moveChips.current.betChips(0, [
+        { seatId: params.turnSeatId, amount: params.betAmount },
+      ])
     }
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
