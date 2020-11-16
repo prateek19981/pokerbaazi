@@ -460,7 +460,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       }
 
       if (currentChips.create.length) {
-        if (time < duration.chip.bet) {
+        if (isNumber(time) && time < duration.chip.bet) {
           if (time) {
             currentChips.create.forEach(value => {
               value.setValue(time)
