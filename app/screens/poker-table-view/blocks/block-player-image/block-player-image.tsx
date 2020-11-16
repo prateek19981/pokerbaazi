@@ -6,14 +6,10 @@ import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@
 import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
+import { is } from 'ramda'
 
 const sunFlare = require('./assets/sun-flare.png')
 // const seat = require('./assets/seat.png')
-
-const DURATION_STATUS = 150
-const DURATION_SHOW = 150
-const DURATION_HIDE = 150
-const DURATION_CLEAN = 150
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -194,6 +190,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       onHideAnimationEnd,
       onShowAnimationStart,
       onShowAnimationEnd,
+      duration,
     } = props
     const [users, setUsers] = useState([])
     const animationRequests = useRequestAnimationFrames()
@@ -221,21 +218,21 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         const prev = meta.status[meta.statusName]
         meta.statusName = statusName
 
-        if (time < DURATION_STATUS) {
+        if (isNumber(time) && time < duration.status) {
           if (time > 0) {
-            current && current.setValue(time / DURATION_STATUS)
-            prev && prev.setValue(time / DURATION_STATUS)
+            current && current.setValue(time / duration.status)
+            prev && prev.setValue(time / duration.status)
           }
           const toggle = [
             current && Animated.timing(current, {
               toValue: 1,
-              duration: DURATION_STATUS - time,
+              duration: duration.status - time,
               easing: Easing.linear,
               useNativeDriver: true
             }),
             prev && Animated.timing(prev, {
               toValue: 0,
-              duration: DURATION_STATUS - time,
+              duration: duration.status - time,
               useNativeDriver: true,
               easing: Easing.linear
             }),
@@ -260,13 +257,13 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }
 
     const clean = (time) => {
-      if (time < DURATION_CLEAN) {
+      if (isNumber(time) && time < duration.clean) {
         animationRequests.create('hide', () => {
-          const start = 1 - (time / DURATION_CLEAN)
+          const start = 1 - (time / duration.clean)
           time > 0 && visibleAction.setValue(start)
           Animated.timing(visibleAction, {
             toValue: 0,
-            duration: DURATION_CLEAN - time,
+            duration: duration.clean - time,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
@@ -294,13 +291,13 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       InteractionManager.runAfterInteractions(() => {
         setUsers(newUsers)
       })
-      if (time < DURATION_SHOW) {
+      if (isNumber(time) && time < duration.init) {
         onInitAnimationStart && onInitAnimationStart()
-        time > 0 && visibleAll.setValue(time / DURATION_SHOW)
+        time > 0 && visibleAll.setValue(time / duration.init)
         animationRequests.create('init', () => {
           Animated.timing(visibleAll, {
             toValue: 1,
-            duration: DURATION_SHOW - time,
+            duration: duration.init - time,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
@@ -322,12 +319,12 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         InteractionManager.runAfterInteractions(() => {
           setUsers(newUsers)
         })
-        if (time < DURATION_SHOW) {
+        if (isNumber(time) && time < duration.show) {
           animationRequests.create('show', () => {
-            time > 0 && meta.visible.setValue(time / DURATION_SHOW)
+            time > 0 && meta.visible.setValue(time / duration.show)
             Animated.timing(meta.visible, {
               toValue: 1,
-              duration: DURATION_SHOW - time,
+              duration: duration.show - time,
               useNativeDriver: true,
               easing: Easing.linear,
             }).start(() => {
@@ -345,14 +342,14 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       const newUsers = [...users]
       const meta = metadata[seatId]
       if (meta) {
-        if (time < DURATION_HIDE) {
-          const start = 1 - (time / DURATION_HIDE)
+        if (isNumber(time) && time < duration.hide) {
+          const start = 1 - (time / duration.hide)
           time > 0 && meta.visible.setValue(start)
           onHideAnimationStart && onHideAnimationStart()
           animationRequests.create('hide', () => {
             Animated.timing(meta.visible, {
               toValue: 0,
-              duration: DURATION_HIDE - time,
+              duration: duration.hide - time,
               useNativeDriver: true,
               easing: Easing.linear,
             }).start(() => {

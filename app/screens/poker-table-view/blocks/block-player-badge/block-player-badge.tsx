@@ -28,12 +28,6 @@ const getBalance = (user) => {
   }
 }
 
-const DURATION_SHOW = 150
-const DURATION_HIDE = 150
-const DURATION_STATUS_SHOW = 200
-const DURATION_STATUS_HIDE = 200
-const DURATION_CLEAN = 150
-
 const labels = [{
   title: 'Call',
   value: 'call',
@@ -90,7 +84,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     visibleAll,
     visibleAction,
     nameRef,
-    balanceRef,
+    balanceRef
   } = props
 
   const anim = useMemo(() => {
@@ -181,6 +175,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const {
     points,
     onPress,
+    duration,
     onInitAnimationStart,
     onInitAnimationEnd,
     onStatusAnimationStart,
@@ -241,24 +236,24 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       meta.statusName = statusName
     }
 
-    if (isNumber(time) && time < DURATION_STATUS_SHOW) {
+    if (isNumber(time) && time < duration.hide) {
       onStatusAnimationStart && onStatusAnimationStart()
 
       if (time > 0) {
-        current && current.setValue(time / DURATION_STATUS_SHOW)
-        prev && prev.setValue(1 - (time / DURATION_STATUS_HIDE))
+        current && current.setValue(time / duration.hide)
+        prev && prev.setValue(1 - (time / duration.show))
       }
 
       const toggle = [
         current && Animated.timing(current, {
           toValue: 1,
-          duration: DURATION_STATUS_SHOW - time,
+          duration: duration.hide - time,
           easing: Easing.linear,
           useNativeDriver: true
         }),
         prev && Animated.timing(prev, {
           toValue: 0,
-          duration: DURATION_STATUS_HIDE - time,
+          duration: duration.show - time,
           useNativeDriver: true,
           easing: Easing.linear
         }),
@@ -282,13 +277,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const cleanStatus = () => {
       metadata.forEach((_, seatId) => status(null, seatId, 'none'))
     }
-    if (time < DURATION_CLEAN) {
+    if (isNumber(time) && time < duration.clean) {
       animationRequests.create('hide', () => {
-        const start = 1 - (time / DURATION_CLEAN)
+        const start = 1 - (time / duration.clean)
         time > 0 && visibleAction.setValue(start)
         Animated.timing(visibleAction, {
           toValue: 0,
-          duration: DURATION_CLEAN - time,
+          duration: duration.clean - time,
           useNativeDriver: true,
           easing: Easing.linear,
         }).start(() => {
@@ -309,14 +304,14 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         meta.nameRef.current && meta.nameRef.current.setNativeProps('')
         meta.balanceRef.current && meta.balanceRef.current.setNativeProps('0')
       }
-      if (time < DURATION_HIDE) {
+      if (isNumber(time) && time < duration.hide) {
         onHideAnimationStart && onHideAnimationStart()
         animationRequests.create('hide', () => {
-          const start = 1 - (time / DURATION_HIDE)
+          const start = 1 - (time / duration.hide)
           time > 0 && meta.visible.setValue(start)
           Animated.timing(meta.visible, {
             toValue: 0,
-            duration: DURATION_HIDE - time,
+            duration: duration.hide - time,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
@@ -340,13 +335,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       meta.setName(user.username)
       meta.setBalance(getBalance(user))
 
-      if (time < DURATION_SHOW) {
+      if (isNumber(time) && time < duration.show) {
         onShowAnimationStart && onShowAnimationStart()
         animationRequests.create('show', () => {
-          time > 0 && meta.visible.setValue(time / DURATION_SHOW)
+          time > 0 && meta.visible.setValue(time / duration.show)
           Animated.timing(meta.visible, {
             toValue: 1,
-            duration: DURATION_SHOW - time,
+            duration: duration.show - time,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
@@ -372,13 +367,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       }
     })
 
-    if (time < DURATION_SHOW) {
+    if (isNumber(time) && time < duration.init) {
       onInitAnimationStart && onInitAnimationStart()
-      time > 0 && visibleAll.setValue(time / DURATION_SHOW)
+      time > 0 && visibleAll.setValue(time / duration.init)
       animationRequests.create('init', () => {
         Animated.timing(visibleAll, {
           toValue: 1,
-          duration: DURATION_SHOW - time,
+          duration: duration.init - time,
           useNativeDriver: true,
           easing: Easing.linear,
         }).start(() => {

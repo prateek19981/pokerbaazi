@@ -14,7 +14,14 @@ export interface DealCardProps {
   seatID: number,
   cardNumber: number,
 }
-
+interface Duration {
+  open: number,
+  scale: number,
+  highlight: number,
+  remove: number,
+  reset: number,
+  dealing: number
+}
 export interface DealCardsProps {
   ref?: Ref<{
     dealCards: any
@@ -22,7 +29,8 @@ export interface DealCardsProps {
     resetCards: any,
     highlightCards: any,
   }>
-  points: PlayerPoints,
+  duration: Duration
+  points: PlayerPoints
   onOpenAnimationStart?: () => void
   onOpenAnimationEnd?: () => void
   onHighlightAnimationStart?: () => void

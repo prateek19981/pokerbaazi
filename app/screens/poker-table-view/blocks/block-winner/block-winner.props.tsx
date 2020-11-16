@@ -7,14 +7,23 @@ interface WinnerInfo {
 
 export interface BlockWinnerRef {
   reset: () => void
-  hide: (time: number) => void
-  show: (time: number, winners: WinnerInfo[]) => void
+  hide: (time: number | null) => void
+  show: (time: number| null, winners: WinnerInfo[]) => void
+}
+
+interface Duration {
+  start: number,
+  show: number,
+  particles: number,
+  hide: number,
+  end: number,
 }
 
 export interface BlockWinnerProps {
   ref?: Ref<BlockWinnerRef>
   particleCount?: number,
   points: PlayerPoints,
+  duration: Duration,
   onStartAnimationStart?: () => void
   onStartAnimationEnd?: () => void
 }
