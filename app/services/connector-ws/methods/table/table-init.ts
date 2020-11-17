@@ -268,16 +268,10 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 
 function getWaitingListInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = {
-    userPosition: -1,
-    showCheckbox: false,
-    joined: false,
-  }
+  const result: any = { userPosition: -1 }
 
   if (source.waitingListUserId) {
     result.userPosition = source.waitingListUserId.findIndex(userId => userId === this.parseInt(source.userId))
-    result.showCheckbox = this.parseBool(source.waitingListButton)
-    result.joined = result.userPosition >= 0
   }
 
   return result

@@ -420,13 +420,15 @@ const pokerTableUpdateMain = (self) => ({
 
     const time = Date.now() - params.timestamp
 
+    console.log('Event: ', event, JSON.stringify(params))
+
     if (params) {
       Object.keys(params).forEach(key => { self[key] = params[key] })
     }
 
     if (event === 'table-init') {
 
-    } else if (event === 'table-show-chat-message') {
+    } else if (event === 'table-chat-message') {
       self.chatHistory = [...self.chatHistory, params.chatMessage]
     } else if (event === 'table-winner') {
       const { userCards } = params

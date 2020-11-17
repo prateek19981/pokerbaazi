@@ -2,7 +2,7 @@ import { TableConnector } from '@services'
 
 function getUserStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { seatId: null, status: 'none', timestamp: 0 }
+  const result = { seatId: null, state: 'none', timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
   result.timestamp = source.timestamp

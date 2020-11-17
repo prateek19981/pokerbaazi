@@ -23,7 +23,7 @@ function processUserSitAction(this: TableConnector, response: any) {
   const { gameShowPostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
 
   userState.seatId = this.parseInt(source.tableIndex)
-  userState.state = 'sitOut'
+  userState.state = 'SittingOut'
   userState.timestamp = source.timestamp
 
   // gameState.userInGame = false // FIXME: isPlaying will be false when we chooses to sit out.
