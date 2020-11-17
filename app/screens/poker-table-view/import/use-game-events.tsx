@@ -47,7 +47,7 @@ export const useGameEvents = (table, points, blocks) => {
             seatId: userSeatId
           })
         }
-
+  
         const seatIndices = Array.from(userSeats).filter((user: any) => user.cards.length > 0).map((user: any) => user.seatId)
         blocks.dealCards.current.dealCards(null, seatIndices, userOpenCards)
 
@@ -65,7 +65,24 @@ export const useGameEvents = (table, points, blocks) => {
           blocks.moveChips.current.betChips(null, gameChips)
         }
 
-      }, 3000)
+      }, 4000)
+    }
+
+    // DELETE
+    // ================= 
+    if (
+      !blocks.dealCards.current ||
+      !blocks.moveChips.current ||
+      !blocks.openCards.current ||
+      !blocks.playerImage.current ||
+      !blocks.playerBadge.current ||
+      !blocks.timing.current ||
+      !blocks.winner.current ||
+      !blocks.dealer.current ||
+      !blocks.chatBubble.current ||
+      !blocks.emoji.current) {
+        console.log(`Not processed ${event}`)
+        return null
     }
 
     if (event === 'table-spinner' && params.spinnerInfo) {
