@@ -37,7 +37,7 @@ export const useGameEvents = (table, points, blocks) => {
 
         // >>>>>> Deal Cards User
         const userOpenCards = []
-        if (userSeatId > 0) {
+        if (userSeatId >= 0) {
           const seat = userSeats.find((user: any) => user.seatId === userSeatId)
           userOpenCards.push({
             userCards: seat.cards,
