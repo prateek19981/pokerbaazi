@@ -105,12 +105,12 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-user-turn') {
 
-      blocks.playerBadge.current.status(time, params.turnSeatId, params.turnAction)
+      blocks.playerBadge.current.status(time, params.turnInfo.seatId, params.turnInfo.turnAction)
       // blocks.playerImage.current.status(time, params.turnSeatId, params.turnAction)
 
-      if (params.turnAction === 'fold') {
-        blocks.playerImage.current.status(time, params.turnSeatId, 'fold')
-        blocks.dealCards.current.removeCards(time, params.turnSeatId)
+      if (params.turnInfo.turnAction === 'fold') {
+        blocks.playerImage.current.status(time, params.turnInfo.seatId, 'fold')
+        blocks.dealCards.current.removeCards(time, params.turnInfo.seatId)
       }
 
     }
@@ -125,10 +125,10 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-bet-chips') {
       blocks.playerBadge.current.balance([{
-        seatId: params.turnSeatId, balance: params.balance,
+        seatId: params.betChipsInfo.seatId, balance: params.betChipsInfo.balance,
       }], store.PokerTables.isBBSelected, table.bigBlind)
       blocks.moveChips.current.betChips(0, [{
-        seatId: params.turnSeatId, amount: params.betAmount
+        seatId: params.betChipsInfo.seatId, amount: params.betChipsInfo.betAmount
       }])
     }
 

@@ -80,34 +80,38 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
 
 function processTimeRemainDetails(this: TableConnector, response: any) {
 
-  const gameState: any = { }
-  const uiState: any = { }
+  // Exception: This is the exception where we have a condititon to limit number of responses from the server.
+  const source = response.classObj
 
-  const gameSpinner = getSpinnerInfo.call(this, response)
-  const userTurnOptions = getTurnInfo.call(this, response)
-  const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
-  const turnSeatId = this.parseInt(response.classObj.tableIndex)
+  if (this.parseInt(source.totalTimerValue) === this.parseInt(source.timeCounter)) {
+    const gameState: any = {}
+    const uiState: any = {}
 
-  // Game state
+    const gameSpinner = getSpinnerInfo.call(this, response)
+    const userTurnOptions = getTurnInfo.call(this, response)
+    const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
+    const turnSeatId = this.parseInt(source.tableIndex)
 
-  gameState.turnSeatId = turnSeatId
-  gameState.timestamp = response.classObj.timestamp
+    // Game state
 
-  // UI state
+    gameState.turnSeatId = turnSeatId
+    gameState.timestamp = source.timestamp
 
-  uiState.userTurnOptions = userTurnOptions
-  uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
-  uiState.timestamp = response.classObj.timestamp
+    // UI state
 
-  // FIXME: Discuss how and from where to limit 'table-user-turn-details'.
+    uiState.userTurnOptions = userTurnOptions
+    uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
+    uiState.timestamp = source.timestamp
 
-  this.fireEvent('table-game-state', gameState)
-  this.fireEvent('table-ui-state', uiState)
+    // FIXME: Discuss how and from where to limit 'table-user-turn-details'.
 
-  // Animation event
+    this.fireEvent('table-game-state', gameState)
+    this.fireEvent('table-ui-state', uiState)
 
-  this.fireEvent('table-spinner', gameSpinner)
+    // Animation event
 
+    this.fireEvent('table-spinner', gameSpinner)
+  }
 }
 
 export default {
