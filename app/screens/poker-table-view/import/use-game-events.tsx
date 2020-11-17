@@ -41,7 +41,7 @@ export const useGameEvents = (table, points, blocks) => {
         // >>>>>> Deal Cards User
         const userOpenCards = []
         if (userSeatId > 0) {
-          const userCards = userSeats.map(user => user.cards)
+          const userCards = userSeats.map((user: any) => user.cards)
           userOpenCards.push({
             userCards,
             seatId: userSeatId
