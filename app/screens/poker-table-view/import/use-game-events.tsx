@@ -23,19 +23,21 @@ export const useGameEvents = (table, points, blocks) => {
     const time = Date.now() - params.timestamp
 
     if (event === 'table-init') {
+
       setTimeout(() => {
+
         const { openCards, gameChips, userSeatId, gameTotalPotAmount, gamePots, userSeats } = params
 
-        // >>>>>> User Badge, Image, Label
+        // User Badge, Image, Label
         blocks.playerBadge.current.init(null, userSeats, store.PokerTables.isBBSelected, table.bigBlind)
         blocks.playerImage.current.init(null, userSeats)
 
-        // >>>>>> Open Cards Table
+        // Open Cards Table
         if (openCards.length > 0) {
           blocks.openCards.current.open(null, openCards)
         }
 
-        // >>>>>> Deal Cards User
+        // Deal Cards User
         const userOpenCards = []
         if (userSeatId >= 0) {
           const seat = userSeats.find((user: any) => user.seatId === userSeatId)
@@ -48,7 +50,7 @@ export const useGameEvents = (table, points, blocks) => {
         const seatIndices = Array.from(userSeats).filter((user: any) => user.cards.length > 0).map((user: any) => user.seatId)
         blocks.dealCards.current.dealCards(null, seatIndices, userOpenCards)
 
-        // >>>>>> Pot
+        // Pot
         if (gamePots.length) {
           blocks.moveChips.current.updatePotsAmounts(null, gamePots)
         }
@@ -57,12 +59,13 @@ export const useGameEvents = (table, points, blocks) => {
           blocks.moveChips.current.updateTotalPotAmount(gameTotalPotAmount)
         }
 
-        // >>>>>> Chips
+        // Chips
         if (gameChips.length > 0) {
           blocks.moveChips.current.betChips(null, gameChips)
         }
 
       }, 4000)
+
     }
 
     // DELETE
@@ -103,6 +106,7 @@ export const useGameEvents = (table, points, blocks) => {
     if (event === 'table-user-action') {
 
       blocks.playerBadge.current.status(time, params.turnSeatId, params.turnAction)
+      // blocks.playerImage.current.status(time, params.turnSeatId, params.turnAction)
 
       if (params.turnAction === 'fold') {
         blocks.playerImage.current.status(time, params.turnSeatId, 'fold')
@@ -110,6 +114,10 @@ export const useGameEvents = (table, points, blocks) => {
       }
 
     }
+
+    // if (event === 'table-remove-cards') {
+    //
+    // }
 
     if (event === 'table-reveal-cards') {
       blocks.openCards.current.open(time, params.openCards)
@@ -119,9 +127,9 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.playerBadge.current.balance([{
         seatId: params.turnSeatId, balance: params.balance,
       }], store.PokerTables.isBBSelected, table.bigBlind)
-      blocks.moveChips.current.betChips(0, [
-        { seatId: params.turnSeatId, amount: params.betAmount },
-      ])
+      blocks.moveChips.current.betChips(0, [{
+        seatId: params.turnSeatId, amount: params.betAmount
+      }])
     }
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
