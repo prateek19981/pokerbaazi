@@ -111,10 +111,10 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     }
   }, [username])
 
-  const smileyHandler = useCallback(
-    (smileyId, index) => {
+  const emojiHandler = useCallback(
+    (emojiId, index) => {
       hideModal()
-      table.c.sendSmiley(smileyId)
+      table.c.sendEmoji(emojiId)
     },
     [table],
   )
@@ -138,9 +138,11 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   useEffect(() => {
     playerInfoModalRef.current.setIsOpponent(isOpponent)
   }, [isOpponent])
+
   useEffect(() => {
     playerInfoModalRef.current.setUserLevel(level)
   }, [level])
+
   useEffect(() => {
     playerInfoModalRef.current.setAvatarId(avatarId)
   }, [avatarId])
@@ -153,7 +155,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
         editPlayerNotes={editPlayerNotes}
         colorLiterals={colorLiterals}
         setColorActive={setColorActive}
-        smileyHandler={smileyHandler}
+        emojiHandler={emojiHandler}
         playerNoteTextRef={playerNoteTextRef}
         colorRefs={colorRefs}
         lottiesRef={lottiesRef}

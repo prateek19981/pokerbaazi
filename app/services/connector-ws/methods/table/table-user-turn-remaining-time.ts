@@ -14,7 +14,12 @@ function getTimerName(this: TableConnector, response: any) {
 
 function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result = {
+    callAmount: null,
+    fold: false,
+    check: false,
+    raise: { }
+  }
 
   if (source.playing && source.showList) {
     const actionList = source.showList
@@ -34,7 +39,14 @@ function getTurnInfo(this: TableConnector, response: any) {
 
 function getSpinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { spinnerInfo: { }, timestamp: 0 }
+  const result = {
+    spinnerInfo: {
+      timerName: null,
+      timerTime: null,
+      turnSeatId: null
+    },
+    timestamp: 0
+  }
 
   if (this.parseInt(source.totalTimerValue) !== this.parseInt(source.timeCounter)) {
     result.timestamp = source.timestamp
@@ -87,11 +99,9 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
   uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
   uiState.timestamp = response.classObj.timestamp
 
-  // FIXME: Discuss how and from where to limit 'table-auto-user-turn-details'.
+  // FIXME: Discuss how and from where to limit 'table-user-turn-details'.
 
-  // this.fireEvent('table-auto-user-turn-details', gameState)
-
-  this.fireEvent('table-game-state', uiState)
+  this.fireEvent('table-game-state', gameState)
   this.fireEvent('table-ui-state', uiState)
 
   // Animation event

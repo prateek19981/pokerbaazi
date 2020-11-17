@@ -40,6 +40,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getPlayerDetails(this: TableConnector, playerDetails: any) {
   const result = []
+
   if (playerDetails) {
     playerDetails.forEach(player => {
       result.push({
@@ -53,58 +54,64 @@ function getPlayerDetails(this: TableConnector, playerDetails: any) {
       })
     })
   }
+
   return result
 }
 
 function getUserAction(this: TableConnector, roundDetail: any) {
   const result = []
-  roundDetail && roundDetail.forEach(playerAction => {
-    result.push({
-      username: playerAction.USERNAME,
-      userAction: playerAction.ACTION,
-      amount: playerAction.AMOUNT,
-      userPosition: playerAction.POSITION,
-      time: playerAction.TIME,
+
+  if (roundDetail) {
+    roundDetail.forEach(playerAction => {
+      result.push({
+        username: playerAction.USERNAME,
+        userAction: playerAction.ACTION,
+        amount: playerAction.AMOUNT,
+        userPosition: playerAction.POSITION,
+        time: playerAction.TIME,
+      })
     })
-  })
+  }
+
   return result
 }
 
 function getRoundDetails(this: TableConnector, roundDetails: any) {
   const result = { preFlop: [], flop: [], turn: [], river: [] }
+
   if (roundDetails) {
     result.preFlop = getUserAction.call(this, roundDetails['PRE FLOP'])
     result.flop = getUserAction.call(this, roundDetails['FLOP'])
     result.turn = getUserAction.call(this, roundDetails['TURN'])
     result.river = getUserAction.call(this, roundDetails['RIVER'])
   }
+
   return result
 }
 
 function processGameHandHistoryDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { handHistory: [] }
-  if (source && source.data && source.data.hands) {
+
+  if (source.data && source.data.hands) {
     const hands: any = Object.entries(source.data.hands)
+
     for (const [key, value] of hands) {
-      const historyItem: any = {}
-      historyItem.handId = this.parseInt(value.handId)
-      historyItem.numberOfPlayers = this.parseInt(value.playerCount)
-      historyItem.hasRit = this.parseBool(value.runItTwice)
-      historyItem.numberOfHoleCards = this.parseInt(value.noOfHoleCards)
-      historyItem.communityCards = getFormattedCards.call(this, this.parseString(value.communityCards.join()))
-      historyItem.communityCardsRIT = getFormattedCards.call(this, this.parseString(value.communityCardsRIT.join()))
-
-      historyItem.playerDetails = getPlayerDetails.call(this, value.playerDetails)
-      historyItem.roundDetails = getRoundDetails.call(this, value.roundDetails)
-      historyItem.totalPot = this.parseFloat(value.totalPot)
-
-      result.handHistory.push(historyItem)
+      result.handHistory.push({
+        handId: this.parseInt(value.handId),
+        numberOfPlayers: this.parseInt(value.playerCount),
+        hasRit: this.parseBool(value.runItTwice),
+        numberOfHoleCards: this.parseInt(value.noOfHoleCards),
+        communityCards: getFormattedCards.call(this, this.parseString(value.communityCards.join())),
+        communityCardsRIT: getFormattedCards.call(this, this.parseString(value.communityCardsRIT.join())),
+        playerDetails: getPlayerDetails.call(this, value.playerDetails),
+        roundDetails: getRoundDetails.call(this, value.roundDetails),
+        totalPot: this.parseFloat(value.totalPot)
+      })
     }
   }
 
   return result
-  // this.fireEvent('table-hand-history-response', result)
 }
 
 async function getGameHandHistory(this: TableConnector) {

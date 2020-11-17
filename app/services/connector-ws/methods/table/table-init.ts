@@ -25,7 +25,7 @@ function getUserCaption(this: TableConnector, user: any) {
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
   } else if (this.parseString(user.userAction)) {
-    return user.userAction.toLowerCase()
+    return this.parseString(user.userAction).toLowerCase()
   } else {
     return 'none'
   }
@@ -556,10 +556,6 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.timestamp = response.classObj.timestamp
 
   // UI states
-
-  // result.uiState.gameOptionRit = gameOptionRit
-  // result.uiState.gamePostBlind = gamePostBlind
-  // result.uiState.gameShowPostBlindCheckbox = gameShowPostBlindCheckbox
 
   uiState.gameShowPostBlind = gameShowPostBlind
   uiState.showPostBlindCheckbox = showPostBlindCheckbox

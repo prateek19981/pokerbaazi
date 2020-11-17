@@ -1,13 +1,12 @@
 import { TableConnector } from '@services'
 
 function processResetGameTable(this: TableConnector, response: any) {
-  const result: any = { }
+  const result = { turnSeatId: null, timestamp: 0 }
 
-  result.userCards = []
-  result.currentTurnSeatId = -1
-  result.timestamp = this.parseInt(response.classObj.timestamp)
+  result.turnSeatId = null
+  result.timestamp = response.classObj.timestamp
 
-  // this.fireEvent('table-auto-reset-game-table', data)
+  this.fireEvent('table-reset', result)
 }
 
 export default {

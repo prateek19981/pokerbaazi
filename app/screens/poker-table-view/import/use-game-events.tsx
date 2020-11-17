@@ -88,7 +88,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     }
 
-    if (event === 'table-user-action') {
+    if (event === 'table-user-turn') {
 
       blocks.playerBadge.current.status(time, params.turnSeatId, params.turnAction)
 

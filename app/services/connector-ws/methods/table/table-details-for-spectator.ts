@@ -23,8 +23,8 @@ function getUserCaption(this: TableConnector, user: any) {
     return 'sitOut'
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
-  } else if (this.parseString(user.userAction)) {
-    return user.userAction.toLowerCase()
+  } else if (this.parseBool(user.userAction)) {
+    return this.parseString(user.userAction).toLowerCase()
   } else {
     return 'none'
   }
@@ -98,22 +98,6 @@ function getGameStateInfo(this: TableConnector, response: any) {
   }
 }
 
-function getUserCardsInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-  const result = []
-
-  if (source.details) {
-    const userInfo: any = Object.values(source.details)
-    for (const user of userInfo) {
-      if (!this.parseBool(user.userFold) && !this.parseBool(user.isSitOut) && this.parseBool(user.playersCards) && this.parseInt(user.tableIndex) >= 0) {
-        result[parseInt(user.tableIndex)] = getFormattedCards.call(this, this.parseString(user.playersCards))
-      }
-    }
-  }
-
-  return result
-}
-
 function getGameChipsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = []
@@ -154,7 +138,6 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const gameState: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
-  const userCards = getUserCardsInfo.call(this, response)
   const gameChips = getGameChipsInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
 
@@ -168,7 +151,6 @@ function processSpectatorDetails(this: TableConnector, response: any) {
 
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
-  gameState.userCards = userCards
   gameState.userSeats = userSeats
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
@@ -177,7 +159,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-game', gameState)
+  this.fireEvent('table-game-state', gameState)
 
 }
 

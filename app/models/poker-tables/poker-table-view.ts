@@ -112,7 +112,7 @@ const PokerTableGameChipsDetailsModel = types.model({
 })
 
 const PokerTableProfitLossModel = types.model({
-  userName: types.string,
+  username: types.string,
   userId: types.number,
   profit: types.number,
   buyIn: types.number
@@ -213,7 +213,7 @@ const pokerTableGameState = (self) => ({
 
   // showBuyInModal: types.boolean, // This flag should be in poker-modals.
 
-  /** @param sitOutOptionsout options: {PokerTableSitOutModel} */
+  /** @param sitOutOptions: {PokerTableSitOutModel} */
   sitOutOptions: {},
 
   /** @param chatHistory: {PokerTableChatHistoryItemModel[]} */
@@ -229,7 +229,7 @@ const pokerTableGameState = (self) => ({
   gamePots: [], // types.array(types.integer)
 
   // Game state (core params)
-  /** @param userNotes: {PokerTableUserSeatModel[]} */
+  /** @param userNotes: {PokerTableUserNoteModel[]} */
   userNotes: [],
 
   /** @param userSeats: {PokerTableUserSeatModel[]} */
@@ -284,6 +284,9 @@ const pokerTableGameState = (self) => ({
 
   /** @param reserveTimer: {types.number} */
   reserveSeatTimer: 0,
+
+  /** @param topUpMessage: {types.string} */
+  topUpMessage: '',
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
@@ -423,8 +426,8 @@ const pokerTableUpdateMain = (self) => ({
 
     if (event === 'table-init') {
 
-    } else if (event === 'table-show-chat-message' || event === 'table-auto-show-chat-message') {
-      self.chatHistory = [...self.chatHistory, params.chatMessageDetails]
+    } else if (event === 'table-show-chat-message') {
+      self.chatHistory = [...self.chatHistory, params.chatMessage]
     } else if (event === 'table-winner') {
       const { userCards } = params
 

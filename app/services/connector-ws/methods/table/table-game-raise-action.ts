@@ -1,11 +1,17 @@
 import { TableConnector } from '../../connector'
 
-function getUserActionInfo(this: TableConnector, response: any) {
+function getUserTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result = {
+    turnInfo: {
+      seatId: null,
+      turnAction: ''
+    },
+    timestamp: 0
+  }
 
-  result.turnSeatId = this.parseInt(source.tableIndex)
-  result.turnAction = this.parseString(source.actionPerformed).toLowerCase()
+  result.turnInfo.seatId = this.parseInt(source.tableIndex)
+  result.turnInfo.turnAction = this.parseString(source.actionPerformed).toLowerCase()
   result.timestamp = source.timestamp
 
   return result
@@ -13,55 +19,46 @@ function getUserActionInfo(this: TableConnector, response: any) {
 
 function getBetChipsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result = {
+    betChipsInfo: {
+      seatId: null,
+      betAmount: 0,
+      balance: 0
+    },
+    timestamp: 0
+  }
 
-  result.turnSeatId = this.parseInt(source.tableIndex)
-  result.betAmount = this.parseFloat(source.betAmount)
-  result.balance = this.parseInt(source.tempBetBalance)
+  result.betChipsInfo.seatId = this.parseInt(source.tableIndex)
+  result.betChipsInfo.betAmount = this.parseFloat(source.betAmount)
+  result.betChipsInfo.balance = this.parseInt(source.tempBetBalance)
   result.timestamp = source.timestamp
 
   return result
 }
 
 function processUserRaiseAction(this: TableConnector, response: any) {
+  const gameState = {
+    gameTotalPotAmount: null,
+    timestamp: 0
+  }
+  const stopSpinner = { timestamp: 0 }
 
-  const gameState: any = { }
-
-  const userAction = getUserActionInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
   const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
+  const userTurn = getUserTurnInfo.call(this, response)
 
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-game-pot', gameState)
+  stopSpinner.timestamp = response.classObj.timestamp
+
+  this.fireEvent('table-game-state', gameState)
 
   // Animation events
   // Here we stop spinner animation
-
-  this.fireEvent('table-user-action', userAction)
+  this.fireEvent('table-user-turn', userTurn)
   this.fireEvent('table-bet-chips', betChips)
-
-}
-
-function processAutoUserRaiseAction(this: TableConnector, response: any) {
-
-  const gameState: any = { }
-
-  const userAction = getUserActionInfo.call(this, response)
-  const betChips = getBetChipsInfo.call(this, response)
-  const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
-
-  gameState.gameTotalPotAmount = gameTotalPotAmount
-  gameState.timestamp = response.classObj.timestamp
-
-  this.fireEvent('table-auto-game-pot', gameState)
-
-  // Animation events
-  // Here we stop spinner animation
-
-  this.fireEvent('table-user-action', userAction)
-  this.fireEvent('table-bet-chips', betChips)
+  this.fireEvent('table-stop-spinner', stopSpinner)
 
 }
 
@@ -69,7 +66,7 @@ async function gameRaiseAction(this: TableConnector, betAmount) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
+  const response = await this.emitAsync(
     'RaiseRequest', {
       roomId: this.roomId,
       gameType: this.gameType,
@@ -86,6 +83,6 @@ export default {
   requestMethod: gameRaiseAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Raise',
-    processMethod: processAutoUserRaiseAction
+    processMethod: processUserRaiseAction
   }]
 }

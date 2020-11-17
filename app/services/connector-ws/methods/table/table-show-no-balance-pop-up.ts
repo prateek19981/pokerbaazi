@@ -15,7 +15,7 @@ function processAutoBurstPopup(this: TableConnector, response: any) {
   result.gameshowRebuy = true
   result.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-auto-game-state', result)
+  this.fireEvent('table-game-state', result)
 }
 
 async function showNoBalancePopUp(this: TableConnector) {
