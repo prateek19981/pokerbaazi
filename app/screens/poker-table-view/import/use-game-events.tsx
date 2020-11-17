@@ -27,7 +27,7 @@ export const useGameEvents = (table, points, blocks) => {
       setTimeout(() => {
 
         const { openCards, gameChips, userSeatId, gameTotalPotAmount, gamePots, userSeats } = params
-        console.log(params)
+
         // User Badge, Image, Label
         blocks.playerBadge.current.init(null, userSeats, store.PokerTables.isBBSelected, table.bigBlind)
         blocks.playerImage.current.init(null, userSeats)
