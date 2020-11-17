@@ -17,8 +17,8 @@ import { useAnimatedValue } from '@utils'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 
 enum DURATION {
-  SHOW = 75,
-  HIDE = 75,
+  SHOW = 200,
+  HIDE = 200,
 }
 
 export const useGameBlocks = (table, points) => {
