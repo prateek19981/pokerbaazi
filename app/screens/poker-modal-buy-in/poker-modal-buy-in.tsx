@@ -32,6 +32,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
     joinGameInPressed.current = true
     const data = await table.c.joinGame(store.PokerTables.showBuyIn.seatId, buyIn, extraParam)
     table.updateModel(data)
+    resetTimer()
   }, [table])
 
   const updateModalUI = useRef((data) => {
