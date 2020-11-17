@@ -19,11 +19,11 @@ function processAutoTopUpAvailability(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { }
 
-  result.balance = this.parseInt(source.balance)
+  result.userStake = this.parseInt(source.balance)
   result.topUpLoad = this.parseBool(source.topupLoad)
   result.topUpAvailabilityMessage = this.parseString(source.message)
-  result.minBuyIn = this.parseInt(source.minimumBuyIn)
-  result.maxBuyIn = this.parseInt(source.maximumBuyIn)
+  result.gameMinBuyIn = this.parseInt(source.minimumBuyIn)
+  result.gameMaxBuyIn = this.parseInt(source.maximumBuyIn)
   result.topUpMessageStatus = this.parseString(source.header)
   result.timestamp = source.timestamp
 
