@@ -25,9 +25,6 @@ export const useGameEvents = (table, points, blocks) => {
     if (event === 'table-init') {
       setTimeout(() => {
         const { openCards, gameChips, userSeatId, gameTotalPotAmount, gamePots, userSeats } = params
-        // 1. Update static (non-animated) table state (images, badges, D-icon, open cards, total pot, bank)
-        // 2. Winner animation (if relevant)
-        // 3. Spinner animation (if relevant)
 
         // >>>>>> User Badge, Image, Label
         blocks.playerBadge.current.init(null, userSeats, store.PokerTables.isBBSelected, table.bigBlind)
@@ -47,7 +44,7 @@ export const useGameEvents = (table, points, blocks) => {
             seatId: userSeatId
           })
         }
-  
+
         const seatIndices = Array.from(userSeats).filter((user: any) => user.cards.length > 0).map((user: any) => user.seatId)
         blocks.dealCards.current.dealCards(null, seatIndices, userOpenCards)
 
@@ -69,7 +66,7 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     // DELETE
-    // ================= 
+    // =================
     if (
       !blocks.dealCards.current ||
       !blocks.moveChips.current ||
@@ -81,8 +78,8 @@ export const useGameEvents = (table, points, blocks) => {
       !blocks.dealer.current ||
       !blocks.chatBubble.current ||
       !blocks.emoji.current) {
-        console.log(`Not processed ${event}`)
-        return null
+      console.log(`Not processed ${event}`)
+      return null
     }
 
     if (event === 'table-spinner' && params.spinnerInfo) {
