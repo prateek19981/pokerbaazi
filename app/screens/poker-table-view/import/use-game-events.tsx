@@ -69,6 +69,9 @@ export const useGameEvents = (table, points, blocks) => {
     if (event === 'table-spinner') {
       blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
+    if (event === 'table-stop-spinner') {
+      blocks.timing.current.hide()
+    }
 
     if (event === 'table-winner') {
       blocks.winner.current.show(time, params.winnerInfo)
@@ -77,6 +80,21 @@ export const useGameEvents = (table, points, blocks) => {
     if (event === 'table-user-status') {
       blocks.playerBadge.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
       blocks.playerImage.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
+    }
+
+    if (event === 'table-wait-for-bb') {
+      blocks.playerBadge.current.status(time, params.userState.seatId, 'WaitForBB')
+      blocks.playerImage.current.status(time, params.userState.seatId, 'WaitForBB')
+    }
+  
+    if (event === 'table-reserve-seat') {
+      blocks.playerBadge.current.status(time, params.seatId, params.state)
+      blocks.playerImage.current.status(time, params.seatId, params.state)
+    }
+
+    if (event === 'table-user-sit-out') {
+      blocks.playerBadge.current.status(time, params.seatId, 'sitOut')
+      blocks.playerImage.current.status(time, params.seatId, 'sitOut')
     }
 
     if (event === 'table-remove-cards') {
@@ -89,11 +107,37 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-bet-chips') {
       blocks.playerBadge.current.balance(
-        [{ seatId: params.betChipsInfo.seatId, balance: params.betChipsInfo.balance}],
+        [{ seatId: params.betChipsInfo.seatId, balance: params.betChipsInfo.balance }],
         store.PokerTables.isBBSelected,
         table.bigBlind)
-      blocks.moveChips.current.betChips(0, 
-        [{ seatId: params.betChipsInfo.seatId, amount: params.betChipsInfo.betAmount}])
+      blocks.moveChips.current.betChips(time,
+        [{ seatId: params.betChipsInfo.seatId, amount: params.betChipsInfo.betAmount }])
+    }
+
+    if (event === 'table-collect-chips') {
+      blocks.moveChips.current.collectChips(time)
+    }
+
+    if (event === 'table-chat-message') {
+      blocks.chatBubble.current.show(params.chatMessage.seatId, params.chatMessage.message)
+    }
+
+    if (event === 'table-show-emoji') {
+      blocks.emoji.current.show(params.emojiDetails.emojiSeatId, params.emojiDetails.emojiId)
+    }
+
+    if (event === 'table-join-seat') {
+      blocks.playerImage.current.show(time, params.joinSeat)
+      blocks.playerBadge.current.show(time, params.joinSeat)
+    }
+
+    if (event === 'table-reset') {
+      blocks.dealCards.current.resetCards(time)
+      blocks.moveChips.current.reset()
+      blocks.openCards.current.reset(0)
+
+      blocks.playerImage.current.clean(time)
+      blocks.playerBadge.current.clean(time)
     }
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])

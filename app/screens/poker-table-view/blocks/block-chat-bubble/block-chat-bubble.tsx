@@ -114,6 +114,9 @@ export const BlockChatBubble: React.FunctionComponent<any> = memo(
     const messageRef = useRef<Array<TextInput>>([]).current
 
     const show = useRef((seatId: number, message: string) => {
+      if (seatId < 0) {
+        return null
+      }
       chatBubbleRef[seatId] && chatBubbleRef[seatId].showBubble(message)
     }).current
 
