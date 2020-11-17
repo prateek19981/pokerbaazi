@@ -31,9 +31,7 @@ export const useGameEvents = (table, points, blocks) => {
         blocks.playerImage.current.init(null, userSeats)
 
         // >>>>>> Open Cards Table
-        if (openCards.length > 0) {
-          blocks.openCards.current.open(null, openCards)
-        }
+        blocks.openCards.current.open(null, openCards)
 
         // >>>>>> Deal Cards User
         const userOpenCards = []
