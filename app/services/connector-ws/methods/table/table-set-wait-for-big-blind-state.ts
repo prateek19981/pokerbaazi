@@ -1,9 +1,10 @@
 import { TableConnector } from '../../connector'
 
-function getPlayerState(this: TableConnector, response: any) {
-  // Server send us unnecessary WaitBBStateResponse response.
+// Server send us unnecessary WaitBBStateResponse response.
+
+function getUserStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result = { seatId: null, status: null, timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
   result.status = this.parseInt(source.status) ? -2 : 1
@@ -13,21 +14,25 @@ function getPlayerState(this: TableConnector, response: any) {
 }
 
 function processWaitBBState(this: TableConnector, response: any) {
-  const result: any = { }
+  const result = { userState: null, timestamp: 0 }
 
-  result.userState = getPlayerState.call(this, response)
-  result.timestamp = this.parseInt(response.classObj.timestamp)
+  const userState = getUserStateInfo.call(this, response)
 
-  // this.fireEvent('table-player-state-change', result)
+  result.userState = userState
+  result.timestamp = response.classObj.timestamp
+
+  this.fireEvent('table-wait-for-bb', result)
 }
 
 function processAutoWaitBBState(this: TableConnector, response: any) {
-  const result: any = { }
+  const result = { userState: null, timestamp: 0 }
 
-  result.userState = getPlayerState.call(this, response)
-  result.timestamp = this.parseInt(response.classObj.timestamp)
+  const userState = getUserStateInfo.call(this, response)
 
-  // this.fireEvent('table-auto-player-state-change', result)
+  result.userState = userState
+  result.timestamp = response.classObj.timestamp
+
+  this.fireEvent('table-wait-for-bb', result)
 }
 
 async function setWaitForBigBlindState(this: TableConnector, status, seatId) {

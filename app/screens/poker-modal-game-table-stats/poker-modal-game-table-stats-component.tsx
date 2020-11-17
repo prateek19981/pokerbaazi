@@ -25,7 +25,7 @@ const getPercent = (value, total) => {
   return 0
 }
 interface PokerModalGameTableStatsComponentProps{
-  userName: string
+  username: string
   isSeated: boolean
   userStats: any
   profitLossData: any
@@ -35,7 +35,7 @@ interface PokerModalGameTableStatsComponentProps{
 export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerModalGameTableStatsComponentProps, ref) => {
   const store = useStores()
   const {
-    userName,
+    username,
     userStats,
     profitLossData,
     isSeated,
@@ -79,21 +79,21 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
     return (
       <View style={styles.ContentListItem}>
         <View style={styles.ContentItem}>
-          {item.userName === userName ? (
-            <Text style={[styles.ContentListItemText, styles.ContentTextForMe]}>{item.userName}</Text>
+          {item.username === username ? (
+            <Text style={[styles.ContentListItemText, styles.ContentTextForMe]}>{item.username}</Text>
           ) : (
-            <Text style={styles.ContentListItemText}>{item.userName}</Text>
+            <Text style={styles.ContentListItemText}>{item.username}</Text>
           )}
         </View>
         <View style={styles.ContentBuyin}>
-          {item.userName === userName ? (
+          {item.username === username ? (
             <Text style={[styles.ContentListCenterItemText, styles.ContentTextForMe]}>{convertNumberToCommasKLC(item.buyIn, true, false, true)}</Text>
           ) : (
             <Text style={styles.ContentListCenterItemText}>{convertNumberToCommasKLC(item.buyIn, true, false, true)}</Text>
           )}
         </View>
         <View style={styles.ContentBuyin}>
-          {item.userName === userName ? (
+          {item.username === username ? (
             <Text style={[styles.ContentListRightItemText, styles.ContentTextForMe]}>{(item.profit <= 0) ? '' : '+'}{convertNumberToCommasKLC(item.profit, true, false, true)}</Text>
           ) : (
             (item.profit <= 0) ? (
@@ -149,7 +149,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
                 style={styles.FlatList}
                 data={profitLossData}
                 renderItem={renderListItem}
-                keyExtractor={item => item.userName}
+                keyExtractor={item => item.username}
                 ListEmptyComponent={() => (
                   <Text style={styles.EmptyGameResultLabel}> No statistics available</Text>
                 )}

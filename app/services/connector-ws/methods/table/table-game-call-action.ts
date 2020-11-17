@@ -2,10 +2,16 @@ import { TableConnector } from '../../connector'
 
 function getUserStatusInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result = {
+    turnInfo: {
+      seatId: null,
+      status: 'none'
+    },
+    timestamp: 0
+  }
 
-  result.seatId = this.parseInt(source.tableIndex)
-  result.status = this.parseString(source.actionPerformed).toLowerCase()
+  result.turnInfo.seatId = this.parseInt(source.tableIndex)
+  result.turnInfo.status = this.parseString(source.actionPerformed).toLowerCase()
   result.timestamp = source.timestamp
 
   return result
@@ -13,40 +19,29 @@ function getUserStatusInfo(this: TableConnector, response: any) {
 
 function getBetChipsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result = {
+    betChipsInfo: {
+      seatId: null,
+      betAmount: 0,
+      balance: 0
+    },
+    timestamp: 0
+  }
 
-  result.turnSeatId = this.parseInt(source.tableIndex)
-  result.betAmount = this.parseFloat(source.betAmount)
-  result.balance = this.parseInt(source.tempBetBalance)
+  result.betChipsInfo.seatId = this.parseInt(source.tableIndex)
+  result.betChipsInfo.betAmount = this.parseFloat(source.betAmount)
+  result.betChipsInfo.balance = this.parseInt(source.tempBetBalance)
   result.timestamp = source.timestamp
 
   return result
 }
 
 function processUserCallAction(this: TableConnector, response: any) {
-
-  const gameState: any = { }
-
-  const userStatus = getUserStatusInfo.call(this, response)
-  const betChips = getBetChipsInfo.call(this, response)
-  const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
-
-  gameState.gameTotalPotAmount = gameTotalPotAmount
-  gameState.timestamp = response.classObj.timestamp
-
-  this.fireEvent('table-game-pot', gameState)
-
-  // Animation events
-  // Here we stop spinner animation
-
-  this.fireEvent('table-user-status', userStatus)
-  this.fireEvent('table-bet-chips', betChips)
-
-}
-
-function processAutoUserCallAction(this: TableConnector, response: any) {
-
-  const gameState: any = { }
+  const gameState = {
+    gameTotalPotAmount: null,
+    timestamp: 0
+  }
+  const stopSpinner = { timestamp: 0 }
 
   const userStatus = getUserStatusInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
@@ -55,13 +50,16 @@ function processAutoUserCallAction(this: TableConnector, response: any) {
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-auto-game-pot', gameState)
+  stopSpinner.timestamp = response.classObj.timestamp
+
+  this.fireEvent('table-game-state', gameState)
 
   // Animation events
   // Here we stop spinner animation
 
   this.fireEvent('table-user-status', userStatus)
   this.fireEvent('table-bet-chips', betChips)
+  this.fireEvent('table-stop-spinner', stopSpinner)
 
 }
 
@@ -86,6 +84,6 @@ export default {
   requestMethod: gameCallAction,
   responseHandlers: [{
     triggerAction: 'UserButtonActionResponse:Call',
-    processMethod: processAutoUserCallAction
+    processMethod: processUserCallAction
   }]
 }

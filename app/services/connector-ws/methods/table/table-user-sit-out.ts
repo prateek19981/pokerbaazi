@@ -19,21 +19,26 @@ function getSitOutDetails(this: TableConnector, response: any) {
 }
 
 function processSitOutDetails(this: TableConnector, response: any) {
-  const result: any = { }
+  const gameState = { sitOutOptions: { }, timestamp: 0 }
 
-  result.sitOutoptions = getSitOutDetails.call(this, response)
-  result.timestamp = this.parseInt(response.classObj.timestamp)
+  const sitOutOptions = getSitOutDetails.call(this, response)
 
-  // this.fireEvent('table-sitOut-details', getSitOutDetails.call(this, response))
+  gameState.sitOutOptions = sitOutOptions
+  gameState.timestamp = response.classObj.timestamp
+
+  this.fireEvent('table-game-state', gameState)
 }
 
 function processAutoSitOutDetails(this: TableConnector, response: any) {
-  const result: any = { }
+  const gameState = { sitOutOptions: { }, timestamp: 0 }
 
-  result.sitOutoptions = getSitOutDetails.call(this, response)
-  result.timestamp = this.parseInt(response.classObj.timestamp)
+  const sitOutOptions = getSitOutDetails.call(this, response)
 
-  // this.fireEvent('table-auto-sitOut-details', getSitOutDetails.call(this, response))
+  gameState.sitOutOptions = sitOutOptions
+  gameState.timestamp = response.classObj.timestamp
+
+  this.fireEvent('table-game-state', gameState)
+
 }
 
 async function userSitOut(this: TableConnector, sitOut, type) {
@@ -56,8 +61,8 @@ async function userSitOut(this: TableConnector, sitOut, type) {
 
 export default {
   requestMethod: userSitOut,
-  responseHandlers: [{
-    triggerAction: 'SitOutResponse',
-    processMethod: processAutoSitOutDetails
-  }]
+  // responseHandlers: [{
+  //   triggerAction: 'SitOutResponse',
+  //   processMethod: processAutoSitOutDetails
+  // }]
 }

@@ -23,7 +23,7 @@ function processAutoWaitingList(this: TableConnector, response: any) {
   result.userWaitingPosition = source.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
   result.timestamp = source.timestamp
 
-  this.fireEvent('table-auto-game-state', result)
+  this.fireEvent('table-game-state', result)
 }
 
 async function joinWaitingList(this: TableConnector, gameType, add) {

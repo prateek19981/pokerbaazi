@@ -75,16 +75,6 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
       }
     }
 
-    // for (const user of userInfoRit) {
-    //   if (playerId === this.parseInt(user.userId)) {
-    //     return {
-    //       seatId: this.parseInt(user.tableIndex),
-    //       balance: this.parseFloat(userInfo.tempBetBalance),
-    //       userCards: getFormattedCards.call(this, this.parseString(user.playersCards))
-    //     }
-    //   }
-    // }
-
     return { }
   }
 
@@ -191,15 +181,9 @@ function getWinnerInfo(this: TableConnector, response: any) {
 // Here we show winner animation.
 
 function processWinnerDetails(this: TableConnector, response: any) {
-
-  // const gameState: any = { }
-
   const gameWinner = getWinnerInfo.call(this, response)
 
-  // gameState.userCards = userCards
-  // gameState.timestamp = response.classObj.timestamp
-
-  // this.fireEvent('table-auto-user-cards', gameState)
+  // this.fireEvent('table-user-cards', gameState)
 
   // Animation event
 

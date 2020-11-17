@@ -25,7 +25,7 @@ function getUserCaption(this: TableConnector, user: any) {
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
   } else if (this.parseString(user.userAction)) {
-    return user.userAction.toLowerCase()
+    return this.parseString(user.userAction).toLowerCase()
   } else {
     return 'none'
   }
@@ -498,15 +498,20 @@ function getStatusName(this: TableConnector, response: any) {
 
 function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
   const source = response.classObj
-  const result: any = { }
+  const result = {
+    turnInfo: {
+      seatId: null,
+      status: 'none'
+    },
+    timestamp: 0
+  }
 
-  result.seatId = this.parseInt(source.tableIndex)
-  result.status = getStatusName.call(this, response)
+  result.turnInfo.seatId = this.parseInt(source.tableIndex)
+  result.turnInfo.status = getStatusName.call(this, response)
   result.timestamp = source.timestamp
 
   return result
 }
-
 function processInitDetails(this: TableConnector, response: any) {
 
   const gameState: any = { }
@@ -580,10 +585,6 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.timestamp = response.classObj.timestamp
 
   // UI states
-
-  // result.uiState.gameOptionRit = gameOptionRit
-  // result.uiState.gamePostBlind = gamePostBlind
-  // result.uiState.gameShowPostBlindCheckbox = gameShowPostBlindCheckbox
 
   uiState.gameShowPostBlind = gameShowPostBlind
   uiState.showPostBlindCheckbox = showPostBlindCheckbox

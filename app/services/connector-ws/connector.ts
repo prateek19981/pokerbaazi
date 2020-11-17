@@ -37,7 +37,7 @@ import tableReserveSeat from './methods/table/table-reserve-seat'
 import tableResetTableAction from './methods/table/table-reset-table-action'
 import tableRoundStopAction from './methods/table/table-round-stop-action'
 import tableSendChatMessage from './methods/table/table-send-chat-message'
-import tableSendSmiley from './methods/table/table-send-smiley'
+import tableSendEmoji from './methods/table/table-send-emoji'
 import tableSetUserAdvanceAction from './methods/table/table-set-user-advance-action'
 import tableSetWaitForBigBlindState from './methods/table/table-set-wait-for-big-blind-state'
 import tableSetWaitForBigBlindTurn from './methods/table/table-set-wait-for-big-blind-turn'
@@ -401,7 +401,7 @@ export class TableConnector extends BaseConnector {
   quit = tableQuit.requestMethod
   reserveSeat = tableReserveSeat.requestMethod
   sendChatMessage = tableSendChatMessage.requestMethod
-  sendSmiley = tableSendSmiley.requestMethod
+  sendEmoji = tableSendEmoji.requestMethod
   setUserAdvanceAction = tableSetUserAdvanceAction.requestMethod
   setWaitForBigBlindState = tableSetWaitForBigBlindState.requestMethod
   setWaitForBigBlindTurn = tableSetWaitForBigBlindTurn.requestMethod
@@ -460,7 +460,7 @@ export class TableConnector extends BaseConnector {
       'WaitingListResponse': tableJoinWaitingList,
       'UserStandActionResponse': tableLeaveSeat,
       'ChatMessageResponse': tableSendChatMessage,
-      'SmilyResponse': tableSendSmiley,
+      'SmilyResponse': tableSendEmoji,
       'WaitBBStateResponse': tableSetWaitForBigBlindState,
       'TopupResponse': tableTopUpUserChips,
       'PlayerNotesResponse': tableUpdatePlayerNotes,

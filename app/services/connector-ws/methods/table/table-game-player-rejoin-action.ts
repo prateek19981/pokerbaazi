@@ -2,9 +2,10 @@ import { TableConnector } from '@services'
 
 function getUserStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { seatId: -1, status: 'none' }
+  const result = { seatId: null, status: 'none', timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
+  result.timestamp = source.timestamp
 
   return result
 }
@@ -27,16 +28,19 @@ function processUserBackAction(this: TableConnector, response: any) {
   const gameState: any = { }
 
   const userState = getUserStateInfo.call(this, response)
-  const { gameShowPostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
+  const {
+    gameShowPostBlind,
+    showPostBlindCheckbox
+  } = getPostBlindInfo.call(this, response)
 
   gameState.gameShowPostBlind = gameShowPostBlind
   gameState.showPostBlindCheckbox = showPostBlindCheckbox
-  gameState.userState = userState
   gameState.timestamp = response.classObj.timestamp
 
   // Here some player state will be changed and post blind status will be updated
 
-  // this.fireEvent('table-game', gameState)
+  this.fireEvent('table-game-state', gameState)
+  this.fireEvent('table-user-sit-out', userState)
 
 }
 

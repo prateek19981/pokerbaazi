@@ -10,7 +10,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
   const isVisible = store.PokerTables.showBuyIn.isVisible
   const timer = useRef(null)
   const joinGameInPressed = useRef<boolean>(false)
-  const { gameMinBuyIn, gameMaxBuyIn, gameBigBlind, gameSmallBlind, gameTitle } = table || {}
+  const { gameBigBlind, gameSmallBlind, gameTitle } = table || {}
 
   const resetTimer = useRef(() => {
     buyInModalRef.current.setCountDown(0)

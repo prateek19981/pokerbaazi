@@ -4,7 +4,7 @@ import { TableConnector } from '../../connector'
 //   // FIXME: Does this request even send any response?
 //   const result: any = { }
 //
-//   result.timestamp = this.parseInt(response.classObj.timestamp)
+//   result.timestamp = response.classObj.timestamp
 //
 //   // this.fireEvent('table-bb-target-response', data)
 // }

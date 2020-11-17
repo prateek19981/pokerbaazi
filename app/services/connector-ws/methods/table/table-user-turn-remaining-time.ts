@@ -14,7 +14,12 @@ function getTimerName(this: TableConnector, response: any) {
 
 function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result = {
+    callAmount: null,
+    fold: false,
+    check: false,
+    raise: { }
+  }
 
   if (source.playing && source.showList) {
     const actionList = source.showList
@@ -34,7 +39,14 @@ function getTurnInfo(this: TableConnector, response: any) {
 
 function getSpinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { spinnerInfo: { }, timestamp: 0 }
+  const result = {
+    spinnerInfo: {
+      timerName: null,
+      timerTime: null,
+      turnSeatId: null
+    },
+    timestamp: 0
+  }
 
   if (this.parseInt(source.totalTimerValue) !== this.parseInt(source.timeCounter)) {
     result.timestamp = source.timestamp
@@ -79,10 +91,16 @@ function getStatusName(this: TableConnector, response: any) {
 
 function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
   const source = response.classObj
-  const result: any = { }
+  const result = {
+    turnInfo: {
+      seatId: null,
+      status: 'none'
+    },
+    timestamp: 0
+  }
 
-  result.seatId = this.parseInt(source.tableIndex)
-  result.status = getStatusName.call(this, response)
+  result.turnInfo.seatId = this.parseInt(source.tableIndex)
+  result.turnInfo.status = getStatusName.call(this, response)
   result.timestamp = source.timestamp
 
   return result
@@ -90,38 +108,40 @@ function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
 
 function processTimeRemainDetails(this: TableConnector, response: any) {
 
-  const gameState: any = { }
-  const uiState: any = { }
+  // Exception: This is the exception where we have a condititon to limit number of responses from the server.
+  const source = response.classObj
 
-  const gameSpinner = getSpinnerInfo.call(this, response)
-  const userTurnOptions = getTurnInfo.call(this, response)
-  const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
-  const turnSeatId = this.parseInt(response.classObj.tableIndex)
-  const userStatus = getUserStatusInfo.call(this, response)
+  if (this.parseInt(source.totalTimerValue) === this.parseInt(source.timeCounter)) {
+    const gameState: any = {}
+    const uiState: any = {}
 
-  // Game state
+    const gameSpinner = getSpinnerInfo.call(this, response)
+    const userTurnOptions = getTurnInfo.call(this, response)
+    const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
+    const turnSeatId = this.parseInt(source.tableIndex)
+    const userStatus = getUserStatusInfo.call(this, response)
 
-  gameState.turnSeatId = turnSeatId
-  gameState.timestamp = response.classObj.timestamp
+    // Game state
 
-  // UI state
+    gameState.turnSeatId = turnSeatId
+    gameState.timestamp = source.timestamp
 
-  uiState.userTurnOptions = userTurnOptions
-  uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
-  uiState.timestamp = response.classObj.timestamp
+    // UI state
 
-  // FIXME: Discuss how and from where to limit 'table-auto-user-turn-details'.
+    uiState.userTurnOptions = userTurnOptions
+    uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
+    uiState.timestamp = source.timestamp
 
-  // this.fireEvent('table-auto-user-turn-details', gameState)
+    // FIXME: Discuss how and from where to limit 'table-user-turn-details'.
 
-  this.fireEvent('table-game-state', uiState)
-  this.fireEvent('table-ui-state', uiState)
+    this.fireEvent('table-game-state', gameState)
+    this.fireEvent('table-ui-state', uiState)
 
-  // Animation event
+    // Animation event
 
-  this.fireEvent('table-spinner', gameSpinner)
-  userStatus.status !== 'none' && this.fireEvent('table-user-status', userStatus)
-
+    this.fireEvent('table-spinner', gameSpinner)
+    userStatus.status !== 'none' && this.fireEvent('table-user-status', userStatus)
+  }
 }
 
 export default {
