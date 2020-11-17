@@ -420,8 +420,6 @@ const pokerTableUpdateMain = (self) => ({
 
     const time = Date.now() - params.timestamp
 
-    console.log('Event: ', event, JSON.stringify(params))
-
     if (params) {
       Object.keys(params).forEach(key => { self[key] = params[key] })
     }
