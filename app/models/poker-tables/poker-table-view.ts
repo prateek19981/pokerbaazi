@@ -244,9 +244,6 @@ const pokerTableGameState = (self) => ({
   /** @param openCards: {types.string[]} */
   openCards: [],
 
-  /** @param userCards: {types.string[]} */
-  userCards: [],
-
   // dealCards: types.array(types.string),
 
   /** @param gameTotalPotAmount: {types.integer} */

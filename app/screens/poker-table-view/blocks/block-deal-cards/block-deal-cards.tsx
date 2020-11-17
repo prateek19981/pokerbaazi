@@ -353,6 +353,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       if (dealingStatus.current !== 0) {
         return null
       }
+
       const cardsCount = seatIndices.length * points.numberOfCards
       const durationCards = duration.DEAL_CARDS_DEALING * cardsCount
       dealingStatus.current = 1
