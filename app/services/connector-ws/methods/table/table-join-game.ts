@@ -14,16 +14,17 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
 function getJoinSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result: any = { newSeat: { }, timestamp: 0 }
 
-  result.seatId = this.parseInt(source.tableIndex)
-  result.state = 'WaitForBB' // FIXME: 'WaitForBB' caption only for cash games not for tournaments.
-  result.stake = this.parseInt(source.tempBetBalance)
-  result.username = this.parseString(source.userName)
-  result.userId = this.parseInt(source.userId)
-  result.avatarId = this.parseInt(source.avatarNumber)
-  result.level = this.parseString(source.tierLevelName)
-  result.cards = []
+  result.newSeat.seatId = this.parseInt(source.tableIndex)
+  result.newSeat.state = 'WaitForBB' // FIXME: 'WaitForBB' caption only for cash games not for tournaments.
+  result.newSeat.stake = this.parseInt(source.tempBetBalance)
+  result.newSeat.username = this.parseString(source.userName)
+  result.newSeat.userId = this.parseInt(source.userId)
+  result.newSeat.avatarId = this.parseInt(source.avatarNumber)
+  result.newSeat.level = this.parseString(source.tierLevelName)
+  result.newSeat.cards = []
+  result.timestamp = source.timestamp
 
   return result
 }
@@ -59,13 +60,9 @@ function processUserJoinGame(this: TableConnector, response: any) {
 }
 
 function processAutoUserJoinGame(this: TableConnector, response: any) {
-  const result = { joinSeat: null, timestamp: 0 }
   const joinSeat = getJoinSeatInfo.call(this, response)
 
-  result.joinSeat = joinSeat
-  result.timestamp = response.classObj.timestamp
-
-  this.fireEvent('table-join-seat', result)
+  this.fireEvent('table-join-seat', joinSeat)
 }
 
 async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
