@@ -79,7 +79,7 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.playerImage.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
     }
 
-    if (event === 'table-user-status' && params.turnInfo.status === 'fold') {
+    if (event === 'table-remove-cards') {
       blocks.dealCards.current.removeCards(time, params.seatId)
     }
 

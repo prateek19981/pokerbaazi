@@ -60,6 +60,10 @@ function processUserRaiseAction(this: TableConnector, response: any) {
   this.fireEvent('table-user-status', userStatus)
   this.fireEvent('table-bet-chips', betChips)
   this.fireEvent('table-stop-spinner', stopSpinner)
+  userStatus.turnInfo.status === 'fold' && this.fireEvent('table-remove-cards', {
+    removeCardsInfo: { seatId: userStatus.turnInfo.seatId },
+    timestamp: userStatus.timestamp
+  })
 
 }
 
