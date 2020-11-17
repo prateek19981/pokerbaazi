@@ -13,6 +13,8 @@ import {
   BlockWinner,
 } from '../blocks'
 
+import { DURATION_BLOCKS } from '../poker-table-view.config'
+
 export const useGameBlocks = (table, points) => {
 
   const store = useStores()
@@ -45,16 +47,17 @@ export const useGameBlocks = (table, points) => {
   }, [table.allSeatsInfo])
 
   const cachedBlocks = useMemo(() => {
+
     return table.connected && table.initialized && table.pointsReady && table.spawnBlocks && (
       <>
-        <BlockMoveChips ref={blocks.moveChips} points={points} />
-        <BlockOpenCards ref={blocks.openCards} />
-        <BlockWinner ref={blocks.winner} points={points} />
-        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} />
-        <BlockTiming ref={blocks.timing} points={points} />
-        <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} />
-        <BlockDealCards ref={blocks.dealCards} points={points} />
-        <BlockDealer ref={blocks.dealer} points={points} />
+        <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS}/>
+        <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>
+        <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>
+        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>
+        <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>
+        <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>
+        <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS}/>
+        <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>
         <BlockChatBubble ref={blocks.chatBubble} points={points} />
         <BlockEmoji ref={blocks.emoji} points={points} />
       </>

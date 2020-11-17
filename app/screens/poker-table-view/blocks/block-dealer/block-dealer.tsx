@@ -5,11 +5,10 @@ import { styles } from './block-dealer.styles'
 import { AnimationDealerProps, AnimationDealerRef } from './block-dealer.props'
 import { useRequestAnimationFrames, isNumber, useAnimatedValue } from '@utils'
 
-const DURATION = 200
-
 export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props: AnimationDealerProps, ref: Ref<AnimationDealerRef>) => {
   const {
     points,
+    duration,
     onShowAnimationStart,
     onShowAnimationEnd,
     onHideAnimationStart,
@@ -36,12 +35,12 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
     toggleRef.current = (toggleRef.current && 3 - toggleRef.current) || 1
     points.shiftPoint(seatId, points.dealer[toggleRef.current - 1])
     onShowAnimationStart && onShowAnimationStart()
-    if (time < DURATION) {
+    if (isNumber(time) && time < duration.DEALER_SHOW) {
       animationRequests.create('show', () => {
-        dealer.setValue(toggleRef.current - (1 - (time / DURATION)))
+        dealer.setValue(toggleRef.current - (1 - (time / duration.DEALER_SHOW)))
         Animated.timing(dealer, {
           toValue: toggleRef.current,
-          duration: DURATION - time,
+          duration: duration.DEALER_SHOW - time,
           useNativeDriver: true,
         }).start(() => {
           animationRequests.clear('status')
@@ -56,17 +55,17 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
   const hide = (time) => {
     const toggle = toggleRef.current <= 1 ? 0 : 3
     onHideAnimationStart && onHideAnimationStart()
-    if (time < DURATION) {
+    if (isNumber(time) && time < duration.DEALER_HIDE) {
       if (toggleRef.current !== toggle) {
         animationRequests.create('hide', () => {
           dealer.setValue(
             toggle <= 1
-              ? (time / DURATION)
-              : (toggle - (1 - (time / DURATION)))
+              ? (time / duration.DEALER_HIDE)
+              : (toggle - (1 - (time / duration.DEALER_HIDE)))
           )
           Animated.timing(dealer, {
             toValue: toggle,
-            duration: DURATION - time,
+            duration: duration.DEALER_HIDE - time,
             useNativeDriver: true,
           }).start(() => {
             animationRequests.clear('status')

@@ -9,8 +9,13 @@ export interface OpenCardsRef{
     reset: (time?: number) => void
 }
 
+interface Duration {
+    [key: string]: number,
+}
+
 export interface OpenCardsProps {
     ref: Ref<OpenCardsRef>
+    duration: Duration
     onAnimationStart?: () => void
     onAnimationEnd?: () => void
     onHighlightAnimationStart?: () => void

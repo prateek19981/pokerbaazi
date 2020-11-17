@@ -9,18 +9,23 @@ export interface UserInfo {
 }
 
 export interface AnimatedPlayerBadgeRef {
-    init: (time: number, userInfo: UserInfo[], isSelectedBB: boolean, bigBlind: number) => void
-    show: (time: number, userInfo: UserInfo) => void
-    hide: (time: number, seatId: number) => void
-    clean: (time: number) => void
-    status: (time: number, seatId: number, status: 'call' | 'fold' | 'raise' | 'allin' | 'sitOut' | 'extraTime' | 'disconnected' | 'WaitForBB') => void
+    init: (time: number | null, userInfo: UserInfo[], isSelectedBB: boolean, bigBlind: number) => void
+    show: (time: number | null, userInfo: UserInfo) => void
+    hide: (time: number | null, seatId: number) => void
+    clean: (time: number | null) => void
+    status: (time: number | null, seatId: number, status: 'call' | 'fold' | 'raise' | 'allin' | 'sitOut' | 'extraTime' | 'disconnected' | 'WaitForBB') => void
     balance: (amounts: { seatId: number, betAmount: number }[], isSelectedBB: boolean, bigBlind: number) => void
     formatBalance: (isSelectedBB: boolean, bigBlind: number) => void
+}
+
+interface Duration {
+    [key: string]: number,
 }
 
 export interface AnimationPlayerBadgeProps {
     ref: Ref<AnimatedPlayerBadgeRef>
     points: PlayerPoints
+    duration: Duration,
     onPress?: (seatId: number) => void
     onInitAnimationStart?: () => void
     onInitAnimationEnd?: () => void

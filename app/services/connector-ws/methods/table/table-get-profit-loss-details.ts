@@ -15,8 +15,8 @@ function processUserProfitLossDetails(this: TableConnector, response: any) {
 
   result.timestamp = source.timestamp
 
-  this.fireEvent('table-users-profit-loss', result)
-
+  // this.fireEvent('table-users-profit-loss', result)
+  return result
 }
 
 async function getProfitLossDetails(this: TableConnector) {

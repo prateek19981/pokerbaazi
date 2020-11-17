@@ -46,6 +46,7 @@ export const useGameEvents = (table, points, blocks) => {
             seatId: userSeatId
           })
         }
+
         const seatIndices = Array.from(userSeats).filter((user: any) => user.cards.length > 0).map((user: any) => user.seatId)
         blocks.dealCards.current.dealCards(null, seatIndices, userOpenCards)
 
@@ -87,19 +88,24 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-user-action') {
+
       blocks.playerBadge.current.status(time, params.turnSeatId, params.turnAction)
 
       if (params.turnSeatId === 'fold') {
         blocks.playerImage.current.status(time, params.turnSeatId, 'fold')
         blocks.dealCards.current.removeCards(time, params.turnSeatId)
       }
+
     }
 
     if (event === 'table-reveal-cards') {
+
       blocks.openCards.current.open(time, params.openCards)
+
     }
 
     if (event === 'table-bet-chips') {
+
       blocks.playerBadge.current.balance([{
         seatId: params.turnSeatId, balance: params.balance,
       }], store.PokerTables.isBBSelected, table.bigBlind)

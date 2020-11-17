@@ -5,18 +5,12 @@ function processWaitingList(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
   const source = response.classObj
 
-  const data: any = {
-    userPosition: -1,
-    showCheckbox: false,
-    joined: false,
-  }
+  const result: any = { userWaitingPosition: null }
 
-  data.userPosition = source.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
-  data.showCheckbox = this.parseBool(source.waitingListButton)
-  data.joined = data.userPosition >= 0
-  data.timestamp = source.timestamp
+  result.userWaitingPosition = source.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
+  result.timestamp = source.timestamp
 
-  // this.fireEvent(`table-waiting-list`, data)
+  this.fireEvent('table-game-state', result)
 }
 
 function processAutoWaitingList(this: TableConnector, response: any) {
@@ -24,18 +18,12 @@ function processAutoWaitingList(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
-  const data: any = {
-    userPosition: -1,
-    showCheckbox: false,
-    joined: false,
-  }
+  const result: any = { userWaitingPosition: null }
 
-  data.userPosition = source.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
-  data.showCheckbox = this.parseBool(source.waitingListButton)
-  data.joined = data.userPosition >= 0
-  data.timestamp = source.timestamp
+  result.userWaitingPosition = source.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
+  result.timestamp = source.timestamp
 
-  // this.fireEvent(`table-auto-waiting-list`, data)
+  this.fireEvent('table-auto-game-state', result)
 }
 
 async function joinWaitingList(this: TableConnector, gameType, add) {

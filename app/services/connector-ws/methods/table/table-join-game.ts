@@ -57,6 +57,8 @@ function processUserJoinGame(this: TableConnector, response: any) {
   result.postBlindStatus = getPostBlindStatus.call(this, response)
   result.timestamp = this.parseInt(response.classObj.timestamp)
 
+  return result
+
   // this.fireEvent('table-user-join-game', result)
 
   // this.fireEvent(`${eventType}-user-join-game`, getUserJoinData.call(this, response))

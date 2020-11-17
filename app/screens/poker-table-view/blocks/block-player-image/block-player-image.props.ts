@@ -16,9 +16,14 @@ export interface BlockPlayerImageRef {
     status: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'WaitForBB') => void
 }
 
+interface Duration {
+    [key: string]: number,
+}
+
 export interface BlockPlayerImageProps {
     ref: Ref<BlockPlayerImageRef>
     points: PlayerPoints
+    duration: Duration
     onPress?: (seatId: number) => void
     onInitAnimationStart?: () => void
     onInitAnimationEnd?: () => void

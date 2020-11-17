@@ -7,7 +7,6 @@ import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
 import { isNumber, useRequestAnimationFrames } from '@utils'
 
 const wrap = -30
-const DURATION_HIDE = 150
 
 const Ten: React.FunctionComponent<any> = memo(props => {
   return (
@@ -27,7 +26,7 @@ const Ten: React.FunctionComponent<any> = memo(props => {
 
 export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
   forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {
-    const { points, onShowAnimationStart, onShowAnimationEnd } = props
+    const { points, duration, onShowAnimationStart, onShowAnimationEnd } = props
 
     const toggleRef = useRef(0)
     const positionId = useRef<number>(0)
@@ -123,7 +122,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         animationRequests.create('hide', () => {
           Animated.timing(meta.abort, {
             toValue: 1,
-            duration: DURATION_HIDE,
+            duration: duration.TIMING_HIDE,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
@@ -137,7 +136,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     }
 
     const show = (time = 0, userPositionId = 0, seconds = 0) => {
-      const DURATION = seconds * 1000
+      const durationShow = seconds * 1000
       onShowAnimationStart && onShowAnimationStart()
       if (userPositionId !== positionId.current) {
         hide()
@@ -151,12 +150,12 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
 
       if (meta) {
         animationRequests.create('show', () => {
-          meta.ms.setValue(DURATION)
-          if (time < DURATION) {
-            time > 0 && meta.progress.setValue(time / DURATION)
+          meta.ms.setValue(durationShow)
+          if (isNumber(time) && time < durationShow) {
+            time > 0 && meta.progress.setValue(time / durationShow)
             Animated.timing(meta.progress, {
               toValue: 1,
-              duration: DURATION - time,
+              duration: durationShow - time,
               useNativeDriver: true,
               easing: Easing.linear,
             }).start(({ finished }) => {

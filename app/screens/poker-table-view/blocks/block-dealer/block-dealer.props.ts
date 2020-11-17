@@ -5,10 +5,13 @@ export interface AnimationDealerRef {
     show: (time: number, seat: number) => void
     hide: (time: number) => void
 }
-
+interface Duration {
+    [key: string]: number,
+}
 export interface AnimationDealerProps {
     ref?: Ref<{AnimationDealerRef}>,
     points: PlayerPoints
+    duration: Duration
     onShowAnimationStart?: () => void
     onShowAnimationEnd?: () => void
     onHideAnimationStart?: () => void

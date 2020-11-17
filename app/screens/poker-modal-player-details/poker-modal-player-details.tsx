@@ -83,15 +83,17 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     store.PokerTables.setShowOpponentModal({ isVisible: false })
   }).current
 
-  const savePlayerNotes = useCallback(() => {
-    table &&
-      table.c.updatePlayerNotes(
+  const savePlayerNotes = useCallback(async () => {
+    if (table) {
+      const data = await table.c.updatePlayerNotes(
         currentUserName.current,
         playerNote.current,
         colorLiterals[activeColorIndex.current],
         'add',
-        'ADD_PLAYER',
+        'ADD_PLAYER'
       )
+      table.updateModel(data)
+    }
     initialPlayerNote.current = playerNote.current
     showPlayerInfo()
   }, [table])
