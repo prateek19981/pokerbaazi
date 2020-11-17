@@ -441,6 +441,11 @@ const pokerTableUpdateMain = (self) => ({
         })
       }
 
+    } else if (event === 'table-join-seat') {
+      self.userSeats.push(params)
+    } else if (event === 'table-free-seat') {
+      const userPosition = self.userSeats.findIndex(user => user.seatId === params.seatId)
+      self.userSeats.splice(userPosition)
     }
 
     if (event === 'table-ui') {
