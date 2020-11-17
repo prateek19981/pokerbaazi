@@ -86,7 +86,7 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.playerBadge.current.status(time, params.userState.seatId, 'WaitForBB')
       blocks.playerImage.current.status(time, params.userState.seatId, 'WaitForBB')
     }
-  
+
     if (event === 'table-reserve-seat') {
       blocks.playerBadge.current.status(time, params.seatId, params.state)
       blocks.playerImage.current.status(time, params.seatId, params.state)
