@@ -56,4 +56,32 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  OpenTable: {
+    position: 'absolute',
+    bottom: 15,
+    paddingTop: 10,
+    paddingBottom: 10,
+    paddingLeft: 20,
+    paddingRight: 20,
+    backgroundColor: colors.palette.blue,
+    justifyContent: 'center',
+    alignSelf: 'center',
+    borderRadius: 5,
+    shadowColor: colors.palette.black,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+
+    elevation: 5,
+    zIndex: 5
+  },
+
+  OpenTableText: {
+    color: colors.palette.white,
+    textAlign: 'center'
+  }
+
 })

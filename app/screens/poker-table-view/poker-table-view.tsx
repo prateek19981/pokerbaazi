@@ -103,7 +103,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
 
       table.c.disconnect()
-
+      blocks.hideBlocks()
     }
 
   }, [])
@@ -177,6 +177,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         // Hide blocker and GO!
         table.setHideBlocker(true)
+        blocks.showBlocks()
 
       }
 
@@ -213,7 +214,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
         <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
-        <View style={styles.Animations}>{blocks.renderBlocks()}</View>
+        {blocks.renderBlocks()}
         <TouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>

@@ -11,7 +11,7 @@ import { colors } from '@theme'
 import { Animated, InteractionManager, Easing } from 'react-native'
 
 import Card from './components/card'
-import { distanceToTable, perspective, scaleRatio, size, stepsReset, styles } from './block-open-cards.styles'
+import { distanceToTable, perspective, scaleRatio, size, styles } from './block-open-cards.styles'
 import { Device, translateZ, isNumber } from '@utils'
 import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
 
