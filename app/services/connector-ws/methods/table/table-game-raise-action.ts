@@ -56,7 +56,7 @@ function processUserRaiseAction(this: TableConnector, response: any) {
 
   // Animation events
   // Here we stop spinner animation
-  
+
   this.fireEvent('table-user-status', userStatus)
   this.fireEvent('table-bet-chips', betChips)
   this.fireEvent('table-stop-spinner', stopSpinner)
