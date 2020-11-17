@@ -8,9 +8,9 @@ function processLeaveSeat(this: TableConnector, response: any) {
     userSeatId: null,
     timestamp: 0,
   }
-  const freeSeat = { seatId: null, timestamp: 0 }
+  const freeSeat = { removeSeat: { seatId: null }, timestamp: 0 }
 
-  freeSeat.seatId = this.parseInt(source.tableIndex)
+  freeSeat.removeSeat.seatId = this.parseInt(source.tableIndex)
   freeSeat.timestamp = source.timestamp
 
   gameState.userInGame = false
@@ -24,9 +24,9 @@ function processLeaveSeat(this: TableConnector, response: any) {
 
 function processAutoLeaveSeat(this: TableConnector, response: any) {
   const source = response.classObj
-  const freeSeat = { seatId: null, timestamp: 0 }
+  const freeSeat = { removeSeat: { seatId: null }, timestamp: 0 }
 
-  freeSeat.seatId = this.parseInt(source.tableIndex)
+  freeSeat.removeSeat.seatId = this.parseInt(source.tableIndex)
   freeSeat.timestamp = source.timestamp
 
   this.fireEvent('table-free-seat', freeSeat)

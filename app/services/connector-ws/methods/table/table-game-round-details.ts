@@ -39,10 +39,12 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getSplitPotsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = []
+  const result = { gamePots: [], timestamp: 0 }
 
-  Object.values(source.potBetOrder || { }).forEach(pot => result.push(this.parseInt(pot)))
-  Object.values(source.potBetOrderRit || { }).forEach(pot => result.push(this.parseInt(pot)))
+  Object.values(source.potBetOrder || { }).forEach(pot => result.gamePots.push(this.parseInt(pot)))
+  Object.values(source.potBetOrderRit || { }).forEach(pot => result.gamePots.push(this.parseInt(pot)))
+
+  result.timestamp = source.timestamp
 
   return result
 }
@@ -84,7 +86,6 @@ function processRoundDetails(this: TableConnector, response: any) {
   const handStrength = getHandStrengthInfo.call(this, response)
   const flopState = getFlopInfo.call(this, response)
 
-  gameState.gamePots = gamePots
   gameState.flopState = flopState
   gameState.openCards = openCards // FIXME: Do we need this in model also?
   gameState.timestamp = response.classObj.timestamp
@@ -98,10 +99,11 @@ function processRoundDetails(this: TableConnector, response: any) {
   this.fireEvent('table-ui', uiState)
 
   // Animation event
-  // Here we have collect chips animation and reveal cards animation
+  // Here we have reveal cards animation, collect chips animation and pot split animation
 
   this.fireEvent('table-reveal-cards', openCards)
   this.fireEvent('table-collect-chips', collectChips)
+  this.fireEvent('table-pots', gamePots)
 
 }
 

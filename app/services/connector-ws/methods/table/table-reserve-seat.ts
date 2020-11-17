@@ -21,10 +21,10 @@ function getReservedSeatDetails(this: TableConnector, response: any) {
 
 function getUserStateOnCancellation(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { seatId: null, userState: 0, timestamp: 0 }
+  const result = { seatId: null, state: null, timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
-  result.userState = 0
+  result.state = 'Cancel'
   result.timestamp = source.timestamp
 
   return result
@@ -32,10 +32,10 @@ function getUserStateOnCancellation(this: TableConnector, response: any) {
 
 function getUserStateOnReserve(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { seatId: null, userState: 0, timestamp: 0 }
+  const result = { seatId: null, state: null, timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
-  result.userState = 4
+  result.state = 'Reserve'
   result.timestamp = source.timestamp
 
   return result
