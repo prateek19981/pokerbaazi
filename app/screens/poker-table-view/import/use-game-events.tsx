@@ -27,7 +27,7 @@ export const useGameEvents = (table, points, blocks) => {
       setTimeout(() => {
 
         const { openCards, gameChips, userSeatId, gameTotalPotAmount, gamePots, userSeats } = params
-
+        console.log(params)
         // User Badge, Image, Label
         blocks.playerBadge.current.init(null, userSeats, store.PokerTables.isBBSelected, table.bigBlind)
         blocks.playerImage.current.init(null, userSeats)
@@ -88,12 +88,12 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-bet-chips') {
-      blocks.playerBadge.current.balance([{
-        seatId: params.betChipsInfo.seatId, balance: params.betChipsInfo.balance,
-      }], store.PokerTables.isBBSelected, table.bigBlind)
-      blocks.moveChips.current.betChips(0, [{
-        seatId: params.betChipsInfo.seatId, amount: params.betChipsInfo.betAmount
-      }])
+      blocks.playerBadge.current.balance(
+        [{ seatId: params.betChipsInfo.seatId, balance: params.betChipsInfo.balance}],
+        store.PokerTables.isBBSelected,
+        table.bigBlind)
+      blocks.moveChips.current.betChips(0, 
+        [{ seatId: params.betChipsInfo.seatId, amount: params.betChipsInfo.betAmount}])
     }
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
