@@ -66,6 +66,28 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
   return { }
 }
 
+function getStatusName(this: TableConnector, response: any) {
+  const source = response.classObj
+  if (source.extraTime) {
+    return 'extraTime'
+  } else if (source.disconnectExtraTime) {
+    return 'disconnected'
+  } else {
+    return 'none'
+  }
+}
+
+function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
+  const source = response.classObj
+  const result: any = { }
+
+  result.seatId = this.parseInt(source.tableIndex)
+  result.status = getStatusName.call(this, response)
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 function processTimeRemainDetails(this: TableConnector, response: any) {
 
   const gameState: any = { }
@@ -75,6 +97,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
   const userTurnOptions = getTurnInfo.call(this, response)
   const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
   const turnSeatId = this.parseInt(response.classObj.tableIndex)
+  const userStatus = getUserStatusInfo.call(this, response)
 
   // Game state
 
@@ -97,6 +120,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
   // Animation event
 
   this.fireEvent('table-spinner', gameSpinner)
+  userStatus.status !== 'none' && this.fireEvent('table-user-status', userStatus)
 
 }
 

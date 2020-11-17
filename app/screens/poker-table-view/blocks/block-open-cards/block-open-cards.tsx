@@ -325,9 +325,10 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     /* Api
     ------------------------------ */
     const open = useCallback((time, newCards) => {
-      if (newCards.length > 0) {
+      if (!newCards.length) {
         return null
       }
+
       const { timeline } = metadata
 
       const getValue = (cardsLength) => {

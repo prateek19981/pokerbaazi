@@ -12,6 +12,7 @@ import {
   BlockTiming,
   BlockWinner,
 } from '../../../app/screens/poker-table-view/blocks'
+import { DURATION_BLOCKS } from '../../../app/screens/poker-table-view/poker-table-view.config'
 import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
 
 import { styles } from './table-animations.styles'
@@ -24,12 +25,14 @@ const cardsArr = [
 ]
 
 const userInfo = {
-  seatId: 1,
-  userName: 'User Show',
-  avatarId: 1325235,
-  avatarImage: null,
-  caption: 'WaitForBB',
-  balance: 300,
+  "avatarId": 1,
+  "cards": ["CB", "CB"],
+  "level": "SOLDIER",
+  "seatId": 1,
+  "stake": 28.46,
+  "state": "none",
+  "userId": 1631253,
+  "username": "WaitForBB",
 }
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
@@ -48,7 +51,7 @@ const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
   return prev
 }, [])
 
-const users = seatIds.map((seatId) => Object.assign({}, { ...userInfo, balance: seatId }, { seatId }))
+const users = seatIds.map((seatId) => Object.assign({}, { ...userInfo, stake: seatId }, { seatId }))
 
 const statuses = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'Reserved', 'WaitForBB', 'sitOut', 'none']
 
@@ -222,35 +225,43 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <BlockDealCards
           points={points}
           ref={dealCardsRef}
+          duration={DURATION_BLOCKS}
         />
         <BlockMoveChips
           ref={chipRef}
           points={points}
+          duration={DURATION_BLOCKS}
         />
         <BlockOpenCards
           ref={cardsBetRef}
+          duration={DURATION_BLOCKS}
         />
         <BlockWinner
           ref={winnerRefs}
           points={points}
+          duration={DURATION_BLOCKS}
         />
         <BlockPlayerImage
           ref={playerImageRef}
           points={points}
           onPress={(user) => console.log(user)}
+          duration={DURATION_BLOCKS}
         />
         <BlockPlayerBadge
           ref={playerBadgeRef}
           points={points}
           onPress={(user) => console.log(user)}
+          duration={DURATION_BLOCKS}
         />
         <BlockTiming
           ref={spinnerRef}
           points={points}
+          duration={DURATION_BLOCKS}
         />
         <BlockDealer
           ref={dealerRef}
           points={points}
+          duration={DURATION_BLOCKS}
         />
         {/* {points && points.renderTestPoints()} */}
       </View>
@@ -342,14 +353,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Deal Cards'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.dealCards(
-                  0,
-                  seatIds,
-                  points.numberOfCards,
-                  [{
-                    seatId: seatIds[1],
-                    userCards: ['3S', '4S']
-                  }])}
+                onPress={() => dealCardsRef.current.dealCards(0, users)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
@@ -357,20 +361,14 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.dealCards(numberOfSeats * numberOfCards * 75 / 2, seatIds, points.numberOfCards, [{
-                  seatId: seatIds[2],
-                  userCards: ['3S', '4S']
-                }])}
+                onPress={() => dealCardsRef.current.dealCards(numberOfSeats * numberOfCards * 75 / 2, seatIds, users)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'null'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.dealCards(null, seatIds, points.numberOfCards, [{
-                  seatId: seatIds[1],
-                  userCards: ['3S', '4S']
-                }])}
+                onPress={() => dealCardsRef.current.dealCards(null, users)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
@@ -379,35 +377,26 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Open'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(0, [{
-                  seatId: 3,
-                  bestHandCards: ['3S'],
-                  userCards: ['3S', '4S']
-                }])}
+                onPress={() => dealCardsRef.current.openCards(0, users.map((users) => {
+                  return {
+                    ...users,
+                    cards: ['3S', '4S']
+                  }
+                }))}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(150, [{
-                  seatId: 3,
-                  userCards: ['3S', '4S']
-                },
-                {
-                  seatId: 1,
-                  userCards: ['3S', '4S']
-                }])}
+                onPress={() => dealCardsRef.current.openCards(150, users)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'null'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(null, [{
-                  seatId: 3,
-                  userCards: ['3S', '4S']
-                }])}
+                onPress={() => dealCardsRef.current.openCards(null, users)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />

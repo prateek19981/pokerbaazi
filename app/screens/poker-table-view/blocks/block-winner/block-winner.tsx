@@ -301,6 +301,10 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
     }
 
     const show = (time, winners) => {
+      if (!winners.length) {
+        return null
+      }
+
       onStartAnimationStart && onStartAnimationStart()
       animations.start && reset()
 

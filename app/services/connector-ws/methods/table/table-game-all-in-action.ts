@@ -15,12 +15,12 @@ function getPotInfo(this: TableConnector, response: any) {
   return result
 }
 
-function getUserActionInfo(this: TableConnector, response: any) {
+function getUserStatusInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { }
 
-  result.turnSeatId = this.parseInt(source.tableIndex)
-  result.turnAction = this.parseString(source.actionPerformed).toLowerCase()
+  result.seatId = this.parseInt(source.tableIndex)
+  result.status = this.parseString(source.actionPerformed).toLowerCase()
   result.timestamp = source.timestamp
 
   return result
@@ -43,7 +43,7 @@ function processUserAllInAction(this: TableConnector, response: any) {
   const gameState: any = { }
 
   const gamePots = getPotInfo.call(this, response)
-  const userAction = getUserActionInfo.call(this, response)
+  const userStatus = getUserStatusInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
 
   gameState.gamePots = gamePots
@@ -54,7 +54,7 @@ function processUserAllInAction(this: TableConnector, response: any) {
   // Animation events
   // Here we stop spinner animation
 
-  this.fireEvent('table-user-action', userAction)
+  this.fireEvent('table-user-status', userStatus)
   this.fireEvent('table-bet-chips', betChips)
 
 }
