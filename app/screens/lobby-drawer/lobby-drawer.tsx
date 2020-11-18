@@ -16,6 +16,7 @@ import config from '@config'
 
 import { IconAvatar } from '../../components'
 import { Icon } from '@theme'
+import { useCallback } from 'react'
 
 const userLevel = require('./assets/user-level.png')
 const bug = require('./assets/bug.png')
@@ -25,14 +26,14 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
   const authDetails = store.AuthDetails
   const navigation = useNavigation()
 
-  const onPressLogout = () => {
-    authDetails.logout()
-  }
+  const onPressLogout = useCallback(async () => {
+    await authDetails.logout()
+  }, [])
 
-  const onPressNavigateToScreen = (screen = null, params = {}) => {
+  const onPressNavigateToScreen = useCallback((screen = null, params = {}) => {
     navigation.dispatch(DrawerActions.closeDrawer())
     screen && navigation.navigate(screen, params)
-  }
+  }, [])
 
   return (
     <SafeAreaView

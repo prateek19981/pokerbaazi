@@ -166,7 +166,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
 function getWinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { winnerInfo: [], userCards: [], userSeatId: -1, timestamp: 0 }
-  const { userSeatId } = getGameStateInfo.call(this, response)
+  const { userSeatId } = getGameStateInfo.call(this, response) // FIXME: Should retrieve current user seat ID
 
   const winningUserId = getWinningUserIds.call(this, this.parseString(source.userId), this.parseString(source.userIdRit))
 

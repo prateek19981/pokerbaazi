@@ -50,13 +50,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const { showStats, showImage } = getMainCardInfo()
   const jumpToCashier = TabActions.jumpTo('Cashier')
 
-  useFocusEffect(() => {
-    console.log('Showing LobbyHome')
-  })
+  // useFocusEffect(useCallback(() => {
+  //   console.log('Showing LobbyHome')
+  // }, []))
 
-  useEffect(() => {
-    navigation.dispatch(DrawerActions.closeDrawer())
-  }, [navigation])
+  // useEffect(() => {
+  //   navigation.dispatch(DrawerActions.closeDrawer())
+  // }, [navigation])
 
   const renderMainItem = useCallback(
     ({ item, animatedIndex, index }) => {

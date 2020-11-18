@@ -102,7 +102,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   )
 
   const navigateToTableNavigator = (item) => {
-    navigation.navigate('HomeCashGames') // Go back
+    // Go back to HomeCashGames to close model/popup.
+    // Otherwise it's it will display over the game table!
+    navigation.navigate('HomeCashGames')
     navigation.navigate('PokerTableMain', {
       openTableIds: [{
         id: item.id,

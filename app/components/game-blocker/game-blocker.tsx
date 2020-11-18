@@ -11,7 +11,7 @@ import { useAnimatedValue } from '@utils'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
-const FADE_DURATION = 75
+const FADE_DURATION = 250
 
 export enum GAME_BLOCKER_CONFIG {
   INITIALIZING = 'INITIALIZING',
@@ -92,6 +92,8 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
   }).current
 
   const hide = useRef((duration = FADE_DURATION) => {
+
+    console.log('Fadeing out blocker: ', duration)
 
     Animated.timing(blockerFadeOpacity, {
       toValue: 0,
