@@ -564,7 +564,6 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.dealSeatId = dealSeatId
   gameState.turnSeatId = gameSpinner.spinnerInfo.turnSeatId
   gameState.openCards = openCards
-  // gameState.userCards = userCards
   gameState.gameNumberOfSeats = gameNumberOfSeats
   gameState.gameNumberOfCards = gameNumberOfCards
   gameState.userSeats = userSeats

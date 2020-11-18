@@ -17,8 +17,7 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
     (async () => {
       if (table && isVisible) {
         handHistoryRef.current.show()
-        const data = await table.c.getGameHandHistory()
-        table.updateModel(data)
+        await table.getGameHandHistory()
       } else {
         handHistoryRef.current.hide()
       }

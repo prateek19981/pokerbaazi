@@ -455,12 +455,59 @@ const pokerTableUpdateMain = (self) => ({
 
   },
 
-  updateModel(data) {
-    if (data) {
-      Object.keys(data).forEach(key => { self[key] = data[key] })
-    }
-  },
+})
 
+const pokerTableUpdateModal = (self) => ({
+
+  reserveSeat: flow(function*(seatId: number, isReserve: boolean) {
+    const data = yield self.c.reserveSeat(seatId, isReserve)
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  getUserTopUpAvailability: flow(function*(seatId: number, override: number) {
+    const data = yield self.c.getUserTopUpAvailability(seatId, override)
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  topUpUserChips: flow(function*(topUpAmount: number) {
+    const data = yield self.c.topUpUserChips(topUpAmount)
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  getGameHandHistory: flow(function*() {
+    const data = yield self.c.getGameHandHistory()
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  getUserStatistics: flow(function*() {
+    const data = yield self.c.getUserStatistics()
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  getProfitLossDetails: flow(function*() {
+    const data = yield self.c.getProfitLossDetails()
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  updatePlayerNotes: flow(function*(username: string, note: string, color: string) {
+    const data = yield self.c.updatePlayerNotes(username, note, color)
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  sendChatMessage: flow(function*(msg: string) {
+    yield self.c.sendChatMessage(msg)
+  }),
+
+  joinGame: flow(function*(seatId: number, buyInAmount: number, extraParam: any) {
+    yield self.c.joinGame(seatId, buyInAmount, extraParam)
+  }),
 })
 
 const pokerTableViews = (self) => ({
@@ -510,6 +557,7 @@ export const PokerTableViewModel = types
   .actions(pokerTableModelHooks)
   .actions(pokerTableSetActions)
   .actions(pokerTableUpdateMain)
+  .actions(pokerTableUpdateModal)
   .views(pokerTableViews)
 
 export interface PokerTableView extends Instance<typeof PokerTableViewModel> {}

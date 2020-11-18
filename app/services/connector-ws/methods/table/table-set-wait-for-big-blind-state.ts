@@ -4,10 +4,10 @@ import { TableConnector } from '../../connector'
 
 function getUserStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { seatId: null, state: null, timestamp: 0 }
+  const result = { userState: { seatId: null, status: null }, timestamp: 0 }
 
-  result.seatId = this.parseInt(source.tableIndex)
-  result.state = this.parseInt(source.status) ? 'none' : 'WaitingForBB'
+  result.userState.seatId = this.parseInt(source.tableIndex)
+  result.userState.status = this.parseInt(source.status) ? 'none' : 'WaitingForBB'
   result.timestamp = source.timestamp
 
   return result

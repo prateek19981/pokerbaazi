@@ -29,7 +29,7 @@ function processPlayerNotes(this: TableConnector, response: any) {
   return result
 }
 
-async function updatePlayerNotes(this: TableConnector, userName, message, color, type, clickAction) {
+async function updatePlayerNotes(this: TableConnector, userName, message, color) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -40,9 +40,9 @@ async function updatePlayerNotes(this: TableConnector, userName, message, color,
       message: message,
       color: color,
       userName: userName,
-      type: type,
+      type: 'add',
       action: 'PlayerNotesRequest',
-      clickAction: clickAction,
+      clickAction: 'ADD_PLAYER',
       sessionId: session.SESSION_ID
     }, [{
       triggerAction: 'PlayerNotesResponse',

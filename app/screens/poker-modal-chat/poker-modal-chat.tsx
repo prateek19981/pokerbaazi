@@ -17,8 +17,8 @@ export const PokerModalChat: Component = observer(() => {
       isVisible ? chatModalRef.current.show() : chatModalRef.current.hide()
   }, [isVisible])
 
-  const onSendPress = useCallback(text => {
-    if (text !== '') table.c.sendChatMessage(text)
+  const onSendPress = useCallback(async msg => {
+    if (msg !== '') await table.sendChatMessage(msg)
     Keyboard.dismiss()
   }, [table])
 

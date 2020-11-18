@@ -22,16 +22,14 @@ const PokerModalBuyInInternal: Component = observer(() => {
     if (!joinGameInPressed.current) {
       store.PokerTables.setShowBuyIn({ isVisible: false })
       table.setReserveSeatMessage('')
-      const data = await table.c.reserveSeat(store.PokerTables.showBuyIn.seatId, false)
-      table.updateModel(data)
+      await table.reserveSeat(store.PokerTables.showBuyIn.seatId, false)
       table.setReserveTimer(0)
     }
   }, [table])
 
   const joinGame = useCallback(async (buyIn, extraParam) => {
     joinGameInPressed.current = true
-    const data = await table.c.joinGame(store.PokerTables.showBuyIn.seatId, buyIn, extraParam)
-    table.updateModel(data)
+    await table.joinGame(store.PokerTables.showBuyIn.seatId, buyIn, extraParam)
     resetTimer()
   }, [table])
 
@@ -76,9 +74,8 @@ const PokerModalBuyInInternal: Component = observer(() => {
             joinGameInPressed.current = false
             buyInModalRef.current.setIsLoading(true)
             table.setReserveSeatMessage('')
-            const data = await table.c.reserveSeat(store.PokerTables.showBuyIn.seatId, true)
+            const data = await table.reserveSeat(store.PokerTables.showBuyIn.seatId, true)
             updateModalUI(data)
-            table.updateModel(data)
           }
         } else {
           resetTimer()
