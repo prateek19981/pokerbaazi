@@ -108,7 +108,6 @@ function getDealCardsInfo(this: TableConnector, response: any) {
   return result
 }
 
-
 function getBetChipsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { betChipsInfo: [], timestamp: 0 }
