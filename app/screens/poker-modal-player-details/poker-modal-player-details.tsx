@@ -49,9 +49,12 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const setColorActive = useRef(index => {
     if (index >= 0) {
       colorRefs[index] && colorRefs[index].setNativeProps({ opacity: 1 })
-      colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 0 })
+
+      if (index !== activeColorIndex.current)
+        colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 0 })
 
       activeColorIndex.current = index
+
       const color = colorLiterals[activeColorIndex.current] || colors.palette.whiteFF
       playerNoteRef.current && playerNoteRef.current.setNativeProps({ style: { color } })
       playerNoteTextRef.current && playerNoteTextRef.current.setNativeProps({ style: { color } })
