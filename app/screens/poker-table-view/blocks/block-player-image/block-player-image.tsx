@@ -280,7 +280,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
 
     const init = (time, userList = []) => {
       const newUsers = [...users]
-      
+
       userList.forEach(user => {
         const meta = metadata[user.seatId]
         if (meta) {
