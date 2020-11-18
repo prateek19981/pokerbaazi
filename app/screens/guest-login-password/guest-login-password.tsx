@@ -61,50 +61,23 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
 
     } else {
 
+      // If we don't set navigation animation explicitly to 'fade',
+      // then it will apply common stack animation, as if we were
+      // navigating back. We don't want that.
+      navigation.setOptions({ stackAnimation: 'fade' })
+
       const loginResult = await authDetails.login(username, password)
 
-      if (loginResult === true) {
-
-        // SM:
-        //
-        // NOTE: If we call following, a memory leak exception will raise,
-        // because this screen will unmount after sucessful login. For more
-        // info see the RootStack render function in app-navigator.tsx.
-        //
-        // setIsloading(false)
-
-        // navigation.dispatch(CommonActions.reset({
-        //   routes: [{ name: 'LobbyNavigator' }]
-        // }))
-
-        // requestAnimationFrame(() => {
-        //   navigation.navigate('LobbyNavigator')
-        // })
-
-        // navigation.navigate('LobbyNavigator')
-
-      } else {
-
+      if (!loginResult) {
         setErrorMsgForPassword(loginResult.message)
         setIsloading(false)
-
       }
+
+      navigation.setOptions(null)
 
     }
 
   }
-
-  useEffect(() => {
-    // @ts-ignore
-    const unsubscribe = navigation.addListener('appear', e => {
-      navigation.setOptions({ stackAnimation: 'fade' })
-    })
-
-    return () => {
-      unsubscribe()
-      setIsloading(false)
-    }
-  }, [navigation])
 
   useEffect(() => {
     (async () => {

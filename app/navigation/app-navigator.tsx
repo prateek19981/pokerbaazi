@@ -189,7 +189,7 @@ const MainStackNavigator = observer((props) => {
         </>
       ) : (
         <>
-          <MainStack.Screen name="TableNavigator" component={TableKeepNavigator} options={styles.mainScreenConfig}/>
+          <MainStack.Screen name="TableNavigator" component={TableKeepNavigator} options={{ stackAnimation: 'fade' }}/>
         </>
       )}
 
