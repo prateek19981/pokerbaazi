@@ -35,7 +35,7 @@ function getUserStateOnReserve(this: TableConnector, response: any) {
   const result = { seatId: null, state: null, timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
-  result.state = 'Reserve'
+  result.state = 'Reserved'
   result.timestamp = source.timestamp
 
   return result
