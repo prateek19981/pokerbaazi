@@ -14,16 +14,16 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
 function getJoinSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { newSeat: { }, timestamp: 0 }
+  const result: any = { joinSeat: { }, timestamp: 0 }
 
-  result.newSeat.seatId = this.parseInt(source.tableIndex)
-  result.newSeat.state = 'WaitForBB' // FIXME: 'WaitForBB' caption only for cash games not for tournaments.
-  result.newSeat.stake = this.parseInt(source.tempBetBalance)
-  result.newSeat.username = this.parseString(source.userName)
-  result.newSeat.userId = this.parseInt(source.userId)
-  result.newSeat.avatarId = this.parseInt(source.avatarNumber)
-  result.newSeat.level = this.parseString(source.tierLevelName)
-  result.newSeat.cards = []
+  result.joinSeat.seatId = this.parseInt(source.tableIndex)
+  result.joinSeat.state = 'WaitForBB' // FIXME: 'WaitForBB' caption only for cash games not for tournaments.
+  result.joinSeat.stake = this.parseInt(source.tempBetBalance)
+  result.joinSeat.username = this.parseString(source.userName)
+  result.joinSeat.userId = this.parseInt(source.userId)
+  result.joinSeat.avatarId = this.parseInt(source.avatarNumber)
+  result.joinSeat.level = this.parseString(source.tierLevelName)
+  result.joinSeat.cards = []
   result.timestamp = source.timestamp
 
   return result

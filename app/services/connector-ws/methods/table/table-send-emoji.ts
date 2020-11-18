@@ -11,7 +11,7 @@ function getEmojiInfo(this: TableConnector, response: any) {
 }
 
 function processShowEmoji(this: TableConnector, response: any) {
-  const result = { emojiDetails: {}, timestamp: 0 }
+  const result = { emojiDetails: { }, timestamp: 0 }
 
   const emojiDetails = getEmojiInfo.call(this, response)
 
@@ -22,7 +22,7 @@ function processShowEmoji(this: TableConnector, response: any) {
 }
 
 function processAutoShowEmoji(this: TableConnector, response: any) {
-  const result = { emojiDetails: {}, timestamp: 0 }
+  const result = { emojiDetails: { }, timestamp: 0 }
 
   const emojiDetails = getEmojiInfo.call(this, response)
 

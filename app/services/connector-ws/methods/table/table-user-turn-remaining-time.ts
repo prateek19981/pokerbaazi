@@ -112,8 +112,8 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
   const source = response.classObj
 
   if (this.parseInt(source.totalTimerValue) === this.parseInt(source.timeCounter)) {
-    const gameState: any = {}
-    const uiState: any = {}
+    const gameState: any = { }
+    const uiState: any = { }
 
     const gameSpinner = getSpinnerInfo.call(this, response)
     const userTurnOptions = getTurnInfo.call(this, response)

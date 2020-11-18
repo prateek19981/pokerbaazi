@@ -441,7 +441,7 @@ const pokerTableUpdateMain = (self) => ({
       }
 
     } else if (event === 'table-join-seat') {
-      self.userSeats.push(params.newSeat)
+      self.userSeats.push(params.joinSeat)
     } else if (event === 'table-free-seat') {
       const userPosition = self.userSeats.findIndex(user => user.seatId === params.removeSeat.seatId)
       self.userSeats.splice(userPosition)
@@ -533,7 +533,7 @@ const pokerTableViews = (self) => ({
   },
 
   get tableTabCards() {
-    return self.userInGame ? self.userSeats.find(user => user.seatId === self.userSeatId).cards : null
+    return self.userInGame ? self.userSeats.find(user => user.seatId === self.userSeatId)?.cards : null
   },
 
   get tableTabTimer() {
