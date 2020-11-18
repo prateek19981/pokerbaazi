@@ -82,8 +82,8 @@ function getUserSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = []
 
-  if (source.spectators && source.spectators.details) {
-    const userInfo: any = Object.values(source.spectators.details)
+  if (source.details) {
+    const userInfo: any = Object.values(source.details)
 
     for (const user of userInfo) {
       const seatId = this.parseInt(user.tableIndex)
@@ -137,9 +137,9 @@ function getDealCardsInfo(this: TableConnector, response: any) {
   return result
 }
 
-function getGameChipsInfo(this: TableConnector, response: any) {
+function getBetChipsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gameChips: [], timestamp: 0 }
+  const result = { betChipsInfo: [], timestamp: 0 }
 
   if (source.details) {
 
@@ -148,8 +148,9 @@ function getGameChipsInfo(this: TableConnector, response: any) {
     for (const user of userInfo) {
       const amount = parseFloat(user.betAmount)
       const seatId = parseInt(user.tableIndex)
+      const balance = parseFloat(user.tempBetBalance)
       if (amount) {
-        result.gameChips.push({ seatId, amount })
+        result.betChipsInfo.push({ seatId, amount, balance })
       }
     }
   }
@@ -164,7 +165,7 @@ function processStartGame(this: TableConnector, response: any) {
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
-  const gameChips = getGameChipsInfo.call(this, response)
+  const betChips = getBetChipsInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
 
   const {
@@ -186,7 +187,6 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
   gameState.flopState = flopState
-  // gameState.gameChips = gameChips
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.timestamp = response.classObj.timestamp
 
@@ -200,7 +200,7 @@ function processStartGame(this: TableConnector, response: any) {
   // Animation event
 
   this.fireEvent('table-deal-cards', dealCards)
-  this.fireEvent('table-game-chips', gameChips)
+  this.fireEvent('table-bet-chips', betChips)
 }
 
 export default {
