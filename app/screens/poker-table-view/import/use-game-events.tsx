@@ -106,12 +106,8 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-bet-chips') {
-      blocks.playerBadge.current.balance(
-        [{ seatId: params.betChipsInfo.seatId, balance: params.betChipsInfo.balance }],
-        store.PokerTables.isBBSelected,
-        table.bigBlind)
-      blocks.moveChips.current.betChips(time,
-        [{ seatId: params.betChipsInfo.seatId, amount: params.betChipsInfo.betAmount }])
+      blocks.playerBadge.current.balance(params.betChipsInfo, store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.moveChips.current.betChips(time, params.betChipsInfo)
     }
 
     if (event === 'table-collect-chips') {

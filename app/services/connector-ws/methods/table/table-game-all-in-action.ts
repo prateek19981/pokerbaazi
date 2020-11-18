@@ -19,18 +19,13 @@ function getUserStatusInfo(this: TableConnector, response: any) {
 
 function getBetChipsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = {
-    betChipsInfo: {
-      seatId: null,
-      betAmount: 0,
-      balance: 0
-    },
-    timestamp: 0
-  }
+  const result = { betChipsInfo: [], timestamp: 0 }
 
-  result.betChipsInfo.seatId = this.parseInt(source.tableIndex)
-  result.betChipsInfo.betAmount = this.parseFloat(source.betAmount)
-  result.betChipsInfo.balance = this.parseInt(source.tempBetBalance)
+  const seatId = this.parseInt(source.tableIndex)
+  const amount = this.parseFloat(source.betAmount)
+  const balance = this.parseInt(source.tempBetBalance)
+
+  result.betChipsInfo.push({ seatId, amount, balance })
   result.timestamp = source.timestamp
 
   return result
