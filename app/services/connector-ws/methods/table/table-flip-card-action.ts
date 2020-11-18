@@ -39,7 +39,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getShowCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { userCards: [] }
+  const result = { userCards: [], timestamp: 0 }
 
   if (source.flipPlayerCards) {
     const userInfo: any = Object.values(source.flipPlayerCards)
@@ -60,7 +60,7 @@ function processFlipCardsDetails(this: TableConnector, response: any) {
 
   // Animation event
 
-  this.fireEvent('table-show-card', showCards)
+  this.fireEvent('table-show-cards', showCards)
 }
 
 export default {

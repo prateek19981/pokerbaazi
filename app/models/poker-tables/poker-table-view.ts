@@ -452,7 +452,7 @@ const pokerTableUpdateMain = (self) => ({
         })
       }
 
-    } else if (event === 'table-show-card') {
+    } else if (event === 'table-show-cards') {
 
       const { userCards } = params
 

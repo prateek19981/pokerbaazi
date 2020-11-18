@@ -159,6 +159,16 @@ function getBetChipsInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getTotalPotInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { gameTotalPotAmount: 0, timestamp: 0 }
+
+  result.gameTotalPotAmount = this.parseFloat(source.totalPotAmount)
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 function processStartGame(this: TableConnector, response: any) {
   const gameState: any = { }
   const uiState: any = { }
@@ -167,6 +177,7 @@ function processStartGame(this: TableConnector, response: any) {
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
+  const totalPot = getTotalPotInfo.call(this, response)
 
   const {
     gameShowPostBlind,
@@ -201,6 +212,7 @@ function processStartGame(this: TableConnector, response: any) {
 
   this.fireEvent('table-deal-cards', dealCards)
   this.fireEvent('table-bet-chips', betChips)
+  this.fireEvent('table-total-pot', totalPot)
 }
 
 export default {
