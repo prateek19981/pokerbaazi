@@ -405,8 +405,6 @@ function getGameChipsInfo(this: TableConnector, response: any) {
   return result
 }
 
-
-
 function getGameStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
@@ -435,7 +433,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
 function getWinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { winnerInfo: [], userCards: [],  userSeatId: -1, timestamp: 0 }
+  const result = { winnerInfo: [], userCards: [], userSeatId: -1, timestamp: 0 }
   const { userSeatId } = getGameStateInfo.call(this, response)
 
   if (source.winnerResponse) {
