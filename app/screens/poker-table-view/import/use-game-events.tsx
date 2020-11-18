@@ -131,14 +131,6 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.playerBadge.current.show(time, params.joinSeat)
     }
 
-    if (event === 'table-reset') {
-      blocks.dealCards.current.resetCards(time)
-      blocks.moveChips.current.reset()
-      blocks.openCards.current.reset(0)
-      blocks.playerImage.current.clean(time)
-      blocks.playerBadge.current.clean(time)
-    }
-
     if (event === 'table-free-seat') {
       blocks.dealCards.current.removeCards(0, params.removeSeat.seatId)
       blocks.playerImage.current.hide(time, params.removeSeat.seatId)
@@ -147,18 +139,26 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-pots') {
-      // blocks.moveChips.current.updatePotsAmounts(null, gamePots)
-      // blocks.moveChips.current.updateTotalPotAmount(gameTotalPotAmount)
-      console.log(event, params)
+      blocks.moveChips.current.updatePotsAmounts(null, params.gamePots)
     }
 
     if (event === 'table-total-pot') {
-      console.log(event, params)
+      blocks.moveChips.current.updateTotalPotAmount(params.gameTotalPotAmount)
     }
 
     if (event === 'table-deal-cards') {
-      console.log(event, params)
+      blocks.dealCards.current.dealCards(null, params.userSeats, params.userSeatId)
     }
+
+    if (event === 'table-reset') {
+      blocks.dealCards.current.resetCards(time)
+      blocks.moveChips.current.reset()
+      blocks.openCards.current.reset(0)
+      blocks.playerImage.current.clean(time)
+      blocks.playerBadge.current.clean(time)
+    }
+
+    console.log(`event: ${event}`)
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 

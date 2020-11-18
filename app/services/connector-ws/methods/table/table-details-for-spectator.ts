@@ -87,11 +87,11 @@ function getUserSeatInfo(this: TableConnector, response: any) {
 }
 
 function getDealCardsInfo(this: TableConnector, response: any) {
-  const result = { dealSeats: [], timestamp: 0 }
-  const userSeats = getUserSeatInfo.call(this, response)
+  const result = { userSeats: [], userSeatId: -1, timestamp: 0 }
+  const { userSeated } = getGameStateInfo.call(this, response)
 
-  result.dealSeats = userSeats.map(user => user.seatId)
-
+  result.userSeatId = userSeated,
+  result.userSeats = getUserSeatInfo.call(this, response)
   result.timestamp = response.classObj.timestamp
 
   return result
