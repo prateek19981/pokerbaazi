@@ -44,9 +44,9 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
 
     const hide = useRef(() => start(false)).current
 
-    const setData = useRef(waitingListUserIds => {
-      const position = waitingListUserIds.findIndex(id => id === userId) + 1
-      const count = waitingListUserIds.length
+    const setData = useRef(waitingListDetails => {
+      const position = waitingListDetails.userPosition + 1
+      const count = waitingListDetails.usersCount
       let text = ''
       if (position) {
         text = `You are ${toPosition(position)} in line`
@@ -54,6 +54,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
         text = `${count} player${count === 1 ? '' : 's'} in the waiting list`
       }
       waitingListMsgRef.current && waitingListMsgRef.current.setNativeProps({ text })
+      setChecked(waitingListDetails.joined)
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))

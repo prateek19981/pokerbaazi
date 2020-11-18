@@ -104,6 +104,7 @@ const PokerTableWaitingListDetailsModel = types.model({
   showCheckbox: types.boolean,
   joined: types.boolean,
   userPosition: types.integer,
+  usersCount: types.integer,
 })
 
 const PokerTableGameChipsDetailsModel = types.model({
@@ -211,8 +212,6 @@ const pokerTableGameState = (self) => ({
   /** @param gameshowRebuy: {types.boolean} */
   gameshowRebuy: false,
 
-  // showBuyInModal: types.boolean, // This flag should be in poker-modals.
-
   /** @param sitOutOptionsout options: {PokerTableSitOutModel} */
   sitOutOptions: {},
 
@@ -222,8 +221,8 @@ const pokerTableGameState = (self) => ({
   /** @param handHistory: {PokerTableHandHistoryItemModel[]} */
   handHistory: [],
 
-  /** @param waitingList: {types.integer} */
-  userWaitingPosition: null,
+  /** @param waitingListDetails: {PokerTableWaitingListDetailsModel} */
+  waitingListDetails: null,
 
   /** @param gamePots: {types.integer[]} */
   gamePots: [], // types.array(types.integer)

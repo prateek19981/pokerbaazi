@@ -25,8 +25,7 @@ export const useGameModals = function(table) {
     advanceActions,
     lastBetAmount,
     postBlindStatus,
-    waitingListUserIds,
-    waitingListEnabled
+    waitingListDetails
   } = table
 
   const userActionsData = useRef(null)
@@ -82,7 +81,7 @@ export const useGameModals = function(table) {
   }).current
 
   const closeCommonModal = useCallback(() => {
-    store.PokerTables.hideCommonModal(tableId)
+    // store.PokerTables.hideCommonModal(tableId)
   }, [tableId])
 
   const topUpAction = useRef(() => {
@@ -105,9 +104,9 @@ export const useGameModals = function(table) {
     header: 'Rebuy',
   })
 
-  const showJoinWaitingList = useRef((waitingListUserIds) => {
+  const showJoinWaitingList = useRef((waitingListDetails) => {
     joinWaitingList.current && joinWaitingList.current.show()
-    joinWaitingList.current && joinWaitingList.current.setData(waitingListUserIds)
+    joinWaitingList.current && joinWaitingList.current.setData(waitingListDetails)
   }).current
 
   const hideJoinWaitingList = useRef(() => {
@@ -147,12 +146,12 @@ export const useGameModals = function(table) {
   }, [advanceActions])
 
   useEffect(() => {
-    if (!isSeated && waitingListEnabled) {
-      showJoinWaitingList(waitingListUserIds)
+    if (!isSeated && waitingListDetails && waitingListDetails.showCheckbox) {
+      showJoinWaitingList(waitingListDetails)
     } else {
       hideJoinWaitingList()
     }
-  }, [waitingListEnabled, waitingListUserIds, isSeated])
+  }, [waitingListDetails, isSeated])
 
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
