@@ -110,7 +110,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
 function getGameChipsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = []
+  const result = { gameChips: [], timestamp: 0 }
 
   if (source.details) {
 
@@ -120,11 +120,12 @@ function getGameChipsInfo(this: TableConnector, response: any) {
       const amount = parseFloat(user.betAmount)
       const seatId = parseInt(user.tableIndex)
       if (amount) {
-        result.push({ seatId, amount })
+        result.gameChips.push({ seatId, amount })
       }
     }
   }
 
+  result.timestamp = source.timestamp
   return result
 }
 
@@ -164,7 +165,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.userSeats = userSeats
   gameState.userInGame = userInGame
   gameState.flopState = flopState
-  gameState.gameChips = gameChips
+  // gameState.gameChips = gameChips
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.timestamp = response.classObj.timestamp
 
@@ -173,6 +174,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   // Animation event
 
   this.fireEvent('table-deal-cards', dealCards)
+  this.fireEvent('table-game-chips', gameChips)
 }
 
 export default {
