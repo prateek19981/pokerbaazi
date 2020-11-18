@@ -41,7 +41,7 @@ async function updatePlayerNotes(this: TableConnector, userName, message, color)
       color: color,
       userName: userName,
       type: 'add',
-      action: 'PlayerNotesRequest',
+      onPress: 'PlayerNotesRequest',
       clickAction: 'ADD_PLAYER',
       sessionId: session.SESSION_ID
     }, [{

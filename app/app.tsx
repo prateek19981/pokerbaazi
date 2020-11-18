@@ -1,7 +1,7 @@
 import './i18n'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
-import { NavigationContainerRef } from '@react-navigation/native'
+import { NavigationContainer, NavigationContainerRef, CommonActions, useNavigation } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import * as ReactScreens from 'react-native-screens'
@@ -10,10 +10,21 @@ import * as SecureStore from 'expo-secure-store'
 import { observer } from 'mobx-react-lite'
 import { flow } from 'mobx-state-tree'
 import { initFonts, initIcons, initTheme } from '@theme'
-import { Device, Storage, initImages, initSounds, initVideo, setRootNavigation, useBackButtonHandler } from '@utils'
-import { AppNavigator, canExit, GuestNavigator } from '@navigation'
+import { RootNavigator, canExit } from '@navigation'
 import { AppUpdate, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
+
+import {
+  Device,
+  Storage,
+  initImages,
+  initSounds,
+  initVideo,
+  setRootNavigation,
+  useBackButtonHandler,
+  RootNavigation,
+} from '@utils'
+
 import config from '@config'
 
 ReactScreens.enableScreens()
@@ -103,6 +114,11 @@ const App: React.FunctionComponent = observer(() => {
 
   }
 
+  const showTorneyAlerts = useCallback(() => {
+    if (autoOpenRef.current)
+      autoOpenRef.current.showTourneyAlerts()
+  }, [])
+
   useEffect(() => {
 
     AppState.addEventListener('change', appStateListener)
@@ -159,7 +175,7 @@ const App: React.FunctionComponent = observer(() => {
     let initialState = rootStore.initialNavState()
 
     // Whether to play intro video.
-    const hasInitialState = !initialState
+    const hasInitialState = !!initialState
 
     // We ignore initialState when player is sitting at at least one table.
     // Then we open tables player is sitting at, in app-navigator.tsx.
@@ -171,11 +187,11 @@ const App: React.FunctionComponent = observer(() => {
       <ThemeProvider theme={rootTheme}>
         <RootStoreProvider value={rootStore}>
           <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
-            {isLoggedIn
-              ? <AppNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />
-              : <GuestNavigator ref={appNavRef} onStateChange={rootStore.onNavStateChange} initialState={initialState} />}
+            <NavigationContainer initialState={initialState} ref={appNavRef} onStateChange={rootStore.onNavStateChange}>
+              <RootNavigator />
+            </NavigationContainer>
             <SetTables ref={autoOpenRef} />
-            <AppUpdate shouldPlayIntroVideo={hasInitialState && !isLoggedIn} onFinished={() => autoOpenRef.current && autoOpenRef.current.showTourneyAlerts() }/>
+            <AppUpdate shouldPlayIntroVideo={!hasInitialState && !isLoggedIn} onFinished={showTorneyAlerts} />
           </SafeAreaProvider>
         </RootStoreProvider>
       </ThemeProvider>

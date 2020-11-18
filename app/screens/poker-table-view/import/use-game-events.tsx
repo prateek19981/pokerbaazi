@@ -62,7 +62,7 @@ export const useGameEvents = (table, points, blocks) => {
       !blocks.dealer.current ||
       !blocks.chatBubble.current ||
       !blocks.emoji.current) {
-      console.log(`Not processed ${event}`)
+      // console.log(`Not processed ${event}`)
       return null
     }
 

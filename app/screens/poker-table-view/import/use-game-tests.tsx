@@ -58,7 +58,7 @@ export const useGameTests = function(table, points, modals) {
   }, [])
 
   const handleBack = useCallback(async () => {
-    navigation.navigate('LobbyNavigator')
+    navigation.navigate('HomeNavigator')
   }, [])
 
   const handleExit = useCallback(async () => {
@@ -66,7 +66,7 @@ export const useGameTests = function(table, points, modals) {
     await store.PokerTables.exitTable(table)
     store.PokerTables.hasOpenTables
       ? navigation.navigate(store.PokerTables.activeTable.id)
-      : navigation.navigate('LobbyNavigator')
+      : navigation.navigate('HomeNavigator')
   }, [])
 
   const renderButtons = useCallback(() => (

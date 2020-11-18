@@ -167,10 +167,10 @@ const pokerTableModalActions = self => ({
 
   setShowBuyIn: (value) => {
     self.showBuyIn.isVisible = value.isVisible
-    if (value.isVisible) {
+    if (value.isVisible) { self.showBuyIn.seatId = value.seatId }
+    if (self.activeTable) {
       self.activeTable.reserveSeatMessage = ''
       self.activeTable.reserveSeatTimer = 0
-      self.showBuyIn.seatId = value.seatId
     }
   },
 

@@ -145,6 +145,16 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
   return 0
 }
 
+function getTotalPotInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { gameTotalPotAmount: 0, timestamp: 0 }
+
+  result.gameTotalPotAmount = this.parseFloat(source.totalPotAmount)
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 function processSpectatorDetails(this: TableConnector, response: any) {
   const gameState: any = { }
 
@@ -152,6 +162,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const betChips = getBetChipsInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
+  const totalPot = getTotalPotInfo.call(this, response)
 
   const {
     userSeated,
@@ -175,6 +186,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
 
   this.fireEvent('table-deal-cards', dealCards)
   this.fireEvent('table-bet-chips', betChips)
+  this.fireEvent('table-total-pot', totalPot)
 }
 
 export default {

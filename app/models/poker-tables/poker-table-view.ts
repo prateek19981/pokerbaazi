@@ -281,6 +281,9 @@ const pokerTableGameState = (self) => ({
   /** @param reserveSeatMessage: {types.string} */
   reserveSeatMessage: '',
 
+  /** @param reservedSeatId: {types.number} */
+  reservedSeatId: null,
+
   /** @param reserveTimer: {types.number} */
   reserveSeatTimer: 0,
 
@@ -452,7 +455,7 @@ const pokerTableUpdateMain = (self) => ({
         })
       }
 
-    } else if (event === 'table-show-card') {
+    } else if (event === 'table-show-cards') {
 
       const { userCards } = params
 

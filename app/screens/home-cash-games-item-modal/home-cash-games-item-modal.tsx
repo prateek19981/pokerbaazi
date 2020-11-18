@@ -102,22 +102,20 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   )
 
   const navigateToTableNavigator = (item) => {
-    navigation.goBack()
-    setTimeout(() => {
-      navigation.navigate('PokerTableMain', {
-        openTableIds: [{
-          id: item.id,
-          roomId: item.roomId,
-          serverId: item.serverId,
-          tourneyId: item.tourneyId,
-          gameType: item.gameType,
-          lobbyId: lobbyId.cashGames,
-          serverUrl: item.serverUrl,
-          gameId
-        }]
-      })
-      store.HomeCashGamesTables.clearList()
-    }, 0)
+    navigation.navigate('HomeCashGames') // Go back
+    navigation.navigate('PokerTableMain', {
+      openTableIds: [{
+        id: item.id,
+        roomId: item.roomId,
+        serverId: item.serverId,
+        tourneyId: item.tourneyId,
+        gameType: item.gameType,
+        lobbyId: lobbyId.cashGames,
+        serverUrl: item.serverUrl,
+        gameId
+      }]
+    })
+    store.HomeCashGamesTables.clearList()
   }
 
   const _renderListItem = ({ item }) => {
