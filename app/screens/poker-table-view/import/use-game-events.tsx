@@ -110,7 +110,7 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-remove-cards') {
-      blocks.dealCards.current.removeCards(time, params.seatId)
+      blocks.dealCards.current.removeCards(time, params.removeCardsInfo.seatId)
     }
 
     if (event === 'table-reveal-cards') {
