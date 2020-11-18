@@ -234,7 +234,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const current = meta.status[statusName]
     const prev = meta.status[meta.statusName]
     const update = () => {
-      meta.statusName = statusName 
+      meta.statusName = statusName
     }
 
     if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
@@ -276,7 +276,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
 
   const clean = (time) => {
     const cleanStatus = () => {
-      console.log('cleanStatus')
       metadata.forEach((_, seatId) => status(null, seatId, 'none', false))
     }
     if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {

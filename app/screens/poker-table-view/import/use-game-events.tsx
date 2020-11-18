@@ -163,7 +163,7 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.moveChips.current.reset()
       blocks.openCards.current.reset(0)
       blocks.playerImage.current.clean(time)
-      // blocks.playerBadge.current.clean(time)
+      blocks.playerBadge.current.clean(time)
       blocks.timing.current.hide()
     }
 
