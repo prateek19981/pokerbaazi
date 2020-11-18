@@ -21,17 +21,6 @@ function processShowEmoji(this: TableConnector, response: any) {
   this.fireEvent('table-show-emoji', result)
 }
 
-function processAutoShowEmoji(this: TableConnector, response: any) {
-  const result = { emojiDetails: { }, timestamp: 0 }
-
-  const emojiDetails = getEmojiInfo.call(this, response)
-
-  result.emojiDetails = emojiDetails
-  result.timestamp = response.classObj.timestamp
-
-  this.fireEvent('table-show-emoji', result)
-}
-
 async function sendEmoji(this: TableConnector, smileyId: number) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
@@ -53,6 +42,6 @@ export default {
   requestMethod: sendEmoji,
   responseHandlers: [{
     triggerAction: 'SmilyResponse',
-    processMethod: processAutoShowEmoji
+    processMethod: processShowEmoji
   }]
 }

@@ -16,7 +16,7 @@ function getCardSuit(this: TableConnector, suit: string) {
 
 function getUserCaption(this: TableConnector, user: any) {
   if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
-    return 'WaitForBB'
+    return 'waitForBB'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
   } else if (this.parseBool(user.isSitOut)) {
@@ -92,7 +92,6 @@ function getGameStateInfo(this: TableConnector, response: any) {
   return {
     gameTotalPotAmount: this.parseInt(source.totalPotAmount),
     userInGame: false,
-    userSeated: false,
     userSeatId: -1,
     flopState: 'preFlop'
   }
@@ -152,7 +151,6 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
   gameState.userSeats = userSeats
-  gameState.userSeated = userSeated
   gameState.userInGame = userInGame
   gameState.flopState = flopState
   gameState.gameChips = gameChips

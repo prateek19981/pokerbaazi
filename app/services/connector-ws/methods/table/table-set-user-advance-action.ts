@@ -1,13 +1,5 @@
 import { TableConnector } from '../../connector'
 
-// function processAdvancePlayerAction(this: TableConnector, response: any) {
-//   const data: any = { }
-//
-//   data.isSuccess = true
-//   data.timestamp = response.classObj.timestamp
-//
-// }
-
 async function setUserAdvanceAction(this: TableConnector, checkKey, betAmount) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()

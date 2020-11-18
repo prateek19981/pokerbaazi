@@ -28,18 +28,16 @@ function processUserBackAction(this: TableConnector, response: any) {
   const gameState: any = { }
 
   const userState = getUserStateInfo.call(this, response)
-  const {
-    gameShowPostBlind,
-    showPostBlindCheckbox
-  } = getPostBlindInfo.call(this, response)
+  const { gameShowPostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
 
   gameState.gameShowPostBlind = gameShowPostBlind
   gameState.showPostBlindCheckbox = showPostBlindCheckbox
   gameState.timestamp = response.classObj.timestamp
 
-  // Here some player state will be changed and post blind status will be updated
-
   this.fireEvent('table-game-state', gameState)
+
+  // Animation event
+
   this.fireEvent('table-user-sit-out', userState)
 
 }

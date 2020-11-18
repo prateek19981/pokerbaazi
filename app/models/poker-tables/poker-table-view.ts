@@ -210,7 +210,7 @@ const pokerTableGameState = (self) => ({
   showPostBlindCheckbox: false,
 
   /** @param gameshowRebuy: {types.boolean} */
-  gameshowRebuy: false,
+  gameShowRebuy: false,
 
   /** @param sitOutOptions: {PokerTableSitOutModel} */
   sitOutOptions: {},

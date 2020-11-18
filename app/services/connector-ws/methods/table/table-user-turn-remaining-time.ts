@@ -108,9 +108,9 @@ function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
 
 function processTimeRemainDetails(this: TableConnector, response: any) {
 
-  // Exception: This is the exception where we have a condititon to limit number of responses from the server.
   const source = response.classObj
 
+  // Exception: This is the exception where we have a condititon to limit number of responses from the server.
   if (this.parseInt(source.totalTimerValue) === this.parseInt(source.timeCounter)) {
     const gameState: any = { }
     const uiState: any = { }
@@ -132,12 +132,10 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
     uiState.timestamp = source.timestamp
 
-    // FIXME: Discuss how and from where to limit 'table-user-turn-details'.
-
     this.fireEvent('table-game-state', gameState)
     this.fireEvent('table-ui-state', uiState)
 
-    // Animation event
+    // Animation events
 
     this.fireEvent('table-spinner', gameSpinner)
     userStatus.status !== 'none' && this.fireEvent('table-user-status', userStatus)

@@ -13,7 +13,7 @@ export interface AnimatedPlayerBadgeRef {
     show: (time: number | null, userInfo: UserInfo) => void
     hide: (time: number | null, seatId: number) => void
     clean: (time: number | null) => void
-    status: (time: number | null, seatId: number, status: 'call' | 'fold' | 'raise' | 'allin' | 'sitOut' | 'extraTime' | 'disconnected' | 'WaitForBB') => void
+    status: (time: number | null, seatId: number, status: 'call' | 'fold' | 'raise' | 'allin' | 'sitOut' | 'extraTime' | 'disconnected' | 'waitForBB') => void
     balance: (amounts: { seatId: number, betAmount: number }[], isSelectedBB: boolean, bigBlind: number) => void
     formatBalance: (isSelectedBB: boolean, bigBlind: number) => void
 }

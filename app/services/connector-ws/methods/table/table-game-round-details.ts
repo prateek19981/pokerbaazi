@@ -72,10 +72,6 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
   return result
 }
 
-function getFlopInfo(this: TableConnector, response: any) {
-  return 'postFlop'
-}
-
 function processRoundDetails(this: TableConnector, response: any) {
   const gameState: any = { }
   const uiState: any = { }
@@ -84,7 +80,7 @@ function processRoundDetails(this: TableConnector, response: any) {
   const gamePots = getSplitPotsInfo.call(this, response)
   const openCards = getOpenCardsInfo.call(this, response)
   const handStrength = getHandStrengthInfo.call(this, response)
-  const flopState = getFlopInfo.call(this, response)
+  const flopState = 'postFlop'
 
   gameState.flopState = flopState
   gameState.openCards = openCards // FIXME: Do we need this in model also?
@@ -98,8 +94,7 @@ function processRoundDetails(this: TableConnector, response: any) {
   this.fireEvent('table-game-state', gameState)
   this.fireEvent('table-ui', uiState)
 
-  // Animation event
-  // Here we have reveal cards animation, collect chips animation and pot split animation
+  // Animation events
 
   this.fireEvent('table-reveal-cards', openCards)
   this.fireEvent('table-collect-chips', collectChips)

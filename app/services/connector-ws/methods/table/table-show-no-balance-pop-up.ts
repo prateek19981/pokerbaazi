@@ -3,16 +3,7 @@ import { TableConnector } from '../../connector'
 function processBurstPopup(this: TableConnector, response: any) {
   const result: any = { }
 
-  result.gameshowRebuy = true
-  result.timestamp = response.classObj.timestamp
-
-  this.fireEvent('table-game-state', result)
-}
-
-function processAutoBurstPopup(this: TableConnector, response: any) {
-  const result: any = { }
-
-  result.gameshowRebuy = true
+  result.gameShowRebuy = true
   result.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-game-state', result)
@@ -38,6 +29,6 @@ export default {
   requestMethod: showNoBalancePopUp,
   responseHandlers: [{
     triggerAction: 'BurstPopupResponse',
-    processMethod: processAutoBurstPopup
+    processMethod: processBurstPopup
   }]
 }

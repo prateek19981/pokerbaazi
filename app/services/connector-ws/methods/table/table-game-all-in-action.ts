@@ -1,20 +1,5 @@
 import { TableConnector } from '@services'
 
-function getPotInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-  const result = {
-    totalPotAmount: 0,
-    gamePots: []
-  }
-
-  result.totalPotAmount = this.parseFloat(source.potAmount)
-
-  Object.values(source.potBetOrder || { }).forEach(pot => result.gamePots.push(this.parseInt(pot)))
-  Object.values(source.potBetOrderRit || { }).forEach(pot => result.gamePots.push(this.parseInt(pot)))
-
-  return result
-}
-
 function getUserStatusInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = {
@@ -53,18 +38,14 @@ function getBetChipsInfo(this: TableConnector, response: any) {
 
 function processUserAllInAction(this: TableConnector, response: any) {
 
-  const gameState = {
-    gamePots: null,
-    timestamp: 0
-  }
-
-  const gamePots = getPotInfo.call(this, response)
-  const betChips = getBetChipsInfo.call(this, response)
-  const userStatus = getUserStatusInfo.call(this, response)
-
+  const gameState = { gameTotalPotAmount: null, timestamp: 0 }
   const stopSpinner = { timestamp: 0 }
 
-  gameState.gamePots = gamePots
+  const betChips = getBetChipsInfo.call(this, response)
+  const userStatus = getUserStatusInfo.call(this, response)
+  const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
+
+  gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.timestamp = response.classObj.timestamp
 
   stopSpinner.timestamp = response.classObj.timestamp
@@ -72,16 +53,10 @@ function processUserAllInAction(this: TableConnector, response: any) {
   this.fireEvent('table-game-state', gameState)
 
   // Animation events
-  // Here we stop spinner animation
 
   this.fireEvent('table-user-status', userStatus)
   this.fireEvent('table-bet-chips', betChips)
   this.fireEvent('table-stop-spinner', stopSpinner)
-
-  userStatus.turnInfo.status === 'fold' && this.fireEvent('table-remove-cards', {
-    removeCardsInfo: { seatId: userStatus.turnInfo.seatId },
-    timestamp: userStatus.timestamp
-  })
 
 }
 

@@ -16,15 +16,15 @@ function getCardSuit(this: TableConnector, suit: string) {
 }
 
 function getUserCaption(this: TableConnector, user: any) {
-  if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
-    return 'WaitForBB'
+  if (this.parseInt(user.status) === 1) {
+    return 'waitForBB'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
   } else if (this.parseBool(user.isSitOut)) {
     return 'sitOut'
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
-  } else if (this.parseString(user.userAction)) {
+  } else if (this.parseBool(user.userAction)) {
     return this.parseString(user.userAction).toLowerCase()
   } else {
     return 'none'
@@ -523,7 +523,6 @@ function processInitDetails(this: TableConnector, response: any) {
   const userSeats = getUserSeatInfo.call(this, response)
   const userNotes = getUserNotesInfo.call(this, response)
   const openCards = getOpenCardsInfo.call(this, response)
-  // const userCards = getUserCardsInfo.call(this, response)
   const gameChips = getGameChipsInfo.call(this, response)
   const flopState = getFlopStateInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)

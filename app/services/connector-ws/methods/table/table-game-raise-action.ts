@@ -44,8 +44,8 @@ function processUserRaiseAction(this: TableConnector, response: any) {
   const stopSpinner = { timestamp: 0 }
 
   const betChips = getBetChipsInfo.call(this, response)
-  const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
   const userStatus = getUserStatusInfo.call(this, response)
+  const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
 
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.timestamp = response.classObj.timestamp
@@ -55,15 +55,10 @@ function processUserRaiseAction(this: TableConnector, response: any) {
   this.fireEvent('table-game-state', gameState)
 
   // Animation events
-  // Here we stop spinner animation
 
   this.fireEvent('table-user-status', userStatus)
   this.fireEvent('table-bet-chips', betChips)
   this.fireEvent('table-stop-spinner', stopSpinner)
-  userStatus.turnInfo.status === 'fold' && this.fireEvent('table-remove-cards', {
-    removeCardsInfo: { seatId: userStatus.turnInfo.seatId },
-    timestamp: userStatus.timestamp
-  })
 
 }
 
