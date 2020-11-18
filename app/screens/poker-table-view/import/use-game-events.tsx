@@ -75,7 +75,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-winner') {
       blocks.winner.current.show(time, params.winnerInfo)
-      blocks.dealCards.current.openCards(time, params.userCards, params.userSeatId)
+      blocks.dealCards.current.openCards(time, params.userCards, params.seatId)
       blocks.moveChips.current.winChips(0, params.winnerInfo)
       blocks.playerBadge.current.balance(params.winnerInfo,
         store.PokerTables.isBBSelected,
