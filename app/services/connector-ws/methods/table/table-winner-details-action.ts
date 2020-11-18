@@ -100,14 +100,14 @@ function getAutoMuckCards(this: TableConnector, response: any) {
   return result
 }
 
-function getSeatId(this: TableConnector, playerId: number, response: any) {
+function getSeatId(this: TableConnector, userId: number, response: any) {
   const source = response.classObj
 
   if (source.otherDetails || source.otherDetailsRit) {
     const userInfo: any = union(Object.values(source.otherDetails) || [], Object.values(source.otherDetailsRit) || [])
 
     for (const user of userInfo) {
-      if (playerId === this.parseInt(user.userId)) {
+      if (userId === this.parseInt(user.userId)) {
         return { seatId: this.parseInt(user.tableIndex) }
       }
     }
