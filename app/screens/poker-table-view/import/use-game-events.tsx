@@ -105,8 +105,8 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-user-sit-out') {
-      blocks.playerBadge.current.status(time, params.seatId, 'sitOut')
-      blocks.playerImage.current.status(time, params.seatId, 'sitOut')
+      blocks.playerBadge.current.status(time, params.seatId, params.state)
+      blocks.playerImage.current.status(time, params.seatId, params.state)
     }
 
     if (event === 'table-remove-cards') {
