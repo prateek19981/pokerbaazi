@@ -51,15 +51,17 @@ function processAutoUserReservedTimerAction(this: TableConnector, response: any)
   const source = response.classObj
   const result: any = { }
 
-  result.reserveSeatMessage = this.parseString(source.message)
-  result.userStake = this.parseInt(source.balance)
-  result.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
-  result.gameMinBuyIn = this.parseInt(source.minBuyIn)
-  result.gameMaxBuyIn = this.parseInt(source.maxBuyIn)
-  result.reservedSeatId = this.parseInt(source.tableIndex)
-  result.timestamp = this.parseInt(source.timestamp)
+  if (source.calledFromWaitList) {
+    result.reserveSeatMessage = this.parseString(source.message)
+    result.userStake = this.parseInt(source.balance)
+    result.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
+    result.gameMinBuyIn = this.parseInt(source.minBuyIn)
+    result.gameMaxBuyIn = this.parseInt(source.maxBuyIn)
+    result.reservedSeatId = this.parseInt(source.tableIndex)
+    result.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent('table-reserve-seat-timer', result)
+    this.fireEvent('table-reserve-seat-timer', result)
+  }
 }
 
 function processUserAutoReserveCancellation(this: TableConnector, response: any) {
