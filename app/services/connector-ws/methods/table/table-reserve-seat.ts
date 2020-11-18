@@ -1,6 +1,7 @@
 import { TableConnector } from '../../connector'
 
 let requestedSeatId = -1
+let peviousReserveSeatTimer = 0
 
 function getReservedSeatDetails(this: TableConnector, response: any) {
   const source = response.classObj
@@ -35,7 +36,7 @@ function getUserStateOnReserve(this: TableConnector, response: any) {
   const result = { seatId: null, state: null, timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
-  result.state = 'Reserve'
+  result.state = 'Reserved'
   result.timestamp = source.timestamp
 
   return result
@@ -43,7 +44,6 @@ function getUserStateOnReserve(this: TableConnector, response: any) {
 
 function processAutoReserveSeatAction(this: TableConnector, response: any) {
   const userState = getUserStateOnReserve.call(this, response)
-
   this.fireEvent('table-reserve-seat', userState)
 }
 
@@ -55,12 +55,15 @@ function processAutoUserReservedTimerAction(this: TableConnector, response: any)
     result.reserveSeatMessage = this.parseString(source.message)
     result.userStake = this.parseInt(source.balance)
     result.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
-    result.gameMinBuyIn = this.parseInt(source.minBuyIn)
-    result.gameMaxBuyIn = this.parseInt(source.maxBuyIn)
+    if (source.minBuyIn) { result.gameMinBuyIn = this.parseInt(source.minBuyIn) }
+    if (source.maxBuyIn) { result.gameMaxBuyIn = this.parseInt(source.maxBuyIn) }
     result.reservedSeatId = this.parseInt(source.tableIndex)
     result.timestamp = this.parseInt(source.timestamp)
 
-    this.fireEvent('table-reserve-seat-timer', result)
+    if (result.reserveSeatTimer >= peviousReserveSeatTimer) {
+      peviousReserveSeatTimer = result.reserveSeatTimer
+      this.fireEvent('table-reserve-seat-timer', result)
+    }
   }
 }
 
@@ -85,7 +88,6 @@ async function reserveSeat(this: TableConnector, seatId, reserve) {
       sessionId: session.SESSION_ID,
     }
   )
-
   return getReservedSeatDetails.call(this, response)
 }
 

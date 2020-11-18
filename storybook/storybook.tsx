@@ -46,7 +46,7 @@ export const Storybook: FunctionComponent = props => {
 
   return (
     <>
-      <StatusBar animated={true} barStyle={'light-content'} translucent={true}/>
+      <StatusBar barStyle={'light-content'} translucent={true}/>
       <Stack.Navigator>
         <Stack.Screen name={'Storybook'} component={Welcome} options={{ ...headerProps, headerLeft }}/>
         {storyBook &&

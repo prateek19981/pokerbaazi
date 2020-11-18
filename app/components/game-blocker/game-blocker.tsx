@@ -11,132 +11,143 @@ import { useAnimatedValue } from '@utils'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
-enum DURATION {
-  BUTTON_SHOW = 75,
-  BUTTON_HIDE = 75,
-  BLOCKER_FADE = 75
-}
-
-const TABLE_INIT_MESSAGE = 'Initializing game table...'
+const FADE_DURATION = 75
 
 export enum GAME_BLOCKER_CONFIG {
   INITIALIZING = 'INITIALIZING',
-  JOIN = 'JOIN',
-  COUND_NOT_CONNECT = 'COUND_NOT_CONNECT',
+  JOIN_TABLE = 'JOIN_TABLE',
+  CANNOT_CONNECT = 'CANNOT_CONNECT',
   RECONNECTING = 'RECONNECTING'
 }
 
 const metadata = {
   [GAME_BLOCKER_CONFIG.INITIALIZING]: {
     show: true,
-    message: TABLE_INIT_MESSAGE,
-    opacity: 1
+    message: 'Initializing game table...',
+    bgColor: colors.palette.black1A,
+    duration: 0,
+    showReconnect: false,
   },
-  [GAME_BLOCKER_CONFIG.JOIN]: {
+  [GAME_BLOCKER_CONFIG.JOIN_TABLE]: {
     show: true,
-    duration: DURATION.BLOCKER_FADE,
-    message: TABLE_INIT_MESSAGE,
-    opacity: 1
+    message: 'Joining game table...',
+    bgColor: colors.palette.black25,
+    duration: FADE_DURATION,
+    showReconnect: false,
   },
-  [GAME_BLOCKER_CONFIG.COUND_NOT_CONNECT]: {
+  [GAME_BLOCKER_CONFIG.CANNOT_CONNECT]: {
+    show: false,
     message: 'Could not connect!',
-    button: true
+    bgColor: colors.palette.black25,
+    duration: FADE_DURATION,
+    showReconnect: true,
   },
   [GAME_BLOCKER_CONFIG.RECONNECTING]: {
     show: true,
     message: 'Reconnecting...',
-    opacity: 0.35
+    bgColor: colors.palette.black25,
+    duration: FADE_DURATION,
+    showReconnect: false,
   }
 }
 
 export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
 
-  const { message = TABLE_INIT_MESSAGE, onPress, onBack, onReconnect, onLoaderShow } = props
-  const store = useStores()
-  const swipeModalRef = useRef(null)
-  const blockTitleRef = useRef(null)
-  const backgroundRef = useRef(null)
-  const button = useAnimatedValue(0)
+  const { message, onGoBack, onReconnect } = props
 
-  const buttonShow = () => {
-    Animated.timing(button, {
-      toValue: 1,
-      duration: DURATION.BUTTON_SHOW,
-      useNativeDriver: true,
-    }).start()
-  }
-  const buttonHide = () => {
-    Animated.timing(button, {
-      toValue: 0,
-      duration: DURATION.BUTTON_HIDE,
-      useNativeDriver: true,
-    }).start()
-  }
+  const blockerContainerRef = useRef(null)
+  const blockerMessageRef = useRef(null)
+  const blockerFadeOpacity = useRef(new Animated.Value(1)).current
+  const reconnectFormOpacity = useRef(new Animated.Value(0)).current
+  const defaultMessage = metadata[GAME_BLOCKER_CONFIG.INITIALIZING].message
 
   const show = useRef((key: string) => {
+
     const meta = metadata[key]
+
     if (!meta) {
-      return null
+      console.warn('Invalid GameBlocker config')
+      return
     }
-    console.log('Using message: ', meta.message)
-    meta.message && blockTitleRef.current.setNativeProps({ text: meta.message })
-    meta.duration && swipeModalRef.current.setAnimationDuration(meta.duration)
-    meta.show && swipeModalRef.current.show()
-    meta.button && buttonShow()
+
+    blockerContainerRef.current.setNativeProps({ pointerEvents: 'box-none', style: { backgroundColor: meta.bgColor } })
+    blockerMessageRef.current.setNativeProps({ text: meta.message })
+
+    if (meta.showReconnect) {
+      Animated.timing(reconnectFormOpacity, {
+        toValue: 1,
+        duration: FADE_DURATION,
+        useNativeDriver: true,
+      }).start()
+    } else if (meta.duration > 0) {
+      Animated.timing(blockerFadeOpacity, {
+        toValue: 1,
+        duration: meta.duration,
+        useNativeDriver: true,
+      }).start()
+    } else {
+      blockerFadeOpacity.setValue(1)
+    }
+
   }).current
 
-  const hide = useRef((duration = DURATION.BLOCKER_FADE) => {
-    swipeModalRef.current.setAnimationDuration(duration)
-    swipeModalRef.current.hide()
+  const hide = useRef((duration = FADE_DURATION) => {
+
+    console.log('Fadeing out blocker: ', duration)
+
+    Animated.timing(blockerFadeOpacity, {
+      toValue: 0,
+      duration: duration,
+      useNativeDriver: true,
+    }).start(() => {
+      blockerContainerRef.current.setNativeProps({ pointerEvents: 'none' })
+      reconnectFormOpacity.setValue(0)
+    })
+
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  const back = useCallback(() => {
-    onBack && onBack()
+  const goBack = useCallback(() => {
+    onGoBack && onGoBack()
   }, [])
 
   const reconnect = useCallback(() => {
     onReconnect && onReconnect()
-    buttonHide()
+
+    Animated.timing(reconnectFormOpacity, {
+      toValue: 0,
+      duration: FADE_DURATION,
+      useNativeDriver: true,
+    }).start()
+
   }, [])
 
   return (
-    <SwipeModal
-      ref={swipeModalRef}
-      onBackdropPress={onPress}
-      onModalShow={onLoaderShow}
-      onModalHide={onPress}
-      showHeader={false}
-      enableSwipe={false}
-      inOutAnimation={'fade'}
-      visibleInitially={true}
-    >
-      <>
-        {/* <View ref={backgroundRef} style={styles.Background} /> */}
-        <View style={styles.Container}>
-          <View style={styles.RowContainer}>
-            <Image style={styles.PokerBaaziImage} source={logoIcon}/>
-            <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
-          </View>
-          <ActivityIndicator color={colors.palette.white} size={'large'}/>
-          <TextInput
-            ref={blockTitleRef}
-            defaultValue={message}
-            editable={false}
-            style={styles.LoadingText}
-            underlineColorAndroid={null}
-          />
-          <Animated.View style={[styles.ButtonContainer, { opacity: button }]}>
-            <TouchableOpacity style={styles.Button} onPress={back} activeOpacity={1}>
-              <Text style={styles.ButtonText}>Back</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.Button} onPress={reconnect} activeOpacity={1}>
-              <Text style={styles.ButtonText}>Try again</Text>
-            </TouchableOpacity>
-          </Animated.View>
-        </View>
-      </>
-    </SwipeModal>
+    <Animated.View style={[styles.Container, { opacity: blockerFadeOpacity }]} ref={blockerContainerRef}>
+      <View style={styles.RowContainer}>
+        <Image style={styles.PokerBaaziImage} source={logoIcon}/>
+        <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
+      </View>
+      <ActivityIndicator
+        color={colors.palette.white}
+        size={'large'}
+      />
+      <TextInput
+        style={styles.MessageText}
+        ref={blockerMessageRef}
+        defaultValue={defaultMessage}
+        editable={false}
+        underlineColorAndroid={null}
+      />
+      <Animated.View style={[styles.ButtonContainer, { opacity: reconnectFormOpacity }]}>
+        <TouchableOpacity style={styles.Button} onPress={goBack} activeOpacity={1}>
+          <Text style={styles.ButtonText}>Back</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.Button} onPress={reconnect} activeOpacity={1}>
+          <Text style={styles.ButtonText}>Try again</Text>
+        </TouchableOpacity>
+      </Animated.View>
+    </Animated.View>
   )
 }))

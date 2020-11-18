@@ -5,28 +5,20 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
+    ...StyleSheet.absoluteFillObject,
     height: Device.screenHeight,
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 2,
+    backgroundColor: colors.palette.black1A,
+    zIndex: 10,
   } as ViewStyle,
-
-  Background: {
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    position: 'absolute',
-    backgroundColor: colors.palette.black,
-    zIndex: 0,
-  },
 
   RowContainer: {
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
 
-  LoadingText: {
+  MessageText: {
     width: '80%',
     fontSize: 16,
     color: colors.palette.white,

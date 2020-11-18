@@ -90,7 +90,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleJoinTable = useCallback(async () => {
 
     // Forcefully show blocker screen before similar table tab is rendered
-    blockerRef.current.show(GAME_BLOCKER_CONFIG.JOIN)
+    blockerRef.current.show(GAME_BLOCKER_CONFIG.JOIN_TABLE)
 
     const table = await store.PokerTables.joinTable()
 
@@ -165,28 +165,26 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const tables = useMemo(() => {
     return (!canRender || !store.PokerTables.openTables.length) ? null : (
-      <>
-        <Tab.Navigator
-          lazy={false}
-          removeClippedSubviews={false}
-          backBehavior={'none'}
-          sceneContainerStyle={styles.TabSceneContainerStyle}
-          timingConfig={{ duration: 200 }}
-          tabBar={props => (
-            <PokerTableTabs {...props}
-              handleOpenTable={handleOpenTable}
-              handleJoinSimilarTable={handleJoinTable}
-              onActiveScreenChange={onActiveScreenChange}
-            />
-          )}
-        >
-          {store.PokerTables.openTables.map((table, index) => (
-            <Tab.Screen key={table.id} name={table.id}>
-              {() => <PokerTableView table={table} />}
-            </Tab.Screen>
-          ))}
-        </Tab.Navigator>
-      </>
+      <Tab.Navigator
+        lazy={false}
+        removeClippedSubviews={false}
+        backBehavior={'none'}
+        sceneContainerStyle={styles.TabSceneContainerStyle}
+        timingConfig={{ duration: 200 }}
+        tabBar={props => (
+          <PokerTableTabs {...props}
+            handleOpenTable={handleOpenTable}
+            handleJoinSimilarTable={handleJoinTable}
+            onActiveScreenChange={onActiveScreenChange}
+          />
+        )}
+      >
+        {store.PokerTables.openTables.map((table, index) => (
+          <Tab.Screen key={table.id} name={table.id}>
+            {() => <PokerTableView table={table} />}
+          </Tab.Screen>
+        ))}
+      </Tab.Navigator>
     )
   }, [canRender, store.PokerTables.openTables.length])
 
@@ -194,8 +192,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     <View style={styles.Container}>
 
       <StatusBar hidden={true} />
-
-      <GameBlocker ref={blockerRef} />
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenMenu()}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
@@ -208,6 +204,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       {modals}
 
       {tables}
+
+      <GameBlocker ref={blockerRef} />
 
     </View>
   )

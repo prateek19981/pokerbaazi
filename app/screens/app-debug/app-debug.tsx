@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { useCallback, useRef } from 'react'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { useCallback, useMemo, useRef } from 'react'
+import { useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
 import { Image, ScrollView, StatusBar, Text, View, TouchableOpacity, Animated } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView } from '../../components'
@@ -17,12 +17,12 @@ const ready = require('./assets/ready.png')
 
 const testID = 'StartScreen'
 
-export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props => {
+export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
 
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-  const authDetails = store.AuthDetails
+  // const authDetails = store.AuthDetails
 
   const version = getVersion()
 
@@ -81,26 +81,31 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
     }
   }, [])
 
-  const startLinks = [
-    {
-      enabled: true,
-      path: authDetails.isLoggedIn ? 'LobbyNavigator' : 'GuestLoginUsername',
-      title: 'Main Application',
-      description: 'Open login screen or lobby',
-    },
-    {
-      enabled: true,
-      path: 'Storybook',
-      title: 'Storybook prototypes',
-      description: 'Components playground',
-    },
-    {
-      enabled: false,
-      path: 'Tests',
-      title: 'Application Components',
-      description: 'Basic application components tests',
-    },
-  ]
+  const startLinks = [{
+    enabled: true,
+    title: 'Main Application',
+    description: 'Open login screen or lobby',
+    onPress: useCallback(() => {
+      // navigation.navigate(store.AuthDetails.isLoggedIn ? 'LobbyNavigator' : 'GuestLoginUsername')
+      store.AuthDetails.isLoggedIn
+        ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
+        : navigation.navigate('MainStack', { screen: 'GuestLoginUsername' })
+    }, []),
+  }, {
+    enabled: true,
+    title: 'Storybook prototypes',
+    description: 'Components playground',
+    onPress: useCallback(() => {
+      navigation.navigate('Storybook')
+    }, []),
+  }, {
+    enabled: false,
+    title: 'Application Components',
+    description: 'Basic application components tests',
+    onPress: useCallback(() => {
+      navigation.navigate('Tests')
+    }, []),
+  }]
 
   return (
     <ScrollView
@@ -109,7 +114,8 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
       accessibilityLabel={testID}
       testID={testID}
     >
-      <StatusBar translucent={true} barStyle={isFocused ? 'dark-content' : 'light-content'} backgroundColor={colors.palette.transparent} />
+      {isFocused ? (<StatusBar translucent={true} barStyle={'dark-content'} backgroundColor={colors.palette.transparent} />) : null}
+
       <View style={styles.Header}>
         <View style={styles.Logo}>
           <Text style={styles.LogoText}>PokerBaazi.com</Text>
@@ -121,24 +127,17 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
           <Text style={styles.VersionValue}>{version}</Text>
         </View>
       </View>
-      {startLinks.map(
-        (item, index) =>
-          item.enabled && (
-            <CardView
-              key={index}
-              isTouchable={true}
-              style={styles.Card}
-              onPress={() => navigation.navigate(item.path)}
-            >
-              <Image style={styles.CardImage} source={door} />
-              <View style={styles.CardContent}>
-                <Text style={styles.CardContentTitle}>{item.title}</Text>
-                <Text style={styles.CardContentDescription}>{item.description}</Text>
-              </View>
-              <Icon name={'ios-arrow-forward'} style={styles.CardContentArrow} size={24}/>
-            </CardView>
-          ),
-      )}
+
+      {startLinks.map((item, index) => item.enabled && (
+        <CardView key={index} isTouchable={true} style={styles.Card} onPress={item.onPress}>
+          <Image style={styles.CardImage} source={door} />
+          <View style={styles.CardContent}>
+            <Text style={styles.CardContentTitle}>{item.title}</Text>
+            <Text style={styles.CardContentDescription}>{item.description}</Text>
+          </View>
+          <Icon name={'ios-arrow-forward'} style={styles.CardContentArrow} size={24}/>
+        </CardView>
+      ))}
 
       <View style={styles.ClearStore}>
 
@@ -155,4 +154,4 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(props =
 
     </ScrollView>
   )
-})
+}

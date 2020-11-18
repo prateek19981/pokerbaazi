@@ -128,7 +128,7 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
 
 function getDealCardsInfo(this: TableConnector, response: any) {
   const result = { userSeats: [], userSeatId: -1, timestamp: 0 }
-  const { userSeatId } = getGameStateInfo.call(this, response)
+  const { userSeatId } = getGameStateInfo.call(this, response) // FIXME: Should retrieve current user seat ID
 
   result.userSeatId = userSeatId
   result.userSeats = getUserSeatInfo.call(this, response)

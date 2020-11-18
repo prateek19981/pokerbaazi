@@ -120,6 +120,8 @@ const pokerTableMainViews = (self) => ({
 
   get canJoinTables() { return self.openTables.length < MAX_OPEN_TABLES },
 
+  // get hasLastTable() { return self.openTables.length === 1 },
+
   get hasOpenTables() { return self.openTables.length > 0 },
 
   get raiseValue() { return self.raiseLabel },
@@ -167,10 +169,10 @@ const pokerTableModalActions = self => ({
 
   setShowBuyIn: (value) => {
     self.showBuyIn.isVisible = value.isVisible
-    if (value.isVisible) {
+    if (value.isVisible) { self.showBuyIn.seatId = value.seatId }
+    if (self.activeTable) {
       self.activeTable.reserveSeatMessage = ''
       self.activeTable.reserveSeatTimer = 0
-      self.showBuyIn.seatId = value.seatId
     }
   },
 

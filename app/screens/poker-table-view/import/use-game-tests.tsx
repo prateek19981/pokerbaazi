@@ -58,15 +58,24 @@ export const useGameTests = function(table, points, modals) {
   }, [])
 
   const handleBack = useCallback(async () => {
-    navigation.navigate('LobbyNavigator')
+    requestAnimationFrame(() => {
+      navigation.navigate('HomeNavigator')
+    })
   }, [])
 
   const handleExit = useCallback(async () => {
     const table = store.PokerTables.getActiveTable()
+    const t = Date.now()
     await store.PokerTables.exitTable(table)
-    store.PokerTables.hasOpenTables
-      ? navigation.navigate(store.PokerTables.activeTable.id)
-      : navigation.navigate('LobbyNavigator')
+    console.log('Time spent for exiting table: ', Date.now() - t)
+    requestAnimationFrame(() => {
+      store.PokerTables.hasOpenTables
+        ? navigation.navigate(store.PokerTables.activeTable.id)
+        : navigation.navigate('HomeNavigator')
+    })
+    // setTimeout(async () => {
+    //   await store.PokerTables.exitTable(table)
+    // }, 500)
   }, [])
 
   const renderButtons = useCallback(() => (

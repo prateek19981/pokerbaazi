@@ -62,7 +62,7 @@ export const useGameEvents = (table, points, blocks) => {
       !blocks.dealer.current ||
       !blocks.chatBubble.current ||
       !blocks.emoji.current) {
-      console.log(`Not processed ${event}`)
+      // console.log(`Not processed ${event}`)
       return null
     }
 
@@ -93,8 +93,8 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-wait-for-bb') {
-      blocks.playerBadge.current.status(time, params.seatId, 'waitForBB')
-      blocks.playerImage.current.status(time, params.seatId, 'waitForBB')
+      blocks.playerBadge.current.status(time, params.seatId, params.status)
+      blocks.playerImage.current.status(time, params.seatId, params.status)
     }
 
     if (event === 'table-reserve-seat') {
@@ -103,12 +103,12 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-user-sit-out') {
-      blocks.playerBadge.current.status(time, params.seatId, 'sitOut')
-      blocks.playerImage.current.status(time, params.seatId, 'sitOut')
+      blocks.playerBadge.current.status(time, params.seatId, params.state)
+      blocks.playerImage.current.status(time, params.seatId, params.state)
     }
 
     if (event === 'table-remove-cards') {
-      blocks.dealCards.current.removeCards(time, params.seatId)
+      blocks.dealCards.current.removeCards(time, params.removeCardsInfo.seatId)
     }
 
     if (event === 'table-reveal-cards') {
@@ -141,7 +141,6 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.dealCards.current.removeCards(0, params.removeSeat.seatId)
       blocks.playerImage.current.hide(time, params.removeSeat.seatId)
       blocks.playerBadge.current.hide(time, params.removeSeat.seatId)
-      blocks.timing.current.hide()
     }
 
     if (event === 'table-pots') {
@@ -165,6 +164,7 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.timing.current.hide()
     }
 
+    // console.log(event, params)
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
   return {
