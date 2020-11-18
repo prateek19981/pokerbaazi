@@ -82,8 +82,8 @@ function getUserSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = []
 
-  if (source.spectators && source.spectators.details) {
-    const userInfo: any = Object.values(source.spectators.details)
+  if (source.details) {
+    const userInfo: any = Object.values(source.details)
 
     for (const user of userInfo) {
       const seatId = this.parseInt(user.tableIndex)
