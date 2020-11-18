@@ -287,6 +287,15 @@ const pokerTableGameState = (self) => ({
   /** @param topUpMessage: {types.string} */
   topUpMessage: '',
 
+  /** @param topUpAvailabilityMessage: {types.string} */
+  topUpAvailabilityMessage: '',
+
+  /** @param topUpMessageStatus: {types.number} */
+  topUpMessageStatus: null,
+
+  /** @param isTopUpAllowed: {types.boolean} */
+  isTopUpAllowed: false,
+
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
   // hasStraddle: types.boolean, // Conflicting with gameOptionStraddle && showStraddleCheckbox.

@@ -5,11 +5,11 @@ function processTopUpAvailability(this: TableConnector, response: any) {
   const result: any = { }
 
   result.userStake = this.parseInt(source.balance)
-  result.topUpLoad = this.parseBool(source.topupLoad)
+  result.isTopUpAllowed = this.parseBool(source.topupLoad)
   result.topUpAvailabilityMessage = this.parseString(source.message)
   result.gameMinBuyIn = this.parseInt(source.minimumBuyIn)
   result.gameMaxBuyIn = this.parseInt(source.maximumBuyIn)
-  result.topUpMessageStatus = this.parseString(source.header)
+  result.topUpMessageStatus = this.parseInt(source.header)
   result.timestamp = source.timestamp
 
 }

@@ -18,17 +18,17 @@ const PokerModalTopupInternal: Component = observer(() => {
 
   const updateModalUI = useRef((data) => {
     if (data) {
-      const { topUpLoad, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, topUpMessageStatus } = data
+      const { isTopUpAllowed, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, topUpMessageStatus } = data
       if (userStake || userStake === 0) topUpModalRef.current.setBalance(userStake)
       topUpModalRef.current.setTopUpAvailabilityMessage(topUpAvailabilityMessage)
       topUpModalRef.current.setTopUpMessageStatus(topUpMessageStatus)
       gameMinBuyIn && topUpModalRef.current.setMinBuyInRef(gameMinBuyIn)
       gameMaxBuyIn && topUpModalRef.current.setMaxBuyInRef(gameMaxBuyIn)
       gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setBuyInData(gameMinBuyIn, gameMaxBuyIn)
-      if (topUpLoad !== undefined && gameMaxBuyIn) {
+      if (isTopUpAllowed !== undefined && gameMaxBuyIn) {
         sliderContent.current = `${gameMaxBuyIn}`
         topUpModalRef.current.setTopUpInput(gameMaxBuyIn)
-        topUpModalRef.current.setTopUpLoad(topUpLoad)
+        topUpModalRef.current.setTopUpLoad(isTopUpAllowed)
         topUpModalRef.current.setIsLoading(false)
       }
     }

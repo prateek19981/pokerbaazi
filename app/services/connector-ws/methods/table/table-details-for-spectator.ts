@@ -151,7 +151,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const gameChips = getGameChipsInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
-  console.log('dealCards', JSON.stringify(dealCards))
+
   const {
     userSeated,
     userInGame,

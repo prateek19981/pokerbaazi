@@ -165,7 +165,7 @@ function processStartGame(this: TableConnector, response: any) {
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const gameChips = getGameChipsInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
-  console.log('dealCards', JSON.stringify(dealCards))
+
   const {
     gameShowPostBlind,
     showPostBlindCheckbox

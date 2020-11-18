@@ -50,7 +50,7 @@ export const PokerModalTopupComponent = memo(
     const topUpData = useRef({
       minBuyIn: 0,
       maxBuyIn: 0,
-      topUpLoad: false,
+      isTopUpAllowed: false,
       sliderContent: '',
       topUpMessageStatus: 0,
     }).current
@@ -60,7 +60,7 @@ export const PokerModalTopupComponent = memo(
     }).current
 
     const setTopUpLoad = useRef(value => {
-      topUpData.topUpLoad = value
+      topUpData.isTopUpAllowed = value
     }).current
 
     const setTopUpMessageStatus = useRef(status => {
@@ -102,7 +102,7 @@ export const PokerModalTopupComponent = memo(
         errorStatusRef.current.setNativeProps({ display: 'none' })
       } else {
         loadingTrueRef.current.setNativeProps({ display: 'none' })
-        if (topUpData.topUpLoad) {
+        if (topUpData.isTopUpAllowed) {
           errorFalseRef.current.setNativeProps({ display: 'flex' })
           errorTrueRef.current.setNativeProps({ display: 'none' })
           errorStatusRef.current.setNativeProps({ display: 'none' })
