@@ -143,7 +143,6 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.dealCards.current.removeCards(0, params.removeSeat.seatId)
       blocks.playerImage.current.hide(time, params.removeSeat.seatId)
       blocks.playerBadge.current.hide(time, params.removeSeat.seatId)
-      blocks.timing.current.hide()
     }
 
     if (event === 'table-pots') {
@@ -167,6 +166,7 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.timing.current.hide()
     }
 
+    console.log(event, params)
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
   return {
