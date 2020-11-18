@@ -18,7 +18,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
   return {
     userSeated: this.parseInt(source.tableIndex) >= 0,
-    userInGame: this.parseBool(source.playerInGame),
+    userInGame: this.parseBool(source.playing),
     userSeatId: this.parseInt(source.tableIndex),
     gameTotalPotAmount: this.parseFloat(source.totalPotAmount),
     flopState: 'preFlop'
@@ -41,7 +41,7 @@ function getCardSuit(this: TableConnector, suit: string) {
 
 function getUserCaption(this: TableConnector, user: any) {
   if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
-    return 'WaitForBB'
+    return 'waitForBB'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
   } else if (this.parseBool(user.isSitOut)) {
@@ -126,9 +126,19 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
   return 0
 }
 
+function getDealCardsInfo(this: TableConnector, response: any) {
+  const result = { dealSeats: [], timestamp: 0 }
+  const userSeats = getUserSeatInfo.call(this, response)
+
+  result.dealSeats = userSeats.map(user => user.seatId)
+  result.timestamp = response.classObj.timestamp
+
+  return result
+}
+
 function getGameChipsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = []
+  const result = { gameChips: [], timestamp: 0 }
 
   if (source.details) {
 
@@ -138,11 +148,12 @@ function getGameChipsInfo(this: TableConnector, response: any) {
       const amount = parseFloat(user.betAmount)
       const seatId = parseInt(user.tableIndex)
       if (amount) {
-        result.push({ seatId, amount })
+        result.gameChips.push({ seatId, amount })
       }
     }
   }
 
+  result.timestamp = source.timestamp
   return result
 }
 
@@ -153,6 +164,7 @@ function processStartGame(this: TableConnector, response: any) {
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const gameChips = getGameChipsInfo.call(this, response)
+  const dealCards = getDealCardsInfo.call(this, response)
 
   const {
     gameShowPostBlind,
@@ -173,7 +185,7 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
   gameState.flopState = flopState
-  gameState.gameChips = gameChips
+  // gameState.gameChips = gameChips
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.timestamp = response.classObj.timestamp
 
@@ -184,6 +196,10 @@ function processStartGame(this: TableConnector, response: any) {
   this.fireEvent('table-game-state', gameState)
   this.fireEvent('table-ui-state', uiState)
 
+  // Animation event
+
+  this.fireEvent('table-deal-cards', dealCards)
+  this.fireEvent('table-game-chips', gameChips)
 }
 
 export default {

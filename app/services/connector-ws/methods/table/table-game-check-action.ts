@@ -18,22 +18,16 @@ function getUserStatusInfo(this: TableConnector, response: any) {
 }
 
 function processUserCheckAction(this: TableConnector, response: any) {
-
   const stopSpinner = { timestamp: 0 }
 
   const userStatus = getUserStatusInfo.call(this, response)
 
   stopSpinner.timestamp = response.classObj.timestamp
 
-  // Animation event
-  // Here we stop spinner animation
+  // Animation events
 
   this.fireEvent('table-user-status', userStatus)
   this.fireEvent('table-stop-spinner', stopSpinner)
-  userStatus.turnInfo.status === 'fold' && this.fireEvent('table-remove-cards', {
-    removeCardsInfo: { seatId: userStatus.turnInfo.seatId },
-    timestamp: userStatus.timestamp
-  })
 }
 
 async function gameCheckAction(this: TableConnector) {

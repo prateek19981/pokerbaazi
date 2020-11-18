@@ -104,6 +104,7 @@ const PokerTableWaitingListDetailsModel = types.model({
   showCheckbox: types.boolean,
   joined: types.boolean,
   userPosition: types.integer,
+  usersCount: types.integer,
 })
 
 const PokerTableGameChipsDetailsModel = types.model({
@@ -209,9 +210,7 @@ const pokerTableGameState = (self) => ({
   showPostBlindCheckbox: false,
 
   /** @param gameshowRebuy: {types.boolean} */
-  gameshowRebuy: false,
-
-  // showBuyInModal: types.boolean, // This flag should be in poker-modals.
+  gameShowRebuy: false,
 
   /** @param sitOutOptions: {PokerTableSitOutModel} */
   sitOutOptions: {},
@@ -222,8 +221,8 @@ const pokerTableGameState = (self) => ({
   /** @param handHistory: {PokerTableHandHistoryItemModel[]} */
   handHistory: [],
 
-  /** @param waitingList: {types.integer} */
-  userWaitingPosition: null,
+  /** @param waitingListDetails: {PokerTableWaitingListDetailsModel} */
+  waitingListDetails: null,
 
   /** @param gamePots: {types.integer[]} */
   gamePots: [], // types.array(types.integer)
@@ -287,6 +286,15 @@ const pokerTableGameState = (self) => ({
 
   /** @param topUpMessage: {types.string} */
   topUpMessage: '',
+
+  /** @param topUpAvailabilityMessage: {types.string} */
+  topUpAvailabilityMessage: '',
+
+  /** @param topUpMessageStatus: {types.number} */
+  topUpMessageStatus: null,
+
+  /** @param isTopUpAllowed: {types.boolean} */
+  isTopUpAllowed: false,
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
@@ -442,7 +450,7 @@ const pokerTableUpdateMain = (self) => ({
       }
 
     } else if (event === 'table-join-seat') {
-      self.userSeats.push(params.newSeat)
+      self.userSeats.push(params.joinSeat)
     } else if (event === 'table-free-seat') {
       const userPosition = self.userSeats.findIndex(user => user.seatId === params.removeSeat.seatId)
       self.userSeats.splice(userPosition)
@@ -456,12 +464,59 @@ const pokerTableUpdateMain = (self) => ({
 
   },
 
-  updateModel(data) {
-    if (data) {
-      Object.keys(data).forEach(key => { self[key] = data[key] })
-    }
-  },
+})
 
+const pokerTableUpdateModal = (self) => ({
+
+  reserveSeat: flow(function*(seatId: number, isReserve: boolean) {
+    const data = yield self.c.reserveSeat(seatId, isReserve)
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  getUserTopUpAvailability: flow(function*(seatId: number, override: number) {
+    const data = yield self.c.getUserTopUpAvailability(seatId, override)
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  topUpUserChips: flow(function*(topUpAmount: number) {
+    const data = yield self.c.topUpUserChips(topUpAmount)
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  getGameHandHistory: flow(function*() {
+    const data = yield self.c.getGameHandHistory()
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  getUserStatistics: flow(function*() {
+    const data = yield self.c.getUserStatistics()
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  getProfitLossDetails: flow(function*() {
+    const data = yield self.c.getProfitLossDetails()
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  updatePlayerNotes: flow(function*(username: string, note: string, color: string) {
+    const data = yield self.c.updatePlayerNotes(username, note, color)
+    Object.keys(data).forEach(key => { self[key] = data[key] })
+    return data
+  }),
+
+  sendChatMessage: flow(function*(msg: string) {
+    yield self.c.sendChatMessage(msg)
+  }),
+
+  joinGame: flow(function*(seatId: number, buyInAmount: number, extraParam: any) {
+    yield self.c.joinGame(seatId, buyInAmount, extraParam)
+  }),
 })
 
 const pokerTableViews = (self) => ({
@@ -487,7 +542,7 @@ const pokerTableViews = (self) => ({
   },
 
   get tableTabCards() {
-    return self.userInGame ? self.userSeats.find(user => user.seatId === self.userSeatId).cards : null
+    return self.userInGame ? self.userSeats.find(user => user.seatId === self.userSeatId)?.cards : null
   },
 
   get tableTabTimer() {
@@ -511,6 +566,7 @@ export const PokerTableViewModel = types
   .actions(pokerTableModelHooks)
   .actions(pokerTableSetActions)
   .actions(pokerTableUpdateMain)
+  .actions(pokerTableUpdateModal)
   .views(pokerTableViews)
 
 export interface PokerTableView extends Instance<typeof PokerTableViewModel> {}

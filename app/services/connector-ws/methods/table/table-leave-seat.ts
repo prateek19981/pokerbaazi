@@ -2,12 +2,7 @@ import { TableConnector } from '../../connector'
 
 function processLeaveSeat(this: TableConnector, response: any) {
   const source = response.classObj
-  const gameState = {
-    userInGame: false,
-    userSeated: false,
-    userSeatId: null,
-    timestamp: 0,
-  }
+  const gameState = { userInGame: false, userSeated: false, userSeatId: null, timestamp: 0, }
   const freeSeat = { removeSeat: { seatId: null }, timestamp: 0 }
 
   freeSeat.removeSeat.seatId = this.parseInt(source.tableIndex)
@@ -19,6 +14,9 @@ function processLeaveSeat(this: TableConnector, response: any) {
   gameState.timestamp = source.timestamp
 
   this.fireEvent('table-game-state', gameState)
+
+  // Animation event
+
   this.fireEvent('table-free-seat', freeSeat)
 }
 
@@ -28,6 +26,8 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
 
   freeSeat.removeSeat.seatId = this.parseInt(source.tableIndex)
   freeSeat.timestamp = source.timestamp
+
+  // Animation event
 
   this.fireEvent('table-free-seat', freeSeat)
 }

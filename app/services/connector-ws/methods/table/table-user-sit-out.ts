@@ -29,18 +29,6 @@ function processSitOutDetails(this: TableConnector, response: any) {
   this.fireEvent('table-game-state', gameState)
 }
 
-function processAutoSitOutDetails(this: TableConnector, response: any) {
-  const gameState = { sitOutOptions: { }, timestamp: 0 }
-
-  const sitOutOptions = getSitOutDetails.call(this, response)
-
-  gameState.sitOutOptions = sitOutOptions
-  gameState.timestamp = response.classObj.timestamp
-
-  this.fireEvent('table-game-state', gameState)
-
-}
-
 async function userSitOut(this: TableConnector, sitOut, type) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
@@ -61,8 +49,8 @@ async function userSitOut(this: TableConnector, sitOut, type) {
 
 export default {
   requestMethod: userSitOut,
-  // responseHandlers: [{
-  //   triggerAction: 'SitOutResponse',
-  //   processMethod: processAutoSitOutDetails
-  // }]
+  responseHandlers: [{
+    triggerAction: 'SitOutResponse',
+    processMethod: processSitOutDetails
+  }]
 }

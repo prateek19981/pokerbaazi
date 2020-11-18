@@ -11,18 +11,7 @@ function getEmojiInfo(this: TableConnector, response: any) {
 }
 
 function processShowEmoji(this: TableConnector, response: any) {
-  const result = { emojiDetails: {}, timestamp: 0 }
-
-  const emojiDetails = getEmojiInfo.call(this, response)
-
-  result.emojiDetails = emojiDetails
-  result.timestamp = response.classObj.timestamp
-
-  this.fireEvent('table-show-emoji', result)
-}
-
-function processAutoShowEmoji(this: TableConnector, response: any) {
-  const result = { emojiDetails: {}, timestamp: 0 }
+  const result = { emojiDetails: { }, timestamp: 0 }
 
   const emojiDetails = getEmojiInfo.call(this, response)
 
@@ -53,6 +42,6 @@ export default {
   requestMethod: sendEmoji,
   responseHandlers: [{
     triggerAction: 'SmilyResponse',
-    processMethod: processAutoShowEmoji
+    processMethod: processShowEmoji
   }]
 }

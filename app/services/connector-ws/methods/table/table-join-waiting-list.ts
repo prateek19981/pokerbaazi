@@ -3,30 +3,24 @@ import { TableConnector } from '../../connector'
 function processWaitingList(this: TableConnector, response: any) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
+
   const source = response.classObj
+  const waitingListDetails: any = { }
 
-  const result: any = { userWaitingPosition: null }
+  waitingListDetails.usersCount = source.waitingListUserId.length
+  waitingListDetails.userPosition = source.waitingListUserId.findIndex(userId => session.USER_ID === this.parseInt(userId))
+  waitingListDetails.showCheckbox = this.parseBool(source.waitingListButton)
+  waitingListDetails.joined = waitingListDetails.userPosition >= 0
 
-  result.userWaitingPosition = source.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
-  result.timestamp = source.timestamp
+  const result = {
+    waitingListDetails,
+    timestamp: source.timestamp
+  }
 
   this.fireEvent('table-game-state', result)
 }
 
-function processAutoWaitingList(this: TableConnector, response: any) {
-  const lobbyConnector = this.getLobbyConnector()
-  const session = lobbyConnector.getSession()
-
-  const source = response.classObj
-  const result: any = { userWaitingPosition: null }
-
-  result.userWaitingPosition = source.waitingListUserId.findIndex(item => this.parseInt(session.USER_ID))
-  result.timestamp = source.timestamp
-
-  this.fireEvent('table-game-state', result)
-}
-
-async function joinWaitingList(this: TableConnector, gameType, add) {
+async function joinWaitingList(this: TableConnector, add) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -47,6 +41,6 @@ export default {
   requestMethod: joinWaitingList,
   responseHandlers: [{
     triggerAction: 'WaitingListResponse',
-    processMethod: processAutoWaitingList
+    processMethod: processWaitingList
   }]
 }

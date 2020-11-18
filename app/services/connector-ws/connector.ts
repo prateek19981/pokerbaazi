@@ -111,7 +111,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   private _socket: SocketClient
 
-  protected _pendingResponses = {}
+  protected _pendingResponses = { }
 
   protected constructor(config: ConnectorConfig) {
     super()
@@ -208,7 +208,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
       if (this._socket.connected) {
 
         const request = { type, classObj: params }
-        const cumulativeResponse = {}
+        const cumulativeResponse = { }
 
         const waitForResponses = waitEvents && waitEvents.length
 

@@ -16,7 +16,7 @@ function getCardSuit(this: TableConnector, suit: string) {
 
 function getUserCaption(this: TableConnector, user: any) {
   if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
-    return 'WaitForBB'
+    return 'waitForBB'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
   } else if (this.parseBool(user.isSitOut)) {
@@ -86,13 +86,23 @@ function getUserSeatInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getDealCardsInfo(this: TableConnector, response: any) {
+  const result = { dealSeats: [], timestamp: 0 }
+  const userSeats = getUserSeatInfo.call(this, response)
+
+  result.dealSeats = userSeats.map(user => user.seatId)
+
+  result.timestamp = response.classObj.timestamp
+
+  return result
+}
+
 function getGameStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
   return {
     gameTotalPotAmount: this.parseInt(source.totalPotAmount),
     userInGame: false,
-    userSeated: false,
     userSeatId: -1,
     flopState: 'preFlop'
   }
@@ -100,7 +110,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
 function getGameChipsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = []
+  const result = { gameChips: [], timestamp: 0 }
 
   if (source.details) {
 
@@ -110,11 +120,12 @@ function getGameChipsInfo(this: TableConnector, response: any) {
       const amount = parseFloat(user.betAmount)
       const seatId = parseInt(user.tableIndex)
       if (amount) {
-        result.push({ seatId, amount })
+        result.gameChips.push({ seatId, amount })
       }
     }
   }
 
+  result.timestamp = source.timestamp
   return result
 }
 
@@ -134,12 +145,12 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
 }
 
 function processSpectatorDetails(this: TableConnector, response: any) {
-
   const gameState: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const gameChips = getGameChipsInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
+  const dealCards = getDealCardsInfo.call(this, response)
 
   const {
     userSeated,
@@ -152,15 +163,18 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
   gameState.userSeats = userSeats
-  gameState.userSeated = userSeated
   gameState.userInGame = userInGame
   gameState.flopState = flopState
-  gameState.gameChips = gameChips
+  // gameState.gameChips = gameChips
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-game-state', gameState)
 
+  // Animation event
+
+  this.fireEvent('table-deal-cards', dealCards)
+  this.fireEvent('table-game-chips', gameChips)
 }
 
 export default {

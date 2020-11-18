@@ -1,13 +1,6 @@
 import { TableConnector } from '../../connector'
 
-// function processBBTarget(this: TableConnector, response: any) {
-//   // FIXME: Does this request even send any response?
-//   const result: any = { }
-//
-//   result.timestamp = response.classObj.timestamp
-//
-//   // this.fireEvent('table-bb-target-response', data)
-// }
+// FIXME: Does this request even send any response?
 
 async function setWaitForBigBlindTurn(this: TableConnector, bbTarget) {
   const lobbyConnector = this.getLobbyConnector()

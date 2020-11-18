@@ -85,15 +85,13 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   const savePlayerNotes = useCallback(async () => {
     if (table) {
-      const data = await table.c.updatePlayerNotes(
+      const data = await table.updatePlayerNotes(
         currentUserName.current,
         playerNote.current,
         colorLiterals[activeColorIndex.current],
-        'add',
-        'ADD_PLAYER'
       )
-      table.updateModel(data)
     }
+
     initialPlayerNote.current = playerNote.current
     showPlayerInfo()
   }, [table])
@@ -112,9 +110,9 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   }, [username])
 
   const emojiHandler = useCallback(
-    (emojiId, index) => {
+    async (emojiId, index) => {
       hideModal()
-      table.c.sendEmoji(emojiId)
+      await table.c.sendEmoji(emojiId)
     },
     [table],
   )

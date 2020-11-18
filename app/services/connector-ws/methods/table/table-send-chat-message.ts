@@ -2,12 +2,7 @@ import { TableConnector } from '../../connector'
 
 function chatMessageInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = {
-    username: null,
-    message: null,
-    avatarId: null,
-    seatId: null
-  }
+  const result = { username: null, message: null, avatarId: null, seatId: null }
 
   result.username = this.parseString(source.userName)
   result.message = this.parseString(source.message)

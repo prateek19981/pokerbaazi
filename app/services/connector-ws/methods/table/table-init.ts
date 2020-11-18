@@ -16,15 +16,15 @@ function getCardSuit(this: TableConnector, suit: string) {
 }
 
 function getUserCaption(this: TableConnector, user: any) {
-  if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
-    return 'WaitForBB'
+  if (this.parseInt(user.status) === 1) {
+    return 'waitForBB'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
   } else if (this.parseBool(user.isSitOut)) {
     return 'sitOut'
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
-  } else if (this.parseString(user.userAction)) {
+  } else if (this.parseBool(user.userAction)) {
     return this.parseString(user.userAction).toLowerCase()
   } else {
     return 'none'
@@ -268,10 +268,17 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 
 function getWaitingListInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { userPosition: -1 }
-
-  if (source.waitingListUserId) {
+  const result: any = {
+    usersCount: null,
+    userPosition: null,
+    showCheckbox: false,
+    joined: false,
+  }
+  if (source.waitingList) {
+    result.usersCount = source.waitingListUserId.length
     result.userPosition = source.waitingListUserId.findIndex(userId => userId === this.parseInt(source.userId))
+    result.showCheckbox = this.parseBool(source.waitingList)
+    result.joined = result.userPosition >= 0
   }
 
   return result
@@ -292,22 +299,6 @@ function getSitOutInfo(this: TableConnector, response: any) {
 
   return { }
 }
-
-// function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any) {
-//   const source = response.classObj
-//   const result = []
-//
-//   if (source.spectators && source.spectators.details) {
-//     const userInfo: any = Object.values(source.spectators.details)
-//     for (const user of userInfo) {
-//       if (!this.parseBool(user.userFold) && !this.parseBool(user.isSitOut) && this.parseBool(user.playersCards) && this.parseInt(user.tableIndex) >= 0) {
-//         result[parseInt(user.tableIndex)] = getFormattedCards.call(this, this.parseString(user.playersCards))
-//       }
-//     }
-//   }
-//
-//   return result
-// }
 
 function getAutoMuckCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj.winnerResponse
@@ -516,12 +507,11 @@ function processInitDetails(this: TableConnector, response: any) {
   const userSeats = getUserSeatInfo.call(this, response)
   const userNotes = getUserNotesInfo.call(this, response)
   const openCards = getOpenCardsInfo.call(this, response)
-  // const userCards = getUserCardsInfo.call(this, response)
   const gameChips = getGameChipsInfo.call(this, response)
   const flopState = getFlopStateInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const sitOutOptions = getSitOutInfo.call(this, response)
-  const waitingList = getWaitingListInfo.call(this, response)
+  const waitingListDetails = getWaitingListInfo.call(this, response)
   const gameWinner = getWinnerInfo.call(this, response)
   const userState = getUserStateInfo.call(this, response)
   const userTurnOptions = getTurnInfo.call(this, response)
@@ -557,7 +547,6 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.dealSeatId = dealSeatId
   gameState.turnSeatId = gameSpinner.spinnerInfo.turnSeatId
   gameState.openCards = openCards
-  // gameState.userCards = userCards
   gameState.gameNumberOfSeats = gameNumberOfSeats
   gameState.gameNumberOfCards = gameNumberOfCards
   gameState.userSeats = userSeats
@@ -574,7 +563,7 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.showStraddleCheckbox = showStraddleCheckbox
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.gamePots = gamePots
-  gameState.waitingList = waitingList
+  gameState.waitingListDetails = waitingListDetails
   gameState.sitOutOptions = sitOutOptions
   gameState.timestamp = response.classObj.timestamp
 

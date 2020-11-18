@@ -178,12 +178,8 @@ function getWinnerInfo(this: TableConnector, response: any) {
   return result
 }
 
-// Here we show winner animation.
-
 function processWinnerDetails(this: TableConnector, response: any) {
   const gameWinner = getWinnerInfo.call(this, response)
-
-  // this.fireEvent('table-user-cards', gameState)
 
   // Animation event
 
