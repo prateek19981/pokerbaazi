@@ -124,7 +124,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-join-seat') {
       blocks.playerImage.current.show(time, params.joinSeat)
-      blocks.playerBadge.current.show(time, params.joinSeat)
+      blocks.playerBadge.current.show(time, params.joinSeat, store.PokerTables.isBBSelected, table.bigBlind)
     }
 
     if (event === 'table-reset') {

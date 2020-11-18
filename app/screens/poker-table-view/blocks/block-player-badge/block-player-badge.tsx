@@ -328,12 +328,12 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const show = (time, user) => {
+  const show = (time, user, useBigBlindFormat, bigBlind) => {
     const meta = metadata[user.seatId]
     if (meta) {
       status(time, user.seatId, user.state)
       meta.setName(user.username)
-      meta.setBalance(getBalance(user))
+      meta.setBalance(getBalance(user.stake, useBigBlindFormat, bigBlind))
 
       if (isNumber(time) && time < duration.PLAYER_BADGE_SHOW) {
         onShowAnimationStart && onShowAnimationStart()
