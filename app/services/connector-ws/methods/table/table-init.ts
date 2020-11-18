@@ -300,22 +300,6 @@ function getSitOutInfo(this: TableConnector, response: any) {
   return { }
 }
 
-// function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any) {
-//   const source = response.classObj
-//   const result = []
-//
-//   if (source.spectators && source.spectators.details) {
-//     const userInfo: any = Object.values(source.spectators.details)
-//     for (const user of userInfo) {
-//       if (!this.parseBool(user.userFold) && !this.parseBool(user.isSitOut) && this.parseBool(user.playersCards) && this.parseInt(user.tableIndex) >= 0) {
-//         result[parseInt(user.tableIndex)] = getFormattedCards.call(this, this.parseString(user.playersCards))
-//       }
-//     }
-//   }
-//
-//   return result
-// }
-
 function getAutoMuckCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj.winnerResponse
   const result = []

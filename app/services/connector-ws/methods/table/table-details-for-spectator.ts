@@ -144,7 +144,6 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
 }
 
 function processSpectatorDetails(this: TableConnector, response: any) {
-
   const gameState: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
@@ -174,7 +173,6 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   // Animation event
 
   this.fireEvent('table-deal-cards', dealCards)
-
 }
 
 export default {

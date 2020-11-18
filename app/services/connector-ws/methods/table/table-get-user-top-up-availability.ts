@@ -12,6 +12,7 @@ function processTopUpAvailability(this: TableConnector, response: any) {
   result.topUpMessageStatus = this.parseInt(source.header)
   result.timestamp = source.timestamp
 
+  return result
 }
 
 async function getUserTopUpAvailability(this: TableConnector, seatId, override) {

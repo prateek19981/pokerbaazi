@@ -34,7 +34,6 @@ function processUserSitAction(this: TableConnector, response: any) {
 
   this.fireEvent('table-ui-state', uiState)
   this.fireEvent('table-user-sit-out', userState)
-
 }
 
 export default {

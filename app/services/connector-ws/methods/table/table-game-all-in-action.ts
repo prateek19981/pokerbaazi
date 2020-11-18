@@ -36,28 +36,31 @@ function getBetChipsInfo(this: TableConnector, response: any) {
   return result
 }
 
-function processUserAllInAction(this: TableConnector, response: any) {
+function getTotalPotInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { gameTotalPotAmount: 0, timestamp: 0 }
 
-  const gameState = { gameTotalPotAmount: null, timestamp: 0 }
+  result.gameTotalPotAmount = this.parseFloat(source.potAmount)
+  result.timestamp = source.timestamp
+
+  return result
+}
+
+function processUserAllInAction(this: TableConnector, response: any) {
   const stopSpinner = { timestamp: 0 }
 
   const betChips = getBetChipsInfo.call(this, response)
   const userStatus = getUserStatusInfo.call(this, response)
-  const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
-
-  gameState.gameTotalPotAmount = gameTotalPotAmount
-  gameState.timestamp = response.classObj.timestamp
+  const totalPot = getTotalPotInfo.call(this, response)
 
   stopSpinner.timestamp = response.classObj.timestamp
-
-  this.fireEvent('table-game-state', gameState)
 
   // Animation events
 
   this.fireEvent('table-user-status', userStatus)
   this.fireEvent('table-bet-chips', betChips)
   this.fireEvent('table-stop-spinner', stopSpinner)
-
+  this.fireEvent('table-total-pot', totalPot)
 }
 
 export default {

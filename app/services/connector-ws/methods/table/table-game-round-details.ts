@@ -99,7 +99,6 @@ function processRoundDetails(this: TableConnector, response: any) {
   this.fireEvent('table-reveal-cards', openCards)
   this.fireEvent('table-collect-chips', collectChips)
   this.fireEvent('table-pots', gamePots)
-
 }
 
 export default {

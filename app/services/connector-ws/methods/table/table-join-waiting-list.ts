@@ -16,6 +16,7 @@ function processWaitingList(this: TableConnector, response: any) {
     waitingListDetails,
     timestamp: source.timestamp
   }
+
   this.fireEvent('table-game-state', result)
 }
 

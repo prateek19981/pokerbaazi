@@ -54,7 +54,6 @@ function getUserCardsInfo(this: TableConnector, response: any) {
 }
 
 function processFlipCardsDetails(this: TableConnector, response: any) {
-
   const flipCards = getUserCardsInfo.call(this, response)
 
   // Animation event

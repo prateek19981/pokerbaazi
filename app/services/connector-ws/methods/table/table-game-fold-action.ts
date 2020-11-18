@@ -18,7 +18,6 @@ function getUserStatusInfo(this: TableConnector, response: any) {
 }
 
 function processUserFoldAction(this: TableConnector, response: any) {
-
   const stopSpinner = { timestamp: 0 }
   const removeCards = { removeCardsInfo: { seatId: null }, timestamp: 0 }
 
@@ -34,7 +33,6 @@ function processUserFoldAction(this: TableConnector, response: any) {
   this.fireEvent('table-user-status', userStatus)
   this.fireEvent('table-stop-spinner', stopSpinner)
   this.fireEvent('table-remove-cards', removeCards)
-
 }
 
 async function gameFoldAction(this: TableConnector) {

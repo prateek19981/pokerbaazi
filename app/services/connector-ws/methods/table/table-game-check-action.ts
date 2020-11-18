@@ -18,7 +18,6 @@ function getUserStatusInfo(this: TableConnector, response: any) {
 }
 
 function processUserCheckAction(this: TableConnector, response: any) {
-
   const stopSpinner = { timestamp: 0 }
 
   const userStatus = getUserStatusInfo.call(this, response)
