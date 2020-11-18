@@ -1,4 +1,5 @@
 import React, { useCallback, useRef, useState, useEffect, useMemo } from 'react'
+import { Animated } from 'react-native'
 import { useStores } from '@models'
 import {
   BlockChatBubble,
@@ -12,12 +13,18 @@ import {
   BlockTiming,
   BlockWinner,
 } from '../blocks'
-
+import { useAnimatedValue } from '@utils'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
+
+enum DURATION {
+  SHOW = 200,
+  HIDE = 200,
+}
 
 export const useGameBlocks = (table, points) => {
 
   const store = useStores()
+  const visible = useAnimatedValue(0)
 
   const blocks = {
     dealCards: useRef(null),
@@ -46,10 +53,29 @@ export const useGameBlocks = (table, points) => {
     }
   }, [table.allSeatsInfo])
 
-  const cachedBlocks = useMemo(() => {
+  const showBlocks = () => {
+    Animated.timing(visible, {
+      toValue: 1,
+      duration: DURATION.SHOW,
+      useNativeDriver: true,
+    }).start()
+  }
+  const hideBlocks = () => {
+    Animated.timing(visible, {
+      toValue: 0,
+      duration: DURATION.SHOW,
+      useNativeDriver: true,
+    }).start()
+  }
 
+  const cachedBlocks = useMemo(() => {
     return table.connected && table.initialized && table.pointsReady && table.spawnBlocks && (
-      <>
+      <Animated.View style={{
+        position: 'absolute',
+        width: '100%',
+        height: '100%',
+        opacity: visible,
+      }}>
         <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS}/>
         <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>
         <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>
@@ -60,12 +86,14 @@ export const useGameBlocks = (table, points) => {
         <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>
         <BlockChatBubble ref={blocks.chatBubble} points={points} />
         <BlockEmoji ref={blocks.emoji} points={points} />
-      </>
+      </Animated.View>
     )
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
   return {
     ...blocks,
+    showBlocks,
+    hideBlocks,
     renderBlocks: () => cachedBlocks
   }
 

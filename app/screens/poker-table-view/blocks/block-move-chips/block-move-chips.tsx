@@ -402,6 +402,9 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     }
 
     const betChips = (time, chips = []) => {
+      if (!chips.length) {
+        return null
+      }
 
       const currentChips = {
         update: [],
@@ -563,6 +566,9 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     }
 
     const updatePotsAmounts = (time, newPots) => {
+      if (!newPots.length) {
+        return null
+      }
 
       animationRequests.clear('stack')
 
@@ -682,6 +688,9 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     }
 
     const updateTotalPotAmount = newTotalPotAmount => {
+      if (!newTotalPotAmount) {
+        return null
+      }
       setTotalPotAmount(newTotalPotAmount)
     }
 

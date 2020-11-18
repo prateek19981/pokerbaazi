@@ -23,95 +23,121 @@ export const useGameEvents = (table, points, blocks) => {
     const time = Date.now() - params.timestamp
 
     if (event === 'table-init') {
-      setTimeout(() => {
-        const { openCards, gameChips, userSeatId, userCards, gameTotalPotAmount, gamePots, userSeats } = params
-        // 1. Update static (non-animated) table state (images, badges, D-icon, open cards, total pot, bank)
-        // 2. Winner animation (if relevant)
-        // 3. Spinner animation (if relevant)
 
-        // >>>>>> User Badge, Image, Label
+      setTimeout(() => {
+
+        const { openCards, gameChips, userSeatId, gameTotalPotAmount, gamePots, userSeats } = params
+
+        // User Badge, Image, Label
         blocks.playerBadge.current.init(null, userSeats, store.PokerTables.isBBSelected, table.bigBlind)
         blocks.playerImage.current.init(null, userSeats)
 
-        // >>>>>> Open Cards Table
-        if (openCards.length > 0) {
-          blocks.openCards.current.open(null, openCards)
-        }
+        // Open Cards Table
+        blocks.openCards.current.open(null, openCards)
 
-        // >>>>>> Deal Cards User
-        const userOpenCards = []
-        if (userSeatId > 0 && userCards.length > 0) {
-          userOpenCards.push({
-            userCards: Array.from(userCards),
-            seatId: userSeatId
-          })
-        }
+        // Deal Cards User
+        blocks.dealCards.current.dealCards(null, userSeats, userSeatId)
 
-        const seatIndices = Array.from(userSeats).filter((user: any) => user.cards.length > 0).map((user: any) => user.seatId)
-        blocks.dealCards.current.dealCards(null, seatIndices, userOpenCards)
+        // Pot
+        blocks.moveChips.current.updatePotsAmounts(null, gamePots)
+        blocks.moveChips.current.updateTotalPotAmount(gameTotalPotAmount)
 
-        // >>>>>> Pot
-        if (gamePots.length) {
-          blocks.moveChips.current.updatePotsAmounts(null, gamePots)
-        }
+        // Chips
+        blocks.moveChips.current.betChips(null, gameChips)
 
-        if (gameTotalPotAmount) {
-          blocks.moveChips.current.updateTotalPotAmount(gameTotalPotAmount)
-        }
-
-        // >>>>>> Chips
-        if (gameChips.length > 0) {
-          blocks.moveChips.current.betChips(null, gameChips)
-        }
-
-      }, 3000)
-    }
-
-    if (event === 'table-spinner' && params.spinnerInfo) {
-
-      blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
-
-      if (params.spinnerInfo.timerName === 'ExtraTime') {
-        blocks.playerBadge.current.status(time, params.spinnerInfo.seatId, 'extraTime')
-      }
-
-      if (params.spinnerInfo.timerName === 'DisconnectedTime') {
-        blocks.playerBadge.current.status(time, params.spinnerInfo.seatId, 'disconnected')
-      }
+      }, 4000)
 
     }
 
-    if (event === 'table-winner' && params.winnerInfo.length > 0) {
-
-      blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
-
+    // DELETE
+    // =================
+    if (
+      !blocks.dealCards.current ||
+      !blocks.moveChips.current ||
+      !blocks.openCards.current ||
+      !blocks.playerImage.current ||
+      !blocks.playerBadge.current ||
+      !blocks.timing.current ||
+      !blocks.winner.current ||
+      !blocks.dealer.current ||
+      !blocks.chatBubble.current ||
+      !blocks.emoji.current) {
+      console.log(`Not processed ${event}`)
+      return null
     }
 
-    if (event === 'table-user-action') {
+    if (event === 'table-spinner') {
+      blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
+    }
+    if (event === 'table-stop-spinner') {
+      blocks.timing.current.hide()
+    }
 
-      blocks.playerBadge.current.status(time, params.turnSeatId, params.turnAction)
+    if (event === 'table-winner') {
+      blocks.winner.current.show(time, params.winnerInfo)
+    }
 
-      if (params.turnSeatId === 'fold') {
-        blocks.playerImage.current.status(time, params.turnSeatId, 'fold')
-        blocks.dealCards.current.removeCards(time, params.turnSeatId)
-      }
+    if (event === 'table-user-status') {
+      blocks.playerBadge.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
+      blocks.playerImage.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
+    }
 
+    if (event === 'table-wait-for-bb') {
+      blocks.playerBadge.current.status(time, params.userState.seatId, 'WaitForBB')
+      blocks.playerImage.current.status(time, params.userState.seatId, 'WaitForBB')
+    }
+
+    if (event === 'table-reserve-seat') {
+      blocks.playerBadge.current.status(time, params.seatId, params.state)
+      blocks.playerImage.current.status(time, params.seatId, params.state)
+    }
+
+    if (event === 'table-user-sit-out') {
+      blocks.playerBadge.current.status(time, params.seatId, 'sitOut')
+      blocks.playerImage.current.status(time, params.seatId, 'sitOut')
+    }
+
+    if (event === 'table-remove-cards') {
+      blocks.dealCards.current.removeCards(time, params.seatId)
     }
 
     if (event === 'table-reveal-cards') {
-
       blocks.openCards.current.open(time, params.openCards)
-
     }
 
     if (event === 'table-bet-chips') {
+      blocks.playerBadge.current.balance(
+        [{ seatId: params.betChipsInfo.seatId, balance: params.betChipsInfo.balance }],
+        store.PokerTables.isBBSelected,
+        table.bigBlind)
+      blocks.moveChips.current.betChips(time,
+        [{ seatId: params.betChipsInfo.seatId, amount: params.betChipsInfo.betAmount }])
+    }
 
-      blocks.playerBadge.current.balance([{
-        seatId: params.turnSeatId, balance: params.balance,
-      }], store.PokerTables.isBBSelected, table.bigBlind)
-      blocks.moveChips.current.betChips(0, [
-        { seatId: params.turnSeatId, amount: params.betAmount },
-      ])
+    if (event === 'table-collect-chips') {
+      blocks.moveChips.current.collectChips(time)
+    }
+
+    if (event === 'table-chat-message') {
+      blocks.chatBubble.current.show(params.chatMessage.seatId, params.chatMessage.message)
+    }
+
+    if (event === 'table-show-emoji') {
+      blocks.emoji.current.show(params.emojiDetails.emojiSeatId, params.emojiDetails.emojiId)
+    }
+
+    if (event === 'table-join-seat') {
+      blocks.playerImage.current.show(time, params.joinSeat)
+      blocks.playerBadge.current.show(time, params.joinSeat)
+    }
+
+    if (event === 'table-reset') {
+      blocks.dealCards.current.resetCards(time)
+      blocks.moveChips.current.reset()
+      blocks.openCards.current.reset(0)
+
+      blocks.playerImage.current.clean(time)
+      blocks.playerBadge.current.clean(time)
     }
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])

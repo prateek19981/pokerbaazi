@@ -12,7 +12,7 @@ function processTopUpAvailability(this: TableConnector, response: any) {
   result.topUpMessageStatus = this.parseString(response.header)
   result.timestamp = this.parseInt(response.timestamp)
 
-  // this.fireEvent('table-top-up-availability', result)
+  return result
 }
 
 function processAutoTopUpAvailability(this: TableConnector, response: any) {
@@ -27,7 +27,6 @@ function processAutoTopUpAvailability(this: TableConnector, response: any) {
   result.topUpMessageStatus = this.parseString(source.header)
   result.timestamp = source.timestamp
 
-  // this.fireEvent('table-auto-top-up-availability', result)
 }
 
 async function getUserTopUpAvailability(this: TableConnector, seatId, override) {
@@ -52,8 +51,4 @@ async function getUserTopUpAvailability(this: TableConnector, seatId, override) 
 
 export default {
   requestMethod: getUserTopUpAvailability,
-  responseHandlers: [{
-    triggerAction: 'TopUpLoadResponse',
-    processMethod: processAutoTopUpAvailability
-  }]
 }

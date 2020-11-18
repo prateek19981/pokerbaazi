@@ -17,7 +17,7 @@ interface PlayerInfoProps {
   setColorActive: any
   colorRefs: any
   lottiesRef: any
-  smileyHandler: any
+  emojiHandler: any
 }
 
 const getAvatarIcon = avatarId => {
@@ -125,7 +125,7 @@ export const PlayerInfo = memo(
       playerNoteTextRef,
       editPlayerNotes,
       lottiesRef,
-      smileyHandler,
+      emojiHandler,
     } = props
 
     const playerInfoModalRef = useRef(null)
@@ -179,7 +179,7 @@ export const PlayerInfo = memo(
     )
 
     const renderItem = ({ item, index }) => (
-      <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => smileyHandler(item.id, index)} onFocus={(e) => {}}>
+      <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => emojiHandler(item.id, index)} onFocus={(e) => {}}>
         <Image ref={ref => { lottiesRef[index] = ref }} style={styles.LottieIcon} source={item.image} />
       </TouchableOpacity>
     )

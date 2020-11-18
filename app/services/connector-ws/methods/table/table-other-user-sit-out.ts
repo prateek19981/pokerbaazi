@@ -1,32 +1,40 @@
 import { TableConnector } from '@services'
 
-function getPostBlindStatus(this: TableConnector, response: any) {
+function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
+  const result = { gamePostBlind: false, showPostBlindCheckbox: false }
 
-  let status = -1
-  if (!this.parseBool(source.autoPostBB)) status = 0
-  else if (this.parseBool(source.autoPostBB) && !this.parseBool(source.autoPostBBButtonClicked)) status = 1
-  else status = 2
+  if (this.parseBool(source.autoPostBB) && !this.parseBool(source.autoPostBBButtonClicked)) {
+    result.gamePostBlind = false
+    result.showPostBlindCheckbox = true
+  } else {
+    result.gamePostBlind = true
+    result.showPostBlindCheckbox = true
+  }
 
-  return status
-
+  return result
 }
 
 function processUserSitAction(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const uiState = { gameShowPostBlind: false, showPostBlindCheckbox: false, timestamp: 0 }
+  const userState = { seatId: null, state: null, timestamp: 0 }
 
-  result.userState = 'sitOut'
-  // result.isPlaying = false // FIXME: isPlaying will be false when we chooses to sit out.
-  result.postBlindStatus = getPostBlindStatus.call(this, response)
-  result.seatId = this.parseInt(source.tableIndex)
-  result.timestamp = source.timestamp
+  const { gameShowPostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
 
-  // this.fireEvent('table-auto-sit-out', result)
+  userState.seatId = this.parseInt(source.tableIndex)
+  userState.state = 'SittingOut'
+  userState.timestamp = source.timestamp
 
-  // this.fireEvent('table-auto-player-state-change', getSitOutDetails.call(this, response))
-  // this.fireEvent('table-auto-sit-out-action', setSitOutState.call(this, response))
-  // this.fireEvent('table-auto-post-blind-status', getPostBlindStatus.call(this, response))
+  // gameState.userInGame = false // FIXME: isPlaying will be false when we chooses to sit out.
+
+  uiState.gameShowPostBlind = gameShowPostBlind
+  uiState.showPostBlindCheckbox = showPostBlindCheckbox
+  uiState.timestamp = source.timestamp
+
+  this.fireEvent('table-ui-state', uiState)
+  this.fireEvent('table-user-sit-out', userState)
+
 }
 
 export default {

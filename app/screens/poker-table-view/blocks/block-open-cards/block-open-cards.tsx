@@ -11,7 +11,7 @@ import { colors } from '@theme'
 import { Animated, InteractionManager, Easing } from 'react-native'
 
 import Card from './components/card'
-import { distanceToTable, perspective, scaleRatio, size, stepsReset, styles } from './block-open-cards.styles'
+import { distanceToTable, perspective, scaleRatio, size, styles } from './block-open-cards.styles'
 import { Device, translateZ, isNumber } from '@utils'
 import { OpenCardsRef, OpenCardsProps } from './block-open-cards.props'
 
@@ -325,6 +325,10 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     /* Api
     ------------------------------ */
     const open = useCallback((time, newCards) => {
+      if (!newCards.length) {
+        return null
+      }
+
       const { timeline } = metadata
 
       const getValue = (cardsLength) => {

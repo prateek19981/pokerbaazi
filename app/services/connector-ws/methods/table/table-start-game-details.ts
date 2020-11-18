@@ -49,7 +49,7 @@ function getUserCaption(this: TableConnector, user: any) {
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
   } else if (this.parseString(user.userAction)) {
-    return user.userAction.toLowerCase()
+    return this.parseString(user.userAction).toLowerCase()
   } else {
     return 'none'
   }
@@ -73,22 +73,6 @@ function getFormattedCards(this: TableConnector, cards: any) {
         result.push(cardRank + cardSuit)
       }
     })
-  }
-
-  return result
-}
-
-function getUserCardsInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-  const result = []
-
-  if (source.details) {
-    const userInfo: any = Object.values(source.details)
-    for (const user of userInfo) {
-      if (!this.parseBool(user.userFold) && !this.parseBool(user.isSitOut) && this.parseBool(user.playersCards) && this.parseInt(user.tableIndex) >= 0) {
-        result[parseInt(user.tableIndex)] = getFormattedCards.call(this, this.parseString(user.playersCards))
-      }
-    }
   }
 
   return result
@@ -168,7 +152,6 @@ function processStartGame(this: TableConnector, response: any) {
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
-  const userCards = getUserCardsInfo.call(this, response)
   const gameChips = getGameChipsInfo.call(this, response)
 
   const {
@@ -186,7 +169,6 @@ function processStartGame(this: TableConnector, response: any) {
 
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
-  gameState.userCards = userCards
   gameState.userSeats = userSeats
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
@@ -199,9 +181,8 @@ function processStartGame(this: TableConnector, response: any) {
   uiState.showPostBlindCheckbox = showPostBlindCheckbox
   uiState.timestamp = response.classObj.timestamp
 
-  // this.fireEvent('table-game', gameState)
-
-  // this.fireEvent('table-ui', uiState)
+  this.fireEvent('table-game-state', gameState)
+  this.fireEvent('table-ui-state', uiState)
 
 }
 

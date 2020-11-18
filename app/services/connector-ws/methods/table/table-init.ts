@@ -25,7 +25,7 @@ function getUserCaption(this: TableConnector, user: any) {
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
   } else if (this.parseString(user.userAction)) {
-    return user.userAction.toLowerCase()
+    return this.parseString(user.userAction).toLowerCase()
   } else {
     return 'none'
   }
@@ -486,6 +486,33 @@ function getUserStateInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getStatusName(this: TableConnector, response: any) {
+  const source = response.classObj
+  if (source.extraTime) {
+    return 'extraTime'
+  } else if (source.disconnectExtraTime) {
+    return 'disconnected'
+  } else {
+    return 'none'
+  }
+}
+
+function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
+  const source = response.classObj
+  const result = {
+    turnInfo: {
+      seatId: null,
+      status: 'none'
+    },
+    timestamp: 0
+  }
+
+  result.turnInfo.seatId = this.parseInt(source.tableIndex)
+  result.turnInfo.status = getStatusName.call(this, response)
+  result.timestamp = source.timestamp
+
+  return result
+}
 function processInitDetails(this: TableConnector, response: any) {
 
   const gameState: any = { }
@@ -506,6 +533,8 @@ function processInitDetails(this: TableConnector, response: any) {
   const userState = getUserStateInfo.call(this, response)
   const userTurnOptions = getTurnInfo.call(this, response)
   const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
+
+  const userStatus = getUserStatusInfo.call(this, response)
 
   const {
     gameShowPostBlind,
@@ -558,10 +587,6 @@ function processInitDetails(this: TableConnector, response: any) {
 
   // UI states
 
-  // result.uiState.gameOptionRit = gameOptionRit
-  // result.uiState.gamePostBlind = gamePostBlind
-  // result.uiState.gameShowPostBlindCheckbox = gameShowPostBlindCheckbox
-
   uiState.gameShowPostBlind = gameShowPostBlind
   uiState.showPostBlindCheckbox = showPostBlindCheckbox
   uiState.userTurnOptions = userTurnOptions
@@ -578,6 +603,7 @@ function processInitDetails(this: TableConnector, response: any) {
 
   this.fireEvent('table-spinner', gameSpinner)
   this.fireEvent('table-winner', gameWinner)
+  userStatus.status !== 'none' && this.fireEvent('table-user-status', userStatus)
 }
 
 async function init(this: TableConnector) {

@@ -35,7 +35,7 @@ function processAutoWaitingList(this: TableConnector, response: any) {
     waitingListDetails,
     timestamp: source.timestamp
   }
-  this.fireEvent('table-auto-game-state', result)
+  this.fireEvent('table-game-state', result)
 }
 
 async function joinWaitingList(this: TableConnector, add) {

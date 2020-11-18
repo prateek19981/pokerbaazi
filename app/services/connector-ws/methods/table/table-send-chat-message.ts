@@ -1,11 +1,15 @@
 import { TableConnector } from '../../connector'
 
-function chatMessageDetails(this: TableConnector, response: any) {
+function chatMessageInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result = {
+    username: null,
+    message: null,
+    avatarId: null,
+    seatId: null
+  }
 
   result.username = this.parseString(source.userName)
-  result.userId = this.parseInt(source.userId)
   result.message = this.parseString(source.message)
   result.avatarId = this.parseInt(source.avatarNumber)
   result.seatId = this.parseInt(source.tableIndex)
@@ -14,21 +18,14 @@ function chatMessageDetails(this: TableConnector, response: any) {
 }
 
 function processChatMessages(this: TableConnector, response: any) {
-  const result: any = { }
+  const result = { chatMessage: { }, timestamp: 0 }
 
-  result.chatMessageDetails = chatMessageDetails.call(this, response)
-  result.timestamp = this.parseInt(response.classObj.timestamp)
+  const chatMessage = chatMessageInfo.call(this, response)
 
-  this.fireEvent(`table-show-chat-message`, result)
-}
+  result.chatMessage = chatMessage
+  result.timestamp = response.classObj.timestamp
 
-function processAutoChatMessages(this: TableConnector, response: any) {
-  const result: any = { }
-
-  result.chatMessageDetails = chatMessageDetails.call(this, response)
-  result.timestamp = this.parseInt(response.classObj.timestamp)
-
-  this.fireEvent(`table-auto-show-chat-message`, result)
+  this.fireEvent('table-chat-message', result)
 }
 
 async function sendChatMessage(this: TableConnector, message) {
@@ -52,6 +49,6 @@ export default {
   requestMethod: sendChatMessage,
   responseHandlers: [{
     triggerAction: 'ChatMessageResponse',
-    processMethod: processAutoChatMessages
+    processMethod: processChatMessages
   }]
 }

@@ -33,7 +33,7 @@ export const PokerModalGameTableStats: Component = observer(() => {
   return (
     <PokerModalGameTableStatsComponent
       ref={gameStatsModalRef}
-      userName={store.AuthDetails.userNickname}
+      username={store.AuthDetails.userNickname}
       userStats={gameStats}
       profitLossData={userProfitLossList}
       isSeated={userSeated}

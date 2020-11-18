@@ -1,11 +1,17 @@
 import { TableConnector } from '../../connector'
 
-function getUserActionInfo(this: TableConnector, response: any) {
+function getUserStatusInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result = {
+    turnInfo: {
+      seatId: null,
+      status: 'none'
+    },
+    timestamp: 0
+  }
 
-  result.turnSeatId = this.parseInt(source.tableIndex)
-  result.turnAction = this.parseString(source.actionPerformed).toLowerCase()
+  result.turnInfo.seatId = this.parseInt(source.tableIndex)
+  result.turnInfo.status = this.parseString(source.actionPerformed).toLowerCase()
   result.timestamp = source.timestamp
 
   return result
@@ -13,12 +19,21 @@ function getUserActionInfo(this: TableConnector, response: any) {
 
 function processUserCheckAction(this: TableConnector, response: any) {
 
-  const userAction = getUserActionInfo.call(this, response)
+  const stopSpinner = { timestamp: 0 }
+
+  const userStatus = getUserStatusInfo.call(this, response)
+
+  stopSpinner.timestamp = response.classObj.timestamp
 
   // Animation event
   // Here we stop spinner animation
 
-  this.fireEvent('table-user-action', userAction)
+  this.fireEvent('table-user-status', userStatus)
+  this.fireEvent('table-stop-spinner', stopSpinner)
+  userStatus.turnInfo.status === 'fold' && this.fireEvent('table-remove-cards', {
+    removeCardsInfo: { seatId: userStatus.turnInfo.seatId },
+    timestamp: userStatus.timestamp
+  })
 }
 
 async function gameCheckAction(this: TableConnector) {

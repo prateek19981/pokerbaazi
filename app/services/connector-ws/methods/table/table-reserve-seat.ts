@@ -4,7 +4,7 @@ let requestedSeatId = -1
 
 function getReservedSeatDetails(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = {}
+  const result: any = { }
 
   if (this.parseInt(source.tableIndex) === requestedSeatId) {
     result.reserveSeatMessage = this.parseString(source.message)
@@ -15,101 +15,50 @@ function getReservedSeatDetails(this: TableConnector, response: any) {
     result.reservedSeatId = this.parseInt(source.tableIndex)
     result.timestamp = this.parseInt(source.timestamp)
   }
-  return result
-}
-
-function cancelReservedSeat(this: TableConnector, response: any) {
-  const result: any = { }
-
-  result.reserveSeatTimer = 0
-  result.reserveSeatMessage = ''
 
   return result
 }
 
-function getPlayerStateOnCancellation(this: TableConnector, response: any) {
+function getUserStateOnCancellation(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result = { seatId: null, state: null, timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
-  result.status = 0
+  result.state = 'Cancel'
+  result.timestamp = source.timestamp
 
   return result
 }
 
-function getPlayerStateOnReserve(this: TableConnector, response: any) {
+function getUserStateOnReserve(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result = { seatId: null, state: null, timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
-  result.status = 4
+  result.state = 'Reserve'
+  result.timestamp = source.timestamp
 
   return result
-}
-
-function processReserveSeatAction(this: TableConnector, response: any) {
-
-  this.fireEvent('table-reserve-seat', getReservedSeatDetails.call(this, response))
-
-  // this.fireEvent(`table-reserve-seat`, getReservedSeatDetails.call(this, response))
-  // this.fireEvent(`table-player-state-change`, getPlayerStateOnReserve.call(this, response))
-  // this.fireEvent(`table-auto-post-big-blind`, getAutoPostBBDetails.call(this, response))
 }
 
 function processAutoReserveSeatAction(this: TableConnector, response: any) {
-  const result: any = { }
+  const userState = getUserStateOnReserve.call(this, response)
 
-  result.reservedSeatDetails = getReservedSeatDetails.call(this, response)
-  result.userState = getPlayerStateOnReserve.call(this, response)
-  result.timestamp = this.parseInt(response.classObj.timestamp)
-
-  // this.fireEvent('table-auto-reserve-seat', result)
-
-  // this.fireEvent(`${eventType}-reserve-seat`, getReservedSeatDetails.call(this, response))
-  // this.fireEvent(`${eventType}-player-state-change`, getPlayerStateOnReserve.call(this, response))
-  // this.fireEvent(`${eventType}-auto-post-big-blind`, getAutoPostBBDetails.call(this, response))
-}
-
-function processUserReservedTimerAction(this: TableConnector, response: any) {
-  const result: any = { }
-
-  result.timestamp = this.parseInt(response.classObj.timestamp)
-
-  // this.fireEvent(`table-reserved-timer-action`, result)
+  this.fireEvent('table-reserve-seat', userState)
 }
 
 function processAutoUserReservedTimerAction(this: TableConnector, response: any) {
-  const result: any = { }
+  const result = { timestamp: 0 }
 
-  result.timestamp = this.parseInt(response.classObj.timestamp)
+  result.timestamp = response.classObj.timestamp
 
   // this.fireEvent(`table-reserved-timer-action`, result)
 }
 
-function processUserReserveCancellation(this: TableConnector, response: any) {
-  const result: any = { }
-
-  result.cancelReserveSeatDetails = cancelReservedSeat.call(this, response)
-  result.userState = getPlayerStateOnCancellation.call(this, response)
-  result.timestamp = this.parseInt(response.timestamp)
-
-  // this.fireEvent('table-cancel-reserved-seat', result)
-
-  // this.fireEvent(`${eventType}-cancel-reserved-seat`, cancelReservedSeat.call(this, response))
-  // this.fireEvent(`${eventType}-player-state-change`, getPlayerStateOnCancellation.call(this, response))
-}
-
 function processUserAutoReserveCancellation(this: TableConnector, response: any) {
-  const result: any = { }
+  const userState = getUserStateOnCancellation.call(this, response)
 
-  result.cancelReserveSeatDetails = cancelReservedSeat.call(this, response)
-  result.userState = getPlayerStateOnCancellation.call(this, response)
-  result.timestamp = this.parseInt(response.classObj.timestamp)
-
-  // this.fireEvent('table-auto-cancel-reserved-seat', result)
-
-  // this.fireEvent(`${eventType}-cancel-reserved-seat`, cancelReservedSeat.call(this, response))
-  // this.fireEvent(`${eventType}-player-state-change`, getPlayerStateOnCancellation.call(this, response))
+  this.fireEvent('table-reserved-seat', userState)
 }
 
 async function reserveSeat(this: TableConnector, seatId, reserve) {

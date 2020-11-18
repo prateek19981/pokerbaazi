@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
-import { Animated, InteractionManager, StatusBar, TouchableOpacity, View } from 'react-native'
+import { Animated, InteractionManager, StatusBar, TouchableOpacity, View, Text } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
 import { DrawerActions, TabActions, useIsFocused, useNavigation } from '@react-navigation/native'
 
@@ -45,6 +45,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const isFocused = useIsFocused()
   const store = useStores()
   const authDetails = store.AuthDetails
+  const hasOpenTables = store.PokerTables.hasOpenTables
 
   const { showStats, showImage } = getMainCardInfo()
   const jumpToCashier = TabActions.jumpTo('Cashier')
@@ -113,6 +114,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     ({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex} total={data.length} />,
     [],
   )
+  const openTableComponent = () => hasOpenTables && (
+    <TouchableOpacity style={styles.OpenTable} onPress={() => navigation.navigate('PokerTableMain')}>
+      <Text style={styles.OpenTableText}>Open Game Tables</Text>
+    </TouchableOpacity>
+  )
 
   const getRightComponent = () => (
     <>
@@ -166,6 +172,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
+      {openTableComponent()}
     </View>
   )
 })
