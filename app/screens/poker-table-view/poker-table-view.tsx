@@ -32,7 +32,7 @@ const SHIFT_SEATS_DURATION = 500
 //     - 11. Send table quit request
 //   - 12. Disconnect game table socket
 // - 13. Detach event listeneres from the connector instance
-// - 14. Terminate/detach PokerTableView instance
+// - 14. Detach/destroy PokerTableView instance
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
@@ -65,9 +65,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     table.c.attachEventHandler((event, params) => {
 
-      // FIXME: These two lines will show ALL inconsistencies in events
       const time = Date.now() - params.timestamp
-      // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
+      console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
 
       table.updateMain(event, params) // Update game table model state
       events.handleMain(event, params) // Update game table and start animation
@@ -78,25 +77,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       console.log('Unmounting PokerTableView')
 
+      // Hide animation blocks (user feedback first of all)
+      blocks.hideBlocks()
+
       // When our game table screen unmounts, we should stop event handling ASAP,
       // before DOM stops being unavailable and this results in an exception.
       table.c.detachEventHandler()
 
-      // When our game table screen unmounts, we should re-enable event queueing,
-      // so that events get queued while we re-create game table DOM next time.
-      // Note that initially events get queued after we create a fresh instance of
-      // PokerTableView, for the same purpose.
-      // table.setQueueEvents(true)
-
-      // When our game table screen unmounts, we should update game table model flags
-      // to match screen initialization state. Game table socket and initialization
-      // state remains intact, as well as socket connection.
-      // table.setPointsReady(false)
-      // table.setSpawnBlocks(false)
-      // table.setHideBlocker(false)
-
+      // Disconnect table socket
       table.c.disconnect()
-      blocks.hideBlocks()
+
     }
 
   }, [])
