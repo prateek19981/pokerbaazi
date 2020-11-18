@@ -586,8 +586,13 @@ function processInitDetails(this: TableConnector, response: any) {
   // Animation events
 
   this.fireEvent('table-spinner', gameSpinner)
+
+  // FIXME: Do we still need this event consideing Karthiban said
+  //  winner infromation is always null?
   this.fireEvent('table-winner', gameWinner)
-  userStatus.turnInfo.status !== 'none' && this.fireEvent('table-user-status', userStatus)
+
+  if (userStatus.turnInfo.status !== 'none')
+    this.fireEvent('table-user-status', userStatus)
 }
 
 async function init(this: TableConnector) {
