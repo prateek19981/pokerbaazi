@@ -163,8 +163,6 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.timing.current.hide()
     }
 
-    console.log(`event: ${event}`, params)
-
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
   return {
