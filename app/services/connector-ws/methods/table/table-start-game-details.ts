@@ -126,6 +126,17 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
   return 0
 }
 
+function getDealCardsInfo(this: TableConnector, response: any) {
+  const result = { dealSeats: [], timestamp: 0 }
+  const userSeats = getUserSeatInfo.call(this, response)
+
+  result.dealSeats = userSeats.map(user => user.seatId)
+
+  result.timestamp = response.classObj.timestamp
+
+  return result
+}
+
 function getGameChipsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = []
@@ -153,7 +164,8 @@ function processStartGame(this: TableConnector, response: any) {
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const gameChips = getGameChipsInfo.call(this, response)
-
+  const dealCards = getDealCardsInfo.call(this, response)
+  console.log('dealCards', JSON.stringify(dealCards))
   const {
     gameShowPostBlind,
     showPostBlindCheckbox
@@ -183,6 +195,10 @@ function processStartGame(this: TableConnector, response: any) {
 
   this.fireEvent('table-game-state', gameState)
   this.fireEvent('table-ui-state', uiState)
+
+  // Animation event
+
+  this.fireEvent('table-deal-cards', dealCards)
 
 }
 

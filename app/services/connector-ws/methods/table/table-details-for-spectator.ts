@@ -86,6 +86,17 @@ function getUserSeatInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getDealCardsInfo(this: TableConnector, response: any) {
+  const result = { dealSeats: [], timestamp: 0 }
+  const userSeats = getUserSeatInfo.call(this, response)
+
+  result.dealSeats = userSeats.map(user => user.seatId)
+
+  result.timestamp = response.classObj.timestamp
+
+  return result
+}
+
 function getGameStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
@@ -139,7 +150,8 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const userSeats = getUserSeatInfo.call(this, response)
   const gameChips = getGameChipsInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
-
+  const dealCards = getDealCardsInfo.call(this, response)
+  console.log('dealCards', JSON.stringify(dealCards))
   const {
     userSeated,
     userInGame,
@@ -158,6 +170,10 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-game-state', gameState)
+
+  // Animation event
+
+  this.fireEvent('table-deal-cards', dealCards)
 
 }
 
