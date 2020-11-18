@@ -5,6 +5,7 @@ import config from '@config'
 
 export const RootNavigation = {
   navigate(name: string, params?: any) {},
+  dispatch(action: any) {},
   goBack() {},
   resetRoot(state?: PartialState<NavigationState> | NavigationState) {},
   getRootState(): NavigationState { return {} as any },

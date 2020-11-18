@@ -30,6 +30,7 @@ export async function initStore() {
     const env = await createEnvironment()
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
+      // console.log(Date.now(), 'Saving SNAPSHOT: ', JSON.stringify(dataFromStorage).length)
       rootStore = RootStoreModel.create(dataFromStorage, env)
     } catch (e) {
       rootStore = RootStoreModel.create({}, env)
