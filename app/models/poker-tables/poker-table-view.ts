@@ -438,8 +438,25 @@ const pokerTableUpdateMain = (self) => ({
     if (event === 'table-init') {
 
     } else if (event === 'table-chat-message') {
+
       self.chatHistory = [...self.chatHistory, params.chatMessage]
+
     } else if (event === 'table-winner') {
+
+      const { userCards } = params
+
+      if (userCards.length) {
+        userCards.forEach(cardsInfo => {
+          self.userSeats.forEach((user, index) => {
+            if (user.seatId === cardsInfo.seatId) {
+              self.userSeats[index].cards = cardsInfo.cards
+            }
+          })
+        })
+      }
+
+    } else if (event === 'table-show-card') {
+
       const { userCards } = params
 
       if (userCards.length) {
@@ -453,10 +470,14 @@ const pokerTableUpdateMain = (self) => ({
       }
 
     } else if (event === 'table-join-seat') {
+
       self.userSeats.push(params.joinSeat)
+
     } else if (event === 'table-free-seat') {
+
       const userPosition = self.userSeats.findIndex(user => user.seatId === params.removeSeat.seatId)
       self.userSeats.splice(userPosition)
+
     }
 
     if (event === 'table-ui') {
