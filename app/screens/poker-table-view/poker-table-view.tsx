@@ -61,6 +61,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
 
+    console.log('Mounting PokerTableView')
+
     table.c.attachEventHandler((event, params) => {
 
       // FIXME: These two lines will show ALL inconsistencies in events
@@ -84,23 +86,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // so that events get queued while we re-create game table DOM next time.
       // Note that initially events get queued after we create a fresh instance of
       // PokerTableView, for the same purpose.
-      table.setQueueEvents(true)
+      // table.setQueueEvents(true)
 
       // When our game table screen unmounts, we should update game table model flags
       // to match screen initialization state. Game table socket and initialization
       // state remains intact, as well as socket connection.
-      table.setPointsReady(false)
-      table.setSpawnBlocks(false)
-      table.setHideBlocker(false)
-
-      // Tell server player is leaving, but only
-      // if player is sitting at the game table.
-      if (table.userSeated || table.userInGame) {
-        // Note that table quit request is returning a corrupt JSON,
-        // so we need to wrap this into a try/catch. Issue has been
-        // reported to the backend team.
-        try { await table.c.quit() } catch (err) {}
-      }
+      // table.setPointsReady(false)
+      // table.setSpawnBlocks(false)
+      // table.setHideBlocker(false)
 
       table.c.disconnect()
       blocks.hideBlocks()

@@ -1,4 +1,4 @@
-import { Instance, flow, types, applyPatch } from 'mobx-state-tree'
+import { Instance, flow, isAlive, types, applyPatch } from 'mobx-state-tree'
 import { TableConnector } from '@services'
 import { RootStore } from '@models'
 import { withEnvironment } from '../extensions/with-environment'
@@ -327,60 +327,28 @@ const pokerTableModelHooks = (self) => ({
 
     self.connector.on('connected', () => {
       // console.log('Table connected: ', self.roomId)
-      self.setConnected(true)
-      self.setInitialized(false)
+      if (isAlive(self)) {
+        self.setConnected(true)
+        self.setInitialized(false)
+      }
     })
 
     self.connector.on('disconnect', () => {
       // console.log('Table disconnect: ', self.roomId)
-      self.setConnected(false)
-      self.setInitialized(false)
+      if (isAlive(self)) {
+        self.setConnected(false)
+        self.setInitialized(false)
+      }
     })
-
-    // self.connector.connect()
-
-    // leaveSeat -> onJoinSeat
-    // userJoinGame -> onFreeSeat
-    // postBlindStatus -> setPostBlindStatus
-    // showChatMessage -> setChatMessageDetails
-    // seatInfo
-    // lastUserTurnDetails
-    // advancePlayerAction
-    // showSpinner
-    // winnerInfo
-    // showRebuy
-    // sitOutDetails
-    // tableInitData
-    // reserveSeat
-    // topUpDetails
-    // tableUsersProfitLoss
-    // userStatistics
-    // tableInfo
-    // tourneyMessage
-    // joinedTableInfo
-    // showAddOnDetails
-    // topUpAvailability
-    // dealCards
-    // userTurnDetails
-    // flopValue
-    // updatePlayerNotes
-    // resetGameTable
-    // seatInfo
-    // cancelReservedSeat
-    // sitOutAction
-    // reservedTimerAction
-    // waitingList
-
-    // self.connector.attachEventHandler((event, data) => {
-    //   console.log(event, JSON.stringify(data))
-    // })
 
   }),
 
   beforeDetach: flow(function*() {
-
     console.log('PokerTableView::beforeDetach: ', self.roomId)
+  }),
 
+  beforeDestroy: flow(function*() {
+    console.log('PokerTableView::beforeDestroy: ', self.roomId)
   }),
 
   connect: flow(function*() {
@@ -492,6 +460,19 @@ const pokerTableUpdateMain = (self) => ({
 
 const pokerTableUpdateModal = (self) => ({
 
+  exit: flow(function*() {
+
+    // Tell server player is leaving, but only
+    // if player is sitting at the game table.
+    if (self.userSeated || self.userInGame) {
+      // Note that table quit request is returning a corrupt JSON,
+      // so we need to wrap this into a try/catch. Issue has been
+      // reported to the backend team.
+      try { yield self.c.quit() } catch (err) {}
+    }
+
+  }),
+
   reserveSeat: flow(function*(seatId: number, isReserve: boolean) {
     const data = yield self.c.reserveSeat(seatId, isReserve)
     Object.keys(data).forEach(key => { self[key] = data[key] })
@@ -541,6 +522,7 @@ const pokerTableUpdateModal = (self) => ({
   joinGame: flow(function*(seatId: number, buyInAmount: number, extraParam: any) {
     yield self.c.joinGame(seatId, buyInAmount, extraParam)
   }),
+
 })
 
 const pokerTableViews = (self) => ({

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, StatusBar, TouchableOpacity, View, Text } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import * as KeepAwake from 'expo-keep-awake'
 import { styles } from './poker-table-main.styles'
@@ -103,49 +103,53 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   useEffect(() => {
-
     console.log('Mounting PokerTableMain')
-
-    KeepAwake.activateKeepAwake()
-
-    ;(async () => {
-
-      const openTableCount = store.PokerTables.openTables.length
-      const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-      const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
-
-      await Promise.all(openTablePromises) // Wait till all tables open
-
-      console.log('Opened TABLES: ', openTableIds.map(id => id.roomId).join(', '), store.PokerTables.openTables.length)
-
-      setCanRender(true)
-
-    })()
-
     return () => {
       console.log('Unmounting PokerTableMain')
-      KeepAwake.deactivateKeepAwake()
     }
-
   }, [])
 
-  useEffect(() => {
-    if (!store.PokerTables.isReady) {
-      // console.log('Showing blocker...', store.PokerTables.isReconnecting)
-      blockerRef.current.show
-      (
-        store.PokerTables.isReconnecting
-          ? GAME_BLOCKER_CONFIG.RECONNECTING
-          : GAME_BLOCKER_CONFIG.INITIALIZING
-      )
-    } else {
-      // console.log('Hiding blocker...')
-      blockerRef.current.hide()
-      requestAnimationFrame(() => {
+  useFocusEffect(
+    useCallback(() => {
+      KeepAwake.activateKeepAwake()
+      return () => {
+        KeepAwake.deactivateKeepAwake()
+      }
+    }, [])
+  )
+
+  useFocusEffect(
+    useCallback(() => {
+      (async () => {
+        const openTableCount = store.PokerTables.openTables.length
+        const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
+        const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
+        await Promise.all(openTablePromises) // Wait till all tables open
+        console.log('Opened TABLES: ', openTableIds.map(id => id.roomId).join(', '), store.PokerTables.openTables.length)
+        setCanRender(true)
+      })()
+    }, [props.route])
+  )
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!store.PokerTables.isReady) {
+        // console.log('Showing blocker...', store.PokerTables.isReconnecting)
+        blockerRef.current.show
+        (
+          store.PokerTables.isReconnecting
+            ? GAME_BLOCKER_CONFIG.RECONNECTING
+            : GAME_BLOCKER_CONFIG.INITIALIZING
+        )
+      } else {
+        // console.log('Hiding blocker...')
         navigation.navigate(store.PokerTables.activeTable.id)
-      })
-    }
-  }, [store.PokerTables.isReady])
+        requestAnimationFrame(() => {
+          blockerRef.current.hide()
+        })
+      }
+    }, [store.PokerTables.isReady])
+  )
 
   const modals = useMemo(() => {
     return !canRender ? null : (

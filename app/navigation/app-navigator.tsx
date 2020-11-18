@@ -153,7 +153,13 @@ const HomeStackNavigator = observer((props) => {
 
 const TableKeepNavigator = observer((props) => {
   return (
-    <TableKeep.Navigator lazy={true} tabBar={() => null} {...props}>
+    <TableKeep.Navigator
+      lazy={true}
+      swipeEnabled={false}
+      tabBarPosition={'bottom'}
+      // tabBar={() => null}
+      {...props}
+    >
       <TableKeep.Screen name="HomeNavigator" component={HomeStackNavigator}/>
       <TableKeep.Screen name="PokerTableMain" component={PokerTableMain}/>
     </TableKeep.Navigator>
