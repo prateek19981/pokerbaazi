@@ -135,9 +135,29 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.dealCards.current.resetCards(time)
       blocks.moveChips.current.reset()
       blocks.openCards.current.reset(0)
-
       blocks.playerImage.current.clean(time)
       blocks.playerBadge.current.clean(time)
+    }
+
+    if (event === 'table-free-seat') {
+      blocks.dealCards.current.removeCards(0, params.removeSeat.seatId)
+      blocks.playerImage.current.hide(time, params.removeSeat.seatId)
+      blocks.playerBadge.current.hide(time, params.removeSeat.seatId)
+      // blocks.timing.current.hide()
+    }
+
+    if (event === 'table-pots') {
+      // blocks.moveChips.current.updatePotsAmounts(null, gamePots)
+      // blocks.moveChips.current.updateTotalPotAmount(gameTotalPotAmount)
+      console.log(event, params)
+    }
+
+    if (event === 'table-total-pot') {
+      console.log(event, params)
+    }
+
+    if (event === 'table-deal-cards') {
+      console.log(event, params)
     }
 
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
