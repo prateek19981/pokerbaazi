@@ -286,7 +286,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     })
   }
   const clean = (time) => {
-    
+
     if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {
       animationRequests.create('hide', () => {
         const start = 1 - (time / duration.PLAYER_BADGE_CLEAN)

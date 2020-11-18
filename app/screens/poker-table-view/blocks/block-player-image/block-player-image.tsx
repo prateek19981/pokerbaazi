@@ -253,7 +253,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
 
     const resetAction = () => {
       metadata.forEach((meta) => {
-        ['sitOut','fold','Reserved'].forEach((status) => meta.status[status].setValue(0)) 
+        ['sitOut', 'fold', 'Reserved'].forEach((status) => meta.status[status].setValue(0))
         meta.statusName = 'none'
       })
     }
