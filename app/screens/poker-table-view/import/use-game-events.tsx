@@ -85,6 +85,10 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.openCards.current.highlight(0, bestHandCards)
     }
 
+    if (event === 'table-show-cards') {
+      blocks.dealCards.current.openCards(time, params.userCards, params.userSeatId)
+    }
+
     if (event === 'table-user-status') {
       blocks.playerBadge.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
       blocks.playerImage.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
