@@ -86,26 +86,26 @@ function getUserSeatInfo(this: TableConnector, response: any) {
   return result
 }
 
-function getDealCardsInfo(this: TableConnector, response: any) {
-  const result = { userSeats: [], userSeatId: -1, timestamp: 0 }
-  const { userSeated } = getGameStateInfo.call(this, response)
-
-  result.userSeatId = userSeated,
-  result.userSeats = getUserSeatInfo.call(this, response)
-  result.timestamp = response.classObj.timestamp
-
-  return result
-}
-
 function getGameStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
   return {
     gameTotalPotAmount: this.parseInt(source.totalPotAmount),
     userInGame: false,
-    userSeatId: -1,
+    userSeatId: this.parseInt(source.tableIndex),
     flopState: 'preFlop'
   }
+}
+
+function getDealCardsInfo(this: TableConnector, response: any) {
+  const result = { userSeats: [], userSeatId: -1, timestamp: 0 }
+  const { userSeatId } = getGameStateInfo.call(this, response)
+
+  result.userSeatId = userSeatId
+  result.userSeats = getUserSeatInfo.call(this, response)
+  result.timestamp = response.classObj.timestamp
+
+  return result
 }
 
 function getGameChipsInfo(this: TableConnector, response: any) {

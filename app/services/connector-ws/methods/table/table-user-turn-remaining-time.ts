@@ -138,7 +138,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     // Animation events
 
     this.fireEvent('table-spinner', gameSpinner)
-    userStatus.status !== 'none' && this.fireEvent('table-user-status', userStatus)
+    userStatus.turnInfo.status !== 'none' && this.fireEvent('table-user-status', userStatus)
   }
 }
 
