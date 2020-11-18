@@ -39,7 +39,7 @@ export const HomeTourneyListModel = types
         return isAllowed
       })
       return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
-       // return item.type.includes(tourneyType.satellite)
+        // return item.type.includes(tourneyType.satellite)
         return item.type === tourneyType.satellite
       })
     },
