@@ -120,6 +120,8 @@ const pokerTableMainViews = (self) => ({
 
   get canJoinTables() { return self.openTables.length < MAX_OPEN_TABLES },
 
+  // get hasLastTable() { return self.openTables.length === 1 },
+
   get hasOpenTables() { return self.openTables.length > 0 },
 
   get raiseValue() { return self.raiseLabel },

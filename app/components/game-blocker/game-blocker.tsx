@@ -93,6 +93,8 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
 
   const hide = useRef((duration = FADE_DURATION) => {
 
+    console.log('Fadeing out blocker: ', duration)
+
     Animated.timing(blockerFadeOpacity, {
       toValue: 0,
       duration: duration,

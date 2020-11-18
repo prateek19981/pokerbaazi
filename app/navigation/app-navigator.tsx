@@ -184,8 +184,6 @@ const MainStackNavigator = observer((props) => {
       ) : (
         <>
           <MainStack.Screen name="TableNavigator" component={TableKeepNavigator} options={styles.mainScreenConfig}/>
-          {/* <MainStack.Screen name="HomeNavigator" component={HomeStackNavigator} options={styles.mainScreenConfig}/> */}
-          {/* <MainStack.Screen name="PokerTableMain" component={PokerTableMain} options={styles.mainScreenConfig}/> */}
         </>
       )}
 
