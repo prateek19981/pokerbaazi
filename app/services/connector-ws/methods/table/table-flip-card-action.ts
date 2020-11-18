@@ -37,15 +37,20 @@ function getFormattedCards(this: TableConnector, cards: any) {
   return result
 }
 
-function getUserCardsInfo(this: TableConnector, response: any) {
+function getShowCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { userCards: [] }
+  const result = { userCards: [], userSeatId: null, timestamp: 0 }
 
   if (source.flipPlayerCards) {
     const userInfo: any = Object.values(source.flipPlayerCards)
+
     for (const user of userInfo) {
-      result.userCards[parseInt(user.tableIndex)] = getFormattedCards.call(this, this.parseString(user.playersCards))
+      const cards = getFormattedCards.call(this, this.parseString(user.playersCards))
+      const seatId = this.parseInt(user.tableIndex)
+      result.userCards.push({ cards, seatId })
     }
+
+    result.userSeatId = this.parseInt(source.tableIndex)
   }
 
   result.timestamp = source.timestamp
@@ -54,11 +59,11 @@ function getUserCardsInfo(this: TableConnector, response: any) {
 }
 
 function processFlipCardsDetails(this: TableConnector, response: any) {
-  const flipCards = getUserCardsInfo.call(this, response)
+  const showCards = getShowCardsInfo.call(this, response)
 
   // Animation event
 
-  // this.fireEvent('table-flip-card', flipCards)
+  this.fireEvent('table-show-cards', showCards)
 }
 
 export default {

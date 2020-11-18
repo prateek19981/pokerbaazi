@@ -39,7 +39,8 @@ export const HomeTourneyListModel = types
         return isAllowed
       })
       return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
-        return item.type.includes(tourneyType.satellite)
+        // return item.type.includes(tourneyType.satellite)
+        return item.type === tourneyType.satellite
       })
     },
 
@@ -52,7 +53,8 @@ export const HomeTourneyListModel = types
         return isAllowed
       })
       return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
-        return item.type.includes(tourneyType.special1)
+        // return item.type.includes(tourneyType.special1)
+        return item.type === tourneyType.satellite
       })
     },
 
@@ -65,7 +67,8 @@ export const HomeTourneyListModel = types
         return isAllowed
       })
       return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
-        return item.type.includes(tourneyType.special2)
+        // return item.type.includes(tourneyType.special2)
+        return item.type === tourneyType.satellite
       })
     },
   }))

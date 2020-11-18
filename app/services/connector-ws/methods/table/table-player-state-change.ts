@@ -1,11 +1,19 @@
 import { TableConnector } from '@services'
 
+function getUserState(this: TableConnector, status: number) {
+  if (status === 2) return 'disconnected'
+  else if (status === 3) return 'sitOut'
+  else return 'none'
+}
+
 function processPlayerStateChange(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { seatId: null, state: null, timestamp: 0 }
 
+  const userState = getUserState.call(this, this.parseInt(source.status))
+
   result.seatId = this.parseInt(source.tableIndex)
-  result.state = this.parseInt(source.status) ? 'none' : 'sitOut'
+  result.state = userState
   result.timestamp = source.timestamp
 
   this.fireEvent('table-user-sit-out', result)
