@@ -18,15 +18,22 @@ export const useGameModals = function(table) {
     initialized,
     isSeated,
     isPlaying,
-    isFolded,
     isAutoPostBB,
+    userSeatId,
+    turnSeatId,
     allSeatsInfo,
-    userActions,
-    advanceActions,
-    lastBetAmount,
+    userTurnOptions,
+    userAdvanceTurnOptions,
+    currentBetAmount,
     postBlindStatus,
-    waitingListDetails
+    waitingListDetails,
+    userState
   } = table
+  const isFolded = userState === 'fold'
+  // console.log('---------------*-------------------*-------------------*-------------------*')
+  // console.log(JSON.stringify({ userSeatId, turnSeatId, isFolded }))
+  // console.log('userAdvanceTurnOptions', JSON.stringify(userAdvanceTurnOptions))
+  // console.log('userTurnOptions', JSON.stringify(userTurnOptions))
 
   const userActionsData = useRef(null)
 
@@ -44,7 +51,7 @@ export const useGameModals = function(table) {
   }).current
 
   const showRaiseActions = useRef(() => {
-    const { min, max } = userActionsData.current.raised
+    const { min, max } = userActionsData.current.raise
     userActionMain.current && userActionMain.current.hide()
     userActionRaise.current && userActionRaise.current.setData(min, max)
     userActionRaise.current && userActionRaise.current.show()
@@ -129,21 +136,21 @@ export const useGameModals = function(table) {
   }, [postBlindStatus, isPlaying, isSeated])
 
   useEffect(() => {
-    if (userActions) {
-      userActionsData.current = userActions
+    if (userTurnOptions && userSeatId === turnSeatId && !isFolded) {
+      userActionsData.current = userTurnOptions
       showMainActions()
     } else {
       hideUserActions()
     }
-  }, [userActions])
+  }, [userTurnOptions, turnSeatId, isFolded])
 
   useEffect(() => {
-    if (advanceActions) {
-      showAdvanceActions(advanceActions)
+    if (userAdvanceTurnOptions && userSeatId !== turnSeatId && !isFolded) {
+      showAdvanceActions({ ...userAdvanceTurnOptions, currentBetAmount })
     } else {
       hideAdvanceActions()
     }
-  }, [advanceActions])
+  }, [userAdvanceTurnOptions, turnSeatId, isFolded])
 
   useEffect(() => {
     if (!isSeated && waitingListDetails && waitingListDetails.showCheckbox) {

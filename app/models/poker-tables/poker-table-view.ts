@@ -86,8 +86,6 @@ const PokerTableUserTurnOptions = types.model({
 })
 
 const PokerTableUserAdvanceTurnOptions = types.model({
-  callAmount: types.number,
-  fold: types.number,
   roundMaxBet: types.number,
   advanceBet: types.number,
 })
@@ -258,7 +256,10 @@ const pokerTableGameState = (self) => ({
   userSeatId: null,
 
   /** @param userState: {types.string} */
-  userState: types.string,
+  userState: '',
+
+  /** @param userState: {types.number} */
+  currentBetAmount: 0,
 
   /** @param userTurnOptions: {PokerTableUserTurnOptions} */
   userTurnOptions: null,
@@ -422,6 +423,10 @@ const pokerTableSetActions = (self) => ({
 
   setReserveSeatMessage: (value: string) => {
     if (value !== self.reserveSeatMessage) self.reserveSeatMessage = value
+  },
+
+  setCurrentBetAmount: (value: number) => {
+    if (value !== self.currentBetAmount) self.currentBetAmount = value
   }
 })
 
