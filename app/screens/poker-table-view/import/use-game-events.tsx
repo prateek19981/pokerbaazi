@@ -75,11 +75,9 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-winner') {
       blocks.winner.current.show(time, params.winnerInfo)
-      blocks.dealCards.current.openCards(time, params.userCards, params.seatId)
+      blocks.dealCards.current.openCards(time, params.userCards, params.userSeatId)
       blocks.moveChips.current.winChips(0, params.winnerInfo)
-      blocks.playerBadge.current.balance(params.winnerInfo,
-        store.PokerTables.isBBSelected,
-        table.bigBlind)
+      blocks.playerBadge.current.balance(params.winnerInfo, store.PokerTables.isBBSelected, table.bigBlind)
 
       const bestHandCards = params.winnerInfo.reduce((prev, winner) => prev.concat(winner.bestHandCards.filter(card => !prev.includes(card))), [])
       blocks.openCards.current.highlight(0, bestHandCards)
