@@ -23,7 +23,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     highlightAll,
   } = props
 
-  const margins = 12.5 * Device.tableScale
+  const margins = 15 * Device.tableScale
   const center = (margins * numberOfCards) / 2 + 16
   const start = 0.5
 
