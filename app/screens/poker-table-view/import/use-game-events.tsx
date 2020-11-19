@@ -2,6 +2,7 @@ import { useCallback, useRef, useState, useEffect } from 'react'
 import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { AppState } from 'react-native'
+import { DURATION_BLOCKS } from '../poker-table-view.config'
 
 export const useGameEvents = (table, points, blocks) => {
 
@@ -139,6 +140,7 @@ export const useGameEvents = (table, points, blocks) => {
     if (event === 'table-join-seat') {
       blocks.playerImage.current.show(time, params.joinSeat)
       blocks.playerBadge.current.show(time, params.joinSeat, store.PokerTables.isBBSelected, table.bigBlind)
+      // points.shiftSeats(params.joinSeat.seatId, 0, DURATION_BLOCKS.SHIFT_SEATS)
     }
 
     if (event === 'table-free-seat') {
@@ -156,7 +158,7 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-deal-cards') {
-      blocks.dealCards.current.dealCards(null, params.userSeats, params.userSeatId)
+      blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId)
     }
 
     if (event === 'table-reset') {

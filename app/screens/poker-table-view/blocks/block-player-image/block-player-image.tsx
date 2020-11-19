@@ -318,6 +318,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       if (meta) {
         onShowAnimationStart && onShowAnimationStart()
         newUsers[user.seatId] = user
+        status(time, user.seatId, user.state)
         InteractionManager.runAfterInteractions(() => {
           setUsers(newUsers)
         })
