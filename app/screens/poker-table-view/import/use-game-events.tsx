@@ -67,9 +67,16 @@ export const useGameEvents = (table, points, blocks) => {
       return null
     }
 
+    if (event === 'table-user-seats') {
+      // User Badge, Image, Label
+      blocks.playerBadge.current.init(null, params.seats, store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.playerImage.current.init(null, params.seats)
+    }
+
     if (event === 'table-spinner') {
       blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
+
     if (event === 'table-stop-spinner') {
       blocks.timing.current.hide()
     }

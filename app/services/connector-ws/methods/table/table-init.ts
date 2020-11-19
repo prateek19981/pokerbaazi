@@ -56,10 +56,10 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getUserSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = []
+  const result = { seats: [], timestamp: 0 }
 
   if (source.spectators && source.spectators.details) {
-    const userInfo: any = Object.values(source.spectators.details)
+    const userInfo: any[] = Object.values(source.spectators.details)
 
     for (const user of userInfo) {
       const seatId = this.parseInt(user.tableIndex)
@@ -67,11 +67,9 @@ function getUserSeatInfo(this: TableConnector, response: any) {
       if (seatId === -1) continue
 
       const state = getUserCaption.call(this, user)
+      const cards = getFormattedCards.call(this, this.parseString(user.playersCards))
 
-      const userCards = this.parseString(user.playersCards)
-      const cards = getFormattedCards.call(this, userCards)
-
-      result.push({
+      result.seats.push({
         seatId,
         userId: this.parseInt(user.userId),
         avatarId: this.parseInt(user.avatarNumber),
@@ -83,6 +81,8 @@ function getUserSeatInfo(this: TableConnector, response: any) {
       })
     }
   }
+
+  result.timestamp = source.timestamp
 
   return result
 }
@@ -324,9 +324,9 @@ function getGameStateInfo(this: TableConnector, response: any) {
 function getUserStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
-  const userSeats = getUserSeatInfo.call(this, response)
+  const { seats } = getUserSeatInfo.call(this, response)
   const userSeatId = this.parseInt(source.tableIndex)
-  const result = userSeats.find(user => this.parseInt(user.seatId) === userSeatId)?.state || ''
+  const result = seats.find(user => this.parseInt(user.seatId) === userSeatId)?.state || ''
 
   return result
 }
@@ -402,13 +402,14 @@ function processInitDetails(this: TableConnector, response: any) {
   } = getGameStateInfo.call(this, response)
 
   // Game states
+
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
   gameState.turnSeatId = gameSpinner.spinnerInfo.turnSeatId
   gameState.openCards = openCards
   gameState.gameNumberOfSeats = gameNumberOfSeats
   gameState.gameNumberOfCards = gameNumberOfCards
-  gameState.userSeats = userSeats
+  gameState.userSeats = userSeats.seats
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
   gameState.userNotes = userNotes
@@ -437,6 +438,7 @@ function processInitDetails(this: TableConnector, response: any) {
   uiState.gameAntiBankingTime = gameAntiBankingTime
   uiState.timestamp = response.classObj.timestamp
 
+  this.fireEvent('table-user-seats', userSeats)
   this.fireEvent('table-init', gameState)
   this.fireEvent('table-ui', uiState)
 

@@ -56,7 +56,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getUserSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = []
+  const result = { seats: [], timestamp: 0 }
 
   if (source.details) {
     const userInfo: any = Object.values(source.details)
@@ -71,7 +71,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
       const userCards = this.parseString(user.playersCards)
       const cards = getFormattedCards.call(this, userCards)
 
-      result.push({
+      result.seats.push({
         seatId,
         userId: this.parseInt(user.userId),
         avatarId: this.parseInt(user.avatarNumber),
@@ -84,6 +84,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
     }
   }
 
+  result.timestamp = source.timestamp
   return result
 }
 
@@ -115,9 +116,10 @@ function getUserSeatId(this: TableConnector, response: any) {
 function getDealCardsInfo(this: TableConnector, response: any) {
   const result = { userSeats: [], userSeatId: -1, timestamp: 0 }
   const userSeatId = getUserSeatId.call(this, response)
+  const { seats } = getUserSeatInfo.call(this, response)
 
   result.userSeatId = userSeatId
-  result.userSeats = getUserSeatInfo.call(this, response)
+  result.userSeats = seats
   result.timestamp = response.classObj.timestamp
 
   return result
@@ -189,14 +191,14 @@ function processSpectatorDetails(this: TableConnector, response: any) {
 
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
-  gameState.userSeats = userSeats
   gameState.userInGame = userInGame
   gameState.flopState = flopState
   gameState.gameTotalPotAmount = gameTotalPotAmount
+  gameState.userSeats = userSeats.seats
   gameState.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-game-state', gameState)
-
+  this.fireEvent('table-user-seats', userSeats)
   // Animation event
 
   this.fireEvent('table-deal-cards', dealCards)
