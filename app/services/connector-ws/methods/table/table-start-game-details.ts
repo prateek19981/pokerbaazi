@@ -187,6 +187,7 @@ function getTotalPotInfo(this: TableConnector, response: any) {
 function processStartGame(this: TableConnector, response: any) {
   const gameState: any = { }
   const uiState: any = { }
+  const dealerState: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
@@ -220,9 +221,13 @@ function processStartGame(this: TableConnector, response: any) {
   uiState.showPostBlindCheckbox = showPostBlindCheckbox
   uiState.timestamp = response.classObj.timestamp
 
+  dealerState.dealSeatId = dealSeatId
+  dealerState.timestamp = response.classObj.timestamp
+
   this.fireEvent('table-game-state', gameState)
   this.fireEvent('table-ui-state', uiState)
   this.fireEvent('table-user-seats', userSeats)
+  this.fireEvent('table-set-dealer', dealerState)
 
   // Animation event
 

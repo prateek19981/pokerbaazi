@@ -362,6 +362,7 @@ function processInitDetails(this: TableConnector, response: any) {
 
   const gameState: any = { }
   const uiState: any = { }
+  const dealerState: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const gamePots = getSplitPotsInfo.call(this, response)
@@ -438,7 +439,11 @@ function processInitDetails(this: TableConnector, response: any) {
   uiState.gameAntiBankingTime = gameAntiBankingTime
   uiState.timestamp = response.classObj.timestamp
 
+  dealerState.dealSeatId = dealSeatId
+  dealerState.timestamp = response.classObj.timestamp
+
   this.fireEvent('table-user-seats', userSeats)
+  this.fireEvent('table-set-dealer', dealerState)
   this.fireEvent('table-init', gameState)
   this.fireEvent('table-ui', uiState)
 
