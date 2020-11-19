@@ -434,7 +434,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
 function getWinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { winnerInfo: [], userCards: [], userSeatId: -1, timestamp: 0 }
-  const { userSeatId } = getGameStateInfo.call(this, response)
+  const { userSeatId } = getGameStateInfo.call(this, response) // FIXME: Should retrieve current user seat ID
 
   if (source.winnerResponse) {
     const winnerInfo = source.winnerResponse
@@ -585,8 +585,13 @@ function processInitDetails(this: TableConnector, response: any) {
   // Animation events
 
   this.fireEvent('table-spinner', gameSpinner)
+
+  // FIXME: Do we still need this event consideing Karthiban said
+  //  winner infromation is always null?
   this.fireEvent('table-winner', gameWinner)
-  userStatus.turnInfo.status !== 'none' && this.fireEvent('table-user-status', userStatus)
+
+  if (userStatus.turnInfo.status !== 'none')
+    this.fireEvent('table-user-status', userStatus)
 }
 
 async function init(this: TableConnector) {

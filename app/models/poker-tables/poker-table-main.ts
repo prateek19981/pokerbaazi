@@ -1,4 +1,4 @@
-import { Instance, detach, flow, types, cast } from 'mobx-state-tree'
+import { Instance, destroy, detach, flow, types, cast } from 'mobx-state-tree'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
@@ -60,20 +60,30 @@ const pokerTableMainActions = (self) => ({
     return null
   }),
 
-  exitTable: flow(function*(openTable: any, quitTable = true) {
+  exitTable: flow(function*(openTable: any = null, quitTable = true) {
+
     if (!openTable) openTable = self.activeTable
+
     const remainingTables = self.openTables.filter(table => table !== openTable)
+
     self.activeTable = remainingTables[remainingTables.length - 1]
+
+    yield openTable.exit()
     detach(openTable)
+    destroy(openTable)
+
+    return null
+
   }),
 
   exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
       self.activeTable = null
+      yield Promise.all(self.openTables.map(table => table.exit()))
       self.openTables.forEach(table => detach(table))
-      // detach(self.openTables)
-      // self.openTables = []
+      self.openTables.forEach(table => destroy(table))
     }
+    return null
   }),
 
   getActiveTable: () => {
@@ -121,6 +131,8 @@ const pokerTableMainViews = (self) => ({
   get canJoinTables() { return self.openTables.length < MAX_OPEN_TABLES },
 
   get hasOpenTables() { return self.openTables.length > 0 },
+
+  get openTableCount() { return self.openTables.length },
 
   get raiseValue() { return self.raiseLabel },
 

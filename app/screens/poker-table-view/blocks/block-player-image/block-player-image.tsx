@@ -213,6 +213,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         if (meta.statusName === statusName) {
           return
         }
+        visibleAction.setValue(1)
         onStatusAnimationStart && onStatusAnimationStart()
         const current = meta.status[statusName]
         const prev = meta.status[meta.statusName]
@@ -251,8 +252,9 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }
 
     const resetAction = () => {
-      metadata.forEach((_, seatId) => {
-        status(null, seatId, 'none')
+      metadata.forEach((meta) => {
+        ['sitOut', 'fold', 'Reserved'].forEach((status) => meta.status[status].setValue(0))
+        meta.statusName = 'none'
       })
     }
 
@@ -279,7 +281,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
 
     const init = (time, userList = []) => {
       const newUsers = [...users]
-      visibleAction.setValue(1)
+
       userList.forEach(user => {
         const meta = metadata[user.seatId]
         if (meta) {

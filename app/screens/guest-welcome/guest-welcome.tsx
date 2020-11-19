@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Image, Text, TouchableOpacity, View } from 'react-native'
+import { Image, StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useNavigation } from '@react-navigation/native'
@@ -24,6 +24,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Register'} />
+      <StatusBar barStyle={'light-content'} translucent={true}/>
       <View style={styles.Container}>
         <View style={styles.UserInfoContainer}>
           <View style={styles.TopContainer}>

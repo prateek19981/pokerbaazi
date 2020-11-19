@@ -60,6 +60,7 @@ export const useGameBlocks = (table, points) => {
       useNativeDriver: true,
     }).start()
   }
+
   const hideBlocks = () => {
     Animated.timing(visible, {
       toValue: 0,

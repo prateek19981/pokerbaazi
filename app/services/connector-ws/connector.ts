@@ -73,6 +73,8 @@ export interface SessionData {
   USERNAME: string
 }
 
+// FIXME: Remove below animationEvents.
+
 export const animationEvents = [
   'showStaticBackCards',
   'staticTableCards',
@@ -260,7 +262,12 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           } else {
             try {
               if (!waitForResponses) {
-                data = JSON.parse(data)
+                try {
+                  data = JSON.parse(data)
+                } catch (e) {
+                  // Remove below replacement once it is fixed on backend, backend team has been informed.
+                  data = data.replace(',', '')
+                }
                 if (data.classObj) {
                   data.classObj.timestamp = Date.now()
                   resolve(data)

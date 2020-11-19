@@ -1,14 +1,23 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StatusBar,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import config from '@config'
 import { styles } from './guest-login-password.styles'
 import { RootNavigation, validate } from '@utils'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
-import { useNavigation } from '@react-navigation/native'
+import { CommonActions, useNavigation } from '@react-navigation/native'
 import { ScreenHeader } from '@components'
 
 const passwordConstraints = {
@@ -52,42 +61,23 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
 
     } else {
 
+      // If we don't set navigation animation explicitly to 'fade',
+      // then it will apply common stack animation, as if we were
+      // navigating back. We don't want that.
+      navigation.setOptions({ stackAnimation: 'fade' })
+
       const loginResult = await authDetails.login(username, password)
 
-      if (loginResult === true) {
-
-        // SM:
-        //
-        // NOTE: If we call following, a memory leak exception will raise,
-        // because this screen will unmount after sucessful login. For more
-        // info see the RootStack render function in app-navigator.tsx.
-        //
-        // setIsloading(false)
-
-      } else {
-
+      if (!loginResult) {
         setErrorMsgForPassword(loginResult.message)
         setIsloading(false)
-
       }
 
-      // RootNavigation.navigate('RedirectRoute')
+      navigation.setOptions(null)
 
     }
 
   }
-
-  useEffect(() => {
-    // @ts-ignore
-    const unsubscribe = navigation.addListener('appear', e => {
-      navigation.setOptions({ stackAnimation: 'fade' })
-    })
-
-    return () => {
-      unsubscribe()
-      setIsloading(false)
-    }
-  }, [navigation])
 
   useEffect(() => {
     (async () => {
@@ -116,6 +106,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Password'}/>
+      <StatusBar barStyle={'light-content'} translucent={true}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         // keyboardVerticalOffset={64}

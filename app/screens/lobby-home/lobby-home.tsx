@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
 import { Animated, InteractionManager, StatusBar, TouchableOpacity, View, Text } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
-import { DrawerActions, TabActions, useIsFocused, useNavigation } from '@react-navigation/native'
+import { DrawerActions, TabActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
 
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '../../components'
 import { colors } from '@theme'
@@ -50,9 +50,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const { showStats, showImage } = getMainCardInfo()
   const jumpToCashier = TabActions.jumpTo('Cashier')
 
-  useEffect(() => {
-    navigation.dispatch(DrawerActions.closeDrawer())
-  }, [navigation])
+  // useFocusEffect(useCallback(() => {
+  //   console.log('Showing LobbyHome')
+  // }, []))
+
+  // useEffect(() => {
+  //   navigation.dispatch(DrawerActions.closeDrawer())
+  // }, [navigation])
 
   const renderMainItem = useCallback(
     ({ item, animatedIndex, index }) => {
@@ -139,7 +143,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         showUserAvatar={true}
         avatarImage={authDetails.avatarImage}
       />
-      <StatusBar barStyle="light-content" translucent={true} animated={true} backgroundColor={colors.palette.blue04}/>
+      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04}/>
       <CardView
         style={[
           styles.Card,

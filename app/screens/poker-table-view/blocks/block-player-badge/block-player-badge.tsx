@@ -222,9 +222,12 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const status = (time, seatId, statusName, previous = true) => {
     visibleAction.setValue(1)
     previous && turns.includes(statusName) && metadata.forEach((meta, id) => {
-      if (['call', 'raise', 'check'].includes(meta.statusName)) {
-        status(time, id, 'none', false)
-      }
+      labels.forEach((data) => {
+        if (['call', 'raise', 'check'].includes(data.value)) {
+          const status = meta.status[data.value]
+          status && status.setValue(0)
+        }
+      })
     })
 
     const meta = metadata[seatId]
@@ -273,11 +276,17 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       update()
     }
   }
-
+  const cleanStatus = () => {
+    metadata.forEach((meta) => {
+      labels.forEach((data) => {
+        const status = meta.status[data.value]
+        status && status.setValue(0)
+      })
+      meta.statusName = 'none'
+    })
+  }
   const clean = (time) => {
-    const cleanStatus = () => {
-      metadata.forEach((_, seatId) => status(null, seatId, 'none', false))
-    }
+
     if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {
       animationRequests.create('hide', () => {
         const start = 1 - (time / duration.PLAYER_BADGE_CLEAN)

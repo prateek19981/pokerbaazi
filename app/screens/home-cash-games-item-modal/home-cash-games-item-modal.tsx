@@ -102,22 +102,22 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   )
 
   const navigateToTableNavigator = (item) => {
-    navigation.goBack()
-    setTimeout(() => {
-      navigation.navigate('PokerTableMain', {
-        openTableIds: [{
-          id: item.id,
-          roomId: item.roomId,
-          serverId: item.serverId,
-          tourneyId: item.tourneyId,
-          gameType: item.gameType,
-          lobbyId: lobbyId.cashGames,
-          serverUrl: item.serverUrl,
-          gameId
-        }]
-      })
-      store.HomeCashGamesTables.clearList()
-    }, 0)
+    // Go back to HomeCashGames to close model/popup.
+    // Otherwise it's it will display over the game table!
+    navigation.navigate('HomeCashGames')
+    navigation.navigate('PokerTableMain', {
+      openTableIds: [{
+        id: item.id,
+        roomId: item.roomId,
+        serverId: item.serverId,
+        tourneyId: item.tourneyId,
+        gameType: item.gameType,
+        lobbyId: lobbyId.cashGames,
+        serverUrl: item.serverUrl,
+        gameId
+      }]
+    })
+    store.HomeCashGamesTables.clearList()
   }
 
   const _renderListItem = ({ item }) => {
