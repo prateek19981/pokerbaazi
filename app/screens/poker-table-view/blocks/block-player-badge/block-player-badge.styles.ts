@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 // export const AVATAR_BASE_RADIUS = 60
@@ -41,7 +41,9 @@ export const styles = StyleSheet.create({
 
   BadgeMoney: {
     color: colors.palette.yellow0B,
+    fontFamily: fonts.regular,
     fontSize: 10 * Device.tableScale,
+    textAlign: 'center',
     lineHeight: 11 * Device.tableScale,
     height: containerHeight / 2,
     includeFontPadding: false
@@ -50,7 +52,9 @@ export const styles = StyleSheet.create({
   BadgeTitle: {
     marginHorizontal: 3 * Device.tableScale,
     color: colors.palette.white,
+    fontFamily: fonts.regular,
     fontSize: 10 * Device.tableScale,
+    textAlign: 'center',
     lineHeight: 12 * Device.tableScale,
     height: containerHeight / 2,
     includeFontPadding: false,
@@ -70,7 +74,7 @@ export const styles = StyleSheet.create({
 
   LastTurnBadgeText: {
     color: colors.palette.white,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 10 * Device.tableScale,
     paddingHorizontal: 4 * Device.tableScale,
     lineHeight: (9 * Device.tableScale) * 1.4,
@@ -90,13 +94,14 @@ export const styles = StyleSheet.create({
 
   BadgeBlackText: {
     color: colors.palette.white,
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 8 * Device.tableScale,
     lineHeight: (8 * Device.tableScale) * 1.4,
   },
 
   LastTurnBadge: {
     position: 'absolute',
+    fontFamily: fonts.regular,
     backgroundColor: colors.palette.red45,
     borderRadius: 2 * Device.tableScale,
     paddingHorizontal: 0,
@@ -115,4 +120,5 @@ export const styles = StyleSheet.create({
   Fold: { backgroundColor: colors.palette.grey4D },
   Call: { backgroundColor: colors.palette.green4C },
   Check: { backgroundColor: colors.palette.green4C },
+
 })

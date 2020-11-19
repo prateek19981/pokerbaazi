@@ -24,7 +24,7 @@ const metadata = {
   [GAME_BLOCKER_CONFIG.INITIALIZING]: {
     show: true,
     message: 'Initializing game table...',
-    bgColor: colors.palette.black1A,
+    bgColor: colors.palette.black25,
     duration: 0,
     showReconnect: false,
   },
