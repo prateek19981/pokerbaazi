@@ -10,9 +10,10 @@ export const useGameEvents = (table, points, blocks) => {
   const store = useStores()
 
   const play = useCallback((sound: string, timeout = 0) => {
+ 
     return setTimeout(() => {
       try {
-        table.shouldPlaySounds && !store.isAppMinimized && AudioPlayer.playSound(sound)
+        table.spawnBlocks && !store.isAppMinimized && AudioPlayer.playSound(sound)
       } catch (err) {
         console.error('Cannot play sound, since app is in background: ', err)
       }
@@ -69,10 +70,10 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-spinner') {
       timerRef.current = play('timeEnding', (params.spinnerInfo.timerTime - 3) * 1000)
-  
+
       blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
-  
+
     if (event === 'table-stop-spinner') {
       clearTimeout(timerRef.current)
       blocks.timing.current.hide()
@@ -80,7 +81,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-winner') {
       play('win')
-       // This event can not provide userSeatId, so need to take it from model
+      // This event can not provide userSeatId, so need to take it from model
       const userSeatId = table.userSeatId
       blocks.winner.current.show(time, params.winnerInfo)
       blocks.dealCards.current.openCards(time, params.userCards, userSeatId)
@@ -99,7 +100,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     if (event === 'table-user-status') {
       ['call', 'fold', 'raise', 'check'].includes(params.turnInfo.status) && play(params.turnInfo.status)
-  
+
       blocks.playerBadge.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
       blocks.playerImage.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
     }

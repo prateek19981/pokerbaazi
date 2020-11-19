@@ -14,7 +14,7 @@ class Sound {
       return this.adapter.loadAsync(asset as Asset, { shouldPlay: false })
     } else {
       return new Promise((resolve, reject) => {
-        this.adapter = new RNSound(asset, error => error ? reject(error) : resolve(this.adapter))
+        this.adapter = new RNSound(asset, error => (error ? reject(error) : resolve(this.adapter)))
       })
     }
   }
@@ -30,7 +30,7 @@ class Sound {
         await (this.adapter as Audio.Sound).playAsync()
       } else {
         await this.stop()
-        await new Promise((resolve) => (this.adapter as RNSound).play(resolve))
+        await new Promise(resolve => (this.adapter as RNSound).play(resolve))
       }
     } catch (error) {
       console.error(error)
@@ -43,7 +43,7 @@ class Sound {
       if (config.IS_DEV) {
         await (this.adapter as Audio.Sound).stopAsync()
       } else {
-        return new Promise((resolve) => (this.adapter as RNSound).stop(resolve))
+        return new Promise(resolve => (this.adapter as RNSound).stop(resolve))
       }
     } catch (error) {
       console.error(error)
@@ -56,14 +56,14 @@ const assets: { [name: string]: Promise<void | Sound> | Sound } = {}
 const sounds: Audio.Sound[] = []
 
 const loadSound = async (id: string, source?: string | number): Promise<void | Sound> => {
-  if (Device.isAndroid && config.IS_DEV)
-    return null
+  if (Device.isAndroid && config.IS_DEV) return null
   if (assets[id]) {
     return assets[id]
   }
   const sound: Sound = new Sound()
   const asset = Asset.fromModule(source)
-  assets[id] = asset.downloadAsync()
+  assets[id] = asset
+    .downloadAsync()
     .then(() => sound.load(asset as Asset))
     .then(() => {
       assets[id] = sound
@@ -76,12 +76,9 @@ const loadSound = async (id: string, source?: string | number): Promise<void | S
 }
 
 const unloadSounds = async () => {
-  if (Device.isAndroid && config.IS_DEV)
-    return null
+  if (Device.isAndroid && config.IS_DEV) return null
   const ids = Object.keys(assets)
-  await Promise.all(
-    sounds.map((sound) => sound.unloadAsync())
-  )
+  await Promise.all(sounds.map(sound => sound.unloadAsync()))
   ids.map(id => {
     if (assets[id]) {
       delete assets[id]
@@ -92,18 +89,16 @@ const unloadSounds = async () => {
 }
 
 const loadSounds = async (sounds: { [sound: string]: string | number }) => {
-  if (Device.isAndroid && config.IS_DEV)
-    return null
+  if (Device.isAndroid && config.IS_DEV) return null
   const keys = Object.keys(sounds)
   await Promise.all(keys.map(id => loadSound(id, sounds[id])))
 }
 
 const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
-  if (Device.isAndroid && config.IS_DEV)
-    return null
+  if (Device.isAndroid && config.IS_DEV) return null
   try {
     if (assets[id]) {
-      const sound = (assets[id] as Sound)
+      const sound = assets[id] as Sound
       sound.replay()
       return sound
     } else {
@@ -115,8 +110,7 @@ const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
 }
 
 export const initSounds = async () => {
-  if (Device.isAndroid && config.IS_DEV)
-    return null
+  if (Device.isAndroid && config.IS_DEV) return null
   await loadSounds({
     flop: require('../screens/poker-table-view/assets/sound-flop.mp3'),
     turn: require('../screens/poker-table-view/assets/sound-turn.mp3'),
