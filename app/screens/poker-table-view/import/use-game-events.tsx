@@ -68,14 +68,19 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-spinner') {
+      timerRef.current = play('timeEnding', (params.spinnerInfo.timerTime - 3) * 1000)
+  
       blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
+  
     if (event === 'table-stop-spinner') {
+      clearTimeout(timerRef.current)
       blocks.timing.current.hide()
     }
 
     if (event === 'table-winner') {
-      // This event can not provide userSeatId, so need to take it from model
+      play('win')
+       // This event can not provide userSeatId, so need to take it from model
       const userSeatId = table.userSeatId
       blocks.winner.current.show(time, params.winnerInfo)
       blocks.dealCards.current.openCards(time, params.userCards, userSeatId)
@@ -93,6 +98,8 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-user-status') {
+      ['call', 'fold', 'raise', 'check'].includes(params.turnInfo.status) && play(params.turnInfo.status)
+  
       blocks.playerBadge.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
       blocks.playerImage.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
     }
@@ -117,15 +124,23 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-reveal-cards') {
+      const numberOfCards = params.params.openCards.length
+
+      if (numberOfCards === 5) play('river')
+      else if (numberOfCards === 4) play('turn')
+      else play('flop')
+
       blocks.openCards.current.open(time, params.openCards)
     }
 
     if (event === 'table-bet-chips') {
+      play('betChips')
       blocks.playerBadge.current.balance(params.betChipsInfo, store.PokerTables.isBBSelected, table.bigBlind)
       blocks.moveChips.current.betChips(time, params.betChipsInfo)
     }
 
     if (event === 'table-collect-chips') {
+      play('collectionChips')
       blocks.moveChips.current.collectChips(time)
     }
 
@@ -158,6 +173,7 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-deal-cards') {
+      play('cardsDeal')
       blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId)
     }
 
@@ -168,6 +184,7 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.playerImage.current.clean(time)
       blocks.playerBadge.current.clean(time)
       blocks.timing.current.hide()
+      clearTimeout(timerRef.current)
     }
 
     // console.log(event, params)
