@@ -34,6 +34,7 @@ export const palette = {
   black10: 'rgba(0, 0, 0, 0.10)',
   black15: 'rgba(0, 0, 0, 0.15)',
   black25: 'rgba(0, 0, 0, 0.25)',
+  black35: 'rgba(0, 0, 0, 0.35)',
   black50: 'rgba(0, 0, 0, 0.50)',
   black6: 'rgba(0,0,0,0.6)',
   black75: 'rgba(0, 0, 0, 0.75)',

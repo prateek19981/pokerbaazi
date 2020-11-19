@@ -9,6 +9,10 @@ export const mainScreenConfig: NativeStackNavigationOptions = {
   stackAnimation: Device.isIOS ? 'default' : 'fade',
 }
 
+export const fadeScreenConfig: NativeStackNavigationOptions = {
+  stackAnimation: 'fade',
+}
+
 export const baseModalConfig: NativeStackNavigationOptions = {
   stackPresentation: Device.isIOS ? 'modal' : 'transparentModal',
 }

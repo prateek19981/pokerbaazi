@@ -13,12 +13,13 @@ import {
 } from 'react-native'
 import config from '@config'
 import { styles } from './guest-login-password.styles'
-import { RootNavigation, validate } from '@utils'
+import { Device, RootNavigation, validate } from '@utils'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView } from '../../components'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { ScreenHeader } from '@components'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const passwordConstraints = {
   password: {
@@ -64,7 +65,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       // If we don't set navigation animation explicitly to 'fade',
       // then it will apply common stack animation, as if we were
       // navigating back. We don't want that.
-      navigation.setOptions({ stackAnimation: 'fade' })
+      // navigation.setOptions({ stackAnimation: 'fade' })
 
       const loginResult = await authDetails.login(username, password)
 
@@ -73,7 +74,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
         setIsloading(false)
       }
 
-      navigation.setOptions(null)
+      // navigation.setOptions(null)
 
     }
 
@@ -104,14 +105,10 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
   }
 
   return (
-    <View style={styles.Container}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Password'}/>
       <StatusBar barStyle={'light-content'} translucent={true}/>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
-        // keyboardVerticalOffset={64}
-        style={styles.KeyboardView}
-      >
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.CardViewParentView}>
             <CardView style={styles.TopContainer}>
@@ -173,6 +170,6 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </View>
+    </SafeAreaView>
   )
 })

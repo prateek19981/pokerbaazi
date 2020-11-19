@@ -16,13 +16,20 @@ const pokerBaaziLogo = require('./assets/pokerbaazi-logo.png')
 export interface LoginWelcomeScreenProps {
 }
 
+const testID = 'StartScreen'
+
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = () => {
   const navigation = useNavigation()
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <SafeAreaView
+      accessibilityLabel={testID}
+      testID={testID}
+      style={styles.Container}
+      edges={Device.isIOS ? ['bottom'] : []}
+    >
       <ScreenHeader title={'Register'} />
       <StatusBar barStyle={'light-content'} translucent={true}/>
       <View style={styles.Container}>
