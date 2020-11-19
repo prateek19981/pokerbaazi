@@ -10,7 +10,7 @@ export const useGameEvents = (table, points, blocks) => {
   const store = useStores()
 
   const play = useCallback((sound: string, timeout = 0) => {
- 
+
     return setTimeout(() => {
       try {
         table.spawnBlocks && !store.isAppMinimized && AudioPlayer.playSound(sound)
