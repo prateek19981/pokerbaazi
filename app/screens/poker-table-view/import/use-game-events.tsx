@@ -74,8 +74,10 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-winner') {
+      // This event can not provide userSeatId, so need to take it from model
+      const userSeatId = table.userSeatId
       blocks.winner.current.show(time, params.winnerInfo)
-      blocks.dealCards.current.openCards(time, params.userCards, params.userSeatId)
+      blocks.dealCards.current.openCards(time, params.userCards, userSeatId)
       blocks.moveChips.current.winChips(0, params.winnerInfo)
       blocks.playerBadge.current.balance(params.winnerInfo, store.PokerTables.isBBSelected, table.bigBlind)
 
@@ -84,7 +86,9 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-show-cards') {
-      blocks.dealCards.current.openCards(time, params.userCards, params.userSeatId)
+      // This event can not provide userSeatId, so need to take it from model
+      const userSeatId = table.userSeatId
+      blocks.dealCards.current.openCards(time, params.userCards, userSeatId)
     }
 
     if (event === 'table-user-status') {

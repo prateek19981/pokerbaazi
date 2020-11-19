@@ -1,4 +1,5 @@
 import { TableConnector } from '@services'
+import { union } from 'lodash'
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -97,9 +98,23 @@ function getGameStateInfo(this: TableConnector, response: any) {
   }
 }
 
+function getUserSeatId(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const source = response.classObj
+  const userInfo: any[] = Object.values(source.details || {})
+  const user = userInfo.find(user => this.parseInt(user.userId) === session.USER_ID)
+  if (user) {
+    return this.parseInt(user.tableIndex)
+  }
+
+  return null
+}
+
 function getDealCardsInfo(this: TableConnector, response: any) {
   const result = { userSeats: [], userSeatId: -1, timestamp: 0 }
-  const { userSeatId } = getGameStateInfo.call(this, response) // FIXME: Should retrieve current user seat ID
+  const userSeatId = getUserSeatId.call(this, response)
 
   result.userSeatId = userSeatId
   result.userSeats = getUserSeatInfo.call(this, response)
