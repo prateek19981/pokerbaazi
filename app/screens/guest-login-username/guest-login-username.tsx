@@ -24,7 +24,6 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
-const testID = 'StartScreen'
 const userNameConstraints = {
   emailMobileUsername: {
     presence: true,
@@ -95,18 +94,10 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
   }
 
   return (
-    <SafeAreaView
-      accessibilityLabel={testID}
-      testID={testID}
-      style={styles.Container}
-      edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Username'} showBackButton={!config.IS_RELEASE}/>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+      <ScreenHeader title={'Username'}/>
       <StatusBar barStyle={'light-content'} translucent={true}/>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
-        // keyboardVerticalOffset={64}
-        style={styles.KeyboardView}
-      >
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.CardWrapper}>
             <View style={styles.LoginButtonContainer}>

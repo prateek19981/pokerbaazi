@@ -57,16 +57,15 @@ import {
 import { observer } from 'mobx-react-lite'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
-export const canExit = (routeName: string) => {
-  return exitRoutes.includes(routeName)
-}
+export const canExit = (route: string) => exitRoutes.includes(route)
 
-const DebugTabs = config.IS_RELEASE ? null : createNativeStackNavigator()
 const MainStack = createNativeStackNavigator()
-const HomeStack = createNativeStackNavigator()
+const LobbyStack = createNativeStackNavigator()
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
-const TableKeep = createMaterialTopTabNavigator()
+const SwitchTabs = createMaterialTopTabNavigator()
+const GuestStack = createNativeStackNavigator()
+const DebugStack = config.IS_RELEASE ? null : createNativeStackNavigator()
 
 const LobbyTabsNavigator = observer((props) => {
 
@@ -96,7 +95,7 @@ const LobbyTabsNavigator = observer((props) => {
 
 })
 
-const AppDrawerNavigator = observer((props) => {
+const LobbyDrawerNavigator = observer((props) => {
 
   const drawerContent = useCallback((props) => <LobbyDrawer />, [])
 
@@ -117,94 +116,81 @@ const AppDrawerNavigator = observer((props) => {
 
 })
 
-const HomeStackNavigator = observer((props) => {
+const LobbyStackNavigator = observer((props) => {
   return (
-    <HomeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-
-      <HomeStack.Screen name="LobbyNavigator" component={AppDrawerNavigator} options={styles.mainScreenConfig}/>
-
-      <HomeStack.Screen name="HomeCashGamesFilterModal" component={HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
-      <HomeStack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>
-      <HomeStack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
-      <HomeStack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={styles.baseModalConfig}/>
-      <HomeStack.Screen name="HomeTourneyDetailsModal" component={HomeTourneyDetailsModal} options={styles.baseModalConfig} />
-
-      <HomeStack.Screen name="HomeCashGames" component={HomeCashGames} options={styles.mainScreenConfig}/>
-      <HomeStack.Screen name="HomeTourney" component={HomeTourney} options={styles.mainScreenConfig}/>
-      <HomeStack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails} options={styles.mainScreenConfig}/>
-      <HomeStack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing} options={styles.mainScreenConfig}/>
-
-      <HomeStack.Screen name="HomeOpenFace" component={HomeOpenFace} options={styles.mainScreenConfig}/>
-      <HomeStack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={styles.fadeModalConfig}/>
-      <HomeStack.Screen name="CashierMain" component={CashierMain} options={styles.mainScreenConfig}/>
-      <HomeStack.Screen name="CashierAddCash" component={CashierAddCash} options={styles.mainScreenConfig}/>
-      <HomeStack.Screen name="CashierTransactions" component={CashierTransactions} options={styles.mainScreenConfig}/>
-      <HomeStack.Screen name="CashierTransferFunds" component={CashierTransferFunds} options={styles.mainScreenConfig}/>
-      <HomeStack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount} options={styles.mainScreenConfig}/>
-      <HomeStack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds} options={styles.mainScreenConfig}/>
-      <HomeStack.Screen name="CashierAddCard" component={CashierAddCard} options={styles.mainScreenConfig}/>
-      <HomeStack.Screen name="CashierAddCashMethod" component={CashierAddCashMethod} options={styles.mainScreenConfig}/>
-
-      <HomeStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
-
-    </HomeStack.Navigator>
+    <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      <LobbyStack.Screen name="LobbyNavigator" component={LobbyDrawerNavigator} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="HomeCashGamesFilterModal" component={HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
+      <LobbyStack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>
+      <LobbyStack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
+      <LobbyStack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={styles.baseModalConfig}/>
+      <LobbyStack.Screen name="HomeTourneyDetailsModal" component={HomeTourneyDetailsModal} options={styles.baseModalConfig} />
+      <LobbyStack.Screen name="HomeCashGames" component={HomeCashGames} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="HomeTourney" component={HomeTourney} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="HomeOpenFace" component={HomeOpenFace} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={styles.fadeModalConfig}/>
+      <LobbyStack.Screen name="CashierMain" component={CashierMain} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="CashierAddCash" component={CashierAddCash} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="CashierTransactions" component={CashierTransactions} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="CashierTransferFunds" component={CashierTransferFunds} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="CashierAddCard" component={CashierAddCard} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="CashierAddCashMethod" component={CashierAddCashMethod} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
+    </LobbyStack.Navigator>
   )
 })
 
-const TableKeepNavigator = observer((props) => {
+const SwitchTabsNavigator = observer((props) => {
   return (
-    <TableKeep.Navigator
-      lazy={true}
-      swipeEnabled={false}
-      tabBarPosition={'bottom'}
-      // tabBar={() => null}
-      {...props}
-    >
-      <TableKeep.Screen name="HomeNavigator" component={HomeStackNavigator}/>
-      <TableKeep.Screen name="PokerTableMain" component={PokerTableMain}/>
-    </TableKeep.Navigator>
+    <SwitchTabs.Navigator lazy={true} swipeEnabled={false} /* tabBar={() => null} */ {...props}>
+      <SwitchTabs.Screen name="HomeNavigator" component={LobbyStackNavigator}/>
+      <SwitchTabs.Screen name="PokerTableMain" component={PokerTableMain}/>
+    </SwitchTabs.Navigator>
+  )
+})
+
+const GuestStackNavigator = observer((props) => {
+  return (
+    <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      <GuestStack.Screen name="GuestWelcome" component={GuestWelcome} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestLoginUsername" component={GuestLoginUsername} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestLoginPassword" component={GuestLoginPassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestAutoLogout" component={GuestAutoLogout} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestRegister" component={GuestRegister} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestResetPassword" component={GuestResetPassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestSplash" component={GuestSplash} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
+    </GuestStack.Navigator>
   )
 })
 
 const MainStackNavigator = observer((props) => {
-
   const store = useStores()
-
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-
       {!store.AuthDetails.isLoggedIn ? (
-        <>
-          <MainStack.Screen name="GuestWelcome" component={GuestWelcome} options={styles.mainScreenConfig}/>
-          <MainStack.Screen name="GuestLoginUsername" component={GuestLoginUsername} options={styles.mainScreenConfig}/>
-          <MainStack.Screen name="GuestLoginPassword" component={GuestLoginPassword} options={styles.mainScreenConfig}/>
-          <MainStack.Screen name="GuestAutoLogout" component={GuestAutoLogout} options={styles.mainScreenConfig}/>
-          <MainStack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword} options={styles.mainScreenConfig}/>
-          <MainStack.Screen name="GuestRegister" component={GuestRegister} options={styles.mainScreenConfig}/>
-          <MainStack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite} options={styles.mainScreenConfig}/>
-          <MainStack.Screen name="GuestResetPassword" component={GuestResetPassword} options={styles.mainScreenConfig}/>
-          <MainStack.Screen name="GuestSplash" component={GuestSplash} options={styles.mainScreenConfig}/>
-          <MainStack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile} options={styles.mainScreenConfig}/>
-          <MainStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
-        </>
+        <MainStack.Screen name="GuestStack" component={GuestStackNavigator} options={styles.fadeScreenConfig}/>
       ) : (
-        <>
-          <MainStack.Screen name="TableNavigator" component={TableKeepNavigator} options={{ stackAnimation: 'fade' }}/>
-        </>
+        <MainStack.Screen name="SwitchTabs" component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>
       )}
-
     </MainStack.Navigator>
   )
-
 })
 
 const DebugTabsNavigator = observer((props) => {
   return (
-    <DebugTabs.Navigator screenOptions={{ headerShown: false }} {...props}>
-      <DebugTabs.Screen name="AppDebug" component={AppDebug} options={styles.mainScreenConfig}/>
-      <DebugTabs.Screen name="Storybook" component={Storybook} options={styles.mainScreenConfig}/>
-      <DebugTabs.Screen name="MainStack" component={MainStackNavigator} options={styles.mainScreenConfig}/>
-    </DebugTabs.Navigator>
+    <DebugStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      <DebugStack.Screen name="AppDebug" component={AppDebug} options={styles.mainScreenConfig}/>
+      <DebugStack.Screen name="Storybook" component={Storybook} options={styles.mainScreenConfig}/>
+      <DebugStack.Screen name="MainStack" component={MainStackNavigator} options={styles.mainScreenConfig}/>
+    </DebugStack.Navigator>
   )
 })
 
