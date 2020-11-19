@@ -64,7 +64,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.regStartTime = this.parseString(mainTourneyDetails.regStartTime)
   data.tourneyStartTime = this.parseString(mainTourneyDetails.tournmentStartTime)
   data.lateRegEndLevel = this.parseInt(mainTourneyDetails.lateRegEndLevel)
-  data.tourneyStatus = getTourneyStatus.call(this, data.registerType, mainTourneyDetails.tournmentCoinType, data.lateRegAvailable, mainTourneyDetails.tournmentStatus, data.joinNow)
+  data.tourneyStatus = getTourneyStatus.call(this, source.registerType, mainTourneyDetails.tournmentCoinType, source.lateRegAvailable, mainTourneyDetails.tournmentStatus, source.joinNow)
   data.smallestStake = this.parseInt(mainTourneyDetails.smallestStake)
   data.largestStake = this.parseInt(mainTourneyDetails.largestStake)
   data.nextLevel = this.parseInt(mainTourneyDetails.nextLevel)
@@ -114,7 +114,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
 
   data.parentTourneyDetails = []
 
-  if (response.parentTournamentDetails) {
+  if (source.parentTournamentDetails) {
     data.parentTourneyDetails.push({
       tourneyPlayerCount: this.parseInt(source.parentTournamentDetails.tournamentPlayerCount),
       tourneyWinAmount: this.parseFloat(source.parentTournamentDetails.tournamentWinAmount),

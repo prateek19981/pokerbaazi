@@ -63,7 +63,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const MainTourneyDetails = store.HomeTourneysDetails
   const status = MainTourneyDetails.tourneyStatus
 
-  const buttonDetails = Presets[status] && Presets[status]
+  const buttonDetails = Presets[status]
 
   const closeCommonModal = () => {
     store.HomeTourneysDetails.setRegMessage()
