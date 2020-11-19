@@ -45,10 +45,20 @@ function getWinType(this: TableConnector, winningType: any) {
   return result
 }
 
-function getConcatenatedRitValues(this: TableConnector, value: string, ritValue: string, index: number) {
-  const nonRitResult = value ? value.split('|') : []
-  const ritResult = ritValue ? ritValue.split('|') : []
-  const result = union(nonRitResult, ritResult)[index]
+function getWinnerProfitInfo(this: TableConnector, profit: string, nonRitProfit: string, index: number) {
+  const nonRitResult = profit ? profit.split('|') : []
+  const ritResult = nonRitProfit ? nonRitProfit.split('|') : []
+  const resultsUnion = union(nonRitResult, ritResult)
+  const result = resultsUnion[index] ? resultsUnion[index] : resultsUnion[0]
+
+  return result
+}
+
+function getWinnerAmountInfo(this: TableConnector, amount: string, ritAmount: string, index: number) {
+  const nonRitResult = amount ? amount.split('|') : []
+  const ritResult = ritAmount ? ritAmount.split('|') : []
+  const resultsUnion = union(nonRitResult, ritResult)
+  const result = resultsUnion[index] ? resultsUnion[index] : resultsUnion[0]
 
   return result
 }
@@ -152,29 +162,17 @@ function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any
   return result
 }
 
-function getGameStateInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-
-  return {
-    gameTotalPotAmount: this.parseInt(source.totalPotAmount),
-    userInGame: false,
-    userSeatId: this.parseInt(source.tableIndex),
-    flopState: 'preFlop'
-  }
-}
-
 function getWinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { winnerInfo: [], userCards: [], userSeatId: -1, timestamp: 0 }
-  const { userSeatId } = getGameStateInfo.call(this, response) // FIXME: Should retrieve current user seat ID
+  const result = { winnerInfo: [], userCards: [], timestamp: 0 }
 
   const winningUserId = getWinningUserIds.call(this, this.parseString(source.userId), this.parseString(source.userIdRit))
 
   result.winnerInfo.push(...winningUserId.map((userId, index) => {
     const { seatId, balance, userCards } = getUserInfo.call(this, this.parseInt(userId), source)
     const winnerHand = getWinType.call(this, source)
-    const winnerProfit = getConcatenatedRitValues.call(this, this.parseString(source.gameProfit), this.parseString(source.gameProfitRit), index)
-    const winnerAmount = getConcatenatedRitValues.call(this, this.parseString(source.winAmountNoRake), this.parseString(source.winAmountNoRakeRit), index)
+    const winnerProfit = getWinnerProfitInfo.call(this, this.parseString(source.gameProfit), this.parseString(source.gameProfitRit), index)
+    const winnerAmount = getWinnerAmountInfo.call(this, this.parseString(source.winAmountNoRake), this.parseString(source.winAmountNoRakeRit), index)
 
     const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCards))
     const winCards = getFormattedCards.call(this, this.parseString(source.dealerCards))
@@ -184,7 +182,6 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
   const userCards = getUserCardsInfo.call(this, result.winnerInfo, response)
 
-  result.userSeatId = userSeatId
   result.userCards = userCards
   result.timestamp = source.timestamp
 

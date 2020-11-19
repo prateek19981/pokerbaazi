@@ -260,23 +260,19 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           } else if (!data) {
             if (!waitForResponses) resolve(true)
           } else {
-            try {
-              if (!waitForResponses) {
-                try {
-                  data = JSON.parse(data)
-                } catch (e) {
-                  // Remove below replacement once it is fixed on backend, backend team has been informed.
-                  data = data.replace(',', '')
-                }
-                if (data.classObj) {
-                  data.classObj.timestamp = Date.now()
-                  resolve(data)
-                } else {
-                  reject(new Error(`Did not get classObj in response ${type}: ${data}`))
-                }
+            if (!waitForResponses) {
+              try {
+                data = JSON.parse(data)
+              } catch (e) {
+                // Remove below replacement once it is fixed on backend, backend team has been informed.
+                data = data.replace(',', '')
               }
-            } catch (err) {
-              reject(new Error(`Invalid JSON response at ${type}: ${err} ${data}`))
+              if (data.classObj) {
+                data.classObj.timestamp = Date.now()
+                resolve(data)
+              } else {
+                reject(new Error(`Did not get classObj in response ${type}: ${data}`))
+              }
             }
           }
         })

@@ -64,7 +64,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.regStartTime = this.parseString(mainTourneyDetails.regStartTime)
   data.tourneyStartTime = this.parseString(mainTourneyDetails.tournmentStartTime)
   data.lateRegEndLevel = this.parseInt(mainTourneyDetails.lateRegEndLevel)
-  data.tourneyStatus = getTourneyStatus.call(this, data.registerType, mainTourneyDetails.tournmentCoinType, data.lateRegAvailable, mainTourneyDetails.tournmentStatus, data.joinNow)
+  data.tourneyStatus = getTourneyStatus.call(this, source.registerType, mainTourneyDetails.tournmentCoinType, source.lateRegAvailable, mainTourneyDetails.tournmentStatus, source.joinNow)
   data.smallestStake = this.parseInt(mainTourneyDetails.smallestStake)
   data.largestStake = this.parseInt(mainTourneyDetails.largestStake)
   data.nextLevel = this.parseInt(mainTourneyDetails.nextLevel)
@@ -94,7 +94,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
       buyIn: this.parseInt(ele.buyIn),
       entryFee: this.parseFloat(ele.entryFee),
       tourneyName: this.parseString(ele.tournamentName),
-      tourneyStartTime: this.parseString(ele.tournamentStartTime),
+      tourneyStartTime: this.parseInt(ele.tournamentStartTime),
       serverUrl: this.parseString(ele.serverURL),
       serverId: this.parseInt(ele.serverId),
       tourneyId: this.parseInt(ele.id)
@@ -114,7 +114,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
 
   data.parentTourneyDetails = []
 
-  if (response.parentTournamentDetails) {
+  if (source.parentTournamentDetails) {
     data.parentTourneyDetails.push({
       tourneyPlayerCount: this.parseInt(source.parentTournamentDetails.tournamentPlayerCount),
       tourneyWinAmount: this.parseFloat(source.parentTournamentDetails.tournamentWinAmount),
@@ -122,7 +122,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
       buyIn: this.parseInt(source.parentTournamentDetails.buyIn),
       entryFee: this.parseFloat(source.parentTournamentDetails.entryFee),
       tourneyName: this.parseString(source.parentTournamentDetails.tournamentName),
-      tourneyStartTime: this.parseString(source.parentTournamentDetails.tournamentStartTime),
+      tourneyStartTime: this.parseInt(source.parentTournamentDetails.tournamentStartTime),
       serverUrl: this.parseString(source.parentTournamentDetails.serverURL),
       serverId: this.parseInt(source.parentTournamentDetails.serverId),
       tourneyId: this.parseInt(source.parentTournamentDetails.id)

@@ -11,19 +11,16 @@ import { AudioPlayer } from '@utils'
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
+    const { table, onCloseModal } = props
     const store = useStores()
     const fadeValue = useRef(new Animated.Value(1)).current
     const raiseData = useRef({ min: 0, max: 1000 }).current
     const raiseActionRef = useRef(null)
     const raiseLabelRef = useRef(null)
 
-    const { setRaiseValue, setRaiseLabelRange } = store.PokerTables
-
     const setData = useRef((minValue, maxValue) => {
-      raiseData.min = minValue
-      raiseData.max = maxValue
-      setRaiseLabelRange(minValue, maxValue)
-      setRaiseValue(minValue)
+      table.setRaiseLabelRange(minValue, maxValue)
+      table.setRaiseValue(minValue)
     }).current
 
     const start = useRef((show: boolean) => {
@@ -41,54 +38,30 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     return useObserver(() => {
-      const { table, onCloseModal } = props
-
-      const raiseStep = table ? table.bigBlind || 1 : 1
-
-      const {
-        getRaisePresetLabels,
-        onRaisePresetPress,
-        onSliderIncrease,
-        onSliderDecrease,
-        setRaiseValue,
-        raiseValue,
-        getSliderValueFromRaiseValue,
-        getRaiseValueFromSliderValue,
-      } = store.PokerTables
-
-      const raisePresetLabels = getRaisePresetLabels()
+      const raiseStep = table.gameBigBlind || 1
+      const { raiseValue } = table
+      const raisePresetLabels = store.PokerTables.getRaisePresetLabels()
 
       const onRaiseRequest = async () => {
+        table.setCurrentBetAmount(raiseValue)
         await table.c.gameRaiseAction(raiseValue)
         start(false)
       }
 
       const onAllInPress = () => {
-        setRaiseValue(raiseData.max)
+        table.setRaiseValue(table.maxRaiseValue)
       }
 
       const onChangeText = (text) => {
         const value = +text
-        if (value >= raiseData.min && value <= raiseData.max) {
-          setRaiseValue(+text)
+        if (value >= table.minRaiseValue && value <= table.maxRaiseValue) {
+          table.setRaiseValue(+text)
         }
       }
 
       const onSliderValueChange = (value) => {
         AudioPlayer.playSound('raiseBar').catch()
-        setRaiseValue(getRaiseValueFromSliderValue(raiseData, value))
-      }
-
-      const onSliderIncreasePress = () => {
-        if (raiseValue + raiseStep <= raiseData.max) {
-          setRaiseValue(raiseValue + raiseStep)
-        }
-      }
-
-      const onSliderDecreasePress = () => {
-        if (raiseValue - raiseStep >= raiseData.min) {
-          setRaiseValue(raiseValue - raiseStep)
-        }
+        table.setRaiseValue(table.getRaiseValueFromSliderValue(value))
       }
 
       return (
@@ -105,79 +78,77 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         >
           <TouchableWithoutFeedback onPress={onCloseModal}>
             <View>
-              {raiseData.max && raiseData.min ? (
-                <View style={styles.ButtonContainer}>
-                  <View style={styles.RaiseMultipleContainer}>
-                    {raisePresetLabels.map((label, index) => {
-                      return (
-                        <Button
-                          key={label + index}
-                          title={label}
-                          containerStyle={styles.ButtonCommon}
-                          buttonStyle={styles.ButtonRaiseCommon}
-                          titleStyle={styles.TableButtonTitle}
-                          onPress={() => onRaisePresetPress(index)}
-                        />
-                      )
-                    })}
-                  </View>
-                  <View style={styles.RaiseContainer}>
-                    <View style={styles.SliderTextContainer}>
-                      <Input
-                        ref={raiseLabelRef}
-                        inputContainerStyle={styles.InputUnderline}
-                        containerStyle={styles.InputContainer}
-                        value={`${raiseValue === raiseData.max ? 'All In' : raiseValue || 0}`}
-                        inputStyle={styles.InputText}
-                        onChangeText={onChangeText}
+              <View style={styles.ButtonContainer}>
+                <View style={styles.RaiseMultipleContainer}>
+                  {raisePresetLabels.map((label, index) => {
+                    return (
+                      <Button
+                        key={label + index}
+                        title={label}
+                        containerStyle={styles.ButtonCommon}
+                        buttonStyle={styles.ButtonRaiseCommon}
+                        titleStyle={styles.TableButtonTitle}
+                        onPress={() => table.onRaisePresetPress(index)}
                       />
-                    </View>
-                    <TouchableWithoutFeedback style={styles.SliderContainer}>
-                      <View style={styles.SliderContainer}>
-                        <RangeSlider
-                          activeColor={colors.palette.blue}
-                          inActiveColor={colors.palette.grey36}
-                          horizontal={false}
-                          sliderMin={0}
-                          sliderMax={1000}
-                          step={0.01}
-                          handleSize={25}
-                          barWidth={6}
-                          snapping={true}
-                          value={getSliderValueFromRaiseValue(raiseData, raiseValue)}
-                          containerStyle={styles.Slider}
-                          onValueChange={onSliderValueChange}
-                          debounceDelay={16}
-                        />
-                        <View style={styles.SliderButtonContainer}>
-                          <Button
-                            title="+"
-                            containerStyle={{ borderRadius: 0 }}
-                            buttonStyle={styles.SliderButton}
-                            titleStyle={styles.SliderButtonText}
-                            onPress={onSliderIncreasePress}
-                          />
-                          <View style={styles.DividerContainer} />
-                          <Button
-                            title="-"
-                            containerStyle={{ borderRadius: 0 }}
-                            buttonStyle={styles.SliderButton}
-                            titleStyle={styles.SliderButtonText}
-                            onPress={onSliderDecreasePress}
-                          />
-                        </View>
-                      </View>
-                    </TouchableWithoutFeedback>
-                    <Button
-                      title="Raise"
-                      containerStyle={styles.ButtonRaiseContainer}
-                      buttonStyle={styles.ButtonRaise}
-                      titleStyle={styles.TableButtonTitle}
-                      onPress={onRaiseRequest}
+                    )
+                  })}
+                </View>
+                <View style={styles.RaiseContainer}>
+                  <View style={styles.SliderTextContainer}>
+                    <Input
+                      ref={raiseLabelRef}
+                      inputContainerStyle={styles.InputUnderline}
+                      containerStyle={styles.InputContainer}
+                      value={`${raiseValue === raiseData.max ? 'All In' : raiseValue || 0}`}
+                      inputStyle={styles.InputText}
+                      onChangeText={onChangeText}
                     />
                   </View>
+                  <TouchableWithoutFeedback style={styles.SliderContainer}>
+                    <View style={styles.SliderContainer}>
+                      <RangeSlider
+                        activeColor={colors.palette.blue}
+                        inActiveColor={colors.palette.grey36}
+                        horizontal={false}
+                        sliderMin={0}
+                        sliderMax={1000}
+                        step={1}
+                        handleSize={25}
+                        barWidth={6}
+                        snapping={true}
+                        value={table.getRaiseSliderValue()}
+                        containerStyle={styles.Slider}
+                        onValueChange={onSliderValueChange}
+                        debounceDelay={16}
+                      />
+                      <View style={styles.SliderButtonContainer}>
+                        <Button
+                          title="+"
+                          containerStyle={{ borderRadius: 0 }}
+                          buttonStyle={styles.SliderButton}
+                          titleStyle={styles.SliderButtonText}
+                          onPress={table.onSliderIncrease}
+                        />
+                        <View style={styles.DividerContainer} />
+                        <Button
+                          title="-"
+                          containerStyle={{ borderRadius: 0 }}
+                          buttonStyle={styles.SliderButton}
+                          titleStyle={styles.SliderButtonText}
+                          onPress={table.onSliderDecrease}
+                        />
+                      </View>
+                    </View>
+                  </TouchableWithoutFeedback>
+                  <Button
+                    title="Raise"
+                    containerStyle={styles.ButtonRaiseContainer}
+                    buttonStyle={styles.ButtonRaise}
+                    titleStyle={styles.TableButtonTitle}
+                    onPress={onRaiseRequest}
+                  />
                 </View>
-              ) : null}
+              </View>
             </View>
           </TouchableWithoutFeedback>
         </SwipeModal>
