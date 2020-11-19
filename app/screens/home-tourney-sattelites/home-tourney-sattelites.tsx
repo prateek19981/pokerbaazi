@@ -30,7 +30,7 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const navigation = useNavigation()
 
-  const { subscribe } = store.HomeTourneysDetails
+  const { getTourneyDetails } = store.HomeTourneysDetails
   const tourney = store.HomeTourneysDetails
   const { isLoading, satelliteTourneyList } = tourney
 
@@ -74,7 +74,7 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
         unsubscribe.current()
       }
     }
-  }, [subscribe])
+  }, [getTourneyDetails])
 
   // const getRightComponent = () => (
   //   <>
