@@ -194,7 +194,7 @@ function processStartGame(this: TableConnector, response: any) {
   const totalPot = getTotalPotInfo.call(this, response)
 
   const {
-    gameShowPostBlind,
+    gamePostBlind,
     showPostBlindCheckbox
   } = getPostBlindInfo.call(this, response)
 
@@ -215,7 +215,7 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.timestamp = response.classObj.timestamp
 
-  uiState.gameShowPostBlind = gameShowPostBlind
+  uiState.gamePostBlind = gamePostBlind
   uiState.showPostBlindCheckbox = showPostBlindCheckbox
   uiState.timestamp = response.classObj.timestamp
 
