@@ -15,7 +15,6 @@ import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 
 const PERIMETER_POINTS_COUNT = 500
-const SHIFT_SEATS_DURATION = 500
 
 // FIXME: Implement following EXPLICIT table lifecycle flow:
 //
@@ -184,13 +183,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       )
     }
   }, [table.isTableReady, table.useBigBlindFormat])
-
   useEffect(() => {
     if (table.isSeated && table.seatId >= 0) {
       points.shiftSeats && points.shiftSeats(table.seatId, 0, SHIFT_SEATS_DURATION)
     }
   }, [table.isSeated])
-
   */
 
   return (
