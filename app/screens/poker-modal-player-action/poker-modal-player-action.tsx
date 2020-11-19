@@ -89,7 +89,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
                   />
                 ) : null}
               </View>
-              {actionData.raised ? (
+              {actionData.raise ? (
                 <Button
                   title="Raise"
                   containerStyle={styles.ButtonCommon}

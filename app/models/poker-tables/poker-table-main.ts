@@ -6,18 +6,12 @@ import { Storage } from '@utils'
 
 export const MAX_OPEN_TABLES = 3
 
-const fixedMin = 0
-const fixedMax = 1000
-
 const PokerModalsModel = types.model({
   seatId: -1,
   isVisible: false,
 })
 
 const PokerTableSettingsModel = types.model({
-  raiseLabel: 0,
-  minRaiseLabel: 0,
-  maxRaiseLabel: 0,
   preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
   postFlopLabels: types.optional(types.array(types.number), [20, 50, 75]),
   currentSettings: types.frozen()
@@ -138,7 +132,7 @@ const pokerTableMainViews = (self) => ({
 
   getRaisePresetLabels() {
     if (self.activeTable) {
-      const flop = self.activeTable.flopValue
+      const flop = self.activeTable.flopState
       if (flop === 'preFlop') return self.pokerTableSettings.preFlopLabels.map(ele => ele + 'BB')
       else return self.pokerTableSettings.postFlopLabels.map(ele => ele + '%')
     }
@@ -213,51 +207,6 @@ const pokerTableSettingsActions = self => ({
     self.pokerTableSettings.currentSettings = tableSettings
   }),
 
-  getSliderValueFromRaiseValue: (rangeMinMaxValue, value) => {
-    const { min, max } = rangeMinMaxValue
-
-    const factor = fixedMax / (max - min)
-    return Math.ceil(factor * (value - min))
-  },
-
-  getRaiseValueFromSliderValue: (rangeMinMaxValue, value) => {
-    const { min, max } = rangeMinMaxValue
-
-    const factor = (max - min) / fixedMax
-    return Math.ceil(factor * value + min)
-  },
-
-  onSliderIncrease: () => { self.raiseLabel = Math.ceil(self.raiseLabel + self.table.bigBlind) },
-
-  onSliderDecrease: () => { self.raiseLabel = Math.ceil(self.raiseLabel - self.table.bigBlind) },
-
-  setRaiseValue: value => { self.raiseLabel = Math.ceil(value) },
-
-  onRaisePresetPress: index => {
-    let raiseStep
-    const preset = self.table.flopValue
-    if (preset === 'preFlop') {
-      raiseStep = self.table.bigBlind
-      const value = Math.ceil(self.preFlopLabels[index] * raiseStep)
-
-      if (value > self.maxRaiseLabel) self.raiseLabel = self.maxRaiseLabel
-      else if (value < self.minRaiseLabel) self.raiseLabel = self.minRaiseLabel
-      else self.raiseLabel = value
-      // self.raiseLabel = (value > self.maxRaiseLabel || value < self.minRaiseLabel) ? self.raiseLabel : value
-    } else {
-      raiseStep = self.table.totalPotAmount
-      const value = Math.ceil((self.postFlopLabels[index] / 100) * raiseStep)
-      if (value > self.maxRaiseLabel) self.raiseLabel = self.maxRaiseLabel
-      else if (value < self.minRaiseLabel) self.raiseLabel = self.minRaiseLabel
-      else self.raiseLabel = value
-      // self.raiseLabel = (value > self.maxRaiseLabel || value < self.minRaiseLabel) ? self.raiseLabel : value
-    }
-  },
-
-  setRaiseLabelRange: (min, max) => {
-    self.minRaiseLabel = Math.ceil(min)
-    self.maxRaiseLabel = Math.ceil(max)
-  }
 })
 
 export const PokerTableMainModel = types
