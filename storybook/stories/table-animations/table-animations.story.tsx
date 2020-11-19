@@ -53,7 +53,7 @@ const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
 
 const users = seatIds.map((seatId) => Object.assign({}, { ...userInfo, stake: seatId }, { seatId }))
 
-const statuses = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'Reserved', 'WaitForBB', 'sitOut', 'none']
+const statuses = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected',  'waitForBB', 'WaitingForBlinds', 'sitOut', 'Reserved', 'none']
 
 storiesOf('Poker Story', module).add('Table Animations', () => {
 

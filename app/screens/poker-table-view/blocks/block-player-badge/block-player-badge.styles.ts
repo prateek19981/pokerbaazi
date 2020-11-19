@@ -95,7 +95,7 @@ export const styles = StyleSheet.create({
   BadgeBlackText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 8 * Device.tableScale,
+    fontSize: 7 * Device.tableScale,
     lineHeight: (8 * Device.tableScale) * 1.4,
   },
 

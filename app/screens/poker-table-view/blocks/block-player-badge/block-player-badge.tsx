@@ -43,7 +43,13 @@ const labels = [{
 }, {
   title: 'All in',
   value: 'allin',
-}, {
+},
+{
+  title: 'Waiting for Blinds',
+  value: 'WaitingForBlinds',
+  black: true
+},
+{
   title: 'Extra Timer',
   value: 'extraTime',
   black: true
@@ -203,6 +209,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       extraTime: new Animated.Value(0),
       disconnected: new Animated.Value(0),
       waitForBB: new Animated.Value(0),
+      WaitingForBlinds: new Animated.Value(0),
       Reserved: new Animated.Value(0),
     }
     const nameRef = { current: null }
