@@ -39,6 +39,8 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
   } = props
 
   const TournamentCardUri = TournamentCardIcon.get(gameCardIcon)
+  const date = getDate(currentDate)
+  const time = getTime(currentDate)
 
   return useObserver(() => (
     <View
@@ -95,7 +97,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
               </View>
             </View>
             <View style={[styles.Content, styles.ContentPosition]}>
-              <Text style={[styles.ContentText, styles.CurrentDate]}>{getDate(currentDate)}</Text>
+              <Text style={[styles.ContentText, styles.CurrentDate]}>{date}</Text>
               <View style={[styles.ContentContainer, styles.IconPosition]}>
                 <Svg style={styles.CurrentTimeGradient} height="20" width="45">
                   <Defs>
@@ -103,7 +105,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
                       <Stop offset="0" stopColor={colors.palette.grey8B} stopOpacity="0.3"/>
                       <Stop offset="1" stopColor={colors.palette.greyE5} stopOpacity="0.7"/>
                     </LinearGradient>
-                    <Text style={styles.CurrentTime}>{getTime(currentDate)}</Text>
+                    <Text style={styles.CurrentTime}>{time}</Text>
                   </Defs>
                   <Rect rx={4} ry={4} height="20" width="45" stroke="none" fill="url(#grad)"/>
                 </Svg>

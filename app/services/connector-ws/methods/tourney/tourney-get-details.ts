@@ -94,7 +94,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
       buyIn: this.parseInt(ele.buyIn),
       entryFee: this.parseFloat(ele.entryFee),
       tourneyName: this.parseString(ele.tournamentName),
-      tourneyStartTime: this.parseString(ele.tournamentStartTime),
+      tourneyStartTime: this.parseInt(ele.tournamentStartTime),
       serverUrl: this.parseString(ele.serverURL),
       serverId: this.parseInt(ele.serverId),
       tourneyId: this.parseInt(ele.id)
@@ -122,7 +122,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
       buyIn: this.parseInt(source.parentTournamentDetails.buyIn),
       entryFee: this.parseFloat(source.parentTournamentDetails.entryFee),
       tourneyName: this.parseString(source.parentTournamentDetails.tournamentName),
-      tourneyStartTime: this.parseString(source.parentTournamentDetails.tournamentStartTime),
+      tourneyStartTime: this.parseInt(source.parentTournamentDetails.tournamentStartTime),
       serverUrl: this.parseString(source.parentTournamentDetails.serverURL),
       serverId: this.parseInt(source.parentTournamentDetails.serverId),
       tourneyId: this.parseInt(source.parentTournamentDetails.id)

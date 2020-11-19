@@ -121,9 +121,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         unsubscribe.current()
       }
     }
-    // Removing deps to avoid disconnect/connect on every change
-  }, [])
-  // }, [item.gameType, item.serverId, item.serverURL, item.tournamentId, subscribe])
+  }, [item])
 
   const renderIcon = (source) => <Image source={source} style={styles.LargeIcon} />
 
