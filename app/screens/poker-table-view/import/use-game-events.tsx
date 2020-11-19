@@ -156,7 +156,7 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-deal-cards') {
-      blocks.dealCards.current.dealCards(null, params.userSeats, params.userSeatId)
+      blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId)
     }
 
     if (event === 'table-reset') {
