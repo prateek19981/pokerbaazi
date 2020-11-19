@@ -49,7 +49,7 @@ const Emoji = memo(
     const fadeOutEmoji = () => {
       Animated.timing(opacity, {
         toValue: 0,
-        duration: 75,
+        duration: 150,
         delay: 2000,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
@@ -59,7 +59,7 @@ const Emoji = memo(
     const fadeInEmoji = () => {
       Animated.timing(opacity, {
         toValue: 1,
-        duration: 75,
+        duration: 150,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(fadeOutEmoji)

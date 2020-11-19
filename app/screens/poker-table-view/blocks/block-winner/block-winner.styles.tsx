@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 const height = 60
@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
     width: 60 * Device.tableScale,
     marginTop: -25 * Device.tableScale,
     color: colors.palette.yellowE3,
-    fontFamily: 'FiraSans-Medium',
+    fontFamily: fonts.medium,
     textAlign: 'center',
     fontSize: 16 * Device.tableScale,
     zIndex: 1,

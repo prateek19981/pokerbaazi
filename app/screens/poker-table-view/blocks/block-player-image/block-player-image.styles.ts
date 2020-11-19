@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const AVATAR_BASE_RADIUS = 62
@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   Caption: {
-    fontFamily: 'FiraSans-Regular',
+    fontFamily: fonts.regular,
     fontSize: 7,
     color: colors.palette.white,
   } as TextStyle,
