@@ -28,9 +28,9 @@ function processUserBackAction(this: TableConnector, response: any) {
   const gameState: any = { }
 
   const userState = getUserStateInfo.call(this, response)
-  const { gameShowPostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
+  const { gamePostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
 
-  gameState.gameShowPostBlind = gameShowPostBlind
+  gameState.gamePostBlind = gamePostBlind
   gameState.showPostBlindCheckbox = showPostBlindCheckbox
   gameState.timestamp = response.classObj.timestamp
 

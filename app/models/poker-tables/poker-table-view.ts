@@ -194,8 +194,8 @@ const pokerTableGameState = (self) => ({
   /** @param gameOptionStraddle: {types.boolean} */
   gameOptionStraddle: false,
 
-  /** @param gameShowPostBlind: {types.boolean} */
-  gameShowPostBlind: false,
+  /** @param gamePostBlind: {types.boolean} */
+  gamePostBlind: false,
 
   // Table UI flags / info
   /** @param showRitCheckbox: {types.boolean} */
@@ -411,6 +411,10 @@ const pokerTableSetActions = (self) => ({
 
   setShowCommonModal: (value: boolean) => {
     if (value !== self.showCommonModal) self.showCommonModal = value
+  },
+
+  setGamePostBlind: (value: boolean) => {
+    if (value !== self.gamePostBlind) self.gamePostBlind = value
   }
 })
 
