@@ -10,7 +10,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.black1A,
-    zIndex: 10,
+    zIndex: 20,
+    elevation: 10,
   } as ViewStyle,
 
   RowContainer: {

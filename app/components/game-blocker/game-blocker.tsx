@@ -70,7 +70,7 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       return
     }
 
-    blockerContainerRef.current.setNativeProps({ pointerEvents: 'box-none', style: { backgroundColor: meta.bgColor } })
+    blockerContainerRef.current.setNativeProps({ pointerEvents: 'auto', style: { backgroundColor: meta.bgColor } })
     blockerMessageRef.current.setNativeProps({ text: meta.message })
 
     if (meta.showReconnect) {
