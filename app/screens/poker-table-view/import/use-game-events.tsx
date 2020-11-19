@@ -28,24 +28,25 @@ export const useGameEvents = (table, points, blocks) => {
 
       setTimeout(() => {
 
-        const { openCards, gameChips, userSeatId, gameTotalPotAmount, gamePots, userSeats } = params
-
         // User Badge, Image, Label
-        blocks.playerBadge.current.init(null, userSeats, store.PokerTables.isBBSelected, table.bigBlind)
-        blocks.playerImage.current.init(null, userSeats)
+        blocks.playerBadge.current.init(null, params.userSeats, store.PokerTables.isBBSelected, table.bigBlind)
+        blocks.playerImage.current.init(null, params.userSeats)
 
         // Open Cards Table
-        blocks.openCards.current.open(null, openCards)
+        blocks.openCards.current.open(null, params.openCards)
 
         // Deal Cards User
-        blocks.dealCards.current.dealCards(null, userSeats, userSeatId)
+        blocks.dealCards.current.dealCards(null, params.userSeats, params.serSeatId)
 
         // Pot
-        blocks.moveChips.current.updatePotsAmounts(null, gamePots)
-        blocks.moveChips.current.updateTotalPotAmount(gameTotalPotAmount)
+        blocks.moveChips.current.updatePotsAmounts(null, params.gamePots)
+        blocks.moveChips.current.updateTotalPotAmount(params.gameTotalPotAmount)
 
         // Chips
-        blocks.moveChips.current.betChips(null, gameChips)
+        blocks.moveChips.current.betChips(null, params.gameChips)
+
+        // Dealer 
+        blocks.dealer.current.show(time, params.dealSeatId)
 
       }, 4000)
 
@@ -131,7 +132,7 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     if (event === 'table-reveal-cards') {
-      const numberOfCards = params.params.openCards.length
+      const numberOfCards = params.openCards.length
 
       if (numberOfCards === 5) play('river')
       else if (numberOfCards === 4) play('turn')
@@ -162,7 +163,6 @@ export const useGameEvents = (table, points, blocks) => {
     if (event === 'table-join-seat') {
       blocks.playerImage.current.show(time, params.joinSeat)
       blocks.playerBadge.current.show(time, params.joinSeat, store.PokerTables.isBBSelected, table.bigBlind)
-      // points.shiftSeats(params.joinSeat.seatId, 0, DURATION_BLOCKS.SHIFT_SEATS)
     }
 
     if (event === 'table-free-seat') {
@@ -182,6 +182,10 @@ export const useGameEvents = (table, points, blocks) => {
     if (event === 'table-deal-cards') {
       play('cardsDeal')
       blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId)
+    }
+
+    if (event === 'table-set-dealer') {
+      blocks.dealer.current.show(time, params.dealSeatId)
     }
 
     if (event === 'table-reset') {
