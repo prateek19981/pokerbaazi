@@ -494,12 +494,6 @@ const pokerTableUpdateModal = (self) => ({
 
   }),
 
-  reserveSeat: flow(function*(seatId: number, isReserve: boolean) {
-    const data = yield self.c.reserveSeat(seatId, isReserve)
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-    return data
-  }),
-
   getUserTopUpAvailability: flow(function*(seatId: number, override: number) {
     const data = yield self.c.getUserTopUpAvailability(seatId, override)
     Object.keys(data).forEach(key => { self[key] = data[key] })
