@@ -7,10 +7,7 @@ import { PokerModalCommonComponent } from './poker-modal-common-component'
 const PokerModal: Component<ModalCommonProps> = observer(props => {
   const { showCommonPopup, onCloseModal, table } = props
   const store = useStores()
-  const tableId = table && table.tableId
-  const isVisible = tableId
-    ? store.PokerTables.showCommonModal.isVisible(tableId)
-    : store.HomeTourneysDetails.isVisible
+  const isVisible = table.showCommonModal
 
   const commonModalRef = useRef(null)
 

@@ -202,14 +202,6 @@ const pokerTableModalActions = self => ({
 
   setShowTopup: (value) => { self.showTopup.isVisible = !!value },
 
-  hideCommonModal: (tableId: string) => {},
-
-  //
-  // setCommonModal: (tableId) => { self.showCommonModal.tableIdList.push(tableId) },
-  //
-  // hideCommonModal: (tableId) => { self.showCommonModal.tableIdList = cast(self.showCommonModal.tableIdList.filter(id => tableId !== id)) },
-
-  // isCommonModalVisible: (tableId) => { return self.showCommonModal.tableIdList.includes(tableId) },
 })
 
 const pokerTableSettingsActions = self => ({

@@ -300,6 +300,9 @@ const pokerTableGameState = (self) => ({
   /** @param isTopUpAllowed: {types.boolean} */
   isTopUpAllowed: false,
 
+  /** @param showCommonModal: {types.boolean} */
+  showCommonModal: false,
+
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
   // hasStraddle: types.boolean, // Conflicting with gameOptionStraddle && showStraddleCheckbox.
@@ -395,6 +398,10 @@ const pokerTableSetActions = (self) => ({
 
   setCurrentBetAmount: (value: number) => {
     if (value !== self.currentBetAmount) self.currentBetAmount = value
+  },
+
+  setShowCommonModal: (value: boolean) => {
+    if (value !== self.showCommonModal) self.showCommonModal = value
   }
 })
 

@@ -16,8 +16,8 @@ export const useGameModals = function(table) {
     roomId: tableId,
     connected,
     initialized,
-    isSeated,
-    isPlaying,
+    userSeated,
+    userInGame,
     isAutoPostBB,
     userSeatId,
     turnSeatId,
@@ -25,7 +25,8 @@ export const useGameModals = function(table) {
     userTurnOptions,
     userAdvanceTurnOptions,
     currentBetAmount,
-    postBlindStatus,
+    showPostBlindCheckbox,
+    gameShowPostBlind,
     waitingListDetails,
     userState
   } = table
@@ -87,9 +88,9 @@ export const useGameModals = function(table) {
     hidePostBlinds()
   }).current
 
-  const closeCommonModal = useCallback(() => {
-    // store.PokerTables.hideCommonModal(tableId)
-  }, [tableId])
+  const closeCommonModal = useRef(() => {
+    table.setShowCommonModal(false)
+  }).current
 
   const topUpAction = useRef(() => {
     closeCommonModal()
@@ -121,19 +122,19 @@ export const useGameModals = function(table) {
   }).current
 
   useEffect(() => {
-    if (!isSeated || !isPlaying) {
+    if (!userSeated || !userInGame) {
       hideUserActions()
       hideAdvanceActions()
     }
-  }, [isSeated, isPlaying])
+  }, [userSeated, userInGame])
 
   useEffect(() => {
-    if (isSeated && postBlindStatus && !isPlaying) {
-      showPostBlinds(postBlindStatus)
+    if (userSeated && showPostBlindCheckbox && !userInGame) {
+      showPostBlinds(gameShowPostBlind)
     } else {
       hidePostBlinds()
     }
-  }, [postBlindStatus, isPlaying, isSeated])
+  }, [showPostBlindCheckbox, gameShowPostBlind, userInGame, userSeated])
 
   useEffect(() => {
     if (userTurnOptions && userSeatId === turnSeatId && !isFolded) {
@@ -153,12 +154,12 @@ export const useGameModals = function(table) {
   }, [userAdvanceTurnOptions, turnSeatId, isFolded])
 
   useEffect(() => {
-    if (!isSeated && waitingListDetails && waitingListDetails.showCheckbox) {
+    if (!userSeated && waitingListDetails && waitingListDetails.showCheckbox) {
       showJoinWaitingList(waitingListDetails)
     } else {
       hideJoinWaitingList()
     }
-  }, [waitingListDetails, isSeated])
+  }, [waitingListDetails, userSeated])
 
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
