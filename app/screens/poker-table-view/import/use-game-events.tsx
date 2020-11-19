@@ -45,7 +45,7 @@ export const useGameEvents = (table, points, blocks) => {
         // Chips
         blocks.moveChips.current.betChips(null, params.gameChips)
 
-        // Dealer 
+        // Dealer
         blocks.dealer.current.show(time, params.dealSeatId)
 
       }, 4000)
