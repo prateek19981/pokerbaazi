@@ -48,7 +48,7 @@ export const useGameEvents = (table, points, blocks) => {
         // Dealer
         blocks.dealer.current.show(time, params.dealSeatId)
 
-      }, 4000)
+      }, 1000)
 
     }
 
@@ -73,6 +73,7 @@ export const useGameEvents = (table, points, blocks) => {
       // User Badge, Image, Label
       blocks.playerBadge.current.init(null, params.seats, store.PokerTables.isBBSelected, table.bigBlind)
       blocks.playerImage.current.init(null, params.seats)
+      console.log(params)
     }
 
     if (event === 'table-spinner') {
@@ -163,6 +164,11 @@ export const useGameEvents = (table, points, blocks) => {
     if (event === 'table-join-seat') {
       blocks.playerImage.current.show(time, params.joinSeat)
       blocks.playerBadge.current.show(time, params.joinSeat, store.PokerTables.isBBSelected, table.bigBlind)
+    }
+
+    if (event === 'table-shift-seats') {
+      const userSeatId = table.userSeatId
+      points.shiftSeats(userSeatId, 0, DURATION_BLOCKS.SHIFT_SEATS)
     }
 
     if (event === 'table-free-seat') {

@@ -70,7 +70,7 @@ export const useGameBlocks = (table, points) => {
   }
 
   const cachedBlocks = useMemo(() => {
-    return table.connected && table.initialized && table.pointsReady && table.spawnBlocks && (
+    return table.pointsReady && (
       <Animated.View style={{
         position: 'absolute',
         width: '100%',
@@ -89,7 +89,7 @@ export const useGameBlocks = (table, points) => {
         <BlockEmoji ref={blocks.emoji} points={points} />
       </Animated.View>
     )
-  }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
+  }, [table.pointsReady])
 
   return {
     ...blocks,
