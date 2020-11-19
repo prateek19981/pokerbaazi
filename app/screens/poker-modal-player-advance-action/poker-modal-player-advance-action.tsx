@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, View } from 'react-native'
+import { Animated, Easing, Text, View } from 'react-native'
 import { styles } from './poker-modal-player-advance-action.styles'
 import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
 import { useStores } from '@models'
@@ -59,7 +59,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const hide = useRef(() => { start(false) }).current
 
   const setData = useRef(actionData => {
-    const { roundMaxBet, call, fold, advancedBetDetails, seatId, currentBetAmount } = actionData
+    const { roundMaxBet, advanceBet, currentBetAmount } = actionData
     const buttons = [advanceOptions.FOLD_ANY]
     if (roundMaxBet === currentBetAmount) {
       buttons.push(advanceOptions.CHECK_AND_FOLD)
@@ -67,8 +67,8 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     } else {
       buttons.push(advanceOptions.FOLD)
     }
-    if (advancedBetDetails) {
-      advanceOptions.CALL.amount = advancedBetDetails
+    if (advanceBet) {
+      advanceOptions.CALL.amount = advanceBet
       buttons.push(advanceOptions.CALL)
     }
     buttons.push(advanceOptions.CALL_ANY)

@@ -135,9 +135,9 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
 
 function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
 
   if (source.timerResponse && source.timerResponse.playing && source.timerResponse.showList) {
+    const result: any = { }
     const actionsValues = source.timerResponse.showList
 
     result.callAmount = this.parseFloat(source.timerResponse.callAmount)
@@ -145,13 +145,14 @@ function getTurnInfo(this: TableConnector, response: any) {
     result.check = this.parseBool(actionsValues.check)
 
     if (this.parseBool(actionsValues.raised)) {
-      result.raised = { min: this.parseInt(actionsValues.scrollMinVal), max: this.parseInt(actionsValues.scrollMaxVal) }
+      result.raise = { min: this.parseInt(actionsValues.scrollMinVal), max: this.parseInt(actionsValues.scrollMaxVal) }
     } else {
-      result.raised = null
+      result.raise = null
     }
-  }
+    return result
 
-  return result
+  }
+  return null
 }
 
 function getTimerName(this: TableConnector, response: any) {
@@ -180,7 +181,7 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
     return { roundMaxBet, call, fold, advancedBetDetails, seatId }
   }
 
-  return { }
+  return null
 }
 
 function getSpinnerInfo(this: TableConnector, response: any) {
@@ -302,7 +303,6 @@ function getGameStateInfo(this: TableConnector, response: any) {
   let gameNumberOfCards = 2
   if (gameId === 2) gameNumberOfCards = 4
   if (gameId === 17) gameNumberOfCards = 5
-
   return {
     userSeated: this.parseInt(source.tableIndex) >= 0,
     userInGame: this.parseBool(source.playing),
@@ -402,7 +402,6 @@ function processInitDetails(this: TableConnector, response: any) {
   } = getGameStateInfo.call(this, response)
 
   // Game states
-
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
   gameState.turnSeatId = gameSpinner.spinnerInfo.turnSeatId

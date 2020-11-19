@@ -86,8 +86,6 @@ const PokerTableUserTurnOptions = types.model({
 })
 
 const PokerTableUserAdvanceTurnOptions = types.model({
-  callAmount: types.number,
-  fold: types.number,
   roundMaxBet: types.number,
   advanceBet: types.number,
 })
@@ -258,10 +256,22 @@ const pokerTableGameState = (self) => ({
   userSeatId: null,
 
   /** @param userState: {types.string} */
-  userState: types.string,
+  userState: '',
+
+  /** @param userState: {types.number} */
+  currentBetAmount: 0,
 
   /** @param userTurnOptions: {PokerTableUserTurnOptions} */
   userTurnOptions: null,
+
+  /** @param raiseValue: {types.number} */
+  raiseValue: 0,
+
+  /** @param minRaiseValue: {types.number} */
+  minRaiseValue: 0,
+
+  /** @param maxRaiseValue: {types.number} */
+  maxRaiseValue: 1,
 
   /** @param userAdvanceTurnOptions: {PokerTableUserAdvanceTurnOptions} */
   userAdvanceTurnOptions: null,
@@ -298,6 +308,9 @@ const pokerTableGameState = (self) => ({
 
   /** @param isTopUpAllowed: {types.boolean} */
   isTopUpAllowed: false,
+
+  /** @param showCommonModal: {types.boolean} */
+  showCommonModal: false,
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
@@ -390,6 +403,14 @@ const pokerTableSetActions = (self) => ({
 
   setReserveSeatMessage: (value: string) => {
     if (value !== self.reserveSeatMessage) self.reserveSeatMessage = value
+  },
+
+  setCurrentBetAmount: (value: number) => {
+    if (value !== self.currentBetAmount) self.currentBetAmount = value
+  },
+
+  setShowCommonModal: (value: boolean) => {
+    if (value !== self.showCommonModal) self.showCommonModal = value
   }
 })
 
@@ -519,6 +540,46 @@ const pokerTableUpdateModal = (self) => ({
 
 })
 
+const fixedMin = 0
+const fixedMax = 1000
+
+const pokerTableRaiseActions = self => ({
+
+  setRaiseLabelRange: (min, max) => {
+    self.minRaiseValue = Math.ceil(min)
+    self.maxRaiseValue = Math.ceil(max)
+  },
+
+  getRaiseValueFromSliderValue: (value) => {
+    const factor = (self.maxRaiseValue - self.minRaiseValue) / fixedMax
+    return Math.ceil(factor * value + self.minRaiseValue)
+  },
+
+  getRaiseSliderValue: () => {
+    const factor = fixedMax / (self.maxRaiseValue - self.minRaiseValue)
+    return Math.ceil(factor * (self.raiseValue - self.minRaiseValue))
+  },
+
+  onSliderIncrease: () => { self.setRaiseValue(self.raiseValue + self.gameBigBlind) },
+
+  onSliderDecrease: () => { self.setRaiseValue(self.raiseValue - self.gameBigBlind) },
+
+  setRaiseValue: value => {
+    if (value < self.minRaiseValue) { self.raiseValue = self.minRaiseValue }
+    else if (value > self.maxRaiseValue) { self.raiseValue = self.maxRaiseValue }
+    else { self.raiseValue = Math.ceil(value) }
+  },
+
+  onRaisePresetPress: index => {
+    const { preFlopLabels, postFlopLabels } = self.rootStore.PokerTables.pokerTableSettings
+    if (self.flopState === 'preFlop') {
+      self.setRaiseValue(preFlopLabels[index] * self.gameBigBlind)
+    } else {
+      self.setRaiseValue((postFlopLabels[index] / 100) * self.totalPotAmount)
+    }
+  },
+
+})
 const pokerTableViews = (self) => ({
 
   get c(): TableConnector {
@@ -567,6 +628,7 @@ export const PokerTableViewModel = types
   .actions(pokerTableSetActions)
   .actions(pokerTableUpdateMain)
   .actions(pokerTableUpdateModal)
+  .actions(pokerTableRaiseActions)
   .views(pokerTableViews)
 
 export interface PokerTableView extends Instance<typeof PokerTableViewModel> {}

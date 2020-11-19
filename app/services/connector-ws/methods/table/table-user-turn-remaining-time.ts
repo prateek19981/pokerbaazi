@@ -14,14 +14,15 @@ function getTimerName(this: TableConnector, response: any) {
 
 function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = {
-    callAmount: null,
-    fold: false,
-    check: false,
-    raise: { }
-  }
 
   if (source.playing && source.showList) {
+    const result = {
+      callAmount: null,
+      fold: false,
+      check: false,
+      raise: { }
+    }
+
     const actionList = source.showList
     result.callAmount = this.parseFloat(source.callAmount)
     result.fold = this.parseBool(actionList.fold)
@@ -32,9 +33,9 @@ function getTurnInfo(this: TableConnector, response: any) {
     } else {
       result.raise = null
     }
+    return result
   }
-
-  return result
+  return null
 }
 
 function getSpinnerInfo(this: TableConnector, response: any) {
@@ -67,15 +68,13 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
 
   if (source.playing && source.showList) {
     const seatId = this.parseInt(source.tableIndex)
-    const callAmount = this.parseBool(source.showList.call)
-    const fold = this.parseBool(source.showList.fold)
     const roundMaxBet = this.parseFloat(source.roundMaxBet)
     const advanceBet = this.parseFloat(source.showList.advancedBetDetails[this.parseString(source.loggedInUserId)])
 
-    return { roundMaxBet, callAmount, fold, advanceBet, seatId }
+    return { roundMaxBet, advanceBet, seatId }
   }
 
-  return { }
+  return null
 }
 
 function getStatusName(this: TableConnector, response: any) {

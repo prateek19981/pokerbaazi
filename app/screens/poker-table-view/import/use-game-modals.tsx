@@ -16,17 +16,25 @@ export const useGameModals = function(table) {
     roomId: tableId,
     connected,
     initialized,
-    isSeated,
-    isPlaying,
-    isFolded,
+    userSeated,
+    userInGame,
     isAutoPostBB,
+    userSeatId,
+    turnSeatId,
     allSeatsInfo,
-    userActions,
-    advanceActions,
-    lastBetAmount,
-    postBlindStatus,
-    waitingListDetails
+    userTurnOptions,
+    userAdvanceTurnOptions,
+    currentBetAmount,
+    showPostBlindCheckbox,
+    gameShowPostBlind,
+    waitingListDetails,
+    userState
   } = table
+  const isFolded = userState === 'fold'
+  // console.log('---------------*-------------------*-------------------*-------------------*')
+  // console.log(JSON.stringify({ userSeatId, turnSeatId, isFolded }))
+  // console.log('userAdvanceTurnOptions', JSON.stringify(userAdvanceTurnOptions))
+  // console.log('userTurnOptions', JSON.stringify(userTurnOptions))
 
   const userActionsData = useRef(null)
 
@@ -44,7 +52,7 @@ export const useGameModals = function(table) {
   }).current
 
   const showRaiseActions = useRef(() => {
-    const { min, max } = userActionsData.current.raised
+    const { min, max } = userActionsData.current.raise
     userActionMain.current && userActionMain.current.hide()
     userActionRaise.current && userActionRaise.current.setData(min, max)
     userActionRaise.current && userActionRaise.current.show()
@@ -80,9 +88,9 @@ export const useGameModals = function(table) {
     hidePostBlinds()
   }).current
 
-  const closeCommonModal = useCallback(() => {
-    // store.PokerTables.hideCommonModal(tableId)
-  }, [tableId])
+  const closeCommonModal = useRef(() => {
+    table.setShowCommonModal(false)
+  }).current
 
   const topUpAction = useRef(() => {
     closeCommonModal()
@@ -114,44 +122,44 @@ export const useGameModals = function(table) {
   }).current
 
   useEffect(() => {
-    if (!isSeated || !isPlaying) {
+    if (!userSeated || !userInGame) {
       hideUserActions()
       hideAdvanceActions()
     }
-  }, [isSeated, isPlaying])
+  }, [userSeated, userInGame])
 
   useEffect(() => {
-    if (isSeated && postBlindStatus && !isPlaying) {
-      showPostBlinds(postBlindStatus)
+    if (userSeated && showPostBlindCheckbox && !userInGame) {
+      showPostBlinds(gameShowPostBlind)
     } else {
       hidePostBlinds()
     }
-  }, [postBlindStatus, isPlaying, isSeated])
+  }, [showPostBlindCheckbox, gameShowPostBlind, userInGame, userSeated])
 
   useEffect(() => {
-    if (userActions) {
-      userActionsData.current = userActions
+    if (userTurnOptions && userSeatId === turnSeatId && !isFolded) {
+      userActionsData.current = userTurnOptions
       showMainActions()
     } else {
       hideUserActions()
     }
-  }, [userActions])
+  }, [userTurnOptions, turnSeatId, isFolded])
 
   useEffect(() => {
-    if (advanceActions) {
-      showAdvanceActions(advanceActions)
+    if (userAdvanceTurnOptions && userSeatId !== turnSeatId && !isFolded) {
+      showAdvanceActions({ ...userAdvanceTurnOptions, currentBetAmount })
     } else {
       hideAdvanceActions()
     }
-  }, [advanceActions])
+  }, [userAdvanceTurnOptions, turnSeatId, isFolded])
 
   useEffect(() => {
-    if (!isSeated && waitingListDetails && waitingListDetails.showCheckbox) {
+    if (!userSeated && waitingListDetails && waitingListDetails.showCheckbox) {
       showJoinWaitingList(waitingListDetails)
     } else {
       hideJoinWaitingList()
     }
-  }, [waitingListDetails, isSeated])
+  }, [waitingListDetails, userSeated])
 
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
