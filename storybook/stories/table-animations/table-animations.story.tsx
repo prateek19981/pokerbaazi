@@ -32,7 +32,7 @@ const userInfo = {
   "stake": 28.46,
   "state": "none",
   "userId": 1631253,
-  "username": "WaitForBB",
+  "username": "user871",
 }
 
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))

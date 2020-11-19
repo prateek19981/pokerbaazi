@@ -46,7 +46,8 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 11 * Device.tableScale,
     height: containerHeight / 2,
-    includeFontPadding: false
+    includeFontPadding: false,
+    width: 60 * Device.tableScale,
   },
 
   BadgeTitle: {
@@ -57,15 +58,14 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 12 * Device.tableScale,
     height: containerHeight / 2,
+    width: 60 * Device.tableScale,
     includeFontPadding: false,
   },
 
   BadgeWrapper: {
-    alignItems: 'flex-start',
     backgroundColor: colors.transparent,
     bottom: 50 * Device.tableScale,
     height: 60 * Device.tableScale,
-    justifyContent: 'flex-end',
     left: -5 * Device.tableScale,
     position: 'absolute',
     width: 60 * Device.tableScale,
