@@ -23,7 +23,6 @@ const PokerModalBuyInInternal: Component = observer(() => {
       store.PokerTables.setShowBuyIn({ isVisible: false })
       table.setReserveSeatMessage('')
       await table.c.reserveSeat(reservedSeatId, false)
-      table.setReserveTimer(0)
     }
   }, [table])
 

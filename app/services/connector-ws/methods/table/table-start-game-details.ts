@@ -80,7 +80,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getUserSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = []
+  const result = { seats: [], timestamp: 0 }
 
   if (source.details) {
     const userInfo: any = Object.values(source.details)
@@ -91,11 +91,9 @@ function getUserSeatInfo(this: TableConnector, response: any) {
       if (seatId === -1) continue
 
       const state = getUserCaption.call(this, user)
+      const cards = getFormattedCards.call(this, this.parseString(user.playersCards))
 
-      const userCards = this.parseString(user.playersCards)
-      const cards = getFormattedCards.call(this, userCards)
-
-      result.push({
+      result.seats.push({
         seatId,
         userId: this.parseInt(user.userId),
         avatarId: this.parseInt(user.avatarNumber),
@@ -107,6 +105,8 @@ function getUserSeatInfo(this: TableConnector, response: any) {
       })
     }
   }
+
+  result.timestamp = source.timestamp
 
   return result
 }
@@ -143,9 +143,10 @@ function getUserSeatId(this: TableConnector, response: any) {
 function getDealCardsInfo(this: TableConnector, response: any) {
   const result = { userSeats: [], userSeatId: -1, timestamp: 0 }
   const userSeatId = getUserSeatId.call(this, response)
+  const { seats } = getUserSeatInfo.call(this, response)
 
   result.userSeatId = userSeatId
-  result.userSeats = getUserSeatInfo.call(this, response)
+  result.userSeats = seats
   result.timestamp = response.classObj.timestamp
 
   return result
@@ -186,6 +187,7 @@ function getTotalPotInfo(this: TableConnector, response: any) {
 function processStartGame(this: TableConnector, response: any) {
   const gameState: any = { }
   const uiState: any = { }
+  const dealerState: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
@@ -208,19 +210,24 @@ function processStartGame(this: TableConnector, response: any) {
 
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
-  gameState.userSeats = userSeats
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
   gameState.flopState = flopState
   gameState.gameTotalPotAmount = gameTotalPotAmount
+  gameState.userSeats = userSeats.seats
   gameState.timestamp = response.classObj.timestamp
 
   uiState.gamePostBlind = gamePostBlind
   uiState.showPostBlindCheckbox = showPostBlindCheckbox
   uiState.timestamp = response.classObj.timestamp
 
+  dealerState.dealSeatId = dealSeatId
+  dealerState.timestamp = response.classObj.timestamp
+
   this.fireEvent('table-game-state', gameState)
   this.fireEvent('table-ui-state', uiState)
+  this.fireEvent('table-user-seats', userSeats)
+  this.fireEvent('table-set-dealer', dealerState)
 
   // Animation event
 

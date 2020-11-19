@@ -25,10 +25,10 @@ function processUserAutoReserveCancellation(this: TableConnector, response: any)
   const result = { seatId: null, state: null, timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
-  result.state = 'cancel'
+  result.state = 'none'
   result.timestamp = source.timestamp
 
-  this.fireEvent('table-reserved-seat', result)
+  this.fireEvent('table-reserve-seat', result)
 }
 
 function processAutoReserveSeatAction(this: TableConnector, response: any) {
@@ -51,7 +51,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
   result.seatId = this.parseInt(source.tableIndex)
   result.state = 'Reserved'
   result.timestamp = source.timestamp
-
+  // console.log('result', JSON.stringify(result), JSON.stringify(source))
   this.fireEvent('table-reserve-seat', result)
 }
 

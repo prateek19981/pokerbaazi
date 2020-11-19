@@ -190,11 +190,14 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
 function processWinnerDetails(this: TableConnector, response: any) {
   const gameWinner = getWinnerInfo.call(this, response)
+  const collectChips: any = { }
+
+  collectChips.timestamp = response.classObj.timestamp
 
   // Animation event
 
+  this.fireEvent('table-collect-chips', collectChips)
   this.fireEvent('table-winner', gameWinner)
-
 }
 
 export default {

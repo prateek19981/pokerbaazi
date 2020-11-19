@@ -38,6 +38,7 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 function processUserJoinGame(this: TableConnector, response: any) {
   const gameState = { userState: null, userSeatId: null, userSeated: false, timestamp: 0 }
   const uiState = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: 0 }
+  const shiftSeats = { timestamp: 0 }
 
   const joinSeat = getJoinSeatInfo.call(this, response)
   const { userSeatId, userSeated, userState } = getGameStateInfo.call(this, response)
@@ -52,9 +53,14 @@ function processUserJoinGame(this: TableConnector, response: any) {
   uiState.showPostBlindCheckbox = showPostBlindCheckbox
   uiState.timestamp = response.classObj.timestamp
 
+  shiftSeats.timestamp = response.classObj.timestamp
+
   this.fireEvent('table-game-state', gameState)
   this.fireEvent('table-ui-state', uiState)
 
+  // Animation event
+
+  this.fireEvent('table-shift-seats', shiftSeats)
   this.fireEvent('table-join-seat', joinSeat)
 
 }
@@ -68,6 +74,15 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
 async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
+
+  // console.log('', JSON.stringify({
+  //   roomId: this.roomId,
+  //   gameType: this.gameType,
+  //   tempBalance: buyInAmount,
+  //   tableIndex: seatId,
+  //   autoBuyin: autoBuyIn,
+  //   sessionId: session.SESSION_ID,
+  // }))
 
   const response: any = await this.emitAsync(
     'JoinTableRequest', {

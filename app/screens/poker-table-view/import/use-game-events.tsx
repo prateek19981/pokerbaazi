@@ -68,6 +68,12 @@ export const useGameEvents = (table, points, blocks) => {
       return null
     }
 
+    if (event === 'table-user-seats') {
+      // User Badge, Image, Label
+      blocks.playerBadge.current.init(null, params.seats, store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.playerImage.current.init(null, params.seats)
+    }
+
     if (event === 'table-spinner') {
       timerRef.current = play('timeEnding', (params.spinnerInfo.timerTime - 3) * 1000)
 
