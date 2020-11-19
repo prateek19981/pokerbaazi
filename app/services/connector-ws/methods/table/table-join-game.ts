@@ -69,6 +69,15 @@ async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
+  // console.log('', JSON.stringify({
+  //   roomId: this.roomId,
+  //   gameType: this.gameType,
+  //   tempBalance: buyInAmount,
+  //   tableIndex: seatId,
+  //   autoBuyin: autoBuyIn,
+  //   sessionId: session.SESSION_ID,
+  // }))
+
   const response: any = await this.emitAsync(
     'JoinTableRequest', {
       roomId: this.roomId,
