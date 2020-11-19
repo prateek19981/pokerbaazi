@@ -380,7 +380,7 @@ function processInitDetails(this: TableConnector, response: any) {
   const userStatus = getUserStatusInfo.call(this, response)
 
   const {
-    gameShowPostBlind,
+    gamePostBlind,
     showPostBlindCheckbox
   } = getPostBlindInfo.call(this, response)
 
@@ -428,7 +428,7 @@ function processInitDetails(this: TableConnector, response: any) {
 
   // UI states
 
-  uiState.gameShowPostBlind = gameShowPostBlind
+  uiState.gamePostBlind = gamePostBlind
   uiState.showPostBlindCheckbox = showPostBlindCheckbox
   uiState.userTurnOptions = userTurnOptions
   uiState.userAdvanceTurnOptions = userAdvanceTurnOptions

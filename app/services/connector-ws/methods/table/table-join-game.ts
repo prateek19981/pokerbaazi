@@ -37,18 +37,18 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 
 function processUserJoinGame(this: TableConnector, response: any) {
   const gameState = { userState: null, userSeatId: null, userSeated: false, timestamp: 0 }
-  const uiState = { gameShowPostBlind: false, showPostBlindCheckbox: false, timestamp: 0 }
+  const uiState = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: 0 }
 
   const joinSeat = getJoinSeatInfo.call(this, response)
   const { userSeatId, userSeated, userState } = getGameStateInfo.call(this, response)
-  const { gameShowPostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
+  const { gamePostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
 
   gameState.userSeatId = userSeatId
   gameState.userSeated = userSeated
   gameState.userState = userState
   gameState.timestamp = response.classObj.timestamp
 
-  uiState.gameShowPostBlind = gameShowPostBlind
+  uiState.gamePostBlind = gamePostBlind
   uiState.showPostBlindCheckbox = showPostBlindCheckbox
   uiState.timestamp = response.classObj.timestamp
 

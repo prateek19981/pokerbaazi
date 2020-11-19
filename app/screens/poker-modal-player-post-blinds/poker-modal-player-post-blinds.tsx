@@ -46,7 +46,6 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
 
   const onPostBlindPress = useCallback(() => {
     table.c.setWaitForBigBlindState(!isChecked, table.seatId)
-    table.setPostBlindStatus(1)
     setChecked(!isChecked)
   }, [isChecked])
 

@@ -266,6 +266,8 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
               } catch (e) {
                 // Remove below replacement once it is fixed on backend, backend team has been informed.
                 data = data.replace(',', '')
+                try { data = JSON.parse(data) } catch (err) {}
+                if (!data.classObj) data.classObj = {}
               }
               if (data.classObj) {
                 data.classObj.timestamp = Date.now()

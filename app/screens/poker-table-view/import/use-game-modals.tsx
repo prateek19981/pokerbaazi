@@ -26,7 +26,7 @@ export const useGameModals = function(table) {
     userAdvanceTurnOptions,
     currentBetAmount,
     showPostBlindCheckbox,
-    gameShowPostBlind,
+    gamePostBlind,
     waitingListDetails,
     userState
   } = table
@@ -130,11 +130,11 @@ export const useGameModals = function(table) {
 
   useEffect(() => {
     if (userSeated && showPostBlindCheckbox && !userInGame) {
-      showPostBlinds(gameShowPostBlind)
+      showPostBlinds(gamePostBlind)
     } else {
       hidePostBlinds()
     }
-  }, [showPostBlindCheckbox, gameShowPostBlind, userInGame, userSeated])
+  }, [showPostBlindCheckbox, gamePostBlind, userInGame, userSeated])
 
   useEffect(() => {
     if (userTurnOptions && userSeatId === turnSeatId && !isFolded) {
