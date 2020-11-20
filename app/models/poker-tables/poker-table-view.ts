@@ -477,15 +477,22 @@ const pokerTableUpdateMain = (self) => ({
 
       if (self.userInGame) {
         const userPosition = self.userSeats.findIndex(user => user.seatId === self.userSeatId)
-        self.userSeats[userPosition].cards = []
+        const seats = [...self.userSeats]
+        seats[userPosition].cards = []
+        self.userSeats = [...seats]
       }
+
     } else if (event === 'table-bet-chips') {
+
       if (params.betChipsInfo) {
         const user = params.betChipsInfo.find(user => user.seatId === self.userSeatId)
         if (user) self.currentBetAmount = user.amount
       }
+
     } else if (event === 'table-collect-chips') {
+
       self.currentBetAmount = 0
+
     }
 
     // if (event === 'table-ui') {
@@ -624,7 +631,8 @@ const pokerTableViews = (self) => ({
   },
 
   get tableTabCards() {
-    return self.userInGame ? self.userSeats.find(user => user.seatId === self.userSeatId)?.cards : null
+    const userCards = self.userSeats.find(user => user.seatId === self.userSeatId)?.cards || []
+    return self.userInGame && userCards.length ? userCards : null
   },
 
   get tableTabTimer() {
