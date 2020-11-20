@@ -85,6 +85,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           ms,
           abort,
           point,
+          isHide: false,
           progress,
           s1: {
             transform: [{ translateY: s1 }],
@@ -118,7 +119,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
 
     const hide = () => {
       const meta = metadata[toggleRef.current]
-      if (meta) {
+      if (meta && !meta.isHide) {
+        meta.isHide = true
         animationRequests.create('hide', () => {
           Animated.timing(meta.abort, {
             toValue: 1,
@@ -138,17 +140,13 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     const show = (time = 0, userPositionId = 0, seconds = 0) => {
       const durationShow = seconds * 1000
       onShowAnimationStart && onShowAnimationStart()
-      if (userPositionId !== positionId.current) {
-        hide()
-        toggleRef.current = 1 - toggleRef.current
-        shiftPoint(userPositionId)
-      } else {
-        metadata[toggleRef.current] && metadata[toggleRef.current].progress.setValue(0.01)
-      }
-
+      !metadata[toggleRef.current].isHide && hide()
+      toggleRef.current = 1 - toggleRef.current
+      shiftPoint(userPositionId)
       const meta = metadata[toggleRef.current]
-
+     
       if (meta) {
+        meta.isHide = false
         animationRequests.create('show', () => {
           meta.ms.setValue(durationShow)
           if (isNumber(time) && time < durationShow) {
