@@ -88,8 +88,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // before DOM stops being unavailable and this results in an exception.
       table.c.detachEventHandler()
 
-      // Disconnect table socket
-      table.c.disconnect()
+      // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
+      // live reloads. Therefore, invalidating socket connection.
+      // table.c.disconnect()
 
     }
 
@@ -106,7 +107,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 01 - Connecting game table socket
       if (!table.connected && !table.initialized) {
 
-        console.log('PokerTableView - 01 - Connecting game table socket: ', table.roomId)
+        console.log('PokerTableView - 01 - Connecting game table socket, roomId: ', table.roomId)
 
         await table.connect()
 
@@ -115,7 +116,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 02 - Initializing game table
       else if (table.connected && !table.initialized) {
 
-        console.log('PokerTableView - 02 - Initializing game table: ', table.roomId)
+        console.log('PokerTableView - 02 - Initializing game table, roomId: ', table.roomId)
 
         await table.initialize()
 
@@ -124,7 +125,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 03 - Initializing game points
       else if (table.connected && table.initialized && !table.pointsReady && !table.spawnBlocks) {
 
-        console.log('PokerTableView - 03 - Initializing game points: ', table.roomId)
+        console.log('PokerTableView - 03 - Initializing game points, roomId: ', table.roomId)
 
         // Initialize points and blocks.
         points.initialize(table.gameNumberOfSeats, table.gameNumberOfCards, PERIMETER_POINTS_COUNT)
@@ -149,7 +150,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 04 - Rendering animation blocks
       else if (table.connected && table.initialized && table.pointsReady && !table.spawnBlocks) {
 
-        console.log('PokerTableView - 04 - Rendering animation blocks: ', table.roomId)
+        console.log('PokerTableView - 04 - Rendering animation blocks, roomId: ', table.roomId)
 
         // Triggers a re-render during which animation blocks
         // will be rendered and inserted into the DOM.
@@ -160,7 +161,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 05 - Everything's ready...
       else if (table.connected && table.initialized && table.pointsReady && table.spawnBlocks) {
 
-        console.log('PokerTableView - 05 - Everything\'s ready: ', table.roomId)
+        console.log('PokerTableView - 05 - Everything\'s ready, roomId: ', table.roomId)
 
         blocks.showBlocks()
 

@@ -91,7 +91,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     useCallback(() => {
       (async () => {
         const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-        console.log('PokerTableMain - OPENING TABLES: ', openTableIds.map(id => id.roomId).join(', '))
+        console.log('PokerTableMain - OPENING TABLES, roomIds: ', props.route.params.openTableIds)
         if (openTableIds.length) {
           const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
           await Promise.all(openTablePromises) // Wait till all tables open

@@ -13,7 +13,7 @@ export const useGameEvents = (table, points, blocks) => {
     return setTimeout(async () => {
       try {
         if (table.isAudible && !store.isAppMinimized) {
-          console.log('Playing sound: ', table.id, sound, table.isAudible)
+          // console.log('Playing sound: ', table.id, sound, table.isAudible)
           await AudioPlayer.playSound(sound)
         }
       } catch (err) {

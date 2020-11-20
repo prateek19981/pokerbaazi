@@ -320,7 +320,7 @@ const pokerTableModelHooks = (self) => ({
 
   afterAttach: flow(function*() {
 
-    console.log('PokerTableView::afterAttach: ', self.roomId)
+    console.log('PokerTableView::afterAttach, roomId: ', self.roomId)
 
     self.connector = self.env.getTableConnector(
       self.gameType,
@@ -353,11 +353,11 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   beforeDetach: flow(function*() {
-    console.log('PokerTableView::beforeDetach: ', self.roomId)
+    console.log('PokerTableView::beforeDetach, roomId: ', self.roomId)
   }),
 
   beforeDestroy: flow(function*() {
-    console.log('PokerTableView::beforeDestroy: ', self.roomId)
+    console.log('PokerTableView::beforeDestroy, roomId: ', self.roomId)
   }),
 
   connect: flow(function*() {
@@ -513,7 +513,10 @@ const pokerTableUpdateModal = (self) => ({
       // Note that table quit request is returning a corrupt JSON,
       // so we need to wrap this into a try/catch. Issue has been
       // reported to the backend team.
-      try { yield self.c.quit() } catch (err) {}
+      try {
+        yield self.c.quit()
+        self.c.disconnect() // IMPORTANT! This is the only place where we disconnect.
+      } catch (err) {}
     }
 
   }),
