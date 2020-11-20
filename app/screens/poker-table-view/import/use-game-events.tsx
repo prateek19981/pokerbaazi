@@ -73,7 +73,6 @@ export const useGameEvents = (table, points, blocks) => {
       // User Badge, Image, Label
       blocks.playerBadge.current.init(null, params.seats, store.PokerTables.isBBSelected, table.bigBlind)
       blocks.playerImage.current.init(null, params.seats)
-      console.log(params)
     }
 
     if (event === 'table-spinner') {

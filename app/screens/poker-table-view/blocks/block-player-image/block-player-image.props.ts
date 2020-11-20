@@ -13,7 +13,7 @@ export interface BlockPlayerImageRef {
     show: (time: number, userInfo: UserInfo) => void
     clean: (time: number) => void
     hide: (time: number, seatId: number) => void
-    status: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'waitForBB') => void
+    status: (time: number, seatId: number, status: 'sitOut' | 'disconnected' | 'fold' | 'waitingForBlinds') => void
 }
 
 interface Duration {

@@ -12,12 +12,12 @@ function processTopUpDetails(this: TableConnector, response: any) {
 
 function processAutoTopUpDetails(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { topUpMessage: null, timestamp: 0 }
+  const gameState = { topUpMessage: null, timestamp: 0 }
 
-  result.topUpMessage = this.parseString(source.message)
-  result.timestamp = response.classObj.timestamp
+  gameState.topUpMessage = this.parseString(source.message)
+  gameState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-game-state', result)
+  this.fireEvent('table-state-update', gameState)
 }
 
 async function topUpUserChips(this: TableConnector, topUpAmount) {

@@ -17,7 +17,7 @@ function getCardSuit(this: TableConnector, suit: string) {
 
 function getUserCaption(this: TableConnector, user: any) {
   if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
-    return 'waitForBB'
+    return 'waitingForBlinds'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
   } else if (this.parseBool(user.isSitOut)) {
@@ -201,12 +201,12 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-game-state', gameState)
+  this.fireEvent('table-state-update', gameState)
   this.fireEvent('table-user-seats', userSeats)
-  this.fireEvent('table-set-dealer', dealerState)
 
   // Animation event
 
+  this.fireEvent('table-set-dealer', dealerState)
   this.fireEvent('table-deal-cards', dealCards)
   this.fireEvent('table-bet-chips', betChips)
   this.fireEvent('table-total-pot', totalPot)

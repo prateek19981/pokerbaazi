@@ -2,18 +2,18 @@ import { TableConnector } from '../../connector'
 
 function processLeaveSeat(this: TableConnector, response: any) {
   const source = response.classObj
-  const gameState = { userInGame: false, userSeated: false, userSeatId: null, timestamp: 0, }
+  const gameState: any = { }
   const freeSeat = { removeSeat: { seatId: null }, timestamp: 0 }
-
-  freeSeat.removeSeat.seatId = this.parseInt(source.tableIndex)
-  freeSeat.timestamp = source.timestamp
 
   gameState.userInGame = false
   gameState.userSeated = false
   gameState.userSeatId = null
   gameState.timestamp = source.timestamp
 
-  this.fireEvent('table-game-state', gameState)
+  freeSeat.removeSeat.seatId = this.parseInt(source.tableIndex)
+  freeSeat.timestamp = source.timestamp
+
+  this.fireEvent('table-state-update', gameState)
 
   // Animation event
 

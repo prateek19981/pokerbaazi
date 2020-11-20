@@ -46,7 +46,7 @@ const labels = [{
 },
 {
   title: 'Waiting for Blinds',
-  value: 'WaitingForBlinds',
+  value: 'waitingForBlinds',
   black: true
 },
 {
@@ -56,10 +56,6 @@ const labels = [{
 }, {
   title: 'Disconnect Time',
   value: 'disconnected',
-  black: true
-}, {
-  title: 'Waiting for Blind',
-  value: 'waitForBB',
   black: true
 }]
 
@@ -208,8 +204,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       check: new Animated.Value(0),
       extraTime: new Animated.Value(0),
       disconnected: new Animated.Value(0),
-      waitForBB: new Animated.Value(0),
-      WaitingForBlinds: new Animated.Value(0),
+      waitingForBlinds: new Animated.Value(0),
       Reserved: new Animated.Value(0),
     }
     const nameRef = { current: null }

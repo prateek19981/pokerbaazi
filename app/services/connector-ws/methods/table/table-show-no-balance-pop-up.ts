@@ -1,12 +1,12 @@
 import { TableConnector } from '../../connector'
 
 function processBurstPopup(this: TableConnector, response: any) {
-  const result: any = { }
+  const gameState: any = { }
 
-  result.gameShowRebuy = true
-  result.timestamp = response.classObj.timestamp
+  gameState.gameShowRebuy = true
+  gameState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-game-state', result)
+  this.fireEvent('table-state-update', gameState)
 }
 
 async function showNoBalancePopUp(this: TableConnector) {
