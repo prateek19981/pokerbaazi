@@ -435,8 +435,6 @@ const pokerTableUpdateMain = (self) => ({
     } else if (event === 'table-winner') {
 
       const { userCards } = params
-      self.userTurnOptions = null
-      self.userAdvanceTurnOptions = null
       if (userCards.length) {
         userCards.forEach(cardsInfo => {
           self.userSeats.forEach((user, index) => {
@@ -471,10 +469,12 @@ const pokerTableUpdateMain = (self) => ({
       self.userSeats.splice(userPosition)
 
     } else if (event === 'table-reset') {
+
       if (self.userInGame) {
         const userPosition = self.userSeats.findIndex(user => user.seatId === self.userSeatId)
         self.userSeats[userPosition].cards = []
       }
+
     }
 
     // if (event === 'table-ui') {
@@ -508,12 +508,6 @@ const pokerTableUpdateModal = (self) => ({
     return data
   }),
 
-  topUpUserChips: flow(function*(topUpAmount: number) {
-    const data = yield self.c.topUpUserChips(topUpAmount)
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-    return data
-  }),
-
   getGameHandHistory: flow(function*() {
     const data = yield self.c.getGameHandHistory()
     Object.keys(data).forEach(key => { self[key] = data[key] })
@@ -536,6 +530,10 @@ const pokerTableUpdateModal = (self) => ({
     const data = yield self.c.updatePlayerNotes(username, note, color)
     Object.keys(data).forEach(key => { self[key] = data[key] })
     return data
+  }),
+
+  topUpUserChips: flow(function*(topUpAmount: number) {
+    yield self.c.topUpUserChips(topUpAmount)
   }),
 
   sendChatMessage: flow(function*(msg: string) {

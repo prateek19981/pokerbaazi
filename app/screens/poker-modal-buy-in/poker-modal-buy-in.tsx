@@ -10,7 +10,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
   const isVisible = store.PokerTables.showBuyIn.isVisible
   const timer = useRef(null)
   const joinGameInPressed = useRef<boolean>(false)
-  const { gameBigBlind, gameSmallBlind, gameTitle, reserveSeatTimer, reservedSeatId } = table || {}
+  const { gameBigBlind, gameSmallBlind, gameTitle, reserveSeatTimer, reservedSeatId, reserveSeatMessage } = table || {}
 
   const resetTimer = useRef(() => {
     buyInModalRef.current.setCountDown(0)
@@ -21,7 +21,6 @@ const PokerModalBuyInInternal: Component = observer(() => {
   const unReserveSeat = useCallback(async () => {
     if (!joinGameInPressed.current) {
       store.PokerTables.setShowBuyIn({ isVisible: false })
-      table.setReserveSeatMessage('')
       await table.c.reserveSeat(reservedSeatId, false)
     }
   }, [table])
@@ -72,7 +71,6 @@ const PokerModalBuyInInternal: Component = observer(() => {
           if (store.PokerTables.showBuyIn.seatId >= 0) {
             joinGameInPressed.current = false
             buyInModalRef.current.setIsLoading(true)
-            table.setReserveSeatMessage('')
             await table.c.reserveSeat(store.PokerTables.showBuyIn.seatId, true)
           }
         } else {
@@ -84,18 +82,17 @@ const PokerModalBuyInInternal: Component = observer(() => {
   }, [isVisible])
 
   useEffect(() => {
-    if (reserveSeatTimer) {
+    if (reserveSeatTimer || reserveSeatMessage) {
       if (table.reservedSeatId >= 0) {
         buyInModalRef.current.show()
         joinGameInPressed.current = false
-        table.setReserveSeatMessage('')
         updateModalUI(table)
       }
     } else {
       resetTimer()
       buyInModalRef.current.hide()
     }
-  }, [reserveSeatTimer])
+  }, [reserveSeatTimer, reserveSeatMessage])
 
   useEffect(() => {
     return () => resetTimer()

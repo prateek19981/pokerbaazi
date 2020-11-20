@@ -8,18 +8,22 @@ function processTopUpDetails(this: TableConnector, response: any) {
   result.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-top-up-chips', result)
-
-  return result
 }
 
 function processAutoTopUpDetails(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const source = response.classObj
-  const gameState = { topUpMessage: null, timestamp: 0 }
 
-  gameState.topUpMessage = this.parseString(source.message)
-  gameState.timestamp = response.classObj.timestamp
+  if (this.parseInt(source.userId) === session.USER_ID) {
+    const gameState = { topUpMessage: null, timestamp: 0 }
 
-  this.fireEvent('table-top-up-chips', gameState)
+    gameState.topUpMessage = this.parseString(source.message)
+    gameState.timestamp = response.classObj.timestamp
+
+    this.fireEvent('table-top-up-chips', gameState)
+  }
 }
 
 async function topUpUserChips(this: TableConnector, topUpAmount) {
