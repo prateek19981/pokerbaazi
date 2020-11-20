@@ -17,7 +17,7 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 
 function processUserSitAction(this: TableConnector, response: any) {
   const source = response.classObj
-  const uiState = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: 0 }
+  const gameState = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: 0 }
   const userState = { seatId: null, state: null, timestamp: 0 }
 
   const { gamePostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
@@ -28,11 +28,11 @@ function processUserSitAction(this: TableConnector, response: any) {
 
   // gameState.userInGame = false // FIXME: isPlaying will be false when we chooses to sit out.
 
-  uiState.gamePostBlind = gamePostBlind
-  uiState.showPostBlindCheckbox = showPostBlindCheckbox
-  uiState.timestamp = source.timestamp
+  gameState.gamePostBlind = gamePostBlind
+  gameState.showPostBlindCheckbox = showPostBlindCheckbox
+  gameState.timestamp = source.timestamp
 
-  this.fireEvent('table-ui-state', uiState)
+  this.fireEvent('table-state-update', gameState)
   this.fireEvent('table-user-sit-out', userState)
 }
 

@@ -469,13 +469,18 @@ const pokerTableUpdateMain = (self) => ({
       const userPosition = self.userSeats.findIndex(user => user.seatId === params.removeSeat.seatId)
       self.userSeats.splice(userPosition)
 
+    } else if (event === 'table-reset') {
+      if (self.userInGame) {
+        const userPosition = self.userSeats.findIndex(user => user.seatId === self.userSeatId)
+        self.userSeats[userPosition].cards = []
+      }
     }
 
-    if (event === 'table-ui') {
-
-      // Update game-table UI flags and values
-
-    }
+    // if (event === 'table-ui') {
+    //
+    //   // Update game-table UI flags and values
+    //
+    // }
 
   },
 
@@ -540,6 +545,10 @@ const pokerTableUpdateModal = (self) => ({
     yield self.c.joinGame(seatId, buyInAmount, extraParam)
   }),
 
+  setGamePostBlind: (value: boolean) => {
+    self.gamePostBlind = value
+  },
+
 })
 
 const fixedMin = 0
@@ -582,6 +591,7 @@ const pokerTableRaiseActions = self => ({
   },
 
 })
+
 const pokerTableViews = (self) => ({
 
   get c(): TableConnector {
@@ -609,7 +619,7 @@ const pokerTableViews = (self) => ({
   },
 
   get tableTabTimer() {
-    return self.userInGame && self.userSeatId === self.turnSeatId
+    return self.userInGame ? self.userSeatId === self.turnSeatId : null
   },
 
   get gameTitle() {

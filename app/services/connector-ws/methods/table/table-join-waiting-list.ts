@@ -5,6 +5,7 @@ function processWaitingList(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
+  const gameState: any = { }
   const waitingListDetails: any = { }
 
   waitingListDetails.usersCount = source.waitingListUserId.length
@@ -12,12 +13,10 @@ function processWaitingList(this: TableConnector, response: any) {
   waitingListDetails.showCheckbox = this.parseBool(source.waitingListButton)
   waitingListDetails.joined = waitingListDetails.userPosition >= 0
 
-  const result = {
-    waitingListDetails,
-    timestamp: source.timestamp
-  }
+  gameState.waitingListDetails = waitingListDetails
+  gameState.timestamp = source.timestamp
 
-  this.fireEvent('table-game-state', result)
+  this.fireEvent('table-state-update', gameState)
 }
 
 async function joinWaitingList(this: TableConnector, add) {

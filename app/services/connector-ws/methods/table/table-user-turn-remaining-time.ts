@@ -112,7 +112,6 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
   // Exception: This is the exception where we have a condititon to limit number of responses from the server.
   if (this.parseInt(source.totalTimerValue) === this.parseInt(source.timeCounter)) {
     const gameState: any = { }
-    const uiState: any = { }
 
     const gameSpinner = getSpinnerInfo.call(this, response)
     const userTurnOptions = getTurnInfo.call(this, response)
@@ -120,19 +119,12 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     const turnSeatId = this.parseInt(source.tableIndex)
     const userStatus = getUserStatusInfo.call(this, response)
 
-    // Game state
-
     gameState.turnSeatId = turnSeatId
+    gameState.userTurnOptions = userTurnOptions
+    gameState.userAdvanceTurnOptions = userAdvanceTurnOptions
     gameState.timestamp = source.timestamp
 
-    // UI state
-
-    uiState.userTurnOptions = userTurnOptions
-    uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
-    uiState.timestamp = source.timestamp
-
-    this.fireEvent('table-game-state', gameState)
-    this.fireEvent('table-ui-state', uiState)
+    this.fireEvent('table-state-update', gameState)
 
     // Animation events
 

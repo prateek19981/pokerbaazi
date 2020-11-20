@@ -73,7 +73,7 @@ export const useGameModals = function(table) {
   }).current
 
   const showPostBlinds = useRef((postBlindStatus) => {
-    userPostBlinds.current && userPostBlinds.current.setChecked(postBlindStatus === 2)
+    userPostBlinds.current && userPostBlinds.current.setChecked(postBlindStatus)
     userPostBlinds.current && userPostBlinds.current.show()
 
   }).current

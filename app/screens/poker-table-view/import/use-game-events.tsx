@@ -73,7 +73,6 @@ export const useGameEvents = (table, points, blocks) => {
       // User Badge, Image, Label
       blocks.playerBadge.current.init(null, params.seats, store.PokerTables.isBBSelected, table.bigBlind)
       blocks.playerImage.current.init(null, params.seats)
-      console.log(params)
     }
 
     else if (event === 'table-spinner') {
@@ -204,7 +203,7 @@ export const useGameEvents = (table, points, blocks) => {
       clearTimeout(timerRef.current)
     }
 
-    else if (event === 'table-topup-chips') {
+    else if (event === 'table-top-up-chips') {
       Alert.alert('Top up', `${params.topUpMessage}`)
     }
 

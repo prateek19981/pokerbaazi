@@ -6,7 +6,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
   result.userSeatId = this.parseInt(source.tableIndex)
   result.userSeated = true
-  result.userState = 'waitForBB'
+  result.userState = 'waitingForBlinds'
   // result.ritCheckBox = this.parseBool(source.ritCheckBox)
 
   return result
@@ -17,7 +17,7 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
   const result: any = { joinSeat: { }, timestamp: 0 }
 
   result.joinSeat.seatId = this.parseInt(source.tableIndex)
-  result.joinSeat.state = 'waitForBB' // FIXME: 'waitForBB' caption only for cash games not for tournaments.
+  result.joinSeat.state = 'waitingForBlinds' // FIXME: 'waitingForBlinds' caption only for cash games not for tournaments.
   result.joinSeat.stake = this.parseInt(source.tempBetBalance)
   result.joinSeat.username = this.parseString(source.userName)
   result.joinSeat.userId = this.parseInt(source.userId)
@@ -36,8 +36,7 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 }
 
 function processUserJoinGame(this: TableConnector, response: any) {
-  const gameState = { userState: null, userSeatId: null, userSeated: false, timestamp: 0 }
-  const uiState = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: 0 }
+  const gameState: any = { }
   const shiftSeats = { timestamp: 0 }
 
   const joinSeat = getJoinSeatInfo.call(this, response)
@@ -47,16 +46,13 @@ function processUserJoinGame(this: TableConnector, response: any) {
   gameState.userSeatId = userSeatId
   gameState.userSeated = userSeated
   gameState.userState = userState
+  gameState.gamePostBlind = gamePostBlind
+  gameState.showPostBlindCheckbox = showPostBlindCheckbox
   gameState.timestamp = response.classObj.timestamp
-
-  uiState.gamePostBlind = gamePostBlind
-  uiState.showPostBlindCheckbox = showPostBlindCheckbox
-  uiState.timestamp = response.classObj.timestamp
 
   shiftSeats.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-game-state', gameState)
-  this.fireEvent('table-ui-state', uiState)
+  this.fireEvent('table-state-update', gameState)
 
   // Animation event
 

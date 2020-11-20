@@ -41,7 +41,7 @@ function getCardSuit(this: TableConnector, suit: string) {
 
 function getUserCaption(this: TableConnector, user: any) {
   if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
-    return 'waitForBB'
+    return 'waitingForBlinds'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
   } else if (this.parseBool(user.isSitOut)) {
@@ -186,7 +186,6 @@ function getTotalPotInfo(this: TableConnector, response: any) {
 
 function processStartGame(this: TableConnector, response: any) {
   const gameState: any = { }
-  const uiState: any = { }
   const dealerState: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
@@ -215,17 +214,14 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.flopState = flopState
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.userSeats = userSeats.seats
+  gameState.gamePostBlind = gamePostBlind
+  gameState.showPostBlindCheckbox = showPostBlindCheckbox
   gameState.timestamp = response.classObj.timestamp
-
-  uiState.gamePostBlind = gamePostBlind
-  uiState.showPostBlindCheckbox = showPostBlindCheckbox
-  uiState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-game-state', gameState)
-  this.fireEvent('table-ui-state', uiState)
+  this.fireEvent('table-state-update', gameState)
   this.fireEvent('table-user-seats', userSeats)
   this.fireEvent('table-set-dealer', dealerState)
 

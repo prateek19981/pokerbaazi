@@ -34,7 +34,7 @@ function processUserBackAction(this: TableConnector, response: any) {
   gameState.showPostBlindCheckbox = showPostBlindCheckbox
   gameState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-game-state', gameState)
+  this.fireEvent('table-state-update', gameState)
 
   // Animation event
 

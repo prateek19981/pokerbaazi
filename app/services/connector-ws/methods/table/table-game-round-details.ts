@@ -74,7 +74,6 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
 
 function processRoundDetails(this: TableConnector, response: any) {
   const gameState: any = { }
-  const uiState: any = { }
   const collectChips: any = { }
 
   const gamePots = getSplitPotsInfo.call(this, response)
@@ -84,15 +83,12 @@ function processRoundDetails(this: TableConnector, response: any) {
 
   gameState.flopState = flopState
   gameState.openCards = openCards // FIXME: Do we need this in model also?
+  gameState.handStrength = handStrength
   gameState.timestamp = response.classObj.timestamp
-
-  uiState.handStrength = handStrength
-  uiState.timestamp = response.classObj.timestamp
 
   collectChips.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-game-state', gameState)
-  this.fireEvent('table-ui', uiState)
+  this.fireEvent('table-state-update', gameState)
 
   // Animation events
 
