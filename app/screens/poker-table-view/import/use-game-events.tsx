@@ -211,8 +211,13 @@ export const useGameEvents = (table, points, blocks) => {
     // console.log(event, params)
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
+  const stopEvents = useCallback(() => {
+    clearTimeout(timerRef.current)
+  }, [])
+
   return {
-    handleMain
+    handleMain,
+    stopEvents,
   }
 
 }

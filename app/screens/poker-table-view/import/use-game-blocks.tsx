@@ -51,23 +51,19 @@ export const useGameBlocks = (table, points) => {
   }, [table.allSeatsInfo])
 
   const showBlocks = () => {
-    return new Promise((resolve, reject) => {
-      Animated.timing(visible, {
-        toValue: 1,
-        duration: FADE_DURATION,
-        useNativeDriver: true,
-      }).start(resolve)
-    })
+    Animated.timing(visible, {
+      toValue: 1,
+      duration: FADE_DURATION,
+      useNativeDriver: true,
+    }).start()
   }
 
   const hideBlocks = () => {
-    return new Promise((resolve, reject) => {
-      Animated.timing(visible, {
-        toValue: 0,
-        duration: FADE_DURATION,
-        useNativeDriver: true,
-      }).start(resolve)
-    })
+    Animated.timing(visible, {
+      toValue: 0,
+      duration: FADE_DURATION,
+      useNativeDriver: true,
+    }).start()
   }
 
   const cachedBlocks = useMemo(() => {

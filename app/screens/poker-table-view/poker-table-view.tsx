@@ -76,8 +76,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       console.log('PokerTableView - Unmounting')
 
+      // Stop events so that it terminates gracefully
+      events.stopEvents()
+
       // Hide animation blocks (user feedback first of all)
-      await blocks.hideBlocks()
+      blocks.hideBlocks()
 
       // When our game table screen unmounts, we should stop event handling ASAP,
       // before DOM stops being unavailable and this results in an exception.
@@ -157,7 +160,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         console.log('PokerTableView - 05 - Everything\'s ready: ', table.roomId)
 
-        await blocks.showBlocks()
+        blocks.showBlocks()
 
         // Hide blocker and GO!
         table.setHideBlocker(true)
