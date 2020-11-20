@@ -434,7 +434,8 @@ const pokerTableUpdateMain = (self) => ({
     } else if (event === 'table-winner') {
 
       const { userCards } = params
-
+      self.userTurnOptions = null
+      self.userAdvanceTurnOptions = null
       if (userCards.length) {
         userCards.forEach(cardsInfo => {
           self.userSeats.forEach((user, index) => {
