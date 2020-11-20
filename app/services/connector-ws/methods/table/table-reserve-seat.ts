@@ -1,5 +1,7 @@
 import { TableConnector } from '../../connector'
 
+let peviousReserveSeatTimer = -1
+
 // function getReservedSeatDetails(this: TableConnector, response: any) {
 //   const lobbyConnector = this.getLobbyConnector()
 //   const session = lobbyConnector.getSession()
@@ -41,10 +43,14 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
   if (this.parseInt(source.userId) === session.USER_ID) {
     result.reserveSeatMessage = this.parseString(source.message)
     result.userStake = this.parseInt(source.balance)
-    result.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
     result.gameMinBuyIn = this.parseFloat(source.minBuyIn)
     result.gameMaxBuyIn = this.parseFloat(source.maxBuyIn)
     result.reservedSeatId = this.parseInt(source.tableIndex)
+
+    if (!source.calledFromWaitList) {
+      result.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
+    }
+
     result.timestamp = this.parseInt(source.timestamp)
   }
 
@@ -55,25 +61,23 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
   this.fireEvent('table-reserve-seat', result)
 }
 
-// function processAutoUserReservedTimerAction(this: TableConnector, response: any) {
-//   const source = response.classObj
-//   const result: any = { }
-//
-//   if (source.calledFromWaitList) {
-//     result.reserveSeatMessage = this.parseString(source.message)
-//     result.userStake = this.parseInt(source.balance)
-//     result.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
-//     if (source.minBuyIn) { result.gameMinBuyIn = this.parseInt(source.minBuyIn) }
-//     if (source.maxBuyIn) { result.gameMaxBuyIn = this.parseInt(source.maxBuyIn) }
-//     result.reservedSeatId = this.parseInt(source.tableIndex)
-//     result.timestamp = this.parseInt(source.timestamp)
-//
-//     if (result.reserveSeatTimer >= peviousReserveSeatTimer) {
-//       peviousReserveSeatTimer = result.reserveSeatTimer
-//       this.fireEvent('table-reserve-seat-timer', result)
-//     }
-//   }
-// }
+function processAutoUserReservedTimerAction(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const source = response.classObj
+  const gameState: any = { }
+
+  if (source.calledFromWaitList && this.parseInt(source.userId) === session.USER_ID) {
+    gameState.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
+    gameState.timestamp = source.timestamp
+
+    if (gameState.reserveSeatTimer >= peviousReserveSeatTimer) {
+      peviousReserveSeatTimer = gameState.reserveSeatTimer
+      this.fireEvent('table-state-update', gameState)
+    }
+  }
+}
 
 async function reserveSeat(this: TableConnector, seatId, reserve) {
 
@@ -99,9 +103,9 @@ export default {
   }, {
     triggerAction: 'UserSeatActionResponse:reservedcancelaction',
     processMethod: processUserAutoReserveCancellation
+  },
+  {
+    triggerAction: 'UserSeatActionResponse:reservedtimeraction',
+    processMethod: processAutoUserReservedTimerAction
   }]
-  // {
-  //   triggerAction: 'UserSeatActionResponse:reservedtimeraction',
-  //   processMethod: processAutoUserReservedTimerAction
-  // }
 }
