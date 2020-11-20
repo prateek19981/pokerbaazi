@@ -203,7 +203,7 @@ export const useGameEvents = (table, points, blocks) => {
       clearTimeout(timerRef.current)
     }
 
-    else if (event === 'table-topup-chips') {
+    else if (event === 'table-top-up-chips') {
       Alert.alert('Top up', `${params.topUpMessage}`)
     }
 
