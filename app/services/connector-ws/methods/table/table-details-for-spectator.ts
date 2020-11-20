@@ -183,7 +183,6 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const totalPot = getTotalPotInfo.call(this, response)
 
   const {
-    userSeated,
     userInGame,
     userSeatId,
     flopState,

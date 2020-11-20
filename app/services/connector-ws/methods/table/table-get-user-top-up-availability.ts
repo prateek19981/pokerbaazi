@@ -43,6 +43,7 @@ async function getUserTopUpAvailability(this: TableConnector, seatId, override) 
       sessionId: session.SESSION_ID,
     }
   )
+
   return processTopUpAvailability.call(this, response)
 }
 
