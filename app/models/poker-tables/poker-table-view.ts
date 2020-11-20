@@ -576,7 +576,7 @@ const pokerTableRaiseActions = self => ({
     if (self.flopState === 'preFlop') {
       self.setRaiseValue(preFlopLabels[index] * self.gameBigBlind)
     } else {
-      self.setRaiseValue((postFlopLabels[index] / 100) * self.totalPotAmount)
+      self.setRaiseValue((postFlopLabels[index] / 100) * self.gameTotalPotAmount)
     }
   },
 
