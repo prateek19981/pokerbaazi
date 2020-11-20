@@ -1,7 +1,5 @@
 import { TableConnector } from '../../connector'
 
-// FIXME: Does this request even send any response?
-
 async function setWaitForBigBlindTurn(this: TableConnector, bbTarget) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()

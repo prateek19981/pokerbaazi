@@ -41,7 +41,10 @@ export const styles = StyleSheet.create({
 
   FlatListItemContainer: {
     flexDirection: 'row',
-    margin: 20 * Device.tableScale,
+    marginLeft: 10 * Device.tableScale,
+    marginRight: 10 * Device.tableScale,
+    marginTop: 20 * Device.tableScale,
+    marginBottom: 20 * Device.tableScale,
   } as ViewStyle,
 
   OpponentChatContainer: {
@@ -81,11 +84,12 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   BalloonSelf: {
-    width: 250 * Device.tableScale,
+    width: 240 * Device.tableScale,
     paddingHorizontal: 15 * Device.tableScale,
     paddingTop: 10 * Device.tableScale,
     paddingBottom: 15 * Device.tableScale,
-    borderBottomLeftRadius: 15 * Device.tableScale,
+    marginLeft: 10 * Device.tableScale,
+    borderBottomRightRadius: 15 * Device.tableScale,
     borderTopLeftRadius: 15 * Device.tableScale,
     borderTopRightRadius: 15 * Device.tableScale,
   },

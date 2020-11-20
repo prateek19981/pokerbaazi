@@ -27,6 +27,7 @@ export const useGameModals = function(table) {
     currentBetAmount,
     showPostBlindCheckbox,
     gamePostBlind,
+    userSeats,
     waitingListDetails,
     userState
   } = table
@@ -129,7 +130,7 @@ export const useGameModals = function(table) {
   }, [userSeated, userInGame])
 
   useEffect(() => {
-    if (userSeated && showPostBlindCheckbox && !userInGame) {
+    if (userSeated && showPostBlindCheckbox && !userInGame && userSeats.length >= 2) {
       showPostBlinds(gamePostBlind)
     } else {
       hidePostBlinds()
