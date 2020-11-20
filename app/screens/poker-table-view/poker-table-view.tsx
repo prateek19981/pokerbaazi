@@ -64,8 +64,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     table.c.attachEventHandler((event, params) => {
 
-      const time = Date.now() - params.timestamp
-      console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
+      // const time = Date.now() - params.timestamp
+      // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
 
       table.updateMain(event, params) // Update game table model state
       events.handleMain(event, params) // Update game table and start animation
