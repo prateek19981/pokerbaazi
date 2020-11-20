@@ -7,8 +7,12 @@ function getUserState(this: TableConnector, status: number) {
 }
 
 function processPlayerStateChange(this: TableConnector, response: any) {
+
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const source = response.classObj
-  const result = { seatId: null, state: null, timestamp: 0 }
+  const result: any = { seatId: null, state: null, timestamp: 0 }
 
   const userState = getUserState.call(this, this.parseInt(source.status))
 
@@ -16,6 +20,9 @@ function processPlayerStateChange(this: TableConnector, response: any) {
   result.state = userState
   result.timestamp = source.timestamp
 
+  if (this.parseInt(source.userId) === session.USER_ID) {
+    result.userState = 'sitOut'
+  }
   this.fireEvent('table-user-sit-out', result)
 }
 

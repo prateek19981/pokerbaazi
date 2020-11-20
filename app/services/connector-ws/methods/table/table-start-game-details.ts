@@ -40,12 +40,12 @@ function getCardSuit(this: TableConnector, suit: string) {
 }
 
 function getUserCaption(this: TableConnector, user: any) {
-  if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
+  if (this.parseBool(user.isSitOut)) {
+    return 'sitOut'
+  } else if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
     return 'waitingForBlinds'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
-  } else if (this.parseBool(user.isSitOut)) {
-    return 'sitOut'
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
   } else if (this.parseString(user.userAction)) {

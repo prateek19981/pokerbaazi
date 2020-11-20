@@ -258,7 +258,7 @@ const pokerTableGameState = (self) => ({
   /** @param userState: {types.string} */
   userState: '',
 
-  /** @param userState: {types.number} */
+  /** @param currentBetAmount: {types.number} */
   currentBetAmount: 0,
 
   /** @param userTurnOptions: {PokerTableUserTurnOptions} */
