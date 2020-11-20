@@ -3,9 +3,10 @@ import { colors } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
+
   Container: {
-    // width: '100%',
-    // height: '100%',
+    width: '100%',
+    height: '100%',
     flex: 1,
     backgroundColor: colors.palette.black1A,
   } as ViewStyle,
@@ -14,6 +15,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: '100%',
     height: '100%',
+    backgroundColor: colors.palette.black1A,
   } as ViewStyle,
 
   Point: {

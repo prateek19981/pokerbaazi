@@ -197,11 +197,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <StatusBar hidden={true} />
 
-      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={() => handleOpenMenu()}>
+      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={() => handleOpenStats()}>
+      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStats}>
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 

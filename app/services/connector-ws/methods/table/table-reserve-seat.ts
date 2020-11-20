@@ -42,8 +42,8 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
     result.reserveSeatMessage = this.parseString(source.message)
     result.userStake = this.parseInt(source.balance)
     result.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
-    result.gameMinBuyIn = this.parseInt(source.minBuyIn)
-    result.gameMaxBuyIn = this.parseInt(source.maxBuyIn)
+    result.gameMinBuyIn = this.parseFloat(source.minBuyIn)
+    result.gameMaxBuyIn = this.parseFloat(source.maxBuyIn)
     result.reservedSeatId = this.parseInt(source.tableIndex)
     result.timestamp = this.parseInt(source.timestamp)
   }
@@ -89,8 +89,6 @@ async function reserveSeat(this: TableConnector, seatId, reserve) {
       sessionId: session.SESSION_ID,
     }
   )
-
-  // return getReservedSeatDetails.call(this, response)
 }
 
 export default {

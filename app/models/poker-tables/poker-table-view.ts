@@ -434,7 +434,8 @@ const pokerTableUpdateMain = (self) => ({
     } else if (event === 'table-winner') {
 
       const { userCards } = params
-
+      self.userTurnOptions = null
+      self.userAdvanceTurnOptions = null
       if (userCards.length) {
         userCards.forEach(cardsInfo => {
           self.userSeats.forEach((user, index) => {
@@ -583,7 +584,7 @@ const pokerTableRaiseActions = self => ({
     if (self.flopState === 'preFlop') {
       self.setRaiseValue(preFlopLabels[index] * self.gameBigBlind)
     } else {
-      self.setRaiseValue((postFlopLabels[index] / 100) * self.totalPotAmount)
+      self.setRaiseValue((postFlopLabels[index] / 100) * self.gameTotalPotAmount)
     }
   },
 

@@ -167,33 +167,15 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   }, [store.isAppMinimized, table.connected, table.initialized, table.pointsReady, table.spawnBlocks])
 
-  /*
-
-  useEffect(() => {
-    if (table.isTableReady && !table.queueEvents) {
-      table.executeEventQueue()
-    }
-  }, [table.isTableReady, table.queueEvents])
-
-  useEffect(() => {
-    if (table.isTableReady) {
-      blocks.playerBadge.current && blocks.playerBadge.current.formatBalance(
-        table.useBigBlindFormat,
-        table.bigBlind,
-      )
-    }
-  }, [table.isTableReady, table.useBigBlindFormat])
-  useEffect(() => {
-    if (table.isSeated && table.seatId >= 0) {
-      points.shiftSeats && points.shiftSeats(table.seatId, 0, SHIFT_SEATS_DURATION)
-    }
-  }, [table.isSeated])
-  */
-
   return (
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
-        <Image style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
+        <Image
+          style={styles.TableBackground}
+          source={images.Desk}
+          fadeDuration={0}
+          resizeMode={'contain'}
+        />
         {blocks.renderBlocks()}
         <TouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />

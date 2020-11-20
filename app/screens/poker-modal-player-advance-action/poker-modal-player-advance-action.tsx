@@ -80,7 +80,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   if (!buttonsData.length) return null
 
   return (
-    <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
+    <View ref={containerRef} style={styles.Container}>
       <Animated.View style={[styles.ButtonContainer, { opacity }]}>
         {buttonsData.map(button => (
           <CheckButtonGlow

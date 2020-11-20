@@ -137,21 +137,21 @@ export const useGameModals = function(table) {
   }, [showPostBlindCheckbox, gamePostBlind, userInGame, userSeated])
 
   useEffect(() => {
-    if (userTurnOptions && userSeatId === turnSeatId && !isFolded) {
+    if (userInGame && userTurnOptions && userSeatId === turnSeatId && !isFolded) {
       userActionsData.current = userTurnOptions
       showMainActions()
     } else {
       hideUserActions()
     }
-  }, [userTurnOptions, turnSeatId, isFolded])
+  }, [userInGame && userTurnOptions, turnSeatId, isFolded])
 
   useEffect(() => {
-    if (userAdvanceTurnOptions && userSeatId !== turnSeatId && !isFolded) {
+    if (userInGame && userAdvanceTurnOptions && userSeatId !== turnSeatId && !isFolded) {
       showAdvanceActions({ ...userAdvanceTurnOptions, currentBetAmount })
     } else {
       hideAdvanceActions()
     }
-  }, [userAdvanceTurnOptions, turnSeatId, isFolded])
+  }, [userInGame, userAdvanceTurnOptions, turnSeatId, isFolded])
 
   useEffect(() => {
     if (!userSeated && waitingListDetails && waitingListDetails.showCheckbox) {
