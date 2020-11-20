@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
@@ -42,5 +42,11 @@ export const styles = StyleSheet.create({
     right: 10 * Device.tableScale,
     zIndex: 1,
   },
+
+  TableBackground: {
+    width: Device.tableWidth,
+    height: Device.tableHeight,
+    marginTop: Device.tableShift,
+  } as ImageStyle,
 
 })

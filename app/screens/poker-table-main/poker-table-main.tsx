@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, StatusBar, TouchableOpacity, View, Text } from 'react-native'
+import { Alert, StatusBar, TouchableOpacity, View, Text, Image } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -26,19 +26,9 @@ import { PokerTableTabs } from './poker-table-tabs'
 
 import { trace, intercept, autorun, reaction, isObservable } from 'mobx'
 import { onPatch } from 'mobx-state-tree'
+import { images } from '../poker-table-view/poker-table-view.images'
 
 const Tab = createMaterialTopTabNavigator()
-
-// FIXME: Following scenarios should be supported:
-//
-// - Back to lobby
-// - Switch table
-// - Minimize/maximize
-// - Disconnect
-// - Force close
-// - Live reload (IS_DEV)
-// - Force reload (IS_DEV)
-//
 
 // FIXME: Try eliminate excessive re-renders by:
 //
@@ -179,7 +169,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [canRender])
 
   const tables = useMemo(() => {
-    return (!canRender || !store.PokerTables.openTables.length) ? null : (
+    return (!canRender || !store.PokerTables.openTables.length) ? (
+      <View style={styles.TabSceneContainerStyle}>
+        <Image
+          style={styles.TableBackground}
+          source={images.Desk}
+          fadeDuration={0}
+          resizeMode={'contain'}
+        />
+      </View>
+    ) : (
       <Tab.Navigator
         lazy={false}
         removeClippedSubviews={false}
