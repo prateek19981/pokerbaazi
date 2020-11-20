@@ -207,8 +207,8 @@ const pokerTableSettingsActions = self => ({
   saveTableSettings: flow(function*(tableSettings: any) {
     const { listSwitchItems, preFlop, postFlop } = tableSettings
 
-    self.preFlopLabels = preFlop.map(ele => Number(ele.value))
-    self.postFlopLabels = postFlop.map(ele => Number(ele.value))
+    self.pokerTableSettings.preFlopLabels = preFlop.map(ele => Number(ele.value))
+    self.pokerTableSettings.postFlopLabels = postFlop.map(ele => Number(ele.value))
     self.pokerTableSettings.currentSettings = tableSettings
   }),
 

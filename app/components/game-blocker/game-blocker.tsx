@@ -24,28 +24,28 @@ const metadata = {
   [GAME_BLOCKER_CONFIG.INITIALIZING]: {
     show: true,
     message: 'Initializing game table...',
-    bgColor: colors.palette.black35,
+    // bgColor: colors.palette.black35,
     duration: 0,
     showReconnect: false,
   },
   [GAME_BLOCKER_CONFIG.JOIN_TABLE]: {
     show: true,
     message: 'Joining game table...',
-    bgColor: colors.palette.black35,
+    // bgColor: colors.palette.black35,
     duration: FADE_DURATION,
     showReconnect: false,
   },
   [GAME_BLOCKER_CONFIG.CANNOT_CONNECT]: {
     show: false,
     message: 'Could not connect!',
-    bgColor: colors.palette.black35,
+    // bgColor: colors.palette.black35,
     duration: FADE_DURATION,
     showReconnect: true,
   },
   [GAME_BLOCKER_CONFIG.RECONNECTING]: {
     show: true,
     message: 'Reconnecting...',
-    bgColor: colors.palette.black35,
+    // bgColor: colors.palette.black35,
     duration: FADE_DURATION,
     showReconnect: false,
   }
@@ -70,7 +70,7 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       return
     }
 
-    blockerContainerRef.current.setNativeProps({ pointerEvents: 'auto', style: { backgroundColor: meta.bgColor } })
+    blockerContainerRef.current.setNativeProps({ pointerEvents: 'auto' /* , style: { backgroundColor: meta.bgColor } */ })
     blockerMessageRef.current.setNativeProps({ text: meta.message })
 
     if (meta.showReconnect) {

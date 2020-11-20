@@ -120,7 +120,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   )
   const openTableComponent = () => hasOpenTables && (
     <TouchableOpacity style={styles.OpenTable} onPress={() => navigation.navigate('PokerTableMain')}>
-      <Text style={styles.OpenTableText}>Open Game Tables</Text>
+      <Text style={styles.OpenTableText}>Go to Poker</Text>
     </TouchableOpacity>
   )
 

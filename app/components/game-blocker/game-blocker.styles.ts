@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     height: Device.screenHeight,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.black1A,
+    backgroundColor: colors.palette.black35,
     zIndex: 20,
     elevation: 10,
   } as ViewStyle,

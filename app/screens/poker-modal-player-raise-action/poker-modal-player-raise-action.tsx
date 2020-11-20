@@ -43,8 +43,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       const raisePresetLabels = store.PokerTables.getRaisePresetLabels()
 
       const onRaiseRequest = async () => {
-        table.setCurrentBetAmount(raiseValue)
-        await table.c.gameRaiseAction(raiseValue)
+        await table.c.gameRaiseAction(raiseValue - table.currentBetAmount)
         start(false)
       }
 
