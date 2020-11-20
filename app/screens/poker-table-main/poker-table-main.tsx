@@ -88,19 +88,29 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleJoinTable = useCallback(async () => {
-
-    // Forcefully show blocker screen before similar table tab is rendered
     blockerRef.current.show(GAME_BLOCKER_CONFIG.JOIN_TABLE)
-
     const table = await store.PokerTables.joinTable()
-
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
         onPress: () => blockerRef.current.hide()
       }])
     }
-
   }, [])
+
+  useFocusEffect(
+    useCallback(() => {
+      (async () => {
+        const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
+        console.log('PokerTableMain - OPENING TABLES: ', openTableIds.map(id => id.roomId).join(', '))
+        if (openTableIds.length) {
+          const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
+          await Promise.all(openTablePromises) // Wait till all tables open
+        }
+        console.log('PokerTableMain - openTables.length: ', store.PokerTables.openTables.length)
+        setCanRender(true)
+      })()
+    }, [props && props.route && props.route.params && props.route.params.openTableIds])
+  )
 
   useEffect(() => {
     console.log('PokerTableMain - Mounting')
@@ -131,21 +141,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       }
 
     }, [])
-  )
-
-  useFocusEffect(
-    useCallback(() => {
-      (async () => {
-        const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-        console.log('PokerTableMain - OPENING TABLES: ', openTableIds.map(id => id.roomId).join(', '))
-        if (openTableIds.length) {
-          const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
-          await Promise.all(openTablePromises) // Wait till all tables open
-        }
-        console.log('PokerTableMain - openTables.length: ', store.PokerTables.openTables.length)
-        setCanRender(true)
-      })()
-    }, [props && props.route && props.route.params && props.route.params.openTableIds])
   )
 
   useFocusEffect(
