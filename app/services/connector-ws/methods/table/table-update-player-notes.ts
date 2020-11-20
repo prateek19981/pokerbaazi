@@ -9,7 +9,7 @@ function getUserNotesInfo(this: TableConnector, response: any) {
     for (const user of userInfo) {
       result.push({
         username: this.parseString(user.name),
-        notes: this.parseString(user.message),
+        message: this.parseString(user.message),
         color: this.parseString(user.color)
       })
     }
@@ -50,7 +50,7 @@ async function updatePlayerNotes(this: TableConnector, userName, message, color)
     }]
   )
 
-  return response
+  return response.PlayerNotesResponse
 }
 
 export default {
