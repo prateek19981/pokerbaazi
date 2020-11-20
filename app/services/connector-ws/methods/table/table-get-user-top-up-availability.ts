@@ -6,13 +6,28 @@ function processTopUpAvailability(this: TableConnector, response: any) {
 
   result.userStake = this.parseInt(source.balance)
   result.isTopUpAllowed = this.parseBool(source.topupLoad)
-  result.topUpAvailabilityMessage = this.parseString(source.message)
+  result.topUpAvailabilityMessage = result.isTopUpAllowed ? '' : this.parseString(source.message)
   result.gameMinBuyIn = this.parseInt(source.minimumBuyIn)
   result.gameMaxBuyIn = this.parseInt(source.maximumBuyIn)
   result.topUpMessageStatus = this.parseInt(source.header)
   result.timestamp = source.timestamp
 
   return result
+}
+
+function processAutoTopUpAvailability(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { }
+
+  result.userStake = this.parseInt(source.balance)
+  result.isTopUpAllowed = this.parseBool(source.topupLoad)
+  result.topUpAvailabilityMessage = result.isTopUpAllowed ? '' : this.parseString(source.message)
+  result.gameMinBuyIn = this.parseInt(source.minimumBuyIn)
+  result.gameMaxBuyIn = this.parseInt(source.maximumBuyIn)
+  result.topUpMessageStatus = this.parseInt(source.header)
+  result.timestamp = source.timestamp
+
+  // this.fireEvent('table-top-up', )
 }
 
 async function getUserTopUpAvailability(this: TableConnector, seatId, override) {
@@ -26,15 +41,16 @@ async function getUserTopUpAvailability(this: TableConnector, seatId, override) 
       tableIndex: seatId,
       override: override,
       sessionId: session.SESSION_ID,
-    }, [{
-      triggerAction: 'TopUpLoadResponse',
-      processMethod: processTopUpAvailability
-    }]
+    }
   )
-
-  return response
+  return processTopUpAvailability.call(this, response)
 }
 
 export default {
   requestMethod: getUserTopUpAvailability,
+
+  responseHandlers: [{
+    triggerAction: 'TopUpLoadResponse',
+    processMethod: processTopUpAvailability
+  }]
 }

@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState, useEffect } from 'react'
 import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
-import { AppState } from 'react-native'
+import { Alert, AppState } from 'react-native'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 
 export const useGameEvents = (table, points, blocks) => {
@@ -69,24 +69,24 @@ export const useGameEvents = (table, points, blocks) => {
       return null
     }
 
-    if (event === 'table-user-seats') {
+    else if (event === 'table-user-seats') {
       // User Badge, Image, Label
       blocks.playerBadge.current.init(null, params.seats, store.PokerTables.isBBSelected, table.bigBlind)
       blocks.playerImage.current.init(null, params.seats)
     }
 
-    if (event === 'table-spinner') {
+    else if (event === 'table-spinner') {
       timerRef.current = play('timeEnding', (params.spinnerInfo.timerTime - 3) * 1000)
 
       blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
 
-    if (event === 'table-stop-spinner') {
+    else if (event === 'table-stop-spinner') {
       clearTimeout(timerRef.current)
       blocks.timing.current.hide()
     }
 
-    if (event === 'table-winner') {
+    else if (event === 'table-winner') {
       play('win')
       // This event can not provide userSeatId, so need to take it from model
       const userSeatId = table.userSeatId
@@ -99,39 +99,39 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.openCards.current.highlight(0, bestHandCards)
     }
 
-    if (event === 'table-show-cards') {
+    else if (event === 'table-show-cards') {
       // This event can not provide userSeatId, so need to take it from model
       const userSeatId = table.userSeatId
       blocks.dealCards.current.openCards(time, params.userCards, userSeatId)
     }
 
-    if (event === 'table-user-status') {
+    else if (event === 'table-user-status') {
       ['call', 'fold', 'raise', 'check'].includes(params.turnInfo.status) && play(params.turnInfo.status)
 
       blocks.playerBadge.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
       blocks.playerImage.current.status(time, params.turnInfo.seatId, params.turnInfo.status)
     }
 
-    if (event === 'table-wait-for-bb') {
+    else if (event === 'table-wait-for-bb') {
       blocks.playerBadge.current.status(time, params.seatId, params.status)
       blocks.playerImage.current.status(time, params.seatId, params.status)
     }
 
-    if (event === 'table-reserve-seat') {
+    else if (event === 'table-reserve-seat') {
       blocks.playerBadge.current.status(time, params.seatId, params.state)
       blocks.playerImage.current.status(time, params.seatId, params.state)
     }
 
-    if (event === 'table-user-sit-out') {
+    else if (event === 'table-user-sit-out') {
       blocks.playerBadge.current.status(time, params.seatId, params.state)
       blocks.playerImage.current.status(time, params.seatId, params.state)
     }
 
-    if (event === 'table-remove-cards') {
+    else if (event === 'table-remove-cards') {
       blocks.dealCards.current.removeCards(time, params.removeCardsInfo.seatId)
     }
 
-    if (event === 'table-reveal-cards') {
+    else if (event === 'table-reveal-cards') {
       const numberOfCards = params.openCards.length
 
       if (numberOfCards === 5) play('river')
@@ -141,59 +141,59 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.openCards.current.open(time, params.openCards)
     }
 
-    if (event === 'table-bet-chips') {
+    else if (event === 'table-bet-chips') {
       play('betChips')
       blocks.playerBadge.current.balance(params.betChipsInfo, store.PokerTables.isBBSelected, table.bigBlind)
       blocks.moveChips.current.betChips(time, params.betChipsInfo)
     }
 
-    if (event === 'table-collect-chips') {
+    else if (event === 'table-collect-chips') {
       play('collectionChips')
       blocks.moveChips.current.collectChips(time)
     }
 
-    if (event === 'table-chat-message') {
+    else if (event === 'table-chat-message') {
       blocks.chatBubble.current.show(params.chatMessage.seatId, params.chatMessage.message)
     }
 
-    if (event === 'table-show-emoji') {
+    else if (event === 'table-show-emoji') {
       blocks.emoji.current.show(params.emojiDetails.emojiSeatId, params.emojiDetails.emojiId)
     }
 
-    if (event === 'table-join-seat') {
+    else if (event === 'table-join-seat') {
       blocks.playerImage.current.show(time, params.joinSeat)
       blocks.playerBadge.current.show(time, params.joinSeat, store.PokerTables.isBBSelected, table.bigBlind)
     }
 
-    if (event === 'table-shift-seats') {
+    else if (event === 'table-shift-seats') {
       const userSeatId = table.userSeatId
       points.shiftSeats(userSeatId, 0, DURATION_BLOCKS.SHIFT_SEATS)
     }
 
-    if (event === 'table-free-seat') {
+    else if (event === 'table-free-seat') {
       blocks.dealCards.current.removeCards(0, params.removeSeat.seatId)
       blocks.playerImage.current.hide(time, params.removeSeat.seatId)
       blocks.playerBadge.current.hide(time, params.removeSeat.seatId)
     }
 
-    if (event === 'table-pots') {
+    else if (event === 'table-pots') {
       blocks.moveChips.current.updatePotsAmounts(null, params.gamePots)
     }
 
-    if (event === 'table-total-pot') {
+    else if (event === 'table-total-pot') {
       blocks.moveChips.current.updateTotalPotAmount(params.gameTotalPotAmount)
     }
 
-    if (event === 'table-deal-cards') {
+    else if (event === 'table-deal-cards') {
       play('cardsDeal')
       blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId)
     }
 
-    if (event === 'table-set-dealer') {
+    else if (event === 'table-set-dealer') {
       blocks.dealer.current.show(time, params.dealSeatId)
     }
 
-    if (event === 'table-reset') {
+    else if (event === 'table-reset') {
       blocks.dealCards.current.resetCards(time)
       blocks.moveChips.current.reset()
       blocks.openCards.current.reset(0)
@@ -201,6 +201,10 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.playerBadge.current.clean(time)
       blocks.timing.current.hide()
       clearTimeout(timerRef.current)
+    }
+
+    else if (event === 'table-topup-chips') {
+      Alert.alert('Top up', `${params.topUpMessage}`)
     }
 
     // console.log(event, params)
