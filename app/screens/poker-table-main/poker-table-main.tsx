@@ -114,6 +114,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       console.log('PokerTableMain - FOCUS')
       KeepAwake.activateKeepAwake()
+      store.PokerTables.setFocused(true)
       const activeTable = store.PokerTables.activeTable
       if (activeTable) {
         activeTable.setQueueEvents(false)
@@ -122,6 +123,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       return () => {
         console.log('PokerTableMain - BLUR')
+        store.PokerTables.setFocused(false)
         const activeTable = store.PokerTables.activeTable
         if (activeTable) {
           activeTable.setQueueEvents(true)
