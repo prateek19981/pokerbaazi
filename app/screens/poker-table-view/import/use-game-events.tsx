@@ -10,12 +10,14 @@ export const useGameEvents = (table, points, blocks) => {
   const store = useStores()
 
   const play = useCallback((sound: string, timeout = 0) => {
-    return table.isAudible && !store.isAppMinimized && setTimeout(async () => {
+    return setTimeout(async () => {
       try {
-        console.log('Playing sound: ', table.id, sound)
-        await AudioPlayer.playSound(sound)
+        if (table.isAudible && !store.isAppMinimized) {
+          console.log('Playing sound: ', table.id, sound, table.isAudible)
+          await AudioPlayer.playSound(sound)
+        }
       } catch (err) {
-        console.error('Cannot play sound, since app is in the background: ', err)
+        console.error('Cannot play sound: ', err)
       }
     }, timeout)
   }, [table])
@@ -77,7 +79,6 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (event === 'table-spinner') {
       timerRef.current = play('timeEnding', (params.spinnerInfo.timerTime - 3) * 1000)
-
       blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
 

@@ -1,9 +1,10 @@
 import React, { useCallback } from 'react'
-import { StyleSheet, View, ViewStyle } from 'react-native'
+import { InteractionManager, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native'
 import { Button } from 'react-native-elements'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { palette } from '../../../theme/palette'
 
 const styles = StyleSheet.create({
   TestButtonsContainer: {
@@ -18,15 +19,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  TestsPlayerContainer: {
-    position: 'absolute',
-    bottom: 230,
-    left: 70,
-    right: 70,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
+  TestRoomId: {
+    color: palette.whiteFF,
+    marginRight: 8,
+  } as TextStyle,
 
   TestButton: {
     // width: 20,
@@ -37,14 +33,6 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
   } as ViewStyle,
 
-  TestPlayerButton: {
-    width: 20,
-    height: 20,
-    backgroundColor: colors.transparent,
-    marginBottom: 10,
-    marginHorizontal: 5,
-    padding: 0,
-  } as ViewStyle,
 })
 
 export const useGameTests = function(table, points, modals) {
@@ -63,40 +51,11 @@ export const useGameTests = function(table, points, modals) {
     })
   }, [])
 
-  const handleExit = useCallback(async () => {
-
-    const table = store.PokerTables.getActiveTable()
-
-    // const t = Date.now()
-    // await store.PokerTables.exitTable(table)
-    // console.log('Time spent for exiting table: ', Date.now() - t)
-
-    requestAnimationFrame(async () => {
-
-      const t = Date.now()
-      await store.PokerTables.exitTable()
-      console.log('Time spent for exit: ', Date.now() - t)
-
-      requestAnimationFrame(() => {
-        console.log('Redirecting after exiting table: ', store.PokerTables.hasOpenTables)
-        store.PokerTables.hasOpenTables
-          ? navigation.navigate(store.PokerTables.activeTable.id)
-          : navigation.navigate('HomeNavigator')
-      })
-    })
-
-    // setTimeout(async () => {
-    //   await store.PokerTables.exitTable(table)
-    // }, 500)
-
-  }, [])
-
   const renderButtons = useCallback(() => (
     <>
       <View style={styles.TestButtonsContainer}>
+        <Text style={styles.TestRoomId}>{table.roomId}</Text>
         <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" />
-        <Button buttonStyle={styles.TestButton} onPress={handleExit} title="Exit" />
-        <Button buttonStyle={styles.TestButton} onPress={handleBack} title="Back" />
       </View>
     </>
   ), [])

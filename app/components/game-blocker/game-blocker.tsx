@@ -11,7 +11,7 @@ import { useAnimatedValue } from '@utils'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
-const FADE_DURATION = 250
+export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
 export enum GAME_BLOCKER_CONFIG {
   INITIALIZING = 'INITIALIZING',
@@ -78,13 +78,15 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
         toValue: 1,
         duration: FADE_DURATION,
         useNativeDriver: true,
-      }).start()
+      }).start(() => {
+      })
     } else if (meta.duration > 0) {
       Animated.timing(blockerFadeOpacity, {
         toValue: 1,
         duration: meta.duration,
         useNativeDriver: true,
-      }).start()
+      }).start(() => {
+      })
     } else {
       blockerFadeOpacity.setValue(1)
     }
@@ -92,9 +94,6 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
   }).current
 
   const hide = useRef((duration = FADE_DURATION) => {
-
-    console.log('Fadeing out blocker: ', duration)
-
     Animated.timing(blockerFadeOpacity, {
       toValue: 0,
       duration: duration,
@@ -119,7 +118,8 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       toValue: 0,
       duration: FADE_DURATION,
       useNativeDriver: true,
-    }).start()
+    }).start(() => {
+    })
 
   }, [])
 

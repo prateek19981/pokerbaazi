@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Image, InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -65,14 +65,41 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
   const exitTableHandler = async () => {
     store.PokerTables.setShowPokerMenu(false)
-    requestAnimationFrame(async () => {
-      await store.PokerTables.exitTable()
+
+    // This requestAnimationFrame is required to
+    // prevent button from getting stuck.
+    requestAnimationFrame(() => {
+
+      // Precalculate nextActiveTable, which is a
+      // table that will automatically activate after
+      // exiting currently active table.
+      const nextActiveTable = store.PokerTables.getNextActiveTable()
+
+      // Navigate!
+      nextActiveTable
+        ? navigation.navigate(nextActiveTable.id)
+        : navigation.navigate('HomeNavigator')
+
+      // This requestAnimationFrame is required to
+      // let InteractionManager catch up with animations
+      // that's just been started.
       requestAnimationFrame(() => {
-        store.PokerTables.hasOpenTables
-          ? navigation.navigate(store.PokerTables.activeTable.id)
-          : navigation.navigate('HomeNavigator')
+        InteractionManager.runAfterInteractions(async () => {
+          const t = Date.now()
+          await store.PokerTables.exitTable()
+        })
       })
+
     })
+
+    // requestAnimationFrame(async () => {
+    //   await store.PokerTables.exitTable()
+    //   requestAnimationFrame(() => {
+    //     store.PokerTables.hasOpenTables
+    //       ? navigation.navigate(store.PokerTables.activeTable.id)
+    //       : navigation.navigate('HomeNavigator')
+    //   })
+    // })
   }
 
   const onThemeSettingsPress = () => {
