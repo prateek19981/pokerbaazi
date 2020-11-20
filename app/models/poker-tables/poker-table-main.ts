@@ -80,6 +80,11 @@ const pokerTableMainActions = (self) => ({
     return null
   }),
 
+  getNextActiveTable: () => {
+    const nextOpenTables = self.openTables.filter(table => table.id !== self.activeTable.id)
+    return nextOpenTables.length ? nextOpenTables[nextOpenTables.length - 1] : null
+  },
+
   getActiveTable: () => {
     return self.activeTable
   },
@@ -138,6 +143,7 @@ const pokerTableMainViews = (self) => ({
     }
     return []
   },
+
   get isBBSelected() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.listSwitchItems[1].isSelected
@@ -165,6 +171,7 @@ const pokerTableModalProps = {
 }
 
 const pokerTableModalActions = self => ({
+
   setShowOpponentModal: (value) => {
     self.showOpponentModal.isVisible = value.isVisible
     if (value.isVisible) self.showOpponentModal.seatId = value.seatId
@@ -204,9 +211,9 @@ const pokerTableModalActions = self => ({
 })
 
 const pokerTableSettingsActions = self => ({
+
   saveTableSettings: flow(function*(tableSettings: any) {
     const { listSwitchItems, preFlop, postFlop } = tableSettings
-
     self.pokerTableSettings.preFlopLabels = preFlop.map(ele => Number(ele.value))
     self.pokerTableSettings.postFlopLabels = postFlop.map(ele => Number(ele.value))
     self.pokerTableSettings.currentSettings = tableSettings
@@ -221,7 +228,6 @@ export const PokerTableMainModel = types
   .props(pokerTableMainProps)
   .views(pokerTableMainViews)
   .actions(pokerTableMainActions)
-  // Game table modals related props and actions
   .props(pokerTableModalProps)
   .actions(pokerTableModalActions)
   .actions(pokerTableSettingsActions)

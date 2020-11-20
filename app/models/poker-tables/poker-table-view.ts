@@ -152,6 +152,7 @@ const pokerTableInitState = (self) => ({
   spawnBlocks: false,
   hideBlocker: false,
   queueEvents: true,
+  muteSounds: true,
 })
 
 const pokerTableGameState = (self) => ({
@@ -398,6 +399,10 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.queueEvents) self.queueEvents = value
   },
 
+  setMuteSounds: (value: boolean) => {
+    if (value !== self.muteSounds) self.muteSounds = value
+  },
+
   setReserveSeatMessage: (value: string) => {
     if (value !== self.reserveSeatMessage) self.reserveSeatMessage = value
   },
@@ -616,7 +621,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isAudible() {
-    return self.isActive && self.rootStore.PokerTables.isReady && !self.rootStore.PokerTables.blockerVisible
+    return self.isActive && !self.muteSounds && self.rootStore.PokerTables.isReady
   },
 
   get tableTabCards() {

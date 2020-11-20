@@ -60,11 +60,10 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 25,
     alignSelf: 'center',
-
   },
 
   OpenTableText: {
-    color: colors.palette.black,
+    color: colors.palette.goldFB,
     textAlign: 'center',
   }
 

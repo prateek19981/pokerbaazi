@@ -42,7 +42,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
 
   if (this.parseInt(source.userId) === session.USER_ID) {
     result.reserveSeatMessage = this.parseString(source.message)
-    result.userStake = this.parseInt(source.balance)
+    result.userStake = this.parseFloat(source.balance)
     result.gameMinBuyIn = this.parseFloat(source.minBuyIn)
     result.gameMaxBuyIn = this.parseFloat(source.maxBuyIn)
     result.reservedSeatId = this.parseInt(source.tableIndex)

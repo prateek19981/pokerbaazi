@@ -23,7 +23,7 @@ function getBetChipsInfo(this: TableConnector, response: any) {
 
   const seatId = this.parseInt(source.tableIndex)
   const amount = this.parseFloat(source.betAmount)
-  const balance = this.parseInt(source.tempBetBalance)
+  const balance = this.parseFloat(source.tempBetBalance)
 
   result.betChipsInfo.push({ seatId, amount, balance })
   result.timestamp = source.timestamp
