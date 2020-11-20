@@ -70,6 +70,8 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     // prevent button from getting stuck.
     requestAnimationFrame(() => {
 
+      const activeTable = store.PokerTables.activeTable
+
       // Precalculate nextActiveTable, which is a
       // table that will automatically activate after
       // exiting currently active table.
@@ -85,8 +87,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       // that's just been started.
       requestAnimationFrame(() => {
         InteractionManager.runAfterInteractions(async () => {
-          const t = Date.now()
-          await store.PokerTables.exitTable()
+          await store.PokerTables.exitTable(activeTable)
         })
       })
 

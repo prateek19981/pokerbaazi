@@ -337,7 +337,6 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('connected', () => {
-      // console.log('Table connected: ', self.roomId)
       if (isAlive(self)) {
         self.setConnected(true)
         self.setInitialized(false)
@@ -345,7 +344,6 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('disconnect', () => {
-      // console.log('Table disconnect: ', self.roomId)
       if (isAlive(self)) {
         self.setConnected(false)
         self.setInitialized(false)
@@ -640,7 +638,7 @@ const pokerTableViews = (self) => ({
   },
 
   get gameTitle() {
-    return translate(`gameVariants.variant-${self.gameId}`).toUpperCase()
+    return self.gameId ? translate(`gameVariants.variant-${self.gameId}`).toUpperCase() : ''
   },
 
 })

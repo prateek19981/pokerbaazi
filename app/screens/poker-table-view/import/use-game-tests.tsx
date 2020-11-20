@@ -9,12 +9,11 @@ import { palette } from '../../../theme/palette'
 const styles = StyleSheet.create({
   TestButtonsContainer: {
     position: 'absolute',
-    bottom: 75,
+    bottom: 260,
     left: '50%',
     width: 240,
     marginLeft: -240 / 2,
-    flexWrap: 'wrap',
-    flexDirection: 'row',
+    flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
@@ -25,7 +24,6 @@ const styles = StyleSheet.create({
   } as TextStyle,
 
   TestButton: {
-    // width: 20,
     height: 20,
     marginVertical: 5,
     marginHorizontal: 5,
@@ -54,8 +52,8 @@ export const useGameTests = function(table, points, modals) {
   const renderButtons = useCallback(() => (
     <>
       <View style={styles.TestButtonsContainer}>
-        <Text style={styles.TestRoomId}>{table.roomId}</Text>
         <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" />
+        <Text style={styles.TestRoomId}>Room ID: {table.roomId}</Text>
       </View>
     </>
   ), [])

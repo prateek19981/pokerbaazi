@@ -71,8 +71,6 @@ const pokerTableInitHooks = (self) => ({
 
   afterAttach: flow(function*() {
 
-    // console.log('afterAttach')
-
     self.events = new EventEmitter.EventEmitter()
     self.connector = self.env.getTableConnector(self.id)
 
@@ -259,7 +257,6 @@ const pokerTableInitHooks = (self) => ({
   }),
 
   beforeDetach: flow(function*() {
-    // console.log('beforeDetach')
     self.connector.disconnect()
     delete self.connector
   }),

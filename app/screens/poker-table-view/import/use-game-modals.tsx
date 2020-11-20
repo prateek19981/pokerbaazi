@@ -32,10 +32,6 @@ export const useGameModals = function(table) {
     userState
   } = table
   const isFolded = userState === 'fold'
-  // console.log('---------------*-------------------*-------------------*-------------------*')
-  // console.log(JSON.stringify({ userSeatId, turnSeatId, isFolded }))
-  // console.log('userAdvanceTurnOptions', JSON.stringify(userAdvanceTurnOptions))
-  // console.log('userTurnOptions', JSON.stringify(userTurnOptions))
 
   const userActionsData = useRef(null)
 

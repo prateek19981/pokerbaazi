@@ -126,12 +126,15 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     winnerRefs.current.reset()
   }
 
-  const spinner = (time, userPositionId, seconds) => {
-    spinnerRef.current && spinnerRef.current.show(time, userPositionId, seconds)
-  }
-
   const spinnerAbort = () => {
     spinnerRef.current && spinnerRef.current.hide()
+  }
+  const spinner = (time) => {
+    // spinnerAbort()
+    const userPositionId = Math.round(Math.random() * 7)
+    // const userPositionId = 1
+    const seconds = 12
+    spinnerRef.current && spinnerRef.current.show(time, userPositionId, seconds)
   }
 
   const dealerShow = (time, dealPositionId) => {
@@ -662,21 +665,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Timing"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => spinner(0, Math.round(Math.random() * 7), 12)}
+                onPress={() => spinner(0)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => spinner(6000, Math.round(Math.random() * 7), 12)}
+                onPress={() => spinner(6000)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => spinner(null, Math.round(Math.random() * 7), 12)}
+                onPress={() => spinner(null)}
                 containerStyle={styles.ButtonContainer}
               />
             </View>

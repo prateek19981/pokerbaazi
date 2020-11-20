@@ -67,7 +67,6 @@ export const useGameEvents = (table, points, blocks) => {
       !blocks.dealer.current ||
       !blocks.chatBubble.current ||
       !blocks.emoji.current) {
-      // console.log(`Not processed ${event}`)
       return null
     }
 
@@ -208,7 +207,6 @@ export const useGameEvents = (table, points, blocks) => {
       Alert.alert('Top up', `${params.topUpMessage}`)
     }
 
-    // console.log(event, params)
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
   const stopEvents = useCallback(() => {
