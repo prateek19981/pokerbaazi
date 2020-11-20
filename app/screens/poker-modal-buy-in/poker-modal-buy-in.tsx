@@ -19,7 +19,6 @@ const PokerModalBuyInInternal: Component = observer(() => {
   }).current
 
   const unReserveSeat = useCallback(async () => {
-    console.log('joinGameInPressed.current', joinGameInPressed.current)
     if (!joinGameInPressed.current) {
       store.PokerTables.setShowBuyIn({ isVisible: false })
       await table.c.reserveSeat(reservedSeatId, false)
@@ -94,7 +93,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
       buyInModalRef.current.hide()
     }
   }, [reserveSeatTimer, reserveSeatMessage])
-  console.log('reserveSeatTimer', reserveSeatTimer)
+
   useEffect(() => {
     return () => resetTimer()
   }, [])
