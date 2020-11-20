@@ -1,4 +1,4 @@
-import { AccessibilityEvent, AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform } from 'react-native'
+import { AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform } from 'react-native'
 
 import { initialWindowMetrics } from 'react-native-safe-area-context'
 import { isNumber } from './format'
@@ -88,7 +88,7 @@ isTablet = Platform.isPad || (getAspectRatio() < 1.6 && Math.max(screenWidth, sc
 
 const accessibility = { isScreenReaderEnabled: false }
 
-function handleScreenReaderChanged(isScreenReaderEnabled: AccessibilityEvent) {
+function handleScreenReaderChanged(isScreenReaderEnabled) {
   accessibility.isScreenReaderEnabled = isScreenReaderEnabled as boolean
 }
 
