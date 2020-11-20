@@ -146,7 +146,13 @@ const LobbyStackNavigator = observer((props) => {
 
 const SwitchTabsNavigator = observer((props) => {
   return (
-    <SwitchTabs.Navigator lazy={true} swipeEnabled={false} tabBar={() => null} {...props}>
+    <SwitchTabs.Navigator
+      lazy={true}
+      timingConfig={{ duration: 0 }}
+      swipeEnabled={false}
+      tabBar={() => null}
+      {...props}
+    >
       <SwitchTabs.Screen name="HomeNavigator" component={LobbyStackNavigator}/>
       <SwitchTabs.Screen name="PokerTableMain" component={PokerTableMain}/>
     </SwitchTabs.Navigator>

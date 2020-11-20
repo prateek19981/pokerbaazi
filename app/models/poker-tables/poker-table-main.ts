@@ -58,9 +58,12 @@ const pokerTableMainActions = (self) => ({
 
     if (!openTable) openTable = self.activeTable
 
-    const remainingTables = self.openTables.filter(table => table !== openTable)
+    const exitTableIndex = self.openTables.findIndex(exitTable => exitTable === openTable)
 
-    self.activeTable = remainingTables[remainingTables.length - 1]
+    // Activate sibing table
+    if (exitTableIndex === 0) self.setActiveTable(self.openTables[0])
+    if (exitTableIndex === 1) self.setActiveTable(self.openTables[2])
+    if (exitTableIndex === 2) self.setActiveTable(self.openTables[1])
 
     yield openTable.exit()
     detach(openTable)
@@ -91,6 +94,10 @@ const pokerTableMainActions = (self) => ({
 
   setActiveTable: (table) => {
     if (self.activeTable !== table) self.activeTable = table
+  },
+
+  setFocused: (value: boolean) => {
+    if (self.isFocused !== value) self.isFocused = value
   },
 
 })
@@ -142,13 +149,14 @@ const pokerTableMainViews = (self) => ({
   get isBBSelected() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.listSwitchItems[1].isSelected
-  }
+  },
 
 })
 
 const pokerTableMainProps = {
   activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
+  isFocused: false,
 }
 
 const pokerTableModalProps = {

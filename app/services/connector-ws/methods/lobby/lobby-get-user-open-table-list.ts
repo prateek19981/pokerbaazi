@@ -6,8 +6,8 @@ function processUserOpenTableList(this: LobbyConnector, response: any) {
 
   if (source.tableDetails) {
     openTableList = source.tableDetails.map(table => ({
-      id: this.getId('table', this.parseString(source.id)),
-      roomId: this.parseInt(table.id),
+      id: this.getId('table', this.parseString(table.tableId)),
+      roomId: this.parseInt(table.tableId),
       gameId: this.parseInt(table.gameId),
       tourneyId: this.parseInt(table.tournamentId),
       serverId: this.parseInt(table.serverId),
