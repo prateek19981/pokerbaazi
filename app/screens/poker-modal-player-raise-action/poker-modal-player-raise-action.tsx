@@ -14,7 +14,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const { table, onCloseModal } = props
     const store = useStores()
     const fadeValue = useRef(new Animated.Value(1)).current
-    const raiseData = useRef({ min: 0, max: 1000 }).current
     const raiseActionRef = useRef(null)
     const raiseLabelRef = useRef(null)
 
@@ -39,12 +38,11 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     return useObserver(() => {
       const raiseStep = table.gameBigBlind || 1
-      const { raiseValue } = table
+      const { raiseValue, maxRaiseValue } = table
       const raisePresetLabels = store.PokerTables.getRaisePresetLabels()
 
       const onRaiseRequest = async () => {
-        table.setCurrentBetAmount(raiseValue)
-        await table.c.gameRaiseAction(raiseValue)
+        await table.c.gameRaiseAction(raiseValue - table.currentBetAmount)
         start(false)
       }
 
@@ -99,7 +97,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       ref={raiseLabelRef}
                       inputContainerStyle={styles.InputUnderline}
                       containerStyle={styles.InputContainer}
-                      value={`${raiseValue === raiseData.max ? 'All In' : raiseValue || 0}`}
+                      value={`${raiseValue === maxRaiseValue ? 'All In' : raiseValue || 0}`}
                       inputStyle={styles.InputText}
                       onChangeText={onChangeText}
                     />

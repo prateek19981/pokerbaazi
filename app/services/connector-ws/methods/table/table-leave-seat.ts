@@ -34,6 +34,9 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
   freeSeat.timestamp = source.timestamp
 
   if (this.parseInt(source.userId) === session.USER_ID) {
+    gameState.userInGame = false
+    gameState.userSeated = false
+    gameState.userSeatId = null
     gameState.gamePostBlind = false
     gameState.showPostBlindCheckbox = false
     gameState.timestamp = source.timestamp

@@ -31,7 +31,7 @@ export const useGameEvents = (table, points, blocks) => {
       setTimeout(() => {
 
         // User Badge, Image, Label
-        blocks.playerBadge.current.init(null, params.userSeats, store.PokerTables.isBBSelected, table.bigBlind)
+        blocks.playerBadge.current.init(null, params.userSeats, store.PokerTables.isBBSelected, table.gameBigBlind)
         blocks.playerImage.current.init(null, params.userSeats)
 
         // Open Cards Table
@@ -73,7 +73,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (event === 'table-user-seats') {
       // User Badge, Image, Label
-      blocks.playerBadge.current.init(null, params.seats, store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.playerBadge.current.init(null, params.seats, store.PokerTables.isBBSelected, table.gameBigBlind)
       blocks.playerImage.current.init(null, params.seats)
     }
 
@@ -94,7 +94,7 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.winner.current.show(time, params.winnerInfo)
       blocks.dealCards.current.openCards(time, params.userCards, userSeatId)
       blocks.moveChips.current.winChips(0, params.winnerInfo)
-      blocks.playerBadge.current.balance(params.winnerInfo, store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.playerBadge.current.balance(params.winnerInfo, store.PokerTables.isBBSelected, table.gameBigBlind)
 
       const bestHandCards = params.winnerInfo.reduce((prev, winner) => prev.concat(winner.bestHandCards.filter(card => !prev.includes(card))), [])
       blocks.openCards.current.highlight(0, bestHandCards)
@@ -144,7 +144,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (event === 'table-bet-chips') {
       play('betChips')
-      blocks.playerBadge.current.balance(params.betChipsInfo, store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.playerBadge.current.balance(params.betChipsInfo, store.PokerTables.isBBSelected, table.gameBigBlind)
       blocks.moveChips.current.betChips(time, params.betChipsInfo)
     }
 
@@ -163,7 +163,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (event === 'table-join-seat') {
       blocks.playerImage.current.show(time, params.joinSeat)
-      blocks.playerBadge.current.show(time, params.joinSeat, store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.playerBadge.current.show(time, params.joinSeat, store.PokerTables.isBBSelected, table.gameBigBlind)
     }
 
     else if (event === 'table-shift-seats') {

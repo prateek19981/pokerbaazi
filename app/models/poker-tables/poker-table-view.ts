@@ -479,7 +479,13 @@ const pokerTableUpdateMain = (self) => ({
         const userPosition = self.userSeats.findIndex(user => user.seatId === self.userSeatId)
         self.userSeats[userPosition].cards = []
       }
-
+    } else if (event === 'table-bet-chips') {
+      if (params.betChipsInfo) {
+        const user = params.betChipsInfo.find(user => user.seatId === self.userSeatId)
+        if (user) self.currentBetAmount = user.amount
+      }
+    } else if (event === 'table-collect-chips') {
+      self.currentBetAmount = 0
     }
 
     // if (event === 'table-ui') {
