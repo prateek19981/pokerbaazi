@@ -68,10 +68,7 @@ async function gameRaiseAction(this: TableConnector, betAmount) {
       gameType: this.gameType,
       betAmount: betAmount,
       sessionId: session.SESSION_ID,
-    }, [{
-      triggerAction: 'UserButtonActionResponse:Raise',
-      processMethod: processUserRaiseAction
-    }]
+    }
   )
 }
 

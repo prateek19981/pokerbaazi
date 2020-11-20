@@ -8,6 +8,8 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
     marginHorizontal: 20 * Device.tableScale,
     zIndex: 6,
+    bottom: 29 * Device.tableScale,
+    height: 350 * Device.tableScale,
   },
   RaiseMultipleContainer: {
     flex: 2,
@@ -16,12 +18,10 @@ export const styles = StyleSheet.create({
   ButtonCommon: {
     flex: 1,
     paddingHorizontal: 5,
-    marginBottom: 20,
   },
   RaiseContainer: {
     flex: 1,
     paddingHorizontal: 5,
-    marginBottom: 20,
     alignItems: 'center',
   },
   SliderContainer: {

@@ -6,12 +6,11 @@ export const styles = StyleSheet.create({
   Container: {
     width: Device.screenWidth,
     position: 'absolute',
-    bottom: Device.verticalScale(10) + 12,
+    bottom: 25 * Device.tableScale,
     height: 40 * Device.tableScale,
     zIndex: 6,
   },
   ButtonContainer: {
-    // alignItems: 'flex-end',
     flexDirection: 'row',
     marginHorizontal: 20 * Device.tableScale,
   },
@@ -22,7 +21,6 @@ export const styles = StyleSheet.create({
   ButtonCommon: {
     flex: 1,
     paddingHorizontal: 5,
-    // marginBottom: 20,
   },
   ButtonFold: {
     backgroundColor: colors.palette.redAE3,
