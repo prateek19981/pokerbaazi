@@ -30,7 +30,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const store = useStores()
   const authDetails = store.AuthDetails
   const table = store.PokerTables.getActiveTable()
-  const { isSeated, sitOutMap = {} } = table || {}
+  const { userSeated, sitOutOptions = {} } = table || {}
   const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
 
   const [isShowDropDown, triggerDropDown] = useState(false)
@@ -108,7 +108,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   }
 
   useEffect(() => {
-    if (isSeated) {
+    if (userSeated) {
       const itemsForCheckboxList = []
       if (isTournament) {
         itemsForCheckboxList.push(
@@ -124,7 +124,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       }
       setActiveItems(itemsForCheckboxList)
     }
-  }, [isOFC, isSeated, isTournament, table])
+  }, [isOFC, userSeated, isTournament, table])
 
   if (initialRender.current) {
     initialRender.current = false
@@ -157,14 +157,14 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
           <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
         </TouchableOpacity>
-        {isSeated ? (
+        {userSeated ? (
           <TouchableOpacity onPress={leaveSeatHandler} style={styles.Button}>
             <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Leave Seat</Text>
           </TouchableOpacity>
         ) : null}
 
-        {isSeated ? (
+        {userSeated ? (
           <TouchableOpacity onPress={onTopUpPress} style={styles.Button}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Top up</Text>
@@ -178,7 +178,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
           </TouchableOpacity>
         ) : null}
 
-        {isSeated ? (
+        {userSeated ? (
           <>
             <TouchableOpacity onPress={() => triggerDropDown(!isShowDropDown)} style={styles.DrawerRowContainer}>
               <View style={styles.RightRowContainer}>
@@ -196,7 +196,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
             {isShowDropDown && (
               <View style={styles.DropDownContainer}>
                 {Object.keys(stepAwayItems).map((key, index) => {
-                  const isSelected: boolean = sitOutMap[key]
+                  const isSelected: boolean = sitOutOptions[key]
                   const item = stepAwayItems[key]
                   return (
                     <TouchableOpacity
@@ -234,7 +234,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
         <Divider style={styles.Divider} />
 
-        {isSeated &&
+        {userSeated &&
           itemsList.map((item, index) => {
             return (
               <TouchableOpacity

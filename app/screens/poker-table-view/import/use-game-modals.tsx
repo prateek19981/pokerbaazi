@@ -89,7 +89,7 @@ export const useGameModals = function(table) {
   }).current
 
   const closeCommonModal = useRef(() => {
-    table.setShowCommonModal(false)
+    table.setGameShowRebuy(false)
   }).current
 
   const topUpAction = useRef(() => {

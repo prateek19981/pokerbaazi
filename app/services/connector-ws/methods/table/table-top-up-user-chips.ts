@@ -7,6 +7,8 @@ function processTopUpDetails(this: TableConnector, response: any) {
   result.topUpMessage = this.parseString(source.message)
   result.timestamp = response.classObj.timestamp
 
+  this.fireEvent('table-topup-chips', result)
+
   return result
 }
 
@@ -17,7 +19,7 @@ function processAutoTopUpDetails(this: TableConnector, response: any) {
   result.topUpMessage = this.parseString(source.message)
   result.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-game-state', result)
+  this.fireEvent('table-topup-chips', result)
 }
 
 async function topUpUserChips(this: TableConnector, topUpAmount) {

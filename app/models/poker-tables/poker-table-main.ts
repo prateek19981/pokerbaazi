@@ -158,7 +158,6 @@ const pokerTableModalProps = {
   showOpponentModal: types.optional(PokerModalsModel, {}),
   showGameStats: types.optional(PokerModalsModel, {}),
   showBuyIn: types.optional(PokerModalsModel, {}),
-  showCommonModal: types.optional(PokerModalsModel, {}),
   showPokerMenu: types.optional(PokerModalsModel, {}),
   showChatDrawer: types.optional(PokerModalsModel, {}),
   showHandHistory: types.optional(PokerModalsModel, {}),
@@ -194,7 +193,13 @@ const pokerTableModalActions = self => ({
 
   setShowMiniTourneyLobby: (value) => { self.showMiniTourneyLobby.isVisible = !!value },
 
-  setShowTopup: (value) => { self.showTopup.isVisible = !!value },
+  setShowTopup: (value) => {
+    self.showTopup.isVisible = !!value
+    if (self.activeTable) {
+      self.activeTable.isTopUpAllowed = false
+      self.activeTable.topUpAvailabilityMessage = ''
+    }
+  },
 
 })
 
