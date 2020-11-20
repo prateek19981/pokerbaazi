@@ -8,6 +8,8 @@ function processLeaveSeat(this: TableConnector, response: any) {
   gameState.userInGame = false
   gameState.userSeated = false
   gameState.userSeatId = null
+  gameState.gamePostBlind = false
+  gameState.showPostBlindCheckbox = false
   gameState.timestamp = source.timestamp
 
   freeSeat.removeSeat.seatId = this.parseInt(source.tableIndex)

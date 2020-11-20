@@ -8,8 +8,6 @@ function processTopUpDetails(this: TableConnector, response: any) {
   result.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-top-up-chips', result)
-
-  return result
 }
 
 function processAutoTopUpDetails(this: TableConnector, response: any) {

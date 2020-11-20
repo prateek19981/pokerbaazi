@@ -506,12 +506,6 @@ const pokerTableUpdateModal = (self) => ({
     return data
   }),
 
-  topUpUserChips: flow(function*(topUpAmount: number) {
-    const data = yield self.c.topUpUserChips(topUpAmount)
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-    return data
-  }),
-
   getGameHandHistory: flow(function*() {
     const data = yield self.c.getGameHandHistory()
     Object.keys(data).forEach(key => { self[key] = data[key] })
@@ -534,6 +528,10 @@ const pokerTableUpdateModal = (self) => ({
     const data = yield self.c.updatePlayerNotes(username, note, color)
     Object.keys(data).forEach(key => { self[key] = data[key] })
     return data
+  }),
+
+  topUpUserChips: flow(function*(topUpAmount: number) {
+    yield self.c.topUpUserChips(topUpAmount)
   }),
 
   sendChatMessage: flow(function*(msg: string) {
