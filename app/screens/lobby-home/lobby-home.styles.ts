@@ -58,30 +58,14 @@ export const styles = StyleSheet.create({
 
   OpenTable: {
     position: 'absolute',
-    bottom: 15,
-    paddingTop: 10,
-    paddingBottom: 10,
-    paddingLeft: 20,
-    paddingRight: 20,
-    backgroundColor: colors.palette.blue,
-    justifyContent: 'center',
+    bottom: 25,
     alignSelf: 'center',
-    borderRadius: 5,
-    shadowColor: colors.palette.black,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
 
-    elevation: 5,
-    zIndex: 5
   },
 
   OpenTableText: {
-    color: colors.palette.white,
-    textAlign: 'center'
+    color: colors.palette.black,
+    textAlign: 'center',
   }
 
 })

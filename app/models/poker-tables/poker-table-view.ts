@@ -412,7 +412,8 @@ const pokerTableSetActions = (self) => ({
 
   setGamePostBlind: (value: boolean) => {
     if (value !== self.gamePostBlind) self.gamePostBlind = value
-  }
+  },
+
 })
 
 const pokerTableUpdateMain = (self) => ({
@@ -624,6 +625,10 @@ const pokerTableViews = (self) => ({
 
   get gameTitle() {
     return translate(`gameVariants.variant-${self.gameId}`).toUpperCase()
+  },
+
+  get gameShowRebuy() {
+    return self.gameShowRebuy
   },
 
 })
