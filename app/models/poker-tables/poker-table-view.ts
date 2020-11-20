@@ -628,7 +628,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isAudible() {
-    return self.isActive && !self.muteSounds && self.rootStore.PokerTables.isReady
+    return self.rootStore.PokerTables.isReady && self.isActive && !self.muteSounds
   },
 
   get tableTabCards() {
