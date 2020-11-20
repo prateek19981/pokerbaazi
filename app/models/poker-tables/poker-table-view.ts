@@ -525,12 +525,6 @@ const pokerTableUpdateModal = (self) => ({
     return data
   }),
 
-  getUserStatistics: flow(function*() {
-    const data = yield self.c.getUserStatistics()
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-    return data
-  }),
-
   getProfitLossDetails: flow(function*() {
     const data = yield self.c.getProfitLossDetails()
     Object.keys(data).forEach(key => { self[key] = data[key] })
@@ -541,6 +535,11 @@ const pokerTableUpdateModal = (self) => ({
     const data = yield self.c.updatePlayerNotes(username, note, color)
     Object.keys(data).forEach(key => { self[key] = data[key] })
     return data
+  }),
+
+  getUserStatistics: flow(function*() {
+    const data = yield self.c.getUserStatistics()
+    Object.keys(data).forEach(key => { self[key] = data[key] })
   }),
 
   topUpUserChips: flow(function*(topUpAmount: number) {
