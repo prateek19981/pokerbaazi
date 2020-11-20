@@ -625,10 +625,6 @@ const pokerTableViews = (self) => ({
     return translate(`gameVariants.variant-${self.gameId}`).toUpperCase()
   },
 
-  get gameShowRebuy() {
-    return self.gameShowRebuy
-  },
-
 })
 
 export const PokerTableViewModel = types
