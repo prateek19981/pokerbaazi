@@ -85,7 +85,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       // that's just been started.
       requestAnimationFrame(() => {
         InteractionManager.runAfterInteractions(async () => {
-          const t = Date.now()
           await store.PokerTables.exitTable()
         })
       })

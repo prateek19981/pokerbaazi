@@ -38,7 +38,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const navigation = useNavigation()
   const store = useStores()
   const { table } = props
-  // const table = props.table ? props.table : store.PokerTables.activeTable
 
   const points = useGamePoints(table)
   const modals = useGameModals(table)
@@ -56,6 +55,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useFocusEffect(useCallback(() => {
     store.PokerTables.setActiveTable(table)
+    store.PokerTables.openTables.forEach((openTable, index) => {
+      table.setQueueEvents(openTable !== table)
+    })
   }, []))
 
   useEffect(() => {

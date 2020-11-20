@@ -633,7 +633,7 @@ const pokerTableViews = (self) => ({
   },
 
   get gameTitle() {
-    return translate(`gameVariants.variant-${self.gameId}`).toUpperCase()
+    return self.gameId ? translate(`gameVariants.variant-${self.gameId}`).toUpperCase() : ''
   },
 
 })

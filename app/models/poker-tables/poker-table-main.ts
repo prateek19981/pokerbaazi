@@ -56,7 +56,11 @@ const pokerTableMainActions = (self) => ({
 
   exitTable: flow(function*(openTable: any = null, quitTable = true) {
 
+    console.log('Exiting table: ', openTable && openTable.roomId)
+
     if (!openTable) openTable = self.activeTable
+
+    console.log('Exiting table: ', openTable && openTable.roomId)
 
     const remainingTables = self.openTables.filter(table => table !== openTable)
 
@@ -90,12 +94,7 @@ const pokerTableMainActions = (self) => ({
   },
 
   setActiveTable: (table) => {
-    if (self.activeTable !== table || self.activeTable.queueEvents) {
-      if (self.openTables.find(openTable => openTable.id === table.id)) {
-        self.activeTable = table
-        self.openTables.forEach(openTable => openTable.setQueueEvents(openTable.id !== table.id))
-      }
-    }
+    if (self.activeTable !== table) self.activeTable = table
   },
 
 })
