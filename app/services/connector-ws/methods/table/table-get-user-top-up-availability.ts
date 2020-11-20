@@ -4,7 +4,7 @@ function processTopUpAvailability(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { }
 
-  result.userStake = this.parseInt(source.balance)
+  result.userStake = this.parseFloat(source.balance)
   result.isTopUpAllowed = this.parseBool(source.topupLoad)
   result.topUpAvailabilityMessage = result.isTopUpAllowed ? '' : this.parseString(source.message)
   result.gameMinBuyIn = this.parseFloat(source.minimumBuyIn)
@@ -19,7 +19,7 @@ function processAutoTopUpAvailability(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { }
 
-  result.userStake = this.parseInt(source.balance)
+  result.userStake = this.parseFloat(source.balance)
   result.isTopUpAllowed = this.parseBool(source.topupLoad)
   result.topUpAvailabilityMessage = result.isTopUpAllowed ? '' : this.parseString(source.message)
   result.gameMinBuyIn = this.parseInt(source.minimumBuyIn)
@@ -43,6 +43,7 @@ async function getUserTopUpAvailability(this: TableConnector, seatId, override) 
       sessionId: session.SESSION_ID,
     }
   )
+
   return processTopUpAvailability.call(this, response)
 }
 

@@ -118,9 +118,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     ({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex} total={data.length} />,
     [],
   )
-  const openTableComponent = () => hasOpenTables && (
+  const renderGoToPoker = () => (
     <TouchableOpacity style={styles.OpenTable} onPress={() => navigation.navigate('PokerTableMain')}>
-      <Text style={styles.OpenTableText}>Go to Poker</Text>
+      <Text style={styles.OpenTableText}>Go to Poker Tables</Text>
     </TouchableOpacity>
   )
 
@@ -176,7 +176,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
-      {openTableComponent()}
+      {renderGoToPoker()}
     </View>
   )
 })

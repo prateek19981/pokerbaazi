@@ -20,7 +20,7 @@ import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-h
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
 import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
-import { GameBlocker, GAME_BLOCKER_CONFIG } from '@components'
+import { GameBlocker, GAME_BLOCKER_CONFIG, FADE_DURATION } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
 
@@ -73,7 +73,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     store.PokerTables.setShowPokerMenu(true)
   }, [])
 
-  const handleOpenStats = useCallback(() => {
+  const handleOpenStat = useCallback(() => {
     if (store.PokerTables.activeTable.lobbyId === 1) {
       store.PokerTables.setShowGameStats({ isVisible: true })
     } else {
@@ -103,46 +103,62 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   useEffect(() => {
-    console.log('Mounting PokerTableMain')
+    console.log('PokerTableMain - Mounting')
     return () => {
-      console.log('Unmounting PokerTableMain')
+      console.log('PokerTableMain - Unmounting')
     }
   }, [])
 
   useFocusEffect(
     useCallback(() => {
+
+      console.log('PokerTableMain - FOCUS')
       KeepAwake.activateKeepAwake()
+      const activeTable = store.PokerTables.activeTable
+      if (activeTable) {
+        activeTable.setQueueEvents(false)
+        activeTable.setMuteSounds(false)
+      }
+
       return () => {
+        console.log('PokerTableMain - BLUR')
+        const activeTable = store.PokerTables.activeTable
+        if (activeTable) {
+          activeTable.setQueueEvents(true)
+          activeTable.setMuteSounds(true)
+        }
         KeepAwake.deactivateKeepAwake()
       }
+
     }, [])
   )
 
   useFocusEffect(
     useCallback(() => {
       (async () => {
-        const openTableCount = store.PokerTables.openTables.length
         const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-        const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
-        await Promise.all(openTablePromises) // Wait till all tables open
-        console.log('Opened TABLES: ', openTableIds.map(id => id.roomId).join(', '), store.PokerTables.openTables.length)
+        console.log('PokerTableMain - OPENING TABLES: ', openTableIds.map(id => id.roomId).join(', '))
+        if (openTableIds.length) {
+          const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
+          await Promise.all(openTablePromises) // Wait till all tables open
+        }
+        console.log('PokerTableMain - openTables.length: ', store.PokerTables.openTables.length)
         setCanRender(true)
       })()
-    }, [props.route])
+    }, [props && props.route && props.route.params && props.route.params.openTableIds])
   )
 
   useFocusEffect(
     useCallback(() => {
       if (!store.PokerTables.isReady) {
-        // console.log('Showing blocker...', store.PokerTables.isReconnecting)
-        blockerRef.current.show
-        (
+        console.log('PokerTableMain - Showing blocker...')
+        blockerRef.current.show(
           store.PokerTables.isReconnecting
             ? GAME_BLOCKER_CONFIG.RECONNECTING
             : GAME_BLOCKER_CONFIG.INITIALIZING
         )
       } else {
-        // console.log('Hiding blocker...')
+        console.log('PokerTableMain - Hiding blocker...')
         navigation.navigate(store.PokerTables.activeTable.id)
         requestAnimationFrame(() => {
           blockerRef.current.hide()
@@ -197,13 +213,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <StatusBar hidden={true} />
 
-      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
-        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
-      </TouchableOpacity>
+      {canRender && <>
 
-      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStats}>
-        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-      </TouchableOpacity>
+        <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
+          <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+        </TouchableOpacity>
+
+      </>}
 
       {modals}
 

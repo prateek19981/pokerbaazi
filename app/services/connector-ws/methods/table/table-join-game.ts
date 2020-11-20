@@ -18,7 +18,7 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
 
   result.joinSeat.seatId = this.parseInt(source.tableIndex)
   result.joinSeat.state = 'waitingForBlinds' // FIXME: 'waitingForBlinds' caption only for cash games not for tournaments.
-  result.joinSeat.stake = this.parseInt(source.tempBetBalance)
+  result.joinSeat.stake = this.parseFloat(source.tempBetBalance)
   result.joinSeat.username = this.parseString(source.userName)
   result.joinSeat.userId = this.parseInt(source.userId)
   result.joinSeat.avatarId = this.parseInt(source.avatarNumber)

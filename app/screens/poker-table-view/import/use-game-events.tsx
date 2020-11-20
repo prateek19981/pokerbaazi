@@ -10,12 +10,14 @@ export const useGameEvents = (table, points, blocks) => {
   const store = useStores()
 
   const play = useCallback((sound: string, timeout = 0) => {
-    return table.isAudible && !store.isAppMinimized && setTimeout(async () => {
+    return setTimeout(async () => {
       try {
-        console.log('Playing sound: ', table.id, sound)
-        await AudioPlayer.playSound(sound)
+        if (table.isAudible && !store.isAppMinimized) {
+          console.log('Playing sound: ', table.id, sound, table.isAudible)
+          await AudioPlayer.playSound(sound)
+        }
       } catch (err) {
-        console.error('Cannot play sound, since app is in the background: ', err)
+        console.error('Cannot play sound: ', err)
       }
     }, timeout)
   }, [table])
@@ -29,7 +31,7 @@ export const useGameEvents = (table, points, blocks) => {
       setTimeout(() => {
 
         // User Badge, Image, Label
-        blocks.playerBadge.current.init(null, params.userSeats, store.PokerTables.isBBSelected, table.bigBlind)
+        blocks.playerBadge.current.init(null, params.userSeats, store.PokerTables.isBBSelected, table.gameBigBlind)
         blocks.playerImage.current.init(null, params.userSeats)
 
         // Open Cards Table
@@ -71,13 +73,12 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (event === 'table-user-seats') {
       // User Badge, Image, Label
-      blocks.playerBadge.current.init(null, params.seats, store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.playerBadge.current.init(null, params.seats, store.PokerTables.isBBSelected, table.gameBigBlind)
       blocks.playerImage.current.init(null, params.seats)
     }
 
     else if (event === 'table-spinner') {
       timerRef.current = play('timeEnding', (params.spinnerInfo.timerTime - 3) * 1000)
-
       blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
 
@@ -93,7 +94,7 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.winner.current.show(time, params.winnerInfo)
       blocks.dealCards.current.openCards(time, params.userCards, userSeatId)
       blocks.moveChips.current.winChips(0, params.winnerInfo)
-      blocks.playerBadge.current.balance(params.winnerInfo, store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.playerBadge.current.balance(params.winnerInfo, store.PokerTables.isBBSelected, table.gameBigBlind)
 
       const bestHandCards = params.winnerInfo.reduce((prev, winner) => prev.concat(winner.bestHandCards.filter(card => !prev.includes(card))), [])
       blocks.openCards.current.highlight(0, bestHandCards)
@@ -143,7 +144,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (event === 'table-bet-chips') {
       play('betChips')
-      blocks.playerBadge.current.balance(params.betChipsInfo, store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.playerBadge.current.balance(params.betChipsInfo, store.PokerTables.isBBSelected, table.gameBigBlind)
       blocks.moveChips.current.betChips(time, params.betChipsInfo)
     }
 
@@ -162,7 +163,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (event === 'table-join-seat') {
       blocks.playerImage.current.show(time, params.joinSeat)
-      blocks.playerBadge.current.show(time, params.joinSeat, store.PokerTables.isBBSelected, table.bigBlind)
+      blocks.playerBadge.current.show(time, params.joinSeat, store.PokerTables.isBBSelected, table.gameBigBlind)
     }
 
     else if (event === 'table-shift-seats') {
@@ -210,8 +211,13 @@ export const useGameEvents = (table, points, blocks) => {
     // console.log(event, params)
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
+  const stopEvents = useCallback(() => {
+    clearTimeout(timerRef.current)
+  }, [])
+
   return {
-    handleMain
+    handleMain,
+    stopEvents,
   }
 
 }
