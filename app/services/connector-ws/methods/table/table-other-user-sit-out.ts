@@ -7,7 +7,7 @@ function getPostBlindInfo(this: TableConnector, response: any) {
   if (this.parseBool(source.autoPostBB) && !this.parseBool(source.autoPostBBButtonClicked)) {
     result.gamePostBlind = false
     result.showPostBlindCheckbox = true
-  } else if (this.parseBool(source.autoPostBB) && this.parseBool(source.autoPostBBButtonClicked)){
+  } else if (this.parseBool(source.autoPostBB) && this.parseBool(source.autoPostBBButtonClicked)) {
     result.gamePostBlind = true
     result.showPostBlindCheckbox = true
   }
