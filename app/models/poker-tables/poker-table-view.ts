@@ -434,8 +434,6 @@ const pokerTableUpdateMain = (self) => ({
     } else if (event === 'table-winner') {
 
       const { userCards } = params
-      self.userTurnOptions = null
-      self.userAdvanceTurnOptions = null
       if (userCards.length) {
         userCards.forEach(cardsInfo => {
           self.userSeats.forEach((user, index) => {
@@ -470,10 +468,12 @@ const pokerTableUpdateMain = (self) => ({
       self.userSeats.splice(userPosition)
 
     } else if (event === 'table-reset') {
+
       if (self.userInGame) {
         const userPosition = self.userSeats.findIndex(user => user.seatId === self.userSeatId)
         self.userSeats[userPosition].cards = []
       }
+
     }
 
     // if (event === 'table-ui') {
