@@ -56,11 +56,7 @@ const pokerTableMainActions = (self) => ({
 
   exitTable: flow(function*(openTable: any = null, quitTable = true) {
 
-    console.log('Exiting table: ', openTable && openTable.roomId)
-
     if (!openTable) openTable = self.activeTable
-
-    console.log('Exiting table: ', openTable && openTable.roomId)
 
     const remainingTables = self.openTables.filter(table => table !== openTable)
 
