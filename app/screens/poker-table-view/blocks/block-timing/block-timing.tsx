@@ -144,7 +144,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       toggleRef.current = 1 - toggleRef.current
       shiftPoint(userPositionId)
       const meta = metadata[toggleRef.current]
-     
+
       if (meta) {
         meta.isHide = false
         animationRequests.create('show', () => {
