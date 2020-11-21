@@ -1,4 +1,4 @@
-import { Instance, destroy, detach, flow, types, cast } from 'mobx-state-tree'
+import { Instance, destroy, detach, flow, types, resolveIdentifier, cast } from 'mobx-state-tree'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
@@ -89,7 +89,7 @@ const pokerTableMainActions = (self) => ({
   }),
 
   getNextActiveTable: () => {
-    const nextOpenTables = self.openTables.filter(table => table.id !== self.activeTable && self.activeTable.id)
+    const nextOpenTables = self.openTables.filter(table => self.activeTable && table.id !== self.activeTable.id)
     return nextOpenTables.length ? nextOpenTables[nextOpenTables.length - 1] : null
   },
 
@@ -98,6 +98,7 @@ const pokerTableMainActions = (self) => ({
   },
 
   setActiveTable: (table) => {
+    console.log('setActiveTable', table.id)
     if (self.activeTable !== table) self.activeTable = table
   },
 
@@ -155,11 +156,10 @@ const pokerTableMainViews = (self) => ({
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.listSwitchItems[1].isSelected
   },
-
 })
 
 const pokerTableMainProps = {
-  activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
+  activeTable: types.maybeNull(types.safeReference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
 }
