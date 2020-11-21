@@ -55,6 +55,9 @@ function getFormattedCards(this: TableConnector, cards: any) {
 }
 
 function getUserSeatInfo(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const source = response.classObj
   const result = { seats: [], timestamp: 0 }
 
@@ -66,8 +69,13 @@ function getUserSeatInfo(this: TableConnector, response: any) {
 
       if (seatId === -1) continue
 
+      let userCards = this.parseString(user.playersCards)
+      if (this.parseInt(user.userId) === session.USER_ID) {
+        userCards = source.playerCards ? this.parseString(source.playerCards) : ''
+      }
+
+      const cards = getFormattedCards.call(this, userCards)
       const state = getUserCaption.call(this, user)
-      const cards = getFormattedCards.call(this, this.parseString(user.playersCards))
 
       result.seats.push({
         seatId,

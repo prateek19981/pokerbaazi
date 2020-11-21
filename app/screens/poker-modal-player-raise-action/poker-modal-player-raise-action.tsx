@@ -51,11 +51,26 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       }
 
       const onChangeText = (text) => {
+        // FIXME: Below commented logic can be used for validation but it is not throughly tested.
+
+        // value = value.replace(/[^0-9]/g, '')
+        // value = value ? parseInt(value) : ''
+        //
+        // if (value !== '') {
+        //   if (value > table.maxRaiseValue) {
+        //     table.setRaiseValue(table.maxRaiseValue)
+        //   }
+        //   if (value < table.minRaiseValue) {
+        //     table.setRaiseValue(table.minRaiseValue)
+        //   } else {
+        //     table.setRaiseValue(value)
+        //   }
+        // }
+
         const value = +text
         if (value >= table.minRaiseValue && value <= table.maxRaiseValue) {
           table.setRaiseValue(+text)
-        }
-      }
+        } }
 
       const onSliderValueChange = (value) => {
         AudioPlayer.playSound('raiseBar').catch()

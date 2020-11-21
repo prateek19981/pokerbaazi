@@ -415,6 +415,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       } else {
         dealingStatus.current = 2
         dealing.setValue(1)
+        openCards(null, userSeats, userCurrentSeatId)
       }
     }
 

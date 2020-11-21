@@ -482,7 +482,7 @@ const pokerTableUpdateMain = (self) => ({
     } else if (event === 'table-free-seat') {
 
       const userPosition = self.userSeats.findIndex(user => user.seatId === params.removeSeat.seatId)
-      self.userSeats.splice(userPosition)
+      self.userSeats.splice(userPosition, 1)
 
     } else if (event === 'table-reset') {
 

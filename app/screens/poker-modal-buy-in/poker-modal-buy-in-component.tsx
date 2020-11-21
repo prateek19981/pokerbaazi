@@ -146,21 +146,52 @@ export const PokerModalBuyInComponent = memo(
     }
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      if (value.length < buyInData.sliderContent.length || /^\d*$/.test(value)) {
-        if (value >= `${buyInData.maxBuyIn}`) {
-          setSliderContent(`${buyInData.maxBuyIn}`)
-          setBuyInInput(buyInData.maxBuyIn)
-          sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
+
+      value = value.replace(/[^0-9]/g, '')
+      value = value ? parseInt(value) : ''
+
+      if (value !== '') {
+        if (value > buyInData.maxBuyIn) {
+          value = buyInData.maxBuyIn
+        }
+        if (value < buyInData.minBuyIn) {
+          setSliderContent(buyInData.minBuyIn)
+          sliderRef.current.setValue(buyInData.minBuyIn)
         } else {
           setSliderContent(value)
-          setBuyInInput(value)
-          sliderRef.current && sliderRef.current.setValue(value)
+          sliderRef.current.setValue(value)
         }
       }
+
+      setBuyInInput(value)
+
+      // if (/^\d*$/.test(value) && value.length && value.length <= String(buyInData.maxBuyIn).length) {
+      //   value = value.replace(/\s/g, '')
+      //   setSliderContent(value)
+      //   setBuyInInput(value)
+      //   value.length && sliderRef.current.setValue(parseInt(value))
+      // } else {
+      //   value = value.replace(/[^0-9]/g, '')
+      //   setSliderContent(value)
+      //   setBuyInInput(value)
+      //   value.length && sliderRef.current.setValue(parseInt(value))
+      // }
+    }
+
+    const validateBuyInAmount = () => {
+      if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
+        buyInData.sliderContent = String(buyInData.minBuyIn)
+      } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
+        buyInData.sliderContent = String(buyInData.maxBuyIn)
+      }
+
+      setBuyInInput(buyInData.sliderContent)
+      sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
     }
 
     const onPressBuyIn = async () => {
-      await joinGame(+buyInData.sliderContent, buyInData.itemsList[1].isActive)
+      validateBuyInAmount()
+      await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
     }
 
     const closeModal = async () => {
@@ -242,7 +273,8 @@ export const PokerModalBuyInComponent = memo(
                   ref={inputRef}
                   style={styles.TopUpInput}
                   onChangeText={text => changeText(text)}
-                  keyboardType="number-pad"
+                  onBlur={validateBuyInAmount}
+                  keyboardType={'number-pad'}
                   maxLength={5}
                   returnKeyType={'done'}
                 />

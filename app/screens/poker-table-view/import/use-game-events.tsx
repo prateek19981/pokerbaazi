@@ -38,7 +38,7 @@ export const useGameEvents = (table, points, blocks) => {
         blocks.openCards.current.open(null, params.openCards)
 
         // Deal Cards User
-        blocks.dealCards.current.dealCards(null, params.userSeats, params.serSeatId)
+        blocks.dealCards.current.dealCards(null, params.userSeats, params.userSeatId)
 
         // Pot
         blocks.moveChips.current.updatePotsAmounts(null, params.gamePots)
@@ -209,6 +209,10 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (event === 'table-top-up-chips') {
+      const { isTopUpSuccess, balance } = params
+      if (isTopUpSuccess) {
+        blocks.playerBadge.current.balance([{ seatId: table.userSeatId, balance }], store.PokerTables.isBBSelected, table.gameBigBlind)
+      }
       Alert.alert('Top up', `${params.topUpMessage}`)
     }
 
