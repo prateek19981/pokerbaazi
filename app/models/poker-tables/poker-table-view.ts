@@ -461,6 +461,10 @@ const pokerTableUpdateMain = (self) => ({
         })
       }
 
+      if (self.userSeated && self.showPostBlindCheckbox) {
+        self.postBlind()
+      }
+
     } else if (event === 'table-show-cards') {
 
       const { userCards } = params
@@ -580,6 +584,11 @@ const pokerTableUpdateModal = (self) => ({
     } else {
       yield self.c.userSitOut(false, 1)
     }
+  }),
+
+  postBlind: flow(function*() {
+    yield self.c.setWaitForBigBlindState(self.gamePostBlind, self.userSeatId)
+    yield self.c.setWaitForBigBlindTurn(self.gamePostBlind)
   }),
 
 })
