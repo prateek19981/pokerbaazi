@@ -313,6 +313,12 @@ const pokerTableGameState = (self) => ({
   /** @param isTopUpAllowed: {types.boolean} */
   isTopUpAllowed: false,
 
+  /** @param isTopUpPending: {types.boolean} */
+  isTopUpPending: false,
+
+  /** @param isTopUpSuccess: {types.boolean} */
+  isTopUpSuccess: false,
+
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
   // hasStraddle: types.boolean, // Conflicting with gameOptionStraddle && showStraddleCheckbox.
@@ -554,6 +560,8 @@ const pokerTableUpdateModal = (self) => ({
   }),
 
   topUpUserChips: flow(function*(topUpAmount: number) {
+    self.isTopUpSuccess = false
+    self.isTopUpPending = true
     yield self.c.topUpUserChips(topUpAmount)
   }),
 

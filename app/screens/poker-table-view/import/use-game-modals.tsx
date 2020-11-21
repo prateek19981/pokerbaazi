@@ -14,6 +14,8 @@ const rebuyModalDescription = 'You need to add more chips to the table in order 
 
 export const useGameModals = function(table) {
   const store = useStores()
+  const navigation = useNavigation()
+
   const {
     roomId: tableId,
     connected,
@@ -33,13 +35,15 @@ export const useGameModals = function(table) {
     waitingListDetails,
     userState,
     isAutoSitout,
-    gameShowRebuy
+    gameShowRebuy,
+    isTopUpPending,
+    isTopUpSuccess
   } = table
 
-  const navigation = useNavigation()
+  const isTopupVisible = store.PokerTables.showTopup.isVisible
   const isFolded = userState === 'fold'
   const isSitOut = userState === 'sitOut'
-
+  const showReJoin = isSitOut && userSeated && !userInGame && !gameShowRebuy && !isTopUpPending && !isTopUpSuccess && !isTopupVisible
   const userActionsData = useRef(null)
 
   const userPostBlinds = useRef(null)
@@ -181,12 +185,12 @@ export const useGameModals = function(table) {
   }, [waitingListDetails, userSeated])
 
   useEffect(() => {
-    if (isSitOut && userSeated && !userInGame && !gameShowRebuy) {
+    if (showReJoin) {
       showReJoinOption(isAutoSitout)
     } else {
       hideReJoinOption()
     }
-  }, [isSitOut, isAutoSitout, userInGame, gameShowRebuy, userSeated])
+  }, [showReJoin])
 
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
