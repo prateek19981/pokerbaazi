@@ -441,18 +441,18 @@ const pokerTableSetActions = (self) => ({
 const pokerTableEventQueue = (self) => ({
 
   clearEventQueue: () => {
-    console.log('       QUEUE - Clearing event to queue, table.roomId: ', self.roomId)
+    // console.log('       QUEUE - Clearing event to queue, table.roomId: ', self.roomId)
     self.eventQueue.splice(0, self.eventQueue.length)
   },
 
   addEventToQueue: (type: string, params?: any) => {
-    console.log('       QUEUE - Adding event to queue, table.roomId: ', self.roomId, type, JSON.stringify(params))
+    // console.log('       QUEUE - Adding event to queue, table.roomId: ', self.roomId, type, JSON.stringify(params))
     self.eventQueue.push({ type, params })
   },
 
   executeEventQueue: (drainMode = false) => {
     if (drainMode) {
-      console.log('       QUEUE - Executing queue in drain mode, table.roomId: ', self.roomId)
+      // console.log('       QUEUE - Executing queue in drain mode, table.roomId: ', self.roomId)
       const expiryTime = Date.now() - EVENT_EXEC_TIMEOUT
       while (true) {
         const index = self.eventQueue.findIndex(e => e.params.timestamp < expiryTime)
@@ -460,7 +460,7 @@ const pokerTableEventQueue = (self) => ({
         if (event) self.events.emit('model', event.type, event.params); else break
       }
     } else {
-      console.log('       QUEUE - Executing queue in normal mode, table.roomId: ', self.roomId)
+      // console.log('       QUEUE - Executing queue in normal mode, table.roomId: ', self.roomId)
       while (self.eventQueue.length > 0) {
         const event = self.eventQueue.splice(0, 1)[0]
         self.events.emit('model', event.type, { ...event.params, timestamp: null })

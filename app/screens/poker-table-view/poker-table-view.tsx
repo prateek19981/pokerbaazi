@@ -77,8 +77,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     table.c.attachEventHandler((type, params) => {
 
       // 1. REALTIME EVENTS FROM THE CONNECTOR
-      // const time = Date.now() - params.timestamp
-      // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
+      const time = Date.now() - params.timestamp
+      console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
 
       // Ignore any events before table-init is received
       if (type !== 'table-init' && !table.initialized)
