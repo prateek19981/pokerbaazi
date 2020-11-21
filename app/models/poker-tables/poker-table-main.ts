@@ -84,7 +84,7 @@ const pokerTableMainActions = (self) => ({
   }),
 
   getNextActiveTable: () => {
-    const nextOpenTables = self.openTables.filter(table => table.id !== self.activeTable.id)
+    const nextOpenTables = self.openTables.filter(table => table.id !== self.activeTable && self.activeTable.id)
     return nextOpenTables.length ? nextOpenTables[nextOpenTables.length - 1] : null
   },
 
