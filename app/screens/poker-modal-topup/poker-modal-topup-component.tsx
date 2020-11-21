@@ -146,6 +146,7 @@ export const PokerModalTopupComponent = memo(
     }
 
     const setSliderValue = (value: number) => {
+      setSliderContent(value)
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
     }
 
