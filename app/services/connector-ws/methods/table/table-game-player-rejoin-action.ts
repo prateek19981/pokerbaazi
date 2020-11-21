@@ -10,28 +10,20 @@ function getUserStateInfo(this: TableConnector, response: any) {
   return result
 }
 
-function getPostBlindInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-  const result = { gamePostBlind: false, showPostBlindCheckbox: false }
-
-  if (this.parseBool(source.autoPostBB) && !this.parseBool(source.autoPostBBButtonClicked)) {
-    result.gamePostBlind = true
-  } else {
-    result.showPostBlindCheckbox = true
-  }
-
-  return result
-}
-
 function processUserBackAction(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+  const source = response.classObj
 
   const gameState: any = { }
 
   const userState = getUserStateInfo.call(this, response)
-  const { gamePostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
 
-  gameState.gamePostBlind = gamePostBlind
-  gameState.showPostBlindCheckbox = showPostBlindCheckbox
+  if (this.parseInt(source.userId) === session.USER_ID) {
+    gameState.showPostBlindCheckbox = this.parseBool(source.autoPostBB)
+    gameState.gamePostBlind = this.parseBool(source.autoPostBBButtonClicked)
+  }
+
   gameState.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-state-update', gameState)
