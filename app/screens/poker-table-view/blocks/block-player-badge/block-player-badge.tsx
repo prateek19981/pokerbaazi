@@ -220,11 +220,11 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
 
     return { statusAnimated, point, visible, statusName: 'none', status, nameRef, balanceRef, setName, setBalance }
   }), [points])
- 
+
   const turns = ['call', 'fold', 'raise', 'allin', 'check']
   const status = (time = 0, seatId, statusName, previous = true) => {
     visibleAction.setValue(1)
-  
+
     previous && turns.includes(statusName) && metadata.forEach((meta, id) => {
       if (['call', 'raise', 'check'].includes(meta.statusName)) {
         status(time, id, 'none', false)
@@ -234,10 +234,10 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const meta = metadata[seatId]
     if (!meta || meta.statusName === statusName) {
       return
-    } 
+    }
     const current = meta.status[statusName]
     const prev = meta.status[meta.statusName]
-  
+
     if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
       onStatusAnimationStart && onStatusAnimationStart()
       animationRequests.create('status', () => {
@@ -291,14 +291,14 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       if (meta.statusName !== 'Reserved') {
         meta.statusName = 'none'
       }
-     
+
     })
   }
 
   const clean = (time = 0) => {
 
     if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {
-     animationRequests.create('hide', () => {
+      animationRequests.create('hide', () => {
         const start = 1 - (time / duration.PLAYER_BADGE_CLEAN)
         time > 0 && visibleAction.setValue(start)
         cleanAnimated.current = Animated.timing(visibleAction, {

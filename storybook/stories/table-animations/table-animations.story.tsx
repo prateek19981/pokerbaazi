@@ -144,7 +144,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const dealerHide = (time) => {
     dealerRef.current && dealerRef.current.hide(time)
   }
- 
 
   const userHide = (time) => {
     playerBadgeRef.current.hide(time, seatIds[0])
@@ -161,7 +160,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }
 
   const onChangeStatus = (time) => {
-    const seatId =  seatIds[0]
+    const seatId = seatIds[0]
 
     const index = statuses.findIndex(el => el === self.status)
 
