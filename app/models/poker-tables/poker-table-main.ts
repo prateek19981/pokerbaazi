@@ -102,7 +102,6 @@ const pokerTableMainActions = (self) => ({
     if (self.activeTable !== table) self.activeTable = table
   },
 
-
   setFocused: (value: boolean) => {
     if (self.isFocused !== value) self.isFocused = value
   },
