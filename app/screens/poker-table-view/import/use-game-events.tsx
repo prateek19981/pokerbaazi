@@ -127,6 +127,11 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.playerImage.current.status(time, params.seatId, params.state)
     }
 
+    else if (event === 'table-user-disconnect') {
+      blocks.playerBadge.current.status(time, params.seatId, params.state)
+      blocks.playerImage.current.status(time, params.seatId, params.state)
+    }
+
     else if (event === 'table-remove-cards') {
       blocks.dealCards.current.removeCards(time, params.removeCardsInfo.seatId)
     }
