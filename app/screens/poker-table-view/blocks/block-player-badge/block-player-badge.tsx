@@ -191,10 +191,11 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const animationRequests = useRequestAnimationFrames()
   const visibleAll = useAnimatedValue(0)
   const visibleAction = useAnimatedValue(0)
+  const cleanAnimated = useRef(null)
 
   const metadata = useMemo(() => points.playerBadges.map(point => {
     const visible = new Animated.Value(0)
-
+    const statusAnimated = null
     const status = {
       sitOut: new Animated.Value(0),
       call: new Animated.Value(0),
@@ -217,19 +218,17 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       balanceRef.current && balanceRef.current.setNativeProps({ text: `${balance || '0'}` })
     }
 
-    return { point, visible, statusName: 'none', status, nameRef, balanceRef, setName, setBalance }
+    return { statusAnimated, point, visible, statusName: 'none', status, nameRef, balanceRef, setName, setBalance }
   }), [points])
 
   const turns = ['call', 'fold', 'raise', 'allin', 'check']
-  const status = (time, seatId, statusName, previous = true) => {
+  const status = (time = 0, seatId, statusName, previous = true) => {
     visibleAction.setValue(1)
+
     previous && turns.includes(statusName) && metadata.forEach((meta, id) => {
-      labels.forEach((data) => {
-        if (['call', 'raise', 'check'].includes(data.value)) {
-          const status = meta.status[data.value]
-          status && status.setValue(0)
-        }
-      })
+      if (['call', 'raise', 'check'].includes(meta.statusName)) {
+        status(time, id, 'none', false)
+      }
     })
 
     const meta = metadata[seatId]
@@ -238,36 +237,40 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
     const current = meta.status[statusName]
     const prev = meta.status[meta.statusName]
-    const update = () => {
-      meta.statusName = statusName
-    }
 
     if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
       onStatusAnimationStart && onStatusAnimationStart()
-
-      if (time > 0) {
-        current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
-        prev && prev.setValue(1 - (time / duration.PLAYER_BADGE_SHOW))
-      }
-
-      const toggle = [
-        current && Animated.timing(current, {
-          toValue: 1,
-          duration: duration.PLAYER_BADGE_HIDE - time,
-          easing: Easing.linear,
-          useNativeDriver: true
-        }),
-        prev && Animated.timing(prev, {
-          toValue: 0,
-          duration: duration.PLAYER_BADGE_SHOW - time,
-          useNativeDriver: true,
-          easing: Easing.linear
-        }),
-      ]
-
       animationRequests.create('status', () => {
-        Animated.parallel(toggle).start(() => {
-          update()
+        if (meta.statusAnimated) {
+          meta.statusAnimated.stop()
+        }
+        if (cleanAnimated.current) {
+          cleanAnimated.current.stop()
+        }
+        meta.statusName = statusName
+        if (time > 0) {
+          current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
+          prev && prev.setValue(1 - (time / duration.PLAYER_BADGE_SHOW))
+        }
+
+        const toggle = [
+          current && Animated.timing(current, {
+            toValue: 1,
+            duration: duration.PLAYER_BADGE_HIDE - time,
+            easing: Easing.linear,
+            useNativeDriver: true
+          }),
+          prev && Animated.timing(prev, {
+            toValue: 0,
+            duration: duration.PLAYER_BADGE_SHOW - time,
+            useNativeDriver: true,
+            easing: Easing.linear
+          }),
+        ]
+
+        meta.statusAnimated = Animated.parallel(toggle)
+        meta.statusAnimated.start(() => {
+          meta.statusAnimated = null
           animationRequests.clear('status')
           onStatusAnimationEnd && onStatusAnimationEnd()
         })
@@ -275,7 +278,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     } else {
       current && current.setValue(1)
       prev && prev.setValue(0)
-      update()
+      meta.statusName = statusName
     }
   }
   const cleanStatus = () => {
@@ -284,23 +287,29 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         const status = meta.status[data.value]
         status && status.setValue(0)
       })
-      meta.statusName = 'none'
+
+      if (meta.statusName !== 'Reserved') {
+        meta.statusName = 'none'
+      }
+
     })
   }
 
-  const clean = (time) => {
+  const clean = (time = 0) => {
 
     if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {
       animationRequests.create('hide', () => {
         const start = 1 - (time / duration.PLAYER_BADGE_CLEAN)
         time > 0 && visibleAction.setValue(start)
-        Animated.timing(visibleAction, {
+        cleanAnimated.current = Animated.timing(visibleAction, {
           toValue: 0,
           duration: duration.PLAYER_BADGE_CLEAN - time,
           useNativeDriver: true,
           easing: Easing.linear,
-        }).start(() => {
+        })
+        cleanAnimated.current.start(() => {
           cleanStatus()
+          cleanAnimated.current = null
           animationRequests.clear('clean')
           onHideAnimationEnd && onHideAnimationEnd()
         })
@@ -310,7 +319,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const hide = (time, seatId) => {
+  const hide = (time = 0, seatId) => {
     const meta = metadata[seatId]
     if (meta) {
       const update = () => {
@@ -341,7 +350,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const show = (time, user, useBigBlindFormat, bigBlind) => {
+  const show = (time = 0, user, useBigBlindFormat, bigBlind) => {
     const meta = metadata[user.seatId]
     if (meta) {
       status(time, user.seatId, user.state)
@@ -368,7 +377,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const init = (time, userList = [], useBigBlindFormat, bigBlind) => {
+  const init = (time = 0, userList = [], useBigBlindFormat, bigBlind) => {
     userList.forEach(user => {
       const meta = metadata[user.seatId]
       if (meta) {

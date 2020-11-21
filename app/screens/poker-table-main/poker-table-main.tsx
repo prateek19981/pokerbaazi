@@ -81,7 +81,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     blockerRef.current.show(GAME_BLOCKER_CONFIG.JOIN_TABLE)
     const table = await store.PokerTables.joinTable()
     requestAnimationFrame(() => {
-      navigation.navigate(table.id)
+      table && navigation.navigate(table.id)
     })
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{

@@ -79,7 +79,7 @@ const pokerTableMainActions = (self) => ({
 
   exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
-      self.activeTable = null
+      self.activeTableId = null
       if (quitTable)
         yield Promise.all(self.openTables.map(table => table.exit()))
       self.openTables.forEach(table => detach(table))
@@ -98,7 +98,10 @@ const pokerTableMainActions = (self) => ({
   },
 
   setActiveTable: (table) => {
-    if (self.activeTable !== table) self.activeTable = table
+    // if (self.activeTable !== table) self.activeTable = table
+    if (!table.id) {
+      self.activeTableId = null
+    } else if (self.activeTableId !== table.id) self.activeTableId = table.id
   },
 
   setFocused: (value: boolean) => {
@@ -155,10 +158,18 @@ const pokerTableMainViews = (self) => ({
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.listSwitchItems[1].isSelected
   },
+
+  get activeTable() {
+    if (!self.activeTableId) {
+      return null
+    }
+    return resolveIdentifier(PokerTableViewModel, self, self.activeTableId)
+  },
 })
 
 const pokerTableMainProps = {
-  activeTable: types.maybeNull(types.safeReference(PokerTableViewModel)),
+  // activeTable:  types.safeReference(PokerTableViewModel),
+  activeTableId: types.maybe(types.string),
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
 }
