@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, StatusBar, TouchableOpacity, View, Text } from 'react-native'
+import { Alert, StatusBar, TouchableOpacity, View, Text, Image } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -20,25 +20,15 @@ import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-h
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
 import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
-import { GameBlocker, GAME_BLOCKER_CONFIG } from '@components'
+import { GameBlocker, GAME_BLOCKER_CONFIG, FADE_DURATION } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
 
 import { trace, intercept, autorun, reaction, isObservable } from 'mobx'
 import { onPatch } from 'mobx-state-tree'
+import { images } from '../poker-table-view/poker-table-view.images'
 
 const Tab = createMaterialTopTabNavigator()
-
-// FIXME: Following scenarios should be supported:
-//
-// - Back to lobby
-// - Switch table
-// - Minimize/maximize
-// - Disconnect
-// - Force close
-// - Live reload (IS_DEV)
-// - Force reload (IS_DEV)
-//
 
 // FIXME: Try eliminate excessive re-renders by:
 //
@@ -73,7 +63,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     store.PokerTables.setShowPokerMenu(true)
   }, [])
 
-  const handleOpenStats = useCallback(() => {
+  const handleOpenStat = useCallback(() => {
     if (store.PokerTables.activeTable.lobbyId === 1) {
       store.PokerTables.setShowGameStats({ isVisible: true })
     } else {
@@ -88,61 +78,74 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleJoinTable = useCallback(async () => {
-
-    // Forcefully show blocker screen before similar table tab is rendered
     blockerRef.current.show(GAME_BLOCKER_CONFIG.JOIN_TABLE)
-
     const table = await store.PokerTables.joinTable()
-
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
         onPress: () => blockerRef.current.hide()
       }])
     }
-
   }, [])
 
+  useFocusEffect(
+    useCallback(() => {
+      (async () => {
+        const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
+        console.log('PokerTableMain - OPENING TABLES, roomIds: ', props.route.params.openTableIds)
+        if (openTableIds.length) {
+          const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
+          await Promise.all(openTablePromises) // Wait till all tables open
+        }
+        console.log('PokerTableMain - openTables.length: ', store.PokerTables.openTables.length)
+        setCanRender(true)
+      })()
+    }, [props && props.route && props.route.params && props.route.params.openTableIds])
+  )
+
   useEffect(() => {
-    console.log('Mounting PokerTableMain')
+    console.log('PokerTableMain - Mounting')
     return () => {
-      console.log('Unmounting PokerTableMain')
+      console.log('PokerTableMain - Unmounting')
     }
   }, [])
 
   useFocusEffect(
     useCallback(() => {
+
+      console.log('PokerTableMain - FOCUS')
       KeepAwake.activateKeepAwake()
+      store.PokerTables.setFocused(true)
+      const activeTable = store.PokerTables.activeTable
+      if (activeTable) {
+        activeTable.setQueueEvents(false)
+        activeTable.setMuteSounds(false)
+      }
+
       return () => {
+        console.log('PokerTableMain - BLUR')
+        store.PokerTables.setFocused(false)
+        const activeTable = store.PokerTables.activeTable
+        if (activeTable) {
+          activeTable.setQueueEvents(true)
+          activeTable.setMuteSounds(true)
+        }
         KeepAwake.deactivateKeepAwake()
       }
+
     }, [])
   )
 
   useFocusEffect(
     useCallback(() => {
-      (async () => {
-        const openTableCount = store.PokerTables.openTables.length
-        const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-        const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
-        await Promise.all(openTablePromises) // Wait till all tables open
-        console.log('Opened TABLES: ', openTableIds.map(id => id.roomId).join(', '), store.PokerTables.openTables.length)
-        setCanRender(true)
-      })()
-    }, [props.route])
-  )
-
-  useFocusEffect(
-    useCallback(() => {
       if (!store.PokerTables.isReady) {
-        // console.log('Showing blocker...', store.PokerTables.isReconnecting)
-        blockerRef.current.show
-        (
+        console.log('PokerTableMain - Showing blocker...')
+        blockerRef.current.show(
           store.PokerTables.isReconnecting
             ? GAME_BLOCKER_CONFIG.RECONNECTING
             : GAME_BLOCKER_CONFIG.INITIALIZING
         )
       } else {
-        // console.log('Hiding blocker...')
+        console.log('PokerTableMain - Hiding blocker...')
         navigation.navigate(store.PokerTables.activeTable.id)
         requestAnimationFrame(() => {
           blockerRef.current.hide()
@@ -168,7 +171,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [canRender])
 
   const tables = useMemo(() => {
-    return (!canRender || !store.PokerTables.openTables.length) ? null : (
+    return (!canRender || !store.PokerTables.openTables.length) ? (
+      <View style={styles.TabSceneContainerStyle}>
+        <Image
+          style={styles.TableBackground}
+          source={images.Desk}
+          fadeDuration={0}
+          resizeMode={'contain'}
+        />
+      </View>
+    ) : (
       <Tab.Navigator
         lazy={false}
         removeClippedSubviews={false}
@@ -197,13 +209,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <StatusBar hidden={true} />
 
-      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
-        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
-      </TouchableOpacity>
+      {canRender && <>
 
-      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStats}>
-        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-      </TouchableOpacity>
+        <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
+          <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+        </TouchableOpacity>
+
+      </>}
 
       {modals}
 

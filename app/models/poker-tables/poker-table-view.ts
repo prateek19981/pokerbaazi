@@ -152,6 +152,7 @@ const pokerTableInitState = (self) => ({
   spawnBlocks: false,
   hideBlocker: false,
   queueEvents: true,
+  muteSounds: true,
 })
 
 const pokerTableGameState = (self) => ({
@@ -319,7 +320,7 @@ const pokerTableModelHooks = (self) => ({
 
   afterAttach: flow(function*() {
 
-    console.log('PokerTableView::afterAttach: ', self.roomId)
+    console.log('PokerTableView::afterAttach, roomId: ', self.roomId)
 
     self.connector = self.env.getTableConnector(
       self.gameType,
@@ -336,7 +337,6 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('connected', () => {
-      // console.log('Table connected: ', self.roomId)
       if (isAlive(self)) {
         self.setConnected(true)
         self.setInitialized(false)
@@ -344,7 +344,6 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('disconnect', () => {
-      // console.log('Table disconnect: ', self.roomId)
       if (isAlive(self)) {
         self.setConnected(false)
         self.setInitialized(false)
@@ -354,11 +353,11 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   beforeDetach: flow(function*() {
-    console.log('PokerTableView::beforeDetach: ', self.roomId)
+    console.log('PokerTableView::beforeDetach, roomId: ', self.roomId)
   }),
 
   beforeDestroy: flow(function*() {
-    console.log('PokerTableView::beforeDestroy: ', self.roomId)
+    console.log('PokerTableView::beforeDestroy, roomId: ', self.roomId)
   }),
 
   connect: flow(function*() {
@@ -396,6 +395,10 @@ const pokerTableSetActions = (self) => ({
 
   setQueueEvents: (value: boolean) => {
     if (value !== self.queueEvents) self.queueEvents = value
+  },
+
+  setMuteSounds: (value: boolean) => {
+    if (value !== self.muteSounds) self.muteSounds = value
   },
 
   setReserveSeatMessage: (value: string) => {
@@ -472,15 +475,22 @@ const pokerTableUpdateMain = (self) => ({
 
       if (self.userInGame) {
         const userPosition = self.userSeats.findIndex(user => user.seatId === self.userSeatId)
-        self.userSeats[userPosition].cards = []
+        const seats = [...self.userSeats]
+        seats[userPosition].cards = []
+        self.userSeats = [...seats]
       }
+
     } else if (event === 'table-bet-chips') {
+
       if (params.betChipsInfo) {
         const user = params.betChipsInfo.find(user => user.seatId === self.userSeatId)
         if (user) self.currentBetAmount = user.amount
       }
+
     } else if (event === 'table-collect-chips') {
+
       self.currentBetAmount = 0
+
     }
 
     // if (event === 'table-ui') {
@@ -503,7 +513,10 @@ const pokerTableUpdateModal = (self) => ({
       // Note that table quit request is returning a corrupt JSON,
       // so we need to wrap this into a try/catch. Issue has been
       // reported to the backend team.
-      try { yield self.c.quit() } catch (err) {}
+      try {
+        yield self.c.quit()
+        self.c.disconnect() // IMPORTANT! This is the only place where we disconnect.
+      } catch (err) {}
     }
 
   }),
@@ -520,12 +533,6 @@ const pokerTableUpdateModal = (self) => ({
     return data
   }),
 
-  getUserStatistics: flow(function*() {
-    const data = yield self.c.getUserStatistics()
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-    return data
-  }),
-
   getProfitLossDetails: flow(function*() {
     const data = yield self.c.getProfitLossDetails()
     Object.keys(data).forEach(key => { self[key] = data[key] })
@@ -536,6 +543,11 @@ const pokerTableUpdateModal = (self) => ({
     const data = yield self.c.updatePlayerNotes(username, note, color)
     Object.keys(data).forEach(key => { self[key] = data[key] })
     return data
+  }),
+
+  getUserStatistics: flow(function*() {
+    const data = yield self.c.getUserStatistics()
+    Object.keys(data).forEach(key => { self[key] = data[key] })
   }),
 
   topUpUserChips: flow(function*(topUpAmount: number) {
@@ -616,11 +628,12 @@ const pokerTableViews = (self) => ({
   },
 
   get isAudible() {
-    return self.isActive && self.rootStore.PokerTables.isReady && !self.rootStore.PokerTables.blockerVisible
+    return self.rootStore.PokerTables.isReady && self.isActive && !self.muteSounds
   },
 
   get tableTabCards() {
-    return self.userInGame ? self.userSeats.find(user => user.seatId === self.userSeatId)?.cards : null
+    const userCards = self.userSeats.find(user => user.seatId === self.userSeatId)?.cards || []
+    return self.userInGame && userCards.length ? userCards : null
   },
 
   get tableTabTimer() {
@@ -628,7 +641,7 @@ const pokerTableViews = (self) => ({
   },
 
   get gameTitle() {
-    return translate(`gameVariants.variant-${self.gameId}`).toUpperCase()
+    return self.gameId ? translate(`gameVariants.variant-${self.gameId}`).toUpperCase() : ''
   },
 
 })

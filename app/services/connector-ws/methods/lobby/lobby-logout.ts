@@ -28,11 +28,10 @@ async function logout(this: LobbyConnector) {
       userId: session.USER_ID,
       sessionId: session.SESSION_ID,
       gameType: 1,
-    }, [{
-      triggerAction: 'LogoutResponse',
-      processMethod: processLogout
-    }]
+    }
   )
+  processLogout.call(this, response)
+  return null
 }
 
 export default {

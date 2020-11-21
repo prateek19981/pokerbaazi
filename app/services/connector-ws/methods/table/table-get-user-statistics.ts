@@ -5,16 +5,16 @@ function processUserStatisticsData(this: TableConnector, response: any) {
   const result = { gameStats: { } }
 
   result.gameStats = {
-    numberOfPlayedHands: this.parseInt(response.playedHands),
-    wonHands: this.parseInt(response.wonHands),
-    profit: this.parseInt(response.profit),
-    showDown: this.parseInt(response.showDown),
-    noShowDown: this.parseInt(response.noShowDown),
-    flopSeen: this.parseInt(response.flopSeen),
-    flopSeenOnSB: this.parseInt(response.flopSeenOnSB),
-    flopSeenOnBB: this.parseInt(response.flopSeenOnBB),
-    flopSeenOther: this.parseInt(response.flopSeenOther),
-    totalBuyin: this.parseInt(response.totalBuyin)
+    numberOfPlayedHands: this.parseInt(source.playedHands),
+    wonHands: this.parseInt(source.wonHands),
+    profit: this.parseInt(source.profit),
+    showDown: this.parseInt(source.showDown),
+    noShowDown: this.parseInt(source.noShowDown),
+    flopSeen: this.parseInt(source.flopSeen),
+    flopSeenOnSB: this.parseInt(source.flopSeenOnSB),
+    flopSeenOnBB: this.parseInt(source.flopSeenOnBB),
+    flopSeenOther: this.parseInt(source.flopSeenOther),
+    totalBuyin: this.parseInt(source.totalBuyin)
   }
 
   return result

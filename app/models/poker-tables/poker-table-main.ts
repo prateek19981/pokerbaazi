@@ -58,9 +58,12 @@ const pokerTableMainActions = (self) => ({
 
     if (!openTable) openTable = self.activeTable
 
-    const remainingTables = self.openTables.filter(table => table !== openTable)
+    const exitTableIndex = self.openTables.findIndex(exitTable => exitTable === openTable)
 
-    self.activeTable = remainingTables[remainingTables.length - 1]
+    // Activate sibing table
+    if (exitTableIndex === 0) self.setActiveTable(self.openTables[0])
+    if (exitTableIndex === 1) self.setActiveTable(self.openTables[2])
+    if (exitTableIndex === 2) self.setActiveTable(self.openTables[1])
 
     yield openTable.exit()
     detach(openTable)
@@ -80,17 +83,21 @@ const pokerTableMainActions = (self) => ({
     return null
   }),
 
+  getNextActiveTable: () => {
+    const nextOpenTables = self.openTables.filter(table => table.id !== self.activeTable.id)
+    return nextOpenTables.length ? nextOpenTables[nextOpenTables.length - 1] : null
+  },
+
   getActiveTable: () => {
     return self.activeTable
   },
 
   setActiveTable: (table) => {
-    if (self.activeTable !== table || self.activeTable.queueEvents) {
-      if (self.openTables.find(openTable => openTable.id === table.id)) {
-        self.activeTable = table
-        self.openTables.forEach(openTable => openTable.setQueueEvents(openTable.id !== table.id))
-      }
-    }
+    if (self.activeTable !== table) self.activeTable = table
+  },
+
+  setFocused: (value: boolean) => {
+    if (self.isFocused !== value) self.isFocused = value
   },
 
 })
@@ -138,16 +145,18 @@ const pokerTableMainViews = (self) => ({
     }
     return []
   },
+
   get isBBSelected() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.listSwitchItems[1].isSelected
-  }
+  },
 
 })
 
 const pokerTableMainProps = {
   activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
   openTables: types.array(PokerTableViewModel),
+  isFocused: false,
 }
 
 const pokerTableModalProps = {
@@ -165,6 +174,7 @@ const pokerTableModalProps = {
 }
 
 const pokerTableModalActions = self => ({
+
   setShowOpponentModal: (value) => {
     self.showOpponentModal.isVisible = value.isVisible
     if (value.isVisible) self.showOpponentModal.seatId = value.seatId
@@ -204,9 +214,9 @@ const pokerTableModalActions = self => ({
 })
 
 const pokerTableSettingsActions = self => ({
+
   saveTableSettings: flow(function*(tableSettings: any) {
     const { listSwitchItems, preFlop, postFlop } = tableSettings
-
     self.pokerTableSettings.preFlopLabels = preFlop.map(ele => Number(ele.value))
     self.pokerTableSettings.postFlopLabels = postFlop.map(ele => Number(ele.value))
     self.pokerTableSettings.currentSettings = tableSettings
@@ -221,7 +231,6 @@ export const PokerTableMainModel = types
   .props(pokerTableMainProps)
   .views(pokerTableMainViews)
   .actions(pokerTableMainActions)
-  // Game table modals related props and actions
   .props(pokerTableModalProps)
   .actions(pokerTableModalActions)
   .actions(pokerTableSettingsActions)

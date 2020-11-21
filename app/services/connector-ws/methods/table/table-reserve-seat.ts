@@ -57,7 +57,6 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
   result.seatId = this.parseInt(source.tableIndex)
   result.state = 'Reserved'
   result.timestamp = source.timestamp
-  // console.log('result', JSON.stringify(result), JSON.stringify(source))
   this.fireEvent('table-reserve-seat', result)
 }
 

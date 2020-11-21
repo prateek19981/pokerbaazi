@@ -11,7 +11,7 @@ import { useAnimatedValue } from '@utils'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
-const FADE_DURATION = 250
+export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
 export enum GAME_BLOCKER_CONFIG {
   INITIALIZING = 'INITIALIZING',
@@ -63,45 +63,43 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
 
   const show = useRef((key: string) => {
 
-    const meta = metadata[key]
+    return new Promise((resolve, reject) => {
 
-    if (!meta) {
-      console.warn('Invalid GameBlocker config')
-      return
-    }
+      const meta = metadata[key]
+      if (!meta) return
 
-    blockerContainerRef.current.setNativeProps({ pointerEvents: 'auto' /* , style: { backgroundColor: meta.bgColor } */ })
-    blockerMessageRef.current.setNativeProps({ text: meta.message })
+      blockerContainerRef.current.setNativeProps({ pointerEvents: 'auto' /* , style: { backgroundColor: meta.bgColor } */ })
+      blockerMessageRef.current.setNativeProps({ text: meta.message })
 
-    if (meta.showReconnect) {
-      Animated.timing(reconnectFormOpacity, {
-        toValue: 1,
-        duration: FADE_DURATION,
-        useNativeDriver: true,
-      }).start()
-    } else if (meta.duration > 0) {
-      Animated.timing(blockerFadeOpacity, {
-        toValue: 1,
-        duration: meta.duration,
-        useNativeDriver: true,
-      }).start()
-    } else {
-      blockerFadeOpacity.setValue(1)
-    }
+      if (meta.duration > 0) {
+        Animated.timing(blockerFadeOpacity, {
+          toValue: 1,
+          duration: meta.duration,
+          useNativeDriver: true,
+        }).start(() => {
+          resolve()
+        })
+      } else {
+        blockerFadeOpacity.setValue(1)
+        resolve()
+      }
+
+    })
 
   }).current
 
   const hide = useRef((duration = FADE_DURATION) => {
 
-    console.log('Fadeing out blocker: ', duration)
-
-    Animated.timing(blockerFadeOpacity, {
-      toValue: 0,
-      duration: duration,
-      useNativeDriver: true,
-    }).start(() => {
-      blockerContainerRef.current.setNativeProps({ pointerEvents: 'none' })
-      reconnectFormOpacity.setValue(0)
+    return new Promise((resolve, reject) => {
+      Animated.timing(blockerFadeOpacity, {
+        toValue: 0,
+        duration: duration,
+        useNativeDriver: true,
+      }).start(() => {
+        blockerContainerRef.current.setNativeProps({ pointerEvents: 'none' })
+        reconnectFormOpacity.setValue(0)
+        resolve()
+      })
     })
 
   }).current
@@ -119,7 +117,8 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       toValue: 0,
       duration: FADE_DURATION,
       useNativeDriver: true,
-    }).start()
+    }).start(() => {
+    })
 
   }, [])
 

@@ -16,15 +16,12 @@ import {
 import { useAnimatedValue } from '@utils'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 
-enum DURATION {
-  SHOW = 200,
-  HIDE = 200,
-}
+export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 
 export const useGameBlocks = (table, points) => {
 
   const store = useStores()
-  const visible = useAnimatedValue(0)
+  const opacity = useRef(new Animated.Value(0)).current
 
   const blocks = {
     dealCards: useRef(null),
@@ -54,17 +51,17 @@ export const useGameBlocks = (table, points) => {
   }, [table.allSeatsInfo])
 
   const showBlocks = () => {
-    Animated.timing(visible, {
+    Animated.timing(opacity, {
       toValue: 1,
-      duration: DURATION.SHOW,
+      duration: FADE_DURATION,
       useNativeDriver: true,
     }).start()
   }
 
   const hideBlocks = () => {
-    Animated.timing(visible, {
+    Animated.timing(opacity, {
       toValue: 0,
-      duration: DURATION.SHOW,
+      duration: FADE_DURATION,
       useNativeDriver: true,
     }).start()
   }
@@ -75,7 +72,7 @@ export const useGameBlocks = (table, points) => {
         position: 'absolute',
         width: '100%',
         height: '100%',
-        opacity: visible,
+        opacity: opacity,
       }}>
         <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS}/>
         <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>

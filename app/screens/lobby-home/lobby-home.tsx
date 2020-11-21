@@ -50,14 +50,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const { showStats, showImage } = getMainCardInfo()
   const jumpToCashier = TabActions.jumpTo('Cashier')
 
-  // useFocusEffect(useCallback(() => {
-  //   console.log('Showing LobbyHome')
-  // }, []))
-
-  // useEffect(() => {
-  //   navigation.dispatch(DrawerActions.closeDrawer())
-  // }, [navigation])
-
   const renderMainItem = useCallback(
     ({ item, animatedIndex, index }) => {
       const transform = [
@@ -118,9 +110,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     ({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex} total={data.length} />,
     [],
   )
-  const openTableComponent = () => hasOpenTables && (
+  const renderGoToPoker = () => (
     <TouchableOpacity style={styles.OpenTable} onPress={() => navigation.navigate('PokerTableMain')}>
-      <Text style={styles.OpenTableText}>Go to Poker</Text>
+      <Text style={styles.OpenTableText}>Go to Poker Tables</Text>
     </TouchableOpacity>
   )
 
@@ -176,7 +168,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
-      {openTableComponent()}
+      {renderGoToPoker()}
     </View>
   )
 })
