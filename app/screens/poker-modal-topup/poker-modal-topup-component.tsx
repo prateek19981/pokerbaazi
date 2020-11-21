@@ -131,22 +131,51 @@ export const PokerModalTopupComponent = memo(
       setTopUpLoad
     }))
 
-    const changeText = (value: string | any | ((prevState: string) => string)) => {
-      if (value.length < topUpData.sliderContent.toString().length || /^\d*$/.test(value)) {
-        if (+value >= maxBuyInRef.current) {
-          setSliderContent(maxBuyInRef.current)
-          inputRef.current && inputRef.current.setNativeProps({ text: `${topUpData.maxBuyIn}` })
-          sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
-        } else {
-          setSliderContent(value)
-          inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
-          sliderRef.current && sliderRef.current.setValue(value)
-        }
+    const validateTopUpAmount = () => {
+      if (parseInt(topUpData.sliderContent) < topUpData.minBuyIn) {
+        topUpData.sliderContent = String(topUpData.minBuyIn)
+      } else if (parseInt(topUpData.sliderContent) > topUpData.maxBuyIn) {
+        topUpData.sliderContent = String(topUpData.maxBuyIn)
       }
+
+      inputRef.current && inputRef.current.setNativeProps({ text: `${topUpData.sliderContent}` })
+      sliderRef.current && sliderRef.current.setValue(parseInt(topUpData.sliderContent))
     }
 
     const setSliderValue = (value: number) => {
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+    }
+
+    const changeText = (value: string | any | ((prevState: string) => string)) => {
+      value = value.replace(/[^0-9]/g, '')
+      value = value ? parseInt(value) : ''
+
+      if (value !== '') {
+        if (value > topUpData.maxBuyIn) {
+          value = topUpData.maxBuyIn
+        }
+        if (value < topUpData.minBuyIn) {
+          setSliderContent(topUpData.minBuyIn)
+          sliderRef.current.setValue(topUpData.minBuyIn)
+        } else {
+          setSliderContent(value)
+          sliderRef.current.setValue(value)
+        }
+      }
+
+      setSliderValue(value)
+
+      // if (/^\d*$/.test(value) && value.length && value.length <= String(topUpData.maxBuyIn).length) {
+      //   value = value.replace(/\s/g, '')
+      //   setSliderContent(value)
+      //   setSliderValue(value)
+      //   value.length && sliderRef.current.setValue(parseInt(value))
+      // } else {
+      //   value = value.replace(/[^0-9]/g, '')
+      //   setSliderContent(value)
+      //   setSliderValue(value)
+      //   value.length && sliderRef.current.setValue(parseInt(value))
+      // }
     }
 
     const closeModal = () => {
@@ -238,7 +267,10 @@ export const PokerModalTopupComponent = memo(
                 <TouchableOpacity
                   activeOpacity={activeOpacity}
                   style={styles.TopUpButton}
-                  onPress={() => onPressTopUp(+topUpData.sliderContent)}
+                  onPress={() => {
+                    validateTopUpAmount()
+                    onPressTopUp(+topUpData.sliderContent) }
+                  }
                 >
                   <Text style={styles.TopUpButtonText}>Top-up</Text>
                 </TouchableOpacity>

@@ -174,6 +174,22 @@ function getBetChipsInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getSitOutInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  if (source.sitOutCheckBox) {
+    return {
+      sitOutAll: this.parseBool(source.sitOutCheckBox.sitOutAll),
+      sitOutTourney: this.parseBool(source.sitOutCheckBox.sitOutTourney),
+      sitOutNextHand: this.parseBool(source.sitOutCheckBox.sitOutNextHand),
+      sitOutNextBB: this.parseBool(source.sitOutCheckBox.sitOutNextBB),
+      sitOutCash: this.parseBool(source.sitOutCheckBox.sitOutCash)
+    }
+  }
+
+  return { }
+}
+
 function getTotalPotInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { gameTotalPotAmount: 0, timestamp: 0 }
@@ -193,6 +209,7 @@ function processStartGame(this: TableConnector, response: any) {
   const betChips = getBetChipsInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
+  const sitOutOptions = getSitOutInfo.call(this, response)
 
   const {
     gamePostBlind,
@@ -216,6 +233,7 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.userSeats = userSeats.seats
   gameState.gamePostBlind = gamePostBlind
   gameState.showPostBlindCheckbox = showPostBlindCheckbox
+  gameState.sitOutOptions = sitOutOptions
   gameState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId
@@ -223,10 +241,10 @@ function processStartGame(this: TableConnector, response: any) {
 
   this.fireEvent('table-state-update', gameState)
   this.fireEvent('table-user-seats', userSeats)
+
+  // Animation events
+
   this.fireEvent('table-set-dealer', dealerState)
-
-  // Animation event
-
   this.fireEvent('table-deal-cards', dealCards)
   this.fireEvent('table-bet-chips', betChips)
   this.fireEvent('table-total-pot', totalPot)

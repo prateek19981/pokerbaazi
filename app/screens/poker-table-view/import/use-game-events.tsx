@@ -38,7 +38,7 @@ export const useGameEvents = (table, points, blocks) => {
         blocks.openCards.current.open(null, params.openCards)
 
         // Deal Cards User
-        blocks.dealCards.current.dealCards(null, params.userSeats, params.serSeatId)
+        blocks.dealCards.current.dealCards(null, params.userSeats, params.userSeatId)
 
         // Pot
         blocks.moveChips.current.updatePotsAmounts(null, params.gamePots)
