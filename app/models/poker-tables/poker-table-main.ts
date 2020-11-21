@@ -161,12 +161,12 @@ const pokerTableMainViews = (self) => ({
 
   get activeTable() {
     if (!self.activeTableId) {
-        return null;
+      return null
     }
     return resolveIdentifier(PokerTableViewModel, self, self.activeTableId)
   },
 })
- 
+
 const pokerTableMainProps = {
   // activeTable:  types.safeReference(PokerTableViewModel),
   activeTableId: types.maybe(types.string),
