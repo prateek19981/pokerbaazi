@@ -160,12 +160,15 @@ const SwitchTabsNavigator = observer((props) => {
 })
 
 const GuestStackNavigator = observer((props) => {
+  const store = useStores()
   return (
     <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      {store.AuthDetails.autoLogout && (
+        <GuestStack.Screen name="GuestAutoLogout" component={GuestAutoLogout} options={styles.mainScreenConfig}/>
+      )}
       <GuestStack.Screen name="GuestWelcome" component={GuestWelcome} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestLoginUsername" component={GuestLoginUsername} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestLoginPassword" component={GuestLoginPassword} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name="GuestAutoLogout" component={GuestAutoLogout} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestRegister" component={GuestRegister} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite} options={styles.mainScreenConfig}/>
