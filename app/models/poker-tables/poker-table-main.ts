@@ -23,7 +23,7 @@ const pokerTableMainActions = (self) => ({
     try {
       return yield self.env.lobbyConnector.getUserOpenTableList(1)
     } catch (err) {
-      // console.warn('Could not fetch auto-open table info: ', err)
+      console.warn('Could not fetch auto-open table info: ', err)
     }
     return []
   }),
@@ -56,6 +56,8 @@ const pokerTableMainActions = (self) => ({
 
   exitTable: flow(function*(openTable: any = null, quitTable = true) {
 
+    console.log('EXIT TABLE')
+
     if (!openTable) openTable = self.activeTable
 
     const exitTableIndex = self.openTables.findIndex(exitTable => exitTable === openTable)
@@ -65,7 +67,9 @@ const pokerTableMainActions = (self) => ({
     if (exitTableIndex === 1) self.setActiveTable(self.openTables[2])
     if (exitTableIndex === 2) self.setActiveTable(self.openTables[1])
 
-    yield openTable.exit()
+    if (quitTable)
+      yield openTable.exit()
+
     detach(openTable)
     destroy(openTable)
 
@@ -76,7 +80,8 @@ const pokerTableMainActions = (self) => ({
   exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
       self.activeTable = null
-      yield Promise.all(self.openTables.map(table => table.exit()))
+      if (quitTable)
+        yield Promise.all(self.openTables.map(table => table.exit()))
       self.openTables.forEach(table => detach(table))
       self.openTables.forEach(table => destroy(table))
     }
