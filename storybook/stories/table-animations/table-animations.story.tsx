@@ -30,7 +30,7 @@ const userInfo = {
   "level": "SOLDIER",
   "seatId": 1,
   "stake": 28.46,
-  "state": "none",
+  "state": "waitingForBlinds",
   "userId": 1631253,
   "username": "user871",
 }
@@ -53,7 +53,7 @@ const seatIds = Array(numberOfSeats).fill(0).reduce((prev) => {
 
 const users = seatIds.map((seatId) => Object.assign({}, { ...userInfo, stake: seatId }, { seatId }))
 
-const statuses = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'waitForBB', 'WaitingForBlinds', 'sitOut', 'Reserved', 'none']
+const statuses = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'waitForBB', 'waitingForBlinds', 'sitOut', 'Reserved', 'none']
 
 storiesOf('Poker Story', module).add('Table Animations', () => {
 
@@ -144,11 +144,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const dealerHide = (time) => {
     dealerRef.current && dealerRef.current.hide(time)
   }
-
-  const spinnerAnimationStartCallBack = () => console.log('spinner start')
-  const spinnerAnimationEndCallback = () => console.log('spinner end')
-
-  const onChangeUser = (time, seatId, user) => {}
+ 
 
   const userHide = (time) => {
     playerBadgeRef.current.hide(time, seatIds[0])
@@ -165,7 +161,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }
 
   const onChangeStatus = (time) => {
-    const seatId = 1
+    const seatId =  seatIds[0]
 
     const index = statuses.findIndex(el => el === self.status)
 

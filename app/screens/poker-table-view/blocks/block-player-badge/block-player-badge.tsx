@@ -191,6 +191,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   const animationRequests = useRequestAnimationFrames()
   const visibleAll = useAnimatedValue(0)
   const visibleAction = useAnimatedValue(0)
+  const cleanAnimated = useRef(null)
 
   const metadata = useMemo(() => points.playerBadges.map(point => {
     const visible = new Animated.Value(0)
@@ -219,11 +220,11 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
 
     return { statusAnimated, point, visible, statusName: 'none', status, nameRef, balanceRef, setName, setBalance }
   }), [points])
-
+ 
   const turns = ['call', 'fold', 'raise', 'allin', 'check']
-  const status = (time, seatId, statusName, previous = true) => {
+  const status = (time = 0, seatId, statusName, previous = true) => {
     visibleAction.setValue(1)
-
+  
     previous && turns.includes(statusName) && metadata.forEach((meta, id) => {
       if (['call', 'raise', 'check'].includes(meta.statusName)) {
         status(time, id, 'none', false)
@@ -233,15 +234,18 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const meta = metadata[seatId]
     if (!meta || meta.statusName === statusName) {
       return
-    }
+    } 
     const current = meta.status[statusName]
     const prev = meta.status[meta.statusName]
-
+  
     if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
       onStatusAnimationStart && onStatusAnimationStart()
       animationRequests.create('status', () => {
         if (meta.statusAnimated) {
           meta.statusAnimated.stop()
+        }
+        if (cleanAnimated.current) {
+          cleanAnimated.current.stop()
         }
         meta.statusName = statusName
         if (time > 0) {
@@ -283,23 +287,29 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         const status = meta.status[data.value]
         status && status.setValue(0)
       })
-      meta.statusName = 'none'
+
+      if (meta.statusName !== 'Reserved') {
+        meta.statusName = 'none'
+      }
+     
     })
   }
 
-  const clean = (time) => {
+  const clean = (time = 0) => {
 
     if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {
-      animationRequests.create('hide', () => {
+     animationRequests.create('hide', () => {
         const start = 1 - (time / duration.PLAYER_BADGE_CLEAN)
         time > 0 && visibleAction.setValue(start)
-        Animated.timing(visibleAction, {
+        cleanAnimated.current = Animated.timing(visibleAction, {
           toValue: 0,
           duration: duration.PLAYER_BADGE_CLEAN - time,
           useNativeDriver: true,
           easing: Easing.linear,
-        }).start(() => {
+        })
+        cleanAnimated.current.start(() => {
           cleanStatus()
+          cleanAnimated.current = null
           animationRequests.clear('clean')
           onHideAnimationEnd && onHideAnimationEnd()
         })
@@ -309,7 +319,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const hide = (time, seatId) => {
+  const hide = (time = 0, seatId) => {
     const meta = metadata[seatId]
     if (meta) {
       const update = () => {
@@ -340,7 +350,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const show = (time, user, useBigBlindFormat, bigBlind) => {
+  const show = (time = 0, user, useBigBlindFormat, bigBlind) => {
     const meta = metadata[user.seatId]
     if (meta) {
       status(time, user.seatId, user.state)
@@ -367,7 +377,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const init = (time, userList = [], useBigBlindFormat, bigBlind) => {
+  const init = (time = 0, userList = [], useBigBlindFormat, bigBlind) => {
     userList.forEach(user => {
       const meta = metadata[user.seatId]
       if (meta) {
