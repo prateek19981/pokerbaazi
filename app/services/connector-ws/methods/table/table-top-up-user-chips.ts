@@ -28,6 +28,7 @@ function processAutoTopUpDetails(this: TableConnector, response: any) {
     gameState.topUpMessage = this.parseString(source.message)
     gameState.isTopUpPending = false
     gameState.isTopUpSuccess = source.topupLoad
+    gameState.balance = source.currentTableAmount
     gameState.timestamp = source.timestamp
 
     this.fireEvent('table-top-up-chips', gameState)
