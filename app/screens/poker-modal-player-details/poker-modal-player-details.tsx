@@ -24,9 +24,10 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const table = store.PokerTables.getActiveTable()
 
   const { seatId, isVisible } = store.PokerTables.showOpponentModal
-  const userInfo = table.userSeats.find(user => user.seatId === seatId)
+  const { userSeatId, userSeats } = table || { userSeatId: -1, userSeats: [] }
+  const userInfo = userSeats.find(user => user.seatId === seatId)
   const { level, avatarId, username } = userInfo || {}
-  const isOpponent = seatId !== table.userSeatId
+  const isOpponent = seatId !== userSeatId
 
   const playerInfoModalRef = useRef(null)
   const notesInputModalRef = useRef(null)

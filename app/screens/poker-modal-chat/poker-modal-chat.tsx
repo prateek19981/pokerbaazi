@@ -9,7 +9,7 @@ export const PokerModalChat: Component = observer(() => {
   const chatModalRef = useRef(null)
   const table = store.PokerTables.getActiveTable()
   const isVisible = store.PokerTables.showChatDrawer.isVisible
-
+  const { id, chatHistory } = table || { id: 0, chatHistory: [] }
   const onModalHide = useCallback(() => { store.PokerTables.setShowChatSidebar(false) }, [])
 
   useEffect(() => {
@@ -26,8 +26,8 @@ export const PokerModalChat: Component = observer(() => {
     <PokerModalChatComponent
       ref={chatModalRef}
       onModalHide={onModalHide}
-      chatHistory={table.chatHistory}
-      tableId={table.id}
+      chatHistory={chatHistory}
+      tableId={id}
       onSendPress={onSendPress}
     />
   )
