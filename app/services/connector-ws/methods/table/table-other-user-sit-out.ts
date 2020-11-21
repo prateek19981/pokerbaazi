@@ -36,6 +36,8 @@ function processUserSitAction(this: TableConnector, response: any) {
   gameState.showPostBlindCheckbox = showPostBlindCheckbox
   if (this.parseInt(source.userId) === session.USER_ID) {
     gameState.userState = 'sitOut'
+    gameState.userInGame = false
+    gameState.isAutoSitout = this.parseBool(source.autoBurstSitOut)
   }
   gameState.timestamp = source.timestamp
 

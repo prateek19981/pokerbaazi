@@ -10,7 +10,6 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
   forwardRef((props, ref) => {
     const { table } = props
     const store = useStores()
-    const userId = store.AuthDetails.userId
     const opacity = useRef(new Animated.Value(0)).current
     const containerRef = useRef(null)
 
