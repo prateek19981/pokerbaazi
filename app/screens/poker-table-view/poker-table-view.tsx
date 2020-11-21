@@ -62,21 +62,44 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
 
-    console.log('PokerTableView - Mounting')
+    console.log('PokerTableView - MOUNT')
 
-    table.c.attachEventHandler((event, params) => {
+    table.attachQueueHandler((type, params) => {
 
+      // 2. QUEUED EVENTS FROM THE MODEL
       // const time = Date.now() - params.timestamp
       // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
 
-      table.updateMain(event, params) // Update game table model state
-      events.handleMain(event, params) // Update game table and start animation
+      events.handleMain(type, params) // Update game table and start animation
+
+    })
+
+    table.c.attachEventHandler((type, params) => {
+
+      // 1. REALTIME EVENTS FROM THE CONNECTOR
+      // const time = Date.now() - params.timestamp
+      // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
+
+      // Ignore any events before table-init is received
+      if (type !== 'table-init' && !table.initialized)
+        return
+
+      // Reset event queue upon receiving table-reset
+      if (type === 'table-reset')
+        table.clearEventQueue()
+
+      // Update game table model state
+      table.handleEvent(type, params)
+
+      // After handling tale-init, we're all set!
+      if (type === 'table-init' && !table.initialized)
+        table.setInitialized(true)
 
     })
 
     return async () => {
 
-      console.log('PokerTableView - Unmounting')
+      console.log('PokerTableView - UNMOUNT')
 
       // Stop events so that it terminates gracefully
       events.stopEvents()
@@ -87,6 +110,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // When our game table screen unmounts, we should stop event handling ASAP,
       // before DOM stops being unavailable and this results in an exception.
       table.c.detachEventHandler()
+      table.detachQueueHandler()
 
       // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
       // live reloads. Therefore, invalidating socket connection.
@@ -169,6 +193,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         table.setHideBlocker(true)
         table.setQueueEvents(false)
         table.setMuteSounds(false)
+        table.executeEventQueue(false)
 
       }
 

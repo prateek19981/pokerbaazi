@@ -4,6 +4,9 @@ import { RootStore } from '@models'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { translate } from '../../i18n'
+import EventEmitter from "events"
+
+const EVENT_EXEC_TIMEOUT = 5000
 
 const PokerTableEventModel = types.model({
   event: types.string,
@@ -151,7 +154,7 @@ const pokerTableInitState = (self) => ({
   pointsReady: false,
   spawnBlocks: false,
   hideBlocker: false,
-  queueEvents: true,
+  queueEvents: false,
   muteSounds: true,
 })
 
@@ -331,6 +334,8 @@ const pokerTableModelHooks = (self) => ({
 
     console.log('PokerTableView::afterAttach, roomId: ', self.roomId)
 
+    self.events = new EventEmitter.EventEmitter()
+
     self.connector = self.env.getTableConnector(
       self.gameType,
       self.roomId,
@@ -375,11 +380,12 @@ const pokerTableModelHooks = (self) => ({
 
   connect: flow(function*() {
     yield self.connector.connect()
+    // Flags are set in socket handlers.
+    // See error, connected, disconnect.
   }),
 
   initialize: flow(function*() {
     yield self.connector.init()
-    self.setInitialized(true)
   }),
 
 })
@@ -432,9 +438,61 @@ const pokerTableSetActions = (self) => ({
 
 })
 
+const pokerTableEventQueue = (self) => ({
+
+  clearEventQueue: () => {
+    console.log('       QUEUE - Clearing event to queue, table.roomId: ', self.roomId)
+    self.eventQueue.splice(0, self.eventQueue.length)
+  },
+
+  addEventToQueue: (type: string, params?: any) => {
+    console.log('       QUEUE - Adding event to queue, table.roomId: ', self.roomId, type, JSON.stringify(params))
+    self.eventQueue.push({ type, params })
+  },
+
+  executeEventQueue: (drainMode = false) => {
+    if (drainMode) {
+      console.log('       QUEUE - Executing queue in drain mode, table.roomId: ', self.roomId)
+      const expiryTime = Date.now() - EVENT_EXEC_TIMEOUT
+      while (true) {
+        const index = self.eventQueue.findIndex(e => e.params.timestamp < expiryTime)
+        const event = index >= 0 ? self.eventQueue.splice(index, 1)[0] : null
+        if (event) self.events.emit('model', event.type, event.params); else break
+      }
+    } else {
+      console.log('       QUEUE - Executing queue in normal mode, table.roomId: ', self.roomId)
+      while (self.eventQueue.length > 0) {
+        const event = self.eventQueue.splice(0, 1)[0]
+        self.events.emit('model', event.type, { ...event.params, timestamp: null })
+      }
+    }
+  },
+
+  attachQueueHandler: (eventHandler: (event: string, params: any) => void) => {
+    self.events.on('model', eventHandler)
+  },
+
+  detachQueueHandler: () => {
+    self.events.removeAllListeners('model')
+  },
+
+  handleEvent: (type, params) => {
+    self.updateModel(type, params)
+    if (self.queueEvents && self.isReady) {
+      self.executeEventQueue(true)
+    }
+    if (self.queueEvents || !self.isReady) {
+      self.addEventToQueue(type, params)
+    } else {
+      self.events.emit('model', type, params)
+    }
+  },
+
+})
+
 const pokerTableUpdateMain = (self) => ({
 
-  updateMain: (event, params) => {
+  updateModel: (type, params) => {
 
     const time = Date.now() - params.timestamp
 
@@ -442,13 +500,13 @@ const pokerTableUpdateMain = (self) => ({
       Object.keys(params).forEach(key => { self[key] = params[key] })
     }
 
-    if (event === 'table-init') {
+    if (type === 'table-init') {
 
-    } else if (event === 'table-chat-message') {
+    } else if (type === 'table-chat-message') {
 
       self.chatHistory = [...self.chatHistory, params.chatMessage]
 
-    } else if (event === 'table-winner') {
+    } else if (type === 'table-winner') {
 
       const { userCards } = params
       if (userCards.length) {
@@ -465,7 +523,7 @@ const pokerTableUpdateMain = (self) => ({
         self.postBlind()
       }
 
-    } else if (event === 'table-show-cards') {
+    } else if (type === 'table-show-cards') {
 
       const { userCards } = params
 
@@ -479,16 +537,16 @@ const pokerTableUpdateMain = (self) => ({
         })
       }
 
-    } else if (event === 'table-join-seat') {
+    } else if (type === 'table-join-seat') {
 
       self.userSeats.push(params.joinSeat)
 
-    } else if (event === 'table-free-seat') {
+    } else if (type === 'table-free-seat') {
 
       const userPosition = self.userSeats.findIndex(user => user.seatId === params.removeSeat.seatId)
       self.userSeats.splice(userPosition, 1)
 
-    } else if (event === 'table-reset') {
+    } else if (type === 'table-reset') {
 
       if (self.userInGame) {
         const userPosition = self.userSeats.findIndex(user => user.seatId === self.userSeatId)
@@ -497,14 +555,14 @@ const pokerTableUpdateMain = (self) => ({
         self.userSeats = [...seats]
       }
 
-    } else if (event === 'table-bet-chips') {
+    } else if (type === 'table-bet-chips') {
 
       if (params.betChipsInfo) {
         const user = params.betChipsInfo.find(user => user.seatId === self.userSeatId)
         if (user) self.currentBetAmount = user.amount
       }
 
-    } else if (event === 'table-collect-chips') {
+    } else if (type === 'table-collect-chips') {
 
       self.currentBetAmount = 0
 
@@ -681,6 +739,7 @@ export const PokerTableViewModel = types
   .volatile(pokerTableGameState)
   .actions(pokerTableModelHooks)
   .actions(pokerTableSetActions)
+  .actions(pokerTableEventQueue)
   .actions(pokerTableUpdateMain)
   .actions(pokerTableUpdateModal)
   .actions(pokerTableRaiseActions)

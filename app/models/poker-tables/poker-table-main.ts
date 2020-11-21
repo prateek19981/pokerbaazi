@@ -98,7 +98,6 @@ const pokerTableMainActions = (self) => ({
   },
 
   setActiveTable: (table) => {
-    console.log('setActiveTable', table.id)
     if (self.activeTable !== table) self.activeTable = table
   },
 

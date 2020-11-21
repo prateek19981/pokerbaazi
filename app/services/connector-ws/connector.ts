@@ -306,8 +306,8 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
     return `${prefix}-${hash(value)}`
   }
 
-  public fireEvent(event, params) {
-    return this.emit('connector', event, params)
+  public fireEvent(type, params) {
+    return this.emit('connector', type, params)
   }
 
   // Allows to hook into socket events when game table screen mounts

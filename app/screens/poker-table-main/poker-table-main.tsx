@@ -94,21 +94,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     useCallback(() => {
       (async () => {
         const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-        console.log('PokerTableMain - OPENING TABLES, roomIds: ', openTableIds)
+        console.log('PokerTableMain - OPENING TABLES, roomIds: ', openTableIds.map(id => id.roomId).join(', '))
         if (openTableIds.length) {
           const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
           await Promise.all(openTablePromises) // Wait till all tables open
         }
-        console.log('PokerTableMain - openTables.length: ', store.PokerTables.openTables.length)
         setCanRender(true)
       })()
     }, [props && props.route && props.route.params && props.route.params.openTableIds])
   )
 
   useEffect(() => {
-    console.log('PokerTableMain - Mounting')
+    console.log('PokerTableMain - MOUNT')
     return () => {
-      console.log('PokerTableMain - Unmounting')
+      console.log('PokerTableMain - UNMOUNT')
     }
   }, [])
 
@@ -141,14 +140,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useFocusEffect(
     useCallback(() => {
       if (!store.PokerTables.isReady) {
-        console.log('PokerTableMain - Showing blocker...')
+        console.log('PokerTableMain - BLOCK')
         blockerRef.current.show(
           store.PokerTables.isReconnecting
             ? GAME_BLOCKER_CONFIG.RECONNECTING
             : GAME_BLOCKER_CONFIG.INITIALIZING
         )
       } else {
-        console.log('PokerTableMain - Hiding blocker...')
+        console.log('PokerTableMain - UNBLOCK')
         blockerRef.current.hide()
       }
     }, [store.PokerTables.isReady])
