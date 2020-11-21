@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 20 * Device.tableScale,
     zIndex: 6,
     bottom: 29 * Device.tableScale,
-    height: 350 * Device.tableScale,
+    height: 450,
   },
   RaiseMultipleContainer: {
     flex: 2,

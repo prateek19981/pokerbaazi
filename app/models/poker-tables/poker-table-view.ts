@@ -259,6 +259,9 @@ const pokerTableGameState = (self) => ({
   /** @param userState: {types.string} */
   userState: '',
 
+  /** @param isAutoSitout: {types.boolean} */
+  isAutoSitout: false,
+
   /** @param currentBetAmount: {types.number} */
   currentBetAmount: 0,
 
@@ -562,9 +565,13 @@ const pokerTableUpdateModal = (self) => ({
     yield self.c.joinGame(seatId, buyInAmount, extraParam)
   }),
 
-  setGamePostBlind: (value: boolean) => {
-    self.gamePostBlind = value
-  },
+  reJoinTable: flow(function*() {
+    if (self.isAutoSitout) {
+      yield self.c.showNoBalancePopUp(self.userSeatId)
+    } else {
+      yield self.c.userSitOut(false, 1)
+    }
+  }),
 
 })
 

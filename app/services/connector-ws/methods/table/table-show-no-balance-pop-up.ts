@@ -9,7 +9,7 @@ function processBurstPopup(this: TableConnector, response: any) {
   this.fireEvent('table-state-update', gameState)
 }
 
-async function showNoBalancePopUp(this: TableConnector) {
+async function showNoBalancePopUp(this: TableConnector, seatId) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -18,11 +18,9 @@ async function showNoBalancePopUp(this: TableConnector) {
       roomId: this.roomId,
       gameType: this.gameType,
       sessionId: session.SESSION_ID,
-    }, [{
-      triggerAction: 'BurstPopupResponse',
-      processMethod: processBurstPopup
-    }]
+    }
   )
+  processBurstPopup.call(this, response)
 }
 
 export default {

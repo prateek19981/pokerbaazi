@@ -22,6 +22,7 @@ function processPlayerStateChange(this: TableConnector, response: any) {
 
   if (this.parseInt(source.userId) === session.USER_ID) {
     result.userState = 'sitOut'
+    result.userInGame = false
   }
   this.fireEvent('table-user-sit-out', result)
 }
