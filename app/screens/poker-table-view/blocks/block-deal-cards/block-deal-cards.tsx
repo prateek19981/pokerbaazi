@@ -54,7 +54,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     const isVisible = Animated.multiply(seat.visible, visibleToggle)
     const notCurrentUser = Animated.subtract(1, seat.isCurrentUser)
     const isHighlight = Animated.multiply(Animated.multiply(highlightAll, seat.highlight), isOpen)
- 
+
     const translateY = Animated.add(Animated.multiply(move, position.y), 0)
     const scale = Animated.subtract(
       isOpen.interpolate({
@@ -67,7 +67,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       Animated.multiply(move, position.x),
       Animated.multiply(isOpen, Animated.subtract(
         Animated.multiply(notCurrentUser, center),
-        Animated.multiply(cardNumber, Animated.multiply(margins, scale) )
+        Animated.multiply(cardNumber, Animated.multiply(margins, scale))
       )),
     )
 
@@ -94,10 +94,6 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       inputRange: [0, 1],
       outputRange: ['0deg', `${deg}deg`],
     })
-
-
-
-    
 
     const transform = [{ translateX }, { translateY }, { translateY: +10 }, { rotate }, { translateY: -10 }, { scale }]
 

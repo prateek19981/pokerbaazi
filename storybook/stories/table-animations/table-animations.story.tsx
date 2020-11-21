@@ -165,7 +165,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }
 
   const onChangeStatus = (time) => {
-    const seatId = 1
+    const seatId = seatIds[0]
 
     const index = statuses.findIndex(el => el === self.status)
 
@@ -385,7 +385,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                     ...users,
                     cards: ['3S', '4S']
                   }
-                }))}
+                }), 0)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />

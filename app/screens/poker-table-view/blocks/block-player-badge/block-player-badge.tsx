@@ -287,6 +287,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       meta.statusName = 'none'
     })
   }
+
   const clean = (time) => {
 
     if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {
