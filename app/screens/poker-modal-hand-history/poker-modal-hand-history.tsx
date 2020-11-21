@@ -12,7 +12,7 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
   const table = store.PokerTables.getActiveTable()
   const handHistoryRef = useRef(null)
   const isVisible = store.PokerTables.showHandHistory.isVisible
-
+  const { gameSmallBlind, gameBigBlind, handHistory, gameTitle } = table || {}
   useEffect(() => {
     (async () => {
       if (table && isVisible) {
@@ -27,9 +27,10 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
   return (
     <PokerModalHandHistoryComponent
       ref={handHistoryRef}
-      smallBlind={table.gameSmallBlind}
-      bigBlind={table.gameBigBlind}
-      handHistory={table.handHistory}
+      smallBlind={gameSmallBlind}
+      bigBlind={gameBigBlind}
+      handHistory={handHistory}
+      gameTitle={gameTitle}
     />
   )
 })

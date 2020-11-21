@@ -18,7 +18,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
 
   const store = useStores()
   const table = store.PokerTables.getActiveTable()
-  const { handHistory, smallBlind, bigBlind } = props
+  const { handHistory = [], smallBlind, bigBlind, gameTitle } = props
   const handHistoryRef = useRef({})
   const tabsRef = useRef([]).current
   const activeTabIndex = useRef(0)
@@ -108,7 +108,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
               <View style={styles.StakeContainer} >
                 <TextInput editable={false} style={styles.StakeText}>Stakes </TextInput>
                 <TextInput editable={false} style={styles.IdText}>
-                  ({smallBlind}/{bigBlind} {table.gameTitle})
+                  ({smallBlind}/{bigBlind} {gameTitle})
                 </TextInput>
               </View>
               <View style={styles.IdContainer}>
