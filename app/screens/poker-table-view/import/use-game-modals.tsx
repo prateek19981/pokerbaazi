@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
@@ -34,6 +35,8 @@ export const useGameModals = function(table) {
     isAutoSitout,
     gameShowRebuy
   } = table
+
+  const navigation = useNavigation()
   const isFolded = userState === 'fold'
   const isSitOut = userState === 'sitOut'
 
@@ -104,10 +107,15 @@ export const useGameModals = function(table) {
     table.c.leaveSeat(table.seatId)
   }).current
 
+  const buyChips = useRef(() => {
+    closeCommonModal()
+    navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
+  }).current
+
   const commonModalData = useRef({
     buttons: [
       { label: 'Top-up', handler: topUpAction },
-      { label: 'Buy chips', handler: closeCommonModal },
+      { label: 'Buy chips', handler: buyChips },
       { label: 'Leave seat', handler: leaveSeatAction },
     ],
     description: rebuyModalDescription,

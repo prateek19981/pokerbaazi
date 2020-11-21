@@ -193,7 +193,7 @@ export const PokerModalTopupComponent = memo(
                     style={styles.AddCashButton}
                     onPress={() => {
                       store.PokerTables.showTopup && store.PokerTables.setShowTopup(false)
-                      navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
+                      navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
                     }}
                   >
                     <Text style={styles.SmallText}>ADD CASH</Text>
