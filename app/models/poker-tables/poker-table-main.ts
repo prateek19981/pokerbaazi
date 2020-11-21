@@ -154,7 +154,7 @@ const pokerTableMainViews = (self) => ({
 })
 
 const pokerTableMainProps = {
-  activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
+  activeTable: types.safeReference(PokerTableViewModel),
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
 }
