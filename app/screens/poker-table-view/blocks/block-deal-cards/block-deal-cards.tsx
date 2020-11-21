@@ -23,7 +23,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     highlightAll,
   } = props
 
-  const margins = 15 * Device.tableScale
+  const margins = 17 * Device.tableScale
   const center = (margins * numberOfCards) / 2 + 16
   const start = 0.5
 
@@ -54,11 +54,21 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     const isVisible = Animated.multiply(seat.visible, visibleToggle)
     const notCurrentUser = Animated.subtract(1, seat.isCurrentUser)
     const isHighlight = Animated.multiply(Animated.multiply(highlightAll, seat.highlight), isOpen)
-
+ 
     const translateY = Animated.add(Animated.multiply(move, position.y), 0)
+    const scale = Animated.subtract(
+      isOpen.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: [0.4, 0, 1],
+      }),
+      Animated.multiply(Animated.multiply(notCurrentUser, isOpen), 1 - 0.85)
+    )
     const translateX = Animated.subtract(
       Animated.multiply(move, position.x),
-      Animated.multiply(isOpen, Animated.subtract(Animated.multiply(notCurrentUser, center), cardNumber * margins)),
+      Animated.multiply(isOpen, Animated.subtract(
+        Animated.multiply(notCurrentUser, center),
+        Animated.multiply(cardNumber, Animated.multiply(margins, scale) )
+      )),
     )
 
     const opacity = Animated.multiply(
@@ -85,13 +95,9 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       outputRange: ['0deg', `${deg}deg`],
     })
 
-    const scale = Animated.subtract(
-      isOpen.interpolate({
-        inputRange: [0, 0.5, 1],
-        outputRange: [0.4, 0, 1],
-      }),
-      Animated.multiply(Animated.multiply(notCurrentUser, isOpen), 1 - 0.85),
-    )
+
+
+    
 
     const transform = [{ translateX }, { translateY }, { translateY: +10 }, { rotate }, { translateY: -10 }, { scale }]
 
