@@ -259,7 +259,10 @@ const pokerTableGameState = (self) => ({
   /** @param userState: {types.string} */
   userState: '',
 
-  /** @param userState: {types.number} */
+  /** @param isAutoSitout: {types.boolean} */
+  isAutoSitout: false,
+
+  /** @param currentBetAmount: {types.number} */
   currentBetAmount: 0,
 
   /** @param userTurnOptions: {PokerTableUserTurnOptions} */
@@ -354,10 +357,14 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function*() {
     console.log('PokerTableView::beforeDetach, roomId: ', self.roomId)
+    self.c.disconnect()
+    delete self.connector
   }),
 
   beforeDestroy: flow(function*() {
     console.log('PokerTableView::beforeDestroy, roomId: ', self.roomId)
+    self.c.disconnect()
+    delete self.connector
   }),
 
   connect: flow(function*() {
@@ -513,10 +520,7 @@ const pokerTableUpdateModal = (self) => ({
       // Note that table quit request is returning a corrupt JSON,
       // so we need to wrap this into a try/catch. Issue has been
       // reported to the backend team.
-      try {
-        yield self.c.quit()
-        self.c.disconnect() // IMPORTANT! This is the only place where we disconnect.
-      } catch (err) {}
+      try { yield self.c.quit() } catch (err) {}
     }
 
   }),
@@ -562,9 +566,13 @@ const pokerTableUpdateModal = (self) => ({
     yield self.c.joinGame(seatId, buyInAmount, extraParam)
   }),
 
-  setGamePostBlind: (value: boolean) => {
-    self.gamePostBlind = value
-  },
+  reJoinTable: flow(function*() {
+    if (self.isAutoSitout) {
+      yield self.c.showNoBalancePopUp(self.userSeatId)
+    } else {
+      yield self.c.userSitOut(false, 1)
+    }
+  }),
 
 })
 

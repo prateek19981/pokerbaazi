@@ -16,12 +16,12 @@ function getCardSuit(this: TableConnector, suit: string) {
 }
 
 function getUserCaption(this: TableConnector, user: any) {
-  if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
+  if (this.parseBool(user.isSitOut)) {
+    return 'sitOut'
+  } else if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
     return 'waitingForBlinds'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
-  } else if (this.parseBool(user.isSitOut)) {
-    return 'sitOut'
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
   } else if (this.parseBool(user.userAction)) {
@@ -317,7 +317,8 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameOptionStraddle: this.parseBool(source.straddle),
     showRitCheckbox: this.parseBool(source.runItTwiceTable),
     showStraddleCheckbox: this.parseBool(source.isStraddle),
-    gameAntiBankingTime: this.parseInt(source.antiBankingTime)
+    gameAntiBankingTime: this.parseInt(source.antiBankingTime),
+    isAutoSitout: this.parseBool(source.autoBurstSitOut)
   }
 }
 
@@ -399,7 +400,8 @@ function processInitDetails(this: TableConnector, response: any) {
     gameAntiBankingTime,
     gameOptionStraddle,
     showRitCheckbox,
-    showStraddleCheckbox
+    showStraddleCheckbox,
+    isAutoSitout
   } = getGameStateInfo.call(this, response)
 
   // Game states
@@ -426,6 +428,7 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.gamePots = gamePots
   gameState.waitingListDetails = waitingListDetails
   gameState.sitOutOptions = sitOutOptions
+  gameState.isAutoSitout = isAutoSitout
   gameState.timestamp = response.classObj.timestamp
 
   // UI states

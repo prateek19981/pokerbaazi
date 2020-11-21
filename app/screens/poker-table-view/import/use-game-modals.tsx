@@ -7,6 +7,7 @@ import { PokerModalPlayerAdvanceAction } from './../../poker-modal-player-advanc
 import { PokerModalCommon } from '../../poker-modal-common/poker-modal-common'
 import { PokerModalPlayerPostBlinds } from '../../poker-modal-player-post-blinds/poker-modal-player-post-blinds'
 import { PokerModalJoinWaitingList } from '../../poker-modal-join-waiting-list/poker-modal-join-waiting-list'
+import { PokerModalRejoin } from '../../poker-modal-rejoin/poker-modal-rejoin'
 
 const rebuyModalDescription = 'You need to add more chips to the table in order to continue.'
 
@@ -29,14 +30,18 @@ export const useGameModals = function(table) {
     gamePostBlind,
     userSeats,
     waitingListDetails,
-    userState
+    userState,
+    isAutoSitout,
+    gameShowRebuy
   } = table
   const isFolded = userState === 'fold'
+  const isSitOut = userState === 'sitOut'
 
   const userActionsData = useRef(null)
 
   const userPostBlinds = useRef(null)
   const joinWaitingList = useRef(null)
+  const reJoinTable = useRef(null)
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
   const userActionAdvance = useRef(null)
@@ -118,6 +123,15 @@ export const useGameModals = function(table) {
     joinWaitingList.current && joinWaitingList.current.hide()
   }).current
 
+  const showReJoinOption = useRef((isAutoSitout: boolean) => {
+    reJoinTable.current.setData()
+    reJoinTable.current.show()
+  }).current
+
+  const hideReJoinOption = useRef(() => {
+    reJoinTable.current && reJoinTable.current.hide()
+  }).current
+
   useEffect(() => {
     if (!userSeated || !userInGame) {
       hideUserActions()
@@ -158,6 +172,14 @@ export const useGameModals = function(table) {
     }
   }, [waitingListDetails, userSeated])
 
+  useEffect(() => {
+    if (isSitOut && userSeated && !userInGame && !gameShowRebuy) {
+      showReJoinOption(isAutoSitout)
+    } else {
+      hideReJoinOption()
+    }
+  }, [isSitOut, isAutoSitout, userInGame, gameShowRebuy, userSeated])
+
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
@@ -165,6 +187,7 @@ export const useGameModals = function(table) {
     <>
       <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table}/>
       <PokerModalJoinWaitingList ref={joinWaitingList} table={table}/>
+      <PokerModalRejoin ref={reJoinTable} table={table}/>
       <PokerModalPlayerAction ref={userActionMain} table={table} onRaisePress={showRaiseActions} />
       <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} onCloseModal={showMainActions} />
       <PokerModalPlayerAdvanceAction ref={userActionAdvance} table={table} onCloseModal={hideAdvanceActions} />

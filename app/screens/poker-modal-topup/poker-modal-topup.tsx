@@ -29,6 +29,7 @@ const PokerModalTopupInternal: Component = observer(() => {
         sliderContent.current = `${gameMaxBuyIn}`
         topUpModalRef.current.setTopUpInput(gameMaxBuyIn)
         topUpModalRef.current.setTopUpLoad(isTopUpAllowed)
+        topUpModalRef.current.setSliderContent(gameMaxBuyIn)
       }
       topUpModalRef.current.setIsLoading(false)
     }

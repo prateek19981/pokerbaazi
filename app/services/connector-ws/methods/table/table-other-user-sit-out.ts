@@ -16,8 +16,12 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 }
 
 function processUserSitAction(this: TableConnector, response: any) {
+
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const source = response.classObj
-  const gameState = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: 0 }
+  const gameState: any = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: 0 }
   const userState = { seatId: null, state: null, timestamp: 0 }
 
   const { gamePostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
@@ -30,6 +34,11 @@ function processUserSitAction(this: TableConnector, response: any) {
 
   gameState.gamePostBlind = gamePostBlind
   gameState.showPostBlindCheckbox = showPostBlindCheckbox
+  if (this.parseInt(source.userId) === session.USER_ID) {
+    gameState.userState = 'sitOut'
+    gameState.userInGame = false
+    gameState.isAutoSitout = this.parseBool(source.autoBurstSitOut)
+  }
   gameState.timestamp = source.timestamp
 
   this.fireEvent('table-state-update', gameState)

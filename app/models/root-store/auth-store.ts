@@ -68,7 +68,7 @@ const authSessionActions = (self) => ({
 
     } catch (err) {
 
-      self.env.lobbyConnector.disconnect()
+      self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
       delete self.env.lobbyConnector
       return err
 
@@ -150,7 +150,7 @@ const authSessionActions = (self) => ({
     yield self.reset(true, false)
     const result = yield self.env.loginApi.logout('')
     yield self.env.lobbyConnector.logout()
-    self.env.lobbyConnector.disconnect()
+    self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
     delete self.env.lobbyConnector
 
     return true
@@ -160,7 +160,7 @@ const authSessionActions = (self) => ({
   eject: flow(function*() {
 
     yield self.reset(true, true)
-    self.env.lobbyConnector.disconnect()
+    self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
     delete self.env.lobbyConnector
 
     return true
