@@ -164,6 +164,7 @@ export const PokerModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
+      store.PokerTables.setShowBuyIn({ isVisible: false })
       if (buyInData.reserveTimer) {
         resetTimer()
         await unReserveSeat()
@@ -214,7 +215,7 @@ export const PokerModalBuyInComponent = memo(
                       style={styles.AddCashButton}
                       onPress={() => {
                         resetTimer()
-                        navigation.navigate('CashierAddCash', { goBackRoute: 'Table Modals' })
+                        navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
                       }}
                     >
                       <Text style={styles.SmallText}>ADD CASH</Text>

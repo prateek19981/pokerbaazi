@@ -23,10 +23,12 @@ function processAutoTopUpDetails(this: TableConnector, response: any) {
   topUpResponseReceived = true
 
   if (this.parseInt(source.userId) === session.USER_ID) {
-    const gameState = { topUpMessage: null, timestamp: 0 }
+    const gameState: any = { }
 
     gameState.topUpMessage = this.parseString(source.message)
-    gameState.timestamp = response.classObj.timestamp
+    gameState.isTopUpPending = false
+    gameState.isTopUpSuccess = source.topupLoad
+    gameState.timestamp = source.timestamp
 
     this.fireEvent('table-top-up-chips', gameState)
   }

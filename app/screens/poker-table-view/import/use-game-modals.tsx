@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
@@ -13,6 +14,8 @@ const rebuyModalDescription = 'You need to add more chips to the table in order 
 
 export const useGameModals = function(table) {
   const store = useStores()
+  const navigation = useNavigation()
+
   const {
     roomId: tableId,
     connected,
@@ -32,11 +35,15 @@ export const useGameModals = function(table) {
     waitingListDetails,
     userState,
     isAutoSitout,
-    gameShowRebuy
+    gameShowRebuy,
+    isTopUpPending,
+    isTopUpSuccess
   } = table
+
+  const isTopupVisible = store.PokerTables.showTopup.isVisible
   const isFolded = userState === 'fold'
   const isSitOut = userState === 'sitOut'
-
+  const showReJoin = isSitOut && userSeated && !userInGame && !gameShowRebuy && !isTopUpPending && !isTopUpSuccess && !isTopupVisible
   const userActionsData = useRef(null)
 
   const userPostBlinds = useRef(null)
@@ -104,10 +111,15 @@ export const useGameModals = function(table) {
     table.c.leaveSeat(table.seatId)
   }).current
 
+  const buyChips = useRef(() => {
+    closeCommonModal()
+    navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
+  }).current
+
   const commonModalData = useRef({
     buttons: [
       { label: 'Top-up', handler: topUpAction },
-      { label: 'Buy chips', handler: closeCommonModal },
+      { label: 'Buy chips', handler: buyChips },
       { label: 'Leave seat', handler: leaveSeatAction },
     ],
     description: rebuyModalDescription,
@@ -173,12 +185,12 @@ export const useGameModals = function(table) {
   }, [waitingListDetails, userSeated])
 
   useEffect(() => {
-    if (isSitOut && userSeated && !userInGame && !gameShowRebuy) {
+    if (showReJoin) {
       showReJoinOption(isAutoSitout)
     } else {
       hideReJoinOption()
     }
-  }, [isSitOut, isAutoSitout, userInGame, gameShowRebuy, userSeated])
+  }, [showReJoin])
 
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current

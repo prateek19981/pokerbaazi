@@ -36,7 +36,7 @@ function processUserBackAction(this: TableConnector, response: any) {
 
 export default {
   responseHandlers: [{
-    triggerAction: 'UserSeatActionResponse:backAction',
+    triggerAction: 'UserSeatActionResponse:backaction',
     processMethod: processUserBackAction
   }]
 }
