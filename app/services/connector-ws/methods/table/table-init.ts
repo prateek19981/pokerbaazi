@@ -325,7 +325,8 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameOptionStraddle: this.parseBool(source.straddle),
     showRitCheckbox: this.parseBool(source.runItTwiceTable),
     showStraddleCheckbox: this.parseBool(source.isStraddle),
-    gameAntiBankingTime: this.parseInt(source.antiBankingTime)
+    gameAntiBankingTime: this.parseInt(source.antiBankingTime),
+    isAutoSitout: this.parseBool(source.autoBurstSitOut)
   }
 }
 
@@ -407,7 +408,8 @@ function processInitDetails(this: TableConnector, response: any) {
     gameAntiBankingTime,
     gameOptionStraddle,
     showRitCheckbox,
-    showStraddleCheckbox
+    showStraddleCheckbox,
+    isAutoSitout
   } = getGameStateInfo.call(this, response)
 
   // Game states
@@ -434,6 +436,7 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.gamePots = gamePots
   gameState.waitingListDetails = waitingListDetails
   gameState.sitOutOptions = sitOutOptions
+  gameState.isAutoSitout = isAutoSitout
   gameState.timestamp = response.classObj.timestamp
 
   // UI states

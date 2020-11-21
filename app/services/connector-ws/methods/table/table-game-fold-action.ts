@@ -1,8 +1,10 @@
 import { TableConnector } from '../../connector'
 
 function getUserStatusInfo(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
   const source = response.classObj
-  const result = {
+  const result: any = {
     turnInfo: {
       seatId: null,
       status: 'none'
@@ -12,6 +14,9 @@ function getUserStatusInfo(this: TableConnector, response: any) {
 
   result.turnInfo.seatId = this.parseInt(source.tableIndex)
   result.turnInfo.status = this.parseString(source.actionPerformed).toLowerCase()
+  if (this.parseInt(source.userId) === session.USER_ID) {
+    result.userState = 'fold'
+  }
   result.timestamp = source.timestamp
 
   return result

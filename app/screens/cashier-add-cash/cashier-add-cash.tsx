@@ -22,6 +22,14 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const navigation = useNavigation()
   const goBackRoute = route.params?.goBackRoute
 
+  const onBackButtonPress = () => {
+    if (goBackRoute) {
+      navigation.navigate(goBackRoute)
+    } else {
+      navigation.goBack()
+    }
+  }
+
   const addCashCardView = () => {
     return (
       <CardView style={styles.MainCardView}>
@@ -161,7 +169,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Add Cash'}/>
+      <ScreenHeader title={'Add Cash'} onBackButtonPress={onBackButtonPress}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         // keyboardVerticalOffset={64}

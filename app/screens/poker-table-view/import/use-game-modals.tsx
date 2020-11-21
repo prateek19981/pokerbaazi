@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react'
 import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
@@ -7,11 +8,14 @@ import { PokerModalPlayerAdvanceAction } from './../../poker-modal-player-advanc
 import { PokerModalCommon } from '../../poker-modal-common/poker-modal-common'
 import { PokerModalPlayerPostBlinds } from '../../poker-modal-player-post-blinds/poker-modal-player-post-blinds'
 import { PokerModalJoinWaitingList } from '../../poker-modal-join-waiting-list/poker-modal-join-waiting-list'
+import { PokerModalRejoin } from '../../poker-modal-rejoin/poker-modal-rejoin'
 
 const rebuyModalDescription = 'You need to add more chips to the table in order to continue.'
 
 export const useGameModals = function(table) {
   const store = useStores()
+  const navigation = useNavigation()
+
   const {
     roomId: tableId,
     connected,
@@ -29,14 +33,22 @@ export const useGameModals = function(table) {
     gamePostBlind,
     userSeats,
     waitingListDetails,
-    userState
+    userState,
+    isAutoSitout,
+    gameShowRebuy,
+    isTopUpPending,
+    isTopUpSuccess
   } = table
-  const isFolded = userState === 'fold'
 
+  const isTopupVisible = store.PokerTables.showTopup.isVisible
+  const isFolded = userState === 'fold'
+  const isSitOut = userState === 'sitOut'
+  const showReJoin = isSitOut && userSeated && !userInGame && !gameShowRebuy && !isTopUpPending && !isTopUpSuccess && !isTopupVisible
   const userActionsData = useRef(null)
 
   const userPostBlinds = useRef(null)
   const joinWaitingList = useRef(null)
+  const reJoinTable = useRef(null)
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
   const userActionAdvance = useRef(null)
@@ -99,10 +111,15 @@ export const useGameModals = function(table) {
     table.c.leaveSeat(table.seatId)
   }).current
 
+  const buyChips = useRef(() => {
+    closeCommonModal()
+    navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
+  }).current
+
   const commonModalData = useRef({
     buttons: [
       { label: 'Top-up', handler: topUpAction },
-      { label: 'Buy chips', handler: closeCommonModal },
+      { label: 'Buy chips', handler: buyChips },
       { label: 'Leave seat', handler: leaveSeatAction },
     ],
     description: rebuyModalDescription,
@@ -116,6 +133,15 @@ export const useGameModals = function(table) {
 
   const hideJoinWaitingList = useRef(() => {
     joinWaitingList.current && joinWaitingList.current.hide()
+  }).current
+
+  const showReJoinOption = useRef((isAutoSitout: boolean) => {
+    reJoinTable.current.setData()
+    reJoinTable.current.show()
+  }).current
+
+  const hideReJoinOption = useRef(() => {
+    reJoinTable.current && reJoinTable.current.hide()
   }).current
 
   useEffect(() => {
@@ -158,6 +184,14 @@ export const useGameModals = function(table) {
     }
   }, [waitingListDetails, userSeated])
 
+  useEffect(() => {
+    if (showReJoin) {
+      showReJoinOption(isAutoSitout)
+    } else {
+      hideReJoinOption()
+    }
+  }, [showReJoin])
+
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
@@ -165,6 +199,7 @@ export const useGameModals = function(table) {
     <>
       <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table}/>
       <PokerModalJoinWaitingList ref={joinWaitingList} table={table}/>
+      <PokerModalRejoin ref={reJoinTable} table={table}/>
       <PokerModalPlayerAction ref={userActionMain} table={table} onRaisePress={showRaiseActions} />
       <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} onCloseModal={showMainActions} />
       <PokerModalPlayerAdvanceAction ref={userActionAdvance} table={table} onCloseModal={hideAdvanceActions} />
