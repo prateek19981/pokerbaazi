@@ -123,6 +123,9 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (event === 'table-user-sit-out') {
+
+      // FIXME: We are getting this event but following code does not set sitOut icon.
+
       blocks.playerBadge.current.status(time, params.seatId, params.state)
       blocks.playerImage.current.status(time, params.seatId, params.state)
     }

@@ -215,8 +215,8 @@ function getPostBlindInfo(this: TableConnector, response: any) {
     if (source.spectators && source.spectators.details) {
 
       const userDetails: any = Object.values(source.spectators.details)
-      const userId = this.parseInt(response.userId)
-      const autoPostBB = this.parseInt(response.autoPostBB)
+      const userId = this.parseInt(source.userId)
+      const autoPostBB = this.parseInt(source.autoPostBB)
       const numberOfPlayersPlaying = this.parseInt(userDetails.length)
 
       const user = userDetails.find(user => this.parseInt(user.userId) === userId)
@@ -226,7 +226,7 @@ function getPostBlindInfo(this: TableConnector, response: any) {
           result.gamePostBlind = true
           result.showPostBlindCheckbox = true
         } else if (status === 1 && (!autoPostBB || autoPostBB === 2)) {
-          result.gamePostBlind = true
+          result.showPostBlindCheckbox = true
         }
       }
     }
