@@ -209,6 +209,10 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (event === 'table-top-up-chips') {
+      const { isTopUpSuccess, balance } = params
+      if (isTopUpSuccess) {
+        blocks.playerBadge.current.balance([{ seatId: table.userSeatId, balance }], store.PokerTables.isBBSelected, table.gameBigBlind)
+      }
       Alert.alert('Top up', `${params.topUpMessage}`)
     }
 
