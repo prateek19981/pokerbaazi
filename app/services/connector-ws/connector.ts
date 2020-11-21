@@ -478,7 +478,7 @@ export class TableConnector extends BaseConnector {
       'UserButtonActionResponse:Raise': tableGameRaiseAction,
       'UserButtonActionResponse:AllIn': tableGameAllInAction,
       'UserSeatActionResponse:sitaction': tableOtherUserSitOut,
-      'UserSeatActionResponse:backAction': tableGamePlayerRejoinAction,
+      'UserSeatActionResponse:backaction': tableGamePlayerRejoinAction,
       'UserSeatActionResponse:reservedaction': tableReserveSeat,
       'UserSeatActionResponse:reservedcancelaction': tableReserveSeat,
       'UserSeatActionResponse:reservedtimeraction': tableReserveSeat,

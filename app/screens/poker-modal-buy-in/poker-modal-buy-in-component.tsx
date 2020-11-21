@@ -164,6 +164,7 @@ export const PokerModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
+      store.PokerTables.setShowBuyIn({ isVisible: false })
       if (buyInData.reserveTimer) {
         resetTimer()
         await unReserveSeat()

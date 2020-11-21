@@ -10,6 +10,7 @@ function processLeaveSeat(this: TableConnector, response: any) {
   gameState.userSeatId = null
   gameState.gamePostBlind = false
   gameState.showPostBlindCheckbox = false
+  gameState.userState = ''
   gameState.timestamp = source.timestamp
 
   freeSeat.removeSeat.seatId = this.parseInt(source.tableIndex)
@@ -39,6 +40,7 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
     gameState.userSeatId = null
     gameState.gamePostBlind = false
     gameState.showPostBlindCheckbox = false
+    gameState.userState = ''
     gameState.timestamp = source.timestamp
 
     this.fireEvent('table-state-update', gameState)

@@ -196,6 +196,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
 
   gameState.userTurnOptions = null
   gameState.userAdvanceTurnOptions = null
+  gameState.userState = ''
   gameState.timestamp = response.classObj.timestamp
 
   collectChips.timestamp = response.classObj.timestamp
