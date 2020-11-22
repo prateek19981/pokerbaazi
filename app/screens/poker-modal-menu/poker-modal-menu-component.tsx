@@ -75,7 +75,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       // Precalculate nextActiveTable, which is a
       // table that will automatically activate after
       // exiting currently active table.
-      const nextActiveTable = store.PokerTables.getNextActiveTable()
+      const nextActiveTable = store.PokerTables.getNextActiveTable(activeTable)
 
       // Navigate!
       nextActiveTable
@@ -84,7 +84,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
       // This requestAnimationFrame is required to
       // let InteractionManager catch up with animations
-      // that's just been started.
+      // that's just started.
       requestAnimationFrame(() => {
         InteractionManager.runAfterInteractions(async () => {
           await store.PokerTables.exitTable(activeTable)
@@ -113,7 +113,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const leaveSeatHandler = async () => {
     store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(async () => {
-      await table.c.leaveSeat(table.seatId)
+      await table.c.leaveSeat(table.userSeatId)
     })
   }
 
@@ -147,8 +147,8 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       } else if (isOFC) {
         itemsForCheckboxList.push({ name: 'Exit Next Hard', isActive: false }, { name: 'Auto Ready', isActive: false })
       } else {
-        table.straddle && itemsForCheckboxList.push({ name: 'Straddle', isActive: false })
-        table.rit && itemsForCheckboxList.push({ name: 'Run it Twice', isActive: false })
+        table.gameOptionStraddle && itemsForCheckboxList.push({ name: 'Straddle', isActive: false })
+        table.gameOptionRit && itemsForCheckboxList.push({ name: 'Run it Twice', isActive: false })
       }
       setActiveItems(itemsForCheckboxList)
     }

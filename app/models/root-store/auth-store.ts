@@ -97,6 +97,8 @@ const authSessionActions = (self) => ({
 
   check: flow(function*(force = false) {
 
+    console.log('AuthStore::CHECK')
+
     if (!self.isVerified || force) {
 
       self.isVerified = false

@@ -738,7 +738,8 @@ const pokerTableViews = (self) => ({
   },
 
   get isAudible() {
-    return self.rootStore.PokerTables.isReady && // Shound not play any sounds if at least one table is loading
+    return isAlive(self) &&
+      self.rootStore.PokerTables.isReady && // Shound not play any sounds if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self // Should ONLY play sounds for an active table
   },
