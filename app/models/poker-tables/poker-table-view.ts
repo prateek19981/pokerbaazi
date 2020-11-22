@@ -578,13 +578,13 @@ const pokerTableEventQueue = (self) => ({
 const pokerTableSetActions = (self) => ({
 
   setAutoConnect: (value: boolean) => {
-    if (value !== self.autoConnect) self.autoConnect = value
+    self.autoConnect = value!!
   },
 
   setConnectError: (value: boolean) => {
-    if (value !== self.connectError) self.connectError = value
+    self.connectError = !!value
   },
-  
+
   setConnected: (value: boolean) => {
     if (self.connected !== value) self.connected = value
   },
@@ -743,12 +743,10 @@ const pokerTableViews = (self) => ({
   },
 
   get isConnectError() {
-    console.log('isConnectError')
     return !self.connected && self.connectError
   },
 
   get isReady() {
-    console.log('isReady')
     return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker && !self.connectError
   },
 
