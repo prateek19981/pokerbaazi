@@ -744,7 +744,6 @@ const pokerTableViews = (self) => ({
     return !self.connected && self.connectError
   },
 
-
   get isReady() {
     console.log('isReady')
     return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker && !self.connectError

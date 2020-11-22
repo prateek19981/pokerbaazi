@@ -158,7 +158,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         } else {
           blockerRef.current.show(GAME_BLOCKER_CONFIG.INITIALIZING)
         }
-       
+
       } else {
         console.log('PokerTableMain - UNBLOCK')
         blockerRef.current.hide()
