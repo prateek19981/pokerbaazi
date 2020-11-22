@@ -141,10 +141,10 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       />
       <Animated.View style={[styles.ButtonContainer, { opacity: reconnectFormOpacity }]}>
         <TouchableOpacity style={styles.Button} onPress={goBack} activeOpacity={1}>
-          <Text style={styles.ButtonText}>Back</Text>
+          <Text style={styles.ButtonText}>Go back to lobby</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.Button} onPress={reconnect} activeOpacity={1}>
-          <Text style={styles.ButtonText}>Try again</Text>
+          <Text style={styles.ButtonText}>Retry to connect</Text>
         </TouchableOpacity>
       </Animated.View>
     </Animated.View>
