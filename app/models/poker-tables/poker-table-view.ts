@@ -152,6 +152,7 @@ const pokerTableInitState = (self) => ({
   willDestroy: false,
   forceActive: false,
   autoConnect: true,
+  connectError: false,
   connected: false,
   initialized: false,
   pointsReady: false,
@@ -351,6 +352,7 @@ const pokerTableModelHooks = (self) => ({
       if (isAlive(self)) {
         self.setConnected(true)
         self.setInitialized(false)
+        self.setConnectError(false)
       }
     })
 
@@ -359,11 +361,22 @@ const pokerTableModelHooks = (self) => ({
         self.setAutoConnect(false)
         self.setConnected(false)
         self.setInitialized(false)
+        self.setConnectError(false)
+      }
+    })
+
+    self.connector.on('connect_error', () => {
+      if (isAlive(self)) {
+        self.setConnectError(true)
+        self.setAutoConnect(false)
+        self.setConnected(false)
+        self.setInitialized(false)
       }
     })
 
     self.connector.on('error', () => {
       if (isAlive(self)) {
+        self.setConnectError(true)
         self.setAutoConnect(false)
         self.setConnected(false)
         self.setInitialized(false)
@@ -565,7 +578,11 @@ const pokerTableEventQueue = (self) => ({
 const pokerTableSetActions = (self) => ({
 
   setAutoConnect: (value: boolean) => {
-    if (value !== self.autoConnect) self.autoConnect = value
+    self.autoConnect = value!!
+  },
+
+  setConnectError: (value: boolean) => {
+    self.connectError = !!value
   },
 
   setConnected: (value: boolean) => {
@@ -722,11 +739,15 @@ const pokerTableViews = (self) => ({
   },
 
   get isReconnecting() {
-    return !self.connected && self.hideBlocker
+    return !self.connected && self.hideBlocker && !self.connectError
+  },
+
+  get isConnectError() {
+    return !self.connected && self.connectError
   },
 
   get isReady() {
-    return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker
+    return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker && !self.connectError
   },
 
   get isActive() {

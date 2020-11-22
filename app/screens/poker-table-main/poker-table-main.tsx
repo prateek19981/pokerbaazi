@@ -140,16 +140,19 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     useCallback(() => {
       if (!store.PokerTables.isReady) {
         console.log('PokerTableMain - BLOCK')
-        blockerRef.current.show(
-          store.PokerTables.isReconnecting
-            ? GAME_BLOCKER_CONFIG.RECONNECTING
-            : GAME_BLOCKER_CONFIG.INITIALIZING
-        )
+        if (store.PokerTables.isConnectError) {
+          blockerRef.current.show(GAME_BLOCKER_CONFIG.CANNOT_CONNECT)
+        } else if (store.PokerTables.isReconnecting) {
+          blockerRef.current.show(GAME_BLOCKER_CONFIG.RECONNECTING)
+        } else {
+          blockerRef.current.show(GAME_BLOCKER_CONFIG.INITIALIZING)
+        }
+
       } else {
         console.log('PokerTableMain - UNBLOCK')
         blockerRef.current.hide()
       }
-    }, [store.PokerTables.isReady])
+    }, [store.PokerTables.isReady, store.PokerTables.isConnectError])
   )
 
   const modals = useMemo(() => {
