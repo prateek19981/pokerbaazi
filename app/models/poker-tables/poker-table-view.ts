@@ -149,6 +149,7 @@ const pokerTableInstances = (self) => ({
 })
 
 const pokerTableInitState = (self) => ({
+  autoConnect: true,
   connected: false,
   initialized: false,
   pointsReady: false,
@@ -346,10 +347,6 @@ const pokerTableModelHooks = (self) => ({
       self.serverUrl,
     )
 
-    self.connector.on('error', (data) => {
-      console.log('Connection error: ', data)
-    })
-
     self.connector.on('connected', () => {
       if (isAlive(self)) {
         self.setConnected(true)
@@ -361,6 +358,15 @@ const pokerTableModelHooks = (self) => ({
       if (isAlive(self)) {
         self.setConnected(false)
         self.setInitialized(false)
+        self.setAutoConnect(false)
+      }
+    })
+
+    self.connector.on('error', (data) => {
+      if (isAlive(self)) {
+        self.setConnected(false)
+        self.setInitialized(false)
+        self.setAutoConnect(false)
       }
     })
 
@@ -368,14 +374,20 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function*() {
     console.log('PokerTableView::beforeDetach, roomId: ', self.roomId)
+    self.c.off('error')
+    self.c.off('connected')
+    self.c.off('disconnect')
     self.c.disconnect()
     delete self.connector
   }),
 
   beforeDestroy: flow(function*() {
     console.log('PokerTableView::beforeDestroy, roomId: ', self.roomId)
-    self.c.disconnect()
-    delete self.connector
+    // self.c.off('error')
+    // self.c.off('connected')
+    // self.c.off('disconnect')
+    // self.c.disconnect()
+    // delete self.connector
   }),
 
   connect: flow(function*() {
@@ -388,9 +400,26 @@ const pokerTableModelHooks = (self) => ({
     yield self.connector.init()
   }),
 
+  exit: flow(function*() {
+
+    // Tell server player is leaving, but only
+    // if player is sitting at the game table.
+    if (self.userSeated || self.userInGame) {
+      // Note that table quit request is returning a corrupt JSON,
+      // so we need to wrap this into a try/catch. Issue has been
+      // reported to the backend team.
+      try { yield self.c.quit() } catch (err) {}
+    }
+
+  }),
+
 })
 
 const pokerTableSetActions = (self) => ({
+
+  setAutoConnect: (value: boolean) => {
+    if (value !== self.autoConnect) self.autoConnect = value
+  },
 
   setConnected: (value: boolean) => {
     if (self.connected !== value) self.connected = value
@@ -420,51 +449,36 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.muteSounds) self.muteSounds = value
   },
 
-  setReserveSeatMessage: (value: string) => {
-    if (value !== self.reserveSeatMessage) self.reserveSeatMessage = value
-  },
-
-  setCurrentBetAmount: (value: number) => {
-    if (value !== self.currentBetAmount) self.currentBetAmount = value
-  },
-
-  setGameShowRebuy: (value: boolean) => {
-    if (value !== self.gameShowRebuy) self.gameShowRebuy = value
-  },
-
-  setGamePostBlind: (value: boolean) => {
-    if (value !== self.gamePostBlind) self.gamePostBlind = value
-  },
-
 })
 
 const pokerTableEventQueue = (self) => ({
 
   clearEventQueue: () => {
-    // console.log('       QUEUE - Clearing event to queue, table.roomId: ', self.roomId)
     self.eventQueue.splice(0, self.eventQueue.length)
   },
 
   addEventToQueue: (type: string, params?: any) => {
-    // console.log('       QUEUE - Adding event to queue, table.roomId: ', self.roomId, type, JSON.stringify(params))
     self.eventQueue.push({ type, params })
   },
 
   executeEventQueue: (drainMode = false) => {
+    let count = 0
     if (drainMode) {
-      // console.log('       QUEUE - Executing queue in drain mode, table.roomId: ', self.roomId)
       const expiryTime = Date.now() - EVENT_EXEC_TIMEOUT
       while (true) {
         const index = self.eventQueue.findIndex(e => e.params.timestamp < expiryTime)
         const event = index >= 0 ? self.eventQueue.splice(index, 1)[0] : null
         if (event) self.events.emit('model', event.type, event.params); else break
+        count++
       }
+      console.log('Executed event queue (DRAIN), event count: ', count, self.roomId)
     } else {
-      // console.log('       QUEUE - Executing queue in normal mode, table.roomId: ', self.roomId)
       while (self.eventQueue.length > 0) {
         const event = self.eventQueue.splice(0, 1)[0]
         self.events.emit('model', event.type, { ...event.params, timestamp: null })
+        count++
       }
+      console.log('Executed event queue (NORMAL), event count: ', count, self.roomId)
     }
   },
 
@@ -479,11 +493,14 @@ const pokerTableEventQueue = (self) => ({
   handleEvent: (type, params) => {
     self.updateModel(type, params)
     if (self.queueEvents && self.isReady) {
+      console.log('Inside handleEvent, calling executeEventQueue(drainMode=true)', self.roomId)
       self.executeEventQueue(true)
     }
     if (self.queueEvents || !self.isReady) {
+      console.log('Inside handleEvent, calling addEventToQueue(), type: ', type, self.roomId)
       self.addEventToQueue(type, params)
     } else {
+      console.log('Inside handleEvent, calling events.emit(), type: ', type, self.roomId)
       self.events.emit('model', type, params)
     }
   },
@@ -580,19 +597,6 @@ const pokerTableUpdateMain = (self) => ({
 
 const pokerTableUpdateModal = (self) => ({
 
-  exit: flow(function*() {
-
-    // Tell server player is leaving, but only
-    // if player is sitting at the game table.
-    if (self.userSeated || self.userInGame) {
-      // Note that table quit request is returning a corrupt JSON,
-      // so we need to wrap this into a try/catch. Issue has been
-      // reported to the backend team.
-      try { yield self.c.quit() } catch (err) {}
-    }
-
-  }),
-
   getUserTopUpAvailability: flow(function*(seatId: number, override: number) {
     const data = yield self.c.getUserTopUpAvailability(seatId, override)
     Object.keys(data).forEach(key => { self[key] = data[key] })
@@ -648,6 +652,22 @@ const pokerTableUpdateModal = (self) => ({
     yield self.c.setWaitForBigBlindState(self.gamePostBlind, self.userSeatId)
     yield self.c.setWaitForBigBlindTurn(self.gamePostBlind)
   }),
+
+  setReserveSeatMessage: (value: string) => {
+    if (value !== self.reserveSeatMessage) self.reserveSeatMessage = value
+  },
+
+  setCurrentBetAmount: (value: number) => {
+    if (value !== self.currentBetAmount) self.currentBetAmount = value
+  },
+
+  setGameShowRebuy: (value: boolean) => {
+    if (value !== self.gameShowRebuy) self.gameShowRebuy = value
+  },
+
+  setGamePostBlind: (value: boolean) => {
+    if (value !== self.gamePostBlind) self.gamePostBlind = value
+  },
 
 })
 

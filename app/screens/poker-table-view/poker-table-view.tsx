@@ -13,25 +13,9 @@ import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
+import { isAlive } from 'mobx-state-tree'
 
 const PERIMETER_POINTS_COUNT = 500
-
-// FIXME: Implement following EXPLICIT table lifecycle flow:
-//
-// - 01. Accepting tableId(s) as a parameter to PokerTableMain
-// - 02. Create new PokerTableView model instance(s) and add them to openTables
-// - 03. Attach event listeneres to the connector instance
-//   - 04. Connect game table socket -> setConnected(true)
-//     - 05. Send game table init request -> setInitialized(true)
-//       - 06. Create animation blocks -> setSpawnBlocks(true)
-//         - 07. Execute queued table events (captured after init and before dom ready, no sounds, no animation)
-//           - 08. Apply all event with sounds and animations [LOOP]
-//         - 09. Enable queueing of events
-//       - 10. Detach all animation blocks from the DOM (TBD)
-//     - 11. Send table quit request
-//   - 12. Disconnect game table socket
-// - 13. Detach event listeneres from the connector instance
-// - 14. Detach/destroy PokerTableView instance
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
@@ -77,14 +61,15 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     table.c.attachEventHandler((type, params) => {
 
       // 1. REALTIME EVENTS FROM THE CONNECTOR
-      const time = Date.now() - params.timestamp
-      console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
+      // const time = Date.now() - params.timestamp
+      // console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
 
       // Ignore any events before table-init is received
       if (type !== 'table-init' && !table.initialized)
         return
 
-      // Reset event queue upon receiving table-reset
+      // Reset event queue upon receiving table-reset, but
+      // still process table-reset event.
       if (type === 'table-reset')
         table.clearEventQueue()
 
@@ -128,8 +113,15 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     (async () => {
 
+      // 00 - If autoConnect is false, do nothing
+      if (!table.autoConnect) {
+
+        console.log('PokerTableView - 00 - AutoConnect is false - do nothing, roomId: ', table.roomId)
+
+      }
+
       // 01 - Connecting game table socket
-      if (!table.connected && !table.initialized) {
+      else if (!table.connected && !table.initialized) {
 
         console.log('PokerTableView - 01 - Connecting game table socket, roomId: ', table.roomId)
 
@@ -177,7 +169,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         console.log('PokerTableView - 04 - Rendering animation blocks, roomId: ', table.roomId)
 
         // Triggers a re-render during which animation blocks
-        // will be rendered and inserted into the DOM.
+        // will be rendered and mounted into the DOM.
         table.setSpawnBlocks(true)
 
       }
@@ -199,7 +191,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     })()
 
-  }, [store.isAppMinimized, table.connected, table.initialized, table.pointsReady, table.spawnBlocks])
+  }, [store.isAppMinimized, table.autoConnect, table.connected, table.initialized, table.pointsReady, table.spawnBlocks])
 
   return (
     <View style={styles.Container}>
