@@ -24,34 +24,21 @@ export const useGameEvents = (table, points, blocks) => {
 
   const handleMain = useCallback((type, params) => {
 
-    const time = Date.now() - params.timestamp
+    const time = params.timestamp > 0 ? Date.now() - params.timestamp : null
+
+    // QUEUED EVENTS FROM THE MODEL:
+    // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
 
     if (type === 'table-init') {
       blocks.playerBadge.current.init(null, params.userSeats, store.PokerTables.isBBSelected, table.gameBigBlind)
       blocks.playerImage.current.init(null, params.userSeats)
       blocks.openCards.current.open(null, params.openCards)
       blocks.dealCards.current.dealCards(null, params.userSeats, params.userSeatId)
-      blocks.moveChips.current.updatePotsAmounts(null, params.gamePots)
       blocks.moveChips.current.updateTotalPotAmount(params.gameTotalPotAmount)
+      blocks.moveChips.current.updatePotsAmounts(null, params.gamePots)
       blocks.moveChips.current.betChips(null, params.gameChips)
-      blocks.dealer.current.show(time, params.dealSeatId)
+      blocks.dealer.current.show(null, params.dealSeatId)
     }
-
-    // DELETE
-    // =================
-    // if (
-    //   !blocks.dealCards.current ||
-    //   !blocks.moveChips.current ||
-    //   !blocks.openCards.current ||
-    //   !blocks.playerImage.current ||
-    //   !blocks.playerBadge.current ||
-    //   !blocks.timing.current ||
-    //   !blocks.winner.current ||
-    //   !blocks.dealer.current ||
-    //   !blocks.chatBubble.current ||
-    //   !blocks.emoji.current) {
-    //   return null
-    // }
 
     else if (type === 'table-user-seats') {
       blocks.playerBadge.current.init(null, params.seats, store.PokerTables.isBBSelected, table.gameBigBlind)

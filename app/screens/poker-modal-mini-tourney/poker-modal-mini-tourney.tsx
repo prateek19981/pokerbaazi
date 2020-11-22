@@ -5,7 +5,7 @@ import { PokerModalMiniTourneyComponent } from './poker-modal-mini-tourney-compo
 
 export const PokerModalMiniTourney: Component = observer(() => {
   const store = useStores()
-  const table = store.PokerTables.getActiveTable()
+  const table = store.PokerTables.activeTable
 
   const pokerTableModalRef = useRef(null)
   const miniTounreyRef = useRef(null)

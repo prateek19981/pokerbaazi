@@ -55,35 +55,22 @@ const pokerTableMainActions = (self) => ({
   }),
 
   exitTable: flow(function*(openTable: any = null, quitTable = true) {
-
-    console.log('EXIT TABLE')
-
     if (!openTable) openTable = self.activeTable
-
-    const exitTableIndex = self.openTables.findIndex(exitTable => exitTable === openTable)
-
-    // Activate sibing table
-    if (exitTableIndex === 0) self.setActiveTable(self.openTables[0])
-    if (exitTableIndex === 1) self.setActiveTable(self.openTables[2])
-    if (exitTableIndex === 2) self.setActiveTable(self.openTables[1])
-
-    if (quitTable)
-      yield openTable.exit()
-
+    const remainingTables = self.openTables.filter(table => table !== openTable)
+    self.setActiveTable(remainingTables.length ? remainingTables[remainingTables.length - 1] : null)
+    if (quitTable) yield openTable.exit()
     detach(openTable)
-    destroy(openTable)
-
+    openTable.setWillDestroy(true)
     return null
-
   }),
 
   exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
-      self.activeTableId = null
+      self.setActiveTable(null)
       if (quitTable)
         yield Promise.all(self.openTables.map(table => table.exit()))
       self.openTables.forEach(table => detach(table))
-      self.openTables.forEach(table => destroy(table))
+      self.openTables.forEach(table => table.setWillDestroy(true))
     }
     return null
   }),
@@ -93,15 +80,15 @@ const pokerTableMainActions = (self) => ({
     return nextOpenTables.length ? nextOpenTables[nextOpenTables.length - 1] : null
   },
 
-  getActiveTable: () => {
-    return self.activeTable
-  },
-
   setActiveTable: (table) => {
-    // if (self.activeTable !== table) self.activeTable = table
-    if (!table.id) {
-      self.activeTableId = null
-    } else if (self.activeTableId !== table.id) self.activeTableId = table.id
+    if (self.activeTable !== table) {
+      self.activeTable = table || undefined
+      self.openTables.forEach(table => table.setForceActive(false))
+    }
+    // if (table.id && self.activeTableId !== table.id) {
+    //   self.openTables.forEach(table => table.setForceActive(false))
+    //   self.activeTableId = table.id
+    // }
   },
 
   setFocused: (value: boolean) => {
@@ -159,17 +146,23 @@ const pokerTableMainViews = (self) => ({
       self.pokerTableSettings.currentSettings.listSwitchItems[1].isSelected
   },
 
-  get activeTable() {
-    if (!self.activeTableId) {
-      return null
-    }
-    return resolveIdentifier(PokerTableViewModel, self, self.activeTableId)
-  },
+  // get activeTable() {
+  //   // if (!self.activeTableId) {
+  //   //   return null
+  //   // }
+  //   // return resolveIdentifier(PokerTableViewModel, self, self.activeTableId)
+  //
+  //   return !self.activeTableId ? null :
+  //
+  //
+  // },
+
 })
 
 const pokerTableMainProps = {
-  // activeTable:  types.safeReference(PokerTableViewModel),
-  activeTableId: types.maybe(types.string),
+  activeTable: types.safeReference(PokerTableViewModel),
+  // activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
+  // activeTableId: ty pes.maybe(types.string),
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
 }

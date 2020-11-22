@@ -13,7 +13,7 @@ export const PokerModalRebuy: Component<PokerModalRebuyProps> = observer(props =
   const [progressPercents, setProgressPercents] = useState(100)
   const store = useStores()
   const authDetails = store.AuthDetails
-  const table = store.PokerTables.getActiveTable()
+  const table = store.PokerTables.activeTable
   const sendRebuyReq = async () => {
     await table.c.reBuyChips()
     onCloseModal && onCloseModal()

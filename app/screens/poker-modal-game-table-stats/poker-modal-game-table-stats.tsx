@@ -5,7 +5,7 @@ import { PokerModalGameTableStatsComponent } from './poker-modal-game-table-stat
 
 export const PokerModalGameTableStats: Component = observer(() => {
   const store = useStores()
-  const table = store.PokerTables.getActiveTable()
+  const table = store.PokerTables.activeTable
   const isVisible = store.PokerTables.showGameStats.isVisible
   const { userSeated, gameAntiBankingTime, gameStats, userProfitLossList } = table || {}
 

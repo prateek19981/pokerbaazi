@@ -29,7 +29,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
   const store = useStores()
   const authDetails = store.AuthDetails
-  const table = store.PokerTables.getActiveTable()
+  const table = store.PokerTables.activeTable
   const { userSeated, sitOutOptions = {} } = table || {}
   const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
 

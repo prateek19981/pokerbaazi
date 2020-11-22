@@ -17,7 +17,7 @@ import { Device } from '@utils'
 export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
 
   const store = useStores()
-  const table = store.PokerTables.getActiveTable()
+  const table = store.PokerTables.activeTable
   const { handHistory = [], smallBlind, bigBlind, gameTitle } = props
   const handHistoryRef = useRef({})
   const tabsRef = useRef([]).current

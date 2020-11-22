@@ -55,7 +55,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   // becomes invisible, that table immediately switches into a queued mode.
   const onActiveScreenChange = useCallback((activeScreens: number[]) => {
     store.PokerTables.openTables.forEach((table, index) => {
-      table.setQueueEvents(!activeScreens.includes(index))
+      table.setForceActive(activeScreens.includes(index))
     })
   }, [])
 
@@ -117,20 +117,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       console.log('PokerTableMain - FOCUS')
       KeepAwake.activateKeepAwake()
       store.PokerTables.setFocused(true)
-      const activeTable = store.PokerTables.activeTable
-      if (activeTable) {
-        activeTable.setQueueEvents(false)
-        activeTable.setMuteSounds(false)
-      }
 
       return () => {
         console.log('PokerTableMain - BLUR')
         store.PokerTables.setFocused(false)
-        const activeTable = store.PokerTables.activeTable
-        if (activeTable) {
-          activeTable.setQueueEvents(true)
-          activeTable.setMuteSounds(true)
-        }
         KeepAwake.deactivateKeepAwake()
       }
 

@@ -97,6 +97,7 @@ const loadSounds = async (sounds: { [sound: string]: string | number }) => {
 const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
   if (Device.isAndroid && config.IS_DEV) return null
   try {
+    // console.log('DEBUG: ', Object.keys(assets).join(', '), id)
     if (assets[id]) {
       const sound = assets[id] as Sound
       sound.replay()
@@ -111,6 +112,7 @@ const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
 
 export const initSounds = async () => {
   if (Device.isAndroid && config.IS_DEV) return null
+  // console.log('START LOADING SOUNDS ')
   await loadSounds({
     flop: require('../screens/poker-table-view/assets/sound-flop.mp3'),
     turn: require('../screens/poker-table-view/assets/sound-turn.mp3'),
@@ -128,6 +130,7 @@ export const initSounds = async () => {
     cardsDeal: require('../screens/poker-table-view/assets/sound-cards-deal.wav'),
     raiseBar: require('../screens/poker-table-view/assets/sound-raise-bar.mp3'),
   })
+  // console.log('FINISHED LOADING SOUNDS')
 }
 
 export const AudioPlayer = {

@@ -39,63 +39,39 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useFocusEffect(useCallback(() => {
     store.PokerTables.setActiveTable(table)
-    store.PokerTables.openTables.forEach((openTable, index) => {
-      table.setQueueEvents(openTable !== table)
-    })
   }, []))
 
   useEffect(() => {
 
     console.log('PokerTableView - MOUNT')
 
-    table.attachQueueHandler((type, params) => {
+    // Pass events from connector to event queue
+    table.c.attachEventHandler(table.handleEvent)
 
-      // 2. QUEUED EVENTS FROM THE MODEL
-      // const time = Date.now() - params.timestamp
-      // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
-
-      events.handleMain(type, params) // Update game table and start animation
-
-    })
-
-    table.c.attachEventHandler((type, params) => {
-
-      // 1. REALTIME EVENTS FROM THE CONNECTOR
-      // const time = Date.now() - params.timestamp
-      // console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
-
-      // Ignore any events before table-init is received
-      if (type !== 'table-init' && !table.initialized)
-        return
-
-      // Reset event queue upon receiving table-reset, but
-      // still process table-reset event.
-      if (type === 'table-reset')
-        table.clearEventQueue()
-
-      // Update game table model state
-      table.handleEvent(type, params)
-
-      // After handling tale-init, we're all set!
-      if (type === 'table-init' && !table.initialized)
-        table.setInitialized(true)
-
-    })
+    // Update game table and start animation
+    table.attachQueueHandler(events.handleMain)
 
     return async () => {
 
       console.log('PokerTableView - UNMOUNT')
 
-      // Stop events so that it terminates gracefully
+      // Stop events so that timeout-enabled events terminate gracefully.
+      // For example, we call setTimeout for playing time-is-out sound with a delay.
+      // If we don't clearTimeout, the sound will still play. Even after table has
+      // unmounted.
       events.stopEvents()
 
-      // Hide animation blocks (user feedback first of all)
+      // Hide animation blocks (user feedback first of all).
       blocks.hideBlocks()
 
       // When our game table screen unmounts, we should stop event handling ASAP,
       // before DOM stops being unavailable and this results in an exception.
-      table.c.detachEventHandler()
       table.detachQueueHandler()
+      table.c.detachEventHandler()
+
+      // Destroy if player left this table
+      if (table.willDestroy)
+        table.destroy()
 
       // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
       // live reloads. Therefore, invalidating socket connection.
@@ -179,13 +155,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         console.log('PokerTableView - 05 - Everything\'s ready, roomId: ', table.roomId)
 
+        table.executeEventQueue(false)
+
         blocks.showBlocks()
 
-        // Hide blocker and GO!
         table.setHideBlocker(true)
-        table.setQueueEvents(false)
-        table.setMuteSounds(false)
-        table.executeEventQueue(false)
 
       }
 
