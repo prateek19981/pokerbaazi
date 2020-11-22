@@ -169,7 +169,6 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
   protected socketOpen(url, params): SocketClient {
     return new Promise((resolve, reject) => {
       if (!this._socket || !this._socket.connected) {
-
         const ED = require('expo-device')
         const UA = [
          `${ED.modelName} `,
@@ -185,13 +184,15 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           ...this._config.SOCKET_CONFIG,
           ...params,
         })
+        this._socket = socket
         socket.on('error', data => this.emit('error', new Error(data)) && reject(data))
-        socket.on('connect', data => this.emit('connected', data) || resolve(socket))
+        socket.on('connect', data => {
+          this.emit('connected', data)
+          resolve(socket)
+        })
         socket.on('reconnect', data => this.emit('reconnect', data))
         socket.on('disconnect', data => this.emit('disconnect', data))
         socket.on('response', data => this.handleAutoResponse(data))
-
-        this._socket = socket
 
       } else {
         resolve(this._socket)

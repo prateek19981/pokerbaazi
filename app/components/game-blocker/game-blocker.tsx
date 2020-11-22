@@ -47,7 +47,7 @@ const metadata = {
     message: 'Reconnecting...',
     // bgColor: colors.palette.black35,
     duration: FADE_DURATION,
-    showReconnect: false,
+    showReconnect: true,
   }
 }
 
@@ -70,6 +70,14 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
 
       blockerContainerRef.current.setNativeProps({ pointerEvents: 'auto' /* , style: { backgroundColor: meta.bgColor } */ })
       blockerMessageRef.current.setNativeProps({ text: meta.message })
+
+      if (meta.showReconnect) {
+        Animated.timing(reconnectFormOpacity, {
+          toValue: 1,
+          duration: FADE_DURATION,
+          useNativeDriver: true,
+        }).start()
+      }
 
       if (meta.duration > 0) {
         Animated.timing(blockerFadeOpacity, {
@@ -117,8 +125,7 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
       toValue: 0,
       duration: FADE_DURATION,
       useNativeDriver: true,
-    }).start(() => {
-    })
+    }).start()
 
   }, [])
 
