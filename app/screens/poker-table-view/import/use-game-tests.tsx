@@ -43,12 +43,6 @@ export const useGameTests = function(table, points, modals) {
     table.c.disconnect()
   }, [])
 
-  const handleBack = useCallback(async () => {
-    requestAnimationFrame(() => {
-      navigation.navigate('HomeNavigator')
-    })
-  }, [])
-
   const renderButtons = useCallback(() => (
     <>
       <View style={styles.TestButtonsContainer}>

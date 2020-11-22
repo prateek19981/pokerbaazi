@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Image, InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
@@ -62,6 +62,13 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       }
     })
   }
+
+  const onGoBackToLobby = useCallback(() => {
+    store.PokerTables.setShowPokerMenu(false)
+    requestAnimationFrame(() => {
+      navigation.navigate('SwitchTabs', { screen: 'HomeNavigator' })
+    })
+  }, [])
 
   const exitTableHandler = async () => {
     store.PokerTables.setShowPokerMenu(false)
@@ -181,7 +188,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       <Divider style={styles.Divider} />
 
       <ScrollView {...props}>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen('goBack')} style={styles.Button}>
+        <TouchableOpacity onPress={onGoBackToLobby} style={styles.Button}>
           <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
         </TouchableOpacity>

@@ -110,11 +110,22 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     ({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex} total={data.length} />,
     [],
   )
-  const renderGoToPoker = () => (
-    <TouchableOpacity style={styles.OpenTable} onPress={() => navigation.navigate('PokerTableMain')}>
-      <Text style={styles.OpenTableText}>Go to Poker Tables</Text>
-    </TouchableOpacity>
-  )
+
+  const openGameTables = useCallback(() => {
+    requestAnimationFrame(() => {
+      navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
+      // IMPORTANT: Following command UNMOUNTS PokerTableMain somehow...
+      // navigation.navigate('PokerTableMain', { openTableIds: null })
+    })
+  }, [])
+
+  const renderGoToPoker = () => {
+    return store.PokerTables.openTables.length ? (
+      <TouchableOpacity style={styles.OpenTable} onPress={openGameTables}>
+        <Text style={styles.OpenTableText}>Go to Poker Tables</Text>
+      </TouchableOpacity>
+    ) : null
+  }
 
   const getRightComponent = () => (
     <>

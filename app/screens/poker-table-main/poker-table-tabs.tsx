@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import Reanimated, {
   abs,
-  add,
+  add, block,
   call,
   cond,
   divide,

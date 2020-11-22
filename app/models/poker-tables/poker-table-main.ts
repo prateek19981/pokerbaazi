@@ -34,7 +34,6 @@ const pokerTableMainActions = (self) => ({
     if (sameTable) return sameTable
     const table = PokerTableViewModel.create(tableInfo) // FIXME: Check tableInfo contains serverUrl and not serverURL
     self.openTables.push(table)
-    self.setActiveTable(table)
     return table
   }),
 
@@ -48,7 +47,6 @@ const pokerTableMainActions = (self) => ({
     if (tableInfo) {
       const table = PokerTableViewModel.create(tableInfo) // FIXME: Check tableInfo contains serverUrl and not serverURL
       self.openTables.push(table)
-      self.setActiveTable(table)
       return table
     }
     return null
