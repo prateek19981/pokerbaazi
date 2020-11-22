@@ -356,17 +356,17 @@ const pokerTableModelHooks = (self) => ({
 
     self.connector.on('disconnect', () => {
       if (isAlive(self)) {
+        self.setAutoConnect(false)
         self.setConnected(false)
         self.setInitialized(false)
-        self.setAutoConnect(false)
       }
     })
 
-    self.connector.on('error', (data) => {
+    self.connector.on('error', () => {
       if (isAlive(self)) {
+        self.setAutoConnect(false)
         self.setConnected(false)
         self.setInitialized(false)
-        self.setAutoConnect(false)
       }
     })
 

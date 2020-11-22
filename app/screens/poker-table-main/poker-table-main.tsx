@@ -137,6 +137,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }, [])
   )
 
+  const onReconnect = useCallback(() => {
+    store.PokerTables.openTables.map((table) => {
+      table.setAutoConnect(true)
+    })
+  }, [store.PokerTables.openTable])
+
+  const onGoBack = useCallback(() => {
+    navigation.navigate('LobbyNavigator')
+  }, [])
+
   useFocusEffect(
     useCallback(() => {
       if (!store.PokerTables.isReady) {
@@ -224,7 +234,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {tables}
 
-      <GameBlocker ref={blockerRef} />
+      <GameBlocker
+        ref={blockerRef}
+        onGoBack={onGoBack}
+        onReconnect={onReconnect}/>
 
     </View>
   )

@@ -79,7 +79,7 @@ const pokerTableMainActions = (self) => ({
 
   exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
-      self.activeTableId = null
+      self.setActiveTable(null)
       if (quitTable)
         yield Promise.all(self.openTables.map(table => table.exit()))
       self.openTables.forEach(table => detach(table))
@@ -99,8 +99,8 @@ const pokerTableMainActions = (self) => ({
 
   setActiveTable: (table) => {
     // if (self.activeTable !== table) self.activeTable = table
-    if (!table.id) {
-      self.activeTableId = null
+    if (!table || !table.id) {
+      self.activeTableId = undefined
     } else if (self.activeTableId !== table.id) self.activeTableId = table.id
   },
 
