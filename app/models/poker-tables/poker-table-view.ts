@@ -150,6 +150,7 @@ const pokerTableInstances = (self) => ({
 
 const pokerTableInitState = (self) => ({
   autoConnect: true,
+  connectError: false,
   connected: false,
   initialized: false,
   pointsReady: false,
@@ -351,6 +352,7 @@ const pokerTableModelHooks = (self) => ({
       if (isAlive(self)) {
         self.setConnected(true)
         self.setInitialized(false)
+        self.setConnectError(false)
       }
     })
 
@@ -359,11 +361,22 @@ const pokerTableModelHooks = (self) => ({
         self.setAutoConnect(false)
         self.setConnected(false)
         self.setInitialized(false)
+        self.setConnectError(false)
+      }
+    })
+
+    self.connector.on('connect_error', () => {
+      if (isAlive(self)) {
+        self.setConnectError(true)
+        self.setAutoConnect(false)
+        self.setConnected(false)
+        self.setInitialized(false)
       }
     })
 
     self.connector.on('error', () => {
       if (isAlive(self)) {
+        self.setConnectError(true)
         self.setAutoConnect(false)
         self.setConnected(false)
         self.setInitialized(false)
@@ -416,6 +429,10 @@ const pokerTableModelHooks = (self) => ({
 })
 
 const pokerTableSetActions = (self) => ({
+
+  setConnectError: (value: boolean) => {
+    if (value !== self.connectError) self.connectError = value
+  },
 
   setAutoConnect: (value: boolean) => {
     if (value !== self.autoConnect) self.autoConnect = value
@@ -719,11 +736,18 @@ const pokerTableViews = (self) => ({
   },
 
   get isReconnecting() {
-    return !self.connected && self.hideBlocker
+    return !self.connected && self.hideBlocker && !self.connectError
   },
 
+  get isConnectError() {
+    console.log('isConnectError')
+    return !self.connected && self.connectError
+  },
+
+
   get isReady() {
-    return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker
+    console.log('isReady')
+    return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker && !self.connectError
   },
 
   get isActive() {

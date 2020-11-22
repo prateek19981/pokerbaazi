@@ -137,6 +137,14 @@ const pokerTableMainViews = (self) => ({
     return result
   },
 
+  get isConnectError() {
+    let result = false
+    self.openTables.forEach((table: any) => {
+      result = result || table.isConnectError
+    })
+    return result
+  },
+
   get canJoinTables() { return self.openTables.length < MAX_OPEN_TABLES },
 
   get hasOpenTables() { return self.openTables.length > 0 },

@@ -186,6 +186,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         })
         this._socket = socket
         socket.on('error', data => this.emit('error', new Error(data)) && reject(data))
+        socket.on('connect_error', data => this.emit('connect_error', data))
         socket.on('connect', data => {
           this.emit('connected', data)
           resolve(socket)
