@@ -6,7 +6,7 @@ import { PokerModalBuyInComponent } from './poker-modal-buy-in-component'
 const PokerModalBuyInInternal: Component = observer(() => {
   const store = useStores()
   const buyInModalRef = useRef(null)
-  const table = store.PokerTables.getActiveTable()
+  const table = store.PokerTables.activeTable
   const isVisible = store.PokerTables.showBuyIn.isVisible
   const timer = useRef(null)
   const joinGameInPressed = useRef<boolean>(false)

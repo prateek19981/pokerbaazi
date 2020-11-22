@@ -8,7 +8,7 @@ const PokerModalTopupInternal: Component = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const table = store.PokerTables.getActiveTable()
+  const table = store.PokerTables.activeTable
   const { gameBigBlind, gameSmallBlind, gameTitle, isTopUpAllowed, topUpAvailabilityMessage } = table || {}
   const isVisible = store.PokerTables.showTopup.isVisible
 

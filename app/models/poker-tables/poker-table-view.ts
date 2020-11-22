@@ -1,4 +1,4 @@
-import { Instance, flow, isAlive, types, applyPatch } from 'mobx-state-tree'
+import { Instance, flow, isAlive, types, applyPatch, detach, destroy } from 'mobx-state-tree'
 import { TableConnector } from '@services'
 import { RootStore } from '@models'
 import { withEnvironment } from '../extensions/with-environment'
@@ -149,6 +149,8 @@ const pokerTableInstances = (self) => ({
 })
 
 const pokerTableInitState = (self) => ({
+  willDestroy: false,
+  forceActive: false,
   autoConnect: true,
   connectError: false,
   connected: false,
@@ -156,8 +158,6 @@ const pokerTableInitState = (self) => ({
   pointsReady: false,
   spawnBlocks: false,
   hideBlocker: false,
-  queueEvents: false,
-  muteSounds: true,
 })
 
 const pokerTableGameState = (self) => ({
@@ -387,20 +387,10 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function*() {
     console.log('PokerTableView::beforeDetach, roomId: ', self.roomId)
-    self.c.off('error')
-    self.c.off('connected')
-    self.c.off('disconnect')
+    self.c.removeAllListeners('error')
+    self.c.removeAllListeners('connected')
+    self.c.removeAllListeners('disconnect')
     self.c.disconnect()
-    delete self.connector
-  }),
-
-  beforeDestroy: flow(function*() {
-    console.log('PokerTableView::beforeDestroy, roomId: ', self.roomId)
-    // self.c.off('error')
-    // self.c.off('connected')
-    // self.c.off('disconnect')
-    // self.c.disconnect()
-    // delete self.connector
   }),
 
   connect: flow(function*() {
@@ -426,45 +416,10 @@ const pokerTableModelHooks = (self) => ({
 
   }),
 
-})
-
-const pokerTableSetActions = (self) => ({
-
-  setConnectError: (value: boolean) => {
-    if (value !== self.connectError) self.connectError = value
-  },
-
-  setAutoConnect: (value: boolean) => {
-    if (value !== self.autoConnect) self.autoConnect = value
-  },
-
-  setConnected: (value: boolean) => {
-    if (self.connected !== value) self.connected = value
-  },
-
-  setInitialized: (value: boolean) => {
-    if (self.initialized !== value) self.initialized = value
-  },
-
-  setPointsReady: (value: boolean) => {
-    if (self.pointsReady !== value) self.pointsReady = value
-  },
-
-  setSpawnBlocks: (value: boolean) => {
-    if (self.spawnBlocks !== value) self.spawnBlocks = value
-  },
-
-  setHideBlocker: (value: boolean) => {
-    if (self.hideBlocker !== value) self.hideBlocker = value
-  },
-
-  setQueueEvents: (value: boolean) => {
-    if (value !== self.queueEvents) self.queueEvents = value
-  },
-
-  setMuteSounds: (value: boolean) => {
-    if (value !== self.muteSounds) self.muteSounds = value
-  },
+  destroy: flow(function*() {
+    delete self.connector
+    destroy(self)
+  }),
 
 })
 
@@ -488,14 +443,14 @@ const pokerTableEventQueue = (self) => ({
         if (event) self.events.emit('model', event.type, event.params); else break
         count++
       }
-      console.log('Executed event queue (DRAIN), event count: ', count, self.roomId)
+      if (count > 0) console.log(`Drained ${count} events, roomId: ${self.roomId}`)
     } else {
       while (self.eventQueue.length > 0) {
         const event = self.eventQueue.splice(0, 1)[0]
         self.events.emit('model', event.type, { ...event.params, timestamp: null })
         count++
       }
-      console.log('Executed event queue (NORMAL), event count: ', count, self.roomId)
+      if (count > 0) console.log(`Executed ${count} events, roomId: ${self.roomId}`)
     }
   },
 
@@ -508,23 +463,43 @@ const pokerTableEventQueue = (self) => ({
   },
 
   handleEvent: (type, params) => {
+
+    // REALTIME EVENTS FROM THE CONNECTOR
+    // const time = Date.now() - params.timestamp
+    // console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
+
+    // Update table model immediately, queue is for animations only.
     self.updateModel(type, params)
-    if (self.queueEvents && self.isReady) {
-      console.log('Inside handleEvent, calling executeEventQueue(drainMode=true)', self.roomId)
+
+    // Ignore any events before table-init is received.
+    if (type !== 'table-init' && !self.initialized)
+      return
+
+    // After handling tale-init, we're initialized.
+    // Note that table-init is still in the queue
+    // and will only execute in the end of table
+    // initialization.
+    if (type === 'table-init' && !self.initialized)
+      self.setInitialized(true)
+
+    // Reset event queue upon receiving table-reset, but
+    // still process the event.
+    if (type === 'table-reset')
+      self.clearEventQueue()
+
+    if (self.isReady && !self.isActive) {
       self.executeEventQueue(true)
     }
-    if (self.queueEvents || !self.isReady) {
-      console.log('Inside handleEvent, calling addEventToQueue(), type: ', type, self.roomId)
+
+    if (!self.isReady || !self.isActive) {
+      // console.log(`RoomId: ${self.roomId} - ${type} - QUEUE`)
       self.addEventToQueue(type, params)
     } else {
-      console.log('Inside handleEvent, calling events.emit(), type: ', type, self.roomId)
+      // console.log(`RoomId: ${self.roomId} - ${type} - PROCESS`)
       self.events.emit('model', type, params)
     }
+
   },
-
-})
-
-const pokerTableUpdateMain = (self) => ({
 
   updateModel: (type, params) => {
 
@@ -534,14 +509,11 @@ const pokerTableUpdateMain = (self) => ({
       Object.keys(params).forEach(key => { self[key] = params[key] })
     }
 
-    if (type === 'table-init') {
-
-    } else if (type === 'table-chat-message') {
-
+    if (type === 'table-chat-message') {
       self.chatHistory = [...self.chatHistory, params.chatMessage]
+    }
 
-    } else if (type === 'table-winner') {
-
+    else if (type === 'table-winner') {
       const { userCards } = params
       if (userCards.length) {
         userCards.forEach(cardsInfo => {
@@ -552,15 +524,13 @@ const pokerTableUpdateMain = (self) => ({
           })
         })
       }
-
       if (self.userSeated && self.showPostBlindCheckbox) {
         self.postBlind()
       }
+    }
 
-    } else if (type === 'table-show-cards') {
-
+    else if (type === 'table-show-cards') {
       const { userCards } = params
-
       if (userCards.length) {
         userCards.forEach(cardsInfo => {
           self.userSeats.forEach((user, index) => {
@@ -570,44 +540,77 @@ const pokerTableUpdateMain = (self) => ({
           })
         })
       }
+    }
 
-    } else if (type === 'table-join-seat') {
-
+    else if (type === 'table-join-seat') {
       self.userSeats.push(params.joinSeat)
+    }
 
-    } else if (type === 'table-free-seat') {
-
+    else if (type === 'table-free-seat') {
       const userPosition = self.userSeats.findIndex(user => user.seatId === params.removeSeat.seatId)
       self.userSeats.splice(userPosition, 1)
+    }
 
-    } else if (type === 'table-reset') {
-
+    else if (type === 'table-reset') {
       if (self.userInGame) {
         const userPosition = self.userSeats.findIndex(user => user.seatId === self.userSeatId)
         const seats = [...self.userSeats]
         seats[userPosition].cards = []
         self.userSeats = [...seats]
       }
+    }
 
-    } else if (type === 'table-bet-chips') {
-
+    else if (type === 'table-bet-chips') {
       if (params.betChipsInfo) {
         const user = params.betChipsInfo.find(user => user.seatId === self.userSeatId)
         if (user) self.currentBetAmount = user.amount
       }
-
-    } else if (type === 'table-collect-chips') {
-
-      self.currentBetAmount = 0
-
     }
 
-    // if (event === 'table-ui') {
-    //
-    //   // Update game-table UI flags and values
-    //
-    // }
+    else if (type === 'table-collect-chips') {
+      self.currentBetAmount = 0
+    }
 
+  },
+
+})
+
+const pokerTableSetActions = (self) => ({
+
+  setAutoConnect: (value: boolean) => {
+    if (value !== self.autoConnect) self.autoConnect = value
+  },
+
+  setConnectError: (value: boolean) => {
+    if (value !== self.connectError) self.connectError = value
+  },
+  
+  setConnected: (value: boolean) => {
+    if (self.connected !== value) self.connected = value
+  },
+
+  setInitialized: (value: boolean) => {
+    if (self.initialized !== value) self.initialized = value
+  },
+
+  setPointsReady: (value: boolean) => {
+    if (self.pointsReady !== value) self.pointsReady = value
+  },
+
+  setSpawnBlocks: (value: boolean) => {
+    if (self.spawnBlocks !== value) self.spawnBlocks = value
+  },
+
+  setHideBlocker: (value: boolean) => {
+    if (self.hideBlocker !== value) self.hideBlocker = value
+  },
+
+  setWillDestroy: (value: boolean) => {
+    if (value !== self.willDestroy) self.willDestroy = value
+  },
+
+  setForceActive: (value: boolean) => {
+    if (value !== self.forceActive) self.forceActive = value
   },
 
 })
@@ -750,11 +753,17 @@ const pokerTableViews = (self) => ({
   },
 
   get isActive() {
-    return self.rootStore.PokerTables.activeTable === self
+    return self.forceActive || // If we want to force game table to be active, this flag takes over
+    (
+      // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
+      self.rootStore.PokerTables.isFocused && self.rootStore.PokerTables.activeTable === self
+    )
   },
 
   get isAudible() {
-    return self.rootStore.PokerTables.isReady && self.isActive && !self.muteSounds
+    return self.rootStore.PokerTables.isReady && // Shound not play any sounds if at least one table is loading
+      self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
+      self.rootStore.PokerTables.activeTable === self // Should ONLY play sounds for an active table
   },
 
   get tableTabCards() {
@@ -781,9 +790,8 @@ export const PokerTableViewModel = types
   .volatile(pokerTableInitState)
   .volatile(pokerTableGameState)
   .actions(pokerTableModelHooks)
-  .actions(pokerTableSetActions)
   .actions(pokerTableEventQueue)
-  .actions(pokerTableUpdateMain)
+  .actions(pokerTableSetActions)
   .actions(pokerTableUpdateModal)
   .actions(pokerTableRaiseActions)
   .views(pokerTableViews)

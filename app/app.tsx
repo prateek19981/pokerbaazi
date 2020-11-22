@@ -131,8 +131,6 @@ const App: React.FunctionComponent = observer(() => {
 
         await appCheckSession()
 
-        // rootStore.PokerTables.updateReady()
-
         // Now can render
         setCanRender(true)
 

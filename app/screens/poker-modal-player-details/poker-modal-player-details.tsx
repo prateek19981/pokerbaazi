@@ -21,7 +21,7 @@ const colorLiterals = [
 
 export const PokerModalPlayerDetails: Component = observer(() => {
   const store = useStores()
-  const table = store.PokerTables.getActiveTable()
+  const table = store.PokerTables.activeTable
 
   const { seatId, isVisible } = store.PokerTables.showOpponentModal
   const { userSeatId, userSeats } = table || { userSeatId: -1, userSeats: [] }

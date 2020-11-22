@@ -7,7 +7,7 @@ import { Keyboard } from 'react-native'
 export const PokerModalChat: Component = observer(() => {
   const store = useStores()
   const chatModalRef = useRef(null)
-  const table = store.PokerTables.getActiveTable()
+  const table = store.PokerTables.activeTable
   const isVisible = store.PokerTables.showChatDrawer.isVisible
   const { id, chatHistory } = table || { id: 0, chatHistory: [] }
   const onModalHide = useCallback(() => { store.PokerTables.setShowChatSidebar(false) }, [])
