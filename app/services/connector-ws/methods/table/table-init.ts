@@ -454,11 +454,11 @@ function processInitDetails(this: TableConnector, response: any) {
   dealerState.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-init', gameState)
-  this.fireEvent('table-user-seats', userSeats)
   this.fireEvent('table-state-update', uiState)
 
   // Animation events
 
+  this.fireEvent('table-user-seats', userSeats)
   this.fireEvent('table-set-dealer', dealerState)
   this.fireEvent('table-spinner', gameSpinner)
 

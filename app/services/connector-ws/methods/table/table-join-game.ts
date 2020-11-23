@@ -32,6 +32,11 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { gamePostBlind: false, showPostBlindCheckbox: true }
+
+  // if (!source.playAllowed) {
+  //   result.showPostBlindCheckbox = true
+  // }
+
   return result
 }
 
