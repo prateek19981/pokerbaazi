@@ -443,21 +443,40 @@ const pokerTableEventQueue = (self) => ({
     self.eventQueue.push({ type, params })
   },
 
+  // 0 1 2 3 4 5 6 7 8 9 10 <- new events get pushed here, to the very end of an array
+  // ^ queue execution takes events from here
+
+  // Animation:
+  // [-------------------------] 5000ms
+  // <------------> (1)
+  //     [-------------------------] 5000ms
+  //     <-------> (2)
+  //   <----------------> (3)
+  //                  ^ only 3 is running animation
+  //                  ^ 1 and 2 have finished animating
+
   executeEventQueue: (drainMode = false) => {
     let count = 0
     if (drainMode) {
+
+      // Need one-to-one mapping between events and animation methods (contained in blocks)
+
+      // Two sources of inconsistencies:
+      // 1. Fixed timeout of 5000 ms
+      // 2. Tick source is server events (should be something like requestAnimationFrame + debounce 16ms)
+
       const expiryTime = Date.now() - EVENT_EXEC_TIMEOUT
       while (true) {
         const index = self.eventQueue.findIndex(e => e.params.timestamp < expiryTime)
         const event = index >= 0 ? self.eventQueue.splice(index, 1)[0] : null
-        if (event) self.events.emit('model', event.type, event.params); else break
+        if (event) self.events.emit('model', event.type, { ...event.params, timestamp: null }); else break
         count++
       }
       if (count > 0) console.log(`Drained ${count} events, roomId: ${self.roomId}`)
     } else {
       while (self.eventQueue.length > 0) {
-        const event = self.eventQueue.splice(0, 1)[0]
-        self.events.emit('model', event.type, { ...event.params, timestamp: null })
+        const event = self.eventQueue.splice(0, 1)[0] // shift() - LIFO STACK
+        self.events.emit('model', event.type, { ...event.params })
         count++
       }
       if (count > 0) console.log(`Executed ${count} events, roomId: ${self.roomId}`)

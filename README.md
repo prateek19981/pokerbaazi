@@ -1,6 +1,9 @@
 # NewPokerBase
 []: # (BADGE START)
-![BADGE_PROGRESS](https://img.shields.io/badge/build-progress-orange)
+IPA:
+![BADGE_IPA](https://img.shields.io/badge/deploy-success-green)
+![BADGE_IPA](https://img.shields.io/badge/test-success-green)
+
 
 []: # (BADGE END)
 ## The latest and greatest boilerplate for Infinite Red opinions

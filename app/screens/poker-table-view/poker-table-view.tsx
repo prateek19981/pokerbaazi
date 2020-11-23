@@ -157,7 +157,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         table.executeEventQueue(false)
 
-        blocks.showBlocks()
+        blocks.showBlocks() // Animation
 
         table.setHideBlocker(true)
 
