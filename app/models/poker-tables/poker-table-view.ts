@@ -716,22 +716,34 @@ const pokerTableRaiseActions = self => ({
     return Math.ceil(factor * (self.raiseValue - self.minRaiseValue))
   },
 
-  onSliderIncrease: () => { self.setRaiseValue(self.raiseValue + self.gameBigBlind) },
+  validateRaiseValue: (value: number) => {
+    if (value < self.minRaiseValue) { value = self.minRaiseValue }
+    else if (value > self.maxRaiseValue) { value = self.maxRaiseValue }
+    else { value = Math.ceil(value) }
 
-  onSliderDecrease: () => { self.setRaiseValue(self.raiseValue - self.gameBigBlind) },
-
-  setRaiseValue: value => {
-    if (value < self.minRaiseValue) { self.raiseValue = self.minRaiseValue }
-    else if (value > self.maxRaiseValue) { self.raiseValue = self.maxRaiseValue }
-    else { self.raiseValue = Math.ceil(value) }
+    return value
   },
 
-  onRaisePresetPress: index => {
+  setRaiseValue: (value: number) => { self.raiseValue = value },
+
+  onSliderIncrease: () => {
+    const value = self.validateRaiseValue(self.raiseValue + self.gameBigBlind)
+    self.setRaiseValue(value)
+  },
+
+  onSliderDecrease: () => {
+    const value = self.validateRaiseValue(self.raiseValue - self.gameBigBlind)
+    self.setRaiseValue(value)
+  },
+
+  onRaisePresetPress: (index: number) => {
     const { preFlopLabels, postFlopLabels } = self.rootStore.PokerTables.pokerTableSettings
     if (self.flopState === 'preFlop') {
-      self.setRaiseValue(preFlopLabels[index] * self.gameBigBlind)
+      const value = self.validateRaiseValue(preFlopLabels[index] * self.gameBigBlind)
+      self.setRaiseValue(value)
     } else {
-      self.setRaiseValue((postFlopLabels[index] / 100) * self.gameTotalPotAmount)
+      const value = self.validateRaiseValue((postFlopLabels[index] / 100) * self.gameTotalPotAmount)
+      self.setRaiseValue(value)
     }
   },
 

@@ -38,39 +38,37 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     return useObserver(() => {
       const raiseStep = table.gameBigBlind || 1
-      const { raiseValue, maxRaiseValue } = table
+      const { raiseValue, maxRaiseValue, minRaiseValue } = table
       const raisePresetLabels = store.PokerTables.getRaisePresetLabels()
 
       const onRaiseRequest = async () => {
-        await table.c.gameRaiseAction(raiseValue - table.currentBetAmount)
+        const raiseAmount = table.validateRaiseValue(raiseValue - table.currentBetAmount)
+        await table.c.gameRaiseAction(raiseAmount)
         start(false)
       }
 
       const onAllInPress = () => {
-        table.setRaiseValue(table.maxRaiseValue)
+        table.setRaiseValue(maxRaiseValue)
       }
 
-      const onChangeText = (text) => {
-        // FIXME: Below commented logic can be used for validation but it is not throughly tested.
+      const onChangeText = (value) => {
 
-        // value = value.replace(/[^0-9]/g, '')
-        // value = value ? parseInt(value) : ''
-        //
-        // if (value !== '') {
-        //   if (value > table.maxRaiseValue) {
-        //     table.setRaiseValue(table.maxRaiseValue)
-        //   }
-        //   if (value < table.minRaiseValue) {
-        //     table.setRaiseValue(table.minRaiseValue)
-        //   } else {
-        //     table.setRaiseValue(value)
-        //   }
+        // if (value.includes() !== 'All In') {
+        value = value.replace(/[^0-9]/g, '')
+        value = value ? parseInt(value) : ''
         // }
 
-        const value = +text
-        if (value >= table.minRaiseValue && value <= table.maxRaiseValue) {
-          table.setRaiseValue(+text)
-        } }
+        if (value && (value > maxRaiseValue || value === 'All In')) {
+          table.setRaiseValue(maxRaiseValue)
+        } else {
+          table.setRaiseValue(value)
+        }
+
+        // const value = +text
+        // if (value >= table.minRaiseValue && value <= maxRaiseValue) {
+        //   table.setRaiseValue(+text)
+        // }
+      }
 
       const onSliderValueChange = (value) => {
         AudioPlayer.playSound('raiseBar').catch()
@@ -112,7 +110,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       ref={raiseLabelRef}
                       inputContainerStyle={styles.InputUnderline}
                       containerStyle={styles.InputContainer}
-                      value={`${raiseValue === maxRaiseValue ? 'All In' : raiseValue || 0}`}
+                      value={`${raiseValue === maxRaiseValue ? 'All In' : raiseValue}`}
                       inputStyle={styles.InputText}
                       onChangeText={onChangeText}
                     />

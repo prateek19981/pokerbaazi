@@ -152,7 +152,7 @@ export const useGameModals = function(table) {
   }, [userSeated, userInGame])
 
   useEffect(() => {
-    if (userSeated && showPostBlindCheckbox && !userInGame && userSeats.length >= 2) {
+    if (userSeated && showPostBlindCheckbox && !userInGame && userSeats.length > 2) {
       showPostBlinds(gamePostBlind)
     } else {
       hidePostBlinds()
