@@ -591,7 +591,7 @@ const pokerTableSetActions = (self) => ({
   },
 
   setConnectStatus: (value: boolean) => {
-    if (self.connectStatus!== value) self.connectStatus = value
+    if (self.connectStatus !== value) self.connectStatus = value
   },
 
   setInitialized: (value: boolean) => {
@@ -754,7 +754,6 @@ const pokerTableViews = (self) => ({
   get connected() {
     return self.connectStatus === CONNECT_STATUS.CONNECTED
   },
-
 
   get isReady() {
     return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker
