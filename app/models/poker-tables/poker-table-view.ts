@@ -8,6 +8,14 @@ import EventEmitter from "events"
 
 const EVENT_EXEC_TIMEOUT = 5000
 
+export enum CONNECT_STATUS {
+  DISCONNECT = 0,
+  CONNECTIONS = 1,
+  CANNOT_CONNECT = 2,
+  CONNECTED = 3,
+  ERROR = 4,
+}
+
 const PokerTableEventModel = types.model({
   event: types.string,
   params: types.frozen(),
@@ -151,9 +159,10 @@ const pokerTableInstances = (self) => ({
 const pokerTableInitState = (self) => ({
   willDestroy: false,
   forceActive: false,
+
   autoConnect: true,
-  connectError: false,
-  connected: false,
+  connectStatus: -1,
+
   initialized: false,
   pointsReady: false,
   spawnBlocks: false,
@@ -347,39 +356,40 @@ const pokerTableModelHooks = (self) => ({
       self.serverId,
       self.serverUrl,
     )
-
+    self.connector.on('connections', () => {
+      if (isAlive(self)) {
+        self.setInitialized(false)
+        self.setConnectStatus(CONNECT_STATUS.CONNECTIONS)
+      }
+    })
     self.connector.on('connected', () => {
       if (isAlive(self)) {
-        self.setConnected(true)
         self.setInitialized(false)
-        self.setConnectError(false)
+        self.setConnectStatus(CONNECT_STATUS.CONNECTED)
       }
     })
 
     self.connector.on('disconnect', () => {
       if (isAlive(self)) {
-        self.setAutoConnect(false)
-        self.setConnected(false)
         self.setInitialized(false)
-        self.setConnectError(false)
+        self.setAutoConnect(false)
+        self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
       }
     })
 
     self.connector.on('connect_error', () => {
       if (isAlive(self)) {
-        self.setConnectError(true)
-        self.setAutoConnect(false)
-        self.setConnected(false)
         self.setInitialized(false)
+        self.setAutoConnect(false)
+        self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
       }
     })
 
     self.connector.on('error', () => {
       if (isAlive(self)) {
-        self.setConnectError(true)
         self.setAutoConnect(false)
-        self.setConnected(false)
         self.setInitialized(false)
+        self.setConnectStatus(CONNECT_STATUS.ERROR)
       }
     })
 
@@ -576,17 +586,12 @@ const pokerTableEventQueue = (self) => ({
 })
 
 const pokerTableSetActions = (self) => ({
-
   setAutoConnect: (value: boolean) => {
-    self.autoConnect = value!!
+    if (self.autoConnect !== value) self.autoConnect = value
   },
 
-  setConnectError: (value: boolean) => {
-    self.connectError = !!value
-  },
-
-  setConnected: (value: boolean) => {
-    if (self.connected !== value) self.connected = value
+  setConnectStatus: (value: boolean) => {
+    if (self.connectStatus !== value) self.connectStatus = value
   },
 
   setInitialized: (value: boolean) => {
@@ -739,15 +744,19 @@ const pokerTableViews = (self) => ({
   },
 
   get isReconnecting() {
-    return !self.connected && self.hideBlocker && !self.connectError
+    return self.connectStatus === CONNECT_STATUS.DISCONNECT
   },
 
-  get isConnectError() {
-    return !self.connected && self.connectError
+  get isCannotConnect() {
+    return self.connectStatus === CONNECT_STATUS.CANNOT_CONNECT
+  },
+
+  get connected() {
+    return self.connectStatus === CONNECT_STATUS.CONNECTED
   },
 
   get isReady() {
-    return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker && !self.connectError
+    return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker
   },
 
   get isActive() {
