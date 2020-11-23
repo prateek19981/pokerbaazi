@@ -22,30 +22,22 @@ export enum GAME_BLOCKER_CONFIG {
 
 const metadata = {
   [GAME_BLOCKER_CONFIG.INITIALIZING]: {
-    show: true,
-    message: 'Initializing game table...',
-    // bgColor: colors.palette.black35,
+    message: 'Initializing...',
     duration: 0,
     showReconnect: false,
   },
   [GAME_BLOCKER_CONFIG.JOIN_TABLE]: {
-    show: true,
-    message: 'Joining game table...',
-    // bgColor: colors.palette.black35,
+    message: 'Joining a table...',
     duration: FADE_DURATION,
     showReconnect: false,
   },
   [GAME_BLOCKER_CONFIG.CANNOT_CONNECT]: {
-    show: false,
-    message: 'Could not connect!',
-    // bgColor: colors.palette.black35,
+    message: 'Reconnecting...',
     duration: FADE_DURATION,
     showReconnect: true,
   },
   [GAME_BLOCKER_CONFIG.RECONNECTING]: {
-    show: true,
-    message: 'Reconnecting...',
-    // bgColor: colors.palette.black35,
+    message: 'Could not connect!',
     duration: FADE_DURATION,
     showReconnect: true,
   }
@@ -147,9 +139,9 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
         underlineColorAndroid={null}
       />
       <Animated.View style={[styles.ButtonContainer, { opacity: reconnectFormOpacity }]}>
-        <TouchableOpacity style={styles.Button} onPress={goBack} activeOpacity={1}>
-          <Text style={styles.ButtonText}>Go back to lobby</Text>
-        </TouchableOpacity>
+        {/* <TouchableOpacity style={styles.Button} onPress={goBack} activeOpacity={1}> */}
+        {/*   <Text style={styles.ButtonText}>Go back to lobby</Text> */}
+        {/* </TouchableOpacity> */}
         <TouchableOpacity style={styles.Button} onPress={reconnect} activeOpacity={1}>
           <Text style={styles.ButtonText}>Retry to connect</Text>
         </TouchableOpacity>

@@ -183,9 +183,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         <TouchableOpacity style={styles.ButtonChat} onPress={handleChatSidebar}>
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
+        {tests.renderButtons()}
       </View>
       {modals.renderModals()}
-      {tests.renderButtons()}
     </View>
   )
 
