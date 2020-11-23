@@ -124,10 +124,10 @@ const pokerTableMainViews = (self) => ({
     return result
   },
 
-  get isConnectError() {
+  get isCannotConnect() {
     let result = false
     self.openTables.forEach((table: any) => {
-      result = result || table.isConnectError
+      result = result || table.isCannotConnect
     })
     return result
   },
