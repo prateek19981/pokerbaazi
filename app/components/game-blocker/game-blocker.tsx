@@ -34,7 +34,7 @@ const metadata = {
   [GAME_BLOCKER_CONFIG.CANNOT_CONNECT]: {
     message: 'Reconnecting...',
     duration: FADE_DURATION,
-    showReconnect: true,
+    showReconnect: false,
   },
   [GAME_BLOCKER_CONFIG.RECONNECTING]: {
     message: 'Could not connect!',
@@ -69,6 +69,8 @@ export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
           duration: FADE_DURATION,
           useNativeDriver: true,
         }).start()
+      } else {
+
       }
 
       if (meta.duration > 0) {
