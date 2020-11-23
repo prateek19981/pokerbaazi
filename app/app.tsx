@@ -72,9 +72,8 @@ const App: React.FunctionComponent = observer(() => {
 
     // In production we don't persist session.
     // Will remove after introducing new auth.
-    if (!config.IS_DEV) {
+    if (!config.IS_DEV || !await rootStore.AuthDetails.check(true)) {
       await rootStore.AuthDetails.reset(true)
-    } else if (!await rootStore.AuthDetails.check(true)) {
       await rootStore.PokerTables.exitAllTables(false)
       await rootStore.resetNavState()
       isLoggedIn = false
@@ -127,11 +126,11 @@ const App: React.FunctionComponent = observer(() => {
 
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.
-      if (!canRender && await appInitialize()) {
+      if (!canRender) {
 
+        await appInitialize()
         await appCheckSession()
 
-        // Now can render
         setCanRender(true)
 
       } else {
@@ -139,6 +138,7 @@ const App: React.FunctionComponent = observer(() => {
         // After logout or eject, we need to clear open
         // table information, which is persisted in MST.
         if (!isLoggedIn && rootStore.PokerTables.hasOpenTables) {
+          await rootStore.AuthDetails.reset(true)
           await rootStore.PokerTables.exitAllTables(false)
           await rootStore.resetNavState()
         }

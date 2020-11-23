@@ -16,7 +16,7 @@ function processAutoLogout(this: LobbyConnector, response: any) {
     logoutDetails: source,
     timestamp: source.timestamp
   }
-  this.fireEvent(`lobby-auto-logout`, result)
+  this.fireEvent('lobby-auto-logout', result)
 }
 
 async function logout(this: LobbyConnector) {
