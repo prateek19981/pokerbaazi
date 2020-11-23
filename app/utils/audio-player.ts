@@ -55,6 +55,20 @@ class Sound {
 const assets: { [name: string]: Promise<void | Sound> | Sound } = {}
 const sounds: Audio.Sound[] = []
 
+
+const prepareSound = async () => {
+  if (config.IS_DEV) {
+    await Audio.setIsEnabledAsync(true);
+    await Audio.setAudioModeAsync({
+      playsInSilentModeIOS: true,
+      allowsRecordingIOS: false,
+      interruptionModeIOS: Audio.INTERRUPTION_MODE_IOS_DO_NOT_MIX,
+      shouldDuckAndroid: false,
+      interruptionModeAndroid: Audio.INTERRUPTION_MODE_ANDROID_DO_NOT_MIX,
+    });
+  }
+}
+
 const loadSound = async (id: string, source?: string | number): Promise<void | Sound> => {
   if (Device.isAndroid && config.IS_DEV) return null
   if (assets[id]) {
@@ -138,4 +152,5 @@ export const AudioPlayer = {
   unloadSounds,
   loadSounds,
   playSound,
+  prepareSound,
 }

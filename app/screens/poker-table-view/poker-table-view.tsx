@@ -50,6 +50,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     // Update game table and start animation
     table.attachQueueHandler(events.handleMain)
+   
 
     return async () => {
 
