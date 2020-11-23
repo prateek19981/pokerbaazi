@@ -17,7 +17,7 @@ export const useGameEvents = (table, points, blocks) => {
           await AudioPlayer.playSound(sound)
         }
       } catch (err) {
-        console.error('Cannot play sound: ', err)
+        console.error('Cannot play sound: ', sound, err)
       }
     }, timeout)
   }, [table])

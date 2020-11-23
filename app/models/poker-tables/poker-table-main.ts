@@ -34,7 +34,6 @@ const pokerTableMainActions = (self) => ({
     if (sameTable) return sameTable
     const table = PokerTableViewModel.create(tableInfo) // FIXME: Check tableInfo contains serverUrl and not serverURL
     self.openTables.push(table)
-    self.setActiveTable(table)
     return table
   }),
 
@@ -48,7 +47,6 @@ const pokerTableMainActions = (self) => ({
     if (tableInfo) {
       const table = PokerTableViewModel.create(tableInfo) // FIXME: Check tableInfo contains serverUrl and not serverURL
       self.openTables.push(table)
-      self.setActiveTable(table)
       return table
     }
     return null
@@ -56,8 +54,7 @@ const pokerTableMainActions = (self) => ({
 
   exitTable: flow(function*(openTable: any = null, quitTable = true) {
     if (!openTable) openTable = self.activeTable
-    const remainingTables = self.openTables.filter(table => table !== openTable)
-    self.setActiveTable(remainingTables.length ? remainingTables[remainingTables.length - 1] : null)
+    self.setActiveTable(self.getNextActiveTable(openTable))
     if (quitTable) yield openTable.exit()
     detach(openTable)
     openTable.setWillDestroy(true)
@@ -75,9 +72,11 @@ const pokerTableMainActions = (self) => ({
     return null
   }),
 
-  getNextActiveTable: () => {
-    const nextOpenTables = self.openTables.filter(table => self.activeTable && table.id !== self.activeTable.id)
-    return nextOpenTables.length ? nextOpenTables[nextOpenTables.length - 1] : null
+  getNextActiveTable: (currentlyActiveTable: any) => {
+    const oldActiveTableIndex = self.openTables.findIndex(table => table === currentlyActiveTable)
+    const newActiveTableIndex = Math.max(Math.min(oldActiveTableIndex, self.openTables.length - 2), 0)
+    const newOpenTables = self.openTables.filter(table => table !== currentlyActiveTable)
+    return newOpenTables[newActiveTableIndex] || null
   },
 
   setActiveTable: (table) => {
@@ -168,9 +167,9 @@ const pokerTableMainViews = (self) => ({
 })
 
 const pokerTableMainProps = {
-  activeTable: types.safeReference(PokerTableViewModel),
-  // activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
+  activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
   // activeTableId: ty pes.maybe(types.string),
+  // activeTable: types.safeReference(PokerTableViewModel),
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
 }

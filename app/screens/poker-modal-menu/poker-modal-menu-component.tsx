@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Image, InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
@@ -63,6 +63,13 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     })
   }
 
+  const onGoBackToLobby = useCallback(() => {
+    store.PokerTables.setShowPokerMenu(false)
+    requestAnimationFrame(() => {
+      navigation.navigate('SwitchTabs', { screen: 'HomeNavigator' })
+    })
+  }, [])
+
   const exitTableHandler = async () => {
     store.PokerTables.setShowPokerMenu(false)
 
@@ -75,7 +82,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       // Precalculate nextActiveTable, which is a
       // table that will automatically activate after
       // exiting currently active table.
-      const nextActiveTable = store.PokerTables.getNextActiveTable()
+      const nextActiveTable = store.PokerTables.getNextActiveTable(activeTable)
 
       // Navigate!
       nextActiveTable
@@ -84,7 +91,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
       // This requestAnimationFrame is required to
       // let InteractionManager catch up with animations
-      // that's just been started.
+      // that's just started.
       requestAnimationFrame(() => {
         InteractionManager.runAfterInteractions(async () => {
           await store.PokerTables.exitTable(activeTable)
@@ -113,7 +120,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const leaveSeatHandler = async () => {
     store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(async () => {
-      await table.c.leaveSeat(table.seatId)
+      await table.c.leaveSeat(table.userSeatId)
     })
   }
 
@@ -147,8 +154,8 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       } else if (isOFC) {
         itemsForCheckboxList.push({ name: 'Exit Next Hard', isActive: false }, { name: 'Auto Ready', isActive: false })
       } else {
-        table.straddle && itemsForCheckboxList.push({ name: 'Straddle', isActive: false })
-        table.rit && itemsForCheckboxList.push({ name: 'Run it Twice', isActive: false })
+        table.gameOptionStraddle && itemsForCheckboxList.push({ name: 'Straddle', isActive: false })
+        table.gameOptionRit && itemsForCheckboxList.push({ name: 'Run it Twice', isActive: false })
       }
       setActiveItems(itemsForCheckboxList)
     }
@@ -181,7 +188,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       <Divider style={styles.Divider} />
 
       <ScrollView {...props}>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen('goBack')} style={styles.Button}>
+        <TouchableOpacity onPress={onGoBackToLobby} style={styles.Button}>
           <Icon name={'table-drawer-back-to-lobby'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
         </TouchableOpacity>

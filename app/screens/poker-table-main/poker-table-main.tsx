@@ -80,9 +80,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleJoinTable = useCallback(async () => {
     blockerRef.current.show(GAME_BLOCKER_CONFIG.JOIN_TABLE)
     const table = await store.PokerTables.joinTable()
-    requestAnimationFrame(() => {
-      table && navigation.navigate(table.id)
-    })
+    store.PokerTables.setActiveTable(table)
+    requestAnimationFrame(() => table && navigation.navigate(table.id))
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
         onPress: () => blockerRef.current.hide()
@@ -96,8 +95,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
         console.log('PokerTableMain - OPENING TABLES, roomIds: ', openTableIds.map(id => id.roomId).join(', '))
         if (openTableIds.length) {
-          const openTablePromises = openTableIds.map(async tableId => await store.PokerTables.openTable(tableId))
-          await Promise.all(openTablePromises) // Wait till all tables open
+          const openTablePromises = openTableIds.map(tableId => store.PokerTables.openTable(tableId))
+          const tables = await Promise.all(openTablePromises) // Wait till all tables open
+          store.PokerTables.setActiveTable(tables[tables.length - 1])
+          const activeTable = store.PokerTables.activeTable
+          if (activeTable) requestAnimationFrame(() => navigation.navigate(activeTable.id))
         }
         setCanRender(true)
       })()
@@ -140,6 +142,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useFocusEffect(
     useCallback(() => {
       if (!store.PokerTables.isReady) {
+
         console.log('PokerTableMain - BLOCK')
         if (store.PokerTables.isCannotConnect) {
           blockerRef.current.show(GAME_BLOCKER_CONFIG.CANNOT_CONNECT)
