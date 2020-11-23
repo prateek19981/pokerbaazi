@@ -5,14 +5,16 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { palette } from '../../../theme/palette'
+import { Device } from '@utils'
+import config from '@config'
 
 const styles = StyleSheet.create({
   TestButtonsContainer: {
     position: 'absolute',
-    bottom: 260,
+    bottom: 140 * Device.tableScale,
     left: '50%',
-    width: 240,
-    marginLeft: -240 / 2,
+    width: 240 * Device.tableScale,
+    marginLeft: -120 * Device.tableScale,
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
@@ -20,14 +22,14 @@ const styles = StyleSheet.create({
 
   TestRoomId: {
     color: palette.whiteFF,
-    marginRight: 8,
+    marginRight: 8 * Device.tableScale,
   } as TextStyle,
 
   TestButton: {
-    height: 20,
-    marginVertical: 5,
-    marginHorizontal: 5,
-    paddingHorizontal: 5,
+    height: 20 * Device.tableScale,
+    marginVertical: 5 * Device.tableScale,
+    marginHorizontal: 5 * Device.tableScale,
+    paddingHorizontal: 5 * Device.tableScale,
     paddingVertical: 0,
   } as ViewStyle,
 
@@ -43,14 +45,16 @@ export const useGameTests = function(table, points, modals) {
     table.c.disconnect()
   }, [])
 
-  const renderButtons = useCallback(() => (
-    <>
-      <View style={styles.TestButtonsContainer}>
-        <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" />
-        <Text style={styles.TestRoomId}>Room ID: {table.roomId}</Text>
-      </View>
-    </>
-  ), [])
+  const renderButtons = useCallback(() => {
+    return config.IS_DEV && (
+      <>
+        <View style={styles.TestButtonsContainer}>
+          <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" />
+          <Text style={styles.TestRoomId}>Room ID: {table.roomId}</Text>
+        </View>
+      </>
+    )
+  }, [])
 
   return {
     renderButtons,
