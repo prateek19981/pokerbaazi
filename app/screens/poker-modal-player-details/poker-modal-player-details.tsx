@@ -104,7 +104,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     const playerNotes = table && table.userNotes
     if (playerNotes && playerNotes.length && username) {
       const playerNote = playerNotes.find(playerNote => playerNote.username === username)
-      const { message, color } = playerNote || {}
+      const { message = '', color = colorLiterals[0] } = playerNote || {}
       initialPlayerNote.current = message || ''
       setPlayerNote(message)
       setColorActive(colorLiterals.findIndex(cl => color === cl))
