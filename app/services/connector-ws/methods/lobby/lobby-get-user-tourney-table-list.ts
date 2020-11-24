@@ -2,7 +2,7 @@ import { LobbyConnector } from '@services'
 
 function processUserTourneyTableListHandler(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result: any = { }
+  const result: any = { userTourneyTableList: [] }
 
   if (source.tableDetails) {
     source.tableDetails.forEach(table => !(this.parseInt(table.maxPlayers) > 8) &&

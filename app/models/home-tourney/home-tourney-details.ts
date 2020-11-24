@@ -71,7 +71,7 @@ export const HomeTourneyDetailsModel = types
     setRegStatus: (data) => {
       self.isRegistered = data.isRegistered
       self.regMessage = data.regMessage
-      self.tourneyStatus = self.tourneyStatus === 1 ? 2 : 0
+      self.tourneyStatus = data.isRegistered ? 2 : 1
     },
 
     setRegMessage: () => {

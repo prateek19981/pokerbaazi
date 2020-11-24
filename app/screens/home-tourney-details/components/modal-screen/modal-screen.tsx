@@ -1,8 +1,7 @@
 import * as React from 'react'
-import { FunctionComponent, useEffect, useRef, useState } from 'react'
+import { FunctionComponent, memo, useEffect, useState } from 'react'
 import { ActivityIndicator, Alert, Image, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './modal-screen.styles'
-import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Device } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -25,16 +24,17 @@ export interface ModalScreenProps {
   }
 }
 
-export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = observer(({ route }) => {
+export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo(({ route }) => {
+  const { item } = route.params
   const store = useStores()
-  const authDetails = store.AuthDetails
   const navigation = useNavigation()
+
+  const authDetails = store.AuthDetails
+  const balance = authDetails.userBalance
+  const { buyIn, isRegistered, setTourneyRegistration } = store.HomeTourneysDetails
+
   const [isModalVisible, setModalVisible] = useState<boolean>(true)
   const [isLoading, setLoading] = useState<boolean>(false)
-
-  // const unsubscribe = useRef(null)
-  const balance = authDetails.userBalance
-  const { isRegistered, buyIn, setTourneyRegistration } = store.HomeTourneysDetails
 
   const isBalance = balance >= buyIn
 
@@ -51,13 +51,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   const register = async () => {
     const action = isRegistered ? 'UNREGISTER' : 'REGISTER'
     setLoading(true)
-    await setTourneyRegistration(
-      action,
-      route.params.item.tourneyId,
-      route.params.item.serverId,
-      route.params.item.gameType,
-      route.params.item.serverUrl
-    )
+    await setTourneyRegistration(action, item.tourneyId, item.serverId, item.gameType, item.serverUrl)
     setLoading(false)
 
     // FIXME: Remove alert after the 8 table implementation at BE
@@ -75,9 +69,9 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
   //   }
   // }, [store.HomeTourneysDetails.isRegistrationDone])
 
-  useEffect(() => {
-    // unsubscribe.current && unsubscribe.current()
-  }, [])
+  // useEffect(() => {
+  // unsubscribe.current && unsubscribe.current()
+  // }, [])
 
   return (
     <View style={styles.Container}>

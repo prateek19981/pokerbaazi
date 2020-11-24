@@ -62,6 +62,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const MainTourneyDetails = store.HomeTourneysDetails
   const status = MainTourneyDetails.tourneyStatus
+  const { buyIn, isRegistered, setTourneyRegistration } = MainTourneyDetails
 
   const buttonDetails = Presets[status]
 
@@ -89,6 +90,10 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         break
       }
+      case 6: {
+        navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'HomeTourneyDetails' } })
+        break
+      }
       case 9: {
         const tableInfo = await MainTourneyDetails.observeTable()
         if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
@@ -97,7 +102,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       default:
         navigation.navigate('HomeTourneyDetailsModal', { item })
     }
-  }, [])
+  }, [status])
 
   // useEffect(() => {
   //   return () => {
