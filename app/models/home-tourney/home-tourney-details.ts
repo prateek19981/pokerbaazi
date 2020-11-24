@@ -71,7 +71,6 @@ export const HomeTourneyDetailsModel = types
     setRegStatus: (data) => {
       self.isRegistered = data.isRegistered
       self.regMessage = data.regMessage
-      self.isRegistrationDone = false
       self.tourneyStatus = self.tourneyStatus === 1 ? 2 : 0
     },
 
@@ -118,8 +117,6 @@ export const HomeTourneyDetailsModel = types
       setTourneyRegistration: flow(function*(action, tourneyId, serverId, gameType, serverUrl) {
 
         self.env.getTourneyConnector(tourneyId, serverId, serverUrl)
-
-        self.isRegistrationDone = true
 
         const response = yield self.env.tourneyConnector.setUserRegistrationStatus(action, tourneyId, gameType)
 

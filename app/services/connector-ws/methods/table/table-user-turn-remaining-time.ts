@@ -119,12 +119,14 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     const turnSeatId = this.parseInt(source.tableIndex)
     const userStatus = getUserStatusInfo.call(this, response)
 
-    gameState.turnSeatId = turnSeatId
-    gameState.userTurnOptions = userTurnOptions
-    gameState.userAdvanceTurnOptions = userAdvanceTurnOptions
-    gameState.timestamp = source.timestamp
+    if (userStatus.turnInfo.status === 'none') {
+      gameState.userTurnOptions = userTurnOptions
+      gameState.userAdvanceTurnOptions = userAdvanceTurnOptions
+      gameState.turnSeatId = turnSeatId
+      gameState.timestamp = source.timestamp
 
-    this.fireEvent('table-state-update', gameState)
+      this.fireEvent('table-state-update', gameState)
+    }
 
     // Animation events
 

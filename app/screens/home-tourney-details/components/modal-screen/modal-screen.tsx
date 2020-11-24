@@ -111,7 +111,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = obse
               <Text style={[styles.StaticText, { marginRight: 11 }]}>Balance</Text>
             </View>
           </View>
-          <TouchableOpacity onPress={isBalance ? register : close} style={styles.Button}>
+          <TouchableOpacity onPress={isBalance ? register : close} disabled={isLoading} style={styles.Button}>
             { !isLoading
               ? <Text style={styles.ButtonText}> {isBalance ? isRegistered ? 'UNREGISTER' : 'REGISTER' : 'ADD CASH'} </Text>
               : <ActivityIndicator />

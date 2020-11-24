@@ -31,7 +31,8 @@ export const AnimatedList = ({
     getItemAnimatedStyle,
     isAnimating,
     animatedData,
-  } = useAnimatedList([...data], {
+  // } = useAnimatedList([...data], { // FIXME: Removing this as on pressing filter the whole app got stuck because of this.
+  } = useAnimatedList(data, {
     layoutHeight: layoutHeight.current - layoutMargin,
     height: itemHeight,
     shouldAnimate,
