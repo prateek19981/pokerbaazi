@@ -82,6 +82,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useEffect(() => {
+    if (table.isActive) {
+      console.log('Executing event queue, table.roomId: ', table.roomId)
+      table.executeEventQueue(false)
+    }
+
+  }, [table.isActive])
+
+  useEffect(() => {
 
     // Do nothing if minimized
     if (store.isAppMinimized)
@@ -154,8 +162,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       else if (table.connected && table.initialized && table.pointsReady && table.spawnBlocks) {
 
         console.log('PokerTableView - 05 - Everything\'s ready, roomId: ', table.roomId)
-
-        table.executeEventQueue(false)
 
         blocks.showBlocks() // Animation
 

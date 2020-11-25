@@ -791,10 +791,11 @@ const pokerTableViews = (self) => ({
   },
 
   get isActive() {
-    return self.forceActive || // If we want to force game table to be active, this flag takes over
+    return self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
     (
+      self.forceActive ||
       // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
-      self.rootStore.PokerTables.isFocused && self.rootStore.PokerTables.activeTable === self
+      self.rootStore.PokerTables.activeTable === self
     )
   },
 
