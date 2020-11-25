@@ -109,7 +109,6 @@ const LobbyDrawerNavigator = observer((props) => {
       {...props}
     >
       <LobbyMenu.Screen name="AppDrawer" component={LobbyTabsNavigator} />
-      <LobbyMenu.Screen name="PokerTableMain" component={PokerTableMain} options={styles.mainScreenConfig}/>
     </LobbyMenu.Navigator>
   )
 
