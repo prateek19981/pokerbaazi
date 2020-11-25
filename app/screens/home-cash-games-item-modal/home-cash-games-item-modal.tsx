@@ -121,7 +121,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         }]
       })
       store.HomeCashGamesTables.clearList()
-    }, 0)
+    }, 50)
 
   }
 
