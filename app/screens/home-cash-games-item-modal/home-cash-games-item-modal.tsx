@@ -107,7 +107,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     // navigation.navigate('HomeCashGames')
     navigation.goBack()
     // FIXME : Need an alternate for setTimeout - Disuss with Sergey
-    setTimeout(() => {
+    requestAnimationFrame(() => {
       navigation.navigate('PokerTableMain', {
         openTableIds: [{
           id: item.id,
@@ -121,7 +121,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         }]
       })
       store.HomeCashGamesTables.clearList()
-    }, 50)
+    })
 
   }
 

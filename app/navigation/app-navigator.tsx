@@ -54,6 +54,7 @@ import {
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -62,7 +63,7 @@ const MainStack = createNativeStackNavigator()
 const LobbyStack = createNativeStackNavigator()
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
-const SwitchTabs = createBottomTabNavigator()
+const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = config.IS_RELEASE ? null : createNativeStackNavigator()
 
@@ -146,7 +147,7 @@ const SwitchTabsNavigator = observer((props) => {
   return (
     <SwitchTabs.Navigator
       lazy={true}
-      // timingConfig={{ duration: 0 }}
+      timingConfig={{ duration: 0 }}
       // swipeEnabled={false}
       tabBar={() => null}
       {...props}
