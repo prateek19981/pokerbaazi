@@ -28,10 +28,11 @@ module.exports = {
     transports: ['websocket'],
     multiplex: false,
     reconnection: false,
-    // reconnectionAttempts: 5,
-    // reconnectionDelay: 1000,
-    // reconnectionDelayMax: 5000,
-    // randomizationFactor: 0.5,
+    // timeout: 5000,
+    // reconnectionAttempts: 1,
+    // reconnectionDelay: 0,
+    // reconnectionDelayMax: 0,
+    // randomizationFactor: 0,
   },
 
   // Old connector
