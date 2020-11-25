@@ -76,8 +76,13 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-wait-for-bb') {
-      blocks.playerBadge.current.status(time, params.seatId, params.status)
-      blocks.playerImage.current.status(time, params.seatId, params.status)
+      // Here we have put check because we cannot limit this event at connector
+      // and this event applies only to users which are in the game.
+      const user = table.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
+      if (!user) {
+        blocks.playerBadge.current.status(time, params.seatId, params.status)
+        blocks.playerImage.current.status(time, params.seatId, params.status)
+      }
     }
 
     else if (type === 'table-reserve-seat') {
