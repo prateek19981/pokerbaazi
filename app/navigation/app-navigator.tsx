@@ -8,7 +8,6 @@ import { IconFooter } from '@components'
 import { DrawerContentOptions } from '@react-navigation/drawer/src/types'
 import { BottomTabBarOptions } from '@react-navigation/bottom-tabs/src/types'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import * as styles from './app-navigator.styles'
 import { colors } from '@theme'
@@ -63,7 +62,7 @@ const MainStack = createNativeStackNavigator()
 const LobbyStack = createNativeStackNavigator()
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
-const SwitchTabs = createMaterialTopTabNavigator()
+const SwitchTabs = createBottomTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = config.IS_RELEASE ? null : createNativeStackNavigator()
 
@@ -148,8 +147,8 @@ const SwitchTabsNavigator = observer((props) => {
   return (
     <SwitchTabs.Navigator
       lazy={true}
-      timingConfig={{ duration: 0 }}
-      swipeEnabled={false}
+      // timingConfig={{ duration: 0 }}
+      // swipeEnabled={false}
       tabBar={() => null}
       {...props}
     >

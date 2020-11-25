@@ -66,7 +66,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const onGoBackToLobby = useCallback(() => {
     store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(() => {
-      navigation.navigate('SwitchTabs', { screen: 'HomeNavigator' })
+      navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
     })
   }, [])
 
@@ -87,7 +87,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       // Navigate!
       nextActiveTable
         ? navigation.navigate(nextActiveTable.id)
-        : navigation.navigate('HomeNavigator')
+        : navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
 
       // This requestAnimationFrame is required to
       // let InteractionManager catch up with animations
