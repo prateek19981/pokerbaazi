@@ -11,7 +11,7 @@ import { AuthStoreModel } from './auth-store'
 import { PlayerStatsModel } from './player-stats'
 
 import { getActiveRouteName } from '@utils'
-import config from '@config'
+import { config } from '@config'
 
 const rootStoreProps = {
   AuthDetails: types.optional(AuthStoreModel, {}),

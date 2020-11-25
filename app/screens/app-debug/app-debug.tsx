@@ -10,7 +10,12 @@ import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import AsyncStorage from '@react-native-community/async-storage'
 import { AppDebugProps } from './app-debug.props'
+import { config, activateConfig } from '@config'
 
+const modeProd = require('./assets/mode.prod.png')
+const modeTest = require('./assets/mode.test.png')
+const modeStage = require('./assets/mode.stage.png')
+const storybook = require('./assets/storybook.png')
 const door = require('./assets/door.png')
 const bug = require('./assets/bug.png')
 const ready = require('./assets/ready.png')
@@ -83,16 +88,29 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
 
   const startLinks = [{
     enabled: true,
-    title: 'Main Application',
-    description: 'Open login screen or lobby',
+    icon: modeProd,
+    title: 'Main Application - PROD MODE',
+    description: 'Use https://prodmain.pokerbaazi.com',
     onPress: useCallback(() => {
-      // navigation.navigate(store.AuthDetails.isLoggedIn ? 'LobbyNavigator' : 'GuestLoginUsername')
+      activateConfig('prod')
       store.AuthDetails.isLoggedIn
         ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
         : navigation.navigate('MainStack', { screen: 'GuestLoginUsername' })
     }, []),
   }, {
     enabled: true,
+    icon: modeTest,
+    title: 'Main Application - TEST MODE',
+    description: 'Use https://qamain.alphabetabox.com',
+    onPress: useCallback(() => {
+      activateConfig('dev')
+      store.AuthDetails.isLoggedIn
+        ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
+        : navigation.navigate('MainStack', { screen: 'GuestLoginUsername' })
+    }, []),
+  }, {
+    enabled: true,
+    icon: storybook,
     title: 'Storybook prototypes',
     description: 'Components playground',
     onPress: useCallback(() => {
@@ -100,6 +118,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
     }, []),
   }, {
     enabled: false,
+    icon: door,
     title: 'Application Components',
     description: 'Basic application components tests',
     onPress: useCallback(() => {
@@ -130,7 +149,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
 
       {startLinks.map((item, index) => item.enabled && (
         <CardView key={index} isTouchable={true} style={styles.Card} onPress={item.onPress}>
-          <Image style={styles.CardImage} source={door} />
+          <Image style={styles.CardImage} source={item.icon} />
           <View style={styles.CardContent}>
             <Text style={styles.CardContentTitle}>{item.title}</Text>
             <Text style={styles.CardContentDescription}>{item.description}</Text>

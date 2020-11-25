@@ -1,6 +1,6 @@
 import { LoginApi } from '../services/login-api'
 import { LobbyConnector, LoginConnector, TableConnector, TourneyConnector } from '../services/connector-ws'
-import config from '@config'
+import { config } from '@config'
 
 const ReactotronDev = __DEV__ && require('../services/reactotron').Reactotron
 

@@ -76,6 +76,8 @@ export const styles = StyleSheet.create({
   },
 
   CardImage: {
+    width: 24,
+    height: 24,
     marginTop: 4,
     marginRight: 24,
   },

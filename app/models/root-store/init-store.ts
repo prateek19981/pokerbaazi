@@ -2,7 +2,7 @@ import { onSnapshot } from 'mobx-state-tree'
 import { RootStore, RootStoreModel } from './root-store'
 import { Environment } from '../environment'
 import { Storage } from '@utils'
-import config from '@config'
+import { config } from '@config'
 
 /**
  * The key we'll be saving our state as within async storage.

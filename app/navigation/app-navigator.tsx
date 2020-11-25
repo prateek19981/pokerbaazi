@@ -11,7 +11,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import * as styles from './app-navigator.styles'
 import { colors } from '@theme'
-import config from '@config'
+import { config } from '@config'
 
 import {
   AppDebug,

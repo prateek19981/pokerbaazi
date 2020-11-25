@@ -1,7 +1,7 @@
 import { Audio } from 'expo-av'
 import { Asset } from 'expo-asset'
 import RNSound from 'react-native-sound'
-import config from '@config'
+import { config } from '@config'
 import { Device } from './device'
 
 class Sound {

@@ -5,7 +5,7 @@ import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config
 import { mst } from 'reactotron-mst'
 import { RootNavigation } from '@utils'
 import { AsyncStorage } from 'react-native'
-import config from '@config'
+import { config } from '@config'
 
 // Teach TypeScript about the bad things we want to do.
 declare global {

@@ -10,7 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import config from '@config'
+import { config } from '@config'
 import Facebook from './assets/facebook-logo.svg'
 import Google from './assets/google-logo.svg'
 

@@ -13,6 +13,7 @@ import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
 import { AppUpdate, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
+import { config } from '@config'
 
 import {
   Device,
@@ -24,8 +25,6 @@ import {
   useBackButtonHandler,
   RootNavigation,
 } from '@utils'
-
-import config from '@config'
 
 ReactScreens.enableScreens()
 SplashScreen.preventAutoHideAsync().catch(() => {})
