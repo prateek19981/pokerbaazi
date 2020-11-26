@@ -70,6 +70,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
           if (store.PokerTables.showBuyIn.seatId >= 0) {
             joinGameInPressed.current = false
             buyInModalRef.current.setIsLoading(true)
+            buyInModalRef.current.setReserveSeatMessage('')
             await table.c.reserveSeat(store.PokerTables.showBuyIn.seatId, true)
           }
         } else {
