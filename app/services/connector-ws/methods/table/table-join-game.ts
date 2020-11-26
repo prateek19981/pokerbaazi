@@ -48,7 +48,7 @@ function processUserJoinGame(this: TableConnector, response: any) {
   const shiftSeats = { timestamp: 0 }
   const gameState: any = { }
 
-  if ((source.tableIndex || this.parseInt(source.tableIndex) === 0) && source.tempBetBalance && source.userName && source.userId) {
+  if (source.tableIndex !== undefined && source.tableIndex !== null && source.tempBetBalance && source.userName && source.userId) {
 
     const joinSeatDetails = getJoinSeatInfo.call(this, response)
     const { userSeatId, userSeated, userState } = getGameStateInfo.call(this, response)
@@ -91,7 +91,7 @@ async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
       tempBalance: buyInAmount,
       tableIndex: seatId,
       autoBuyin: autoBuyIn,
-      sessionId: session.SESSION_ID,
+      sessionId: session.SESSION_ID
     }
   )
 
