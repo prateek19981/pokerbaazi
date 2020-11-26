@@ -600,6 +600,10 @@ const pokerTableEventQueue = (self) => ({
       self.currentBetAmount = 0
     }
 
+    else if (type === 'table-block-user') {
+      self.reserveSeatMessage = 'Please join another table as some one has already joined this table with the same IP address.'
+    }
+
   },
 
 })

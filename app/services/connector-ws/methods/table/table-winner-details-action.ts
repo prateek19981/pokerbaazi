@@ -190,7 +190,7 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
 function processWinnerDetails(this: TableConnector, response: any) {
   const collectChips: any = { }
-  const gameState: any = {}
+  const gameState: any = { }
   const stopSpinner = { timestamp: 0 }
 
   const gameWinner = getWinnerInfo.call(this, response)

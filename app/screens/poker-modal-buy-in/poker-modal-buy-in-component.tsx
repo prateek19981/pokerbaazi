@@ -335,7 +335,13 @@ export const PokerModalBuyInComponent = memo(
             </View>
           </View>
           <View ref={errorTrueRef} style={styles.ErrorMessageContainer}>
-            <TextInput ref={reserveSeatMsgRef} style={styles.Message} editable={false} pointerEvents={'none'} />
+            <TextInput
+              ref={reserveSeatMsgRef}
+              style={styles.Message}
+              editable={false}
+              pointerEvents={'none'}
+              multiline={true}
+              underlineColorAndroid={null}/>
             <Button
               title={'OK'}
               onPress={() => store.PokerTables.setShowBuyIn({ isVisible: false }) }

@@ -167,11 +167,11 @@ function getTimerName(this: TableConnector, response: any) {
   const source = response.classObj
 
   if (source.timerResponse.extraTime) {
-    return 'ExtraTime'
+    return 'extraTime'
   } else if (source.timerResponse.disconnectExtraTime) {
-    return 'DisconnectedTime'
+    return 'disconnectedTime'
   } else {
-    return 'TurnTime'
+    return 'turnTime'
   }
 }
 
@@ -194,12 +194,14 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
 
 function getSpinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { spinnerInfo: { }, timestamp: 0 }
+  const result: any = { timestamp: 0 }
 
   if (source.timerResponse) {
-    result.spinnerInfo.timerName = getTimerName.call(this, response)
-    result.spinnerInfo.timerTime = this.parseInt(source.timerResponse.timeCounter)
-    result.spinnerInfo.turnSeatId = this.parseInt(source.timerResponse.tableIndex)
+    result.spinnerInfo = {
+      timerName: getTimerName.call(this, response),
+      timerTime: this.parseInt(source.timerResponse.timeCounter),
+      turnSeatId: this.parseInt(source.timerResponse.tableIndex),
+    }
   }
 
   result.timestamp = source.timestamp
@@ -340,37 +342,37 @@ function getUserStateInfo(this: TableConnector, response: any) {
   return result
 }
 
-function getStatusName(this: TableConnector, response: any) {
-  const source = response.classObj
-  if (source.extraTime) {
-    return 'extraTime'
-  } else if (source.disconnectExtraTime) {
-    return 'disconnected'
-  } else {
-    return 'none'
-  }
-}
+// function getStatusName(this: TableConnector, response: any) {
+//   const source = response.classObj
+//   if (source.extraTime) {
+//     return 'extraTime'
+//   } else if (source.disconnectExtraTime) {
+//     return 'disconnectedTime'
+//   } else {
+//     return 'none'
+//   }
+// }
 
-function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
-  const source = response.classObj
-  const result = {
-    turnInfo: {
-      seatId: null,
-      status: 'none'
-    },
-    timestamp: 0
-  }
+// function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
+//   const source = response.classObj
+//   const result = {
+//     turnInfo: {
+//       seatId: null,
+//       status: 'none'
+//     },
+//     timestamp: 0
+//   }
+//
+//   result.turnInfo.seatId = this.parseInt(source.tableIndex)
+//   result.turnInfo.status = getStatusName.call(this, response)
+//   result.timestamp = source.timestamp
+//
+//   return result
+// }
 
-  result.turnInfo.seatId = this.parseInt(source.tableIndex)
-  result.turnInfo.status = getStatusName.call(this, response)
-  result.timestamp = source.timestamp
-
-  return result
-}
 function processInitDetails(this: TableConnector, response: any) {
 
   const gameState: any = { }
-  const uiState: any = { }
   const dealerState: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
@@ -386,8 +388,7 @@ function processInitDetails(this: TableConnector, response: any) {
   const userState = getUserStateInfo.call(this, response)
   const userTurnOptions = getTurnInfo.call(this, response)
   const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
-
-  const userStatus = getUserStatusInfo.call(this, response)
+  // const userStatus = getUserStatusInfo.call(this, response)
 
   const {
     gamePostBlind,
@@ -412,11 +413,11 @@ function processInitDetails(this: TableConnector, response: any) {
     isAutoSitout
   } = getGameStateInfo.call(this, response)
 
-  // Game states
+  const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
 
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
-  gameState.turnSeatId = gameSpinner.spinnerInfo.turnSeatId
+  gameState.turnSeatId = turnSeatId
   gameState.openCards = openCards
   gameState.gameNumberOfSeats = gameNumberOfSeats
   gameState.gameNumberOfCards = gameNumberOfCards
@@ -437,33 +438,32 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.waitingListDetails = waitingListDetails
   gameState.sitOutOptions = sitOutOptions
   gameState.isAutoSitout = isAutoSitout
+  gameState.gamePostBlind = gamePostBlind
+  gameState.showPostBlindCheckbox = showPostBlindCheckbox
+  gameState.userTurnOptions = userTurnOptions
+  gameState.userAdvanceTurnOptions = userAdvanceTurnOptions
+  gameState.gameBigBlind = gameBigBlind
+  gameState.gameSmallBlind = gameSmallBlind
+  gameState.gameAntiBankingTime = gameAntiBankingTime
   gameState.timestamp = response.classObj.timestamp
-
-  // UI states
-
-  uiState.gamePostBlind = gamePostBlind
-  uiState.showPostBlindCheckbox = showPostBlindCheckbox
-  uiState.userTurnOptions = userTurnOptions
-  uiState.userAdvanceTurnOptions = userAdvanceTurnOptions
-  uiState.gameBigBlind = gameBigBlind
-  uiState.gameSmallBlind = gameSmallBlind
-  uiState.gameAntiBankingTime = gameAntiBankingTime
-  uiState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
 
   this.fireEvent('table-init', gameState)
-  this.fireEvent('table-state-update', uiState)
 
   // Animation events
 
   this.fireEvent('table-user-seats', userSeats)
   this.fireEvent('table-set-dealer', dealerState)
-  this.fireEvent('table-spinner', gameSpinner)
 
-  if (userStatus.turnInfo.status !== 'none')
-    this.fireEvent('table-user-status', userStatus)
+  if (gameSpinner.spinnerInfo) {
+    this.fireEvent('table-spinner', gameSpinner)
+  }
+
+  // if (userStatus.turnInfo.status !== 'none') {
+  //   this.fireEvent('table-user-status', userStatus)
+  // }
 }
 
 async function init(this: TableConnector) {

@@ -4,11 +4,11 @@ function getTimerName(this: TableConnector, response: any) {
   const source = response.classObj
 
   if (source.extraTime) {
-    return 'ExtraTime'
+    return 'extraTime'
   } else if (source.disconnectExtraTime) {
-    return 'DisconnectedTime'
+    return 'disconnectedTime'
   } else {
-    return 'TurnTime'
+    return 'turnTime'
   }
 }
 
@@ -82,7 +82,7 @@ function getStatusName(this: TableConnector, response: any) {
   if (source.extraTime) {
     return 'extraTime'
   } else if (source.disconnectExtraTime) {
-    return 'disconnected'
+    return 'disconnectedTime'
   } else {
     return 'none'
   }

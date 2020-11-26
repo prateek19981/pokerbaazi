@@ -15,6 +15,7 @@ import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
 
 import tableShowNoBalancePopUp from './methods/table/table-show-no-balance-pop-up'
 import tableDetailsForSpectators from './methods/table/table-details-for-spectator'
+import tableBlockReserveAction from './methods/table/table-block-reserve-action'
 import tableFlipCardAction from './methods/table/table-flip-card-action'
 import tableGameCallAction from './methods/table/table-game-call-action'
 import tableGameCheckAction from './methods/table/table-game-check-action'
@@ -457,6 +458,7 @@ export class TableConnector extends BaseConnector {
 
   getAutoResponseModules() {
     return {
+      'IpBlockResponse': tableBlockReserveAction,
       'SpectatorResponse': tableDetailsForSpectators,
       'FlipCardResponse': tableFlipCardAction,
       'RoundResponse': tableGameRoundDetails,

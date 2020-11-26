@@ -55,7 +55,7 @@ const labels = [{
   black: true
 }, {
   title: 'Disconnect Time',
-  value: 'disconnected',
+  value: 'disconnectedTime',
   black: true
 }]
 
@@ -204,7 +204,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       allin: new Animated.Value(0),
       check: new Animated.Value(0),
       extraTime: new Animated.Value(0),
-      disconnected: new Animated.Value(0),
+      disconnectedTime: new Animated.Value(0),
       waitingForBlinds: new Animated.Value(0),
       Reserved: new Animated.Value(0),
     }

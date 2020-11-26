@@ -28,7 +28,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
     joinGameInPressed.current = true
     if (buyIn < table.gameMinBuyIn) { buyIn = table.gameMinBuyIn }
     else if (buyIn > table.gameMaxBuyIn) { buyIn = table.gameMaxBuyIn }
-    await table.joinGame(store.PokerTables.showBuyIn.seatId, buyIn, extraParam)
+    await table.joinGame(table.reservedSeatId, buyIn, extraParam)
     resetTimer()
   }, [table])
 
@@ -36,30 +36,26 @@ const PokerModalBuyInInternal: Component = observer(() => {
     const { reserveSeatMessage = '', userStake, reserveSeatTimer, gameMinBuyIn, gameMaxBuyIn, reservedSeatId } = table
     if (userStake || userStake === 0) { buyInModalRef.current.setBalance(userStake) }
 
-    if (reserveSeatMessage) {
-      buyInModalRef.current.setReserveSeatMessage(reserveSeatMessage || 'Message: Cannot reserve seat on the table!')
-    } else if (reserveSeatTimer) {
+    buyInModalRef.current.setReserveSeatMessage(reserveSeatMessage || '')
+    buyInModalRef.current.setReserveTimer(reserveSeatTimer)
+
+    if (reserveSeatTimer) {
       buyInModalRef.current.setMinBuyInRef(gameMinBuyIn)
       buyInModalRef.current.setMaxBuyInRef(gameMaxBuyIn)
       buyInModalRef.current.setBuyInData(gameMinBuyIn, gameMaxBuyIn)
-
       buyInModalRef.current.setSliderContent(gameMaxBuyIn)
       buyInModalRef.current.setBuyInInput(gameMaxBuyIn)
-      buyInModalRef.current.setReserveTimer(reserveSeatTimer)
 
       let count = reserveSeatTimer
       buyInModalRef.current.setCountDown(count)
 
       timer.current = setInterval(() => {
-        if (count > 0) {
-          buyInModalRef.current.setCountDown(count--)
-        } else {
-          resetTimer()
-        }
+        if (count > 0) { buyInModalRef.current.setCountDown(count--) }
+        else { resetTimer() }
       }, 1000)
     }
-    buyInModalRef.current.setIsLoading(false)
 
+    buyInModalRef.current.setIsLoading(false)
   }).current
 
   useEffect(() => {
@@ -70,6 +66,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
           if (store.PokerTables.showBuyIn.seatId >= 0) {
             joinGameInPressed.current = false
             buyInModalRef.current.setIsLoading(true)
+            buyInModalRef.current.setReserveSeatMessage('')
             await table.c.reserveSeat(store.PokerTables.showBuyIn.seatId, true)
           }
         } else {
