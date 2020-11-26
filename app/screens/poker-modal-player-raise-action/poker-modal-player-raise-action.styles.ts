@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
     marginHorizontal: 20 * Device.tableScale,
     zIndex: 6,
-    bottom: 29 * Device.tableScale,
+    bottom: 17,
     height: 450,
   },
   RaiseMultipleContainer: {
