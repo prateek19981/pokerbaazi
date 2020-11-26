@@ -1,30 +1,38 @@
 import { ApiResponse, ApisauceInstance, create } from 'apisauce'
 import { getGeneralApiProblem } from './login-api-problem'
 import * as Types from './login-api.types'
+import { config } from '@config'
 
-export interface ApiConfig {
-  API_URL: string
-  API_TIMEOUT: number
-}
+// export interface ApiConfig {
+//   API_URL: string
+//   API_TIMEOUT: number
+// }
 
 export class LoginApi {
 
-  apisauce: ApisauceInstance
+  // apisauce: ApisauceInstance
 
-  config: ApiConfig
+  // config: ApiConfig
 
-  constructor(config: ApiConfig) {
-    this.config = config
+  // constructor(config: ApiConfig) {
+  //   this.config = config
+  // }
+
+  get config() {
+    return config
   }
 
-  setup() {
-    this.apisauce = create({
+  get apisauce(): ApisauceInstance {
+    return create({
       baseURL: this.config.API_URL,
       timeout: this.config.API_TIMEOUT,
       headers: {
         Accept: 'application/json',
       },
     })
+  }
+
+  setup() {
   }
 
   async getUsers(): Promise<Types.GetUsersResult> {
