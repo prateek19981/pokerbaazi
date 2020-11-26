@@ -609,7 +609,7 @@ const pokerTableSetActions = (self) => ({
     if (self.autoConnect !== value) self.autoConnect = value
   },
 
-  setConnectStatus: (value: boolean) => {
+  setConnectStatus: (value: number) => {
     if (self.connectStatus !== value) self.connectStatus = value
   },
 
