@@ -3,41 +3,32 @@ import { getGeneralApiProblem } from './login-api-problem'
 import * as Types from './login-api.types'
 import { config } from '@config'
 
-// export interface ApiConfig {
-//   API_URL: string
-//   API_TIMEOUT: number
-// }
+export interface ApiConfig {
+  API_URL: string
+  API_TIMEOUT: number
+}
 
 export class LoginApi {
 
-  // apisauce: ApisauceInstance
+  apiSauce: ApisauceInstance
 
-  // config: ApiConfig
+  config: ApiConfig
 
-  // constructor(config: ApiConfig) {
-  //   this.config = config
-  // }
-
-  get config() {
-    return config
-  }
-
-  get apisauce(): ApisauceInstance {
-    return create({
-      baseURL: this.config.API_URL,
-      timeout: this.config.API_TIMEOUT,
-      headers: {
-        Accept: 'application/json',
-      },
-    })
+  constructor(config: ApiConfig) {
+    this.config = config
   }
 
   setup() {
+    this.apiSauce = create({
+      baseURL: this.config.API_URL,
+      timeout: this.config.API_TIMEOUT,
+      headers: { Accept: 'application/json' },
+    })
   }
 
   async getUsers(): Promise<Types.GetUsersResult> {
     // make the api call
-    const response: ApiResponse<any> = await this.apisauce.get(`/users`)
+    const response: ApiResponse<any> = await this.apiSauce.get(`/users`)
 
     // the typical ways to die when calling an api
     if (!response.ok) {
@@ -64,7 +55,7 @@ export class LoginApi {
 
   async getUser(id: string): Promise<Types.GetUserResult> {
     // make the api call
-    const response: ApiResponse<any> = await this.apisauce.get(`/users/${id}`)
+    const response: ApiResponse<any> = await this.apiSauce.get(`/users/${id}`)
 
     // the typical ways to die when calling an api
     if (!response.ok) {
@@ -86,7 +77,7 @@ export class LoginApi {
 
   async login(username, password): Promise<Types.UserAuthResult> {
     const requestData = { userName: username, password }
-    const response: ApiResponse<any> = await this.apisauce.post(`/login`, requestData)
+    const response: ApiResponse<any> = await this.apiSauce.post(`/login`, requestData)
     if (!response.ok) {
       const problem = getGeneralApiProblem(response)
       if (problem) return problem
@@ -107,7 +98,7 @@ export class LoginApi {
   }
 
   async logout(authToken): Promise<Types.LogoutResult> {
-    const response: ApiResponse<any> = await this.apisauce.post(`/logout`, { authToken })
+    const response: ApiResponse<any> = await this.apiSauce.post(`/logout`, { authToken })
 
     if (!response.ok) {
       const problem = getGeneralApiProblem(response)
