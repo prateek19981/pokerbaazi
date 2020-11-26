@@ -27,7 +27,7 @@ export const useGameEvents = (table, points, blocks) => {
     const time = params.timestamp > 0 ? Date.now() - params.timestamp : null
 
     // QUEUED EVENTS FROM THE MODEL:
-    // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
+    console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
 
     if (type === 'table-init') {
       blocks.playerBadge.current.init(null, params.userSeats, store.PokerTables.isBBSelected, table.gameBigBlind)

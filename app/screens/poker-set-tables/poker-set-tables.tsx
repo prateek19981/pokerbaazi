@@ -13,6 +13,7 @@ export const PokerSetTables = observer(
 
     const showTourneyStartAlert = useCallback(
       table => {
+        // FIXME: Is this really <= ? Maybe we need < ?
         if (store.PokerTables.openTables.length <= MAX_OPEN_TABLES) {
           Alert.alert(
             'Tournament starting',
@@ -21,6 +22,7 @@ export const PokerSetTables = observer(
               {
                 text: 'Yes',
                 onPress: () => {
+                  // FIXME: Make sure that navigate will work given openTableIds is different from the previous value
                   RootNavigation.navigate('PokerTableMain', { openTableIds: table })
                 },
                 style: 'default',
@@ -33,6 +35,7 @@ export const PokerSetTables = observer(
             ],
           )
         } else {
+          // FIXME: Make sure we're not receiving multiple tourney tables with userTourneyTableList - discuss with Avneet
           const buttons = store.PokerTables.openTables.map((table, index): AlertButton => ({
             text: `Table-${index + 1}`,
             onPress: () => {
