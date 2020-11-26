@@ -28,7 +28,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
     joinGameInPressed.current = true
     if (buyIn < table.gameMinBuyIn) { buyIn = table.gameMinBuyIn }
     else if (buyIn > table.gameMaxBuyIn) { buyIn = table.gameMaxBuyIn }
-    await table.joinGame(store.PokerTables.showBuyIn.seatId, buyIn, extraParam)
+    await table.joinGame(table.reservedSeatId, buyIn, extraParam)
     resetTimer()
   }, [table])
 
