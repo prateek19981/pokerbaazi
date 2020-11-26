@@ -14,16 +14,19 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
 function getJoinSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { joinSeat: { }, timestamp: 0 }
+  const result = { joinSeat: {}, timestamp: 0 }
 
-  result.joinSeat.seatId = this.parseInt(source.tableIndex)
-  result.joinSeat.state = 'waitingForBlinds' // FIXME: 'waitingForBlinds' caption only for cash games not for tournaments.
-  result.joinSeat.stake = this.parseFloat(source.tempBetBalance)
-  result.joinSeat.username = this.parseString(source.userName)
-  result.joinSeat.userId = this.parseInt(source.userId)
-  result.joinSeat.avatarId = this.parseInt(source.avatarNumber)
-  result.joinSeat.level = this.parseString(source.tierLevelName)
-  result.joinSeat.cards = []
+  result.joinSeat = {
+    seatId: this.parseInt(source.tableIndex),
+    state: 'waitingForBlinds', // FIXME: Confirm 'waitingForBlinds' caption is only for cash games and not for tournaments.
+    stake: this.parseFloat(source.tempBetBalance),
+    username: this.parseString(source.userName),
+    userId: this.parseInt(source.userId),
+    avatarId: this.parseInt(source.avatarNumber),
+    level: this.parseString(source.tierLevelName),
+    cards: [],
+  }
+
   result.timestamp = source.timestamp
 
   return result
@@ -41,28 +44,33 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 }
 
 function processUserJoinGame(this: TableConnector, response: any) {
-  const gameState: any = { }
+  const source = response.classObj
   const shiftSeats = { timestamp: 0 }
+  const gameState: any = { }
 
-  const joinSeat = getJoinSeatInfo.call(this, response)
-  const { userSeatId, userSeated, userState } = getGameStateInfo.call(this, response)
-  const { gamePostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
+  if ((source.tableIndex || this.parseInt(source.tableIndex) === 0) && source.tempBetBalance && source.userName && source.userId) {
 
-  gameState.userSeatId = userSeatId
-  gameState.userSeated = userSeated
-  gameState.userState = userState
-  gameState.gamePostBlind = gamePostBlind
-  gameState.showPostBlindCheckbox = showPostBlindCheckbox
-  gameState.timestamp = response.classObj.timestamp
+    const joinSeatDetails = getJoinSeatInfo.call(this, response)
+    const { userSeatId, userSeated, userState } = getGameStateInfo.call(this, response)
+    const { gamePostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
 
-  shiftSeats.timestamp = response.classObj.timestamp
+    gameState.userSeatId = userSeatId
+    gameState.userSeated = userSeated
+    gameState.userState = userState
+    gameState.gamePostBlind = gamePostBlind
+    gameState.showPostBlindCheckbox = showPostBlindCheckbox
+    gameState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-state-update', gameState)
+    shiftSeats.timestamp = response.classObj.timestamp
 
-  // Animation event
+    this.fireEvent('table-state-update', gameState)
 
-  this.fireEvent('table-shift-seats', shiftSeats)
-  this.fireEvent('table-join-seat', joinSeat)
+    // Animation events
+
+    this.fireEvent('table-shift-seats', shiftSeats)
+    this.fireEvent('table-join-seat', joinSeatDetails)
+
+  }
 
 }
 
