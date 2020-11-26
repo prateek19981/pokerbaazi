@@ -185,10 +185,9 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           ...this._config.SOCKET_CONFIG,
           ...params,
         })
+
         this._socket = socket
         this.emit('connections', socket)
-        socket.on('error', data => this.emit('error', new Error(data)) && reject(data))
-        socket.on('connect_error', data => this.emit('connect_error', data))
         socket.on('connect', data => {
           this.emit('connected', data)
           resolve(socket)
@@ -197,6 +196,10 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         socket.on('reconnect_failed', data => this.emit('reconnect_failed', data))
         socket.on('disconnect', data => this.emit('disconnect', data))
         socket.on('response', data => this.handleAutoResponse(data))
+
+        socket.on('reconnect', data => this.emit('connected', data))
+        socket.on('reconnect_attempt', data => this.emit('reconnecting', data))
+        socket.on('reconnect_failed', data => this.emit('failed', data))
 
       } else {
         resolve(this._socket)
@@ -494,7 +497,18 @@ export class TableConnector extends BaseConnector {
   connect() {
     const url = ('wss://' + this._serverUrl + '/ws/') +
                 (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tourneyId}T${this._roomId}`)
-    const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID } }
+    const params = {
+      reconnection: true,
+      timeout: 5000,
+      reconnectionAttempts: 5,
+      reconnectionDelay: 1000,
+      reconnectionDelayMax: 5000,
+      // randomizationFactor: 1,
+      // agent: false,
+      // upgrade: false,
+      // rejectUnauthorized: false,
+      query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID }
+    }
     return this.socketOpen(url, params)
   }
 
