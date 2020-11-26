@@ -1,4 +1,5 @@
 import { AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform } from 'react-native'
+import Constants from 'expo-constants'
 
 import { initialWindowMetrics } from 'react-native-safe-area-context'
 import { isNumber } from './format'
@@ -147,11 +148,21 @@ export const Device = {
   removeDimensionsEventListener: (callback: any) => {
     Dimensions.removeEventListener('change', callback)
   },
+
   verticalScale: (value) => {
     return isNumber(value) ? verticalScreenRatio * value : value
   },
+
   horizontalScale: (value) => {
     return isNumber(value) ? horizontalScreenRatio * value : value
+  },
+
+  get isExpo() {
+    return Constants.appOwnership === 'expo'
+  },
+
+  get isBare() {
+    return Constants.appOwnership === 'standalone'
   },
 
 }

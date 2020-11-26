@@ -146,9 +146,9 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
   const playVideo = useCallback(async () => {
     timeline.setValue(1)
     if (player.current) {
-      config.IS_DEV
-        ? player.current.playAsync()
-        : player.current.setNativeProps({ paused: false })
+      Device.isBare
+        ? player.current.setNativeProps({ paused: false })
+        : player.current.playAsync()
     }
   }, [props])
 
@@ -205,7 +205,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
 
         let updateInfo = null
 
-        if (!config.IS_DEV) {
+        if (Device.isBare) {
           try {
             updateInfo = await update.checkForUpdate()
           } catch (err) {
