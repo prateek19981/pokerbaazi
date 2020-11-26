@@ -36,30 +36,26 @@ const PokerModalBuyInInternal: Component = observer(() => {
     const { reserveSeatMessage = '', userStake, reserveSeatTimer, gameMinBuyIn, gameMaxBuyIn, reservedSeatId } = table
     if (userStake || userStake === 0) { buyInModalRef.current.setBalance(userStake) }
 
-    if (reserveSeatMessage) {
-      buyInModalRef.current.setReserveSeatMessage(reserveSeatMessage || 'Message: Cannot reserve seat on the table!')
-    } else if (reserveSeatTimer) {
+    buyInModalRef.current.setReserveSeatMessage(reserveSeatMessage || '')
+    buyInModalRef.current.setReserveTimer(reserveSeatTimer)
+
+    if (reserveSeatTimer) {
       buyInModalRef.current.setMinBuyInRef(gameMinBuyIn)
       buyInModalRef.current.setMaxBuyInRef(gameMaxBuyIn)
       buyInModalRef.current.setBuyInData(gameMinBuyIn, gameMaxBuyIn)
-
       buyInModalRef.current.setSliderContent(gameMaxBuyIn)
       buyInModalRef.current.setBuyInInput(gameMaxBuyIn)
-      buyInModalRef.current.setReserveTimer(reserveSeatTimer)
 
       let count = reserveSeatTimer
       buyInModalRef.current.setCountDown(count)
 
       timer.current = setInterval(() => {
-        if (count > 0) {
-          buyInModalRef.current.setCountDown(count--)
-        } else {
-          resetTimer()
-        }
+        if (count > 0) { buyInModalRef.current.setCountDown(count--) }
+        else { resetTimer() }
       }, 1000)
     }
-    buyInModalRef.current.setIsLoading(false)
 
+    buyInModalRef.current.setIsLoading(false)
   }).current
 
   useEffect(() => {

@@ -194,12 +194,14 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
 
 function getSpinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { spinnerInfo: { }, timestamp: 0 }
+  const result: any = { timestamp: 0 }
 
   if (source.timerResponse) {
-    result.spinnerInfo.timerName = getTimerName.call(this, response)
-    result.spinnerInfo.timerTime = this.parseInt(source.timerResponse.timeCounter)
-    result.spinnerInfo.turnSeatId = this.parseInt(source.timerResponse.tableIndex)
+    result.spinnerInfo = {
+      timerName: getTimerName.call(this, response),
+      timerTime: this.parseInt(source.timerResponse.timeCounter),
+      turnSeatId: this.parseInt(source.timerResponse.tableIndex),
+    }
   }
 
   result.timestamp = source.timestamp
@@ -386,7 +388,6 @@ function processInitDetails(this: TableConnector, response: any) {
   const userState = getUserStateInfo.call(this, response)
   const userTurnOptions = getTurnInfo.call(this, response)
   const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
-
   const userStatus = getUserStatusInfo.call(this, response)
 
   const {
@@ -412,11 +413,13 @@ function processInitDetails(this: TableConnector, response: any) {
     isAutoSitout
   } = getGameStateInfo.call(this, response)
 
+  const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
+
   // Game states
 
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
-  gameState.turnSeatId = gameSpinner.spinnerInfo.turnSeatId
+  gameState.turnSeatId = turnSeatId
   gameState.openCards = openCards
   gameState.gameNumberOfSeats = gameNumberOfSeats
   gameState.gameNumberOfCards = gameNumberOfCards
@@ -460,10 +463,14 @@ function processInitDetails(this: TableConnector, response: any) {
 
   this.fireEvent('table-user-seats', userSeats)
   this.fireEvent('table-set-dealer', dealerState)
-  this.fireEvent('table-spinner', gameSpinner)
 
-  if (userStatus.turnInfo.status !== 'none')
+  if (gameSpinner.spinnerInfo) {
+    this.fireEvent('table-spinner', gameSpinner)
+  }
+
+  if (userStatus.turnInfo.status !== 'none') {
     this.fireEvent('table-user-status', userStatus)
+  }
 }
 
 async function init(this: TableConnector) {
