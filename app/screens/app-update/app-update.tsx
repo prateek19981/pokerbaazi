@@ -9,7 +9,7 @@ import { ProgressBar, Video } from '../../components'
 import { Device, useAnimatedValue } from '@utils'
 import { Updater } from '@services'
 import { Button } from 'react-native-elements'
-import config from '@config'
+import { config } from '@config'
 import { Carousel } from './components/carousel/carousel'
 
 const splash = require('./../../../assets/splash.png')

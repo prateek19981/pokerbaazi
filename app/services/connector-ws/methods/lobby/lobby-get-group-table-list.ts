@@ -17,6 +17,7 @@ function processCashGameTableDetails(this: LobbyConnector, response: any) {
         serverId: this.parseInt(table.serverId),
         gameType: this.parseInt(source.gameId),
         isAnonymous: this.parseInt(table.anonymousTable) !== 0,
+        isPrivate: this.parseInt(table.privateTable) !== 0,
         straddle: this.parseInt(table.straddle) !== 0,
         tournamentName: this.parseString(table.tournamentName),
         serverUrl: this.parseString(table.serverURL),

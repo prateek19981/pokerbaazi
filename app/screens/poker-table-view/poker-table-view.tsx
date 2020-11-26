@@ -82,12 +82,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useEffect(() => {
-    if (table.isActive) {
+    if (table.isReady && table.isActive) {
       console.log('Executing event queue, table.roomId: ', table.roomId)
       table.executeEventQueue(false)
     }
 
-  }, [table.isActive])
+  }, [table.isReady, table.isActive])
 
   useEffect(() => {
 

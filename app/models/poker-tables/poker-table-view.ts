@@ -520,11 +520,11 @@ const pokerTableEventQueue = (self) => ({
       self.executeEventQueue(true)
     }
 
-    if (!self.isReady || !self.isActive) {
-      // console.log(`RoomId: ${self.roomId} - ${type} - QUEUE`)
+    if ((!self.isReady || !self.isActive) && type !== 'table-reset') {
+      // console.log(`RoomId: ${self.roomId} - ${type} - QUEUE`, self.isReady, self.isActive)
       self.addEventToQueue(type, params)
     } else {
-      // console.log(`RoomId: ${self.roomId} - ${type} - PROCESS`)
+      // console.log(`RoomId: ${self.roomId} - ${type} - PROCESS`, self.isReady, self.isActive)
       self.events.emit('model', type, params)
     }
 

@@ -1,32 +1,53 @@
 const ENV_PROD = require('./env.prod.js')
 const ENV_DEV = require('./env.dev.js')
 
-const defaultConfig = {
-  MODE: 'dev',
-  VERSION: require('./../../package.json').version,
+const activeConfig = {}
+
+const activateConfig = (type = 'dev') => {
+
+  const IS_DEV = type === 'dev'
+  const IS_TESTING = type === 'testing'
+  const IS_STAGING = type === 'staging'
+  const IS_RELEASE = type === 'release'
+
+  const mainConfig = {
+
+    VERSION: require('./../../package.json').version,
+
+    MODE: type,
+
+    IS_DEV,
+    IS_TESTING,
+    IS_STAGING,
+    IS_RELEASE,
+
+    CHECK_UPDATES_APK: !(IS_TESTING || IS_DEV),
+    CHECK_UPDATES_IPA: !(IS_TESTING || IS_DEV),
+    CHECK_UPDATES_APP: !(IS_TESTING || IS_DEV),
+
+    ...require('./deploy.json')
+
+  }
+
+  // Default config value
+  const modeConfig = IS_DEV ? ENV_DEV : ENV_PROD
+
+  // Delete all existing keys of a previous config
+  Object.keys(activeConfig).forEach(key => delete activeConfig[key])
+
+  // Copy mainConfig -> activeConfig while maintaining a reference
+  Object.keys(mainConfig).forEach(key => { activeConfig[key] = mainConfig[key] })
+
+  // Copy modeConfig -> activeConfig while maintaining a reference
+  Object.keys(modeConfig).forEach(key => { activeConfig[key] = modeConfig[key] })
+
+  return activeConfig
+
 }
 
-const mergedConfig = {
-  ...defaultConfig,
-  ...require('./deploy.json')
-}
-
-const MODE = {
-  IS_DEV: mergedConfig.MODE === 'dev',
-  IS_TESTING: mergedConfig.MODE === 'testing',
-  IS_STAGING: mergedConfig.MODE === 'staging',
-  IS_RELEASE: mergedConfig.MODE === 'release',
-}
+activateConfig()
 
 module.exports = {
-  ...MODE,
-  ...(MODE.IS_DEV ? ENV_DEV : ENV_PROD),
-  ...mergedConfig,
-  // for dev
-  CHECK_UPDATES_APK: !(MODE.IS_TESTING || MODE.IS_DEV),
-  CHECK_UPDATES_IPA: !(MODE.IS_TESTING || MODE.IS_DEV),
-  CHECK_UPDATES_APP: !(MODE.IS_TESTING || MODE.IS_DEV),
-
-  // NOTE: If you need to simulate release mode - uncomment following line.
-  // ...{ IS_RELEASE: true }
+  config: activeConfig,
+  activateConfig,
 }

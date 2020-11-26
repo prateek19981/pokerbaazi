@@ -6,7 +6,7 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { palette } from '../../../theme/palette'
 import { Device } from '@utils'
-import config from '@config'
+import { config } from '@config'
 
 const styles = StyleSheet.create({
   TestButtonsContainer: {

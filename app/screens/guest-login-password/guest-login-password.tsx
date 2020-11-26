@@ -11,7 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import config from '@config'
+import { config } from '@config'
 import { styles } from './guest-login-password.styles'
 import { Device, RootNavigation, validate } from '@utils'
 import { useStores } from '@models'

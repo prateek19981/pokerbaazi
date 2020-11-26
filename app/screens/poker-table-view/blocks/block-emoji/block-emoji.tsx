@@ -6,7 +6,7 @@ import Preset from '../../../poker-modal-player-details/poker-modal-player-detai
 // import { PlayerPoints } from '../../import/use-game-points'
 import { styles } from './block-emoji.styles'
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
-import config from '@config'
+import { config } from '@config'
 
 const Emoji = memo(
   forwardRef((props: EmojiProps, ref: any) => {

@@ -14,6 +14,7 @@ export const HomeCashGamesTablesItemModel = types.model('HomeCashGamesTablesItem
   serverId: 0,
   gameType: 1,
   isAnonymous: false,
+  isPrivate: false,
   straddle: false,
   tournamentName: '',
   smallBlind: 0,

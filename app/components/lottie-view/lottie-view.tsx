@@ -2,7 +2,7 @@ import React, { forwardRef, useImperativeHandle, useRef, useCallback } from 'rea
 import { Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
 import RealLottieView from 'lottie-react-native'
 
-import config from '@config'
+import { config } from '@config'
 
 const stub = require('./stub.png')
 export interface AnimationObject {

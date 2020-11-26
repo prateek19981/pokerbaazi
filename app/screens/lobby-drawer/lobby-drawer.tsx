@@ -12,7 +12,7 @@ import { styles } from './lobby-drawer.styles'
 
 // FIXME: Render all these icons using custom font
 import HandHistoryIcon from './assets/hand-history.svg'
-import config from '@config'
+import { config } from '@config'
 
 import { IconAvatar } from '../../components'
 import { Icon } from '@theme'

@@ -1,5 +1,5 @@
 import { Platform } from 'react-native'
-import config from '@config'
+import { config } from '@config'
 import clean from 'semver/functions/clean'
 
 const VERSION = clean(config.VERSION)
