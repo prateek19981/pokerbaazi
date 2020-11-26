@@ -105,23 +105,26 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     // Go back to HomeCashGames to close model/popup.
     // Otherwise it's it will display over the game table!
     // navigation.navigate('HomeCashGames')
-    navigation.goBack()
-    // FIXME : Need an alternate for setTimeout - Disuss with Sergey
-    requestAnimationFrame(() => {
-      navigation.navigate('PokerTableMain', {
-        openTableIds: [{
-          id: item.id,
-          roomId: item.roomId,
-          serverId: item.serverId,
-          tourneyId: item.tourneyId,
-          gameType: item.gameType,
-          lobbyId: lobbyId.cashGames,
-          serverUrl: item.serverUrl,
-          gameId
-        }]
+    if (item.isPrivate) {
+      Alert.alert('Private Table', 'This is a private table please try to open some other table.')
+    } else {
+      navigation.goBack()
+      requestAnimationFrame(() => {
+        navigation.navigate('PokerTableMain', {
+          openTableIds: [{
+            id: item.id,
+            roomId: item.roomId,
+            serverId: item.serverId,
+            tourneyId: item.tourneyId,
+            gameType: item.gameType,
+            lobbyId: lobbyId.cashGames,
+            serverUrl: item.serverUrl,
+            gameId
+          }]
+        })
+        store.HomeCashGamesTables.clearList()
       })
-      store.HomeCashGamesTables.clearList()
-    })
+    }
 
   }
 
