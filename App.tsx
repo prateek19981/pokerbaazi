@@ -9,7 +9,7 @@
 // It's easier just to leave it here.
 import * as React from 'react'
 import App from './app/app'
-import config from '@config'
+import { config } from '@config'
 
 let RootComponent = App
 

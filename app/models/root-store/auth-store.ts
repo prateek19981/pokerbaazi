@@ -4,6 +4,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { Storage, RootNavigation } from '@utils'
 import { RootStore } from '@models'
 import { AppState, AppStateStatus } from 'react-native'
+import { config } from '@config' // config.AUTH_METHOD === 'old' ? ... : ...
 
 interface InterfaceUserData {
   userId: string
@@ -31,6 +32,23 @@ const authViews = (self) => ({
     return 'avatar-' + (self.avatarId % 8)
   },
 })
+
+// An example of switching auth methods
+// const authSessionActions = (self) => ({
+//
+//   login: flow(function*() {
+//
+//     if (config.AUTH_METHOD === 'new') {
+//       // Your new code...
+//     }
+//
+//     if (config.AUTH_METHOD === 'old') {
+//       // Previous code
+//     }
+//
+//   })
+//
+// })
 
 const authSessionActions = (self) => ({
 
@@ -176,6 +194,7 @@ const authSessionActions = (self) => ({
       self.isVerified = true
     }
   })
+
 })
 
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
