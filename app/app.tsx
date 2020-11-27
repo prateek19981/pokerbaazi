@@ -13,7 +13,6 @@ import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
 import { AppUpdate, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
-import { config } from '@config'
 
 import {
   Device,
@@ -45,9 +44,9 @@ const App: React.FunctionComponent = observer(() => {
   let rootTheme = rootThemeRef.current
 
   let isLoggedIn =
-    rootStore &&
+    !!(rootStore &&
     rootStore.AuthDetails &&
-    rootStore.AuthDetails.isLoggedIn
+    rootStore.AuthDetails.isLoggedIn)
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
@@ -67,17 +66,29 @@ const App: React.FunctionComponent = observer(() => {
 
   }
 
+  const appResetSession = async () => {
+    await rootStore.PokerTables.exitAllTables(false)
+    await rootStore.AuthDetails.reset(true)
+    await rootStore.resetNavState()
+  }
+
   const appCheckSession = async () => {
 
-    // In production we don't persist session.
-    // Will remove after introducing new auth.
-    if (!config.IS_DEV || !await rootStore.AuthDetails.check(true)) {
-      await rootStore.AuthDetails.reset(true)
-      await rootStore.PokerTables.exitAllTables(false)
-      await rootStore.resetNavState()
-      isLoggedIn = false
-    } else {
-      isLoggedIn = true
+    const prevIsLoggedIn = isLoggedIn
+
+    // As required by Avneet, in production
+    // we should not persist session. Will
+    // remove after having Firebase OAuth.
+    if (!Device.isExpo) {
+      await appResetSession()
+    }
+
+    // If we reopen/reload the app and the
+    // session is no longer valid, we reset
+    // user session.
+    else if (!await rootStore.AuthDetails.check(true)) {
+      if (prevIsLoggedIn !== isLoggedIn)
+        await appResetSession()
     }
 
   }
@@ -137,9 +148,7 @@ const App: React.FunctionComponent = observer(() => {
         // After logout or eject, we need to clear open
         // table information, which is persisted in MST.
         if (!isLoggedIn && rootStore.PokerTables.hasOpenTables) {
-          await rootStore.AuthDetails.reset(true)
-          await rootStore.PokerTables.exitAllTables(false)
-          await rootStore.resetNavState()
+          await appResetSession()
         }
 
       }
