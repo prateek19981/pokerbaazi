@@ -11,9 +11,10 @@ const EVENT_EXEC_TIMEOUT = 5000
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
   CONNECTIONS = 1,
-  CANNOT_CONNECT = 2,
-  CONNECTED = 3,
-  ERROR = 4,
+  RECONNECTING = 2,
+  CANNOT_CONNECT = 3,
+  CONNECTED = 4,
+  ERROR = 5,
 }
 
 const PokerTableEventModel = types.model({
@@ -356,12 +357,6 @@ const pokerTableModelHooks = (self) => ({
       self.serverId,
       self.serverUrl,
     )
-    self.connector.on('connections', () => {
-      if (isAlive(self)) {
-        self.setInitialized(false)
-        self.setConnectStatus(CONNECT_STATUS.CONNECTIONS)
-      }
-    })
     self.connector.on('connected', () => {
       if (isAlive(self)) {
         self.setInitialized(false)
@@ -369,6 +364,13 @@ const pokerTableModelHooks = (self) => ({
       }
     })
 
+    self.connector.on('reconnecting', () => {
+      if (isAlive(self)) {
+        self.setInitialized(false)
+        self.setAutoConnect(false)
+        self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
+      }
+    })
     self.connector.on('disconnect', () => {
       if (isAlive(self)) {
         self.setInitialized(false)
@@ -377,7 +379,7 @@ const pokerTableModelHooks = (self) => ({
       }
     })
 
-    self.connector.on('connect_error', () => {
+    self.connector.on('failed', () => {
       if (isAlive(self)) {
         self.setInitialized(false)
         self.setAutoConnect(false)
@@ -779,7 +781,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isReconnecting() {
-    return self.connectStatus === CONNECT_STATUS.DISCONNECT
+    return self.connectStatus === CONNECT_STATUS.RECONNECTING
   },
 
   get isCannotConnect() {

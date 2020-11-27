@@ -32,14 +32,14 @@ const metadata = {
     showReconnect: false,
   },
   [GAME_BLOCKER_CONFIG.CANNOT_CONNECT]: {
-    message: 'Reconnecting...',
-    duration: FADE_DURATION,
-    showReconnect: false,
-  },
-  [GAME_BLOCKER_CONFIG.RECONNECTING]: {
     message: 'Could not connect!',
     duration: FADE_DURATION,
     showReconnect: true,
+  },
+  [GAME_BLOCKER_CONFIG.RECONNECTING]: {
+    message: 'Reconnecting...',
+    duration: FADE_DURATION,
+    showReconnect: false,
   }
 }
 

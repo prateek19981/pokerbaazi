@@ -34,7 +34,7 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
       processMethod: processUserOpenTableList
     }, {
       triggerAction: 'OfcCashGamePlayedTablesResponse',
-      processMethod: processUserOpenTableList
+      processMethod: processUserOpenTableList,
     }]
   )
 

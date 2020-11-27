@@ -54,6 +54,9 @@ const authSessionActions = (self) => ({
 
   login: flow(function*(username, password) {
 
+    // Create REST client and consider dynamic config
+    self.env.loginApi.setup()
+
     const loginRestApiResponse = yield self.env.loginApi.login(username, password)
     if (loginRestApiResponse.kind !== 'ok' || !loginRestApiResponse.data) {
       // If loginRestApiResponse is not a string, we should provide our own error message.
@@ -162,6 +165,9 @@ const authSessionActions = (self) => ({
   }),
 
   logout: flow(function*() {
+
+    // Create REST client and consider dynamic config
+    self.env.loginApi.setup()
 
     yield self.reset(true, false)
     const result = yield self.env.loginApi.logout('')
