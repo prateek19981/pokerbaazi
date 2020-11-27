@@ -13,18 +13,14 @@ export const PokerSetTables = observer(
 
     const showTourneyStartAlert = useCallback(
       table => {
-        // FIXME: Is this really <= ? Maybe we need < ?
-        if (store.PokerTables.openTables.length <= MAX_OPEN_TABLES) {
+        if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
           Alert.alert(
             'Tournament starting',
             'The tournament is now starting. Would you like to open game table right away?',
             [
               {
                 text: 'Yes',
-                onPress: () => {
-                  // FIXME: Make sure that navigate will work given openTableIds is different from the previous value
-                  RootNavigation.navigate('PokerTableMain', { openTableIds: table })
-                },
+                onPress: () => { RootNavigation.navigate('PokerTableMain', { openTableIds: [table] }) },
                 style: 'default',
               },
               {
@@ -35,40 +31,25 @@ export const PokerSetTables = observer(
             ],
           )
         } else {
-          // FIXME: Make sure we're not receiving multiple tourney tables with userTourneyTableList - discuss with Avneet
-          const buttons = store.PokerTables.openTables.map((table, index): AlertButton => ({
-            text: `Table-${index + 1}`,
-            onPress: () => {
-              store.PokerTables.exitTable(table)
-              RootNavigation.navigate('PokerTableMain', { openTableIds: table })
-            },
-            style: 'destructive',
-          }))
           Alert.alert(
             'Tournament starting',
-            'The tournament is now starting. Would you like to replace one of your open tables with this tournament?',
-            [
-              ...buttons,
-              {
-                text: 'No',
-                onPress: () => {},
-                style: 'destructive',
-              },
-            ],
+            'You have a new tournament starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your tournament by going to the tournament lobby.',
           )
         }
       },
       [store.PokerTables.openTables],
     )
 
-    const handleTourneyStarting = useRef(table => {
-      if (canShowAlerts.current) {
-        // If we receive tourney start event AFTER splash screen is hidden, we can show the alert right away.
-        showTourneyStartAlert(table)
-        tourneyTables.current = null
-      } else {
-        // If we receive tourney start event BEFORE splash screen is hidden, we should postpone alert display and remember tables.
-        tourneyTables.current = table
+    const handleTourneyStarting = useRef((type, data) => {
+      if (type === 'lobby-user-tourney-table-list' && data.userTourneyTable) {
+        if (canShowAlerts.current) {
+          // If we receive tourney start event AFTER splash screen is hidden, we can show the alert right away.
+          showTourneyStartAlert(data.userTourneyTable)
+          tourneyTables.current = null
+        } else {
+          // If we receive tourney start event BEFORE splash screen is hidden, we should postpone alert display and remember tables.
+          tourneyTables.current = data.userTourneyTable
+        }
       }
     }).current
 
@@ -91,15 +72,13 @@ export const PokerSetTables = observer(
 
           // Upon receiving this event, we should display a prompt asking
           // user whether he wants to join tournament, which is starting.
-          store.lobbyConnector.on('userTourneyTableList', handleTourneyStarting)
+          store.lobbyConnector.on('connector', handleTourneyStarting)
 
           // Automatically open game tables, where user is currently playing.
           const openTableIds = await store.PokerTables.fetchAutoOpenTables()
-          if (openTableIds && openTableIds.length)
+          if (openTableIds && openTableIds.length) {
             RootNavigation.navigate('PokerTableMain', { openTableIds })
-
-        } else {
-          store.lobbyConnector && store.lobbyConnector.removeListener('userTourneyTableList', handleTourneyStarting)
+          }
         }
       })()
     }, [store.AuthDetails.isLoggedIn])

@@ -1,8 +1,20 @@
 import { TourneyConnector } from '../../connector'
 
 function processReJoinTable(this: TourneyConnector, response: any) {
-  // FIXME : Needs to be add processing logic.
-  this.fireEvent('tourney-re-join-table', response)
+  const source = response.classObj
+  const result = {
+    id: this.getId('table', this.parseString(source.id)),
+    roomId: this.parseInt(source.id),
+    gameId: this.parseInt(source.gameId),
+    tourneyId: this.parseInt(source.tournamentId),
+    serverId: this.parseInt(source.serverId),
+    lobbyId: this.parseInt(source.lobbyId),
+    gameType: this.parseInt(source.gameType),
+    serverUrl: this.parseString(source.serverURL),
+    maxPlayers: this.parseInt(source.maxPlayers),
+  }
+
+  return result
 }
 
 async function reJoinTable(this: TourneyConnector, tourneyId, gameType) {
@@ -20,7 +32,7 @@ async function reJoinTable(this: TourneyConnector, tourneyId, gameType) {
     }
   )
 
-  processReJoinTable.call(this, response.classObj)
+  return processReJoinTable.call(this, response)
 }
 
 export default {
