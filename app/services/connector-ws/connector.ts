@@ -236,14 +236,25 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           waitEvents.forEach(event => {
             this._pendingResponses[event.triggerAction] = true
             this.once(event.triggerAction, (data) => responseHandler(event, data))
+
           })
 
           responseTimer = setTimeout(() => {
+
+            // Taking out all events which were not supposed to fail and their response is not received.
+            const failedEvents = waitEvents.filter(event => !event.canFail && this._pendingResponses[event.triggerAction])
+
             waitEvents.forEach(event => {
               this._pendingResponses[event.triggerAction] = false
               this.removeAllListeners(event.triggerAction)
             })
-            reject(new Error(`Request ${type} timed out: ${timeout}`))
+
+            if (failedEvents.length) {
+              reject(new Error(`Request ${type} timed out: ${timeout}`))
+            } else {
+              resolve(cumulativeResponse)
+            }
+
           }, timeout)
 
         } else {

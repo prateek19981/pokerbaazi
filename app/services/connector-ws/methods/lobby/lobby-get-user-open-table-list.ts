@@ -35,10 +35,35 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
     }, {
       triggerAction: 'OfcCashGamePlayedTablesResponse',
       processMethod: processUserOpenTableList,
+    }, {
+      triggerAction: 'TourneyResponse1',
+      processMethod: processUserOpenTableList,
+      canFail: true
+    }, {
+      triggerAction: 'TourneyResponse2',
+      processMethod: processUserOpenTableList,
+      canFail: true
+    }, {
+      triggerAction: 'TourneyResponse3',
+      processMethod: processUserOpenTableList,
+      canFail: true
+    }, {
+      triggerAction: 'TourneyResponse4',
+      processMethod: processUserOpenTableList,
+      canFail: true
+    }, {
+      triggerAction: 'TourneyResponse5',
+      processMethod: processUserOpenTableList,
+      canFail: true
+    }, {
+      triggerAction: 'TourneyResponse6',
+      processMethod: processUserOpenTableList,
+      canFail: true
     }]
   )
 
   const openTables = []
+
   if (response['CashGamePlayedTablesResponse']) openTables.push(...response['CashGamePlayedTablesResponse'])
   if (response['OfcCashGamePlayedTablesResponse']) openTables.push(...response['OfcCashGamePlayedTablesResponse'])
 
