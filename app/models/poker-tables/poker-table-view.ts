@@ -360,6 +360,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('connected', () => {
       if (isAlive(self)) {
         self.setInitialized(false)
+        self.setAutoConnect(true)
         self.setConnectStatus(CONNECT_STATUS.CONNECTED)
       }
     })
@@ -387,7 +388,7 @@ const pokerTableModelHooks = (self) => ({
       }
     })
 
-    self.connector.on('error', () => {
+    self.connector.on('error', () => { console.log('-------------error')
       if (isAlive(self)) {
         self.setAutoConnect(false)
         self.setInitialized(false)

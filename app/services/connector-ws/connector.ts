@@ -188,11 +188,9 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
         this._socket = socket
         this.emit('connections', socket)
-
         socket.on('connect', data => { this.emit('connected', data); resolve(socket) })
         socket.on('error', data => this.emit('error', new Error(data)) && reject(data))
         socket.on('response', data => this.handleAutoResponse(data))
-        socket.on('reconnect', data => this.emit('connected', data))
         socket.on('reconnect_attempt', data => this.emit('reconnecting', data))
         socket.on('reconnect_failed', data => this.emit('failed', data))
 
@@ -498,10 +496,6 @@ export class TableConnector extends BaseConnector {
       reconnectionAttempts: 5,
       reconnectionDelay: 1000,
       reconnectionDelayMax: 5000,
-      // randomizationFactor: 1,
-      // agent: false,
-      // upgrade: false,
-      // rejectUnauthorized: false,
       query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID }
     }
     return this.socketOpen(url, params)
