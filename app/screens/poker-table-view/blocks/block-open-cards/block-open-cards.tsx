@@ -338,7 +338,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           value = duration.OPEN_CARDS_FLOP
         }
 
-        if (cardsLength >= 4) {
+        if (cardsLength === 4) {
           value = duration.OPEN_CARDS_TURN
         }
 
@@ -353,8 +353,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         setCards(newCards)
       })
 
-      const toValue = getValue(newCards.length)
       const fromValue = getValue(cards.length) + time
+      const toValue = getValue(newCards.length)
       const durationOpen = toValue - fromValue
 
       if (isNumber(time) && duration.OPEN_CARDS_END > durationOpen) {

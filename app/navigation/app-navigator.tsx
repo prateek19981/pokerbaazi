@@ -148,7 +148,7 @@ const SwitchTabsNavigator = observer((props) => {
     <SwitchTabs.Navigator
       lazy={true}
       timingConfig={{ duration: 0 }}
-      // swipeEnabled={false}
+      swipeEnabled={false}
       tabBar={() => null}
       {...props}
     >

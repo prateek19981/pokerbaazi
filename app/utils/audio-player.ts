@@ -1,7 +1,6 @@
 import { Audio } from 'expo-av'
 import { Asset } from 'expo-asset'
 import RNSound from 'react-native-sound'
-import { config } from '@config'
 import { Device } from './device'
 
 class Sound {
@@ -9,7 +8,7 @@ class Sound {
   playing: boolean
 
   load(asset) {
-    if (config.IS_DEV) {
+    if (Device.isExpo) {
       this.adapter = new Audio.Sound()
       return this.adapter.loadAsync(asset as Asset, { shouldPlay: false })
     } else {
@@ -25,7 +24,7 @@ class Sound {
     }
     try {
       this.playing = true
-      if (config.IS_DEV) {
+      if (Device.isExpo) {
         await (this.adapter as Audio.Sound).setPositionAsync(0)
         await (this.adapter as Audio.Sound).playAsync()
       } else {
@@ -40,7 +39,7 @@ class Sound {
 
   async stop() {
     try {
-      if (config.IS_DEV) {
+      if (Device.isExpo) {
         await (this.adapter as Audio.Sound).stopAsync()
       } else {
         return new Promise(resolve => (this.adapter as RNSound).stop(resolve))
@@ -56,7 +55,7 @@ const assets: { [name: string]: Promise<void | Sound> | Sound } = {}
 const sounds: Audio.Sound[] = []
 
 const prepareSound = async () => {
-  if (config.IS_DEV) {
+  if (Device.isExpo) {
     await Audio.setIsEnabledAsync(true)
     await Audio.setAudioModeAsync({
       playsInSilentModeIOS: true,
@@ -69,7 +68,7 @@ const prepareSound = async () => {
 }
 
 const loadSound = async (id: string, source?: string | number): Promise<void | Sound> => {
-  if (Device.isAndroid && config.IS_DEV) return null
+  if (Device.isAndroid && Device.isExpo) return null
   if (assets[id]) {
     return assets[id]
   }
@@ -82,14 +81,15 @@ const loadSound = async (id: string, source?: string | number): Promise<void | S
       assets[id] = sound
       return sound
     })
-    .catch(() => {
+    .catch((err) => {
+      console.log('[loadSound]', err)
       delete assets[id]
     })
   return assets[id]
 }
 
 const unloadSounds = async () => {
-  if (Device.isAndroid && config.IS_DEV) return null
+  if (Device.isAndroid && Device.isExpo) return null
   const ids = Object.keys(assets)
   await Promise.all(sounds.map(sound => sound.unloadAsync()))
   ids.map(id => {
@@ -101,22 +101,23 @@ const unloadSounds = async () => {
   })
 }
 
-const loadSounds = async (sounds: { [sound: string]: string | number }) => {
-  if (Device.isAndroid && config.IS_DEV) return null
-  const keys = Object.keys(sounds)
-  await Promise.all(keys.map(id => loadSound(id, sounds[id])))
+const loadSounds = async (pathSounds: { [sound: string]: string | number }) => {
+  if (Device.isAndroid && Device.isExpo) return null
+  const keys = Object.keys(pathSounds)
+  await Promise.all(keys.map(id => loadSound(id, pathSounds[id])))
 }
 
-const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
-  if (Device.isAndroid && config.IS_DEV) return null
+export const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
+  if (Device.isAndroid && Device.isExpo) return null
   try {
-    // console.log('DEBUG: ', Object.keys(assets).join(', '), id)
+
     if (assets[id]) {
       const sound = assets[id] as Sound
       sound.replay()
       return sound
     } else {
       console.error('Audio was not found: ', id)
+      console.log('DEBUG:', id, Object.keys(assets))
     }
   } catch (err) {
     console.error(err)
@@ -124,7 +125,7 @@ const playSound = async (id: string): Promise<Audio.Sound | Sound | void> => {
 }
 
 export const initSounds = async () => {
-  if (Device.isAndroid && config.IS_DEV) return null
+  if (Device.isAndroid && Device.isExpo) return null
   // console.log('START LOADING SOUNDS ')
   await loadSounds({
     flop: require('../screens/poker-table-view/assets/sound-flop.mp3'),

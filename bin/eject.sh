@@ -9,6 +9,7 @@ nodeModules=(
     "react-native-safe-area-context:^3.1.4"
     "@react-native-community/push-notification-ios:^1.4.0"
     "@react-native-firebase/app:^8.4.6"
+    "@react-native-firebase/auth:^10.1.0"
     "@react-native-firebase/messaging:^7.9.1"
     "react-native-branch:^5.0.0-rc.1"
     "react-native-code-push:^6.3.0"
