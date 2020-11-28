@@ -110,7 +110,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       transform,
       container,
       badge: {
-        opacity: and(isVisibleAction, or(status.sitOut, status.fold)).interpolate({
+        opacity: and(isVisible, or(status.sitOut, status.waitingForBlinds, status.fold)).interpolate({
           inputRange: [0, 1],
           outputRange: [1, 0.5],
           extrapolate: 'clamp',
@@ -283,8 +283,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   }
   const cleanStatus = () => {
     metadata.forEach((meta) => {
-      labels.forEach((data) => {
-        const status = meta.status[data.value]
+      turns.forEach(value => {
+        const status = meta.status[value]
         status && status.setValue(0)
       })
 

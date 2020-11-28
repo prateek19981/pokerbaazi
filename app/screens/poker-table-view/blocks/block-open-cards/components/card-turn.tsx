@@ -1,6 +1,6 @@
 import React, { useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
-
+import { CardProps } from './card.props'
 import { IconCard } from '@components'
 import { getY, sin, translateZ } from '@utils'
 import { styles } from './card-turn.styles'
@@ -22,7 +22,7 @@ function CardTurn({
   style,
   shadow,
   ...props
-}) {
+}: CardProps) {
   const _animatedValue = useRef(animatedValue).current
 
   const size = {

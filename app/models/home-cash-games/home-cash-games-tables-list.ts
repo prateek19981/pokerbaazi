@@ -2,7 +2,7 @@ import { flow, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { HomeCashGamesTablesItemModel } from './home-cash-games-tables-item'
 import { defaultFilterValues, HomeCashGamesTablesFilterModel } from './home-cash-games-tables-filter'
 import { withEnvironment } from '../extensions/with-environment'
-
+import { values } from "mobx"
 export const HomeCashGamesTablesListModel = types
   .model('HomeCashGamesTablesListModel')
   .extend(withEnvironment)
@@ -13,6 +13,7 @@ export const HomeCashGamesTablesListModel = types
   })
   .views(self => ({
     get filteredList() {
+
       if (self.filterDetails.headsUp || self.filterDetails.hideFullTables || self.filterDetails.runItTwice) {
         let filteredListData = self.list.filter(item => {
           let isAllowed = true
@@ -36,7 +37,7 @@ export const HomeCashGamesTablesListModel = types
         return filteredListData
       }
 
-      return self.filterDetails.sortList(self.list)
+      return self.filterDetails.sortList(values(self.list))
     },
 
   }))
