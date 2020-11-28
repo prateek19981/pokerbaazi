@@ -78,19 +78,6 @@ export function parseTourneyGroupListData(this: LobbyConnector, response: any) {
   return result
 }
 
-function processCashGameGroupListData(this: LobbyConnector, response: any) {
-  this.fireEvent('lobby-cash-game-group-list-response', parseCashGameGroupListData.call(this, response))
-}
-
-function processTourneyGroupListData(this: LobbyConnector, response: any) {
-  this.fireEvent('lobby-tourney-group-list-response', parseTourneyGroupListData.call(this, response))
-}
-
-function processOfcGroupListData(this: LobbyConnector, response: any) {
-  this.fireEvent('lobby-ofc-group-list-response', response)
-}
-
-// FIXME: Split this method into 3 separate methods!
 async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
 
   const session = this.getSession()
@@ -107,8 +94,10 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
 
   if (lobbyId === 1) return parseCashGameGroupListData.call(this, response)
   else if (lobbyId === 2) return parseTourneyGroupListData.call(this, response)
-  else if (lobbyId === 10) return processOfcGroupListData.call(this, response)
+  // else if (lobbyId === 10) return processOfcGroupListData.call(this, response)
+
   return []
+
 }
 
 export default {

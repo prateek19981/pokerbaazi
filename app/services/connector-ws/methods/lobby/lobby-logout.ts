@@ -7,7 +7,7 @@ function processLogout(this: LobbyConnector, response: any) {
     timestamp: source.timestamp
   }
 
-  this.fireEvent(`lobby-logout`, result)
+  this.fireEvent('lobby-logout', result)
 }
 
 function processAutoLogout(this: LobbyConnector, response: any) {
@@ -16,6 +16,7 @@ function processAutoLogout(this: LobbyConnector, response: any) {
     logoutDetails: source,
     timestamp: source.timestamp
   }
+
   this.fireEvent('lobby-auto-logout', result)
 }
 
@@ -30,6 +31,7 @@ async function logout(this: LobbyConnector) {
       gameType: 1,
     }
   )
+
   processLogout.call(this, response)
   return null
 }

@@ -115,19 +115,19 @@ export const HomeTourneyListModel = types
         self.setList(data)
       }
 
-      const refreshTourneyListListener = (data) => {
-        self.updateList(data)
+      const refreshTourneyListListener = (event, data) => {
+        if (event === 'lobby-refresh-tourney-list') {
+          self.updateList(data)
+        }
       }
 
       const unsubscribe = () => {
         if (self.env.lobbyConnector) {
-          self.env.lobbyConnector.removeListener('tourneyGroupListResponse', groupListListener)
-          self.env.lobbyConnector.removeListener('refreshTourneyList', refreshTourneyListListener)
+          self.env.lobbyConnector.removeListener('connector', refreshTourneyListListener)
         }
       }
 
-      self.env.lobbyConnector.on('tourneyGroupListResponse', groupListListener)
-      self.env.lobbyConnector.on('refreshTourneyList', refreshTourneyListListener)
+      self.env.lobbyConnector.on('connector', refreshTourneyListListener)
 
       yield self.fetch()
 

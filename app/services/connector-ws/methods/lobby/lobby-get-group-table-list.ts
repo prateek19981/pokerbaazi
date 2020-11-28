@@ -28,7 +28,6 @@ function processCashGameTableDetails(this: LobbyConnector, response: any) {
     )
   }
 
-  this.fireEvent('lobby-cash-game-table-list-response', result)
   return result
 }
 
@@ -46,9 +45,8 @@ async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coin
     }
   )
 
-  const data = processCashGameTableDetails.call(this, response)
+  return processCashGameTableDetails.call(this, response)
 
-  return data
 }
 
 export default {

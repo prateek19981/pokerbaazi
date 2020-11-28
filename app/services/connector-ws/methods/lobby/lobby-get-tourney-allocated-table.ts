@@ -16,6 +16,7 @@ function processUserTourneyTableList(this: LobbyConnector, response: any) {
       serverUrl: this.parseString(source.serverURL),
     }
   }
+
   result.timestamp = source.timestamp
   this.fireEvent('lobby-user-tourney-table-list', result)
 }

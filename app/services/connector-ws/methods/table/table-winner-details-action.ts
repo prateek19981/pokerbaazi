@@ -49,7 +49,7 @@ function getWinnerProfitInfo(this: TableConnector, profit: string, nonRitProfit:
   const nonRitResult = profit ? profit.split('|') : []
   const ritResult = nonRitProfit ? nonRitProfit.split('|') : []
   const resultsUnion = union(nonRitResult, ritResult)
-  const result = resultsUnion[index] ? Math.abs(this.parseInt(resultsUnion[index])) : Math.abs(this.parseInt(resultsUnion[0]))
+  const result = resultsUnion[index] ? Math.abs(this.parseFloat(resultsUnion[index])) : Math.abs(this.parseFloat(resultsUnion[0]))
 
   return result
 }
@@ -58,7 +58,7 @@ function getWinnerAmountInfo(this: TableConnector, amount: string, ritAmount: st
   const nonRitResult = amount ? amount.split('|') : []
   const ritResult = ritAmount ? ritAmount.split('|') : []
   const resultsUnion = union(nonRitResult, ritResult)
-  const result = resultsUnion[index] ? resultsUnion[index] : resultsUnion[0]
+  const result = resultsUnion[index] ? this.parseFloat(resultsUnion[index]) : this.parseFloat(resultsUnion[0])
 
   return result
 }

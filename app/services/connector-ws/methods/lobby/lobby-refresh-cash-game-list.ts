@@ -1,9 +1,8 @@
-import { hash } from '@utils'
 import { LobbyConnector } from '@services'
 
 function processCashGameGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = { cashGameGroupList: [] }
+  const result = { cashGameGroupList: [], timestamp: 0 }
 
   if (source.cashGameGroupingDetails) {
     const data = source.cashGameGroupingDetails
@@ -29,7 +28,7 @@ function processCashGameGroupListData(this: LobbyConnector, response: any) {
 
   result.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent('lobby-auto-refresh-cash-game-group', result)
+  this.fireEvent('lobby-refresh-cash-game-list', result)
 }
 
 export default {

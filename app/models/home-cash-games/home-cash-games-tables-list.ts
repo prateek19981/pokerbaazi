@@ -1,6 +1,5 @@
 import { flow, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { HomeCashGamesTablesItemModel } from './home-cash-games-tables-item'
-// import { HomeCashGames } from '../cash-games'
 import { defaultFilterValues, HomeCashGamesTablesFilterModel } from './home-cash-games-tables-filter'
 import { withEnvironment } from '../extensions/with-environment'
 
@@ -62,15 +61,15 @@ export const HomeCashGamesTablesListModel = types
 
       self.setList(response)
 
-      const listener = (event, data) => {
-        if (event === 'game-cash-game-table-list-response') {
-          self.setList(data)
-        }
-      }
-
-      // FIXME: Should rewrite following into emitAsync, so that we don't need to explciitly unsubscribe.
-      self.env.lobbyConnector.on('mobx', listener)
-      return () => self.env.lobbyConnector.removeListener('mobx', listener)
+      // const listener = (event, data) => {
+      //   if (event === 'game-cash-game-table-list-response') {
+      //     self.setList(data)
+      //   }
+      // }
+      //
+      // // FIXME: Should rewrite following into emitAsync, so that we don't need to explciitly unsubscribe.
+      // self.env.lobbyConnector.on('mobx', listener)
+      // return () => self.env.lobbyConnector.removeListener('mobx', listener)
 
     })
 

@@ -162,6 +162,26 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
   return 0
 }
 
+function getUserState(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const source = response.classObj
+  let result = null
+
+  // Only managing sitOut state here, maybe need to manage waitingForBlinds also from here.
+
+  if (source.details) {
+    const userInfo: any = Object.values(source.details)
+    const user = userInfo.find(user => this.parseInt(user.userId) === this.parseInt(session.USER_ID))
+    if (user && user.isSitOut) {
+      result = 'sitOut'
+    }
+  }
+
+  return result
+}
+
 function getTotalPotInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { gameTotalPotAmount: 0, timestamp: 0 }
@@ -181,6 +201,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
+  const userState = getUserState.call(this, response)
 
   const {
     userInGame,
@@ -195,6 +216,11 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.flopState = flopState
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.userSeats = userSeats.seats
+
+  if (userState) {
+    gameState.userState = userState
+  }
+
   gameState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId

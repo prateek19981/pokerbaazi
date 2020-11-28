@@ -49,17 +49,18 @@ export const HomeCashGamesGroupsListModel = types
       self.isLoading = true
 
       const listener = (event, data) => {
-        if (event === 'auto-refresh-cash-game-group')
+        if (event === 'lobby-refresh-cash-game-list') {
           self.setList(data.cashGameGroupList)
+        }
       }
 
       const unsubscribe = () => {
         if (self.env.lobbyConnector) {
-          self.env.lobbyConnector.removeListener('mobx', listener)
+          self.env.lobbyConnector.removeListener('connector', listener)
         }
       }
 
-      self.env.lobbyConnector.on('mobx', listener)
+      self.env.lobbyConnector.on('connector', listener)
 
       // @ts-ignore
       yield self.fetch()
