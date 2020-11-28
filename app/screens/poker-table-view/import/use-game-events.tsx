@@ -38,6 +38,10 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.moveChips.current.updatePotsAmounts(null, params.gamePots)
       blocks.moveChips.current.betChips(null, params.gameChips)
       blocks.dealer.current.show(null, params.dealSeatId)
+
+      // const userSeatId = table.userSeatId
+      // points.shiftSeats(userSeatId, 0, DURATION_BLOCKS.SHIFT_SEATS)
+
     }
 
     else if (type === 'table-user-seats') {

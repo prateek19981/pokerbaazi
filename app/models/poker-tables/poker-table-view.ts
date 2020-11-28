@@ -388,7 +388,7 @@ const pokerTableModelHooks = (self) => ({
       }
     })
 
-    self.connector.on('error', () => { console.log('-------------error')
+    self.connector.on('error', () => {
       if (isAlive(self)) {
         self.setAutoConnect(false)
         self.setInitialized(false)
