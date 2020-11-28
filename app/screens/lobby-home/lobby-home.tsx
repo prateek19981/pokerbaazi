@@ -11,6 +11,7 @@ import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
+import CardsData from './components/main-card/main-card-data.json'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -19,7 +20,9 @@ export interface LobbyHomeProps {
 
 const tinyCarouselData = ['lottie-1', 'lottie-2', 'lottie-3']
 
-const mainCarouselData = ['cash-games', 'tournaments', 'open-face', 'freerolls', 'sit-and-go']
+// const mainCarouselData = ['cash-games', 'tournaments', 'open-face', 'freerolls', 'sit-and-go']
+
+const mainCarouselData = Object.keys(CardsData)
 
 const getMainCardInfo = () => {
   let showStats = false

@@ -8,9 +8,11 @@ import { colors, Icon } from '@theme'
 
 import { styles } from './main-card.styles'
 import { MainCardProps } from './main-card.props'
-import Presets from './main-card.presets'
+// import Presets from './main-card.presets'
+import Presets from './main-card-data.json'
 
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
+import images from './assets'
 
 const activeOpacityBtn = 0.6
 
@@ -59,14 +61,39 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
     const getToolTipIcon = (preset, showImage) => {
       if (preset !== 'freerolls') {
         if (preset === 'open-face') {
-          return (showImage ? <ToolTipOfc/> : <Icon name={'tool-tip-dark-icon'} color={colors.palette.white} size={24}/>)
+          return (showImage ? <ToolTipOfc /> :
+            <Icon name={'tool-tip-dark-icon'} color={colors.palette.white} size={24} />)
         } else {
-          return (<Icon name={'tool-tip-dark-icon'} color={colors.palette.white} size={24}/>)
+          return (<Icon name={'tool-tip-dark-icon'} color={colors.palette.white} size={24} />)
         }
       } else {
-        return (<Icon name={'tool-tip-dark-icon'} color={colors.palette.black} size={24}/>)
+        return (<Icon name={'tool-tip-dark-icon'} color={colors.palette.black} size={24} />)
       }
     }
+
+    const getImageSource = useCallback((image) => {
+      let imageSrc
+      switch (image) {
+        case 'CashGames':
+          imageSrc = images.cashGames
+          break
+        case 'Tournaments':
+          imageSrc = images.tournaments
+          break
+        case 'Freerolls':
+          imageSrc = images.freerolls
+          break
+        case 'Open-face':
+          imageSrc = images.openFace
+          break
+        case 'Sit-Go':
+          imageSrc = images.sitAndGo
+          break
+        default:
+          break
+      }
+      return imageSrc
+    }, [])
 
     return useObserver(() => (
       <CardView
@@ -78,7 +105,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         {info && enabled && (
           <CardView style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]}>
             <Text style={styles.ToolTipText}>{customProps.tooolTipText}</Text>
-            <View style={styles.Triangle}/>
+            <View style={styles.Triangle} />
           </CardView>
         )}
         <TouchableOpacity
@@ -96,7 +123,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
             styles.ImageContainer,
             (preset === 'freerolls' && styles.ImageContainerBackground),
           ]}>
-            <Image style={styles.ScreenMainImage} fadeDuration={0} source={customProps.imageSrc}/>
+            <Image style={styles.ScreenMainImage} fadeDuration={0} source={getImageSource(customProps.imageSrc)} />
           </View>
         )}
 
@@ -117,12 +144,12 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                 <Icon name={'online-players-count-icon'}
                   style={styles.ContentIcon}
                   color={colors.palette.grayfc}
-                  size={14}/>
+                  size={14} />
               ) : (
                 <Icon name={'online-players-count-dark-icon'}
                   style={styles.ContentIcon}
                   color={colors.palette.gray39}
-                  size={14}/>
+                  size={14} />
               )}
               <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
                 Now Playing
@@ -146,7 +173,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                 activeOpacity={activeOpacityBtn}
               >
                 <View style={styles.IconContainer}>
-                  <Icon name={'eye-blink-icon'} size={16} color={colors.palette.white}/>
+                  <Icon name={'eye-blink-icon'} size={16} color={colors.palette.white} />
                 </View>
               </TouchableOpacity>
             </View>
