@@ -3,8 +3,8 @@ import { forwardRef, memo, useImperativeHandle, useCallback, useRef } from 'reac
 import { Animated, ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View, } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
-import { styles } from './game-blocker.styles'
-import { GameBlockerProps } from './game-blocker.props'
+import { styles } from './table-blocker.styles'
+import { TableBlockerProps } from './table-blocker.props'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { useAnimatedValue } from '@utils'
@@ -43,7 +43,7 @@ const metadata = {
   }
 }
 
-export const GameBlocker = memo(forwardRef((props: GameBlockerProps, ref) => {
+export const TableBlocker = memo(forwardRef((props: TableBlockerProps, ref) => {
 
   const { message, onGoBack, onReconnect } = props
 

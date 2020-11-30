@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
 
-  PokerTableTabs: {
+  TableTabs: {
     position: 'absolute',
     top: -9 * Device.tableScale + Device.insetTop,
     left: '50%',

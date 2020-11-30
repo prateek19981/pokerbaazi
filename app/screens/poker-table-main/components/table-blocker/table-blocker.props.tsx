@@ -1,4 +1,4 @@
-export interface GameBlockerProps {
+export interface TableBlockerProps {
   type?: 'app'|'table'
   message?: string
   onPress?: () => void

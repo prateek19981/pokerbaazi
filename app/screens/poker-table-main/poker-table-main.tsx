@@ -20,9 +20,10 @@ import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-h
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
 import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
-import { StatusBar, GameBlocker, GAME_BLOCKER_CONFIG, FADE_DURATION } from '@components'
+import { StatusBar } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
-import { PokerTableTabs } from './poker-table-tabs'
+import { TableTabs } from './components/table-tabs/table-tabs'
+import { TableBlocker, GAME_BLOCKER_CONFIG, FADE_DURATION } from './components/table-blocker/table-blocker'
 
 import { trace, intercept, autorun, reaction, isObservable } from 'mobx'
 import { onPatch } from 'mobx-state-tree'
@@ -191,7 +192,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         sceneContainerStyle={styles.TabSceneContainerStyle}
         timingConfig={{ duration: 200 }}
         tabBar={props => (
-          <PokerTableTabs {...props}
+          <TableTabs {...props}
             handleOpenTable={handleOpenTable}
             handleJoinSimilarTable={handleJoinTable}
             onActiveScreenChange={onActiveScreenChange}
@@ -228,10 +229,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {tables}
 
-      <GameBlocker
+      <TableBlocker
         ref={blockerRef}
         onGoBack={onGoBack}
-        onReconnect={onReconnect}/>
+        onReconnect={onReconnect}
+      />
 
     </View>
   )

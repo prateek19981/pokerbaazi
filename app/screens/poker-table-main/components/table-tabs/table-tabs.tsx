@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef } from 'react'
-import { TabsProps } from './poker-table-tabs.props'
-import { styles } from './poker-table-tabs.styles'
-import { PokerTableView } from './../../models/poker-tables/poker-table-view'
+import { TabsProps } from './table-tabs.props'
+import { styles } from './table-tabs.styles'
+// import { PokerTableView } from './../../../models/poker-tables/poker-table-view'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
+import { PokerTableView, useStores } from '@models'
 import Reanimated, {
   abs,
   add, block,
@@ -27,7 +27,7 @@ import { colors, Icon } from '@theme'
 const tableTabsButtonNormal = require('./assets/table-switch-normal.png')
 const tableTabsButtonActive = require('./assets/table-switch-active.png')
 
-export const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props => {
+export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange } = props
   const store = useStores()
   const screensCount = useRef(0)
@@ -85,7 +85,7 @@ export const PokerTableTabs: React.FunctionComponent<TabsProps> = observer(props
   }, [position])
 
   return (
-    <View style={styles.PokerTableTabs}>
+    <View style={styles.TableTabs}>
 
       {store.PokerTables.openTables.map((table: PokerTableView, index: number) => {
         const isFocused = state.index === index
