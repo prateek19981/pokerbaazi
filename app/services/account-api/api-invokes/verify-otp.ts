@@ -9,7 +9,7 @@ export class VerifyOtp implements BaseApiHandler {
    * @param otp
    */
   async invoke(otp: string): Promise<DefaultResult> {
-    const result = await ApiService.getInstance().put(`${API_PATH.CASHIER_BALANCES}`, otp)
+    const result = await ApiService.getInstance().put(`${API_PATH.CASHIER_BALANCES}`, { otp })
     const { data = {}, kind = '' } = result
 
     if (kind === API_OK) {
