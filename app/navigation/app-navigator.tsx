@@ -161,7 +161,7 @@ const SwitchTabsNavigator = observer((props) => {
       {...props}
     >
       <SwitchTabs.Screen name="HomeNavigator" component={LobbyStackNavigator}/>
-      {/* <SwitchTabs.Screen name="PokerTableMain" component={PokerTableMain}/> */}
+      <SwitchTabs.Screen name="PokerTableMain" component={PokerTableMain}/>
     </SwitchTabs.Navigator>
   )
 })

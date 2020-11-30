@@ -89,13 +89,25 @@ function getUserSeatInfo(this: TableConnector, response: any) {
 }
 
 function getGameStateInfo(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const source = response.classObj
+  let userSeatId = null
+
+  if (source.details) {
+    const userInfo: any = Object.values(source.details)
+    const user = userInfo.find(user => this.parseInt(user.userId) === this.parseInt(session.USER_ID))
+    if (user) {
+      userSeatId = this.parseInt(user.tableIndex)
+    }
+  }
 
   return {
     gameTotalPotAmount: this.parseInt(source.totalPotAmount),
     userInGame: false,
-    userSeatId: this.parseInt(source.tableIndex),
-    flopState: 'preFlop'
+    flopState: 'preFlop',
+    userSeatId
   }
 }
 

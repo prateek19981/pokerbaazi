@@ -1,5 +1,6 @@
 import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
+import { isEqualWith } from 'lodash'
 
 import loginAuthenticate from './methods/login/login-authenticate'
 
@@ -57,9 +58,9 @@ import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import { hash } from '@utils'
 
-export const REQUEST_TIMEOUT = 5000
-
 export const RESPONSE_TIMEOUT = 5000
+
+export const DEBOUNCE_TIME = 500
 
 export interface ConnectorConfig {
   OLD_LOBBY: string
@@ -116,6 +117,8 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   protected _pendingResponses = { }
 
+  protected _responseQueue = { }
+
   protected constructor(config: ConnectorConfig) {
     super()
     this._config = config
@@ -127,6 +130,68 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   protected getAutoResponseModules() {
     return { }
+  }
+
+  protected socketOpen(url, params): SocketClient {
+    return new Promise((resolve, reject) => {
+      if (!this._socket || !this._socket.connected) {
+        const ED = require('expo-device')
+        const UA = [
+          `${ED.modelName} `,
+          `${ED.manufacturer} `,
+          `${ED.brand} (`,
+          `${ED.osName} `,
+          `${ED.osVersion}; Build/`,
+          `${ED.osBuildId};)`,
+        ]
+
+        const socket = SocketClient.connect(url, {
+          extraHeaders: { 'User-Agent': UA.join('') },
+          ...this._config.SOCKET_CONFIG,
+          ...params,
+        })
+
+        this._socket = socket
+        this.emit('connections', socket)
+        socket.on('connect', data => { this.emit('connected', data); resolve(socket) })
+        socket.on('error', data => this.emit('error', new Error(data)) && reject(data))
+        socket.on('response', data => this.handleAutoResponse(data))
+        socket.on('reconnect_attempt', data => this.emit('reconnecting', data))
+        socket.on('reconnect_failed', data => this.emit('failed', data))
+
+      } else {
+        resolve(this._socket)
+      }
+    })
+  }
+
+  private debounceResponse(newResponse: any, action: string, time: number = DEBOUNCE_TIME) {
+
+    const equalityCustomizer = (newValue, oldValue, key) => {
+
+      if (key === 'timestamp') {
+        return (this.parseInt(newValue) - this.parseInt(oldValue)) > time
+      }
+
+      return undefined
+    }
+
+    if (this._responseQueue[action]) {
+      const oldResponse = this._responseQueue[action]
+      return isEqualWith(newResponse, oldResponse, equalityCustomizer)
+    }
+
+    return false
+  }
+
+  private clearResponseQueue() {
+
+    for (const action in this._responseQueue) {
+      if (this._responseQueue[action] && ((Date.now() - this._responseQueue[action].timestamp) > DEBOUNCE_TIME)) {
+        delete this._responseQueue[action]
+      }
+    }
+
   }
 
   private handleAutoResponse(data) {
@@ -148,16 +213,28 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
       // Adding the timestamp of receiving the response
       json.classObj.timestamp = Date.now()
 
-      if (this._pendingResponses[action]) {
-        this.emit(action, json)
-      } else {
-        const autoResponseModules = this.getAutoResponseModules()
+      // Checking if response is duplicate or not
+      const isResponseDuplicate = this.debounceResponse(json.classObj, action)
 
-        const handlerMethod = autoResponseModules[action]
-        if (handlerMethod && handlerMethod.responseHandlers) {
-          for (const handler of handlerMethod.responseHandlers) {
-            if (action === handler.triggerAction) {
-              handler.processMethod && handler.processMethod.call(this, json, true)
+      // Clearing expired responses from response queue
+      this.clearResponseQueue()
+
+      this._responseQueue[action] = json.classObj
+
+      // If response is not a duplicate then only we process that response
+      if (!isResponseDuplicate) {
+
+        if (this._pendingResponses[action]) {
+          this.emit(action, json)
+        } else {
+          const autoResponseModules = this.getAutoResponseModules()
+
+          const handlerMethod = autoResponseModules[action]
+          if (handlerMethod && handlerMethod.responseHandlers) {
+            for (const handler of handlerMethod.responseHandlers) {
+              if (action === handler.triggerAction) {
+                handler.processMethod && handler.processMethod.call(this, json, true)
+              }
             }
           }
         }
@@ -165,39 +242,6 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
     } else {
       console.warn('Did not get classObj in response: ', data)
     }
-  }
-
-  protected socketOpen(url, params): SocketClient {
-    return new Promise((resolve, reject) => {
-      if (!this._socket || !this._socket.connected) {
-        const ED = require('expo-device')
-        const UA = [
-         `${ED.modelName} `,
-         `${ED.manufacturer} `,
-         `${ED.brand} (`,
-         `${ED.osName} `,
-         `${ED.osVersion}; Build/`,
-         `${ED.osBuildId};)`,
-        ]
-
-        const socket = SocketClient.connect(url, {
-          extraHeaders: { 'User-Agent': UA.join('') },
-          ...this._config.SOCKET_CONFIG,
-          ...params,
-        })
-
-        this._socket = socket
-        this.emit('connections', socket)
-        socket.on('connect', data => { this.emit('connected', data); resolve(socket) })
-        socket.on('error', data => this.emit('error', new Error(data)) && reject(data))
-        socket.on('response', data => this.handleAutoResponse(data))
-        socket.on('reconnect_attempt', data => this.emit('reconnecting', data))
-        socket.on('reconnect_failed', data => this.emit('failed', data))
-
-      } else {
-        resolve(this._socket)
-      }
-    })
   }
 
   protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
@@ -235,8 +279,9 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
           waitEvents.forEach(event => {
             this._pendingResponses[event.triggerAction] = true
-            this.once(event.triggerAction, (data) => responseHandler(event, data))
+            delete this._responseQueue[event.triggerAction]
 
+            this.once(event.triggerAction, (data) => responseHandler(event, data))
           })
 
           responseTimer = setTimeout(() => {

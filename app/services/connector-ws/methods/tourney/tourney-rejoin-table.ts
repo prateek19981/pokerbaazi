@@ -2,6 +2,7 @@ import { TourneyConnector } from '../../connector'
 
 function processReJoinTable(this: TourneyConnector, response: any) {
   const source = response.classObj
+
   const result = {
     id: this.getId('table', this.parseString(source.id)),
     roomId: this.parseInt(source.id),

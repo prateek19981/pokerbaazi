@@ -125,17 +125,15 @@ export const HomeTourneyDetailsModel = types
       }),
 
       observeTable: flow(function*(tableId?: string) {
-
         const tables = self.tableList
           .filter(table => tableId ? (table.tableId === tableId) : (table.playerCount > 0))
           .filter(table => table !== null)
 
         if (tables.length) {
-
-          const table = tables[Math.floor(Math.random() * tables.length)]
+          const table = tableId ? tables[0] : tables[Math.floor(Math.random() * tables.length)]
           const tableInfo = yield self.env.tourneyConnector.spectateTable(table.tableId, 2)
-          // FIXME: Needs to be checked 'serverURL' from 'tableInfo'.
           const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
+
           if (maxPlayers && maxPlayers <= 8) {
             return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
           } else {

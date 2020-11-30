@@ -1,8 +1,21 @@
 import { TourneyConnector } from '@services'
 
 function processSpectateTable(this: TourneyConnector, response: any) {
-  // FIXME : Needs to be add processing logic.
-  this.fireEvent('tourney-spectate-table', response)
+  const source = response.classObj
+
+  const result = {
+    id: this.getId('table', this.parseString(source.id)),
+    roomId: this.parseInt(source.id),
+    serverId: this.parseInt(source.serverId),
+    tourneyId: this.parseInt(source.tournamentId),
+    gameType: this.parseInt(source.gameType),
+    lobbyId: this.parseInt(source.lobbyId),
+    serverUrl: this.parseString(source.serverURL),
+    gameId: this.parseInt(source.gameId),
+    maxPlayers: this.parseInt(source.maxPlayers)
+  }
+
+  return result
 }
 
 async function spectateTable(this: TourneyConnector, tableId, gameType) {
@@ -20,7 +33,7 @@ async function spectateTable(this: TourneyConnector, tableId, gameType) {
     }
   )
 
-  processSpectateTable.call(this, response.classObj)
+  return processSpectateTable.call(this, response)
 }
 
 export default {

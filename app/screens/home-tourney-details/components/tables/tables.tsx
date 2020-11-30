@@ -41,7 +41,9 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     const isEmptyTable = item.status === 0
     return (
       <View style={styles.ItemContainer}>
-        <CardView isTouchable={!isEmptyTable} style={[styles.ItemContentContainer, { opacity: isEmptyTable ? 0.6 : 1 }]} onPress={() => onTablePress(item)}>
+        <CardView isTouchable={!isEmptyTable}
+          style={[styles.ItemContentContainer, { opacity: isEmptyTable ? 0.6 : 1 }]}
+          onPress={() => onTablePress(item)}>
           <View style={styles.FirstItemOfRow}>
             <TableNumbericon style={styles.FirstItemOfRowIcon} />
             <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>
