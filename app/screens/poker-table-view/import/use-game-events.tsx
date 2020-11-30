@@ -27,7 +27,7 @@ export const useGameEvents = (table, points, blocks) => {
     const time = params.timestamp > 0 ? Date.now() - params.timestamp : null
 
     // QUEUED EVENTS FROM THE MODEL:
-    console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
+    // console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
 
     if (type === 'table-init') {
 

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, StatusBar, TouchableOpacity, View, Text, Image } from 'react-native'
+import { Alert, TouchableOpacity, View, Text, Image } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -20,7 +20,7 @@ import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-h
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
 import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
-import { GameBlocker, GAME_BLOCKER_CONFIG, FADE_DURATION } from '@components'
+import { StatusBar, GameBlocker, GAME_BLOCKER_CONFIG, FADE_DURATION } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableTabs } from './poker-table-tabs'
 
@@ -210,7 +210,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   return (
     <View style={styles.Container}>
 
-      <StatusBar hidden={true} />
+      <StatusBar barStyle={'light-content'} translucent={true} animated={false} hidden={true}/>
 
       {canRender && <>
 

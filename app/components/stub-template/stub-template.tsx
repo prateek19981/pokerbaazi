@@ -1,5 +1,5 @@
 import React from 'react'
-import { StatusBar, TouchableOpacity, View } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
 import { StubTemplateProps } from './stub-template.props'
 import { styles } from './stub-template.styles'
 import { Button } from 'react-native-elements'
@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { Device } from '@utils'
 import { ScreenHeader } from '../screen-header/screen-header'
 import { colors } from '@theme'
+import { StatusBar } from './../status-bar/status-bar'
 
 // FIXME: Known problems:
 //
@@ -66,17 +67,7 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
         showUserAvatar={true}
         avatarImage={authDetails.avatarImage}
       />
-      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04} />
-
-      {/* <StatusBar */}
-      {/*  // animated={true} */}
-      {/*  // hidden={barStyle === null} */}
-      {/*  showHideTransition={'slide'} */}
-      {/*  barStyle={barStyle} */}
-      {/*  backgroundColor={colors.palette.blue04} */}
-      {/*  translucent={true} */}
-      {/*  networkActivityIndicatorVisible={true} */}
-      {/* /> */}
+      <StatusBar barStyle={'light-content'} translucent={true}/>
 
       <View style={styles.Contents}>
         {screenLinks &&

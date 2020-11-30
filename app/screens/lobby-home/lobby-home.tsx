@@ -1,9 +1,9 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
-import { Animated, InteractionManager, StatusBar, TouchableOpacity, View, Text } from 'react-native'
+import { Animated, InteractionManager, TouchableOpacity, View, Text } from 'react-native'
 import Svg, { Ellipse } from 'react-native-svg'
 import { DrawerActions, TabActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
 
-import { CardView, Carousel, IconHeader, Pagination, ScreenHeader } from '../../components'
+import { CardView, Carousel, IconHeader, Pagination, ScreenHeader, StatusBar } from '../../components'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
@@ -149,7 +149,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         showUserAvatar={true}
         avatarImage={authDetails.avatarImage}
       />
-      <StatusBar barStyle="light-content" translucent={true} backgroundColor={colors.palette.blue04}/>
       <CardView
         style={[
           styles.Card,

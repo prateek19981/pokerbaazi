@@ -6,7 +6,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StatusBar,
   Text,
   TouchableOpacity,
   View,
@@ -16,7 +15,7 @@ import { styles } from './guest-login-password.styles'
 import { Device, RootNavigation, validate } from '@utils'
 import { useStores } from '@models'
 import { Button } from 'react-native-elements'
-import { BetterInput, CardView } from '../../components'
+import { StatusBar, BetterInput, CardView } from '../../components'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { ScreenHeader } from '@components'
 import { SafeAreaView } from 'react-native-safe-area-context'

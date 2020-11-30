@@ -5,7 +5,6 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  StatusBar,
   Text,
   TouchableOpacity,
   View,
@@ -19,7 +18,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './guest-login-username.styles'
 import { Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
-import { BetterInput, CardView, ScreenHeader } from '@components'
+import { StatusBar, BetterInput, CardView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
