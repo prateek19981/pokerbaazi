@@ -97,10 +97,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     (async () => {
 
-      // 00 - If autoConnect is false, do nothing
-      if (!table.autoConnect) {
+      // 00 - If isReconnecting is false, do nothing
+      if (table.isReconnecting) {
 
-        console.log('PokerTableView - 00 - AutoConnect is false - do nothing, roomId: ', table.roomId)
+        console.log('PokerTableView - 00 - isReconnecting is false - do nothing, roomId: ', table.roomId)
 
       }
 
@@ -173,7 +173,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     })()
 
-  }, [store.isAppMinimized, table.autoConnect, table.connected, table.initialized, table.pointsReady, table.spawnBlocks])
+  }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.spawnBlocks])
 
   return (
     <View style={styles.Container}>

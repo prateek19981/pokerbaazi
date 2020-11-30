@@ -134,7 +134,9 @@ const authSessionActions = (self) => ({
           // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
           // What about using REST API for the same?
           self.env.lobbyConnector.removeAllListeners('error')
+          self.env.lobbyConnector.removeAllListeners('connect_error')
           self.env.lobbyConnector.on('error', data => self.eject())
+          self.env.lobbyConnector.on('connect_error', () => self.eject())
           const result = yield self.env.lobbyConnector.connect()
         } catch (err) {
           self.env.lobbyConnector && self.env.lobbyConnector.disconnect()

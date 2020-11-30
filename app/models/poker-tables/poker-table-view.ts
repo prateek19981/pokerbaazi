@@ -10,11 +10,10 @@ const EVENT_EXEC_TIMEOUT = 5000
 
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
-  CONNECTIONS = 1,
-  RECONNECTING = 2,
-  CANNOT_CONNECT = 3,
-  CONNECTED = 4,
-  ERROR = 5,
+  RECONNECTING = 1,
+  CANNOT_CONNECT = 2,
+  CONNECTED = 3,
+  ERROR = 4,
 }
 
 const PokerTableEventModel = types.model({
@@ -161,7 +160,6 @@ const pokerTableInitState = (self) => ({
   willDestroy: false,
   forceActive: false,
 
-  autoConnect: true,
   connectStatus: -1,
 
   initialized: false,
@@ -360,38 +358,29 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('connected', () => {
       if (isAlive(self)) {
         self.setInitialized(false)
-        self.setAutoConnect(true)
         self.setConnectStatus(CONNECT_STATUS.CONNECTED)
       }
     })
 
     self.connector.on('reconnecting', () => {
       if (isAlive(self)) {
-        self.setInitialized(false)
-        self.setAutoConnect(false)
         self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
       }
     })
     self.connector.on('disconnect', () => {
       if (isAlive(self)) {
-        self.setInitialized(false)
-        self.setAutoConnect(false)
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
       }
     })
 
     self.connector.on('failed', () => {
       if (isAlive(self)) {
-        self.setInitialized(false)
-        self.setAutoConnect(false)
         self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
       }
     })
 
     self.connector.on('error', () => {
       if (isAlive(self)) {
-        self.setAutoConnect(false)
-        self.setInitialized(false)
         self.setConnectStatus(CONNECT_STATUS.ERROR)
       }
     })
@@ -614,9 +603,6 @@ const pokerTableEventQueue = (self) => ({
 })
 
 const pokerTableSetActions = (self) => ({
-  setAutoConnect: (value: boolean) => {
-    if (self.autoConnect !== value) self.autoConnect = value
-  },
 
   setConnectStatus: (value: number) => {
     if (self.connectStatus !== value) self.connectStatus = value
@@ -784,7 +770,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isReconnecting() {
-    return self.connectStatus === CONNECT_STATUS.RECONNECTING
+    return self.connectStatus === CONNECT_STATUS.RECONNECTING || self.connectStatus === CONNECT_STATUS.DISCONNECT
   },
 
   get isCannotConnect() {

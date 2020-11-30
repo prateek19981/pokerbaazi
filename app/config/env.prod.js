@@ -17,6 +17,13 @@ module.exports = {
     // reconnectionDelayMax: 0,
     // randomizationFactor: 0,
   },
+  TABLE_SOCKET_CONFIG: {
+    reconnection: true,
+    timeout: 5000,
+    reconnectionAttempts: Infinity,
+    reconnectionDelay: 1000,
+    reconnectionDelayMax: 5000,
+  },
 
   // Old connector
   OLD_LOBBY: 'wss://prodmain.pokerbaazi.com:80',

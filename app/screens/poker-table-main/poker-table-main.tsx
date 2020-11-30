@@ -130,9 +130,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   )
 
   const onReconnect = useCallback(() => {
-    store.PokerTables.openTables.map((table) => {
-      table.setAutoConnect(true)
-    })
+    store.PokerTables.openTables.map((table) => table.connect())
   }, [store.PokerTables.openTable])
 
   const onGoBack = useCallback(() => {
