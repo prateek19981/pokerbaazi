@@ -51,6 +51,11 @@ export const addKLCToNumber = (value, afterDot = 0) => {
 
 export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = false, forceRound = false) => {
   try {
+    let negativeFlag = false
+    if (value < 0) {
+      negativeFlag = true
+      value = value * -1
+    }
     if (forceRound) value = Math.floor(value)
     let finalValue = value
     if (isNumber(value)) {
@@ -62,6 +67,7 @@ export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = f
       else if (digitCount === 4) finalValue = forceKLC ? addKLCToNumber(roundedValue) : addCommasToNumber(roundedValue)
       else finalValue = forceComma ? addCommasToNumber(roundedValue) : addKLCToNumber(roundedValue)
     }
+    if (negativeFlag) return "-" + finalValue
     return finalValue
   } catch (e) {
     console.error('Exception in converting number to a readable format.', e)
