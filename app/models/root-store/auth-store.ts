@@ -4,7 +4,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { Storage, RootNavigation } from '@utils'
 import { RootStore } from '@models'
 import { AppState, AppStateStatus } from 'react-native'
-import { config } from '@config' // config.AUTH_METHOD === 'old' ? ... : ...
+import { config } from '@config'
 
 interface InterfaceUserData {
   userId: string
@@ -199,7 +199,7 @@ const authSessionActions = (self) => ({
       self.autoLogout = autoLogout
       self.isVerified = true
     }
-  })
+  }),
 
 })
 

@@ -6,7 +6,6 @@ import { styles } from './block-winner.styles'
 import { createAnimatedComponentFrowardingRef, convertNumberToCommasKLC, Device, hash, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
 import AnimatedMath from 'react-native-animated-math'
 import images from './block-winner.images'
-// eslint-disable-next-line import/no-duplicates
 
 const DEFAULT_PARTICLE_COUNT = 10
 

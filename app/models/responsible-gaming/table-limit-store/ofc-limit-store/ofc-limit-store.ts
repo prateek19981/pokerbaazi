@@ -1,0 +1,117 @@
+import { types, getRoot, getParent, flow } from 'mobx-state-tree'
+
+import { Api } from '../../../../services/account-api/network/api'
+import { TableLimitStoreType } from '../index'
+import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
+import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../../../constants'
+
+const transKey = 'message.responsibleGaming.OFCLimit'
+
+const options = types.model('options', {
+  label: types.string,
+  value: types.string,
+})
+
+const OFCLimitStore = types
+  .model('OFCLimitStore', {
+    ofcLimitOptionList: types.array(options),
+    defaultOption: options,
+    selectedOption: options,
+    updatedDate: types.string,
+    snackbars: types.map(SnackbarModel),
+    dialogs: types.map(DialogModel),
+  })
+  .volatile(() => ({
+    daysForCooldown: 7,
+    isLoading: false,
+  })).views(self => ({
+    get isCooldownPeriod() {
+      return cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
+    }
+  }))
+  .actions((self) => {
+    const showDialog = (screenId: string, status: string, header?: string, message?: string) => {
+      self.dialogs.put({ id: screenId, status, header, message })
+    }
+
+    const hideDialog = (screenId: string) => {
+      self.dialogs.delete(screenId)
+    }
+
+    const updateOFCLimitData = (pokerStoreData) => {
+      const { defaultOption, options, updatedDate } = pokerStoreData
+      const isOptionSelected = defaultOption.length > 0
+      const selectedOption = isOptionSelected
+        ? options.find((item) => item.value === defaultOption)
+        : { label: '', value: '' }
+      self.defaultOption = selectedOption
+      self.selectedOption = selectedOption
+      self.ofcLimitOptionList = options
+      self.updatedDate = updatedDate
+    }
+
+    const updateSelectedOption = (screenId: string, value) => {
+      const selectedOptionIndex = self.ofcLimitOptionList.findIndex(
+        (element) => element.value === self.defaultOption.value,
+      )
+      const isNextValueSelected =
+        self.ofcLimitOptionList[selectedOptionIndex + 1].value === value.value
+      const isUserInCooldown =
+        cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
+      if (selectedOptionIndex !== -1 && isNextValueSelected && isUserInCooldown) {
+        // showDialog(screenId, DIALOG_STATE.FAILURE)
+      } else {
+        self.selectedOption = value
+      }
+    }
+
+    const onCancelClick = () => {
+      const { value = '', label = '' } = self.defaultOption
+      self.selectedOption = { label, value }
+    }
+
+    const postOFCLimitData = flow(function* (screenId: string) {
+      const transKey = 'message.responsibleGaming.OFCLimit'
+      const updatedSelectedValue = {
+        'ofc_table_limit': self.selectedOption.value,
+      }
+      self.isLoading = true
+      // self.snackbars.put({ id: screenId, status: RequestStatusEnum.PENDING, error: '' })
+      try {
+        const { msg } = yield Api.putResponsibleGamingData(updatedSelectedValue)
+        const { response } = msg
+        const { data } = response
+        const { update_status: status } = data
+        self.isLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        // showDialog(screenId, status)
+        // rootStore.responsibleGamingStore.tableLimitStore.getTableLimitData()
+      } catch (error) {
+        self.isLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        // showDialog(screenId, DIALOG_STATE.FAILURE)
+        yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)
+      }
+    })
+
+    const clearRequests = () => {
+      self.snackbars.clear()
+    }
+
+    const removeRequest = (id: string) => {
+      self.snackbars.delete(id)
+    }
+
+    return {
+      postOFCLimitData,
+      updateOFCLimitData,
+      updateSelectedOption,
+      onCancelClick,
+      showDialog,
+      hideDialog,
+      clearRequests,
+      removeRequest
+    }
+  })
+
+export default OFCLimitStore

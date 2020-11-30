@@ -1,0 +1,68 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+
+export const styles = StyleSheet.create({
+  CardView: {
+    paddingHorizontal: 14,
+    paddingTop: 10,
+    paddingBottom: 20,
+    marginHorizontal: 15,
+    marginTop: 11
+  } as ViewStyle,
+
+  InputContainerText: {
+    // borderWidth:1, borderColor: 'red',
+  } as ViewStyle,
+
+  InputContainerStyle: {
+    // borderWidth:1, borderColor: 'red',
+    margin: 0,
+  } as ViewStyle,
+
+  Button: {
+    backgroundColor: colors.palette.green22,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 50,
+    marginTop: 28,
+    marginBottom: 13
+  } as ViewStyle,
+
+  ButtonText: {
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    lineHeight: 23,
+    color: colors.palette.white
+  } as TextStyle,
+
+  FooterText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.greyB3,
+    textAlign: 'center'
+  } as TextStyle,
+
+  TermsText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.red56,
+    textAlign: 'center'
+  } as ViewStyle,
+
+  ViewContainer: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyBF,
+    paddingVertical: 5,
+    marginBottom: 1
+  } as ViewStyle,
+
+  PlaceholderText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.darkGrey
+  } as TextStyle
+})

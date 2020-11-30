@@ -39,9 +39,9 @@ export type GeneralApiProblem =
   | { kind: 'bad-data' }
 
 /**
- * Attempts to get a common cause of problems from an api response.
+ * Attempts to get a common cause of problems from an account-api-invokes response.
  *
- * @param response The api response.
+ * @param response The account-api-invokes response.
  */
 export function getGeneralApiProblem(response: ApiResponse<any>): GeneralApiProblem | void {
   switch (response.problem) {

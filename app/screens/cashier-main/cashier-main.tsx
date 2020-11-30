@@ -1,11 +1,11 @@
 import * as React from 'react'
-import { useCallback, useState } from 'react'
+import { useCallback, useState, useEffect } from 'react'
 import { Animated, Easing, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 
-import { CardView } from '../../components'
+import { CardView, InfoButton, LoadProgress } from '../../components'
 
 import { useStores } from '@models'
 
@@ -13,6 +13,8 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useNavigation } from '@react-navigation/native'
 import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
 import { Alert } from './component/alert/alert'
+import { convertNumberToCommasKLC } from '@utils'
+import { observer } from 'mobx-react-lite'
 
 const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
 const info = require('./assets/info.png')
@@ -22,7 +24,7 @@ export interface CashierMain {}
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
-export const CashierMain: React.FunctionComponent<CashierMain> = () => {
+export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => {
   const [value, onChangeText] = useState('')
   const [isAlertVisible, setAlertVisibility] = useState(false)
   let [isFieldActive, setIsFieldActive] = useState(false)
@@ -38,6 +40,11 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
 
   const showAlert = useCallback(() => {
     setAlertVisibility(true)
+  }, [])
+
+  useEffect(() => {
+    store.CashierStore.getCashierData("CashierMain")
+    // store.CommonStore.LockedAmountStore.getLockedAmountDetails("CashierMain.GetLockedAmountDetails")
   }, [])
 
   const handleFocus = () => {
@@ -77,6 +84,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   }
 
   const cashBalanceCard = () => {
+    const { CashierStore } = store
     return (
       <>
         <View style={styles.CashBalanceHeader}>
@@ -84,7 +92,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
             <Text style={styles.StaticText}>Cash Balance</Text>
           </View>
           <View style={styles.CashBalanceValue}>
-            <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
+            <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.totalBalance, false, true)}</Text>
           </View>
         </View>
         <CardView style={styles.CardView}>
@@ -99,7 +107,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
                 <TouchableOpacity onPress={showAlert}>
                   <Image
                     style={styles.InfoIcon}
-                    source={chip}
+                    source={info}
                   />
                 </TouchableOpacity>
                 <TouchableOpacity
@@ -113,7 +121,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
                 </TouchableOpacity>
               </View>
               <View>
-                <Text style={styles.AmountText}>{'\u20B9'}25,568</Text>
+                <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.withdrawableAmount, false, true)}</Text>
               </View>
             </View>
           </View>
@@ -131,7 +139,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
                 />
               </View>
               <View>
-                <Text style={styles.AmountText}>{'\u20B9'}4,500</Text>
+                <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.bonus, false, true)}</Text>
               </View>
             </View>
           </View>
@@ -216,6 +224,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
   }
 
   const otherBalancesCard = () => {
+    const { CashierStore } = store
     return (
       <>
         <View style={styles.CashBalanceHeader}>
@@ -236,18 +245,14 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
                   style={styles.InfoIcon}
                   source={info}
                 />
-                <View style={styles.VerifyButton}>
-                  <Text style={styles.VerifyNowText}>
-                    CLAIM
-                  </Text>
-                </View>
+                <InfoButton onPress={() => {}} label={'CLAIM'}/>
               </View>
               <View>
-                <Text style={styles.AmountText}>{'\u20B9'}25,568</Text>
+                <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.practiceChips, false, true)}</Text>
               </View>
             </View>
           </View>
-          <View style={styles.CardViewContentContainer}>
+          <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
                 <Image
@@ -259,14 +264,28 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
                   style={styles.InfoIcon}
                   source={info}
                 />
-                <View style={styles.VerifyButton}>
-                  <Text style={styles.VerifyNowText}>
-                    STORE
-                  </Text>
-                </View>
+                <InfoButton onPress={() => {}} label={'STORE'}/>
               </View>
               <View>
-                <Text style={styles.AmountText}>{'\u20B9'}25,568</Text>
+                <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.rewardPoints, false, true)}</Text>
+              </View>
+            </View>
+          </View>
+          <View style={styles.CardViewContentContainer}>
+            <View style={styles.CardViewContent}>
+              <View style={styles.LeftColumn}>
+                <Image
+                  style={styles.ChipIcon}
+                  source={chip}
+                />
+                <Text style={styles.ContentText}>Locked Amount</Text>
+                <Image
+                  style={styles.InfoIcon}
+                  source={info}
+                />
+              </View>
+              <View>
+                <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.lockedAmount, false, true)}</Text>
               </View>
             </View>
           </View>
@@ -322,13 +341,13 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
 
   const responsibleGamingCard = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('ResponsibleGaming')}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <LockIcon style={styles.CardIconOffset} />
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>Responsible Gaming</Text>
-              <Text style={styles.OtherGreySubText}>Responsible Gaming</Text>
+              <Text style={styles.OtherGreySubText}>Deposit Limits, Game Restrictions</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
@@ -356,22 +375,26 @@ export const CashierMain: React.FunctionComponent<CashierMain> = () => {
         rightComponent={renderRightHeaderComponent()}
         title={'Cashier'}
       />
-      <ScrollView style={styles.ContentContainer}>
-        {cashBalanceCard()}
-        {commissionBalanceCard()}
-        {otherBalancesCard()}
-        <View style={styles.CardsContainer}>
-          <View style={styles.CashBalanceHeader}>
-            <View style={styles.CashBalanceTitle}>
-              <Text style={styles.StaticText}>Other Balances</Text>
+      {store.CashierStore.isLoading ? (
+        <LoadProgress visible={true} />
+      ) : (
+        <ScrollView style={styles.ContentContainer}>
+          {cashBalanceCard()}
+          {/* {commissionBalanceCard()} */}
+          {otherBalancesCard()}
+          <View style={styles.CardsContainer}>
+            <View style={styles.CashBalanceHeader}>
+              <View style={styles.CashBalanceTitle}>
+                <Text style={styles.StaticText}>Others</Text>
+              </View>
             </View>
+            {myTransactionsCard()}
+            {offersAndPromotionsCard()}
+            {responsibleGamingCard()}
           </View>
-          {myTransactionsCard()}
-          {offersAndPromotionsCard()}
-          {/* {responsibleGamingCard()} */}
-        </View>
-        <View style={styles.PaddingBottom} />
-      </ScrollView>
+          <View style={styles.PaddingBottom} />
+        </ScrollView>
+      )}
     </View>
   )
-}
+})

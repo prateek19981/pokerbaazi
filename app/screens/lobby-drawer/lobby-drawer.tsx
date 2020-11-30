@@ -57,7 +57,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       <Divider style={styles.Divider}/>
 
       <ScrollView {...props}>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-my-profile'} size={20}/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen('MyInfo')} style={styles.Button}><Icon name={'lobby-drawer-my-profile'} size={20}/><Text
           style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
           style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>

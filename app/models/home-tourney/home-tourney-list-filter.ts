@@ -1,5 +1,5 @@
 import { Instance, types } from 'mobx-state-tree'
-import { tourneyStatus, tourneyType } from '../constants'
+import { TourneyStatus, TourneyType } from '../constants'
 import { checkUpcomingTorney } from '../../utils/date'
 import merge from 'lodash/merge'
 
@@ -238,11 +238,11 @@ export const HomeTourneyFilterModel = types
       }
 
       return (
-        (self.category.lateRegistration && item.status === tourneyStatus.lateRegistration) ||
+        (self.category.lateRegistration && item.status === TourneyStatus.lateRegistration) ||
         (self.category.upcoming && checkUpcomingTorney(item)) ||
-        (self.category.started && item.status === tourneyStatus.started) ||
-        (self.category.finished && item.status === tourneyStatus.finished) ||
-        (self.category.hideSatellites && item.type === tourneyType.satellite)
+        (self.category.started && item.status === TourneyStatus.started) ||
+        (self.category.finished && item.status === TourneyStatus.finished) ||
+        (self.category.hideSatellites && item.type === TourneyType.satellite)
       )
     },
 

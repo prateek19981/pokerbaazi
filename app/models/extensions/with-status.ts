@@ -3,7 +3,7 @@ import { IObservableValue, observable } from 'mobx'
 export type StatusType = 'idle' | 'pending' | 'done' | 'error'
 
 /**
- * Adds a status field to the model often for tracking api access.
+ * Adds a status field to the model often for tracking account-api-invokes access.
  *
  * This property is a string which can be observed, but will not
  * participate in any serialization.

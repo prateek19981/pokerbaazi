@@ -1,0 +1,175 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+
+export const styles = StyleSheet.create({
+  MainContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.greyF2,
+  } as ViewStyle,
+
+  FullFlex: {
+    flex: 1
+  } as ViewStyle,
+
+  RowCenter: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  Container: {
+    justifyContent: 'center',
+    marginTop: 15,
+  } as ViewStyle,
+
+  UpperInnerContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 18,
+    paddingHorizontal: 18,
+  } as ViewStyle,
+
+  LimitButton: {
+    height: 36,
+    borderRadius: 6,
+    borderWidth: 1,
+    paddingHorizontal: 8,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  IncreaseLimit: {
+    borderColor: colors.palette.green22
+  } as ViewStyle,
+
+  DecreaeLimit: {
+    borderColor: colors.palette.redD5
+  } as ViewStyle,
+
+  HaederText: {
+    fontSize: 16,
+    lineHeight: 23,
+    fontFamily: fonts.regular,
+    color: colors.palette.black933,
+    marginRight: 8,
+  } as TextStyle,
+
+  LimitText: {
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  IncreaseLimitText: {
+    color: colors.palette.green22
+  } as TextStyle,
+
+  Rotate180: { transform: [{ rotate: '180deg' }] } as ViewStyle,
+
+  ScrollView: {
+    marginBottom: 40,
+    padding: 2,
+  } as ViewStyle,
+
+  DecreaeLimitText: {
+    color: colors.palette.redD5
+  } as TextStyle,
+
+  BazeCareText: {
+    color: colors.palette.blue67,
+    marginLeft: 9
+  } as TextStyle,
+
+  InputContainerText: {
+    fontSize: 18,
+    fontFamily: fonts.regular,
+    color: colors.palette.darkGrey,
+    textAlign: 'right'
+  } as TextStyle,
+
+  InputContainerStyle: {
+    minWidth: 70,
+    margin: 10
+  } as TextStyle,
+
+  TextInputView: {
+    alignContent: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  CardHeaderText: {
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.palette.black933,
+    marginBottom: 4
+  } as TextStyle,
+
+  CardWraper: {
+    paddingHorizontal: 18,
+  } as ViewStyle,
+
+  CardInner: {
+    marginBottom: 18,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingTop: 14,
+    paddingLeft: 10,
+    paddingRight: 13,
+  } as ViewStyle,
+
+  CardItemContainer: {
+    marginBottom: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%'
+  } as ViewStyle,
+
+  TransText: {
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    color: colors.palette.darkGrey
+  } as TextStyle,
+
+  DescText: {
+    fontSize: 10,
+    lineHeight: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey90
+  } as TextStyle,
+
+  ButtonContainer: {
+    height: 40,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 18,
+    backgroundColor: colors.palette.blue04
+  } as ViewStyle,
+
+  ButtonText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    fontSize: 16
+  } as TextStyle,
+
+  FooterText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.greyB3,
+    textAlign: 'center',
+    paddingHorizontal: 16,
+    paddingTop: 10
+  } as TextStyle,
+
+  TermsText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.red56,
+    textAlign: 'center'
+  } as TextStyle,
+})

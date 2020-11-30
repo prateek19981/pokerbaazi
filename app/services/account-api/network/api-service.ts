@@ -1,0 +1,233 @@
+import axios from 'axios'
+import { getStore } from '../../../models/root-store/init-store'
+import { getGeneralApiProblem } from './api-problem'
+
+import * as ApiConstants from './api-constants'
+
+const responseTransformer = (res, transformResponse) => {
+  if (typeof res === 'string' || res instanceof String) {
+    res = JSON.parse(`${res}`)
+  }
+  let transformedResponse = (transformResponse && res.status === 'success') ? transformResponse(res) : res
+  if (typeof transformedResponse === 'string' || transformedResponse instanceof String) {
+    transformedResponse = JSON.parse(`${transformedResponse}`)
+  }
+  return res.status === 'success' ? { ...transformedResponse, status: res.status } : transformedResponse
+}
+
+class ApiService {
+  /**
+   *
+   *
+   * @static
+   * @type {APIService}
+   * @memberof ApiService
+   */
+  static instance: ApiService
+
+  /**
+   *
+   *
+   * @type {*}
+   * @memberof ApiService
+   */
+  axiosClient
+
+  /**
+   *
+   */
+  constructor(authToken) {
+    ApiConstants.API_CONFIG.headers.common.Authorization = authToken
+    this.axiosClient = axios.create(ApiConstants.API_CONFIG)
+    this.configureInterceptors()
+  }
+
+  /**
+   *
+   *
+   * @static
+   * @memberof ApiService
+   */
+  static getInstance = () => {
+    if (!ApiService.instance) {
+      const rootStore = getStore()
+      const { userId } = rootStore.AuthDetails
+      const authToken = `Bearer ${userId}`
+      ApiService.instance = new ApiService(authToken)
+    }
+    return ApiService.instance
+  }
+
+  /**
+   * Updates the auth token
+   */
+  updateAuthToken = (token: string) => {
+    this.axiosClient.defaults.headers.common.Authorization = token
+  }
+
+  /**
+   *
+   * To handle request
+   * @memberof ApiService
+   */
+  requestHandler = (request) => {
+    return request
+  }
+
+  /**
+   *
+   * To handle error
+   * @memberof ApiService
+   */
+  errorHandler = (error) => {
+    return getGeneralApiProblem(error)
+  }
+
+  /**
+   *
+   * To handle success
+   * @memberof ApiService
+   */
+  successHandler = (response) => {
+    let { data, statusText } = response
+
+    /**
+     * data is coming as a string so used JSON.parse
+     */
+
+    if (typeof data === 'string' || data instanceof String) {
+      data = JSON.parse(`${data}`)
+    }
+
+    if (statusText === 'OK') {
+      response.kind = ApiConstants.API_OK
+      return { ...response, data }
+    }
+    if (data && data.status === 'success') {
+      delete data.status
+      response.kind = ApiConstants.API_OK
+      return { ...response, data }
+    } else {
+      return this.errorHandler(data)
+    }
+  }
+
+  /**
+   *
+   * Setup interceptor
+   * @memberof ApiService
+   */
+  configureInterceptors = () => {
+    this.axiosClient.interceptors.request.use((request) => this.requestHandler(request))
+
+    this.axiosClient.interceptors.response.use(
+      (response) => this.successHandler(response),
+      (error) => this.errorHandler(error),
+    )
+  }
+
+  /**
+   *
+   * GET request method
+   * @memberof ApiService
+   */
+  get = async (
+    apiPath: string,
+    baseURL?: string,
+    transformResponse?: Function,
+    transformRequest?: Function,
+  ) => {
+    return await this.axiosClient
+      .get(apiPath, {
+        baseURL,
+        transformRequest: [
+          (data, headers) => {
+            return transformRequest ? transformRequest(data, headers) : data
+          },
+        ],
+        transformResponse: (res) => {
+          // Do your own parsing here if needed ie JSON.parse(res);
+          // return transformResponse ? transformResponse(res) : res
+          if (transformResponse) {
+            const transformedResponse = transformResponse(res)
+            return { ...transformedResponse, status: res.status }
+          } else {
+            return res
+          }
+        },
+        responseType: ApiConstants.API_RESPONSE_TYPE,
+        /*
+            validateStatus returns the response in case of error
+        */
+        validateStatus: () => {
+          return true
+        },
+      })
+      .then((response) => {
+        return response
+      })
+  }
+
+  /**
+   *
+   * DELETE request method
+   * @memberof ApiService
+   */
+  delete = async (apiPath: string) => {
+    return await this.axiosClient.delete(apiPath).then((response) => response)
+  }
+
+  /**
+   *
+   * POST request method
+   * @memberof ApiService
+   */
+  post = async (
+    apiPath: string,
+    payload: Record<string, any>,
+    baseURL?: string,
+    transformResponse?: Function,
+    transformRequest?: Function,
+  ) => {
+    return await this.axiosClient
+      .post(apiPath, JSON.stringify(payload), {
+        baseURL,
+        headers: this.axiosClient.defaults.headers.common,
+        transformRequest: [
+          (data) => {
+            return transformRequest ? transformRequest(data) : data
+          },
+        ],
+        transformResponse: (res) => (responseTransformer(res, transformResponse)),
+        /*
+            validateStatus returns the response in case of error
+        */
+        validateStatus: () => {
+          return true
+        },
+      })
+      .then((response) => response)
+  }
+
+  /**
+   *
+   * PUT request method
+   * @memberof ApiService
+   */
+  put = async (apiPath: string, payload: Record<string, any>, baseURL?: string) => {
+    return await this.axiosClient
+      .put(apiPath, JSON.stringify(payload), { baseURL, headers: this.axiosClient.defaults.headers.common })
+      .then((response) => response)
+  }
+
+  /**
+   *
+   * PATCH request method
+   * @memberof ApiService
+   */
+  patch = async (apiPath: string, payload: Record<string, any>) => {
+    return await this.axiosClient.patch(apiPath, payload).then((response) => response)
+  }
+}
+
+export default ApiService

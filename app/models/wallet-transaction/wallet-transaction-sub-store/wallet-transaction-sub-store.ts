@@ -1,0 +1,155 @@
+import { flow, types } from 'mobx-state-tree'
+import { get } from 'lodash'
+
+import { Api } from '../../../services/account-api/network/api'
+import { TransactionData, TransactionDataType } from '../wallet-transaction-data-store'
+
+import { WALLET_TRANSACTION_CONSTANTS } from '../../../services/account-api/constants'
+import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../../constants'
+
+const TransactionSubTypes = types
+  .model('TransactionSubTypes', {
+    apiKey: types.string,
+    id: types.number,
+    limit: types.number,
+    offset: types.number,
+    totalPages: types.number,
+    transData: types.array(TransactionData),
+    transKey: types.string,
+    snackbars: types.map(SnackbarModel),
+    dialogs: types.map(DialogModel),
+  })
+  .volatile(() => ({
+    isWalletTransactionLoading: false,
+    isRevertWalletTransactionLoading: false,
+
+  }))
+  .actions((self) => {
+    // resets the offset
+    const resetOffset = () => {
+      self.offset = WALLET_TRANSACTION_CONSTANTS.DEFAULT_OFFSET
+    }
+
+    const showDialog = (screenId: string, status: string, header?: string, message?: string) => {
+      self.dialogs.put({ id: screenId, status, header, message })
+    }
+
+    const hideDialog = (screenId: string) => {
+      self.dialogs.delete(screenId)
+    }
+
+    // formats the account-api-invokes response
+    const getTransformedData = (list = []) => {
+      const dataList: Array<TransactionDataType> = []
+      list.forEach((item) => {
+        /* eslint-disable */
+        const {
+          amount = '',
+          balance = '',
+          date = '',
+          status = '',
+          sub_type = '',
+          txn_id = '',
+        } = item
+        const formattedQuestion: TransactionDataType = {
+          amount: JSON.parse(amount),
+          balance: JSON.parse(balance),
+          date,
+          status,
+          subType: sub_type,
+          transId: txn_id,
+        }
+        dataList.push(formattedQuestion)
+      })
+      return dataList
+    }
+
+    const reset = () => {
+      const data: any = []
+      self.transData = data
+    }
+
+    const updateLimit = (limit: number) => {
+      self.limit = limit
+    }
+
+    const updateOffset = (offset: number) => {
+      self.offset = self.offset + offset
+    }
+
+    const fetchData = flow(function* (screenId: string, transactionType, offset) {
+      const type = transactionType
+      const subType = self.apiKey
+      self.offset = self.offset + offset
+      self.limit = WALLET_TRANSACTION_CONSTANTS.DEFAULT_LIMIT
+      self.isWalletTransactionLoading = true
+      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      const params = [
+        { key: 'offset', value: self.offset },
+        { key: 'limit', value: self.limit },
+        { key: 'transaction_type', value: type },
+        { key: 'transaction_sub_type', value: subType },
+      ]
+      try {
+        const { msg } = yield Api.getWalletTransaction(params)
+        const { response } = msg
+        const { data } = response
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.isWalletTransactionLoading = false
+        const newData = getTransformedData(get(data, ['list'], []))
+        updateTransaData(newData)
+        updateTotalPages(get(data, ['total_records'], 0))
+      } catch (error) {
+        self.isWalletTransactionLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: 'accountApi.getWalletTransactionFailed' })
+        // console.log('account-api-invokes.getWalletTransaction.failed')
+      }
+    })
+
+    // make account-api-invokes call with different offset and limit
+    const updateTransaData = (data) => {
+      self.transData.push(...data.map((item) => TransactionData.create(item)))
+    }
+
+    const updateTotalPages = (totalPages) => {
+      self.totalPages = totalPages
+    }
+
+    // revert transaction account-api-invokes call
+    const revertTransaction = flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number) {
+      const payload = {
+        txn_id: transactionId,
+        otp: otp,
+        type: 'cash',
+      }
+      self.isRevertWalletTransactionLoading = true
+      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      try {
+        yield Api.revertWalletTransaction(payload)
+        self.isRevertWalletTransactionLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        showDialog(screenId, DialogStateEnum.UPDATED)
+        yield fetchData(screenId, transactionType, 0)
+      } catch (error) {
+        self.isRevertWalletTransactionLoading = false
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.revertWalletTransactionFailed',
+        })
+        showDialog(screenId, DialogStateEnum.FAILURE)
+      }
+    })
+
+    const clearRequests = () => {
+      self.snackbars.clear()
+    }
+
+    const removeRequest = (id: string) => {
+      self.snackbars.delete(id)
+    }
+
+    return {fetchData, revertTransaction, reset, resetOffset, clearRequests, removeRequest}
+  })
+
+export default TransactionSubTypes

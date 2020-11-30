@@ -88,7 +88,6 @@ export const Pan: React.FunctionComponent<PanScreenProps> = (props) => {
   if (verifiedPan) {
     content = (
       <CardView
-        /* eslint-disable-next-line react-native/no-color-literals */
         style={styles.VerifiedPanCardView}
       >
         <View style={styles.UnderProcessVerifiedContainer}>

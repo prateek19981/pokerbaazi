@@ -1,18 +1,20 @@
-export const cashGameVariants = {
+import { types } from 'mobx-state-tree'
+
+export const CashGameVariants = {
   '1': 'Hold\'em',
   '2': 'PLO',
   '17': '5 PLO',
   '18': 'Texas 6+',
 }
 
-export enum lobbyType {
+export enum LobbyType {
   cashGame = 1,
   tourney = 2,
   ofc = 10,
   freeTourney = 9,
 }
 
-export enum tourneyType {
+export enum TourneyType {
   // all,
   // satellite,
   // special1,
@@ -23,7 +25,7 @@ export enum tourneyType {
   special2 = 4,
 }
 
-export enum tourneyStatus {
+export enum TourneyStatus {
   upcoming = 0,
   registering,
   seating,
@@ -32,3 +34,47 @@ export enum tourneyStatus {
   cancelled,
   lateRegistration = 8,
 }
+
+export enum DialogStateEnum {
+  NONE = 'none',
+  REQUESTED = 'requested',
+  UPDATED = 'updated',
+  SUCCESS = 'success',
+  FAILURE = 'failure',
+}
+
+export const DialogStatusType = types.enumeration('DialogStatus', [
+  DialogStateEnum.NONE,
+  DialogStateEnum.REQUESTED,
+  DialogStateEnum.UPDATED,
+  DialogStateEnum.SUCCESS,
+  DialogStateEnum.FAILURE,
+])
+
+export const DialogModel = types.model('Dialog', {
+  id: types.identifier,
+  status: DialogStatusType,
+  header: types.maybeNull(types.string),
+  message: types.maybeNull(types.string),
+})
+
+export enum SnackbarStatusEnum {
+  PENDING = 'pending',
+  DONE = 'done',
+  ERROR = 'error'
+}
+
+export const SnackbarStatusType = types.enumeration('SnackbarStatus', [
+  SnackbarStatusEnum.PENDING,
+  SnackbarStatusEnum.DONE,
+  SnackbarStatusEnum.ERROR,
+])
+
+export const SnackbarModel = types.model('Snackbar', {
+  id: types.identifier,
+  status: SnackbarStatusType,
+  error: types.string,
+})
+
+export type typeOfSnackbarStatus = typeof SnackbarStatusType.Type
+export type typeOfDialogStatus = typeof DialogStatusType.Type

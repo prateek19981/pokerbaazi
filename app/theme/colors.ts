@@ -7,7 +7,7 @@ import { palette } from './palette'
  * The only roles we need to place in here are the ones that span through the app.
  *
  * If you have a specific use-case, like a spinner color.  It makes more sense to
- * put that in the <Spinner /> component.
+ * put that in the <Spinner /> assets.
  */
 export const colors = {
 

@@ -1,0 +1,43 @@
+/* eslint-disable camelcase */
+
+import ApiService from '../network/api-service'
+import { get } from 'lodash'
+
+import { BaseApiHandler, APIResult, ObjectInterface } from '../network/api-types'
+
+import { API_PATH, API_OK, API_ENDPOINTS } from '../network/api-constants'
+
+export class PostWithdrawAmount implements BaseApiHandler {
+  /**
+   * Function to invoke PUT account-api-invokes to put deposit limit data
+   */
+  async invoke(payload: ObjectInterface): Promise<APIResult> {
+    const result = await ApiService.getInstance().post(
+      API_PATH.CHANGE_WITHDRAW_CHECK,
+      payload,
+      API_ENDPOINTS.PB_API_ENDPOINT,
+      this.transformResponse,
+    )
+    const { kind = '', data = {} } = result
+    if (kind === API_OK) {
+      return { kind, msg: data }
+    } else {
+      throw new Error(result)
+    }
+  }
+
+  transformResponse = (result) => {
+    if (typeof result === 'string' || result instanceof String) {
+      result = JSON.parse(`${result}`)
+    }
+    const data = get(result, ['response', 'data'], {})
+    const translatedData = {
+      tdsRequired: data.tds_requied || false, // TODO: required
+      amount: data.amount || 0,
+      taxableAmount: date.taxable_amount || 0,
+      nonTaxableAmount: data.non_taxable_amount || 0,
+      tds,
+    }
+    return translatedData
+  }
+}

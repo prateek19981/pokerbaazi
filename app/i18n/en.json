@@ -4,5 +4,17 @@
     "variant-2": "PLO",
     "variant-17": "5 PLO",
     "variant-18": "Texas 6+"
+  },
+  "accountApi": {
+    "getCashierBalancesFailed": "Failed to fetch cashier balance",
+    "postWithdrawAmountInsufficientFailed": "The amount must be at least 100",
+    "postWithdrawAmountAtleastFailed": "Insufficient Balance",
+    "postWithdrawAmountFailed": "Failed to fetch withdrawal balance",
+    "requestOtpLimitFailed": "Your otp send limit exceeded. Try after 30 minutes.",
+    "requestOtpFailed": "Failed to send otp",
+    "withdrawMoneyFailed": "The otp field is required",
+    "updateProfileDetailsFailed": "Unable to update details",
+    "updateProfileDetailsSuccess": "Details updated successfully",
+    "getProfileDetailsFailed":  "Unable to fetch details"
   }
 }

@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { HomeTourneyListItemModel } from './home-tourney-list-item'
-import { lobbyType, tourneyType } from '../constants'
+import { LobbyType, TourneyType } from '../constants'
 import { defaultFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 
@@ -40,7 +40,7 @@ export const HomeTourneyListModel = types
       })
       return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
         // return item.type.includes(tourneyType.satellite)
-        return item.type === tourneyType.satellite
+        return item.type === TourneyType.satellite
       })
     },
 
@@ -54,7 +54,7 @@ export const HomeTourneyListModel = types
       })
       return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
         // return item.type.includes(tourneyType.special1)
-        return item.type === tourneyType.satellite
+        return item.type === TourneyType.satellite
       })
     },
 
@@ -68,7 +68,7 @@ export const HomeTourneyListModel = types
       })
       return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
         // return item.type.includes(tourneyType.special2)
-        return item.type === tourneyType.satellite
+        return item.type === TourneyType.satellite
       })
     },
   }))
@@ -101,7 +101,7 @@ export const HomeTourneyListModel = types
   }))
   .actions(self => ({
     fetch: flow(function*() {
-      const result = yield self.env.lobbyConnector.getTableGroupList(lobbyType.tourney, 1)
+      const result = yield self.env.lobbyConnector.getTableGroupList(LobbyType.tourney, 1)
       self.setList(result)
     }),
   }))

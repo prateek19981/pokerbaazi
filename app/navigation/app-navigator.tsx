@@ -51,6 +51,11 @@ import {
   LobbyRewardsStub,
   LobbyExploreStub,
   LobbyMoreStub,
+  LockedAmountDetail,
+  ResponsibleGaming,
+  MyInfo,
+  AccountChangePassword,
+  AccountSecurityScreen,
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -68,7 +73,6 @@ const GuestStack = createNativeStackNavigator()
 const DebugStack = config.IS_RELEASE ? null : createNativeStackNavigator()
 
 const LobbyTabsNavigator = observer((props) => {
-
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
@@ -92,7 +96,6 @@ const LobbyTabsNavigator = observer((props) => {
       <LobbyTabs.Screen name="More" component={LobbyMoreStub} options={getTabOptions('footer-more', 'More')} />
     </LobbyTabs.Navigator>
   )
-
 })
 
 const LobbyDrawerNavigator = observer((props) => {
@@ -139,6 +142,11 @@ const LobbyStackNavigator = observer((props) => {
       <LobbyStack.Screen name="CashierAddCard" component={CashierAddCard} options={styles.mainScreenConfig}/>
       <LobbyStack.Screen name="CashierAddCashMethod" component={CashierAddCashMethod} options={styles.mainScreenConfig}/>
       <LobbyStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="MyInfo" component={MyInfo} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="AccountSecurityScreen" component={AccountSecurityScreen} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="AccountChangePassword" component={AccountChangePassword} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="LockedAmountDetail" component={LockedAmountDetail} options={styles.mainScreenConfig}/>
+      <LobbyStack.Screen name="ResponsibleGaming" component={ResponsibleGaming} options={styles.mainScreenConfig}/>
     </LobbyStack.Navigator>
   )
 })
@@ -153,7 +161,7 @@ const SwitchTabsNavigator = observer((props) => {
       {...props}
     >
       <SwitchTabs.Screen name="HomeNavigator" component={LobbyStackNavigator}/>
-      <SwitchTabs.Screen name="PokerTableMain" component={PokerTableMain}/>
+      {/* <SwitchTabs.Screen name="PokerTableMain" component={PokerTableMain}/> */}
     </SwitchTabs.Navigator>
   )
 })

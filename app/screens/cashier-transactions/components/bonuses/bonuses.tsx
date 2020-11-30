@@ -1,67 +1,78 @@
 import * as React from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { FlatList, ScrollView, Text, View } from 'react-native'
 
 import { styles } from './bonuses.styles'
 import { FilterButtons } from '../real-cash/real-cash'
-import { CardView } from '../../../../components'
+import { CardView, LoadProgress } from '../../../../components'
 import { colors } from '@theme'
+import { useStores } from '@models'
+import { useIsFocused } from '@react-navigation/native'
+import { useCallback, useEffect } from 'react'
+import { convertNumberToCommasKLC } from '@utils'
 
 export interface BonusScreenProps {
 }
 
 export const Bonuses: React.FunctionComponent<BonusScreenProps> = () => {
-  return (
-    <View>
-      <FilterButtons filters={['Bonus', 'Refer A Friend']}/>
-      <ScrollView style={styles.CardsContainer}>
-        <View style={{ height: 10 }}/>
-        <CardView style={styles.CardContainer}>
-          <View style={styles.textContainer}>
-            <Text style={styles.leftText}>
-              12113696100620111259
-            </Text>
-            <Text style={styles.rightText}>
-              13th May, 2020 14:58:08
-            </Text>
-          </View>
-          <View style={styles.CardContent}>
-            <View style={styles.Content}>
-              <Text style={styles.leftText}>
-                Refer A Friend Bonus
-              </Text>
-              <Text style={styles.BalanceText}>{'\u20B9'}1,250</Text>
-            </View>
-            <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: colors.palette.green22 }]}>Success</Text>
-              <Text style={styles.rightText}>Friend: Baazigar21</Text>
-            </View>
-          </View>
-        </CardView>
+  const rootStore = useStores()
+  const isFocused = useIsFocused()
+  const {
+    getSelectedTransactionType,
+    setSelectedIndex,
+    transactionTypes,
+  } = rootStore.WalletTransactionStore
+  const transactionTypeData = getSelectedTransactionType()
+  const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
+  const { transData, totalPages, isWalletTransactionLoading } = transactionSubTypeData
 
-        <CardView style={styles.CardContainer}>
-          <View style={styles.textContainer}>
-            <Text style={styles.leftText}>
-              12113696100620111259
-            </Text>
-            <Text style={styles.rightText}>
-              13th May, 2020 14:58:08
-            </Text>
+  useEffect(() => {
+    if (isFocused) {
+      setSelectedIndex('Bonus.setSelectedIndex', 4)
+    }
+  }, [isFocused])
+
+  const renderItem = useCallback(({ item, index }) => {
+    const statusColor = item.status === 'Pending' ? 'yellow00' : item.status === 'Approved' ? 'green22' : 'brown73'
+    return (
+      <CardView style={[styles.CardContainer, index === 0 && { marginTop: 7 }]}>
+        <View style={styles.textContainer}>
+          <Text style={styles.leftText}>{item.transId}</Text>
+          <Text style={styles.rightText}>{item.date}</Text>
+        </View>
+        <View style={styles.CardContent}>
+          <View style={styles.Content}>
+            <Text style={styles.leftText}>TDS</Text>
+            <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
-          <View style={styles.CardContent}>
-            <View style={styles.Content}>
-              <Text style={styles.leftText}>
-                Refer A Friend Bonus
-              </Text>
-              <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
-            </View>
-            <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: colors.palette.green22 }]}>Success</Text>
-              <Text style={styles.rightText}>Friend: QueensBoulevard</Text>
-            </View>
+          <View style={styles.Content}>
+            <Text style={[styles.rightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
+            <Text style={styles.rightText}>Withdrawal Amount: {'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
           </View>
-        </CardView>
-        <View style={{ height: 40 }}/>
-      </ScrollView>
+        </View>
+      </CardView>
+    )
+  }, [])
+
+  const onEndReached = () => {
+    if (totalPages > transData.length) {
+      transactionSubTypeData.fetchData('Bonus.setSelectedIndex', 'bonus', 50)
+    }
+  }
+
+  return (
+    <View style={styles.Container}>
+      {isWalletTransactionLoading && (
+        <View style={styles.LoaderContainer}>
+          <LoadProgress visible={isWalletTransactionLoading} />
+        </View>
+      )}
+      <FlatList
+        keyExtractor={(item) => (item.transId)}
+        data={transData}
+        renderItem={renderItem}
+        onEndReached={onEndReached}
+        onEndReachedThreshold={0.1}
+      />
     </View>
   )
 }

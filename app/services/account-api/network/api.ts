@@ -1,0 +1,324 @@
+import * as Types from './api-types'
+
+import { ChangePassword } from '../api-invokes/change-password'
+import { CreateUser } from '../api-invokes/create-user'
+import { GetAllPromoCards } from '../api-invokes/get-all-promo-cards'
+import { GetBaaziRewards } from '../api-invokes/get-baazi-rewards'
+import { GetBalances } from '../api-invokes/get-balances'
+import { GetCashierBalances } from '../api-invokes/get-cashier-balances'
+import { GetDashboardData } from '../api-invokes/get-dashboard-data'
+import { GetDespositLimitData } from '../api-invokes/get-deposit-limit-data'
+import { GetGamingHistorySummary } from '../api-invokes/get-gaming-history-summary'
+import { GetKycStatus } from '../api-invokes/get-kyc-status'
+import { GetLockedAmount } from '../api-invokes/get-locked-amount'
+import { GetMyRewards } from '../api-invokes/get-my-rewards'
+import { GetPaymentGateway } from '../api-invokes/get-payment-gateway'
+import { GetPokerBreakData } from '../api-invokes/get-poker-break-data'
+import { GetPokerInsurance } from '../api-invokes/get-poker-insurance'
+import { GetProfileDetails } from '../api-invokes/get-user-details'
+import { GetPromoCards } from '../api-invokes/get-promo-cards'
+import { GetStaticContent } from '../api-invokes/get-static-content'
+import { GetTableLimitData } from '../api-invokes/get-table-limit-data'
+import { GetTicketOffers } from '../api-invokes/get-ticket-offers'
+import { GetTwoStepVerificationStatus } from '../api-invokes/get-two-step-verification-status'
+import { GetUser } from '../api-invokes/get-user'
+import { GetUserCredentials } from '../api-invokes/get-user-credentials'
+import { GetWalletTransaction } from '../api-invokes/get-wallet-transaction'
+import { GetWithdrawableBalance } from '../api-invokes/get-withdrawable-balance'
+import { PostWithdrawAmount } from '../api-invokes/post-withdraw-amount'
+import { PutDepositLimitData } from '../api-invokes/put-deposit-limit-data'
+import { PutResponsibleGamingData } from '../api-invokes/put-responsible-gaming-data'
+import { SendOTP } from '../api-invokes/send-otp'
+import { UpdateTwoStepVerificationStatus } from '../api-invokes/update-two-step-verification-status'
+import { UserExists } from '../api-invokes/check-user-exists'
+import { UserLogIn } from '../api-invokes/user-logIn'
+import { UserRegister } from '../api-invokes/user-register'
+import { VerifyOtp } from '../api-invokes/verify-otp'
+import { WithdrawAmount } from '../api-invokes/withdraw-amount'
+import { ValidateDepositAmount } from '../api-invokes/validate-deposit-amount'
+import { PostPaymentDeposit } from '../api-invokes/post-payment-deposit'
+import { RevertWalletTransaction } from '../api-invokes/revert-wallet-transaction'
+
+/**
+ * Manages all requests to the API.
+ */
+export class Api {
+  /**
+   * Get the users data using axios
+   */
+  static async getUser(): Promise<Types.GetUserResult> {
+    return new GetUser().invoke()
+  }
+
+  /**
+   * Get the users data using axios
+   */
+  static async getPromoCards(): Promise<Types.DefaultResult> {
+    return new GetPromoCards().invoke()
+  }
+
+  /**
+   * Create user using axios
+   * @param data
+   */
+  static async createUser(data: Types.User) {
+    return new CreateUser().invoke(data)
+  }
+
+  /**
+   * Get user balances using axios
+   * @param data
+   */
+  static async getBalances(): Promise<Types.DefaultResult> {
+    return new GetBalances().invoke()
+  }
+
+  /**
+   * Get user locked amount balances using axios
+   * @param data
+   */
+  static async getLockedAmount(): Promise<Types.DefaultResult> {
+    return new GetLockedAmount().invoke()
+  }
+
+  /**
+   * Get user withdrawable amount balances using axios
+   * @param data
+   */
+  static async getWithDrawableBalance(): Promise<Types.DefaultResult> {
+    return new GetWithdrawableBalance().invoke()
+  }
+
+  /**
+   * Get poker break data using axios
+   */
+  static async getPokerBreakData(): Promise<Types.APIResult> {
+    return new GetPokerBreakData().invoke()
+  }
+
+  /**
+   * Get payment gateway data using axios
+   */
+  static async getPaymentGateway(): Promise<Types.APIResult> {
+    return new GetPaymentGateway().invoke()
+  }
+
+  /**
+   * Post payment deposit data.
+   * @param payload contains payload for post call
+   */
+  static async postPaymentDeposit(payload: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new PostPaymentDeposit().invoke(payload)
+  }
+
+  /**
+   * Put responsible gaming data
+   */
+  static async putResponsibleGamingData(
+    payload: Types.ObjectInterface,
+  ): Promise<Types.APIResult> {
+    return new PutResponsibleGamingData().invoke(payload)
+  }
+
+  /**
+   * Put deposit limit data
+   */
+  static async putDepositLimitData(payload: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new PutDepositLimitData().invoke(payload)
+  }
+
+  /**
+   * Get Table limit data using axios
+   */
+  static async getTableLimitData(): Promise<Types.APIResult> {
+    return new GetTableLimitData().invoke()
+  }
+
+  /**
+   * Get deposit limit data using axios
+   */
+  static async getDespositLimitData() {
+    return new GetDespositLimitData().invoke()
+  }
+
+  /**
+   * Get Cashier balacnes using axios
+   * @param data
+   */
+  static async getCashierBalances() {
+    return new GetCashierBalances().invoke()
+  }
+
+  /**
+   * Get Ticket and offers using axios
+   * @param data
+   */
+  static async getTicketOffers(payload) {
+    return new GetTicketOffers().invoke(payload)
+  }
+
+  /**
+   * Revert wallet transaction using axios
+   * @param data
+   */
+  static async revertWalletTransaction(payload) {
+    return new RevertWalletTransaction().invoke(payload)
+  }
+
+  /**
+   * validate deposit amount
+   */
+  static async validateDepositAmount(payload) {
+    return new ValidateDepositAmount().invoke(payload)
+  }
+
+  /**
+   * Get baazi rewards using axios
+   */
+  static async getBaaziRewards() {
+    return new GetBaaziRewards().invoke()
+  }
+
+  /**
+   * Get my rewards using axios
+   */
+  static async getMyRewards() {
+    return new GetMyRewards().invoke()
+  }
+
+  /**
+   * Get poker insurance data using axios
+   */
+  static async getPokerInsurance() {
+    return new GetPokerInsurance().invoke()
+  }
+
+  /**
+   * Get user details using axios
+   */
+  static async getProfileDetails(params) {
+    return new GetProfileDetails().invoke(params)
+  }
+
+  /**
+   * Get user details using axios
+   */
+  static async getKycStatus() {
+    return new GetKycStatus().invoke()
+  }
+
+  /* Get wallet transaction data using axios
+   */
+  static async getWalletTransaction(params): Promise<Types.APIResult> {
+    return new GetWalletTransaction().invoke(params)
+  }
+
+  /**
+   * Get the all promo code data using axios
+   */
+  static async getAllPromoCards(): Promise<Types.DefaultResult> {
+    return new GetAllPromoCards().invoke()
+  }
+
+  /**
+   * Get dashboard data using axios
+   */
+  static async getDashboardData() {
+    return new GetDashboardData().invoke()
+  }
+
+  /**
+   * Get gaming history summary data using axios
+   */
+  static async getGamingHistorySummary(): Promise<Types.DefaultResult> {
+    return new GetGamingHistorySummary().invoke()
+  }
+
+  /**
+   * Check user exists using axios
+   */
+  static async checkUserExists(queryString): Promise<Types.UserExistsResponse> {
+    return new UserExists().invoke(queryString)
+  }
+
+  /**
+   * Check user log in using axios
+   */
+  static async userLoggedIn(payload: Types.UserLoginRequest): Promise<Types.UserLoginResponse> {
+    return new UserLogIn().invoke(payload)
+  }
+
+  /**
+   * Check user register in using axios
+   */
+  static async userRegister(
+    payload: Types.UserRegisterRequest,
+  ): Promise<Types.UserRegisterResponse> {
+    return new UserRegister().invoke(payload)
+  }
+
+  /**
+   * Check verify otp in using axios
+   */
+  static async verifyOtp(otp: string): Promise<Types.DefaultResult> {
+    return new VerifyOtp().invoke(otp)
+  }
+
+  /**
+   * Get user credentials to send otp when user forgets his password
+   */
+  static async getUserCredentials(username: string) {
+    return new GetUserCredentials().invoke(username)
+  }
+
+  /**
+   * Change Password of the user
+   */
+  static async changePassword(payload: Types.ChangePasswordRequest) {
+    return new ChangePassword().invoke(payload)
+  }
+
+  /**
+   * Get status of Two Step Verification Status of the user
+   */
+  static async getTwoStepVerificationStatus(): Promise<Types.TwoStepVerificationStatusResponse> {
+    return new GetTwoStepVerificationStatus().invoke()
+  }
+
+  /**
+   * Update Two Step Verification Status of the user
+   */
+  static async updateTwoStepVerificationStatus(
+    payload: Types.TwoStepVerificationStatusRequest,
+  ): Promise<Types.TwoStepVerificationStatusResponse> {
+    return new UpdateTwoStepVerificationStatus().invoke(payload)
+  }
+
+  /**
+   * Put deposit limit data
+   */
+  static async postWithdrawAmount(payload: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new PostWithdrawAmount().invoke(payload)
+  }
+
+  /**
+   * get static content
+   */
+  static async getStaticContent() {
+    return new GetStaticContent().invoke()
+  }
+
+  /**
+   * to request OTP on mobile
+   */
+  static async sendOtp(payload): Promise<Types.APIResult> {
+    return new SendOTP().invoke(payload)
+  }
+
+  /**
+   * to withdraw amount
+   */
+  static async withdrawAmount(payload: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new WithdrawAmount().invoke(payload)
+  }
+}

@@ -61,8 +61,8 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
     const getToolTipIcon = (preset, showImage) => {
       if (preset !== 'freerolls') {
         if (preset === 'open-face') {
-          return (showImage ? <ToolTipOfc /> :
-            <Icon name={'tool-tip-dark-icon'} color={colors.palette.white} size={24} />)
+          return (showImage ? <ToolTipOfc />
+            : <Icon name={'tool-tip-dark-icon'} color={colors.palette.white} size={24} />)
         } else {
           return (<Icon name={'tool-tip-dark-icon'} color={colors.palette.white} size={24} />)
         }

@@ -1,0 +1,16 @@
+export const secureMail = (mail: string, hintLength = 2) => {
+  if (mail.includes('@')) {
+    const [address, domain] = mail.split('@')
+    const secureText = address.substr(0, hintLength) + 'X'.repeat(address.length - hintLength)
+    return `${secureText}@${domain}`
+  }
+  return mail
+}
+
+export const secureMobileNo = (mobile: any, frontHintLength = 2, endHintLength = 2) => {
+  if (mobile) {
+    mobile = String(mobile)
+    return mobile.substr(0, frontHintLength) + 'X'.repeat(mobile.length - (frontHintLength + endHintLength)) + mobile.substr(-1 * endHintLength)
+  }
+  return mobile
+}

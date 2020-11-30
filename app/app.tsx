@@ -13,7 +13,7 @@ import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
 import { AppUpdate, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
-
+import { config, activateConfig } from '@config'
 import {
   Device,
   Storage,
@@ -24,6 +24,8 @@ import {
   useBackButtonHandler,
   RootNavigation,
 } from '@utils'
+import { Toaster } from '@components'
+import AsyncStorage from '@react-native-community/async-storage'
 
 ReactScreens.enableScreens()
 SplashScreen.preventAutoHideAsync().catch(() => {})
@@ -128,11 +130,17 @@ const App: React.FunctionComponent = observer(() => {
       autoOpenRef.current.showTourneyAlerts()
   }, [])
 
+  const updateConfigAsLoginEnv = async () => {
+    const loginEnv = await AsyncStorage.getItem('loginEnv')
+    activateConfig(loginEnv)
+  }
+
   useEffect(() => {
 
     AppState.addEventListener('change', appStateListener)
 
     ;(async () => {
+      await updateConfigAsLoginEnv()
 
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.
@@ -166,7 +174,7 @@ const App: React.FunctionComponent = observer(() => {
     // Before we show the app, we have to wait for our state to be ready.
     // In the meantime, don't render anything. This will be the background
     // color set in native by rootView's background color. You can replace
-    // with your own loading component if you wish.
+    // with your own loading assets if you wish.
     if (!canRender) return null
 
     // On Android we use immersive mode, where action bar won't show. Veriable
@@ -198,6 +206,7 @@ const App: React.FunctionComponent = observer(() => {
             </NavigationContainer>
             <SetTables ref={autoOpenRef} />
             <AppUpdate shouldPlayIntroVideo={!hasInitialState && !isLoggedIn} onFinished={showTorneyAlerts} />
+            <Toaster/>
           </SafeAreaProvider>
         </RootStoreProvider>
       </ThemeProvider>

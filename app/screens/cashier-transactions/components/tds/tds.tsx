@@ -1,89 +1,79 @@
 import * as React from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { FlatList, ScrollView, Text, View } from 'react-native'
 
 import { styles } from './tds.styles'
-import { FilterButtons } from '../real-cash/real-cash'
-import { CardView } from '../../../../components'
+import { CardView, LoadProgress } from '../../../../components'
 import { colors } from '@theme'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '@models'
+import { useIsFocused } from '@react-navigation/native'
+import { useCallback, useEffect } from 'react'
+import { convertNumberToCommasKLC } from '@utils'
 
 export interface TdsScreenProps {
 }
 
-export const Tds: React.FunctionComponent<TdsScreenProps> = () => {
-  return (
-    <View>
-      <FilterButtons filters={['Real Cash', 'Commission']}/>
-      <ScrollView style={styles.CardsContainer}>
-        <View style={{ height: 10 }}/>
-        <CardView style={styles.CardContainer}>
-          <View style={styles.textContainer}>
-            <Text style={styles.leftText}>
-              12113696100620111259
-            </Text>
-            <Text style={styles.rightText}>
-              13th May, 2020 14:58:08
-            </Text>
-          </View>
-          <View style={styles.CardContent}>
-            <View style={styles.Content}>
-              <Text style={styles.leftText}>
-                TDS
-              </Text>
-              <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
-            </View>
-            <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: colors.palette.green22 }]}>Approved</Text>
-              <Text style={styles.rightText}>Withdrawal Amount: ₹25,000</Text>
-            </View>
-          </View>
-        </CardView>
+export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
+  const rootStore = useStores()
+  const isFocused = useIsFocused()
 
-        <CardView style={styles.CardContainer}>
-          <View style={styles.textContainer}>
-            <Text style={styles.leftText}>
-              12113696100620111259
-            </Text>
-            <Text style={styles.rightText}>
-              13th May, 2020 14:58:08
-            </Text>
+  const {
+    getSelectedTransactionType,
+    setSelectedIndex,
+    transactionTypes,
+  } = rootStore.WalletTransactionStore
+  const transactionTypeData = getSelectedTransactionType()
+  const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
+  const { transData, totalPages, isWalletTransactionLoading } = transactionSubTypeData
+
+  useEffect(() => {
+    if (isFocused) {
+      setSelectedIndex('Tds.setSelectedIndex', 3)
+    }
+  }, [isFocused])
+
+  const renderItem = useCallback(({ item, index }) => {
+    const statusColor = item.status === 'In-Process' ? 'yellow00' : item.status === 'Approved' ? 'green22' : 'brown73'
+    return (
+      <CardView key={item.transId} style={[styles.CardContainer, index === 0 && { marginTop: 7 }]}>
+        <View style={styles.textContainer}>
+          <Text style={styles.leftText}>{item.transId}</Text>
+          <Text style={styles.rightText}>{item.date}</Text>
+        </View>
+        <View style={styles.CardContent}>
+          <View style={styles.Content}>
+            <Text style={styles.leftText}>TDS</Text>
+            <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
-          <View style={styles.CardContent}>
-            <View style={styles.Content}>
-              <Text style={styles.leftText}>
-                TDS
-              </Text>
-              <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
-            </View>
-            <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: colors.palette.yellow00 }]}>Pending</Text>
-              <Text style={styles.rightText}>Withdrawal Amount: ₹25,000</Text>
-            </View>
+          <View style={styles.Content}>
+            <Text style={[styles.rightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
+            <Text style={styles.rightText}>Withdrawal Amount: {'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
           </View>
-        </CardView>
-        <CardView style={styles.CardContainer}>
-          <View style={styles.textContainer}>
-            <Text style={styles.leftText}>
-              12113696100620111259
-            </Text>
-            <Text style={styles.rightText}>
-              13th May, 2020 14:58:08
-            </Text>
-          </View>
-          <View style={styles.CardContent}>
-            <View style={styles.Content}>
-              <Text style={styles.leftText}>
-                TDS
-              </Text>
-              <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
-            </View>
-            <View style={styles.Content}>
-              <Text style={[styles.rightText, { color: colors.palette.brown73 }]}>Rejected</Text>
-              <Text style={styles.rightText}>Withdrawal Amount: ₹25,000</Text>
-            </View>
-          </View>
-        </CardView>
-        <View style={{ height: 40 }}/>
-      </ScrollView>
+        </View>
+      </CardView>
+    )
+  }, [])
+
+  const onEndReached = () => {
+    if (totalPages > transData.length) {
+      transactionSubTypeData.fetchData('Tds.setSelectedIndex', 'tds', 50)
+    }
+  }
+
+  return (
+    <View style={styles.Container}>
+      {isWalletTransactionLoading && (
+        <View style={styles.LoaderContainer}>
+          <LoadProgress visible={isWalletTransactionLoading} />
+        </View>
+      )}
+      <FlatList
+        keyExtractor={(item) => (item.transId)}
+        data={transData}
+        renderItem={renderItem}
+        onEndReached={onEndReached}
+        onEndReachedThreshold={0.1}
+      />
     </View>
   )
-}
+})

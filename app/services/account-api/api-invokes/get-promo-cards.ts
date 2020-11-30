@@ -1,0 +1,56 @@
+import ApiService from '../network/api-service'
+import { BaseApiHandler, DefaultResult } from '../network/api-types'
+import { get } from 'lodash'
+
+import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+
+const FEATURED_PROMO_CARD = 'feature'
+
+export class GetPromoCards implements BaseApiHandler {
+  /**
+   * Function to invoke GET API to fetch promo cards
+   * @param data
+   */
+  async invoke(): Promise<DefaultResult> {
+    const response = await ApiService.getInstance().get(
+      API_PATH.RETRIEVE_DEPOSIT_CODE,
+      API_ENDPOINTS.PB_API_ENDPOINT,
+      this.transformResponse,
+    )
+    return { kind: response.kind, msg: response.data }
+  }
+
+  transformResponse = (res) => {
+    const cards = get(res, ['response', 'data', 'list'], [])
+    if (!cards.length) {
+      return cards
+    }
+    const cardsList = []
+    cards.forEach((card) => {
+      const {
+        code = '',
+        coin_criteria: coinCriteria = 0,
+        coupon_tag: couponTag = '',
+        desc: description = '',
+        expire_on: expireOn = '',
+        min_deposit: minDeposit = 0,
+        tournament_name: tournamentName = '',
+      } = card
+      const promoCard = {
+        description,
+        id: code,
+        isApplied: false,
+        isExpired: false,
+        isFeatured: couponTag.toLowerCase() === FEATURED_PROMO_CARD,
+        code,
+        coinCriteria,
+        couponTag,
+        expireOn,
+        minDeposit,
+        tournamentName,
+      }
+      cardsList.push(promoCard)
+    })
+    return cardsList
+  }
+}

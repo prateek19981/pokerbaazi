@@ -94,3 +94,17 @@ export const getTime = (timestamp) => {
 }
 
 export const normalizeText = (number, factor = 0.25) => moderateScale(number, factor)
+
+/**
+ *
+ * @param params
+ */
+export const getQueryString = params => {
+  let queryString = ''
+  params.forEach(input => {
+    const { key = '', value = '' } = input
+    queryString += key + '=' + value + '&'
+  })
+  const newParam = queryString.slice(0, -1)
+  return newParam
+}

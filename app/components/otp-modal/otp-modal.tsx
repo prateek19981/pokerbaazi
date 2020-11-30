@@ -1,0 +1,214 @@
+import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
+import { Clipboard, InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { styles } from './otp-modal.styles'
+import { colors } from '@theme'
+import { ModalOtpProps } from './otp-modal.props'
+import { SwipeModal } from '../swipe-modal/swipe-modal'
+import Lock from './assets/lock.svg'
+import { Button } from 'react-native-elements'
+import { secureMail, secureMobileNo, validate } from '@utils'
+import { useStores } from '@models'
+import { useFocusEffect } from '@react-navigation/native'
+import IncreaseLimitIcon from '../../screens/responsible-gaming/assets/decrease-limit-popup.svg'
+
+export const Otp = props => {
+  const { shouldAutoFocus = true, username = '', password = '', onOTPFilled } = props
+  const rootStore = useStores()
+  const autoFocus = React.useRef(null)
+  const [flag, setFlag] = useState(false)
+  const [hasFocus, setHasFocus] = useState(false)
+  const setFocus = gotFocus => {
+    setHasFocus(gotFocus)
+  }
+  const [input, setInput] = useState('')
+  const [value, setValue] = useState('')
+  const [errorMsg, setErrorMsg] = useState('')
+
+  const isFocus = index => {
+    return hasFocus && index === input.length
+      ? { borderColor: colors.palette.blue04, borderBottomWidth: 1 }
+      : { borderBottomWidth: 1, borderColor: colors.palette.greyBF }
+  }
+
+  const changeText = value => {
+    flag && setFlag(false)
+    if (/^\d*$/.test(value)) {
+      setValue(value)
+      setInput(value.split(''))
+      if (value.length === 6) {
+        onOTPFilled(value)
+        // rootStore.login(username, password)
+      }
+    }
+    setErrorMsg('')
+  }
+
+  const copyClipboard = async () => {
+    const clipboardContent = await Clipboard.getString()
+    let trimmedClipboardContent = clipboardContent.trim()
+
+    if (trimmedClipboardContent.length === 0) {
+      setFlag(false)
+    }
+
+    for (let i = 0; i < 6; i++) {
+      if (trimmedClipboardContent[i] === 'e') {
+        trimmedClipboardContent = ''
+        setFlag(false)
+        break
+      }
+    }
+    trimmedClipboardContent.length !== 0 && changeText(trimmedClipboardContent.substring(0, 6))
+
+    setFlag(false)
+  }
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        shouldAutoFocus && autoFocus.current.focus()
+      })
+
+      return () => task.cancel()
+    }, []),
+  )
+
+  const _onFocus = () => setFocus(true)
+
+  const _onBlur = () => setFocus(false)
+
+  const handleTouchStart = () => setFlag(true)
+
+  return (
+    <View style={styles.NumberView}>
+      <View style={styles.HiddenTextInputContainer}>
+        <TextInput
+          selection={{ start: value.length, end: value.length }}
+          style={styles.TextInput}
+          maxLength={6}
+          keyboardType="number-pad"
+          onChangeText={changeText}
+          onFocus={_onFocus}
+          onBlur={_onBlur}
+          textContentType="oneTimeCode"
+          caretHidden={true}
+          value={value}
+          keyboardAppearance="dark"
+          ref={autoFocus}
+          contextMenuHidden={true}
+          selectionColor={colors.palette.black0E}
+          selectTextOnFocus={false}
+          onTouchStart={handleTouchStart}
+        />
+      </View>
+      {/* {flag && ( */}
+      {/*  <TouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}> */}
+      {/*    <Text style={styles.PasteText}>Paste</Text> */}
+      {/*    <View style={styles.ContextText}/> */}
+      {/*  </TouchableOpacity> */}
+      {/* )} */}
+      <View style={styles.ContainerView}>
+        <View style={styles.TextOutput}>
+          {[1, 2, 3, 4, 5, 6].map((elem, index) => {
+            return (
+              <View key={index} style={[styles.OutputView, isFocus(index)]}>
+                <Text style={styles.OutputText}>{input[index]}</Text>
+              </View>
+            )
+          })}
+        </View>
+      </View>
+      {errorMsg !== '' && <Text style={styles.ErrorText}>{errorMsg}</Text>}
+    </View>
+  )
+}
+
+export const OtpModal: Component<ModalOtpProps> = memo(props => {
+  const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend } = props
+  const [timerValue, setTimerValue] = useState(25)
+  const [isLoading, setIsloading] = useState<boolean>(false)
+  const [visible, setVisible] = useState(enabled)
+  const [otp, setOtp] = useState('')
+
+  let timerInterval
+  useEffect(() => {
+    if (timerValue > 0 && visible) {
+      timerInterval = setTimeout(() => {
+        setTimerValue(timerValue - 1)
+      }, 1000)
+    }
+    return () => {
+      clearTimeout(timerInterval)
+    }
+  }, [timerValue, visible])
+
+  useEffect(() => {
+    setVisible(enabled)
+  }, [enabled])
+
+  const onSubmit = () => {
+    timerInterval && clearTimeout(timerInterval)
+    setVisible(false)
+    onOTPSubmit(otp)
+  }
+
+  const otpReceived = (otp) => {
+    setOtp(otp)
+  }
+
+  const onResendAction = () => {
+    onResend()
+    setTimerValue(25)
+  }
+
+  return (
+    <SwipeModal
+      isVisible={visible}
+      showHeader={false}
+      contentContainerStyle={styles.SwipeContentStyle}
+      containerStyle={styles.SwipeContainerStyle}
+      enableSwipe={false}
+      onModalHide={() => setTimerValue(25)}
+      animationDuration={150}
+    >
+      <View style={styles.Container}>
+        <View style={styles.ContainerLock}>
+          <Lock height={70} width={70} />
+        </View>
+        <View style={styles.AlertInfoContainer}>
+          <Text style={styles.OTPText}>Enter OTP</Text>
+          <Text style={styles.EmailMobileText}>
+            Sent on {secureMobileNo(phoneNo)} {email && (' & ' + secureMail(email))}
+          </Text>
+          <Otp onOTPFilled = {otpReceived}/>
+          <View style={styles.OTPTextContainer}>
+            {timerValue > 0 ? (
+              <>
+                <Text style={styles.NoOtpText}>Didn't receive OTP ? Request for a new one in </Text>
+                <View style={styles.TimerView}>
+                  <Text style={styles.TimerText}>{timerValue} Seconds.</Text>
+                </View>
+              </>
+            ) : (
+              <TouchableOpacity activeOpacity={0.6} onPress={onResendAction}>
+                <Text style={styles.ResendOtpText}>RESEND OTP</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+          <View style={styles.ContainerSubmitButton}>
+            <Button
+              title="SUBMIT"
+              type="solid"
+              raised={true}
+              disabled={isLoading}
+              buttonStyle={styles.ContainerButton}
+              titleStyle={styles.ButtonText}
+              onPress={onSubmit}
+              loading={isLoading}
+            />
+          </View>
+        </View>
+      </View>
+    </SwipeModal>
+  )
+})

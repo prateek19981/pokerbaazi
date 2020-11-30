@@ -3,15 +3,32 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   CardsContainer: {
-    marginTop: 20,
+    marginTop: 10,
     paddingHorizontal: 10
-  },
+  } as ViewStyle,
+
   Row: {
     flexDirection: 'row',
-  },
+  } as ViewStyle,
+
+  Container: {
+    flex: 1,
+  } as ViewStyle,
+
+  LoaderContainer: {
+    position: 'absolute',
+    zIndex: 9,
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   ButtonContainer: {
     marginLeft: 10,
-    marginTop: 17,
+    marginTop: 7,
   } as ViewStyle,
 
   ButtonBackground: {
@@ -27,14 +44,15 @@ export const styles = StyleSheet.create({
 
   CardContainer: {
     paddingVertical: 12,
-    marginBottom: 10
-  },
+    marginHorizontal: 15,
+    marginTop: 17
+  } as ViewStyle,
 
   leftText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.greyFC
-  },
+  } as TextStyle,
 
   rightText: {
     fontSize: 10,
@@ -59,6 +77,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center'
   },
 
   ButtonBorder: {

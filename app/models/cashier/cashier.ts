@@ -1,0 +1,61 @@
+import { types, flow } from 'mobx-state-tree'
+
+import { Api } from '../../services/account-api/network/api'
+import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { setAuthToken } from '../../services/account-api/utils'
+import { UserLoginType } from '../../services/account-api/network/api-types'
+
+const CashierStore = types
+  .model('CashierStore', {
+    bonus: types.number,
+    totalBalance: types.number,
+    lockedAmount: types.number,
+    rewardPoints: types.number,
+    practiceChips: types.number,
+    withdrawableAmount: types.number,
+    snackbars: types.map(SnackbarModel),
+  })
+  .volatile(() => ({
+    isLoading: false,
+  }))
+  .actions((self) => {
+
+    const updateCashierBalance = (balances) => {
+      self.bonus = balances.real.bonus
+      self.totalBalance = balances.real.total
+      self.lockedAmount = balances.real.locked
+      self.practiceChips = balances.practice.total
+      self.rewardPoints = balances.reward_points.total
+      self.withdrawableAmount = balances.real.withdrawable
+    }
+
+    const getCashierData = flow(function* (screenId: string) {
+      try {
+        self.isLoading = true
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        const data = yield Api.getCashierBalances()
+        self.isLoading = false
+        if (data.msg.response) {
+          updateCashierBalance(data.msg.response.data)
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        } else {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+        }
+      } catch (error) {
+        self.isLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+        // console.log('account-api-invokes.getCashierBalances.failed')
+      }
+    })
+
+    const clearRequests = () => {
+      self.snackbars.clear()
+    }
+
+    const removeRequest = (id: string) => {
+      self.snackbars.delete(id)
+    }
+
+    return { getCashierData, clearRequests, removeRequest }
+  })
+export default CashierStore

@@ -1,0 +1,52 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+
+export const styles = StyleSheet.create({
+  ContentContainer: {
+    flexGrow: 1,
+  },
+  Form: {
+    marginHorizontal: 20,
+    marginTop: 24,
+  } as ViewStyle,
+  mv14: {
+    marginVertical: 14,
+  },
+  PasswordStrength: {
+    fontSize: 10,
+    color: colors.palette.redFF,
+    marginLeft: 10,
+  },
+  ContainerPasswordStrenght: {
+    flexDirection: 'row',
+    marginHorizontal: 10,
+    justifyContent: 'space-between',
+  },
+  ContentPasswordHeader: {
+    alignSelf: 'center',
+    fontSize: 18,
+    fontFamily: fonts.regular,
+  },
+  ContentPasswordSymbol: {
+    alignSelf: 'center',
+    fontSize: 10,
+    fontFamily: fonts.regular,
+  },
+  RegistrationButton: {
+    marginHorizontal: 10,
+    marginVertical: 18,
+    backgroundColor: colors.palette.cyan0F,
+    borderRadius: 5,
+  } as ViewStyle,
+
+  RegisterButtonText: {
+    fontSize: 16,
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+    lineHeight: 50,
+  } as TextStyle,
+  KeyboardView: {
+    flex: 1,
+  },
+})

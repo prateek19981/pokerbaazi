@@ -1,0 +1,142 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+export const styles = StyleSheet.create({
+  Container: {
+    // justifyContent: 'center',
+    paddingHorizontal: 20,
+    paddingVertical: 1,
+  } as ViewStyle,
+
+  SafeAreaContainer: {
+    backgroundColor: colors.palette.greyF2,
+    flex: 1
+  } as ViewStyle,
+
+  HeaderText: {
+    color: colors.palette.black933,
+    fontSize: 16,
+    lineHeight: 23,
+    fontFamily: fonts.regular,
+    marginTop: 13,
+    marginBottom: 18,
+    marginLeft: 18
+  } as TextStyle,
+
+  CardContainer: {
+    marginHorizontal: 16,
+    marginBottom: 21
+  } as ViewStyle,
+
+  TopContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 8,
+    paddingBottom: 16,
+    borderBottomColor: colors.palette.greyB3,
+    borderBottomWidth: 0.5,
+    alignItems: 'center',
+    paddingRight: 11,
+    paddingLeft: 13
+  } as ViewStyle,
+
+  NotificationHeader: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  DetailMainContainer: {
+    paddingBottom: 16,
+    paddingRight: 20,
+    paddingLeft: 14,
+  } as ViewStyle,
+
+  DetailRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  DetailSubContainer: {
+    marginTop: 8
+  } as ViewStyle,
+
+  DetailText: {
+    flexWrap: 'wrap',
+    fontSize: 10,
+    textAlign: 'right',
+    lineHeight: 15,
+    color: colors.palette.greyFC,
+    width: Device.horizontalScale(88),
+  } as TextStyle,
+
+  DetailTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 9
+  } as ViewStyle,
+
+  DetailAmountText: {
+    fontSize: 10,
+    textAlign: 'right',
+    marginLeft: 11
+  } as TextStyle,
+
+  RightRowAmount: {
+    minWidth: Device.horizontalScale(50),
+  } as TextStyle,
+
+  Center: {
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  FullFlex: {
+    flex: 1
+  } as ViewStyle,
+
+  CodeTitleText: {
+    color: colors.palette.greyB3,
+    fontSize: 10,
+    lineHeight: 15,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  NoDataText: {
+    color: colors.palette.grey2B,
+    fontSize: 12,
+    lineHeight: 15,
+    fontFamily: fonts.regular
+  } as ViewStyle,
+
+  CodeText: {
+    color: colors.palette.blue67,
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    borderWidth: 1,
+    borderColor: colors.palette.blue67,
+    borderRadius: 2,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    marginTop: 1
+  } as TextStyle,
+
+  NotificationHeaderText: {
+    color: colors.palette.greyFC,
+    textAlign: 'left',
+    fontSize: 12,
+    lineHeight: 17,
+  } as TextStyle,
+
+  DateTimeHeader: { flexDirection: 'row' } as ViewStyle,
+
+  DateTimeHeaderText: {
+    color: colors.palette.greyB3,
+    fontSize: 10,
+    lineHeight: 15,
+    fontFamily: fonts.regular
+  } as TextStyle,
+})

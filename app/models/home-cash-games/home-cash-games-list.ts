@@ -2,7 +2,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 import { HomeCashGamesListItem, HomeCashGamesListItemModel } from './home-cash-games-list-item'
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
-import { lobbyType } from '../constants'
+import { LobbyType } from '../constants'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
@@ -41,7 +41,7 @@ export const HomeCashGamesGroupsListModel = types
 
   })).actions(self => ({
     fetch: flow(function*() {
-      const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType.cashGame, 1)
+      const response = yield self.env.lobbyConnector.getTableGroupList(LobbyType.cashGame, 1)
       self.setList(response)
     }),
     subscribe: flow(function*() {

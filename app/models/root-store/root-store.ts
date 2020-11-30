@@ -12,8 +12,54 @@ import { PlayerStatsModel } from './player-stats'
 
 import { getActiveRouteName } from '@utils'
 import { config } from '@config'
+import { BaaziRewardsModel } from '../baazi-rewards'
+import { BaaziRewardsData } from '../baazi-rewards/baazi-rewards-data'
+import { BalanceModel } from '../balance'
+import { BalanceStoreData } from '../balance/balance-data'
+import CashierModel from '../cashier/cashier'
+import { CashierData } from '../cashier/cashier-data'
+import { DashboardModel } from '../dashboard'
+import { DashboardStoreData } from '../dashboard/dashboard-store-data'
+import { GamingHistoryModel } from '../gaming-history'
+import { GamingHistoryData } from '../gaming-history/gaming-history-data'
+import LockedAmountModel from '../locked-amount/locked-amount-store'
+import { LockedAmountStoreData } from '../locked-amount/locked-amount-store-data'
+import { MyRewardsModel } from '../my-rewards'
+import { MyRewardsData } from '../my-rewards/my-rewards-data'
+import { PaymentModel } from '../payment'
+import { PaymentStoreData } from '../payment/payment-store-data'
+import { PokerInsuranceModel } from '../poker-insurance'
+import { PokerInsuranceData, PromoCardStoreData, UserStoreData } from '../user/user-data'
+import { PromoCardModel } from '../promo-card'
+import { ResponsibleGamingModel } from '../responsible-gaming'
+import { ResponsibleGamingStoreData } from '../responsible-gaming/responsible-gaming-store-data'
+import { StaticModel } from '../static'
+import { StaticStoreData } from '../static/static-store-data'
+import { TicketOffersModel, TicketOffersStoreData } from '../ticket-offers'
+import { UserModel } from '../user'
+import { WalletTransactionModel } from '../wallet-transaction'
+import { WalletTransactionStoreData } from '../wallet-transaction/wallet-transaction-data'
+import { WithdrawModel } from '../withdraw'
+import { WithdrawData } from '../withdraw/withdraw-data'
+import ToasterStore from '../toaster/toaster-store'
 
 const rootStoreProps = {
+  BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
+  BalanceStore: types.optional(BalanceModel, BalanceStoreData),
+  CashierStore: types.optional(CashierModel, CashierData),
+  DashboardStore: types.optional(DashboardModel, DashboardStoreData),
+  GamingHistoryStore: types.optional(GamingHistoryModel, GamingHistoryData),
+  LockedAmountStore: types.optional(LockedAmountModel, LockedAmountStoreData),
+  MyRewardStore: types.optional(MyRewardsModel, MyRewardsData),
+  PaymentStore: types.optional(PaymentModel, PaymentStoreData),
+  PokerInsuranceStore: types.optional(PokerInsuranceModel, PokerInsuranceData),
+  PromoCardStore: types.optional(PromoCardModel, PromoCardStoreData),
+  ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingStoreData),
+  StaticStore: types.optional(StaticModel, StaticStoreData),
+  TicketOffersStore: types.optional(TicketOffersModel, TicketOffersStoreData),
+  UserStore: types.optional(UserModel, UserStoreData),
+  WalletTransactionStore: types.optional(WalletTransactionModel, WalletTransactionStoreData),
+  WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   AuthDetails: types.optional(AuthStoreModel, {}),
   PokerTables: types.optional(PokerTableMainModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),
@@ -22,6 +68,7 @@ const rootStoreProps = {
   HomeTourneysList: types.optional(HomeTourneyListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   NavigationState: types.frozen({ state: null }),
+  ToasterStore: types.optional(ToasterStore, {})
 }
 
 const rootStoreVolatileProps = (self) => ({

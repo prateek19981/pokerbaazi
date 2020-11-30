@@ -80,10 +80,17 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
     try {
       const keys = await AsyncStorage.getAllKeys()
       await AsyncStorage.multiRemove(keys)
-      showAlert()
     } catch (err) {
       console.error('Error while clearing async-storage: ', err)
     }
+  }, [])
+
+  const setEnvAndNavigateToMainStack = useCallback(async (env) => {
+    await AsyncStorage.setItem('loginEnv', env)
+    activateConfig(env)
+    store.AuthDetails.isLoggedIn
+      ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
+      : navigation.navigate('MainStack', { screen: 'GuestLoginUsername' })
   }, [])
 
   const startLinks = [{
@@ -91,23 +98,13 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
     icon: modeProd,
     title: 'Main Application - PROD MODE',
     description: 'Use https://prodmain.pokerbaazi.com',
-    onPress: useCallback(() => {
-      activateConfig('prod')
-      store.AuthDetails.isLoggedIn
-        ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
-        : navigation.navigate('MainStack', { screen: 'GuestLoginUsername' })
-    }, []),
+    onPress: useCallback(async () => { await setEnvAndNavigateToMainStack('prod') }, []),
   }, {
     enabled: true,
     icon: modeTest,
     title: 'Main Application - TEST MODE',
     description: 'Use https://qamain.alphabetabox.com',
-    onPress: useCallback(() => {
-      activateConfig('dev')
-      store.AuthDetails.isLoggedIn
-        ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
-        : navigation.navigate('MainStack', { screen: 'GuestLoginUsername' })
-    }, []),
+    onPress: useCallback(async () => { await setEnvAndNavigateToMainStack('dev') }, []),
   }, {
     enabled: true,
     icon: storybook,

@@ -9,6 +9,7 @@ import { Rewards } from './components/rewards/rewards'
 import { Tds } from './components/tds/tds'
 import { colors } from '../../../app/theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
+import { Tabs } from './components/tabs/tabs'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -17,23 +18,10 @@ export interface CashierTransactionsProps {}
 export const CashierTransactions: React.FunctionComponent<CashierTransactionsProps> = () => {
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Transactions'} />
+      <ScreenHeader title={'My Transactions'} />
       <View style={styles.NavigationContainer}>
-        <Tab.Navigator
-          initialLayout={styles.InitialLayout}
-          tabBarOptions={{
-            style: styles.TabBarStyle,
-            indicatorStyle: styles.IndicatorStyle,
-            showIcon: true,
-            activeTintColor: colors.palette.blue04,
-            inactiveTintColor: colors.palette.grey9D,
-            labelStyle: styles.LabelStyle,
-            iconStyle: styles.IconStyle,
-            pressColor: colors.palette.transparent,
-          }}
-        >
-          <Tab.Screen name="RealCash" component={RealCash} />
-          <Tab.Screen name="Commissions" component={Commissions} />
+        <Tab.Navigator initialLayout={styles.InitialLayout} tabBar={ props => <Tabs {...props} />}>
+          <Tab.Screen name="Real Cash" component={RealCash} />
           <Tab.Screen name="Rewards" component={Rewards} />
           <Tab.Screen name="TDS" component={Tds} />
           <Tab.Screen name="Bonus" component={Bonuses} />

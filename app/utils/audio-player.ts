@@ -117,7 +117,6 @@ export const playSound = async (id: string): Promise<Audio.Sound | Sound | void>
       return sound
     } else {
       console.error('Audio was not found: ', id)
-      console.log('DEBUG:', id, Object.keys(assets))
     }
   } catch (err) {
     console.error(err)

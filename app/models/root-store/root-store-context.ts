@@ -3,14 +3,14 @@ import { RootStore } from './root-store'
 
 /**
  * Create a context we can use to
- * - Provide access to our stores from our root component
+ * - Provide access to our stores from our root assets
  * - Consume stores in our screens (or other components, though it's
  *   preferable to just connect screens)
  */
 const RootStoreContext = createContext<RootStore>({} as RootStore)
 
 /**
- * The provider our root component will use to expose the root store
+ * The provider our root assets will use to expose the root store
  */
 export const RootStoreProvider = RootStoreContext.Provider
 

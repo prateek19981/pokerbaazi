@@ -1,0 +1,196 @@
+import { types, getRoot, flow } from 'mobx-state-tree'
+
+import { TdsStore } from './tds-store'
+import { formatNumber } from '../../services/account-api/utils'
+
+import { Api } from '../../services/account-api/network/api'
+import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../constants'
+
+const WithDrawStore = types
+  .model('WithDrawStore', {
+    amount: types.string,
+    tdsStore: TdsStore,
+    snackbars: types.map(SnackbarModel),
+    dialogs: types.map(DialogModel),
+  })
+  .volatile(() => ({
+    isKYCDialogOpen: false,
+    isTDSDialogOpen: false,
+    isOTPDialogOpen: false,
+    isWithdrawAmoutLoading: false,
+    isPostWithdrawAmoutLoading: false,
+    intAmount: 0,
+    otpError: false,
+    sendingOTP: false,
+  }))
+  .actions((self) => {
+    // TODO: need to reset store on screen change and after post account-api-invokes call
+
+    const toggleKYCDialog = (status = false): void => {
+      self.isKYCDialogOpen = status
+    }
+
+    const toggleTDSDialog = (status = false): void => {
+      self.isTDSDialogOpen = status
+    }
+
+    const toggleOTPDialog = (status = false): void => {
+      self.isOTPDialogOpen = status
+    }
+
+    // to set otp error state
+    const setOtpError = (status = false): void => {
+      self.otpError = status
+    }
+
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string) => {
+      self.dialogs.put({ id: screenId, status, header, message })
+    }
+
+    const hideDialog = (screenId: string) => {
+      self.dialogs.delete(screenId)
+    }
+
+    /** account-api-invokes call for withdraw money */
+    const withdrawMoney = flow(function* (screenId: string, otp) {
+      const payload = {
+        amount: self.tdsStore.intAmount,
+        type: 'cash',
+        'txn_type': 'withdraw',
+        otp,
+      }
+      // to hold the error message which is to be used in catch block
+      let err = ''
+      try {
+        self.isWithdrawAmoutLoading = true
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        const result = yield Api.withdrawAmount(payload)
+        self.isWithdrawAmoutLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        const { msg } = result
+        // to set otp error to true & return if error is otp validation error
+        if (msg.error && msg.error[0].code === 422006) {
+          setOtpError(true)
+          return
+        }
+        toggleOTPDialog(false)
+        /**
+         * to save the error message to be used in catch block in case
+         * of withdraw amount validation error
+         */
+        if (msg.error && msg.error[0].code === 422046) {
+          err = msg.error[0].message
+        }
+        const { response } = msg
+        // to open appropriate dialog on success
+        if (response.data.status === 'approved') {
+          showDialog(screenId, DialogStateEnum.UPDATED)
+        } else if (response.data.status === 'pending') {
+          showDialog(screenId, DialogStateEnum.REQUESTED)
+        }
+      } catch {
+        toggleOTPDialog(false)
+        // Show error dialog
+        self.isWithdrawAmoutLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.withdrawMoneyFailed' })
+        showDialog(screenId, DialogStateEnum.FAILURE)
+      }
+    })
+
+    const updateAmountToWithDraw = (value = ''): void => {
+      const transformedString = value.split(',').join('')
+      const strToNum = parseInt(transformedString)
+      const num = isNaN(strToNum) ? 0 : strToNum
+      self.intAmount = num
+      self.amount = formatNumber(num)
+    }
+
+    /**
+     * make post withdraw check account-api-invokes call
+     */
+    const postWithdrawAmount = flow(function* (screenId: string) {
+      /* eslint-disable */
+      const payload = {
+        amount: self.intAmount,
+        type: 'cash',
+        'txn_type': 'withdraw',
+      }
+      try {
+        self.isPostWithdrawAmoutLoading = true
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        const result = yield Api.postWithdrawAmount(payload)
+        const { msg } = result
+        const { tdsRequired = false } = msg
+        if (tdsRequired) {
+          toggleTDSDialog(true)
+        } else {
+          toggleOTPDialog(true)
+        }
+        self.tdsStore.updateTdsDetails(msg)
+        self.amount = ''
+        self.intAmount = 0
+        // remove loader
+        self.isPostWithdrawAmoutLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+      } catch (error) {
+        // remove loader
+        self.isPostWithdrawAmoutLoading = false
+        // Show error dialog
+        // showDialog(screenId, DIALOG_STATE.FAILURE, 'Header', 'Here is some temporary message.')
+        if (error.code === 422046) {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountInsufficientFailed' })
+        } else if(error.code === 422050){
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountAtleastFailed' })
+        } else {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountFailed' })
+        }
+      }
+    })
+
+    /**
+     * to request otp on mobile
+     */
+
+    const requestOtp = flow(function* (screenId: string) {
+      try {
+        self.sendingOTP = true
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        const response = yield Api.sendOtp({ send_to: 'both', })
+        self.sendingOTP = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        const { msg } = response
+        if (msg.response) {
+          return msg.status
+        }
+      } catch (error) {
+        toggleOTPDialog(false)
+        self.sendingOTP = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.requestOtpFailed' })
+        showDialog(screenId, DialogStateEnum.FAILURE)
+      }
+    })
+
+    const clearRequests = () => {
+      self.snackbars.clear()
+    }
+
+    const removeRequest = (id: string) => {
+      self.snackbars.delete(id)
+    }
+
+    return {
+      postWithdrawAmount,
+      toggleKYCDialog,
+      toggleOTPDialog,
+      toggleTDSDialog,
+      updateAmountToWithDraw,
+      withdrawMoney,
+      setOtpError,
+      requestOtp,
+      clearRequests,
+      removeRequest,
+      hideDialog
+    }
+  })
+
+export default WithDrawStore

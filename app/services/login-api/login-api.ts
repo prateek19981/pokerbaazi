@@ -27,10 +27,10 @@ export class LoginApi {
   }
 
   async getUsers(): Promise<Types.GetUsersResult> {
-    // make the api call
+    // make the account-api-invokes call
     const response: ApiResponse<any> = await this.apiSauce.get(`/users`)
 
-    // the typical ways to die when calling an api
+    // the typical ways to die when calling an account-api-invokes
     if (!response.ok) {
       const problem = getGeneralApiProblem(response)
       if (problem) return problem
@@ -54,10 +54,10 @@ export class LoginApi {
   }
 
   async getUser(id: string): Promise<Types.GetUserResult> {
-    // make the api call
+    // make the account-api-invokes call
     const response: ApiResponse<any> = await this.apiSauce.get(`/users/${id}`)
 
-    // the typical ways to die when calling an api
+    // the typical ways to die when calling an account-api-invokes
     if (!response.ok) {
       const problem = getGeneralApiProblem(response)
       if (problem) return problem

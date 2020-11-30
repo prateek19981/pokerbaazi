@@ -3,9 +3,23 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   CardsContainer: {
-    marginTop: 20,
-    paddingHorizontal: 10
-  },
+    marginTop: 10,
+  } as ViewStyle,
+
+  Container: {
+    flex: 1,
+  } as ViewStyle,
+
+  LoaderContainer: {
+    position: 'absolute',
+    zIndex: 9,
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
 
   Content: {
     flexDirection: 'row',
@@ -33,7 +47,8 @@ export const styles = StyleSheet.create({
 
   CardContainer: {
     paddingVertical: 12,
-    marginBottom: 10
+    marginTop: 17,
+    marginHorizontal: 15
   },
 
   leftText: {

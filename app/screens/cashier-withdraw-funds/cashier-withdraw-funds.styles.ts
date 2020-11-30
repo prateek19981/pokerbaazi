@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Flex: {
@@ -91,8 +92,13 @@ export const styles = StyleSheet.create({
   },
   TotalCashTextContainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
   } as ViewStyle,
+
+  InfoContainer: {
+    minWidth: Device.horizontalScale(164),
+    flexDirection: 'row',
+  } as ViewStyle,
+
   TotalCashText: {
     color: colors.palette.grey61,
     fontFamily: fonts.regular,

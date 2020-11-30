@@ -7,6 +7,22 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10
   },
 
+  Container: {
+    flex: 1,
+    marginBottom: 15,
+  } as ViewStyle,
+
+  LoaderContainer: {
+    position: 'absolute',
+    zIndex: 9,
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   Content: {
     flexDirection: 'row',
     width: '100%',
@@ -33,7 +49,8 @@ export const styles = StyleSheet.create({
 
   CardContainer: {
     paddingVertical: 12,
-    marginBottom: 10
+    marginTop: 15,
+    marginHorizontal: 15,
   },
 
   leftText: {

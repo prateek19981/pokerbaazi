@@ -1,0 +1,167 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+export const styles = StyleSheet.create({
+  AccountSecurityView: {
+    marginHorizontal: 20,
+    marginTop: 20,
+    marginBottom: 14,
+    alignItems: 'flex-end',
+  } as ViewStyle,
+
+  Container: {
+    flex: 1,
+    backgroundColor: colors.palette.greyF2,
+  } as ViewStyle,
+
+  ContentContainer: {
+    flexGrow: 1,
+  } as ViewStyle,
+
+  RowCenter: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  Form: {
+    flex: 1,
+    marginTop: 7,
+    marginHorizontal: 20,
+    paddingHorizontal: 17,
+    paddingBottom: 23
+  } as ViewStyle,
+
+  GenderButton: {
+    borderRadius: 6,
+    height: 30,
+    // marginRight: 16,
+    width: Device.horizontalScale(102)
+  } as ViewStyle,
+
+  Link: {
+    marginBottom: 24
+  } as ViewStyle,
+
+  GenderText: {
+    fontSize: 14,
+    lineHeight: 14,
+    fontFamily: fonts.regular,
+    marginLeft: 4
+  } as ViewStyle,
+
+  AvatarWrapper: {
+    flexDirection: 'row',
+    height: 60,
+    marginTop: 9,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ContactText: {
+    fontSize: 10,
+    textAlign: 'center',
+    lineHeight: 15,
+    color: colors.palette.redD5,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  NoteText: {
+    fontSize: 10,
+    textAlign: 'center',
+    lineHeight: 15,
+    color: colors.palette.grey9E,
+    fontFamily: fonts.regular,
+    marginHorizontal: Device.horizontalScale(50),
+    marginTop: 16
+  } as TextStyle,
+
+  AddressTextContainer: {
+    flex: 1,
+    height: 41,
+    marginTop: 5,
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    borderBottomWidth: 1,
+    borderColor: colors.palette.greyBF,
+  } as ViewStyle,
+
+  AddressSpace: {
+    marginTop: 10,
+    marginBottom: 5
+  } as ViewStyle,
+
+  PersonalInfoContainers: {
+    flex: 1,
+    height: 41,
+    marginVertical: 12,
+    flexDirection: 'column',
+    borderBottomWidth: 1,
+    borderColor: colors.palette.greyBF,
+  } as ViewStyle,
+
+  FieldActionContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  VarifyText: {
+    fontSize: 12,
+    textAlign: 'right',
+    lineHeight: 17,
+    color: colors.palette.blue67,
+  } as TextStyle,
+
+  HeadingText: {
+    marginLeft: 20,
+    fontSize: 14,
+    color: colors.palette.black131,
+    fontFamily: fonts.regular,
+    marginBottom: 7
+  } as TextStyle,
+
+  TopMargin: {
+    marginTop: 21
+  } as TextStyle,
+
+  AccountSecurityText: {
+    textAlign: 'right',
+    lineHeight: 20,
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    marginLeft: 5,
+    color: colors.palette.blackA64
+  } as TextStyle,
+
+  AvatarImage: {
+    width: 56,
+    height: 56,
+    marginRight: 20,
+  } as ImageStyle,
+
+  Label: {
+    textAlign: 'left',
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.black161,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  InfoText: {
+    textAlign: 'left',
+    fontSize: 14,
+    lineHeight: 20,
+    paddingRight: 5,
+    color: colors.palette.black00,
+    flex: 1
+  } as TextStyle,
+
+  KeyboardView: {
+    flex: 1,
+  },
+
+  Loader: {
+    zIndex: 100,
+    ...StyleSheet.absoluteFillObject
+  }
+})

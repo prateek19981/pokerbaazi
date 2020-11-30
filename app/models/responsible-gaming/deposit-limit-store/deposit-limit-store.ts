@@ -1,0 +1,223 @@
+import { types, getRoot, clone, flow } from 'mobx-state-tree'
+
+import { Api } from '../../../services/account-api/network/api'
+import { cooldownDaysCalculator } from '../../../services/account-api/utils'
+import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../../constants'
+
+const limits = types.model('limits', {
+  numberOfTransactions: types.string,
+  depositLimitAmount: types.string,
+})
+
+const depositStore = types.model({
+  limitPerTransaction: limits,
+  limitPerDay: limits,
+  limitPerWeek: limits,
+  limitPerMonth: limits,
+})
+
+const DepositLimitStore = types
+  .model('DepositLimitStore', {
+    originalStore: depositStore,
+    editStore: depositStore,
+    updatedDate: types.string,
+    snackbars: types.map(SnackbarModel),
+    dialogs: types.map(DialogModel),
+  })
+  .volatile(() => ({
+    activeField: { numberOfTransactions: '', depositLimitAmount: '' },
+    isDecreaseLimitMode: false,
+    isIncreaseLimitMode: false,
+    daysForCooldown: 7,
+    isDepositLimitDataLoading: false,
+    isPostDepositLimitDataLoading: false,
+  }))
+  .views((self) => ({
+    get isUserInCooldown() {
+      return cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
+    },
+
+    get daysTillCooldown() {
+      return self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
+    },
+  }))
+  .actions((self) => {
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string) => {
+      self.dialogs.put({ id: screenId, status, header, message })
+    }
+
+    const hideDialog = (screenId: string) => {
+      self.dialogs.delete(screenId)
+    }
+
+    const updateUpdatedDate = (value) => {
+      self.updatedDate = value
+    }
+
+    const updateOriginalStore = (data) => {
+      const { limitPerTransaction, limitPerDay, limitPerWeek, limitPerMonth } = data
+      self.originalStore.limitPerDay = limitPerDay
+      self.originalStore.limitPerMonth = limitPerMonth
+      self.originalStore.limitPerTransaction = limitPerTransaction
+      self.originalStore.limitPerWeek = limitPerWeek
+    }
+
+    const updateEditStore = (data) => {
+      const { limitPerTransaction, limitPerDay, limitPerWeek, limitPerMonth } = data
+      self.editStore.limitPerDay = limitPerDay
+      self.editStore.limitPerMonth = limitPerMonth
+      self.editStore.limitPerTransaction = limitPerTransaction
+      self.editStore.limitPerWeek = limitPerWeek
+    }
+
+    const updateDecreaseLimitMode = (value) => {
+      self.isDecreaseLimitMode = value
+    }
+
+    const updateIncreaseLimitMode = (value) => {
+      self.isIncreaseLimitMode = value
+    }
+
+    const updateActiveField = (column, id) => {
+      self.activeField[column] = id
+    }
+
+    const handleCancelClick = () => {
+      self.isDecreaseLimitMode = false
+      self.isIncreaseLimitMode = false
+      self.activeField = { numberOfTransactions: '', depositLimitAmount: '' }
+      const originalStore = clone(self.originalStore)
+      self.editStore = originalStore
+    }
+
+    const getDespositLimitData = flow(function*(screenId: string) {
+      self.isDepositLimitDataLoading = true
+      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      try {
+        const response = yield Api.getDespositLimitData()
+        const { msg } = response
+        const { updatedDate } = msg
+        updateUpdatedDate(updatedDate)
+        updateOriginalStore(msg)
+        updateEditStore(msg)
+        self.isDepositLimitDataLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+      } catch (error) {
+        self.isDepositLimitDataLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getDespositLimitDataFailed' })
+        showDialog(screenId, DialogStateEnum.FAILURE)
+      }
+    })
+
+    const postDepositLimitData = flow(function* (screenId: string) {
+      const editStore = self.editStore
+      const payload = self.isDecreaseLimitMode
+        ? {
+          'transaction_amt_limit': parseInt(editStore.limitPerTransaction.depositLimitAmount),
+          'daily_amt_limit': parseInt(editStore.limitPerDay.depositLimitAmount),
+          'daily_no_of_trans': parseInt(editStore.limitPerDay.numberOfTransactions),
+          'weekly_amt_limit': parseInt(editStore.limitPerWeek.depositLimitAmount),
+          'weekly_no_of_trans': parseInt(editStore.limitPerWeek.numberOfTransactions),
+          'monthly_amt_limit': parseInt(editStore.limitPerMonth.depositLimitAmount),
+          'monthly_no_of_trans': parseInt(editStore.limitPerMonth.numberOfTransactions),
+          'operation_type': 'decrease',
+        }
+        : { 'operation_type': 'increase' }
+      self.isPostDepositLimitDataLoading = true
+      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      try {
+        const { msg } = yield Api.putDepositLimitData(payload)
+        self.isPostDepositLimitDataLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        const { response } = msg
+        const { data } = response
+        const status = data[0].update_status
+        const dialogType = status
+        // showDialog(screenId, dialogType)
+        yield getDespositLimitData(screenId)
+      } catch (error) {
+        self.isPostDepositLimitDataLoading = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postDepositLimitDataFailed' })
+        // showDialog(screenId, DIALOG_STATE.FAILURE)
+        yield getDespositLimitData(screenId)
+      }
+    })
+
+    const handleValueChange = (id = '', name = '', value = '') => {
+      const { editStore, originalStore } = self
+      const { limitPerDay, limitPerMonth, limitPerWeek, limitPerTransaction } = editStore
+      const {
+        limitPerDay: originalLimitPerDay,
+        limitPerMonth: originalLimitPerMonth,
+        limitPerWeek: originalLimitPerWeek,
+        limitPerTransaction: originalLimitPerTransaction,
+      } = originalStore
+
+      const LIMIT_PER_TRANSACTION = 'limitPerTransaction'
+      const LIMIT_PER_DAY = 'limitPerDay'
+      const LIMIT_PER_WEEK = 'limitPerWeek'
+      const LIMIT_PER_MONTH = 'limitPerMonth'
+      const minValue = 0
+      const NUMBER_OF_DAY_IN_WEEK = 4
+      const NUMBER_OF_WEEK_IN_MONTH = 3
+      const parsedValue = value
+      const newValue = parsedValue ? parseInt(parsedValue) : minValue
+      updateActiveField(name, id)
+      switch (id) {
+        case LIMIT_PER_TRANSACTION:
+          if (newValue <= originalLimitPerTransaction[name] && newValue >= minValue) {
+            limitPerTransaction[name] = newValue.toString()
+          }
+          break
+        case LIMIT_PER_DAY:
+          if (newValue <= originalLimitPerDay[name] && newValue >= minValue) {
+            limitPerDay[name] = newValue.toString()
+            limitPerWeek[name] = (NUMBER_OF_DAY_IN_WEEK * newValue).toString()
+            limitPerMonth[name] = (
+              NUMBER_OF_DAY_IN_WEEK *
+                NUMBER_OF_WEEK_IN_MONTH *
+                newValue
+            ).toString()
+          }
+          break
+        case LIMIT_PER_WEEK:
+          if (newValue <= originalLimitPerWeek[name] && newValue >= minValue) {
+            limitPerWeek[name] = newValue.toString()
+            limitPerMonth[name] = (NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+          }
+          break
+        case LIMIT_PER_MONTH:
+          if (newValue <= originalLimitPerMonth[name] && newValue >= minValue) {
+            limitPerMonth[name] = newValue.toString()
+          }
+          break
+        default:
+          break
+      }
+    }
+
+    const clearRequests = () => {
+      self.snackbars.clear()
+    }
+
+    const removeRequest = (id: string) => {
+      self.snackbars.delete(id)
+    }
+
+    return {
+      updateDecreaseLimitMode,
+      updateIncreaseLimitMode,
+      updateActiveField,
+      handleCancelClick,
+      getDespositLimitData,
+      postDepositLimitData,
+      handleValueChange,
+      showDialog,
+      hideDialog,
+      clearRequests,
+      removeRequest,
+      updateEditStore
+    }
+  })
+
+export default DepositLimitStore

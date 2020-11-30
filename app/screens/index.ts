@@ -15,9 +15,12 @@ export * from './guest-splash/guest-splash'
 export * from './guest-verify-mobile/guest-verify-mobile'
 export * from './guest-welcome/guest-welcome'
 
+export * from './my-info/my-info'
+export * from './account-security-screen/account-security-screen'
+export * from './account-change-password/account-change-password'
+
 export * from './lobby-drawer/lobby-drawer'
 export * from './lobby-home/lobby-home'
-export * from './lobby-offers/lobby-offers'
 
 export * from './home-cash-games/home-cash-games'
 export * from './home-cash-games-filter-modal/home-cash-games-filter-modal'
@@ -39,6 +42,8 @@ export * from './cashier-verify-account/cashier-verify-account'
 export * from './cashier-withdraw-funds/cashier-withdraw-funds'
 export * from './cashier-add-card/cashier-add-card'
 export * from './cashier-add-cash-method/cashier-add-cash-method'
+export * from './locked-amount-details/locked-amount-details'
+export * from './responsible-gaming/responsible-gaming'
 
 export * from './poker-modal-menu/poker-modal-menu'
 export * from './poker-modal-addon/poker-modal-addon'
