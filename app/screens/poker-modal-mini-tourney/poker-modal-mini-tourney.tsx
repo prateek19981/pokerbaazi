@@ -20,9 +20,6 @@ export const PokerModalMiniTourney: Component = observer(() => {
     })()
   }, [table, store.PokerTables.showMiniTourneyLobby])
 
-  const { isSeated, tableInfo } = table || {}
-  const time = tableInfo && tableInfo.antiBankingTime
-
   return (
     <PokerModalMiniTourneyComponent
       ref={miniTounreyRef}
