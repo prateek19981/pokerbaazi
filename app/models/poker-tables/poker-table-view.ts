@@ -363,19 +363,19 @@ const pokerTableModelHooks = (self) => ({
       }
     })
 
-    self.connector.on('reconnecting', () => {
-      if (isAlive(self)) {
-        self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
-      }
-    })
-
     self.connector.on('disconnect', () => {
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
       }
     })
 
-    self.connector.on('failed', () => {
+    self.connector.on('reconnect_attempt', () => {
+      if (isAlive(self)) {
+        self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
+      }
+    })
+
+    self.connector.on('reconnect_failed', () => {
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
       }

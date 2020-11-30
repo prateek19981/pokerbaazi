@@ -85,6 +85,13 @@ const authSessionActions = (self) => ({
 
     try {
 
+      // Suppress global error when disconnecting on iPhone/Expo setup.
+      self.env.lobbyConnector.removeAllListeners('error')
+      self.env.lobbyConnector.on('error', data => {})
+
+      self.env.lobbyConnector.detachEventHandler()
+      self.env.lobbyConnector.attachEventHandler(event => event === 'lobby-auto-logout' && self.eject())
+
       // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
       // What about using REST API for the same?
       yield self.env.lobbyConnector.connect()
@@ -96,11 +103,6 @@ const authSessionActions = (self) => ({
       return err
 
     }
-
-    // if (!self.env.lobbyConnector.listenerCount('logout'))
-    //   self.env.lobbyConnector.once('logout', () => self.eject())
-
-    self.env.lobbyConnector.attachEventHandler(event => event === 'lobby-auto-logout' && self.eject())
 
     yield self.saveCredentials(username, password)
 
@@ -135,24 +137,27 @@ const authSessionActions = (self) => ({
         })
 
         try {
+
+          // Suppress global error when disconnecting on iPhone/Expo setup.
+          self.env.lobbyConnector.removeAllListeners('error')
+          self.env.lobbyConnector.on('error', data => {})
+
+          self.env.lobbyConnector.detachEventHandler()
+          self.env.lobbyConnector.attachEventHandler(event => event === 'lobby-auto-logout' && self.eject())
+
           // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
           // What about using REST API for the same?
-          self.env.lobbyConnector.removeAllListeners('error')
-          self.env.lobbyConnector.removeAllListeners('connect_error')
-          self.env.lobbyConnector.on('error', data => self.eject())
-          self.env.lobbyConnector.on('connect_error', () => self.eject())
+          // self.env.lobbyConnector.removeAllListeners('error')
+          // self.env.lobbyConnector.removeAllListeners('connect_error')
+          // self.env.lobbyConnector.on('error', data => self.eject())
+          // self.env.lobbyConnector.on('connect_error', () => self.eject())
           const result = yield self.env.lobbyConnector.connect()
+
         } catch (err) {
           self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
           delete self.env.lobbyConnector
           return false
         }
-
-        // if (!self.env.lobbyConnector.listenerCount('logout'))
-        //   self.env.lobbyConnector.once('logout', () => self.eject())
-
-        self.env.lobbyConnector.detachEventHandler()
-        self.env.lobbyConnector.attachEventHandler(event => event === 'lobby-auto-logout' && self.eject())
 
         self.isLoggedIn = true
         self.autoLogout = false

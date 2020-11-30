@@ -66,7 +66,7 @@ export interface ConnectorConfig {
   OLD_LOBBY: string
   OLD_TABLE: string
   OLD_TOURNEY_TABLE: string
-  SOCKET_CONFIG: any
+  LOBBY_SOCKET_CONFIG: any
   TABLE_SOCKET_CONFIG: any
 }
 
@@ -148,18 +148,18 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
         const socket = SocketClient.connect(url, {
           extraHeaders: { 'User-Agent': UA.join('') },
-          ...this._config.SOCKET_CONFIG,
+          ...this._config.LOBBY_SOCKET_CONFIG,
           ...params,
         })
 
         this._socket = socket
         socket.on('connect', data => { this.emit('connected', data); resolve(socket) })
-        socket.on('error', data => this.emit('error', new Error(data)) && reject(data))
-        socket.on('response', data => this.handleAutoResponse(data))
-        socket.on('reconnect_attempt', data => this.emit('reconnecting', data))
-        socket.on('reconnect_failed', data => this.emit('failed', data))
-        socket.on('connect_error', data => this.emit('connect_error', data))
+        socket.on('connect_error', data => { this.emit('connect_error', data); reject(data) })
+        socket.on('reconnect_attempt', data => this.emit('reconnect_attempt', data))
+        socket.on('reconnect_failed', data => this.emit('reconnect_failed', data))
         socket.on('disconnect', data => this.emit('disconnect', data))
+        socket.on('error', data => this.emit('error', data))
+        socket.on('response', data => this.handleAutoResponse(data))
 
       } else {
         resolve(this._socket)

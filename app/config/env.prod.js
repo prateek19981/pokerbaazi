@@ -7,22 +7,26 @@ module.exports = {
   API_URL: 'https://prodmain.pokerbaazi.com:80',
   API_TIMEOUT: 10000,
 
-  // Socket config, see https://socket.io/docs/client-api/#new-Manager-url-options
-  SOCKET_CONFIG: {
+  // Lobby socket
+  LOBBY_SOCKET_CONFIG: {
     transports: ['websocket'],
     multiplex: false,
-    // timeout: 5000,
-    // reconnectionAttempts: 1,
-    // reconnectionDelay: 0,
-    // reconnectionDelayMax: 0,
-    // randomizationFactor: 0,
-  },
-  TABLE_SOCKET_CONFIG: {
-    reconnection: true,
     timeout: 5000,
     reconnectionAttempts: Infinity,
     reconnectionDelay: 1000,
     reconnectionDelayMax: 5000,
+    randomizationFactor: 0,
+  },
+
+  // Table socket
+  TABLE_SOCKET_CONFIG: {
+    transports: ['websocket'],
+    multiplex: false,
+    timeout: 5000,
+    reconnectionAttempts: Infinity,
+    reconnectionDelay: 1000,
+    reconnectionDelayMax: 5000,
+    randomizationFactor: 0,
   },
 
   // Old connector
