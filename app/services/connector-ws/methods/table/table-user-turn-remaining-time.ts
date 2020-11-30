@@ -49,10 +49,10 @@ function getSpinnerInfo(this: TableConnector, response: any) {
     timestamp: 0
   }
 
-  if (this.parseInt(source.totalTimerValue) !== this.parseInt(source.timeCounter)) {
-    result.timestamp = source.timestamp
-    return result
-  }
+  // if (this.parseInt(source.totalTimerValue) !== this.parseInt(source.timeCounter)) {
+  //   result.timestamp = source.timestamp
+  //   return result
+  // }
 
   result.spinnerInfo.timerName = getTimerName.call(this, response)
   result.spinnerInfo.timerTime = this.parseInt(source.timeCounter)
@@ -119,7 +119,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     const turnSeatId = this.parseInt(source.tableIndex)
     const userStatus = getUserStatusInfo.call(this, response)
 
-    if (userStatus.turnInfo.status === 'none') {
+    if (userStatus.turnInfo.status === 'none' && this.parseBool(source.playing)) {
       gameState.userTurnOptions = userTurnOptions
       gameState.userAdvanceTurnOptions = userAdvanceTurnOptions
       gameState.turnSeatId = turnSeatId

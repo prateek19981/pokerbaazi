@@ -79,6 +79,10 @@ export const PokerSetTables = observer(
           if (openTableIds && openTableIds.length) {
             RootNavigation.navigate('PokerTableMain', { openTableIds })
           }
+        } else {
+
+          store.lobbyConnector && store.lobbyConnector.removeListener('connector', handleTourneyStarting)
+
         }
       })()
     }, [store.AuthDetails.isLoggedIn])

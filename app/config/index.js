@@ -45,7 +45,7 @@ const activateConfig = (type) => {
 
 }
 
-activateConfig()
+activateConfig('dev')
 
 module.exports = {
   config: activeConfig,

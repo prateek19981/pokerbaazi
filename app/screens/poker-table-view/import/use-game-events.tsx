@@ -27,7 +27,7 @@ export const useGameEvents = (table, points, blocks) => {
     const time = params.timestamp > 0 ? Date.now() - params.timestamp : null
 
     // QUEUED EVENTS FROM THE MODEL:
-    console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
+    // console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
 
     if (type === 'table-init') {
       blocks.playerBadge.current.init(null, params.userSeats, store.PokerTables.isBBSelected, table.gameBigBlind)
@@ -38,6 +38,10 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.moveChips.current.updatePotsAmounts(null, params.gamePots)
       blocks.moveChips.current.betChips(null, params.gameChips)
       blocks.dealer.current.show(null, params.dealSeatId)
+
+      // const userSeatId = table.userSeatId
+      // points.shiftSeats(userSeatId, 0, DURATION_BLOCKS.SHIFT_SEATS)
+
     }
 
     else if (type === 'table-user-seats') {

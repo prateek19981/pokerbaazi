@@ -456,9 +456,10 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
                 }),
               ]),
             ),
-          ).start(() => {
-            animationRequests.clear('updateChips')
-          })
+          )
+            .start(() => {
+              animationRequests.clear('updateChips')
+            })
         })
       }
 
@@ -469,23 +470,23 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
               value.setValue(time)
             })
           }
-          animationRequests.create('bet', () => {
-            !!onBetAnimationStart && onBetAnimationStart()
 
-            animations.bet = Animated.parallel(
-              currentChips.create.map(value =>
-                Animated.timing(value, {
-                  toValue: duration.MOVE_CHIPS_CHIP_BET,
-                  duration: duration.MOVE_CHIPS_CHIP_BET - time,
-                  useNativeDriver: true,
-                }),
-              ),
-            ).start(() => {
-              animationRequests.clear('bet')
-              animations.bet = null
-              !!onBetAnimationEnd && onBetAnimationEnd()
-            })
+          !!onBetAnimationStart && onBetAnimationStart()
+
+          animations.bet = Animated.parallel(
+            currentChips.create.map(value =>
+              Animated.timing(value, {
+                toValue: duration.MOVE_CHIPS_CHIP_BET,
+                duration: duration.MOVE_CHIPS_CHIP_BET - time,
+                useNativeDriver: true,
+              }),
+            ),
+          )
+          animations.bet.start(() => {
+            animations.bet = null
+            !!onBetAnimationEnd && onBetAnimationEnd()
           })
+
         } else {
           currentChips.create.forEach(value => {
             value.setValue(duration.MOVE_CHIPS_CHIP_BET)
@@ -502,6 +503,11 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       if (animations.collect) {
         animations.collect.stop()
         animations.collect = null
+      }
+
+      if (animations.bet) {
+        animations.bet.stop()
+        animations.bet = null
       }
 
       const fromValue = duration.MOVE_CHIPS_CHIP_BET

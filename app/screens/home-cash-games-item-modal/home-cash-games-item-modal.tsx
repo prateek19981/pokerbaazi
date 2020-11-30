@@ -63,21 +63,17 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const handleOnScroll = (event) => {}
 
   React.useEffect(() => {
-    // FIXME: Can we get rid of this unsubscribe calback?
-    let unsubscribe = null
     const task = InteractionManager.runAfterInteractions(async () => {
-      unsubscribe = await getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
+      await getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
     })
+
     return () => {
       task.cancel()
-      unsubscribe && unsubscribe()
     }
   }, [gameType, getCashGameTableList, item.bigBlind, item.coinType, item.gameId])
 
   const getTableContentIcon = (icon) => {
-    if (icon === 'anonymous') {
-      return <Anonymous height={17} width={16} />
-    }
+    if (icon === 'anonymous') { return <Anonymous height={17} width={16} /> }
     return <Features height={16} width={16} />
   }
 

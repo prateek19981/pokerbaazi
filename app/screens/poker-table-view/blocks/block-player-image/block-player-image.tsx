@@ -6,7 +6,6 @@ import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@
 import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
-import { is } from 'ramda'
 
 const sunFlare = require('./assets/sun-flare.png')
 // const seat = require('./assets/seat.png')
@@ -63,13 +62,13 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       outputRange: [0, 0.05, 1],
     })
 
-    const isAction = Animated.multiply(isVisible, visibleAction)
+    const isVisibleTurn = Animated.multiply(isVisible, visibleAction)
 
     const transparency = 0.75
     const transform = [{ translateX: point.x }, { translateY: point.y }]
     return {
       visible: isVisible,
-      isAction,
+      isVisibleTurn,
       transform: {
         transform,
       },
@@ -102,7 +101,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       },
       blackout: {
         transform,
-        opacity: and(opacity, isAction, or(status.sitOut, status.fold))
+        opacity: and(opacity, isVisible, or(status.sitOut, status.disconnected, status.waitingForBlinds, status.fold))
       },
     }
   }, [point, status, visible, visibleAll])
@@ -149,11 +148,20 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
             styles.Container,
             styles.StatusContainer,
             anim.transform,
-            { opacity: Animated.multiply(anim.isAction, status.sitOut) },
+            { opacity: Animated.multiply(anim.visible, status.sitOut) },
           ]}
         >
           <Icon name={'table-sit-out-state'} size={22} color={colors.palette.white} style={styles.UserSitOut} />
           <Text style={styles.Caption}>Sitting Out</Text>
+        </Animated.View>
+        <Animated.View style={[
+          styles.Container,
+          styles.StatusContainer,
+          anim.transform,
+          { opacity: Animated.multiply(anim.visible, status.disconnected) }
+        ]}>
+          <Icon name={'table-disconnected-state'} size={22} color={colors.palette.white} style={styles.UserSitOut}/>
+          <Text style={styles.Caption}>Disconnect</Text>
         </Animated.View>
       </>
     ),
@@ -203,6 +211,8 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         sitOut: new Animated.Value(0),
         fold: new Animated.Value(0),
         Reserved: new Animated.Value(0),
+        waitingForBlinds: new Animated.Value(0),
+        disconnected: new Animated.Value(0),
       }
       return { point, visible, status, statusName: 'none' }
     }), [points])
@@ -253,11 +263,14 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
 
     const resetAction = () => {
       metadata.forEach((meta) => {
-        ['sitOut', 'fold', 'Reserved'].forEach((status) => meta.status[status].setValue(0))
-        meta.statusName = 'none'
+        meta.status['fold'].setValue(0)
+        if (meta.statusName === 'fold') {
+          meta.statusName = 'none'
+        }
       })
     }
 
+    // Rename to Clean Turn
     const clean = (time) => {
       if (isNumber(time) && time < duration.PLAYER_IMAGE_CLEAN) {
         animationRequests.create('hide', () => {

@@ -2,7 +2,7 @@ import { LobbyConnector } from '@services'
 
 function processRefreshedTourneyList(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = { userTourneyList: [] }
+  const result = { userTourneyList: [], timestamp: 0 }
 
   if (source.roomRefreshList) {
     const data = source.roomRefreshList
@@ -13,7 +13,7 @@ function processRefreshedTourneyList(this: LobbyConnector, response: any) {
           playerCount: this.parseInt(tourneyId.tournamentPlayerCount),
           winAmount: this.parseFloat(tourneyId.tournamentWinAmount),
           status: this.parseInt(tourneyId.tournamentStatus),
-          type: [this.parseInt(tourneyId.subTabDetails)],
+          type: this.parseInt(tourneyId.subTabDetails),
           tourneyId: this.parseInt(tourneyId.id)
         })
       }
@@ -22,7 +22,7 @@ function processRefreshedTourneyList(this: LobbyConnector, response: any) {
 
   result.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent('lobby-auto-refresh-tourney-list', result)
+  this.fireEvent('lobby-refresh-tourney-list', result)
 }
 
 export default {

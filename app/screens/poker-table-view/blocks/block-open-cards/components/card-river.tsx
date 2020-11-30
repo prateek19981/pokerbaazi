@@ -4,7 +4,7 @@ import { Animated, View } from 'react-native'
 import { getTransXValue, getY, translateZ } from '@utils'
 
 import { IconCard } from '@components'
-
+import { CardProps } from './card.props'
 import ShadowInside from './shadow-inside'
 import { styles } from './card-river.styles'
 
@@ -34,7 +34,7 @@ function CardRiver({
   shadow,
   style,
   ...props
-}) {
+}: CardProps) {
   // all animation should have values from 0 until 1
   const _animatedValue = useRef(animatedValue.interpolate({
     inputRange: [0, 1],

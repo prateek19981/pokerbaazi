@@ -224,10 +224,10 @@ function getPostBlindInfo(this: TableConnector, response: any) {
       const user = userDetails.find(user => this.parseInt(user.userId) === userId)
       if (user) {
         const status = this.parseInt(user.status)
-        if (autoPostBB === 1 && (status === 1 || (!this.parseBool(user.tableCards) && numberOfPlayersPlaying > 2))) {
+        if (!this.parseBool(user.isSitOut) && autoPostBB === 1 && (status === 1 || (!this.parseBool(user.playersCards) && numberOfPlayersPlaying > 2))) {
           result.gamePostBlind = true
           result.showPostBlindCheckbox = true
-        } else if (status === 1 && (!autoPostBB || autoPostBB === 2)) {
+        } else if (!this.parseBool(user.isSitOut) && status === 1 && (!autoPostBB || autoPostBB === 2)) {
           result.showPostBlindCheckbox = true
         }
       }
