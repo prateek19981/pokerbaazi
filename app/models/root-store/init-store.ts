@@ -44,7 +44,3 @@ export async function initStore() {
   }
   return rootStore
 }
-
-export const getStore = () => {
-  return rootStore || {}
-}

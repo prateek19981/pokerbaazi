@@ -1,5 +1,4 @@
 import axios from 'axios'
-import { getStore } from '../../../models/root-store/init-store'
 import { getGeneralApiProblem } from './api-problem'
 
 import * as ApiConstants from './api-constants'
@@ -37,7 +36,7 @@ class ApiService {
    *
    */
   constructor(authToken) {
-    ApiConstants.API_CONFIG.headers.common.Authorization = authToken
+    ApiConstants.API_CONFIG.headers.common['Authorization'] = authToken
     this.axiosClient = axios.create(ApiConstants.API_CONFIG)
     this.configureInterceptors()
   }
@@ -48,10 +47,10 @@ class ApiService {
    * @static
    * @memberof ApiService
    */
-  static getInstance = () => {
-    if (!ApiService.instance) {
-      const rootStore = getStore()
-      const { userId } = rootStore.AuthDetails
+  static getInstance = (userId = null) => {
+    if (userId) {
+      // const rootStore = getStore()
+      // const { userId } = rootStore['AuthDetails']
       const authToken = `Bearer ${userId}`
       ApiService.instance = new ApiService(authToken)
     }

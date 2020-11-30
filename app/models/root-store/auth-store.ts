@@ -6,6 +6,8 @@ import { RootStore } from '@models'
 import { AppState, AppStateStatus } from 'react-native'
 import { config } from '@config'
 
+import ApiService from '../../services/account-api/network/api-service'
+
 interface InterfaceUserData {
   userId: string
   sessionId: string
@@ -112,6 +114,8 @@ const authSessionActions = (self) => ({
     self.autoLogout = false
     self.isVerified = true
 
+    ApiService.getInstance(self.userId) // Initialize ApiService
+
     return true
 
   }),
@@ -151,6 +155,8 @@ const authSessionActions = (self) => ({
         self.isLoggedIn = true
         self.autoLogout = false
         self.isVerified = true
+
+        ApiService.getInstance(self.userId) // Initialize ApiService
 
         return true
 
