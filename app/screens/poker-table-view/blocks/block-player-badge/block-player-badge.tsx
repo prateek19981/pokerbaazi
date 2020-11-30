@@ -105,6 +105,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       transform
     }
     return {
+      isVisible,
       isVisibleAction,
       touchable,
       transform,
@@ -123,7 +124,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     onPress && onPress(seatId)
   }, [onPress, seatId])
   const labelsComponents = useMemo(() => labels.map(({ title, value, black }) => {
-    const animatedValue = and(anim.isVisibleAction, status[value])
+    const animatedValue = and(black ? anim.isVisible : anim.isVisibleAction, status[value])
       .interpolate({
         inputRange: [0, 1],
         outputRange: [0, 1],
@@ -288,7 +289,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         status && status.setValue(0)
       })
 
-      if (meta.statusName !== 'Reserved') {
+      if (turns.includes(meta.statusName)) {
         meta.statusName = 'none'
       }
 

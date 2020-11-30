@@ -1,6 +1,6 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { AllTickets } from './baazi-rewards'
+import AllTickets from './baazi-rewards/all-tickets'
 
 import { Api } from '../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum } from '../constants'
