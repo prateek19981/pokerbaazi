@@ -32,8 +32,11 @@ export const useGameEvents = (table, points, blocks) => {
     if (type === 'table-init') {
 
       // // Set player seat rotation.
-      // const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0
-      // points.shiftSeats(shiftSeatId, 0, 0)
+      const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0
+
+      console.log('shiftSeatId: ', shiftSeatId)
+
+      points.shiftSeats(shiftSeatId, 0, 0)
 
       blocks.playerBadge.current.init(null, params.userSeats, store.PokerTables.isBBSelected, table.gameBigBlind)
       blocks.playerImage.current.init(null, params.userSeats)
