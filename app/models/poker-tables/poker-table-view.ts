@@ -355,7 +355,9 @@ const pokerTableModelHooks = (self) => ({
       self.serverId,
       self.serverUrl,
     )
+
     self.connector.on('connected', () => {
+      console.log('connected')
       if (isAlive(self)) {
         self.setInitialized(false)
         self.setConnectStatus(CONNECT_STATUS.CONNECTED)
@@ -363,23 +365,28 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('reconnecting', () => {
+      console.log('reconnecting')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
       }
     })
+
     self.connector.on('disconnect', () => {
+      console.log('disconnect')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
       }
     })
 
     self.connector.on('failed', () => {
+      console.log('failed')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
       }
     })
 
     self.connector.on('error', () => {
+      console.log('error')
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
       }
@@ -390,8 +397,10 @@ const pokerTableModelHooks = (self) => ({
   beforeDetach: flow(function*() {
     console.log('PokerTableView::beforeDetach, roomId: ', self.roomId)
     self.c.removeAllListeners('error')
-    self.c.removeAllListeners('connected')
+    self.c.removeAllListeners('failed')
     self.c.removeAllListeners('disconnect')
+    self.c.removeAllListeners('reconnecting')
+    self.c.removeAllListeners('connected')
     self.c.disconnect()
   }),
 
@@ -782,11 +791,19 @@ const pokerTableViews = (self) => ({
   },
 
   get isReady() {
-    return self.connected && self.initialized && self.pointsReady && self.spawnBlocks && self.hideBlocker
+    return isAlive(self) &&
+      self.connected &&
+      self.initialized &&
+      self.pointsReady &&
+      self.spawnBlocks &&
+      self.hideBlocker
   },
 
   get isActive() {
-    return self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
+    return isAlive(self) &&
+      self.rootStore &&
+      self.rootStore.PokerTables &&
+      self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
     (
       self.forceActive ||
       // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
@@ -796,6 +813,8 @@ const pokerTableViews = (self) => ({
 
   get isAudible() {
     return isAlive(self) &&
+      self.rootStore &&
+      self.rootStore.PokerTables &&
       self.rootStore.PokerTables.isReady && // Shound not play any sounds if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self // Should ONLY play sounds for an active table

@@ -1,8 +1,8 @@
 import * as React from 'react'
 import RealWebView from 'react-native-webview'
-import { StatusBar, View } from 'react-native'
+import { View } from 'react-native'
 
-import { ScreenHeader } from '../../components'
+import { StatusBar, ScreenHeader } from '../../components'
 import { colors } from '@theme'
 import { styles } from './browser-view.styles'
 
@@ -20,11 +20,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           title={title}
         />
       )}
-      <StatusBar
-        barStyle="light-content"
-        translucent={false}
-        backgroundColor={colors.palette.blue04}
-      />
+      <StatusBar barStyle={'light-content'} translucent={true}/>
       <RealWebView
         source={{ uri }}
         javaScriptEnabled={true}

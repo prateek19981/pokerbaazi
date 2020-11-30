@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { useCallback, useMemo, useRef } from 'react'
-import { useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
-import { Image, ScrollView, StatusBar, Text, View, TouchableOpacity, Animated } from 'react-native'
+import { useNavigation, useFocusEffect } from '@react-navigation/native'
+import { Image, ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
 import { styles } from './app-debug.styles'
-import { CardView } from '../../components'
+import { CardView, StatusBar } from '@components'
 import { getVersion } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -25,7 +25,6 @@ const testID = 'StartScreen'
 export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
 
   const navigation = useNavigation()
-  const isFocused = useIsFocused()
   const store = useStores()
   // const authDetails = store.AuthDetails
 
@@ -130,7 +129,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
       accessibilityLabel={testID}
       testID={testID}
     >
-      {isFocused ? (<StatusBar translucent={true} barStyle={'dark-content'} backgroundColor={colors.palette.transparent} />) : null}
+      <StatusBar barStyle={'dark-content'} translucent={true}/>
 
       <View style={styles.Header}>
         <View style={styles.Logo}>
