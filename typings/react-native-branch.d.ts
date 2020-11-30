@@ -167,7 +167,7 @@ export type ContentItem = {
 }
 
 export class BranchEvent {
-  // eslint-disable-next-line @typescript-eslint/no-useless-constructor
+  // eslint-disable-next-line no-useless-constructor
   constructor(branchEvent: string, contentItems?: Array<ContentItem>, params?: BranchEventParams) {}
 
   logEvent(): Promise<any> {}
