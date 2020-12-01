@@ -81,7 +81,7 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
         </View>
       ) : (
         <FlatList
-          keyExtractor={(item, index) => (`${item.transId}${index}`)}
+          keyExtractor={(item, index) => (`${item['transId']}${index}`)}
           data={data}
           renderItem={renderItem}
           onEndReached={() => {}}
