@@ -14,9 +14,11 @@ function getUserStatusInfo(this: TableConnector, response: any) {
 
   result.turnInfo.seatId = this.parseInt(source.tableIndex)
   result.turnInfo.status = this.parseString(source.actionPerformed).toLowerCase()
+
   if (this.parseInt(source.userId) === session.USER_ID) {
-    result.userState = 'fold'
+    result.isFolded = 'fold'
   }
+
   result.timestamp = source.timestamp
 
   return result

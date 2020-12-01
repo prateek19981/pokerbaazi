@@ -30,15 +30,16 @@ function processUserSitAction(this: TableConnector, response: any) {
   userState.state = 'sitOut'
   userState.timestamp = source.timestamp
 
-  // gameState.userInGame = false // FIXME: isPlaying will be false when we chooses to sit out.
-
   gameState.gamePostBlind = gamePostBlind
   gameState.showPostBlindCheckbox = showPostBlindCheckbox
+
   if (this.parseInt(source.userId) === session.USER_ID) {
-    gameState.userState = 'sitOut'
-    gameState.userInGame = false
+    // gameState.userState = 'sitOut'
+    gameState.isSitOut = true
+    gameState.userInGame = this.isTourney
     gameState.isAutoSitout = this.parseBool(source.autoBurstSitOut)
   }
+
   gameState.timestamp = source.timestamp
 
   this.fireDataEvent('table-state-update', gameState)

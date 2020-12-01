@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { PokerModalHandHistoryComponent } from './poker-modal-hand-history-component'
 
-interface PokerModalHandHistoryProps {}
+interface PokerModalHandHistoryProps { }
 
 export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = observer(() => {
 
@@ -12,7 +12,8 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
   const table = store.PokerTables.activeTable
   const handHistoryRef = useRef(null)
   const isVisible = store.PokerTables.showHandHistory.isVisible
-  const { gameSmallBlind, gameBigBlind, handHistory, gameTitle } = table || {}
+  const { gameSmallBlind, gameBigBlind, handHistory, gameTitle } = table || { }
+
   useEffect(() => {
     (async () => {
       if (table && isVisible) {

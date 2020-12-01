@@ -133,4 +133,5 @@ export const styles = StyleSheet.create({
   SlideContainer: {
     alignItems: 'center'
   } as ViewStyle
+
 })

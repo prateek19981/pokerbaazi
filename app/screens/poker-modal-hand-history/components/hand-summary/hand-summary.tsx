@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './hand-summary.style'
 import { IconCard } from '@components'
 import card from '../../../poker-table-view/blocks/block-open-cards/components/card'
@@ -13,7 +13,7 @@ export interface HandSummaryProps {
 
 export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
   const [handIndex, setHandIndex] = useState(-1)
-  const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [] } = props.handHistoryRef.current[handIndex] || {}
+  const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [] } = props.handHistoryRef.current[handIndex] || { }
   const noRecordAvailable = useRef(null)
   const updateHandIndex = useRef((index) => { setHandIndex(index) }).current
 
@@ -21,13 +21,14 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
   useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
   return (
-    <ScrollView style={styles.ScrollView}>
+    <ScrollView style={styles.ScrollView} contentContainerStyle={{ flex: 1 }}>
       <View style={styles.Container}>
         <View ref={noRecordAvailable} style={[styles.Center, { display: 'none' }]}>
           <Text style={styles.NoHandText}>
             No Hand Summary Available.
           </Text>
         </View>
+
         {playerDetails.length > 0 && (
           <View style={styles.HeaderContainer}>
             <View style={styles.LeftHeaderBox} >
@@ -51,6 +52,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
             </View>
           </View>
         )}
+
         {playerDetails.map((item, index) => {
           return (
             <View key={item.username} style={styles.ItemContainer}>
@@ -64,12 +66,15 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
                 <HoleCards holeCards={item.holeCards}/>
               </View>
               <View style={styles.ItemRightBox}>
-                <Text style={[styles.PointText, +item.winnings < -1 ? styles.RedText : styles.GreenText]}>{`${item.winningAmount >= 0 ? '+' : '-'}`}{convertNumberToCommasKLC(Math.abs(item.winningAmount))}</Text>
+                <Text style={[styles.PointText, +item.winnings < -1 ? styles.RedText : styles.GreenText]}>
+                  {`${item.winningAmount >= 0 ? '+' : '-'}`}{convertNumberToCommasKLC(Math.abs(item.winningAmount))}
+                </Text>
                 <Text style={styles.WinTypeText}>{item.winType}</Text>
               </View>
             </View>
           )
         })}
+
       </View>
     </ScrollView>
   )

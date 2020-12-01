@@ -20,6 +20,7 @@ function processUserBackAction(this: TableConnector, response: any) {
   const userState = getUserStateInfo.call(this, response)
 
   if (this.parseInt(source.userId) === session.USER_ID) {
+    gameState.isSitOut = false
     gameState.showPostBlindCheckbox = this.parseBool(source.autoPostBB)
     gameState.gamePostBlind = this.parseBool(source.autoPostBBButtonClicked)
   }

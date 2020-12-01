@@ -65,7 +65,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleOpenStat = useCallback(() => {
-    if (store.PokerTables.activeTable.lobbyId === 1) {
+    if (!store.PokerTables.activeTable.isTourney) {
       store.PokerTables.setShowGameStats({ isVisible: true })
     } else {
       store.PokerTables.setShowMiniTourneyLobby(true)

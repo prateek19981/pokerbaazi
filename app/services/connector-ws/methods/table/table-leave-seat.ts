@@ -7,10 +7,12 @@ function processLeaveSeat(this: TableConnector, response: any) {
 
   gameState.userInGame = false
   gameState.userSeated = false
+  // gameState.userState = null
+  gameState.isSitOut = false
+  gameState.isFolded = false
   gameState.userSeatId = null
   gameState.gamePostBlind = false
   gameState.showPostBlindCheckbox = false
-  gameState.userState = ''
   gameState.timestamp = source.timestamp
 
   freeSeat.seatId = this.parseInt(source.tableIndex)
@@ -40,16 +42,23 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
   if (this.parseInt(source.userId) === session.USER_ID) {
     gameState.userInGame = false
     gameState.userSeated = false
+    // gameState.userState = null
+    gameState.isSitOut = false
+    gameState.isFolded = false
     gameState.userSeatId = null
     gameState.gamePostBlind = false
     gameState.showPostBlindCheckbox = false
-    gameState.userState = ''
+    gameState.timestamp = source.timestamp
+
+    // Data events
+    this.fireDataEvent('table-free-seat', gameState)
   }
 
   // Data events
-  this.fireDataEvent('table-free-seat', gameState)
+  // this.fireDataEvent('table-free-seat', gameState)
 
   // Animation events
+
   this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
   this.fireAnimationEvent('table-player-image-hide', freeSeat)
   this.fireAnimationEvent('table-player-badge-hide', freeSeat)

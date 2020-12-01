@@ -18,7 +18,7 @@ function getCardSuit(this: TableConnector, suit: string) {
 function getUserCaption(this: TableConnector, user: any) {
   if (this.parseBool(user.isSitOut)) {
     return 'sitOut'
-  } else if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
+  } else if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
     return 'waitingForBlinds'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
@@ -94,19 +94,21 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
   const source = response.classObj
   let userSeatId = null
+  let userInGame = false
 
   if (source.details) {
     const userInfo: any = Object.values(source.details)
     const user = userInfo.find(user => this.parseInt(user.userId) === this.parseInt(session.USER_ID))
     if (user) {
       userSeatId = this.parseInt(user.tableIndex)
+      userInGame = this.isTourney
     }
   }
 
   return {
     gameTotalPotAmount: this.parseInt(source.totalPotAmount),
-    userInGame: false,
     flopState: 'preFlop',
+    userInGame,
     userSeatId
   }
 }
@@ -116,7 +118,7 @@ function getUserSeatId(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
-  const userInfo: any[] = Object.values(source.details || {})
+  const userInfo: any[] = Object.values(source.details || { })
   const user = userInfo.find(user => this.parseInt(user.userId) === session.USER_ID)
   if (user) {
     return this.parseInt(user.tableIndex)
@@ -179,15 +181,18 @@ function getUserState(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
-  let result = null
-
-  // Only managing sitOut state here, maybe need to manage waitingForBlinds also from here.
+  const result = { isFolded: false, isSitOut: false }
 
   if (source.details) {
     const userInfo: any = Object.values(source.details)
     const user = userInfo.find(user => this.parseInt(user.userId) === this.parseInt(session.USER_ID))
-    if (user && user.isSitOut) {
-      result = 'sitOut'
+    if (user) {
+      if (user.isSitOut) {
+        result.isSitOut = true
+      }
+      if (user.userFold) {
+        result.isFolded = true
+      }
     }
   }
 
@@ -207,13 +212,14 @@ function getTotalPotInfo(this: TableConnector, response: any) {
 function processSpectatorDetails(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
+  const gameSplitPots: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
-  const userState = getUserState.call(this, response)
+  const { isFolded, isSitOut } = getUserState.call(this, response)
 
   const {
     userInGame,
@@ -228,20 +234,26 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.flopState = flopState
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.userSeats = userSeats.seats
-
-  if (userState) {
-    gameState.userState = userState
-  }
+  gameState.isFolded = isFolded
+  gameState.isSitOut = isSitOut
 
   gameState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
 
+  gameSplitPots.gamePots = [response.classObj.totalAnteAmount]
+  gameSplitPots.timestamp = response.classObj.timestamp
+
   this.fireDataEvent('table-state-update', gameState)
   this.fireDataEvent('table-bet-chips', betChips)
 
   // Animation event
+
+  if (this.isTourney) {
+    this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
+  }
+
   this.fireAnimationEvent('table-player-image-init', userSeats)
   this.fireAnimationEvent('table-player-badge-init', userSeats)
   this.fireAnimationEvent('table-dealer-show', dealerState)

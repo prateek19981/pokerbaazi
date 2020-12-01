@@ -2,26 +2,6 @@ import { TableConnector } from '../../connector'
 
 let peviousReserveSeatTimer = -1
 
-// function getReservedSeatDetails(this: TableConnector, response: any) {
-//   const lobbyConnector = this.getLobbyConnector()
-//   const session = lobbyConnector.getSession()
-//
-//   const source = response.classObj
-//   const result: any = { }
-//
-//   if (this.parseInt(source.userId) === session.USER_ID) {
-//     result.reserveSeatMessage = this.parseString(source.message)
-//     result.userStake = this.parseInt(source.balance)
-//     result.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
-//     result.gameMinBuyIn = this.parseInt(source.minBuyIn)
-//     result.gameMaxBuyIn = this.parseInt(source.maxBuyIn)
-//     result.reservedSeatId = this.parseInt(source.tableIndex)
-//     result.timestamp = this.parseInt(source.timestamp)
-//   }
-//
-//   return result
-// }
-
 function processUserAutoReserveCancellation(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { seatId: null, state: null, timestamp: 0 }
@@ -57,10 +37,11 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
       gameState.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
     }
 
-    gameState.timestamp = this.parseInt(source.timestamp)
+    gameState.timestamp = source.timestamp
 
     // Data Events
     this.fireDataEvent('table-reserve-seat', gameState)
+
     if (!source.message) {
       // Animation Events
       this.fireAnimationEvent('table-player-image-status', result)

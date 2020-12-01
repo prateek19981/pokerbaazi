@@ -392,7 +392,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       totalChipsAmounts.current = initialChips.map(() => [])
     }
     const setTotalPotAmount = (amount) => {
-      totalPotAmountRef.current && totalPotAmountRef.current.setNativeProps({ text: `Pot: ${amount}` })
+      totalPotAmountRef.current && totalPotAmountRef.current.setNativeProps({ text: `Pot: ${convertNumberToCommasKLC(amount)}` })
     }
 
     const reset = () => {

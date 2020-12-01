@@ -41,7 +41,7 @@ export const useGameBlocks = (table, points) => {
     const seatInfo = table.userSeats.find((user: any) => user.seatId === seatIdPressed)
     if (!seatInfo) {
       if (!table.userSeated) {
-        if (table.lobbyId === 1) {
+        if (!table.isTourney) {
           store.PokerTables.setShowBuyIn({ isVisible: true, seatId: seatIdPressed })
         }
       }

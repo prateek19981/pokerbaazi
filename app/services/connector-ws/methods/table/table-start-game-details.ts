@@ -55,7 +55,7 @@ function getCardSuit(this: TableConnector, suit: string) {
 function getUserCaption(this: TableConnector, user: any) {
   if (this.parseBool(user.isSitOut)) {
     return 'sitOut'
-  } else if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
+  } else if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
     return 'waitingForBlinds'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
@@ -203,6 +203,29 @@ function getSitOutInfo(this: TableConnector, response: any) {
   return { }
 }
 
+function getUserState(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const source = response.classObj
+  const result = { isFolded: false, isSitOut: false }
+
+  if (source.details) {
+    const userInfo: any = Object.values(source.details)
+    const user = userInfo.find(user => this.parseInt(user.userId) === this.parseInt(session.USER_ID))
+    if (user) {
+      if (user.isSitOut) {
+        result.isSitOut = true
+      }
+      if (user.userFold) {
+        result.isFolded = true
+      }
+    }
+  }
+
+  return result
+}
+
 function getTotalPotInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { gameTotalPotAmount: 0, timestamp: 0 }
@@ -216,6 +239,7 @@ function getTotalPotInfo(this: TableConnector, response: any) {
 function processStartGame(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
+  const gameSplitPots: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
@@ -223,6 +247,7 @@ function processStartGame(this: TableConnector, response: any) {
   const dealCards = getDealCardsInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
   const sitOutOptions = getSitOutInfo.call(this, response)
+  const { isFolded, isSitOut } = getUserState.call(this, response)
 
   const {
     gamePostBlind,
@@ -241,6 +266,8 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.dealSeatId = dealSeatId
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
+  gameState.isFolded = isFolded
+  gameState.isSitOut = isSitOut
   gameState.flopState = flopState
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.userSeats = userSeats.seats
@@ -252,11 +279,20 @@ function processStartGame(this: TableConnector, response: any) {
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
 
+  gameSplitPots.gamePots = [response.classObj.totalAnteAmount]
+  gameSplitPots.timestamp = response.classObj.timestamp
+
   // Data events
+
   this.fireDataEvent('table-bet-chips', betChips)
   this.fireDataEvent('table-start-game', gameState)
 
   // Animation events
+
+  if (this.isTourney) {
+    this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
+  }
+
   this.fireAnimationEvent('table-player-image-init', userSeats)
   this.fireAnimationEvent('table-player-badge-init', userSeats)
   this.fireAnimationEvent('table-dealer-show', dealerState)
@@ -264,6 +300,7 @@ function processStartGame(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
+
 }
 
 export default {

@@ -236,6 +236,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     if (!meta || meta.statusName === statusName) {
       return
     }
+
     const current = meta.status[statusName]
     const prev = meta.status[meta.statusName]
 
@@ -282,6 +283,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       meta.statusName = statusName
     }
   }
+
   const cleanStatus = () => {
     metadata.forEach((meta) => {
       turns.forEach(value => {

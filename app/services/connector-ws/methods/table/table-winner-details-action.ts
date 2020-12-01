@@ -198,8 +198,8 @@ function processWinnerDetails(this: TableConnector, response: any) {
 
   gameState.userTurnOptions = null
   gameState.userAdvanceTurnOptions = null
-  gameState.userState = ''
   gameState.currentBetAmount = 0
+  // gameState.userState = '' // FIXME: Test do we need this here
   gameState.timestamp = response.classObj.timestamp
 
   stopSpinner.timestamp = response.classObj.timestamp

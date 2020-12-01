@@ -53,8 +53,8 @@ export interface HandDetailProps {
 }
 
 export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
-  const [handIndex, setHandIndex] = useState('')
-  let { roundDetails = {}, communityCards = [] } = props.handHistoryRef.current?.[handIndex] || {}
+  const [handIndex, setHandIndex] = useState(-1)
+  let { roundDetails = {}, communityCards = [] } = props.handHistoryRef.current?.[handIndex] || { }
 
   roundDetails = Object.entries(roundDetails)
   const noRecordAvailable = useRef(null)
@@ -65,11 +65,11 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
   useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
   return (
-    <ScrollView style={styles.ScrollView}>
+    <ScrollView style={styles.ScrollView} contentContainerStyle={{ flex: 1 }}>
       <View style={styles.Container}>
         <View ref={noRecordAvailable} style={[styles.Center, { display: 'none' }]}>
           <Text style={styles.NoHandText}>
-            No Hand Detail Available.
+            No Hand Details Available.
           </Text>
         </View>
         {roundDetails.map(([roundName, roundInfo], index) => {

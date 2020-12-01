@@ -514,6 +514,10 @@ export class TableConnector extends BaseConnector {
     return this._gameId
   }
 
+  get isTourney() {
+    return this._lobbyId !== 1
+  }
+
   getAutoResponseModules() {
     return {
       'IpBlockResponse': tableBlockReserveAction,

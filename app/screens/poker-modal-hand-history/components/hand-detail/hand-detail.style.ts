@@ -30,7 +30,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 17,
-    color: colors.palette.white
+    color: colors.palette.white,
+    textAlign: 'center'
   } as TextStyle,
 
   ItemHeader: {

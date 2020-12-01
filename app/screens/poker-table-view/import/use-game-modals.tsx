@@ -36,13 +36,13 @@ export const useGameModals = function(table) {
     isAutoSitout,
     gameShowRebuy,
     isTopUpPending,
-    isTopUpSuccess
+    isTopUpSuccess,
+    isSitOut,
+    isFolded
   } = table
 
   const isTopupVisible = store.PokerTables.showTopup.isVisible
-  const isFolded = userState === 'fold'
-  const isSitOut = userState === 'sitOut'
-  const showReJoin = isSitOut && userSeated && !userInGame && !gameShowRebuy && !isTopUpPending && !isTopUpSuccess && !isTopupVisible
+  const showReJoin = isSitOut && userSeated && !gameShowRebuy && !isTopUpPending && !isTopUpSuccess && !isTopupVisible
   const userActionsData = useRef(null)
 
   const userPostBlinds = useRef(null)
@@ -159,21 +159,22 @@ export const useGameModals = function(table) {
   }, [showPostBlindCheckbox, gamePostBlind, userInGame, userSeated])
 
   useEffect(() => {
-    if (userInGame && userTurnOptions && !isFolded) {
+    // if (userInGame && userTurnOptions && !isFolded && !isSitOut) {
+    if (userTurnOptions) {
       userActionsData.current = userTurnOptions
       showMainActions()
     } else {
       hideUserActions()
     }
-  }, [userInGame, userTurnOptions, isFolded])
+  }, [userTurnOptions])
 
   useEffect(() => {
-    if (userInGame && userAdvanceTurnOptions && !isFolded) {
+    if (userInGame && userAdvanceTurnOptions && !isFolded && !isSitOut) {
       showAdvanceActions({ ...userAdvanceTurnOptions, currentBetAmount })
     } else {
       hideAdvanceActions()
     }
-  }, [userInGame, userAdvanceTurnOptions, isFolded])
+  }, [userInGame, userAdvanceTurnOptions, isFolded, isSitOut])
 
   useEffect(() => {
     if (!userSeated && waitingListDetails && waitingListDetails.showCheckbox) {

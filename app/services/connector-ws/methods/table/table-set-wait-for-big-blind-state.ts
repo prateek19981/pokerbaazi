@@ -1,10 +1,15 @@
 import { TableConnector } from '../../connector'
 
-// Server send us unnecessary WaitBBStateResponse response.
+// Server send us unnecessary 'WaitBBStateResponse' response.
 
 function getUserStateInfo(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const source = response.classObj
   const result = { seatId: null, status: null, timestamp: 0 }
+
+  // Here we cannot set userState because we do not have sufficient data from server, so userState is set from poker-table-view
 
   result.seatId = this.parseInt(source.tableIndex)
   result.status = 'waitingForBlinds'
@@ -15,6 +20,12 @@ function getUserStateInfo(this: TableConnector, response: any) {
 
 function processWaitBBState(this: TableConnector, response: any) {
   const userState = getUserStateInfo.call(this, response)
+
+  // Data events
+
+  this.fireDataEvent('table-wait-for-bb', userState)
+
+  // Animation events
 
   this.fireAnimationEvent('table-player-image-status', userState)
   this.fireAnimationEvent('table-player-badge-status', userState)

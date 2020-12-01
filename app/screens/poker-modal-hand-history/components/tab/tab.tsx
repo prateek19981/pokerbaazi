@@ -44,7 +44,16 @@ export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress
                   {label}
                 </Text>
               </View>
-              <View ref={ref => { activeTabIndicatorRef[index] = ref }} style={[styles.ActiveTabIndicator, { backgroundColor: index === activeTabIndex.current ? colors.palette.blueE7 : colors.palette.black1C }]} />
+              <View
+                ref={ref => { activeTabIndicatorRef[index] = ref }}
+                style={[styles.ActiveTabIndicator,
+                  {
+                    backgroundColor:
+                      index === activeTabIndex.current
+                        ? colors.palette.blueE7
+                        : colors.palette.black1C
+                  }]}
+              />
             </TouchableOpacity>
           )
         })}

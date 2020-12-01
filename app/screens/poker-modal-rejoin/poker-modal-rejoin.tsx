@@ -10,12 +10,18 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
   forwardRef((props, ref) => {
     const { table } = props
     const store = useStores()
+
     const [isAutoSitout, setAutoSitOut] = useState(false)
     const opacity = useRef(new Animated.Value(0)).current
     const containerRef = useRef(null)
 
     const setVisible = useRef((visible: boolean) => {
-      containerRef.current && containerRef.current.setNativeProps({ display: visible ? 'flex' : 'none', pointerEvents: visible ? 'auto' : 'none' })
+      if (containerRef.current) {
+        containerRef.current.setNativeProps({
+          display: visible ? 'flex' : 'none',
+          pointerEvents: visible ? 'auto' : 'none',
+        })
+      }
     }).current
 
     const start = useCallback(
@@ -36,6 +42,7 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
       },
       [opacity],
     )
+
     const show = useRef(() => start(true)).current
 
     const hide = useRef(() => start(false)).current

@@ -84,6 +84,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const onButtonPress = useCallback(async () => {
     switch (status) {
+      case 1:
+      case 2:
+      case 8: {
+        navigation.navigate('HomeTourneyDetailsModal', { item })
+        break
+      }
       case 4:
       case 11: {
         const tableInfo = await MainTourneyDetails.joinMyTable(item.tourneyId, item.gameType)
@@ -99,8 +105,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         break
       }
-      default:
-        navigation.navigate('HomeTourneyDetailsModal', { item })
     }
   }, [status])
 

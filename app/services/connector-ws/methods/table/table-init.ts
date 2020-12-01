@@ -18,7 +18,7 @@ function getCardSuit(this: TableConnector, suit: string) {
 function getUserCaption(this: TableConnector, user: any) {
   if (this.parseBool(user.isSitOut)) {
     return 'sitOut'
-  } else if (this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) {
+  } else if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
     return 'waitingForBlinds'
   } else if (this.parseInt(user.status) === 2) {
     return 'disconnected'
@@ -144,6 +144,7 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
 function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const timerResponse = source.timerResponse
+
   if (timerResponse && timerResponse.playing && timerResponse.showList && timerResponse.loggedInUserId === timerResponse.userId) {
     const result: any = { }
     const actionsValues = timerResponse.showList
@@ -178,6 +179,7 @@ function getTimerName(this: TableConnector, response: any) {
 function getAdvanceTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const timerResponse = source.timerResponse
+
   if (timerResponse && timerResponse.playing && timerResponse.showList && timerResponse.loggedInUserId !== timerResponse.userId) {
     const seatId = this.parseInt(timerResponse.tableIndex)
     const call = this.parseBool(timerResponse.showList.call)
@@ -332,42 +334,24 @@ function getGameStateInfo(this: TableConnector, response: any) {
 }
 
 function getUserStateInfo(this: TableConnector, response: any) {
-  const source = response.classObj
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
 
-  const { seats } = getUserSeatInfo.call(this, response)
-  const userSeatId = this.parseInt(source.tableIndex)
-  const result = seats.find(user => this.parseInt(user.seatId) === userSeatId)?.state || ''
+  const source = response.classObj
+  const result = { isFolded: false, isSitOut: false }
+
+  if (source.spectators && source.spectators.details) {
+    const userInfo: any[] = Object.values(source.spectators.details)
+    const user = userInfo.find(user => this.parseInt(user.userId) === this.parseInt(session.USER_ID))
+
+    if (user) {
+      if (user.isSitOut) { result.isSitOut = true }
+      if (user.userFold) { result.isFolded = true }
+    }
+  }
 
   return result
 }
-
-// function getStatusName(this: TableConnector, response: any) {
-//   const source = response.classObj
-//   if (source.extraTime) {
-//     return 'extraTime'
-//   } else if (source.disconnectExtraTime) {
-//     return 'disconnectedTime'
-//   } else {
-//     return 'none'
-//   }
-// }
-
-// function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
-//   const source = response.classObj
-//   const result = {
-//     turnInfo: {
-//       seatId: null,
-//       status: 'none'
-//     },
-//     timestamp: 0
-//   }
-//
-//   result.turnInfo.seatId = this.parseInt(source.tableIndex)
-//   result.turnInfo.status = getStatusName.call(this, response)
-//   result.timestamp = source.timestamp
-//
-//   return result
-// }
 
 function processInitDetails(this: TableConnector, response: any) {
 
@@ -384,10 +368,13 @@ function processInitDetails(this: TableConnector, response: any) {
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const sitOutOptions = getSitOutInfo.call(this, response)
   const waitingListDetails = getWaitingListInfo.call(this, response)
-  const userState = getUserStateInfo.call(this, response)
   const userTurnOptions = getTurnInfo.call(this, response)
   const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
-  // const userStatus = getUserStatusInfo.call(this, response)
+
+  const {
+    isFolded,
+    isSitOut
+  } = getUserStateInfo.call(this, response)
 
   const {
     gamePostBlind,
@@ -424,7 +411,8 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
   gameState.userNotes = userNotes
-  gameState.userState = userState
+  gameState.isFolded = isFolded
+  gameState.isSitOut = isSitOut
   gameState.flopState = flopState
   gameState.gameChips = gameChips
   gameState.gameAnonymous = gameAnonymous
@@ -456,13 +444,11 @@ function processInitDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-player-image-init', userSeats)
   this.fireAnimationEvent('table-player-badge-init', userSeats)
   this.fireAnimationEvent('table-dealer-show', dealerState)
+
   if (gameSpinner.spinnerInfo) {
     this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
   }
 
-  // if (userStatus.turnInfo.status !== 'none') {
-  //   this.fireDataEvent('table-user-status', userStatus)
-  // }
 }
 
 async function init(this: TableConnector) {

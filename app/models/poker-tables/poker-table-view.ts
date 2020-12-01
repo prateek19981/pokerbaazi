@@ -270,8 +270,8 @@ const pokerTableGameState = (self) => ({
   /** @param userSeatId: {types.integer} */
   userSeatId: null,
 
-  /** @param userState: {types.string} */
-  userState: '',
+  // /** @param userState: {types.string} */
+  // userState: '',
 
   /** @param isAutoSitout: {types.boolean} */
   isAutoSitout: false,
@@ -329,6 +329,12 @@ const pokerTableGameState = (self) => ({
 
   /** @param isTopUpSuccess: {types.boolean} */
   isTopUpSuccess: false,
+
+  /** @param isSitOut: {types.boolean} */
+  isSitOut: false,
+
+  /** @param isFold: {types.boolean} */
+  isFolded: false,
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
@@ -530,7 +536,8 @@ const pokerTableEventQueue = (self) => ({
           })
         })
       }
-      if (self.userSeated && self.showPostBlindCheckbox) {
+
+      if (self.userSeated && self.showPostBlindCheckbox && !self.isTourney) {
         self.postBlind()
       }
     }
@@ -578,6 +585,12 @@ const pokerTableEventQueue = (self) => ({
     else if (event === 'table-block-user') {
       self.reserveSeatMessage = 'Please join another table as some one has already joined this table with the same IP address.'
     }
+
+    // else if (event === 'table-wait-for-bb') {
+    //   if (params.seatId === self.userSeatId) {
+    //     self.userState = params.status
+    //   }
+    // }
 
   },
 
@@ -688,6 +701,10 @@ const pokerTableUpdateModal = (self) => ({
   setGamePostBlind: (value: boolean) => {
     if (value !== self.gamePostBlind) self.gamePostBlind = value
   },
+
+  setHandHistory: () => {
+    self.handHistory = []
+  }
 
 })
 
@@ -805,6 +822,9 @@ const pokerTableViews = (self) => ({
     return self.gameId ? translate(`gameVariants.variant-${self.gameId}`).toUpperCase() : ''
   },
 
+  get isTourney() {
+    return self.lobbyId !== 1
+  }
 })
 
 export const PokerTableViewModel = types
