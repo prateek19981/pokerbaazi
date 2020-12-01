@@ -1,5 +1,5 @@
 import RealAsyncStorage from '@react-native-community/async-storage'
-import * as RealSecureStore from 'expo-secure-store'
+import * as RealSecureStorage from 'expo-secure-store'
 
 /**
  * Loads a string from storage.
@@ -9,11 +9,11 @@ import * as RealSecureStore from 'expo-secure-store'
 const loadString = async (
   key: string,
   securely: boolean,
-  options?: RealSecureStore.SecureStoreOptions,
+  options?: RealSecureStorage.SecureStoreOptions,
 ): Promise<string | null> => {
   try {
     if (securely) {
-      return await RealSecureStore.getItemAsync(key, options)
+      return await RealSecureStorage.getItemAsync(key, options)
     }
     return await RealAsyncStorage.getItem(key)
   } catch {
@@ -32,11 +32,11 @@ const saveString = async (
   key: string,
   value: string,
   securely: boolean,
-  options?: RealSecureStore.SecureStoreOptions,
+  options?: RealSecureStorage.SecureStoreOptions,
 ): Promise<boolean> => {
   try {
     if (securely) {
-      await RealSecureStore.setItemAsync(key, value)
+      await RealSecureStorage.setItemAsync(key, value)
     } else {
       await RealAsyncStorage.setItem(key, value)
     }
@@ -54,12 +54,12 @@ const saveString = async (
 const load = async (
   key: string,
   securely: boolean,
-  options?: RealSecureStore.SecureStoreOptions,
+  options?: RealSecureStorage.SecureStoreOptions,
 ): Promise<any | null> => {
   try {
     let almostThere = null
     if (securely) {
-      almostThere = await RealSecureStore.getItemAsync(key, options)
+      almostThere = await RealSecureStorage.getItemAsync(key, options)
     } else {
       almostThere = await RealAsyncStorage.getItem(key)
     }
@@ -80,11 +80,11 @@ const save = async (
   key: string,
   value: any,
   securely: boolean,
-  options?: RealSecureStore.SecureStoreOptions,
+  options?: RealSecureStorage.SecureStoreOptions,
 ): Promise<boolean> => {
   try {
     if (securely) {
-      await RealSecureStore.setItemAsync(key, JSON.stringify(value))
+      await RealSecureStorage.setItemAsync(key, JSON.stringify(value))
     } else {
       await RealAsyncStorage.setItem(key, JSON.stringify(value))
     }
@@ -100,10 +100,10 @@ const save = async (
  *
  * @param key The key to kill.
  */
-const remove = async (key: string, securely: boolean, options?: RealSecureStore.SecureStoreOptions): Promise<void> => {
+const remove = async (key: string, securely: boolean, options?: RealSecureStorage.SecureStoreOptions): Promise<void> => {
   try {
     if (securely) {
-      await RealSecureStore.deleteItemAsync(key)
+      await RealSecureStorage.deleteItemAsync(key)
     } else {
       await RealAsyncStorage.removeItem(key)
     }

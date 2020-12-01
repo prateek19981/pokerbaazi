@@ -6,6 +6,7 @@ import { styles } from './guest-welcome.styles'
 import { Device } from '@utils'
 import { StatusBar, ScreenHeader } from '../../components'
 import { colors, Icon } from '@theme'
+import { config } from '@config'
 
 const playerIcon = require('./assets/player-icon.png')
 const pokerBaaziLogo = require('./assets/pokerbaazi-logo.png')
@@ -47,7 +48,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
               style={styles.ButtonStyle}
               onPress={() => navigation.navigate('GuestRegister')}
             >
-              <Text style={styles.RegisterText}>REGISTER</Text>
+              <Text style={styles.RegisterText}>REGISTER - {config.MODE}</Text>
             </TouchableOpacity>
             <View style={styles.LoginContainer}>
               <TouchableOpacity

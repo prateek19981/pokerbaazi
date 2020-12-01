@@ -84,9 +84,8 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
     }
   }, [])
 
-  const setEnvAndNavigateToMainStack = useCallback(async (env) => {
-    await AsyncStorage.setItem('loginEnv', env)
-    activateConfig(env)
+  const setEnvAndProceed = useCallback(async (env) => {
+    await AsyncStorage.setItem('env', activateConfig(env))
     store.AuthDetails.isLoggedIn
       ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
       : navigation.navigate('MainStack', { screen: 'GuestLoginUsername' })
@@ -97,13 +96,13 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
     icon: modeProd,
     title: 'Main Application - PROD MODE',
     description: 'Use https://prodmain.pokerbaazi.com',
-    onPress: useCallback(async () => { await setEnvAndNavigateToMainStack('prod') }, []),
+    onPress: useCallback(async () => await setEnvAndProceed('prod'), []),
   }, {
     enabled: true,
     icon: modeTest,
     title: 'Main Application - TEST MODE',
     description: 'Use https://qamain.alphabetabox.com',
-    onPress: useCallback(async () => { await setEnvAndNavigateToMainStack('dev') }, []),
+    onPress: useCallback(async () => await setEnvAndProceed('dev'), []),
   }, {
     enabled: true,
     icon: storybook,

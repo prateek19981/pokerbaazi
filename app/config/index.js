@@ -21,7 +21,7 @@ const activateConfig = (type) => {
   Object.keys(mainConfig).forEach(key => { activeConfig[key] = mainConfig[key] })
 
   // Return
-  return activeConfig
+  return type
 
 }
 

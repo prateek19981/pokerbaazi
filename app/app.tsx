@@ -130,17 +130,14 @@ const App: React.FunctionComponent = observer(() => {
       autoOpenRef.current.showTourneyAlerts()
   }, [])
 
-  const updateConfigAsLoginEnv = async () => {
-    const loginEnv = await AsyncStorage.getItem('loginEnv')
-    activateConfig(loginEnv)
-  }
-
   useEffect(() => {
 
     AppState.addEventListener('change', appStateListener)
 
     ;(async () => {
-      await updateConfigAsLoginEnv()
+
+      // Restore config
+      activateConfig(await AsyncStorage.getItem('env') || null)
 
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.
