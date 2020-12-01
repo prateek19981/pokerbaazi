@@ -5,6 +5,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { translate } from '../../i18n'
 import EventEmitter from "events"
+import { EVENTS_EXPIRY } from '../../screens/poker-table-view/poker-table-view.config'
 
 const EVENT_EXEC_TIMEOUT = 5000
 
@@ -314,9 +315,6 @@ const pokerTableGameState = (self) => ({
   /** @param reserveTimer: {types.number} */
   reserveSeatTimer: 0,
 
-  /** @param topUpMessage: {types.string} */
-  topUpMessage: '',
-
   /** @param topUpAvailabilityMessage: {types.string} */
   topUpAvailabilityMessage: '',
 
@@ -439,31 +437,11 @@ const pokerTableEventQueue = (self) => ({
     self.eventQueue.push({ type, params })
   },
 
-  // 0 1 2 3 4 5 6 7 8 9 10 <- new events get pushed here, to the very end of an array
-  // ^ queue execution takes events from here
-
-  // Animation:
-  // [-------------------------] 5000ms
-  // <------------> (1)
-  //     [-------------------------] 5000ms
-  //     <-------> (2)
-  //   <----------------> (3)
-  //                  ^ only 3 is running animation
-  //                  ^ 1 and 2 have finished animating
-
   executeEventQueue: (drainMode = false) => {
     let count = 0
     if (drainMode) {
-
-      // Need one-to-one mapping between events and animation methods (contained in blocks)
-
-      // Two sources of inconsistencies:
-      // 1. Fixed timeout of 5000 ms
-      // 2. Tick source is server events (should be something like requestAnimationFrame + debounce 16ms)
-
-      const expiryTime = Date.now() - EVENT_EXEC_TIMEOUT
       while (true) {
-        const index = self.eventQueue.findIndex(e => e.params.timestamp < expiryTime)
+        const index = self.eventQueue.findIndex(e => e.params.timestamp < (Date.now() - (EVENTS_EXPIRY[e.type] || 0)))
         const event = index >= 0 ? self.eventQueue.splice(index, 1)[0] : null
         if (event) self.events.emit('model', event.type, { ...event.params, timestamp: null }); else break
         count++
@@ -487,46 +465,49 @@ const pokerTableEventQueue = (self) => ({
     self.events.removeAllListeners('model')
   },
 
-  handleEvent: (type, params) => {
+  handleEvent: (type, event, params) => {
 
     // REALTIME EVENTS FROM THE CONNECTOR
     // const time = Date.now() - params.timestamp
     // console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
 
     // Update table model immediately, queue is for animations only.
-    self.updateModel(type, params)
+    if (type === 'data') {
+      self.updateModel(event, params)
 
-    // Ignore any events before table-init is received.
-    if (type !== 'table-init' && !self.initialized)
-      return
+      // After handling tale-init, we're initialized.
+      // Note that table-init is still in the queue
+      // and will only execute in the end of table
+      // initialization.
+      if (event === 'table-init' && !self.initialized)
+        self.setInitialized(true)
 
-    // After handling tale-init, we're initialized.
-    // Note that table-init is still in the queue
-    // and will only execute in the end of table
-    // initialization.
-    if (type === 'table-init' && !self.initialized)
-      self.setInitialized(true)
+    } else if (type === 'animation') {
 
-    // Reset event queue upon receiving table-reset, but
-    // still process the event.
-    if (type === 'table-reset')
-      self.clearEventQueue()
+      // Ignore any events before table-init is received.
+      if (event !== 'table-init' && !self.initialized)
+        return
 
-    if (self.isReady && !self.isActive) {
-      self.executeEventQueue(true)
+      // Reset event queue upon receiving table-reset, but
+      // still process the event.
+      if (event === 'table-reset')
+        self.clearEventQueue()
+
+      if (self.isReady && !self.isActive) {
+        self.executeEventQueue(true)
+      }
+
+      if ((!self.isReady || !self.isActive) && event !== 'table-reset') {
+        // console.log(`RoomId: ${self.roomId} - ${event} - QUEUE`, self.isReady, self.isActive)
+        self.addEventToQueue(event, params)
+      } else {
+        // console.log(`RoomId: ${self.roomId} - ${event} - PROCESS`, self.isReady, self.isActive)
+        self.events.emit('model', event, params)
+      }
     }
-
-    if ((!self.isReady || !self.isActive) && type !== 'table-reset') {
-      // console.log(`RoomId: ${self.roomId} - ${type} - QUEUE`, self.isReady, self.isActive)
-      self.addEventToQueue(type, params)
-    } else {
-      // console.log(`RoomId: ${self.roomId} - ${type} - PROCESS`, self.isReady, self.isActive)
-      self.events.emit('model', type, params)
-    }
-
   },
 
-  updateModel: (type, params) => {
+  updateModel: (event, params) => {
 
     const time = Date.now() - params.timestamp
 
@@ -534,11 +515,11 @@ const pokerTableEventQueue = (self) => ({
       Object.keys(params).forEach(key => { self[key] = params[key] })
     }
 
-    if (type === 'table-chat-message') {
+    if (event === 'table-chat-message') {
       self.chatHistory = [...self.chatHistory, params.chatMessage]
     }
 
-    else if (type === 'table-winner') {
+    else if (event === 'table-winner') {
       const { userCards } = params
       if (userCards.length) {
         userCards.forEach(cardsInfo => {
@@ -554,7 +535,7 @@ const pokerTableEventQueue = (self) => ({
       }
     }
 
-    else if (type === 'table-show-cards') {
+    else if (event === 'table-show-cards') {
       const { userCards } = params
       if (userCards.length) {
         userCards.forEach(cardsInfo => {
@@ -567,16 +548,16 @@ const pokerTableEventQueue = (self) => ({
       }
     }
 
-    else if (type === 'table-join-seat') {
+    else if (event === 'table-join-seat') {
       self.userSeats.push(params.joinSeat)
     }
 
-    else if (type === 'table-free-seat') {
-      const userPosition = self.userSeats.findIndex(user => user.seatId === params.removeSeat.seatId)
+    else if (event === 'table-free-seat') {
+      const userPosition = self.userSeats.findIndex(user => user.seatId === params.seatId)
       self.userSeats.splice(userPosition, 1)
     }
 
-    else if (type === 'table-reset') {
+    else if (event === 'table-reset') {
       if (self.userInGame) {
         const userPosition = self.userSeats.findIndex(user => user.seatId === self.userSeatId)
         if (userPosition >= 0) { // Added this quick fix condition to prevent error 'seats[userPosition].cards is undefined' sometimes.
@@ -587,18 +568,14 @@ const pokerTableEventQueue = (self) => ({
       }
     }
 
-    else if (type === 'table-bet-chips') {
+    else if (event === 'table-bet-chips') {
       if (params.betChipsInfo) {
         const user = params.betChipsInfo.find(user => user.seatId === self.userSeatId)
         if (user) self.currentBetAmount = user.amount
       }
     }
 
-    else if (type === 'table-collect-chips') {
-      self.currentBetAmount = 0
-    }
-
-    else if (type === 'table-block-user') {
+    else if (event === 'table-block-user') {
       self.reserveSeatMessage = 'Please join another table as some one has already joined this table with the same IP address.'
     }
 

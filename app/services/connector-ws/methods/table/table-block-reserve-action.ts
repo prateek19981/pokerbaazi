@@ -5,7 +5,7 @@ function processBlockUserDetails(this: TableConnector, response: any) {
 
   blockUser.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-block-user', blockUser)
+  this.fireDataEvent('table-block-user', blockUser)
 }
 
 export default {

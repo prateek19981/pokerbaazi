@@ -41,8 +41,12 @@ function processUserSitAction(this: TableConnector, response: any) {
   }
   gameState.timestamp = source.timestamp
 
-  this.fireEvent('table-state-update', gameState)
-  this.fireEvent('table-user-sit-out', userState)
+  this.fireDataEvent('table-state-update', gameState)
+
+  // Animation event
+  this.fireAnimationEvent('table-player-image-status', userState)
+  this.fireAnimationEvent('table-player-badge-status', userState)
+
 }
 
 export default {

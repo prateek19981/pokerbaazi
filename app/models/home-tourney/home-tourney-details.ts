@@ -91,7 +91,7 @@ export const HomeTourneyDetailsModel = types
         //   self.setData(data)
         // }
 
-        const mainTourneyDetailsListener = (event, data) => {
+        const mainTourneyDetailsListener = (type, event, data) => {
           if (event === 'tourney-main-tourney-details-response' || event === 'tourney-auto-stake-details') {
             self.setData(data)
           }

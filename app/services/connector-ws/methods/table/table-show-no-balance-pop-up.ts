@@ -6,7 +6,7 @@ function processBurstPopup(this: TableConnector, response: any) {
   gameState.gameShowRebuy = true
   gameState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-state-update', gameState)
+  this.fireDataEvent('table-state-update', gameState)
 }
 
 async function showNoBalancePopUp(this: TableConnector, seatId) {

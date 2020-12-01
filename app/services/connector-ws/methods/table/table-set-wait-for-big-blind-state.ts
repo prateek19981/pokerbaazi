@@ -7,7 +7,6 @@ function getUserStateInfo(this: TableConnector, response: any) {
   const result = { seatId: null, status: null, timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
-  // result.status = this.parseInt(source.status) ? 'none' : 'waitingForBlinds'
   result.status = 'waitingForBlinds'
   result.timestamp = source.timestamp
 
@@ -17,7 +16,8 @@ function getUserStateInfo(this: TableConnector, response: any) {
 function processWaitBBState(this: TableConnector, response: any) {
   const userState = getUserStateInfo.call(this, response)
 
-  this.fireEvent('table-wait-for-bb', userState)
+  this.fireAnimationEvent('table-player-image-status', userState)
+  this.fireAnimationEvent('table-player-badge-status', userState)
 }
 
 async function setWaitForBigBlindState(this: TableConnector, status, seatId) {

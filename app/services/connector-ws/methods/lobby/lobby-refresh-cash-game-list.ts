@@ -28,7 +28,7 @@ function processCashGameGroupListData(this: LobbyConnector, response: any) {
 
   result.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent('lobby-refresh-cash-game-list', result)
+  this.fireDataEvent('lobby-refresh-cash-game-list', result)
 }
 
 export default {

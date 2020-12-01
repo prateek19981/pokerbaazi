@@ -18,7 +18,11 @@ function processPlayerStateChange(this: TableConnector, response: any) {
     }
 
     result.timestamp = source.timestamp
-    this.fireEvent('table-user-disconnect', result)
+    this.fireDataEvent('table-user-disconnect', result)
+
+    // Animation event
+    this.fireAnimationEvent('table-player-image-status', result)
+    this.fireAnimationEvent('table-player-badge-status', result)
 
   } else {
     if (this.parseInt(source.status) === 3) {
@@ -35,7 +39,12 @@ function processPlayerStateChange(this: TableConnector, response: any) {
     }
 
     result.timestamp = source.timestamp
-    this.fireEvent('table-user-sit-out', result)
+    this.fireDataEvent('table-user-sit-out', result)
+
+    // Animation event
+    this.fireAnimationEvent('table-player-image-status', result)
+    this.fireAnimationEvent('table-player-badge-status', result)
+
   }
 }
 

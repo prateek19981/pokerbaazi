@@ -40,8 +40,8 @@ export const PokerSetTables = observer(
       [store.PokerTables.openTables],
     )
 
-    const handleTourneyStarting = useRef((type, data) => {
-      if (type === 'lobby-user-tourney-table-list' && data.userTourneyTable) {
+    const handleTourneyStarting = useRef((type, event, data) => {
+      if (event === 'lobby-user-tourney-table-list' && data.userTourneyTable) {
         if (canShowAlerts.current) {
           // If we receive tourney start event AFTER splash screen is hidden, we can show the alert right away.
           showTourneyStartAlert(data.userTourneyTable)

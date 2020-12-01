@@ -21,7 +21,7 @@ function processUserTourneyTableListHandler(this: LobbyConnector, response: any)
 
   result.timestamp = this.parseInt(source.timestamp)
 
-  this.fireEvent('lobby-auto-user-tourney-table-list', result)
+  this.fireDataEvent('lobby-auto-user-tourney-table-list', result)
 }
 
 export default {

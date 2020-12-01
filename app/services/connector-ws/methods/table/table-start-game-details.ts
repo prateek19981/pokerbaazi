@@ -14,15 +14,28 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 }
 
 function getGameStateInfo(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
   const source = response.classObj
 
-  return {
-    userSeated: this.parseInt(source.tableIndex) >= 0,
+  const result = {
+    userSeatId: null,
+    userSeated: this.parseBool(source.playerInGame),
     userInGame: this.parseBool(source.playing),
-    userSeatId: this.parseInt(source.tableIndex),
     gameTotalPotAmount: this.parseFloat(source.totalPotAmount),
     flopState: 'preFlop'
   }
+
+  if (source.details) {
+    const userInfo: any = Object.values(source.details)
+    const user = userInfo.find(user => this.parseInt(user.userId) === this.parseInt(session.USER_ID))
+    if (user) {
+      result.userSeatId = this.parseInt(user.tableIndex)
+    }
+  }
+
+  return result
 }
 
 function getCardRank(this: TableConnector, rank: string) {
@@ -239,15 +252,18 @@ function processStartGame(this: TableConnector, response: any) {
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-state-update', gameState)
-  this.fireEvent('table-user-seats', userSeats)
+  // Data events
+  this.fireDataEvent('table-bet-chips', betChips)
+  this.fireDataEvent('table-start-game', gameState)
 
   // Animation events
-
-  this.fireEvent('table-set-dealer', dealerState)
-  this.fireEvent('table-deal-cards', dealCards)
-  this.fireEvent('table-bet-chips', betChips)
-  this.fireEvent('table-total-pot', totalPot)
+  this.fireAnimationEvent('table-player-image-init', userSeats)
+  this.fireAnimationEvent('table-player-badge-init', userSeats)
+  this.fireAnimationEvent('table-dealer-show', dealerState)
+  this.fireAnimationEvent('table-player-badge-balance', betChips)
+  this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
+  this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
+  this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
 }
 
 export default {

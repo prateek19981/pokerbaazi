@@ -24,20 +24,23 @@ function getUserStatusInfo(this: TableConnector, response: any) {
 
 function processUserFoldAction(this: TableConnector, response: any) {
   const stopSpinner = { timestamp: 0 }
-  const removeCards = { removeCardsInfo: { seatId: null }, timestamp: 0 }
+  const removeCards = { seatId: null, timestamp: 0 }
 
   const userStatus = getUserStatusInfo.call(this, response)
 
-  removeCards.removeCardsInfo.seatId = userStatus.turnInfo.seatId
+  removeCards.seatId = userStatus.turnInfo.seatId
   removeCards.timestamp = response.classObj.timestamp
 
   stopSpinner.timestamp = response.classObj.timestamp
 
-  // Animation events
+  // Data events
+  this.fireDataEvent('table-player-image-status', userStatus)
 
-  this.fireEvent('table-user-status', userStatus)
-  this.fireEvent('table-stop-spinner', stopSpinner)
-  this.fireEvent('table-remove-cards', removeCards)
+  // Animation events
+  this.fireAnimationEvent('table-player-image-status', userStatus.turnInfo)
+  this.fireAnimationEvent('table-player-badge-status', userStatus.turnInfo)
+  this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
+  this.fireAnimationEvent('table-deal-cards-remove-cards', removeCards)
 }
 
 async function gameFoldAction(this: TableConnector) {

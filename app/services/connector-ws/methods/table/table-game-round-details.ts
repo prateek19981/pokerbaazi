@@ -84,17 +84,18 @@ function processRoundDetails(this: TableConnector, response: any) {
   gameState.flopState = flopState
   gameState.openCards = openCards // FIXME: Do we need this in model also?
   gameState.handStrength = handStrength
+  gameState.currentBetAmount = 0
   gameState.timestamp = response.classObj.timestamp
 
   collectChips.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-state-update', gameState)
+  // Data events
+  this.fireDataEvent('table-reveal-cards', gameState)
 
   // Animation events
-
-  this.fireEvent('table-reveal-cards', openCards)
-  this.fireEvent('table-collect-chips', collectChips)
-  this.fireEvent('table-pots', gamePots)
+  this.fireAnimationEvent('table-open-cards-open', openCards)
+  this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
+  this.fireAnimationEvent('table-move-chips-update-pot-amounts', gamePots)
 }
 
 export default {

@@ -133,7 +133,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
 
   data.timestamp = source.timestamp
 
-  this.fireEvent('tourney-main-tourney-details-response', data)
+  this.fireDataEvent('tourney-main-tourney-details-response', data)
 }
 
 async function getDetails(this: TourneyConnector, tourneyId, gameType) {

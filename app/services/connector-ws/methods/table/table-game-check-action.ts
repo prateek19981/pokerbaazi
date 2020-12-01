@@ -26,8 +26,9 @@ function processUserCheckAction(this: TableConnector, response: any) {
 
   // Animation events
 
-  this.fireEvent('table-user-status', userStatus)
-  this.fireEvent('table-stop-spinner', stopSpinner)
+  this.fireAnimationEvent('table-player-image-status', userStatus.turnInfo)
+  this.fireAnimationEvent('table-player-badge-status', userStatus.turnInfo)
+  this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
 }
 
 async function gameCheckAction(this: TableConnector) {

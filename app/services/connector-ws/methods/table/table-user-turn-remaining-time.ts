@@ -112,26 +112,27 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
   // Exception: This is the exception where we have a condititon to limit number of responses from the server.
   if (this.parseInt(source.totalTimerValue) === this.parseInt(source.timeCounter)) {
     const gameState: any = { }
+    const isCurrentUserTurn = this.parseInt(source.userId) === this.parseInt(source.loggedInUserId)
 
     const gameSpinner = getSpinnerInfo.call(this, response)
-    const userTurnOptions = getTurnInfo.call(this, response)
-    const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
-    const turnSeatId = this.parseInt(source.tableIndex)
     const userStatus = getUserStatusInfo.call(this, response)
 
     if (userStatus.turnInfo.status === 'none' && this.parseBool(source.playing)) {
-      gameState.userTurnOptions = userTurnOptions
-      gameState.userAdvanceTurnOptions = userAdvanceTurnOptions
-      gameState.turnSeatId = turnSeatId
+      gameState.userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
+      gameState.userAdvanceTurnOptions = !isCurrentUserTurn ? getAdvanceTurnInfo.call(this, response) : null
+      gameState.turnSeatId = this.parseInt(source.tableIndex)
       gameState.timestamp = source.timestamp
 
-      this.fireEvent('table-state-update', gameState)
+      this.fireDataEvent('table-user-turn-remaining-time', gameState)
     }
 
     // Animation events
 
-    this.fireEvent('table-spinner', gameSpinner)
-    userStatus.turnInfo.status !== 'none' && this.fireEvent('table-user-status', userStatus)
+    this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
+    if (userStatus.turnInfo.status !== 'none') {
+      this.fireAnimationEvent('table-player-image-status', userStatus.turnInfo)
+      this.fireAnimationEvent('table-player-badge-status', userStatus.turnInfo)
+    }
   }
 }
 

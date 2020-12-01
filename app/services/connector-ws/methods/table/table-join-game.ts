@@ -63,12 +63,14 @@ function processUserJoinGame(this: TableConnector, response: any) {
 
     shiftSeats.timestamp = response.classObj.timestamp
 
-    this.fireEvent('table-state-update', gameState)
+    this.fireDataEvent('table-state-update', gameState)
+    this.fireDataEvent('table-join-seat', joinSeatDetails)
 
     // Animation events
 
-    this.fireEvent('table-shift-seats', shiftSeats)
-    this.fireEvent('table-join-seat', joinSeatDetails)
+    this.fireAnimationEvent('table-shift-seats', shiftSeats)
+    this.fireAnimationEvent('table-player-image-show', joinSeatDetails)
+    this.fireAnimationEvent('table-player-badge-show', joinSeatDetails)
 
   }
 
@@ -77,7 +79,12 @@ function processUserJoinGame(this: TableConnector, response: any) {
 function processAutoUserJoinGame(this: TableConnector, response: any) {
   const joinSeat = getJoinSeatInfo.call(this, response)
 
-  this.fireEvent('table-join-seat', joinSeat)
+  // Data event
+  this.fireDataEvent('table-join-seat', joinSeat)
+
+  // Animation event
+  this.fireAnimationEvent('table-player-image-show', joinSeat)
+  this.fireAnimationEvent('table-player-badge-show', joinSeat)
 }
 
 async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {

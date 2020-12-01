@@ -164,11 +164,11 @@ function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any
 
 function getWinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { winnerInfo: [], userCards: [], timestamp: 0 }
+  const result = { winnerInfo: [], userCards: [], timestamp: 0, userChipsInfo: [] }
 
-  const winningUserId = getWinningUserIds.call(this, this.parseString(source.userId), this.parseString(source.userIdRit))
+  const winningUserIds = getWinningUserIds.call(this, this.parseString(source.userId), this.parseString(source.userIdRit))
 
-  result.winnerInfo.push(...winningUserId.map((userId, index) => {
+  winningUserIds.forEach((userId, index) => {
     const { seatId, balance, userCards } = getUserInfo.call(this, this.parseInt(userId), source)
     const winnerHand = getWinType.call(this, source)
     const winnerProfit = getWinnerProfitInfo.call(this, this.parseString(source.gameProfit), this.parseString(source.gameProfitRit), index)
@@ -177,8 +177,9 @@ function getWinnerInfo(this: TableConnector, response: any) {
     const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCards))
     const winCards = getFormattedCards.call(this, this.parseString(source.dealerCards))
 
-    return { seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards, winnerHand }
-  }))
+    result.userChipsInfo.push({ seatId, balance })
+    result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards, winnerHand })
+  })
 
   const userCards = getUserCardsInfo.call(this, result.winnerInfo, response)
 
@@ -193,24 +194,30 @@ function processWinnerDetails(this: TableConnector, response: any) {
   const gameState: any = { }
   const stopSpinner = { timestamp: 0 }
 
-  const gameWinner = getWinnerInfo.call(this, response)
+  const winnerInfo = getWinnerInfo.call(this, response)
 
   gameState.userTurnOptions = null
   gameState.userAdvanceTurnOptions = null
   gameState.userState = ''
+  gameState.currentBetAmount = 0
   gameState.timestamp = response.classObj.timestamp
 
   stopSpinner.timestamp = response.classObj.timestamp
 
   collectChips.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-state-update', gameState)
+  this.fireDataEvent('table-state-update', gameState)
+  this.fireDataEvent('table-winner', winnerInfo)
 
   // Animation events
 
-  this.fireEvent('table-stop-spinner', collectChips)
-  this.fireEvent('table-collect-chips', collectChips)
-  this.fireEvent('table-winner', gameWinner)
+  this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
+  this.fireAnimationEvent('table-spinner-timing-hide', collectChips)
+  this.fireAnimationEvent('table-player-badge-balance', winnerInfo)
+  this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
+  this.fireAnimationEvent('table-winner-show', winnerInfo)
+  this.fireAnimationEvent('table-deal-cards-open-cards', winnerInfo)
+  this.fireAnimationEvent('table-open-cards-highlight', winnerInfo)
 }
 
 export default {

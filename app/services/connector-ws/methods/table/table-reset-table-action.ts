@@ -6,7 +6,8 @@ function processResetGameTable(this: TableConnector, response: any) {
   result.turnSeatId = null
   result.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-reset', result)
+  this.fireDataEvent('table-reset', result)
+  this.fireAnimationEvent('table-reset', result)
 }
 
 export default {

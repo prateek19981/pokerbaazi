@@ -24,7 +24,6 @@ export const useGameModals = function(table) {
     userInGame,
     isAutoPostBB,
     userSeatId,
-    turnSeatId,
     allSeatsInfo,
     userTurnOptions,
     userAdvanceTurnOptions,
@@ -160,21 +159,21 @@ export const useGameModals = function(table) {
   }, [showPostBlindCheckbox, gamePostBlind, userInGame, userSeated])
 
   useEffect(() => {
-    if (userInGame && userTurnOptions && userSeatId === turnSeatId && !isFolded) {
+    if (userInGame && userTurnOptions && !isFolded) {
       userActionsData.current = userTurnOptions
       showMainActions()
     } else {
       hideUserActions()
     }
-  }, [userInGame && userTurnOptions, turnSeatId, isFolded])
+  }, [userInGame, userTurnOptions, isFolded])
 
   useEffect(() => {
-    if (userInGame && userAdvanceTurnOptions && userSeatId !== turnSeatId && !isFolded) {
+    if (userInGame && userAdvanceTurnOptions && !isFolded) {
       showAdvanceActions({ ...userAdvanceTurnOptions, currentBetAmount })
     } else {
       hideAdvanceActions()
     }
-  }, [userInGame, userAdvanceTurnOptions, turnSeatId, isFolded])
+  }, [userInGame, userAdvanceTurnOptions, isFolded])
 
   useEffect(() => {
     if (!userSeated && waitingListDetails && waitingListDetails.showCheckbox) {

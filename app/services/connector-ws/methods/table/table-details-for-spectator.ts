@@ -238,15 +238,18 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-state-update', gameState)
-  this.fireEvent('table-user-seats', userSeats)
+  this.fireDataEvent('table-state-update', gameState)
+  this.fireDataEvent('table-bet-chips', betChips)
 
   // Animation event
+  this.fireAnimationEvent('table-player-image-init', userSeats)
+  this.fireAnimationEvent('table-player-badge-init', userSeats)
+  this.fireAnimationEvent('table-dealer-show', dealerState)
+  this.fireAnimationEvent('table-player-badge-balance', betChips)
+  this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
+  this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
 
-  this.fireEvent('table-set-dealer', dealerState)
-  this.fireEvent('table-deal-cards', dealCards)
-  this.fireEvent('table-bet-chips', betChips)
-  this.fireEvent('table-total-pot', totalPot)
+  this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
 }
 
 export default {

@@ -26,7 +26,7 @@ function processSitOutDetails(this: TableConnector, response: any) {
   gameState.sitOutOptions = sitOutOptions
   gameState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-state-update', gameState)
+  this.fireDataEvent('table-state-update', gameState)
 }
 
 async function userSitOut(this: TableConnector, sitOut, type) {

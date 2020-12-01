@@ -16,7 +16,7 @@ function processWaitingList(this: TableConnector, response: any) {
   gameState.waitingListDetails = waitingListDetails
   gameState.timestamp = source.timestamp
 
-  this.fireEvent('table-state-update', gameState)
+  this.fireDataEvent('table-state-update', gameState)
 }
 
 async function joinWaitingList(this: TableConnector, add) {

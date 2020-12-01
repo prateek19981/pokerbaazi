@@ -1,24 +1,14 @@
 import { TableConnector } from '../../connector'
 
-function getEmojiInfo(this: TableConnector, response: any) {
+function processShowEmoji(this: TableConnector, response: any) {
+  const result = { emojiId: null, emojiSeatId: null, timestamp: 0 }
   const source = response.classObj
-  const result = { emojiId: null, emojiSeatId: null }
 
   result.emojiId = this.parseInt(source.smilyId)
   result.emojiSeatId = this.parseInt(source.tableIndex)
-
-  return result
-}
-
-function processShowEmoji(this: TableConnector, response: any) {
-  const result = { emojiDetails: { }, timestamp: 0 }
-
-  const emojiDetails = getEmojiInfo.call(this, response)
-
-  result.emojiDetails = emojiDetails
   result.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-show-emoji', result)
+  this.fireAnimationEvent('table-emoji-show', result)
 }
 
 async function sendEmoji(this: TableConnector, smileyId: number) {

@@ -18,7 +18,7 @@ function processUserTourneyTableList(this: LobbyConnector, response: any) {
   }
 
   result.timestamp = source.timestamp
-  this.fireEvent('lobby-user-tourney-table-list', result)
+  this.fireDataEvent('lobby-user-tourney-table-list', result)
 }
 
 export default {

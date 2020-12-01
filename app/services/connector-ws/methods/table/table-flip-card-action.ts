@@ -59,9 +59,11 @@ function getShowCardsInfo(this: TableConnector, response: any) {
 function processFlipCardsDetails(this: TableConnector, response: any) {
   const showCards = getShowCardsInfo.call(this, response)
 
-  // Animation event
+  // Data event
+  this.fireDataEvent('table-show-cards', showCards)
 
-  this.fireEvent('table-show-cards', showCards)
+  // Animation event
+  this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
 }
 
 export default {

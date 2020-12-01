@@ -26,11 +26,11 @@ function processUserBackAction(this: TableConnector, response: any) {
 
   gameState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-state-update', gameState)
+  this.fireDataEvent('table-state-update', gameState)
 
   // Animation event
-
-  this.fireEvent('table-user-sit-out', userState)
+  this.fireAnimationEvent('table-player-image-status', userState)
+  this.fireAnimationEvent('table-player-badge-status', userState)
 
 }
 

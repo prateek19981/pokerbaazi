@@ -54,4 +54,48 @@ export const DURATION_BLOCKS = {
   MOVE_CHIPS_POTS_HIDDEN: 0,
   MOVE_CHIPS_POTS_ACTIVE: 200,
   MOVE_CHIPS_POTS_BUMP: 250,
+
+  CHAT_BUBBLE_SHOW: 75,
+  CHAT_BUBBLE_HIDE: 75,
+
+  EMOJI_SHOW: 100,
+  EMOJI_HIDE: 100,
+}
+
+export const EVENTS_EXPIRY = {
+  'table-spinner-timing-show': 0,
+  'table-spinner-timing-hide': DURATION_BLOCKS.TIMING_HIDE,
+
+  'table-dealer-show': DURATION_BLOCKS.DEALER_SHOW,
+
+  'table-player-image-init': DURATION_BLOCKS.PLAYER_IMAGE_INIT,
+  'table-player-image-show': DURATION_BLOCKS.PLAYER_IMAGE_SHOW,
+  'table-player-image-status': DURATION_BLOCKS.PLAYER_IMAGE_STATUS,
+  'table-player-image-hide': DURATION_BLOCKS.PLAYER_IMAGE_HIDE,
+
+  'table-player-badge-init': DURATION_BLOCKS.PLAYER_BADGE_INIT,
+  'table-player-badge-show': DURATION_BLOCKS.PLAYER_BADGE_SHOW,
+  'table-player-badge-status': DURATION_BLOCKS.PLAYER_BADGE_SHOW,
+  'table-player-badge-balance': DURATION_BLOCKS.PLAYER_BADGE_SHOW,
+  'table-player-badge-hide': DURATION_BLOCKS.PLAYER_BADGE_HIDE,
+
+  'table-move-chips-bet-chips': DURATION_BLOCKS.MOVE_CHIPS_CHIP_BET,
+  'table-move-chips-win-chips': DURATION_BLOCKS.MOVE_CHIPS_CHIP_WIN,
+  'table-move-chips-collect-chips': DURATION_BLOCKS.MOVE_CHIPS_CHIP_COLLECTION,
+  'table-move-chips-update-pot-amounts': DURATION_BLOCKS.MOVE_CHIPS_POTS_ACTIVE,
+
+  'table-deal-cards-open-cards': DURATION_BLOCKS.DEAL_CARDS_OPEN,
+  'table-deal-cards-deal-cards': DURATION_BLOCKS.DEAL_CARDS_DEALING,
+  'table-deal-cards-remove-cards': DURATION_BLOCKS.DEAL_CARDS_REMOVE,
+  'table-open-cards-open': DURATION_BLOCKS.OPEN_CARDS_END,
+  'table-open-cards-highlight': DURATION_BLOCKS.DEAL_CARDS_DEALING,
+
+  'table-shift-seats': DURATION_BLOCKS.SHIFT_SEATS,
+
+  'table-winner-show': DURATION_BLOCKS.WINNER_END,
+
+  'table-chat-bubble-show': DURATION_BLOCKS.CHAT_BUBBLE_SHOW,
+
+  'table-emoji-show': DURATION_BLOCKS.EMOJI_SHOW,
+
 }

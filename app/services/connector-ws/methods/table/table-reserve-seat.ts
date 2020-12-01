@@ -30,7 +30,8 @@ function processUserAutoReserveCancellation(this: TableConnector, response: any)
   result.state = 'none'
   result.timestamp = source.timestamp
 
-  this.fireEvent('table-reserve-seat', result)
+  this.fireAnimationEvent('table-player-image-status', result)
+  this.fireAnimationEvent('table-player-badge-status', result)
 }
 
 function processAutoReserveSeatAction(this: TableConnector, response: any) {
@@ -39,25 +40,39 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
 
   const source = response.classObj
   const result: any = { seatId: null, state: null, timestamp: 0 }
-
-  if (this.parseInt(source.userId) === session.USER_ID) {
-    result.reserveSeatMessage = this.parseString(source.message)
-    result.userStake = this.parseFloat(source.balance)
-    result.gameMinBuyIn = this.parseFloat(source.minBuyIn)
-    result.gameMaxBuyIn = this.parseFloat(source.maxBuyIn)
-    result.reservedSeatId = this.parseInt(source.tableIndex)
-
-    if (!source.calledFromWaitList) {
-      result.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
-    }
-
-    result.timestamp = this.parseInt(source.timestamp)
-  }
+  const gameState: any = { }
 
   result.seatId = this.parseInt(source.tableIndex)
-  result.state = 'Reserved'
+  result.status = 'Reserved'
   result.timestamp = source.timestamp
-  this.fireEvent('table-reserve-seat', result)
+
+  if (this.parseInt(source.userId) === session.USER_ID) {
+    gameState.reserveSeatMessage = this.parseString(source.message)
+    gameState.userStake = this.parseFloat(source.balance)
+    gameState.gameMinBuyIn = this.parseFloat(source.minBuyIn)
+    gameState.gameMaxBuyIn = this.parseFloat(source.maxBuyIn)
+    gameState.reservedSeatId = this.parseInt(source.tableIndex)
+
+    if (!source.calledFromWaitList) {
+      gameState.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
+    }
+
+    gameState.timestamp = this.parseInt(source.timestamp)
+
+    // Data Events
+    this.fireDataEvent('table-reserve-seat', gameState)
+    if (!source.message) {
+      // Animation Events
+      this.fireAnimationEvent('table-player-image-status', result)
+      this.fireAnimationEvent('table-player-badge-status', result)
+    }
+
+  } else {
+    // Animation Events
+    this.fireAnimationEvent('table-player-image-status', result)
+    this.fireAnimationEvent('table-player-badge-status', result)
+  }
+
 }
 
 function processAutoUserReservedTimerAction(this: TableConnector, response: any) {
@@ -73,7 +88,7 @@ function processAutoUserReservedTimerAction(this: TableConnector, response: any)
 
     if (gameState.reserveSeatTimer >= peviousReserveSeatTimer) {
       peviousReserveSeatTimer = gameState.reserveSeatTimer
-      this.fireEvent('table-state-update', gameState)
+      this.fireDataEvent('table-wait-list-reserve-seat', gameState)
     }
   }
 }

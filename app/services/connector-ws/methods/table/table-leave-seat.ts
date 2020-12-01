@@ -3,7 +3,7 @@ import { TableConnector } from '../../connector'
 function processLeaveSeat(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
-  const freeSeat = { removeSeat: { seatId: null }, timestamp: 0 }
+  const freeSeat = { seatId: null, timestamp: 0 }
 
   gameState.userInGame = false
   gameState.userSeated = false
@@ -13,14 +13,15 @@ function processLeaveSeat(this: TableConnector, response: any) {
   gameState.userState = ''
   gameState.timestamp = source.timestamp
 
-  freeSeat.removeSeat.seatId = this.parseInt(source.tableIndex)
+  freeSeat.seatId = this.parseInt(source.tableIndex)
   freeSeat.timestamp = source.timestamp
 
-  this.fireEvent('table-state-update', gameState)
+  this.fireDataEvent('table-free-seat', gameState)
 
   // Animation event
-
-  this.fireEvent('table-free-seat', freeSeat)
+  this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
+  this.fireAnimationEvent('table-player-image-hide', freeSeat)
+  this.fireAnimationEvent('table-player-badge-hide', freeSeat)
 }
 
 function processAutoLeaveSeat(this: TableConnector, response: any) {
@@ -29,10 +30,12 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
 
   const source = response.classObj
   const gameState: any = { }
-  const freeSeat = { removeSeat: { seatId: null }, timestamp: 0 }
+  const freeSeat = { seatId: null, timestamp: 0 }
 
-  freeSeat.removeSeat.seatId = this.parseInt(source.tableIndex)
+  freeSeat.seatId = this.parseInt(source.tableIndex)
   freeSeat.timestamp = source.timestamp
+
+  gameState.seatId = this.parseInt(source.tableIndex)
 
   if (this.parseInt(source.userId) === session.USER_ID) {
     gameState.userInGame = false
@@ -41,14 +44,15 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
     gameState.gamePostBlind = false
     gameState.showPostBlindCheckbox = false
     gameState.userState = ''
-    gameState.timestamp = source.timestamp
-
-    this.fireEvent('table-state-update', gameState)
   }
 
-  // Animation event
+  // Data events
+  this.fireDataEvent('table-free-seat', gameState)
 
-  this.fireEvent('table-free-seat', freeSeat)
+  // Animation events
+  this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
+  this.fireAnimationEvent('table-player-image-hide', freeSeat)
+  this.fireAnimationEvent('table-player-badge-hide', freeSeat)
 }
 
 async function leaveSeat(this: TableConnector, seatId) {

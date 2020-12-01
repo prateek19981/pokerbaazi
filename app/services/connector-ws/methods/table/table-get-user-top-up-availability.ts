@@ -27,7 +27,7 @@ function processAutoTopUpAvailability(this: TableConnector, response: any) {
   result.topUpMessageStatus = this.parseInt(source.header)
   result.timestamp = source.timestamp
 
-  // this.fireEvent('table-top-up', )
+  // this.fireDataEvent('table-top-up', )
 }
 
 async function getUserTopUpAvailability(this: TableConnector, seatId, override) {

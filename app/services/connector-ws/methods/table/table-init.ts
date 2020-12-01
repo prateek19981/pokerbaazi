@@ -143,10 +143,10 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
 
 function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
-
-  if (source.timerResponse && source.timerResponse.playing && source.timerResponse.showList) {
+  const timerResponse = source.timerResponse
+  if (timerResponse && timerResponse.playing && timerResponse.showList && timerResponse.loggedInUserId === timerResponse.userId) {
     const result: any = { }
-    const actionsValues = source.timerResponse.showList
+    const actionsValues = timerResponse.showList
 
     result.callAmount = this.parseFloat(source.timerResponse.callAmount)
     result.fold = this.parseBool(actionsValues.fold)
@@ -177,14 +177,13 @@ function getTimerName(this: TableConnector, response: any) {
 
 function getAdvanceTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
-
-  if (source.timerResponse && source.timerResponse.playing && source.timerResponse.showList) {
-    const data = source.timerResponse
-    const seatId = this.parseInt(data.tableIndex)
-    const call = this.parseBool(data.showList.call)
-    const fold = this.parseBool(data.showList.fold)
-    const roundMaxBet = this.parseFloat(data.roundMaxBet)
-    const advancedBetDetails = this.parseFloat(data.showList.advancedBetDetails[this.parseString(response.loggedInUserId)])
+  const timerResponse = source.timerResponse
+  if (timerResponse && timerResponse.playing && timerResponse.showList && timerResponse.loggedInUserId !== timerResponse.userId) {
+    const seatId = this.parseInt(timerResponse.tableIndex)
+    const call = this.parseBool(timerResponse.showList.call)
+    const fold = this.parseBool(timerResponse.showList.fold)
+    const roundMaxBet = this.parseFloat(timerResponse.roundMaxBet)
+    const advancedBetDetails = this.parseFloat(timerResponse.showList.advancedBetDetails[this.parseString(response.loggedInUserId)])
 
     return { roundMaxBet, call, fold, advancedBetDetails, seatId }
   }
@@ -450,19 +449,19 @@ function processInitDetails(this: TableConnector, response: any) {
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
 
-  this.fireEvent('table-init', gameState)
+  this.fireDataEvent('table-init', gameState)
 
   // Animation events
-
-  this.fireEvent('table-user-seats', userSeats)
-  this.fireEvent('table-set-dealer', dealerState)
-
+  this.fireAnimationEvent('table-init', gameState)
+  this.fireAnimationEvent('table-player-image-init', userSeats)
+  this.fireAnimationEvent('table-player-badge-init', userSeats)
+  this.fireAnimationEvent('table-dealer-show', dealerState)
   if (gameSpinner.spinnerInfo) {
-    this.fireEvent('table-spinner', gameSpinner)
+    this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
   }
 
   // if (userStatus.turnInfo.status !== 'none') {
-  //   this.fireEvent('table-user-status', userStatus)
+  //   this.fireDataEvent('table-user-status', userStatus)
   // }
 }
 

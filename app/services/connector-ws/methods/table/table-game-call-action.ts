@@ -51,12 +51,16 @@ function processUserCallAction(this: TableConnector, response: any) {
 
   stopSpinner.timestamp = response.classObj.timestamp
 
-  // Animation events
+  // Data events
+  this.fireDataEvent('table-bet-chips', betChips)
 
-  this.fireEvent('table-user-status', userStatus)
-  this.fireEvent('table-bet-chips', betChips)
-  this.fireEvent('table-stop-spinner', stopSpinner)
-  this.fireEvent('table-total-pot', totalPot)
+  // Animation events
+  this.fireAnimationEvent('table-player-image-status', userStatus.turnInfo)
+  this.fireAnimationEvent('table-player-badge-status', userStatus.turnInfo)
+  this.fireAnimationEvent('table-player-badge-balance', betChips)
+  this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
+  this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
+  this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
 }
 
 async function gameCallAction(this: TableConnector) {
