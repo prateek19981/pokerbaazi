@@ -9,7 +9,7 @@ import { Button } from 'react-native-elements'
 import { secureMail, secureMobileNo, validate } from '@utils'
 import { useStores } from '@models'
 import { useFocusEffect } from '@react-navigation/native'
-import IncreaseLimitIcon from '../../screens/responsible-gaming/assets/decrease-limit-popup.svg'
+import IncreaseLimitIcon from '../../screens/cashier-responsible-gaming/assets/decrease-limit-popup.svg'
 
 export const Otp = props => {
   const { shouldAutoFocus = true, username = '', password = '', onOTPFilled } = props
