@@ -1,4 +1,3 @@
-const config = require('./app/config')
 module.exports = api => {
   api.cache(false)
 
@@ -14,7 +13,6 @@ module.exports = api => {
     '@utils': './app/utils',
   }
 
-  // if (config.IS_DEV) {
   aliases['react-native-branch'] = './typings/react-native-branch.d.ts'
   aliases['@react-native-community/push-notification-ios'] = './typings/push-notification-ios.d.ts'
   aliases['react-native-push-notification'] = './typings/push-notification.d.ts'
@@ -23,17 +21,13 @@ module.exports = api => {
   aliases['react-native-fs'] = './typings/react-native-fs.d.ts'
   aliases['react-native-sound'] = './typings/react-native-sound.d'
   aliases['react-native-video'] = './typings/react-native-video.d'
-  // }
 
   const plugins = [
     ['@babel/plugin-proposal-decorators', { legacy: true }],
     ['@babel/plugin-proposal-optional-catch-binding'],
     ['module-resolver', { alias: aliases }],
+    // ['transform-remove-console'],
   ]
-
-  // if (!config.IS_DEV) {
-  //   plugins.push(['transform-remove-console'])
-  // }
 
   return {
     presets: ['module:metro-react-native-babel-preset'],

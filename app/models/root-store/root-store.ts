@@ -10,8 +10,7 @@ import { PokerTableMainModel } from '../poker-tables/poker-table-main'
 import { AuthStoreModel } from './auth-store'
 import { PlayerStatsModel } from './player-stats'
 
-import { getActiveRouteName } from '@utils'
-import { config } from '@config'
+import { Device, getActiveRouteName } from '@utils'
 import { BaaziRewardsModel } from '../baazi-rewards'
 import { BaaziRewardsData } from '../baazi-rewards/baazi-rewards-data'
 import { BalanceModel } from '../balance'
@@ -100,7 +99,7 @@ const rootNavStateActions = (self) => {
       const previousRouteName = routeName
       const currentRouteName = getActiveRouteName(navState)
       if (previousRouteName !== currentRouteName) {
-        config.IS_DEV && console.tron.log(currentRouteName)
+        Device.isExpo && console.tron.log(currentRouteName)
       }
       routeName = currentRouteName
       self.NavigationState = { state: navState }

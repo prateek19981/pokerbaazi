@@ -83,33 +83,3 @@ export function useBackButtonHandler(
     return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress)
   }, [ref])
 }
-
-// /**
-//  * Custom hook for persisting navigation state.
-//  */
-// export function useNavigationPersistence(storage: any, persistenceKey: string) {
-//   const initialNavStateRef = useRef()
-//   const routeNameRef = useRef()
-//
-//   const onNavStateChange = (state) => {
-//     const previousRouteName = routeNameRef.current
-//     const currentRouteName = getActiveRouteName(state)
-//     if (previousRouteName !== currentRouteName) {
-//       config.IS_DEV && console.tron.log(currentRouteName)
-//     }
-//     routeNameRef.current = currentRouteName
-//     storage.save(persistenceKey, state, false)
-//   }
-//
-//   const initNavigation = async () => {
-//     try {
-//       const state = await storage.load(persistenceKey)
-//       if (state) {
-//         initialNavStateRef.current = state
-//       }
-//     } finally {
-//     }
-//   }
-//
-//   return { initialNavState: initialNavStateRef.current, onNavStateChange, initNavigation }
-// }

@@ -81,7 +81,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
 
       <Divider style={styles.Divider}/>
 
-      {config.IS_RELEASE ? (
+      {Device.isBare ? (
         <View style={styles.HelpContainer}>
           <View style={styles.HelpIconText}>
             <Icon name={'lobby-drawer-help-desk'} size={20}/>

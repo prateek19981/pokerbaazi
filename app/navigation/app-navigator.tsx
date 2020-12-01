@@ -70,7 +70,7 @@ const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
 const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
-const DebugStack = config.IS_RELEASE ? null : createNativeStackNavigator()
+const DebugStack = Device.isBare ? null : createNativeStackNavigator()
 
 const LobbyTabsNavigator = observer((props) => {
   const getTabOptions = useCallback((icon, label) => {
@@ -213,6 +213,6 @@ const DebugTabsNavigator = observer((props) => {
   )
 })
 
-export const RootNavigator = config.IS_RELEASE
+export const RootNavigator = Device.isBare
   ? MainStackNavigator
   : DebugTabsNavigator

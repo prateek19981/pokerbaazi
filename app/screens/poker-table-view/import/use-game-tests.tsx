@@ -6,7 +6,6 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { palette } from '../../../theme/palette'
 import { Device } from '@utils'
-import { config } from '@config'
 
 const styles = StyleSheet.create({
   TestButtonsContainer: {
@@ -46,7 +45,7 @@ export const useGameTests = function(table, points, modals) {
   }, [])
 
   const renderButtons = useCallback(() => {
-    return config.IS_DEV && (
+    return Device.isExpo && (
       <>
         <View style={styles.TestButtonsContainer}>
           <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" />

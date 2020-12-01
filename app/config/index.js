@@ -7,31 +7,11 @@ const activeConfig = {}
 
 const activateConfig = (type) => {
 
-  let mainConfig = {
-
+  const mainConfig = {
     VERSION: require('./../../package.json').version,
-
     MODE: type,
-
-    IS_DEV: type === 'dev',
-    IS_TESTING: type === 'testing',
-    IS_STAGING: type === 'staging',
-    IS_RELEASE: type === 'release',
-
-    ...require('./deploy.json')
-
-  }
-
-  mainConfig = {
-
-    ...mainConfig,
-
+    ...require('./deploy.json'),
     ...modeConfig[type] || {},
-
-    CHECK_UPDATES_APK: !(mainConfig.IS_TESTING || mainConfig.IS_DEV),
-    CHECK_UPDATES_IPA: !(mainConfig.IS_TESTING || mainConfig.IS_DEV),
-    CHECK_UPDATES_APP: !(mainConfig.IS_TESTING || mainConfig.IS_DEV),
-
   }
 
   // Delete all existing keys of a previous config

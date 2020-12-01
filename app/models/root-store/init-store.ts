@@ -1,7 +1,7 @@
 import { onSnapshot } from 'mobx-state-tree'
 import { RootStore, RootStoreModel } from './root-store'
 import { Environment } from '../environment'
-import { Storage } from '@utils'
+import { Device, Storage } from '@utils'
 import { config } from '@config'
 
 /**
@@ -33,9 +33,9 @@ export async function initStore() {
       rootStore = RootStoreModel.create(dataFromStorage, env)
     } catch (e) {
       rootStore = RootStoreModel.create({}, env)
-      config.IS_DEV && console.tron.error(e.message, null)
+      Device.isExpo && console.tron.error(e.message, null)
     }
-    if (config.IS_DEV) {
+    if (Device.isExpo) {
       env.reactotron.setRootStore(rootStore, dataFromStorage)
     }
     onSnapshot(rootStore, snapshot => {

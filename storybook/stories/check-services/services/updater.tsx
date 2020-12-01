@@ -10,15 +10,15 @@ export interface UpdaterServiceProps {
 
 const update = new Updater({
   apk: {
-    enabled: config.CHECK_UPDATES_APK,
+    enabled: !(config.MODE === 'testing' || config.MODE === 'dev'),
     url: `${config.UPDATE_APK_URL}?time=${new Date().getTime()}`,
   },
   ipa: {
-    enabled: config.CHECK_UPDATES_IPA,
+    enabled: !(config.MODE === 'testing' || config.MODE === 'dev'),
     url: `${config.UPDATE_IPA_URL}?time=${new Date().getTime()}`,
   },
   app: {
-    enabled: config.CHECK_UPDATES_APP,
+    enabled: !(config.MODE === 'testing' || config.MODE === 'dev'),
   },
 })
 
