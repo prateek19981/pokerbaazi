@@ -48,7 +48,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
               style={styles.ButtonStyle}
               onPress={() => navigation.navigate('GuestRegister')}
             >
-              <Text style={styles.RegisterText}>REGISTER - {config.MODE}</Text>
+              <Text style={styles.RegisterText}>REGISTER</Text>
             </TouchableOpacity>
             <View style={styles.LoginContainer}>
               <TouchableOpacity

@@ -5,6 +5,8 @@ import { PokerModalJoinWaitingListProps } from './poker-modal-join-waiting-list.
 import { useStores } from '@models'
 import { CheckButtonGlow } from '@components'
 import { toPosition } from '../../utils/number'
+import { Device } from '@utils'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWaitingListProps> = memo(
   forwardRef((props, ref) => {
@@ -17,7 +19,10 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
     const waitingListMsgRef = useRef(null)
 
     const setVisible = useRef((visible: boolean) => {
-      containerRef.current && containerRef.current.setNativeProps({ display: visible ? 'flex' : 'none', pointerEvents: visible ? 'auto' : 'none' })
+      containerRef.current && containerRef.current.setNativeProps({
+        display: visible ? 'flex' : 'none',
+        pointerEvents: visible ? 'auto' : 'none'
+      })
     }).current
 
     const start = useCallback(
@@ -64,7 +69,8 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
     }, [isChecked])
 
     return (
-      <View ref={containerRef} style={styles.Container}>
+      // @ts-ignore
+      <SafeAreaView ref={containerRef} style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
         <Animated.View style={[styles.ButtonContainer, { opacity }]}>
           <CheckButtonGlow
             containerStyle={styles.Button}
@@ -74,7 +80,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
           />
           <TextInput ref={waitingListMsgRef} editable={false} style={styles.WaitingListText} />
         </Animated.View>
-      </View>
+      </SafeAreaView>
     )
   }),
 )

@@ -28,7 +28,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
   const store = useStores()
   // const authDetails = store.AuthDetails
 
-  const version = getVersion()
+  const version = getVersion(true)
 
   const alertAnimation = useRef(new Animated.Value(0)).current
 
