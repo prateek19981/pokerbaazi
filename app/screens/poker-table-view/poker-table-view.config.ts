@@ -63,6 +63,7 @@ export const DURATION_BLOCKS = {
 }
 
 export const EVENTS_EXPIRY = {
+
   'table-spinner-timing-show': 0,
   'table-spinner-timing-hide': DURATION_BLOCKS.TIMING_HIDE,
 
@@ -91,11 +92,8 @@ export const EVENTS_EXPIRY = {
   'table-open-cards-highlight': DURATION_BLOCKS.DEAL_CARDS_DEALING,
 
   'table-shift-seats': DURATION_BLOCKS.SHIFT_SEATS,
-
   'table-winner-show': DURATION_BLOCKS.WINNER_END,
-
   'table-chat-bubble-show': DURATION_BLOCKS.CHAT_BUBBLE_SHOW,
-
   'table-emoji-show': DURATION_BLOCKS.EMOJI_SHOW,
 
 }

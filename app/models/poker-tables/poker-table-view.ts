@@ -565,13 +565,11 @@ const pokerTableEventQueue = (self) => ({
     }
 
     else if (event === 'table-reset') {
-      if (self.userInGame) {
-        const userPosition = self.userSeats.findIndex(user => user.seatId === self.userSeatId)
-        if (userPosition >= 0) { // Added this quick fix condition to prevent error 'seats[userPosition].cards is undefined' sometimes.
-          const seats = [...self.userSeats]
-          seats[userPosition].cards = []
-          self.userSeats = [...seats]
-        }
+      const userSeatIndex = self.userInGame ? self.userSeats.findIndex(user => user.seatId === self.userSeatId) : -1
+      if (userSeatIndex >= 0) { // Added this quick fix condition to prevent error 'seats[userPosition].cards is undefined' sometimes.
+        const seats = [...self.userSeats]
+        seats[userSeatIndex].cards = []
+        self.userSeats = [...seats]
       }
     }
 
