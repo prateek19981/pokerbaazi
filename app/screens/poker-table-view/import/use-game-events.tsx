@@ -49,7 +49,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     }
 
-    else if (type === 'table-reset') {
+    else if (type === 'table-reset' || type === 'table-disconnect') {
       blocks.dealCards.current.resetCards(time)
       blocks.moveChips.current.reset()
       blocks.openCards.current.reset(0)

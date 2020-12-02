@@ -60,10 +60,19 @@ const authSessionActions = (self) => ({
     self.env.loginApi.setup()
 
     const loginRestApiResponse = yield self.env.loginApi.login(username, password)
+
     if (loginRestApiResponse.kind !== 'ok' || !loginRestApiResponse.data) {
       // If loginRestApiResponse is not a string, we should provide our own error message.
-      const errorMessage = typeof loginRestApiResponse === 'string' ? loginRestApiResponse : 'Wrong username or password'
-      return new Error(errorMessage)
+      if (typeof loginRestApiResponse === 'string') {
+        return new Error(loginRestApiResponse)
+      } else if (
+        loginRestApiResponse.kind === 'cannot-connect' ||
+        loginRestApiResponse.kind === 'timeout' ||
+        loginRestApiResponse.kind === 'forbidden') { // VPN, Server forbidden
+        return new Error('Could not connect')
+      } else {
+        return new Error('Wrong username or password')
+      }
     }
 
     const { authToken, userId } = loginRestApiResponse.data
@@ -147,15 +156,14 @@ const authSessionActions = (self) => ({
 
           // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
           // What about using REST API for the same?
-          // self.env.lobbyConnector.removeAllListeners('error')
-          // self.env.lobbyConnector.removeAllListeners('connect_error')
-          // self.env.lobbyConnector.on('error', data => self.eject())
-          // self.env.lobbyConnector.on('connect_error', () => self.eject())
-          const result = yield self.env.lobbyConnector.connect()
+          const connectError = () => self.eject()
+          self.env.lobbyConnector.once('error', connectError)
+          yield self.env.lobbyConnector.connect()
+          self.env.lobbyConnector.off('error', connectError)
 
         } catch (err) {
           self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
-          delete self.env.lobbyConnector
+          // delete self.env.lobbyConnector
           return false
         }
 

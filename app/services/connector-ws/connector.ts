@@ -133,6 +133,10 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
     return { }
   }
 
+  get isConnected () {
+    return this._socket && this._socket.connected
+  }
+
   protected socketOpen(url, params): SocketClient {
     return new Promise((resolve, reject) => {
       if (!this._socket || !this._socket.connected) {
@@ -443,8 +447,9 @@ export class LobbyConnector extends BaseConnector {
 
   connect(): SocketClient {
     const config = this.getConfig()
-    const params = { query: { cookie: 'authToken=' + this._session.SESSION_ID } }
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
+    const params = { ...config.LOBBY_SOCKET_CONFIG, query: { cookie: 'authToken=' + this._session.SESSION_ID } }
+
     return this.socketOpen(url, params)
   }
 

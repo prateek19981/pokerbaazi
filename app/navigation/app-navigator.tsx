@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useRef, useCallback, useEffect } from 'react'
 import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-native-screens/native-stack'
 import { Storybook } from '../../storybook'
 import { useStores } from '@models'
@@ -12,7 +12,7 @@ import { createDrawerNavigator } from '@react-navigation/drawer'
 import * as styles from './app-navigator.styles'
 import { colors } from '@theme'
 import { config } from '@config'
-
+import { TableBlocker, GAME_BLOCKER_CONFIG } from '../screens/poker-table-main/components/table-blocker/table-blocker'
 import {
   AppDebug,
   BrowserView,
@@ -119,6 +119,33 @@ const LobbyDrawerNavigator = observer((props) => {
 })
 
 const LobbyStackNavigator = observer((props) => {
+  const store = useStores()
+  const blockerRef = useRef(null)
+
+  const show = useCallback(() => {
+    blockerRef.current.show(GAME_BLOCKER_CONFIG.RECONNECTING)
+  }, [blockerRef])
+
+  const hide = useCallback(() => {
+    blockerRef.current.hide()
+  }, [blockerRef])
+
+  useEffect(() => {
+    if (store.lobbyConnector) {
+      store.lobbyConnector.on('connected', hide)
+      store.lobbyConnector.on('disconnect', show)
+      store.lobbyConnector.isConnected && hide()
+    }
+
+    return () => {
+      if (store.lobbyConnector) {
+        store.lobbyConnector.off('connected', show)
+        store.lobbyConnector.off('disconnect', show)
+      }
+    }
+
+  }, [store.lobbyConnector])
+
   return (
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={false} hidden={false}/>
@@ -150,6 +177,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="LockedAmountDetail" component={LockedAmountDetail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="ResponsibleGaming" component={ResponsibleGaming} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
+      <TableBlocker visible={false} ref={blockerRef}/>
     </>
   )
 })

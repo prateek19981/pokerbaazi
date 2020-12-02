@@ -6,4 +6,5 @@ export interface TableBlockerProps {
   animationDuration?: number,
   onGoBack?: () => void,
   onReconnect?: () => void,
+  visible?: boolean
 }

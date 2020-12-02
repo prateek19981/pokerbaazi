@@ -370,6 +370,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('disconnect', () => {
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
+        self.events.emit('model', 'table-disconnect', { timestamp: null })
       }
     })
 
@@ -394,7 +395,9 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   beforeDetach: flow(function*() {
+
     console.log('PokerTableView::beforeDetach, roomId: ', self.roomId)
+    self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
     self.c.removeAllListeners('error')
     self.c.removeAllListeners('failed')
     self.c.removeAllListeners('disconnect')
@@ -404,7 +407,10 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   connect: flow(function*() {
-    yield self.connector.connect()
+    try {
+      yield self.connector.connect()
+    } catch {}
+
     // Flags are set in socket handlers.
     // See error, connected, disconnect.
   }),

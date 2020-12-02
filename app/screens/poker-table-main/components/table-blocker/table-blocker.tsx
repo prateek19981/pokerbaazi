@@ -45,11 +45,11 @@ const metadata = {
 
 export const TableBlocker = memo(forwardRef((props: TableBlockerProps, ref) => {
 
-  const { message, onGoBack, onReconnect } = props
+  const { message, onGoBack, visible = true, onReconnect } = props
 
   const blockerContainerRef = useRef(null)
   const blockerMessageRef = useRef(null)
-  const blockerFadeOpacity = useRef(new Animated.Value(1)).current
+  const blockerFadeOpacity = useRef(new Animated.Value(visible ? 1 : 0)).current
   const reconnectFormOpacity = useRef(new Animated.Value(0)).current
   const defaultMessage = metadata[GAME_BLOCKER_CONFIG.INITIALIZING].message
 
