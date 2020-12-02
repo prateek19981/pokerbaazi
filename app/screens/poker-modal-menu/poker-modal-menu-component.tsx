@@ -30,7 +30,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const store = useStores()
   const authDetails = store.AuthDetails
   const table = store.PokerTables.activeTable
-  const { userSeated, sitOutOptions = {} } = table || {}
+  const { userSeated, sitOutOptions = { }, isTourney } = table || { }
   const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
 
   const [isShowDropDown, triggerDropDown] = useState(false)
@@ -199,7 +199,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
           </TouchableOpacity>
         ) : null}
 
-        {userSeated ? (
+        {userSeated && !isTourney ? (
           <TouchableOpacity onPress={onTopUpPress} style={styles.Button}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Top up</Text>
@@ -207,7 +207,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
         ) : null}
 
         {isTournament ? (
-          <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}>
+          <TouchableOpacity onPress={() => store.PokerTables.setShowPokerMenu(false)} style={styles.Button}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Rebuy</Text>
           </TouchableOpacity>

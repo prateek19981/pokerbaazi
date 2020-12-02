@@ -1,6 +1,15 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent as Component, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, } from 'react'
-import { Keyboard, Text, TextInput, View, Animated, Easing, TouchableOpacity, } from 'react-native'
+import {
+  Keyboard,
+  Text,
+  TextInput,
+  View,
+  Animated,
+  Easing,
+  TouchableOpacity,
+  KeyboardEvent,
+} from 'react-native'
 import { FlatList } from 'react-native-gesture-handler'
 import { SwipeModal, IconAvatar } from '@components'
 import { Device } from '@utils'
@@ -63,10 +72,12 @@ export const PokerModalChatComponent = memo(
 
     const closeActionSheet = () => {
       actionSheetRef.current.hide()
+      Keyboard.dismiss()
     }
 
     const openedActionSheet = () => {
       actionSheetRef.current.show()
+      Keyboard.dismiss()
     }
 
     const chatPhrases = [
@@ -94,26 +105,47 @@ export const PokerModalChatComponent = memo(
       inputText.current = ''
     }
 
+    const keyboardTranslate = useCallback((event: KeyboardEvent, isOpening: boolean) => {
+      const config = { toValue: 0, duration: 0 }
+
+      if (isOpening) {
+        config.toValue = (Device.isIOS ? -1 : -1.1) * event.endCoordinates.height
+        config.duration = 2 * event.duration
+      } else {
+        config.toValue = 0
+        config.duration = event.duration
+      }
+
+      Animated.timing(translateY, {
+        ...config,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }).start()
+    }, [translateY])
+
     useEffect(() => {
-      Keyboard.addListener('keyboardWillShow', event => {
-        Animated.timing(translateY, {
-          toValue: -1 * event.endCoordinates.height,
-          duration: 2 * event.duration,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start()
-      })
-      Keyboard.addListener('keyboardWillHide', event => {
-        Animated.timing(translateY, {
-          toValue: 0,
-          duration: event.duration,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start()
-      })
+      // FIXME: Implement below funtionality, with a better approach - Discuss
+
+      if (Device.isIOS) {
+        // For iOS
+        Keyboard.addListener('keyboardWillShow', (event) => { keyboardTranslate(event, true) })
+        Keyboard.addListener('keyboardWillHide', (event) => { keyboardTranslate(event, false) })
+      } else {
+        // For android
+        Keyboard.addListener('keyboardDidShow', (event) => keyboardTranslate(event, true))
+        Keyboard.addListener('keyboardDidHide', (event) => keyboardTranslate(event, false))
+      }
+
       return () => {
-        Keyboard.removeListener('keyboardWillShow', () => {})
-        Keyboard.removeListener('keyboardWillHide', () => {})
+        if (Device.isIOS) {
+          // For iOS
+          Keyboard.removeListener('keyboardWillShow', () => { })
+          Keyboard.removeListener('keyboardWillHide', () => { })
+        } else {
+          // For android
+          Keyboard.removeListener('keyboardDidShow', () => { })
+          Keyboard.removeListener('keyboardDidHide', () => { })
+        }
       }
     })
 
@@ -123,6 +155,7 @@ export const PokerModalChatComponent = memo(
 
     const openOptionSheet = () => {
       optionSheetRef.current.show()
+      Keyboard.dismiss()
     }
 
     useImperativeHandle(ref, () => ({

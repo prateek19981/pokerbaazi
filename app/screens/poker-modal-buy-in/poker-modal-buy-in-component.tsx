@@ -165,17 +165,6 @@ export const PokerModalBuyInComponent = memo(
 
       setBuyInInput(value)
 
-      // if (/^\d*$/.test(value) && value.length && value.length <= String(buyInData.maxBuyIn).length) {
-      //   value = value.replace(/\s/g, '')
-      //   setSliderContent(value)
-      //   setBuyInInput(value)
-      //   value.length && sliderRef.current.setValue(parseInt(value))
-      // } else {
-      //   value = value.replace(/[^0-9]/g, '')
-      //   setSliderContent(value)
-      //   setBuyInInput(value)
-      //   value.length && sliderRef.current.setValue(parseInt(value))
-      // }
     }
 
     const validateBuyInAmount = () => {
@@ -200,6 +189,7 @@ export const PokerModalBuyInComponent = memo(
         resetTimer()
         await unReserveSeat()
         setSliderContent(buyInData.maxBuyIn)
+        setBuyInInput(buyInData.maxBuyIn)
         sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
       }
     }
@@ -238,6 +228,7 @@ export const PokerModalBuyInComponent = memo(
                       style={[styles.Balance, styles.fs17]}
                       editable={false}
                       pointerEvents={'none'}
+                      underlineColorAndroid={null}
                     />
                   </View>
                   <View style={styles.AddCashContainer}>
@@ -264,7 +255,7 @@ export const PokerModalBuyInComponent = memo(
                     tintColor={colors.palette.blue06}
                     backgroundColor={colors.palette.black}
                   />
-                  <TextInput ref={countDownRef} style={styles.ProgressNumber} pointerEvents={'none'} editable={false} />
+                  <TextInput ref={countDownRef} style={styles.ProgressNumber} pointerEvents={'none'} editable={false} underlineColorAndroid={null}/>
                 </View>
               </View>
               <View style={styles.TopUpContainer}>
@@ -277,6 +268,7 @@ export const PokerModalBuyInComponent = memo(
                   keyboardType={'number-pad'}
                   maxLength={5}
                   returnKeyType={'done'}
+                  underlineColorAndroid={null}
                 />
               </View>
               <View style={styles.SliderContainer}>
@@ -295,8 +287,8 @@ export const PokerModalBuyInComponent = memo(
                   debounceDelay={16}
                 />
                 <View style={styles.BuyInLabelContainer}>
-                  <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} />
-                  <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} />
+                  <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} underlineColorAndroid={null}/>
+                  <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} underlineColorAndroid={null}/>
                 </View>
               </View>
               <View style={styles.AutoButtonContainer}>

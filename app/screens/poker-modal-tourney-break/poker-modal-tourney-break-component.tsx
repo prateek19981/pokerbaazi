@@ -99,7 +99,7 @@ export const PokerModalTourneyBreakComponent = memo(forwardRef((props: ModalTour
                 </Defs>
                 <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad1)" />
                 <View>
-                  <TextInput ref={ref => { minutesRef[0] = ref }} style={styles.TimerLabel} editable={false}/>
+                  <TextInput ref={ref => { minutesRef[0] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
                 </View>
               </Svg>
               <Svg width="28" height="39" style={styles.SVGLabel}>
@@ -111,7 +111,7 @@ export const PokerModalTourneyBreakComponent = memo(forwardRef((props: ModalTour
                 </Defs>
                 <Rect x="0" y="0" width="28" rx={'2'} ry={'2'} height="39" fill="url(#grad2)" />
                 <View>
-                  <TextInput ref={ref => { minutesRef[1] = ref }} style={styles.TimerLabel} editable={false}/>
+                  <TextInput ref={ref => { minutesRef[1] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
                 </View>
               </Svg>
               <View ref={colonRef} style={styles.Colon}>
@@ -126,7 +126,7 @@ export const PokerModalTourneyBreakComponent = memo(forwardRef((props: ModalTour
                 </Defs>
                 <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad3)" />
                 <View>
-                  <TextInput ref={ref => { secondsRef[0] = ref }} style={styles.TimerLabel} editable={false}/>
+                  <TextInput ref={ref => { secondsRef[0] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
                 </View>
               </Svg>
               <Svg width="28" height="39" style={styles.SVGLabel}>
@@ -138,7 +138,7 @@ export const PokerModalTourneyBreakComponent = memo(forwardRef((props: ModalTour
                 </Defs>
                 <Rect x="0" y="0" width="28" height="39" rx={'2'} ry={'2'} fill="url(#grad4)" />
                 <View>
-                  <TextInput ref={ref => { secondsRef[1] = ref }} style={styles.TimerLabel} editable={false}/>
+                  <TextInput ref={ref => { secondsRef[1] = ref }} style={styles.TimerLabel} editable={false} underlineColorAndroid={null}/>
                 </View>
               </Svg>
             </View>

@@ -165,23 +165,12 @@ export const PokerModalTopupComponent = memo(
       }
 
       setSliderValue(value)
-
-      // if (/^\d*$/.test(value) && value.length && value.length <= String(topUpData.maxBuyIn).length) {
-      //   value = value.replace(/\s/g, '')
-      //   setSliderContent(value)
-      //   setSliderValue(value)
-      //   value.length && sliderRef.current.setValue(parseInt(value))
-      // } else {
-      //   value = value.replace(/[^0-9]/g, '')
-      //   setSliderContent(value)
-      //   setSliderValue(value)
-      //   value.length && sliderRef.current.setValue(parseInt(value))
-      // }
     }
 
     const closeModal = () => {
       store.PokerTables.setShowTopup(false)
       setSliderContent(topUpData.maxBuyIn)
+      setTopUpInput(topUpData.maxBuyIn)
       sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
     }
 
@@ -215,6 +204,7 @@ export const PokerModalTopupComponent = memo(
                     style={[styles.Balance, styles.fs17]}
                     editable={false}
                     pointerEvents={'none'}
+                    underlineColorAndroid={null}
                   />
                 </View>
                 <View style={styles.AddCashContainer}>
@@ -239,6 +229,7 @@ export const PokerModalTopupComponent = memo(
                   keyboardType="number-pad"
                   maxLength={5}
                   returnKeyType={'done'}
+                  underlineColorAndroid={null}
                 />
               </View>
               <View style={styles.SliderContainer}>
@@ -259,8 +250,8 @@ export const PokerModalTopupComponent = memo(
                   debounceDelay={16}
                 />
                 <View style={styles.BuyInLabelContainer}>
-                  <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} />
-                  <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} />
+                  <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} underlineColorAndroid={null}/>
+                  <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} underlineColorAndroid={null}/>
                 </View>
               </View>
 
@@ -284,6 +275,7 @@ export const PokerModalTopupComponent = memo(
               style={styles.AvailabilityMessage}
               editable={false}
               pointerEvents={'none'}
+              underlineColorAndroid={null}
             />
             <View ref={errorStatusRef} style={styles.TopUpButtonsContainer}>
               <TouchableOpacity
@@ -310,5 +302,5 @@ export const PokerModalTopupComponent = memo(
         </View>
       </SwipeModal>
     )
-  }),
+  })
 )

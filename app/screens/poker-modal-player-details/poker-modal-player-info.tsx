@@ -1,10 +1,11 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { IconAvatar, LottieView, SwipeModal } from '@components'
-import { FlatList, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { FlatList, Image, KeyboardAvoidingView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-player-details.styles'
 import { colors } from '@theme'
 import Preset from './poker-modal-player-details.presets'
 import Progress from 'react-native-progress'
+import { Device } from '@utils'
 
 const sunFlare = require('./assets/sun-flare.png')
 const colorTickGameTable = require('./assets/color-tick-game-table.png')
@@ -240,8 +241,8 @@ export const PlayerInfo = memo(
               </View>
               <View style={styles.UserDetailView}>
                 <View style={styles.UserNameLevelContainer}>
-                  <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false}/>
-                  <TextInput ref={userLevelRef} style={styles.UserGroupText} editable={false}/>
+                  <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
+                  <TextInput ref={userLevelRef} style={styles.UserGroupText} editable={false} underlineColorAndroid={null}/>
                 </View>
                 <View style={styles.DeviceDetailContainer}>
                   <Text style={styles.UserDetailText}>New Delhi</Text>

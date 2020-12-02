@@ -1,8 +1,9 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { CardView, SwipeModal } from '@components'
-import { Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { KeyboardAvoidingView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-player-details.styles'
 import { colors } from '@theme'
+import { Device } from '@utils'
 
 interface NotesInputProps {
   showPlayerInfo: any
@@ -26,13 +27,15 @@ export const NotesInput = memo(
       setUserName,
     }))
 
+    const closeModal = () => {
+      playerNoteRef.current.blur()
+      showPlayerInfo()
+    }
+
     return (
       <SwipeModal
         ref={notesInputModalRef}
-        onBackdropPress={() => {
-          playerNoteRef.current.blur()
-          showPlayerInfo()
-        }}
+        onBackdropPress={closeModal}
         onModalShow={() => playerNoteRef.current.focus()}
         showHeader={false}
         enableSwipe={false}
@@ -41,41 +44,59 @@ export const NotesInput = memo(
         animationOutDuration={75}
         tag={'PokerModalPlayerDetails NotesInput'}
         avoidKeyboard={true}
+        contentContainerStyle={{ flex: 1 }}
+        animatedContainerStyle={{ flex: 1 }}
       >
-        <View style={styles.NotesInputContainer}>
-          <View style={styles.NotesHeader}>
-            <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false} pointerEvents={'none'}/>
-          </View>
+        <KeyboardAvoidingView style={{ flex: 1 }} >
+          <TouchableOpacity style={{ flex: 1 }} activeOpacity={1} onPress={closeModal}>
+            <View style={styles.NotesInputContainer}>
+              <View style={styles.NotesHeader}>
+                <TextInput
+                  ref={userNameRef}
+                  style={styles.UserDetailText}
+                  editable={false}
+                  pointerEvents={'none'}
+                  underlineColorAndroid={null}
+                />
+              </View>
 
-          <TouchableOpacity activeOpacity={1} style={styles.NotesTextInput}>
-            <TextInput
-              ref={playerNoteRef}
-              multiline={true}
-              maxLength={250}
-              placeholder={'Type here for player notes'}
-              style={styles.Input}
-              placeholderTextColor={colors.palette.grey83}
-              onChangeText={setPlayerNote}
-              underlineColorAndroid={null}
-            />
+              <TouchableOpacity activeOpacity={1} style={styles.NotesTextInput}>
+                <TextInput
+                  ref={playerNoteRef}
+                  multiline={true}
+                  maxLength={250}
+                  placeholder={'Type here for player notes'}
+                  style={styles.Input}
+                  placeholderTextColor={colors.palette.grey83}
+                  onChangeText={setPlayerNote}
+                  underlineColorAndroid={null}
+                />
+              </TouchableOpacity>
+
+              <Text style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</Text>
+
+              <View style={styles.ButtonContainer}>
+                <TouchableOpacity activeOpacity={0.6} onPress={closeModal}>
+                  <CardView style={styles.CancelButton}>
+                    <Text style={styles.ButtonText}>Cancel</Text>
+                  </CardView>
+                </TouchableOpacity>
+
+                <TouchableOpacity
+                  activeOpacity={0.6}
+                  style={styles.SaveContainer}
+                  onPress={() => {
+                    playerNoteRef.current.blur()
+                    playerNotesHandler()
+                  }}>
+                  <CardView style={styles.SaveButton}>
+                    <Text style={styles.ButtonText}>Save</Text>
+                  </CardView>
+                </TouchableOpacity>
+              </View>
+            </View>
           </TouchableOpacity>
-
-          <Text style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</Text>
-
-          <View style={styles.ButtonContainer}>
-            <TouchableOpacity activeOpacity={0.6} onPress={showPlayerInfo}>
-              <CardView style={styles.CancelButton}>
-                <Text style={styles.ButtonText}>Cancel</Text>
-              </CardView>
-            </TouchableOpacity>
-
-            <TouchableOpacity activeOpacity={0.6} style={styles.SaveContainer} onPress={playerNotesHandler}>
-              <CardView style={styles.SaveButton}>
-                <Text style={styles.ButtonText}>Save</Text>
-              </CardView>
-            </TouchableOpacity>
-          </View>
-        </View>
+        </KeyboardAvoidingView>
       </SwipeModal>
     )
   }),

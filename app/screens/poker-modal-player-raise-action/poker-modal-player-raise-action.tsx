@@ -108,11 +108,14 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                   <View style={styles.SliderTextContainer}>
                     <Input
                       ref={raiseLabelRef}
+                      keyboardType={'number-pad'}
+                      returnKeyType={'done'}
                       inputContainerStyle={styles.InputUnderline}
                       containerStyle={styles.InputContainer}
                       value={`${raiseValue === maxRaiseValue ? 'All In' : raiseValue}`}
                       inputStyle={styles.InputText}
                       onChangeText={onChangeText}
+                      underlineColorAndroid={null}
                     />
                   </View>
                   <TouchableWithoutFeedback style={styles.SliderContainer}>

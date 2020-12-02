@@ -78,7 +78,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
             title={'Join Wait List'}
             onPress={onJoinWaitListPress}
           />
-          <TextInput ref={waitingListMsgRef} editable={false} style={styles.WaitingListText} />
+          <TextInput ref={waitingListMsgRef} editable={false} style={styles.WaitingListText} underlineColorAndroid={null}/>
         </Animated.View>
       </SafeAreaView>
     )

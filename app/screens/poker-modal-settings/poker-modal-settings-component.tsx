@@ -228,6 +228,7 @@ export const PokerModalSettingsComponent = memo(
                     style={styles.ButtonText}
                     pointerEvents={'none'}
                     editable={false}
+                    underlineColorAndroid={null}
                   />
                 </TouchableOpacity>
               ))}
