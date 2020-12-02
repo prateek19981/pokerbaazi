@@ -99,7 +99,7 @@ const authSessionActions = (self) => ({
       self.env.lobbyConnector.on('error', data => {})
 
       self.env.lobbyConnector.detachEventHandler()
-      self.env.lobbyConnector.attachEventHandler(event => event === 'lobby-auto-logout' && self.eject())
+      self.env.lobbyConnector.attachEventHandler((type, event) => event === 'lobby-auto-logout' && self.eject())
 
       // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
       // What about using REST API for the same?

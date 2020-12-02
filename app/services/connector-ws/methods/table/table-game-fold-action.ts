@@ -26,12 +26,12 @@ function getUserStatusInfo(this: TableConnector, response: any) {
 
 function processUserFoldAction(this: TableConnector, response: any) {
   const stopSpinner = { timestamp: 0 }
-  const removeCards = { seatId: null, timestamp: 0 }
+  const foldDetails = { seatId: null, timestamp: 0 }
 
   const userStatus = getUserStatusInfo.call(this, response)
 
-  removeCards.seatId = userStatus.turnInfo.seatId
-  removeCards.timestamp = response.classObj.timestamp
+  foldDetails.seatId = userStatus.turnInfo.seatId
+  foldDetails.timestamp = response.classObj.timestamp
 
   stopSpinner.timestamp = response.classObj.timestamp
 
@@ -42,7 +42,11 @@ function processUserFoldAction(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-player-image-status', userStatus.turnInfo)
   this.fireAnimationEvent('table-player-badge-status', userStatus.turnInfo)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
-  this.fireAnimationEvent('table-deal-cards-remove-cards', removeCards)
+  if (userStatus.isFolded) {
+    this.fireAnimationEvent('table-deal-cards-dim-cards', foldDetails)
+  } else {
+    this.fireAnimationEvent('table-deal-cards-remove-cards', foldDetails)
+  }
 }
 
 async function gameFoldAction(this: TableConnector) {

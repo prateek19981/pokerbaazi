@@ -70,7 +70,7 @@ const App: React.FunctionComponent = observer(() => {
 
   const appResetSession = async () => {
     await rootStore.PokerTables.exitAllTables(false)
-    await rootStore.AuthDetails.reset(true)
+    await rootStore.AuthDetails.reset(true, rootStore.AuthDetails.autoLogout)
     await rootStore.resetNavState()
   }
 

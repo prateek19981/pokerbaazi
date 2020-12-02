@@ -15,8 +15,6 @@
     "withdrawMoneyFailed": "The otp field is required",
     "updateProfileDetailsFailed": "Unable to update details",
     "updateProfileDetailsSuccess": "Details updated successfully",
-    "getProfileDetailsFailed":  "Unable to fetch details",
-    "updateProfileDetailsSuccess": "Details updated successfully",
-    "updateProfileDetailsFailed": "Unable to update details"
+    "getProfileDetailsFailed":  "Unable to fetch details"
   }
 }
