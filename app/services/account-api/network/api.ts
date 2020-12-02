@@ -38,6 +38,7 @@ import { WithdrawAmount } from '../api-invokes/withdraw-amount'
 import { ValidateDepositAmount } from '../api-invokes/validate-deposit-amount'
 import { PostPaymentDeposit } from '../api-invokes/post-payment-deposit'
 import { RevertWalletTransaction } from '../api-invokes/revert-wallet-transaction'
+import { PostProfileDetails } from '../api-invokes/post-profile-details'
 
 /**
  * Manages all requests to the API.
@@ -198,6 +199,13 @@ export class Api {
    */
   static async getProfileDetails(params) {
     return new GetProfileDetails().invoke(params)
+  }
+
+  /**
+   * Post user details using axios
+   */
+  static async postProfileDetails(payload) {
+    return new PostProfileDetails().invoke(payload)
   }
 
   /**
