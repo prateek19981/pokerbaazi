@@ -8,6 +8,7 @@ function processLeaveSeat(this: TableConnector, response: any) {
   gameState.userInGame = false
   gameState.userSeated = false
   // gameState.userState = null
+  gameState.seatId = this.parseInt(source.tableIndex)
   gameState.isSitOut = false
   gameState.isFolded = false
   gameState.userSeatId = null
@@ -38,6 +39,7 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
   freeSeat.timestamp = source.timestamp
 
   gameState.seatId = this.parseInt(source.tableIndex)
+  gameState.timestamp = source.timestamp
 
   if (this.parseInt(source.userId) === session.USER_ID) {
     gameState.userInGame = false
@@ -48,14 +50,10 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
     gameState.userSeatId = null
     gameState.gamePostBlind = false
     gameState.showPostBlindCheckbox = false
-    gameState.timestamp = source.timestamp
-
-    // Data events
-    this.fireDataEvent('table-free-seat', gameState)
   }
 
   // Data events
-  // this.fireDataEvent('table-free-seat', gameState)
+  this.fireDataEvent('table-free-seat', gameState)
 
   // Animation events
 

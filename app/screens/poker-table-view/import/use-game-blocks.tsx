@@ -40,15 +40,13 @@ export const useGameBlocks = (table, points) => {
 
     const seatInfo = table.userSeats.find((user: any) => user.seatId === seatIdPressed)
     if (!seatInfo) {
-      if (!table.userSeated) {
-        if (!table.isTourney) {
-          store.PokerTables.setShowBuyIn({ isVisible: true, seatId: seatIdPressed })
-        }
+      if (!table.userSeated && !table.isTourney) {
+        store.PokerTables.setShowBuyIn({ isVisible: true, seatId: seatIdPressed })
       }
     } else {
       store.PokerTables.setShowOpponentModal({ isVisible: true, seatId: seatIdPressed })
     }
-  }, [table.allSeatsInfo])
+  }, [table])
 
   const showBlocks = () => {
     Animated.timing(opacity, {
