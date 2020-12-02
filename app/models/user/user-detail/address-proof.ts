@@ -2,7 +2,7 @@ import { types } from 'mobx-state-tree'
 
 const documents = types.model('document', {
   documentType: types.string,
-  documentNumber: types.maybeNull(types.number),
+  documentNumber: types.frozen(),
   verificationStatus: types.number,
   docUpdatedDate: types.string,
 })

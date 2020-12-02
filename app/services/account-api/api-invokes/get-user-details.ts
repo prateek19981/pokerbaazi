@@ -52,8 +52,8 @@ export class GetProfileDetails implements BaseApiHandler {
         dateOfBirth: dob,
         firstName,
         lastName,
-        facebookId,
-        googleId,
+        facebookId: facebookId || '',
+        googleId: googleId || '',
         docUpdatedDate,
       }
       resultantObject = { ...resultantObject, personalInformation }

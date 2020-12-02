@@ -46,7 +46,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const [gender, setGender] = useState('')
-  const { getProfileDetails, isLoadingProfileDetails } = rootStore.UserStore
+  const { getProfileDetails, isLoadingProfileDetails, updateProfileDetails, isUpdatingProfileDetails } = rootStore.UserStore
 
   /**
    * Will show messages for given key thrown by API call
@@ -60,6 +60,13 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
     })
     return () => task.cancel()
   }, [])
+
+  // useEffect(() => {
+  //   console.log("Update Effect")
+  //   // @ts-ignore
+  //   // eslint-disable-next-line @typescript-eslint/camelcase
+  //   gender && updateProfileDetails(ScreenID, { gender: "male" })
+  // }, [gender])
 
   const { personalInformation, addressProof } = rootStore.UserStore
 

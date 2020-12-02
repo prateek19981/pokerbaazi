@@ -28,6 +28,7 @@ const UserStore = types
   .volatile(() => ({
     isLoadingProfileDetails: false,
     isLoadingKYCDetails: false,
+    isUpdatingProfileDetails: false
   }))
   .actions((self) => {
     /**
@@ -123,6 +124,23 @@ const UserStore = types
       }
     })
 
+    /**
+     *  update user personal info along with other profile screen data
+     */
+    const updateProfileDetails = flow(function* (screenId: string, details: any) {
+      try {
+        self.isUpdatingProfileDetails = true
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        const payload = details
+        const data = yield Api.postProfileDetails(payload)
+        self.isUpdatingProfileDetails = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: 'accountApi.updateProfileDetailsSuccess' })
+      } catch (error) {
+        self.isUpdatingProfileDetails = false
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.updateProfileDetailsFailed' })
+      }
+    })
+
     const clearRequests = () => {
       self.snackbars.clear()
     }
@@ -134,6 +152,7 @@ const UserStore = types
     return {
       getProfileDetails,
       getKycRemainingSteps,
+      updateProfileDetails,
       setAuthToken,
       setAuthenticated,
       clearRequests,
