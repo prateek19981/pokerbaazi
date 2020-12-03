@@ -39,6 +39,7 @@ const LockedAmountStore = types
     depositAmount: types.string,
     winnings: types.string,
     withdrawableBalance: types.string,
+    nonTaxableWithdrawalAmount: types.maybeNull(types.string),
     snackbars: types.map(SnackbarModel),
   })
   .volatile(() => ({
@@ -60,6 +61,7 @@ const LockedAmountStore = types
       self.lockedAmount = String(data.lockedAmount)
       self.withdrawableBalance = data.withdrawableBalance
       self.withdrawableDeposit = data.deposit
+      self.nonTaxableWithdrawalAmount = data.nonTaxableWithdrawalAmount
     }
 
     const getLockedAmountDetails = flow(function* (screenId: string) {

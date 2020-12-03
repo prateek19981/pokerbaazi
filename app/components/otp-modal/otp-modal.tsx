@@ -62,7 +62,7 @@ export const Otp = props => {
     setFlag(false)
   }
 
-  useFocusEffect(
+  useEffect(
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
         shouldAutoFocus && autoFocus.current.focus()

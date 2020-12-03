@@ -29,12 +29,10 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
           <Text style={styles.NotificationHeaderText}>
             Amount: ₹{convertNumberToCommasKLC(item.depositAmount, false, true)}
           </Text>
-          {!!item.codeUsed && (
-            <View style={styles.Center}>
-              <Text style={styles.CodeTitleText}>Code Used</Text>
-              <Text style={styles.CodeText}>{item.codeUsed}</Text>
-            </View>
-          )}
+          <View style={styles.Center}>
+            <Text style={styles.CodeTitleText}>Code Used</Text>
+            <Text style={styles.CodeText}>{item.codeUsed ? item.codeUsed : 'No CODE'}</Text>
+          </View>
           <Text style={styles.DateTimeHeaderText}>{item.date}</Text>
         </View>
         <View style={styles.DetailMainContainer}>

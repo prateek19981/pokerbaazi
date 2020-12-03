@@ -8,7 +8,7 @@ import { useStores } from '@models'
 
 export const Summary: FunctionComponent = observer(() => {
   const rootStore = useStores()
-  const { depositAmount, winnings, lockedAmount, withdrawableBalance } = rootStore.LockedAmountStore
+  const { depositAmount, winnings, lockedAmount, withdrawableBalance, nonTaxableWithdrawalAmount } = rootStore.LockedAmountStore
 
   return (
     <CardView style={styles.Conatiner}>
@@ -16,7 +16,7 @@ export const Summary: FunctionComponent = observer(() => {
       <Field title={'Win Balance'} amount={+winnings}/>
       <Field title={'Locked Amount'} amount={+lockedAmount}/>
       <Field title={'Withdrawable'} description={'(Deposit + Win - Locked)'} amount={+withdrawableBalance}/>
-      <Field title={'Non taxable withdrawal allowed'} amount={15000}/>
+      <Field title={'Non taxable withdrawal allowed'} amount={+nonTaxableWithdrawalAmount}/>
     </CardView>
   )
 })

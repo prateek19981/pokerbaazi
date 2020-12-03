@@ -44,7 +44,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.blue67,
     fontFamily: fonts.regular,
     fontSize: 22,
-    lineHeight: 31
+    lineHeight: 31,
+    paddingBottom: 8
   } as TextStyle,
   WithdrawalInputBoxContainer: {
     height: 42,

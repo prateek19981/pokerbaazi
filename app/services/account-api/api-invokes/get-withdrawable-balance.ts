@@ -44,6 +44,7 @@ export class GetWithdrawableBalance implements BaseApiHandler {
       depositAmount: balance.deposit,
       lockedAmount: balance.locked.toString(),
       withdrawableBalance: balance.withdrawable.toString(),
+      nonTaxableWithdrawalAmount: balance.non_taxable_withdrawal_amount
     }
   }
 }

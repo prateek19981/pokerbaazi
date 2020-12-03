@@ -17,6 +17,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { Icon, colors } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, validate } from '@utils'
+import { URL } from '../static-screen-urls'
 
 const withDrawableConstraints = {
   withdrawalAmount: {
@@ -30,7 +31,6 @@ const withDrawableConstraints = {
 const ScreenID = "Withdraw.main"
 
 export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsProps> = observer(props => {
-  const { bankAccountDetails = 'ICICI Bank - 1650393220293' } = props
   const rootStore = useStores()
   const {
     getLockedAmountDetails,
@@ -44,7 +44,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     lockedAmount
   } = rootStore.LockedAmountStore
   const { postWithdrawAmount, updateAmountToWithDraw, isOTPDialogOpen, requestOtp, withdrawMoney, sendingOTP, toggleOTPDialog } = rootStore.WithDrawStore
-  const { getKycRemainingSteps, kycRemainingStep, personalInformation, getProfileDetails } = rootStore.UserStore
+  const { kycRemainingStep, personalInformation, getProfileDetails, account } = rootStore.UserStore
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [errorMsgForWithdrawalAmount, setErrorMsgForWithdrawalAmount] = useState('')
   const navigation = useNavigation()
@@ -53,10 +53,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
-      getKycRemainingSteps(ScreenID)
       getLockedAmountDetails(ScreenID)
       getWithDrawableBalance(ScreenID)
-      getProfileDetails(ScreenID, ['personal_info'])
+      getProfileDetails(ScreenID, ['personal_info', 'account_detail'])
     })
     return () => task.cancel()
   }, [])
@@ -67,7 +66,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const otpRequest = () => {
-    !sendingOTP && requestOtp(ScreenID)
+    !sendingOTP && requestOtp(ScreenID, personalInformation.mobile)
   }
 
   useEffect(() => {
@@ -77,13 +76,20 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [isOTPDialogOpen])
 
   const onOTPSubmit = (otp) => {
-    toggleOTPDialog(false)
     otp && withdrawMoney(ScreenID, otp)
+  }
+
+  const goToTdsPolicy = () => {
+    navigation.navigate('BrowserView', { uri: URL.TDS_POLICY, title: 'TDS policy' })
+  }
+
+  const goToBalanceMechanics = () => {
+    navigation.navigate('BrowserView', { uri: URL.BALANCE_MECHANICS, title: 'Balance Mechanics' })
   }
 
   const withdrawalCardView = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions')}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('CashierBalanceDetails')}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <SummaryIcon style={styles.ButtonIconPosition} />
@@ -102,12 +108,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const accountCardView = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => { navigation.navigate('CashierVerifyAccount') }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <AccountIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
-              <Text style={styles.OtherGreyStaticText}>{bankAccountDetails}</Text>
+              <Text style={styles.OtherGreyStaticText}>{`${account.bankName} - ${account.accountNumber}`}</Text>
               <Text style={styles.OtherGreySubText}>Change Bank Account</Text>
             </View>
           </View>
@@ -121,7 +127,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const tdsCardView = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToTdsPolicy}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <TDSIcon style={styles.ButtonIconPosition} />
@@ -140,7 +146,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const balanceMechanicsCardView = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToBalanceMechanics}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <BalanceMechanics style={styles.ButtonIconPosition} />

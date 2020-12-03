@@ -5,6 +5,7 @@ import { formatNumber } from '../../services/account-api/utils'
 
 import { Api } from '../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../constants'
+import { err } from 'react-native-svg/lib/typescript/xml'
 
 const WithDrawStore = types
   .model('WithDrawStore', {
@@ -54,10 +55,10 @@ const WithDrawStore = types
     /** account-api-invokes call for withdraw money */
     const withdrawMoney = flow(function* (screenId: string, otp) {
       const payload = {
-        amount: self.tdsStore.intAmount,
-        type: 'cash',
+        'amount': self.tdsStore.intAmount,
+        'type': 'cash',
         'txn_type': 'withdraw',
-        otp,
+        'otp': otp,
       }
       // to hold the error message which is to be used in catch block
       let err = ''
@@ -68,11 +69,6 @@ const WithDrawStore = types
         self.isWithdrawAmoutLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = result
-        // to set otp error to true & return if error is otp validation error
-        if (msg.error && msg.error[0].code === 422006) {
-          setOtpError(true)
-          return
-        }
         toggleOTPDialog(false)
         /**
          * to save the error message to be used in catch block in case
@@ -88,11 +84,20 @@ const WithDrawStore = types
         } else if (response.data.status === 'pending') {
           showDialog(screenId, DialogStateEnum.REQUESTED)
         }
-      } catch {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
+      } catch (err) {
         toggleOTPDialog(false)
         // Show error dialog
         self.isWithdrawAmoutLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.withdrawMoneyFailed' })
+        if (err.code === 422006) {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.wrongOtp' })
+        } else {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.withdrawMoneyFailed'
+          })
+        }
         showDialog(screenId, DialogStateEnum.FAILURE)
       }
     })
@@ -151,11 +156,14 @@ const WithDrawStore = types
      * to request otp on mobile
      */
 
-    const requestOtp = flow(function* (screenId: string) {
+    const requestOtp = flow(function* (screenId: string, mobileNo) {
       try {
         self.sendingOTP = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
-        const response = yield Api.sendOtp({ send_to: 'both', })
+        const response = yield Api.sendOtp({
+          'mobile': mobileNo,
+          'send_to': 'mobile'
+        })
         self.sendingOTP = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = response

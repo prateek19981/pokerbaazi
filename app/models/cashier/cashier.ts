@@ -1,7 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { setAuthToken } from '../../services/account-api/utils'
 import { UserLoginType } from '../../services/account-api/network/api-types'
 
@@ -14,11 +14,19 @@ const CashierStore = types
     practiceChips: types.number,
     withdrawableAmount: types.number,
     snackbars: types.map(SnackbarModel),
+    dialogs: types.map(DialogModel),
   })
   .volatile(() => ({
     isLoading: false,
   }))
   .actions((self) => {
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
+    }
+
+    const hideDialog = (screenId: string) => {
+      self.dialogs.delete(screenId)
+    }
 
     const updateCashierBalance = (balances) => {
       self.bonus = balances.real.bonus
@@ -56,6 +64,6 @@ const CashierStore = types
       self.snackbars.delete(id)
     }
 
-    return { getCashierData, clearRequests, removeRequest }
+    return { getCashierData, clearRequests, removeRequest, showDialog, hideDialog }
   })
 export default CashierStore

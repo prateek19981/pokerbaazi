@@ -16,8 +16,6 @@
     "updateProfileDetailsFailed": "Unable to update details",
     "updateProfileDetailsSuccess": "Details updated successfully",
     "getProfileDetailsFailed":  "Unable to fetch details",
-    "updateProfileDetailsSuccess": "Details updated successfully",
-    "updateProfileDetailsFailed": "Unable to update details",
     "getDespositLimitDataFailed": "Failed to fetch deposit limit",
     "increaseDepositeLimitHeader": "Increase Deposit Limits",
     "increaseDepositeLimitMessage": "Your current deposit limits will be increased by 2X",
@@ -33,6 +31,20 @@
     "postOfcLimitIncreasedSuccess": "Ofc limit increased successfully",
     "postOfcLimitDecreasedSuccess": "Ofc limit decreased successfully",
     "postCashLimitUpdateFailed": "Unable to update cash limit",
-    "postOfcLimitUpdateFailed": "Unable to update OFC limit"
+    "postOfcLimitUpdateFailed": "Unable to update OFC limit",
+    "kycPendingHeader": "KYC Pending!",
+    "kycPendingMessage": "You need to complete your KYC before you can request withdrawal",
+    "responsibleGamingInfoHeader": "Responsible Gaming",
+    "responsibleGamingInfoMessage": "Responsible gaming can help you to self-regulate your gameplay by setting various limits and self-exclusion",
+    "wrongOtp": "Wrong OTP!",
+    "successWithdraw": "Withdrawal requested!",
+    "depositLimitHeader": "Deposit Limits",
+    "depositLimitMessage": "Deposit limit caontains the limits of your transactions and amount for various period",
+    "selfExclusionHeader": "Self Exclusion",
+    "selfExclusionMessage": "Self exclusion contains the break period",
+    "cashLimitHeader": "Cash Limits",
+    "cashLimitMessage": "Cash limit caontains the maximum cash you can bet",
+    "ofcLimitHeader": "OFC Limits",
+    "ofcLimitMessage": "OFC limits contains the maximum stake on which can play"
   }
 }

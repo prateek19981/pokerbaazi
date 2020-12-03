@@ -40,7 +40,7 @@ export const UserStoreData = {
     accountHolderName: '',
     accountType: '',
     accountNumber: '',
-    verificationStatus: 0,
+    verificationStatus: '',
     bankName: '',
     branchName: '',
     ifscCode: '',

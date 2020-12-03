@@ -1,7 +1,7 @@
 import { types } from 'mobx-state-tree'
 
 const Account = types.model('Account', {
-  verificationStatus: types.number,
+  verificationStatus: types.string,
   accountHolderName: types.string,
   accountType: types.string,
   accountNumber: types.string,

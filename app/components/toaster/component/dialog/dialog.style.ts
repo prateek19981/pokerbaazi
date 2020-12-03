@@ -58,12 +58,20 @@ export const styles = StyleSheet.create({
     marginBottom: 11
   } as ViewStyle,
 
+  ButtonWrraper: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  ButtonsBetweenMargin: {
+    marginLeft: 20
+  } as ViewStyle,
+
   ButtonContainer: {
     height: 40,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
-    width: '100%',
+    flex: 1,
     backgroundColor: colors.palette.blue04
   } as ViewStyle,
 

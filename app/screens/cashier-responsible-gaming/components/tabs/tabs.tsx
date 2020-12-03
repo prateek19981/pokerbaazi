@@ -5,10 +5,15 @@ import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import { Device } from '@utils'
 import { useStores } from '@models'
-import { CardView } from '../../../../components'
+import { CardView, useToaster } from '../../../../components'
 import { colors, Icon } from '@theme'
+import { useNavigation } from '@react-navigation/native'
+import { URL } from '../../../static-screen-urls'
+import { DialogStateEnum } from '../../../../models/constants'
 
 const Care = require('../../assets/care/Care.png')
+
+const ScreenID = 'ResponsibleGamingTabs'
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
@@ -26,6 +31,27 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
   const [route, setRoute] = useState(state.routes?.[0]?.name || '')
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
+  const { showDialog } = store.ResponsibleGamingStore.depositLimitStore
+  useToaster(ScreenID, store.ResponsibleGamingStore.depositLimitStore)
+  const goToBaaziCare = () => {
+    navigation.navigate('BrowserView', { uri: URL.BAAZI_CARE, title: 'Baazi Care' })
+  }
+
+  const getModalInfo = (tab) => {
+    switch (tab) {
+      case 'Deposit Limits': return { header: 'depositLimitHeader', message: 'depositLimitMessage' }
+      case 'Self Exclusion': return { header: 'selfExclusionHeader', message: 'selfExclusionMessage' }
+      case 'Cash Limits': return { header: 'cashLimitHeader', message: 'cashLimitMessage' }
+      case 'OFC Limits': return { header: 'ofcLimitHeader', message: 'ofcLimitMessage' }
+      default: return { header: '', message: '' }
+    }
+  }
+
+  const openTabInfoModal = (tab) => {
+    const { header = '', message = '' } = getModalInfo(tab)
+    showDialog(ScreenID, DialogStateEnum.NONE, `accountApi.${header}`, `accountApi.${message}`)
+  }
+
   return (
     <View>
       <CardView style={styles.Container}>
@@ -96,13 +122,15 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
       <View style={styles.UpperInnerContainer}>
         <View style={styles.RowCenter}>
           <Text style={styles.HaederText}>{route}</Text>
-          <Icon name={'info-icon-big'} size={14} color={colors.palette.grey90} />
+          <TouchableOpacity onPress={() => openTabInfoModal(route)}>
+            <Icon name={'info-icon-big'} size={14} color={colors.palette.grey90} />
+          </TouchableOpacity>
         </View>
-        <View style={styles.RowCenter}>
+        <TouchableOpacity onPress={goToBaaziCare} style={styles.RowCenter}>
           <Image source={Care} />
           <Text style={[styles.HaederText, styles.BazeCareText]}>Baazi Care</Text>
           <Icon name={'ios-arrow-forward'} size={10} color={colors.palette.blue67} />
-        </View>
+        </TouchableOpacity>
       </View>
     </View>
   )

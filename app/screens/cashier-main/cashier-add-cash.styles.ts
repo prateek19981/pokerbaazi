@@ -101,6 +101,16 @@ export const styles = StyleSheet.create({
     height: 20,
   } as ViewStyle,
 
+  CancelKYCButton: {
+    backgroundColor: colors.palette.white,
+    borderWidth: 2,
+    borderColor: colors.palette.blue67
+  } as ViewStyle,
+
+  CancelKYCText: {
+    color: colors.palette.blue67
+  } as TextStyle,
+
   Absolute: {
     position: 'absolute',
   },

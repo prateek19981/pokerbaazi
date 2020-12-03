@@ -5,7 +5,7 @@ import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 
-import { CardView, InfoButton, LoadProgress } from '../../components'
+import { CardView, InfoButton, LoadProgress, useToaster } from '../../components'
 
 import { useStores } from '@models'
 
@@ -15,6 +15,7 @@ import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
 import { Alert } from './component/alert/alert'
 import { convertNumberToCommasKLC } from '@utils'
 import { observer } from 'mobx-react-lite'
+import { DialogStateEnum } from '../../models/constants'
 
 const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
 const info = require('./assets/info.png')
@@ -22,6 +23,7 @@ const chip = require('./assets/chip.png')
 
 export interface CashierMain {}
 
+const ScreenID = 'CahierMain'
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => {
@@ -32,7 +34,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
   const navigation = useNavigation()
   const store = useStores()
+  const { getKycRemainingSteps, kycRemainingStep } = store.UserStore
+  const { getCashierData, showDialog } = store.CashierStore
   const authDetails = store.AuthDetails
+
+  useToaster(ScreenID, store.CashierStore)
+  useToaster(ScreenID, store.UserStore)
 
   const hideAlert = useCallback(() => {
     setAlertVisibility(false)
@@ -43,9 +50,32 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }, [])
 
   useEffect(() => {
-    store.CashierStore.getCashierData("CashierMain")
-    // store.CommonStore.LockedAmountStore.getLockedAmountDetails("CashierMain.GetLockedAmountDetails")
+    getCashierData(ScreenID)
+    getKycRemainingSteps(ScreenID)
   }, [])
+
+  const onWithdraw = () => {
+    if (!kycRemainingStep) {
+      navigation.navigate('CashierWithdrawFunds')
+    } else {
+      showDialog(
+        ScreenID, DialogStateEnum.FAILURE,
+        'accountApi.kycPendingHeader',
+        'accountApi.kycPendingMessage',
+        null,
+        [
+          {
+            actionText: 'PROCEED',
+            action: () => { navigation.navigate('CashierVerifyAccount') }
+          },
+          {
+            actionText: 'CANCEL',
+            action: () => {},
+            style: { button: styles.CancelKYCButton, text: styles.CancelKYCText }
+          }
+        ])
+    }
+  }
 
   const handleFocus = () => {
     if (!isFieldActive) {
@@ -152,7 +182,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
               <Text style={styles.ButtonText}>ADD CASH</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={() => navigation.navigate('CashierWithdrawFunds')}
+              onPress={onWithdraw}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={[styles.Button, styles.RightButton]}
             >

@@ -15,7 +15,7 @@ interface DialogProps {
   remove: Function
 }
 
-const DEFAULT_BUTTON = [{ actionText: 'OK', action: () => {} }]
+const DEFAULT_BUTTON = [{ actionText: 'OKAY', action: () => {} }]
 
 const getInfoIcon = (status) => {
   switch (status) {
@@ -59,13 +59,16 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
             <Text style={styles.TitleText}>{header}</Text>
             <Text style={styles.InfoText}>{message}</Text>
             {note && <Text style={styles.NoteText}>{note}</Text>}
-            {buttons.map(({ actionText, action }, index) => {
-              return (
-                <TouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={styles.ButtonContainer}>
-                  <Text style={styles.ButtonText}>{actionText || 'OKAY'}</Text>
-                </TouchableOpacity>
-              )
-            })}
+            <View style={styles.ButtonWrraper}>
+              {buttons.map(({ actionText, action, style }, index) => {
+                const { button, text } = style || {}
+                return (
+                  <TouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
+                    <Text style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</Text>
+                  </TouchableOpacity>
+                )
+              })}
+            </View>
           </View>
         </View>
       </View>
