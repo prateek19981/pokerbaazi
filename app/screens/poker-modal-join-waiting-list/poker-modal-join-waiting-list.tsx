@@ -69,8 +69,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
     }, [isChecked])
 
     return (
-      // @ts-ignore
-      <SafeAreaView ref={containerRef} style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+      <View ref={containerRef} style={styles.Container}>
         <Animated.View style={[styles.ButtonContainer, { opacity }]}>
           <CheckButtonGlow
             containerStyle={styles.Button}
@@ -80,7 +79,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
           />
           <TextInput ref={waitingListMsgRef} editable={false} style={styles.WaitingListText} underlineColorAndroid={null}/>
         </Animated.View>
-      </SafeAreaView>
+      </View>
     )
   }),
 )
