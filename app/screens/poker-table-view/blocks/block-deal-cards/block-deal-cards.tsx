@@ -72,18 +72,25 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     )
 
     const opacity = Animated.multiply(
+      Animated.multiply(seat.dim, isOpen)
+        .interpolate({
+          inputRange: [0, 1],
+          outputRange: [1, 0.75],
+        }),
       Animated.multiply(
-        isVisible,
-        move.interpolate({
-          inputRange: [start, 1],
-          extrapolate: 'clamp',
-          outputRange: [0, 1],
+        Animated.multiply(
+          isVisible,
+          move.interpolate({
+            inputRange: [start, 1],
+            extrapolate: 'clamp',
+            outputRange: [0, 1],
+          }),
+        ),
+        isOpen.interpolate({
+          inputRange: [0, 0.5, 1],
+          outputRange: [1, 0, 1],
         }),
       ),
-      isOpen.interpolate({
-        inputRange: [0, 0.5, 1],
-        outputRange: [1, 0, 1],
-      }),
     )
 
     const offset = 15
@@ -151,6 +158,10 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const highlightAll = useAnimatedValue(1)
     const dealingStatus = useRef<number>(0)
     const isOpen = cardId => !!cardsUsers[cardId]
+    const animations = useRef({
+      reset: null,
+      deal: null
+    }).current
 
     const seats = useMemo(
       () =>
@@ -159,6 +170,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           .map(() => ({
             open: new Animated.Value(0),
             visible: new Animated.Value(0),
+            dim: new Animated.Value(0),
             isCurrentUser: new Animated.Value(0),
             highlight: new Animated.Value(0),
           })),
@@ -191,6 +203,20 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         })
       })
     }
+
+    const cleanCards = () => {
+      InteractionManager.runAfterInteractions(() => {
+        setCardUsers([])
+      })
+      dealing.setValue(0)
+      highlightAll.setValue(0)
+      seats.forEach(seat => {
+        seat.visible.setValue(0)
+        seat.open.setValue(0)
+        seat.highlight.setValue(0)
+      })
+    }
+
     const openCards = (time, userSeats = [], userCurrentSeatId = -1) => {
       const scaleAnims = []
       const openAnims = []
@@ -250,9 +276,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         if (!opens.length) {
           return null
         }
-        InteractionManager.runAfterInteractions(() => {
-          cardUsersMerge(opens)
-        })
+        cardUsersMerge(opens)
         animationRequests.create('openCardsList', () => {
           Animated.parallel(openAnims).start(() => {
             animationRequests.clear('openCardsList')
@@ -332,32 +356,32 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     }
 
     const resetCards = time => {
+
       dealingStatus.current = 0
       onResetAnimationStart && onResetAnimationStart()
-      animationRequests.create('resetCards', () => {
-        Animated.timing(visibleToggle, {
-          toValue: 0,
-          duration: duration.DEAL_CARDS_RESET - time,
-          useNativeDriver: true,
-          easing: Easing.linear,
-        }).start(() => {
-          animationRequests.clear('resetCards')
-          dealing.setValue(0)
-          highlightAll.setValue(0)
-          seats.forEach(seat => {
-            seat.visible.setValue(0)
-            seat.open.setValue(0)
-            seat.highlight.setValue(0)
-          })
-          setCardUsers([])
-          onResetAnimationEnd && onResetAnimationEnd()
-        })
+      cleanCards()
+      animations.reset = Animated.timing(visibleToggle, {
+        toValue: 0,
+        duration: duration.DEAL_CARDS_RESET - time,
+        useNativeDriver: true,
+        easing: Easing.linear,
       })
+      animations.reset.start(() => {
+        animations.reset = null
+        onResetAnimationEnd && onResetAnimationEnd()
+      })
+
     }
 
     const dealCards = (time, userSeats = [], userCurrentSeatId) => {
       if (dealingStatus.current !== 0) {
         return null
+      }
+
+      if (animations.reset) { console.log('----------animationResetCards')
+        animations.reset.stop()
+        animations.reset = null
+        cleanCards()
       }
 
       const seatIndices = userSeats
@@ -397,14 +421,16 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         animationRequests.create('dealCards', () => {
           onDealAnimationStart && onDealAnimationStart()
           time > 0 && dealing.setValue(time / durationCards)
-          Animated.timing(dealing, {
+          animations.deal = Animated.timing(dealing, {
             toValue: 1,
             duration: durationCards - time,
             useNativeDriver: true,
             easing: Easing.linear,
-          }).start(({ finished }) => {
+          })
+          animations.deal.start(({ finished }) => {
             animationRequests.clear('dealCards')
             onDealAnimationEnd && onDealAnimationEnd()
+            animations.deal = null
             if (finished) {
               dealingStatus.current = 2
               const start = time > durationCards ? time - durationCards : 0
@@ -419,7 +445,35 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
     }
 
-    useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, resetCards, highlightCards }))
+    const dimCards = (time, seatId) => {
+      const seat = seats[seatId]
+      if (dealingStatus.current < 2) {
+        return null
+      }
+      if (!seats[seatId]) {
+        return null
+      }
+      if (isNumber(time) && time < duration.DEAL_CARDS_DIM) {
+        animationRequests.create('dimCards', () => {
+          time > 0 && seat.dim.setValue(time / duration.DEAL_CARDS_DIM)
+
+          Animated.timing(seat.dim, {
+            toValue: 1,
+            duration: duration.DEAL_CARDS_DIM - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(() => {
+            animationRequests.clear('dimCards')
+            onRemoveAnimationEnd && onRemoveAnimationEnd()
+          })
+        })
+
+      } else {
+        seat.dim.setValue(0)
+      }
+    }
+
+    useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, dimCards, resetCards, highlightCards }))
 
     const components = useMemo(
       () =>

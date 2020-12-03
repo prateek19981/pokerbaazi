@@ -172,6 +172,10 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.dealCards.current.removeCards(time, params.seatId)
     }
 
+    else if (type === 'table-deal-cards-dim-cards') {
+      blocks.dealCards.current.dimCards(time, params.seatId)
+    }
+
     else if (type === 'table-open-cards-open') {
       const numberOfCards = params.openCards.length
 
