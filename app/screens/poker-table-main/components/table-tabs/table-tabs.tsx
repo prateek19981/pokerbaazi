@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef } from 'react'
 import { TabsProps } from './table-tabs.props'
 import { styles } from './table-tabs.styles'
-// import { PokerTableView } from './../../../models/poker-tables/poker-table-view'
+import { PokerTableView } from './../../../../models/poker-tables/poker-table-view'
 import { observer } from 'mobx-react-lite'
-import { PokerTableView, useStores } from '@models'
+import { useStores } from '@models'
 import Reanimated, {
   abs,
   add, block,
