@@ -11,6 +11,7 @@ import {
 } from './user-detail'
 import { UserStoreData } from './index'
 import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+
 const SupportedDocumentsArray = types.array(SupportedDocuments)
 
 const UserStore = types
@@ -28,7 +29,7 @@ const UserStore = types
   .volatile(() => ({
     isLoadingProfileDetails: false,
     isLoadingKYCDetails: false,
-    isUpdatingProfileDetails: false
+    isUpdatingProfileDetails: false,
   }))
   .actions((self) => {
     /**
@@ -87,7 +88,6 @@ const UserStore = types
       if (supportedDocuments) {
         self.supportedDocuments = supportedDocuments
       }
-      console.log(self)
     }
 
     /**
@@ -96,48 +96,63 @@ const UserStore = types
     const getProfileDetails = flow(function* (screenId: string, details) {
       try {
         self.isLoadingProfileDetails = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const params = { key: 'info_params', value: details }
         const data = yield Api.getProfileDetails(params)
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
         updateUserDetail(data.msg)
         self.isLoadingProfileDetails = false
       } catch (error) {
-        console.log(error)
         self.isLoadingProfileDetails = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getProfileDetailsFailed' })
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.getProfileDetailsFailed',
+        })
       }
     })
 
     const getKycRemainingSteps = flow(function* (screenId: string) {
       try {
         self.isLoadingKYCDetails = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.getKycStatus()
         self.isLoadingKYCDetails = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
         self.kycRemainingStep = data.msg
       } catch (error) {
         self.isLoadingKYCDetails = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getKycRemainingStepsFailed' })
-        // console.log('account-api-invokes.getKycRemainingSteps.failed')
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.getKycRemainingStepsFailed',
+        })
       }
     })
 
     /**
      *  update user personal info along with other profile screen data
      */
-    const updateProfileDetails = flow(function* (screenId: string, details: any) {
+    const updateProfileDetails = flow(function* (screenId: string, gender: string) {
       try {
         self.isUpdatingProfileDetails = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
-        const payload = details
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        const payload = { gender }
         const data = yield Api.postProfileDetails(payload)
+        self.personalInformation = { ...self.personalInformation, ...payload }
         self.isUpdatingProfileDetails = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: 'accountApi.updateProfileDetailsSuccess' })
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.SUCCESS,
+          error: 'accountApi.updateProfileDetailsSuccess',
+        })
       } catch (error) {
         self.isUpdatingProfileDetails = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.updateProfileDetailsFailed' })
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.updateProfileDetailsFailed',
+        })
       }
     })
 
@@ -156,7 +171,7 @@ const UserStore = types
       setAuthToken,
       setAuthenticated,
       clearRequests,
-      removeRequest
+      removeRequest,
     }
   })
 

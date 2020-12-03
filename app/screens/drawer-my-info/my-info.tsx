@@ -61,12 +61,9 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
     return () => task.cancel()
   }, [])
 
-  // useEffect(() => {
-  //   console.log("Update Effect")
-  //   // @ts-ignore
-  //   // eslint-disable-next-line @typescript-eslint/camelcase
-  //   gender && updateProfileDetails(ScreenID, { gender: "male" })
-  // }, [gender])
+  useEffect(() => {
+    gender && updateProfileDetails(ScreenID, gender)
+  }, [gender])
 
   const { personalInformation, addressProof } = rootStore.UserStore
 
