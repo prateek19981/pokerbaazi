@@ -9,7 +9,7 @@ const PokerModalTopupInternal: Component = observer(() => {
   const store = useStores()
 
   const table = store.PokerTables.activeTable
-  const { gameBigBlind, gameSmallBlind, gameTitle, isTopUpAllowed, topUpAvailabilityMessage } = table || {}
+  const { gameBigBlind, gameSmallBlind, gameTitle, isTopUpAllowed, topUpAvailabilityMessage } = table || { }
   const isVisible = store.PokerTables.showTopup.isVisible
 
   const topUpModalRef = useRef(null)
@@ -25,18 +25,20 @@ const PokerModalTopupInternal: Component = observer(() => {
       gameMinBuyIn && topUpModalRef.current.setMinBuyInRef(gameMinBuyIn)
       gameMaxBuyIn && topUpModalRef.current.setMaxBuyInRef(gameMaxBuyIn)
       gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setBuyInData(gameMinBuyIn, gameMaxBuyIn)
+      topUpModalRef.current.setTopUpLoad(isTopUpAllowed)
+
       if (isTopUpAllowed && gameMaxBuyIn) {
         sliderContent.current = `${gameMaxBuyIn}`
         topUpModalRef.current.setTopUpInput(gameMaxBuyIn)
-        topUpModalRef.current.setTopUpLoad(isTopUpAllowed)
         topUpModalRef.current.setSliderContent(gameMaxBuyIn)
       }
+
       topUpModalRef.current.setIsLoading(false)
     }
   }, [])
 
   const overrideTopUp = useCallback(async () => {
-    await table.getUserTopUpAvailability(table.seatId, 1)
+    await table.getUserTopUpAvailability(table.userSeatId, 1)
   }, [table])
 
   const onPressTopUp = useCallback(

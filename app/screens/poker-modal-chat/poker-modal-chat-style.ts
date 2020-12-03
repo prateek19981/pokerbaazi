@@ -7,13 +7,13 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth * 0.8,
     backgroundColor: colors.palette.blue112,
     height: Device.screenHeight,
-    paddingTop: 20 * Device.tableScale,
+    paddingTop: 20,
   } as ViewStyle,
 
   BottomView: {
     width: '100%',
-    height: 90 * Device.tableScale,
-    paddingTop: 18 * Device.tableScale,
+    height: 90,
+    paddingTop: 18,
     paddingLeft: Device.horizontalScale(10),
     backgroundColor: colors.palette.black1C,
     position: 'absolute',
@@ -36,15 +36,15 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FlatList: {
-    marginBottom: 100 * Device.tableScale,
+    marginBottom: 100,
   } as ViewStyle,
 
   FlatListItemContainer: {
     flexDirection: 'row',
-    marginLeft: 10 * Device.tableScale,
-    marginRight: 10 * Device.tableScale,
-    marginTop: 20 * Device.tableScale,
-    marginBottom: 20 * Device.tableScale,
+    marginLeft: 10,
+    marginRight: 10,
+    marginTop: 20,
+    marginBottom: 20,
   } as ViewStyle,
 
   OpponentChatContainer: {
@@ -52,12 +52,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ChatText: {
-    paddingTop: 5 * Device.tableScale,
+    paddingTop: 5,
     color: colors.palette.white,
   } as TextStyle,
 
   ChatPhrasesModal: {
-    marginBottom: -120 * Device.tableScale
+    marginBottom: -120
   } as ViewStyle,
 
   CloseOptionModal: {
@@ -67,40 +67,40 @@ export const styles = StyleSheet.create({
   InputContainer: {
     flexDirection: 'row',
     width: Device.horizontalScale(200),
-    height: 40 * Device.tableScale,
-    borderRadius: 100 * Device.tableScale,
+    height: 40,
+    borderRadius: 100,
     backgroundColor: colors.palette.grey2B,
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingRight: 9 * Device.tableScale,
+    paddingRight: 9,
   } as ViewStyle,
 
   InputStyle: {
     flex: 1,
-    paddingHorizontal: 16 * Device.tableScale,
+    paddingHorizontal: 16,
     fontFamily: fonts.regular,
-    fontSize: 12 * Device.tableScale,
+    fontSize: 12,
     color: colors.palette.white,
   } as TextStyle,
 
   BalloonSelf: {
-    width: 240 * Device.tableScale,
-    paddingHorizontal: 15 * Device.tableScale,
-    paddingTop: 10 * Device.tableScale,
-    paddingBottom: 15 * Device.tableScale,
-    marginLeft: 10 * Device.tableScale,
-    borderBottomRightRadius: 15 * Device.tableScale,
-    borderTopLeftRadius: 15 * Device.tableScale,
-    borderTopRightRadius: 15 * Device.tableScale,
+    width: 240,
+    paddingHorizontal: 15,
+    paddingTop: 10,
+    paddingBottom: 15,
+    marginLeft: 10,
+    borderBottomRightRadius: 15,
+    borderTopLeftRadius: 15,
+    borderTopRightRadius: 15,
   },
 
   AvatarStyle: {
     justifyContent: 'center',
     alignItems: 'center',
-    width: 30 * Device.tableScale,
-    height: 30 * Device.tableScale,
-    marginTop: 30 * Device.tableScale,
-    borderRadius: 30 * Device.tableScale,
+    width: 30,
+    height: 30,
+    marginTop: 30,
+    borderRadius: 30,
   },
 
   ArrowContainer: {
@@ -118,7 +118,7 @@ export const styles = StyleSheet.create({
   },
 
   ArrowLeft: {
-    left: -20 * Device.tableScale,
+    left: -20,
   },
 
   ChatPhrasesSeparator: {
@@ -127,56 +127,56 @@ export const styles = StyleSheet.create({
   },
 
   ChatPhrasesFooter: {
-    borderRadius: 13 * Device.tableScale,
-    marginHorizontal: 25 * Device.tableScale,
-    marginBottom: 80 * Device.tableScale,
+    borderRadius: 13,
+    marginHorizontal: 25,
+    marginBottom: 80,
   },
 
   ChatPhrasesFlatList: {
-    borderRadius: 13 * Device.tableScale,
-    marginHorizontal: 25 * Device.tableScale,
+    borderRadius: 13,
+    marginHorizontal: 25,
   },
 
   ChatPhrasesContainer: {
     flex: 1,
     flexDirection: 'row',
-    height: 50 * Device.tableScale,
+    height: 50,
     alignItems: 'center',
     backgroundColor: colors.palette.black46,
   },
 
   ChatPhrasesText: {
-    marginLeft: 20 * Device.tableScale,
+    marginLeft: 20,
     flex: 1,
-    fontSize: 14 * Device.tableScale,
+    fontSize: 14,
     color: colors.palette.white,
-    lineHeight: 20 * Device.tableScale,
+    lineHeight: 20,
     fontFamily: fonts.regular,
     textAlign: 'center',
   },
 
   SendChatLogo: {
     flex: 0.5,
-    marginRight: 31 * Device.tableScale,
+    marginRight: 31,
   },
 
   ChatPhrasesFooterContainer: {
     backgroundColor: colors.palette.black46,
-    height: 50 * Device.tableScale,
+    height: 50,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: 13 * Device.tableScale,
+    borderRadius: 13,
   },
 
   ChatPhrasesFooterText: {
-    fontSize: 14 * Device.tableScale,
+    fontSize: 14,
     color: colors.palette.white,
-    lineHeight: 20 * Device.tableScale,
+    lineHeight: 20,
     fontFamily: fonts.regular,
   },
 
   ChatPhrasesFooterWrapper: {
-    height: 63 * Device.tableScale,
+    height: 63,
     justifyContent: 'flex-end',
   },
 

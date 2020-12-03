@@ -168,7 +168,7 @@ export const styles = StyleSheet.create({
   AvailabilityMessageContainer: {
     flex: 1,
     justifyContent: 'center',
-    marginHorizontal: 5,
+    marginHorizontal: 8,
   },
   AvailabilityMessage: {
     color: colors.palette.white,

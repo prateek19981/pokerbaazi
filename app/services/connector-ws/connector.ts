@@ -8,7 +8,6 @@ import lobbyLogout from './methods/lobby/lobby-logout'
 import lobbyGetGroupTableList from './methods/lobby/lobby-get-group-table-list'
 import lobbyGetTableGroupList from './methods/lobby/lobby-get-table-group-list'
 import lobbyGetUserOpenTableList from './methods/lobby/lobby-get-user-open-table-list'
-import lobbyGetUserTourneyTableList from './methods/lobby/lobby-get-user-tourney-table-list'
 import lobbyGetTourneyAllocatedTable from './methods/lobby/lobby-get-tourney-allocated-table'
 import lobbyGetSimilarTable from './methods/lobby/lobby-get-similar-table'
 import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
@@ -60,7 +59,7 @@ import { hash } from '@utils'
 
 export const RESPONSE_TIMEOUT = 5000
 
-export const DEBOUNCE_TIME = 500
+export const DEBOUNCE_TIME = 100
 
 export interface ConnectorConfig {
   OLD_LOBBY: string
@@ -269,14 +268,31 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
         if (waitForResponses) {
 
-          let responsesRemaining = waitEvents.length
+          let responsesRemaining = waitEvents.reduce((count, event) => {
+            return count + (event.count || 1)
+          }, 0)
 
           const responseHandler = (event, data) => {
-            this._pendingResponses[event.triggerAction] = false
+
+            this._pendingResponses[event.triggerAction]--
+
             const eventResponse = event.processMethod && event.processMethod.call(this, data, false)
             if (eventResponse) {
-              cumulativeResponse[event.triggerAction] = eventResponse
+
+              if (event.count) {
+                if (cumulativeResponse[event.triggerAction]) {
+                  cumulativeResponse[event.triggerAction].push(eventResponse)
+                } else {
+                  cumulativeResponse[event.triggerAction] = [eventResponse]
+                }
+
+                !this._pendingResponses[event.triggerAction] && this.removeAllListeners(event.triggerAction)
+              } else {
+                cumulativeResponse[event.triggerAction] = eventResponse
+              }
+
             }
+
             if (!--responsesRemaining) {
               clearTimeout(responseTimer)
               resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
@@ -284,10 +300,16 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           }
 
           waitEvents.forEach(event => {
-            this._pendingResponses[event.triggerAction] = true
+
+            this._pendingResponses[event.triggerAction] = event.count || 1
             delete this._responseQueue[event.triggerAction]
 
-            this.once(event.triggerAction, (data) => responseHandler(event, data))
+            if (event.count) {
+              this.on(event.triggerAction, (data) => responseHandler(event, data))
+            } else {
+              this.once(event.triggerAction, (data) => responseHandler(event, data))
+            }
+
           })
 
           responseTimer = setTimeout(() => {
@@ -435,7 +457,6 @@ export class LobbyConnector extends BaseConnector {
       'TournamentRoomRefreshResponse': lobbyTourneyRefreshList,
       'CashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
       'OfcCashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
-      'TournamentGamePlayedTablesResponse': lobbyGetUserTourneyTableList,
       'TournamentTableStartResponse': lobbyGetTourneyAllocatedTable,
       'LogoutResponse': lobbyLogout,
     }
@@ -560,7 +581,7 @@ export class TableConnector extends BaseConnector {
 
   connect() {
     const url = ('wss://' + this._serverUrl + '/ws/') +
-                (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tourneyId}T${this._roomId}`)
+      (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tourneyId}T${this._roomId}`)
     const params = {
       ...this._config.TABLE_SOCKET_CONFIG,
       query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID }

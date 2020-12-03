@@ -36,39 +36,30 @@ async function getUserOpenTableList(this: LobbyConnector, gameType) {
       triggerAction: 'OfcCashGamePlayedTablesResponse',
       processMethod: processUserOpenTableList,
     },
-      // FIXME: Uncomment below responses and their correct triggerAction name once implemented at BE.
-    //   {
-    //   triggerAction: 'TourneyResponse1',
-    //   processMethod: processUserOpenTableList,
-    //   canFail: true
-    // }, {
-    //   triggerAction: 'TourneyResponse2',
-    //   processMethod: processUserOpenTableList,
-    //   canFail: true
-    // }, {
-    //   triggerAction: 'TourneyResponse3',
-    //   processMethod: processUserOpenTableList,
-    //   canFail: true
-    // }, {
-    //   triggerAction: 'TourneyResponse4',
-    //   processMethod: processUserOpenTableList,
-    //   canFail: true
-    // }, {
-    //   triggerAction: 'TourneyResponse5',
-    //   processMethod: processUserOpenTableList,
-    //   canFail: true
-    // }, {
-    //   triggerAction: 'TourneyResponse6',
-    //   processMethod: processUserOpenTableList,
-    //   canFail: true
-    // }
+    {
+      triggerAction: 'TournamentGamePlayedTablesResponse',
+      processMethod: processUserOpenTableList,
+      canFail: true,
+      count: 6
+    }
     ]
   )
 
   const openTables = []
 
-  if (response['CashGamePlayedTablesResponse']) openTables.push(...response['CashGamePlayedTablesResponse'])
-  if (response['OfcCashGamePlayedTablesResponse']) openTables.push(...response['OfcCashGamePlayedTablesResponse'])
+  if (response['CashGamePlayedTablesResponse']) {
+    openTables.push(...response['CashGamePlayedTablesResponse'])
+  }
+
+  if (response['OfcCashGamePlayedTablesResponse']) {
+    openTables.push(...response['OfcCashGamePlayedTablesResponse'])
+  }
+
+  if (response['TournamentGamePlayedTablesResponse']) {
+    response['TournamentGamePlayedTablesResponse'].forEach(tourneyResponse => {
+      openTables.push(...tourneyResponse)
+    })
+  }
 
   return openTables
 }

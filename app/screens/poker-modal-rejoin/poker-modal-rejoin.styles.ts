@@ -6,14 +6,17 @@ export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
     bottom: Device.verticalScale(15),
+    marginBottom: Device.insetBottom,
     zIndex: 5,
     alignSelf: 'center'
   },
+
   ButtonContainer: {
     alignItems: 'center',
   },
+
   Button: {
-    width: 170 * Device.tableScale,
-    height: 40 * Device.tableScale
+    width: 170,
+    height: 40,
   },
 })

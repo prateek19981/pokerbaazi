@@ -46,7 +46,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     return (
-      <View style={styles.Container} ref={actionsContainerRef} pointerEvents={'none'}>
+      <View ref={actionsContainerRef} style={styles.Container} pointerEvents={'none'}>
         <SwipeModal
           ref={actionsRef}
           enableSwipe={false}

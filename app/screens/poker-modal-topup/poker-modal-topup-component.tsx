@@ -1,5 +1,5 @@
 import { RangeSlider, SwipeModal } from '@components'
-import { ActivityIndicator, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Image, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-topup.styles'
 import { convertNumberToCommasKLC } from '@utils'
 import { colors } from '@theme'
@@ -169,9 +169,10 @@ export const PokerModalTopupComponent = memo(
 
     const closeModal = () => {
       store.PokerTables.setShowTopup(false)
-      setSliderContent(topUpData.maxBuyIn)
+      Keyboard.dismiss()
       setTopUpInput(topUpData.maxBuyIn)
       sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
+      setSliderContent(topUpData.maxBuyIn)
     }
 
     return (
@@ -183,7 +184,7 @@ export const PokerModalTopupComponent = memo(
         animationOffset={-500}
         containerStyle={styles.SwipeModalWrapper}
       >
-        <View style={styles.Container}>
+        <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
           <View ref={errorFalseRef}>
             <View style={styles.Header}>
               <View style={styles.Nodge} />
@@ -275,6 +276,7 @@ export const PokerModalTopupComponent = memo(
               style={styles.AvailabilityMessage}
               editable={false}
               pointerEvents={'none'}
+              multiline={true}
               underlineColorAndroid={null}
             />
             <View ref={errorStatusRef} style={styles.TopUpButtonsContainer}>
@@ -299,7 +301,7 @@ export const PokerModalTopupComponent = memo(
           <View ref={loadingTrueRef} style={styles.LoaderContainer}>
             <ActivityIndicator size="large" />
           </View>
-        </View>
+        </TouchableOpacity>
       </SwipeModal>
     )
   })

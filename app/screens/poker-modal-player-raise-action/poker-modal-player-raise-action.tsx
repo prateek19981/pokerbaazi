@@ -87,8 +87,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           inOutAnimation={'fade'}
           backdropColor={colors.transparent}
         >
-          <TouchableWithoutFeedback onPress={onCloseModal}>
-            <View>
+          <TouchableWithoutFeedback onPress={onCloseModal} >
+            <View style={styles.Container}>
               <View style={styles.ButtonContainer}>
                 <View style={styles.RaiseMultipleContainer}>
                   {raisePresetLabels.map((label, index) => {

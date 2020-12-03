@@ -5,7 +5,6 @@ import { PokerModalJoinWaitingListProps } from './poker-modal-join-waiting-list.
 import { useStores } from '@models'
 import { CheckButtonGlow } from '@components'
 import { toPosition } from '../../utils/number'
-import { Device } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWaitingListProps> = memo(
