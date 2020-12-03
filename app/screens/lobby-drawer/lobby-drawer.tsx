@@ -40,7 +40,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       style={styles.Container}
       edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
     >
-      <TouchableOpacity style={styles.UserInfoContainer} onPress={() => {}}>
+      <TouchableOpacity style={styles.UserInfoContainer} onPress={() => onPressNavigateToScreen('MyInfo')}>
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage}/>
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>

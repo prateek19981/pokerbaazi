@@ -16,6 +16,8 @@
     "updateProfileDetailsFailed": "Unable to update details",
     "updateProfileDetailsSuccess": "Details updated successfully",
     "getProfileDetailsFailed":  "Unable to fetch details",
+    "updateProfileDetailsSuccess": "Details updated successfully",
+    "updateProfileDetailsFailed": "Unable to update details",
     "getDespositLimitDataFailed": "Failed to fetch deposit limit",
     "increaseDepositeLimitHeader": "Increase Deposit Limits",
     "increaseDepositeLimitMessage": "Your current deposit limits will be increased by 2X",

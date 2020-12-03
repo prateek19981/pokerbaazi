@@ -166,7 +166,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
       showHeader={false}
       contentContainerStyle={styles.SwipeContentStyle}
       containerStyle={styles.SwipeContainerStyle}
-      enableSwipe={false}
+      enableSwipe={true}
       onModalHide={() => setTimerValue(25)}
       animationDuration={150}
     >
