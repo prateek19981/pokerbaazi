@@ -445,6 +445,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               buttonStyle={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
+            <Button
+              title={'Dim'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={() => dealCardsRef.current.dimCards(0, 0)}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
           </UseCase>
           <UseCase text={'Should play chips bet animation'}>
             <View style={styles.Column}>
