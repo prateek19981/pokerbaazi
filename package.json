@@ -85,6 +85,7 @@
     "react-native-push-notification": "^5.1.1",
     "react-native-reanimated": "~1.13.2",
     "react-native-redash": "^14.2.3",
+    "react-native-safe-area-context": "3.1.4",
     "react-native-screens": "~2.10.1",
     "react-native-size-matters": "^0.3.1",
     "react-native-sound": "^0.11.0",
@@ -106,8 +107,7 @@
     "sfs2x-api": "^1.7.17-a",
     "socket.io-client": "^2.3.0",
     "validate.js": "0.13.1",
-    "webdriverio": "^6.10.5",
-    "react-native-safe-area-context": "3.1.4"
+    "webdriverio": "^6.10.5"
   },
   "devDependencies": {
     "@babel/core": "^7.8.6",
@@ -142,7 +142,7 @@
     "jest": "25.5.4",
     "jest-expo": "^39.0.0",
     "jetifier": "^1.6.1",
-    "metro-config": "^0.62.0",
+    "metro-config": "^0.64.0",
     "npm-run-all": "4.1.5",
     "patch-package": "6.2.1",
     "postinstall-prepare": "1.0.1",
