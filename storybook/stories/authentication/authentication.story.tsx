@@ -69,7 +69,7 @@ const Authentication: React.FunctionComponent = observer(() => {
 
     return () => {
       setIsloading(false)
-      authDetails.loginError.length && authDetails.setLoginError('')
+      // authDetails.loginError.length && authDetails.setLoginError('')
     }
   }, [authDetails])
 
@@ -102,7 +102,7 @@ const Authentication: React.FunctionComponent = observer(() => {
   const passwordInputHandler = text => {
     setPassword(text)
     errorMsgForPassword.length && setErrorMsgForPassword('')
-    authDetails.loginError.length && authDetails.setLoginError('')
+    // authDetails.loginError.length && authDetails.setLoginError('')
   }
 
   return (
@@ -129,12 +129,12 @@ const Authentication: React.FunctionComponent = observer(() => {
             returnKeyType={'done'}
             secureTextEntry={true}
             descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"
-            isError={errorMsgForPassword || authDetails.loginError}
-            errorText={errorMsgForPassword || authDetails.loginError}
+            // isError={errorMsgForPassword || authDetails.loginError}
+            // errorText={errorMsgForPassword || authDetails.loginError}
             onSubmitEditing={onSubmit}
           />
           <Button
-            disabled={!password || !!authDetails.loginError || !!errorMsgForPassword || isLoading}
+            // disabled={!password || !!authDetails.loginError || !!errorMsgForPassword || isLoading}
             loading={isLoading}
             title={'Login'}
             titleStyle={{ lineHeight: 21 }}
