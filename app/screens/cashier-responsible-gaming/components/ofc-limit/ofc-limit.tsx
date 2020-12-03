@@ -1,63 +1,44 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { Keyboard, TouchableOpacity, View, Text } from 'react-native'
-import { BetterInput, CardView } from '@components'
+import { BetterInput, CardView, useToaster } from '@components'
 import { styles } from './ofc-limit.styles'
 import { useStores } from '@models'
 import RNPickerSelect from 'react-native-picker-select'
 import { observer } from 'mobx-react-lite'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default' }
-const POPUP_STR = {
-  title: 'Cooldown',
-  info: 'You cannot increase limits as you are in cooldown period, you can resume making changes in 48 hours.',
-  button: 'OK'
-}
+const ScreenID = 'ResponsibleGaming.OfcLimit'
 
-interface OFCLimitProps {
-  modalRef: any
-}
+interface OFCLimitProps {}
 
 export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
-  const { modalRef } = props
   const rootStore = useStores()
   const {
-    ofcLimitOptionList,
     selectedOption,
     updateSelectedOption,
     postOFCLimitData,
-    isCoolDownPeriod,
-    onCancelClick
+    getFilteredOptionsList
   } = rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore
+  useToaster(ScreenID, rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore)
+  const ofcLimitOptionList = getFilteredOptionsList()
   const items = ofcLimitOptionList.map(({ label, value }, index) => ({ label, value }))
-
-  const setModalVisible = useCallback((bool) => {
-    const setModalVisibility = modalRef.current?.setModalVisibility
-    setModalVisibility(bool, POPUP_STR)
-  }, [modalRef])
 
   const onValueChange = useCallback((itemValue, index) => {
     const { label, value } = items?.[index - 1] || {}
-    setModalVisible(true)
-    label && updateSelectedOption('ofcLimitStore.updateSelectedOption', { label, value })
+    label && updateSelectedOption(ScreenID, { label, value })
   }, [])
 
-  const onSetLimit = () => {
-    if (isCoolDownPeriod) {
-      setModalVisible(true)
-      onCancelClick()
-    } else {
-      postOFCLimitData('ofcLimitStore.postOFCLimitData')
-    }
-  }
+  const onSetLimit = () => { postOFCLimitData(ScreenID) }
 
   return (
     <CardView style={styles.CardView}>
       <RNPickerSelect
-        style={{ viewContainer: styles.ViewContainer, placeholder: styles.PlaceholderText }}
+        style={{ viewContainer: styles.ViewContainer, placeholder: styles.PlaceholderText, inputAndroid: styles.InputAndroidPicker }}
         placeholder={DEFAULT_OPTION}
         value={selectedOption.value}
         onValueChange={onValueChange}
         items={items}
+        useNativeAndroidPickerStyle={false}
       />
       <TouchableOpacity onPress={onSetLimit} style={styles.Button}>
         <Text style={styles.ButtonText}>SET LIMIT</Text>

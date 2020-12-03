@@ -15,6 +15,22 @@
     "withdrawMoneyFailed": "The otp field is required",
     "updateProfileDetailsFailed": "Unable to update details",
     "updateProfileDetailsSuccess": "Details updated successfully",
-    "getProfileDetailsFailed":  "Unable to fetch details"
+    "getProfileDetailsFailed":  "Unable to fetch details",
+    "getDespositLimitDataFailed": "Failed to fetch deposit limit",
+    "increaseDepositeLimitHeader": "Increase Deposit Limits",
+    "increaseDepositeLimitMessage": "Your current deposit limits will be increased by 2X",
+    "increaseDepositeLimitNote": "By clicking Submit, I agree to PokerBaazi’s T&C of responsible gaming",
+    "postDepositLimitDataFailed": "Failed to update deposit limit",
+    "putDepositLimitDataAlredayMaximumLimit": "You are already at maximum limit",
+    "increaseDepositeLimitSuccess": "Your deposit limits have been increased successfully",
+    "decreaseDepositeLimitSuccess": "Your deposit limits have been decreased successfully",
+    "coolDownPeriodHeader": "Cooldown",
+    "coolDownPeriodMessage": "You cannot increase limits as you are in cooldown period, you can resume making changes in 48 hours",
+    "postCashLimitIncreasedSuccess": "Cash limit increased successfully",
+    "postCashLimitDecreasedSuccess": "Cash limit decreased successfully",
+    "postOfcLimitIncreasedSuccess": "Ofc limit increased successfully",
+    "postOfcLimitDecreasedSuccess": "Ofc limit decreased successfully",
+    "postCashLimitUpdateFailed": "Unable to update cash limit",
+    "postOfcLimitUpdateFailed": "Unable to update OFC limit"
   }
 }

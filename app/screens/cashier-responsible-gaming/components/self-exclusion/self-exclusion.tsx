@@ -66,13 +66,14 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
   return (
     <CardView style={styles.CardView}>
       <RNPickerSelect
-        style={{ viewContainer: styles.ViewContainer, placeholder: styles.PlaceholderText }}
+        style={{ viewContainer: styles.ViewContainer, placeholder: styles.PlaceholderText, inputAndroid: styles.InputAndroidPicker }}
         placeholder={DEFAULT_OPTION}
         onValueChange={onValueChange}
         items={items}
         onDonePress={onCloseSelectPicker}
         onClose={onCloseSelectPicker}
-        // textInputProps={valueToBeShown}
+        useNativeAndroidPickerStyle={false}
+        textInputProps={valueToBeShown}
       />
       <Text style={styles.DescriptionText}>You will be restricted from playing till 1st November, 2020</Text>
       <DatePicker

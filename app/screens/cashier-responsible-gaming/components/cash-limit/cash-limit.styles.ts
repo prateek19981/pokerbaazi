@@ -59,6 +59,14 @@ export const styles = StyleSheet.create({
     marginBottom: 1
   } as ViewStyle,
 
+  InputAndroidPicker: {
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    color: colors.palette.darkGrey,
+    paddingBottom: 8,
+    marginBottom: 0
+  } as TextStyle,
+
   PlaceholderText: {
     fontFamily: fonts.regular,
     fontSize: 12,

@@ -44,6 +44,7 @@ export * from './cashier-add-card/cashier-add-card'
 export * from './cashier-add-cash-method/cashier-add-cash-method'
 export * from './cashier-locked-amount-details/locked-amount-details'
 export * from './cashier-responsible-gaming/responsible-gaming'
+export * from './cashier-balance-details/cashier-balance-details'
 
 export * from './poker-modal-menu/poker-modal-menu'
 export * from './poker-modal-addon/poker-modal-addon'

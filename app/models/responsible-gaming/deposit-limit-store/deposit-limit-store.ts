@@ -42,8 +42,8 @@ const DepositLimitStore = types
     },
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string) => {
-      self.dialogs.put({ id: screenId, status, header, message })
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
     }
 
     const hideDialog = (screenId: string) => {
@@ -92,7 +92,7 @@ const DepositLimitStore = types
 
     const getDespositLimitData = flow(function*(screenId: string) {
       self.isDepositLimitDataLoading = true
-      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      // self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const response = yield Api.getDespositLimitData()
         const { msg } = response
@@ -101,11 +101,10 @@ const DepositLimitStore = types
         updateOriginalStore(msg)
         updateEditStore(msg)
         self.isDepositLimitDataLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        // self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
         self.isDepositLimitDataLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getDespositLimitDataFailed' })
-        showDialog(screenId, DialogStateEnum.FAILURE)
       }
     })
 
@@ -128,17 +127,23 @@ const DepositLimitStore = types
       try {
         const { msg } = yield Api.putDepositLimitData(payload)
         self.isPostDepositLimitDataLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
-        const { response } = msg
-        const { data } = response
-        const status = data[0].update_status
-        const dialogType = status
-        // showDialog(screenId, dialogType)
+        if (self.isDecreaseLimitMode) {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: 'accountApi.decreaseDepositeLimitSuccess' })
+        } else {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: 'accountApi.increaseDepositeLimitSuccess' })
+        }
         yield getDespositLimitData(screenId)
       } catch (error) {
         self.isPostDepositLimitDataLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postDepositLimitDataFailed' })
-        // showDialog(screenId, DIALOG_STATE.FAILURE)
+        if (error.code === 422026) {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.putDepositLimitDataAlredayMaximumLimit' })
+        } else {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.postDepositLimitDataFailed'
+          })
+        }
         yield getDespositLimitData(screenId)
       }
     })

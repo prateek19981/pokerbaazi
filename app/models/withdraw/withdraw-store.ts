@@ -111,8 +111,8 @@ const WithDrawStore = types
     const postWithdrawAmount = flow(function* (screenId: string) {
       /* eslint-disable */
       const payload = {
-        amount: self.intAmount,
-        type: 'cash',
+        'amount': self.intAmount,
+        'type': 'cash',
         'txn_type': 'withdraw',
       }
       try {

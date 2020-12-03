@@ -2,24 +2,37 @@ import * as React from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { SwipeModal } from '../../../swipe-modal/swipe-modal'
 import { styles } from './dialog.style'
-import InfoIcon from '../../assets/alert-info-icon.svg'
+import BlueInfoIcon from '../../assets/blue-info-icon.svg'
+import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import { useState } from 'react'
 
 interface DialogProps {
   header: string
   message: string
+  status: string
   note?: string
-  cb?: any
+  buttons?: any
   remove: Function
 }
 
-export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
-  const { header, message, note, cb = () => {}, remove } = props
-  const [isVisible, setIsvisible] = useState(true)
+const DEFAULT_BUTTON = [{ actionText: 'OK', action: () => {} }]
 
-  const onConfirm = () => {
+const getInfoIcon = (status) => {
+  switch (status) {
+    case 'requested': return OrangeInfoIcon
+    default: return BlueInfoIcon
+  }
+}
+
+export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
+  const { header, message, status, note, remove } = props
+  const buttons = props.buttons.length === 0 ? DEFAULT_BUTTON : props.buttons
+  const [isVisible, setIsvisible] = useState(true)
+  const InfoIcon = getInfoIcon(status)
+
+  const onConfirm = (action = () => {}) => {
     setIsvisible(false)
-    cb()
+    action()
     setTimeout(remove, 250)
   }
   const onModalHide = () => {
@@ -46,9 +59,13 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
             <Text style={styles.TitleText}>{header}</Text>
             <Text style={styles.InfoText}>{message}</Text>
             {note && <Text style={styles.NoteText}>{note}</Text>}
-            <TouchableOpacity onPress={onConfirm} style={styles.ButtonContainer}>
-              <Text style={styles.ButtonText}>OKAY</Text>
-            </TouchableOpacity>
+            {buttons.map(({ actionText, action }, index) => {
+              return (
+                <TouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={styles.ButtonContainer}>
+                  <Text style={styles.ButtonText}>{actionText || 'OKAY'}</Text>
+                </TouchableOpacity>
+              )
+            })}
           </View>
         </View>
       </View>

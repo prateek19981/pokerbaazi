@@ -27,7 +27,7 @@ const withDrawableConstraints = {
     },
   },
 }
-const GetWithdrawDataKey = "Withdraw.GetWithdrawData"
+const ScreenID = "Withdraw.main"
 
 export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsProps> = observer(props => {
   const { bankAccountDetails = 'ICICI Bank - 1650393220293' } = props
@@ -49,25 +49,25 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const [errorMsgForWithdrawalAmount, setErrorMsgForWithdrawalAmount] = useState('')
   const navigation = useNavigation()
 
-  useToaster(GetWithdrawDataKey, rootStore.WithDrawStore)
+  useToaster(ScreenID, rootStore.WithDrawStore)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
-      getKycRemainingSteps("Withdraw")
-      getLockedAmountDetails('Locked Amount Details')
-      getWithDrawableBalance('Withdrawable')
-      getProfileDetails("PersonalInfo", ['personal_info'])
+      getKycRemainingSteps(ScreenID)
+      getLockedAmountDetails(ScreenID)
+      getWithDrawableBalance(ScreenID)
+      getProfileDetails(ScreenID, ['personal_info'])
     })
     return () => task.cancel()
   }, [])
 
   const onWithdraw = async () => {
     await updateAmountToWithDraw(withdrawalAmount)
-    await postWithdrawAmount(GetWithdrawDataKey)
+    await postWithdrawAmount(ScreenID)
   }
 
   const otpRequest = () => {
-    !sendingOTP && requestOtp(GetWithdrawDataKey)
+    !sendingOTP && requestOtp(ScreenID)
   }
 
   useEffect(() => {
@@ -78,7 +78,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const onOTPSubmit = (otp) => {
     toggleOTPDialog(false)
-    otp && withdrawMoney(GetWithdrawDataKey, otp)
+    otp && withdrawMoney(ScreenID, otp)
   }
 
   const withdrawalCardView = () => {
@@ -88,8 +88,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <SummaryIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
-              <Text style={styles.OtherGreyStaticText}>My Transactions</Text>
-              <Text style={styles.OtherGreySubText}>Deposits, Withdrawls, Tax Summaries</Text>
+              <Text style={styles.OtherGreyStaticText}>Withdrawal Summary</Text>
+              <Text style={styles.OtherGreySubText}>View your withdrawal transactions</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
@@ -165,7 +165,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <Text style={styles.TotalCashText}>{title}</Text>
             <Icon name={'info-icon-cashier'} color={colors.palette.greyA2} size={14}/>
           </View>
-          {onDetail && <InfoButton onPress={onDetail} label={'Detail'} />}
+          {onDetail && <InfoButton onPress={onDetail} label={'Details'} />}
         </View>
         <Text style={styles.TotalCashBalanceText}>₹{convertNumberToCommasKLC(value, false, true)}</Text>
       </View>
@@ -188,6 +188,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               maxLength={5}
               returnKeyType={'done'}
               keyboardType={'number-pad'}
+              style={styles.WithdrawInput}
               value={withdrawalAmount}
               onChangeText={text => {
                 if (/^\d*$/.test(text)) {
@@ -197,7 +198,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               onSubmitEditing={() => {
                 Keyboard.dismiss()
               }}
-              autoFocus
+              autoFocus={false}
             />
             <TouchableOpacity onPress={onWithdraw} style={styles.WithdrawalButton}>
               <Text style={styles.WithdrawalButtonText}>WITHDRAW</Text>
@@ -205,7 +206,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           </CardView>
           <CardView style={[styles.WithdrawContainer, { marginBottom: 16 }]}>
             {infoItem('Total Cash Balance', totalCashBal)}
-            {infoItem('Withdrawable Balance', withdrawableBalance, () => { navigation.navigate('LockedAmountDetail') })}
+            {infoItem('Withdrawable Balance', withdrawableBalance, () => { navigation.navigate('CashierBalanceDetails') })}
             {infoItem('Locked Balance', lockedAmount, () => { navigation.navigate('LockedAmountDetail') })}
             <View style={[styles.BalanceDetails, { paddingBottom: 0 }]}>
               <View style={styles.TotalCashTextContainer}>
@@ -215,6 +216,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             </View>
           </CardView>
           {withdrawalCardView()}
+          {accountCardView()}
+          {tdsCardView()}
+          {balanceMechanicsCardView()}
         </View>
       </ScrollView>
       <OtpModal enabled={isOTPDialogOpen} phoneNo={personalInformation.mobile} email={personalInformation.email} onOTPSubmit={onOTPSubmit} onResend={otpRequest}/>

@@ -9,10 +9,11 @@ export const SnackbarDuration = 2000
  * Diffferent toaster variants
  * */
 export enum SnackbarStatus {
-  Success = "success",
-  Error = "error",
-  Info = "info",
-  Warn = "warn",
+  PENDING = 'pending',
+  DONE = 'done',
+  REQUESTED = 'requested',
+  ERROR = 'error',
+  SUCCESS = 'success'
 }
 
 /**
@@ -31,8 +32,7 @@ export enum DialogStatus {
  * Success - Green, Error - Red, Info - Blue, Warn - Orange
  * */
 export const SnackbarStatusColor = {
-  [SnackbarStatus.Success]: colors.palette.green00,
-  [SnackbarStatus.Error]: colors.palette.redFF3,
-  [SnackbarStatus.Info]: colors.palette.cyan2C,
-  [SnackbarStatus.Warn]: colors.palette.orange,
+  [SnackbarStatus.SUCCESS]: colors.palette.goldFB,
+  [SnackbarStatus.ERROR]: colors.palette.redFF3,
+  [SnackbarStatus.REQUESTED]: colors.palette.goldFB,
 }

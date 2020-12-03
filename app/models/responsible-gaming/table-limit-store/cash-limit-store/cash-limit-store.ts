@@ -1,9 +1,9 @@
-import { types, getRoot, getParent, flow } from 'mobx-state-tree'
+import { flow, getParent, types } from 'mobx-state-tree'
 
 import { Api } from '../../../../services/account-api/network/api'
 import { TableLimitStoreType } from '../index'
 import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
-import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../../../constants'
+import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum } from '../../../constants'
 
 const transKey = 'message.responsibleGaming.cashLimit'
 
@@ -22,15 +22,11 @@ const CashLimitStore = types
     dialogs: types.map(DialogModel),
   })
   .volatile(() => ({
+    isIncreaesedLimit: false,
     daysForCooldown: 7,
     isLoading: false,
-  })).views(self => ({
-    get isCooldownPeriod() {
-      return cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
-    }
-  }))
-  .actions((self) => {
-    const showDialog = (screenId: string, status: string, header?: string, message?: string) => {
+  })).actions((self) => {
+    const showDialog = (screenId: string, status: DialogStateEnum, header?: string, message?: string) => {
       self.dialogs.put({ id: screenId, status, header, message })
     }
 
@@ -50,16 +46,21 @@ const CashLimitStore = types
       self.updatedDate = updatedDate
     }
 
+    const getFilteredOptionsList = () => {
+      const defaultIndex = self.cashLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
+      return self.cashLimitOptionList.filter(({ label, value }, index) => {
+        // added 1 because we need to show only next option that user can update
+        return index <= defaultIndex + 1 || defaultIndex === -1
+      })
+    }
+
     const updateSelectedOption = (screenId: string, value) => {
-      const selectedOptionIndex = self.cashLimitOptionList.findIndex(
-        (element) => element.value === self.defaultOption.value,
-      )
-      const isNextValueSelected =
-        self.cashLimitOptionList[selectedOptionIndex + 1].value === value.value
-      const isUserInCooldown =
-        cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
-      if (selectedOptionIndex !== -1 && isNextValueSelected && isUserInCooldown) {
-        // showDialog(screenId, DIALOG_STATE.FAILURE)
+      const selectedOptionIndex = self.cashLimitOptionList.findIndex((element) => element.value === value.value)
+      const defaultIndex = self.cashLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
+      self.isIncreaesedLimit = selectedOptionIndex > defaultIndex
+      const isUserInCooldown = cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
+      if (defaultIndex !== -1 && selectedOptionIndex !== -1 && self.isIncreaesedLimit && isUserInCooldown) {
+        showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.coolDownPeriodMessage')
       } else {
         self.selectedOption = value
       }
@@ -82,12 +83,12 @@ const CashLimitStore = types
         const { data } = response
         const { update_status: status } = data
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
-        // showDialog(screenId, status)
-        // rootStore.responsibleGamingStore.tableLimitStore.getTableLimitData()
+        self.defaultOption = self.selectedOption
+        const snackbarMessage = self.isIncreaesedLimit ? "accountApi.postCashLimitIncreasedSuccess" : "accountApi.postCashLimitDecreasedSuccess"
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: snackbarMessage })
       } catch (error) {
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postCashLimitDataFailed' })
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postCashLimitUpdateFailed' })
         // showDialog(screenId, DIALOG_STATE.FAILURE)
         yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)
       }
@@ -109,7 +110,8 @@ const CashLimitStore = types
       showDialog,
       hideDialog,
       clearRequests,
-      removeRequest
+      removeRequest,
+      getFilteredOptionsList
     }
   })
 

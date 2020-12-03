@@ -34,9 +34,9 @@ export class PostWithdrawAmount implements BaseApiHandler {
     const translatedData = {
       tdsRequired: data.tds_requied || false, // TODO: required
       amount: data.amount || 0,
-      taxableAmount: date.taxable_amount || 0,
+      taxableAmount: data.taxable_amount || 0,
       nonTaxableAmount: data.non_taxable_amount || 0,
-      tds,
+      tds: data.tds,
     }
     return translatedData
   }

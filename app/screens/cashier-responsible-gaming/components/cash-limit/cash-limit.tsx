@@ -1,62 +1,47 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { Keyboard, TouchableOpacity, View, Text } from 'react-native'
-import { BetterInput, CardView } from '@components'
+import { BetterInput, CardView, useToaster } from '@components'
 import { styles } from './cash-limit.styles'
 import { useStores } from '@models'
 import RNPickerSelect from 'react-native-picker-select'
 import { observer } from 'mobx-react-lite'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default' }
-const POPUP_STR = {
-  title: 'Cooldown',
-  info: 'You cannot increase limits as you are in cooldown period, you can resume making changes in 48 hours.',
-  button: 'OK'
-}
+const ScreenID = 'ResponsibleGaming.CashLimit'
 
-interface CashLimitProps {
-  modalRef: any
-}
+interface CashLimitProps {}
 
 export const CashLimit: FunctionComponent<CashLimitProps> = observer(props => {
-  const { modalRef } = props
   const rootStore = useStores()
   const {
     selectedOption,
     postCashLimitData,
-    onCancelClick,
-    cashLimitOptionList,
     updateSelectedOption,
-    isCoolDownPeriod,
+    getFilteredOptionsList,
   } = rootStore.ResponsibleGamingStore.tableLimitStore.cashLimitStore
-  const items = cashLimitOptionList.map(({ label, value }, index) => ({ label, value }))
+  useToaster(ScreenID, rootStore.ResponsibleGamingStore.tableLimitStore.cashLimitStore)
+  const cashLimitOptionList = getFilteredOptionsList()
 
-  const setModalVisible = useCallback((bool) => {
-    const setModalVisibility = modalRef.current?.setModalVisibility
-    setModalVisibility(bool, POPUP_STR)
-  }, [modalRef])
+  const items = cashLimitOptionList.map(({ label, value }, index) => ({ label, value }))
 
   const onValueChange = useCallback((itemValue, index) => {
     const { label, value } = items?.[index - 1] || {}
-    label && updateSelectedOption('cashLimitStore.updateSelectedOption', { label, value })
+    label && updateSelectedOption(ScreenID, { label, value })
   }, [])
 
   const onSetLimit = () => {
-    if (isCoolDownPeriod) {
-      setModalVisible(true)
-      onCancelClick()
-    } else {
-      postCashLimitData('cashLimitStore.postCashLimitData')
-    }
+    postCashLimitData(ScreenID)
   }
 
   return (
     <CardView style={styles.CardView}>
       <RNPickerSelect
-        style={{ viewContainer: styles.ViewContainer, placeholder: styles.PlaceholderText }}
+        style={{ viewContainer: styles.ViewContainer, placeholder: styles.PlaceholderText, inputAndroid: styles.InputAndroidPicker }}
         placeholder={DEFAULT_OPTION}
         value={selectedOption.value}
         onValueChange={onValueChange}
         items={items}
+        useNativeAndroidPickerStyle={false}
       />
       <TouchableOpacity onPress={onSetLimit} style={styles.Button}>
         <Text style={styles.ButtonText}>SET LIMIT</Text>

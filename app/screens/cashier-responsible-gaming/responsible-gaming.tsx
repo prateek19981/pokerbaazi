@@ -14,8 +14,6 @@ import { SelfExclusion } from './components/self-exclusion/self-exclusion'
 import { CashLimit } from './components/cash-limit/cash-limit'
 import { OFCLimit } from './components/ofc-limit/ofc-limit'
 import { useEffect, useRef } from 'react'
-import { Snackbar } from './components/snackbar/snackbar'
-import { Modal } from './components/modal/modal'
 import { useStores } from '@models'
 
 const Tab = createMaterialTopTabNavigator()
@@ -31,8 +29,6 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
     getPokerBreakData('getTableLimitData')
   }, [])
 
-  const SnackbarRef = useRef(null)
-  const ModalRef = useRef(null)
   return (
     <SafeAreaView edges={Device.isIOS ? ['bottom'] : []} style={{ flex: 1 }}>
       <ScreenHeader
@@ -41,20 +37,18 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
       />
       <Tab.Navigator initialLayout={{}} tabBar={ props => <Tabs {...props} />}>
         <Tab.Screen key={'DepositLimit'} name={'Deposit Limits'}>
-          {props => <DepositLimit {...props} snackbarRef={SnackbarRef} modalRef={ModalRef}/>}
+          {props => <DepositLimit {...props}/>}
         </Tab.Screen>
         <Tab.Screen key={'SelfExclusion'} name={'Self Exclusion'}>
           {props => <SelfExclusion {...props}/>}
         </Tab.Screen>
         <Tab.Screen key={'CashLimits'} name={'Cash Limits'}>
-          {props => <CashLimit {...props} modalRef={ModalRef}/>}
+          {props => <CashLimit {...props}/>}
         </Tab.Screen>
         <Tab.Screen key={'OFCLimits'} name={'OFC Limits'}>
-          {props => <OFCLimit {...props} modalRef={ModalRef}/>}
+          {props => <OFCLimit {...props}/>}
         </Tab.Screen>
       </Tab.Navigator>
-      <Snackbar ref={SnackbarRef}/>
-      <Modal ref={ModalRef}/>
     </SafeAreaView>
   )
 })

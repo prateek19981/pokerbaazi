@@ -215,7 +215,16 @@ class ApiService {
    */
   put = async (apiPath: string, payload: Record<string, any>, baseURL?: string) => {
     return await this.axiosClient
-      .put(apiPath, JSON.stringify(payload), { baseURL, headers: this.axiosClient.defaults.headers.common })
+      .put(apiPath, JSON.stringify(payload), {
+        baseURL,
+        headers: this.axiosClient.defaults.headers.common,
+        /*
+          validateStatus returns the response in case of error
+        */
+        validateStatus: () => {
+          return true
+        },
+      })
       .then((response) => response)
   }
 

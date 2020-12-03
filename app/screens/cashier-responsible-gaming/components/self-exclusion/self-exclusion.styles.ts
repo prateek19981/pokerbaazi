@@ -66,6 +66,14 @@ export const styles = StyleSheet.create({
     color: colors.palette.darkGrey
   } as TextStyle,
 
+  InputAndroidPicker: {
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    color: colors.palette.darkGrey,
+    paddingBottom: 8,
+    marginBottom: 0
+  } as TextStyle,
+
   DescriptionText: {
     fontSize: 10,
     fontFamily: fonts.regular,

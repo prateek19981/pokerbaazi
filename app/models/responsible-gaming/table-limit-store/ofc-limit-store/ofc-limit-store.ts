@@ -5,8 +5,6 @@ import { TableLimitStoreType } from '../index'
 import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../../../constants'
 
-const transKey = 'message.responsibleGaming.OFCLimit'
-
 const options = types.model('options', {
   label: types.string,
   value: types.string,
@@ -22,15 +20,11 @@ const OFCLimitStore = types
     dialogs: types.map(DialogModel),
   })
   .volatile(() => ({
+    isIncreaesedLimit: false,
     daysForCooldown: 7,
     isLoading: false,
-  })).views(self => ({
-    get isCooldownPeriod() {
-      return cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
-    }
-  }))
-  .actions((self) => {
-    const showDialog = (screenId: string, status: string, header?: string, message?: string) => {
+  })).actions((self) => {
+    const showDialog = (screenId: string, status: DialogStateEnum, header?: string, message?: string) => {
       self.dialogs.put({ id: screenId, status, header, message })
     }
 
@@ -50,16 +44,21 @@ const OFCLimitStore = types
       self.updatedDate = updatedDate
     }
 
+    const getFilteredOptionsList = () => {
+      const defaultIndex = self.ofcLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
+      return self.ofcLimitOptionList.filter(({ label, value }, index) => {
+        // added 1 because we need to show only next option that user can update
+        return index <= defaultIndex + 1 || defaultIndex === -1
+      })
+    }
+
     const updateSelectedOption = (screenId: string, value) => {
-      const selectedOptionIndex = self.ofcLimitOptionList.findIndex(
-        (element) => element.value === self.defaultOption.value,
-      )
-      const isNextValueSelected =
-        self.ofcLimitOptionList[selectedOptionIndex + 1].value === value.value
-      const isUserInCooldown =
-        cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
-      if (selectedOptionIndex !== -1 && isNextValueSelected && isUserInCooldown) {
-        // showDialog(screenId, DIALOG_STATE.FAILURE)
+      const selectedOptionIndex = self.ofcLimitOptionList.findIndex((element) => element.value === value.value)
+      const defaultOptionIndex = self.ofcLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
+      self.isIncreaesedLimit = selectedOptionIndex > defaultOptionIndex
+      const isUserInCooldown = cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
+      if (defaultOptionIndex !== -1 && selectedOptionIndex !== -1 && self.isIncreaesedLimit && isUserInCooldown) {
+        showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.coolDownPeriodMessage')
       } else {
         self.selectedOption = value
       }
@@ -71,25 +70,21 @@ const OFCLimitStore = types
     }
 
     const postOFCLimitData = flow(function* (screenId: string) {
-      const transKey = 'message.responsibleGaming.OFCLimit'
-      const updatedSelectedValue = {
-        'ofc_table_limit': self.selectedOption.value,
-      }
+      const updatedSelectedValue = { 'ofc_table_limit': self.selectedOption.value }
       self.isLoading = true
-      // self.snackbars.put({ id: screenId, status: RequestStatusEnum.PENDING, error: '' })
+      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         const { msg } = yield Api.putResponsibleGamingData(updatedSelectedValue)
         const { response } = msg
         const { data } = response
         const { update_status: status } = data
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
-        // showDialog(screenId, status)
-        // rootStore.responsibleGamingStore.tableLimitStore.getTableLimitData()
+        self.defaultOption = self.selectedOption
+        const snackbarMessage = self.isIncreaesedLimit ? "accountApi.postOfcLimitIncreasedSuccess" : "accountApi.postOfcLimitDecreasedSuccess"
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: snackbarMessage })
       } catch (error) {
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
-        // showDialog(screenId, DIALOG_STATE.FAILURE)
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postOfcLimitUpdateFailed' })
         yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)
       }
     })
@@ -110,7 +105,8 @@ const OFCLimitStore = types
       showDialog,
       hideDialog,
       clearRequests,
-      removeRequest
+      removeRequest,
+      getFilteredOptionsList
     }
   })
 

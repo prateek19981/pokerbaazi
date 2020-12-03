@@ -56,18 +56,29 @@ export const DialogModel = types.model('Dialog', {
   status: DialogStatusType,
   header: types.maybeNull(types.string),
   message: types.maybeNull(types.string),
-})
+  note: types.maybeNull(types.string),
+}).volatile(self => ({
+  buttons: []
+})).actions(self => ({
+  addDialogButtons(buttons) {
+    self.buttons = buttons
+  }
+}))
 
 export enum SnackbarStatusEnum {
   PENDING = 'pending',
   DONE = 'done',
-  ERROR = 'error'
+  REQUESTED = 'requested',
+  ERROR = 'error',
+  SUCCESS = 'success'
 }
 
 export const SnackbarStatusType = types.enumeration('SnackbarStatus', [
   SnackbarStatusEnum.PENDING,
   SnackbarStatusEnum.DONE,
   SnackbarStatusEnum.ERROR,
+  SnackbarStatusEnum.REQUESTED,
+  SnackbarStatusEnum.SUCCESS
 ])
 
 export const SnackbarModel = types.model('Snackbar', {

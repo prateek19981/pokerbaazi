@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-native'
-import { CardView, ScreenHeader } from '@components'
+import { CardView, ScreenHeader, useToaster } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './locked-amount-details.styles'
@@ -9,15 +9,17 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useCallback, useEffect } from 'react'
 
+const ScreenID = 'Cashier.LockedAmount'
+
 export interface LockedAmountDetailProps {}
 
 export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps> = observer(props => {
   const rootStore = useStores()
   const { getLockedAmountDetails, deposit, totalCashBal } = rootStore.LockedAmountStore
 
-  useEffect(() => {
-    getLockedAmountDetails('Locked Amount Details')
-  }, [])
+  useToaster(ScreenID, rootStore.LockedAmountStore)
+
+  useEffect(() => { getLockedAmountDetails(ScreenID) }, [])
 
   const data = deposit
   const renderItem = useCallback(({ item, index }) => {

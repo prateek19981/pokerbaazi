@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import { BetterInput, CardView, ScreenHeader, SwipeModal } from '@components'
+import { BetterInput, CardView, LoadProgress, ScreenHeader, SwipeModal, useToaster } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
@@ -20,14 +20,7 @@ import { memo, useCallback, useEffect, useMemo, useState } from 'react'
 import { Button } from 'react-native-elements'
 import { Modal } from '../modal/modal'
 import { forEach } from 'ramda'
-const Care = require('../../assets/care/Care.png')
-
-const POPUP_STR = {
-  title: 'Increase Deposit Limits',
-  info: 'Your current deposit limits will be increased by 2X',
-  note: 'By clicking Submit, I agree to PokerBaazi’s T&C of responsible gaming',
-  button: 'SUBMIT REQUEST'
-}
+import { DialogStateEnum } from '../../../../models/constants'
 
 const TYPES = {
   LIMIT_PER_TRANSACTION: 'limitPerTransaction',
@@ -41,10 +34,9 @@ const KEYS = {
   NUMBER_OF_TRANSACTION: 'numberOfTransactions'
 }
 
-export interface DepositLimitProps {
-  snackbarRef: any,
-  modalRef: any
-}
+const ScreenID = 'ResponsibleGaming.DepositLimit'
+
+export interface DepositLimitProps {}
 
 interface Limits {
   numberOfTransactions: string,
@@ -60,95 +52,51 @@ interface DepositLimit {
 
 export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer(props => {
   const rootStore = useStores()
-  const { snackbarRef, modalRef } = props
   const {
     getDespositLimitData,
     isDepositLimitDataLoading,
-    originalStore,
     updateDecreaseLimitMode,
-    updateEditStore,
     postDepositLimitData,
     editStore,
-    updateIncreaseLimitMode,
     handleValueChange,
+    showDialog,
+    isPostDepositLimitDataLoading,
+    isUserInCooldown
   } = rootStore.ResponsibleGamingStore.depositLimitStore
-  const [increased, setIncreased] = useState(false)
-  const [temp, setTemp] = useState<DepositLimit>(null)
+  useToaster(ScreenID, rootStore.ResponsibleGamingStore.depositLimitStore)
   const [fomData, setFormData] = useState<DepositLimit>(editStore)
   const [editText, setEditText] = useState(false)
-  const [showSaveButton, setShowSaveButton] = useState(false)
 
-  const snackbarVisibility = useCallback((bool) => {
-    const message = increased ? 'Your deposit limits have been increased successfully' : 'Your deposit limits have been decreased successfully'
-    const setVisibility = snackbarRef.current?.setVisibility
-    setVisibility(bool, message)
-  }, [snackbarRef])
-
-  let clearTimer
-  const openModal = () => {
-    // let finalData = fomData
-    // const iterate = (obj, name = null) => {
-    //   Object.keys(obj).forEach(key => {
-    //     if (typeof obj[key] === 'object') {
-    //       iterate(obj[key], key)
-    //     } else {
-    //       if (!obj[key]) {
-    //         finalData = {
-    //           ...finalData,
-    //           [name]: {
-    //             ...finalData[name],
-    //             [key]: temp[name][key],
-    //           },
-    //         }
-    //       }
-    //     }
-    //   })
-    // }
-    //
-    // iterate(finalData)
-    //
-    // setFormData(finalData)
-    snackbarVisibility(true)
-    clearTimer = setTimeout(() => {
-      // setIncreased(false)
-      snackbarVisibility(false)
-    }, 5000)
-  }
-
-  const onCloseIncreased = async () => {
-    postDepositLimitData('post edit Store')
-    await openModal()
-  }
-
-  const setModalVisible = useCallback((bool) => {
-    const setModalVisibility = modalRef.current?.setModalVisibility
-    setModalVisibility(bool, POPUP_STR, onCloseIncreased)
-  }, [modalRef])
-
-  useEffect(() => { getDespositLimitData('get deposit limit') }, [])
-
-  useEffect(() => clearTimeout(clearTimer), [])
+  useEffect(() => { getDespositLimitData(ScreenID) }, [])
 
   const saveDecreasedLimit = () => {
     setEditText(false)
-    setShowSaveButton(false)
-    postDepositLimitData('post edit Store')
-    openModal()
+    postDepositLimitData(ScreenID)
   }
 
   const openIncreasedModal = () => {
-    updateIncreaseLimitMode(true)
-    setIncreased(true)
-    setModalVisible(true)
-    setEditText(false)
-    setShowSaveButton(false)
+    if (isUserInCooldown) {
+      showDialog(ScreenID, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.coolDownPeriodMessage')
+    } else {
+      showDialog(
+        ScreenID,
+        DialogStateEnum.REQUESTED,
+        'accountApi.increaseDepositeLimitHeader',
+        'accountApi.increaseDepositeLimitMessage',
+        'accountApi.increaseDepositeLimitNote',
+        [{
+          actionText: 'SUBMIT REQUEST',
+          action: () => {
+            updateDecreaseLimitMode(false)
+            postDepositLimitData(ScreenID)
+          }
+        }]
+      )
+    }
   }
 
-  const openDecreasedModal = () => {
-    setTemp({ ...fomData })
+  const onDecreaseLimit = () => {
     setEditText(true)
-    setIncreased(false)
-    setShowSaveButton(true)
     updateDecreaseLimitMode(true)
   }
 
@@ -159,115 +107,118 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   }, [])
 
   return (
-    <SafeAreaView edges={Device.isIOS ? ['bottom'] : []} style={{ flex: 1 }}>
-      <View style={styles.MainContainer}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.FullFlex}>
-          <View style={styles.Container}>
-            <View style={styles.UpperInnerContainer}>
-              <TouchableOpacity onPress={openIncreasedModal} style={[styles.LimitButton, styles.IncreaseLimit]}>
-                <Icon name={'arrow-up'} color={colors.palette.green22} />
-                <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Request Limit Increase</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={[styles.LimitButton, styles.DecreaeLimit]} onPress={openDecreasedModal}>
-                <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
-                <Text style={[styles.LimitText, styles.DecreaeLimitText]}>Decrease Limit</Text>
-              </TouchableOpacity>
-            </View>
-            <ScrollView keyboardShouldPersistTaps={'handled'} style={styles.ScrollView}>
-              {[
-                {
-                  title: 'Limit/Transaction',
-                  fields: [
-                    {
-                      header: 'Transaction amount',
-                      desciption: 'Cannot be greater than limit per day/week/month',
-                      value: fomData[TYPES.LIMIT_PER_TRANSACTION][KEYS.DEPOSIT_LIMIT_AMOUNT],
-                      amount: true,
-                      onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_TRANSACTION),
-                      editable: editText
-                    }
-                  ]
-                },
-                {
-                  title: 'Limit/Day',
-                  fields: [
-                    {
-                      header: 'Transaction count',
-                      desciption: 'Cannot be greater than limit per week/month',
-                      value: fomData[TYPES.LIMIT_PER_DAY][KEYS.NUMBER_OF_TRANSACTION],
-                      onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_DAY),
-                      editable: editText
-                    },
-                    {
-                      header: 'Transaction amount',
-                      desciption: 'Cannot be greater than limit per week/month',
-                      amount: true,
-                      value: fomData[TYPES.LIMIT_PER_DAY][KEYS.DEPOSIT_LIMIT_AMOUNT],
-                      onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_DAY),
-                      editable: editText
-                    }
-                  ]
-                },
-                {
-                  title: 'Limit/Week',
-                  fields: [
-                    {
-                      header: 'Transaction count',
-                      desciption: 'Cannot be greater than limit per month',
-                      value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.NUMBER_OF_TRANSACTION],
-                      onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_WEEK),
-                      editable: editText
-                    },
-                    {
-                      header: 'Transaction amount',
-                      desciption: 'Cannot be greater than limit per month',
-                      value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.DEPOSIT_LIMIT_AMOUNT],
-                      amount: true,
-                      onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_WEEK),
-                      editable: editText
-                    }
-                  ]
-                },
-                {
-                  title: 'Limit/Month',
-                  fields: [
-                    {
-                      header: 'Transaction count',
-                      desciption: 'Cannot be less than limit per week/day/transaction',
-                      value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.NUMBER_OF_TRANSACTION],
-                      onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_MONTH),
-                      editable: editText
-                    },
-                    {
-                      header: 'Transaction amount',
-                      desciption: 'Cannot be less than limit per week/day/transaction',
-                      value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.DEPOSIT_LIMIT_AMOUNT],
-                      amount: true,
-                      onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_MONTH),
-                      editable: editText
-                    }
-                  ]
-                }
-              ].map((item, index) => {
-                return <ListItem key={`${index}`} {...item} />
-              })}
-              {showSaveButton && (
-                <TouchableOpacity onPress={saveDecreasedLimit} style={styles.ButtonContainer}>
-                  <Text style={styles.ButtonText}>SAVE</Text>
-                </TouchableOpacity>
-              )}
-              {showSaveButton && (
-                <Text style={styles.FooterText}>
-                  By clicking save, I confirm my self-exclusion and agree to have read
-                  <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
-                  of Responsible Gaming
-                </Text>
-              )}
-            </ScrollView>
+    <View style={styles.MainContainer}>
+      { (isDepositLimitDataLoading || isPostDepositLimitDataLoading) && (
+        <View style={styles.AbsoluteCenter}>
+          <LoadProgress visible={isDepositLimitDataLoading}/>
+        </View>
+      )}
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.FullFlex}>
+        <View style={styles.Container}>
+          <View style={styles.UpperInnerContainer}>
+            <TouchableOpacity onPress={openIncreasedModal} style={[styles.LimitButton, styles.IncreaseLimit]}>
+              <Icon name={'arrow-up'} color={colors.palette.green22} />
+              <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Request Limit Increase</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.LimitButton, styles.DecreaeLimit]} onPress={onDecreaseLimit}>
+              <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
+              <Text style={[styles.LimitText, styles.DecreaeLimitText]}>Decrease Limit</Text>
+            </TouchableOpacity>
           </View>
-        </KeyboardAvoidingView>
-      </View>
-    </SafeAreaView>
+          <ScrollView keyboardShouldPersistTaps={'handled'} style={styles.ScrollView}>
+            {[
+              {
+                title: 'Limit/Transaction',
+                fields: [
+                  {
+                    header: 'Transaction amount',
+                    desciption: 'Cannot be greater than limit per day/week/month',
+                    value: fomData[TYPES.LIMIT_PER_TRANSACTION][KEYS.DEPOSIT_LIMIT_AMOUNT],
+                    amount: true,
+                    onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_TRANSACTION),
+                    editable: editText
+                  }
+                ]
+              },
+              {
+                title: 'Limit/Day',
+                fields: [
+                  {
+                    header: 'Transaction count',
+                    desciption: 'Cannot be greater than limit per week/month',
+                    value: fomData[TYPES.LIMIT_PER_DAY][KEYS.NUMBER_OF_TRANSACTION],
+                    onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_DAY),
+                    editable: editText
+                  },
+                  {
+                    header: 'Transaction amount',
+                    desciption: 'Cannot be greater than limit per week/month',
+                    amount: true,
+                    value: fomData[TYPES.LIMIT_PER_DAY][KEYS.DEPOSIT_LIMIT_AMOUNT],
+                    onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_DAY),
+                    editable: editText
+                  }
+                ]
+              },
+              {
+                title: 'Limit/Week',
+                fields: [
+                  {
+                    header: 'Transaction count',
+                    desciption: 'Cannot be greater than limit per month',
+                    value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.NUMBER_OF_TRANSACTION],
+                    onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_WEEK),
+                    editable: editText
+                  },
+                  {
+                    header: 'Transaction amount',
+                    desciption: 'Cannot be greater than limit per month',
+                    value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.DEPOSIT_LIMIT_AMOUNT],
+                    amount: true,
+                    onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_WEEK),
+                    editable: editText
+                  }
+                ]
+              },
+              {
+                title: 'Limit/Month',
+                fields: [
+                  {
+                    header: 'Transaction count',
+                    desciption: 'Cannot be less than limit per week/day/transaction',
+                    value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.NUMBER_OF_TRANSACTION],
+                    onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_MONTH),
+                    editable: editText
+                  },
+                  {
+                    header: 'Transaction amount',
+                    desciption: 'Cannot be less than limit per week/day/transaction',
+                    value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.DEPOSIT_LIMIT_AMOUNT],
+                    amount: true,
+                    onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_MONTH),
+                    editable: editText
+                  }
+                ]
+              }
+            ].map((item, index) => {
+              return <ListItem key={`${index}`} {...item} />
+            })}
+            {editText && (
+              <TouchableOpacity onPress={saveDecreasedLimit} style={styles.ButtonContainer}>
+                <Text style={styles.ButtonText}>SAVE</Text>
+              </TouchableOpacity>
+            )}
+            {editText && (
+              <Text style={styles.FooterText}>
+                By clicking save, I confirm my self-exclusion and agree to have read
+                <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
+                of Responsible Gaming
+              </Text>
+            )}
+          </ScrollView>
+        </View>
+      </KeyboardAvoidingView>
+    </View>
   )
 })
 

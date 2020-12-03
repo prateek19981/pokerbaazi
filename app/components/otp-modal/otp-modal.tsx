@@ -9,10 +9,9 @@ import { Button } from 'react-native-elements'
 import { secureMail, secureMobileNo, validate } from '@utils'
 import { useStores } from '@models'
 import { useFocusEffect } from '@react-navigation/native'
-import IncreaseLimitIcon from '../../screens/cashier-responsible-gaming/assets/decrease-limit-popup.svg'
 
 export const Otp = props => {
-  const { shouldAutoFocus = true, username = '', password = '', onOTPFilled } = props
+  const { shouldAutoFocus = false, username = '', password = '', onOTPFilled } = props
   const rootStore = useStores()
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
@@ -70,7 +69,7 @@ export const Otp = props => {
       })
 
       return () => task.cancel()
-    }, []),
+    }, [shouldAutoFocus]),
   )
 
   const _onFocus = () => setFocus(true)
@@ -180,7 +179,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
           <Text style={styles.EmailMobileText}>
             Sent on {secureMobileNo(phoneNo)} {email && (' & ' + secureMail(email))}
           </Text>
-          <Otp onOTPFilled = {otpReceived}/>
+          <Otp shouldAutoFocus={visible} onOTPFilled = {otpReceived}/>
           <View style={styles.OTPTextContainer}>
             {timerValue > 0 ? (
               <>

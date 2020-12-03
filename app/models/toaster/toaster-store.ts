@@ -14,7 +14,7 @@ const ToasterStore = types
     dialogs: []
   }))
   .actions((self) => ({
-    addSnackbar: (message: string, status: string, autoHide: boolean, duration: number): string => {
+    addSnackbar: (message: string, status: string, autoHide: boolean, duration: number) => {
       const id = generateID()
       self.snackbars = [...self.snackbars, { id, message, status, autoHide, duration }]
       return id
@@ -24,9 +24,9 @@ const ToasterStore = types
       self.snackbars = self.snackbars.filter(s => s.id !== id)
     },
 
-    addDialog: (header: string, message: string, status: string): string => {
+    addDialog: (header: string, message: string, status: string, note: string, buttons) => {
       const id = generateID()
-      self.dialogs = [...self.dialogs, { id, message, status, header }]
+      self.dialogs = [...self.dialogs, { id, message, status, header, note, buttons }]
       return id
     },
 

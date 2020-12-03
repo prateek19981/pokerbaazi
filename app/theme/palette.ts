@@ -131,6 +131,7 @@ export const palette = {
   grey8F: '#80808F',
   grey5C5: '#C8C5C5',
   greyEDE: '#DEDEDE',
+  greyBEB: '#EBEBEB',
 
   orange: '#FBA928',
   orangeDarker: '#EB9918',

@@ -21,12 +21,12 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15
   } as ViewStyle,
   WithdrawalAvailableBalanceText1: {
-    color: colors.palette.black27,
+    color: colors.palette.black933,
     fontFamily: fonts.regular,
     fontSize: 16,
   } as TextStyle,
   WithdrawalAvailableBalanceText2: {
-    color: colors.palette.black27,
+    color: colors.palette.black933,
     fontFamily: fonts.medium,
     fontSize: 18,
   } as TextStyle,
@@ -40,6 +40,12 @@ export const styles = StyleSheet.create({
     marginBottom: 16,
     marginHorizontal: 15
   } as ViewStyle,
+  WithdrawInput: {
+    color: colors.palette.blue67,
+    fontFamily: fonts.regular,
+    fontSize: 22,
+    lineHeight: 31
+  } as TextStyle,
   WithdrawalInputBoxContainer: {
     height: 42,
     borderBottomColor: colors.palette.greyBF,
@@ -74,6 +80,8 @@ export const styles = StyleSheet.create({
   WithdrawalButtonText: {
     color: colors.palette.white,
     textAlign: 'center',
+    fontFamily: fonts.regular,
+    fontSize: 16
   } as TextStyle,
   BalanceDetailsContainer: {
     backgroundColor: colors.palette.white,
@@ -84,7 +92,7 @@ export const styles = StyleSheet.create({
   BalanceDetails: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingBottom: 18,
+    paddingBottom: 15,
   } as ViewStyle,
   InfoIcon: {
     width: 14,
@@ -107,7 +115,7 @@ export const styles = StyleSheet.create({
     marginRight: 10,
   } as TextStyle,
   TotalCashBalanceText: {
-    color: colors.palette.black27,
+    color: colors.palette.black933,
     fontFamily: fonts.regular,
     fontSize: 14,
   } as TextStyle,
@@ -122,16 +130,16 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15
   } as ViewStyle,
   OtherGreyStaticText: {
-    color: colors.palette.grey61,
+    color: colors.palette.greyFC,
     fontSize: 12,
-    lineHeight: 14,
+    lineHeight: 17,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   OtherGreySubText: {
     color: colors.palette.greyB3,
     fontSize: 10,
-    lineHeight: 12,
+    lineHeight: 15,
     fontFamily: fonts.regular,
   } as TextStyle,
   ArrowContainer: {

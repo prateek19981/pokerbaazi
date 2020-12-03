@@ -4,11 +4,22 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   MainContainer: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.palette.greyF2
   } as ViewStyle,
 
   FullFlex: {
-    flex: 1
+    flex: 1,
+  } as ViewStyle,
+
+  AbsoluteCenter: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 2
   } as ViewStyle,
 
   RowCenter: {
@@ -67,8 +78,8 @@ export const styles = StyleSheet.create({
   Rotate180: { transform: [{ rotate: '180deg' }] } as ViewStyle,
 
   ScrollView: {
-    marginBottom: 40,
     padding: 2,
+    height: '100%'
   } as ViewStyle,
 
   DecreaeLimitText: {

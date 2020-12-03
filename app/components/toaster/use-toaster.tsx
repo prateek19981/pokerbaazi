@@ -19,6 +19,10 @@ interface DialogInfo {
   message: string,
 }
 
+const getTranslation = (key = '') => {
+  return translate(key) || key
+}
+
 export function useSnackbars(key: string, store: any, autoHide?: boolean) {
   const rootStore = useStores()
   const { addSnackbar } = rootStore.ToasterStore
@@ -27,18 +31,12 @@ export function useSnackbars(key: string, store: any, autoHide?: boolean) {
 
   const snackbarCB = autorun(() => {
     try {
-      if (store.snackbars.has(key) && store.snackbars.get(key).error && store.snackbars.get(key).status === SnackbarStatusEnum.ERROR) {
-        const errorCode = store.snackbars.get(key).error
+      if (store.snackbars.has(key) && store.snackbars.get(key).error) {
+        const { error, status } = store.snackbars.get(key)
         store.removeRequest(key)
-        const errorMessage = translate(errorCode) || errorCode
-        setSnackbarInfo({ code: errorCode, message: errorCode })
-        addSnackbar(errorMessage, SnackbarStatus.Error, autoHide, SnackbarDuration)
-      } else if ((store.snackbars.has(key) && store.snackbars.get(key).error && store.snackbars.get(key).status === SnackbarStatusEnum.DONE)) {
-        const successCode = store.snackbars.get(key).error
-        store.removeRequest(key)
-        const successMessage = translate(successCode) || successCode
-        setSnackbarInfo({ code: successCode, message: successCode })
-        addSnackbar(successMessage, SnackbarStatus.Success, autoHide, SnackbarDuration)
+        const errorMessage = translate(error) || error
+        setSnackbarInfo({ code: error, message: errorMessage })
+        addSnackbar(errorMessage, status, autoHide, SnackbarDuration)
       }
     } catch (e) {
       console.log('Error in snackbar handling: ', e)
@@ -59,10 +57,10 @@ export function useDialogs(key: string, store: any) {
   const dialogCB = autorun(() => {
     try {
       if (store.dialogs && store.dialogs.has(key) && store.dialogs.get(key).message) {
-        const { header, message, status } = store.dialogs.get(key)
+        const { header, message, status, note, buttons } = store.dialogs.get(key)
         store.hideDialog(key)
         setDialogInfo({ header, message })
-        addDialog(header, message, status)
+        addDialog(getTranslation(header), getTranslation(message), status, getTranslation(note), buttons)
       }
     } catch (e) {
       console.log('Error in modal handling: ', e)
