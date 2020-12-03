@@ -82,7 +82,6 @@ function Install()
 {
     cd $FASTLANE_ROOT_PATH
     npm install --no-progress --cache "/Users/${USER}/Bamboo/temp/npm-cache"
-    sh ./bin/eject.sh
     npx jetify
     rm -rf ./ios/Pods
     rm -rf .ios/Podfile.lock

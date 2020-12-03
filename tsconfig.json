@@ -46,30 +46,6 @@
       "@utils": [
         "./app/utils"
       ],
-      "react-native-branch": [
-        "./typings/react-native-branch.d.ts"
-      ],
-      "@react-native-community/push-notification-ios": [
-        "./typings/push-notification-ios.d.ts"
-      ],
-      "react-native-push-notification": [
-        "./typings/push-notification.d.ts"
-      ],
-      "@react-native-firebase/messaging": [
-        "./typings/firebase.d.ts"
-      ],
-      "react-native-code-push": [
-        "./typings/react-native-code-push.d.ts"
-      ],
-      "react-native-fs": [
-        "./typings/react-native-fs.d.ts"
-      ],
-      "react-native-sound": [
-        "./typings/react-native-sound.d.ts"
-      ],
-      "react-native-video": [
-        "./typings/react-native-video.d.ts"
-      ]
     }
   },
   "exclude": [

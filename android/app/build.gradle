@@ -183,7 +183,7 @@ android {
 }
 
 dependencies {
-    implementation project(':lottie-react-native')
+    implementation project(':lottie-react-native-3')
     implementation project(':react-native-branch')
     implementation project(':react-native-fs')
     implementation fileTree(dir: "libs", include: ["*.jar"])

@@ -23,7 +23,7 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>CodePushDeploymentKey</key>
-	<string>CodePushDeploymentKey</string>
+	<string>K3gXTAe3ic4fVIUTuAIYC1P_94pduOxKyP3Hd</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>itms-apps</string>
@@ -73,9 +73,9 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 	<key>branch_app_domain</key>
-	<string>branch_app_domain</string>
+	<string>pokerneo.test-app.link</string>
 	<key>branch_key</key>
-	<string>branch_key</string>
+	<string>key_test_ijV7eqsCPzueAq5pPgja3jmaBFo6Dmm2</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 </dict>

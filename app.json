@@ -23,7 +23,7 @@
       "favicon": "./assets/favicon.png"
     },
     "android": {
-      "package": "com.moonshinetechnology.NewPokerBase"
+      "package": "com.moonshinetechnology.newpoker"
     },
     "entryPoint": "node_modules/expo/AppEntry.js",
     "androidNavigationBar": {

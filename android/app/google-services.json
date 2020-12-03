@@ -1,1 +1,46 @@
-{}
+{
+  "project_info": {
+    "project_number": "135371130900",
+    "project_id": "developer-pokerbase",
+    "storage_bucket": "developer-pokerbase.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:135371130900:android:5cfc8d20cbbdfd9b4bbf01",
+        "android_client_info": {
+          "package_name": "com.moonshinetechnology.newpokerbase"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "135371130900-nn68u8m762rj8t0khj1hghaqt452fbpc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuhXVa5JeVmeSYhngS-WubhxfAwBFqiM4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "135371130900-nn68u8m762rj8t0khj1hghaqt452fbpc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "135371130900-1dh7bk1bsj233qa7banp0baq1vkkiqc1.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.baazigames.newpoker.staging"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
