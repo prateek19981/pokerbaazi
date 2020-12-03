@@ -104,8 +104,27 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     if (item.isPrivate) {
       Alert.alert('Private Table', 'This is a private table please try to open some other table.')
     } else {
+
       navigation.goBack()
+
       requestAnimationFrame(() => {
+
+        // navigation.navigate('SwitchTabs', {
+        //   screen: 'PokerTableMain',
+        //   params: {
+        //     openTableIds: [{
+        //       id: item.id,
+        //       roomId: item.roomId,
+        //       serverId: item.serverId,
+        //       tourneyId: item.tourneyId,
+        //       gameType: item.gameType,
+        //       lobbyId: lobbyId.cashGames,
+        //       serverUrl: item.serverUrl,
+        //       gameId
+        //     }]
+        //   }}
+        // )
+
         navigation.navigate('PokerTableMain', {
           openTableIds: [{
             id: item.id,
@@ -118,7 +137,14 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             gameId
           }]
         })
+
+        // const task = InteractionManager.runAfterInteractions(() => {
+        //   const lobbyStackNavigator = navigation.dangerouslyGetParent()
+        //   console.log('lobbyStackNavigator: ', lobbyStackNavigator)
+        // })
+
         store.HomeCashGamesTables.clearList()
+
       })
     }
 

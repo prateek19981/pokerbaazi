@@ -117,8 +117,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const openGameTables = useCallback(() => {
     requestAnimationFrame(() => {
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
-      // IMPORTANT: Following command UNMOUNTS PokerTableMain somehow...
-      // navigation.navigate('PokerTableMain', { openTableIds: null })
     })
   }, [])
 
