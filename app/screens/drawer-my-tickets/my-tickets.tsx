@@ -128,7 +128,7 @@ export const MyTickets: React.FunctionComponent<MyTicketsProps> = props => {
 
   const renderItem = useCallback(({ item, index }) => {
     return (
-      <CardView isTouchable={true} key={item.ticketName} style={styles.CardContainer} onPress={() => { navigation.navigate('MyTicketsDetails', { ticketName: item.ticketName, ticketValue: item.ticketValue, description: item.ticketDescription, ticketStatus: Presets[index].ticketStatus, ticketBackground: Presets[index].backgroundColor, ticketAvailable: item.ticketAvailality }); console.log("Click!!") }}>
+      <CardView isTouchable={true} key={item.ticketName} style={styles.CardContainer} onPress={() => { navigation.navigate('MyTicketsDetails', { ticketName: item.ticketName, ticketValue: item.ticketValue, description: item.ticketDescription, ticketStatus: Presets[index].ticketStatus, ticketBackground: Presets[index].backgroundColor, ticketAvailable: item.ticketAvailality }); }}>
         <View style={styles.CardContent}>
           <Text style={styles.TicketName}>{item.ticketName}</Text>
           <View style={styles.TicketDescContainer}>

@@ -9,7 +9,6 @@ import { colors, fonts } from '@theme'
 // import { useNavigation } from "@react-navigation/native"
 // import { useStores } from "../../models"
 import TicketExpiredIcon from './components/list-item/assets/ticket-expired-icon.svg'
-import { MyTicketsProps } from '..'
 
 const ticketWorthIcon = require('./components/list-item/assets/cash-games-buy-in-icon.png')
 
