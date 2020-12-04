@@ -378,7 +378,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         return null
       }
 
-      if (animations.reset) { console.log('----------animationResetCards')
+      if (animations.reset) {
         animations.reset.stop()
         animations.reset = null
         cleanCards()

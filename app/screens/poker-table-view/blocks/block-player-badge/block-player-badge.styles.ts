@@ -89,7 +89,7 @@ export const styles = StyleSheet.create({
     left: Device.tableWidth / 2 - containerWidth / 2,
     width: containerWidth,
     alignItems: 'center',
-    zIndex: 2,
+    zIndex: 6,
   },
 
   BadgeBlackText: {
@@ -107,7 +107,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
     top: Device.tableHeight / 2 - 14 * Device.tableScale,
     left: Device.tableWidth / 2 - containerWidth / 2,
-    zIndex: 2,
+    zIndex: 6,
   },
 
   Divider: {

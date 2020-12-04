@@ -1,7 +1,14 @@
-import React, { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing, InteractionManager, TextInput, Text } from 'react-native'
 
-import { convertNumberToCommasKLC, Device, interpolate, isNumber, createAnimatedComponentFrowardingRef, useRequestAnimationFrames } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  Device,
+  interpolate,
+  isNumber,
+  createAnimatedComponentFrowardingRef,
+  useRequestAnimationFrames,
+} from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
 import { IconChip, IconChipTypes } from '@components'
 import { ChipProps, MoveChipsProps } from './block-move-chips.props'
@@ -18,39 +25,37 @@ const maxRowStacks = 3
 const margin = 4 * Device.tableScale
 const horizontalMargin = 12
 
-const getPotInfo = (i) => {
+const getPotInfo = i => {
   const section = Math.floor(i / maxSectionStacks)
   const row = Math.floor((i - section * maxSectionStacks) / maxRowStacks) + section * maxRowStacks
   return { section, row }
 }
 
-const getChipType = (index) => {
+const getChipType = index => {
   switch (index % 7) {
-    case 0: return IconChipTypes.Yellow
-    case 1: return IconChipTypes.Default
-    case 2: return IconChipTypes.Purple
-    case 3: return IconChipTypes.Pink
-    case 4: return IconChipTypes.Maroon
-    case 5: return IconChipTypes.Blue
-    case 6: return IconChipTypes.Default
-    default: return IconChipTypes.Default
+    case 0:
+      return IconChipTypes.Yellow
+    case 1:
+      return IconChipTypes.Default
+    case 2:
+      return IconChipTypes.Purple
+    case 3:
+      return IconChipTypes.Pink
+    case 4:
+      return IconChipTypes.Maroon
+    case 5:
+      return IconChipTypes.Blue
+    case 6:
+      return IconChipTypes.Default
+    default:
+      return IconChipTypes.Default
   }
 }
 const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
 
 const Pot: React.FunctionComponent<any> = memo(
-  (props) => {
-    const {
-      duration,
-      animatedValue,
-      amountRef,
-      isMove,
-      point,
-      notMove,
-      index,
-      potsCount,
-      isTwain,
-    } = props
+  props => {
+    const { duration, animatedValue, amountRef, isMove, point, notMove, index, potsCount, isTwain } = props
 
     const animatedStyles = useMemo(
       () => {
@@ -64,7 +69,7 @@ const Pot: React.FunctionComponent<any> = memo(
             inputRange: [duration.MOVE_CHIPS_POTS_HIDDEN, duration.MOVE_CHIPS_POTS_ACTIVE],
             outputRange: [0, 1],
             extrapolate: 'clamp',
-          })
+          }),
         )
 
         const scale = animatedValue.interpolate({
@@ -78,25 +83,22 @@ const Pot: React.FunctionComponent<any> = memo(
             opacity,
             transform: [
               {
-                translateX: Animated.subtract(point.x,
-                  Animated.multiply(notMove, (textWidth) / 2)
-                )
+                translateX: Animated.subtract(point.x, Animated.multiply(notMove, textWidth / 2)),
               },
               { translateY: point.y },
-              { scale }
-            ]
+              { scale },
+            ],
           },
           container: {
-            opacity: Animated.multiply(opacity, isMove.interpolate({
-              inputRange: [0, 0.5],
-              outputRange: [1, 0],
-              extrapolate: 'clamp',
-            })),
-            transform: [
-              { translateX: point.x },
-              { translateY: point.y },
-              { scale }
-            ]
+            opacity: Animated.multiply(
+              opacity,
+              isMove.interpolate({
+                inputRange: [0, 0.5],
+                outputRange: [1, 0],
+                extrapolate: 'clamp',
+              }),
+            ),
+            transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
           },
           background: {
             opacity: Animated.multiply(
@@ -106,185 +108,169 @@ const Pot: React.FunctionComponent<any> = memo(
                   inputRange: [0, 1],
                   outputRange: [0, 0.4],
                   extrapolate: 'clamp',
-                })
+                }),
               ),
               isMove.interpolate({
                 inputRange: [0, 0.5],
                 outputRange: [1, 0],
                 extrapolate: 'clamp',
-              })
+              }),
             ),
-            transform: [
-              { translateX: point.x },
-              { translateY: point.y },
-              { scale }
-            ]
-          }
+            transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
+          },
         }
       },
       // eslint-disable-next-line react-hooks/exhaustive-deps
       [],
     )
-    return (<>
-      <Animated.View style={[
-        styles.Container,
-        styles.PotContainer,
-        animatedStyles.background
-      ]}/>
-      <Animated.View style={[
-        styles.Container,
-        styles.TextContainer,
-        animatedStyles.container
-      ]}>
-        <AnimatedTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null}/>
-      </Animated.View>
-      <IconChip
-        animated={true}
-        type={getChipType(potsCount < 2 ? 1 : index)}
-        style={[
-          styles.WinContainer,
-          animatedStyles.chip,
-          styles.Image,
-        ]}
-      />
-    </>)
+    return (
+      <>
+        <Animated.View style={[styles.Container, styles.PotContainer, animatedStyles.background]} />
+        <Animated.View style={[styles.Container, styles.TextContainer, animatedStyles.container]}>
+          <AnimatedTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null} />
+        </Animated.View>
+        <IconChip
+          animated={true}
+          type={getChipType(potsCount < 2 ? 1 : index)}
+          style={[styles.WinContainer, animatedStyles.chip, styles.Image]}
+        />
+      </>
+    )
   },
   (prevProps, nextProps) => nextProps.amount === prevProps.amount,
 )
 
-const Chip: React.FunctionComponent<ChipProps> = memo((props: ChipProps) => {
-  const { point, duration, pointPot, amountRef, animatedBump, animatedValue } = props
+const Chip: React.FunctionComponent<ChipProps> = memo(
+  (props: ChipProps) => {
+    const { point, duration, pointPot, amountRef, animatedBump, animatedValue } = props
 
-  const animatedCollectionStyles = useMemo(() => {
-    const _animatedValue = animatedValue.interpolate({
-      inputRange: [duration.MOVE_CHIPS_CHIP_BET, duration.MOVE_CHIPS_CHIP_COLLECTION, duration.MOVE_CHIPS_CHIP_WIN],
-      outputRange: [0, 1, 2],
-      extrapolate: 'clamp',
-    })
-    const animatedChipMoving = _animatedValue.interpolate({
-      inputRange: [0, 1, 2],
-      outputRange: [0, 1, 0],
-      extrapolate: 'clamp',
-    })
+    const animatedCollectionStyles = useMemo(() => {
+      const _animatedValue = animatedValue.interpolate({
+        inputRange: [duration.MOVE_CHIPS_CHIP_BET, duration.MOVE_CHIPS_CHIP_COLLECTION, duration.MOVE_CHIPS_CHIP_WIN],
+        outputRange: [0, 1, 2],
+        extrapolate: 'clamp',
+      })
+      const animatedChipMoving = _animatedValue.interpolate({
+        inputRange: [0, 1, 2],
+        outputRange: [0, 1, 0],
+        extrapolate: 'clamp',
+      })
 
-    return {
-      opacity: _animatedValue.interpolate({
-        inputRange: [0, 0.7, 1.2, 2],
-        outputRange: [1, 0, 0, 1],
-      }),
-      transform: [
-        {
-          translateX: interpolate(animatedChipMoving, {
-            inputRange: [0, 1],
-            outputRange: [point.x, pointPot.x],
-          }),
-        },
-        {
-          translateY: interpolate(animatedChipMoving, {
-            inputRange: [0, 1],
-            outputRange: [point.y, pointPot.y],
-          }),
-        },
-        {
-          scale: animatedBump.interpolate({
-            inputRange: [duration.MOVE_CHIPS_BUMP_START, duration.MOVE_CHIPS_BUMP_BUMP],
-            outputRange: [1, 1.4],
-            extrapolate: 'clamp',
-          }),
-        },
-      ],
-    }
-  }, [])
-
-  const animatedBetStyle = useMemo(() => {
-    const animatedBet = animatedValue.interpolate({
-      inputRange: [duration.MOVE_CHIPS_CHIP_START, duration.MOVE_CHIPS_CHIP_BET],
-      outputRange: [0, 1],
-      extrapolate: 'clamp',
-    })
-
-    const opacity = animatedBet.interpolate({
-      inputRange: [0, 1],
-      outputRange: [0, 1],
-      extrapolate: 'clamp',
-    })
-
-    return {
-      background: {
-        opacity,
-        transform: [
-          {
-            translateX: animatedBet.interpolate({
-              inputRange: [0, 1],
-              outputRange: [textWidth, 0],
-              extrapolate: 'clamp',
-            }),
-          },
-        ],
-      },
-      image: {
-        opacity,
-        transform: [
-          {
-            translateX: animatedBet.interpolate({
-              inputRange: [0, 1],
-              outputRange: [textWidth, 0],
-              extrapolate: 'clamp',
-            }),
-          },
-          {
-            rotate: animatedBet.interpolate({
-              inputRange: [0, 1],
-              outputRange: ['180deg', '0deg'],
-              extrapolate: 'clamp',
-            }),
-          },
-        ],
-      },
-      text: {
-        opacity: animatedBet.interpolate({
-          inputRange: [0.5, 1, 2],
-          outputRange: [0, 1, 0],
-          extrapolate: 'clamp',
+      return {
+        opacity: _animatedValue.interpolate({
+          inputRange: [0, 0.7, 1.2, 2],
+          outputRange: [1, 0, 0, 1],
         }),
         transform: [
           {
-            translateX: animatedBet.interpolate({
+            translateX: interpolate(animatedChipMoving, {
               inputRange: [0, 1],
-              outputRange: [chipWidth / 2, 0],
-              extrapolate: 'clamp',
+              outputRange: [point.x, pointPot.x],
             }),
           },
           {
-            scale: animatedBet.interpolate({
+            translateY: interpolate(animatedChipMoving, {
               inputRange: [0, 1],
-              outputRange: [0.8, 1],
+              outputRange: [point.y, pointPot.y],
+            }),
+          },
+          {
+            scale: animatedBump.interpolate({
+              inputRange: [duration.MOVE_CHIPS_BUMP_START, duration.MOVE_CHIPS_BUMP_BUMP],
+              outputRange: [1, 1.4],
               extrapolate: 'clamp',
             }),
           },
         ],
-      },
-    }
-  }, [])
+      }
+    }, [])
 
-  return (
-    <Animated.View style={[styles.Container, animatedCollectionStyles]}>
-      <Animated.View style={[styles.ChipContainer, styles.Background, animatedBetStyle.background]} />
-      <IconChip
-        animated={true}
-        style={[styles.Image, animatedBetStyle.image]}
-      />
-      <AnimatedTextInput
-        ref={amountRef}
-        // @ts-ignore
-        style={[styles.Text, animatedBetStyle.text]}
-        editable={false}
-        underlineColorAndroid={null}
-      />
-    </Animated.View>
-  )
-},
-(prevProps, nextProps) => nextProps.amount === prevProps.amount,
+    const animatedBetStyle = useMemo(() => {
+      const animatedBet = animatedValue.interpolate({
+        inputRange: [duration.MOVE_CHIPS_CHIP_START, duration.MOVE_CHIPS_CHIP_BET],
+        outputRange: [0, 1],
+        extrapolate: 'clamp',
+      })
+
+      const opacity = animatedBet.interpolate({
+        inputRange: [0, 1],
+        outputRange: [0, 1],
+        extrapolate: 'clamp',
+      })
+
+      return {
+        background: {
+          opacity,
+          transform: [
+            {
+              translateX: animatedBet.interpolate({
+                inputRange: [0, 1],
+                outputRange: [textWidth, 0],
+                extrapolate: 'clamp',
+              }),
+            },
+          ],
+        },
+        image: {
+          opacity,
+          transform: [
+            {
+              translateX: animatedBet.interpolate({
+                inputRange: [0, 1],
+                outputRange: [textWidth, 0],
+                extrapolate: 'clamp',
+              }),
+            },
+            {
+              rotate: animatedBet.interpolate({
+                inputRange: [0, 1],
+                outputRange: ['180deg', '0deg'],
+                extrapolate: 'clamp',
+              }),
+            },
+          ],
+        },
+        text: {
+          opacity: animatedBet.interpolate({
+            inputRange: [0.5, 1, 2],
+            outputRange: [0, 1, 0],
+            extrapolate: 'clamp',
+          }),
+          transform: [
+            {
+              translateX: animatedBet.interpolate({
+                inputRange: [0, 1],
+                outputRange: [chipWidth / 2, 0],
+                extrapolate: 'clamp',
+              }),
+            },
+            {
+              scale: animatedBet.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0.8, 1],
+                extrapolate: 'clamp',
+              }),
+            },
+          ],
+        },
+      }
+    }, [])
+
+    return (
+      <Animated.View style={[styles.Container, animatedCollectionStyles]}>
+        <Animated.View style={[styles.ChipContainer, styles.Background, animatedBetStyle.background]} />
+        <IconChip animated={true} style={[styles.Image, animatedBetStyle.image]} />
+        <AnimatedTextInput
+          ref={amountRef}
+          // @ts-ignore
+          style={[styles.Text, animatedBetStyle.text]}
+          editable={false}
+          underlineColorAndroid={null}
+        />
+      </Animated.View>
+    )
+  },
+  (prevProps, nextProps) => nextProps.amount === prevProps.amount,
 )
 
 const pointDefault = { x: new Value(0), y: new Value(0) }
@@ -307,6 +293,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     const animations = useRef({
       bet: null,
+      update: null,
       collect: null,
       win: null,
       pot: null,
@@ -319,7 +306,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     const potsAmounts = useRef([])
 
     const metadata = useRef({
-      chips: initialChips.map((index) => {
+      chips: initialChips.map(index => {
         const amountCache = { current: null }
         const amountRef = { current: null }
         const setAmount = (amount: number) => {
@@ -365,18 +352,17 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           id,
           visible: new Value(0),
           // bank: [new Value(0), new Value(0)],
-          seat
-        }))
+          seat,
+        })),
       },
-
     }).current
 
-    const resetChips = () => {
+    const resetChips = useCallback(() => {
       metadata.chips.forEach(meta => {
         meta.move.setValue(0)
         meta.setAmount(0)
       })
-    }
+    }, [metadata.chips])
 
     const resetPots = () => {
       metadata.movePots.setValue(0)
@@ -391,8 +377,9 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       potsAmounts.current = [0]
       totalChipsAmounts.current = initialChips.map(() => [])
     }
-    const setTotalPotAmount = (amount) => {
-      totalPotAmountRef.current && totalPotAmountRef.current.setNativeProps({ text: `Pot: ${convertNumberToCommasKLC(amount)}` })
+    const setTotalPotAmount = amount => {
+      totalPotAmountRef.current &&
+        totalPotAmountRef.current.setNativeProps({ text: `Pot: ${convertNumberToCommasKLC(amount)}` })
     }
 
     const reset = () => {
@@ -401,297 +388,320 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       setTotalPotAmount(0)
     }
 
-    const betChips = (time, chips = []) => {
-      if (!chips.length) {
-        return null
-      }
-
-      const currentChips = {
-        update: [],
-        create: [],
-      }
-
-      chips.forEach(({ seatId, amount }) => {
-        const meta = metadata.chips[seatId]
-        if (!meta) {
+    const betChips = useCallback(
+      (time, chips = []) => {
+        if (!chips.length) {
           return null
         }
 
-        if (meta.amount.current && meta.amount.current !== amount) {
-          currentChips.update.push(meta.bump)
-        } else {
-          currentChips.create.push(meta.move)
+        const currentChips = {
+          update: [],
+          create: [],
         }
 
-        const seatAmounts = totalChipsAmounts.current[seatId]
+        chips.forEach(({ seatId, amount }) => {
+          const meta = metadata.chips[seatId]
+          if (!meta) {
+            return null
+          }
 
-        if (!seatAmounts.length) {
-          seatAmounts.push(Number(amount))
-        } else {
-          seatAmounts[seatAmounts.length - 1] = Number(amount)
-        }
-        meta.setAmount(amount)
-      })
+          if (meta.amount.current && meta.amount.current !== amount) {
+            currentChips.update.push(meta.bump)
+          } else {
+            currentChips.create.push(meta.move)
+          }
 
-      if (isNumber(time) && currentChips.update.length && time < duration.MOVE_CHIPS_BUMP_BUMP * 2) {
-        if (time) {
-          currentChips.update.forEach(value => {
-            value.setValue(duration.MOVE_CHIPS_BUMP_BUMP > time ? time : time - duration.MOVE_CHIPS_BUMP_BUMP)
-          })
-        }
+          const seatAmounts = totalChipsAmounts.current[seatId]
 
-        animationRequests.create('updateChips', () => {
-          Animated.parallel(
-            currentChips.update.map(value =>
-              Animated.sequence([
-                Animated.timing(value, {
-                  toValue: duration.MOVE_CHIPS_BUMP_BUMP,
-                  duration: duration.MOVE_CHIPS_BUMP_BUMP - time > 0 ? duration.MOVE_CHIPS_BUMP_BUMP - time : 0,
-                  useNativeDriver: true,
-                }),
-                Animated.timing(value, {
-                  toValue: duration.MOVE_CHIPS_BUMP_START,
-                  duration: time - duration.MOVE_CHIPS_BUMP_BUMP < 0 ? duration.MOVE_CHIPS_BUMP_BUMP * 2 - time : duration.MOVE_CHIPS_BUMP_BUMP,
-                  useNativeDriver: true,
-                }),
-              ]),
-            ),
-          )
-            .start(() => {
-              animationRequests.clear('updateChips')
-            })
+          if (!seatAmounts.length) {
+            seatAmounts.push(Number(amount))
+          } else {
+            seatAmounts[seatAmounts.length - 1] = Number(amount)
+          }
+          meta.setAmount(amount)
         })
-      }
 
-      if (currentChips.create.length) {
-        if (isNumber(time) && time < duration.MOVE_CHIPS_CHIP_BET) {
+        if (isNumber(time) && currentChips.update.length && time < duration.MOVE_CHIPS_BUMP_BUMP * 2) {
           if (time) {
-            currentChips.create.forEach(value => {
-              value.setValue(time)
+            currentChips.update.forEach(value => {
+              value.setValue(duration.MOVE_CHIPS_BUMP_BUMP > time ? time : time - duration.MOVE_CHIPS_BUMP_BUMP)
             })
           }
 
-          !!onBetAnimationStart && onBetAnimationStart()
+          animationRequests.create('updateChips', () => {
+            animations.update = Animated.parallel(
+              currentChips.update.map(value =>
+                Animated.sequence([
+                  Animated.timing(value, {
+                    toValue: duration.MOVE_CHIPS_BUMP_BUMP,
+                    duration: duration.MOVE_CHIPS_BUMP_BUMP - time > 0 ? duration.MOVE_CHIPS_BUMP_BUMP - time : 0,
+                    useNativeDriver: true,
+                  }),
+                  Animated.timing(value, {
+                    toValue: duration.MOVE_CHIPS_BUMP_START,
+                    duration:
+                      time - duration.MOVE_CHIPS_BUMP_BUMP < 0
+                        ? duration.MOVE_CHIPS_BUMP_BUMP * 2 - time
+                        : duration.MOVE_CHIPS_BUMP_BUMP,
+                    useNativeDriver: true,
+                  }),
+                ]),
+              ),
+            )
+            animations.update.start(() => {
+              animationRequests.clear('updateChips')
+            })
+          })
+        }
 
-          animations.bet = Animated.parallel(
-            currentChips.create.map(value =>
+        if (currentChips.create.length) {
+          if (isNumber(time) && time < duration.MOVE_CHIPS_CHIP_BET) {
+            if (time) {
+              currentChips.create.forEach(value => {
+                value.setValue(time)
+              })
+            }
+
+            !!onBetAnimationStart && onBetAnimationStart()
+
+            animations.bet = Animated.parallel(
+              currentChips.create.map(value =>
+                Animated.timing(value, {
+                  toValue: duration.MOVE_CHIPS_CHIP_BET,
+                  duration: duration.MOVE_CHIPS_CHIP_BET - time,
+                  useNativeDriver: true,
+                }),
+              ),
+            )
+            animations.bet.start(() => {
+              animations.bet = null
+              !!onBetAnimationEnd && onBetAnimationEnd()
+            })
+          } else {
+            currentChips.create.forEach(value => {
+              value.setValue(duration.MOVE_CHIPS_CHIP_BET)
+            })
+          }
+        }
+      },
+      [metadata],
+    )
+
+    const collectChips = useCallback(
+      time => {
+        totalChipsAmounts.current.forEach(seatAmounts => {
+          seatAmounts.push([])
+        })
+
+        if (animations.collect) {
+          animations.collect.stop()
+          animations.collect = null
+        }
+
+        if (animations.bet) {
+          animations.bet.stop()
+          animations.bet = null
+        }
+
+        const fromValue = duration.MOVE_CHIPS_CHIP_BET
+        const toValue = duration.MOVE_CHIPS_CHIP_COLLECTION
+
+        const chips = []
+        metadata.chips.forEach(meta => {
+          if (meta.amount.current) {
+            chips.push(meta.move)
+          }
+        })
+
+        if (isNumber(time) && time < toValue - fromValue) {
+          if (time) {
+            chips.forEach(value => {
+              value.setValue(fromValue + time)
+            })
+          }
+          !!onCollectAnimationStart && onCollectAnimationStart()
+          animations.collect = Animated.parallel(
+            chips.map(value =>
               Animated.timing(value, {
-                toValue: duration.MOVE_CHIPS_CHIP_BET,
-                duration: duration.MOVE_CHIPS_CHIP_BET - time,
+                toValue,
+                duration: toValue - time,
                 useNativeDriver: true,
+                easing: Easing.out(Easing.ease),
               }),
             ),
           )
-          animations.bet.start(() => {
-            animations.bet = null
-            !!onBetAnimationEnd && onBetAnimationEnd()
+          animations.collect.start(() => {
+            resetChips()
+            animations.collect = null
+            !!onCollectAnimationEnd && onCollectAnimationEnd()
           })
-
         } else {
-          currentChips.create.forEach(value => {
-            value.setValue(duration.MOVE_CHIPS_CHIP_BET)
-          })
+          chips.forEach(value => value.setValue(toValue))
         }
-      }
-    }
+      },
+      [metadata.chips],
+    )
 
-    const collectChips = (time) => {
-      totalChipsAmounts.current.forEach(seatAmounts => {
-        seatAmounts.push([])
-      })
+    const winChips = useCallback(
+      (time, chips = []) => {
+        const DURATION = 1000
 
-      if (animations.collect) {
-        animations.collect.stop()
-        animations.collect = null
-      }
-
-      if (animations.bet) {
-        animations.bet.stop()
-        animations.bet = null
-      }
-
-      const fromValue = duration.MOVE_CHIPS_CHIP_BET
-      const toValue = duration.MOVE_CHIPS_CHIP_COLLECTION
-
-      const chips = []
-      metadata.chips.forEach(meta => {
-        if (meta.amount.current) {
-          chips.push(meta.move)
-        }
-      })
-
-      if (isNumber(time) && time < toValue - fromValue) {
-        if (time) {
-          chips.forEach(value => {
-            value.setValue(fromValue + time)
-          })
-        }
-        !!onCollectAnimationStart && onCollectAnimationStart()
-        animations.collect = Animated.parallel(
-          chips.map(value =>
-            Animated.timing(value, {
-              toValue,
-              duration: toValue - time,
-              useNativeDriver: true,
-              easing: Easing.out(Easing.ease),
-            }),
-          ),
-        ).start(() => {
-          animations.collect = null
-          !!onCollectAnimationEnd && onCollectAnimationEnd()
-        })
-      } else {
-        chips.forEach(value => value.setValue(toValue))
-      }
-    }
-
-    const winChips = (time, chips = []) => {
-      const DURATION = 1000
-
-      chips.forEach(({ seatId, profit, winAmount }) => {
-        const meta = metadata.wins.chips[Number(seatId)]
-        if (meta) {
-          meta.visible.setValue(1)
-        }
-      })
-      if (isNumber(time) && time < DURATION) {
-        time > 0 && metadata.wins.move.setValue(time / DURATION)
-        animationRequests.create('winChips', () => {
-          Animated.timing(metadata.wins.move, {
-            toValue: 1,
-            duration: DURATION - time,
-            useNativeDriver: true,
-            easing: Easing.linear
-          }).start(() => {
-            animationRequests.clear('winChips')
-          })
-        })
-      } else {
-        metadata.wins.move.setValue(1)
-      }
-    }
-
-    const updatePotsAmounts = (time, newPots) => {
-      if (!newPots.length) {
-        return null
-      }
-
-      animationRequests.clear('stack')
-
-      // update -> create && remove
-      const currentAnimatedPots = {
-        create: [], // 200ms
-        remove: [], // 200ms
-        update: [], // 100ms = 50 + 50
-      }
-
-      newPots.forEach((amount, index) => {
-        const meta = metadata.pots[index]
-        const update = () => {
-          if (amount > 0) {
-            meta.setAmount(amount)
-            meta.visible.setValue(index === 0 ? duration.MOVE_CHIPS_POTS_ACTIVE : duration.MOVE_CHIPS_POTS_HIDDEN)
+        chips.forEach(({ seatId, profit, winAmount }) => {
+          const meta = metadata.wins.chips[Number(seatId)]
+          if (meta) {
+            meta.visible.setValue(1)
           }
+        })
+        if (isNumber(time) && time < DURATION) {
+          time > 0 && metadata.wins.move.setValue(time / DURATION)
+          animationRequests.create('winChips', () => {
+            animations.win = Animated.timing(metadata.wins.move, {
+              toValue: 1,
+              duration: DURATION - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            })
+            animations.win.start(() => {
+              resetChips()
+              animations.win = null
+              animationRequests.clear('winChips')
+            })
+          })
+        } else {
+          resetChips()
+          metadata.wins.move.setValue(1)
+        }
+      },
+      [metadata.wins],
+    )
+
+    const updatePotsAmounts = useCallback(
+      (time, newPots) => {
+        if (!newPots.length) {
+          return null
         }
 
-        if (!isNumber(potsAmounts.current[index])) {
-          update()
-          currentAnimatedPots.create.push(meta.visible)
-        } else if (potsAmounts.current[index] !== amount) {
-          update()
-          currentAnimatedPots.update.push(meta.visible)
+        animationRequests.clear('stack')
+
+        // update -> create && remove
+        const currentAnimatedPots = {
+          create: [], // 200ms
+          remove: [], // 200ms
+          update: [], // 100ms = 50 + 50
         }
 
-      })
+        newPots.forEach((amount, index) => {
+          const meta = metadata.pots[index]
+          const update = () => {
+            if (amount > 0) {
+              meta.setAmount(amount)
+              meta.visible.setValue(index === 0 ? duration.MOVE_CHIPS_POTS_ACTIVE : duration.MOVE_CHIPS_POTS_HIDDEN)
+            }
+          }
 
-      // find pots which should be removed
-      potsAmounts.current.forEach((amount, index) => {
-        if (!newPots[index]) {
-          const visible = metadata.pots[index].visible
-          currentAnimatedPots.remove.push(visible)
+          if (!isNumber(potsAmounts.current[index])) {
+            update()
+            currentAnimatedPots.create.push(meta.visible)
+          } else if (potsAmounts.current[index] !== amount) {
+            update()
+            currentAnimatedPots.update.push(meta.visible)
+          }
+        })
+
+        // find pots which should be removed
+        potsAmounts.current.forEach((amount, index) => {
+          if (!newPots[index]) {
+            const visible = metadata.pots[index].visible
+            currentAnimatedPots.remove.push(visible)
+          }
+        })
+
+        potsAmounts.current = newPots
+
+        if (animations.pot) {
+          animations.pot.stop()
+          animations.pot = null
         }
-      })
 
-      potsAmounts.current = newPots
+        const updateDuration = currentAnimatedPots.update.length ? POT_UPDATE_DURATION : 0
+        const createAndRemoveDuration =
+          currentAnimatedPots.create.length || currentAnimatedPots.remove.length ? POT_CREATE_DURATION : 0
+        const totalDuration = updateDuration + createAndRemoveDuration
 
-      if (animations.pot) {
-        animations.pot.stop()
-        animations.pot = null
-      }
+        if (isNumber(time) && time < totalDuration) {
+          if (time && updateDuration) {
+            currentAnimatedPots.update.forEach(value => value.setValue(time >= updateDuration ? updateDuration : time))
+          }
 
-      const updateDuration = currentAnimatedPots.update.length ? POT_UPDATE_DURATION : 0
-      const createAndRemoveDuration = currentAnimatedPots.create.length || currentAnimatedPots.remove.length ? POT_CREATE_DURATION : 0
-      const totalDuration = updateDuration + createAndRemoveDuration
+          if (time > updateDuration && time < totalDuration) {
+            currentAnimatedPots.create.forEach(value => value.setValue(time - updateDuration))
+            currentAnimatedPots.remove.forEach(value => value.setValue(time - updateDuration))
+          }
 
-      if (isNumber(time) && time < totalDuration) {
-        if (time && updateDuration) {
-          currentAnimatedPots.update.forEach(value => value.setValue(time >= updateDuration ? updateDuration : time))
-        }
+          animationRequests.create('stack', () => {
+            const arr = []
 
-        if (time > updateDuration && time < totalDuration) {
-          currentAnimatedPots.create.forEach(value => value.setValue(time - updateDuration))
-          currentAnimatedPots.remove.forEach(value => value.setValue(time - updateDuration))
-        }
+            if (updateDuration) {
+              arr.push(
+                Animated.parallel(
+                  currentAnimatedPots.update.map(value =>
+                    Animated.sequence([
+                      Animated.timing(value, {
+                        toValue: duration.MOVE_CHIPS_POTS_BUMP,
+                        duration: updateDuration / 2,
+                        useNativeDriver: true,
+                      }),
+                      Animated.timing(value, {
+                        toValue: duration.MOVE_CHIPS_POTS_ACTIVE,
+                        duration: updateDuration / 2,
+                        useNativeDriver: true,
+                      }),
+                    ]),
+                  ),
+                ),
+              )
+            }
 
-        animationRequests.create('stack', () => {
-          const arr = []
-
-          if (updateDuration) {
-            arr.push(
-              Animated.parallel(
-                currentAnimatedPots.update.map(value =>
-                  Animated.sequence([
-                    Animated.timing(value, {
-                      toValue: duration.MOVE_CHIPS_POTS_BUMP,
-                      duration: updateDuration / 2,
-                      useNativeDriver: true,
-                    }),
+            if (createAndRemoveDuration) {
+              arr.push(
+                Animated.parallel([
+                  ...currentAnimatedPots.create.map(value =>
                     Animated.timing(value, {
                       toValue: duration.MOVE_CHIPS_POTS_ACTIVE,
-                      duration: updateDuration / 2,
+                      duration: createAndRemoveDuration,
                       useNativeDriver: true,
                     }),
-                  ]),
-                ),
-              ),
-            )
-          }
+                  ),
+                  ...currentAnimatedPots.remove.map(value =>
+                    Animated.timing(value, {
+                      toValue: duration.MOVE_CHIPS_POTS_HIDDEN,
+                      duration: createAndRemoveDuration,
+                      useNativeDriver: true,
+                    }),
+                  ),
+                ]),
+              )
+            }
 
-          if (createAndRemoveDuration) {
-            arr.push(
-              Animated.parallel([
-                ...currentAnimatedPots.create.map(value =>
-                  Animated.timing(value, {
-                    toValue: duration.MOVE_CHIPS_POTS_ACTIVE,
-                    duration: createAndRemoveDuration,
-                    useNativeDriver: true,
-                  }),
-                ),
-                ...currentAnimatedPots.remove.map(value =>
-                  Animated.timing(value, {
-                    toValue: duration.MOVE_CHIPS_POTS_HIDDEN,
-                    duration: createAndRemoveDuration,
-                    useNativeDriver: true,
-                  }),
-                ),
-              ]),
-            )
-          }
-
-          animations.pot = Animated.sequence(arr).start(() => {
-            animations.pot = null
-            resetChips()
-            // metadata.chips.move.forEach(value => value.setValue(0))
-            animationRequests.clear('stack')
+            animations.pot = Animated.sequence(arr)
+            animations.pot.start(() => {
+              animations.pot = null
+              // if (!animations.bet) {
+              //   resetChips()
+              // }
+              animationRequests.clear('stack')
+            })
           })
-        })
-      } else {
-        resetChips()
-        // metadata.chips.move.forEach(value => value.setValue(0))
-        currentAnimatedPots.create.forEach(value => value.setValue(duration.MOVE_CHIPS_POTS_ACTIVE))
-        currentAnimatedPots.remove.forEach(value => value.setValue(duration.MOVE_CHIPS_POTS_HIDDEN))
-      }
-    }
+        } else {
+          // if (!animations.bet) {
+          //   resetChips()
+          // }
+          currentAnimatedPots.create.forEach(value => value.setValue(duration.MOVE_CHIPS_POTS_ACTIVE))
+          currentAnimatedPots.remove.forEach(value => value.setValue(duration.MOVE_CHIPS_POTS_HIDDEN))
+        }
+      },
+      [metadata.pots],
+    )
 
     const updateTotalPotAmount = newTotalPotAmount => {
       if (!newTotalPotAmount) {
@@ -705,18 +715,26 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         toValue: 1,
         duration: BANK_ANIM_DURATION,
         useNativeDriver: true,
-        easing: Easing.linear
+        easing: Easing.linear,
       }).start(() => {
         Animated.timing(metadata.wins.twain, {
           toValue: 0,
           duration: BANK_ANIM_DURATION,
           useNativeDriver: true,
-          easing: Easing.linear
+          easing: Easing.linear,
         }).start()
       })
     }
 
-    useImperativeHandle(ref, () => ({ bank, betChips, collectChips, winChips, updatePotsAmounts, updateTotalPotAmount, reset }))
+    useImperativeHandle(ref, () => ({
+      bank,
+      betChips,
+      collectChips,
+      winChips,
+      updatePotsAmounts,
+      updateTotalPotAmount,
+      reset,
+    }))
 
     const potsPositions = useMemo(() => {
       const rows = []
@@ -768,20 +786,22 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           return prev ? add(prev, animatedPot || 0) : animatedPot
         }, 0)
 
-        const offsetY = Animated.subtract(chipHeight + margin, Animated.multiply(
-          notWinMove,
-          (row % 3) * (chipHeight + margin)
-        ))
+        const offsetY = Animated.subtract(
+          chipHeight + margin,
+          Animated.multiply(notWinMove, (row % 3) * (chipHeight + margin)),
+        )
 
-        const offsetX = Animated.multiply(notWinMove,
+        const offsetX = Animated.multiply(
+          notWinMove,
           add(
             totalItemsColumn.interpolate({
               inputRange: [1, 2, 3],
               outputRange: columnGrid.map(positions => positions[indexColumn]),
               extrapolate: 'clamp',
             }),
-            Math.floor(i / 7) * margin
-          ))
+            Math.floor(i / 7) * margin,
+          ),
+        )
 
         return {
           winMove,
@@ -791,44 +811,47 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           point: {
             x: add(bankAnimatedPoint.x, offsetX),
             y: add(bankAnimatedPoint.y, offsetY),
-          }
+          },
         }
       })
     }, [metadata, bankAnimatedPoint])
 
-    const winComponents = useMemo(
-      () => {
-        return metadata.wins.chips.map(meta => {
-          const move = Animated.multiply(meta.visible, metadata.wins.move).interpolate({
-            inputRange: [0.25, 0.5],
-            outputRange: [0, 1],
-            extrapolate: 'clamp',
-          })
-          const opacity = move.interpolate({
-            inputRange: [0, 0.99, 1],
-            outputRange: [0, 1, 0],
-            extrapolate: 'clamp',
-          })
-          const translateX = add(bankAnimatedPoint.x, Animated.multiply(move, Animated.subtract(meta.seat.x, bankAnimatedPoint.x)))
-          const translateY = Animated.add(add(bankAnimatedPoint.y, Animated.multiply(move, Animated.subtract(meta.seat.y, bankAnimatedPoint.y))), chipHeight + margin)
-
-          return (
-            <IconChip
-              animated={true}
-              key={`winChips-${meta.id}`}
-              style={[
-                styles.WinContainer, {
-                  opacity,
-                  transform: [
-                    { translateX },
-                    { translateY }
-                  ]
-                }
-              ]}
-            />
-          )
+    const winComponents = useMemo(() => {
+      return metadata.wins.chips.map(meta => {
+        const move = Animated.multiply(meta.visible, metadata.wins.move).interpolate({
+          inputRange: [0.25, 0.5],
+          outputRange: [0, 1],
+          extrapolate: 'clamp',
         })
-      }, [])
+        const opacity = move.interpolate({
+          inputRange: [0, 0.99, 1],
+          outputRange: [0, 1, 0],
+          extrapolate: 'clamp',
+        })
+        const translateX = add(
+          bankAnimatedPoint.x,
+          Animated.multiply(move, Animated.subtract(meta.seat.x, bankAnimatedPoint.x)),
+        )
+        const translateY = Animated.add(
+          add(bankAnimatedPoint.y, Animated.multiply(move, Animated.subtract(meta.seat.y, bankAnimatedPoint.y))),
+          chipHeight + margin,
+        )
+
+        return (
+          <IconChip
+            animated={true}
+            key={`winChips-${meta.id}`}
+            style={[
+              styles.WinContainer,
+              {
+                opacity,
+                transform: [{ translateX }, { translateY }],
+              },
+            ]}
+          />
+        )
+      })
+    }, [])
 
     const potsComponents = useMemo(
       () =>
@@ -875,7 +898,12 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     return (
       <>
-        <AnimatedTextInput ref={totalPotAmountRef} style={styles.TextTotalPot} editable={false} underlineColorAndroid={null}/>
+        <AnimatedTextInput
+          ref={totalPotAmountRef}
+          style={styles.TextTotalPot}
+          editable={false}
+          underlineColorAndroid={null}
+        />
         {winComponents}
         {potsComponents}
         {chipsComponents}
