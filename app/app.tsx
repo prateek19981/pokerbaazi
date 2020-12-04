@@ -34,7 +34,8 @@ const App: React.FunctionComponent = observer(() => {
 
   // After suspense mode stable release, we should update to it.
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
-  const [canRender, setCanRender] = useState(false)
+  const [canRenderApp, setCanRenderApp] = useState(false)
+  const [canRenderNav, setCanRenderNav] = useState(false)
 
   const appNavRef = useRef<NavigationContainerRef>()
   const rootStoreRef = useRef<RootStore>(null)
@@ -130,6 +131,10 @@ const App: React.FunctionComponent = observer(() => {
       autoOpenRef.current.showTourneyAlerts()
   }, [])
 
+  const showNavigation = useCallback(() => {
+    setCanRenderNav(true)
+  }, [])
+
   useEffect(() => {
 
     AppState.addEventListener('change', appStateListener)
@@ -141,12 +146,12 @@ const App: React.FunctionComponent = observer(() => {
 
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.
-      if (!canRender) {
+      if (!canRenderApp) {
 
         await appInitialize()
         await appCheckSession()
 
-        setCanRender(true)
+        setCanRenderApp(true)
 
       } else {
 
@@ -172,7 +177,7 @@ const App: React.FunctionComponent = observer(() => {
     // In the meantime, don't render anything. This will be the background
     // color set in native by rootView's background color. You can replace
     // with your own loading assets if you wish.
-    if (!canRender) return null
+    if (!canRenderApp) return null
 
     // On Android we use immersive mode, where action bar won't show. Veriable
     // initialWindowMetrics knows nothing about immersive mode and still thinks
@@ -198,18 +203,28 @@ const App: React.FunctionComponent = observer(() => {
       <ThemeProvider theme={rootTheme}>
         <RootStoreProvider value={rootStore}>
           <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
-            <NavigationContainer initialState={initialState} ref={appNavRef} onStateChange={rootStore.onNavStateChange}>
-              <RootNavigator />
-            </NavigationContainer>
+            {canRenderNav && (
+              <NavigationContainer
+                initialState={initialState}
+                ref={appNavRef}
+                onStateChange={rootStore.onNavStateChange}
+              >
+                <RootNavigator />
+              </NavigationContainer>
+            )}
             <SetTables ref={autoOpenRef} />
-            <AppUpdate shouldPlayIntroVideo={!hasInitialState && !isLoggedIn} onFinished={showTorneyAlerts} />
+            <AppUpdate
+              shouldPlayIntroVideo={!hasInitialState && !isLoggedIn}
+              onFinished={showTorneyAlerts}
+              onSplashed={showNavigation}
+            />
             <Toaster/>
           </SafeAreaProvider>
         </RootStoreProvider>
       </ThemeProvider>
     )
 
-  }, [isLoggedIn, canRender])
+  }, [isLoggedIn, canRenderApp, canRenderNav])
 
 })
 

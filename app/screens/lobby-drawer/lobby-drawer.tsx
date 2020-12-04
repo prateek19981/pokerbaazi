@@ -69,7 +69,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-my-transactions'} size={20}/><Text
           style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-my-tickets'} size={20}/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen('MyTickets')} style={styles.Button}><Icon name={'lobby-drawer-my-tickets'} size={20}/><Text
           style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-leaderboard'} size={20}/><Text
           style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>

@@ -56,7 +56,7 @@ import {
   ResponsibleGaming,
   MyInfo,
   AccountChangePassword,
-  AccountSecurityScreen,
+  AccountSecurityScreen, MyTickets, MyTicketsDetails,
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -173,6 +173,8 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierAddCashMethod" component={CashierAddCashMethod} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="MyInfo" component={MyInfo} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="MyTickets" component={MyTickets} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="MyTicketsDetails" component={MyTicketsDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="AccountSecurityScreen" component={AccountSecurityScreen} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="AccountChangePassword" component={AccountChangePassword} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="LockedAmountDetail" component={LockedAmountDetail} options={styles.mainScreenConfig}/>

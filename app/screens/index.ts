@@ -16,6 +16,7 @@ export * from './guest-verify-mobile/guest-verify-mobile'
 export * from './guest-welcome/guest-welcome'
 
 export * from './drawer-my-info/my-info'
+export * from './drawer-my-tickets/my-tickets'
 export * from './account-security-screen/account-security-screen'
 export * from './account-change-password/account-change-password'
 
@@ -70,3 +71,4 @@ export * from './poker-table-view/poker-table-view'
 export * from './poker-modal-hand-history/poker-modal-hand-history'
 export * from './poker-modal-chat/poker-modal-chat-component'
 export * from './poker-modal-chat/poker-modal-chat'
+export * from "./drawer-my-tickets-details/my-tickets-details"

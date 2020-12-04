@@ -215,6 +215,8 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
 
         try { await SplashScreen.hideAsync() } catch (e) {}
 
+        isFunction(props.onSplashed) && props.onSplashed()
+
         if (updateInfo) {
           setUpdateInfo(updateInfo)
           startUpdateMovie()
