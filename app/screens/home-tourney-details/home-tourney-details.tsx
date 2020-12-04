@@ -108,12 +108,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [status])
 
-  // useEffect(() => {
-  //   return () => {
-  //     MainTourneyDetails.clearData()
-  //   }
-  // }, [])
-
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
       unsubscribe.current = await MainTourneyDetails.getTourneyDetails(

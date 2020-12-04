@@ -29,7 +29,9 @@ function getFormattedCards(this: TableConnector, cards: any) {
       } else {
         const cardsSplitted = item.split('_')
         const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
-        const cardRank = this.parseInt(cardsSplitted[1]) > 10 ? getCardRank.call(this, this.parseString(cardsSplitted[1])) : this.parseString(cardsSplitted[1])
+        const cardRank = this.parseInt(cardsSplitted[1]) > 10
+          ? getCardRank.call(this, this.parseString(cardsSplitted[1]))
+          : this.parseString(cardsSplitted[1])
         result.push(cardRank + cardSuit)
       }
     })
@@ -102,8 +104,8 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
         numberOfPlayers: this.parseInt(value.playerCount),
         hasRit: this.parseBool(value.runItTwice),
         numberOfHoleCards: this.parseInt(value.noOfHoleCards),
-        communityCards: getFormattedCards.call(this, this.parseString(value.communityCards.join())),
-        communityCardsRIT: getFormattedCards.call(this, this.parseString(value.communityCardsRIT.join())),
+        communityCards: getFormattedCards.call(this, this.parseString(value.communityCards?.join() || '')),
+        communityCardsRIT: getFormattedCards.call(this, this.parseString(value.communityCardsRIT?.join() || '')),
         playerDetails: getPlayerDetails.call(this, value.playerDetails),
         roundDetails: getRoundDetails.call(this, value.roundDetails),
         totalPot: this.parseFloat(value.totalPot)

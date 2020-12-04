@@ -81,15 +81,11 @@ export const HomeTourneyDetailsModel = types
   .actions(self => {
 
     return {
-      getTourneyDetails: flow(function*(tourneyId, serverId, gameType, serverUrl) {
+      getTourneyDetails: flow(function*(tourneyId: number, serverId: string, gameType: number, serverUrl: string) {
 
         self.isLoading = true
 
         self.env.getTourneyConnector(tourneyId, serverId, serverUrl)
-
-        // const stakeDetailsListener = (event, data) => {
-        //   self.setData(data)
-        // }
 
         const mainTourneyDetailsListener = (type, event, data) => {
           if (event === 'tourney-main-tourney-details-response' || event === 'tourney-auto-stake-details') {
@@ -97,9 +93,6 @@ export const HomeTourneyDetailsModel = types
           }
         }
 
-        // FIXME: Register 'tourney-auto-stake-details' as once not on.
-
-        // self.env.tourneyConnector.on('tourney-auto-stake-details', stakeDetailsListener)
         self.env.tourneyConnector.on('connector', mainTourneyDetailsListener)
 
         yield self.env.tourneyConnector.connect()

@@ -5,7 +5,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { translate } from '../../i18n'
 import EventEmitter from "events"
-import { EVENTS_EXPIRY } from '../../screens/poker-table-view/poker-table-view.config'
+import { getEventExpiry } from '../../screens/poker-table-view/poker-table-view.config'
 
 const EVENT_EXEC_TIMEOUT = 5000
 
@@ -446,6 +446,13 @@ const pokerTableEventQueue = (self) => ({
   },
 
   addEventToQueue: (type: string, params?: any) => {
+
+    // Remove previous spinner animation event because only latest spinner will be required
+    if (type === 'table-spinner-timing-show') {
+      const index = self.eventQueue.findIndex(event => event.type === 'table-spinner-timing-show')
+      self.eventQueue.splice(index, 1)
+    }
+
     self.eventQueue.push({ type, params })
   },
 
@@ -453,12 +460,15 @@ const pokerTableEventQueue = (self) => ({
     let count = 0
     if (drainMode) {
       while (true) {
-        const index = self.eventQueue.findIndex(e => e.params.timestamp < (Date.now() - (EVENTS_EXPIRY[e.type] || 0)))
+        const index = self.eventQueue.findIndex(e => (e.params.timestamp < (Date.now() - (getEventExpiry(e) || 0))))
         const event = index >= 0 ? self.eventQueue.splice(index, 1)[0] : null
+
         if (event) self.events.emit('model', event.type, { ...event.params, timestamp: null }); else break
         count++
       }
+
       if (count > 0) console.log(`Drained ${count} events, roomId: ${self.roomId}`)
+
     } else {
       while (self.eventQueue.length > 0) {
         const event = self.eventQueue.splice(0, 1)[0] // shift() - LIFO STACK

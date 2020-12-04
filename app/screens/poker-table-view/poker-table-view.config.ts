@@ -63,7 +63,7 @@ export const DURATION_BLOCKS = {
   EMOJI_HIDE: 100,
 }
 
-export const EVENTS_EXPIRY = {
+const EVENTS_EXPIRY = {
 
   'table-spinner-timing-show': 0,
   'table-spinner-timing-hide': DURATION_BLOCKS.TIMING_HIDE,
@@ -96,5 +96,15 @@ export const EVENTS_EXPIRY = {
   'table-winner-show': DURATION_BLOCKS.WINNER_END,
   'table-chat-bubble-show': DURATION_BLOCKS.CHAT_BUBBLE_SHOW,
   'table-emoji-show': DURATION_BLOCKS.EMOJI_SHOW,
+
+}
+
+export const getEventExpiry = (event) => {
+
+  if (event.type === 'table-spinner-timing-show') {
+    return (event.params.spinnerInfo.timerTime + 1) * 1000
+  } else {
+    return EVENTS_EXPIRY[event.type]
+  }
 
 }

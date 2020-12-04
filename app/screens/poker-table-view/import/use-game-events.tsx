@@ -24,7 +24,7 @@ export const useGameEvents = (table, points, blocks) => {
 
   const handleMain = useCallback((type, params) => {
 
-    const time = params.timestamp > 0 ? Date.now() - params.timestamp : null
+    const time = params.timestamp ? Date.now() - params.timestamp : null
 
     // QUEUED EVENTS FROM THE MODEL:
     // console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
