@@ -56,7 +56,9 @@ import {
   ResponsibleGaming,
   MyInfo,
   AccountChangePassword,
-  AccountSecurityScreen, MyTickets, MyTicketsDetails,
+  AccountSecurityScreen,
+  MyTickets,
+  MyTicketsDetails,
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
