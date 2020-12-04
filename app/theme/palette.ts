@@ -26,6 +26,7 @@ export const palette = {
 
   whiteFF: '#FFFAFA',
 
+  black2D: '#2E2D2D',
   black00: '#000',
   black: '#1d1d1d',
   black11: '#11242E',
@@ -140,6 +141,7 @@ export const palette = {
   orange23: '#EBAE23',
   orange43: '#F29443',
   orangeD3: '#D39C36',
+  orange1B: '#EA951B',
 
   green48: '#21B148',
   green4E: '#027D4E',
@@ -150,6 +152,7 @@ export const palette = {
   green4C: '#4CA06A',
   green32: '#32D74B',
 
+  green35: '#0E4335',
   green0F: '#0F5845',
   green29: '#132229',
   green11B: '#11B88B',
@@ -189,6 +192,7 @@ export const palette = {
   redE85: '#E8563C',
   redC6B: '#DB5C6B',
   red56: '#D74456',
+  red06: '#951C06',
 
   yellow60: '#EFBD60',
   yellow42: '#EF9F42',

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="83.559" height="33.13"
+     viewBox="0 0 83.559 33.13">
+  <defs>
+    <style>
+      .cls-1 {
+      fill: url(#linear-gradient);
+      }
+
+      .cls-2 {
+      filter: url(#ribbon_upper);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="0.033" y1="0.185" x2="1.286" y2="1.196">
+      <stop offset="0" stop-color="#4f4f4f"/>
+      <stop offset="1" stop-color="#242424"/>
+    </linearGradient>
+    <filter id="ribbon_upper" x="0" y="0" width="83.559" height="33.13">
+      <feOffset dy="3" />
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.42"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g class="cls-2" transform="matrix(1, 0, 0, 1, 0, 0)">
+    <path id="ribbon_upper-2" class="cls-1" d="M0,0V15.13H65.559L58.714,7.56,65.559,0Z"
+          transform="translate(9 6)"/>
+  </g>
+</svg>

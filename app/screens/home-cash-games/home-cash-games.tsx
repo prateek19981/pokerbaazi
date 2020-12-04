@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent, useState } from 'react'
+import { FunctionComponent, useRef, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 import { translate } from '../../i18n/translate'
@@ -28,22 +28,27 @@ const dropDownData = [
   {
     title: 'My Tickets',
     IconName: 'my-tickets',
+    navigateTo: 'MyTickets'
   },
   {
     title: 'Registered Tourneys',
     IconName: 'registered-tourneys',
+    navigateTo: ''
   },
   {
     title: 'Leaderboards',
     IconName: 'leader-boards',
+    navigateTo: ''
   },
   {
     title: 'Tutorial',
     IconName: 'leader-boards',
+    navigateTo: ''
   },
   {
     title: 'How to play tournaments',
     IconName: 'leader-boards',
+    navigateTo: ''
   },
 ]
 
@@ -51,13 +56,14 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
   const [isShowReconnectingLoader] = useState(false)
   const navigation = useNavigation()
   const store = useStores()
+  const tooltipRef = useRef(null)
 
   const { isTimeoutError } = store.HomeCashGamesGroups
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
-      {dropDownData.map(({ IconName, title }, index) => (
-        <TouchableOpacity key={`key-${index}`} activeOpacity={buttonActiveOpacity} style={styles.DropDownItem}>
+      {dropDownData.map(({ IconName, title, navigateTo }, index) => (
+        <TouchableOpacity key={`key-${index}`} activeOpacity={buttonActiveOpacity} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo); tooltipRef.current.toggleTooltip() } }>
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
         </TouchableOpacity>
@@ -73,6 +79,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}/>
       <Tooltip
+        ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
         backgroundColor={colors.palette.white}
         overlayColor={colors.palette.transparent}
