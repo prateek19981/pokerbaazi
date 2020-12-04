@@ -96,7 +96,7 @@ const authSessionActions = (self) => ({
 
       // Suppress global error when disconnecting on iPhone/Expo setup.
       self.env.lobbyConnector.removeAllListeners('error')
-      self.env.lobbyConnector.on('error', data => {})
+      self.env.lobbyConnector.on('error', data => self.eject())
 
       self.env.lobbyConnector.detachEventHandler()
       self.env.lobbyConnector.attachEventHandler((type, event) => event === 'lobby-auto-logout' && self.eject())
@@ -149,17 +149,14 @@ const authSessionActions = (self) => ({
 
           // Suppress global error when disconnecting on iPhone/Expo setup.
           self.env.lobbyConnector.removeAllListeners('error')
-          self.env.lobbyConnector.on('error', data => {})
+          self.env.lobbyConnector.on('error', data => self.eject())
 
           self.env.lobbyConnector.detachEventHandler()
           self.env.lobbyConnector.attachEventHandler(event => event === 'lobby-auto-logout' && self.eject())
 
           // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
           // What about using REST API for the same?
-          const connectError = () => self.eject()
-          self.env.lobbyConnector.once('error', connectError)
           yield self.env.lobbyConnector.connect()
-          self.env.lobbyConnector.off('error', connectError)
 
         } catch (err) {
           self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
