@@ -1,0 +1,188 @@
+import React from 'react'
+import { observer } from 'mobx-react-lite'
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+// import { useStores } from "../../models"
+import { colors, Icon } from '@theme'
+import { styles } from '../lobby-more/lobby-more.styles'
+import { CardView, ScreenHeader } from '@components'
+import { useStores } from '@models'
+import { NavigationActions } from 'react-navigation'
+import { URL } from '../static-screen-urls'
+
+// import navigate = NavigationActions.navigate
+
+export interface LobbyMore {}
+
+export const LobbyMore: React.FunctionComponent<LobbyMore> = () => {
+  // Pull in one of our MST stores
+  // const { someStore, anotherStore } = useStores()
+  // OR
+  const store = useStores()
+  const authDetails = store.AuthDetails
+  // Pull in navigation via hook
+
+  const navigation = useNavigation()
+
+  return (
+    <View style={styles.Container}>
+      <ScreenHeader
+        showUserAvatar={true}
+        avatarImage={authDetails.avatarImage}
+      />
+
+      <ScrollView>
+        <TouchableOpacity activeOpacity={0.6}
+          style={styles.Content}>
+          <View style={styles.LabelContainer}>
+            <Icon name={'more-invite'} size={20} />
+            <Text style={styles.Label}>Invite Friends, Earn Money</Text>
+          </View>
+          <Icon name={'more-arrow'} size={10} />
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.6}
+          style={styles.Content}
+          onPress={() => {
+            navigation.navigate('BrowserView', {
+              uri: URL.HOW_TO_PLAY_POKER,
+              title: 'How To Play Poker',
+            })
+          }}>
+          <View style={styles.LabelContainer}>
+            <Icon name={'table-hands'} size={20} color={colors.palette.black} />
+            <Text style={styles.Label}>How To Play Poker</Text>
+          </View>
+          <Icon name={'more-arrow'} size={10} />
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.6}
+          style={styles.Content}
+          onPress={() => {
+            navigation.navigate('BrowserView', {
+              uri: URL.RESPONSIBLE_GAMING,
+              title: 'Responsible Gaming',
+            })
+          }}>
+          <View style={styles.LabelContainer}>
+            <Icon name={'more-responsible'} size={20} />
+            <Text style={styles.Label}>Responsible Gaming</Text>
+          </View>
+          <Icon name={'more-arrow'} size={10} />
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.6}
+          style={styles.Content}
+          onPress={() => { navigation.navigate('BrowserView', { uri: URL.HELP_DESK, title: 'Helpdesk' }) }}>
+          <View style={styles.LabelContainer}>
+            <Icon name={'lobby-drawer-help-desk'} size={20} />
+            <Text style={styles.Label}>Helpdesk</Text>
+          </View>
+          <Icon name={'more-arrow'} size={10} />
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.6}
+          style={styles.Content}
+          onPress={() => {
+            navigation.navigate('BrowserView', {
+              uri: URL.POKERBAAZI_SCHOOL,
+              title: 'PokerBaazi School',
+            })
+          }}>
+          <View style={styles.LabelContainer}>
+            <Icon name={'more-school'} size={20} />
+            <Text style={styles.Label}>PokerBaazi School</Text>
+          </View>
+          <Icon name={'more-arrow'} size={10} />
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.6}
+          style={styles.Content}
+          onPress={() => {
+            navigation.navigate('BrowserView', {
+              uri: URL.SECURITY_PP,
+              title: 'Security & Privacy Policy',
+            })
+          }}>
+          <View style={styles.LabelContainer}>
+            <Icon name={'more-security'} size={20} />
+            <Text style={styles.Label}>Security & Privacy Policy</Text>
+          </View>
+          <Icon name={'more-arrow'} size={10} />
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.6}
+          style={styles.Content}
+          onPress={() => {
+            navigation.navigate('BrowserView', {
+              uri: URL.RNG_CERTIFICATIONS,
+              title: 'RNG Certification',
+            })
+          }}>
+          <View style={styles.LabelContainer}>
+            <Icon name={'more-certification'} size={20} />
+            <Text style={styles.Label}>RNG Certification</Text>
+          </View>
+          <Icon name={'more-arrow'} size={10} />
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.6}
+          style={styles.Content}
+          onPress={() => { navigation.navigate('BrowserView', { uri: URL.JOBS, title: 'Jobs' }) }}>
+          <View style={styles.LabelContainer}>
+            <Icon name={'more-jobs'} size={20} />
+            <Text style={styles.Label}>Jobs</Text>
+          </View>
+          <Icon name={'more-arrow'} size={10} />
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.6}
+          style={styles.Content}
+          onPress={() => {
+            navigation.navigate('BrowserView', {
+              uri: URL.ABOUT_US,
+              title: 'About Us (Baazi Games)',
+            })
+          }}>
+          <View style={styles.LabelContainer}>
+            <Icon name={'more-about'} size={20} />
+            <Text style={styles.Label}>About Us (Baazi Games)</Text>
+          </View>
+          <Icon name={'more-arrow'} size={10} />
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.6}
+          style={styles.Content}
+          onPress={() => { navigation.navigate('BrowserView', { uri: URL.TERMS_OF_USE, title: 'Terms of Use' }) }}>
+          <View style={styles.LabelContainer}>
+            <Icon name={'more-terms'} size={20} />
+            <Text style={styles.Label}>Terms of Use</Text>
+          </View>
+          <Icon name={'more-arrow'} size={10} />
+        </TouchableOpacity>
+
+        <TouchableOpacity activeOpacity={0.6}
+          style={styles.Content}
+          onPress={() => { navigation.navigate('BrowserView', { uri: URL.LEGALITY, title: 'Legality' }) }}>
+          <View style={styles.LabelContainer}>
+            <Icon name={'more-legal'} size={20} />
+            <Text style={styles.Label}>Legality</Text>
+          </View>
+          <Icon name={'more-arrow'} size={10} />
+        </TouchableOpacity>
+      </ScrollView>
+
+      <CardView>
+        <TouchableOpacity style={styles.NeedHelp} onPress={() => {
+          navigation.navigate('BrowserView', {
+            uri: URL.NEED_HELP,
+            title: 'Need Help?',
+          })
+        }}>
+          <Icon name={'more-help'} size={18} color={colors.palette.white} />
+          <Text style={styles.LabelNeedHelp}>Need Help?</Text>
+        </TouchableOpacity>
+      </CardView>
+    </View>
+  )
+}

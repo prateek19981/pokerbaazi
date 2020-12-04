@@ -63,6 +63,7 @@ import {
 
 import { observer } from 'mobx-react-lite'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { LobbyMore } from '../screens/lobby-more/lobby-more'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -96,7 +97,7 @@ const LobbyTabsNavigator = observer((props) => {
       <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('footer-rewards', 'Rewards')} />
       <LobbyTabs.Screen name="Explore" component={LobbyExploreStub} options={getTabOptions('footer-explore', 'Explore')} />
       <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
-      <LobbyTabs.Screen name="More" component={LobbyMoreStub} options={getTabOptions('footer-more', 'More')} />
+      <LobbyTabs.Screen name="More" component={LobbyMore} options={getTabOptions('footer-more', 'More')} />
     </LobbyTabs.Navigator>
   )
 })

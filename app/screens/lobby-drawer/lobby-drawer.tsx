@@ -17,6 +17,7 @@ import { config } from '@config'
 import { IconAvatar } from '../../components'
 import { Icon } from '@theme'
 import { useCallback } from 'react'
+import { URL } from '../static-screen-urls'
 
 const userLevel = require('./assets/user-level.png')
 const bug = require('./assets/bug.png')
@@ -61,13 +62,13 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
           style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions & Offers' })} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
           style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20}/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen('BrowserView', { uri: URL.REWARDS, title: 'Rewards' })} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20}/><Text
           style={styles.MenuItemText}>Rewards</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-my-career'} size={20}/><Text
           style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-my-transactions'} size={20}/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen('CashierTransactions')} style={styles.Button}><Icon name={'lobby-drawer-my-transactions'} size={20}/><Text
           style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen('MyTickets')} style={styles.Button}><Icon name={'lobby-drawer-my-tickets'} size={20}/><Text
           style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
