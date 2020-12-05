@@ -19,13 +19,26 @@ export const styles = StyleSheet.create({
     margin: 0,
     padding: 0,
   },
-
+  Button: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
   PokerTableTabsButton: {
     width: 104 * Device.tableScale,
     height: 72 * Device.tableScale,
     alignItems: 'center',
     justifyContent: 'center',
     marginHorizontal: -13 * Device.tableScale,
+  },
+
+  JoinSimilarTableTabButton: {
+    position: 'absolute',
+    width: 104 * Device.tableScale,
+    height: 72 * Device.tableScale,
+    alignItems: 'center',
+    justifyContent: 'center',
+    right: 0,
   },
 
   PokerTableTabsButtonImage: {
@@ -71,7 +84,7 @@ export const styles = StyleSheet.create({
 
   UserTurnNotification: {
     position: 'absolute',
-    left: 80 * Device.tableScale,
+    left: 75 * Device.tableScale,
     width: 16 * Device.tableScale,
     height: 16 * Device.tableScale,
     top: 20 * Device.tableScale,

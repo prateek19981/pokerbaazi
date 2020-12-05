@@ -5,32 +5,44 @@ import { PokerTableView } from './../../../../models/poker-tables/poker-table-vi
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import Reanimated, {
-  abs,
-  add, block,
+  Value,
+  Easing,
+  timing,
+  useCode,
+  block,
   call,
   cond,
+  set,
+  abs,
+  add,
+  sub,
   divide,
+  multiply,
   floor,
+  round,
   lessThan,
   neq,
-  round,
-  set,
-  sub,
-  useCode,
+  interpolate,
 } from 'react-native-reanimated'
 import uniq from 'lodash/uniq'
 
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { IconCard } from '@components'
 import { colors, Icon } from '@theme'
+import { Device } from '@utils'
 
 const tableTabsButtonNormal = require('./assets/table-switch-normal.png')
 const tableTabsButtonActive = require('./assets/table-switch-active.png')
 
 export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
-  const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange } = props
+  const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props
   const store = useStores()
+  const tabs = new Array(maximumTabs || state.routes.length).fill(0)
   const screensCount = useRef(0)
+  const tabAnimatedValue = useRef(new Value(state.routes.length)).current
+  const exclamationOpacity = useRef(tabs.map(_ => new Value(0))).current
+  const tableTabTimers = store.PokerTables.openTables.map(table => table.tableTabTimer)
+
   const updateTabStatus = useCallback(
     ([value]) => {
       function limit(v) {
@@ -55,17 +67,40 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
     },
     [onActiveScreenChange],
   )
+  useEffect(() => {
+    exclamationOpacity.forEach((opacity, index) => {
+      timing(
+        opacity,
+        {
+          toValue: tableTabTimers[index] ? 1 : 0,
+          duration: 75,
+          easing: Easing.linear
+        },
+      ).start()
+    })
+  }, [tableTabTimers])
 
   useEffect(() => {
-    screensCount.current = state.routes.length
+    if (screensCount.current !== state.routes.length) {
+      screensCount.current = state.routes.length
+      timing(
+        tabAnimatedValue,
+        {
+          toValue: state.routes.length,
+          duration: tabAnimationDuration,
+          easing: Easing.linear
+        },
+      ).start()
+    }
   }, [state])
+
   const precision = 0.001
 
-  const main = useRef(new Reanimated.Value<number>(0)).current
-  const newMin = useRef(new Reanimated.Value<number>(0)).current
-  const newMax = useRef(new Reanimated.Value<number>(0)).current
-  const newMid = useRef(new Reanimated.Value<number>(0)).current
-  const oldMid = useRef(new Reanimated.Value<number>(0)).current
+  const main = useRef(new Value<number>(0)).current
+  const newMin = useRef(new Value<number>(0)).current
+  const newMax = useRef(new Value<number>(0)).current
+  const newMid = useRef(new Value<number>(0)).current
+  const oldMid = useRef(new Value<number>(0)).current
 
   useCode(() => {
     return [
@@ -84,65 +119,104 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
     ]
   }, [position])
 
+  const joinAnimationValue = interpolate(
+    tabAnimatedValue, {
+      inputRange: [0, maximumTabs - 1, maximumTabs, maximumTabs + 1],
+      outputRange: [1, 1, 0, 0]
+    })
+
+  const tabTranslation = interpolate(tabAnimatedValue, {
+    inputRange: [0, 1, 2, maximumTabs],
+    outputRange: [39, 39, 0, 0]
+  })
+
   return (
     <View style={styles.TableTabs}>
-
-      {store.PokerTables.openTables.map((table: PokerTableView, index: number) => {
+      {tabs.map((_, index: number) => {
+        const table = index < store.PokerTables.openTables.length ? store.PokerTables.openTables[index] : null
         const isFocused = state.index === index
         const range = store.PokerTables.openTables.map((_, i) => i)
 
-        const opacity = range.length <= 1 ? 1 : Reanimated.interpolate(position, {
+        const opacity = range.length <= 1 ? 1 : interpolate(position, {
           inputRange: range, outputRange: range.map(i => (i === index ? 1 : 0)),
         })
+        const interpolationConfig = { inputRange: [index - 1, index, index + 1, index + 2], outputRange: [0, 0, 1, 1] }
+        const tabAnimationValue = interpolate(tabAnimatedValue, interpolationConfig)
 
         return (
-          <TouchableOpacity
-            key={table.id}
-            activeOpacity={1}
-            disabled={isFocused}
-            onPress={() => handleOpenTable(table)}
-            style={styles.PokerTableTabsButton}
+          <Reanimated.View
+            key={table?.id || index}
+            style={[
+              styles.PokerTableTabsButton,
+              {
+                opacity: index ? tabAnimationValue : 1,
+                transform: [
+                  { scale: index ? tabAnimationValue : 1 },
+                  { translateX: multiply(tabTranslation, index ? 0 : Device.tableScale) }
+                ]
+              },
+            ]}
           >
-            <Image
-              style={styles.PokerTableTabsButtonImage}
-              source={tableTabsButtonNormal}
-              fadeDuration={0}
-              resizeMode={'contain'}
-            />
+            <TouchableOpacity
+              activeOpacity={1}
+              disabled={isFocused}
+              onPress={() => handleOpenTable(table)}
+              style={styles.Button}
+            >
+              <Image
+                style={styles.PokerTableTabsButtonImage}
+                source={tableTabsButtonNormal}
+                fadeDuration={0}
+                resizeMode={'contain'}
+              />
 
-            <Reanimated.Image
-              style={[styles.PokerTableTabsButtonImage, { opacity }]}
-              source={tableTabsButtonActive}
-              fadeDuration={0}
-              resizeMode={'contain'}
-            />
+              <Reanimated.Image
+                style={[styles.PokerTableTabsButtonImage, { opacity }]}
+                source={tableTabsButtonActive}
+                fadeDuration={0}
+                resizeMode={'contain'}
+              />
 
-            {table.tableTabTimer && (
-              <View style={styles.UserTurnNotification}>
-                <Text style={styles.Exclamation}>!</Text>
-              </View>
-            )}
+              {table?.tableTabCards ? (
+                <View style={styles.TabCardsContainer}>
+                  {table.tableTabCards.map((item, index) => (
+                    <IconCard key={item + index} card={item} deck={'tab'} style={styles.TabCard} />
+                  ))}
+                </View>
+              ) : (
+                <Text style={styles.PokerTableTabsButtonTitle}>{table?.gameTitle}</Text>
+              )}
 
-            {table.tableTabCards ? (
-              <View style={styles.TabCardsContainer}>
-                {table.tableTabCards.map((item, index) => (
-                  <IconCard key={item + index} card={item} deck={'tab'} style={styles.TabCard} />
-                ))}
-              </View>
-            ) : (
-              <Text style={styles.PokerTableTabsButtonTitle}>{table.gameTitle}</Text>
-            )}
-          </TouchableOpacity>
+            </TouchableOpacity>
+
+            <Reanimated.View style={[
+              styles.UserTurnNotification,
+              { opacity: exclamationOpacity[index], transform: [{ scale: exclamationOpacity[index] }] }
+            ]}>
+              <Text style={styles.Exclamation}>!</Text>
+            </Reanimated.View>
+
+          </Reanimated.View>
         )
       })}
-
-      {store.PokerTables.canJoinTables && (
-        <TouchableOpacity style={styles.PokerTableTabsButton} onPress={handleJoinSimilarTable}>
+      <Reanimated.View
+        style={[
+          styles.JoinSimilarTableTabButton,
+          {
+            opacity: joinAnimationValue,
+            transform: [
+              { scale: joinAnimationValue },
+              { translateX: multiply(tabTranslation, -Device.tableScale) }
+            ]
+          },
+        ]}
+      >
+        <TouchableOpacity style={styles.Button} onPress={handleJoinSimilarTable}>
           <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
           <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
           <Text style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</Text>
         </TouchableOpacity>
-      )}
+      </Reanimated.View>
 
     </View>
   )
