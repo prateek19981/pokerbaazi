@@ -135,7 +135,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             lobbyId: lobbyId.cashGames,
             serverUrl: item.serverUrl,
             gameId
-          }]
+          }],
+          disableAnimation: true
         })
 
         // const task = InteractionManager.runAfterInteractions(() => {

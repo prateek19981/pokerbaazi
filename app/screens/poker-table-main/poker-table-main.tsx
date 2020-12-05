@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, TouchableOpacity, View, Text, Image } from 'react-native'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { createCustomTopTabNavigator } from '../../navigation/custom-top-tab-navigator'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import * as KeepAwake from 'expo-keep-awake'
@@ -29,7 +29,7 @@ import { trace, intercept, autorun, reaction, isObservable } from 'mobx'
 import { onPatch } from 'mobx-state-tree'
 import { images } from '../poker-table-view/poker-table-view.images'
 
-const Tab = createMaterialTopTabNavigator()
+const Tab = createCustomTopTabNavigator()
 
 // FIXME: Try eliminate excessive re-renders by:
 //
