@@ -147,7 +147,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                         value={table.getRaiseSliderValue()}
                         containerStyle={styles.Slider}
                         onValueChange={onSliderValueChange}
-                        debounceDelay={16}
+                        debounceDelay={0}
                       />
                     </View>
                   </TouchableWithoutFeedback>

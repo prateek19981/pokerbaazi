@@ -248,7 +248,7 @@ export const PokerModalSettingsComponent = memo(
               inActiveColor={colors.palette.blue}
               activeColor={colors.palette.darkGrey}
               onValueChange={value => setSliderValue(value, preFlopList.current, 'preFlop')}
-              debounceDelay={16}
+              debounceDelay={0}
             />
           </View>
           <View style={styles.FooterContainer}>
@@ -294,7 +294,7 @@ export const PokerModalSettingsComponent = memo(
               barWidth={10}
               snapping={true}
               onValueChange={value => setSliderValue(value, postFlopList.current, 'postFlop')}
-              debounceDelay={16}
+              debounceDelay={0}
             />
           </View>
         </View>

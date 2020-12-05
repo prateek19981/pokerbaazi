@@ -72,6 +72,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   }
 
   const updateValue = useCallback((filterName, value, key = null) => {
+    // @ts-ignore
     setForm(prevForm => {
       let newForm = {}
 
@@ -220,7 +221,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
               barWidth={10}
               containerStyle={styles.Slider}
               onSelectedRangeChange={onSelectedRangeChange}
-              debounceDelay={16}
+              debounceDelay={0}
             />
             <Text style={styles.BuyInLabel}>Max BuyIn</Text>
           </View>

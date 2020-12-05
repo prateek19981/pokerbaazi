@@ -12,7 +12,8 @@ export const PokerModalAddon: Component<PokerModalAddonProps> = observer(props =
   const authDetails = store.AuthDetails
   const table = store.PokerTables.activeTable
   const sendAddOnReq = async () => {
-    await table.c.addOnUserChips()
+    // SM: Commenting this out, since addOnUserChips was removed!
+    // await table.c.addOnUserChips()
     onCloseModal && onCloseModal()
   }
   return (

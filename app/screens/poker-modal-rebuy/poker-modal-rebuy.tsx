@@ -15,7 +15,8 @@ export const PokerModalRebuy: Component<PokerModalRebuyProps> = observer(props =
   const authDetails = store.AuthDetails
   const table = store.PokerTables.activeTable
   const sendRebuyReq = async () => {
-    await table.c.reBuyChips()
+    // SM: Commenting this out, since addOnUserChips was removed!
+    // await table.c.reBuyChips()
     onCloseModal && onCloseModal()
   }
   const sendDoubleRebuyReq = async () => {

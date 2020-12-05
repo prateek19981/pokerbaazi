@@ -248,7 +248,7 @@ export const PokerModalTopupComponent = memo(
                   inActiveColor={colors.palette.yellow42}
                   value={+topUpData.sliderContent}
                   onValueChange={setSliderValue}
-                  debounceDelay={16}
+                  debounceDelay={0}
                 />
                 <View style={styles.BuyInLabelContainer}>
                   <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} underlineColorAndroid={null}/>
