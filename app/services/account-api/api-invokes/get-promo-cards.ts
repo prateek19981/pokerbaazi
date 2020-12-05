@@ -1,6 +1,7 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 import { get } from 'lodash'
+import { getQueryString } from '@utils'
 
 import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
 
@@ -11,11 +12,13 @@ export class GetPromoCards implements BaseApiHandler {
    * Function to invoke GET API to fetch promo cards
    * @param data
    */
-  async invoke(): Promise<DefaultResult> {
+  async invoke(payload: any): Promise<DefaultResult> {
+    const { withAuth, params } = payload
     const response = await ApiService.getInstance().get(
       API_PATH.RETRIEVE_DEPOSIT_CODE,
       API_ENDPOINTS.PB_API_ENDPOINT,
       this.transformResponse,
+      (data, headers) => this.transformRequest(data, headers, withAuth),
     )
     return { kind: response.kind, msg: response.data }
   }
@@ -52,5 +55,12 @@ export class GetPromoCards implements BaseApiHandler {
       cardsList.push(promoCard)
     })
     return cardsList
+  }
+
+  transformRequest = (data, headers, withAuth) => {
+    if (!withAuth) {
+      delete headers.common.Authorization
+    }
+    return data
   }
 }

@@ -1,0 +1,152 @@
+import React, { useRef, useEffect, useMemo, useState } from 'react'
+import {
+  InteractionManager,
+  Keyboard,
+  ScrollView,
+  StatusBar,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
+import { styles } from './cashier-offers.styles'
+import { AllOffersList, MYOffersList } from './offer-components'
+import { NavigationContainer, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { colors } from '../../../app/theme'
+import { BetterInput, LoadProgress, Placeholder, ScreenHeader } from '@components'
+import Svg, { Defs, Rect, LinearGradient, Stop, Ellipse } from 'react-native-svg'
+import { useStores } from '@models'
+import { types, getSnapshot } from 'mobx-state-tree'
+import { Details, Entries } from '../home-tourney-details/components'
+import { observer } from 'mobx-react-lite'
+
+const Tab = createMaterialTopTabNavigator()
+const BUTTON_ACTIVE_OPACITY = 0.6
+
+export interface LobbyOffersProps {
+}
+
+export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer(props => {
+  const navigation = useNavigation()
+  const couponRef = useRef(null)
+  const rootStore = useStores()
+  const { updateAppliedDepositCode } = rootStore.PaymentStore
+  useFocusEffect(
+    React.useCallback(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        // couponRef.current.focus()
+      })
+
+      return () => task.cancel()
+    }, []),
+  )
+
+  const [coupanCode, updateCoupanCode] = useState('')
+
+  const keyboardHandler = () => {
+    Keyboard.dismiss()
+  }
+
+  const AllOffers = () => {
+    return (
+      <ScrollView
+        onStartShouldSetResponder={() => {
+          keyboardHandler()
+          return true
+        }}
+      />
+    )
+  }
+
+  const MyOffers = () => {
+    return (
+      <ScrollView
+        onStartShouldSetResponder={() => {
+          keyboardHandler()
+          return true
+        }}
+      />
+    )
+  }
+  const tabs = useMemo(
+    () => [
+      {
+        name: 'ALL OFFERS',
+        // icon: gameCardsIcon,
+        component: AllOffersList,
+      },
+      {
+        name: 'MY OFFERS',
+        // icon: userIcon,
+        component: MYOffersList,
+      },
+    ],
+    [],
+  )
+
+  const onChangeHandler = (text) => {
+    updateCoupanCode(text)
+  }
+
+  const applyForCoupan = () => {
+    if (coupanCode) {
+      updateAppliedDepositCode(coupanCode)
+      navigation.navigate('CashierAddCash')
+    }
+  }
+
+  return (
+    <View style={styles.Container}>
+
+      <ScreenHeader title={'Offers'} />
+      {/* Enter Coupon View */}
+      <View
+        style={styles.TopContainer}
+      >
+        <View style={styles.InputContainer}>
+          <BetterInput
+            placeholder={'Enter Coupon Code'}
+            containerStyle={{ flex: 1, borderBottom: 0 }}
+            isUnderline={false}
+            onChangeText={text => onChangeHandler(text)}
+            ref={couponRef}
+            value={coupanCode}
+            returnKeyType={'done'}
+            autoFocus={false}
+          />
+          <TouchableOpacity
+            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            style={styles.ForgotPasswordView}
+            onPress={() => applyForCoupan()}
+          >
+            <Text style={styles.ApplyText}>APPLY</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      <View style={styles.TabsContainer}>
+        <Tab.Navigator
+          initialLayout={styles.InitialLayout}
+          tabBarOptions={{
+            indicatorStyle: styles.IndicatorStyle,
+            showIcon: true,
+            activeTintColor: colors.palette.blue04,
+            inactiveTintColor: 'grey',
+            labelStyle: styles.LabelStyle,
+            pressColor: colors.palette.transparent,
+          }}
+        >
+          {tabs.map(({ ...el }) => (
+            <Tab.Screen
+              key={el.name}
+
+              {...el}
+            />
+          ))}
+        </Tab.Navigator>
+      </View>
+
+    </View>
+  )
+})

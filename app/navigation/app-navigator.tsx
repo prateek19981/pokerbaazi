@@ -20,6 +20,7 @@ import {
   CashierAddCash,
   CashierAddCashMethod,
   CashierMain,
+  CashierOffers,
   CashierTransactions,
   CashierTransferFunds,
   CashierVerifyAccount,
@@ -47,6 +48,7 @@ import {
   HomeTourney,
   PokerTableMain,
   TourneySatelliteListing,
+  LeaderboardUserModal,
   LobbyHome,
   LobbyDrawer,
   LobbyRewardsStub,
@@ -55,6 +57,7 @@ import {
   LockedAmountDetail,
   ResponsibleGaming,
   MyInfo,
+  TournamentLeaderboard,
   AccountChangePassword,
   AccountSecurityScreen,
   MyTickets,
@@ -168,6 +171,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={styles.fadeModalConfig}/>
         <LobbyStack.Screen name="CashierMain" component={CashierMain} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierAddCash" component={CashierAddCash} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierOffers" component={CashierOffers} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierTransactions" component={CashierTransactions} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierTransferFunds" component={CashierTransferFunds} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount} options={styles.mainScreenConfig}/>
@@ -175,6 +179,8 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierAddCard" component={CashierAddCard} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierAddCashMethod" component={CashierAddCashMethod} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="TournamentLeaderboard" component={TournamentLeaderboard}/>
+        <LobbyStack.Screen name="LeaderboardUserModal" component={LeaderboardUserModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="MyInfo" component={MyInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="MyTickets" component={MyTickets} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="MyTicketsDetails" component={MyTicketsDetails} options={styles.mainScreenConfig}/>

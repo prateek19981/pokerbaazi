@@ -37,7 +37,10 @@ import { StaticStoreData } from '../static/static-store-data'
 import { TicketOffersModel, TicketOffersStoreData } from '../ticket-offers'
 import { UserModel } from '../user'
 import { WalletTransactionModel } from '../wallet-transaction'
+import { LeaderBoardModel } from '../leaderboard'
+import { ReferralModel } from '../referral'
 import { WalletTransactionStoreData } from '../wallet-transaction/wallet-transaction-data'
+import { LeaderBoardStoreData } from '../leaderboard/leaderboard-data'
 import { WithdrawModel } from '../withdraw'
 import { WithdrawData } from '../withdraw/withdraw-data'
 import ToasterStore from '../toaster/toaster-store'
@@ -58,6 +61,8 @@ const rootStoreProps = {
   TicketOffersStore: types.optional(TicketOffersModel, TicketOffersStoreData),
   UserStore: types.optional(UserModel, UserStoreData),
   WalletTransactionStore: types.optional(WalletTransactionModel, WalletTransactionStoreData),
+  LeaderBoardStore: types.optional(LeaderBoardModel, LeaderBoardStoreData),
+  ReferralStore: types.optional(ReferralModel, {}),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   AuthDetails: types.optional(AuthStoreModel, {}),
   PokerTables: types.optional(PokerTableMainModel, {}),
@@ -67,7 +72,7 @@ const rootStoreProps = {
   HomeTourneysList: types.optional(HomeTourneyListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   NavigationState: types.frozen({ state: null }),
-  ToasterStore: types.optional(ToasterStore, {})
+  ToasterStore: types.optional(ToasterStore, {}),
 }
 
 const rootStoreVolatileProps = (self) => ({
@@ -85,7 +90,7 @@ const rootStoreViews = (self) => ({
 
 const rootAppStateActions = (self) => {
   return {
-    setAppMinimized: flow(function*(value: boolean) {
+    setAppMinimized: flow(function* (value: boolean) {
       if (self.isAppMinimized !== value)
         self.isAppMinimized = value
     }),
@@ -107,7 +112,7 @@ const rootNavStateActions = (self) => {
     initialNavState: () => {
       return self.NavigationState.state
     },
-    resetNavState: flow(function*() {
+    resetNavState: flow(function* () {
       self.NavigationState = { state: null }
     }),
   }

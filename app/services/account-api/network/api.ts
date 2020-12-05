@@ -24,6 +24,11 @@ import { GetTwoStepVerificationStatus } from '../api-invokes/get-two-step-verifi
 import { GetUser } from '../api-invokes/get-user'
 import { GetUserCredentials } from '../api-invokes/get-user-credentials'
 import { GetWalletTransaction } from '../api-invokes/get-wallet-transaction'
+import { GetLeaderBoard } from '../api-invokes/get-leaderboard'
+import { GetLeaderBoardUsers } from '../api-invokes/get-leaderboard-users'
+import { GetReferralCode } from '../api-invokes/get-referralcode'
+import { GetReferralTransactions } from '../api-invokes/get-referraltransactions'
+import { GetReferralList } from '../api-invokes/get-referrallist'
 import { GetWithdrawableBalance } from '../api-invokes/get-withdrawable-balance'
 import { PostWithdrawAmount } from '../api-invokes/post-withdraw-amount'
 import { PutDepositLimitData } from '../api-invokes/put-deposit-limit-data'
@@ -54,8 +59,8 @@ export class Api {
   /**
    * Get the users data using axios
    */
-  static async getPromoCards(): Promise<Types.DefaultResult> {
-    return new GetPromoCards().invoke()
+  static async getPromoCards(payload: any): Promise<Types.DefaultResult> {
+    return new GetPromoCards().invoke(payload)
   }
 
   /**
@@ -219,6 +224,46 @@ export class Api {
    */
   static async getWalletTransaction(params): Promise<Types.APIResult> {
     return new GetWalletTransaction().invoke(params)
+  }
+
+  /**
+   * Get Leader board data using axios
+   */
+
+  static async getLeaderBoard(params): Promise<Types.APIResult> {
+    return new GetLeaderBoard().invoke(params)
+  }
+
+  /**
+   * Get Leader board data using axios
+   */
+
+  static async getLeaderBoardUsers(params): Promise<Types.APIResult> {
+    return new GetLeaderBoardUsers().invoke(params)
+  }
+
+  /**
+   * Get Referral code data using axios
+   */
+
+  static async getReferralCode(): Promise<Types.APIResult> {
+    return new GetReferralCode().invoke()
+  }
+
+  /**
+   * Get Referral code data using axios
+   */
+
+  static async getReferralTransactions(): Promise<Types.APIResult> {
+    return new GetReferralTransactions().invoke()
+  }
+
+  /**
+   * Get Referral code data using axios
+   */
+
+  static async getReferralList(): Promise<Types.APIResult> {
+    return new GetReferralList().invoke()
   }
 
   /**

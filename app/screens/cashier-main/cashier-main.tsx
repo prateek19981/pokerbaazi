@@ -38,6 +38,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const { getCashierData, showDialog } = store.CashierStore
   const authDetails = store.AuthDetails
 
+  // need to be remove
+  const { fetchReferralTransaction, fetchReferralList, fetchReferralCode } = store.ReferralStore
+
   useToaster(ScreenID, store.CashierStore)
   useToaster(ScreenID, store.UserStore)
 
@@ -66,13 +69,13 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         [
           {
             actionText: 'PROCEED',
-            action: () => { navigation.navigate('CashierVerifyAccount') }
+            action: () => { navigation.navigate('CashierVerifyAccount') },
           },
           {
             actionText: 'CANCEL',
             action: () => {},
-            style: { button: styles.CancelKYCButton, text: styles.CancelKYCText }
-          }
+            style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
+          },
         ])
     }
   }
@@ -275,7 +278,11 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                   style={styles.InfoIcon}
                   source={info}
                 />
-                <InfoButton onPress={() => {}} label={'CLAIM'}/>
+                <InfoButton onPress={() => {
+                  fetchReferralTransaction('referral')
+                  fetchReferralCode('refrral')
+                  fetchReferralList('referral')
+                }} label={'CLAIM'} />
               </View>
               <View>
                 <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.practiceChips, false, true)}</Text>
@@ -294,7 +301,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                   style={styles.InfoIcon}
                   source={info}
                 />
-                <InfoButton onPress={() => {}} label={'STORE'}/>
+                <InfoButton onPress={() => {}} label={'STORE'} />
               </View>
               <View>
                 <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.rewardPoints, false, true)}</Text>
@@ -326,7 +333,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
 
   const myTransactionsCard = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions')}>
+      <CardView isTouchable={true}
+        style={styles.SmallCardView}
+        onPress={() => navigation.navigate('CashierTransactions')}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <SummaryIcon style={styles.ButtonIconPosition} />
@@ -344,10 +353,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const goToOffers = () => {
-    navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/promotions',
-      title: 'Offers & Promotions',
-    })
+    navigation.navigate('CashierOffers')
   }
 
   const offersAndPromotionsCard = () => {
@@ -371,7 +377,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
 
   const responsibleGamingCard = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('ResponsibleGaming')}>
+      <CardView isTouchable={true}
+        style={styles.SmallCardView}
+        onPress={() => navigation.navigate('ResponsibleGaming')}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <LockIcon style={styles.CardIconOffset} />

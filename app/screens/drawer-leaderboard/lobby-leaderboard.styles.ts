@@ -1,0 +1,232 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+const width = Device.screenWidth
+
+export const styles = StyleSheet.create({
+
+  Container: {
+    flexGrow: 1,
+  },
+
+  HeaderContentContainer: {
+    backgroundColor: colors.palette.white,
+    flexDirection: 'row',
+    paddingVertical: 10,
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  RankContainer: {
+    flex: 1,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TextCaption: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.grey9D,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  FlatListContentContainer: {
+    paddingVertical: 10,
+  } as ViewStyle,
+
+  EmptyList: {
+    flex: 1,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TextPrimaryBlack: {
+    fontSize: 14,
+    color: colors.palette.black54,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  ItemContainer: {
+    paddingLeft: 20,
+    paddingRight: 20,
+  } as ViewStyle,
+
+  LinearGradientContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+  } as ViewStyle,
+
+  LinearGradientContentContainer: {
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  FistItemRowContent: {
+    width: 40,
+  } as ViewStyle,
+
+  SecondItemRowContent: {
+    flex: 1,
+  } as ViewStyle,
+
+  ThirdItemRowContent: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  FourthItemRowContent: {
+    alignItems: 'flex-end',
+    flexDirection: 'row',
+  },
+
+  LinearGradientText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+  } as TextStyle,
+
+  MRB12: {
+    marginBottom: 12,
+  },
+
+  TextParagraph: {
+    fontSize: 14,
+    color: colors.palette.black00,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  TextPrimary: {
+    fontSize: 14,
+    color: colors.palette.black4E,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  TextPrimaryLevel: {
+    fontSize: 14,
+    color: colors.palette.black54,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  CardContainer: {
+    flexDirection: 'row',
+    backgroundColor: colors.palette.white,
+    borderRadius: 6,
+    marginBottom: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 20,
+  } as ViewStyle,
+
+  PrizeIcon: {
+    width: 16,
+    height: 16,
+    marginRight: 5,
+  },
+
+  Points: {
+    alignSelf: 'center',
+    top: 110,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 16,
+    textAlign: 'center',
+    lineHeight: 23,
+  } as TextStyle,
+
+  PointsText: {
+    alignSelf: 'center',
+    top: 110,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 10,
+    textAlign: 'center',
+    lineHeight: 15,
+  } as TextStyle,
+
+  PrizeText: {
+    position: 'absolute',
+    alignSelf: 'center',
+    top: 60,
+    color: colors.palette.white,
+    fontSize: 14,
+    textAlign: 'right',
+    lineHeight: 20,
+  } as TextStyle,
+
+  TopWinnerView: {
+    flex: 1,
+    flexDirection: 'row',
+    marginTop: 14,
+    marginHorizontal: 5,
+  } as ViewStyle,
+
+  WinnerName: {
+    fontSize: 14,
+    textAlign: 'center',
+    lineHeight: 20,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  BadgeView: {
+    flex: 1,
+    marginTop: 6
+  } as ViewStyle,
+
+  Badge: {
+    position: 'absolute',
+    alignSelf: 'center'
+  } as ViewStyle,
+
+  BadgeInnerView: {
+    flex: 1,
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    top: 40
+  } as ViewStyle,
+
+  BadgeTopWinner: {
+    flex: 1,
+    alignSelf: 'flex-start',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TournamentFilterText: {
+    fontSize: 12,
+    textAlign: 'left',
+    lineHeight: 17,
+    color: colors.palette.blue04
+  } as TextStyle,
+
+  ActiveTournamentFilterText: {
+    fontSize: 12,
+    textAlign: 'left',
+    lineHeight: 17,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  TournamentFilterView: {
+    flex: 1,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: colors.palette.blue04,
+    borderRadius: 100,
+    marginLeft: 10,
+    marginVertical: 8,
+  } as ViewStyle,
+
+  ActiveTournamentFilterView: {
+    flex: 1,
+    padding: 10,
+    backgroundColor: colors.palette.blue04,
+    borderRadius: 100,
+    marginLeft: 10,
+    marginVertical: 8,
+  } as ViewStyle,
+
+  WinnerTopContainer: {
+    flex: 0.7
+  } as ViewStyle,
+
+})

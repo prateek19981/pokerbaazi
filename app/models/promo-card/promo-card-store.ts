@@ -4,6 +4,7 @@ import { PromoCard } from './promo-card'
 
 import { Api } from '../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+
 const PROMO_CARD_IN_ONE_PAGE = 3
 const CURRENT_PAGE_NUMBER = 0
 
@@ -22,17 +23,37 @@ const PromoCardStore = types
   .actions((self) => {
 
     const updatePromoCards = (promoCardsData) => {
-      console.log(promoCardsData)
+      // console.log(promoCardsData)
+      const data = { ...promoCardsData }
+      delete data.status
+      console.log('promocards', data)
       self.numberOfPages = Math.ceil(promoCardsData.length / PROMO_CARD_IN_ONE_PAGE)
       self.currentPage = CURRENT_PAGE_NUMBER
-      self.promoCards = promoCardsData
+      // self.promoCards = promoCardsData
+      // const newData: any = promoCardsData.map((item) => PromoCard.create(item))
+
+      const newData: any = Object.keys(data).map(key => {
+        return PromoCard.create(data[key])
+      })
+      self.promoCards = newData
     }
 
-    const getPromoCodes = flow(function* (screenId: string) {
+    /**
+     * @param withAuth = true, means authorization header will be sent along with request
+     * @default withAuth set to true, by default it will return user specific promo codes
+     * withAuth = false, means get all promo codes irrespective of logged in user
+     * */
+    const getPromoCodes = flow(function* (screenId: string, codeType: string, withAuth = false) {
       try {
+        const payload = {
+          params: [
+            { key: 'code_type', value: codeType },
+          ],
+          withAuth: withAuth,
+        }
         self.isPromoCodesLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
-        const data = yield Api.getPromoCards()
+        const data = yield Api.getPromoCards(payload)
         updatePromoCards(data.msg)
         self.isPromoCodesLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
@@ -58,7 +79,11 @@ const PromoCardStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
         self.isAllPromoCodesLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getAllPromoCodesFailed' })
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.getAllPromoCodesFailed',
+        })
         // console.log('account-api-invokes.getAllPromoCodes.failed')
       }
     })
@@ -90,7 +115,14 @@ const PromoCardStore = types
       self.snackbars.delete(id)
     }
 
-    return { getPromoCodes, getAllPromoCodes, updateAppliedPromoCode, updateCurrentPageNumber, clearRequests, removeRequest }
+    return {
+      getPromoCodes,
+      getAllPromoCodes,
+      updateAppliedPromoCode,
+      updateCurrentPageNumber,
+      clearRequests,
+      removeRequest,
+    }
   })
 
 export default PromoCardStore

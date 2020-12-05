@@ -8,6 +8,8 @@ import { useNavigation } from '@react-navigation/native'
 import { BetterInput, CardView } from '../../components'
 import { colors, Icon } from '@theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '@models'
 
 export interface LobbyAddCashScreenProps {
   route
@@ -15,13 +17,14 @@ export interface LobbyAddCashScreenProps {
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 
-export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = ({ route }) => {
+export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = observer(({ route }) => {
   const [value, onChangeText] = useState('')
   const [defaultValue, pushDefaultValue] = useState('')
   const [couponApplied, setCoupon] = useState(true)
   const navigation = useNavigation()
   const goBackRoute = route.params?.goBackRoute
-
+  const store = useStores()
+  const { appliedDepositCode, updateAppliedDepositCode } = store.PaymentStore
   const onBackButtonPress = () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute)
@@ -40,7 +43,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             containerStyle={styles.BetterInputContainer}
             placeholderY={22}
             maxLength={5}
-            placeholder="Amount"
+            placeholder='Amount'
             value={value.replace(/\s/g, '')}
             returnKeyType={'done'}
             autoFocus
@@ -55,11 +58,11 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             defaultValue={defaultValue}
             keyboardType={'number-pad'}
             rightIcon={
-              couponApplied ? (
+              appliedDepositCode ? (
                 <View style={styles.CouponView}>
-                  <Text style={styles.CouponCodeText}>WELCOME100</Text>
-                  <TouchableOpacity onPress={() => setCoupon(false)} style={styles.CrossButtonView}>
-                    <Icon name={'header-cross-filled'} size={14} color={colors.palette.blue04}/>
+                  <Text style={styles.CouponCodeText}>{appliedDepositCode}</Text>
+                  <TouchableOpacity onPress={() => updateAppliedDepositCode('')} style={styles.CrossButtonView}>
+                    <Icon name={'header-cross-filled'} size={14} color={colors.palette.blue04} />
                   </TouchableOpacity>
                 </View>
               ) : null
@@ -67,7 +70,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           />
         </View>
 
-        <View style={styles.SeparatorView}/>
+        <View style={styles.SeparatorView} />
 
         <View style={styles.AddDefaultMoneyContainer}>
           <TouchableOpacity
@@ -133,14 +136,14 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToOffers}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <OfferIcon style={styles.ButtonIconPosition}/>
+            <OfferIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>Offers & Promotions</Text>
               <Text style={styles.OtherGreySubText}>View latest offers and promotions</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow}/>
+            <View style={styles.Arrow} />
           </View>
         </View>
       </CardView>
@@ -153,14 +156,14 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <LockIcon style={styles.CardIconOffset}/>
+            <LockIcon style={styles.CardIconOffset} />
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>Responsible Gaming</Text>
               <Text style={styles.OtherGreySubText}>Responsible Gaming</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
-            <View style={styles.Arrow}/>
+            <View style={styles.Arrow} />
           </View>
         </View>
       </CardView>
@@ -169,7 +172,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Add Cash'} onBackButtonPress={onBackButtonPress}/>
+      <ScreenHeader title={'Add Cash'} onBackButtonPress={onBackButtonPress} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         // keyboardVerticalOffset={64}
@@ -203,9 +206,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           </CardView>
           {offersAndPromotionsCard()}
           {/* {responsibleGamingCard()} */}
-          <View style={styles.PaddingBottom}/>
+          <View style={styles.PaddingBottom} />
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
   )
-}
+})
