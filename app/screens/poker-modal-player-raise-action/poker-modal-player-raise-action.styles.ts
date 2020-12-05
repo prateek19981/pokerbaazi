@@ -78,13 +78,14 @@ export const styles = StyleSheet.create({
 
   SliderButtonContainer: {
     position: 'absolute',
-    top: '20%',
-    transform: [{ translateX: -62, }],
+    top: '40%',
+    left: Device.windowWidth - (Device.isIOS ? 179 : 177),
     borderColor: colors.palette.grey4F,
     borderTopStartRadius: 8,
     borderBottomStartRadius: 8,
     borderWidth: 2,
     borderEndWidth: 0,
+    zIndex: 101
   },
 
   SliderButton: {

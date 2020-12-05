@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
-import { Animated, TouchableWithoutFeedback, View } from 'react-native'
+import { Animated, StyleSheet, Text, TouchableWithoutFeedback, TouchableOpacity, View, Pressable } from 'react-native'
 import { colors } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-player-raise-action.styles'
@@ -53,21 +53,14 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
       const onChangeText = (value) => {
 
-        // if (value.includes() !== 'All In') {
         value = value.replace(/[^0-9]/g, '')
         value = value ? parseInt(value) : ''
-        // }
 
         if (value && (value > maxRaiseValue || value === 'All In')) {
           table.setRaiseValue(maxRaiseValue)
         } else {
           table.setRaiseValue(value)
         }
-
-        // const value = +text
-        // if (value >= table.minRaiseValue && value <= maxRaiseValue) {
-        //   table.setRaiseValue(+text)
-        // }
       }
 
       const onSliderValueChange = (value) => {
@@ -87,7 +80,28 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           inOutAnimation={'fade'}
           backdropColor={colors.transparent}
         >
-          <TouchableWithoutFeedback onPress={onCloseModal} >
+          <View style={styles.SliderButtonContainer}>
+            <Button
+              TouchableComponent={TouchableOpacity}
+              activeOpacity={1}
+              title="+"
+              containerStyle={{ borderRadius: 0 }}
+              buttonStyle={styles.SliderButton}
+              titleStyle={styles.SliderButtonText}
+              onPress={table.onSliderIncrease}
+            />
+            <View style={styles.DividerContainer} />
+            <Button
+              TouchableComponent={TouchableOpacity}
+              activeOpacity={1}
+              title="-"
+              containerStyle={{ borderRadius: 0 }}
+              buttonStyle={styles.SliderButton}
+              titleStyle={styles.SliderButtonText}
+              onPress={table.onSliderDecrease}
+            />
+          </View>
+          <TouchableWithoutFeedback onPress={onCloseModal}>
             <View style={styles.Container}>
               <View style={styles.ButtonContainer}>
                 <View style={styles.RaiseMultipleContainer}>
@@ -135,23 +149,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                         onValueChange={onSliderValueChange}
                         debounceDelay={16}
                       />
-                      <View style={styles.SliderButtonContainer}>
-                        <Button
-                          title="+"
-                          containerStyle={{ borderRadius: 0 }}
-                          buttonStyle={styles.SliderButton}
-                          titleStyle={styles.SliderButtonText}
-                          onPress={table.onSliderIncrease}
-                        />
-                        <View style={styles.DividerContainer} />
-                        <Button
-                          title="-"
-                          containerStyle={{ borderRadius: 0 }}
-                          buttonStyle={styles.SliderButton}
-                          titleStyle={styles.SliderButtonText}
-                          onPress={table.onSliderDecrease}
-                        />
-                      </View>
                     </View>
                   </TouchableWithoutFeedback>
                   <Button
