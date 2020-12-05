@@ -1,0 +1,114 @@
+import { types, flow } from 'mobx-state-tree'
+
+import { Api } from '../../services/account-api/network/api'
+import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { setAuthToken } from '../../services/account-api/utils'
+import { ChangePasswordResponse, AuthType } from '../../services/account-api/network/api-types'
+import { useStores } from '@models'
+
+const ChangePasswordStore = types
+  .model('ChangePasswordStore', {
+    /* uuid: types.string,
+    password: types.string,
+    authType: types.string,
+    authToken: types.string,
+    firebaseId: types.string,
+    fingerprintId: types.string,
+    os: types.string,
+    browserName: types.string,
+    branchFingerprintId: types.string,
+    screenSize: types.string, */
+    passwordStatus: types.number,
+    snackbars: types.map(SnackbarModel),
+    dialogs: types.map(DialogModel),
+  })
+  .volatile(() => ({
+    isLoading: false,
+  }))
+  .actions((self) => {
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
+    }
+
+    const hideDialog = (screenId: string) => {
+      self.dialogs.delete(screenId)
+    }
+    const updatePasswordStatus = (status) => {
+      self.passwordStatus = status
+    }
+    const updatePassword = (result) => {
+      // self.withdrawableAmount = balances.real.withdrawable
+    }
+    const getPasswordStatus = flow(function* (screenId: string) {
+      try {
+        self.isLoading = true
+        const resData = yield Api.getChangePasswordStatus()
+        self.passwordStatus = resData.msg.data.status
+      } catch (error) {
+        self.isLoading = false
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.changePasswordStatusFailed',
+        })
+        // console.log('account-api-invokes.getCashierBalances.failed')
+      }
+    })
+
+    const changePassword = flow(function* (screenId: string, payload) {
+      try {
+        self.isLoading = true
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        const reqParams = {
+          ...payload,
+          // uuid: 'workfromhome24',
+          'auth_type': AuthType.Password,
+          'fingerprint_id': 'jfdfldfjwor979809u',
+          'branch_fingerprint_id': 'fdkfhdkfdkhfkdhfdhfkdf',
+        }
+        const data = yield Api.changePassword(reqParams)
+        self.isLoading = false
+        if (data.msg) {
+          // updatePassword(data.msg.data)
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.SUCCESS,
+            error: 'accountApi.changePasswordSuccess',
+          })
+        } else {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.changePasswordFailed',
+          })
+        }
+      } catch (error) {
+        self.isLoading = false
+        if (error.code === 422036) {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.changePasswordInvalidCurrentPassword',
+          })
+        } else {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.changePasswordFailed',
+          })
+        }
+        // console.log('account-api-invokes.getCashierBalances.failed')
+      }
+    })
+
+    const clearRequests = () => {
+      self.snackbars.clear()
+    }
+
+    const removeRequest = (id: string) => {
+      self.snackbars.delete(id)
+    }
+
+    return { changePassword, getPasswordStatus, clearRequests, removeRequest, showDialog, hideDialog }
+  })
+export default ChangePasswordStore

@@ -45,6 +45,10 @@
     "cashLimitHeader": "Cash Limits",
     "cashLimitMessage": "Cash limit caontains the maximum cash you can bet",
     "ofcLimitHeader": "OFC Limits",
-    "ofcLimitMessage": "OFC limits contains the maximum stake on which can play"
+    "ofcLimitMessage": "OFC limits contains the maximum stake on which can play",
+    "changePasswordSuccess": "Password Successfully Updated",
+    "changePasswordFailed": "Password Updation Failed",
+    "changePasswordInvalidCurrentPassword": "Invalid current password",
+    "changePasswordStatusFailed": "Password doesnot exist"
   }
 }

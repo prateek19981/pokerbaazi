@@ -92,7 +92,7 @@ export type ChangePasswordRequest = {
   screen_size?: string;
 };
 
-export type ChangePasswordResponse = { kind: ApiConstants.API_TYPE_OK; status: '' };
+export type ChangePasswordResponse = { kind: ApiConstants.API_TYPE_OK; msg: {} };
 
 export type UserCrendentialsResponse = {
   kind: ApiConstants.API_TYPE_OK;

@@ -13,17 +13,17 @@ export class ChangePassword implements BaseApiHandler {
    * @param data
    */
   async invoke(payload: ChangePasswordRequest): Promise<ChangePasswordResponse> {
-    console.info('Change Password Request: ', payload)
-    const response = await ApiService.getInstance().post(
+    const response = await ApiService.getInstance().put(
       API_PATH.RETRIEVE_CHANGE_PASSWORD,
       payload,
       API_ENDPOINTS.PB_API_ENDPOINT,
+      this.transformResponse
     )
     const { data = {}, kind = '' } = response
-    if (kind === API_OK) {
-      return { kind, status: data.status }
-    } else {
-      throw new Error(response)
-    }
+    return { kind, msg: data }
+  }
+
+  transformResponse = ({ response }) => {
+    return response
   }
 }

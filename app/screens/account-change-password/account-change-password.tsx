@@ -1,15 +1,18 @@
 import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { BetterInput, CardView, ScreenHeader } from '../../components'
+import { BetterInput, CardView, ScreenHeader, useToaster } from '../../components'
 import { styles } from './account-change-password.styles'
 import { colors, fonts } from '@theme'
 import { validate } from '@utils'
+import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 export interface AccountChangePasswordProps {}
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const CODE_LENGTH = { min: 10, max: 10 }
+const ScreenID = 'ChangePassword'
 
 /**
  * regex expression for checking the password:
@@ -77,9 +80,8 @@ const passwordEqualityConstraints = {
   },
 }
 
-export const AccountChangePassword: React.FunctionComponent<AccountChangePasswordProps> = () => {
+export const AccountChangePassword: React.FunctionComponent<AccountChangePasswordProps> = observer(() => {
   const navigation = useNavigation()
-
   /**
    * password validation rules
    */
@@ -115,6 +117,10 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
       flag: false,
     },
   ]
+  const rootStore = useStores()
+  useToaster(ScreenID, rootStore.ChangePasswordStore)
+  const { getPasswordStatus, changePassword, passwordStatus } = rootStore.ChangePasswordStore
+  const { userNickname } = rootStore.AuthDetails
 
   const [passwordState, setPasswordState] = useState(PasswordValidationRules)
   const [passwordStrength, setPasswordStrength] = useState(false)
@@ -124,6 +130,10 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
   const [errorMsgForCurrentPassword, setErrorMsgForCurrentPassword] = useState('')
   const [errorMsgForNewPassword, setErrorMsgForNewPassword] = useState('')
   const [errorMsgForConfirmPassword, setErrorMsgForConfirmPassword] = useState('')
+
+  useEffect(() => {
+    getPasswordStatus(ScreenID)
+  }, [])
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -140,13 +150,19 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
         setPasswordStrength(false)
       } else {
         // Call to API
-        passwordState.forEach(val => {
+        /* passwordState.forEach(val => {
           if (val.flag) {
             setPasswordStrength(false)
           } else {
             setPasswordStrength(true)
           }
-        })
+        }) */
+        const payload = {
+          'password': newPassword,
+          'auth_token': currentPassword,
+          'uuid': userNickname
+        }
+        changePassword(ScreenID, payload)
       }
     }
   }
@@ -184,83 +200,86 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
         style={styles.KeyboardView}
       >
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-          <CardView style={styles.Form}>
-            <View style={styles.mv14}>
+          {passwordStatus
+            ? (<CardView style={styles.Form}>
+              <View style={styles.mv14}>
+                <BetterInput
+                  placeholder={'Current Password'}
+                  value={currentPassword}
+                  maxLength={CODE_LENGTH.max}
+                  returnKeyType={'next'}
+                  secureTextEntry={true}
+                  isError={errorMsgForCurrentPassword}
+                  errorText={errorMsgForCurrentPassword}
+                  onChangeText={handleCurrentPasswordChange}
+                  onSubmitEditing={() => {}}
+                  rightIcon={false}
+                />
+              </View>
               <BetterInput
-                placeholder={'Current Password'}
-                value={currentPassword}
-                maxLength={CODE_LENGTH.max}
+                placeholder={'New Password'}
+                keyboardType={'email-address'}
+                value={newPassword}
                 returnKeyType={'next'}
                 secureTextEntry={true}
-                isError={errorMsgForCurrentPassword}
-                errorText={errorMsgForCurrentPassword}
-                onChangeText={handleCurrentPasswordChange}
+                isError={errorMsgForNewPassword}
+                errorText={errorMsgForNewPassword}
+                onChangeText={handleNewPasswordChange}
                 onSubmitEditing={() => {}}
                 rightIcon={false}
               />
-            </View>
-            <BetterInput
-              placeholder={'New Password'}
-              keyboardType={'email-address'}
-              value={newPassword}
-              returnKeyType={'next'}
-              secureTextEntry={true}
-              isError={errorMsgForNewPassword}
-              errorText={errorMsgForNewPassword}
-              onChangeText={handleNewPasswordChange}
-              onSubmitEditing={() => {}}
-              rightIcon={false}
-            />
-            {passwordStrength ? (
-              <Text style={styles.PasswordStrength}>Password must quailfy the criteria specified.</Text>
-            ) : null}
-            <View style={styles.mv14}>
-              <BetterInput
-                placeholder={'Confirm New Password'}
-                value={confirmPassword}
-                returnKeyType={'done'}
-                secureTextEntry={true}
-                isError={errorMsgForConfirmPassword}
-                errorText={errorMsgForConfirmPassword}
-                onChangeText={handleConfirmPasswordChange}
-                onSubmitEditing={() => {}}
-                rightIcon={false}
-              />
-            </View>
-            <View style={styles.ContainerPasswordStrenght}>
-              {passwordState.map(item => {
-                return (
-                  <View key={item.header}>
-                    <Text
-                      style={[
-                        styles.ContentPasswordHeader,
-                        { color: item.flag ? colors.palette.cyan0F : colors.palette.greyA2 },
-                      ]}
-                    >
-                      {item.symbol}
-                    </Text>
-                    <Text
-                      style={[
-                        styles.ContentPasswordSymbol,
-                        { color: item.flag ? colors.palette.cyan0F : colors.palette.greyA2 },
-                      ]}
-                    >
-                      {item.header}
-                    </Text>
-                  </View>
-                )
-              })}
-            </View>
-            <TouchableOpacity
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
-              style={styles.RegistrationButton}
-              onPress={onSubmit}
-            >
-              <Text style={styles.RegisterButtonText}>CHANGE PASSWORD</Text>
-            </TouchableOpacity>
-          </CardView>
+              {passwordStrength ? (
+                <Text style={styles.PasswordStrength}>Password must quailfy the criteria specified.</Text>
+              ) : null}
+              <View style={styles.mv14}>
+                <BetterInput
+                  placeholder={'Confirm New Password'}
+                  value={confirmPassword}
+                  returnKeyType={'done'}
+                  secureTextEntry={true}
+                  isError={errorMsgForConfirmPassword}
+                  errorText={errorMsgForConfirmPassword}
+                  onChangeText={handleConfirmPasswordChange}
+                  onSubmitEditing={() => {}}
+                  rightIcon={false}
+                />
+              </View>
+              <View style={styles.ContainerPasswordStrenght}>
+                {passwordState.map(item => {
+                  return (
+                    <View key={item.header}>
+                      <Text
+                        style={[
+                          styles.ContentPasswordHeader,
+                          { color: item.flag ? colors.palette.cyan0F : colors.palette.greyA2 },
+                        ]}
+                      >
+                        {item.symbol}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.ContentPasswordSymbol,
+                          { color: item.flag ? colors.palette.cyan0F : colors.palette.greyA2 },
+                        ]}
+                      >
+                        {item.header}
+                      </Text>
+                    </View>
+                  )
+                })}
+              </View>
+              <TouchableOpacity
+                activeOpacity={BUTTON_ACTIVE_OPACITY}
+                style={styles.RegistrationButton}
+                onPress={onSubmit}
+              >
+                <Text style={styles.RegisterButtonText}>CHANGE PASSWORD</Text>
+              </TouchableOpacity>
+            </CardView>) : (<View>
+              <Text style={styles.PasswordFailureText}>You cannot change your password as you have a password-less account. You can login to your account via your phone number/OTP or using social login if you have enabled it</Text>
+            </View>)}
         </ScrollView>
       </KeyboardAvoidingView>
     </>
   )
-}
+})

@@ -1,6 +1,7 @@
 import * as Types from './api-types'
 
 import { ChangePassword } from '../api-invokes/change-password'
+import { ChangePasswordStatus } from '../api-invokes/change-password-status'
 import { CreateUser } from '../api-invokes/create-user'
 import { GetAllPromoCards } from '../api-invokes/get-all-promo-cards'
 import { GetBaaziRewards } from '../api-invokes/get-baazi-rewards'
@@ -329,6 +330,13 @@ export class Api {
    */
   static async changePassword(payload: Types.ChangePasswordRequest) {
     return new ChangePassword().invoke(payload)
+  }
+
+  /**
+   * Change Password Status of the user
+   */
+  static async getChangePasswordStatus() {
+    return new ChangePasswordStatus().invoke()
   }
 
   /**

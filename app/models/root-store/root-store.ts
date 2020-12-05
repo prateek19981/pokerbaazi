@@ -44,6 +44,8 @@ import { LeaderBoardStoreData } from '../leaderboard/leaderboard-data'
 import { WithdrawModel } from '../withdraw'
 import { WithdrawData } from '../withdraw/withdraw-data'
 import ToasterStore from '../toaster/toaster-store'
+import ChangePasswordModel from '../change-password/change-password'
+import { ChangePasswordData } from '../change-password/change-password-data'
 
 const rootStoreProps = {
   BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
@@ -73,6 +75,7 @@ const rootStoreProps = {
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   NavigationState: types.frozen({ state: null }),
   ToasterStore: types.optional(ToasterStore, {}),
+  ChangePasswordStore: types.optional(ChangePasswordModel, ChangePasswordData),
 }
 
 const rootStoreVolatileProps = (self) => ({

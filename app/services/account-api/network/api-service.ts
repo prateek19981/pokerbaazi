@@ -88,7 +88,6 @@ class ApiService {
    * @memberof ApiService
    */
   successHandler = (response) => {
-    // console.log("SuccessHandler", response)
     let { data, statusText } = response
 
     /**
@@ -214,13 +213,14 @@ class ApiService {
    * PUT request method
    * @memberof ApiService
    */
-  put = async (apiPath: string, payload: Record<string, any>, baseURL?: string) => {
+  put = async (apiPath: string, payload: Record<string, any>, baseURL?: string, transformResponse?: Function) => {
     return await this.axiosClient
       .put(apiPath, JSON.stringify(payload), {
         baseURL,
         headers: this.axiosClient.defaults.headers.common,
+        transformResponse: (res) => (responseTransformer(res, transformResponse)),
         /*
-          validateStatus returns the response in case of error
+         validateStatus returns the response in case of error
         */
         validateStatus: () => {
           return true

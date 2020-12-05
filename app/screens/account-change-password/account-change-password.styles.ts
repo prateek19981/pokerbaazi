@@ -46,6 +46,15 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 50,
   } as TextStyle,
+
+  PasswordFailureText: {
+    fontSize: 12,
+    color: colors.palette.grey9E,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+    padding: 10
+  } as TextStyle,
+
   KeyboardView: {
     flex: 1,
   },

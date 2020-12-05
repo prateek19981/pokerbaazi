@@ -56,6 +56,7 @@ export const API_PATH = {
   LOCKED_AMOUNT: '/user/locked-amount-breakup',
   TICKET_OFFERS_PATH: '/user/tickets',
   RETRIEVE_PAYMENT_GATEWAY: '/user/payment/gateway',
+  RETRIEVE_CHANGE_PASSWORD_STATUS: 'user/password-status'
 }
 
 // Axios config
