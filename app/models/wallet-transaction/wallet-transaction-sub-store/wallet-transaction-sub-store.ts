@@ -30,7 +30,7 @@ const TransactionSubTypes = types
       self.offset = WALLET_TRANSACTION_CONSTANTS.DEFAULT_OFFSET
     }
 
-    const showDialog = (screenId: string, status: string, header?: string, message?: string) => {
+    const showDialog = (screenId: string, status: DialogStateEnum, header?: string, message?: string) => {
       self.dialogs.put({ id: screenId, status, header, message })
     }
 
@@ -42,22 +42,23 @@ const TransactionSubTypes = types
     const getTransformedData = (list = []) => {
       const dataList: Array<TransactionDataType> = []
       list.forEach((item) => {
-        /* eslint-disable */
         const {
           amount = '',
           balance = '',
           date = '',
           status = '',
-          sub_type = '',
-          txn_id = '',
+          sub_type: subType,
+          txn_id: transId,
+          deposit_code: depositCode
         } = item
         const formattedQuestion: TransactionDataType = {
           amount: JSON.parse(amount),
           balance: JSON.parse(balance),
           date,
           status,
-          subType: sub_type,
-          transId: txn_id,
+          subType,
+          transId,
+          depositCode
         }
         dataList.push(formattedQuestion)
       })
@@ -75,6 +76,15 @@ const TransactionSubTypes = types
 
     const updateOffset = (offset: number) => {
       self.offset = self.offset + offset
+    }
+
+    // make account-api-invokes call with different offset and limit
+    const updateTransaData = (data) => {
+      self.transData.push(...data.map((item) => TransactionData.create(item)))
+    }
+
+    const updateTotalPages = (totalPages) => {
+      self.totalPages = totalPages
     }
 
     const fetchData = flow(function* (screenId: string, transactionType, offset) {
@@ -106,21 +116,12 @@ const TransactionSubTypes = types
       }
     })
 
-    // make account-api-invokes call with different offset and limit
-    const updateTransaData = (data) => {
-      self.transData.push(...data.map((item) => TransactionData.create(item)))
-    }
-
-    const updateTotalPages = (totalPages) => {
-      self.totalPages = totalPages
-    }
-
     // revert transaction account-api-invokes call
     const revertTransaction = flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number) {
       const payload = {
-        txn_id: transactionId,
-        otp: otp,
-        type: 'cash',
+        'txn_id': transactionId,
+        'otp': otp,
+        'type': 'cash',
       }
       self.isRevertWalletTransactionLoading = true
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
@@ -149,7 +150,7 @@ const TransactionSubTypes = types
       self.snackbars.delete(id)
     }
 
-    return {fetchData, revertTransaction, reset, resetOffset, clearRequests, removeRequest}
+    return { fetchData, revertTransaction, reset, resetOffset, clearRequests, removeRequest }
   })
 
 export default TransactionSubTypes

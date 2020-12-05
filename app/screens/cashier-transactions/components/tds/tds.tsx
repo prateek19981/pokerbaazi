@@ -28,7 +28,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
 
   useEffect(() => {
     if (isFocused) {
-      setSelectedIndex('Tds.setSelectedIndex', 3)
+      setSelectedIndex('Tds.setSelectedIndex', 1)
     }
   }, [isFocused])
 
@@ -36,18 +36,18 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
     const statusColor = item.status === 'In-Process' ? 'yellow00' : item.status === 'Approved' ? 'green22' : 'brown73'
     return (
       <CardView key={item.transId} style={[styles.CardContainer, index === 0 && { marginTop: 7 }]}>
-        <View style={styles.textContainer}>
-          <Text style={styles.leftText}>{item.transId}</Text>
-          <Text style={styles.rightText}>{item.date}</Text>
+        <View style={styles.TextContainer}>
+          <Text style={styles.LeftText}>{item.transId}</Text>
+          <Text style={styles.RightText}>{item.date}</Text>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <Text style={styles.leftText}>TDS</Text>
+            <Text style={styles.LeftText}>TDS</Text>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
           <View style={styles.Content}>
-            <Text style={[styles.rightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
-            <Text style={styles.rightText}>Withdrawal Amount: {'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
+            <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
+            <Text style={styles.RightText}>Withdrawal Amount: {'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
           </View>
         </View>
       </CardView>
@@ -69,6 +69,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
       )}
       <FlatList
         keyExtractor={(item) => (item.transId)}
+        // keyExtractor={(item, index) => `${item.transId}${+Math.random()}`}
         data={transData}
         renderItem={renderItem}
         onEndReached={onEndReached}

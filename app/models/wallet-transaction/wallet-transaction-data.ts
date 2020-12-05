@@ -37,69 +37,8 @@ export const WalletTransactionStoreData = {
       transKey: 'walletTransactionsStore.headerTab.real',
     },
     {
-      apiKey: 'commission',
-      id: 1,
-      selectedIndex: 0,
-      transactionSubTypes: [
-        {
-          apiKey: 'all',
-          id: 0,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.allTransactions',
-        },
-        {
-          apiKey: 'withdrawals',
-          id: 1,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.withdrawals',
-        },
-        {
-          apiKey: 'transfer',
-          id: 2,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.transfer',
-        },
-      ],
-      transKey: 'walletTransactionsStore.headerTab.commission',
-    },
-    {
-      apiKey: 'reward',
-      id: 2,
-      selectedIndex: 0,
-      transactionSubTypes: [
-        {
-          apiKey: 'lrp',
-          id: 0,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.lrp',
-        },
-        {
-          apiKey: 'cashback',
-          id: 1,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.cashback',
-        },
-      ],
-      transKey: 'walletTransactionsStore.headerTab.rewards',
-    },
-    {
       apiKey: 'tds',
-      id: 3,
+      id: 1,
       selectedIndex: 0,
       transactionSubTypes: [
         {
@@ -125,7 +64,7 @@ export const WalletTransactionStoreData = {
     },
     {
       apiKey: 'bonus',
-      id: 4,
+      id: 2,
       selectedIndex: 0,
       transactionSubTypes: [
         {
@@ -148,6 +87,6 @@ export const WalletTransactionStoreData = {
         },
       ],
       transKey: 'walletTransactionsStore.headerTab.bonus',
-    },
+    }
   ],
 }

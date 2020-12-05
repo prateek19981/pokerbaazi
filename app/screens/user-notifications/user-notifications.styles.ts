@@ -1,0 +1,73 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+
+export const styles = StyleSheet.create({
+  Container: {
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 20,
+  } as ViewStyle,
+
+  TopContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    paddingVertical: 8,
+    borderBottomEndRadius: 8,
+    borderBottomStartRadius: 8,
+    borderBottomWidth: 1,
+    borderColor: colors.palette.greyEB,
+  } as ViewStyle,
+
+  NotificationHeader: {
+    flex: 1,
+    flexDirection: 'row',
+    paddingHorizontal: 8,
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  NotificationHeaderText: {
+    color: colors.palette.greyFC,
+    textAlign: 'left',
+    fontSize: 12,
+    lineHeight: 17,
+  } as TextStyle,
+
+  DateTimeHeader: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  DateText: {
+    color: colors.palette.greyB3,
+    fontSize: 10,
+    lineHeight: 15,
+    textAlign: 'right',
+    marginRight: 6,
+  } as TextStyle,
+
+  TimeHeaderText: {
+    color: colors.palette.greyB3,
+    fontSize: 10,
+    lineHeight: 15,
+    paddingLeft: 2
+  } as TextStyle,
+
+  NotificationDetailText: {
+    color: colors.palette.grey9B,
+    fontSize: 10,
+    lineHeight: 15,
+    textAlign: 'left',
+  } as TextStyle,
+
+  NotificationBody: {
+    flexDirection: 'column',
+    marginLeft: 8,
+    backgroundColor: colors.palette.white,
+    borderRadius: 8,
+    paddingVertical: 16,
+  } as ViewStyle,
+
+  NotificationBodyContainer: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+  } as ViewStyle,
+})

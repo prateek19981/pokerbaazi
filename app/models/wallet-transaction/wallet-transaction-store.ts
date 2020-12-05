@@ -42,6 +42,9 @@ const WalletTransaction = types
         .getSelectedSubTransactionType()
         .fetchData(screenId, type, WALLET_TRANSACTION_CONSTANTS.DEFAULT_OFFSET)
     },
+    updateSelectedIndex(screenId: string, index: number) {
+      index <= 4 ? (self.selectedIndex = index) : (self.selectedIndex = 0)
+    },
   }))
 
 export default WalletTransaction

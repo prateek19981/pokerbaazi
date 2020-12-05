@@ -16,7 +16,6 @@ export class GetWalletTransaction implements BaseApiHandler {
       `${API_PATH.RETRIEVE_WALLET_TRANSACTION}?${queryString}`,
       API_ENDPOINTS.PB_API_ENDPOINT,
     )
-
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {
       return { kind, msg: data }

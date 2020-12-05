@@ -129,7 +129,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(p
   }, [isFocused])
 
   const otpRequest = () => {
-    requestOtp(ScreenID)
+    requestOtp(ScreenID, personalInformation.mobile)
   }
 
   const onRevert = (transId) => {
@@ -179,7 +179,8 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(p
         </View>
       )}
       <FlatList
-        keyExtractor={(item, index) => `${item.transId}${+new Date()}`}
+        keyExtractor={(item) => (item.transId)}
+        // keyExtractor={(item, index) => `${item.transId}${+new Date()}`}
         data={transData}
         renderItem={renderItem}
         onEndReached={onEndReached}

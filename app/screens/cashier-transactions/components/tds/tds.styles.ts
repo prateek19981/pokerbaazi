@@ -11,12 +11,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LoaderContainer: {
-    position: 'absolute',
+    ...StyleSheet.absoluteFillObject,
     zIndex: 9,
-    left: 0,
-    right: 0,
-    top: 0,
-    bottom: 0,
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
@@ -25,10 +21,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     width: '100%',
     justifyContent: 'space-between'
-  },
+  } as ViewStyle,
   Row: {
     flexDirection: 'row',
-  },
+  } as ViewStyle,
   ButtonContainer: {
     marginLeft: 10,
     marginTop: 17,
@@ -49,21 +45,21 @@ export const styles = StyleSheet.create({
     paddingVertical: 12,
     marginTop: 17,
     marginHorizontal: 15
-  },
+  } as ViewStyle,
 
-  leftText: {
+  LeftText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.greyFC
-  },
+  } as TextStyle,
 
-  rightText: {
+  RightText: {
     fontSize: 10,
     fontFamily: fonts.regular,
     color: colors.palette.greyB3
-  },
+  } as TextStyle,
 
-  textContainer: {
+  TextContainer: {
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -71,7 +67,7 @@ export const styles = StyleSheet.create({
     borderBottomColor: colors.palette.greyF0,
     borderBottomWidth: 1,
     paddingBottom: 12
-  },
+  } as ViewStyle,
 
   CardContent: {
     paddingHorizontal: 15,
@@ -81,7 +77,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start'
     // flexDirection: 'row',
     // justifyContent: 'space-between',
-  },
+  } as ViewStyle,
 
   ButtonBorder: {
     borderWidth: 1,
@@ -122,7 +118,7 @@ export const styles = StyleSheet.create({
 
   TableRoundButton: {
     marginLeft: 0,
-  },
+  } as ViewStyle,
 
   CashBalanceValue: {
     flex: 0.5,
@@ -131,8 +127,8 @@ export const styles = StyleSheet.create({
 
   BalanceText: {
     color: colors.palette.black27,
-    fontSize: 18,
-    lineHeight: 22,
+    fontSize: 14,
+    lineHeight: 20,
     fontFamily: fonts.medium,
   } as TextStyle,
 

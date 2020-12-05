@@ -7,6 +7,7 @@ const TransactionData = types.model('TransactionData', {
   status: types.string,
   subType: types.string,
   transId: types.string,
+  depositCode: types.maybeNull(types.string)
 })
 
 export default TransactionData
