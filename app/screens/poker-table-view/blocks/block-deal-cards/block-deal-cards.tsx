@@ -211,6 +211,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       dealing.setValue(0)
       highlightAll.setValue(0)
       seats.forEach(seat => {
+        seat.dim.setValue(0)
         seat.visible.setValue(0)
         seat.open.setValue(0)
         seat.highlight.setValue(0)

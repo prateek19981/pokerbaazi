@@ -3,7 +3,7 @@ import { FunctionComponent, useRef, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 import { translate } from '../../i18n/translate'
-
+import { observer } from 'mobx-react-lite'
 import { IconHeader, InternetError } from '../../components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -52,13 +52,14 @@ const dropDownData = [
   },
 ]
 
-export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
+export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((props) => {
   const [isShowReconnectingLoader] = useState(false)
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
 
-  const { isTimeoutError } = store.HomeCashGamesGroups
+  const groups = store.HomeCashGamesGroups
+  const { isTimeoutError, filterDetails } = store.HomeCashGamesGroups
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -102,14 +103,14 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = () => {
         title={customProps.title}
         showTitleDropDown
       />
-      <FilterButtons filterDetails={store.HomeCashGamesGroups.filterDetails}/>
+      <FilterButtons filterDetails={filterDetails}/>
       <View style={styles.ListContainer}>
         {
           isTimeoutError
             ? (<InternetError connectionStatus={() => {}}/>)
-            : (<List connected={!isShowReconnectingLoader} groups={store.HomeCashGamesGroups}/>)
+            : (<List connected={!isShowReconnectingLoader} groups={groups}/>)
         }
       </View>
     </View>
   )
-}
+})

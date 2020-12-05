@@ -32,6 +32,10 @@ export const initImages = async () => {
     require('../screens/lobby-home/components/main-card/assets/freerolls/freerolls.png'),
     require('../screens/lobby-home/components/main-card/assets/open-face/open-face.png'),
     require('../screens/lobby-home/components/main-card/assets/sit-and-go/sit-and-go.png'),
+    // Icon home-cash-games
+    require('../screens/home-cash-games/components/list-item/assets/cash-games-blinds-icon.png'),
+    require('../screens/home-cash-games/components/list-item/assets/cash-games-players-icon.png'),
+    require('../screens/home-cash-games/components/list-item/assets/cash-games-buy-in-icon.png')
   ]
   await Promise.all(
     loadImages(images)

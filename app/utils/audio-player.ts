@@ -3,6 +3,24 @@ import { Asset } from 'expo-asset'
 import RNSound from 'react-native-sound'
 import { Device } from './device'
 
+const files = {
+  flop: require('../screens/poker-table-view/assets/sound-flop.mp3'),
+  turn: require('../screens/poker-table-view/assets/sound-turn.mp3'),
+  river: require('../screens/poker-table-view/assets/sound-river.mp3'),
+  win: require('../screens/poker-table-view/assets/sound-win.mp3'),
+  check: require('../screens/poker-table-view/assets/sound-check.mp3'),
+  call: require('../screens/poker-table-view/assets/sound-call.wav'),
+  raise: require('../screens/poker-table-view/assets/sound-raise.wav'),
+  fold: require('../screens/poker-table-view/assets/sound-fold.mp3'),
+  betChips: require('../screens/poker-table-view/assets/sound-chip-bet.wav'),
+  collectionChips: require('../screens/poker-table-view/assets/sound-chip-collection.mp3'),
+  playerTurn: require('../screens/poker-table-view/assets/sound-player-turn.mp3'),
+  timeEnding: require('../screens/poker-table-view/assets/sound-time-ending.mp3'),
+  winnerChip: require('../screens/poker-table-view/assets/sound-winner-chip.mp3'),
+  cardsDeal: require('../screens/poker-table-view/assets/sound-cards-deal.wav'),
+  raiseBar: require('../screens/poker-table-view/assets/sound-raise-bar.mp3'),
+}
+
 class Sound {
   adapter: Audio.Sound | RNSound
   playing: boolean
@@ -115,6 +133,10 @@ export const playSound = async (id: string): Promise<Audio.Sound | Sound | void>
       const sound = assets[id] as Sound
       sound.replay()
       return sound
+    } else if (files[id] && Device.isExpo) {
+      const adapter = new Audio.Sound()
+      adapter.loadAsync(files[id], { shouldPlay: true })
+      return adapter
     } else {
       console.error('Audio was not found: ', id)
     }
@@ -125,25 +147,7 @@ export const playSound = async (id: string): Promise<Audio.Sound | Sound | void>
 
 export const initSounds = async () => {
   if (Device.isAndroid && Device.isExpo) return null
-  // console.log('START LOADING SOUNDS ')
-  await loadSounds({
-    flop: require('../screens/poker-table-view/assets/sound-flop.mp3'),
-    turn: require('../screens/poker-table-view/assets/sound-turn.mp3'),
-    river: require('../screens/poker-table-view/assets/sound-river.mp3'),
-    win: require('../screens/poker-table-view/assets/sound-win.mp3'),
-    check: require('../screens/poker-table-view/assets/sound-check.mp3'),
-    call: require('../screens/poker-table-view/assets/sound-call.wav'),
-    raise: require('../screens/poker-table-view/assets/sound-raise.wav'),
-    fold: require('../screens/poker-table-view/assets/sound-fold.mp3'),
-    betChips: require('../screens/poker-table-view/assets/sound-chip-bet.wav'),
-    collectionChips: require('../screens/poker-table-view/assets/sound-chip-collection.mp3'),
-    playerTurn: require('../screens/poker-table-view/assets/sound-player-turn.mp3'),
-    timeEnding: require('../screens/poker-table-view/assets/sound-time-ending.mp3'),
-    winnerChip: require('../screens/poker-table-view/assets/sound-winner-chip.mp3'),
-    cardsDeal: require('../screens/poker-table-view/assets/sound-cards-deal.wav'),
-    raiseBar: require('../screens/poker-table-view/assets/sound-raise-bar.mp3'),
-  })
-  // console.log('FINISHED LOADING SOUNDS')
+  await loadSounds(files)
 }
 
 export const AudioPlayer = {

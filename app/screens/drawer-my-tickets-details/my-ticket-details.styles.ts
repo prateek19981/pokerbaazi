@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
   TicketValue: {
     fontSize: 13,
     fontFamily: fonts.medium,
-    color: colors.palette.black2D,
+    color: colors.palette.black262D,
   } as TextStyle,
 
   TicketStatusContainer: {

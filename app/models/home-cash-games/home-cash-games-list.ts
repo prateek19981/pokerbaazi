@@ -3,6 +3,7 @@ import { HomeCashGamesListItem, HomeCashGamesListItemModel } from './home-cash-g
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 import { LobbyType } from '../constants'
+import { values } from "mobx"
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
@@ -22,8 +23,7 @@ export const HomeCashGamesGroupsListModel = types
         return isAllowed
       })
 
-      self.filterDetails.sortList(filteredListData)
-      return filteredListData
+      return filteredListData.slice()
     },
 
   }))

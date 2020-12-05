@@ -47,7 +47,7 @@ export const palette = {
   black46: '#163646',
   black2F: '#15282F',
   black45: '#283B45',
-  black2D: '#15262D',
+  black262D: '#15262D',
   black2A: '#17512A',
   black90: '#00000090',
   black4E: '#1E414E',

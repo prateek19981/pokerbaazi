@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black45,
     flexDirection: 'row',
     height: 40,
-    backgroundColor: colors.palette.black2D,
+    backgroundColor: colors.palette.black262D,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
