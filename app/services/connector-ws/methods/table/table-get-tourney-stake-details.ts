@@ -13,7 +13,7 @@ function processTourneyStakeDetails(this: TableConnector, response: any) {
 
   if (source.tournamentStakeLevel) {
     const tourneyStakeLevel: any = Object.values(source.tournamentStakeLevel)
-    result.gameTourneyStakeDetails.stakes = tourneyStakeLevel.map(item => ({
+    result.gameTourneyStakeDetails = tourneyStakeLevel.map(item => ({
       level: this.parseInt(item.level),
       levelPeriod: this.parseInt(item.levelPeriod),
       smallBlind: this.parseInt(item.smallBlind),
