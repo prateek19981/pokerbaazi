@@ -9,6 +9,7 @@ function processTourneyStakeDetails(this: TourneyConnector, response: any) {
   result.addonAvailable = this.parseBool(source.addonAvailable)
   result.lateRegAvailable = this.parseBool(source.lateRegAvailabl)
   result.paidPlayers = this.parseInt(source.playersPerTable)
+  result.isAddOnAvailable = this.parseBool(source.addonAvailable)
 
   if (source.tournamentStakeLevel) {
     const tourneyStakeLevel: any = Object.values(source.tournamentStakeLevel)

@@ -100,10 +100,10 @@ export const useGameModals = function(table) {
     hidePostBlinds()
   }).current
 
-  const hideCommonModal = useRef(() => {
+  const hideCommonModal = () => {
     commonModal.current && commonModal.current.hide()
-    table.setTableMessagesDetails()
-  }).current
+    table && table.setTableMessagesDetails()
+  }
 
   const topUpAction = useRef(() => {
     hideCommonModal()

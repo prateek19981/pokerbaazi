@@ -12,11 +12,13 @@ export interface GameTableTournamentHeaderProps {
   nextLevel: string,
   tourneyName: string,
   currentLevel: string,
-  paidPlayers: number,
   entrants: number,
   tourneyStatus: number,
   isBounty: boolean,
   playersEliminated: number,
   bountyCollected: number,
+  addOnCount: number,
 }
+  paidPlayers: number,
+  isAddOnAvailable: boolean,
 }

@@ -70,7 +70,8 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.nextLevel = this.parseInt(mainTourneyDetails.nextLevel)
   data.entrants = this.parseInt(mainTourneyDetails.tournmentRegPlayerCount)
   data.tourneyName = this.parseString(mainTourneyDetails.tournmentName)
-  data.isBounty = this.parseBool(mainTourneyDetails.bountyTournament)
+  data.isBounty = this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament))
+  data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
   data.lateRegAvailable = this.parseBool(source.lateRegAvailable)
 
   mainTourneyDetails.nextLevelIn && (data.nextLevelIn = this.parseInt(mainTourneyDetails.nextLevelIn))

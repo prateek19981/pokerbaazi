@@ -51,13 +51,14 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    marginTop: Device.insetTop
+    marginTop: Device.insetTop,
   } as ViewStyle,
 
   ModalContainer: {
     flex: 1,
     width: Device.screenWidth * 0.8,
-    alignSelf: 'flex-end'
+    alignSelf: 'flex-end',
+    backgroundColor: colors.palette.black11
   } as ViewStyle
 
 })

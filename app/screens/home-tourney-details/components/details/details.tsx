@@ -47,6 +47,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     addonAvailable,
     tourneyStartTime,
     isLoading,
+    isAddOnAvailable,
+    addOnCount,
     parentTourneyDetails = [],
   } = store.HomeTourneysDetails
 
@@ -157,7 +159,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                   <Image source={userIcon} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{entrants}</Text>
                 </View>
-                <Text style={styles.TextMinion}>{reEntries} Re-entries</Text>
+                <Text style={styles.TextMinion}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A Re-buys` : `${(reEntries || '-')} Re-entries`}</Text>
               </View>
             </CardView>
             <CardView style={styles.SecondCardContainer}>
@@ -192,7 +194,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               </View>
               <View style={styles.RowContainer}>
                 <View style={styles.ContainerItemsFlexEnd}>
-                  {rebuyInCount > 0 ? (
+                  {isAddOnAvailable ? (
                     <Text style={styles.TextMinion}>Re-buys</Text>
                   ) : (
                     <Text style={styles.TextMinion}>Re-entries</Text>

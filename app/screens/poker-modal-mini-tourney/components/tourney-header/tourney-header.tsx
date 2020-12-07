@@ -17,7 +17,6 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
     nextLevel,
     prizeAmount,
     entrants,
-    paidPlayers,
     tourneyStatus,
     lateRegAvailable,
     reEntries,
@@ -25,11 +24,14 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
     averageStake,
     smallestStake,
     isBounty,
+    addOnCount,
     // level = 9,
     // ranking = 9,
     playersEliminated = 0,
     bountyCollected = 0,
   } = props.tourneyDetails || { }
+
+  const { paidPlayers, isAddOnAvailable } = props || { }
 
   const formattedCurrentLevel = currentLevel
     ? convertNumberToCommasKLC(currentLevel.split("/")[0], true, false, true) +
@@ -116,8 +118,8 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
                 )}
               </View>
               <View style={styles.EntrantsContainer}>
-                <Text style={styles.InnerHeader}>Re-Entries</Text>
-                <Text style={styles.Contents}>{reEntries || '-'}</Text>
+                <Text style={styles.InnerHeader}>{isAddOnAvailable ? 'Re-buys' : 'Re-entries'}</Text>
+                <Text style={styles.Contents}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A` : (reEntries || '-')}</Text>
               </View>
             </View>
           </View>

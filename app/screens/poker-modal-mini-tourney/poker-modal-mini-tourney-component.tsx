@@ -13,7 +13,7 @@ import { BlindList } from './components/blind-list/blind-list'
 import { CustomisedTabBar } from './components/tab/tab'
 
 export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyProps, ref) => {
-  const { data, stakeDetails, onTablePress } = props
+  const { data, stakeDetails, onTablePress, paidPlayers, isAddOnAvailable } = props
   const store = useStores()
   const unsubscribe = useRef(null)
   const pokerMiniTourneyModalRef = useRef(null)
@@ -63,7 +63,9 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
 
       <View ref={contentRef} style={styles.Container}>
 
-        <TourneyHeader tourneyDetails={tourneyDetails}/>
+        {/* FIXME: Add a blur background in TourneyHeader. */}
+
+        <TourneyHeader tourneyDetails={tourneyDetails} paidPlayers={paidPlayers} isAddOnAvailable={isAddOnAvailable}/>
 
         <View style={styles.BottomContainer}>
           <CustomisedTabBar

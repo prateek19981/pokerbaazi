@@ -34,7 +34,7 @@ export const RankingList: Component<RankingListProps> = memo((props) => {
   return (
     <FlatList
       data={playerEntriesList}
-      keyExtractor={item => item.userName}
+      keyExtractor={(item, index) => item.userName + index}
       renderItem={renderItems}
       ListHeaderComponent={() => <ListHeader />}
       ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}

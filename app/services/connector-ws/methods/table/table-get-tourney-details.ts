@@ -78,8 +78,9 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
     nextLevel: this.parseString(mainTourneyDetails.nextLevel),
     entrants: this.parseInt(mainTourneyDetails.tournmentRegPlayerCount),
     tourneyName: this.parseString(mainTourneyDetails.tournmentName),
-    isBounty: this.parseBool(mainTourneyDetails.bountyTournament),
+    isBounty: this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament)),
     lateRegAvailable: this.parseBool(source.lateRegAvailable),
+    addOnCount: this.parseInt(mainTourneyDetails.tournmentAddOnCount),
     tourneyStatus
   }
 

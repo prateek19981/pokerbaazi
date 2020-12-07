@@ -59,6 +59,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const navigation = useNavigation()
   const store = useStores()
   const unsubscribe = useRef(null)
+  const commonModal = useRef(null)
 
   const MainTourneyDetails = store.HomeTourneysDetails
   const status = MainTourneyDetails.tourneyStatus
@@ -78,6 +79,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   useEffect(() => {
     if (store.HomeTourneysDetails.regMessage) {
+      commonModal.current.show({ ...regFeedback, description: store.HomeTourneysDetails.regMessage })
       setRegFeedback({ ...regFeedback, description: store.HomeTourneysDetails.regMessage })
     }
   }, [store.HomeTourneysDetails.regMessage])
@@ -243,7 +245,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
           </View>
           {renderFooter()}
         </>) : <LoadProgress/>}
-      <PokerModalCommon showCommonPopup={regFeedback} />
+      <PokerModalCommon ref={commonModal} />
     </View>
   )
 })

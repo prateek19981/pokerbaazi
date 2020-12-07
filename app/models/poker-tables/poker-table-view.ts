@@ -197,6 +197,7 @@ const PokerTableTourneyDetails = types.model({
   paidPlayers: types.number,
   entrants: types.number,
   isBounty: types.boolean,
+  addOnCount: types.number,
 })
 
 const PokerTableTourneyStakeModel = types.model({
@@ -431,6 +432,12 @@ const pokerTableGameState = (self) => ({
 
   /** @param isFold: {types.boolean} */
   isFolded: false,
+
+  /** @param isAddOnAvailable: {types.boolean} */
+  isAddOnAvailable: false, // FIXME: Remove this param once it is added to required response by BE
+
+  /** @param paidPlayers: {types.number} */
+  paidPlayers: null, // FIXME: Remove this param once it is added to required response by BE
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
