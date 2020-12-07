@@ -136,7 +136,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
           <View ref={mainContainerRef} style={styles.TabContainer} >
             <CustomisedTabBar
               onTabPress={onTabPress}
-              state={{ routes: [{ name: 'Hand Summary' }, { name: 'Hand Detail' }] }}
+              state={{ routes: [{ name: 'Summary' }, { name: 'Details' }] }}
               tabs={[
                 { Tab: HandSummary, props: { ref: (ref) => { tabsRef[0] = ref }, handHistoryRef } },
                 { Tab: HandDetail, props: { ref: (ref) => { tabsRef[1] = ref }, handHistoryRef } },

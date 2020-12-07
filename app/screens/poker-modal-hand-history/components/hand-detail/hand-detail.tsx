@@ -69,7 +69,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
       <View style={styles.Container}>
         <View ref={noRecordAvailable} style={[styles.Center, { display: 'none' }]}>
           <Text style={styles.NoHandText}>
-            No Hand Details Available.
+            No details available
           </Text>
         </View>
         {roundDetails.map(([roundName, roundInfo], index) => {
@@ -106,7 +106,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
                             <Text style={styles.EventText}>{playerActionText(infoRow.userAction)}</Text>
                           </View>
                         </View>
-                        <Text style={styles.ItemText} >{infoRow.amount}</Text>
+                        <Text style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`}</Text>
                       </View>
                     </View>
                   )

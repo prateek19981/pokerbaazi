@@ -47,7 +47,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
               </View>
             </View>
             <View style={styles.RightHeaderBox}>
-              <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot)}</Text>
+              <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, true)}</Text>
               <Text style={styles.TotalPotText}>Total Pot</Text>
             </View>
           </View>
@@ -66,8 +66,9 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
                 <HoleCards holeCards={item.holeCards}/>
               </View>
               <View style={styles.ItemRightBox}>
-                <Text style={[styles.PointText, +item.winnings < -1 ? styles.RedText : styles.GreenText]}>
-                  {`${item.winningAmount >= 0 ? '+' : '-'}`}{convertNumberToCommasKLC(Math.abs(item.winningAmount))}
+                {console.log("item.winningAmount---->", item.winningAmount)}
+                <Text style={[styles.PointText, item.winningAmount <= 0 ? styles.RedText : styles.GreenText]}>
+                  {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, true)}
                 </Text>
                 <Text style={styles.WinTypeText}>{item.winType}</Text>
               </View>

@@ -262,7 +262,7 @@ export const PokerModalChatComponent = memo(
             onBackdropPress={closeActionSheet}
             showHeader={false}
             backdropColor={colors.palette.transparent}
-            containerStyle={styles.ChatPhrasesModal}
+            containerStyle={styles.CloseOptionModal}
           >
             <FlatList
               data={chatPhrases}
@@ -271,7 +271,7 @@ export const PokerModalChatComponent = memo(
               renderItem={chatPhrasesItems}
               ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
               ListFooterComponent={() => <CancelButton onCancel={closeActionSheet} />}
-              style={styles.ChatPhrasesFlatList}
+              style={styles.ChatPhrasesFooter}
             />
           </SwipeModal>
           <SwipeModal
