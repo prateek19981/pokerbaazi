@@ -23,7 +23,6 @@ module.exports = api => {
     aliases['react-native-sound'] = './typings/react-native-sound.d'
     aliases['react-native-video'] = './typings/react-native-video.d'
   }
-
   const plugins = [
     ['@babel/plugin-proposal-decorators', { legacy: true }],
     ['@babel/plugin-proposal-optional-catch-binding'],

@@ -1,6 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useRef, useCallback } from 'react'
 import { Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
-import RealLottieView from 'lottie-react-native'
+import RealLottieView from 'lottie-react-native-3'
 import { Device } from '@utils'
 
 const stub = require('./stub.png')

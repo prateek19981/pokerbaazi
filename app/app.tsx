@@ -150,7 +150,6 @@ const App: React.FunctionComponent = observer(() => {
 
         await appInitialize()
         await appCheckSession()
-
         setCanRenderApp(true)
 
       } else {
