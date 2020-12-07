@@ -30,9 +30,9 @@ const indexBy = (arr, keyName) => {
 }
 
 interface AnimatedListOptions {
-  height: number,
-  shouldAnimate: boolean,
-  offsetY: number,
+  height: number
+  shouldAnimate: boolean
+  offsetY: number
   layoutHeight: number
 }
 
@@ -44,12 +44,7 @@ const initOptionsValues = {
 }
 
 const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOptionsValues) => {
-  const {
-    height,
-    shouldAnimate,
-    offsetY,
-    layoutHeight,
-  } = options
+  const { height, shouldAnimate, offsetY, layoutHeight } = options
 
   const numberItemsAbove = Math.floor(offsetY / height)
   const animatedValue = useRef(new Animated.Value(START)).current
@@ -69,12 +64,22 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
    * new and old indexes for every item in new list and old list
    * translateX, translateY, opacity
    */
-  const indexes = useMemo(() => ({
-    new: indexBy(newList, 'id'),
-    old: indexBy(oldList, 'id'),
-  }), [newList, oldList])
+  // const indexes = useMemo(() => ({
+  //   new: indexBy(newList, 'id'),
+  //   old: indexBy(oldList, 'id'),
+  // }), [newList, oldList])
+  const indexes = useMemo(() => {
+    return (
+      (list.length && {
+        new: indexBy(newList, 'id'),
+        old: indexBy(oldList, 'id'),
+      }) || {
+        new: {},
+        old: {},
+      }
+    )
+  }, [newList, oldList, list])
 
-  // tricks for optimization
   info.current.indexes = indexes
   info.current.isAnimating = newList !== oldList && shouldAnimate
 
@@ -82,69 +87,66 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
    * this function is using for every item in list for getting
    * translateX, translateY, opacity
    */
-  const getItemAnimatedStyle = useCallback((item, index) => {
-    const { id } = item
+  const getItemAnimatedStyle = useCallback(
+    (item, index) => {
+      const { id } = item
 
-    const {
-      indexes: any,
-      isAnimating,
-      transYForScroll,
-    } = info.current
+      const { indexes: any, isAnimating, transYForScroll } = info.current
 
-    const newIndex = indexes.new[id]
-    const oldIndex = indexes.old[id]
+      const newIndex = indexes.new[id]
+      const oldIndex = indexes.old[id]
 
-    const isRemovedItem = !isNumber(newIndex)
-    const isAddedItem = !isNumber(oldIndex)
+      const isRemovedItem = !isNumber(newIndex)
+      const isAddedItem = !isNumber(oldIndex)
 
-    const diff = newIndex - index
+      const diff = newIndex - index
 
-    let outputRangeX = [CENTER, CENTER]
-    let outputRangeOpacity = [VISIBLE, VISIBLE]
+      let outputRangeX = [CENTER, CENTER]
+      let outputRangeOpacity = [VISIBLE, VISIBLE]
 
-    if (isAddedItem && isAnimating) {
-      outputRangeX = [RIGHT, CENTER]
-      outputRangeOpacity = [HIDDEN, VISIBLE]
-    } else if (isRemovedItem && isAnimating) {
-      outputRangeX = [CENTER, LEFT]
-      outputRangeOpacity = [VISIBLE, HIDDEN]
-    }
+      if (isAddedItem && isAnimating) {
+        outputRangeX = [RIGHT, CENTER]
+        outputRangeOpacity = [HIDDEN, VISIBLE]
+      } else if (isRemovedItem && isAnimating) {
+        outputRangeX = [CENTER, LEFT]
+        outputRangeOpacity = [VISIBLE, HIDDEN]
+      }
 
-    const translateX = animatedValue.interpolate({
-      inputRange: [START, END],
-      outputRange: outputRangeX,
-      extrapolate: 'clamp',
-    })
+      const translateX = animatedValue.interpolate({
+        inputRange: [START, END],
+        outputRange: outputRangeX,
+        extrapolate: 'clamp',
+      })
 
-    const opacity = animatedValue.interpolate({
-      inputRange: [START, END],
-      outputRange: outputRangeOpacity,
-      extrapolate: 'clamp',
-    })
+      const opacity = animatedValue.interpolate({
+        inputRange: [START, END],
+        outputRange: outputRangeOpacity,
+        extrapolate: 'clamp',
+      })
 
-    // get translateY for item
-    let outputRangeY = [0, 0]
+      // get translateY for item
+      let outputRangeY = [0, 0]
 
-    if (!isRemovedItem && !isAddedItem && isAnimating && diff) {
-      outputRangeY = [0, height * diff]
-    } else if (isAddedItem && !isRemovedItem && isAnimating && diff) {
-      outputRangeY = [height * diff, height * diff]
-    }
+      if (!isRemovedItem && !isAddedItem && isAnimating && diff) {
+        outputRangeY = [0, height * diff]
+      } else if (isAddedItem && !isRemovedItem && isAnimating && diff) {
+        outputRangeY = [height * diff, height * diff]
+      }
 
-    const translateY = animatedValue.interpolate({
-      inputRange: [START, END],
-      outputRange: outputRangeY,
-      extrapolate: 'clamp',
-    })
+      const translateY = animatedValue.interpolate({
+        inputRange: [START, END],
+        outputRange: outputRangeY,
+        extrapolate: 'clamp',
+      })
 
-    return {
-      translateX,
-      translateY: isRemovedItem
-        ? translateY
-        : Animated.add(transYForScroll, translateY),
-      opacity,
-    }
-  }, [indexes, animatedValue, height])
+      return {
+        translateX,
+        translateY: isRemovedItem ? translateY : Animated.add(transYForScroll, translateY),
+        opacity,
+      }
+    },
+    [indexes, animatedValue, height],
+  )
 
   useEffect(() => {
     /**
@@ -193,10 +195,10 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
     }
   }, [animatedValue, newList, shouldAnimate])
 
-  const animatedList = useMemo(() => union(
-    oldList.slice(0, 7 + numberItemsAbove),
-    newList.slice(0, 7 + numberItemsAbove),
-  ), [newList, numberItemsAbove, oldList])
+  const animatedList = useMemo(
+    () => (list.length && union(oldList.slice(0, 7 + numberItemsAbove), newList.slice(0, 7 + numberItemsAbove))) || [],
+    [newList, numberItemsAbove, oldList],
+  )
 
   return {
     getItemAnimatedStyle,
@@ -205,6 +207,4 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
   }
 }
 
-export {
-  useAnimatedList,
-}
+export { useAnimatedList }
