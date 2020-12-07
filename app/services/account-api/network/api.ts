@@ -45,6 +45,9 @@ import { ValidateDepositAmount } from '../api-invokes/validate-deposit-amount'
 import { PostPaymentDeposit } from '../api-invokes/post-payment-deposit'
 import { RevertWalletTransaction } from '../api-invokes/revert-wallet-transaction'
 import { PostProfileDetails } from '../api-invokes/post-profile-details'
+import { GetTableHistory } from '../api-invokes/get-table-history'
+import { GetHandHistory } from '../api-invokes/get-hand-history'
+import { GetTableHistoryDetail } from '../api-invokes/get-hand-history-detail'
 
 /**
  * Manages all requests to the API.
@@ -377,9 +380,23 @@ export class Api {
   }
 
   /**
-   * to withdraw amount
+   * get game table history
    */
-  static async withdrawAmount(payload: Types.ObjectInterface): Promise<Types.APIResult> {
-    return new WithdrawAmount().invoke(payload)
+  static async getTableHistory(payload: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new GetTableHistory().invoke(payload)
+  }
+
+  /**
+   * get game hand history
+   */
+  static async getHandHistory(payload: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new GetHandHistory().invoke(payload)
+  }
+
+  /**
+   * get game hand history
+   */
+  static async getHandHistoryDetail(payload: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new GetTableHistoryDetail().invoke(payload)
   }
 }

@@ -108,3 +108,13 @@ export const getQueryString = params => {
   const newParam = queryString.slice(0, -1)
   return newParam
 }
+
+export const modifyCardsValue = (cards) => {
+  const cardRanks = ['A', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'J', 'Q', 'K']
+  const modifiedCards = cards.map((card, index) => {
+    const [suit, rank] = card.split('_')
+    const suitValue = suit.substr(0, 1).toUpperCase()
+    return `${cardRanks[+rank - 1]}${suitValue}`
+  })
+  return modifiedCards
+}

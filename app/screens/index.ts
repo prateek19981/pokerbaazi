@@ -16,10 +16,14 @@ export * from './guest-verify-mobile/guest-verify-mobile'
 export * from './guest-welcome/guest-welcome'
 
 export * from './drawer-my-info/my-info'
+export * from './drawer-hand-history/drawer-hand-history'
+export * from './drawer-hand-history-session/drawer-hand-history-session'
+export * from './drawer-hand-history-item-modal/drawer-hand-history-item-modal'
 export * from './drawer-leaderboard/lobby-leaderboard'
 export * from './drawer-leaderboard-user-model/drawer-leaderboard-user-model'
 export * from './drawer-my-tickets/my-tickets'
 export * from "./drawer-my-tickets-details/my-tickets-details"
+
 export * from './account-security-screen/account-security-screen'
 export * from './account-change-password/account-change-password'
 

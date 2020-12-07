@@ -56,6 +56,9 @@ export const API_PATH = {
   LOCKED_AMOUNT: '/user/locked-amount-breakup',
   TICKET_OFFERS_PATH: '/user/tickets',
   RETRIEVE_PAYMENT_GATEWAY: '/user/payment/gateway',
+  RETRIEVE_TABLE_HISTORY: '/user/game/table-history',
+  RETRIEVE_HAND_HISTORY: '/user/game/hand-history',
+  RETRIEVE_HAND_HISTORY_DETAIL: '/user/game/hand-detail',
   RETRIEVE_CHANGE_PASSWORD_STATUS: 'user/password-status'
 }
 

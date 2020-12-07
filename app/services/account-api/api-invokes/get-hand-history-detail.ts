@@ -1,0 +1,36 @@
+import ApiService from '../network/api-service'
+import { APIResult, BaseApiHandler, UserExistsResponse } from '../network/api-types'
+import { getQueryString, modifyCardsValue } from '@utils'
+
+import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+
+export class GetTableHistoryDetail implements BaseApiHandler {
+  async invoke(params): Promise<APIResult> {
+    const queryString = getQueryString(params)
+    const result = await ApiService.getInstance().get(
+      `${API_PATH.RETRIEVE_HAND_HISTORY_DETAIL}?${queryString}`,
+      API_ENDPOINTS.PB_API_ENDPOINT,
+      this.transformResponse
+    )
+    const { data = {}, kind = '' } = result
+    return { kind, msg: data }
+  }
+
+  /** func to transform account-api-invokes response */
+  transformResponse = ({ response }) => {
+    const { type, hand_detail: handDetail = {} } = response?.data || {}
+    const { summary, detail } = handDetail || {}
+    const summaryList = summary.map((item, index) => {
+      const { position, username, player_cards: playerCards, win_type: winType, win_loss: winLoss } = item
+      return { position, username, winType, winLoss, playerCards: modifyCardsValue(playerCards || []) }
+    })
+    const { pre_flop: preFlop, flop, turn, river } = detail
+    const detailList = {}
+    Object.entries({ preFlop, flop, turn, river }).map((item) => {
+      const [key, value] = item
+      const { table_cards: tableCards, users_action: usersAction } = value
+      detailList[key] = { tableCards: modifyCardsValue(tableCards || []), usersAction }
+    })
+    return { type, summaryList, detailList }
+  }
+}

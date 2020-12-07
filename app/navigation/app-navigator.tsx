@@ -62,7 +62,10 @@ import {
   AccountSecurityScreen,
   MyTickets,
   MyTicketsDetails,
-  UserNotifications
+  UserNotifications,
+  DrawerHandHistory,
+  DrawerHandHistorySession,
+  DrawerHandHistoryItemModal
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -191,6 +194,9 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="ResponsibleGaming" component={ResponsibleGaming} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="UserNotifications" component={UserNotifications}/>
         <LobbyStack.Screen name={"CashierBalanceDetails"} component={CashierBalanceDetails} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name={"DrawerHandHistory"} component={DrawerHandHistory} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name={"DrawerHandHistorySession"} component={DrawerHandHistorySession} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name={"DrawerHandHistoryItemModal"} component={DrawerHandHistoryItemModal} options={styles.baseModalConfig}/>
       </LobbyStack.Navigator>
       <TableBlocker visible={false} ref={blockerRef}/>
     </>

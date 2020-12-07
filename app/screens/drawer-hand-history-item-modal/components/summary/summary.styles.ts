@@ -1,0 +1,71 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+
+export const styles = StyleSheet.create({
+  CardContainer: {
+    marginHorizontal: 15,
+    marginVertical: 10
+  } as ViewStyle,
+
+  HeaderContainer: {
+    padding: 8,
+    flexDirection: 'row',
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyEB
+  } as ViewStyle,
+
+  BodyContainer: {
+    paddingLeft: 10,
+    paddingBottom: 12,
+    paddingRight: 16,
+    paddingTop: 8,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  ActionTextContainer: {
+    justifyContent: 'center',
+    alignSelf: 'center',
+    borderRadius: 2,
+    backgroundColor: colors.palette.blue67,
+    minWidth: 33
+  } as ViewStyle,
+
+  AmountTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  HaederText: {
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.black00,
+    fontFamily: fonts.regular,
+    marginLeft: 17
+  } as TextStyle,
+
+  ActionText: {
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    textAlign: 'center'
+  } as TextStyle,
+
+  AmountText: {
+    fontSize: 16,
+    lineHeight: 23,
+    color: colors.palette.black933,
+    fontFamily: fonts.medium,
+    marginRight: 4
+  } as TextStyle,
+
+  PostionText: {
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.palette.green022,
+    fontFamily: fonts.regular,
+  } as TextStyle
+
+})

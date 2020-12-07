@@ -1,0 +1,55 @@
+import React, { useCallback } from 'react'
+import { FlatList, Text, View } from 'react-native'
+import { CardView, OverlapCardHolder } from '@components'
+import { styles } from './summary.styles'
+import UpArrow from '../../assets/up-arrow.svg'
+import DownArrow from '../../assets/down-arrow.svg'
+import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
+import { convertNumberToCommasKLC } from '@utils'
+
+interface SummaryProps {}
+
+export const Summary = observer((props: SummaryProps) => {
+  const rootStore = useStores()
+  const { handHistorySummaryList } = rootStore.GamingHistoryStore
+
+  const renderItem = useCallback(({ item, index }) => {
+    return <HandRecord {...item}/>
+  }, [])
+
+  return (
+    <View>
+      <FlatList
+        data={handHistorySummaryList}
+        renderItem={renderItem}
+        keyExtractor={(item, index) => `${index}`}
+      />
+    </View>
+  )
+})
+
+const HandRecord = (props) => {
+  const { playerCards, position, username, winLoss, winType } = props
+  const SVG = winLoss > 0 ? UpArrow : DownArrow
+  return (
+    <CardView style={styles.CardContainer}>
+      <View style={styles.HeaderContainer}>
+        <View style={styles.ActionTextContainer}>
+          <Text style={styles.ActionText}>{position}</Text>
+        </View>
+        <Text style={styles.HaederText}>{username}</Text>
+      </View>
+      <View style={styles.BodyContainer}>
+        <OverlapCardHolder cards={[playerCards]}/>
+        <View>
+          <View style={styles.AmountTextContainer}>
+            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+            <SVG/>
+          </View>
+          <Text style={styles.PostionText}>{winType}</Text>
+        </View>
+      </View>
+    </CardView>
+  )
+}
