@@ -27,7 +27,13 @@ import tableGameRoundDetails from './methods/table/table-game-round-details'
 import tableGetGameHandHistory from './methods/table/table-get-game-hand-history'
 import tableGetProfitLossDetails from './methods/table/table-get-profit-loss-details'
 import tableGetUserStatistics from './methods/table/table-get-user-statistics'
+import tableGetTourneyDetails from './methods/table/table-get-tourney-details'
+import tableGetTourneyStakeDetails from './methods/table/table-get-tourney-stake-details'
+import tableSpectateTourneyTable from './methods/table/table-spectate-tourney-table'
 import tableGetUserTopUpAvailability from './methods/table/table-get-user-top-up-availability'
+import tableAddOnUserChips from './methods/table/table-add-on-user-chips'
+import tableGetUserAddOnAvailability from './methods/table/table-get-user-add-on-availability'
+import tableGetTourneyMessage from './methods/table/table-get-tourney-message'
 import tableInit from './methods/table/table-init'
 import tableJoinGame from './methods/table/table-join-game'
 import tableJoinWaitingList from './methods/table/table-join-waiting-list'
@@ -487,7 +493,11 @@ export class TableConnector extends BaseConnector {
   getGameHandHistory = tableGetGameHandHistory.requestMethod
   getProfitLossDetails = tableGetProfitLossDetails.requestMethod
   getUserStatistics = tableGetUserStatistics.requestMethod
+  getTourneyDetails = tableGetTourneyDetails.requestMethod
   getUserTopUpAvailability = tableGetUserTopUpAvailability.requestMethod
+  addOnUserChips = tableAddOnUserChips.requestMethod
+  getUserAddOnAvailability = tableGetUserAddOnAvailability.requestMethod
+  spectateTourneyTable = tableSpectateTourneyTable.requestMethod
   init = tableInit.requestMethod
   joinGame = tableJoinGame.requestMethod
   joinWaitingList = tableJoinWaitingList.requestMethod
@@ -566,6 +576,8 @@ export class TableConnector extends BaseConnector {
       'SitOutResponse': tableUserSitOut,
       'WinnerResponse': tableWinnerDetailsAction,
       'BurstPopupResponse': tableShowNoBalancePopUp,
+      'TournamentMessageResponse': tableGetTourneyMessage,
+      'TournamentInfoResponse': tableGetTourneyStakeDetails,
       'UserButtonActionResponse:Call': tableGameCallAction,
       'UserButtonActionResponse:Check': tableGameCheckAction,
       'UserButtonActionResponse:Fold': tableGameFoldAction,

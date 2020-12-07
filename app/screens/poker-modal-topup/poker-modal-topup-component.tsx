@@ -29,7 +29,6 @@ export const PokerModalTopupComponent = memo(
 
     const store = useStores()
     const navigation = useNavigation()
-    const table = store.PokerTables.activeTable
 
     const topUpRef = useRef(null)
     const inputRef = useRef<TextInput>(null)

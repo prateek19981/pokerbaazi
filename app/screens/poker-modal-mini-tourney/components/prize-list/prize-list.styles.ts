@@ -3,13 +3,13 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   CardWrapper: {
-    borderBottomWidth: 0.5,
-    borderColor: colors.palette.black45,
     flexDirection: 'row',
     height: 40,
     backgroundColor: colors.palette.black262D,
     justifyContent: 'center',
     alignItems: 'center',
+    borderBottomWidth: 0.5,
+    borderColor: colors.palette.black45,
   } as ViewStyle,
 
   HeaderContainer: {

@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
   TabLabelText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 14,
+    fontSize: 12,
     lineHeight: 20
   } as TextStyle,
 
@@ -24,12 +24,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabLabelContainer: {
-    justifyContent: 'center',
-    flex: 1
+    flex: 1,
+    justifyContent: 'center'
   } as ViewStyle,
 
   FullFex: {
-    flex: 1
+    flex: 1,
   } as ViewStyle,
 
   RowDirectionBox: {

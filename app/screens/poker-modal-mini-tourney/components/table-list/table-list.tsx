@@ -1,22 +1,24 @@
-import React, { FunctionComponent as Component } from 'react'
+import React, { FunctionComponent as Component, memo } from 'react'
 import { FlatList, Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-list.styles'
-import { useObserver } from 'mobx-react-lite'
 import { TableListProps } from './table-list.props'
-import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
 import { colors, Icon } from '@theme'
+import { useStores } from '@models'
 
 const chips = require('./assets/chips.png')
 
-export const TableList: Component<TableListProps> = (props) => {
-  const store = useStores()
-  const tableList = store.HomeTourneysDetails.tableList
+export const TableList: Component<TableListProps> = memo((props) => {
+  const { tableList, onTablePress } = props
+
+  // FIXME: Replace gameType from server response.
 
   const renderItems = ({ item }) => {
+    const disableTableOpening = item.playerCount <= 0 || item.status === 0 || item.status === 5
     const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
+
     return (
-      <TouchableOpacity activeOpacity={0.6} style={styles.CardWrapper}>
+      <TouchableOpacity disabled={disableTableOpening} activeOpacity={0.6} style={[styles.CardWrapper, { opacity: disableTableOpening ? 0.5 : 1 }]} onPress={() => onTablePress({ tableId: item.tableId, gameType: 2 })}>
         <View style={styles.CardContainer}>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableCircle}>
@@ -60,16 +62,17 @@ export const TableList: Component<TableListProps> = (props) => {
     )
   }
 
-  return useObserver(() => (
+  return (
     <FlatList
       data={tableList}
       renderItem={renderItems}
       ListHeaderComponent={() => <ListHeader />}
       keyExtractor={item => item.tableId.toString()}
       ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
+      stickyHeaderIndices={[0]}
       initialNumToRender={8}
-      extraData={tableList.length}
       style={styles.ListContainer}
     />
-  ))
+  )
 }
+)

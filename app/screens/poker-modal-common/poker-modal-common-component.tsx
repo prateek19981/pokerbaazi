@@ -4,12 +4,12 @@ import { styles } from './poker-modal-common.styles'
 import { SwipeModal } from '@components'
 
 interface PokerModalCommonComponentProps{
-  showCommonPopup: any
+  modalData: any
   onCloseModal?: () => void
 }
 export const PokerModalCommonComponent = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
-  const { showCommonPopup, onCloseModal } = props
-  const { header, description, buttons } = showCommonPopup.current || showCommonPopup
+  const { modalData, onCloseModal } = props
+  const { header, description, buttons } = modalData || { }
 
   const commmonModalRef = useRef(null)
 
@@ -21,12 +21,12 @@ export const PokerModalCommonComponent = memo(forwardRef((props: PokerModalCommo
   return (
     <SwipeModal
       ref={commmonModalRef}
+      tag={'PokerModalCommon'}
       onBackdropPress={onCloseModal}
       onModalHide={onCloseModal}
       showHeader={false}
       inOutAnimation={'fade'}
       animationDuration={75}
-      tag={'PokerModalCommon PlayerInfo'}
     >
       <View style={styles.Container}>
         <Text style={styles.HeaderText}>{header}</Text>

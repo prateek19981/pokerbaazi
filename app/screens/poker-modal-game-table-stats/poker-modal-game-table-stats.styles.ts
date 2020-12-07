@@ -1,11 +1,16 @@
-import { Dimensions, StyleSheet, ViewStyle } from 'react-native'
+import { Dimensions, StyleSheet } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 const screen = Dimensions.get('window')
 
 export const styles = StyleSheet.create({
-  Container: { flex: 1, width: Device.screenWidth * 0.8, alignSelf: 'flex-end' },
+  Container: {
+    flex: 1,
+    width: Device.screenWidth * 0.8,
+    alignSelf: 'flex-end'
+  },
+
   BgContainer: {
     flex: 1,
     paddingTop: Device.insetTop,
@@ -83,7 +88,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     marginHorizontal: 10,
     justifyContent: 'space-between',
-  } as ViewStyle,
+  },
   ContentItem: {
     flex: 1,
     marginVertical: 10,

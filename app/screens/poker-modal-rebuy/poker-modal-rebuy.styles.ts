@@ -120,6 +120,23 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: '100%',
   },
-  TopUpAmt: { marginLeft: 20 },
-  DoubleRebuyContainer: { marginTop: 12 },
+
+  TopUpAmt: {
+    marginLeft: 20
+  },
+
+  DoubleRebuyContainer: {
+    marginTop: 12
+  },
+
+  LoaderContainer: {
+    justifyContent: 'center',
+    position: 'absolute',
+    alignItems: 'center',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+  },
+
 })

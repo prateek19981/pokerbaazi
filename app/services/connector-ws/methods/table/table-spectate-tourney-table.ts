@@ -1,0 +1,41 @@
+import { TableConnector } from '@services'
+
+function processSpectateTable(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  const result = {
+    id: this.getId('table', this.parseString(source.id)),
+    roomId: this.parseInt(source.id),
+    serverId: this.parseInt(source.serverId),
+    tourneyId: this.parseInt(source.tournamentId),
+    gameType: this.parseInt(source.gameType),
+    lobbyId: this.parseInt(source.lobbyId),
+    serverUrl: this.parseString(source.serverURL),
+    gameId: this.parseInt(source.gameId),
+    maxPlayers: this.parseInt(source.maxPlayers)
+  }
+
+  return result
+}
+
+async function spectateTable(this: TableConnector, tableId, gameType) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const response: any = await this.emitAsync(
+    'TournamentObserveTableRequest', {
+      tournamentId: '',
+      tableId: tableId,
+      gameType: gameType,
+      userName: session.USERNAME,
+      sessionId: session.SESSION_ID,
+      userId: session.USER_ID
+    }
+  )
+
+  return processSpectateTable.call(this, response)
+}
+
+export default {
+  requestMethod: spectateTable
+}

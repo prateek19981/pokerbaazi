@@ -1,19 +1,22 @@
 export interface GameTableTournamentHeaderProps {
-  title?: string
-  ranking?: number
-  entrants?: number
-  paid?: number
-  lateReg?: number
-  reentries?: number
-  blindsUp?: number
-  smallBlind?: number
-  bigBlind?: number
-  nextLevelSB?: number
-  nextLevelBB?: number
-  level?: number
-  largestValue?: number
-  averageValue?: number
-  smallestValue?: number
-  playersEliminated?: number
-  bountyCollected?: number
+  tourneyDetails: {
+  prizeAmount: number,
+  reEntries: number,
+  status: number,
+  averageStake: number,
+  smallestStake: number,
+  largestStake: number,
+  lateRegEndTime: number,
+  lateRegAvailable: boolean,
+  nextLevelIn: number,
+  nextLevel: string,
+  tourneyName: string,
+  currentLevel: string,
+  paidPlayers: number,
+  entrants: number,
+  tourneyStatus: number,
+  isBounty: boolean,
+  playersEliminated: number,
+  bountyCollected: number,
+}
 }

@@ -2,7 +2,7 @@ export interface ModalCommonProps {
   /**
    * Common popup object
    */
-  showCommonPopup: any
+  modalData: any
 
   /**
    * Close modal callback.

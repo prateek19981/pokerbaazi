@@ -33,7 +33,6 @@ const initialState = {
   tourneyStatus: 0,
   tourneyName: '',
   paidPlayers: 0,
-  nextLevel: '',
   entrants: 0,
   isBounty: false,
   playersEliminated: 0,
@@ -88,7 +87,7 @@ export const HomeTourneyDetailsModel = types
         self.env.getTourneyConnector(tourneyId, serverId, serverUrl)
 
         const mainTourneyDetailsListener = (type, event, data) => {
-          if (event === 'tourney-main-tourney-details-response' || event === 'tourney-auto-stake-details') {
+          if (event === 'tourney-main-tourney-details-response' || event === 'tourney-stake-details') {
             self.setData(data)
           }
         }

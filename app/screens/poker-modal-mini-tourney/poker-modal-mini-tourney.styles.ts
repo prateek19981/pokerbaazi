@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   BottomNavigator: {
     width: 300,
     height: 100,
-  },
+  } as ViewStyle,
 
   TabBarIOS: {
     backgroundColor: colors.palette.black,
@@ -40,4 +40,24 @@ export const styles = StyleSheet.create({
     left: '20%',
     width: '80%',
   } as ViewStyle,
+
+  LoaderContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.black2F,
+    width: Device.screenWidth * 0.8,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  Container: {
+    flex: 1,
+    marginTop: Device.insetTop
+  } as ViewStyle,
+
+  ModalContainer: {
+    flex: 1,
+    width: Device.screenWidth * 0.8,
+    alignSelf: 'flex-end'
+  } as ViewStyle
+
 })

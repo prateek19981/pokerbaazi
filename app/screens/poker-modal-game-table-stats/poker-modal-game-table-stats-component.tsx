@@ -29,7 +29,7 @@ interface PokerModalGameTableStatsComponentProps{
   isSeated: boolean
   userStats: any
   profitLossData: any
-  time: string
+  time: number
 }
 
 export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerModalGameTableStatsComponentProps, ref) => {

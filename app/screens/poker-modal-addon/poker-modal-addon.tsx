@@ -1,52 +1,47 @@
-import React, { FunctionComponent as Component } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './poker-modal-addon.styles'
+import React, { FunctionComponent as Component, useCallback, useEffect, useRef } from 'react'
 import { PokerModalAddonProps } from './poker-modal-addon.props'
 import { useStores } from '@models'
-import { SwipeModal } from '@components'
 import { observer } from 'mobx-react-lite'
+import { PokerModalAddonComponent } from './poker-modal-add-on-component'
 
 export const PokerModalAddon: Component<PokerModalAddonProps> = observer(props => {
-  const { visible, onCloseModal, balance = '24.52K' } = props
   const store = useStores()
-  const authDetails = store.AuthDetails
-  const table = store.PokerTables.activeTable
-  const sendAddOnReq = async () => {
-    // SM: Commenting this out, since addOnUserChips was removed!
-    // await table.c.addOnUserChips()
-    onCloseModal && onCloseModal()
-  }
-  return (
-    <SwipeModal
-      isVisible={visible}
-      onBackdropPress={onCloseModal}
-      onModalHide={onCloseModal}
-      showHeader={false}
-      animationOffset={-200}
-      containerStyle={styles.Modal}
-    >
-      <View style={styles.Container}>
-        <View style={styles.Header}>
-          <View style={styles.Nodge} />
-          <Text style={styles.Title}>Add-on</Text>
-        </View>
-        <View style={styles.Container}>
-          <View style={styles.BalanceContainer}>
-            <Text style={styles.Balance}>Balance : </Text>
-            <Text style={[styles.Balance, styles.BalanceValue]}>{authDetails.userBalance}</Text>
-          </View>
-          <View style={styles.TopUpContainer}>
-            <Text style={styles.TopUpText}>Add-on Cost:</Text>
-            <Text style={[styles.TopUpText, styles.BalanceChips]}>2,500 (10K Chips)</Text>
-          </View>
+  const addOnModalRef = useRef(null)
 
-          <View style={styles.TopUpButtonContainer}>
-            <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={sendAddOnReq}>
-              <Text style={styles.TopUpButtonText}>Rebuy</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </View>
-    </SwipeModal>
+  const table = store.PokerTables.activeTable
+  const isVisible = store.PokerTables.showAddOn.isVisible
+
+  const { isAddOnAllowed, addOnAvailabilityMessage } = table || { }
+
+  const sendAddOnReq = async () => {
+    await table.addOnUserChips()
+  }
+
+  const updateModalUI = useCallback((data) => {
+    addOnModalRef.current.setTopUpData(data.addOnAmount, data.balance)
+  }, [])
+
+  useEffect(() => {
+    (async () => {
+      if (isVisible && table) {
+        addOnModalRef.current.show()
+        addOnModalRef.current.setIsLoading(true)
+        await table.getUserAddOnAvailability(0)
+        addOnModalRef.current.setIsLoading(false)
+      } else {
+        addOnModalRef.current.hide()
+      }
+    })()
+  }, [table, isVisible])
+
+  useEffect(() => {
+    updateModalUI(table)
+  }, [isAddOnAllowed, addOnAvailabilityMessage])
+
+  return (
+    <PokerModalAddonComponent
+      ref={addOnModalRef}
+      sendAddOnReq={sendAddOnReq}
+    />
   )
 })

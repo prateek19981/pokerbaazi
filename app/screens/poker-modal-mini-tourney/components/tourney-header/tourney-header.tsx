@@ -1,26 +1,64 @@
-import React, { FunctionComponent as Component } from 'react'
+import React, { FunctionComponent as Component, memo } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './tourney-header.styles'
-import { useObserver } from 'mobx-react-lite'
 import { colors, Icon } from '@theme'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
-import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
 
 const cup = require('./assets/cup.png')
 
-export const TourneyHeader: Component<GameTableTournamentHeaderProps> = (props) => {
-  const store = useStores()
+export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((props) => {
 
-  const MainTourneyDetails = store.HomeTourneysDetails
-  const lateRegEndTime = MainTourneyDetails.lateRegEndTime
+  const {
+    lateRegEndTime,
+    tourneyName,
+    currentLevel,
+    nextLevelIn,
+    nextLevel,
+    prizeAmount,
+    entrants,
+    paidPlayers,
+    tourneyStatus,
+    lateRegAvailable,
+    reEntries,
+    largestStake,
+    averageStake,
+    smallestStake,
+    isBounty,
+    // level = 9,
+    // ranking = 9,
+    playersEliminated = 0,
+    bountyCollected = 0,
+  } = props.tourneyDetails || { }
 
-  const { ranking = '-', level = 9, playersEliminated = 5, bountyCollected = 0 } = props
+  const formattedCurrentLevel = currentLevel
+    ? convertNumberToCommasKLC(currentLevel.split("/")[0], true, false, true) +
+      "/" +
+      convertNumberToCommasKLC(currentLevel.split("/")[1], true, false, true)
+    : '-'
 
-  return useObserver(() => (
+  const formattedNextLevel = nextLevel ? convertNumberToCommasKLC(nextLevel.split("/")[0], true, false, true) +
+      "/" +
+      convertNumberToCommasKLC(nextLevel.split("/")[1], true, false, true)
+    : '-'
+
+  const formatPrizeAmount = convertNumberToCommasKLC(prizeAmount, true, false, true)
+  const lateRegValue = lateRegAvailable ? lateRegEndTime + 'm' : 'Late Reg closed'
+
+  const formattedLargestStake = largestStake
+    ? convertNumberToCommasKLC(largestStake, true, false, true)
+    : '-'
+  const formattedAverageStake = averageStake
+    ? convertNumberToCommasKLC(averageStake, true, false, true)
+    : '-'
+  const formattedSmallestStake = smallestStake
+    ? convertNumberToCommasKLC(smallestStake, true, false, true)
+    : '-'
+
+  return (
     <View style={styles.Container}>
       <View style={{ backgroundColor: colors.palette.black11 }}>
-        <Text style={styles.TitleLabel}>{MainTourneyDetails.tourneyName}</Text>
+        <Text style={styles.TitleLabel}>{tourneyName}</Text>
       </View>
       <View style={styles.ContentContainer}>
         <View style={styles.ContentHeader} />
@@ -28,52 +66,50 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = (props) 
           <View style={styles.ContentFirstRowContainer}>
             <View style={[styles.InnerContainer, styles.InnerLevel]}>
               <View style={styles.LevelContainer}>
-                <Text style={styles.InnerHeader}>Level {level}</Text>
-                <Text style={styles.Contents}>{MainTourneyDetails.currentLevel ? convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split("/")[0], true, false, true) + "/" + convertNumberToCommasKLC(MainTourneyDetails.currentLevel.split("/")[1], true, false, true) : '-'}</Text>
+                <Text style={styles.InnerHeader}>Level {9}</Text>
+                <Text style={styles.Contents}>{formattedCurrentLevel}</Text>
               </View>
               <View style={styles.BlindsContainer}>
                 <Text style={styles.InnerHeader}>Blinds up in</Text>
                 <View style={styles.BlindsUpContainer}>
-                  <Text style={[styles.Contents, styles.BlindsUpText]}>{MainTourneyDetails.nextLevelIn || '-'}</Text>
+                  <Text style={[styles.Contents, styles.BlindsUpText]}>{nextLevelIn || '-'}</Text>
                   <Text style={[styles.Contents, styles.BlindsUpText]}>m</Text>
                   <Icon name={'arrow-up'} style={styles.Arrow} size={26} />
                 </View>
               </View>
               <View style={styles.NextLevelContainer}>
                 <Text style={styles.InnerHeader}>Next Level</Text>
-                <Text style={styles.Contents}>{MainTourneyDetails.nextLevel ? convertNumberToCommasKLC(MainTourneyDetails.nextLevel.split("/")[0], true, false, true) + "/" + convertNumberToCommasKLC(MainTourneyDetails.nextLevel.split("/")[1], true, false, true) : '-'}</Text>
+                <Text style={styles.Contents}>{formattedNextLevel}</Text>
               </View>
             </View>
             <View style={[styles.InnerContainer, styles.MiddleRowContainer]}>
               <View style={styles.RankingContainer}>
                 <Text style={styles.InnerHeader}>Rank</Text>
-                <Text style={styles.Contents}>{ranking}</Text>
+                <Text style={styles.Contents}>-</Text>
               </View>
               <View style={styles.PrizeAmtContainer}>
                 <Image source={cup} />
-                <Text style={[styles.Contents, styles.ContentValue]}>
-                  {convertNumberToCommasKLC(MainTourneyDetails.prizeAmount, true, false, true)}
-                </Text>
+                <Text style={[styles.Contents, styles.ContentValue]}>{formatPrizeAmount}</Text>
               </View>
               <View style={styles.EntrantsContainer}>
                 <Text style={styles.InnerHeader}>Entrants</Text>
-                <Text style={styles.Contents}>{MainTourneyDetails.entrants || '-'}</Text>
+                <Text style={styles.Contents}>{entrants || '-'}</Text>
               </View>
             </View>
             <View style={styles.InnerContainer}>
               <View style={styles.EntrantsContainer}>
                 <Text style={styles.InnerHeader}>Paid</Text>
-                <Text style={styles.Contents}>{MainTourneyDetails.paidPlayers || '-'}</Text>
+                <Text style={styles.Contents}>{paidPlayers || '-'}</Text>
               </View>
               <View style={styles.LateRegContainer}>
-                {MainTourneyDetails.tourneyStatus === 8 && (
+                {tourneyStatus === 8 && (
                   <>
-                    <TouchableOpacity style={styles.LateRegButton}>
+                    <View style={styles.LateRegButton}>
                       <Text style={[styles.Contents, styles.PD0]}>Late Reg</Text>
-                    </TouchableOpacity>
-                    {MainTourneyDetails.lateRegAvailable && (
+                    </View>
+                    {lateRegAvailable && (
                       <Text style={[styles.Contents, styles.FS11]}>
-                        {lateRegEndTime > 0 ? `Late Reg Ending in ${lateRegEndTime}m` : 'Late reg closed'}
+                        {lateRegValue}
                       </Text>
                     )}
                   </>
@@ -81,7 +117,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = (props) 
               </View>
               <View style={styles.EntrantsContainer}>
                 <Text style={styles.InnerHeader}>Re-Entries</Text>
-                <Text style={styles.Contents}>{MainTourneyDetails.reEntries || '-'}</Text>
+                <Text style={styles.Contents}>{reEntries || '-'}</Text>
               </View>
             </View>
           </View>
@@ -89,32 +125,33 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = (props) 
           <View style={[styles.InnerContainer, styles.PD8]}>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Largest</Text>
-              <Text style={styles.Contents}>{MainTourneyDetails.largestStake ? convertNumberToCommasKLC(MainTourneyDetails.largestStake, true, false, true) : '-'}</Text>
+              <Text style={styles.Contents}>{formattedLargestStake}</Text>
             </View>
             <View style={styles.LateRegContainer}>
               <Text style={styles.InnerHeader}>Average</Text>
-              <Text style={styles.Contents}>{MainTourneyDetails.averageStake ? convertNumberToCommasKLC(MainTourneyDetails.averageStake, true, false, true) : '-'}</Text>
+              <Text style={styles.Contents}>{formattedAverageStake}</Text>
             </View>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Smallest</Text>
-              <Text style={styles.Contents}>{MainTourneyDetails.smallestStake ? convertNumberToCommasKLC(MainTourneyDetails.smallestStake, true, false, true) : '-'}</Text>
+              <Text style={styles.Contents}>{formattedSmallestStake}</Text>
             </View>
           </View>
         </View>
-        {MainTourneyDetails.isBounty && (
+        {isBounty && (
           <View style={[styles.InnerContainer, styles.BountyContainer]}>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Players Eliminated</Text>
-              <Text style={styles.Contents}>{MainTourneyDetails.playersEliminated}</Text>
+              <Text style={styles.Contents}>{playersEliminated}</Text>
             </View>
             <View style={styles.EntrantsContainer}>
               <Text style={styles.InnerHeader}>Bounty Collected</Text>
-              <Text style={styles.Contents}>{convertNumberToCommasKLC(MainTourneyDetails.bountyCollected, true, false, true)}</Text>
+              <Text style={styles.Contents}>{convertNumberToCommasKLC(bountyCollected, true, false, true)}</Text>
             </View>
           </View>
         )}
         <View style={styles.Separator} />
       </View>
     </View>
-  ))
+  )
 }
+)

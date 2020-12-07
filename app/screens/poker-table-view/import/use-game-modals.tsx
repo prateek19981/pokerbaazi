@@ -10,7 +10,7 @@ import { PokerModalPlayerPostBlinds } from '../../poker-modal-player-post-blinds
 import { PokerModalJoinWaitingList } from '../../poker-modal-join-waiting-list/poker-modal-join-waiting-list'
 import { PokerModalRejoin } from '../../poker-modal-rejoin/poker-modal-rejoin'
 
-const rebuyModalDescription = 'You need to add more chips to the table in order to continue.'
+// const rebuyModalDescription = 'You need to add more chips to the table in order to continue.'
 
 export const useGameModals = function(table) {
   const store = useStores()
@@ -38,7 +38,9 @@ export const useGameModals = function(table) {
     isTopUpPending,
     isTopUpSuccess,
     isSitOut,
-    isFolded
+    isFolded,
+    showTableMessages,
+    gameTableMessagesDetails
   } = table
 
   const isTopupVisible = store.PokerTables.showTopup.isVisible
@@ -51,6 +53,8 @@ export const useGameModals = function(table) {
   const userActionMain = useRef(null)
   const userActionRaise = useRef(null)
   const userActionAdvance = useRef(null)
+  const commonModal = useRef(null)
+  const commonModalData = useRef(null)
 
   const showMainActions = useRef(() => {
     userActionAdvance.current && userActionAdvance.current.hide()
@@ -96,34 +100,51 @@ export const useGameModals = function(table) {
     hidePostBlinds()
   }).current
 
-  const closeCommonModal = useRef(() => {
-    table.setGameShowRebuy(false)
+  const hideCommonModal = useRef(() => {
+    commonModal.current && commonModal.current.hide()
+    table.setTableMessagesDetails()
   }).current
 
   const topUpAction = useRef(() => {
-    closeCommonModal()
+    hideCommonModal()
     store.PokerTables.setShowTopup(true)
   }).current
 
   const leaveSeatAction = useRef(() => {
-    closeCommonModal()
+    hideCommonModal()
     table.c.leaveSeat(table.seatId)
   }).current
 
   const buyChips = useRef(() => {
-    closeCommonModal()
+    hideCommonModal()
     navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
   }).current
 
-  const commonModalData = useRef({
-    buttons: [
-      { label: 'Top-up', handler: topUpAction },
-      { label: 'Buy chips', handler: buyChips },
-      { label: 'Leave seat', handler: leaveSeatAction },
-    ],
-    description: rebuyModalDescription,
-    header: 'Rebuy',
-  })
+  // FIXME: I am not able to wrap showCommonModal in useRef - Discuss.
+
+  const showCommonModal = () => {
+    let data = { }
+
+    if (gameTableMessagesDetails.id === 299) {
+      data = {
+        buttons: [
+          { label: 'Top-up', handler: topUpAction },
+          { label: 'Buy chips', handler: buyChips },
+          { label: 'Leave seat', handler: leaveSeatAction }
+        ],
+        description: gameTableMessagesDetails.message,
+        header: 'Rebuy',
+      }
+    } else {
+      data = {
+        buttons: [{ label: 'Ok', handler: hideCommonModal }],
+        description: gameTableMessagesDetails.message,
+        header: 'Info',
+      }
+    }
+
+    commonModal.current && commonModal.current.show(data)
+  }
 
   const showJoinWaitingList = useRef((waitingListDetails) => {
     joinWaitingList.current && joinWaitingList.current.show()
@@ -159,7 +180,6 @@ export const useGameModals = function(table) {
   }, [showPostBlindCheckbox, gamePostBlind, userInGame, userSeated])
 
   useEffect(() => {
-    // if (userInGame && userTurnOptions && !isFolded && !isSitOut) {
     if (userTurnOptions) {
       userActionsData.current = userTurnOptions
       showMainActions()
@@ -192,6 +212,14 @@ export const useGameModals = function(table) {
     }
   }, [showReJoin])
 
+  useEffect(() => {
+    if (showTableMessages) {
+      showCommonModal()
+    } else {
+      hideCommonModal()
+    }
+  }, [showTableMessages])
+
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
@@ -203,7 +231,7 @@ export const useGameModals = function(table) {
       <PokerModalPlayerAction ref={userActionMain} table={table} onRaisePress={showRaiseActions} />
       <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} onCloseModal={showMainActions} />
       <PokerModalPlayerAdvanceAction ref={userActionAdvance} table={table} onCloseModal={hideAdvanceActions} />
-      <PokerModalCommon showCommonPopup={commonModalData} table={table} onCloseModal={closeCommonModal} />
+      <PokerModalCommon ref={commonModal} />
     </>
   ), [])
 

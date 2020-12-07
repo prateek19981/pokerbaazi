@@ -71,7 +71,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.entrants = this.parseInt(mainTourneyDetails.tournmentRegPlayerCount)
   data.tourneyName = this.parseString(mainTourneyDetails.tournmentName)
   data.isBounty = this.parseBool(mainTourneyDetails.bountyTournament)
-  data.lateRegAvailable = this.parseBool(data.lateRegAvailable)
+  data.lateRegAvailable = this.parseBool(source.lateRegAvailable)
 
   mainTourneyDetails.nextLevelIn && (data.nextLevelIn = this.parseInt(mainTourneyDetails.nextLevelIn))
 

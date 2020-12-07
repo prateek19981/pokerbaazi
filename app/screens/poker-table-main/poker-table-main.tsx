@@ -65,10 +65,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleOpenStat = useCallback(() => {
-    if (!store.PokerTables.activeTable.isTourney) {
-      store.PokerTables.setShowGameStats({ isVisible: true })
+    if (store.PokerTables.activeTable.isTourney) {
+      store.PokerTables.setShowMiniTourneyLobby({ isVisible: true })
     } else {
-      store.PokerTables.setShowMiniTourneyLobby(true)
+      store.PokerTables.setShowGameStats({ isVisible: true })
     }
   }, [])
 
@@ -166,6 +166,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <PokerModalTheme />
         <PokerModalPlayerDetails />
         <PokerModalGameTableStats />
+        <PokerModalMiniTourney />
         <PokerModalHandHistory />
         <PokerModalChat/>
         <PokerModalBuyIn />

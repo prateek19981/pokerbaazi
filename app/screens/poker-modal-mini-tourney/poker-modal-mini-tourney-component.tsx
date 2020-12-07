@@ -1,82 +1,89 @@
 import React, { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef } from 'react'
-import { InteractionManager, View } from 'react-native'
-import { TourneyHeader } from './components/tourney-header/tourney-header'
+import { ActivityIndicator, View } from 'react-native'
+import { PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
 import { styles } from './poker-modal-mini-tourney.styles'
 import { colors } from '@theme'
+import { SwipeModal } from '@components'
 import { useStores } from '@models'
-import { Device } from '@utils'
-import { PrizeList } from './components/prize-list/prize-list'
+import { TourneyHeader } from './components/tourney-header/tourney-header'
 import { RankingList } from './components/ranking-list/ranking-list'
 import { TableList } from './components/table-list/table-list'
+import { PrizeList } from './components/prize-list/prize-list'
 import { BlindList } from './components/blind-list/blind-list'
-import { PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
-import { useFocusEffect } from '@react-navigation/native'
-import { SwipeModal } from '@components'
 import { CustomisedTabBar } from './components/tab/tab'
-import { HandDetail, HandSummary } from '../poker-modal-hand-history/components'
-
-const tourneyId = 411670
-const serverId = 3
-const gameType = 2
-const serverUrl = 'prodtour3.pokerbaazi.com:80'
 
 export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyProps, ref) => {
-  const { visible, onCloseModal } = props
+  const { data, stakeDetails, onTablePress } = props
   const store = useStores()
   const unsubscribe = useRef(null)
   const pokerMiniTourneyModalRef = useRef(null)
+  const loaderRef = useRef<View>(null)
+  const contentRef = useRef<View>(null)
+
+  const {
+    tourneyDetails,
+    playerEntriesList,
+    tableList,
+    prizeList,
+    winnerList
+  } = data || { }
+
+  const toggleLoader = useRef((show: boolean) => {
+    if (show) {
+      loaderRef.current && loaderRef.current.setNativeProps({ display: 'flex' })
+      contentRef.current && contentRef.current.setNativeProps({ display: 'none' })
+    } else {
+      contentRef.current && contentRef.current.setNativeProps({ display: 'flex' })
+      loaderRef.current && loaderRef.current.setNativeProps({ display: 'none' })
+    }
+  }).current
 
   useImperativeHandle(ref, () => ({
     show: pokerMiniTourneyModalRef.current.show,
     hide: pokerMiniTourneyModalRef.current.hide,
+    toggleLoader
   }))
-
-  useFocusEffect(() => {
-    if (props.visible) {
-      const task = InteractionManager.runAfterInteractions(async () => {
-        unsubscribe.current = await store.HomeTourneysDetails.getTourneyDetails(tourneyId, serverId, gameType, serverUrl)
-      })
-
-      return () => {
-        task.cancel()
-        if (unsubscribe.current) {
-          unsubscribe.current()
-        }
-      }
-    }
-    return undefined
-  })
 
   return (
     <SwipeModal
       ref = {pokerMiniTourneyModalRef}
-      isVisible={visible}
-      onBackdropPress={onCloseModal}
-      onModalHide={onCloseModal}
+      tag={'PokerTourneyLobby'}
+      onBackdropPress={() => store.PokerTables.setShowMiniTourneyLobby(false)}
+      onModalHide={() => store.PokerTables.setShowMiniTourneyLobby(false)}
       showHeader={false}
-      animatedContainerStyle={{ flex: 0.75 }}
-      containerStyle={{ flex: 1, flexDirection: 'row', justifyContent: 'flex-end' }}
-      contentContainerStyle={{ flex: 1 }}
+      horizontal={true}
+      slideDirection={'right'}
+      animationOffset={-200}
+      animationDuration={300}
+      animatedContainerStyle={styles.ModalContainer}
+      contentContainerStyle={styles.ModalContainer}
     >
-      <TourneyHeader />
-      <View style={styles.BottomContainer}>
-        <CustomisedTabBar
-          onTabPress={() => {}}
-          state={{
-            routes: [
-              { name: 'Ranking' },
-              { name: 'Prize' },
-              { name: 'Tables' },
-              { name: 'Blinds' },
-            ]
-          }}
-          tabs={[
-            { Tab: RankingList, props: { } },
-            { Tab: PrizeList, props: { } },
-            { Tab: TableList, props: { } },
-            { Tab: BlindList, props: { } },
-          ]}
-        />
+
+      <View ref={loaderRef} style={styles.LoaderContainer}><ActivityIndicator size={'large'}/></View>
+
+      <View ref={contentRef} style={styles.Container}>
+
+        <TourneyHeader tourneyDetails={tourneyDetails}/>
+
+        <View style={styles.BottomContainer}>
+          <CustomisedTabBar
+            onTabPress={() => {}}
+            state={{
+              routes: [
+                { name: 'Ranking' },
+                { name: 'Prize' },
+                { name: 'Tables' },
+                { name: 'Blinds' },
+              ]
+            }}
+            tabs={[
+              { Tab: RankingList, props: { isBounty: tourneyDetails?.isBounty, playerEntriesList } },
+              { Tab: PrizeList, props: { prizeList, winnerList } },
+              { Tab: TableList, props: { tableList, onTablePress } },
+              { Tab: BlindList, props: { stakeDetails } }
+            ]}
+          />
+        </View>
       </View>
     </SwipeModal>
   )

@@ -23,7 +23,7 @@ function processTourneyStakeDetails(this: TourneyConnector, response: any) {
 
   result.timestamp = this.parseInt(source.timestamp)
 
-  this.fireDataEvent('tourney-auto-stake-details', result)
+  this.fireDataEvent('tourney-stake-details', result)
 }
 
 export default {

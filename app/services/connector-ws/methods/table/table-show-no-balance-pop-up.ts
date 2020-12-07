@@ -3,7 +3,12 @@ import { TableConnector } from '../../connector'
 function processBurstPopup(this: TableConnector, response: any) {
   const gameState: any = { }
 
-  gameState.gameShowRebuy = true
+  gameState.gameTableMessagesDetails = {
+    id: 299,
+    message: 'You need to add more chips to the table in order to continue.'
+  }
+
+  gameState.showTableMessages = true
   gameState.timestamp = response.classObj.timestamp
 
   this.fireDataEvent('table-state-update', gameState)
