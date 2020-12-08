@@ -49,6 +49,10 @@
     "changePasswordSuccess": "Password Successfully Updated",
     "changePasswordFailed": "Password Updation Failed",
     "changePasswordInvalidCurrentPassword": "Invalid current password",
-    "changePasswordStatusFailed": "Password doesnot exist"
+    "changePasswordStatusFailed": "Password doesnot exist",
+    "userNotificationsFailed": "Error fetching Notifications",
+    "clearNotificationConfirmationMessage": "Do you want to clear all the notification?",
+    "clearNotificationHeader": "Clear Notifications",
+    "clearNotificationNoNotification": "No Notification available"
   }
 }

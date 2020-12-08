@@ -5,7 +5,15 @@ export const styles = StyleSheet.create({
   Container: {
     justifyContent: 'center',
     paddingHorizontal: 20,
-    paddingTop: 20,
+    paddingTop: 10,
+  } as ViewStyle,
+
+  MainContainer: {
+    flex: 1,
+  } as ViewStyle,
+
+  NotificationContainer: {
+    marginVertical: 8
   } as ViewStyle,
 
   TopContainer: {
@@ -22,6 +30,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     paddingHorizontal: 8,
+    marginHorizontal: 8,
     justifyContent: 'space-between',
   } as ViewStyle,
 
@@ -33,7 +42,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   DateTimeHeader: {
-    flexDirection: 'row'
+    flexDirection: 'row',
   } as ViewStyle,
 
   DateText: {
@@ -48,7 +57,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.greyB3,
     fontSize: 10,
     lineHeight: 15,
-    paddingLeft: 2
+    paddingLeft: 2,
   } as TextStyle,
 
   NotificationDetailText: {
@@ -60,10 +69,10 @@ export const styles = StyleSheet.create({
 
   NotificationBody: {
     flexDirection: 'column',
-    marginLeft: 8,
+    marginHorizontal: 16,
     backgroundColor: colors.palette.white,
     borderRadius: 8,
-    paddingVertical: 16,
+    paddingVertical: 8,
   } as ViewStyle,
 
   NotificationBodyContainer: {

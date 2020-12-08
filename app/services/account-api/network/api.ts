@@ -45,6 +45,8 @@ import { ValidateDepositAmount } from '../api-invokes/validate-deposit-amount'
 import { PostPaymentDeposit } from '../api-invokes/post-payment-deposit'
 import { RevertWalletTransaction } from '../api-invokes/revert-wallet-transaction'
 import { PostProfileDetails } from '../api-invokes/post-profile-details'
+import { GetUserNotifications } from '../api-invokes/get-user-notifications'
+import { ClearUserNotifications } from '../api-invokes/clear-user-notifications'
 import { GetTableHistory } from '../api-invokes/get-table-history'
 import { GetHandHistory } from '../api-invokes/get-hand-history'
 import { GetTableHistoryDetail } from '../api-invokes/get-hand-history-detail'
@@ -340,6 +342,20 @@ export class Api {
    */
   static async getChangePasswordStatus() {
     return new ChangePasswordStatus().invoke()
+  }
+
+  /**
+   * Get User Notifications
+   */
+  static async getUserNotifications() {
+    return new GetUserNotifications().invoke()
+  }
+
+  /**
+   * Get User Notifications
+   */
+  static async clearUserNotifications() {
+    return new ClearUserNotifications().invoke("")
   }
 
   /**
