@@ -34,6 +34,8 @@ import tableGetUserTopUpAvailability from './methods/table/table-get-user-top-up
 import tableAddOnUserChips from './methods/table/table-add-on-user-chips'
 import tableGetUserAddOnAvailability from './methods/table/table-get-user-add-on-availability'
 import tableGetTourneyMessage from './methods/table/table-get-tourney-message'
+import tableSetRit from './methods/table/table-set-rit'
+import tableSetStraddle from './methods/table/table-set-straddle'
 import tableInit from './methods/table/table-init'
 import tableJoinGame from './methods/table/table-join-game'
 import tableJoinWaitingList from './methods/table/table-join-waiting-list'
@@ -512,6 +514,8 @@ export class TableConnector extends BaseConnector {
   topUpUserChips = tableTopUpUserChips.requestMethod
   updatePlayerNotes = tableUpdatePlayerNotes.requestMethod
   userSitOut = tableUserSitOut.requestMethod
+  setRit = tableSetRit.requestMethod
+  setStraddle = tableSetStraddle.requestMethod
 
   private readonly _lobbyConnector: LobbyConnector
   private readonly _gameType: number

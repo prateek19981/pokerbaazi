@@ -80,9 +80,11 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
   const joinSeat = getJoinSeatInfo.call(this, response)
 
   // Data event
+
   this.fireDataEvent('table-join-seat', joinSeat)
 
-  // Animation event
+  // Animation events
+
   this.fireAnimationEvent('table-player-image-show', joinSeat)
   this.fireAnimationEvent('table-player-badge-show', joinSeat)
 }

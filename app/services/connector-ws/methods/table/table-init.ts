@@ -311,9 +311,11 @@ function getGameStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
   const gameId = this.parseInt(source.gameId)
+
   let gameNumberOfCards = 2
   if (gameId === 2) gameNumberOfCards = 4
   if (gameId === 17) gameNumberOfCards = 5
+
   return {
     userSeated: this.parseInt(source.tableIndex) >= 0,
     userInGame: this.parseBool(source.playing),

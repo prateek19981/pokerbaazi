@@ -19,8 +19,8 @@ async function sendEmoji(this: TableConnector, smileyId: number) {
     'SmilyRequest', {
       roomId: this.roomId,
       gameType: this.gameType,
-      smilyId: smileyId,
       sessionId: session.SESSION_ID,
+      smilyId: smileyId,
     }, [{
       triggerAction: 'SmilyResponse',
       processMethod: processShowEmoji

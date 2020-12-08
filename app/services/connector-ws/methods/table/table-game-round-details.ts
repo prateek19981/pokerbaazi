@@ -63,8 +63,12 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { openCards: { }, timestamp: 0 }
 
-  if (source.dealerCards) {
-    result.openCards = getFormattedCards.call(this, this.parseString(source.dealerCards))
+  if (source.dealerCards || source.dealerCardsRit) {
+    const dealerCards = this.parseString(source.dealerCards || '')
+    const dealerCardsRit = this.parseString(source.dealerCardsRit || '')
+    const cards = dealerCards + (dealerCardsRit ? ',' : '') + dealerCardsRit
+
+    result.openCards = getFormattedCards.call(this, this.parseString(cards))
   }
 
   result.timestamp = source.timestamp
