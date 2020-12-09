@@ -262,7 +262,6 @@ const pokerTableInitState = (self) => ({
 
   initialized: false,
   pointsReady: false,
-  spawnBlocks: false,
   hideBlocker: false,
 })
 
@@ -749,10 +748,6 @@ const pokerTableSetActions = (self) => ({
     if (self.pointsReady !== value) self.pointsReady = value
   },
 
-  setSpawnBlocks: (value: boolean) => {
-    if (self.spawnBlocks !== value) self.spawnBlocks = value
-  },
-
   setHideBlocker: (value: boolean) => {
     if (self.hideBlocker !== value) self.hideBlocker = value
   },
@@ -961,7 +956,6 @@ const pokerTableViews = (self) => ({
       self.connected &&
       self.initialized &&
       self.pointsReady &&
-      self.spawnBlocks &&
       self.hideBlocker
   },
 

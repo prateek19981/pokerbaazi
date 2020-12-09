@@ -110,8 +110,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
     // IMPORTANT! We allow rendering modals and game tables right after mounting PokerTableMain.
     // This works in conjunction with lazy={false} of <SwitchTabs.Navigator>, see app-navigator.tsx.
-    // This way, PokerTableMain render after user logs in. This approach reduces the time required to
-    // open first table, since by then modals are already rendered.
+    // This way, PokerTableMain prerenders modals right after user logs in. This approach reduces
+    // the time required to open first table, since modals are already rendered by then.
     InteractionManager.runAfterInteractions(() => setCanRender(true))
 
     console.log(Date.now(), 'PokerTableMain - MOUNT')

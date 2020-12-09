@@ -203,7 +203,7 @@ export const useGameEvents = (table, points, blocks) => {
       Alert.alert('Re Buy', `${params.reBuyMessage}`)
     }
 
-  }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
+  }, [table.isReady])
 
   const stopEvents = useCallback(() => {
     clearTimeout(timerRef.current)

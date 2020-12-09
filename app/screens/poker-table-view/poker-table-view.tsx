@@ -123,7 +123,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
 
       // 03 - Initializing game points
-      else if (table.connected && table.initialized && !table.pointsReady && !table.spawnBlocks) {
+      else if (table.connected && table.initialized && !table.pointsReady) {
 
         console.log(Date.now(), 'PokerTableView - 03 - Initializing game points, roomId: ', table.roomId)
 
@@ -145,25 +145,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         points.shiftPoint(0, points.dealer[1])
 
         // Points are ready
+        // Triggers a re-render during which animation blocks
+        // will be rendered and mounted into the DOM.
         table.setPointsReady(true)
 
       }
 
-      // 04 - Rendering animation blocks
-      else if (table.connected && table.initialized && table.pointsReady && !table.spawnBlocks) {
+      // 04 - Everything's ready...
+      else if (table.connected && table.initialized && table.pointsReady) {
 
-        console.log(Date.now(), 'PokerTableView - 04 - Rendering animation blocks, roomId: ', table.roomId)
-
-        // Triggers a re-render during which animation blocks
-        // will be rendered and mounted into the DOM.
-        table.setSpawnBlocks(true)
-
-      }
-
-      // 05 - Everything's ready...
-      else if (table.connected && table.initialized && table.pointsReady && table.spawnBlocks) {
-
-        console.log(Date.now(), 'PokerTableView - 05 - Everything\'s ready, roomId: ', table.roomId)
+        console.log(Date.now(), 'PokerTableView - 04 - Everything\'s ready, roomId: ', table.roomId)
 
         blocks.showBlocks() // Animation
 
@@ -173,7 +164,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     })()
 
-  }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.spawnBlocks])
+  }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady])
 
   return (
     <View style={styles.Container}>
