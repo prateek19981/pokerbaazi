@@ -53,6 +53,17 @@
     "userNotificationsFailed": "Error fetching Notifications",
     "clearNotificationConfirmationMessage": "Do you want to clear all the notification?",
     "clearNotificationHeader": "Clear Notifications",
-    "clearNotificationNoNotification": "No Notification available"
+    "clearNotificationNoNotification": "No Notification available",
+    "realCashInfoHeader": "Real Cash Bonus",
+    "realCashInfoMessage": "Real Cash Bonus is the cash that is earned by referring your friends to PokerBaazi or from various other sources such as deposit codes, rewards etc.\nYou can use your bonus along with winnings and deposit cash to pay for cash games and tournaments",
+    "realCashInfoNote": "You cannot withdraw your bonus balance",
+    "withdrawableBalanceInfoHeader": "Withdrawable Balance",
+    "withdrawableBalanceInfoMessage": "Withdrawable balance is the cash that you have won in PokerBaazi by playing cash games and tournaments.\nYou can use withdrawable balance along with bonus and deposit cash to pay for tournaments and cash games.",
+    "withdrawableBalanceInfoNote": "You may withdraw your winnings anytime",
+    "praticeChipInfoHeader": "Practice Chips",
+    "praticeChipInfoMessage": "Practice chips can be used to play on practice tables. Practice chips do not have any monetary value.\nYou can claim 50,000 practice chips once everyday.",
+    "lockedAmountInfoHeader": "Locked Amount",
+    "lockedAmountInfoMessage": "Locked amount is the part of your balance which is currently locked for withdrawing due to use of a bonus code. You will need to achieve certain stars in order to turn this into withdrawable balance.\nYou can use locked amount along with your other balance to pay for tournaments and cash games.",
+    "lockedAmountInfoNote": "You cannot withdraw your locked amount"
   }
 }

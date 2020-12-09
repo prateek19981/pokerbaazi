@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
 import { CardView } from '@components'
 import { observer } from 'mobx-react-lite'
-import { styles } from './account=ledger.styles'
+import { styles } from './account-ledger.styles'
 import { View, Text, FlatList } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
@@ -15,12 +15,18 @@ export const AccountLedger: FunctionComponent = observer(() => {
   }, [])
 
   return (
-    <View>
-      <FlatList
-        data={withdrawableDeposit}
-        renderItem={renderItem}
-        keyExtractor={(item, index) => `${index}`}
-      />
+    <View style={styles.ScreenContainer}>
+      {withdrawableDeposit.length === 0 ? (
+        <View style={[styles.FullFlex, styles.Center]}>
+          <Text style={styles.NoDataText}>No Data Available</Text>
+        </View>
+      ) : (
+        <FlatList
+          data={withdrawableDeposit}
+          renderItem={renderItem}
+          keyExtractor={(item, index) => `${index}`}
+        />
+      )}
     </View>
   )
 })

@@ -28,4 +28,9 @@ export interface ModalOtpProps {
    * Callback to fire on resend
    */
   onResend: () => any
+
+  /**
+   * Callback on backdrop press
+   */
+  onBackdropPress: () => any
 }

@@ -18,6 +18,7 @@ import { Icon, colors } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, validate } from '@utils'
 import { URL } from '../static-screen-urls'
+import { DialogStateEnum } from '../../models/constants'
 
 const withDrawableConstraints = {
   withdrawalAmount: {
@@ -43,7 +44,18 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     winnings,
     lockedAmount
   } = rootStore.LockedAmountStore
-  const { postWithdrawAmount, updateAmountToWithDraw, isOTPDialogOpen, requestOtp, withdrawMoney, sendingOTP, toggleOTPDialog } = rootStore.WithDrawStore
+  const {
+    postWithdrawAmount,
+    updateAmountToWithDraw,
+    isOTPDialogOpen,
+    requestOtp,
+    withdrawMoney,
+    sendingOTP,
+    toggleOTPDialog,
+    showDialog,
+    withdrawDone,
+    toggleWithdrawDoneStatus
+  } = rootStore.WithDrawStore
   const { kycRemainingStep, personalInformation, getProfileDetails, account } = rootStore.UserStore
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [errorMsgForWithdrawalAmount, setErrorMsgForWithdrawalAmount] = useState('')
@@ -66,7 +78,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const otpRequest = () => {
-    !sendingOTP && requestOtp(ScreenID, personalInformation.mobile)
+    !sendingOTP && requestOtp(ScreenID, String(personalInformation.mobile))
   }
 
   useEffect(() => {
@@ -75,8 +87,20 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     }
   }, [isOTPDialogOpen])
 
+  const onWithdrawDone = () => {
+    navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
+    toggleWithdrawDoneStatus(false)
+  }
+
+  useEffect(() => {
+    if (withdrawDone) {
+      onWithdrawDone()
+    }
+  }, [withdrawDone])
+
   const onOTPSubmit = (otp) => {
     otp && withdrawMoney(ScreenID, otp)
+    toggleOTPDialog(false)
   }
 
   const goToTdsPolicy = () => {
@@ -87,9 +111,29 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     navigation.navigate('BrowserView', { uri: URL.BALANCE_MECHANICS, title: 'Balance Mechanics' })
   }
 
+  const openWithdrawableModal = () => {
+    showDialog(
+      ScreenID,
+      DialogStateEnum.NONE,
+      'accountApi.withdrawableBalanceInfoHeader',
+      'accountApi.withdrawableBalanceInfoMessage',
+      'accountApi.withdrawableBalanceInfoNote'
+    )
+  }
+
+  const openLockedAmountModal = () => {
+    showDialog(
+      ScreenID,
+      DialogStateEnum.NONE,
+      'accountApi.lockedAmountInfoHeader',
+      'accountApi.lockedAmountInfoMessage',
+      'accountApi.lockedAmountInfoNote'
+    )
+  }
+
   const withdrawalCardView = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('CashierBalanceDetails')}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <SummaryIcon style={styles.ButtonIconPosition} />
@@ -163,14 +207,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     )
   }
 
-  const infoItem = (title: string, value: any, onDetail?: any) => {
+  const infoItem = (title: string, value: any, onDetail?: () => void, onInfo?: () => void) => {
     return (
       <View style={styles.BalanceDetails}>
         <View style={styles.TotalCashTextContainer}>
-          <View style={styles.InfoContainer}>
+          <TouchableOpacity onPress={onInfo} style={styles.InfoContainer}>
             <Text style={styles.TotalCashText}>{title}</Text>
             <Icon name={'info-icon-cashier'} color={colors.palette.greyA2} size={14}/>
-          </View>
+          </TouchableOpacity>
           {onDetail && <InfoButton onPress={onDetail} label={'Details'} />}
         </View>
         <Text style={styles.TotalCashBalanceText}>₹{convertNumberToCommasKLC(value, false, true)}</Text>
@@ -211,9 +255,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             </TouchableOpacity>
           </CardView>
           <CardView style={[styles.WithdrawContainer, { marginBottom: 16 }]}>
-            {infoItem('Total Cash Balance', totalCashBal)}
-            {infoItem('Withdrawable Balance', withdrawableBalance, () => { navigation.navigate('CashierBalanceDetails') })}
-            {infoItem('Locked Balance', lockedAmount, () => { navigation.navigate('LockedAmountDetail') })}
+            {infoItem('Total Cash Balance', totalCashBal, null, null)}
+            {infoItem('Withdrawable Balance', withdrawableBalance, () => { navigation.navigate('CashierBalanceDetails') }, openWithdrawableModal)}
+            {infoItem('Locked Balance', lockedAmount, () => { navigation.navigate('LockedAmountDetail') }, openLockedAmountModal)}
             <View style={[styles.BalanceDetails, { paddingBottom: 0 }]}>
               <View style={styles.TotalCashTextContainer}>
                 <Text style={styles.TotalCashText}>KYC Status</Text>
@@ -227,7 +271,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           {balanceMechanicsCardView()}
         </View>
       </ScrollView>
-      <OtpModal enabled={isOTPDialogOpen} phoneNo={personalInformation.mobile} email={personalInformation.email} onOTPSubmit={onOTPSubmit} onResend={otpRequest}/>
+      <OtpModal
+        enabled={isOTPDialogOpen}
+        phoneNo={String(personalInformation.mobile)}
+        email={personalInformation.email}
+        onOTPSubmit={onOTPSubmit}
+        onResend={otpRequest}
+        onBackdropPress={() => { toggleOTPDialog(false) }}
+      />
     </View>
   )
 })

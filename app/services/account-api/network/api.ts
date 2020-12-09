@@ -415,4 +415,11 @@ export class Api {
   static async getHandHistoryDetail(payload: Types.ObjectInterface): Promise<Types.APIResult> {
     return new GetTableHistoryDetail().invoke(payload)
   }
+
+  /**
+   * to request money withdraw
+   */
+  static async withdrawAmount(payload: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new WithdrawAmount().invoke(payload)
+  }
 }

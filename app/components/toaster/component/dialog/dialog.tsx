@@ -30,14 +30,20 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
   const [isVisible, setIsvisible] = useState(true)
   const InfoIcon = getInfoIcon(status)
 
+  const description = message.split('\n')
+
+  const removeDialogFromStore = () => {
+    setTimeout(remove, 250)
+  }
+
   const onConfirm = (action = () => {}) => {
     setIsvisible(false)
     action()
-    setTimeout(remove, 250)
+    removeDialogFromStore()
   }
   const onModalHide = () => {
     setIsvisible(false)
-    remove()
+    removeDialogFromStore()
   }
 
   return (
@@ -57,7 +63,9 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>
             <Text style={styles.TitleText}>{header}</Text>
-            <Text style={styles.InfoText}>{message}</Text>
+            {description.map((text, index) => {
+              return <Text key={index} style={styles.InfoText}>{text}</Text>
+            })}
             {note && <Text style={styles.NoteText}>{note}</Text>}
             <View style={styles.ButtonWrraper}>
               {buttons.map(({ actionText, action, style }, index) => {
