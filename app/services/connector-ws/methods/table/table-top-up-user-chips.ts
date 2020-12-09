@@ -19,6 +19,7 @@ function processAutoTopUpDetails(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
+  const userBalanceDetails = { betChipsInfo: [], timestamp: 0 }
 
   topUpResponseReceived = true
 
@@ -26,18 +27,22 @@ function processAutoTopUpDetails(this: TableConnector, response: any) {
     const gameState: any = { }
 
     gameState.topUpMessage = this.parseString(source.message)
+    gameState.isTopUpSuccess = this.parseBool(source.topupLoad)
+    gameState.balance = this.parseFloat(source.currentTableAmount)
     gameState.isTopUpPending = false
-    gameState.isTopUpSuccess = source.topupLoad
-    gameState.balance = source.currentTableAmount
     gameState.timestamp = source.timestamp
 
     // Data Events
     this.fireDataEvent('table-top-up', gameState)
 
     // Animation Events
-    if (source.topupLoad) {
-      this.fireAnimationEvent('table-player-badge-balance', gameState)
+    if (this.parseBool(source.topupLoad) && this.parseInt(source.tableIndex) >= 0) {
+      userBalanceDetails.betChipsInfo = [{ balance: this.parseFloat(source.currentTableAmount), seaId: this.parseInt(source.tableIndex) }]
+      userBalanceDetails.timestamp = source.timestamp
+
+      this.fireAnimationEvent('table-player-badge-balance', userBalanceDetails)
     }
+
     this.fireAnimationEvent('table-top-up-show-status', gameState)
   }
 }

@@ -11,7 +11,7 @@ async function addOnUserChips(this: TableConnector) {
       sessionId: session.SESSION_ID,
     },
     [{
-      triggerAction: 'addOnResponse',
+      triggerAction: 'AddonAutoButtonShowHideResponse',
       processMethod: null
     }]
   )
@@ -19,5 +19,5 @@ async function addOnUserChips(this: TableConnector) {
 
 export default {
   requestMethod: addOnUserChips,
-  triggerAction: 'addOnResponse',
+  triggerAction: 'AddonAutoButtonShowHideResponse',
 }

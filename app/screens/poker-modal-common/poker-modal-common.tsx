@@ -3,8 +3,7 @@ import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-common.styles'
 import { SwipeModal } from '@components'
 
-interface PokerModalCommonComponentProps{
-}
+interface PokerModalCommonComponentProps { }
 
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
   const [buttons, setButtons] = useState([])

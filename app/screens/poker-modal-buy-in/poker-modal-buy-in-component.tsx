@@ -256,7 +256,13 @@ export const PokerModalBuyInComponent = memo(
                     tintColor={colors.palette.blue06}
                     backgroundColor={colors.palette.black}
                   />
-                  <TextInput ref={countDownRef} style={styles.ProgressNumber} pointerEvents={'none'} editable={false} underlineColorAndroid={null}/>
+                  <TextInput
+                    ref={countDownRef}
+                    style={styles.ProgressNumber}
+                    pointerEvents={'none'}
+                    editable={false}
+                    underlineColorAndroid={null}
+                  />
                 </View>
               </View>
               <View style={styles.TopUpContainer}>

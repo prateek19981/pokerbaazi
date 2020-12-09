@@ -197,7 +197,6 @@ const PokerTableTourneyDetails = types.model({
   paidPlayers: types.number,
   entrants: types.number,
   isBounty: types.boolean,
-  addOnCount: types.number,
 })
 
 const PokerTableTourneyStakeModel = types.model({
@@ -221,6 +220,23 @@ const PokerTableMessagesModel = types.model({
   id: types.number,
   message: types.string,
   time: types.maybeNull(types.number) // In secs
+})
+
+const PokerTableTourneyBreakModel = types.model({
+  isAddOn: types.boolean,
+  message: types.string,
+  time: types.maybeNull(types.number) // In secs
+})
+
+const PokerTableReBuyDetails = types.model({
+  balance: types.number,
+  reBuyAmount: types.number,
+  doubleReBuyAmount: types.maybe(types.number),
+  reBuyChips: types.maybe(types.number),
+  isDoubleRebuy: types.boolean,
+  isAuto: types.boolean,
+  isReBuyAllowed: types.boolean,
+  time: types.number,
 })
 
 const pokerTableProps = {
@@ -305,6 +321,12 @@ const pokerTableGameState = (self) => ({
 
   /** @param showTableMessages: {types.boolean} */
   showTableMessages: false,
+
+  /** @param showTourneyBreak: {types.boolean} */
+  showTourneyBreak: false,
+
+  /** @param showRebuy: {types.boolean} */
+  showRebuy: false,
 
   /** @param sitOutOptions: {PokerTableSitOutModel} */
   sitOutOptions: {},
@@ -411,6 +433,12 @@ const pokerTableGameState = (self) => ({
 
   /** @param gameTableMessagesDetails: {PokerTableMessagesModel} */
   gameTableMessagesDetails: {},
+
+  /** @param gameTableMessagesDetails: {PokerTableTourneyBreakModel} */
+  gameTourneyBreakDetails: {},
+
+  /** @param gameReBuyDetails: {PokerTableReBuyDetails} */
+  gameReBuyDetails: {},
 
   /** @param isReBuyAllowed: {types.boolean} */
   isReBuyAllowed: false,
@@ -703,12 +731,6 @@ const pokerTableEventQueue = (self) => ({
       self.reserveSeatMessage = 'Please join another table as some one has already joined this table with the same IP address.'
     }
 
-    // else if (event === 'table-wait-for-bb') {
-    //   if (params.seatId === self.userSeatId) {
-    //     self.userState = params.status
-    //   }
-    // }
-
   },
 
 })
@@ -828,6 +850,14 @@ const pokerTableUpdateModal = (self) => ({
     yield self.c.setWaitForBigBlindTurn(self.gamePostBlind)
   }),
 
+  reBuyChips: flow(function*() {
+    yield self.c.reBuyChips()
+  }),
+
+  autoReBuyChips: flow(function*(isDoubleReBuy: boolean, isFinalReBuy: boolean, isLeaveTourney: boolean) {
+    yield self.c.autoReBuyUserChips(isDoubleReBuy, isFinalReBuy, isLeaveTourney)
+  }),
+
   setReserveSeatMessage: (value: string) => {
     if (value !== self.reserveSeatMessage) self.reserveSeatMessage = value
   },
@@ -836,8 +866,8 @@ const pokerTableUpdateModal = (self) => ({
     if (value !== self.currentBetAmount) self.currentBetAmount = value
   },
 
-  setGameShowRebuy: (value: boolean) => {
-    if (value !== self.gameShowRebuy) self.gameShowRebuy = value
+  setShowReBuy: (value: boolean) => {
+    if (value !== self.showRebuy) self.showRebuy = value
   },
 
   setGamePostBlind: (value: boolean) => {

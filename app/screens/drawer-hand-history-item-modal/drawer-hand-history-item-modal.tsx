@@ -10,7 +10,6 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import UpArrow from './assets/up-arrow.svg'
 import DownArrow from './assets/down-arrow.svg'
-import Watch from './assets/watch.svg'
 import { Summary } from './components/summary/summary'
 import { Detail } from './components/detail/detail'
 import { convertNumberToCommasKLC } from '@utils'
@@ -52,7 +51,7 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
         <View style={styles.ItemHeader}>
           <Text style={styles.ItemLeftText}>Hand ID: <Text style={styles.HandIdText}>{handId}</Text></Text>
           <View style={styles.TimeContainer}>
-            <Watch/>
+            <Icon size={14} name={'watch'} color={colors.palette.black00} />
             <Text style={styles.ItemRightText}>{startDateTime}</Text>
           </View>
         </View>

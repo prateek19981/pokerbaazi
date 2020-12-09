@@ -3,14 +3,13 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   BalanceContainer: {
-    borderBottomColor: colors.palette.whiteO1,
-    borderBottomWidth: 1,
-    paddingVertical: 15,
+    flex: 0.2,
     flexDirection: 'row',
-    paddingHorizontal: 40,
-    alignItems: 'center',
     justifyContent: 'space-between',
+    alignItems: 'center',
+    marginHorizontal: 25
   },
+
   Balance: {
     color: colors.palette.white,
     textAlign: 'center',
@@ -18,12 +17,24 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 21,
   },
-  BalanceView: { flexDirection: 'row' },
-  BalanceAmt: { fontSize: 17, paddingLeft: 5 },
-  ContentContainer: {
-    backgroundColor: colors.palette.white02,
+
+  BalanceView: {
+    flexDirection: 'row',
+    borderBottomColor: colors.palette.whiteO1,
+    borderBottomWidth: 1,
+    paddingVertical: 15,
+    // paddingHorizontal: 40,
+    alignItems: 'center',
+    // justifyContent: 'space-between',
   },
+
+  BalanceAmt: {
+    fontSize: 17,
+    paddingLeft: 5
+  },
+
   Header: {
+    flex: 0.1,
     borderBottomColor: colors.palette.black15,
     borderBottomWidth: 1,
     justifyContent: 'center',
@@ -33,6 +44,7 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 100,
     borderTopRightRadius: 100,
   },
+
   Nodge: {
     alignSelf: 'center',
     backgroundColor: colors.palette.white,
@@ -40,6 +52,7 @@ export const styles = StyleSheet.create({
     height: 2,
     width: 24,
   },
+
   Title: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
@@ -47,6 +60,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 13,
   },
+
   TopUpButton: {
     height: 41,
     width: 136,
@@ -57,33 +71,37 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+
   TopUpButtonContainer: {
-    marginBottom: 51,
-    alignItems: 'center',
+    marginHorizontal: 20
   },
+
   TopUpButtonText: {
     color: colors.palette.white,
     fontSize: 16,
     fontFamily: fonts.regular,
   },
+
   TopUpTitleText: {
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.white,
     lineHeight: 17,
   },
+
   TopUpText: {
     fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.white,
     lineHeight: 19,
   },
+
   TopUpContainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginVertical: 50,
+    marginVertical: 10,
+    marginHorizontal: 60
   },
+
   Container: {
     height: 333,
     backgroundColor: colors.palette.black18,
@@ -92,33 +110,33 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.black1A,
   },
+
+  ErrorMsgContainer: {
+    height: 333,
+    backgroundColor: colors.palette.black18,
+    borderTopLeftRadius: 50,
+    borderTopRightRadius: 50,
+    borderWidth: 1,
+    borderColor: colors.palette.black1A,
+    justifyContent: 'center',
+    alignItems: 'center',
+    display: 'none'
+  },
+
   Modal: {
     justifyContent: 'flex-end',
   },
+
   ProgressNumber: {
-    color: colors.palette.white,
+    position: 'absolute',
     fontSize: 18,
     lineHeight: 22,
     textAlign: 'center',
-    position: 'absolute',
     left: 10,
-    top: 9,
+    top: 10,
     right: 10,
     bottom: 10,
-  },
-
-  TopUpDoubleContainer: {
-    flexDirection: 'row',
-    marginLeft: 25,
-    alignItems: 'center',
-    marginTop: 40,
-  },
-  TopUpDoubleButtonContainer: {
-    marginTop: 38,
-    justifyContent: 'space-between',
-    paddingHorizontal: 30,
-    flexDirection: 'row',
-    height: '100%',
+    color: colors.palette.white,
   },
 
   TopUpAmt: {
@@ -137,6 +155,25 @@ export const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
+  },
+
+  ReBuyAmountContainer: {
+    flex: 0.5,
+    justifyContent: 'center'
+  },
+
+  ReBuyButtonContainer: {
+    flex: 0.3,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+
+  ErrorText: {
+    textAlign: 'center',
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
   },
 
 })

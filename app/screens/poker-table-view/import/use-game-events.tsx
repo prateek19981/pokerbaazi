@@ -199,6 +199,10 @@ export const useGameEvents = (table, points, blocks) => {
       Alert.alert('Top up', `${params.topUpMessage}`)
     }
 
+    else if (type === 'table-rebuy-status') {
+      Alert.alert('Re Buy', `${params.reBuyMessage}`)
+    }
+
   }, [table.isTableReady, table.pointsReady, table.spawnBlocks])
 
   const stopEvents = useCallback(() => {

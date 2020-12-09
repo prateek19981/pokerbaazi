@@ -72,6 +72,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   AddOnButtonContainer: {
+    display: 'none',
     position: 'absolute',
     bottom: 30,
     left: 0,

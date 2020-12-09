@@ -1,7 +1,8 @@
 export interface PokerModalMiniTourneyProps {
-  data
-  stakeDetails
-  onTablePress
-  paidPlayers
-  isAddOnAvailable
+  /**
+   * For showing modal
+   */
+  visible: boolean
+
+  onCloseModal: () => void
 }

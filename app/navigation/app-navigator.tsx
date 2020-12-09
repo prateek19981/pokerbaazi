@@ -64,7 +64,8 @@ import {
   UserNotifications,
   DrawerHandHistory,
   DrawerHandHistorySession,
-  DrawerHandHistoryItemModal
+  DrawerHandHistoryItemModal,
+  DrawerMyCareer
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -196,6 +197,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name={"DrawerHandHistory"} component={DrawerHandHistory} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name={"DrawerHandHistorySession"} component={DrawerHandHistorySession} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name={"DrawerHandHistoryItemModal"} component={DrawerHandHistoryItemModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name={"DrawerMyCareer"} component={DrawerMyCareer} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
     </>

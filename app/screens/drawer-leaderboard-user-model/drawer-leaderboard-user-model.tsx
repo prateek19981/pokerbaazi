@@ -23,8 +23,6 @@ import { colors, fonts, Icon } from '@theme'
 import { HomeCashGamesItemInterface } from '../home-cash-games/components/list-item/list-item.props'
 import { MENU_ITEM_HEIGHT } from '../home-tourney-filter-modal/home-tourney-filter-modal.styles'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import PlaySince from './assets/clock-icon.svg'
-import Location from './assets/location-icon.svg'
 import TotalPoints from './assets/points-icon.svg'
 import Prize from './assets/prize-icon.svg'
 import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
@@ -82,12 +80,12 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
             <View style={styles.BreakLine} />
             <View style={styles.UserOtherInfoMain}>
               <View style={styles.UserHistoryView}>
-                <Location />
+                <Icon size={14} name={'location-icon'} color={colors.palette.greyA2} />
                 <Text style={styles.UserHistoryInfo}>Bangalore,
                   Karnataka</Text>
               </View>
               <View style={{ flexDirection: 'row' }}>
-                <PlaySince style={{ marginRight: 4 }}/>
+                <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
                 <Text style={{ ...styles.UserHistoryInfo, ...styles.FF }}>Playing
                   Since </Text>
                 <Text style={styles.UserHistoryInfo}>Oct
