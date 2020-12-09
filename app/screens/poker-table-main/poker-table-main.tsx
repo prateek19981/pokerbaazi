@@ -46,7 +46,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const navigation = useNavigation()
   const blockerRef = useRef(null)
 
-  const [canRender, setCanRender] = useState(false)
+  const [canRenderModals, setCanRenderModals] = useState(false)
 
   // This monitors game table tab switching, tracks in-between-tables state
   // and supports 60-FPS accuracy. In case user is swiping in-between tables,
@@ -98,9 +98,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           const openTablePromises = openTableIds.map(tableId => store.PokerTables.openTable(tableId))
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
           store.PokerTables.setActiveTable(tables[tables.length - 1])
-          const activeTable = store.PokerTables.activeTable
+          // const activeTable = store.PokerTables.activeTable
           // if (activeTable) requestAnimationFrame(() => navigation.navigate(activeTable.id))
-          if (activeTable) navigation.navigate(activeTable.id)
+          // if (activeTable) navigation.navigate(activeTable.id)
         }
       })
     }, [props && props.route && props.route.params && props.route.params.openTableIds])
@@ -112,7 +112,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     // This works in conjunction with lazy={false} of <SwitchTabs.Navigator>, see app-navigator.tsx.
     // This way, PokerTableMain prerenders modals right after user logs in. This approach reduces
     // the time required to open first table, since modals are already rendered by then.
-    InteractionManager.runAfterInteractions(() => setCanRender(true))
+    InteractionManager.runAfterInteractions(() => setCanRenderModals(true))
 
     console.log(Date.now(), 'PokerTableMain - MOUNT')
     return () => {
@@ -170,7 +170,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const modals = useMemo(() => {
-    return !canRender ? null : (
+    return !canRenderModals ? null : (
       <>
         <PokerModalMenu />
         <PokerModalSettings />
@@ -184,21 +184,21 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <PokerModalTopup />
       </>
     )
-  }, [canRender])
+  }, [canRenderModals])
 
   const tables = useMemo(() => {
-    return (!canRender || !store.PokerTables.openTables.length) ? (
+    return (!store.PokerTables.openTables.length) ? (
       <>
         {stub}
       </>
     ) : (
       <Tab.Navigator
-        lazy={true}
+        lazy={false}
         timingConfig={{ duration: 200 }}
         backBehavior={'none'}
         removeClippedSubviews={false}
         swipeEnabled={true}
-        lazyPlaceholder={() => stub}
+        // lazyPlaceholder={() => stub}
         sceneContainerStyle={styles.TabSceneContainerStyle}
         tabBar={props => (
           <TableTabs {...props}
@@ -215,7 +215,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         ))}
       </Tab.Navigator>
     )
-  }, [canRender, store.PokerTables.openTables.length > 0])
+  }, [store.PokerTables.openTables.length > 0])
 
   return (
     <View style={styles.Container}>

@@ -107,35 +107,81 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
     } else {
 
-      console.log(Date.now(), 'Navigating to PokerTableMain, roomId: ', item.roomId)
+      // console.log(Date.now(), '1')
 
       InteractionManager.runAfterInteractions(() => {
 
-        console.log(Date.now(), 'Navigating to PokerTableMain - calling navigate() ')
+        // console.log(Date.now(), '2')
 
-        navigation.navigate('PokerTableMain', {
+        navigation.navigate('SwitchTabs', {
 
-          openTableIds: [{
-            id: item.id,
-            roomId: item.roomId,
-            serverId: item.serverId,
-            tourneyId: item.tourneyId,
-            gameType: item.gameType,
-            lobbyId: lobbyId.cashGames,
-            serverUrl: item.serverUrl,
-            gameId
-          }],
+          screen: 'PokerTableMain',
 
-          // Need to disable navigation animation so that
-          // hiding modal dialog unveils game table.
-          disableAnimation: true
+          params: {
+
+            openTableIds: [{
+              id: item.id,
+              roomId: item.roomId,
+              serverId: item.serverId,
+              tourneyId: item.tourneyId,
+              gameType: item.gameType,
+              lobbyId: lobbyId.cashGames,
+              serverUrl: item.serverUrl,
+              gameId
+            }],
+
+            // Need to disable navigation animation so that
+            // hiding modal dialog unveils game table.
+            disableAnimation: true
+
+          }
 
         })
 
+        // console.log(Date.now(), '3')
+
+        // Wait till we navigate to game table.
         InteractionManager.runAfterInteractions(() => {
-          console.log(Date.now(), 'Navigating to PokerTableMain, hiding modal', item.roomId)
+
+          // console.log(Date.now(), '4')
+
+          // Hides modal in an animated manner, unveiling
+          // game table.
           navigation.goBack()
-          store.HomeCashGamesTables.clearList()
+
+          // console.log(Date.now(), '5')
+
+          // Wait till modal dialog completes hiding.
+          InteractionManager.runAfterInteractions(() => {
+
+            // console.log(Date.now(), '6')
+
+            // Disable stack navigation animations.
+            navigation.setOptions({ stackAnimation: 'none' })
+
+            // Wait till animations actualy disable.
+            requestAnimationFrame(() => {
+
+              // console.log(Date.now(), '7')
+
+              // Go back to lobby home, so that when we
+              // choose to 'Go back to Lobby', we don't
+              // have to animate navigation through an
+              // already open 'Cash Games'.
+              navigation.goBack()
+
+              // Re-enable stack navigator animations.
+              navigation.setOptions({ stackAnimation: 'default' })
+
+              // Clear cash games list.
+              store.HomeCashGamesTables.clearList()
+
+              // console.log(Date.now(), '8')
+
+            })
+
+          })
+
         })
 
       })
