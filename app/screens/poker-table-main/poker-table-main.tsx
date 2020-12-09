@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, TouchableOpacity, View, Text, Image } from 'react-native'
+import { Alert, TouchableOpacity, View, Text, Image, InteractionManager } from 'react-native'
 import { createCustomTopTabNavigator } from '../../navigation/custom-top-tab-navigator'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -84,44 +84,51 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     requestAnimationFrame(() => table && navigation.navigate(table.id))
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
-        onPress: () => blockerRef.current.hide(1000)
+        onPress: () => blockerRef.current.hide(200)
       }])
     }
   }, [])
 
   useFocusEffect(
     useCallback(() => {
-      (async () => {
+      InteractionManager.runAfterInteractions(async () => {
         const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
-        console.log('PokerTableMain - OPENING TABLES, roomIds: ', openTableIds.map(id => id.roomId).join(', '))
+        console.log(Date.now(), 'PokerTableMain - OPENING TABLES, roomIds: ', openTableIds.map(id => id.roomId).join(', '))
         if (openTableIds.length) {
           const openTablePromises = openTableIds.map(tableId => store.PokerTables.openTable(tableId))
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
           store.PokerTables.setActiveTable(tables[tables.length - 1])
           const activeTable = store.PokerTables.activeTable
-          if (activeTable) requestAnimationFrame(() => navigation.navigate(activeTable.id))
+          // if (activeTable) requestAnimationFrame(() => navigation.navigate(activeTable.id))
+          if (activeTable) navigation.navigate(activeTable.id)
         }
-        setCanRender(true)
-      })()
+      })
     }, [props && props.route && props.route.params && props.route.params.openTableIds])
   )
 
   useEffect(() => {
-    console.log('PokerTableMain - MOUNT')
+
+    // IMPORTANT! We allow rendering modals and game tables right after mounting PokerTableMain.
+    // This works in conjunction with lazy={false} of <SwitchTabs.Navigator>, see app-navigator.tsx.
+    // This way, PokerTableMain render after user logs in. This approach reduces the time required to
+    // open first table, since by then modals are already rendered.
+    InteractionManager.runAfterInteractions(() => setCanRender(true))
+
+    console.log(Date.now(), 'PokerTableMain - MOUNT')
     return () => {
-      console.log('PokerTableMain - UNMOUNT')
+      console.log(Date.now(), 'PokerTableMain - UNMOUNT')
     }
   }, [])
 
   useFocusEffect(
     useCallback(() => {
 
-      console.log('PokerTableMain - FOCUS')
+      console.log(Date.now(), 'PokerTableMain - FOCUS')
       KeepAwake.activateKeepAwake()
       store.PokerTables.setFocused(true)
 
       return () => {
-        console.log('PokerTableMain - BLUR')
+        console.log(Date.now(), 'PokerTableMain - BLUR')
         store.PokerTables.setFocused(false)
         KeepAwake.deactivateKeepAwake()
       }
@@ -133,7 +140,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     useCallback(() => {
       if (!store.PokerTables.isReady) {
 
-        console.log('PokerTableMain - BLOCK')
+        console.log(Date.now(), 'PokerTableMain - BLOCK')
         if (store.PokerTables.isCannotConnect) {
           blockerRef.current.show(200, 'Cannot connect...')
         } else if (store.PokerTables.isReconnecting) {
@@ -143,11 +150,24 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         }
 
       } else {
-        console.log('PokerTableMain - UNBLOCK')
-        blockerRef.current.hide(1000)
+        console.log(Date.now(), 'PokerTableMain - UNBLOCK')
+        blockerRef.current.hide(200)
       }
     }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect])
   )
+
+  const stub = useMemo(() => {
+    return (
+      <View style={styles.TabSceneContainerStyle}>
+        <Image
+          style={styles.TableBackground}
+          source={images.Desk}
+          fadeDuration={0}
+          resizeMode={'contain'}
+        />
+      </View>
+    )
+  }, [])
 
   const modals = useMemo(() => {
     return !canRender ? null : (
@@ -165,19 +185,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       </>
     )
   }, [canRender])
-
-  const stub = useMemo(() => {
-    return (
-      <View style={styles.TabSceneContainerStyle}>
-        <Image
-          style={styles.TableBackground}
-          source={images.Desk}
-          fadeDuration={0}
-          resizeMode={'contain'}
-        />
-      </View>
-    )
-  }, [])
 
   const tables = useMemo(() => {
     return (!canRender || !store.PokerTables.openTables.length) ? (
@@ -208,12 +215,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         ))}
       </Tab.Navigator>
     )
-  }, [canRender, store.PokerTables.openTables.length])
+  }, [canRender, store.PokerTables.openTables.length > 0])
 
   return (
     <View style={styles.Container}>
 
-      <StatusBar barStyle={'light-content'} translucent={true} animated={false} hidden={true}/>
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={true}/>
 
       <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />

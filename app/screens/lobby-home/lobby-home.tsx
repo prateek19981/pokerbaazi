@@ -115,7 +115,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   )
 
   const openGameTables = useCallback(() => {
-    requestAnimationFrame(() => {
+    // console.log(Date.now(), 'Navigating to PokerTableMain')
+    InteractionManager.runAfterInteractions(() => {
+      // console.log(Date.now(), 'Navigating to PokerTableMain - calling navigate')
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
     })
   }, [])

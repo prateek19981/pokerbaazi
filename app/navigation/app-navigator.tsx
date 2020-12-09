@@ -159,7 +159,7 @@ const LobbyStackNavigator = observer((props) => {
 
   return (
     <>
-      <StatusBar barStyle={'light-content'} translucent={true} animated={false} hidden={false}/>
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={false}/>
       <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyStack.Screen name="LobbyNavigator" component={LobbyDrawerNavigator} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeCashGamesFilterModal" component={HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
@@ -207,7 +207,7 @@ const LobbyStackNavigator = observer((props) => {
 const SwitchTabsNavigator = observer((props) => {
   return (
     <SwitchTabs.Navigator
-      lazy={true}
+      lazy={false}
       timingConfig={{ duration: 200 }}
       backBehavior={'none'}
       removeClippedSubviews={false}

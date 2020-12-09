@@ -63,9 +63,11 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   }
 
   const onGoBackToLobby = useCallback(() => {
-    store.PokerTables.setShowPokerMenu(false)
-    requestAnimationFrame(() => {
+    // console.log(Date.now(), 'Navigating to BackToLobby')
+    InteractionManager.runAfterInteractions(() => {
+      // console.log(Date.now(), 'Navigating to BackToLobby - calling navigate')
       navigation.navigate('SwitchTabs', { screen: 'HomeNavigator', params: { screen: 'LobbyNavigator' } })
+      store.PokerTables.setShowPokerMenu(false)
     })
   }, [])
 

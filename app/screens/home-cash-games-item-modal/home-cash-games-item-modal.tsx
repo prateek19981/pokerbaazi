@@ -102,28 +102,16 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     // Otherwise it's it will display over the game table!
     // navigation.navigate('HomeCashGames')
     if (item.isPrivate) {
+
       Alert.alert('Private Table', 'This is a private table please try to open some other table.')
+
     } else {
 
-      navigation.goBack()
+      console.log(Date.now(), 'Navigating to PokerTableMain, roomId: ', item.roomId)
 
-      requestAnimationFrame(() => {
+      InteractionManager.runAfterInteractions(() => {
 
-        // navigation.navigate('SwitchTabs', {
-        //   screen: 'PokerTableMain',
-        //   params: {
-        //     openTableIds: [{
-        //       id: item.id,
-        //       roomId: item.roomId,
-        //       serverId: item.serverId,
-        //       tourneyId: item.tourneyId,
-        //       gameType: item.gameType,
-        //       lobbyId: lobbyId.cashGames,
-        //       serverUrl: item.serverUrl,
-        //       gameId
-        //     }]
-        //   }}
-        // )
+        console.log(Date.now(), 'Navigating to PokerTableMain - calling navigate() ')
 
         navigation.navigate('PokerTableMain', {
 
@@ -144,14 +132,14 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
         })
 
-        // const task = InteractionManager.runAfterInteractions(() => {
-        //   const lobbyStackNavigator = navigation.dangerouslyGetParent()
-        //   console.log('lobbyStackNavigator: ', lobbyStackNavigator)
-        // })
-
-        store.HomeCashGamesTables.clearList()
+        InteractionManager.runAfterInteractions(() => {
+          console.log(Date.now(), 'Navigating to PokerTableMain, hiding modal', item.roomId)
+          navigation.goBack()
+          store.HomeCashGamesTables.clearList()
+        })
 
       })
+
     }
 
   }

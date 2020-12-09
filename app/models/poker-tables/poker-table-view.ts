@@ -477,7 +477,7 @@ const pokerTableModelHooks = (self) => ({
 
   afterAttach: flow(function*() {
 
-    console.log('PokerTableView::afterAttach, roomId: ', self.roomId)
+    console.log(Date.now(), 'PokerTableView::afterAttach, roomId: ', self.roomId)
 
     self.events = new EventEmitter.EventEmitter()
 

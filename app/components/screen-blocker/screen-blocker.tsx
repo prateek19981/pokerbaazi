@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { forwardRef, memo, useImperativeHandle, useCallback, useRef } from 'react'
+import { forwardRef, memo, useImperativeHandle, useCallback, useRef, useEffect } from 'react'
 import {
   Animated,
   ActivityIndicator,
@@ -10,6 +10,7 @@ import {
   View,
   InteractionManager,
 } from 'react-native'
+
 import { observer } from 'mobx-react-lite'
 import { styles } from './screen-blocker.styles'
 import { ScreenBlockerProps } from './screen-blocker.props'
@@ -28,15 +29,23 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   const blockerContainerRef = useRef(null)
   const blockerMessageRef = useRef(null)
   const blockerFadeOpacity = useRef(new Animated.Value(defaultVisible ? 1 : 0)).current
+  const visibilityState = useRef(defaultVisible)
+
+  // useEffect(() => {
+  //   blockerContainerRef.current.setNativeProps({ pointerEvents: 'none' })
+  // }, [])
 
   const show = useRef((duration = FADE_DURATION, message = 'Initializing...') => {
 
     return new Promise((resolve, reject) => {
 
-      blockerContainerRef.current.setNativeProps({ pointerEvents: 'auto' /* , style: { backgroundColor: meta.bgColor } */ })
       blockerMessageRef.current.setNativeProps({ text: message })
 
-      if (duration > 0) {
+      if (visibilityState.current)
+        resolve()
+      else if (duration > 0) {
+        visibilityState.current = true
+        blockerContainerRef.current.setNativeProps({ pointerEvents: 'auto' })
         Animated.timing(blockerFadeOpacity, {
           toValue: 1,
           duration: duration,
@@ -45,6 +54,8 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
           resolve()
         })
       } else {
+        visibilityState.current = true
+        blockerContainerRef.current.setNativeProps({ pointerEvents: 'auto' })
         blockerFadeOpacity.setValue(1)
         resolve()
       }
@@ -55,21 +66,26 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
   const hide = useRef((duration = FADE_DURATION) => {
 
-    console.log(Date.now(), 'Hiding blocker with duration = ', 2 * duration)
-
     return new Promise((resolve, reject) => {
 
-      InteractionManager.runAfterInteractions(() => {
+      if (!visibilityState.current)
+        resolve()
+      else if (duration > 0) {
         Animated.timing(blockerFadeOpacity, {
           toValue: 0,
-          duration: 2 * duration,
+          duration: duration,
           useNativeDriver: true,
         }).start(() => {
+          visibilityState.current = false
           blockerContainerRef.current.setNativeProps({ pointerEvents: 'none' })
           resolve()
-          console.log(Date.now(), 'Finished hiding blocker')
         })
-      })
+      } else {
+        blockerFadeOpacity.setValue(0)
+        visibilityState.current = false
+        blockerContainerRef.current.setNativeProps({ pointerEvents: 'none' })
+        resolve()
+      }
 
     })
 
@@ -78,7 +94,11 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <Animated.View style={[styles.Container, { opacity: blockerFadeOpacity }]} ref={blockerContainerRef}>
+    <Animated.View
+      ref={blockerContainerRef}
+      pointerEvents={ defaultVisible ? 'auto' : 'none' }
+      style={[styles.Container, { opacity: blockerFadeOpacity }]}
+    >
       <View style={styles.RowContainer}>
         <Image style={styles.PokerBaaziImage} source={logoIcon}/>
         <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
