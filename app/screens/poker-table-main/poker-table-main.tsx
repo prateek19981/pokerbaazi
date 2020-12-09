@@ -92,26 +92,26 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useFocusEffect(
     useCallback(() => {
       InteractionManager.runAfterInteractions(async () => {
-        const openTableIds = (props.route && props.route.params && props.route.params.openTableIds) || []
+        const openTableIds = (props?.route?.params?.openTableIds) || []
         console.log(Date.now(), 'PokerTableMain - OPENING TABLES, roomIds: ', openTableIds.map(id => id.roomId).join(', '))
         if (openTableIds.length) {
           const openTablePromises = openTableIds.map(tableId => store.PokerTables.openTable(tableId))
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
           store.PokerTables.setActiveTable(tables[tables.length - 1])
-          // const activeTable = store.PokerTables.activeTable
-          // if (activeTable) requestAnimationFrame(() => navigation.navigate(activeTable.id))
+          const activeTable = store.PokerTables.activeTable
+          if (activeTable) requestAnimationFrame(() => navigation.navigate(activeTable.id))
           // if (activeTable) navigation.navigate(activeTable.id)
         }
       })
-    }, [props && props.route && props.route.params && props.route.params.openTableIds])
+    }, [props?.route?.params?.openTableIds])
   )
 
   useEffect(() => {
 
-    // IMPORTANT! We allow rendering modals and game tables right after mounting PokerTableMain.
+    // IMPORTANT! We allow rendering modals right after mounting PokerTableMain.
     // This works in conjunction with lazy={false} of <SwitchTabs.Navigator>, see app-navigator.tsx.
     // This way, PokerTableMain prerenders modals right after user logs in. This approach reduces
-    // the time required to open first table, since modals are already rendered by then.
+    // the time required to open first table, since modals are already prerendered by then.
     InteractionManager.runAfterInteractions(() => setCanRenderModals(true))
 
     console.log(Date.now(), 'PokerTableMain - MOUNT')
