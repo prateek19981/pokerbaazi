@@ -12,17 +12,25 @@ import { Withdrawals } from './components/withdrawals/withdrawals'
 import { colors } from '../../../app/theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { Tabs } from './components/tabs/tabs'
+import { useNavigation } from '@react-navigation/native'
 
 const Tab = createMaterialTopTabNavigator()
 
-export interface CashierTransactionsProps {}
+export interface CashierTransactionsProps {
+  route: {
+    params: {
+      tab?: string
+    }
+  }
+}
 
-export const CashierTransactions: React.FunctionComponent<CashierTransactionsProps> = () => {
+export const CashierTransactions: React.FunctionComponent<CashierTransactionsProps> = (props) => {
+  const { tab } = props.route?.params || {}
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'My Transactions'} />
       <View style={styles.NavigationContainer}>
-        <Tab.Navigator initialLayout={styles.InitialLayout} tabBar={ props => <Tabs {...props} />}>
+        <Tab.Navigator initialRouteName={tab} initialLayout={styles.InitialLayout} tabBar={ props => <Tabs {...props} />}>
           <Tab.Screen name="Deposits" component={Deposits} />
           <Tab.Screen name="Withdrawals" component={Withdrawals} />
           <Tab.Screen name="TDS" component={Tds} />

@@ -245,7 +245,7 @@ export const styles = StyleSheet.create({
   },
 
   TableTopButtons: {
-    paddingVertical: 30,
+    paddingTop: 30,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
@@ -276,6 +276,7 @@ export const styles = StyleSheet.create({
   },
 
   VerifyTextContainer: {
+    marginTop: 20,
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',

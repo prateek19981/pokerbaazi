@@ -11,7 +11,7 @@ import { useStores } from '@models'
 import { useFocusEffect } from '@react-navigation/native'
 
 export const Otp = props => {
-  const { shouldAutoFocus = false, username = '', password = '', onOTPFilled } = props
+  const { isFocused = false, username = '', password = '', onOTPFilled } = props
   const rootStore = useStores()
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
@@ -65,11 +65,16 @@ export const Otp = props => {
   useEffect(
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
-        shouldAutoFocus && autoFocus.current.focus()
+        if (isFocused) {
+          autoFocus.current.focus()
+        } else {
+          setInput('')
+          setValue('')
+        }
       })
 
       return () => task.cancel()
-    }, [shouldAutoFocus]),
+    }, [isFocused]),
   )
 
   const _onFocus = () => setFocus(true)
@@ -123,7 +128,7 @@ export const Otp = props => {
 }
 
 export const OtpModal: Component<ModalOtpProps> = memo(props => {
-  const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend } = props
+  const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, onBackdropPress } = props
   const [timerValue, setTimerValue] = useState(25)
   const [isLoading, setIsloading] = useState<boolean>(false)
   const [visible, setVisible] = useState(enabled)
@@ -142,6 +147,9 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
   }, [timerValue, visible])
 
   useEffect(() => {
+    if (enabled) {
+      setOtp('')
+    }
     setVisible(enabled)
   }, [enabled])
 
@@ -168,6 +176,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
       containerStyle={styles.SwipeContainerStyle}
       enableSwipe={true}
       onModalHide={() => setTimerValue(25)}
+      onBackdropPress={onBackdropPress}
       animationDuration={150}
     >
       <View style={styles.Container}>
@@ -179,7 +188,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
           <Text style={styles.EmailMobileText}>
             Sent on {secureMobileNo(phoneNo)} {email && (' & ' + secureMail(email))}
           </Text>
-          <Otp shouldAutoFocus={visible} onOTPFilled = {otpReceived}/>
+          <Otp isFocused={visible} onOTPFilled={otpReceived}/>
           <View style={styles.OTPTextContainer}>
             {timerValue > 0 ? (
               <>

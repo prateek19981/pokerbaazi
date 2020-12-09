@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useCallback, useState, useEffect } from 'react'
-import { Animated, Easing, Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, Image, ScrollView, Text, TouchableOpacity, View, RefreshControl } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
@@ -10,7 +10,7 @@ import { CardView, InfoButton, LoadProgress, useToaster } from '../../components
 import { useStores } from '@models'
 
 import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
 import { Alert } from './component/alert/alert'
 import { convertNumberToCommasKLC } from '@utils'
@@ -28,7 +28,6 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => {
   const [value, onChangeText] = useState('')
-  const [isAlertVisible, setAlertVisibility] = useState(false)
   let [isFieldActive, setIsFieldActive] = useState(false)
   const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
@@ -44,17 +43,55 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   useToaster(ScreenID, store.CashierStore)
   useToaster(ScreenID, store.UserStore)
 
-  const hideAlert = useCallback(() => {
-    setAlertVisibility(false)
-  }, [])
+  const initCashierInfo = async () => {
+    await getCashierData(ScreenID)
+    await getKycRemainingSteps(ScreenID)
+  }
 
-  const showAlert = useCallback(() => {
-    setAlertVisibility(true)
-  }, [])
+  const openWithdrawableModal = () => {
+    showDialog(
+      ScreenID,
+      DialogStateEnum.NONE,
+      'accountApi.withdrawableBalanceInfoHeader',
+      'accountApi.withdrawableBalanceInfoMessage',
+      'accountApi.withdrawableBalanceInfoNote'
+    )
+  }
 
-  useEffect(() => {
-    getCashierData(ScreenID)
-    getKycRemainingSteps(ScreenID)
+  const openRealCashBonusModal = () => {
+    showDialog(
+      ScreenID,
+      DialogStateEnum.NONE,
+      'accountApi.realCashInfoHeader',
+      'accountApi.realCashInfoMessage',
+      'accountApi.realCashInfoNote'
+    )
+  }
+
+  const openPracticeChipsModal = () => {
+    showDialog(
+      ScreenID,
+      DialogStateEnum.NONE,
+      'accountApi.praticeChipInfoHeader',
+      'accountApi.praticeChipInfoMessage'
+    )
+  }
+
+  const openRewardPointsModal = () => {
+    // showDialog(
+    //   ScreenID,
+    //   DialogStateEnum.NONE,
+    //   'accountApi.praticeChipInfoHeader',
+    //   'accountApi.praticeChipInfoMessage'
+    // )
+  }
+
+  useFocusEffect(useCallback(() => {
+    (async () => { await initCashierInfo() })()
+  }, []))
+
+  const onRefresh = useCallback(async () => {
+    await initCashierInfo()
   }, [])
 
   const onWithdraw = () => {
@@ -137,21 +174,23 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                   source={cashGamesBuyInIcon}
                 />
                 <Text style={styles.ContentText}>Withdrawable</Text>
-                <TouchableOpacity onPress={showAlert}>
+                <TouchableOpacity onPress={openWithdrawableModal}>
                   <Image
                     style={styles.InfoIcon}
                     source={info}
                   />
                 </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => navigation.navigate('CashierVerifyAccount')}
-                  activeOpacity={BUTTON_ACTIVE_OPACITY}
-                  style={styles.VerifyButton}
-                >
-                  <Text style={styles.VerifyNowText}>
-                    VERIFY NOW
-                  </Text>
-                </TouchableOpacity>
+                {!!kycRemainingStep && (
+                  <TouchableOpacity
+                    onPress={() => navigation.navigate('CashierVerifyAccount')}
+                    activeOpacity={BUTTON_ACTIVE_OPACITY}
+                    style={styles.VerifyButton}
+                  >
+                    <Text style={styles.VerifyNowText}>
+                      VERIFY NOW
+                    </Text>
+                  </TouchableOpacity>
+                )}
               </View>
               <View>
                 <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.withdrawableAmount, false, true)}</Text>
@@ -160,7 +199,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           </View>
           <View style={[styles.CardViewContentContainer, styles.SecondColumnCustom]}>
             <View style={styles.CardViewContent}>
-              <View style={styles.LeftColumn}>
+              <TouchableOpacity onPress={openRealCashBonusModal} style={styles.LeftColumn}>
                 <Image
                   style={styles.BuyInIcon}
                   source={cashGamesBuyInIcon}
@@ -170,7 +209,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                   style={styles.InfoIcon}
                   source={info}
                 />
-              </View>
+              </TouchableOpacity>
               <View>
                 <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.bonus, false, true)}</Text>
               </View>
@@ -192,19 +231,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
               <Text style={styles.ButtonText}>WITHDRAW</Text>
             </TouchableOpacity>
           </View>
-          <View style={styles.VerifyTextContainer}>
-            <Text style={styles.VerifyText}>Verify your account before making a withdrawal</Text>
-          </View>
+          {!!kycRemainingStep && (
+            <View style={styles.VerifyTextContainer}>
+              <Text style={styles.VerifyText}>Verify your account before making a withdrawal</Text>
+            </View>
+          )}
         </CardView>
-        <Alert
-          isVisible={isAlertVisible}
-          onBackdropPress={hideAlert}
-          onModalHide={hideAlert}
-          title={'Withdrawable Balance'}
-          message={`Withdrawable balance is the cash that you have won in PokerBaazi by playing cash games and tournaments.\n\nYou can use withdrawable balance along with bonus and deposit cash to pay for tournaments and cash games.`}
-          note={'You may withdraw your winnings anytime'}
-          onPress={hideAlert}
-        />
       </>
     )
   }
@@ -268,7 +300,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         <CardView style={styles.CardView}>
           <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
             <View style={styles.CardViewContent}>
-              <View style={styles.LeftColumn}>
+              <TouchableOpacity onPress={openPracticeChipsModal} style={styles.LeftColumn}>
                 <Image
                   style={styles.ChipIcon}
                   source={chip}
@@ -283,7 +315,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                   fetchReferralCode('refrral')
                   fetchReferralList('referral')
                 }} label={'CLAIM'} />
-              </View>
+              </TouchableOpacity>
               <View>
                 <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.practiceChips, false, true)}</Text>
               </View>
@@ -291,7 +323,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           </View>
           <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
             <View style={styles.CardViewContent}>
-              <View style={styles.LeftColumn}>
+              <TouchableOpacity onPress={openRewardPointsModal} style={styles.LeftColumn}>
                 <Image
                   style={styles.ChipIcon}
                   source={chip}
@@ -302,7 +334,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                   source={info}
                 />
                 <InfoButton onPress={() => {}} label={'STORE'} />
-              </View>
+              </TouchableOpacity>
               <View>
                 <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.rewardPoints, false, true)}</Text>
               </View>
@@ -310,7 +342,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           </View>
           <View style={styles.CardViewContentContainer}>
             <View style={styles.CardViewContent}>
-              <View style={styles.LeftColumn}>
+              <TouchableOpacity onPress={() => { navigation.navigate('LockedAmountDetail') }} style={styles.LeftColumn}>
                 <Image
                   style={styles.ChipIcon}
                   source={chip}
@@ -320,7 +352,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                   style={styles.InfoIcon}
                   source={info}
                 />
-              </View>
+              </TouchableOpacity>
               <View>
                 <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.lockedAmount, false, true)}</Text>
               </View>
@@ -416,7 +448,10 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       {store.CashierStore.isLoading ? (
         <LoadProgress visible={true} />
       ) : (
-        <ScrollView style={styles.ContentContainer}>
+        <ScrollView
+          refreshControl={<RefreshControl refreshing={false} onRefresh={onRefresh} />}
+          style={styles.ContentContainer}
+        >
           {cashBalanceCard()}
           {/* {commissionBalanceCard()} */}
           {otherBalancesCard()}

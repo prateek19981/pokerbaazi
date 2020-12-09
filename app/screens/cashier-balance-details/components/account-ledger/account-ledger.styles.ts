@@ -3,6 +3,10 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
+  ScreenContainer: {
+    flex: 1
+  } as ViewStyle,
+
   Conatiner: {
     marginHorizontal: 15,
     marginTop: 14
@@ -64,6 +68,21 @@ export const styles = StyleSheet.create({
     color: colors.palette.black00,
     textAlign: 'right',
     width: Device.horizontalScale(50)
-  } as TextStyle
+  } as TextStyle,
 
+  Center: {
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  FullFlex: {
+    flex: 1
+  } as ViewStyle,
+
+  NoDataText: {
+    color: colors.palette.grey2B,
+    fontSize: 12,
+    lineHeight: 15,
+    fontFamily: fonts.regular
+  } as ViewStyle,
 })

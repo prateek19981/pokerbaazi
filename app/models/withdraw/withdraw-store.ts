@@ -23,6 +23,7 @@ const WithDrawStore = types
     intAmount: 0,
     otpError: false,
     sendingOTP: false,
+    withdrawDone: false
   }))
   .actions((self) => {
     // TODO: need to reset store on screen change and after post account-api-invokes call
@@ -39,13 +40,17 @@ const WithDrawStore = types
       self.isOTPDialogOpen = status
     }
 
+    const toggleWithdrawDoneStatus = (status = false): void => {
+      self.withdrawDone = status
+    }
+
     // to set otp error state
     const setOtpError = (status = false): void => {
       self.otpError = status
     }
 
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string) => {
-      self.dialogs.put({ id: screenId, status, header, message })
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string) => {
+      self.dialogs.put({ id: screenId, status, header, message, note })
     }
 
     const hideDialog = (screenId: string) => {
@@ -62,6 +67,7 @@ const WithDrawStore = types
       }
       // to hold the error message which is to be used in catch block
       let err = ''
+      toggleWithdrawDoneStatus(false)
       try {
         self.isWithdrawAmoutLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
@@ -84,6 +90,7 @@ const WithDrawStore = types
         } else if (response.data.status === 'pending') {
           showDialog(screenId, DialogStateEnum.REQUESTED)
         }
+        toggleWithdrawDoneStatus(true)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
       } catch (err) {
         toggleOTPDialog(false)
@@ -197,7 +204,9 @@ const WithDrawStore = types
       requestOtp,
       clearRequests,
       removeRequest,
-      hideDialog
+      hideDialog,
+      showDialog,
+      toggleWithdrawDoneStatus
     }
   })
 

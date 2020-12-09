@@ -4,7 +4,7 @@ export const UserStoreData = {
   personalInformation: {
     email: '',
     emailVerified: 0,
-    mobile: '',
+    mobile: 0,
     firstName: '',
     lastName: '',
     dateOfBirth: '',

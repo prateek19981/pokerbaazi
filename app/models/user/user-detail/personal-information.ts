@@ -3,13 +3,13 @@ import { types } from 'mobx-state-tree'
 const PersonalInformation = types.model('PersonalInformation', {
   email: types.string,
   emailVerified: types.number,
-  mobile: types.frozen(),
-  firstName: types.string,
-  lastName: types.string,
+  mobile: types.number,
+  firstName: types.maybeNull(types.string),
+  lastName: types.maybeNull(types.string),
   gender: types.string,
   dateOfBirth: types.string,
-  facebookId: types.string,
-  googleId: types.string,
+  facebookId: types.maybeNull(types.string),
+  googleId: types.maybeNull(types.string),
   docUpdatedDate: types.string,
 })
 
