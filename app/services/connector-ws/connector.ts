@@ -12,6 +12,7 @@ import lobbyGetTourneyAllocatedTable from './methods/lobby/lobby-get-tourney-all
 import lobbyGetSimilarTable from './methods/lobby/lobby-get-similar-table'
 import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
 import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
+import lobbyGetUserInfo from './methods/lobby/lobby-get-user-info'
 
 import tableShowNoBalancePopUp from './methods/table/table-show-no-balance-pop-up'
 import tableDetailsForSpectators from './methods/table/table-details-for-spectator'
@@ -455,6 +456,7 @@ export class LobbyConnector extends BaseConnector {
   getTableGroupList = lobbyGetTableGroupList.requestMethod
   getUserOpenTableList = lobbyGetUserOpenTableList.requestMethod
   getSimilarTable = lobbyGetSimilarTable.requestMethod
+  getUserInfo = lobbyGetUserInfo.requestMethod
 
   private readonly _session: SessionData
 
