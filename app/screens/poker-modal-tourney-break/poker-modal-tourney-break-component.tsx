@@ -1,27 +1,19 @@
-import React, {
-  forwardRef,
-  FunctionComponent as Component,
-  memo,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from 'react'
-import { Animated, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, } from 'react'
+import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-tourney-break.styles'
-import { useObserver } from 'mobx-react-lite'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { ModalTournamentBreakProps } from './poker-modal-tourney-break.props'
 import { colors, Icon } from '@theme'
 import { SwipeModal } from '@components'
 
 export const PokerModalTourneyBreakComponent = memo(forwardRef((props: ModalTournamentBreakProps, ref) => {
-  const { onCloseModal, addOnBreak = true } = props
 
   const minutesRef = useRef<Array<TextInput>>([]).current
   const secondsRef = useRef<Array<TextInput>>([]).current
+  const headerRef = useRef<TextInput>(null)
   const colonRef = useRef<View>(null)
-
+  const addOnButtonRef = useRef<View>(null)
+  const mainContentRef = useRef<View>(null)
   const breakModalRef = useRef(null)
 
   const setTimerValue = useRef((timerValue) => {
@@ -42,9 +34,30 @@ export const PokerModalTourneyBreakComponent = memo(forwardRef((props: ModalTour
     colonRef.current.setNativeProps({ opacity: show ? 1 : 0 })
   }).current
 
+  const show = (data) => {
+    breakModalRef.current.show()
+    if (data.isAddOn) {
+      headerRef.current.setNativeProps({ text: 'ADD-ON BREAK' })
+
+      addOnButtonRef.current.setNativeProps({ display: 'flex' })
+      mainContentRef.current.setNativeProps({ style: styles.BreakFE })
+      mainContentRef.current.setNativeProps({ style: styles.MR120 })
+    } else {
+      headerRef.current.setNativeProps({ text: 'BREAK' })
+
+      addOnButtonRef.current.setNativeProps({ display: 'none' })
+      mainContentRef.current.setNativeProps({ style: styles.BreakCR })
+      mainContentRef.current.setNativeProps({ style: styles.MR150 })
+    }
+  }
+
+  const hide = () => {
+    breakModalRef.current.hide()
+  }
+
   useImperativeHandle(ref, () => ({
-    show: breakModalRef.current.show,
-    hide: breakModalRef.current.hide,
+    show,
+    hide,
     setTimerValue,
     toggleColon
   }))
@@ -52,19 +65,19 @@ export const PokerModalTourneyBreakComponent = memo(forwardRef((props: ModalTour
   return (
     <SwipeModal
       ref={breakModalRef}
-      onBackdropPress={onCloseModal}
-      onModalHide={onCloseModal}
+      onBackdropPress={hide}
+      onModalHide={hide}
       showHeader={false}
       containerStyle={styles.Modal}
       inOutAnimation={'fade'}
       animationDuration={75}
     >
-      <View
-        style={[
-          styles.TimerContainer,
-          addOnBreak ? styles.BreakFE : styles.BreakCR,
-          addOnBreak ? styles.MR120 : styles.MR150,
-        ]}
+      <View ref={mainContentRef}
+        style={
+          styles.TimerContainer
+          // addOnBreak ? styles.BreakFE : styles.BreakCR,
+          // addOnBreak ? styles.MR120 : styles.MR150,
+        }
       >
         <Svg width="219" height="84">
           <Defs>
@@ -73,21 +86,11 @@ export const PokerModalTourneyBreakComponent = memo(forwardRef((props: ModalTour
               <Stop offset="1" stopColor={colors.palette.black22} stopOpacity="1" />
             </LinearGradient>
           </Defs>
-          <Rect
-            rx={'4'}
-            ry={'4'}
-            x="0"
-            y="0"
-            width="219"
-            height="84"
-            strokeWidth="0"
-            stroke={colors.palette.black}
-            fill="url(#grad)"
-          />
+          <Rect rx={'4'} ry={'4'} x="0" y="0" width="219" height="84" strokeWidth="0" stroke={colors.palette.black} fill="url(#grad)" />
           <View style={styles.BreakModal}>
             <View style={styles.BreakContainer}>
               <Icon name={'table-break'} size={16} color={colors.palette.white} />
-              <Text style={styles.BreakLabel}>{addOnBreak ? 'ADD-ON BREAK' : 'BREAK'}</Text>
+              <TextInput ref={headerRef} style={styles.BreakLabel} editable={false} underlineColorAndroid={null}/>
             </View>
             <View style={styles.FlexRow}>
               <Svg width="28" height="39" style={styles.SVGLabel}>
@@ -145,13 +148,11 @@ export const PokerModalTourneyBreakComponent = memo(forwardRef((props: ModalTour
           </View>
         </Svg>
       </View>
-      {addOnBreak ? (
-        <View style={styles.AddOnButtonContainer}>
-          <TouchableOpacity activeOpacity={0.3} style={styles.AddOnButton}>
-            <Text style={styles.AddOnButtonText}>Add-on</Text>
-          </TouchableOpacity>
-        </View>
-      ) : null}
+      <View ref={addOnButtonRef} style={styles.AddOnButtonContainer}>
+        <TouchableOpacity activeOpacity={0.3} style={styles.AddOnButton}>
+          <Text style={styles.AddOnButtonText}>Add-on</Text>
+        </TouchableOpacity>
+      </View>
     </SwipeModal>
   )
 }))

@@ -222,8 +222,6 @@ const pokerTableModalActions = self => ({
 
   setShowAddOn: (value) => { self.showAddOn.isVisible = !!value },
 
-  setShowReBuy: (value) => { self.showReBuy.isVisible = !!value },
-
   setShowTopup: (value) => {
     self.showTopup.isVisible = !!value
     if (self.activeTable) {

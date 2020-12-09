@@ -32,7 +32,11 @@ import tableGetTourneyStakeDetails from './methods/table/table-get-tourney-stake
 import tableSpectateTourneyTable from './methods/table/table-spectate-tourney-table'
 import tableGetUserTopUpAvailability from './methods/table/table-get-user-top-up-availability'
 import tableAddOnUserChips from './methods/table/table-add-on-user-chips'
+import tableAutoReBuyUserChips from './methods/table/table-auto-rebuy-user-chips'
 import tableGetUserAddOnAvailability from './methods/table/table-get-user-add-on-availability'
+import tableGetUserReBuyAvailability from './methods/table/table-check-rebuy-availability'
+import tableGetAutoRebuy from './methods/table/table-get-auto-rebuy'
+import tableReBuyChips from './methods/table/table-rebuy-chips'
 import tableGetTourneyMessage from './methods/table/table-get-tourney-message'
 import tableSetRit from './methods/table/table-set-rit'
 import tableSetStraddle from './methods/table/table-set-straddle'
@@ -498,7 +502,10 @@ export class TableConnector extends BaseConnector {
   getTourneyDetails = tableGetTourneyDetails.requestMethod
   getUserTopUpAvailability = tableGetUserTopUpAvailability.requestMethod
   addOnUserChips = tableAddOnUserChips.requestMethod
+  autoReBuyUserChips = tableAutoReBuyUserChips.requestMethod
   getUserAddOnAvailability = tableGetUserAddOnAvailability.requestMethod
+  reBuyAvailability = tableGetUserReBuyAvailability.requestMethod
+  reBuyChips = tableReBuyChips.requestMethod
   spectateTourneyTable = tableSpectateTourneyTable.requestMethod
   init = tableInit.requestMethod
   joinGame = tableJoinGame.requestMethod
@@ -582,6 +589,8 @@ export class TableConnector extends BaseConnector {
       'BurstPopupResponse': tableShowNoBalancePopUp,
       'TournamentMessageResponse': tableGetTourneyMessage,
       'TournamentInfoResponse': tableGetTourneyStakeDetails,
+      'RebuyAutoButtonResponse': tableGetAutoRebuy,
+      'RebuyAutoResponse': tableAutoReBuyUserChips,
       'UserButtonActionResponse:Call': tableGameCallAction,
       'UserButtonActionResponse:Check': tableGameCheckAction,
       'UserButtonActionResponse:Fold': tableGameFoldAction,

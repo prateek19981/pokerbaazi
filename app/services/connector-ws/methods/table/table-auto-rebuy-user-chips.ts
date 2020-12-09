@@ -1,6 +1,46 @@
 import { TableConnector } from '../../connector'
 
-async function autoReBuyUserChips(this: TableConnector, finalReBuy, doubleReBuy, leaveTourney,) {
+// This request is only when rebuy popup auto open
+// For double rebuy false true false
+// For rebuy which is auto open true false false
+// For cancel rebuy false false true
+
+function processReBuyAutoResponse (this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const source = response.classObj
+
+  const userBalanceDetails = { betChipsInfo: [], timestamp: 0 }
+
+  if (session.USER_ID === this.parseInt(source.userId)) {
+    const gameState = {
+      reBuyMessage: source.message,
+      timestamp: source.timestamp
+    }
+
+    if (source.message) {
+      this.fireAnimationEvent('table-rebuy-status', gameState)
+    }
+    // console.log('processReBuyAutoResponse', JSON.stringify(gameState))
+  }
+
+  if (this.parseBool(source.rebuy)) {
+
+    userBalanceDetails.betChipsInfo = [{
+      balance: this.parseFloat(source.balance),
+      seaId: this.parseInt(source.tableIndex)
+    }]
+
+    userBalanceDetails.timestamp = source.timestamp
+
+    this.fireAnimationEvent('table-player-badge-balance', userBalanceDetails)
+
+  }
+
+}
+
+async function autoReBuyUserChips(this: TableConnector, finalReBuy, doubleReBuy, leaveTourney) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -14,13 +54,16 @@ async function autoReBuyUserChips(this: TableConnector, finalReBuy, doubleReBuy,
       leaveTourne: leaveTourney,
     },
     [{
-      triggerAction: 'rebuyButtonResponse',
-      processMethod: null
+      triggerAction: 'RebuyAutoResponse',
+      processMethod: processReBuyAutoResponse
     }]
   )
 }
 
 export default {
   requestMethod: autoReBuyUserChips,
-  triggerAction: 'rebuyButtonResponse',
+  responseHandlers: [{
+    triggerAction: 'RebuyAutoResponse',
+    processMethod: processReBuyAutoResponse
+  }]
 }

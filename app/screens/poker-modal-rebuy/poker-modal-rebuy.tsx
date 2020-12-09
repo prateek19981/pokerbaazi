@@ -1,60 +1,254 @@
-import React, { FunctionComponent as Component, useEffect, useRef } from 'react'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { PokerModalRebuyComponent } from './poker-modal-rebuy-component'
+import { ActivityIndicator, Alert, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { AnimatedCircularProgress } from "react-native-circular-progress"
+import { SwipeModal } from '@components'
+import { styles } from './poker-modal-rebuy.styles'
+import { colors } from '@theme'
+import { PokerModalRebuyProps } from './poker-modal-rebuy.props'
+import { convertNumberToCommasKLC } from '@utils'
 
-export const PokerModalRebuy: Component = observer(props => {
+export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref) => {
+  const { table } = props
+
   const store = useStores()
-  const table = store.PokerTables.activeTable
-  const isVisible = store.PokerTables.showReBuy.isVisible
-  const reBuyModalRef = useRef(null)
 
-  const { isReBuyAllowed, reBuyAvailabilityMessage } = table || { }
+  const reBuyRef = useRef(null)
+  const balanceInputRef = useRef<TextInput>(null)
+  const reBuyAmountRef = useRef<TextInput>(null)
+  const loadingRef = useRef<View>(null)
+  const mainContentRef = useRef<View>(null)
+  const countDownRef = useRef<TextInput>(null)
+  const circularProgressRef = useRef<AnimatedCircularProgress>(null)
 
-  useEffect(() => {
-    (async () => {
-      if (isVisible && table) {
-        reBuyModalRef.current.show()
-        // reBuyModalRef.current.setIsLoading(true)
-        // await table.getUserTopUpAvailability(0)
+  const doubleRebuyRef = useRef<View>(null)
+  const doubleRebuyAmountRef = useRef<TextInput>(null)
+  const doubleRebuyButtonRef = useRef<View>(null)
+
+  // const errorContainerRef = useRef<View>(null)
+  // const erroMsgRef = useRef<TextInput>(null)
+
+  const timerContainerRef = useRef<View>(null)
+  const timerRef = useRef(null)
+  const isAutoRebuy = useRef(false)
+
+  const reBuyData = useRef({
+    reBuyMessageMessage: '',
+    time: 0,
+  }).current
+
+  const setCountDown = useRef(value => {
+    countDownRef.current && countDownRef.current.setNativeProps({ text: `${value}` })
+    circularProgressRef.current.animate(100 * value / reBuyData.time, 500)
+  }).current
+
+  const resetTimer = useRef(() => {
+    isAutoRebuy.current = false
+    setCountDown(0)
+    countDownRef.current.setNativeProps({ text: '' })
+    timerRef.current && clearInterval(timerRef.current)
+  }).current
+
+  const hide = () => {
+    resetTimer()
+    reBuyRef.current.hide()
+    table.setShowReBuy(false)
+  }
+
+  const cancelRebuy = async () => {
+    if (isAutoRebuy.current) {
+      isAutoRebuy.current = false
+      await table.autoReBuyChips(false, false, true)
+    }
+  }
+
+  const setData = (data) => {
+    loadingRef.current.setNativeProps({ display: 'none' })
+    reBuyData.time = data.time
+    let count = data.time
+
+    if (count) {
+      timerContainerRef.current.setNativeProps({ display: 'flex' })
+      timerRef.current = setInterval(() => {
+        if (count > 0) { setCountDown(count--) } else { hide() }
+      }, 1000)
+    } else {
+      timerContainerRef.current.setNativeProps({ display: 'none' })
+    }
+
+    mainContentRef.current.setNativeProps({ display: 'flex' })
+    // errorContainerRef.current.setNativeProps({ display: 'none' })
+    balanceInputRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.balance)}` })
+    reBuyAmountRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.reBuyAmount)}  (${convertNumberToCommasKLC(data.reBuyChips)} Chips)` })
+
+    if (data.isDoubleRebuy) {
+      doubleRebuyRef.current.setNativeProps({ display: 'flex' })
+      doubleRebuyButtonRef.current.setNativeProps({ display: 'flex' })
+      doubleRebuyAmountRef.current.setNativeProps({ text: `${data.doubleReBuyAmount}` })
+    }
+
+    isAutoRebuy.current = data.isAuto
+
+    // }
+    // else {
+    //
+    //   hide()
+    //
+    //   Alert.alert('Re Buy', data.message)
+    //   // mainContentRef.current.setNativeProps({ display: 'none' })
+    //   // errorContainerRef.current.setNativeProps({ display: 'flex' })
+    //   // erroMsgRef.current.setNativeProps({ text: `${data.message}` })
+    // }
+
+  }
+
+  const show = (data) => {
+    loadingRef.current.setNativeProps({ display: 'flex' })
+
+    if (data.isReBuyAllowed) {
+      setData(data)
+      reBuyRef.current.show()
+    } else {
+      hide()
+      Alert.alert('Re Buy', data.message)
+    }
+  }
+
+  const reBuy = async (isDoubleReBuy: boolean) => {
+    if (isAutoRebuy.current) {
+
+      if (isDoubleReBuy) {
+        await table.autoReBuyChips(false, true, false)
       } else {
-        reBuyModalRef.current.hide()
+        await table.autoReBuyChips(true, false, false)
       }
-    })()
-  }, [table, isVisible])
+
+    } else {
+      await table.reBuyChips()
+    }
+
+    isAutoRebuy.current = false
+    hide()
+  }
 
   useEffect(() => {
+    return () => {
+      resetTimer()
+    }
+  }, [])
 
-  }, [isReBuyAllowed, reBuyAvailabilityMessage])
-
-  // const sendRebuyReq = async () => {
-  //   await table.c.reBuyChips()
-  //   onCloseModal && onCloseModal()
-  // }
-  // const sendDoubleRebuyReq = async () => {
-  //   // await table.c.autoReBuyUserChips()
-  //   onCloseModal && onCloseModal()
-  // }
-  // useEffect(() => {
-  //   let timeout
-  //   if (progressPercents / 5 > 0) {
-  //     timeout = setTimeout(function() {
-  //       setProgressPercents(prevState => prevState - 5)
-  //     }, 1000)
-  //   } else {
-  //     // visible && setProgressPercents(0)
-  //     onCloseModal && onCloseModal()
-  //   }
-  //
-  //   return () => {
-  //     clearTimeout(timeout)
-  //     if (!visible) setProgressPercents(100)
-  //   }
-  // }, [progressPercents, visible, onCloseModal])
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <PokerModalRebuyComponent
-      ref={reBuyModalRef}
-    />
+    <SwipeModal
+      ref={reBuyRef}
+      onBackdropPress={async () => {
+        hide()
+        await cancelRebuy()
+      }}
+      onModalHide={async () => {
+        hide()
+        await cancelRebuy()
+      }}
+      showHeader={false}
+      containerStyle={styles.Modal}
+      isVisible={true}
+    >
+      <View ref={loadingRef} style={styles.LoaderContainer}>
+        <ActivityIndicator size={'large'}/>
+      </View>
+
+      <View ref={mainContentRef} style={styles.Container}>
+
+        <View style={styles.Header}>
+          <View style={styles.Nodge} />
+          <Text style={styles.Title}>Re-buy</Text>
+        </View>
+
+        <View style={styles.BalanceContainer}>
+          <View style={styles.BalanceView}>
+            <Text style={styles.Balance}>Balance : </Text>
+            <TextInput
+              ref={balanceInputRef}
+              editable={false}
+              underlineColorAndroid={null}
+              style={[styles.Balance, styles.BalanceAmt]}
+            />
+          </View>
+
+          <View ref={timerContainerRef} style={{ display: 'none' }}>
+            <AnimatedCircularProgress
+              ref={circularProgressRef}
+              rotation={0}
+              size={40}
+              width={2}
+              fill={100}
+              prefill={100}
+              tintColor={colors.palette.blue06}
+              backgroundColor={colors.palette.black1A}
+            />
+            <TextInput
+              ref={countDownRef}
+              style={styles.ProgressNumber}
+              pointerEvents={'none'}
+              editable={false}
+              underlineColorAndroid={null}
+            />
+          </View>
+        </View>
+
+        <View style={styles.ReBuyAmountContainer}>
+          <View style={styles.TopUpContainer}>
+            <Text style={styles.TopUpTitleText}>Re-buy Cost:   </Text>
+            <TextInput
+              ref={reBuyAmountRef}
+              editable={false}
+              underlineColorAndroid={null}
+              style={[styles.TopUpText, styles.TopUpAmt]}
+            />
+          </View>
+          <View ref={doubleRebuyRef} style={styles.TopUpContainer}>
+            <Text style={styles.TopUpTitleText}>Double Re-buy Cost:   </Text>
+            <TextInput
+              ref={doubleRebuyAmountRef}
+              style={[styles.TopUpText, styles.TopUpAmt]}
+              editable={false}
+              underlineColorAndroid={null}
+            />
+          </View>
+        </View>
+
+        <View style={styles.ReBuyButtonContainer}>
+          <View style={styles.TopUpButtonContainer}>
+            <TouchableOpacity
+              activeOpacity={0.6}
+              style={styles.TopUpButton}
+              onPress={async () => { await reBuy(false) }}>
+              <Text style={styles.TopUpButtonText}>Rebuy</Text>
+            </TouchableOpacity>
+          </View>
+          <View ref={doubleRebuyButtonRef} style={styles.TopUpButtonContainer}>
+            <TouchableOpacity
+              activeOpacity={0.6}
+              style={styles.TopUpButton}
+              onPress={async () => { await reBuy(true) }}>
+              <Text style={styles.TopUpButtonText}>Double Rebuy</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+      </View>
+
+      {/* <View ref={errorContainerRef} style={styles.ErrorMsgContainer}> */}
+      {/*  <TextInput */}
+      {/*    ref={erroMsgRef} */}
+      {/*    style={styles.ErrorText} */}
+      {/*    multiline={true} */}
+      {/*    editable={false} */}
+      {/*    underlineColorAndroid={null}/> */}
+      {/* </View> */}
+
+    </SwipeModal>
   )
-})
+
+}))

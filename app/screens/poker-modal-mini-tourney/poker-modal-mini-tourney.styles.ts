@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    marginTop: Device.insetTop,
+    marginTop: Device.insetTop
   } as ViewStyle,
 
   ModalContainer: {

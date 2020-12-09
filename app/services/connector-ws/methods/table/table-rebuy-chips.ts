@@ -1,5 +1,23 @@
 import { TableConnector } from '../../connector'
 
+function processReBuyChips(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const source = response.classObj
+
+  if (session.USER_ID === this.parseInt(source.userId)) {
+    const gameState: any = {
+      reBuyMessage: source.message,
+    }
+
+    if (source.message) {
+      this.fireAnimationEvent('table-rebuy-status', gameState)
+    }
+  }
+
+}
+
 async function reBuyChips(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
@@ -10,14 +28,11 @@ async function reBuyChips(this: TableConnector) {
       gameType: this.gameType,
       sessionId: session.SESSION_ID,
     },
-    [{
-      triggerAction: 'rebuyResponse',
-      processMethod: null
-    }]
   )
+
+  processReBuyChips.call(this, response)
 }
 
 export default {
   requestMethod: reBuyChips,
-  triggerAction: 'rebuyResponse',
 }

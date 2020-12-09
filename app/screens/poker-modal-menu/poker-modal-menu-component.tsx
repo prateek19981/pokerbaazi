@@ -37,7 +37,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const [itemsList, setActiveItems] = useState([])
   const [stepAwayItems, setStepAwayItems] = useState(InitialStepAwayItems)
 
-  const isTournament = false
   const isOFC = false
 
   const initialRender = useRef(true)
@@ -138,6 +137,11 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     })
   }
 
+  const reBuy = async () => {
+    store.PokerTables.setShowPokerMenu(false)
+    await table.c.reBuyAvailability(table.userSeatId)
+  }
+
   const updateStepAwayData = async (type: number, sitOut: boolean) => {
     await table.c.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
   }
@@ -145,7 +149,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   useEffect(() => {
     if (userSeated) {
       const itemsForCheckboxList = []
-      if (isTournament) {
+      if (isTourney) {
         itemsForCheckboxList.push(
           { name: 'Auto Re-buy', isActive: false },
           { name: 'Auto 2x Re-buy', isActive: false },
@@ -159,7 +163,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       }
       setActiveItems(itemsForCheckboxList)
     }
-  }, [isOFC, userSeated, isTournament, table])
+  }, [isOFC, userSeated, isTourney, table])
 
   if (initialRender.current) {
     initialRender.current = false
@@ -206,8 +210,8 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
           </TouchableOpacity>
         ) : null}
 
-        {isTournament ? (
-          <TouchableOpacity onPress={() => store.PokerTables.setShowPokerMenu(false)} style={styles.Button}>
+        {isTourney ? (
+          <TouchableOpacity onPress={reBuy} style={styles.Button}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Rebuy</Text>
           </TouchableOpacity>
