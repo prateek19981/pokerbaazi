@@ -126,6 +126,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         // )
 
         navigation.navigate('PokerTableMain', {
+
           openTableIds: [{
             id: item.id,
             roomId: item.roomId,
@@ -136,7 +137,11 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             serverUrl: item.serverUrl,
             gameId
           }],
+
+          // Need to disable navigation animation so that
+          // hiding modal dialog unveils game table.
           disableAnimation: true
+
         })
 
         // const task = InteractionManager.runAfterInteractions(() => {

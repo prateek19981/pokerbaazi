@@ -14,9 +14,9 @@ export const loadImages = (images) => images.map(image => loadImage(image))
 export const initImages = async () => {
   const images = [
     require('../screens/poker-table-view/assets/desk.png'),
-    require('../screens/poker-table-main/components/table-blocker/assets/pokerbaazi-logo.png'),
     require('../screens/poker-table-main/components/table-tabs/assets/table-switch-normal.png'),
     require('../screens/poker-table-main/components/table-tabs/assets/table-switch-active.png'),
+    require('../components/screen-blocker/assets/pokerbaazi-logo.png'),
     require('../components/icon-avatar/assets/avatar-0.png'),
     require('../components/icon-avatar/assets/avatar-1.png'),
     require('../components/icon-avatar/assets/avatar-2.png'),

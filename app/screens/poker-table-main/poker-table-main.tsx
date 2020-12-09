@@ -20,10 +20,9 @@ import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-h
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
 import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
-import { StatusBar } from '@components'
+import { StatusBar, ScreenBlocker } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { TableTabs } from './components/table-tabs/table-tabs'
-import { TableBlocker, GAME_BLOCKER_CONFIG, FADE_DURATION } from './components/table-blocker/table-blocker'
 
 import { trace, intercept, autorun, reaction, isObservable } from 'mobx'
 import { onPatch } from 'mobx-state-tree'
@@ -79,13 +78,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleJoinTable = useCallback(async () => {
-    blockerRef.current.show(GAME_BLOCKER_CONFIG.JOIN_TABLE)
+    blockerRef.current.show(200, 'Joining a table...')
     const table = await store.PokerTables.joinTable()
     store.PokerTables.setActiveTable(table)
     requestAnimationFrame(() => table && navigation.navigate(table.id))
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
-        onPress: () => blockerRef.current.hide()
+        onPress: () => blockerRef.current.hide(200)
       }])
     }
   }, [])
@@ -130,30 +129,22 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }, [])
   )
 
-  const onReconnect = useCallback(() => {
-    store.PokerTables.openTables.map((table) => table.connect())
-  }, [store.PokerTables.openTable])
-
-  const onGoBack = useCallback(() => {
-    navigation.navigate('LobbyNavigator')
-  }, [])
-
   useFocusEffect(
     useCallback(() => {
       if (!store.PokerTables.isReady) {
 
         console.log('PokerTableMain - BLOCK')
         if (store.PokerTables.isCannotConnect) {
-          blockerRef.current.show(GAME_BLOCKER_CONFIG.CANNOT_CONNECT)
+          blockerRef.current.show(200, 'Cannot connect...')
         } else if (store.PokerTables.isReconnecting) {
-          blockerRef.current.show(GAME_BLOCKER_CONFIG.RECONNECTING)
+          blockerRef.current.show(200, 'Reconnecting...')
         } else {
-          blockerRef.current.show(GAME_BLOCKER_CONFIG.INITIALIZING)
+          blockerRef.current.show(0, 'Initializing...')
         }
 
       } else {
         console.log('PokerTableMain - UNBLOCK')
-        blockerRef.current.hide()
+        blockerRef.current.hide(200)
       }
     }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect])
   )
@@ -175,8 +166,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     )
   }, [canRender])
 
-  const tables = useMemo(() => {
-    return (!canRender || !store.PokerTables.openTables.length) ? (
+  const stub = useMemo(() => {
+    return (
       <View style={styles.TabSceneContainerStyle}>
         <Image
           style={styles.TableBackground}
@@ -185,13 +176,23 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           resizeMode={'contain'}
         />
       </View>
+    )
+  }, [])
+
+  const tables = useMemo(() => {
+    return (!canRender || !store.PokerTables.openTables.length) ? (
+      <>
+        {stub}
+      </>
     ) : (
       <Tab.Navigator
-        lazy={false}
-        removeClippedSubviews={false}
-        backBehavior={'none'}
-        sceneContainerStyle={styles.TabSceneContainerStyle}
+        lazy={true}
         timingConfig={{ duration: 200 }}
+        backBehavior={'none'}
+        removeClippedSubviews={false}
+        swipeEnabled={true}
+        lazyPlaceholder={() => stub}
+        sceneContainerStyle={styles.TabSceneContainerStyle}
         tabBar={props => (
           <TableTabs {...props}
             handleOpenTable={handleOpenTable}
@@ -214,27 +215,21 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <StatusBar barStyle={'light-content'} translucent={true} animated={false} hidden={true}/>
 
-      {canRender && <>
+      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
+        <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
+      </TouchableOpacity>
 
-        <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
-          <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
-          <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-        </TouchableOpacity>
-
-      </>}
+      <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+        <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+      </TouchableOpacity>
 
       {modals}
 
       {tables}
 
-      <TableBlocker
-        ref={blockerRef}
-        onGoBack={onGoBack}
-        onReconnect={onReconnect}
-      />
+      <ScreenBlocker ref={blockerRef} />
+
+      { console.log(Date.now(), 'Rendering PokerTableMain') }
 
     </View>
   )

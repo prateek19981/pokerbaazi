@@ -4,7 +4,7 @@ import { Storybook } from '../../storybook'
 import { useStores } from '@models'
 import { Device, RootNavigation } from '@utils'
 import { StyleProp, Text, ViewStyle } from 'react-native'
-import { StatusBar, IconFooter } from '@components'
+import { StatusBar, IconFooter, ScreenBlocker } from '@components'
 import { DrawerContentOptions } from '@react-navigation/drawer/src/types'
 import { BottomTabBarOptions } from '@react-navigation/bottom-tabs/src/types'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
@@ -12,7 +12,6 @@ import { createDrawerNavigator } from '@react-navigation/drawer'
 import * as styles from './app-navigator.styles'
 import { colors } from '@theme'
 import { config } from '@config'
-import { TableBlocker, GAME_BLOCKER_CONFIG } from '../screens/poker-table-main/components/table-blocker/table-blocker'
 import {
   AppDebug,
   BrowserView,
@@ -134,11 +133,11 @@ const LobbyStackNavigator = observer((props) => {
   const blockerRef = useRef(null)
 
   const show = useCallback(() => {
-    blockerRef.current.show(GAME_BLOCKER_CONFIG.RECONNECTING)
+    blockerRef.current.show(200, 'Reconnecting...')
   }, [blockerRef])
 
   const hide = useCallback(() => {
-    blockerRef.current.hide()
+    blockerRef.current.hide(200)
   }, [blockerRef])
 
   useEffect(() => {
@@ -198,7 +197,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name={"DrawerHandHistorySession"} component={DrawerHandHistorySession} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name={"DrawerHandHistoryItemModal"} component={DrawerHandHistoryItemModal} options={styles.baseModalConfig}/>
       </LobbyStack.Navigator>
-      <TableBlocker visible={false} ref={blockerRef}/>
+      <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
     </>
   )
 })
@@ -208,6 +207,8 @@ const SwitchTabsNavigator = observer((props) => {
     <SwitchTabs.Navigator
       lazy={true}
       timingConfig={{ duration: 200 }}
+      backBehavior={'none'}
+      removeClippedSubviews={false}
       swipeEnabled={false}
       tabBar={() => null}
       {...props}
