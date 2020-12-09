@@ -84,7 +84,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     requestAnimationFrame(() => table && navigation.navigate(table.id))
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
-        onPress: () => blockerRef.current.hide(200)
+        onPress: () => blockerRef.current.hide(1000)
       }])
     }
   }, [])
@@ -144,7 +144,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       } else {
         console.log('PokerTableMain - UNBLOCK')
-        blockerRef.current.hide(200)
+        blockerRef.current.hide(1000)
       }
     }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect])
   )

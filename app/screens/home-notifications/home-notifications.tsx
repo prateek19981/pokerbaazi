@@ -3,18 +3,18 @@ import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { styles } from './user-notifications.styles'
+import { styles } from './home-notifications.styles'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { useEffect, useCallback, useState } from 'react'
-import ClearNotificationIcon from './clear-notification-icon.svg'
+import ClearNotificationIcon from './assets/clear-notification-icon.svg'
 import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
 
 export interface UserNotificationsProps {}
 
 const ScreenID = 'UserNotifications'
-export const UserNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
+export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
   const rootStore = useStores()
   useToaster(ScreenID, rootStore.UserNotificationsStore)
   const { getNotifications, notifications, isLoading, showDialog, clearNotifications } = rootStore.UserNotificationsStore

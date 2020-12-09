@@ -61,7 +61,7 @@ import {
   AccountSecurityScreen,
   MyTickets,
   MyTicketsDetails,
-  UserNotifications,
+  HomeNotifications,
   DrawerHandHistory,
   DrawerHandHistorySession,
   DrawerHandHistoryItemModal,
@@ -192,7 +192,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="AccountChangePassword" component={AccountChangePassword} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="LockedAmountDetail" component={LockedAmountDetail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="ResponsibleGaming" component={ResponsibleGaming} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name="UserNotifications" component={UserNotifications}/>
+        <LobbyStack.Screen name="UserNotifications" component={HomeNotifications}/>
         <LobbyStack.Screen name={"CashierBalanceDetails"} component={CashierBalanceDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name={"DrawerHandHistory"} component={DrawerHandHistory} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name={"DrawerHandHistorySession"} component={DrawerHandHistorySession} options={styles.mainScreenConfig}/>
