@@ -9,7 +9,6 @@ import { useStores } from '@models'
 import { types } from 'mobx-state-tree'
 import UpArrow from './assets/up-arrow.svg'
 import DownArrow from './assets/down-arrow.svg'
-import Watch from './assets/watch.svg'
 import { observer } from 'mobx-react-lite'
 
 const Cash = require('./assets/cash/cash.png')
@@ -110,7 +109,7 @@ const HandItem = (props) => {
       <View style={styles.ItemHeader}>
         <Text style={styles.ItemLeftText}>Hand ID: <Text style={styles.HandIdText}>{handId}</Text></Text>
         <View style={styles.TimeContainer}>
-          <Watch/>
+          <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
           <Text style={styles.ItemRightText}>{startDateTime}</Text>
         </View>
       </View>

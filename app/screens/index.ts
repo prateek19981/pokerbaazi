@@ -22,7 +22,8 @@ export * from './drawer-hand-history-item-modal/drawer-hand-history-item-modal'
 export * from './drawer-leaderboard/lobby-leaderboard'
 export * from './drawer-leaderboard-user-model/drawer-leaderboard-user-model'
 export * from './drawer-my-tickets/my-tickets'
-export * from "./drawer-my-tickets-details/my-tickets-details"
+export * from './drawer-my-tickets-details/my-tickets-details'
+export * from './drawer-my-career/drawer-my-career'
 
 export * from './account-security-screen/account-security-screen'
 export * from './account-change-password/account-change-password'

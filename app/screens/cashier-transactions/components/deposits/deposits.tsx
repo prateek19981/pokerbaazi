@@ -6,7 +6,6 @@ import { styles } from './deposits.styles'
 import { CardView, InfoButton, LoadProgress, OtpModal, useToaster } from '../../../../components'
 import { colors, Icon } from '@theme'
 import { FilterButtonsProps } from '../../../home-tourney-details/components/filter-buttons/filter-buttons.props'
-import ScissorIcon from './scissor-icon.svg'
 import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
 import { convertNumberToCommasKLC } from '@utils'
@@ -79,7 +78,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
           </View>
           {item.deposit_code && item.deposit_code !== '' &&
             <View style={styles.DepositCodeContainer}>
-              <ScissorIcon style={{ alignSelf: 'flex-start' }} />
+              <Icon size={14} name={'scissor-icon'} color={colors.palette.blue67}/>
               <TouchableOpacity style={styles.DepositCodeButton}>
                 <Text style={styles.DepositCodeButtonText}>Welcome 100</Text>
               </TouchableOpacity>

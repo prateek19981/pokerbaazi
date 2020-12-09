@@ -9,7 +9,6 @@ import { GAME_TYPES } from '../../constants'
 import { convertNumberToCommasKLC } from '@utils'
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
-import Watch from '../../assets/watch.svg'
 import { observer } from 'mobx-react-lite'
 
 const Cash = require('../../assets/cash/cash.png')
@@ -64,7 +63,7 @@ const TournamentListItem = (props) => {
       <View style={styles.ItemHeader}>
         <Text style={styles.HeaderLeftText}>{tournamentName}</Text>
         <View style={styles.TimeContainer}>
-          <Watch/>
+          <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
           <Text style={styles.HeaderRightText}>{startGameTime}</Text>
         </View>
       </View>

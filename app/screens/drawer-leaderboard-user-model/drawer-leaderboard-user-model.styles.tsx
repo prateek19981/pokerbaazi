@@ -72,7 +72,8 @@ export const styles = StyleSheet.create({
     textAlign: 'left',
     fontFamily: fonts.medium,
     fontSize: 10,
-    lineHeight: 15
+    lineHeight: 15,
+    marginLeft: 4
   } as TextStyle,
 
   UserHistoryView: {
