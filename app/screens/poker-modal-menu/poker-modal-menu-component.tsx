@@ -160,8 +160,8 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       } else if (isOFC) {
         itemsForCheckboxList.push({ name: 'Exit Next Hard', isActive: false }, { name: 'Auto Ready', isActive: false })
       } else {
-        table.gameOptionStraddle && itemsForCheckboxList.push({ name: 'Straddle', isActive: false })
-        table.gameOptionRit && itemsForCheckboxList.push({ name: 'Run it Twice', isActive: false })
+        table.gameStraddleAllowed && itemsForCheckboxList.push({ name: 'Straddle', isActive: table.gameOptionStraddleChecked })
+        table.gameRitAllowed && itemsForCheckboxList.push({ name: 'Run it Twice', isActive: table.gameOptionRitChecked })
       }
       setActiveItems(itemsForCheckboxList)
     }

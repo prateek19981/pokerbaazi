@@ -326,10 +326,10 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameNumberOfSeats: this.parseInt(source.maxPlayers),
     gameNumberOfCards: gameNumberOfCards,
     gameAnonymous: this.parseBool(source.anonymousTable),
-    gameOptionRit: this.parseBool(source.ritCheckBox),
-    gameOptionStraddle: this.parseBool(source.straddle),
-    showRitCheckbox: this.parseBool(source.runItTwiceTable),
-    showStraddleCheckbox: this.parseBool(source.isStraddle),
+    gameOptionRitChecked: this.parseBool(source.ritCheckBox),
+    gameOptionStraddleChecked: this.parseBool(source.straddle),
+    gameRitAllowed: this.parseBool(source.runItTwiceTable),
+    gameStraddleAllowed: this.parseBool(source.isStraddle),
     gameAntiBankingTime: this.parseInt(source.antiBankingTime),
     isAutoSitout: this.parseBool(source.autoBurstSitOut)
   }
@@ -393,11 +393,11 @@ function processInitDetails(this: TableConnector, response: any) {
     gameNumberOfSeats,
     gameNumberOfCards,
     gameAnonymous,
-    gameOptionRit,
+    gameOptionRitChecked,
     gameAntiBankingTime,
-    gameOptionStraddle,
-    showRitCheckbox,
-    showStraddleCheckbox,
+    gameOptionStraddleChecked,
+    gameRitAllowed,
+    gameStraddleAllowed,
     isAutoSitout
   } = getGameStateInfo.call(this, response)
 
@@ -418,10 +418,10 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.flopState = flopState
   gameState.gameChips = gameChips
   gameState.gameAnonymous = gameAnonymous
-  gameState.gameOptionRit = gameOptionRit
-  gameState.gameOptionStraddle = gameOptionStraddle
-  gameState.showRitCheckbox = showRitCheckbox
-  gameState.showStraddleCheckbox = showStraddleCheckbox
+  gameState.gameOptionRitChecked = gameOptionRitChecked
+  gameState.gameOptionStraddleChecked = gameOptionStraddleChecked
+  gameState.gameRitAllowed = gameRitAllowed
+  gameState.gameStraddleAllowed = gameStraddleAllowed
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.gamePots = gamePots
   gameState.waitingListDetails = waitingListDetails

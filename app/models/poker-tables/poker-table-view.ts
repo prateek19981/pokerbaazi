@@ -299,21 +299,23 @@ const pokerTableGameState = (self) => ({
   gameChips: types.array(PokerTableGameChipsDetailsModel),
 
   // Table options (constants)
-  /** @param gameOptionRit: {types.boolean} */
-  gameOptionRit: false,
 
-  /** @param gameOptionStraddle: {types.boolean} */
-  gameOptionStraddle: false,
+  /** @param gameOptionRitChecked: {types.boolean} */
+  gameOptionRitChecked: false,
+
+  /** @param gameOptionStraddleChecked: {types.boolean} */
+  gameOptionStraddleChecked: false,
 
   /** @param gamePostBlind: {types.boolean} */
   gamePostBlind: false,
 
   // Table UI flags / info
-  /** @param showRitCheckbox: {types.boolean} */
-  showRitCheckbox: false,
 
-  /** @param showStraddleCheckbox: {types.boolean} */
-  showStraddleCheckbox: false,
+  /** @param gameRitAllowed: {types.boolean} */
+  gameRitAllowed: false,
+
+  /** @param gameStraddleAllowed: {types.boolean} */
+  gameStraddleAllowed: false,
 
   /** @param showPostBlindCheckbox: {types.boolean} */
   showPostBlindCheckbox: false,
