@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { FlatList, SectionList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -77,6 +77,20 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
   //   )
   // }
 
+  let timeoutValue
+  const onRefresh = () => {
+    setRefresh(true)
+    timeoutValue = setTimeout(() => {
+      setRefresh(false)
+    }, 2000)
+  }
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(timeoutValue)
+    }
+  },[])
+
   // @ts-ignore
   const _renderListItem = ({ item, index }) => {
     return (
@@ -113,16 +127,16 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
     )
   }
 
-  const onRefresh = async () => {
-    try {
-      setPullToRefresh(true)
-      await getTourneyList()
-    } finally {
-      setTimeout(() => {
-        setPullToRefresh(false)
-      }, 1000)
-    }
-  }
+  // const onRefresh = async () => {
+  //   try {
+  //     setPullToRefresh(true)
+  //     await getTourneyList()
+  //   } finally {
+  //     setTimeout(() => {
+  //       setPullToRefresh(false)
+  //     }, 1000)
+  //   }
+  // }
 
   return (
     <View style={styles.Container}>
@@ -130,6 +144,8 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
         keyExtractor={(item, index) => item.id}
         data={Data}
         renderItem={_renderListItem}
+        refreshing={refresh}
+        onRefresh={onRefresh}
       />
     </View>
   )

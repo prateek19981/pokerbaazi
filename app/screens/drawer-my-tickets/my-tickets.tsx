@@ -126,6 +126,22 @@ export const MyTickets: React.FunctionComponent<MyTicketsProps> = props => {
     { ticketName: 'TICKETNAME2', ticketStatus: 'Claimed', ticketDescription: 'This is the ticket description. This could be as many characters. Need to display full description here. Could be 2-3 lines.', ticketValue: '5.5K', ticketAvailality: 2 },
     { ticketName: 'TICKETNAME3', ticketStatus: 'Expired', ticketDescription: 'This is the ticket description. This could be as many characters. Need to display full description here. Could be 2-3 lines.', ticketValue: '5.5K', ticketAvailality: 0 }]
 
+  const [refresh, setPullToRefresh] = useState(false)
+  let timeoutValue
+
+  const onRefresh = () => {
+    setPullToRefresh(true)
+    timeoutValue = setTimeout(() => {
+      setPullToRefresh(false)
+    }, 2000)
+  }
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(timeoutValue)
+    }
+  }, [])
+
   const renderItem = useCallback(({ item, index }) => {
     return (
       <CardView isTouchable={true} key={item.ticketName} style={styles.CardContainer} onPress={() => { navigation.navigate('MyTicketsDetails', { ticketName: item.ticketName, ticketValue: item.ticketValue, description: item.ticketDescription, ticketStatus: Presets[index].ticketStatus, ticketBackground: Presets[index].backgroundColor, ticketAvailable: item.ticketAvailality }) }}>
@@ -170,6 +186,8 @@ export const MyTickets: React.FunctionComponent<MyTicketsProps> = props => {
         data={transData}
         renderItem={renderItem}
         onEndReachedThreshold={0.1}
+        refreshing={refresh}
+        onRefresh={onRefresh}
       />
     </SafeAreaView>
   )

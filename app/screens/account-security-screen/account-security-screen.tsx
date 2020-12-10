@@ -1,11 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { View, Text, Switch, Image, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 // import { useStores } from "../../models"
 import { styles } from './account-security-screen.styles'
 import { Icon, colors } from '@theme'
-import { ScreenHeader, CardView, OtpModal } from '@components'
+import { ScreenHeader, CardView, OtpModal, LoadProgress } from '@components'
 import TwoFA from './assets/TwoFA.svg'
 
 export interface AccountSecurityProps {}
@@ -20,6 +20,8 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
   const navigation = useNavigation()
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [isActive, setIsActive] = useState(false)
+  const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(false)
+
   const toggleSwitch = value => {
     setIsDialogOpen(true)
   }
@@ -29,9 +31,21 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
     setIsDialogOpen(false)
   }
 
+  useEffect(() => {
+    setIsLoadingProfileDetails(true)
+    const timeoutValue = setTimeout(() => {
+      setIsLoadingProfileDetails(false)
+    }, 1000)
+
+    return () => {
+      clearTimeout(timeoutValue)
+    }
+  }, [])
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Account Security'} />
+      {(isLoadingProfileDetails) && <View style={styles.Loader}><LoadProgress visible={true} /></View>}
       <CardView
         isTouchable={true}
         style={[styles.PasswordCard, styles.CardContainer]}
@@ -50,7 +64,7 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
         </View>
         <Switch onValueChange={toggleSwitch} value={isActive} />
       </CardView>
-      <OtpModal enabled={isDialogOpen} phoneNo={'99XXXXXX18'} email={'raxxxxxx@gmail.com'} onOTPSubmit={(value) => onSubmit(value)} onResend={() => {}} onSwipe={() => setIsDialogOpen(false)}/>
+      <OtpModal enabled={isDialogOpen} phoneNo={'99XXXXXX18'} email={'raxxxxxx@gmail.com'} onOTPSubmit={(value) => onSubmit(value)} onResend={() => {}} onSwipe={() => setIsDialogOpen(false)} onBackdropPress={() => { setIsDialogOpen(false) }}/>
     </View>
   )
 })

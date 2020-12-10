@@ -37,4 +37,9 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     alignSelf: 'center',
   } as TextStyle,
+
+  Loader: {
+    zIndex: 100,
+    ...StyleSheet.absoluteFillObject
+  } as ViewStyle
 })
