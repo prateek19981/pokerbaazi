@@ -172,13 +172,15 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = () => {
         </TouchableOpacity>
       </ScrollView>
 
-      <CardView>
-        <TouchableOpacity style={styles.NeedHelp} onPress={() => {
-          navigation.navigate('BrowserView', {
-            uri: URL.NEED_HELP,
-            title: 'Need Help?',
-          })
-        }}>
+      <CardView style={styles.NeedHelpContainer}>
+        <TouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
+          style={styles.NeedHelp}
+          onPress={() => {
+            navigation.navigate('BrowserView', {
+              uri: URL.NEED_HELP,
+              title: 'Need Help?',
+            })
+          }}>
           <Icon name={'more-help'} size={18} color={colors.palette.white} />
           <Text style={styles.LabelNeedHelp}>Need Help?</Text>
         </TouchableOpacity>

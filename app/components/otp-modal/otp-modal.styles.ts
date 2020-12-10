@@ -195,11 +195,11 @@ export const styles = StyleSheet.create({
   ErrorText: {
     color: colors.palette.redAE,
     fontSize: 10,
-    lineHeight: 18,
+    // lineHeight: 18,
     fontFamily: fonts.regular,
-    alignSelf: 'flex-start',
+    alignSelf: 'center',
     marginLeft: 26,
-    marginTop: -28,
-    marginBottom: 4,
+    marginTop: 8,
+    // marginBottom: 4,
   } as TextStyle,
 })

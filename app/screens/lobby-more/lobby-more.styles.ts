@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.black,
   } as ViewStyle,
 
-  NeedHelp: {
+  NeedHelpContainer: {
     position: 'absolute',
     right: 32,
     bottom: 10,
@@ -41,6 +41,16 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    // zIndex: 100,
+    // flex: 1
+  } as ViewStyle,
+
+  NeedHelp: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
+    // zIndex: 100,
+    // flex: 1
   } as ViewStyle,
 
   LabelNeedHelp: {

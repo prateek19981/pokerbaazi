@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { DrawerActions, TabActions, useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -36,6 +36,8 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
     screen && navigation.navigate(screen, params)
   }, [])
 
+  const jumpToCashier = TabActions.jumpTo('Cashier')
+
   return (
     <SafeAreaView
       style={styles.Container}
@@ -60,7 +62,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       <ScrollView {...props}>
         <TouchableOpacity onPress={() => onPressNavigateToScreen('MyInfo')} style={styles.Button}><Icon name={'lobby-drawer-my-profile'} size={20}/><Text
           style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen()} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
+        <TouchableOpacity onPress={() => { navigation.dispatch(DrawerActions.closeDrawer()); navigation.dispatch(jumpToCashier) }} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
           style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions & Offers' })} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
           style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>

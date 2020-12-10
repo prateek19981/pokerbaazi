@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View, Text, Switch, Image } from 'react-native'
+import { View, Text, Switch, Image, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 // import { useStores } from "../../models"
 import { styles } from './account-security-screen.styles'
@@ -18,8 +18,16 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
 
   // Pull in navigation via hook
   const navigation = useNavigation()
-  const [isEnabled, setIsEnabled] = useState(false)
-  const toggleSwitch = value => setIsEnabled(value)
+  const [isDialogOpen, setIsDialogOpen] = useState(false)
+  const [isActive, setIsActive] = useState(false)
+  const toggleSwitch = value => {
+    setIsDialogOpen(true)
+  }
+
+  const onSubmit = (value) => {
+    setIsActive(prevState => value && !prevState)
+    setIsDialogOpen(false)
+  }
 
   return (
     <View style={styles.Container}>
@@ -35,14 +43,14 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
         </View>
         <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
       </CardView>
-      <CardView style={[styles.TFACard, styles.CardContainer]}>
+      <CardView style={[styles.TFACard, styles.CardContainer]} isTouchable={true}>
         <View style={styles.ContentsPassword}>
           <TwoFA />
           <Text style={styles.TextPassword}>Two Factor Authentication</Text>
         </View>
-        <Switch onValueChange={toggleSwitch} value={isEnabled} />
+        <Switch onValueChange={toggleSwitch} value={isActive} />
       </CardView>
-      <OtpModal enabled={isEnabled} phoneNo={'99XXXXXX18'} email={'raxxxxxx@gmail.com'} onOTPSubmit={() => {}} onResend={() => {}}/>
+      <OtpModal enabled={isDialogOpen} phoneNo={'99XXXXXX18'} email={'raxxxxxx@gmail.com'} onOTPSubmit={(value) => onSubmit(value)} onResend={() => {}} onSwipe={() => setIsDialogOpen(false)}/>
     </View>
   )
 })

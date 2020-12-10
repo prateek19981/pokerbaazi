@@ -30,7 +30,12 @@ export interface ModalOtpProps {
   onResend: () => any
 
   /**
+   * Callback to fire on swipe
+   */
+  onSwipe?: () => any
+
+  /**
    * Callback on backdrop press
    */
-  onBackdropPress: () => any
+  onBackdropPress?: () => any
 }

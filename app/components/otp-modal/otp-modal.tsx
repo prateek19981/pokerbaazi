@@ -11,7 +11,7 @@ import { useStores } from '@models'
 import { useFocusEffect } from '@react-navigation/native'
 
 export const Otp = props => {
-  const { isFocused = false, username = '', password = '', onOTPFilled } = props
+  const { isFocused = false, username = '', password = '', onOTPFilled, message = '', resetOTP } = props
   const rootStore = useStores()
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
@@ -21,7 +21,17 @@ export const Otp = props => {
   }
   const [input, setInput] = useState('')
   const [value, setValue] = useState('')
-  const [errorMsg, setErrorMsg] = useState('')
+  const [errorMsg, setErrorMsg] = useState(message)
+
+  useEffect(() => {
+    setErrorMsg(message)
+  }, [message])
+
+  useEffect(() => {
+    setValue('')
+    setInput('')
+    onOTPFilled('')
+  }, [resetOTP])
 
   const isFocus = index => {
     return hasFocus && index === input.length
@@ -34,12 +44,8 @@ export const Otp = props => {
     if (/^\d*$/.test(value)) {
       setValue(value)
       setInput(value.split(''))
-      if (value.length === 6) {
-        onOTPFilled(value)
-        // rootStore.login(username, password)
-      }
+      onOTPFilled(value)
     }
-    setErrorMsg('')
   }
 
   const copyClipboard = async () => {
@@ -103,6 +109,7 @@ export const Otp = props => {
           selectionColor={colors.palette.black0E}
           selectTextOnFocus={false}
           onTouchStart={handleTouchStart}
+          underlineColorAndroid={colors.palette.transparent}
         />
       </View>
       {/* {flag && ( */}
@@ -128,11 +135,13 @@ export const Otp = props => {
 }
 
 export const OtpModal: Component<ModalOtpProps> = memo(props => {
-  const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, onBackdropPress } = props
+  const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, onSwipe, onBackdropPress } = props
   const [timerValue, setTimerValue] = useState(25)
   const [isLoading, setIsloading] = useState<boolean>(false)
   const [visible, setVisible] = useState(enabled)
-  const [otp, setOtp] = useState('')
+  const [otp, setOTP] = useState('')
+  const [message, setMessage] = useState('')
+  const [resetOTP, setResetOTP] = useState(false)
 
   let timerInterval
   useEffect(() => {
@@ -148,24 +157,36 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
 
   useEffect(() => {
     if (enabled) {
-      setOtp('')
+      setOTP('')
     }
     setVisible(enabled)
   }, [enabled])
 
   const onSubmit = () => {
+    if (otp.length !== 6) {
+      setMessage('Please enter correct otp value')
+      return
+    }
     timerInterval && clearTimeout(timerInterval)
     setVisible(false)
     onOTPSubmit(otp)
+    setMessage('')
+    setResetOTP(prevState => !prevState)
   }
 
   const otpReceived = (otp) => {
-    setOtp(otp)
+    setOTP(otp)
   }
 
   const onResendAction = () => {
     onResend()
     setTimerValue(25)
+  }
+
+  const onModalClose = () => {
+    setMessage('')
+    onSwipe()
+    setResetOTP(prevState => !prevState)
   }
 
   return (
@@ -178,6 +199,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
       onModalHide={() => setTimerValue(25)}
       onBackdropPress={onBackdropPress}
       animationDuration={150}
+      onModalClosing={onModalClose}
     >
       <View style={styles.Container}>
         <View style={styles.ContainerLock}>
@@ -188,7 +210,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
           <Text style={styles.EmailMobileText}>
             Sent on {secureMobileNo(phoneNo)} {email && (' & ' + secureMail(email))}
           </Text>
-          <Otp isFocused={visible} onOTPFilled={otpReceived}/>
+          <Otp isFocused={visible} onOTPFilled = {otpReceived} message={message} resetOTP={resetOTP}/>
           <View style={styles.OTPTextContainer}>
             {timerValue > 0 ? (
               <>
