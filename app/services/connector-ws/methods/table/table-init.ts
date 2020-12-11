@@ -360,7 +360,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameAutoReBuyAllowed: this.parseBool(source.rebuyIn),
     gameAutoDoubleReBuyAllowed: this.parseBool(source.doubleRebuyIn),
     gameAutoAddOnAllowed: this.parseBool(source.addon),
-    gameReBuyAllowed: true,
+    gameReBuyAllowed: this.parseBool(source.rebuyIn),
     // Add gameReBuyAllowed flag here
     gameNumberOfCards,
     showTableMessages,

@@ -1,10 +1,13 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import { ModalTournamentBreakProps } from './poker-modal-tourney-break.props'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-tourney-break.styles'
 import { SwipeModal } from '@components'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { colors, Icon } from '@theme'
+
+interface ModalTournamentBreakProps {
+  table: any
+}
 
 export const PokerModalTourneyBreak = memo(forwardRef((props: ModalTournamentBreakProps, ref) => {
   const { table } = props

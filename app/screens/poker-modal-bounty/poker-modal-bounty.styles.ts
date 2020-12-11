@@ -9,14 +9,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  DescriptionText: {
-    fontSize: 20,
-    fontFamily: fonts.regular,
-    lineHeight: 24,
-    color: colors.palette.white,
-    textAlign: 'center',
-  },
+  } as ViewStyle,
 
   Container: {
     justifyContent: 'center',
@@ -75,6 +68,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   // ------------------ Bounty Popup ------------------- //
+
   BountyPopupContainer: {
     height: '50%',
     width: '90%',

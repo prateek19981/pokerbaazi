@@ -198,6 +198,8 @@ const PokerTableTourneyDetails = types.model({
   entrants: types.number,
   isBounty: types.boolean,
   rank: types.string,
+  playersEliminated: types.number,
+  bountyCollected: types.number,
 })
 
 const PokerTableTourneyStakeModel = types.model({
@@ -249,6 +251,12 @@ const PokerTableAddOnDetails = types.model({
   isAddOnAllowed: types.boolean,
   message: types.string,
   addOnChips: types.number,
+})
+
+const PokerTableBountyDetails = types.model({
+  earnedBountyAmount: types.number,
+  eliminatedUsersCount: types.number,
+  isBounty: types.boolean,
 })
 
 const pokerTableProps = {
@@ -365,8 +373,11 @@ const pokerTableGameState = (self) => ({
   /** @param showAddOn: {types.boolean} */
   showAddOn: false,
 
+  /** @param showBounty: {types.boolean} */
+  showBounty: false,
+
   /** @param sitOutOptions: {PokerTableSitOutModel} */
-  sitOutOptions: { },
+  sitOutOptions: {},
 
   /** @param chatHistory: {PokerTableChatHistoryItemModel[]} */
   chatHistory: [],
@@ -476,6 +487,9 @@ const pokerTableGameState = (self) => ({
 
   /** @param gameAddOnDetails: {PokerTableAddOnDetails} */
   gameAddOnDetails: {},
+
+  /** @param gameBountyDetails: {PokerTableBountyDetails} */
+  gameBountyDetails: {},
 
   /** @param isReBuyAllowed: {types.boolean} */
   isReBuyAllowed: false,
@@ -934,6 +948,10 @@ const pokerTableUpdateModal = (self) => ({
 
   setShowTourneyBreak: (value: boolean) => {
     if (value !== self.showTourneyBreak) self.showTourneyBreak = value
+  },
+
+  setShowBounty: (value: boolean) => {
+    if (value !== self.showBounty) self.showBounty = value
   },
 
   setHandHistory: () => {

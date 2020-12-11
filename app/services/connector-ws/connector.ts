@@ -66,6 +66,7 @@ import tableUserSitOut from './methods/table/table-user-sit-out'
 import tableOtherUserSitOut from './methods/table/table-other-user-sit-out'
 import tableUserTurnRemainingTime from './methods/table/table-user-turn-remaining-time'
 import tableWinnerDetailsAction from './methods/table/table-winner-details-action'
+import tableGetBountyDetails from './methods/table/table-get-bounty-details'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
 import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
@@ -602,6 +603,7 @@ export class TableConnector extends BaseConnector {
       'AddonResponse': tableAddOnUserChips,
       'AddonAutoButtonShowHideResponse': tableGetAddOnDetails,
       'ResetRebuyAutoButtonResponse': tableResetOnReBuy,
+      'BountyEliminatedResponse': tableGetBountyDetails,
       'UserButtonActionResponse:Call': tableGameCallAction,
       'UserButtonActionResponse:Check': tableGameCheckAction,
       'UserButtonActionResponse:Fold': tableGameFoldAction,

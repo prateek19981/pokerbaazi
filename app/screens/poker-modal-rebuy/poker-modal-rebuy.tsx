@@ -5,8 +5,11 @@ import { AnimatedCircularProgress } from "react-native-circular-progress"
 import { SwipeModal } from '@components'
 import { styles } from './poker-modal-rebuy.styles'
 import { colors } from '@theme'
-import { PokerModalRebuyProps } from './poker-modal-rebuy.props'
 import { convertNumberToCommasKLC } from '@utils'
+
+interface PokerModalRebuyProps {
+  table: any
+}
 
 export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref) => {
   const { table } = props

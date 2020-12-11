@@ -28,8 +28,8 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
     addOnCount,
     rank = '-',
     paidPlayers = '-',
-    playersEliminated = 0,
-    bountyCollected = 0,
+    playersEliminated,
+    bountyCollected,
   } = props.tourneyDetails || { }
 
   const { isAddOnAvailable } = props || { }

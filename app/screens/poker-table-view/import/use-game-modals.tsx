@@ -12,6 +12,7 @@ import { PokerModalRejoin } from '../../poker-modal-rejoin/poker-modal-rejoin'
 import { PokerModalTourneyBreak } from '../../poker-modal-tourney-break/poker-modal-tourney-break'
 import { PokerModalRebuy } from '../../poker-modal-rebuy/poker-modal-rebuy'
 import { PokerModalAddon } from '../../poker-modal-addon/poker-modal-addon'
+import { PokerModalBounty } from '../../poker-modal-bounty/poker-modal-bounty'
 
 export const useGameModals = function(table) {
   const store = useStores()
@@ -49,7 +50,9 @@ export const useGameModals = function(table) {
     showAddOn,
     gameAddOnDetails,
     gameAddOn,
-    tourneyBreakTimer
+    tourneyBreakTimer,
+    showBounty,
+    gameBountyDetails
   } = table
 
   const isTopupVisible = store.PokerTables.showTopup.isVisible
@@ -67,6 +70,7 @@ export const useGameModals = function(table) {
   const reBuyModal = useRef(null)
   const addOnModal = useRef(null)
   const tourneyBreak = useRef(null)
+  const bountyModal = useRef(null)
 
   const showMainActions = useRef(() => {
     userActionAdvance.current && userActionAdvance.current.hide()
@@ -200,6 +204,14 @@ export const useGameModals = function(table) {
     addOnModal.current.hide()
   }).current
 
+  const showBountyModal = useRef((gameBountyDetails) => {
+    bountyModal.current.show(gameBountyDetails)
+  }).current
+
+  const hideBountyModal = useRef(() => {
+    bountyModal.current.hide()
+  }).current
+
   useEffect(() => {
     if (!userSeated || !userInGame) {
       hideUserActions()
@@ -265,6 +277,12 @@ export const useGameModals = function(table) {
   }, [showTourneyBreak])
 
   useEffect(() => {
+    if (tourneyBreakTimer) {
+      tourneyBreak.current && tourneyBreak.current.setTimer(tourneyBreakTimer)
+    }
+  }, [tourneyBreakTimer])
+
+  useEffect(() => {
     if (showRebuy) {
       showReBuyModal(gameReBuyDetails)
     } else {
@@ -281,28 +299,33 @@ export const useGameModals = function(table) {
   }, [showAddOn])
 
   useEffect(() => {
-    if (tourneyBreakTimer) {
-      tourneyBreak.current && tourneyBreak.current.setTimer(tourneyBreakTimer)
+    if (showBounty) {
+      showBountyModal(gameBountyDetails)
+    } else {
+      hideBountyModal()
     }
-  }, [tourneyBreakTimer])
+  }, [showBounty])
 
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
   const cachedModals = useMemo(() => (
     <>
-      <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table}/>
-      <PokerModalJoinWaitingList ref={joinWaitingList} table={table}/>
-      <PokerModalRejoin ref={reJoinTable} table={table}/>
       <PokerModalPlayerAction ref={userActionMain} table={table} onRaisePress={showRaiseActions} />
       <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} onCloseModal={showMainActions} />
       <PokerModalPlayerAdvanceAction ref={userActionAdvance} table={table} onCloseModal={hideAdvanceActions} />
+      <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table}/>
+      <PokerModalJoinWaitingList ref={joinWaitingList} table={table}/>
+      <PokerModalTourneyBreak ref={tourneyBreak} table={table}/>
+      <PokerModalRejoin ref={reJoinTable} table={table}/>
+      <PokerModalRebuy ref={reBuyModal} table={table}/>
+      <PokerModalAddon ref={addOnModal} table={table}/>
+      <PokerModalRebuy ref={reBuyModal} table={table}/>
+      <PokerModalBounty ref={bountyModal} table={table}/>
       <PokerModalRebuy ref={reBuyModal} table={table}/>
       <PokerModalAddon ref={addOnModal} table={table}/>
       <PokerModalTourneyBreak ref={tourneyBreak} table={table}/>
       <PokerModalCommon ref={commonModal} />
-      <PokerModalRebuy ref={reBuyModal} table={table}/>
-      {/* <PokerModalTourneyBreak ref={tourneyBreak}/> */}
     </>
   ), [])
 
