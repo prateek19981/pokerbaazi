@@ -106,119 +106,122 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     }, [])
   }, [])
 
+  const depositLimitFields = [
+    {
+      title: 'Limit/Transaction',
+      fields: [
+        {
+          header: 'Transaction amount',
+          desciption: 'Cannot be greater than limit per day/week/month',
+          value: fomData[TYPES.LIMIT_PER_TRANSACTION][KEYS.DEPOSIT_LIMIT_AMOUNT],
+          amount: true,
+          onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_TRANSACTION),
+          editable: editText
+        }
+      ]
+    },
+    {
+      title: 'Limit/Day',
+      fields: [
+        {
+          header: 'Transaction count',
+          desciption: 'Cannot be greater than limit per week/month',
+          value: fomData[TYPES.LIMIT_PER_DAY][KEYS.NUMBER_OF_TRANSACTION],
+          onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_DAY),
+          editable: editText
+        },
+        {
+          header: 'Transaction amount',
+          desciption: 'Cannot be greater than limit per week/month',
+          amount: true,
+          value: fomData[TYPES.LIMIT_PER_DAY][KEYS.DEPOSIT_LIMIT_AMOUNT],
+          onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_DAY),
+          editable: editText
+        }
+      ]
+    },
+    {
+      title: 'Limit/Week',
+      fields: [
+        {
+          header: 'Transaction count',
+          desciption: 'Cannot be greater than limit per month',
+          value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.NUMBER_OF_TRANSACTION],
+          onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_WEEK),
+          editable: editText
+        },
+        {
+          header: 'Transaction amount',
+          desciption: 'Cannot be greater than limit per month',
+          value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.DEPOSIT_LIMIT_AMOUNT],
+          amount: true,
+          onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_WEEK),
+          editable: editText
+        }
+      ]
+    },
+    {
+      title: 'Limit/Month',
+      fields: [
+        {
+          header: 'Transaction count',
+          desciption: 'Cannot be less than limit per week/day/transaction',
+          value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.NUMBER_OF_TRANSACTION],
+          onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_MONTH),
+          editable: editText
+        },
+        {
+          header: 'Transaction amount',
+          desciption: 'Cannot be less than limit per week/day/transaction',
+          value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.DEPOSIT_LIMIT_AMOUNT],
+          amount: true,
+          onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_MONTH),
+          editable: editText
+        }
+      ]
+    }
+  ]
+
   return (
-    <View style={styles.MainContainer}>
-      { (isDepositLimitDataLoading || isPostDepositLimitDataLoading) && (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={isDepositLimitDataLoading}/>
+    <>
+      { (isDepositLimitDataLoading || isPostDepositLimitDataLoading) ? (
+        <LoadProgress visible={true}/>
+      ) : (
+        <View style={styles.MainContainer}>
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.FullFlex}>
+            <View style={styles.Container}>
+              <View style={styles.UpperInnerContainer}>
+                <TouchableOpacity onPress={openIncreasedModal} style={[styles.LimitButton, styles.IncreaseLimit]}>
+                  <Icon name={'arrow-up'} color={colors.palette.green22} />
+                  <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Request Limit Increase</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={[styles.LimitButton, styles.DecreaeLimit]} onPress={onDecreaseLimit}>
+                  <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
+                  <Text style={[styles.LimitText, styles.DecreaeLimitText]}>Decrease Limit</Text>
+                </TouchableOpacity>
+              </View>
+              <ScrollView keyboardShouldPersistTaps={'handled'} style={styles.ScrollView}>
+                {depositLimitFields.map((item, index) => {
+                  return <ListItem key={`${index}`} {...item} />
+                })}
+                {editText && (
+                  <TouchableOpacity onPress={saveDecreasedLimit} style={styles.ButtonContainer}>
+                    <Text style={styles.ButtonText}>SAVE</Text>
+                  </TouchableOpacity>
+                )}
+                {editText && (
+                  <Text style={styles.FooterText}>
+                    By clicking save, I confirm my self-exclusion and agree to have read
+                    <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
+                    of Responsible Gaming
+                  </Text>
+                )}
+              </ScrollView>
+            </View>
+          </KeyboardAvoidingView>
         </View>
       )}
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.FullFlex}>
-        <View style={styles.Container}>
-          <View style={styles.UpperInnerContainer}>
-            <TouchableOpacity onPress={openIncreasedModal} style={[styles.LimitButton, styles.IncreaseLimit]}>
-              <Icon name={'arrow-up'} color={colors.palette.green22} />
-              <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Request Limit Increase</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={[styles.LimitButton, styles.DecreaeLimit]} onPress={onDecreaseLimit}>
-              <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
-              <Text style={[styles.LimitText, styles.DecreaeLimitText]}>Decrease Limit</Text>
-            </TouchableOpacity>
-          </View>
-          <ScrollView keyboardShouldPersistTaps={'handled'} style={styles.ScrollView}>
-            {[
-              {
-                title: 'Limit/Transaction',
-                fields: [
-                  {
-                    header: 'Transaction amount',
-                    desciption: 'Cannot be greater than limit per day/week/month',
-                    value: fomData[TYPES.LIMIT_PER_TRANSACTION][KEYS.DEPOSIT_LIMIT_AMOUNT],
-                    amount: true,
-                    onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_TRANSACTION),
-                    editable: editText
-                  }
-                ]
-              },
-              {
-                title: 'Limit/Day',
-                fields: [
-                  {
-                    header: 'Transaction count',
-                    desciption: 'Cannot be greater than limit per week/month',
-                    value: fomData[TYPES.LIMIT_PER_DAY][KEYS.NUMBER_OF_TRANSACTION],
-                    onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_DAY),
-                    editable: editText
-                  },
-                  {
-                    header: 'Transaction amount',
-                    desciption: 'Cannot be greater than limit per week/month',
-                    amount: true,
-                    value: fomData[TYPES.LIMIT_PER_DAY][KEYS.DEPOSIT_LIMIT_AMOUNT],
-                    onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_DAY),
-                    editable: editText
-                  }
-                ]
-              },
-              {
-                title: 'Limit/Week',
-                fields: [
-                  {
-                    header: 'Transaction count',
-                    desciption: 'Cannot be greater than limit per month',
-                    value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.NUMBER_OF_TRANSACTION],
-                    onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_WEEK),
-                    editable: editText
-                  },
-                  {
-                    header: 'Transaction amount',
-                    desciption: 'Cannot be greater than limit per month',
-                    value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.DEPOSIT_LIMIT_AMOUNT],
-                    amount: true,
-                    onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_WEEK),
-                    editable: editText
-                  }
-                ]
-              },
-              {
-                title: 'Limit/Month',
-                fields: [
-                  {
-                    header: 'Transaction count',
-                    desciption: 'Cannot be less than limit per week/day/transaction',
-                    value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.NUMBER_OF_TRANSACTION],
-                    onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_MONTH),
-                    editable: editText
-                  },
-                  {
-                    header: 'Transaction amount',
-                    desciption: 'Cannot be less than limit per week/day/transaction',
-                    value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.DEPOSIT_LIMIT_AMOUNT],
-                    amount: true,
-                    onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_MONTH),
-                    editable: editText
-                  }
-                ]
-              }
-            ].map((item, index) => {
-              return <ListItem key={`${index}`} {...item} />
-            })}
-            {editText && (
-              <TouchableOpacity onPress={saveDecreasedLimit} style={styles.ButtonContainer}>
-                <Text style={styles.ButtonText}>SAVE</Text>
-              </TouchableOpacity>
-            )}
-            {editText && (
-              <Text style={styles.FooterText}>
-                By clicking save, I confirm my self-exclusion and agree to have read
-                <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
-                of Responsible Gaming
-              </Text>
-            )}
-          </ScrollView>
-        </View>
-      </KeyboardAvoidingView>
-    </View>
+    </>
   )
 })
 

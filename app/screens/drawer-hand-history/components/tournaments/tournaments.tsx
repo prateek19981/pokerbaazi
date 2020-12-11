@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
 import { FlatList, Image, Text, View } from 'react-native'
 import { styles } from './tournaments.styles'
-import { CardView, useToaster } from '@components'
+import { CardView, LoadProgress, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
@@ -22,7 +22,13 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
   const isFocused = useIsFocused()
   const rootStore = useStores()
 
-  const { setGameType, getTableHistory, tournamentGameTableHistoryList, setSelectedInternalRef } = rootStore.GamingHistoryStore
+  const {
+    setGameType,
+    getTableHistory,
+    tournamentGameTableHistoryList,
+    setSelectedInternalRef,
+    isTableHistoryLoading
+  } = rootStore.GamingHistoryStore
 
   useToaster(ScreenID, rootStore.GamingHistoryStore)
   useEffect(() => { getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT) }, [])
@@ -38,12 +44,16 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
   }, [])
 
   return (
-    <View style={{ flex: 1 }}>
-      <FlatList
-        data={tournamentGameTableHistoryList}
-        renderItem={renderItem}
-        keyExtractor={(item, index) => `${index}`}
-      />
+    <View style={styles.FullFlex}>
+      {isTableHistoryLoading ? (
+        <LoadProgress visible={true}/>
+      ) : (
+        <FlatList
+          data={tournamentGameTableHistoryList}
+          renderItem={renderItem}
+          keyExtractor={(item, index) => `${index}`}
+        />
+      )}
     </View>
   )
 })

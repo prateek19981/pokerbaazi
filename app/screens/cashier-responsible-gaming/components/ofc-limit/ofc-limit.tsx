@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { Keyboard, TouchableOpacity, View, Text } from 'react-native'
-import { BetterInput, CardView, useToaster } from '@components'
+import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
 import { styles } from './ofc-limit.styles'
 import { useStores } from '@models'
 import RNPickerSelect from 'react-native-picker-select'
@@ -17,7 +17,8 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
     selectedOption,
     updateSelectedOption,
     postOFCLimitData,
-    getFilteredOptionsList
+    getFilteredOptionsList,
+    isLoading
   } = rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore
   useToaster(ScreenID, rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore)
   const ofcLimitOptionList = getFilteredOptionsList()
@@ -31,23 +32,30 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
   const onSetLimit = () => { postOFCLimitData(ScreenID) }
 
   return (
-    <CardView style={styles.CardView}>
-      <RNPickerSelect
-        style={{ viewContainer: styles.ViewContainer, placeholder: styles.PlaceholderText, inputAndroid: styles.InputAndroidPicker }}
-        placeholder={DEFAULT_OPTION}
-        value={selectedOption.value}
-        onValueChange={onValueChange}
-        items={items}
-        useNativeAndroidPickerStyle={false}
-      />
-      <TouchableOpacity onPress={onSetLimit} style={styles.Button}>
-        <Text style={styles.ButtonText}>SET LIMIT</Text>
-      </TouchableOpacity>
-      <Text style={styles.FooterText}>
-        By clicking SET LIMIT, I confirm the change in my stake preferences and agree to have read
-        <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
-        of Responsible Gaming
-      </Text>
-    </CardView>
+    <>
+      {isLoading && (
+        <View style={styles.AbsoluteCenter}>
+          <LoadProgress visible={true}/>
+        </View>
+      )}
+      <CardView style={styles.CardView}>
+        <RNPickerSelect
+          style={{ viewContainer: styles.ViewContainer, placeholder: styles.PlaceholderText, inputAndroid: styles.InputAndroidPicker }}
+          placeholder={DEFAULT_OPTION}
+          value={selectedOption.value}
+          onValueChange={onValueChange}
+          items={items}
+          useNativeAndroidPickerStyle={false}
+        />
+        <TouchableOpacity onPress={onSetLimit} style={styles.Button}>
+          <Text style={styles.ButtonText}>SET LIMIT</Text>
+        </TouchableOpacity>
+        <Text style={styles.FooterText}>
+          By clicking SET LIMIT, I confirm the change in my stake preferences and agree to have read
+          <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
+          of Responsible Gaming
+        </Text>
+      </CardView>
+    </>
   )
 })

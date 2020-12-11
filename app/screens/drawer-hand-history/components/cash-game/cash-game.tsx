@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
 import { FlatList, Image, Text, View } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
-import { CardView, useToaster } from '@components'
+import { CardView, LoadProgress, useToaster } from '@components'
 import { styles } from './cash-game.styles'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
@@ -24,7 +24,13 @@ const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.g
 export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) => {
   const isFocused = useIsFocused()
   const rootStore = useStores()
-  const { setGameType, getTableHistory, cashGameTableHistoryList, setSelectedInternalRef } = rootStore.GamingHistoryStore
+  const {
+    setGameType,
+    getTableHistory,
+    cashGameTableHistoryList,
+    setSelectedInternalRef,
+    isTableHistoryLoading
+  } = rootStore.GamingHistoryStore
 
   useToaster(ScreenID, rootStore.GamingHistoryStore)
   useEffect(() => { getTableHistory(ScreenID, GAME_TYPES.CASH) }, [])
@@ -40,12 +46,16 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
   }, [])
 
   return (
-    <View style={{ flex: 1 }}>
-      <FlatList
-        data={cashGameTableHistoryList}
-        renderItem={renderItem}
-        keyExtractor={(item, index) => `${index}`}
-      />
+    <View style={styles.FullFlex}>
+      {isTableHistoryLoading ? (
+        <LoadProgress visible={true}/>
+      ) : (
+        <FlatList
+          data={cashGameTableHistoryList}
+          renderItem={renderItem}
+          keyExtractor={(item, index) => `${index}`}
+        />
+      )}
     </View>
   )
 })

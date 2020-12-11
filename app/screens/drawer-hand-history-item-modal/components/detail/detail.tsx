@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { FlatList, ScrollView, Text, View } from 'react-native'
-import { CardView, OverlapCardHolder } from '@components'
+import { CardView, LoadProgress, OverlapCardHolder } from '@components'
 import { styles } from './detail.styles'
 import Chip from '../../assets/chip.svg'
 import { observer } from 'mobx-react-lite'
@@ -22,15 +22,21 @@ interface DetailProps {}
 
 export const Detail = observer((props: DetailProps) => {
   const rootStore = useStores()
-  const { handHistoryDetail } = rootStore.GamingHistoryStore
+  const { handHistoryDetail, isHandHistoryDetailLoading } = rootStore.GamingHistoryStore
   const { flop, preFlop, river, turn } = handHistoryDetail
 
   return (
-    <ScrollView>
-      {preFlop.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} />}
-      {flop.usersAction && <DetailItem type={'FLOP'} {...flop} />}
-      {turn.usersAction && <DetailItem type={'TURN'} {...turn} />}
-      {river.usersAction && <DetailItem type={'RIVER'} {...river} />}
+    <ScrollView contentContainerStyle={styles.FullFlex}>
+      {isHandHistoryDetailLoading ? (
+        <LoadProgress visible={true}/>
+      ) : (
+        <>
+          {preFlop.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} />}
+          {flop.usersAction && <DetailItem type={'FLOP'} {...flop} />}
+          {turn.usersAction && <DetailItem type={'TURN'} {...turn} />}
+          {river.usersAction && <DetailItem type={'RIVER'} {...river} />}
+        </>
+      )}
     </ScrollView>
   )
 })

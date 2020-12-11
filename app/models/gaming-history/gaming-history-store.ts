@@ -86,7 +86,9 @@ const GamingHistoryStore = types
     snackbars: types.map(SnackbarModel),
   })
   .volatile(() => ({
-    isLoading: false,
+    isTableHistoryLoading: false,
+    isHandHistoryLoading: false,
+    isHandHistoryDetailLoading: false,
     selectedFilter: {}
   }))
   .actions((self) => {
@@ -97,7 +99,7 @@ const GamingHistoryStore = types
     const getTableHistory = flow(function* (screenId: string, game: string) {
       const DEFAULT_DATE = moment().format('YYYY-MM-DD')
       try {
-        self.isLoading = true
+        self.isTableHistoryLoading = true
         const payload = [
           { key: 'game_type', value: game },
           { key: 'from_date', value: self.selectedFilter[game]?.fromDate || DEFAULT_DATE },
@@ -111,9 +113,9 @@ const GamingHistoryStore = types
         } else if (gameType === "tournament") {
           self.tournamentGameTableHistoryList = tournamentGameTableList
         }
-        self.isLoading = false
+        self.isTableHistoryLoading = false
       } catch (error) {
-        self.isLoading = false
+        self.isTableHistoryLoading = false
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
@@ -124,7 +126,7 @@ const GamingHistoryStore = types
 
     const getHandHistory = flow(function* (screenId: string) {
       try {
-        self.isLoading = true
+        self.isHandHistoryLoading = true
         const payload = [
           { key: 'game_type', value: self.gameType },
           { key: 'internal_ref_no', value: self.selectedInternalRef }
@@ -132,9 +134,9 @@ const GamingHistoryStore = types
         const data = yield Api.getHandHistory(payload)
         const { kind, msg } = data
         self.handsHistory = msg
-        self.isLoading = false
+        self.isHandHistoryLoading = false
       } catch (error) {
-        self.isLoading = false
+        self.isHandHistoryLoading = false
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
@@ -145,7 +147,7 @@ const GamingHistoryStore = types
 
     const getHandHistoryDetail = flow(function* (screenId: string) {
       try {
-        self.isLoading = true
+        self.isHandHistoryDetailLoading = true
         const payload = [
           { key: 'game_type', value: self.gameType },
           { key: 'hand_id', value: self.handsHistory.hands[self.selectedHandIndex].handId }
@@ -155,8 +157,9 @@ const GamingHistoryStore = types
         const { type, summaryList, detailList } = msg
         self.handHistorySummaryList = summaryList
         self.handHistoryDetail = detailList
+        self.isHandHistoryDetailLoading = false
       } catch (error) {
-        self.isLoading = false
+        self.isHandHistoryDetailLoading = false
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
@@ -200,30 +203,6 @@ const GamingHistoryStore = types
         yield getTableHistory(screenId, self.gameType)
       }
     })
-
-    // const updateGamingHistorySummaryStore = (data) => {
-    //   self.summary = data
-    // }
-
-    // const getGamingHistorySummary = flow(function* (screenId: string) {
-    //   try {
-    //     self.isLoading = true
-    //     self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
-    //     const data = yield Api.getGamingHistorySummary()
-    //     const { msg = {} } = data
-    //     updateGamingHistorySummaryStore(msg)
-    //     self.isLoading = true
-    //     self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
-    //   } catch (error) {
-    //     self.isLoading = false
-    //     self.snackbars.put({
-    //       id: screenId,
-    //       status: SnackbarStatusEnum.ERROR,
-    //       error: 'accountApi.getGamingHistorySummaryFailed',
-    //     })
-    //     // console.log('account-api-invokes.getGamingHistorySummary.failed')
-    //   }
-    // })
 
     const clearRequests = () => {
       self.snackbars.clear()

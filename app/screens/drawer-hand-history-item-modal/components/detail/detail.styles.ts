@@ -3,6 +3,10 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
+  FullFlex: {
+    flex: 1
+  } as ViewStyle,
+
   CardContainer: {
     marginLeft: 16,
     marginBottom: 14,

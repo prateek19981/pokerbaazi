@@ -135,7 +135,7 @@ export const Otp = props => {
 }
 
 export const OtpModal: Component<ModalOtpProps> = memo(props => {
-  const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, onSwipe, onBackdropPress } = props
+  const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, isIncorrectOtp, onClose = () => {} } = props
   const [timerValue, setTimerValue] = useState(25)
   const [isLoading, setIsloading] = useState<boolean>(false)
   const [visible, setVisible] = useState(enabled)
@@ -162,20 +162,25 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
     setVisible(enabled)
   }, [enabled])
 
+  useEffect(() => {
+    if (isIncorrectOtp) {
+      setMessage('Incorrect OTP!')
+    }
+  }, [isIncorrectOtp])
+
   const onSubmit = () => {
     if (otp.length !== 6) {
       setMessage('Please enter correct otp value')
       return
     }
     timerInterval && clearTimeout(timerInterval)
-    setVisible(false)
     onOTPSubmit(otp)
     setMessage('')
-    setResetOTP(prevState => !prevState)
   }
 
   const otpReceived = (otp) => {
     setOTP(otp)
+    setMessage('')
   }
 
   const onResendAction = () => {
@@ -185,7 +190,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
 
   const onModalClose = () => {
     setMessage('')
-    onSwipe()
+    onClose()
     setResetOTP(prevState => !prevState)
   }
 
@@ -197,8 +202,8 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
       containerStyle={styles.SwipeContainerStyle}
       enableSwipe={true}
       onModalHide={() => setTimerValue(25)}
-      onBackdropPress={onBackdropPress}
       animationDuration={150}
+      onBackdropPress={onModalClose}
       onModalClosing={onModalClose}
     >
       <View style={styles.Container}>

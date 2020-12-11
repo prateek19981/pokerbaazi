@@ -64,7 +64,14 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
         </View>
         <Switch onValueChange={toggleSwitch} value={isActive} />
       </CardView>
-      <OtpModal enabled={isDialogOpen} phoneNo={'99XXXXXX18'} email={'raxxxxxx@gmail.com'} onOTPSubmit={(value) => onSubmit(value)} onResend={() => {}} onSwipe={() => setIsDialogOpen(false)} onBackdropPress={() => { setIsDialogOpen(false) }}/>
+      <OtpModal
+        enabled={isDialogOpen}
+        phoneNo={'99XXXXXX18'}
+        email={'raxxxxxx@gmail.com'}
+        onOTPSubmit={(value) => onSubmit(value)}
+        onResend={() => {}}
+        onClose={() => setIsDialogOpen(false)}
+      />
     </View>
   )
 })

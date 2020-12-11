@@ -64,6 +64,11 @@
     "praticeChipInfoMessage": "Practice chips can be used to play on practice tables. Practice chips do not have any monetary value.\nYou can claim 50,000 practice chips once everyday.",
     "lockedAmountInfoHeader": "Locked Amount",
     "lockedAmountInfoMessage": "Locked amount is the part of your balance which is currently locked for withdrawing due to use of a bonus code. You will need to achieve certain stars in order to turn this into withdrawable balance.\nYou can use locked amount along with your other balance to pay for tournaments and cash games.",
-    "lockedAmountInfoNote": "You cannot withdraw your locked amount"
+    "lockedAmountInfoNote": "You cannot withdraw your locked amount",
+    "getTableHistoryFailed": "Unable to fetch Table history",
+    "getHandHistoryFailed": "Unable to fetch Hand history",
+    "getHandHistoryDetailFailed": "Unable to fetch Hand history detail",
+    "rewardsPointsInfoHaeder": "Rewards Points",
+    "rewardsPointsInfoMessage": "Baazi Rewards is a unique player loyalty program designed to give players benefits that make gaming with us both pleasant and profitable. Players earn Reward Points with every game played, which can be used to claim real cash, holiday packages, tournament tickets, cool gadgets, and more!"
   }
 }

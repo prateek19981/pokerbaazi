@@ -32,10 +32,10 @@ export interface ModalOtpProps {
   /**
    * Callback to fire on swipe
    */
-  onSwipe?: () => any
+  onClose?: () => any
 
   /**
-   * Callback on backdrop press
+   * to check if OTP is incorrect
    */
-  onBackdropPress?: () => any
+  isIncorrectOtp?: boolean
 }

@@ -78,12 +78,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const openRewardPointsModal = () => {
-    // showDialog(
-    //   ScreenID,
-    //   DialogStateEnum.NONE,
-    //   'accountApi.praticeChipInfoHeader',
-    //   'accountApi.praticeChipInfoMessage'
-    // )
+    showDialog(
+      ScreenID,
+      DialogStateEnum.NONE,
+      'accountApi.rewardsPointsInfoHaeder',
+      'accountApi.rewardsPointsInfoMessage'
+    )
   }
 
   useFocusEffect(useCallback(() => {

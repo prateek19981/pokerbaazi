@@ -27,10 +27,11 @@ export const styles = StyleSheet.create({
 
   InfoContainer: {
     alignItems: 'center',
-    minHeight: 100,
     marginTop: 50,
     marginBottom: 30,
-    marginHorizontal: 16,
+    marginHorizontal: 20,
+    minHeight: Device.verticalScale(100),
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   TitleText: {
@@ -38,7 +39,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.black00,
     fontSize: 18,
     lineHeight: 24,
-    marginBottom: 12
+    marginBottom: 12,
+    textAlign: 'center'
   } as TextStyle,
 
   InfoText: {
@@ -55,8 +57,9 @@ export const styles = StyleSheet.create({
     color: colors.palette.redC6B,
     fontSize: 10,
     lineHeight: 13,
-    marginBottom: 11
-  } as ViewStyle,
+    marginBottom: 11,
+    textAlign: 'center'
+  } as TextStyle,
 
   ButtonWrraper: {
     flexDirection: 'row'

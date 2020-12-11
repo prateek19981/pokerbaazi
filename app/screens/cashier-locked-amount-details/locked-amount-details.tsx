@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-native'
-import { CardView, ScreenHeader, useToaster } from '@components'
+import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './locked-amount-details.styles'
@@ -15,7 +15,7 @@ export interface LockedAmountDetailProps {}
 
 export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps> = observer(props => {
   const rootStore = useStores()
-  const { getLockedAmountDetails, deposit, totalCashBal } = rootStore.LockedAmountStore
+  const { getLockedAmountDetails, deposit, totalCashBal, isLockedAmountDetailsLoading } = rootStore.LockedAmountStore
 
   useToaster(ScreenID, rootStore.LockedAmountStore)
 
@@ -74,19 +74,27 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
   return (
     <SafeAreaView style={styles.SafeAreaContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Locked Amount Details'} showBackButton={true} />
-      {data.length !== 0 && (<Text style={styles.HeaderText}>Last 10 Deposits</Text>)}
-      {data.length === 0 ? (
-        <View style={[styles.FullFlex, styles.Center]}>
-          <Text style={styles.NoDataText}>No Data Available</Text>
-        </View>
-      ) : (
-        <FlatList
-          keyExtractor={(item, index) => (`${item['transId']}${index}`)}
-          data={data}
-          renderItem={renderItem}
-          onEndReached={() => {}}
-        />
-      )}
+      <>
+        {isLockedAmountDetailsLoading ? (
+          <LoadProgress visible={true}/>
+        ) : (
+          <>
+            {data.length !== 0 && (<Text style={styles.HeaderText}>Last 10 Deposits</Text>)}
+            {data.length === 0 ? (
+              <View style={[styles.FullFlex, styles.Center]}>
+                <Text style={styles.NoDataText}>No Data Available</Text>
+              </View>
+            ) : (
+              <FlatList
+                keyExtractor={(item, index) => (`${item['transId']}${index}`)}
+                data={data}
+                renderItem={renderItem}
+                onEndReached={() => {}}
+              />
+            )}
+          </>
+        )}
+      </>
     </SafeAreaView>
   )
 })

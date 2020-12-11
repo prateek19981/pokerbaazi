@@ -1,7 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
 import { FlatList, Image, Text, View } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
-import { CardView, IconCard, ScreenHeader, OverlapCardHolder, useToaster } from '@components'
+import { CardView, IconCard, ScreenHeader, OverlapCardHolder, useToaster, LoadProgress } from '@components'
 import { styles } from './drawer-hand-history-session.styles'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
@@ -22,7 +22,7 @@ const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.g
 
 export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessionProps) => {
   const rootStore = useStores()
-  const { getHandHistory, handsHistory, setSelectedHandIndex } = rootStore.GamingHistoryStore
+  const { getHandHistory, handsHistory, setSelectedHandIndex, isHandHistoryLoading } = rootStore.GamingHistoryStore
   const {
     blinds,
     buyIn,
@@ -46,40 +46,46 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Hand History Session'}/>
-      <View style={styles.HeaderContainer}>
-        <View style={styles.ItemHeader}>
-          <Text style={styles.HeaderLeftText}>{gameType.toUpperCase()}</Text>
-          <Text style={styles.HeaderRightText}>{startDateTime}</Text>
-        </View>
-        <View style={styles.ItemBody}>
-          <View style={styles.TextInfoWrapper}>
-            <View style={styles.RowCenter}>
-              <Image source={Coin}/>
-              <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{blinds}</Text>
+      {isHandHistoryLoading ? (
+        <LoadProgress visible={true}/>
+      ) : (
+        <>
+          <View style={styles.HeaderContainer}>
+            <View style={styles.ItemHeader}>
+              <Text style={styles.HeaderLeftText}>{gameType.toUpperCase()}</Text>
+              <Text style={styles.HeaderRightText}>{startDateTime}</Text>
             </View>
-            <Text style={styles.CardInfoDescText}>Blinds</Text>
-          </View>
-          <View style={styles.TextInfoWrapper}>
-            <View style={styles.RowCenter}>
-              <Image source={Cash}/>
-              <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
+            <View style={styles.ItemBody}>
+              <View style={styles.TextInfoWrapper}>
+                <View style={styles.RowCenter}>
+                  <Image source={Coin}/>
+                  <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{blinds}</Text>
+                </View>
+                <Text style={styles.CardInfoDescText}>Blinds</Text>
+              </View>
+              <View style={styles.TextInfoWrapper}>
+                <View style={styles.RowCenter}>
+                  <Image source={Cash}/>
+                  <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
+                </View>
+                <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
+              </View>
+              <View style={styles.TextInfoWrapper}>
+                <View style={[styles.RowCenter, styles.RightAlign]}>
+                  <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+                  <SVG/>
+                </View>
+                <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
+              </View>
             </View>
-            <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
           </View>
-          <View style={styles.TextInfoWrapper}>
-            <View style={[styles.RowCenter, styles.RightAlign]}>
-              <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
-              <SVG/>
-            </View>
-            <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
-          </View>
-        </View>
-      </View>
-      <FlatList
-        data={hands}
-        renderItem={renderItem}
-        keyExtractor={(item, index) => `${index}`}
-      />
+          <FlatList
+            data={hands}
+            renderItem={renderItem}
+            keyExtractor={(item, index) => `${index}`}
+          />
+        </>
+      )}
     </View>
   )
 })

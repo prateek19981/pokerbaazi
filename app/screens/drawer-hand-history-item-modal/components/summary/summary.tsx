@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { FlatList, Text, View } from 'react-native'
-import { CardView, OverlapCardHolder } from '@components'
+import { CardView, LoadProgress, OverlapCardHolder } from '@components'
 import { styles } from './summary.styles'
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
@@ -12,19 +12,23 @@ interface SummaryProps {}
 
 export const Summary = observer((props: SummaryProps) => {
   const rootStore = useStores()
-  const { handHistorySummaryList } = rootStore.GamingHistoryStore
+  const { handHistorySummaryList, isHandHistoryDetailLoading } = rootStore.GamingHistoryStore
 
   const renderItem = useCallback(({ item, index }) => {
     return <HandRecord {...item}/>
   }, [])
 
   return (
-    <View>
-      <FlatList
-        data={handHistorySummaryList}
-        renderItem={renderItem}
-        keyExtractor={(item, index) => `${index}`}
-      />
+    <View style={styles.FullFlex}>
+      {isHandHistoryDetailLoading ? (
+        <LoadProgress visible={true}/>
+      ) : (
+        <FlatList
+          data={handHistorySummaryList}
+          renderItem={renderItem}
+          keyExtractor={(item, index) => `${index}`}
+        />
+      )}
     </View>
   )
 })

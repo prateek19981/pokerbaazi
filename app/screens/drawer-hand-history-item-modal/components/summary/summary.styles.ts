@@ -2,6 +2,10 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
+  FullFlex: {
+    flex: 1
+  } as ViewStyle,
+
   CardContainer: {
     marginHorizontal: 15,
     marginVertical: 10

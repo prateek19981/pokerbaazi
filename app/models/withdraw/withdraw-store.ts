@@ -68,6 +68,7 @@ const WithDrawStore = types
       // to hold the error message which is to be used in catch block
       let err = ''
       toggleWithdrawDoneStatus(false)
+      setOtpError(false)
       try {
         self.isWithdrawAmoutLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
@@ -93,12 +94,12 @@ const WithDrawStore = types
         toggleWithdrawDoneStatus(true)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successWithdraw' })
       } catch (err) {
-        toggleOTPDialog(false)
         // Show error dialog
         self.isWithdrawAmoutLoading = false
         if (err.code === 422006) {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.wrongOtp' })
+          setOtpError(true)
         } else {
+          toggleOTPDialog(false)
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
