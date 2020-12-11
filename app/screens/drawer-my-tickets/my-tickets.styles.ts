@@ -12,6 +12,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
+  List: {
+    flexGrow: 1
+  } as ViewStyle,
+
   LoaderContainer: {
     position: 'absolute',
     zIndex: 9,

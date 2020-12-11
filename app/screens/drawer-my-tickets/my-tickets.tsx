@@ -118,27 +118,32 @@ export const MyTickets: React.FunctionComponent<MyTicketsProps> = props => {
   // const { someStore, anotherStore } = useStores()
   // OR
   // const rootStore = useStores()
+  let pullTimeoutValue
   const preset = 0
   // Pull in navigation via hook
   const navigation = useNavigation()
+  const [loading, setLoading] = useState(true)
+  const [refresh, setPullToRefresh] = useState(false)
 
   const transData = [{ ticketName: 'TICKETNAME1', ticketStatus: 'Expires in 2d 14 hrs', ticketDescription: 'This is the ticket description. This could be as many characters. Need to display full description here. Could be 2-3 lines.', ticketValue: '5.5K', ticketAvailality: 1 },
     { ticketName: 'TICKETNAME2', ticketStatus: 'Claimed', ticketDescription: 'This is the ticket description. This could be as many characters. Need to display full description here. Could be 2-3 lines.', ticketValue: '5.5K', ticketAvailality: 2 },
     { ticketName: 'TICKETNAME3', ticketStatus: 'Expired', ticketDescription: 'This is the ticket description. This could be as many characters. Need to display full description here. Could be 2-3 lines.', ticketValue: '5.5K', ticketAvailality: 0 }]
 
-  const [refresh, setPullToRefresh] = useState(false)
-  let timeoutValue
-
   const onRefresh = () => {
     setPullToRefresh(true)
-    timeoutValue = setTimeout(() => {
+    pullTimeoutValue = setTimeout(() => {
       setPullToRefresh(false)
     }, 2000)
   }
 
   useEffect(() => {
+    const loadTimeoutValue = setTimeout(() => {
+      setLoading(false)
+    }, 1000)
+
     return () => {
-      clearTimeout(timeoutValue)
+      clearTimeout(loadTimeoutValue)
+      clearTimeout(pullTimeoutValue)
     }
   }, [])
 
@@ -181,14 +186,14 @@ export const MyTickets: React.FunctionComponent<MyTicketsProps> = props => {
       {/*    <LoadProgress visible={isWalletTransactionLoading} /> */}
       {/*  </View> */}
       {/* )} */}
-      <FlatList
+      {loading ? <LoadProgress visible={true} /> : <FlatList contentContainerStyle={styles.List}
         keyExtractor={(item, index) => item.ticketName}
         data={transData}
         renderItem={renderItem}
         onEndReachedThreshold={0.1}
         refreshing={refresh}
         onRefresh={onRefresh}
-      />
+      />}
     </SafeAreaView>
   )
 }

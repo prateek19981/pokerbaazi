@@ -1,8 +1,8 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View, Text, Image } from 'react-native'
+import { View, Text, Image, FlatList } from 'react-native'
 import { styles } from './my-ticket-details.styles'
-import { CardView, InternetError, ScreenHeader } from '@components'
+import { CardView, InternetError, LoadProgress, ScreenHeader } from '@components'
 import { MainTourneysList } from './components'
 import Presets from '../drawer-my-tickets/list-item.presets'
 import { colors, fonts } from '@theme'
@@ -24,11 +24,22 @@ export const MyTicketsDetails: React.FunctionComponent<MyTicketsDetailsProps> = 
 
   // Pull in navigation via hook
   // const navigation = useNavigation()
+  const [loading, setLoading] = useState(true)
   const Eligibility = {
     available: 'Eligible Tournaments',
     claimed: 'Claimed in',
   }
   const { ticketName, ticketValue, description, ticketStatus, ticketBackground, ticketAvailable } = route?.params
+
+  useEffect(() => {
+    const loadTimeoutValue = setTimeout(() => {
+      setLoading(false)
+    }, 1000)
+
+    return () => {
+      clearTimeout(loadTimeoutValue)
+    }
+  }, [])
 
   return (
     <View style={styles.Container}>
@@ -59,7 +70,7 @@ export const MyTicketsDetails: React.FunctionComponent<MyTicketsDetailsProps> = 
         }}>{ticketAvailable === 1 ? Eligibility.available : ticketAvailable === 2 ? Eligibility.claimed : ''}</Text>
       </View>)}
       {ticketAvailable ? (<View style={styles.ListContainer}>
-        <MainTourneysList />
+        {loading ? <LoadProgress visible={true} /> : <MainTourneysList />}
       </View>
       ) : <View style={styles.TicketExpiredContainer}>
         <TicketExpiredIcon />

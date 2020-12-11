@@ -23,6 +23,7 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
   const navigation = useNavigation()
   const { tourneyList = [], getTourneyList, setPullToRefresh, pullToRefresh } = props
   const titles = ['Late reg available', 'Starting in next 2 hours', 'Starting later', 'Started/Finished']
+  const [loading, setLoading] = useState(true)
 
   // const data = useMemo(() => {
   //   const DATA = [
@@ -77,17 +78,22 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
   //   )
   // }
 
-  let timeoutValue
+  let pullTimeoutValue
   const onRefresh = () => {
     setRefresh(true)
-    timeoutValue = setTimeout(() => {
+    pullTimeoutValue = setTimeout(() => {
       setRefresh(false)
     }, 2000)
   }
 
   useEffect(() => {
+    const loadTimeoutValue = setTimeout(() => {
+      setLoading(false)
+    }, 1000)
+
     return () => {
-      clearTimeout(timeoutValue)
+      clearTimeout(loadTimeoutValue)
+      clearTimeout(pullTimeoutValue)
     }
   }, [])
 
