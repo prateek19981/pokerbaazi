@@ -98,8 +98,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           const openTablePromises = openTableIds.map(tableId => store.PokerTables.openTable(tableId))
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
           store.PokerTables.setActiveTable(tables[tables.length - 1])
-          // const activeTable = store.PokerTables.activeTable
-          // if (activeTable) setTimeout(() => navigation.navigate(activeTable.id), 1500)
+          const activeTable = store.PokerTables.activeTable
+          if (activeTable) requestAnimationFrame(() => navigation.navigate(activeTable.id))
           // if (activeTable) navigation.navigate(activeTable.id)
         }
       })
