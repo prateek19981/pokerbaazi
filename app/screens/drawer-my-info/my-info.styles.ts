@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Link: {
-    marginBottom: 24
+    marginBottom: 12
   } as ViewStyle,
 
   GenderText: {
@@ -158,10 +158,14 @@ export const styles = StyleSheet.create({
 
   KeyboardView: {
     flex: 1,
-  },
+  } as ViewStyle,
 
   Loader: {
     zIndex: 100,
     ...StyleSheet.absoluteFillObject
+  } as ViewStyle,
+
+  VerifyKyc: {
+    marginBottom: 24
   }
 })

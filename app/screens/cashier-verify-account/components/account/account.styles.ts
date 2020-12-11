@@ -2,6 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 const FontSizeAndFamily = { fontSize: 12, fontFamily: fonts.regular }
+
 const middle = {
   justifyContent: 'center',
   alignItems: 'center',
@@ -10,17 +11,20 @@ const middle = {
 export const styles = StyleSheet.create({
   Flex: {
     flex: 1,
-  },
+  } as ViewStyle,
+
   LoginButtonContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     marginVertical: 13,
     marginLeft: 10,
   } as ViewStyle,
+
   LobbyButtonPosition: {
     marginLeft: 14,
     marginRight: 4,
-  },
+  } as ViewStyle,
+
   GoogleCardViewContainer: {
     flex: 1,
     height: 35,
@@ -38,8 +42,8 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 4.5,
-
   } as ViewStyle,
+
   GoogleButtonContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -48,18 +52,21 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   } as ViewStyle,
+
   FacebookText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.black,
     marginHorizontal: 7,
   } as TextStyle,
+
   GoogleText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.black,
     marginHorizontal: 7,
   } as TextStyle,
+
   OptionDivider: {
     color: colors.palette.grey71,
     fontFamily: fonts.regular,
@@ -97,7 +104,7 @@ export const styles = StyleSheet.create({
 
   MobileVerificationVerificationLogo: {
     alignSelf: 'flex-end',
-  },
+  } as ViewStyle,
 
   MobileVerificationVerificationMark: {
     flexDirection: 'row',
@@ -181,6 +188,14 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 20,
     justifyContent: 'center'
+  } as ViewStyle,
+
+  KeyboardView: {
+    flex: 1,
+  } as ViewStyle,
+
+  ContentContainer: {
+    flexGrow: 1,
   } as ViewStyle,
 
   Wrapper: { backgroundColor: colors.palette.greyF2 } as ViewStyle,

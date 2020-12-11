@@ -29,6 +29,8 @@ import InactiveLgbtIcon from './assets/lgbt.svg'
 import { styles } from './my-info.styles'
 import { IconAvatar, useToaster } from '../../components'
 import moment from 'moment'
+import { URL } from '../static-screen-urls'
+import { trim } from 'ramda'
 
 const GENDERS = [
   { name: 'Male', value: 'male', SVG: { Active: ActiveMaleIcon, Inactive: InactiveMaleIcon }, color: colors.palette.blue6F3 },
@@ -86,8 +88,8 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
             <Feild label={'Name'} value={personalInformation.firstName + '' + personalInformation.lastName}/>
           </View>
           <Feild label={'Password'} value={'*********'} actionText={'CHANGE'} onPress={() => navigation.navigate('AccountChangePassword')}/>
-          <Feild label={'Phone Number'} value={personalInformation.mobile} actionCompleted={personalInformation.emailVerified === 1} actionText={personalInformation.emailVerified === 1 ? 'VERIFIED' : 'VERIFY'} onPress={() => {}}/>
-          <Feild label={'Email'} value={personalInformation.email} actionText={'VERIFY'} onPress={() => {}}/>
+          <Feild label={'Phone Number'} value={String(personalInformation.mobile)} actionText={'VERIFIED'} actionCompleted={true} onPress={() => {}}/>
+          <Feild label={'Email'} value={personalInformation.email} actionCompleted={personalInformation.emailVerified === 1} actionText={personalInformation.emailVerified === 1 ? 'VERIFIED' : 'VERIFY'} onPress={() => { navigation.navigate('CashierVerifyAccount') }}/>
           <Feild label={'DATE OF BIRTH'} value={moment(personalInformation.dateOfBirth).format('ll')}/>
           <Text style={styles.Label}>Gender</Text>
           <View style={{ flexDirection: 'row', marginTop: 4 }}>
@@ -118,9 +120,13 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
         <Text style={styles.NoteText}>
           Note: To change your phone number and email address, contact customer support at support@pokerbaazi.com or
         </Text>
-        <TouchableOpacity style={styles.Link}>
+        <TouchableOpacity style={styles.Link} onPress={() => { navigation.navigate('BrowserView', { uri: URL.NEED_HELP, title: 'Helpdesk' }) }}>
           <Text style={styles.ContactText}>click here to chat with a support representative</Text>
         </TouchableOpacity>
+        {addressProof.address.addressFirst.length === 0 && <TouchableOpacity style={styles.VerifyKyc} onPress={() => { navigation.navigate('CashierVerifyAccount') }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'center' }}><Text style={[styles.ContactText, { color: colors.palette.grey9E }]}>Note: To fill your address information, </Text>
+            <Text style={styles.ContactText}>verify your KYC</Text></View>
+        </TouchableOpacity>}
       </ScrollView>
     </SafeAreaView>
   )

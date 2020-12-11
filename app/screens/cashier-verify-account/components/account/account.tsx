@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useRef, useState } from 'react'
 import {
   InteractionManager,
-  Keyboard,
+  Keyboard, KeyboardAvoidingView, Platform,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -49,89 +49,93 @@ export const Account: React.FunctionComponent<AccountScreenProps> = observer(pro
   }
 
   return (
-    <ScrollView>
-      <View style={styles.MobileVerificationWrapper}>
-        <MobileLogo/>
-        <View>
-          <Text style={styles.MobileVerificationVerificationText}>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}
+      keyboardVerticalOffset={64}
+      style={styles.KeyboardView}>
+      <ScrollView style={styles.ContentContainer}>
+        <View style={styles.MobileVerificationWrapper}>
+          <MobileLogo/>
+          <View>
+            <Text style={styles.MobileVerificationVerificationText}>
               Your mobile number is verified
-          </Text>
-          <Text style={styles.MobileVerificationMobileNumber}>+91 9910209188</Text>
-        </View>
-        <View style={styles.MobileVerificationVerificationMark}>
-          <Icon name={'checkbox-checked'} size={30} color={colors.palette.green22} style={styles.MobileVerificationVerificationLogo}/>
-        </View>
-      </View>
-      <CardView style={styles.VerifyEmailWrapper}>
-        <View style={styles.VerifyEmailEnvelopeLogoWrapper}>
-          <View style={styles.VerifyEmailEnvelopeLogoContainer}>
-            <Envelope/>
+            </Text>
+            <Text style={styles.MobileVerificationMobileNumber}>+91 9910209188</Text>
           </View>
-          <Text style={styles.VerifyEmailVerificationText}>Verify your email address</Text>
+          <View style={styles.MobileVerificationVerificationMark}>
+            <Icon name={'checkbox-checked'} size={30} color={colors.palette.green22} style={styles.MobileVerificationVerificationLogo}/>
+          </View>
         </View>
-        <View style={[styles.LoginButtonContainer, styles.LobbyButtonPosition]}>
-          <CardView disabled style={styles.GoogleCardViewContainer}>
+        <CardView style={styles.VerifyEmailWrapper}>
+          <View style={styles.VerifyEmailEnvelopeLogoWrapper}>
+            <View style={styles.VerifyEmailEnvelopeLogoContainer}>
+              <Envelope/>
+            </View>
+            <Text style={styles.VerifyEmailVerificationText}>Verify your email address</Text>
+          </View>
+          <View style={[styles.LoginButtonContainer, styles.LobbyButtonPosition]}>
+            <CardView disabled style={styles.GoogleCardViewContainer}>
+              <TouchableOpacity
+                activeOpacity={0.6}
+                style={styles.GoogleButtonContainer}
+                onPress={() => {
+                }}
+              >
+                <Facebook/>
+                <Text style={styles.FacebookText}>Facebook</Text>
+              </TouchableOpacity>
+            </CardView>
+            <CardView disabled style={styles.GoogleCardViewContainer}>
+              <TouchableOpacity
+                activeOpacity={0.6}
+                style={styles.GoogleButtonContainer}
+                onPress={() => {
+                }}
+              >
+                <Google/>
+                <Text style={styles.GoogleText}>Google</Text>
+              </TouchableOpacity>
+            </CardView>
+          </View>
+          <View style={{}}>
+            <Text style={styles.OptionDivider}>or</Text>
+          </View>
+          <View style={styles.EmailInputWrapper}>
+            <View style={styles.EmailInputInputWrapper}>
+              <BetterInput
+                placeholder={'Email'}
+                value={email}
+                returnKeyType={'done'}
+                keyboardType={'number-pad'}
+                descriptiveText="No spam, we promise!"
+                isError={errorMsgForEmail}
+                errorText={errorMsgForEmail}
+                onChangeText={handleTextChange}
+                autoFocus
+                onSubmitEditing={() => Keyboard.dismiss()}
+              />
+            </View>
             <TouchableOpacity
               activeOpacity={0.6}
-              style={styles.GoogleButtonContainer}
+              style={styles.EmailInputOtpButton}
               onPress={() => {
               }}
             >
-              <Facebook/>
-              <Text style={styles.FacebookText}>Facebook</Text>
+              <Text style={styles.EmailInputOtpButtonText}>Send OTP</Text>
             </TouchableOpacity>
-          </CardView>
-          <CardView disabled style={styles.GoogleCardViewContainer}>
-            <TouchableOpacity
-              activeOpacity={0.6}
-              style={styles.GoogleButtonContainer}
-              onPress={() => {
-              }}
-            >
-              <Google/>
-              <Text style={styles.GoogleText}>Google</Text>
-            </TouchableOpacity>
-          </CardView>
-        </View>
-        <View style={{}}>
-          <Text style={styles.OptionDivider}>or</Text>
-        </View>
-        <View style={styles.EmailInputWrapper}>
-          <View style={styles.EmailInputInputWrapper}>
-            <BetterInput
-              placeholder={'Email'}
-              value={email}
-              returnKeyType={'done'}
-              keyboardType={'number-pad'}
-              descriptiveText="No spam, we promise!"
-              isError={errorMsgForEmail}
-              errorText={errorMsgForEmail}
-              onChangeText={handleTextChange}
-              autoFocus
-              onSubmitEditing={() => Keyboard.dismiss()}
-            />
+          </View>
+          <View style={styles.OtpInputWrapper}>
+            <Otp shouldAutoFocus={false}/>
           </View>
           <TouchableOpacity
             activeOpacity={0.6}
-            style={styles.EmailInputOtpButton}
+            style={styles.VerifyButton}
             onPress={() => {
             }}
           >
-            <Text style={styles.EmailInputOtpButtonText}>Send OTP</Text>
+            <Text style={styles.VerifyButtonText}>Send OTP</Text>
           </TouchableOpacity>
-        </View>
-        <View style={styles.OtpInputWrapper}>
-          <Otp shouldAutoFocus={false}/>
-        </View>
-        <TouchableOpacity
-          activeOpacity={0.6}
-          style={styles.VerifyButton}
-          onPress={() => {
-          }}
-        >
-          <Text style={styles.VerifyButtonText}>Send OTP</Text>
-        </TouchableOpacity>
-      </CardView>
-    </ScrollView>
+        </CardView>
+      </ScrollView>
+    </KeyboardAvoidingView>
   )
 })

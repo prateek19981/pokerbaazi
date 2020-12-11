@@ -4,34 +4,41 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   ContentContainer: {
     flexGrow: 1,
-  },
+  } as ViewStyle,
+
   Form: {
     marginHorizontal: 20,
     marginTop: 24,
   } as ViewStyle,
+
   mv14: {
     marginVertical: 14,
-  },
+  } as ViewStyle,
+
   PasswordStrength: {
     fontSize: 10,
     color: colors.palette.redFF,
     marginLeft: 10,
-  },
+  } as TextStyle,
+
   ContainerPasswordStrenght: {
     flexDirection: 'row',
     marginHorizontal: 10,
     justifyContent: 'space-between',
-  },
+  } as ViewStyle,
+
   ContentPasswordHeader: {
     alignSelf: 'center',
     fontSize: 18,
     fontFamily: fonts.regular,
-  },
+  } as TextStyle,
+
   ContentPasswordSymbol: {
     alignSelf: 'center',
     fontSize: 10,
     fontFamily: fonts.regular,
-  },
+  } as TextStyle,
+
   RegistrationButton: {
     marginHorizontal: 10,
     marginVertical: 18,
@@ -57,5 +64,5 @@ export const styles = StyleSheet.create({
 
   KeyboardView: {
     flex: 1,
-  },
+  } as ViewStyle,
 })
