@@ -618,6 +618,7 @@ const pokerTableModelHooks = (self) => ({
     delete self.connector
     destroy(self)
   }),
+  
 
 })
 

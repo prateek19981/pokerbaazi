@@ -211,7 +211,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           default:
             return rit ? x.firstCard : card.interpolate({
               inputRange: [0, 0.65],
-              outputRange: [x.initial, x.firstCard],
+              outputRange: [ x.initial, x.firstCard],
               extrapolate: 'clamp',
             })
         }
@@ -363,8 +363,9 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         const scale = Animated.multiply(Animated.multiply(getScale(id, card), ratio), isReset)
         const translateXLeft = Animated.multiply(notReset, coordinates.x.initial)
         const translateX = Animated.multiply(getTranslateX(id, rit, coordinates, card), isReset)
-        const translateY = Animated.add(offsetY,
-          getTranslateY(id, rit, coordinates, card)
+        const translateY = Animated.add(
+          Animated.add(offsetY, getTranslateY(id, rit, coordinates, card)),
+          Animated.multiply(rit ? -33 : 33, notReset)
         )
 
         const transform = [
@@ -395,7 +396,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         items,
       }
     }, [])
-
+    
     /* Api
     ------------------------------ */
     const open = useCallback((time, newCards) => {
@@ -407,7 +408,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
 
       const getValue = (cardsLength) => {
         let value = 0
-
         if (cardsLength > 0 && cardsLength <= 3) {
           value = duration.OPEN_CARDS_FLOP
         }
@@ -431,7 +431,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         if (cardsLength === 10) {
           value = duration.OPEN_CARDS_RIVER_RIT
         }
-
         return value
       }
 
@@ -446,7 +445,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       InteractionManager.runAfterInteractions(() => {
         setCards(newCards)
       })
-
       newCards.slice(oldCardsLength).forEach((card, index) => {
         const id = oldCardsLength + index
         const meta = metadata.items[id]

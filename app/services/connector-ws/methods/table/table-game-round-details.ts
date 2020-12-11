@@ -30,11 +30,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
         const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
         const cardRank = this.parseInt(cardsSplitted[1]) > 10 ? getCardRank.call(this, this.parseString(cardsSplitted[1])) : this.parseString(cardsSplitted[1])
         const card = cardRank + cardSuit
-        if (result.includes(card)) {
-          result.push(null)
-        } else {
-          result.push(card)
-        }
+        result.push(card)
       }
     })
   }
@@ -71,9 +67,11 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
   if (source.dealerCards || source.dealerCardsRit) {
     const dealerCards = this.parseString(source.dealerCards || '')
     const dealerCardsRit = this.parseString(source.dealerCardsRit || '')
-    const cards = dealerCards + (dealerCardsRit ? ',' : '') + dealerCardsRit
-
-    result.openCards = getFormattedCards.call(this, this.parseString(cards))
+    const cards = getFormattedCards.call(this, this.parseString(dealerCards))
+    const cardsRit = dealerCardsRit ? getFormattedCards.call(this, this.parseString(dealerCardsRit)) : []
+    result.openCards = cards.length === 5
+      ? cards.concat(cardsRit.map(card => cards.includes(card) ? null : card))
+      : cards;
   }
 
   result.timestamp = source.timestamp

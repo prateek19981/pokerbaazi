@@ -765,7 +765,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         const columns = rows[row]
         const columnGrid = [
           [0, chipsWidthWithMargin / 2, chipsWidthWithMargin],
-
           (row === 1 || row === 4
             ? [-chipsWidthWithMargin, chipsWidthWithMargin, 0]
             : [-chipsWidthWithMargin / 2, chipsWidthWithMargin / 2, 0]),
@@ -843,7 +842,6 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             )
           )
         )
-
         const opacity = move.interpolate({
           inputRange: [0, 0.99, 1],
           outputRange: [0, 1, 0],
