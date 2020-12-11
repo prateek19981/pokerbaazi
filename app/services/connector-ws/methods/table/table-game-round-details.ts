@@ -18,7 +18,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
   const result = []
 
   if (cards) {
-    cards.split('~').toString().split(',').forEach(item => {
+    cards.split('~').toString().split(',').forEach((item, index) => {
 
       item = this.parseString(item)
 
@@ -29,7 +29,12 @@ function getFormattedCards(this: TableConnector, cards: any) {
         const cardsSplitted = item.split('_')
         const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
         const cardRank = this.parseInt(cardsSplitted[1]) > 10 ? getCardRank.call(this, this.parseString(cardsSplitted[1])) : this.parseString(cardsSplitted[1])
-        result.push(cardRank + cardSuit)
+        const card = cardRank + cardSuit
+        if (result.includes(card)) {
+          result.push(null)
+        } else {
+          result.push(card)
+        }
       }
     })
   }

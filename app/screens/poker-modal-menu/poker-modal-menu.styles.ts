@@ -89,7 +89,8 @@ export const styles = StyleSheet.create({
     marginTop: 16,
     marginBottom: 16,
   } as ViewStyle,
-  StepAwayItems: {
+  
+  ButtonItems: {
     flexDirection: 'row',
     marginLeft: 24,
     marginVertical: 5,
@@ -97,6 +98,23 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
   },
+
+  ButtonItemsText: {
+    marginLeft: 17,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    flex: 1
+  },
+
+  StepAwayItems: {
+    flexDirection: 'row',
+    marginLeft: 24,
+    marginVertical: 5,
+    marginEnd: 20,
+    alignItems: 'center',
+  },
+
   FirstDrawerIconTextContainer: {
     flexDirection: 'row',
     marginLeft: 22,

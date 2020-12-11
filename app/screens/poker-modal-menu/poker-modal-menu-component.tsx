@@ -30,7 +30,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const store = useStores()
   const authDetails = store.AuthDetails
   const table = store.PokerTables.activeTable
-  const { userSeated, sitOutOptions = { }, isTourney } = table || { }
+  const { userSeated, sitOutOptions = {}, isTourney } = table || {}
   const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
 
   const [isShowDropDown, triggerDropDown] = useState(false)
@@ -45,7 +45,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     !isMenuOpen && isShowDropDown && triggerDropDown(false)
   }, [isMenuOpen])
 
-  const updateActiveItems = (index) => {
+  const updateActiveItems = index => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
     setActiveItems(copyList)
@@ -77,7 +77,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     // This requestAnimationFrame is required to
     // prevent button from getting stuck.
     requestAnimationFrame(() => {
-
       const activeTable = store.PokerTables.activeTable
 
       // Precalculate nextActiveTable, which is a
@@ -98,7 +97,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
           await store.PokerTables.exitTable(activeTable)
         })
       })
-
     })
 
     // requestAnimationFrame(async () => {
@@ -159,13 +157,14 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
         )
       } else if (isOFC) {
         itemsForCheckboxList.push({ name: 'Exit Next Hard', isActive: false }, { name: 'Auto Ready', isActive: false })
-      } else {
-        table.gameStraddleAllowed && itemsForCheckboxList.push({ name: 'Straddle', isActive: table.gameOptionStraddleChecked })
-        table.gameRitAllowed && itemsForCheckboxList.push({ name: 'Run it Twice', isActive: table.gameOptionRitChecked })
-      }
+      } 
       setActiveItems(itemsForCheckboxList)
     }
   }, [isOFC, userSeated, isTourney, table])
+
+  const toggleRit = () => table.toggleRit()
+
+  const toggleStraddle = () => table.toggleStraddle()
 
   if (initialRender.current) {
     initialRender.current = false
@@ -296,7 +295,37 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
               </TouchableOpacity>
             )
           })}
+
+        {userSeated && table.gameStraddleAllowed && (
+          <TouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer}>
+            <View style={styles.RightRowContainer}>
+              <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
+              <Text style={styles.MenuItemText}>Straddle</Text>
+            </View>
+            <View style={styles.LeftRowContainer}>
+              <Image
+                style={table.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                source={checkboxIcon}
+              />
+            </View>
+          </TouchableOpacity>
+        )}
+        {userSeated && table.gameRitAllowed && (
+           <TouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer}>
+           <View style={styles.RightRowContainer}>
+             <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
+             <Text style={styles.MenuItemText}>Run it Twice</Text>
+           </View>
+           <View style={styles.LeftRowContainer}>
+             <Image
+               style={table.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+               source={checkboxIcon}
+             />
+           </View>
+         </TouchableOpacity>
+        )}
         <Divider style={styles.Divider} />
+
         <TouchableOpacity onPress={exitTableHandler} style={styles.Button}>
           <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Exit</Text>

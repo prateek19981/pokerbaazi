@@ -568,6 +568,7 @@ const pokerTableModelHooks = (self) => ({
     delete self.connector
     destroy(self)
   }),
+  
 
 })
 
@@ -761,6 +762,16 @@ const pokerTableSetActions = (self) => ({
   setForceActive: (value: boolean) => {
     if (value !== self.forceActive) self.forceActive = value
   },
+
+  toggleRit: () => {
+    self.gameOptionRitChecked = !self.gameOptionRitChecked
+    self.c.setRit(self.gameOptionRitChecked)
+  },
+
+  toggleStraddle: () => {
+    self.gameOptionStraddleChecked = !self.gameOptionStraddleChecked
+    self.c.setStraddle(self.gameOptionStraddleChecked)
+  }
 
 })
 
