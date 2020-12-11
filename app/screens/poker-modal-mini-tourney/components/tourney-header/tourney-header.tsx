@@ -4,6 +4,7 @@ import { styles } from './tourney-header.styles'
 import { colors, Icon } from '@theme'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { convertNumberToCommasKLC } from '@utils'
+import Preset from './tourney-header.presets'
 
 const cup = require('./assets/cup.png')
 
@@ -25,13 +26,13 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
     smallestStake,
     isBounty,
     addOnCount,
-    // level = 9,
-    // ranking = 9,
+    rank = '-',
+    paidPlayers = '-',
     playersEliminated = 0,
     bountyCollected = 0,
   } = props.tourneyDetails || { }
 
-  const { paidPlayers, isAddOnAvailable } = props || { }
+  const { isAddOnAvailable } = props || { }
 
   const formattedCurrentLevel = currentLevel
     ? convertNumberToCommasKLC(currentLevel.split("/")[0], true, false, true) +
@@ -56,6 +57,8 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
   const formattedSmallestStake = smallestStake
     ? convertNumberToCommasKLC(smallestStake, true, false, true)
     : '-'
+
+  const tourneyBadge = Preset[tourneyStatus] || Preset[1]
 
   return (
     <View style={styles.Container}>
@@ -87,7 +90,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
             <View style={[styles.InnerContainer, styles.MiddleRowContainer]}>
               <View style={styles.RankingContainer}>
                 <Text style={styles.InnerHeader}>Rank</Text>
-                <Text style={styles.Contents}>-</Text>
+                <Text style={styles.Contents}>{rank}</Text>
               </View>
               <View style={styles.PrizeAmtContainer}>
                 <Image source={cup} />
@@ -104,18 +107,16 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
                 <Text style={styles.Contents}>{paidPlayers || '-'}</Text>
               </View>
               <View style={styles.LateRegContainer}>
-                {tourneyStatus === 8 && (
-                  <>
-                    <View style={styles.LateRegButton}>
-                      <Text style={[styles.Contents, styles.PD0]}>Late Reg</Text>
-                    </View>
-                    {lateRegAvailable && (
-                      <Text style={[styles.Contents, styles.FS11]}>
-                        {lateRegValue}
-                      </Text>
-                    )}
-                  </>
-                )}
+                <>
+                  <View style={[styles.LateRegButton, { backgroundColor: tourneyBadge.backgroundColor }]}>
+                    <Text style={[styles.Contents, styles.PD0]}>{tourneyBadge.title}</Text>
+                  </View>
+                  {lateRegAvailable && (
+                    <Text style={[styles.Contents, styles.FS11]}>
+                      {lateRegValue}
+                    </Text>
+                  )}
+                </>
               </View>
               <View style={styles.EntrantsContainer}>
                 <Text style={styles.InnerHeader}>{isAddOnAvailable ? 'Re-buys' : 'Re-entries'}</Text>

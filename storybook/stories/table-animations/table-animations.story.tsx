@@ -21,7 +21,7 @@ import { images } from '../../../app/screens/poker-table-view/poker-table-view.i
 
 const cardsArr = [
   '3S', '4S', 'QH', 'AH', '8H',
-  'QH', 'AH', '8H', '4S', 'QH', 
+  'QH', 'AH', '8H', '4S', 'QH',
 ]
 
 const userInfo = {
@@ -685,7 +685,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0,  10))}
+                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 10))}
                 containerStyle={styles.ButtonContainer}
               />
             </View>

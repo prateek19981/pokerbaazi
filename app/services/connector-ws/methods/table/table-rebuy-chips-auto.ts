@@ -1,9 +1,9 @@
 import { TableConnector } from '../../connector'
 
 // This request is only when rebuy popup auto open
-// For double rebuy false true false
-// For rebuy which is auto open true false false
-// For cancel rebuy false false true
+// For double rebuy finalReBuy = false, doubleReBuy = true, leaveTourney = false
+// For rebuy which is auto open finalReBuy = true, doubleReBuy = false, leaveTourney = false
+// For cancel rebuy finalReBuy = false, doubleReBuy = false, leaveTourney = true
 
 function processReBuyAutoResponse (this: TableConnector, response: any) {
   const lobbyConnector = this.getLobbyConnector()
@@ -22,7 +22,6 @@ function processReBuyAutoResponse (this: TableConnector, response: any) {
     if (source.message) {
       this.fireAnimationEvent('table-rebuy-status', gameState)
     }
-    // console.log('processReBuyAutoResponse', JSON.stringify(gameState))
   }
 
   if (this.parseBool(source.rebuy)) {

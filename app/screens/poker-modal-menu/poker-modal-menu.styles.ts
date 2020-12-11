@@ -73,6 +73,7 @@ export const styles = StyleSheet.create({
   },
 
   CheckBoxImage: {
+    tintColor: colors.palette.grey57,
     height: 20,
     width: 20,
   } as ImageStyle,
@@ -89,7 +90,7 @@ export const styles = StyleSheet.create({
     marginTop: 16,
     marginBottom: 16,
   } as ViewStyle,
-  
+
   ButtonItems: {
     flexDirection: 'row',
     marginLeft: 24,

@@ -1,6 +1,40 @@
 import { TableConnector } from '../../connector'
 
-async function addOnUserChips(this: TableConnector) {
+function processAddOnChips(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+  const source = response.classObj
+
+  if (session.USER_ID === this.parseInt(source.userId)) {
+    const addOnState: any = { }
+
+    if (this.parseBool(source.addOn)) {
+      addOnState.addOnMessage = 'Add on successful!'
+      addOnState.gameAddOn = false
+    } else {
+      addOnState.gameAddOn = true
+      addOnState.addOnMessage = 'Add on failed!'
+    }
+
+    addOnState.timestamp = source.timestamp
+
+    this.fireAnimationEvent('table-add-on-status', addOnState)
+  }
+
+  if (this.parseBool(source.addOn)) {
+    const balanceDetails = {
+      betChipsInfo: [{
+        balance: this.parseFloat(source.currentTableAmount),
+        seatId: this.parseInt(source.tableIndex)
+      }],
+      timestamp: source.timestamp
+    }
+
+    this.fireAnimationEvent('table-player-badge-balance', balanceDetails)
+  }
+}
+
+async function addOnChips(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -9,15 +43,17 @@ async function addOnUserChips(this: TableConnector) {
       roomId: this.roomId,
       gameType: this.gameType,
       sessionId: session.SESSION_ID,
-    },
-    [{
-      triggerAction: 'AddonAutoButtonShowHideResponse',
-      processMethod: null
+    }, [{
+      triggerAction: 'AddonResponse',
+      processMethod: processAddOnChips
     }]
   )
 }
 
 export default {
-  requestMethod: addOnUserChips,
-  triggerAction: 'AddonAutoButtonShowHideResponse',
+  requestMethod: addOnChips,
+  responseHandlers: [{
+    triggerAction: 'AddonResponse',
+    processMethod: processAddOnChips
+  }]
 }

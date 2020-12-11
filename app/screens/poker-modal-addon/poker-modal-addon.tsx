@@ -1,47 +1,105 @@
-import React, { FunctionComponent as Component, useCallback, useEffect, useRef } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { PokerModalAddonProps } from './poker-modal-addon.props'
+import { ActivityIndicator, Alert, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { styles } from './poker-modal-addon.styles'
+import { SwipeModal } from '@components'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { PokerModalAddonComponent } from './poker-modal-add-on-component'
+import { convertNumberToCommasKLC } from '@utils'
 
-export const PokerModalAddon: Component<PokerModalAddonProps> = observer(props => {
-  const store = useStores()
-  const addOnModalRef = useRef(null)
+export const PokerModalAddon = memo(
+  forwardRef((props: PokerModalAddonProps, ref) => {
+    const { table } = props
 
-  const table = store.PokerTables.activeTable
-  const isVisible = store.PokerTables.showAddOn.isVisible
+    const store = useStores()
+    const addOnModalRef = useRef(null)
+    const balanceInputRef = useRef<TextInput>(null)
+    const addOnInputRef = useRef<TextInput>(null)
+    const loaderRef = useRef<View>(null)
+    const mainContentRef = useRef<View>(null)
 
-  const { isAddOnAllowed, addOnAvailabilityMessage } = table || { }
+    const setAddOnData = useRef((data) => {
+      balanceInputRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.balance)}` })
+      addOnInputRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.addOnAmount)}  (${convertNumberToCommasKLC(data.addOnChips)} Chips)` })
+    }).current
 
-  const sendAddOnReq = async () => {
-    await table.addOnUserChips()
-  }
+    const hide = () => {
+      addOnModalRef.current.hide()
+      table.setShowAddOn(false)
+    }
 
-  const updateModalUI = useCallback((data) => {
-    addOnModalRef.current.setTopUpData(data.addOnAmount, data.balance)
-  }, [])
+    const addOn = async () => {
+      await table.addOnChips()
+      hide()
+    }
 
-  useEffect(() => {
-    (async () => {
-      if (isVisible && table) {
+    const show = (data) => {
+      if (data.isAddOnAllowed) {
         addOnModalRef.current.show()
-        addOnModalRef.current.setIsLoading(true)
-        await table.getUserAddOnAvailability(0)
-        addOnModalRef.current.setIsLoading(false)
+        setAddOnData(data)
       } else {
-        addOnModalRef.current.hide()
+        hide()
+        Alert.alert('Add On', data.message)
       }
-    })()
-  }, [table, isVisible])
+    }
 
-  useEffect(() => {
-    updateModalUI(table)
-  }, [isAddOnAllowed, addOnAvailabilityMessage])
+    useImperativeHandle(ref, () => ({ show, hide, }))
 
-  return (
-    <PokerModalAddonComponent
-      ref={addOnModalRef}
-      sendAddOnReq={sendAddOnReq}
-    />
-  )
-})
+    return (
+      <SwipeModal
+        ref={addOnModalRef}
+        onBackdropPress={hide}
+        onModalHide={hide}
+        showHeader={false}
+        animationOffset={-200}
+        containerStyle={styles.Modal}
+      >
+
+        {/* <View ref={loaderRef} style={styles.LoaderContainer}> */}
+        {/*  <ActivityIndicator size={'large'}/> */}
+        {/* </View> */}
+
+        <View ref={mainContentRef} style={styles.Container}>
+
+          <View style={styles.Header}>
+            <View style={styles.Nodge} />
+            <Text style={styles.Title}>Add-on</Text>
+          </View>
+
+          <View style={styles.Container}>
+
+            <View style={styles.BalanceContainer}>
+              <Text style={styles.Balance}>Balance : </Text>
+              <TextInput
+                ref={balanceInputRef}
+                style={[styles.Balance, styles.BalanceValue]}
+                editable={false}
+                underlineColorAndroid={null}
+              />
+            </View>
+
+            <View style={styles.TopUpContainer}>
+              <Text style={styles.TopUpText}>Add-on Cost:</Text>
+              <TextInput
+                ref={addOnInputRef}
+                style={[styles.TopUpText, styles.BalanceChips]}
+                editable={false}
+                underlineColorAndroid={null}
+              />
+            </View>
+
+            <View style={styles.TopUpButtonContainer}>
+              <TouchableOpacity
+                activeOpacity={0.6}
+                style={styles.TopUpButton}
+                onPress={addOn}
+              >
+                <Text style={styles.TopUpButtonText}>Add on</Text>
+              </TouchableOpacity>
+            </View>
+
+          </View>
+        </View>
+
+      </SwipeModal>
+    )
+  }))

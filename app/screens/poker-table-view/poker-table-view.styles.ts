@@ -55,7 +55,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black0E,
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 10,
+    zIndex: 11,
   },
 
   ButtonChat: {
@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black0E,
     justifyContent: 'center',
     alignItems: 'center',
-    zIndex: 10,
+    zIndex: 11,
   },
 
   TableContainer: {

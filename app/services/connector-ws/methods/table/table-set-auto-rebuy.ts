@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 
-async function setAutoReBuy(this: TableConnector, rebuyTarget) {
+async function setAutoReBuy(this: TableConnector, rebuyTarget: number, isDoubleRebuy: boolean) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -10,16 +10,11 @@ async function setAutoReBuy(this: TableConnector, rebuyTarget) {
       gameType: this.gameType,
       sessionId: session.SESSION_ID,
       rebuyTarget: rebuyTarget,
-      doubleRebuy: true,
-    },
-    [{
-      triggerAction: 'autoRebuyTargetResponse',
-      processMethod: null
-    }]
+      doubleRebuy: isDoubleRebuy,
+    }
   )
 }
 
 export default {
   requestMethod: setAutoReBuy,
-  triggerAction: 'autoRebuyTargetResponse',
 }

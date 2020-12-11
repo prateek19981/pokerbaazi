@@ -18,7 +18,8 @@ export interface GameTableTournamentHeaderProps {
   playersEliminated: number,
   bountyCollected: number,
   addOnCount: number,
-}
   paidPlayers: number,
+  rank: string,
+}
   isAddOnAvailable: boolean,
 }

@@ -35,14 +35,7 @@ async function reBuyAvailability(this: TableConnector, tableIndex) {
       tableIndex: tableIndex,
     }
   )
-  console.log('RebuyLoadRequest', JSON.stringify({
-    roomId: this.roomId,
-    gameType: this.gameType,
-    sessionId: session.SESSION_ID,
-    tableIndex: tableIndex,
-  }))
 
-  // console.log('RebuyLoadResponse', JSON.stringify(response))
   processReBuyAvailability.call(this, response)
 }
 

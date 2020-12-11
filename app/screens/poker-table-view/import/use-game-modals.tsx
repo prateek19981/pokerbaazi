@@ -11,8 +11,7 @@ import { PokerModalJoinWaitingList } from '../../poker-modal-join-waiting-list/p
 import { PokerModalRejoin } from '../../poker-modal-rejoin/poker-modal-rejoin'
 import { PokerModalTourneyBreak } from '../../poker-modal-tourney-break/poker-modal-tourney-break'
 import { PokerModalRebuy } from '../../poker-modal-rebuy/poker-modal-rebuy'
-
-// const rebuyModalDescription = 'You need to add more chips to the table in order to continue.'
+import { PokerModalAddon } from '../../poker-modal-addon/poker-modal-addon'
 
 export const useGameModals = function(table) {
   const store = useStores()
@@ -46,7 +45,11 @@ export const useGameModals = function(table) {
     gameTableMessagesDetails,
     showTourneyBreak,
     gameTourneyBreakDetails,
-    gameReBuyDetails
+    gameReBuyDetails,
+    showAddOn,
+    gameAddOnDetails,
+    gameAddOn,
+    tourneyBreakTimer
   } = table
 
   const isTopupVisible = store.PokerTables.showTopup.isVisible
@@ -62,6 +65,7 @@ export const useGameModals = function(table) {
   const userActionAdvance = useRef(null)
   const commonModal = useRef(null)
   const reBuyModal = useRef(null)
+  const addOnModal = useRef(null)
   const tourneyBreak = useRef(null)
 
   const showMainActions = useRef(() => {
@@ -154,8 +158,8 @@ export const useGameModals = function(table) {
     commonModal.current && commonModal.current.show(data)
   }
 
-  const showBreakModal = useRef(() => {
-    tourneyBreak.current && tourneyBreak.current.show(gameTourneyBreakDetails)
+  const showBreakModal = useRef((data) => {
+    tourneyBreak.current && tourneyBreak.current.show(data)
   }).current
 
   const hideBreakModal = useRef(() => {
@@ -186,6 +190,14 @@ export const useGameModals = function(table) {
 
   const hideReBuyModal = useRef(() => {
     reBuyModal.current.hide()
+  }).current
+
+  const showAddOnModal = useRef((gameAddOnDetails) => {
+    addOnModal.current.show(gameAddOnDetails)
+  }).current
+
+  const hideAddOnModal = useRef(() => {
+    addOnModal.current.hide()
   }).current
 
   useEffect(() => {
@@ -246,7 +258,7 @@ export const useGameModals = function(table) {
 
   useEffect(() => {
     if (showTourneyBreak) {
-      showBreakModal()
+      showBreakModal(table.gameTableMessagesDetails)
     } else {
       hideBreakModal()
     }
@@ -260,6 +272,20 @@ export const useGameModals = function(table) {
     }
   }, [showRebuy])
 
+  useEffect(() => {
+    if (showAddOn) {
+      showAddOnModal(gameAddOnDetails)
+    } else {
+      hideAddOnModal()
+    }
+  }, [showAddOn])
+
+  useEffect(() => {
+    if (tourneyBreakTimer) {
+      tourneyBreak.current && tourneyBreak.current.setTimer(tourneyBreakTimer)
+    }
+  }, [tourneyBreakTimer])
+
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
@@ -271,6 +297,9 @@ export const useGameModals = function(table) {
       <PokerModalPlayerAction ref={userActionMain} table={table} onRaisePress={showRaiseActions} />
       <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} onCloseModal={showMainActions} />
       <PokerModalPlayerAdvanceAction ref={userActionAdvance} table={table} onCloseModal={hideAdvanceActions} />
+      <PokerModalRebuy ref={reBuyModal} table={table}/>
+      <PokerModalAddon ref={addOnModal} table={table}/>
+      <PokerModalTourneyBreak ref={tourneyBreak} table={table}/>
       <PokerModalCommon ref={commonModal} />
       <PokerModalRebuy ref={reBuyModal} table={table}/>
       {/* <PokerModalTourneyBreak ref={tourneyBreak}/> */}

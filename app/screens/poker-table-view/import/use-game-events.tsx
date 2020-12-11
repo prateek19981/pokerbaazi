@@ -203,6 +203,10 @@ export const useGameEvents = (table, points, blocks) => {
       Alert.alert('Re Buy', `${params.reBuyMessage}`)
     }
 
+    else if (type === 'table-add-on-status') {
+      Alert.alert('Add On', `${params.addOnMessage}`)
+    }
+
   }, [table.isReady])
 
   const stopEvents = useCallback(() => {

@@ -11,7 +11,7 @@ export const PokerModalMiniTourney: Component = observer(() => {
 
   const table = store.PokerTables.activeTable
   const isVisible = store.PokerTables.showMiniTourneyLobby.isVisible
-  const { gameMiniTourney, gameTourneyStakeDetails, paidPlayers, isAddOnAvailable } = table || { }
+  const { gameMiniTourney, gameTourneyStakeDetails, isAddOnAvailable } = table || { }
 
   const pokerTableModalRef = useRef(null)
   const miniTounreyRef = useRef(null)
@@ -48,7 +48,6 @@ export const PokerModalMiniTourney: Component = observer(() => {
       data={gameMiniTourney}
       stakeDetails={gameTourneyStakeDetails}
       onTablePress={onTablePress}
-      paidPlayers={paidPlayers}
       isAddOnAvailable={isAddOnAvailable}
     />
   )

@@ -186,7 +186,6 @@ const pokerTableModalProps = {
   showChatDrawer: types.optional(PokerModalsModel, {}),
   showHandHistory: types.optional(PokerModalsModel, {}),
   showMiniTourneyLobby: types.optional(PokerModalsModel, {}),
-  showAddOn: types.optional(PokerModalsModel, {}),
   showReBuy: types.optional(PokerModalsModel, {}),
 }
 
@@ -219,8 +218,6 @@ const pokerTableModalActions = self => ({
   setShowChatSidebar: (value) => { self.showChatDrawer.isVisible = !!value },
 
   setShowMiniTourneyLobby: (value) => { self.showMiniTourneyLobby.isVisible = !!value },
-
-  setShowAddOn: (value) => { self.showAddOn.isVisible = !!value },
 
   setShowTopup: (value) => {
     self.showTopup.isVisible = !!value

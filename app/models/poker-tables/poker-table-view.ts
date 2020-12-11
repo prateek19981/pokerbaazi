@@ -197,6 +197,7 @@ const PokerTableTourneyDetails = types.model({
   paidPlayers: types.number,
   entrants: types.number,
   isBounty: types.boolean,
+  rank: types.string,
 })
 
 const PokerTableTourneyStakeModel = types.model({
@@ -219,7 +220,9 @@ const PokerTableMiniTourneyModel = types.model({
 const PokerTableMessagesModel = types.model({
   id: types.number,
   message: types.string,
-  time: types.maybeNull(types.number) // In secs
+  time: types.maybeNull(types.number), // In secs
+  hideMessage: types.boolean,
+  isAddOn: types.maybe(types.boolean)
 })
 
 const PokerTableTourneyBreakModel = types.model({
@@ -237,6 +240,15 @@ const PokerTableReBuyDetails = types.model({
   isAuto: types.boolean,
   isReBuyAllowed: types.boolean,
   time: types.number,
+  message: types.string
+})
+
+const PokerTableAddOnDetails = types.model({
+  balance: types.number,
+  addOnAmount: types.number,
+  isAddOnAllowed: types.boolean,
+  message: types.string,
+  addOnChips: types.number,
 })
 
 const pokerTableProps = {
@@ -306,6 +318,15 @@ const pokerTableGameState = (self) => ({
   /** @param gameOptionStraddleChecked: {types.boolean} */
   gameOptionStraddleChecked: false,
 
+  /** @param gameOptionAutoReBuyChecked: {types.boolean} */
+  gameOptionAutoReBuyChecked: false,
+
+  /** @param gameOptionAutoDoubleReBuyChecked: {types.boolean} */
+  gameOptionAutoDoubleReBuyChecked: false,
+
+  /** @param gameOptionAutoAddOnChecked: {types.boolean} */
+  gameOptionAutoAddOnChecked: false,
+
   /** @param gamePostBlind: {types.boolean} */
   gamePostBlind: false,
 
@@ -316,6 +337,18 @@ const pokerTableGameState = (self) => ({
 
   /** @param gameStraddleAllowed: {types.boolean} */
   gameStraddleAllowed: false,
+
+  /** @param gameReBuyAllowed: {types.boolean} */
+  gameReBuyAllowed: false,
+
+  /** @param gameAutoReBuyAllowed: {types.boolean} */
+  gameAutoReBuyAllowed: false,
+
+  /** @param gameAutoDoubleReBuyAllowed: {types.boolean} */
+  gameAutoDoubleReBuyAllowed: false,
+
+  /** @param gameAutoAddOnAllowed: {types.boolean} */
+  gameAutoAddOnAllowed: false,
 
   /** @param showPostBlindCheckbox: {types.boolean} */
   showPostBlindCheckbox: false,
@@ -329,8 +362,11 @@ const pokerTableGameState = (self) => ({
   /** @param showRebuy: {types.boolean} */
   showRebuy: false,
 
+  /** @param showAddOn: {types.boolean} */
+  showAddOn: false,
+
   /** @param sitOutOptions: {PokerTableSitOutModel} */
-  sitOutOptions: {},
+  sitOutOptions: { },
 
   /** @param chatHistory: {PokerTableChatHistoryItemModel[]} */
   chatHistory: [],
@@ -426,8 +462,8 @@ const pokerTableGameState = (self) => ({
   /** @param topUpMessageStatus: {types.number} */
   topUpMessageStatus: null,
 
-  /** @param isAddOnAllowed: {types.boolean} */
-  isAddOnAllowed: false,
+  /** @param gameAddOn: {types.boolean} */
+  gameAddOn: false,
 
   /** @param addOnAvailabilityMessage: {types.string} */
   addOnAvailabilityMessage: '',
@@ -435,11 +471,11 @@ const pokerTableGameState = (self) => ({
   /** @param gameTableMessagesDetails: {PokerTableMessagesModel} */
   gameTableMessagesDetails: {},
 
-  /** @param gameTableMessagesDetails: {PokerTableTourneyBreakModel} */
-  gameTourneyBreakDetails: {},
-
   /** @param gameReBuyDetails: {PokerTableReBuyDetails} */
   gameReBuyDetails: {},
+
+  /** @param gameAddOnDetails: {PokerTableAddOnDetails} */
+  gameAddOnDetails: {},
 
   /** @param isReBuyAllowed: {types.boolean} */
   isReBuyAllowed: false,
@@ -462,11 +498,11 @@ const pokerTableGameState = (self) => ({
   /** @param isFold: {types.boolean} */
   isFolded: false,
 
+  /** @param tourneyBreakTimer: {types.number} */
+  tourneyBreakTimer: null, // This param is for tourney break time. We update this after every minute and for last minute, we update it for every sec.
+
   /** @param isAddOnAvailable: {types.boolean} */
   isAddOnAvailable: false, // FIXME: Remove this param once it is added to required response by BE
-
-  /** @param paidPlayers: {types.number} */
-  paidPlayers: null, // FIXME: Remove this param once it is added to required response by BE
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
@@ -568,7 +604,6 @@ const pokerTableModelHooks = (self) => ({
     delete self.connector
     destroy(self)
   }),
-  
 
 })
 
@@ -811,15 +846,10 @@ const pokerTableUpdateModal = (self) => ({
     Object.keys(data).forEach(key => { self[key] = data[key] })
   }),
 
-  addOnUserChips: flow(function*() {
-    const data = yield self.c.addOnUserChips()
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-  }),
-
   getUserAddOnAvailability: flow(function*(override: number) {
-    const data = yield self.c.getUserAddOnAvailability(self.userSeatId)
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-    return data
+    yield self.c.getUserAddOnAvailability(self.userSeatId)
+    // Object.keys(data).forEach(key => { self[key] = data[key] })
+    // return data
   }),
 
   topUpUserChips: flow(function*(topUpAmount: number) {
@@ -866,6 +896,22 @@ const pokerTableUpdateModal = (self) => ({
     yield self.c.autoReBuyUserChips(isDoubleReBuy, isFinalReBuy, isLeaveTourney)
   }),
 
+  addOnChips: flow(function*() {
+    yield self.c.addOnChips()
+  }),
+
+  setAutoReBuy: flow(function*(value: number, isDoubleReBuy: boolean) {
+    if (isDoubleReBuy) self.gameOptionAutoDoubleReBuyChecked = !self.gameOptionAutoDoubleReBuyChecked
+    else self.gameOptionAutoReBuyChecked = !self.gameOptionAutoReBuyChecked
+
+    yield self.c.setAutoRebuy(value, isDoubleReBuy)
+  }),
+
+  setAutoAddOn: flow(function*(value: number) {
+    self.gameOptionAutoAddOnChecked = !self.gameOptionAutoAddOnChecked
+    yield self.c.setAutoAddOn(value)
+  }),
+
   setReserveSeatMessage: (value: string) => {
     if (value !== self.reserveSeatMessage) self.reserveSeatMessage = value
   },
@@ -878,8 +924,16 @@ const pokerTableUpdateModal = (self) => ({
     if (value !== self.showRebuy) self.showRebuy = value
   },
 
+  setShowAddOn: (value: boolean) => {
+    if (value !== self.showAddOn) self.showAddOn = value
+  },
+
   setGamePostBlind: (value: boolean) => {
     if (value !== self.gamePostBlind) self.gamePostBlind = value
+  },
+
+  setShowTourneyBreak: (value: boolean) => {
+    if (value !== self.showTourneyBreak) self.showTourneyBreak = value
   },
 
   setHandHistory: () => {

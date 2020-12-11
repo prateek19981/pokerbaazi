@@ -89,7 +89,7 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
     return () => {
       clearTimeout(timeoutValue)
     }
-  },[])
+  }, [])
 
   // @ts-ignore
   const _renderListItem = ({ item, index }) => {

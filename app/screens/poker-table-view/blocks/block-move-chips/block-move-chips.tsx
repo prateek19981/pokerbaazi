@@ -370,7 +370,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       potsAmounts.current = [0]
       totalChipsAmounts.current = initialChips.map(() => [])
     }
-  
+
     const setTotalPotAmount = amount => {
       totalPotAmountRef.current &&
         totalPotAmountRef.current.setNativeProps({ text: `Pot: ${convertNumberToCommasKLC(amount)}` })
@@ -537,7 +537,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     )
 
     const winChips = useCallback(
-      (time, chips = []) => {      
+      (time, chips = []) => {
         const DURATION = potsAmounts.current.length > maxSectionStacks
           ? duration.MOVE_CHIPS_POTS_WIN_END_RIT
           : duration.MOVE_CHIPS_POTS_WIN_END
@@ -739,7 +739,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       const notTwain = Animated.subtract(1, metadata.wins.twain)
       const move = metadata.wins.move.interpolate({
         inputRange: [
-          duration.MOVE_CHIPS_POTS_WIN_START, 
+          duration.MOVE_CHIPS_POTS_WIN_START,
           duration.MOVE_CHIPS_POTS_WIN_BANC
         ],
         outputRange: [0, 1],
@@ -748,7 +748,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
       const moveRit = metadata.wins.move.interpolate({
         inputRange: [
-          duration.MOVE_CHIPS_POTS_WIN_START_RIT, 
+          duration.MOVE_CHIPS_POTS_WIN_START_RIT,
           duration.MOVE_CHIPS_POTS_WIN_BANC_RIT
         ],
         outputRange: [0, 1],
@@ -765,7 +765,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         const columns = rows[row]
         const columnGrid = [
           [0, chipsWidthWithMargin / 2, chipsWidthWithMargin],
-         
+
           (row === 1 || row === 4
             ? [-chipsWidthWithMargin, chipsWidthWithMargin, 0]
             : [-chipsWidthWithMargin / 2, chipsWidthWithMargin / 2, 0]),
@@ -813,25 +813,25 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     const winComponents = useMemo(() => {
       return metadata.wins.chips.map((meta) => {
-       
+
         const win = metadata.wins.move.interpolate({
           inputRange: [
-            duration.MOVE_CHIPS_POTS_WIN_BANC, 
+            duration.MOVE_CHIPS_POTS_WIN_BANC,
             duration.MOVE_CHIPS_POTS_WIN_END
           ],
           outputRange: [0, 1],
           extrapolate: 'clamp',
         })
-  
+
         const winRit = metadata.wins.move.interpolate({
           inputRange: [
-            duration.MOVE_CHIPS_POTS_WIN_BANC_RIT, 
+            duration.MOVE_CHIPS_POTS_WIN_BANC_RIT,
             duration.MOVE_CHIPS_POTS_WIN_END_RIT
           ],
           outputRange: [0, 1],
           extrapolate: 'clamp',
         })
-  
+
         const move = Animated.multiply(
           meta.visible,
           Animated.add(
@@ -843,7 +843,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
             )
           )
         )
-        
+
         const opacity = move.interpolate({
           inputRange: [0, 0.99, 1],
           outputRange: [0, 1, 0],

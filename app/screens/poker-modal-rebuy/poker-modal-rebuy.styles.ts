@@ -73,7 +73,7 @@ export const styles = StyleSheet.create({
   },
 
   TopUpButtonContainer: {
-    marginHorizontal: 20
+    marginHorizontal: 20,
   },
 
   TopUpButtonText: {

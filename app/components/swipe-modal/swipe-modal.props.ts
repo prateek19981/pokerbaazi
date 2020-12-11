@@ -68,7 +68,12 @@ export interface SwipeModalProps {
   backdropColor?: string
 
   /**
-   * Set container style.
+   * Set whole modal container style.
+   */
+  style?: ViewStyle
+
+  /**
+   * Set container style. It does not include the overlay.
    */
   containerStyle?: ViewStyle
 

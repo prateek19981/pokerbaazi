@@ -164,7 +164,7 @@ function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any
 
 function getWinnerInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { winnerInfo: [], userCards: [], timestamp: 0, userChipsInfo: [] }
+  const result = { winnerInfo: [], userCards: [], timestamp: 0, betChipsInfo: [] }
 
   const winningUserIds = getWinningUserIds.call(this, this.parseString(source.userId), this.parseString(source.userIdRit))
 
@@ -177,7 +177,7 @@ function getWinnerInfo(this: TableConnector, response: any) {
     const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCards))
     const winCards = getFormattedCards.call(this, this.parseString(source.dealerCards))
 
-    result.userChipsInfo.push({ seatId, balance })
+    result.betChipsInfo.push({ seatId, balance })
     result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards, winnerHand })
   })
 

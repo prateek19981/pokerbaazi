@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: Device.verticalScale(15),
     marginBottom: Device.insetBottom,
-    zIndex: 5,
+    zIndex: 10,
     alignSelf: 'center'
   },
 

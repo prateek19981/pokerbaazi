@@ -33,59 +33,74 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const data = {
     tourneyDetails: { } as any,
-    prizeList: { },
-    playerEntriesList: { },
-    tableList: { },
-    winnerList: { }
+    prizeList: [],
+    playerEntriesList: [],
+    tableList: [],
+    winnerList: []
   }
 
-  data.prizeList = source.tournamentPriceList.map(ele => ({
-    label: this.parseString(ele.lable),
-    visible: this.parseString(ele.visible) === 'true',
-    value: this.parseString(ele.value)
-  }))
+  if (source.tournamentPriceList) {
+    data.prizeList = source.tournamentPriceList.map(ele => ({
+      label: this.parseString(ele.lable),
+      visible: this.parseString(ele.visible) === 'true',
+      value: this.parseString(ele.value),
+    }))
+  }
 
-  data.playerEntriesList = source.tournamentPlayerList.map(ele => ({
-    rank: this.parseInt(ele.rank),
-    walletAmount: this.parseFloat(ele.walletAmount),
-    userName: this.parseString(ele.userName),
-    bountyAmount: parseFloat(ele.bountyAmount),
-    status: parseInt(ele.status)
-  }))
+  if (source.tournamentPlayerList) {
+    data.playerEntriesList = source.tournamentPlayerList.map(ele => ({
+      rank: this.parseInt(ele.rank),
+      walletAmount: this.parseFloat(ele.walletAmount),
+      userName: this.parseString(ele.userName),
+      bountyAmount: parseFloat(ele.bountyAmount),
+      status: parseInt(ele.status)
+    }))
+  }
+
+  const rank = source.tournamentPlayerList ? (source.tournamentPlayerList.find(user => this.parseString(user.userName) === this.parseString(source.userName))?.rank || 0) : 0
+  const rankRatio = (rank && Object.keys(source.tournamentPlayerList || { }).length) ? this.parseString(rank + '/' + Object.keys(source.tournamentPlayerList || { }).length) : '-'
 
   const mainTourneyDetails: any = source.details
 
-  const tourneyStatus = getTourneyStatus.call(
-    this,
-    source.registerType,
-    mainTourneyDetails.tournmentCoinType,
-    source.lateRegAvailable,
-    mainTourneyDetails.tournmentStatus,
-    source.joinNow
-  )
+  if (mainTourneyDetails) {
 
-  data.tourneyDetails = {
-    prizeAmount: this.parseFloat(mainTourneyDetails.tournmentPrize),
-    reEntries: this.parseInt(mainTourneyDetails.tournmentRebuyInCount),
-    status: this.parseInt(mainTourneyDetails.tournmentStatus),
-    averageStake: this.parseInt(mainTourneyDetails.averageStake),
-    breakIn: this.parseInt(mainTourneyDetails.nextBreak),
-    currentLevel: this.parseString(mainTourneyDetails.currentLevel),
-    lateRegEndTime: this.parseString(mainTourneyDetails.lateRegEndTime),
-    regButtonType: this.parseInt(mainTourneyDetails.tournmentRegButtonType),
-    smallestStake: this.parseInt(mainTourneyDetails.smallestStake),
-    largestStake: this.parseInt(mainTourneyDetails.largestStake),
-    nextLevel: this.parseString(mainTourneyDetails.nextLevel),
-    entrants: this.parseInt(mainTourneyDetails.tournmentRegPlayerCount),
-    tourneyName: this.parseString(mainTourneyDetails.tournmentName),
-    isBounty: this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament)),
-    lateRegAvailable: this.parseBool(source.lateRegAvailable),
-    addOnCount: this.parseInt(mainTourneyDetails.tournmentAddOnCount),
-    tourneyStatus
-  }
+    // const tourneyStatus = getTourneyStatus.call(
+    //   this,
+    //   source.registerType,
+    //   mainTourneyDetails.tournmentCoinType,
+    //   source.lateRegAvailable,
+    //   mainTourneyDetails.tournmentStatus,
+    //   source.joinNow
+    // )
 
-  if (mainTourneyDetails.nextLevelIn) {
-    data.tourneyDetails.nextLevelIn = this.parseInt(mainTourneyDetails.nextLevelIn)
+    const tourneyStatus = this.parseInt(mainTourneyDetails.tournmentStatus)
+
+    data.tourneyDetails = {
+      prizeAmount: this.parseFloat(mainTourneyDetails.tournmentPrize),
+      reEntries: this.parseInt(mainTourneyDetails.tournmentRebuyInCount),
+      status: this.parseInt(mainTourneyDetails.tournmentStatus),
+      averageStake: this.parseInt(mainTourneyDetails.averageStake),
+      breakIn: this.parseInt(mainTourneyDetails.nextBreak),
+      currentLevel: this.parseString(mainTourneyDetails.currentLevel),
+      lateRegEndTime: this.parseString(mainTourneyDetails.lateRegEndTime),
+      regButtonType: this.parseInt(mainTourneyDetails.tournmentRegButtonType),
+      smallestStake: this.parseInt(mainTourneyDetails.smallestStake),
+      largestStake: this.parseInt(mainTourneyDetails.largestStake),
+      nextLevel: this.parseString(mainTourneyDetails.nextLevel),
+      entrants: this.parseInt(mainTourneyDetails.tournmentRegPlayerCount),
+      tourneyName: this.parseString(mainTourneyDetails.tournmentName),
+      isBounty: this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament)),
+      lateRegAvailable: this.parseBool(source.lateRegAvailable),
+      addOnCount: this.parseInt(mainTourneyDetails.tournmentAddOnCount),
+      paidPlayers: this.parseInt(source.tournamentPriceList?.length || 0),
+      rank: rankRatio,
+      tourneyStatus
+    }
+
+    if (mainTourneyDetails.nextLevelIn) {
+      data.tourneyDetails.nextLevelIn = this.parseInt(mainTourneyDetails.nextLevelIn)
+    }
+
   }
 
   if (source.tournamentTablesList) {

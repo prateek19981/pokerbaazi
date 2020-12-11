@@ -32,8 +32,9 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   const timerRef = useRef(null)
   const isAutoRebuy = useRef(false)
 
+  // FIXME: Make timer a separate ref
+
   const reBuyData = useRef({
-    reBuyMessageMessage: '',
     time: 0,
   }).current
 
@@ -85,6 +86,9 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
       doubleRebuyRef.current.setNativeProps({ display: 'flex' })
       doubleRebuyButtonRef.current.setNativeProps({ display: 'flex' })
       doubleRebuyAmountRef.current.setNativeProps({ text: `${data.doubleReBuyAmount}` })
+    } else {
+      doubleRebuyRef.current.setNativeProps({ display: 'none' })
+      doubleRebuyButtonRef.current.setNativeProps({ display: 'none' })
     }
 
     isAutoRebuy.current = data.isAuto
@@ -152,7 +156,6 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
       }}
       showHeader={false}
       containerStyle={styles.Modal}
-      isVisible={true}
     >
       <View ref={loadingRef} style={styles.LoaderContainer}>
         <ActivityIndicator size={'large'}/>

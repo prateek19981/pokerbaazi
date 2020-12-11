@@ -108,6 +108,9 @@ function getGameStateInfo(this: TableConnector, response: any) {
   return {
     gameTotalPotAmount: this.parseInt(source.totalPotAmount),
     flopState: 'preFlop',
+    gameOptionAutoReBuyChecked: this.parseBool(source.autoRebuyChecked),
+    gameOptionAutoDoubleReBuyChecked: this.parseBool(source.autoDoubleRebuyChecked),
+    gameOptionAutoAddOnChecked: this.parseBool(source.autoAddonChecked),
     userInGame,
     userSeatId
   }
@@ -225,7 +228,10 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     userInGame,
     userSeatId,
     flopState,
-    gameTotalPotAmount
+    gameTotalPotAmount,
+    gameOptionAutoReBuyChecked,
+    gameOptionAutoDoubleReBuyChecked,
+    gameOptionAutoAddOnChecked
   } = getGameStateInfo.call(this, response)
 
   gameState.userSeatId = userSeatId
@@ -236,6 +242,9 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.userSeats = userSeats.seats
   gameState.isFolded = isFolded
   gameState.isSitOut = isSitOut
+  // gameState.gameOptionAutoReBuyChecked = gameOptionAutoReBuyChecked
+  // gameState.gameOptionAutoDoubleReBuyChecked = gameOptionAutoDoubleReBuyChecked
+  // gameState.gameOptionAutoAddOnChecked = gameOptionAutoAddOnChecked
 
   gameState.timestamp = response.classObj.timestamp
 

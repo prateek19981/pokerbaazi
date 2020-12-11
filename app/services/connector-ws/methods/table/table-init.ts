@@ -316,6 +316,28 @@ function getGameStateInfo(this: TableConnector, response: any) {
   if (gameId === 2) gameNumberOfCards = 4
   if (gameId === 17) gameNumberOfCards = 5
 
+  let showTableMessages = false
+  let showTourneyBreak = false
+  let tourneyBreakTimer = null
+  let gameTableMessagesDetails: any = { }
+
+  if (this.parseInt(source.messageId) > 0 && this.isTourney) {
+    gameTableMessagesDetails = {
+      id: this.parseInt(source.messageId),
+      message: this.parseString(source.message),
+      hideMessage: this.parseBool(source.hide),
+      time: (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null,
+    }
+
+    if (source.messageId !== 306 && source.messageId !== 307) {
+      showTableMessages = true
+    } else {
+      showTourneyBreak = true
+      tourneyBreakTimer = (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null
+      gameTableMessagesDetails.isAddOn = this.parseString(source.message).includes('add-on') // Find a better way to filter out add on break.
+    }
+  }
+
   return {
     userSeated: this.parseInt(source.tableIndex) >= 0,
     userInGame: this.parseBool(source.playing),
@@ -324,14 +346,27 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameSmallBlind: this.parseInt(source.smallBlind),
     gameTotalPotAmount: this.parseFloat(source.potAmount),
     gameNumberOfSeats: this.parseInt(source.maxPlayers),
-    gameNumberOfCards: gameNumberOfCards,
     gameAnonymous: this.parseBool(source.anonymousTable),
     gameOptionRitChecked: this.parseBool(source.ritCheckBox),
     gameOptionStraddleChecked: this.parseBool(source.straddle),
     gameRitAllowed: this.parseBool(source.runItTwiceTable),
     gameStraddleAllowed: this.parseBool(source.isStraddle),
     gameAntiBankingTime: this.parseInt(source.antiBankingTime),
-    isAutoSitout: this.parseBool(source.autoBurstSitOut)
+    isAutoSitout: this.parseBool(source.autoBurstSitOut),
+    gameOptionAutoReBuyChecked: this.parseBool(source.autoRebuyChecked),
+    gameOptionAutoDoubleReBuyChecked: this.parseBool(source.autoDoubleRebuyChecked),
+    gameOptionAutoAddOnChecked: this.parseBool(source.autoAddonChecked),
+    gameAddOn: this.parseBool(source.addonButtonShow),
+    gameAutoReBuyAllowed: this.parseBool(source.rebuyIn),
+    gameAutoDoubleReBuyAllowed: this.parseBool(source.doubleRebuyIn),
+    gameAutoAddOnAllowed: this.parseBool(source.addon),
+    gameReBuyAllowed: true,
+    // Add gameReBuyAllowed flag here
+    gameNumberOfCards,
+    showTableMessages,
+    showTourneyBreak,
+    gameTableMessagesDetails,
+    tourneyBreakTimer
   }
 }
 
@@ -398,7 +433,19 @@ function processInitDetails(this: TableConnector, response: any) {
     gameOptionStraddleChecked,
     gameRitAllowed,
     gameStraddleAllowed,
-    isAutoSitout
+    isAutoSitout,
+    gameOptionAutoReBuyChecked,
+    gameOptionAutoDoubleReBuyChecked,
+    gameOptionAutoAddOnChecked,
+    gameAddOn,
+    showTableMessages,
+    showTourneyBreak,
+    gameTableMessagesDetails,
+    gameAutoReBuyAllowed,
+    gameAutoDoubleReBuyAllowed,
+    gameAutoAddOnAllowed,
+    gameReBuyAllowed,
+    tourneyBreakTimer
   } = getGameStateInfo.call(this, response)
 
   const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
@@ -422,6 +469,10 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.gameOptionStraddleChecked = gameOptionStraddleChecked
   gameState.gameRitAllowed = gameRitAllowed
   gameState.gameStraddleAllowed = gameStraddleAllowed
+  gameState.gameOptionAutoReBuyChecked = gameOptionAutoReBuyChecked
+  gameState.gameOptionAutoDoubleReBuyChecked = gameOptionAutoDoubleReBuyChecked
+  gameState.gameOptionAutoAddOnChecked = gameOptionAutoAddOnChecked
+  gameState.gameAddOn = gameAddOn
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.gamePots = gamePots
   gameState.waitingListDetails = waitingListDetails
@@ -434,6 +485,14 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.gameBigBlind = gameBigBlind
   gameState.gameSmallBlind = gameSmallBlind
   gameState.gameAntiBankingTime = gameAntiBankingTime
+  gameState.showTableMessages = showTableMessages
+  gameState.tourneyBreakTimer = tourneyBreakTimer
+  gameState.showTourneyBreak = showTourneyBreak
+  gameState.gameTableMessagesDetails = gameTableMessagesDetails
+  gameState.gameAutoReBuyAllowed = gameAutoReBuyAllowed
+  gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
+  gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
+  gameState.gameReBuyAllowed = gameReBuyAllowed
   gameState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId

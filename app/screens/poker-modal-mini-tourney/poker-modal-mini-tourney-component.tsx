@@ -1,4 +1,4 @@
-import React, { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
 import { styles } from './poker-modal-mini-tourney.styles'
@@ -13,7 +13,7 @@ import { BlindList } from './components/blind-list/blind-list'
 import { CustomisedTabBar } from './components/tab/tab'
 
 export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyProps, ref) => {
-  const { data, stakeDetails, onTablePress, paidPlayers, isAddOnAvailable } = props
+  const { data, stakeDetails, onTablePress, isAddOnAvailable } = props
   const store = useStores()
   const unsubscribe = useRef(null)
   const pokerMiniTourneyModalRef = useRef(null)
@@ -65,7 +65,7 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
 
         {/* FIXME: Add a blur background in TourneyHeader. */}
 
-        <TourneyHeader tourneyDetails={tourneyDetails} paidPlayers={paidPlayers} isAddOnAvailable={isAddOnAvailable}/>
+        <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable}/>
 
         <View style={styles.BottomContainer}>
           <CustomisedTabBar

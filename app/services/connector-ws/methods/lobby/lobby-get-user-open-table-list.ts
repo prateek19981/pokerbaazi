@@ -2,19 +2,21 @@ import { LobbyConnector } from '../../connector'
 
 function processUserOpenTableList(this: LobbyConnector, response: any) {
   const source = response.classObj
-  let openTableList = []
+  const openTableList = []
 
   if (source.tableDetails) {
-    openTableList = source.tableDetails.map(table => ({
-      id: this.getId('table', this.parseString(table.tableId)),
-      roomId: this.parseInt(table.tableId),
-      gameId: this.parseInt(table.gameId),
-      tourneyId: this.parseInt(table.tournamentId),
-      serverId: this.parseInt(table.serverId),
-      lobbyId: this.parseInt(table.lobbyId),
-      gameType: this.parseInt(table.gameType),
-      serverUrl: this.parseString(table.serverURL)
-    }))
+    source.tableDetails.forEach(table => {
+      table.maxPlayers <= 8 && openTableList.push({
+        id: this.getId('table', this.parseString(table.tableId)),
+        roomId: this.parseInt(table.tableId),
+        gameId: this.parseInt(table.gameId),
+        tourneyId: this.parseInt(table.tournamentId),
+        serverId: this.parseInt(table.serverId),
+        lobbyId: this.parseInt(table.lobbyId),
+        gameType: this.parseInt(table.gameType),
+        serverUrl: this.parseString(table.serverURL)
+      })
+    })
   }
 
   return openTableList
