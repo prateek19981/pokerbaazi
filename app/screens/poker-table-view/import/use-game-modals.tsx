@@ -52,7 +52,9 @@ export const useGameModals = function(table) {
     gameAddOn,
     tourneyBreakTimer,
     showBounty,
-    gameBountyDetails
+    gameBountyDetails,
+    showTourneyWinner,
+    gameTourneyWinnerDetails
   } = table
 
   const isTopupVisible = store.PokerTables.showTopup.isVisible
@@ -204,8 +206,8 @@ export const useGameModals = function(table) {
     addOnModal.current.hide()
   }).current
 
-  const showBountyModal = useRef((gameBountyDetails) => {
-    bountyModal.current.show(gameBountyDetails)
+  const showBountyModal = useRef((data) => {
+    bountyModal.current.show(data)
   }).current
 
   const hideBountyModal = useRef(() => {
@@ -305,6 +307,14 @@ export const useGameModals = function(table) {
       hideBountyModal()
     }
   }, [showBounty])
+
+  useEffect(() => {
+    if (showTourneyWinner) {
+      showBountyModal(gameTourneyWinnerDetails)
+    } else {
+      hideBountyModal()
+    }
+  }, [showTourneyWinner])
 
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current

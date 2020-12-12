@@ -227,6 +227,12 @@ const PokerTableMessagesModel = types.model({
   isAddOn: types.maybe(types.boolean)
 })
 
+const PokerTableTourneyWinnerModel = types.model({
+  rank: types.number,
+  amount: types.number,
+  isBounty: types.boolean,
+})
+
 const PokerTableTourneyBreakModel = types.model({
   isAddOn: types.boolean,
   message: types.string,
@@ -376,6 +382,9 @@ const pokerTableGameState = (self) => ({
   /** @param showBounty: {types.boolean} */
   showBounty: false,
 
+  /** @param showTourneyWinner: {types.boolean} */
+  showTourneyWinner: false,
+
   /** @param sitOutOptions: {PokerTableSitOutModel} */
   sitOutOptions: {},
 
@@ -481,6 +490,9 @@ const pokerTableGameState = (self) => ({
 
   /** @param gameTableMessagesDetails: {PokerTableMessagesModel} */
   gameTableMessagesDetails: {},
+
+  /** @param gameTourneyWinnerDetails: {PokerTableTourneyWinnerModel} */
+  gameTourneyWinnerDetails: {},
 
   /** @param gameReBuyDetails: {PokerTableReBuyDetails} */
   gameReBuyDetails: {},
@@ -618,7 +630,7 @@ const pokerTableModelHooks = (self) => ({
     delete self.connector
     destroy(self)
   }),
-  
+
 
 })
 
@@ -953,6 +965,10 @@ const pokerTableUpdateModal = (self) => ({
 
   setShowBounty: (value: boolean) => {
     if (value !== self.showBounty) self.showBounty = value
+  },
+
+  setShowTourneyWinner: (value: boolean) => {
+    if (value !== self.showTourneyWinner) self.showTourneyWinner = value
   },
 
   setHandHistory: () => {

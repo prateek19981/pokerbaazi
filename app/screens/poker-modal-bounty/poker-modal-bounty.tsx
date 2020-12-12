@@ -6,7 +6,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 import { SwipeModal } from '@components'
 import { SwipeModalProps } from '../../components/swipe-modal/swipe-modal.props'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, Device } from '@utils'
 
 const getUserWinnerImage = (place) => {
   switch (place) {
@@ -57,8 +57,13 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
 
     } else {
 
-      winnerImageRef.current.setNativeProps({ src: [{ uri: getUserWinnerImage(data.rank) }] })
-      winnerCardImageRef.current.setNativeProps({ src: [{ uri: getCardWinnerImage(data.rank) }] })
+      if (Device.isIOS) {
+        winnerImageRef.current.setNativeProps({ source: [Image.resolveAssetSource(getUserWinnerImage(data.rank))] })
+        winnerCardImageRef.current.setNativeProps({ source: [Image.resolveAssetSource(getCardWinnerImage(data.rank))] })
+      } else {
+        winnerImageRef.current.setNativeProps({ src: [Image.resolveAssetSource(getUserWinnerImage(data.rank))] })
+        winnerCardImageRef.current.setNativeProps({ src: [Image.resolveAssetSource(getCardWinnerImage(data.rank))] })
+      }
 
       winningAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })
 
@@ -76,6 +81,7 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
   const hide = useRef(() => {
     bountyModalRef.current && bountyModalRef.current.hide()
     table.setShowBounty(false)
+    table.setShowTourneyWinner(false)
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
