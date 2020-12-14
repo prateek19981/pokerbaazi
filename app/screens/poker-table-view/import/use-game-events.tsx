@@ -60,7 +60,8 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-spinner-timing-show') {
-      timerRef.current = play('timeEnding', (params.spinnerInfo.timerTime - 3) * 1000)
+      // timerRef.current = play('timeEnding', (params.spinnerInfo.timerTime - 3) * 1000)
+      timerRef.current = setTimeout(() => play('timeEnding'), (params.spinnerInfo.timerTime - 3) * 1000)
       blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
 
