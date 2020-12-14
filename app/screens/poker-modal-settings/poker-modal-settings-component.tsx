@@ -149,6 +149,7 @@ export const PokerModalSettingsComponent = memo(
     const saveModalSettings = async () => {
       const tableSettings = { listSwitchItems, preFlop: preFlopList.current, postFlop: postFlopList.current }
       await store.PokerTables.saveTableSettings(tableSettings)
+      await store.PokerTables.setTableSettings()
     }
 
     const _renderListItem = ({ item, index }) => {

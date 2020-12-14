@@ -14,7 +14,14 @@ const PokerModalsModel = types.model({
 const PokerTableSettingsModel = types.model({
   preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
   postFlopLabels: types.optional(types.array(types.number), [20, 50, 75]),
-  currentSettings: types.frozen()
+  currentSettings: types.frozen(),
+  backCardType: 'Classic',
+  backgroundType: 'Classic',
+  frontCardType: 'Classic',
+  sound: false,
+  autoMuck: false,
+  showBBDetails: false,
+  showHandStrength: false,
 })
 
 const pokerTableMainActions = (self) => ({
@@ -231,11 +238,37 @@ const pokerTableModalActions = self => ({
 
 const pokerTableSettingsActions = self => ({
 
-  saveTableSettings: flow(function*(tableSettings: any) {
+  saveTableSettings: (tableSettings: any) => {
     const { listSwitchItems, preFlop, postFlop } = tableSettings
     self.pokerTableSettings.preFlopLabels = preFlop.map(ele => Number(ele.value))
     self.pokerTableSettings.postFlopLabels = postFlop.map(ele => Number(ele.value))
     self.pokerTableSettings.currentSettings = tableSettings
+  },
+
+  setThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string) => {
+    self.pokerTableSettings.backCardType = backCardType
+    self.pokerTableSettings.backgroundType = backgroundType
+    self.pokerTableSettings.frontCardType = frontCardType
+  },
+
+  setData: (data: any) => {
+    data && Object.keys(data).forEach(key => { self.pokerTableSettings[key] = data[key] })
+  },
+
+  setTableSettings: flow(function*() {
+    const { autoMuck, showBBDetails, showHandStrength, sound, } = self.pokerTableSettings
+
+    const tableSetingsListener = (type, event, data) => {
+      if (event === 'lobby-table-settings') {
+        self.setData(data)
+      }
+    }
+
+    // Where should we remove this listener or it will be removed once poker-table-main unmounts.
+    self.env.lobbyConnector.on('connector', tableSetingsListener)
+
+    yield self.env.lobbyConnector.setTableSettings(autoMuck, showBBDetails, showHandStrength, sound)
+
   }),
 
 })

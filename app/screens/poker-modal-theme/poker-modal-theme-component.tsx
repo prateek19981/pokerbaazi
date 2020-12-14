@@ -1,7 +1,6 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-theme.styles'
-import { Storage } from '@utils'
 import { SwipeModal } from '@components'
 import { useStores } from '@models'
 
@@ -109,28 +108,30 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
     hide: themeModalRef.current.hide
   }))
 
-  const getValue = async () => {
-    const resultTheme = await Storage.load('themeItemsList', true)
-    setSelectedTheme(resultTheme ? resultTheme.findIndex(theme => theme.isActive) : 0)
+  const getValue = () => {
+    const { backgroundType, frontCardType, backCardType } = store.PokerTables.pokerTableSettings
 
-    const resultCard = await Storage.load('cardsItemsList', true)
-    setSelectedCards(resultCard ? resultCard.findIndex(card => card.isActive) : 0)
-
-    const resultCardBack = await Storage.load('cardBackItemsList', true)
-    setSelectedCardsBack(resultCardBack ? resultCardBack.findIndex(cardBack => cardBack.isActive) : 0)
+    setSelectedTheme(themeTabItems ? themeTabItems.findIndex(theme => theme.name === backgroundType) : 0)
+    setSelectedCards(cardsTabItems ? cardsTabItems.findIndex(card => card.name === frontCardType) : 0)
+    setSelectedCardsBack(cardBackTabItems ? cardBackTabItems.findIndex(cardBack => cardBack.name === backCardType) : 0)
   }
 
   const applyTheme = async () => {
-    await Storage.save('themeItemsList', themeItemsList, true)
-    await Storage.save('cardsItemsList', cardsItemsList, true)
-    await Storage.save('cardBackItemsList', cardBackItemsList, true)
+    store.PokerTables.setThemeSettings(
+      themeItemsList[selectedThemeIndex.current].name,
+      cardsItemsList[selectedCardIndex.current].name,
+      cardBackItemsList[selectedCardBackIndex.current].name
+    )
+
     store.PokerTables.setShowThemeSettings(false)
   }
 
   const resetThemes = async () => {
-    await Storage.remove('themeItemsList', true)
-    await Storage.remove('cardsItemsList', true)
-    await Storage.remove('cardBackItemsList', true)
+    store.PokerTables.setThemeSettings(
+      themeItemsList[0].name,
+      cardsItemsList[0].name,
+      cardBackItemsList[0].name
+    )
 
     setSelectedTheme(0)
     setSelectedCards(0)
@@ -138,7 +139,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
   }
 
   useEffect(() => {
-    getValue().catch(error => console.error(error))
+    getValue()
   }, [])
 
   const renderTheme = () => {
@@ -247,6 +248,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
     updateTabActiveItems(0)
     return () => {}
   }, [])
+
   return (
     <SwipeModal
       ref={themeModalRef }
