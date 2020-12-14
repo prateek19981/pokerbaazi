@@ -29,7 +29,8 @@ export const styles = StyleSheet.create({
 
   ButtonContainer: {
     marginLeft: 16,
-    marginTop: 7,
+    marginVertical: 7,
+    // marginBottom: 8
   } as ViewStyle,
 
   ButtonBackground: {

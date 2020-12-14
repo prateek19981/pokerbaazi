@@ -33,7 +33,8 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = () => {
 
       <ScrollView>
         <TouchableOpacity activeOpacity={0.6}
-          style={styles.Content}>
+          style={styles.Content}
+          onPress={() => navigation.navigate('Referral')}>
           <View style={styles.LabelContainer}>
             <Icon name={'more-invite'} size={20} />
             <Text style={styles.Label}>Invite Friends, Earn Money</Text>

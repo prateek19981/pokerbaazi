@@ -260,8 +260,8 @@ export class Api {
    * Get Referral code data using axios
    */
 
-  static async getReferralTransactions(): Promise<Types.APIResult> {
-    return new GetReferralTransactions().invoke()
+  static async getReferralTransactions(params): Promise<Types.APIResult> {
+    return new GetReferralTransactions().invoke(params)
   }
 
   /**

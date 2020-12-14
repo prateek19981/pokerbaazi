@@ -14,8 +14,6 @@ import {
 import { styles } from './lobby-leaderboard.styles'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { convertNumberToCommasKLC, Device } from '@utils'
-
-// import { AllOffersList, MYOffersList } from './offer-components'
 import { NavigationContainer, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors, fonts } from '../../../app/theme'
@@ -29,6 +27,7 @@ import LeaderBoardOne from './assets/winner-one-icon.svg'
 import LeaderBoardTwo from './assets/winner-two-icon.svg'
 import LeaderBoardThree from './assets/winner-three-icon.svg'
 import { LeaderBoardGameType } from '../../models/leaderboard/constant'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -42,37 +41,38 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
   const couponRef = useRef(null)
   const rootStore = useStores()
 
-  const { fetchHeader, leaderboardHeader, leaderboarduserlist, fetchLeaderBoardUserLists } = rootStore.LeaderBoardStore
-
-  const headerList = leaderboardHeader.map((item, i) => {
-    if (i === 0) {
-      return {
-        ...item,
-        active: true,
-      }
-    } else
-      return {
-        ...item,
-        active: false,
-      }
-
-  })
-  const [header, setHeader] = useState(headerList)
+  const {
+    isLoading,
+    fetchHeader,
+    leaderboardHeader,
+    leaderboarduserlist = [],
+    fetchLeaderBoardUserLists,
+    currentUser,
+    setSelectedLeaderboardListIndex,
+    updateHeaderOnClick,
+    selectedIndex,
+  } = rootStore.LeaderBoardStore
 
   useEffect(() => {
     fetchHeader('leaderboard', LeaderBoardGameType.Tournament)
     fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament, '1')
-
   }, [])
+
+  console.log('lobby current user', currentUser.username)
 
   const keyboardHandler = () => {
     Keyboard.dismiss()
   }
 
-  const renderItem = useCallback(item => {
+  const onPressSelected = (index) => {
+    setSelectedLeaderboardListIndex(index)
+    navigation.navigate('LeaderboardUserModal')
+  }
+
+  const renderItem = useCallback((item, index) => {
     return (
-      <TouchableOpacity style={styles.ItemContainer} onPress={() => navigation.navigate('LeaderboardUserModal')}>
-        {item.userName === 'MoneyMaker6' ? (
+      <TouchableOpacity style={styles.ItemContainer} onPress={() => onPressSelected(index)}>
+        {item.username === currentUser.username ? (
           <View style={styles.MRB12}>
             <Svg height={60} width={Device.screenWidth - 40}>
               <Defs>
@@ -89,14 +89,14 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                   <Text style={styles.LinearGradientText}>{item.rank}</Text>
                 </View>
                 <View style={styles.SecondItemRowContent}>
-                  <Text style={styles.LinearGradientText}>{item.userName || `${'User'} ${item.rank}`} </Text>
+                  <Text style={styles.LinearGradientText}>{item.username} </Text>
                 </View>
                 <View style={styles.ThirdItemRowContent}>
                   <Text style={styles.LinearGradientText}>{convertNumberToCommasKLC(4340, false, true)}</Text>
                 </View>
                 <View style={styles.FourthItemRowContent}>
                   <Image source={prizeIcon} style={styles.PrizeIcon} />
-                  <Text style={styles.LinearGradientText}>{convertNumberToCommasKLC(item.prize, true, true)}</Text>
+                  <Text style={styles.LinearGradientText}>{'\u20B9'} {convertNumberToCommasKLC(item.prize, true, false)}</Text>
                 </View>
               </View>
             </View>
@@ -107,15 +107,15 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               <Text style={styles.TextParagraph}>{item.rank}</Text>
             </View>
             <View style={styles.SecondItemRowContent}>
-              <Text style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank}`} </Text>
+              <Text style={styles.TextPrimary}>{item.username} </Text>
             </View>
             <View style={styles.ThirdItemRowContent}>
 
-              <Text style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(4340, false, true)}</Text>
+              <Text style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(item.points, false, true)}</Text>
             </View>
             <View style={styles.FourthItemRowContent}>
               <Image source={prizeIcon} style={styles.PrizeIcon} />
-              <Text style={styles.TextPrimaryLevel}>{'\u20B9'}{convertNumberToCommasKLC(item.prize, true, true)}</Text>
+              <Text style={styles.TextPrimaryLevel}>{'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}</Text>
             </View>
           </CardView>
         )}
@@ -124,100 +124,95 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
   }, [])
 
   return (
-    <View style={styles.Container}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
 
       <ScreenHeader title={'Leaderboards'} />
+      { isLoading ? <LoadProgress/> : (
+        <>
+          <View>
+            <ScrollView
+              horizontal={true}
+              overScrollMode={'always'}
+              showsHorizontalScrollIndicator={false}
+            >
+              {leaderboardHeader ? leaderboardHeader.map((item, i) => {
+                return (
+                  <TouchableOpacity onPress={() => {
+                    updateHeaderOnClick(i)
+                    fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament, `${item.id}`)
+                  }} key={i} style={i === selectedIndex ? styles.ActiveTournamentFilterView : styles.TournamentFilterView}>
+                    <Text style={i === selectedIndex ? styles.ActiveTournamentFilterText : styles.TournamentFilterText}>{item.name}</Text>
+                  </TouchableOpacity>
+                )
 
-      <View>
-        <ScrollView
-          horizontal={true}
-          overScrollMode={'always'}
-          showsHorizontalScrollIndicator={false}
-        >
-          {header ? header.map((item, i) => {
-            return (
-              <TouchableOpacity onPress={() => {
-                const result = header.map((item, index) => {
-                  if (index === i) {
-                    return {
-                      ...item, active: true,
-                    }
-                  } else {
-                    return { ...item, active: false }
-                  }
-                })
-                setHeader(result)
-                fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament, `${item.id}`)
-              }} key={i} style={item.active ? styles.ActiveTournamentFilterView : styles.TournamentFilterView}>
-                <Text style={item.active ? styles.ActiveTournamentFilterText : styles.TournamentFilterText}>{item.name}</Text>
-              </TouchableOpacity>
-            )
+              }) : null}
+            </ScrollView>
+          </View>
+          <View style={styles.WinnerTopContainer}>
+            <View style={styles.TopWinnerView}>
+              <View style={styles.BadgeInnerView}>
+                <Text style={styles.WinnerName}>Baazigar21</Text>
+                <View style={styles.BadgeView}>
+                  <LeaderBoardTwo style={styles.Badge} />
+                  <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC('150000', true, false)}</Text>
+                  <Text style={styles.Points}>{convertNumberToCommasKLC('7560', false, true)}</Text>
+                  <Text style={styles.PointsText}>Points </Text>
+                </View>
+              </View>
+              <View style={styles.BadgeTopWinner}>
+                <Text style={styles.WinnerName}>Baazigar21</Text>
+                <View style={styles.BadgeView}>
+                  <LeaderBoardOne style={styles.Badge} />
+                  <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC('150000', true, false)}</Text>
+                  <Text style={styles.Points}>{convertNumberToCommasKLC('7560', false, true)}</Text>
+                  <Text style={styles.PointsText}>Points </Text>
+                </View>
 
-          }) : null}
-        </ScrollView>
-      </View>
-      <View style={styles.WinnerTopContainer}>
-        <View style={styles.TopWinnerView}>
-          <View style={styles.BadgeInnerView}>
-            <Text style={styles.WinnerName}>Bluffinduc33</Text>
-            <View style={styles.BadgeView}>
-              <LeaderBoardTwo style={styles.Badge} />
-              <Text style={styles.PrizeText}>{'\u20B9'} 1.25L </Text>
-              <Text style={styles.Points}>6,850</Text>
-              <Text style={styles.PointsText}>Points </Text>
+              </View>
+              <View style={styles.BadgeInnerView}>
+                <Text style={styles.WinnerName}>Baazigar21</Text>
+                <View style={styles.BadgeView}>
+                  <LeaderBoardThree style={styles.Badge} />
+                  <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC('150000', true, false)}</Text>
+                  <Text style={styles.Points}>{convertNumberToCommasKLC('7560', false, true)}</Text>
+                  <Text style={styles.PointsText}>Points</Text>
+                </View>
+              </View>
             </View>
-          </View>
-          <View style={styles.BadgeTopWinner}>
-            <Text style={styles.WinnerName}>Baazigar21</Text>
-            <View style={styles.BadgeView}>
-              <LeaderBoardOne style={styles.Badge} />
-              <Text style={styles.PrizeText}>{'\u20B9'}1.5L </Text>
-              <Text style={styles.Points}>7,560</Text>
-              <Text style={styles.PointsText}>Points </Text>
-            </View>
 
           </View>
-          <View style={styles.BadgeInnerView}>
-            <Text style={styles.WinnerName}>QueensBoulevard</Text>
-            <View style={styles.BadgeView}>
-              <LeaderBoardThree style={styles.Badge} />
-              <Text style={styles.PrizeText}>{'\u20B9'}1L </Text>
-              <Text style={styles.Points}>5,600</Text>
-              <Text style={styles.PointsText}>Points</Text>
-            </View>
-          </View>
-        </View>
 
-      </View>
-
-      <View style={{ flex: 1 }}>
-        <View style={styles.HeaderContentContainer}>
-          <View style={styles.RankContainer}>
-            <Text style={styles.TextCaption}>Rank</Text>
-          </View>
-          <View style={styles.RankContainer}>
-            <Text style={styles.TextCaption}>Player</Text>
-          </View>
-          <View style={styles.RankContainer}>
-            <Text style={styles.TextCaption}>Points</Text>
-          </View>
-          <View style={styles.RankContainer}>
-            <Text style={styles.TextCaption}>Prize</Text>
-          </View>
-        </View>
-        <FlatList
-          data={leaderboarduserlist.slice()}
-          // ListHeaderComponent={renderHeader}
-          renderItem={({ item }) => renderItem(item)}
-          keyExtractor={item => String(item.rank * Math.random())}
-          contentContainerStyle={styles.FlatListContentContainer}
-          ListEmptyComponent={
-            <View style={styles.EmptyList}>
-              <Text style={styles.TextPrimaryBlack}>There is no entries</Text>
+          <View style={{ flex: 1 }}>
+            <View style={styles.HeaderContentContainer}>
+              <View style={styles.RankContainer}>
+                <Text style={styles.TextCaption}>Rank</Text>
+              </View>
+              <View style={styles.RankContainer}>
+                <Text style={styles.TextCaption}>Player</Text>
+              </View>
+              <View style={styles.RankContainer}>
+                <Text style={styles.TextCaption}>Points</Text>
+              </View>
+              <View style={styles.RankContainer}>
+                <Text style={styles.TextCaption}>Prize</Text>
+              </View>
             </View>
-          }
-        />
-      </View>
-    </View>
+            <FlatList
+              data={leaderboarduserlist.slice()}
+              onRefresh={() => { fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament, '1') }}
+              refreshing={isLoading}
+              // ListHeaderComponent={renderHeader}
+              renderItem={({ item, index }) => renderItem(item, index)}
+              keyExtractor={item => String(item.rank * Math.random())}
+              contentContainerStyle={styles.FlatListContentContainer}
+              ListEmptyComponent={
+                <View style={styles.EmptyList}>
+                  <Text style={styles.TextPrimaryBlack}>There is no entries</Text>
+                </View>
+              }
+            />
+          </View>
+        </>)}
+    </SafeAreaView>
   )
 })

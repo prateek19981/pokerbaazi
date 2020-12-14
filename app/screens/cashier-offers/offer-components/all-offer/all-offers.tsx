@@ -9,6 +9,7 @@ import { CardView, IconHeader, LoadProgress } from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { Button, Tooltip } from 'react-native-elements'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
+import moment from 'moment'
 
 export interface AllOffersScreenProps {
 
@@ -16,7 +17,7 @@ export interface AllOffersScreenProps {
 
 const customProps = {
   dropDownHeight: 70,
-  dropDownWidth: 160,
+  dropDownWidth: 140,
 }
 
 export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = observer(() => {
@@ -24,7 +25,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   const rootStore = useStores()
   const isFocused = useIsFocused()
   const { updateAppliedDepositCode } = rootStore.PaymentStore
-  const { getPromoCodes, promoCards, isAllPromoCodesLoading } = rootStore.PromoCardStore
+  const { getPromoCodes, promoCards, isPromoCodesLoading } = rootStore.PromoCardStore
   // const [applied, isapplied] = useState<boolean>(false)
 
   useEffect(() => {
@@ -46,17 +47,15 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
     const renderPopover = () =>
       item.isApplied === true || item.isExpired === true ? null : (
         <View style={styles.DropDownContentContainer}>
-          <View style={styles.DropDownItem}>
+          <View style={styles.DropDownItem1}>
             <Text style={styles.DropDownText1}>Min Deposit</Text>
-            <Text style={styles.DropDownText2}>{item.minDeposit}</Text>
-          </View>
-          <View style={styles.DropDownItem}>
             <Text style={styles.DropDownText1}>Coins Criteria</Text>
-            <Text style={styles.DropDownText2}>{item.coinCriteria}</Text>
-          </View>
-          <View style={styles.DropDownItem}>
             <Text style={styles.DropDownText1}>Expiry</Text>
-            <Text style={styles.DropDownText2}>{item.expireOn}</Text>
+          </View>
+          <View style={styles.DropDownItem3}>
+            <Text style={styles.DropDownText2}>{'\u20B9'}{item.minDeposit}</Text>
+            <Text style={styles.DropDownText2}>{item.coinCriteria}</Text>
+            <Text style={styles.DropDownText2}>{moment(item.expireOn).format('Do MMM, h A')}</Text>
           </View>
         </View>
       )
@@ -69,7 +68,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
               <View
                 style={[
                   styles.RegistrationTextContainer,
-                  { backgroundColor: item.couponTag === 'FEATURED' ? colors.palette.blue04 : colors.palette.red45 },
+                  { backgroundColor: item.couponTag === 'FEATURED' ? colors.palette.blue01 : colors.palette.red45 },
                 ]}
               >
                 <Text
@@ -86,6 +85,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
               <Text style={styles.TextMinion}>{item.code}</Text>
               <Tooltip
                 pointerColor={colors.palette.white}
+                // withPointer={false}
                 containerStyle={styles.DropDownContainer}
                 backgroundColor={colors.palette.white}
                 overlayColor={colors.palette.transparent}
@@ -94,27 +94,25 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
                 width={customProps.dropDownWidth}
                 toggleOnPress={!(item.isApplied || item.isExpired)}
               >
-                <Icon name={'info-icon-big'} size={13} style={{ marginLeft: 6 }} />
+                <Icon name={'info-icon-big'} size={14} style={{ marginLeft: 6 }} color={colors.palette.greyA2} />
               </Tooltip>
             </View>
             <View style={styles.BonusDetail}>
-              <View style={{ width: '65%', marginRight: '5%', paddingLeft: '2%' }}>
+              <View style={{ flex: 1, marginRight: 5, paddingLeft: 14 }}>
                 <Text style={styles.BonusDetailText}>{item.description}</Text>
               </View>
-              <View style={{ width: '30%' }}>
+              <View style={{ flex: 1, alignItems: 'flex-end' }}>
                 <Button
                   title={item.isApplied === true ? 'APPLIED' : 'APPLY'}
                   type={'outline'}
                   titleStyle={{
-                    fontFamily: fonts.medium,
+                    ...styles.ApplyButtonText,
                     color: item.isApplied ? colors.palette.green0F : colors.palette.black00,
                   }}
                   buttonStyle={{
-                    marginRight: '7%',
+                    ...styles.ApplyButton,
                     borderColor: item.isApplied ? colors.palette.green0F : colors.palette.black00,
-                    borderRadius: 4,
                   }}
-
                   onPress={() => applyForCoupan(item.code)}
                 />
               </View>
@@ -127,11 +125,16 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
 
   return (
     <View style={styles.Container}>
-      {isAllPromoCodesLoading ? (
-        <LoadProgress visible={true} />
+      {isPromoCodesLoading ? (
+        <LoadProgress />
       ) : (
         <FlatList
           // data={tableList.slice()}
+          onRefresh={() => {
+            getPromoCodes('All Offers', 'other_offers')
+          }
+          }
+          refreshing={isPromoCodesLoading}
           data={promoCards}
           renderItem={({ item, index }) => renderItem(item, index)}
           keyExtractor={(item, index) => String(index)}

@@ -32,14 +32,24 @@ const LeaderBoardUserListTypes = types
 
 const LeaderBoardHeader = types
   .model('LeaderBoard', {
+    selectedIndex: types.number,
     leaderboardHeader: types.array(LeaderBoardHeaderTypes),
     leaderboarduserlist: types.array(LeaderBoardUserListTypes),
+    currentUser: LeaderBoardUserListTypes,
+    selectedLeaderboardListIndex: types.number,
   })
   .views((self) => ({}))
+  .volatile(() => ({
+    isLoading: false,
+  }))
   .actions((self) => {
 
     const updateHeaderData = (data) => {
       self.leaderboardHeader = data
+    }
+
+    const updateHeaderOnClick = (currentIndex) => {
+      self.selectedIndex = currentIndex
     }
 
     const updateLeaderBoardUsers = (data) => {
@@ -48,6 +58,11 @@ const LeaderBoardHeader = types
     }
 
     const updateLeaderBoardCurrentUser = (data) => {
+      self.currentUser = data
+    }
+
+    const setSelectedLeaderboardListIndex = (index) => {
+      self.selectedLeaderboardListIndex = index
     }
 
     const fetchHeader = flow(function* (screenId: string, gameType: LeaderBoardGameType) {
@@ -72,7 +87,9 @@ const LeaderBoardHeader = types
         { key: 'lb_id', value: id },
       ]
       try {
+        self.isLoading = true
         const { msg } = yield Api.getLeaderBoardUsers(params)
+        self.isLoading = false
         const { userList, currentUserData } = msg
         updateLeaderBoardUsers(userList)
         updateLeaderBoardCurrentUser(currentUserData)
@@ -81,7 +98,7 @@ const LeaderBoardHeader = types
       }
     })
 
-    return { fetchHeader, fetchLeaderBoardUserLists }
+    return { fetchHeader, fetchLeaderBoardUserLists, updateHeaderOnClick, setSelectedLeaderboardListIndex }
 
   })
 

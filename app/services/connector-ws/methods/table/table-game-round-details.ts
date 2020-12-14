@@ -71,7 +71,7 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
     const cardsRit = dealerCardsRit ? getFormattedCards.call(this, this.parseString(dealerCardsRit)) : []
     result.openCards = cards.length === 5
       ? cards.concat(cardsRit.map(card => cards.includes(card) ? null : card))
-      : cards;
+      : cards
   }
 
   result.timestamp = source.timestamp

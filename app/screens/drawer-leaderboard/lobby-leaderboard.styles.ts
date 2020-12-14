@@ -7,7 +7,8 @@ const width = Device.screenWidth
 export const styles = StyleSheet.create({
 
   Container: {
-    flexGrow: 1,
+    flex: 1,
+    backgroundColor: colors.palette.greyF2,
   },
 
   HeaderContentContainer: {
@@ -226,7 +227,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   WinnerTopContainer: {
-    flex: 0.7
+    flex: 0.7,
+    alignContent: 'center'
   } as ViewStyle,
 
 })

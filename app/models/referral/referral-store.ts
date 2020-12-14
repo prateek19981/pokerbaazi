@@ -10,12 +10,16 @@ const ReferralCodeTypes = types
     referalCode: types.string,
     friendsInvited: types.number,
     rackbackEarned: types.number,
+    moreToEarn: types.number,
   })
 
 const ReferralListTypes = types
   .model('ReferralListTypes', {
     referralName: types.string,
     totalMoneyEarned: types.number,
+    fTD: types.number,
+    kycStatus: types.string,
+    totalDeposit: types.number,
   })
 
 const ReferralTransactionTypes = types
@@ -28,11 +32,14 @@ const ReferralTransactionTypes = types
 
 const Referral = types
   .model('Referral', {
-    referralCode: types.maybe(ReferralCodeTypes),
+    referralCode: ReferralCodeTypes,
     referralTransacion: types.array(ReferralTransactionTypes),
     referralList: types.array(ReferralListTypes),
   })
-  .views((self) => ({}))
+  // .views((self) => ({}))
+  .volatile(() => ({
+    isLoading: false,
+  }))
   .actions((self) => {
 
     const updateReferralCodeData = (data) => {
@@ -54,17 +61,26 @@ const Referral = types
 
     const fetchReferralCode = flow(function* (screenId: string) {
       try {
+        self.isLoading = true
         const { msg } = yield Api.getReferralCode()
         const { referralCodeData } = msg
+        self.isLoading = false
         updateReferralCodeData(referralCodeData)
       } catch (e) {
+        self.isLoading = false
         console.log(e)
       }
     })
 
-    const fetchReferralTransaction = flow(function* (screenId: string) {
+    const fetchReferralTransaction = flow(function* (screenId: string, tranxPeriod?: string) {
+      console.log('tranxperiod', tranxPeriod)
+      const params = [
+        { key: 'txn_period', value: tranxPeriod },
+      ]
       try {
-        const { msg } = yield Api.getReferralTransactions()
+        self.isLoading = true
+        const { msg } = yield Api.getReferralTransactions(params)
+        self.isLoading = false
         const { referralTransaction } = msg
         updateReferralTransactionData(referralTransaction)
       } catch (e) {
@@ -74,7 +90,9 @@ const Referral = types
 
     const fetchReferralList = flow(function* (screenId: string) {
       try {
+        self.isLoading = true
         const { msg } = yield Api.getReferralList()
+        self.isLoading = false
         const { referralList } = msg
         updateReferralListData(referralList)
       } catch (e) {

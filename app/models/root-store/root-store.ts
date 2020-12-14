@@ -46,6 +46,7 @@ import { WithdrawData } from '../withdraw/withdraw-data'
 import ToasterStore from '../toaster/toaster-store'
 import ChangePasswordModel from '../change-password/change-password'
 import { ChangePasswordData } from '../change-password/change-password-data'
+import { ReferralData } from '../referral/referral-data'
 import UserNotificationsModel from '../user-notifications/user-notifications'
 import { UserNotificationsData } from '../user-notifications/user-notifications-data'
 
@@ -66,7 +67,7 @@ const rootStoreProps = {
   UserStore: types.optional(UserModel, UserStoreData),
   WalletTransactionStore: types.optional(WalletTransactionModel, WalletTransactionStoreData),
   LeaderBoardStore: types.optional(LeaderBoardModel, LeaderBoardStoreData),
-  ReferralStore: types.optional(ReferralModel, {}),
+  ReferralStore: types.optional(ReferralModel, ReferralData),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   AuthDetails: types.optional(AuthStoreModel, {}),
   PokerTables: types.optional(PokerTableMainModel, {}),

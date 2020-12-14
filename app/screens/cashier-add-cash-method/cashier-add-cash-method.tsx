@@ -51,14 +51,14 @@ const AddCardTypes = [{ img: VISA }, { img: MASTER }, { img: AMAX }]
 const AddedCards = [
   { img: VISA, cardNumber: '5244 XXXX XXXX 8007' },
   { img: MASTER, cardNumber: '5244 XXXX XXXX 8008' },
-  { img: AMAX, cardNumber: '5244 XXXX XXXX 8009' }
+  { img: AMAX, cardNumber: '5244 XXXX XXXX 8009' },
 ]
 const InternetBanking = [
   { img: AXIS, name: 'AXIS' },
   { img: ICICI, name: 'ICICI' },
   { img: HDFC, name: 'HDFC' },
   { img: SBI, name: 'SBI' },
-  { img: YES, name: 'YES' }
+  { img: YES, name: 'YES' },
 ]
 const MoreOptions = [
   { img: UPI, name: 'UPI' },
@@ -68,7 +68,7 @@ const MoreOptions = [
 ]
 const PayMethod = [
   [VISA_METHOD, MASTER_METHOD, RUPAY_METHOD, AMEX_METHOD],
-  [PAYTM_METHOND, GPAY_METHOD, CASH_FREE_METHOD, PAY_U_METHOD]
+  [PAYTM_METHOND, GPAY_METHOD, CASH_FREE_METHOD, PAY_U_METHOD],
 ]
 
 export interface CashierAddCashMethodProps {}
@@ -87,7 +87,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         </View>
         <Text style={styles.SectionTitleText}>SAVED CARDS</Text>
         <View style={styles.SaveCardSectionContainer}>
-          <AddedCard cards={AddedCards}/>
+          <AddedCard cards={AddedCards} />
           <TouchableOpacity
             onPress={() => { navigation.navigate('CashierAddCard') }}
             style={styles.AddNewCardContainer}
@@ -138,7 +138,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             return (
               <View key={`option-${index}`} style={styles.MoreOptionWraper}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                  <View style={styles.OptionWrapper}>{SVG ? <SVG/> : <Image source={img} />}</View>
+                  <View style={styles.OptionWrapper}>{SVG ? <SVG /> : <Image source={img} />}</View>
                   {name && <Text style={styles.MoreOptionText}>{name}</Text>}
                 </View>
                 {arrow}
@@ -151,7 +151,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             return (
               <View key={`method-${index}`} style={styles.MethodRowWrapper}>
                 {row.map((img, index) => {
-                  return <View key={`method-img-${index}`} style={styles.MethodImageWrapper}><Image source={img} /></View>
+                  return <View key={`method-img-${index}`}
+                    style={styles.MethodImageWrapper}><Image source={img} /></View>
                 })}
               </View>
             )
@@ -184,10 +185,10 @@ const AddedCard = ({ cards }) => {
                   {
                     backgroundColor: colors.palette[card.cardNumber === selectedCard ? 'green22' : 'white'],
                     borderColor: colors.palette[card.cardNumber === selectedCard ? 'green22' : 'greyBB'],
-                  }
+                  },
                 ]}
               >
-                {card.cardNumber === selectedCard ? <RadioButtonCheck/> : <View/>}
+                {card.cardNumber === selectedCard ? <RadioButtonCheck /> : <View />}
               </TouchableHighlight>
             </View>
             <AnimatedCVVInputBox shouldShow={card.cardNumber === selectedCard} />
@@ -214,10 +215,10 @@ const AnimatedCVVInputBox = ({ shouldShow }) => {
     <Animated.View style={[
       styles.AddedCardCVVContainer,
       { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 50] }) },
-      { opacity: animatedValue }
+      { opacity: animatedValue },
     ]}>
       <View style={styles.CVVTextContainer}>
-        <TextInput placeholder={'CVV'} style={styles.CVVText}/>
+        <TextInput placeholder={'CVV'} style={styles.CVVText} />
       </View>
       <TouchableOpacity style={styles.PayButton}>
         <Text style={styles.PayButtonText}>PAY</Text>

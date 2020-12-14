@@ -3,12 +3,9 @@ import { Animated, Easing, InteractionManager, Text, TouchableOpacity, View } fr
 import { Input } from 'react-native-elements'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
-
 import { colors, Icon } from '@theme'
-
 import { BetterInputProps } from './better-input.props'
 import { styles } from './better-input.styles'
-
 export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef((props, ref) => {
   const {
     autoFocus = false,
@@ -27,21 +24,19 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     placeholderY = 15,
     setValue = '',
     defaultValue,
+    isAnimationRequired = true,
     ...rest
   } = props
-
   const isValue = !!trim(value)
   const amountRef = useRef(null)
   const [isFocused, setFocused] = useState(!!autoFocus)
   const [secureEntry, setSecureEntry] = useState(secureTextEntry)
   const animatedValue = useRef(new Animated.Value(isFocused ? 1 : 0)).current
-
   const animatedConfig = {
     duration: 100,
     easing: Easing.ease,
     useNativeDriver: true,
   }
-
   const onChangeFocus = (value) => {
     if (!isValue) {
       Animated.timing(animatedValue, {
@@ -54,7 +49,6 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       setFocused(value)
     }
   }
-
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       if (autoFocus) {
@@ -63,7 +57,6 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     })
     return () => task.cancel()
   }, [autoFocus])
-
   useEffect(() => {
     if (isValue) {
       Animated.timing(animatedValue, {
@@ -72,7 +65,6 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       }).start()
     }
   }, [animatedConfig, animatedValue, isValue, value])
-
   useEffect(() => {
     animatedValue.setValue(1)
     if (defaultValue) {
@@ -80,15 +72,12 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       setValue(defaultValue)
     }
   }, [animatedValue, defaultValue, setValue])
-
   const handleFocus = () => {
     onChangeFocus(true)
   }
-
   const handleBlur = () => {
     onChangeFocus(false)
   }
-
   const transformPlaceholderContainer = [
     {
       translateY: animatedValue.interpolate({
@@ -103,14 +92,11 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       }),
     },
   ]
-
   const titleOpacity = animatedValue.interpolate({
     inputRange: [0, 1],
     outputRange: [1, 0],
   })
-
   const color = isFocused ? colors.palette.blue4A : colors.palette.greyBF
-
   const renderRightIcon = () => {
     if (secureTextEntry) {
       return (
@@ -119,10 +105,8 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
         </TouchableOpacity>
       )
     }
-
     return rightIcon
   }
-
   const renderLeftIcon = () => {
     return (
       !!leftIcon && (
@@ -132,16 +116,23 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       )
     )
   }
-
+  let placeholderJSX
+  if (isAnimationRequired) {
+    placeholderJSX = <><Animated.Text style={[styles.InActiveTitleStyle, { opacity: titleOpacity, color }, placeholderStyle]}>
+      {placeholder}
+    </Animated.Text>
+    <Animated.Text style={[styles.ActiveTitleStyle, { opacity: animatedValue, color }, placeholderStyle]}>
+      {placeholder}
+    </Animated.Text></>
+  } else {
+    placeholderJSX = <><Animated.Text style={[styles.ActiveTitleStyle, { opacity: (isFocused || isValue) ? 0 : 1, color }, placeholderStyle]}>
+      {placeholder}
+    </Animated.Text></>
+  }
   return (
     <View style={[styles.Container, containerStyle]}>
-      <Animated.View style={[styles.PlaceholderContainer, { transform: transformPlaceholderContainer }]}>
-        <Animated.Text style={[styles.InActiveTitleStyle, { opacity: titleOpacity, color }, placeholderStyle]}>
-          {placeholder}
-        </Animated.Text>
-        <Animated.Text style={[styles.ActiveTitleStyle, { opacity: animatedValue, color }, placeholderStyle]}>
-          {placeholder}
-        </Animated.Text>
+      <Animated.View style={[styles.PlaceholderContainer, isAnimationRequired && { transform: transformPlaceholderContainer }]}>
+        {placeholderJSX}
       </Animated.View>
       <Input
         {...rest}

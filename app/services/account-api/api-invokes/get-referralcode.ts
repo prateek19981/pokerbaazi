@@ -31,7 +31,8 @@ export class GetReferralCode implements BaseApiHandler {
     const referralCodeData = {
       referalCode: data.referal_code,
       friendsInvited: data.friends_invited,
-      rackbackEarned: data.rackback_earned
+      rackbackEarned: data.rackback_earned,
+      moreToEarn: data.more_to_earn
     }
 
     return { referralCodeData }
