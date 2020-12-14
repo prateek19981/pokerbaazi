@@ -90,7 +90,7 @@ export const styles = StyleSheet.create({
     marginTop: 16,
     marginBottom: 16,
   } as ViewStyle,
-  
+
   ButtonItems: {
     flexDirection: 'row',
     marginLeft: 24,

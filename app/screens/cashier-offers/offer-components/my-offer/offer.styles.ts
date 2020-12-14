@@ -1,6 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
@@ -44,17 +43,18 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CouponCode: {
-    marginLeft: 6,
+    flex: 1,
+    marginLeft: 14,
     flexDirection: 'row',
     justifyContent: 'flex-start',
   } as ViewStyle,
 
   BonusDetail: {
+    flex: 1,
     marginTop: 18,
     flexDirection: 'row',
-    flexWrap: 'wrap',
     alignSelf: 'center',
-    justifyContent: 'space-around',
+    justifyContent: 'space-between',
   } as ViewStyle,
 
   BonusDetailText: {
@@ -125,36 +125,61 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   DropDownContainer: {
-    flex: 1,
+    borderRadius: 4,
     backgroundColor: colors.palette.white,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 0,
     },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 4.5,
+    zIndex: 1,
   } as ViewStyle,
 
-  DropDownContentContainer: {} as ViewStyle,
-
-  DropDownItem: {
+  DropDownContentContainer: {
     flexGrow: 1,
-    flexDirection: 'row',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  DropDownItem1: {
+    flexGrow: 1,
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  DropDownItem3: {
+    flexGrow: 1,
+    justifyContent: 'space-between',
+    marginLeft: 10,
   } as ViewStyle,
 
   DropDownText1: {
     fontSize: 8,
     fontFamily: fonts.regular,
     color: colors.palette.grey83,
-    width: 50,
   } as TextStyle,
 
   DropDownText2: {
     fontSize: 10,
     fontFamily: fonts.regular,
     color: colors.palette.black38,
-    marginLeft: 16,
   } as TextStyle,
+
+  ApplyButtonText: {
+    fontSize: 14,
+    textAlign: 'center',
+    lineHeight: 17,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  ApplyButton: {
+    padding: 5,
+    height: 30,
+    width: 86,
+    marginRight: 7,
+    marginBottom: 19,
+    borderWidth: 1,
+    borderRadius: 4,
+  } as ViewStyle,
 })

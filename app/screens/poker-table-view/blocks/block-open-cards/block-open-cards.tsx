@@ -211,7 +211,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           default:
             return rit ? x.firstCard : card.interpolate({
               inputRange: [0, 0.65],
-              outputRange: [ x.initial, x.firstCard],
+              outputRange: [x.initial, x.firstCard],
               extrapolate: 'clamp',
             })
         }
@@ -396,7 +396,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         items,
       }
     }, [])
-    
+
     /* Api
     ------------------------------ */
     const open = useCallback((time, newCards) => {

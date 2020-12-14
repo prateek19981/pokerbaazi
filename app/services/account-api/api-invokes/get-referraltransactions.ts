@@ -9,9 +9,10 @@ export class GetReferralTransactions implements BaseApiHandler {
    * Function to invoke GET API to fetch step progress
    * @param params
    */
-  async invoke(): Promise<APIResult> {
+  async invoke(params: []): Promise<APIResult> {
+    const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(
-      API_PATH.RETRIEVE_REFERRALTRANSACTON,
+      `${API_PATH.RETRIEVE_REFERRALTRANSACTON}?${queryString}`,
       API_ENDPOINTS.PB_API_ENDPOINT,
       this.transformResponse,
     )
@@ -33,7 +34,7 @@ export class GetReferralTransactions implements BaseApiHandler {
         referralName: item.referral_name,
         bonusType: item.bonus_type,
         bonusAmount: item.bonus_amount,
-        date: item.date
+        date: item.date,
       }
     })
 

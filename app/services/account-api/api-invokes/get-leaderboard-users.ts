@@ -48,6 +48,8 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
       prize: currentUser.prize,
     }
 
+    console.log('current user data', currentUserData)
+
     const userList = users.map(item => {
       return {
         rank: item.rank,

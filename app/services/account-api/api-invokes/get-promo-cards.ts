@@ -14,8 +14,9 @@ export class GetPromoCards implements BaseApiHandler {
    */
   async invoke(payload: any): Promise<DefaultResult> {
     const { withAuth, params } = payload
+    const queryString = getQueryString(params)
     const response = await ApiService.getInstance().get(
-      API_PATH.RETRIEVE_DEPOSIT_CODE,
+      `${API_PATH.RETRIEVE_DEPOSIT_CODE}?${queryString}`,
       API_ENDPOINTS.PB_API_ENDPOINT,
       this.transformResponse,
       (data, headers) => this.transformRequest(data, headers, withAuth),

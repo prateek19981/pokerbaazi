@@ -30,7 +30,10 @@ export class GetReferralList implements BaseApiHandler {
     const referralList = data.map(item => {
       return {
         referralName: item.referral_name,
-        totalMoneyEarned: item.total_money_earned
+        totalMoneyEarned: item.total_money_earned,
+        fTD: item.ftd,
+        kycStatus: item.kyc_status,
+        totalDeposit: item.total_deposit,
       }
     })
 

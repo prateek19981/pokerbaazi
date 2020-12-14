@@ -631,7 +631,6 @@ const pokerTableModelHooks = (self) => ({
     destroy(self)
   }),
 
-
 })
 
 const pokerTableEventQueue = (self) => ({

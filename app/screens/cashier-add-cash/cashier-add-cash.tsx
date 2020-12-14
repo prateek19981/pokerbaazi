@@ -125,10 +125,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }
 
   const goToOffers = () => {
-    navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/promotions',
-      title: 'Offers & Promotions',
-    })
+    navigation.navigate('CashierOffers')
   }
 
   const offersAndPromotionsCard = () => {

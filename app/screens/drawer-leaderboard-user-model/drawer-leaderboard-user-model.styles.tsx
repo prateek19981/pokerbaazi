@@ -15,8 +15,8 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     margin: 0,
-    backgroundColor: colors.palette.transparent,
-    zIndex: 3,
+    backgroundColor: colors.palette.greyF2,
+    // justifyContent: 'flex-end',
   } as ViewStyle,
 
   TitleText: {
@@ -72,8 +72,7 @@ export const styles = StyleSheet.create({
     textAlign: 'left',
     fontFamily: fonts.medium,
     fontSize: 10,
-    lineHeight: 15,
-    marginLeft: 4
+    lineHeight: 15
   } as TextStyle,
 
   UserHistoryView: {
@@ -109,7 +108,7 @@ export const styles = StyleSheet.create({
   UserGameCareerContainter: {
     flex: 1,
     marginTop: 10,
-    marginBottom: 135
+    // marginBottom: 135
   } as ViewStyle,
 
   CareerMainView: {

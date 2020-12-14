@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './cashier-offers.styles'
 import { AllOffersList, MYOffersList } from './offer-components'
 import { NavigationContainer, useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -20,6 +21,7 @@ import { useStores } from '@models'
 import { types, getSnapshot } from 'mobx-state-tree'
 import { Details, Entries } from '../home-tourney-details/components'
 import { observer } from 'mobx-react-lite'
+import { Device } from '../../utils/device'
 
 const Tab = createMaterialTopTabNavigator()
 const BUTTON_ACTIVE_OPACITY = 0.6
@@ -97,56 +99,60 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   }
 
   return (
-    <View style={styles.Container}>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+      <View style={styles.Container}>
 
-      <ScreenHeader title={'Offers'} />
-      {/* Enter Coupon View */}
-      <View
-        style={styles.TopContainer}
-      >
-        <View style={styles.InputContainer}>
-          <BetterInput
-            placeholder={'Enter Coupon Code'}
-            containerStyle={{ flex: 1, borderBottom: 0 }}
-            isUnderline={false}
-            onChangeText={text => onChangeHandler(text)}
-            ref={couponRef}
-            value={coupanCode}
-            returnKeyType={'done'}
-            autoFocus={false}
-          />
-          <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
-            style={styles.ForgotPasswordView}
-            onPress={() => applyForCoupan()}
-          >
-            <Text style={styles.ApplyText}>APPLY</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-
-      <View style={styles.TabsContainer}>
-        <Tab.Navigator
-          initialLayout={styles.InitialLayout}
-          tabBarOptions={{
-            indicatorStyle: styles.IndicatorStyle,
-            showIcon: true,
-            activeTintColor: colors.palette.blue04,
-            inactiveTintColor: 'grey',
-            labelStyle: styles.LabelStyle,
-            pressColor: colors.palette.transparent,
-          }}
+        <ScreenHeader title={'Offers'} />
+        {/* Enter Coupon View */}
+        <View
+          style={styles.TopContainer}
         >
-          {tabs.map(({ ...el }) => (
-            <Tab.Screen
-              key={el.name}
-
-              {...el}
+          <View style={styles.InputContainer}>
+            <BetterInput
+              placeholder={'Enter Coupon Code'}
+              isAnimationRequired={false}
+              autoFocus={false}
+              // placeholderY={null}
+              containerStyle={{ flex: 1, borderBottom: 0 }}
+              isUnderline={false}
+              onChangeText={text => onChangeHandler(text)}
+              ref={couponRef}
+              value={coupanCode}
+              returnKeyType={'done'}
             />
-          ))}
-        </Tab.Navigator>
-      </View>
+            <TouchableOpacity
+              activeOpacity={BUTTON_ACTIVE_OPACITY}
+              style={styles.ForgotPasswordView}
+              onPress={() => applyForCoupan()}
+            >
+              <Text style={styles.ApplyText}>APPLY</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
 
-    </View>
+        <View style={styles.TabsContainer}>
+          <Tab.Navigator
+            initialLayout={styles.InitialLayout}
+            tabBarOptions={{
+              indicatorStyle: styles.IndicatorStyle,
+              // showIcon: true,
+              activeTintColor: colors.palette.blue04,
+              inactiveTintColor: colors.palette.grey9E,
+              labelStyle: styles.LabelStyle,
+              pressColor: colors.palette.transparent,
+            }}
+          >
+            {tabs.map(({ ...el }) => (
+              <Tab.Screen
+                key={el.name}
+
+                {...el}
+              />
+            ))}
+          </Tab.Navigator>
+        </View>
+
+      </View>
+    </SafeAreaView>
   )
 })
