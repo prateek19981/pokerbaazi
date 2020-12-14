@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState, useEffect } from 'react'
 import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
-import { Alert, AppState } from 'react-native'
+import { Alert, AppState, Vibration } from 'react-native'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 
 export const useGameEvents = (table, points, blocks) => {
@@ -9,17 +9,25 @@ export const useGameEvents = (table, points, blocks) => {
   const timerRef = useRef(null)
   const store = useStores()
 
-  const play = useCallback((sound: string, timeout = 0) => {
-    return setTimeout(async () => {
-      try {
-        if (table.isAudible && !store.isAppMinimized) {
-          // console.log('Playing sound: ', table.id, sound, table.isAudible)
-          await AudioPlayer.playSound(sound)
-        }
-      } catch (err) {
-        console.error('Cannot play sound: ', sound, err)
+  const play = useCallback(async (sound: string) => {
+    try {
+      if (table.isAudible && !store.isAppMinimized) {
+        // console.log('Playing sound: ', table.id, sound, table.isAudible)
+        await AudioPlayer.playSound(sound)
       }
-    }, timeout)
+    } catch (err) {
+      console.error('Cannot play sound: ', sound, err)
+    }
+  }, [table])
+
+  const vibrate = useCallback(() => {
+    try {
+      if (table.isAudible && !store.isAppMinimized) {
+        Vibration.vibrate()
+      }
+    } catch (err) {
+      console.error('Cannot vibrate: ', err)
+    }
   }, [table])
 
   const handleMain = useCallback((type, params) => {
@@ -60,8 +68,8 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-spinner-timing-show') {
-      // timerRef.current = play('timeEnding', (params.spinnerInfo.timerTime - 3) * 1000)
-      timerRef.current = setTimeout(() => play('timeEnding'), (params.spinnerInfo.timerTime - 3) * 1000)
+      timerRef.current = setTimeout(() => { play('timeEnding') }, (params.spinnerInfo.timerTime - 3) * 1000)
+      if (params.spinnerInfo.turnSeatId === table.userSeatId) vibrate()
       blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
 
