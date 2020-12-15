@@ -321,7 +321,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
   let tourneyBreakTimer = null
   let gameTableMessagesDetails: any = { }
 
-  if (this.parseInt(source.messageId) > 0 && this.isTourney) {
+  if (this.parseInt(source.messageId) > 0 && this.isTourney && this.parseInt(source.messageId) !== 301) {
     gameTableMessagesDetails = {
       id: this.parseInt(source.messageId),
       message: this.parseString(source.message),
@@ -361,7 +361,6 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameAutoDoubleReBuyAllowed: this.parseBool(source.doubleRebuyIn),
     gameAutoAddOnAllowed: this.parseBool(source.addon),
     gameReBuyAllowed: this.parseBool(source.rebuyIn),
-    // Add gameReBuyAllowed flag here
     gameNumberOfCards,
     showTableMessages,
     showTourneyBreak,

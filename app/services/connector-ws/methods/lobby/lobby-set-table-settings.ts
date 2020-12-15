@@ -14,8 +14,6 @@ function processTableSettings(this: LobbyConnector, response: any) {
     timestamp: source.timestamp
   }
 
-  console.log('gameState', JSON.stringify(gameState))
-
   this.fireDataEvent('lobby-table-settings', gameState)
 }
 

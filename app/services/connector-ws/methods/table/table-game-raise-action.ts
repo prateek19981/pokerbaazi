@@ -50,8 +50,9 @@ function processUserRaiseAction(this: TableConnector, response: any) {
 
   stopSpinner.timestamp = response.classObj.timestamp
 
-  // Data event
+  // Data events
   this.fireDataEvent('table-bet-chips', betChips)
+  this.fireDataEvent('table-update-pot', totalPot)
 
   // Animation events
   this.fireAnimationEvent('table-player-image-status', userStatus.turnInfo)

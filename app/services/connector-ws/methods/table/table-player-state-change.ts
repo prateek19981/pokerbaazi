@@ -14,17 +14,12 @@ function processPlayerStateChange(this: TableConnector, response: any) {
   if (this.parseInt(source.status) === 2) {
 
     result.state = 'disconnected'
-
-    // if (isCurrentUser) {
-    //   result.userState = result.state
-    // }
-
     result.timestamp = source.timestamp
 
+    // Data event
     this.fireDataEvent('table-user-disconnect', result)
 
     // Animation events
-
     this.fireAnimationEvent('table-player-image-status', result)
     this.fireAnimationEvent('table-player-badge-status', result)
 
@@ -34,18 +29,12 @@ function processPlayerStateChange(this: TableConnector, response: any) {
       result.state = 'sitOut'
 
       if (isCurrentUser) {
-        // result.userState = result.state
         result.isSitOut = true
         result.userInGame = this.isTourney
       }
 
     } else {
-
       result.state = 'none'
-      // if (isCurrentUser) {
-      //   result.userState = result.state
-      // }
-
     }
 
     result.timestamp = source.timestamp

@@ -180,7 +180,7 @@ export const PlayerInfo = memo(
     )
 
     const renderItem = ({ item, index }) => (
-      <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => emojiHandler(item.id, index)} onFocus={(e) => {}}>
+      <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => emojiHandler(item.id)}>
         <Image ref={ref => { lottiesRef[index] = ref }} style={styles.LottieIcon} source={item.image} />
       </TouchableOpacity>
     )

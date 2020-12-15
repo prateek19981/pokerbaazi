@@ -3,7 +3,6 @@ import { FlatList, Image, Text, TextInput, TouchableOpacity, View } from 'react-
 import * as Progress from 'react-native-progress'
 import { CardView, IconAvatar, LottieView, SwipeModal } from '@components'
 import { styles } from './poker-modal-player-details.styles'
-import Preset from './poker-modal-player-details.presets'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -76,7 +75,6 @@ export const PokerModalPlayerDetails: Component = observer(() => {
       playerInfoModalRef.current && playerInfoModalRef.current.show()
       notesInputModalRef.current && notesInputModalRef.current.hide()
       editNotesEnabled.current = false
-      // Preset.lottie.forEach((lottie, index) => lottiesRef[index].play())
     }
   }).current
 
@@ -113,13 +111,14 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     }
   }, [username])
 
-  const emojiHandler = useCallback(
-    async (emojiId, index) => {
-      hideModal()
-      await table.c.sendEmoji(emojiId)
-    },
-    [table],
-  )
+  const emojiHandler = useCallback(async (emojiId) => {
+    // Not able to access table.c inside for some reason, it shows table.c is undefined/null
+    // table.c.sendEmoji(emojiId)
+
+    hideModal()
+    await store.PokerTables.activeTable.c.sendEmoji(emojiId)
+
+  }, [store.PokerTables.activeTable])
 
   useEffect(() => {
     if (isVisible) {

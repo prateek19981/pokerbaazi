@@ -52,6 +52,7 @@ function processUserAllInAction(this: TableConnector, response: any) {
 
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
+  this.fireDataEvent('table-update-pot', totalPot)
 
   // Animation events
   this.fireAnimationEvent('table-player-image-status', userStatus.turnInfo)
