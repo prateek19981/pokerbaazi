@@ -1,9 +1,42 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, memo, useCallback, useEffect, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
 import images from './assets'
 import { styles } from './block-dealer.styles'
 import { AnimationDealerProps, AnimationDealerRef } from './block-dealer.props'
-import { useRequestAnimationFrames, isNumber, useAnimatedValue } from '@utils'
+import { isNumber } from '@utils'
+
+const useRequestAnimationFrames = () => {
+  const requests = useRef({}).current
+
+  useEffect(() => {
+    return () => {
+      const arrRequests = Object.keys(requests)
+
+      if (arrRequests.length) {
+        arrRequests.forEach(key => {
+          cancelAnimationFrame(requests[key])
+        })
+      }
+    }
+  }, [])
+
+  const clear = useCallback(name => {
+    if (requests[name]) {
+      cancelAnimationFrame(requests[name])
+      requests[name] = null
+    }
+
+  }, [])
+
+  const create = useCallback((name, cb) => {
+    requests[name] = requestAnimationFrame(cb)
+  }, [])
+
+  return {
+    clear,
+    create,
+  }
+}
 
 export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props: AnimationDealerProps, ref: Ref<AnimationDealerRef>) => {
   const {
@@ -15,7 +48,7 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
     onHideAnimationEnd,
   } = props
   const toggleRef = useRef(0)
-  const dealer = useAnimatedValue(0)
+  const dealer = useRef(new Animated.Value(0)).current
   const animationRequests = useRequestAnimationFrames()
 
   const opacitys = useMemo(() => {

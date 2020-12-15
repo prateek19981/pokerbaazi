@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { useCallback, useEffect, useRef, forwardRef } from 'react'
-import { Animated, Easing } from 'react-native'
+import { useCallback, useEffect, useRef } from 'react'
+import { Animated } from 'react-native'
 
 const {
   subtract,
@@ -77,58 +77,3 @@ export const easing = {
 const isUndefined = (val) => val === undefined
 const isNumber = (num) => typeof num === 'number'
 
-export const useRequestAnimationFrames = () => {
-  const requests = useRef({}).current
-
-  useEffect(() => {
-    return () => {
-      const arrRequests = Object.keys(requests)
-
-      if (arrRequests.length) {
-        arrRequests.forEach(key => {
-          cancelAnimationFrame(requests[key])
-        })
-      }
-    }
-  }, [])
-
-  const clear = useCallback(name => {
-    if (requests[name]) {
-      cancelAnimationFrame(requests[name])
-      requests[name] = null
-    }
-
-  }, [])
-
-  const create = useCallback((name, cb) => {
-    requests[name] = requestAnimationFrame(cb)
-  }, [])
-
-  return {
-    clear,
-    create,
-  }
-}
-
-export function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentClass<P, S>) {
-  return forwardRef<React.Component<P, S>, P>((props, ref) => {
-    class Wrapper extends React.Component<P, S> {
-      render() {
-        return <Component {...this.props} ref={ref} />
-      }
-    }
-
-    const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
-    // @ts-ignore
-    return <AnimatedWrapper {...props} />
-
-  })
-}
-
-export const useAnimatedValue = (initialValue): Animated.Value => {
-  const ref = useRef(null)
-  if (ref.current === null) {
-    ref.current = new Animated.Value(initialValue)
-  }
-  return ref.current
-}

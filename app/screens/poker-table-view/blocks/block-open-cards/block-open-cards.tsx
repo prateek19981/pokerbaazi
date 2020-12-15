@@ -2,6 +2,8 @@ import React, {
   forwardRef,
   memo,
   Ref,
+  useRef,
+  useEffect,
   useCallback,
   useImperativeHandle,
   useMemo,
@@ -26,6 +28,12 @@ const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev
   extrapolate: 'clamp',
 })
 
+const useAfterInteractions = () => {
+  const tasks = useRef([]).current
+  useEffect(() => () => tasks.forEach(task => task.cancel()), [])
+  return useCallback(cb => tasks.push(InteractionManager.runAfterInteractions(cb)), [])
+}
+
 export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
   forwardRef((props: OpenCardsProps, ref: Ref<OpenCardsRef>) => {
     const {
@@ -44,7 +52,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     } = props
 
     const [cards, setCards] = useState([])
-
+    const createAfterInteractions = useAfterInteractions()
     const metadata = useMemo(() => {
       const reset = new Animated.Value(0)
       const timeline = new Animated.Value(duration.OPEN_CARDS_START)
@@ -442,7 +450,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         ? duration.OPEN_CARDS_END_RIT
         : duration.OPEN_CARDS_END
 
-      InteractionManager.runAfterInteractions(() => {
+      createAfterInteractions(() => {
+        console.log('newCards')
         setCards(newCards)
       })
       newCards.slice(oldCardsLength).forEach((card, index) => {
@@ -516,7 +525,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         highlight.main.setValue(0)
         highlight.enabled.forEach(enabled => enabled.setValue(0))
         metadata.items.forEach(meta => meta.enabled.setValue(0))
-        InteractionManager.runAfterInteractions(() => setCards([]))
+        createAfterInteractions(() => setCards([]))
       }
       if (isNumber(time) && time < duration.OPEN_CARDS_RESET_END) {
         if (time) {

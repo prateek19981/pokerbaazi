@@ -198,6 +198,18 @@ const pokerTableModalProps = {
 
 const pokerTableModalActions = self => ({
 
+  hideAllModal: () => {
+    self.showPokerMenu.isVisible && self.setShowPokerMenu(false)
+    self.showTableSettings.isVisible && self.setShowTableSettings(false)
+    self.showThemeSettings.isVisible && self.setShowThemeSettings(false)
+    self.showOpponentModal.isVisible && self.setShowOpponentModal({ isVisible: false })
+    self.showGameStats.isVisible && self.setShowGameStats(false)
+    self.showMiniTourneyLobby.isVisible && self.setShowMiniTourneyLobby(false)
+    self.showHandHistory.isVisible && self.setShowHandHistory(false)
+    self.showChatDrawer.isVisible && self.setShowChatSidebar(false)
+    self.showBuyIn.isVisible && self.setShowBuyIn({ isVisible: false })
+  },
+
   setShowOpponentModal: (value) => {
     self.showOpponentModal.isVisible = value.isVisible
     if (value.isVisible) self.showOpponentModal.seatId = value.seatId

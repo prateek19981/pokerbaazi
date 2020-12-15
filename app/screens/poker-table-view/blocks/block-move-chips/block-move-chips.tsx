@@ -1,13 +1,11 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, InteractionManager, TextInput, Text } from 'react-native'
+import React, { forwardRef, useEffect, memo, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
+import { Animated, Easing, TextInput } from 'react-native'
 
 import {
   convertNumberToCommasKLC,
   Device,
   interpolate,
   isNumber,
-  createAnimatedComponentFrowardingRef,
-  useRequestAnimationFrames,
 } from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
 import { IconChip, IconChipTypes } from '@components'
@@ -50,6 +48,55 @@ const getChipType = index => {
       return IconChipTypes.Default
   }
 }
+
+function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentClass<P, S>) {
+  return forwardRef<React.Component<P, S>, P>((props, ref) => {
+    class Wrapper extends React.Component<P, S> {
+      render() {
+        return <Component {...this.props} ref={ref} />
+      }
+    }
+
+    const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
+    // @ts-ignore
+    return <AnimatedWrapper {...props} />
+
+  })
+}
+
+const useRequestAnimationFrames = () => {
+  const requests = useRef({}).current
+
+  useEffect(() => {
+    return () => {
+      const arrRequests = Object.keys(requests)
+
+      if (arrRequests.length) {
+        arrRequests.forEach(key => {
+          cancelAnimationFrame(requests[key])
+        })
+      }
+    }
+  }, [])
+
+  const clear = useCallback(name => {
+    if (requests[name]) {
+      cancelAnimationFrame(requests[name])
+      requests[name] = null
+    }
+
+  }, [])
+
+  const create = useCallback((name, cb) => {
+    requests[name] = requestAnimationFrame(cb)
+  }, [])
+
+  return {
+    clear,
+    create,
+  }
+}
+
 const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
 
 const Pot: React.FunctionComponent<any> = memo(

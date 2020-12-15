@@ -16,7 +16,6 @@ import { styles } from './screen-blocker.styles'
 import { ScreenBlockerProps } from './screen-blocker.props'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { useAnimatedValue } from '@utils'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
@@ -24,7 +23,7 @@ export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
 export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) => {
 
-  const { defaultVisible = true, message } = props
+  const { defaultVisible = true, onOpen, onClose, message } = props
 
   const blockerContainerRef = useRef(null)
   const blockerMessageRef = useRef(null)
@@ -38,7 +37,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   const show = useRef((duration = FADE_DURATION, message = 'Initializing...') => {
 
     return new Promise((resolve, reject) => {
-
+      !!onOpen && onOpen()
       blockerMessageRef.current.setNativeProps({ text: message })
 
       if (visibilityState.current)
@@ -67,7 +66,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   const hide = useRef((duration = FADE_DURATION) => {
 
     return new Promise((resolve, reject) => {
-
+      !!onClose && onClose()
       if (!visibilityState.current)
         resolve()
       else if (duration > 0) {

@@ -1,9 +1,9 @@
 import * as React from 'react'
-import { forwardRef, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
+import { forwardRef, memo, useEffect, useCallback, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Image, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { createAnimatedComponentFrowardingRef, convertNumberToCommasKLC, Device, hash, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import { convertNumberToCommasKLC, Device, hash } from '@utils'
 import AnimatedMath from 'react-native-animated-math'
 import images from './block-winner.images'
 
@@ -18,7 +18,55 @@ const uniq = (a, key) => {
   })
 }
 
+function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentClass<P, S>) {
+  return forwardRef<React.Component<P, S>, P>((props, ref) => {
+    class Wrapper extends React.Component<P, S> {
+      render() {
+        return <Component {...this.props} ref={ref} />
+      }
+    }
+
+    const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
+    // @ts-ignore
+    return <AnimatedWrapper {...props} />
+
+  })
+}
+
 const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
+
+const useRequestAnimationFrames = () => {
+  const requests = useRef({}).current
+
+  useEffect(() => {
+    return () => {
+      const arrRequests = Object.keys(requests)
+
+      if (arrRequests.length) {
+        arrRequests.forEach(key => {
+          cancelAnimationFrame(requests[key])
+        })
+      }
+    }
+  }, [])
+
+  const clear = useCallback(name => {
+    if (requests[name]) {
+      cancelAnimationFrame(requests[name])
+      requests[name] = null
+    }
+
+  }, [])
+
+  const create = useCallback((name, cb) => {
+    requests[name] = requestAnimationFrame(cb)
+  }, [])
+
+  return {
+    clear,
+    create,
+  }
+}
 
 const Winner: React.FunctionComponent<any> = memo(props => {
   const { duration, particleCount = DEFAULT_PARTICLE_COUNT, abort, visible, amount, progress, point } = props
@@ -266,8 +314,8 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
       start: null,
     }).current
 
-    const abort = useAnimatedValue(0)
-    const progress = useAnimatedValue(0)
+    const abort = useRef(new Animated.Value(0)).current
+    const progress = useRef(new Animated.Value(0)).current
     const animationRequests = useRequestAnimationFrames()
     const metadata = useMemo(
       () =>

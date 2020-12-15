@@ -1,6 +1,6 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { useEffect, forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing, Image, InteractionManager, Text, TextInput, TouchableOpacity } from 'react-native'
-import { convertNumberToCommasKLC, Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import { convertNumberToCommasKLC, Device, isNumber } from '@utils'
 
 import { styles } from './block-player-badge.styles'
 import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'
@@ -25,6 +25,39 @@ const getBalance = (stake, useBigBlindFormat, bigBlind) => {
     }
   } else {
     return '0'
+  }
+}
+
+const useRequestAnimationFrames = () => {
+  const requests = useRef({}).current
+
+  useEffect(() => {
+    return () => {
+      const arrRequests = Object.keys(requests)
+
+      if (arrRequests.length) {
+        arrRequests.forEach(key => {
+          cancelAnimationFrame(requests[key])
+        })
+      }
+    }
+  }, [])
+
+  const clear = useCallback(name => {
+    if (requests[name]) {
+      cancelAnimationFrame(requests[name])
+      requests[name] = null
+    }
+
+  }, [])
+
+  const create = useCallback((name, cb) => {
+    requests[name] = requestAnimationFrame(cb)
+  }, [])
+
+  return {
+    clear,
+    create,
   }
 }
 
@@ -174,6 +207,13 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   )
 })
 
+
+const useAfterInteractions = () => {
+  const tasks = useRef([]).current
+  useEffect(() => () => tasks.forEach(task => task.cancel()), [])
+  return useCallback(cb => tasks.push(InteractionManager.runAfterInteractions(cb)), [])
+}
+
 export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps> = memo(forwardRef((props: AnimationPlayerBadgeProps, ref: Ref<AnimatedPlayerBadgeRef>) => {
   const {
     points,
@@ -190,10 +230,10 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   } = props
   const [users, setUsers] = useState([])
   const animationRequests = useRequestAnimationFrames()
-  const visibleAll = useAnimatedValue(0)
-  const visibleAction = useAnimatedValue(0)
+  const visibleAll = useRef(new Animated.Value(0)).current
+  const visibleAction = useRef(new Animated.Value(0)).current
   const cleanAnimated = useRef(null)
-
+  const createAfterInteractions = useAfterInteractions()
   const metadata = useMemo(() => points.playerBadges.map(point => {
     const visible = new Animated.Value(0)
     const statusAnimated = null
@@ -424,7 +464,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         newUser[seatId] = Object.assign({}, newUser[seatId], { balance, useBigBlindFormat, bigBlind })
       }
     })
-    InteractionManager.runAfterInteractions(() => {
+    createAfterInteractions(() => {
       setUsers(newUser)
     })
   }

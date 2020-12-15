@@ -1,10 +1,10 @@
-import React, { forwardRef, Fragment, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
+import React, { forwardRef, useEffect, Fragment, useCallback, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, Image, Text, View } from 'react-native'
 import images from './block-timing.images'
 import { styles } from './block-timing.styles'
 import winnerImages from '../block-winner/block-winner.images'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
-import { isNumber, useRequestAnimationFrames } from '@utils'
+import { isNumber } from '@utils'
 
 const wrap = -30
 
@@ -23,6 +23,39 @@ const Ten: React.FunctionComponent<any> = memo(props => {
     </Animated.View>
   )
 })
+
+const useRequestAnimationFrames = () => {
+  const requests = useRef({}).current
+
+  useEffect(() => {
+    return () => {
+      const arrRequests = Object.keys(requests)
+
+      if (arrRequests.length) {
+        arrRequests.forEach(key => {
+          cancelAnimationFrame(requests[key])
+        })
+      }
+    }
+  }, [])
+
+  const clear = useCallback(name => {
+    if (requests[name]) {
+      cancelAnimationFrame(requests[name])
+      requests[name] = null
+    }
+
+  }, [])
+
+  const create = useCallback((name, cb) => {
+    requests[name] = requestAnimationFrame(cb)
+  }, [])
+
+  return {
+    clear,
+    create,
+  }
+}
 
 export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
   forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {

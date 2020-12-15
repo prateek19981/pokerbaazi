@@ -1,8 +1,8 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useState } from 'react'
+import React, { forwardRef, memo, useEffect, Ref, useRef, useCallback, useImperativeHandle, useMemo, useState } from 'react'
 import { Animated, Easing, ImageStyle, InteractionManager, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { Device, isNumber, useAnimatedValue, useRequestAnimationFrames } from '@utils'
+import { Device, isNumber } from '@utils'
 import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
@@ -42,6 +42,39 @@ const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev
   outputRange: [0, 1],
   extrapolate: 'clamp',
 })
+
+const useRequestAnimationFrames = () => {
+  const requests = useRef({}).current
+
+  useEffect(() => {
+    return () => {
+      const arrRequests = Object.keys(requests)
+
+      if (arrRequests.length) {
+        arrRequests.forEach(key => {
+          cancelAnimationFrame(requests[key])
+        })
+      }
+    }
+  }, [])
+
+  const clear = useCallback(name => {
+    if (requests[name]) {
+      cancelAnimationFrame(requests[name])
+      requests[name] = null
+    }
+
+  }, [])
+
+  const create = useCallback((name, cb) => {
+    requests[name] = requestAnimationFrame(cb)
+  }, [])
+
+  return {
+    clear,
+    create,
+  }
+}
 
 export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   const {
@@ -184,6 +217,11 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     </>
   )
 })
+const useAfterInteractions = () => {
+  const tasks = useRef([]).current
+  useEffect(() => () => tasks.forEach(task => task.cancel()), [])
+  return useCallback(cb => tasks.push(InteractionManager.runAfterInteractions(cb)), [])
+}
 
 export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = memo(
   forwardRef((props: BlockPlayerImageProps, ref: Ref<BlockPlayerImageRef>) => {
@@ -202,9 +240,9 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     } = props
     const [users, setUsers] = useState([])
     const animationRequests = useRequestAnimationFrames()
-    const visibleAll = useAnimatedValue(0)
-    const visibleAction = useAnimatedValue(0)
-
+    const visibleAll = useRef(new Animated.Value(0)).current
+    const visibleAction = useRef(new Animated.Value(0)).current
+    const createAfterInteractions = useAfterInteractions()
     const metadata = useMemo(() => points.playerImages.map(point => {
       const visible = new Animated.Value(0)
       const status = {
@@ -303,7 +341,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
           meta.visible.setValue(1)
         }
       })
-      InteractionManager.runAfterInteractions(() => {
+      createAfterInteractions(() => {
         setUsers(newUsers)
       })
       if (isNumber(time) && time < duration.PLAYER_IMAGE_INIT) {
@@ -332,7 +370,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         onShowAnimationStart && onShowAnimationStart()
         newUsers[user.seatId] = user
         status(time, user.seatId, user.state)
-        InteractionManager.runAfterInteractions(() => {
+        createAfterInteractions(() => {
           setUsers(newUsers)
         })
         if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
@@ -370,7 +408,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
               easing: Easing.linear,
             }).start(() => {
               newUsers[seatId] = undefined
-              InteractionManager.runAfterInteractions(() => {
+              createAfterInteractions(() => {
                 setUsers(newUsers)
               })
               animationRequests.clear('hide')

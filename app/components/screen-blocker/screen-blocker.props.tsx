@@ -1,4 +1,6 @@
 export interface ScreenBlockerProps {
   message?: string
-  defaultVisible?: boolean
+  defaultVisible?: boolean,
+  onOpen?: () => void
+  onClose?: () => void
 }

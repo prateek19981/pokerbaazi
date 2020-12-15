@@ -13,7 +13,6 @@ import {
   BlockTiming,
   BlockWinner,
 } from '../blocks'
-import { useAnimatedValue } from '@utils'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration

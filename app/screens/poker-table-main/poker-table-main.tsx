@@ -80,12 +80,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleJoinTable = useCallback(async () => {
     blockerRef.current.show(200, 'Joining a table...')
     const table = await store.PokerTables.joinTable()
-    store.PokerTables.setActiveTable(table)
-    requestAnimationFrame(() => table && navigation.navigate(table.id))
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
         onPress: () => blockerRef.current.hide(200)
       }])
+    } else {
+      store.PokerTables.setActiveTable(table)
+      requestAnimationFrame(() => navigation.navigate(table.id))
     }
   }, [])
 
@@ -234,7 +235,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {tables}
 
-      <ScreenBlocker ref={blockerRef} />
+      <ScreenBlocker ref={blockerRef} onOpen={store.PokerTables.hideAllModal}/>
 
       { console.log(Date.now(), 'Rendering PokerTableMain') }
 

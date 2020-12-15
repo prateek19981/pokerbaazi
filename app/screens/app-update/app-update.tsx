@@ -6,7 +6,7 @@ import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
 import IntroScreenProps from './app-update.props'
 import { ProgressBar, Video } from '../../components'
-import { Device, useAnimatedValue } from '@utils'
+import { Device } from '@utils'
 import { Updater } from '@services'
 import { Button } from 'react-native-elements'
 import { config } from '@config'
@@ -52,7 +52,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
   const isDownload = isUpdates && (progress <= 1 && info.type !== 'app-store')
   const isForce = isUpdates && update.force
 
-  const timeline = useAnimatedValue(1)
+  const timeline = useRef(new Animated.Value(1)).current
 
   const animation = useMemo(() => {
 
