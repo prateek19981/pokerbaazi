@@ -47,6 +47,8 @@ import { RevertWalletTransaction } from '../api-invokes/revert-wallet-transactio
 import { PostProfileDetails } from '../api-invokes/post-profile-details'
 import { GetUserNotifications } from '../api-invokes/get-user-notifications'
 import { ClearUserNotifications } from '../api-invokes/clear-user-notifications'
+import { GetUserNotificationsStatus } from '../api-invokes/get-user-notifications-status'
+import { MarkUserNotificationsRead } from '../api-invokes/mark-user-notifications-read'
 import { GetTableHistory } from '../api-invokes/get-table-history'
 import { GetHandHistory } from '../api-invokes/get-hand-history'
 import { GetTableHistoryDetail } from '../api-invokes/get-hand-history-detail'
@@ -352,10 +354,24 @@ export class Api {
   }
 
   /**
-   * Get User Notifications
+   * Clear User Notifications
    */
   static async clearUserNotifications() {
     return new ClearUserNotifications().invoke("")
+  }
+
+  /**
+   * Mark User Notifications as read
+   */
+  static async markUserNotificationsRead(params) {
+    return new MarkUserNotificationsRead().invoke(params)
+  }
+
+  /**
+   * Get User Notifications Status
+   */
+  static async getUserNotificationsStatus() {
+    return new GetUserNotificationsStatus().invoke()
   }
 
   /**

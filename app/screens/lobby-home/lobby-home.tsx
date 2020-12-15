@@ -1,6 +1,6 @@
-import React, { FunctionComponent, useCallback, useEffect } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { Animated, InteractionManager, TouchableOpacity, View, Text } from 'react-native'
-import Svg, { Ellipse } from 'react-native-svg'
+import Svg, { Circle, Ellipse } from 'react-native-svg'
 import { DrawerActions, TabActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
 
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader, StatusBar } from '../../components'
@@ -48,10 +48,16 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const isFocused = useIsFocused()
   const store = useStores()
   const authDetails = store.AuthDetails
+  const { getNotificationsStatus, isNewNotificationsAvailable, isLoading, showDialog } = store.UserNotificationsStore
   const hasOpenTables = store.PokerTables.hasOpenTables
 
   const { showStats, showImage } = getMainCardInfo()
   const jumpToCashier = TabActions.jumpTo('Cashier')
+  const [isNotificationAvailable, setIsNotificationAvailable] = useState(isNewNotificationsAvailable)
+
+  useEffect(() => {
+    getNotificationsStatus('Lobby-home')
+  }, [])
 
   const renderMainItem = useCallback(
     ({ item, animatedIndex, index }) => {
@@ -133,10 +139,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const getRightComponent = () => (
     <>
       <TouchableOpacity onPress={() => navigation.dispatch(jumpToCashier)}>
-        <IconHeader icon="header-wallet" color={colors.palette.white} size={24} style={styles.TableRoundButton}/>
+        <IconHeader icon="header-wallet" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
       </TouchableOpacity>
       <TouchableOpacity onPress={() => navigation.navigate('UserNotifications')}>
-        <IconHeader icon="header-notification" color={colors.palette.white} size={24} style={styles.TableRoundButton}/>
+        <IconHeader icon="header-notification" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
+        {isNotificationAvailable &&
+        <Svg height="8" width="8" style={styles.NotificationDot}>
+          <Circle cx="4" cy="4" r="4" fill={colors.palette.red06} />
+        </Svg>}
       </TouchableOpacity>
     </>
   )

@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
@@ -15,7 +15,7 @@ export const mainCarousel = {
 
 export const styles = StyleSheet.create({
   BackgroundImage: {
-    ...StyleSheet.absoluteFillObject
+    ...StyleSheet.absoluteFillObject,
   },
 
   HeaderRight: {
@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
 
   MainCarousel: {
     flex: 1,
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   MainCarouselContent: {
@@ -65,6 +65,12 @@ export const styles = StyleSheet.create({
   OpenTableText: {
     color: colors.palette.goldFB,
     textAlign: 'center',
-  }
+  } as TextStyle,
+
+  NotificationDot: {
+    position: 'absolute',
+    right: 2,
+    top: 2,
+  } as ViewStyle,
 
 })

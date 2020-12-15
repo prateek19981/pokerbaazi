@@ -1,23 +1,24 @@
-import { types, flow } from 'mobx-state-tree'
+import { types, flow, IMSTArray, IModelType } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { setAuthToken } from '../../services/account-api/utils'
 import { useStores } from '@models'
+import { NotificationData, NotificationDataType } from './user-notifications-data-store'
+import { TransactionData } from '../wallet-transaction/wallet-transaction-data-store'
+import { get } from 'lodash'
+import { err } from 'react-native-svg/lib/typescript/xml'
 
-const UserNotificationsDataStore = types.model('UserNotificationsDataStore', {
-  title: types.string,
-  description: types.string,
-  date: types.string,
-  type: types.number
-})
 const UserNotificationsStore = types
-  .model('UserNotificationsStore', {
-    notifications: types.maybeNull(types.array(UserNotificationsDataStore)),
+  .model('UserNotificationsStore')
+  .props({
+    notifications: types.optional(types.array(NotificationData), []), // types.array(NotificationData),
+    isNewNotificationsAvailable: types.boolean,
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
   })
   .volatile(() => ({
+    // notifications: [],
     isLoading: false,
   }))
   .actions((self) => {
@@ -28,9 +29,39 @@ const UserNotificationsStore = types
     const hideDialog = (screenId: string) => {
       self.dialogs.delete(screenId)
     }
+    // formats the account-api-invokes response
+    const getTransformedData = (list = []) => {
+      const dataList: Array<NotificationDataType> = []
+      list.forEach((item) => {
+        const {
+          title = '',
+          description = '',
+          date = '',
+          type = '',
+          read_status: readStatus,
+          notification_user_id: notificationUserId,
+        } = item
+        const formattedQuestion: NotificationDataType = {
+          title,
+          description,
+          date,
+          type,
+          readStatus,
+          notificationUserId,
+        }
+        dataList.push(formattedQuestion)
+      })
+      return dataList
+    }
     const updateNotifications = (result) => {
-      console.log("in updateNotifications: ", result)
-      self.notifications = result
+      self.notifications = result.map((item) => NotificationData.create(item))
+    }
+    const updateNotificationStatus = (data) => {
+      if (data.unread_notification_status > 0) {
+        self.isNewNotificationsAvailable = true
+      } else {
+        self.isNewNotificationsAvailable = false
+      }
     }
     const clearNotifications = flow(function* (screenId: string) {
       try {
@@ -50,6 +81,41 @@ const UserNotificationsStore = types
         // console.log('account-api-invokes.getCashierBalances.failed')
       }
     })
+    const markNotificationRead = flow(function* (screenId, data) {
+      try {
+        if (data.length > 0) {
+          const params = {
+            'notification_user_ids': data,
+          }
+          const resData = yield Api.markUserNotificationsRead(params)
+        }
+      } catch (error) {
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.userNotificationsFailed',
+        })
+        // console.log('account-api-invokes.getCashierBalances.failed')
+      }
+    })
+    const getNotificationsStatus = flow(function* (screenId: string) {
+      try {
+        self.isLoading = true
+        const resData = yield Api.getUserNotificationsStatus()
+        self.isLoading = false
+        if (resData.msg) {
+          updateNotificationStatus(resData.msg)
+        }
+      } catch (error) {
+        self.isLoading = false
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.userNotificationsFailed',
+        })
+        // console.log('account-api-invokes.getCashierBalances.failed')
+      }
+    })
 
     const getNotifications = flow(function* (screenId: string) {
       try {
@@ -58,12 +124,8 @@ const UserNotificationsStore = types
         const data = yield Api.getUserNotifications()
         self.isLoading = false
         if (data.msg) {
-          updateNotifications(data.msg)
-          self.snackbars.put({
-            id: screenId,
-            status: SnackbarStatusEnum.SUCCESS,
-            error: '',
-          })
+          const transformedData = getTransformedData(data.msg)// getTransformedData(data.msg)
+          updateNotifications(transformedData)
         } else {
           self.snackbars.put({
             id: screenId,
@@ -89,6 +151,15 @@ const UserNotificationsStore = types
       self.snackbars.delete(id)
     }
 
-    return { getNotifications, clearNotifications, clearRequests, removeRequest, showDialog, hideDialog }
+    return {
+      getNotifications,
+      clearNotifications,
+      getNotificationsStatus,
+      markNotificationRead,
+      clearRequests,
+      removeRequest,
+      showDialog,
+      hideDialog,
+    }
   })
 export default UserNotificationsStore

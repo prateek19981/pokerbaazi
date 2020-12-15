@@ -10,6 +10,7 @@ import { useEffect, useCallback, useState } from 'react'
 import ClearNotificationIcon from './assets/clear-notification-icon.svg'
 import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
+import { NotificationDataType } from '../../models/user-notifications/user-notifications-data-store'
 
 export interface UserNotificationsProps {}
 
@@ -17,11 +18,29 @@ const ScreenID = 'UserNotifications'
 export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
   const rootStore = useStores()
   useToaster(ScreenID, rootStore.UserNotificationsStore)
-  const { getNotifications, notifications, isLoading, showDialog, clearNotifications } = rootStore.UserNotificationsStore
+  const { getNotifications, notifications, isLoading, showDialog, clearNotifications, markNotificationRead } = rootStore.UserNotificationsStore
   const userNotifications = notifications
+  const [isMarked, setIsMarked] = useState(false)
   useEffect(() => {
+    setIsMarked(false)
     getNotifications(ScreenID)
   }, [])
+
+  useEffect(() => {
+    if (!isLoading && !isMarked && notifications) {
+      const dataList: Array<number> = []
+      notifications.forEach((item) => {
+        const {
+          readStatus,
+          notificationUserId,
+        } = item
+        if (readStatus === 0)
+          dataList.push(notificationUserId)
+      })
+      setIsMarked(true)
+      markNotificationRead(ScreenID, dataList)
+    }
+  }, [isLoading])
 
   const renderItem = useCallback(({ item, index }) => {
     return (
@@ -90,8 +109,12 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
           <View style={styles.Container}>
             <FlatList
               keyExtractor={(item) => (item.date)}
-              data={userNotifications}
+              data={notifications}
               renderItem={renderItem}
+              onRefresh={() => { setIsMarked(false)
+                getNotifications(ScreenID) }}
+              refreshing={isLoading}
+              ListEmptyComponent={<View><Text>No Notification available</Text></View>}
               // onEndReached={onEndReached}
               // onEndReachedThreshold={0.1}
             />
