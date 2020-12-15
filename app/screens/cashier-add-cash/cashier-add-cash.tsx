@@ -1,21 +1,21 @@
 import * as React from 'react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 import { useNavigation } from '@react-navigation/native'
-import { BetterInput, CardView } from '../../components'
+import { BetterInput, CardView, LoadProgress, useToaster } from '../../components'
 import { colors, Icon } from '@theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 
+const ScreenId = 'Cashier.AddCash'
+
 export interface LobbyAddCashScreenProps {
   route
 }
-
-const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = observer(({ route }) => {
   const [value, onChangeText] = useState('')
@@ -24,7 +24,18 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const navigation = useNavigation()
   const goBackRoute = route.params?.goBackRoute
   const store = useStores()
-  const { appliedDepositCode, updateAppliedDepositCode } = store.PaymentStore
+  const {
+    appliedDepositCode,
+    updateAppliedDepositCode,
+    updateDepositAmount,
+    validateDepositAmount,
+    isValidateDepositAmountLoading,
+    isDepositValid,
+    updateIsDepositValid
+  } = store.PaymentStore
+
+  useToaster(ScreenId, store.PaymentStore)
+
   const onBackButtonPress = () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute)
@@ -32,6 +43,19 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       navigation.goBack()
     }
   }
+
+  const onAddCash = () => {
+    Keyboard.dismiss()
+    updateDepositAmount(parseInt(value))
+    validateDepositAmount(ScreenId)
+  }
+
+  useEffect(() => {
+    if (isDepositValid) {
+      navigation.navigate('CashierAddCashMethod')
+      updateIsDepositValid(false)
+    }
+  }, [isDepositValid])
 
   const addCashCardView = () => {
     return (
@@ -46,7 +70,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             placeholder='Amount'
             value={value.replace(/\s/g, '')}
             returnKeyType={'done'}
-            autoFocus
             isUnderline={false}
             leftIcon={<Text style={styles.MobilePrefixStaticText}>{'\u20B9'}</Text>}
             onChangeText={text => {
@@ -74,7 +97,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
         <View style={styles.AddDefaultMoneyContainer}>
           <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            activeOpacity={0.6}
             onPress={() => {
               setTimeout(() => pushDefaultValue('1000'), 100)
             }}
@@ -84,7 +107,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           </TouchableOpacity>
 
           <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            activeOpacity={0.6}
             onPress={() => {
               setTimeout(() => pushDefaultValue('3000'), 100)
             }}
@@ -94,7 +117,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           </TouchableOpacity>
 
           <TouchableOpacity
-            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            activeOpacity={0.6}
             onPress={() => {
               setTimeout(() => pushDefaultValue('5000'), 100)
             }}
@@ -105,13 +128,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         </View>
 
         <TouchableOpacity
-          activeOpacity={BUTTON_ACTIVE_OPACITY}
+          activeOpacity={0.6}
           style={styles.AddCashButton}
-          onPress={() => {
-            Keyboard.dismiss()
-            navigation.navigate('CashierAddCashMethod')
-            // goBackRoute === 'CashierMain' ? navigation.goBack() : navigation.navigate(goBackRoute)
-          }}
+          onPress={onAddCash}
         >
           <Text style={styles.AddCashText}>ADD CASH</Text>
         </TouchableOpacity>
@@ -170,9 +189,13 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} onBackButtonPress={onBackButtonPress} />
+      {isValidateDepositAmountLoading && (
+        <View style={styles.AbsoluteCenter}>
+          <LoadProgress visible={true}/>
+        </View>
+      )}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
-        // keyboardVerticalOffset={64}
         style={styles.KeyboardView}
       >
         <ScrollView style={styles.ContentContainer}>

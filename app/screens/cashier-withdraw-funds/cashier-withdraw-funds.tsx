@@ -89,7 +89,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const otpRequest = () => {
-    !sendingOTP && requestOtp(ScreenID, String(personalInformation.mobile))
+    !sendingOTP && requestOtp(ScreenID)
   }
 
   useEffect(() => {

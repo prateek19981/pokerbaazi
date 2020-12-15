@@ -1,11 +1,14 @@
 import { PaymentModes, PaymentMethods } from './index'
+import { types } from 'mobx-state-tree'
+
+const card = { cardNo: '', expiryDate: '', name: '', paymentOptionId: '', cvv: '' }
 
 export const PaymentStoreData = {
-  paymentModes: [PaymentModes.PAYU],
+  paymentModes: [PaymentModes.JUSPAY],
   selectedPaymentMode: PaymentModes.NONE,
   paymentMethods: {
     cardStore: {
-      cardList: [{ cardNo: '', expiryDate: '', name: '', paymentOptionId: '', cvv: '' }],
+      cardList: [card],
       selectedCardCVV: '',
     },
     upiStore: {
@@ -18,6 +21,7 @@ export const PaymentStoreData = {
   },
   selectedPaymentMethod: PaymentMethods.NONE,
   selectedPaymentMethodId: '',
-  amount: '',
+  amount: 0,
   appliedDepositCode: '',
+  newCard: card
 }

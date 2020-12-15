@@ -163,8 +163,8 @@ const DepositLimitStore = types
       const LIMIT_PER_WEEK = 'limitPerWeek'
       const LIMIT_PER_MONTH = 'limitPerMonth'
       const minValue = 0
-      const NUMBER_OF_DAY_IN_WEEK = 4
-      const NUMBER_OF_WEEK_IN_MONTH = 3
+      const NUMBER_OF_DAY_IN_WEEK = 5
+      const NUMBER_OF_WEEK_IN_MONTH = 4
       const parsedValue = value
       const newValue = parsedValue ? parseInt(parsedValue) : minValue
       updateActiveField(name, id)

@@ -4,6 +4,7 @@ import { SwipeModal } from '../../../swipe-modal/swipe-modal'
 import { styles } from './dialog.style'
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
+import SuccessInfoIcon from '../../assets/success-info-icon.svg'
 import { useState } from 'react'
 
 interface DialogProps {
@@ -20,6 +21,8 @@ const DEFAULT_BUTTON = [{ actionText: 'OKAY', action: () => {} }]
 const getInfoIcon = (status) => {
   switch (status) {
     case 'requested': return OrangeInfoIcon
+    case 'failure': return OrangeInfoIcon
+    case 'success': return SuccessInfoIcon
     default: return BlueInfoIcon
   }
 }

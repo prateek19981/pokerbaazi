@@ -2,6 +2,7 @@ import { types, getRoot, flow } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../../constants'
+import moment from 'moment'
 
 const options = types.model('options', {
   label: types.string,
@@ -20,6 +21,7 @@ const PokerBreakStore = types
   .volatile(() => ({
     isPokerBreakDataLoading: true,
     isPostPokerBreakDataLoading: true,
+    isSelfExcluded: false
   }))
   .actions((self) => {
     const updatePokerBreakData = (pokerStoreData) => {
@@ -40,6 +42,10 @@ const PokerBreakStore = types
 
     const hideDialog = (screenId: string) => {
       self.dialogs.delete(screenId)
+    }
+
+    const uppdateSelfExclusionStatus = (status: boolean) => {
+      self.isSelfExcluded = status
     }
 
     const onCancelClick = () => {
@@ -68,10 +74,8 @@ const PokerBreakStore = types
       const transKey = 'message.responsibleGaming.pokerBreak'
       const updatedSelectedValue = {
         'poker_break': self.selectedOption.value,
-        'custom_date': self.customDate
+        'custom_date': moment(self.customDate).format('YYYY-MM-DD')
       }
-      // self.isPostPokerBreakDataLoading = true
-      // self.snackbars.put({ id: screenId, status: RequestStatusEnum.PENDING, error: '' })
       try {
         const { msg } = yield Api.putResponsibleGamingData(updatedSelectedValue)
         const { response } = msg
@@ -79,12 +83,10 @@ const PokerBreakStore = types
         const { update_status: status } = data
         self.isPostPokerBreakDataLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
-        showDialog(screenId, status)
-        // TODO: Logout user
-        // rootStore.userStore.logout()
+        uppdateSelfExclusionStatus(true)
       } catch (error) {
         self.isPostPokerBreakDataLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getCashierBalancesFailed' })
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.selfExclusionFailed' })
         showDialog(screenId, DialogStateEnum.FAILURE)
         // TODO: Logout user
         // rootStore.userStore.logout()
@@ -109,7 +111,8 @@ const PokerBreakStore = types
       postPokerBreakData,
       clearRequests,
       removeRequest,
-      onCancelClick
+      onCancelClick,
+      uppdateSelfExclusionStatus
     }
   })
 

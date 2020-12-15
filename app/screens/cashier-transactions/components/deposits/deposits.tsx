@@ -50,7 +50,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   }, [isFocused])
 
   const otpRequest = () => {
-    requestOtp(ScreenID, personalInformation.mobile)
+    requestOtp(ScreenID)
   }
 
   const onRevert = (transId) => {

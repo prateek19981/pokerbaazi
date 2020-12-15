@@ -35,7 +35,7 @@ export const API_PATH = {
   RETRIEVE_CHANGE_PASSWORD: '/user/change-password',
   RETRIEVE_DEPOSIT_CODE: '/offer/deposit-code',
   RETRIEVE_DEPOSIT_LIMIT: '/user/responsible-gaming/deposit-limit',
-  RETRIEVE_KYC_STATUS: 'user/kyc/status',
+  RETRIEVE_KYC_STATUS: '/user/kyc/status',
   RETRIEVE_POKER_BREAK: '/user/responsible-gaming',
   RETRIEVE_PROFILE: '/user/profile',
   RETRIEVE_STATIC_CONTENT: '/static/block',
@@ -64,6 +64,8 @@ export const API_PATH = {
   RETRIEVE_TABLE_HISTORY: '/user/game/table-history',
   RETRIEVE_HAND_HISTORY: '/user/game/hand-history',
   RETRIEVE_HAND_HISTORY_DETAIL: '/user/game/hand-detail',
+  DEPOSIT_PAYMENT: '/user/payment/deposit',
+  CLAIM_PRACTICE_CHIPS: '/user/cashier/claim-practice-chips'
 }
 
 // Axios config

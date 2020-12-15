@@ -25,7 +25,7 @@ export class GetPaymentGateway implements BaseApiHandler {
     const paymentModeKeys = Object.keys(paymentModesList)
     const paymentModes = paymentModeKeys.map((id) => {
       const mode = paymentModesList[id]
-      const { code = PaymentModes.NONE } = mode
+      const { code = PaymentModes.NONE, name = '', logo = '' } = mode
       return code
     })
 

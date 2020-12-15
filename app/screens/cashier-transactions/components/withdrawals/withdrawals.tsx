@@ -47,7 +47,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }, [isFocused])
 
   const otpRequest = () => {
-    requestOtp(ScreenID, personalInformation.mobile)
+    requestOtp(ScreenID)
   }
 
   const onRevert = (transId) => {

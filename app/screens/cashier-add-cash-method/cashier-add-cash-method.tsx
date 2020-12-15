@@ -16,13 +16,15 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import CardLockIcon from '../assets/card-lock-icon.svg'
 import { styles } from './cashier-add-cash-method.styles'
-import { BetterInput, CardView, ScreenHeader } from '@components'
-import { Device } from '@utils'
+import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { convertNumberToCommasKLC, Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import AddCardIcon from './assets/add-card.svg'
 import Wallet from './assets/wallet.svg'
 import RadioButtonCheck from './assets/radio-button-check.svg'
 import card from '../poker-table-view/blocks/block-open-cards/components/card'
+import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 const VISA = require('./assets/visa/visa.png')
 const MASTER = require('./assets/master/master.png')
@@ -71,97 +73,128 @@ const PayMethod = [
   [PAYTM_METHOND, GPAY_METHOD, CASH_FREE_METHOD, PAY_U_METHOD],
 ]
 
+const ScreenId = 'Cashier.AddCashMethod'
+
 export interface CashierAddCashMethodProps {}
 
 const arrow = <Icon size={24} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
-export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodProps> = () => {
+export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodProps> = observer(() => {
   const navigation = useNavigation()
+  const rootStore = useStores()
+  const {
+    amount,
+    depositCash,
+    paymentMethods,
+    isNewCardAdded,
+    getPaymentStoreData,
+    isPaymentGatewayLoading,
+    updateSelectedPaymentMethod
+  } = rootStore.PaymentStore
+  const { cardStore, upiStore, netBankingStore } = paymentMethods
+
+  useToaster(ScreenId, rootStore.PaymentStore)
+
+  // This need to be test before uncomment
+  // useEffect(() => { getPaymentStoreData(ScreenId) }, [])
+  //
+  // useEffect(() => {
+  //   if (isNewCardAdded) {
+  //     updateSelectedPaymentMethod('card')
+  //     depositCash(ScreenId)
+  //   }
+  // }, [isNewCardAdded])
+
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add Cash'} />
-      <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-        <View style={styles.AddAmountContainer}>
-          <Text style={styles.AddAmountText}>Amount to be added</Text>
-          <Text style={styles.AddAmountValue}>₹1,500</Text>
-        </View>
-        <Text style={styles.SectionTitleText}>SAVED CARDS</Text>
-        <View style={styles.SaveCardSectionContainer}>
-          <AddedCard cards={AddedCards} />
-          <TouchableOpacity
-            onPress={() => { navigation.navigate('CashierAddCard') }}
-            style={styles.AddNewCardContainer}
-          >
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <View style={styles.AddCradIconConatiner}>
-                <AddCardIcon height={12} width={12} />
-              </View>
-              <View>
-                <Text style={styles.AddNewCardTittleText}>ADD NEW CARD</Text>
-                <Text style={styles.AddNewCardDescriptionText}>Save and pay via cards</Text>
-                <View style={styles.AddCardMethodContainer}>
-                  {AddCardTypes.map((card, index) => {
-                    return <Image style={styles.AddCardType} key={`card-${index}`} source={card.img} />
-                  })}
-                </View>
-              </View>
+      {isPaymentGatewayLoading ? (
+        <LoadProgress visible={true}/>
+      ) : (
+        <>
+          <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
+            <View style={styles.AddAmountContainer}>
+              <Text style={styles.AddAmountText}>Amount to be added</Text>
+              <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
             </View>
-            {arrow}
-          </TouchableOpacity>
-        </View>
-        <Text style={styles.SectionTitleText}>NET BANKING</Text>
-        <View style={styles.NetBankingContainer}>
-          <View style={styles.BanksWraper}>
-            {InternetBanking.map((bank, index) => {
-              return (
-                <View key={`bank-${index}`} style={styles.BankImageConatiner}>
-                  <Image source={bank.img} />
-                  <Text style={styles.BankNameText}>{bank.name}</Text>
-                </View>
-              )
-            })}
-          </View>
-          <TouchableOpacity
-            onPress={() => {
-              navigation.navigate('NetBanking')
-            }}
-            style={styles.MoreBankWrapper}
-          >
-            <Text style={styles.MoreBankText}>MORE BANKS</Text>
-            {arrow}
-          </TouchableOpacity>
-        </View>
-        <Text style={styles.SectionTitleText}>MORE OPTIONS</Text>
-        <View style={styles.MoreOptionContainer}>
-          {MoreOptions.map((option, index) => {
-            const { SVG, img, name } = option
-            return (
-              <View key={`option-${index}`} style={styles.MoreOptionWraper}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                  <View style={styles.OptionWrapper}>{SVG ? <SVG /> : <Image source={img} />}</View>
-                  {name && <Text style={styles.MoreOptionText}>{name}</Text>}
+            <Text style={styles.SectionTitleText}>SAVED CARDS</Text>
+            <View style={styles.SaveCardSectionContainer}>
+              <AddedCard cards={cardStore.cardList}/>
+              <TouchableOpacity
+                onPress={() => { navigation.navigate('CashierAddCard') }}
+                style={styles.AddNewCardContainer}
+              >
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  <View style={styles.AddCradIconConatiner}>
+                    <AddCardIcon height={12} width={12} />
+                  </View>
+                  <View>
+                    <Text style={styles.AddNewCardTittleText}>ADD NEW CARD</Text>
+                    <Text style={styles.AddNewCardDescriptionText}>Save and pay via cards</Text>
+                    <View style={styles.AddCardMethodContainer}>
+                      {AddCardTypes.map((card, index) => {
+                        return <Image style={styles.AddCardType} key={`card-${index}`} source={card.img} />
+                      })}
+                    </View>
+                  </View>
                 </View>
                 {arrow}
-              </View>
-            )
-          })}
-        </View>
-        <View style={styles.PayMethod}>
-          {PayMethod.map((row, index) => {
-            return (
-              <View key={`method-${index}`} style={styles.MethodRowWrapper}>
-                {row.map((img, index) => {
-                  return <View key={`method-img-${index}`}
-                    style={styles.MethodImageWrapper}><Image source={img} /></View>
+              </TouchableOpacity>
+            </View>
+            <Text style={styles.SectionTitleText}>NET BANKING</Text>
+            <View style={styles.NetBankingContainer}>
+              <View style={styles.BanksWraper}>
+                {InternetBanking.map((bank, index) => {
+                  return (
+                    <View key={`bank-${index}`} style={styles.BankImageConatiner}>
+                      <Image source={bank.img} />
+                      <Text style={styles.BankNameText}>{bank.name}</Text>
+                    </View>
+                  )
                 })}
               </View>
-            )
-          })}
-        </View>
-      </ScrollView>
+              <TouchableOpacity
+                onPress={() => {
+                  navigation.navigate('NetBanking')
+                }}
+                style={styles.MoreBankWrapper}
+              >
+                <Text style={styles.MoreBankText}>MORE BANKS</Text>
+                {arrow}
+              </TouchableOpacity>
+            </View>
+            <Text style={styles.SectionTitleText}>MORE OPTIONS</Text>
+            <View style={styles.MoreOptionContainer}>
+              {MoreOptions.map((option, index) => {
+                const { SVG, img, name } = option
+                return (
+                  <View key={`option-${index}`} style={styles.MoreOptionWraper}>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
+                      <View style={styles.OptionWrapper}>{SVG ? <SVG/> : <Image source={img} />}</View>
+                      {name && <Text style={styles.MoreOptionText}>{name}</Text>}
+                    </View>
+                    {arrow}
+                  </View>
+                )
+              })}
+            </View>
+            <View style={styles.PayMethod}>
+              {PayMethod.map((row, index) => {
+                return (
+                  <View key={`method-${index}`} style={styles.MethodRowWrapper}>
+                    {row.map((img, index) => {
+                      return <View key={`method-img-${index}`} style={styles.MethodImageWrapper}><Image source={img} /></View>
+                    })}
+                  </View>
+                )
+              })}
+            </View>
+          </ScrollView>
+        </>
+      )}
     </SafeAreaView>
   )
-}
+})
 
 const AddedCard = ({ cards }) => {
   const [selectedCard, setSelectedCard] = useState('')
@@ -170,28 +203,29 @@ const AddedCard = ({ cards }) => {
   }
   return (
     <>
-      {cards.map((card, index) => {
+      {(cards || []).map((card, index) => {
         return (
           <View key={`card-${index}`} style={styles.AddedCardContainer}>
             <View style={styles.AddedCardInfoContainer}>
               <View style={styles.CardNumberCntainer}>
-                <View style={styles.CardImageContainer}><Image source={card.img} /></View>
-                <Text style={styles.CardNumberText}>{card.cardNumber}</Text>
+                {/* <View style={styles.CardImageContainer}><Image source={card.img} /></View> */}
+                <Text style={styles.CardNumberText}>{card.cardNo}</Text>
               </View>
               <TouchableHighlight
-                onPress={() => { toggleRadio(card.cardNumber) }}
+                onPress={() => { toggleRadio(card.cardNo) }}
                 style={[
                   styles.RadioButton,
                   {
-                    backgroundColor: colors.palette[card.cardNumber === selectedCard ? 'green22' : 'white'],
-                    borderColor: colors.palette[card.cardNumber === selectedCard ? 'green22' : 'greyBB'],
-                  },
+                    backgroundColor: colors.palette[card.cardNo === selectedCard ? 'green22' : 'white'],
+                    borderColor: colors.palette[card.cardNo === selectedCard ? 'green22' : 'greyBB'],
+                  }
                 ]}
               >
-                {card.cardNumber === selectedCard ? <RadioButtonCheck /> : <View />}
+                {card.cardNo === selectedCard ? <RadioButtonCheck/> : <View/>}
+
               </TouchableHighlight>
             </View>
-            <AnimatedCVVInputBox shouldShow={card.cardNumber === selectedCard} />
+            <AnimatedCVVInputBox shouldShow={card.cardNo === selectedCard} />
           </View>
         )
       })}

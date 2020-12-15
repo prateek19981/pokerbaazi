@@ -1,13 +1,14 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { CardStore, NetBankingStore, UPIStore } from './payment-method-store'
+import { CardStore, NetBankingStore, UPIStore, card } from './payment-method-store'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../constants'
 
 export enum PaymentModes {
   PAYU = 'payu_seamless',
   CASHFREE = 'cashfree',
   PAYTM = 'paytm',
+  JUSPAY = 'juspay',
   NONE = 'none',
 }
 
@@ -37,15 +38,18 @@ const PaymentStore = types
       Object.values(PaymentMethods),
     ),
     selectedPaymentMethodId: types.string,
-    amount: types.string,
+    amount: types.number,
     appliedDepositCode: types.string,
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
+    newCard: card
   })
   .volatile(() => ({
     isPaymentGatewayLoading: false,
     isValidateDepositAmountLoading: false,
     isDepositValid: false,
+    isDepositingCash: false,
+    isNewCardAdded: false,
     selectedNetBankingOption: { value: '', label: '' },
   }))
   .actions((self) => {
@@ -108,7 +112,11 @@ const PaymentStore = types
     }
 
     const addNewCard = (card) => {
-      self.paymentMethods.cardStore.addNewCard(card)
+      self.newCard = card
+    }
+
+    const updateNewCardStatus = (status: boolean) => {
+      self.isNewCardAdded = status
     }
 
     const showDialog = (screenId: string, status, header?: string, message?: string) => {
@@ -119,6 +127,21 @@ const PaymentStore = types
       self.dialogs.delete(screenId)
     }
 
+    const getErrorMessage = (errorCode) => {
+      switch (errorCode) {
+        case 422007: return 'accountApi.addCashTransactionAmountLimitExceeded'
+        case 422008: return 'accountApi.addCashDailyTransactionLimitExceeded'
+        case 422009: return 'accountApi.addCashDailyCountLimitExceeded'
+        case 422010: return 'accountApi.addCashWeeklyTransactionLimitExceeded'
+        case 422011: return 'accountApi.addCashWeeklyCountLimitExceeded'
+        case 422012: return 'accountApi.addCashMonthlyTransactionLimitExceeded'
+        case 422013: return 'accountApi.addCashMonthlyCountLimitExceeded'
+        case 422028: return 'accountApi.addCashMinimumDepositValidation'
+        case 422029: return 'accountApi.addCashInvalidOfferCode'
+        default: return 'accountApi.validateDepositAmountFailed'
+      }
+    }
+
     const getPaymentStoreData = flow(function* (screenId: string) {
       self.isPaymentGatewayLoading = true
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
@@ -126,23 +149,23 @@ const PaymentStore = types
         const response = yield Api.getPaymentGateway()
         const { msg } = response
         const { paymentModes, bankStore, cardList, UPIList } = msg
-        const isPayUMode = paymentModes.includes(PaymentModes.PAYU)
-        updatePaymentModes(paymentModes)
-        const selectedPaymentMode = isPayUMode ? PaymentModes.PAYU : PaymentModes.NONE
-        updateSelectedPaymentMode(selectedPaymentMode)
+        // updatePaymentModes(paymentModes)
+        if (paymentModes.includes(PaymentModes.JUSPAY)) {
+          updateSelectedPaymentMode(PaymentModes.JUSPAY)
+        } else if (paymentModes.includes(PaymentModes.PAYU)) {
+          updateSelectedPaymentMode(PaymentModes.PAYU)
+        }
         updatepaymentMethods({ bankStore, cardList, UPIList })
         self.isPaymentGatewayLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
         self.isPaymentGatewayLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPaymentStoreDataFailed' })
-        // console.log('account-api-invokes.getPaymentStoreData.failed')
       }
     })
 
     const validateDepositAmount = flow(function* (screenId: string) {
-      /* eslint-disable */
-      const payload = { amount: self.amount, deposit_code: self.appliedDepositCode }
+      const payload = { 'amount': self.amount, 'deposit_code': self.appliedDepositCode }
       self.isValidateDepositAmountLoading = true
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
@@ -150,16 +173,46 @@ const PaymentStore = types
         updateIsDepositValid(true)
         self.isValidateDepositAmountLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
-      } catch ({ message }) {
+      } catch (error) {
         updateIsDepositValid(false)
         self.isValidateDepositAmountLoading = false
-        self.snackbars.put({
-          id: screenId,
-          status: SnackbarStatusEnum.ERROR,
-          error: 'accountApi.validateDepositAmountFailed',
-        })
-        const header = 'Failed'
-        showDialog(screenId, DialogStateEnum.FAILURE, header, message)
+        const errorMeesage = getErrorMessage(error.code)
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMeesage })
+      }
+    })
+
+    const depositCash = flow(function* (screenId: string) {
+      const [expiryMonth, expiryYear] = self.newCard.expiryDate.split('/')
+      const cardValues = self.isNewCardAdded ? {
+        'card_number': self.newCard.cardNo,
+        'name': self.newCard.name,
+        'expiry_month': expiryMonth,
+        'expiry_year': expiryYear,
+      } : {
+        'payment_option_id': ''
+      }
+      const payload = {
+        'amount': self.amount,
+        'code': self.appliedDepositCode,
+        'gateway_code': self.selectedPaymentMode,
+        'payment_method': self.selectedPaymentMethod,
+        'save_payment_details': true,
+        ...cardValues
+        // 'vpa': '',
+        // 'nb_code': ''
+      }
+      try {
+        self.isDepositingCash = true
+        const result = yield Api.postAddCash(payload)
+        const { kind, msg } = result
+        self.isDepositingCash = false
+      } catch (error) {
+        self.isDepositingCash = false
+        if (error.code === 422039) {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidPaymentMethod' })
+        } else {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.depositCashFailed' })
+        }
       }
     })
 
@@ -171,56 +224,26 @@ const PaymentStore = types
       self.snackbars.delete(id)
     }
 
-    /*paymentButtonClick() {
-      const { selectedPaymentMode, selectedPaymentMethod, selectedPaymentMethodId } = self
-
-      // TODO : Will be removed with further flow implementation.
-
-      const form = document.createElement('form')
-      form.action = 'https://test.payumoney.com/sandbox/payment/seamlessPayment'
-      form.method = 'post'
-      const data = [
-        { name: 'key', value: 'Z2TbcmvU' },
-        { name: 'txnid', value: '11' },
-        { name: 'amount', value: '10' },
-        { name: 'productinfo', value: 'test' },
-        { name: 'firstname', value: 'sahil' },
-        { name: 'email', value: 'test@test.com' },
-        { name: 'phone', value: '6565454544' },
-        { name: 'pg', value: 'NB' },
-        { name: 'bankcode', value: 'ICIB' },
-        { name: 'surl', value: 'http://localhost:3000/home/add-money/payment' },
-        { name: 'furl', value: 'http://localhost:3000/home/add-money/payment' },
-        { name: 'curl', value: 'http://localhost:3000/home/add-money/payment' },
-        {
-          name: 'hash',
-          value:
-          /!* eslint-disable *!/
-            'c3b9748d32914993689d157e7b072384dd923b9a4851a54c040210838fd1523132381008824ddf5be41a1a889d72468ff845979eca46143be1ea00ef5bc8500c',
-        },
-      ]
-      data.forEach((item) => {
-        const el = document.createElement('input')
-        el.type = 'hidden'
-        el.name = item.name
-        el.value = item.value
-        form.appendChild(el)
-      })
-
-      console.log(
-        'Selected payment method',
-        form,
-        selectedPaymentMode,
-        selectedPaymentMethod,
-        selectedPaymentMethodId,
-      )
-      document.body.appendChild(form)
-      form.submit()
-    },*/
-
-    return {updateSelectedCardCVV, updateDepositAmount, updateAppliedDepositCode, updateSelectedPaymentMode,
-      updateSelectedPaymentMethod, updateSelectedPaymentMethodId, updatePaymentModes, updatepaymentMethods, addNewCard,
-      showDialog, hideDialog, getPaymentStoreData, validateDepositAmount, clearRequests, removeRequest }
+    return {
+      updateSelectedCardCVV,
+      updateDepositAmount,
+      updateAppliedDepositCode,
+      updateSelectedPaymentMode,
+      updateSelectedPaymentMethod,
+      updateSelectedPaymentMethodId,
+      updatePaymentModes,
+      updatepaymentMethods,
+      addNewCard,
+      showDialog,
+      hideDialog,
+      getPaymentStoreData,
+      validateDepositAmount,
+      clearRequests,
+      removeRequest,
+      updateIsDepositValid,
+      updateNewCardStatus,
+      depositCash
+    }
   })
 
 export default PaymentStore

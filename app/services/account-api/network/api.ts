@@ -52,6 +52,8 @@ import { MarkUserNotificationsRead } from '../api-invokes/mark-user-notification
 import { GetTableHistory } from '../api-invokes/get-table-history'
 import { GetHandHistory } from '../api-invokes/get-hand-history'
 import { GetTableHistoryDetail } from '../api-invokes/get-hand-history-detail'
+import { PostAddCash } from '../api-invokes/post-add-cash'
+import { PostCliamPracticeChips } from '../api-invokes/post-cliam-practice-chips'
 
 /**
  * Manages all requests to the API.
@@ -437,5 +439,19 @@ export class Api {
    */
   static async withdrawAmount(payload: Types.ObjectInterface): Promise<Types.APIResult> {
     return new WithdrawAmount().invoke(payload)
+  }
+
+  /**
+   * to add money
+   */
+  static async postAddCash(payload: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new PostAddCash().invoke(payload)
+  }
+
+  /**
+   * to claim practice chips
+   */
+  static async claimPracticeChips(): Promise<Types.APIResult> {
+    return new PostCliamPracticeChips().invoke()
   }
 }

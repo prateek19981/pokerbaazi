@@ -34,11 +34,13 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const navigation = useNavigation()
   const store = useStores()
   const { getKycRemainingSteps, kycRemainingStep } = store.UserStore
-  const { getCashierData, showDialog } = store.CashierStore
+  const {
+    getCashierData,
+    showDialog,
+    isClaimingPracticeChips,
+    claimPracticeChips
+  } = store.CashierStore
   const authDetails = store.AuthDetails
-
-  // need to be remove
-  const { fetchReferralTransaction, fetchReferralList, fetchReferralCode } = store.ReferralStore
 
   useToaster(ScreenID, store.CashierStore)
   useToaster(ScreenID, store.UserStore)
@@ -115,6 +117,10 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           },
         ])
     }
+  }
+
+  const onClaimPracticeChips = () => {
+    claimPracticeChips(ScreenID)
   }
 
   const handleFocus = () => {
@@ -310,14 +316,10 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                   style={styles.InfoIcon}
                   source={info}
                 />
-                <InfoButton onPress={() => {
-                  fetchReferralTransaction('referral')
-                  fetchReferralCode('refrral')
-                  fetchReferralList('referral')
-                }} label={'CLAIM'} />
+                <InfoButton onPress={onClaimPracticeChips} label={'CLAIM'} />
               </TouchableOpacity>
               <View>
-                <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.practiceChips, false, true)}</Text>
+                <Text style={styles.AmountText}>{convertNumberToCommasKLC(CashierStore.practiceChips, false, true)}</Text>
               </View>
             </View>
           </View>
@@ -336,7 +338,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                 <InfoButton onPress={() => {}} label={'STORE'} />
               </TouchableOpacity>
               <View>
-                <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.rewardPoints, false, true)}</Text>
+                <Text style={styles.AmountText}>{convertNumberToCommasKLC(CashierStore.rewardPoints, false, true)}</Text>
               </View>
             </View>
           </View>

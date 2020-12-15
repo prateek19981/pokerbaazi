@@ -6,6 +6,7 @@ import { styles } from './self-exclusion.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import moment from 'moment'
+import { useNavigation } from '@react-navigation/native'
 
 const CUSTOM = 'c'
 const DEFAULT_OPTION = { label: 'Duration', value: 'default' }
@@ -25,13 +26,23 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
     updateSelectedOption,
     postPokerBreakData,
     updateCustomDate,
-    onCancelClick
+    onCancelClick,
+    isSelfExcluded,
+    uppdateSelfExclusionStatus
   } = rootStore.ResponsibleGamingStore.pokerBreakStore
+  const authDetails = rootStore.AuthDetails
   const items = pokerBreakOptionList.map(({ label, value }, index) => ({ label, value }))
 
   const onCloseSelectPicker = () => {
     setShowDatePicker(selectedOption.value === CUSTOM)
   }
+
+  useEffect(() => {
+    if (isSelfExcluded) {
+      uppdateSelfExclusionStatus(false)
+      authDetails.logout()
+    }
+  }, [isSelfExcluded])
 
   const onValueChange = useCallback((itemValue, index) => {
     const { label, value } = items?.[index - 1] || {}
@@ -81,6 +92,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
         showPicker={showDatePicker}
         onDateChange={setDate}
         onDone={onDatePicked}
+        minDate={new Date()}
         onBackDropOrCancel={onBackDropOrCancelDatePicker}
       />
       <TouchableOpacity onPress={onSunmit} style={styles.Button}>

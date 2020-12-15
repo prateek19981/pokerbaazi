@@ -8,15 +8,23 @@ import { Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import Lock from './assets/lock.svg'
 import InfoIcon from './assets/info.svg'
+import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
+import { types } from 'mobx-state-tree'
 
 const ACTIVE_BUTTON_OPACITY = 0.6
 const MAX_CARD_NUMBER_LENGTH = 16
 
-export interface AddCardProps {
-  route
+const REGEX = {
+  CVV: /^[0-9]{3,4}$/,
+  EXPITY_DATE: /^(0[1-9]|1[0-2])\/?([0-9]{4})$/,
+  CARD_NUMBER: /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/
 }
 
-export const CashierAddCard: React.FunctionComponent<AddCardProps> = ({ route }) => {
+export interface AddCardProps {}
+
+export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((props) => {
+  const rootStore = useStores()
   const navigation = useNavigation()
   const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
@@ -24,10 +32,37 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = ({ route })
   const [errorMsgForCardNumber, setErrorMsgForCardNumber] = useState('')
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
+  const { addNewCard, updateNewCardStatus } = rootStore.PaymentStore
 
   const onSubmit = async () => {
     Keyboard.dismiss()
+    let hasError = false
+    if (!REGEX.EXPITY_DATE.test(expiry)) {
+      hasError = true
+      setErrorMsgForExpiry('Invalid expiry date')
+    }
+    if (!REGEX.CVV.test(cvv)) {
+      hasError = true
+      setErrorMsgForCVV('Invalid CVV')
+    }
+    if (!REGEX.CARD_NUMBER.test(cardNumber)) {
+      hasError = true
+      setErrorMsgForCardNumber('Invalid card number')
+    }
+    if (!hasError) {
+      const card = {
+        cardNo: String(cardNumber),
+        expiryDate: expiry,
+        paymentOptionId: '6535',
+        name: 'temp',
+        cvv: String(cvv)
+      }
+      addNewCard(card)
+      updateNewCardStatus(true)
+      navigation.goBack()
+    }
   }
+
   const handleCardNumberTextChange = (text) => {
     if (/^\d*$/.test(text)) {
       setCardNumber(text)
@@ -39,7 +74,9 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = ({ route })
     setErrorMsgForExpiry('')
   }
   const handleCVVChanges = (text) => {
-    setCVV(text)
+    if (/^\d*$/.test(text)) {
+      setCVV(text)
+    }
     setErrorMsgForCVV('')
   }
 
@@ -58,7 +95,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = ({ route })
           <CardView style={styles.Form}>
             <BetterInput
               placeholder={'Card Number'}
-              keyboardType={'numbers-and-punctuation'}
+              keyboardType={'number-pad'}
               maxLength={MAX_CARD_NUMBER_LENGTH}
               returnKeyType={'done'}
               descriptiveText="Enter your credit/debit card number"
@@ -87,7 +124,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = ({ route })
                 <BetterInput
                   placeholder={'CVV'}
                   placeholderStyle={styles.PlaceholderStyle}
-                  keyboardType={'numbers-and-punctuation'}
+                  keyboardType={'number-pad'}
                   value={cvv}
                   returnKeyType={'done'}
                   isError={errorMsgForCVV}
@@ -95,6 +132,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = ({ route })
                   errorText={errorMsgForCVV}
                   onChangeText={handleCVVChanges}
                   autoFocus={false}
+                  maxLength={3}
                 />
               </View>
             </View>
@@ -107,10 +145,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = ({ route })
             <TouchableOpacity
               activeOpacity={ACTIVE_BUTTON_OPACITY}
               style={styles.Button}
-              onPress={() => {
-                navigation.goBack()
-                Keyboard.dismiss()
-              }}
+              onPress={onSubmit}
             >
               <Text style={styles.ButtonText}>SAVE CARD & PROCEED</Text>
             </TouchableOpacity>
@@ -119,4 +154,4 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = ({ route })
       </KeyboardAvoidingView>
     </SafeAreaView>
   )
-}
+})

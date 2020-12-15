@@ -66,4 +66,4 @@ const UPIStore = types
     },
   }))
 
-export { CardStore, UPIStore, NetBankingStore }
+export { CardStore, UPIStore, NetBankingStore, card }

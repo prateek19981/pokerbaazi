@@ -7,7 +7,6 @@ import { useStores } from '@models'
 import { NotificationData, NotificationDataType } from './user-notifications-data-store'
 import { TransactionData } from '../wallet-transaction/wallet-transaction-data-store'
 import { get } from 'lodash'
-import { err } from 'react-native-svg/lib/typescript/xml'
 
 const UserNotificationsStore = types
   .model('UserNotificationsStore')

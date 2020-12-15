@@ -1,7 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { setAuthToken } from '../../services/account-api/utils'
 import { UserLoginType } from '../../services/account-api/network/api-types'
 
@@ -18,6 +18,7 @@ const CashierStore = types
   })
   .volatile(() => ({
     isLoading: false,
+    isClaimingPracticeChips: false
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
@@ -56,6 +57,34 @@ const CashierStore = types
       }
     })
 
+    const claimPracticeChips = flow(function* (screenId: string) {
+      try {
+        self.isClaimingPracticeChips = true
+        const result = yield Api.claimPracticeChips()
+        showDialog(
+          screenId,
+          DialogStateEnum.SUCCESS,
+          'accountApi.practiceChipsClaimedHeader',
+          'accountApi.practiceChipsClaimedMessage'
+        )
+        yield getCashierData(screenId)
+        self.isClaimingPracticeChips = false
+      } catch (error) {
+        if (error.code === 422095) {
+          showDialog(
+            screenId,
+            DialogStateEnum.FAILURE,
+            'accountApi.practiceChipsAlreadyClaimedHeader',
+            'accountApi.practiceChipsAlreadyClaimedMessage',
+            'accountApi.practiceChipsAlreadyClaimedNote'
+          )
+        } else {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.practiceChipsClaimFailed' })
+        }
+        self.isClaimingPracticeChips = false
+      }
+    })
+
     const clearRequests = () => {
       self.snackbars.clear()
     }
@@ -64,6 +93,6 @@ const CashierStore = types
       self.snackbars.delete(id)
     }
 
-    return { getCashierData, clearRequests, removeRequest, showDialog, hideDialog }
+    return { getCashierData, clearRequests, removeRequest, showDialog, hideDialog, claimPracticeChips }
   })
 export default CashierStore

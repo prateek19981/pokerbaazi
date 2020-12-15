@@ -5,7 +5,6 @@ import { formatNumber } from '../../services/account-api/utils'
 
 import { Api } from '../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../constants'
-import { err } from 'react-native-svg/lib/typescript/xml'
 
 const WithDrawStore = types
   .model('WithDrawStore', {
@@ -154,6 +153,8 @@ const WithDrawStore = types
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountInsufficientFailed' })
         } else if(error.code === 422050){
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountAtleastFailed' })
+        } else if(error.code === 422047) {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawKycIncomplete' })
         } else {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountFailed' })
         }
@@ -164,14 +165,11 @@ const WithDrawStore = types
      * to request otp on mobile
      */
 
-    const requestOtp = flow(function* (screenId: string, mobileNo) {
+    const requestOtp = flow(function* (screenId: string) {
       try {
         self.sendingOTP = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
-        const response = yield Api.sendOtp({
-          'mobile': mobileNo,
-          'send_to': 'mobile'
-        })
+        const response = yield Api.sendOtp({ 'send_to': 'both' })
         self.sendingOTP = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = response

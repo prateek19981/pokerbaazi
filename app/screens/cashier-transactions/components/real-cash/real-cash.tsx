@@ -129,7 +129,7 @@ export const RealCash: React.FunctionComponent<RealCashScreenProps> = observer(p
   }, [isFocused])
 
   const otpRequest = () => {
-    requestOtp(ScreenID, personalInformation.mobile)
+    requestOtp(ScreenID)
   }
 
   const onRevert = (transId) => {

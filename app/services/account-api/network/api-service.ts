@@ -136,8 +136,6 @@ class ApiService {
     transformResponse?: Function,
     transformRequest?: Function,
   ) => {
-
-    console.log('requ', apiPath)
     return await this.axiosClient
       .get(apiPath, {
         baseURL,

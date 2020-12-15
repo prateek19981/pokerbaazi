@@ -2,7 +2,6 @@ import { flow, types } from 'mobx-state-tree'
 import moment from 'moment'
 import { Api } from '../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum } from '../constants'
-import { err } from 'react-native-svg/lib/typescript/xml'
 
 const HandSummaryListItem = types.model('HandSummaryListItem', {
   playerCards: types.array(types.string),
