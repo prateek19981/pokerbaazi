@@ -106,86 +106,61 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       Alert.alert('Private Table', 'This is a private table please try to open some other table.')
 
     } else {
+      navigation.navigate('SwitchTabs', {
 
-      // console.log(Date.now(), '1')
+        screen: 'PokerTableMain',
 
+        params: {
+
+          openTableIds: [{
+            id: item.id,
+            roomId: item.roomId,
+            serverId: item.serverId,
+            tourneyId: item.tourneyId,
+            gameType: item.gameType,
+            lobbyId: lobbyId.cashGames,
+            serverUrl: item.serverUrl,
+            gameId
+          }],
+
+          // Need to disable navigation animation so that
+          // hiding modal dialog unveils game table.
+          disableAnimation: true
+
+        }
+
+      })
+
+      // Hides modal in an animated manner, unveiling
+      // game table.
+      navigation.goBack()
+
+      // Wait till modal dialog completes hiding.
       InteractionManager.runAfterInteractions(() => {
 
-        // console.log(Date.now(), '2')
+        // console.log(Date.now(), '6')
 
-        navigation.navigate('SwitchTabs', {
+        // Disable stack navigation animations.
+        navigation.setOptions({ stackAnimation: 'none' })
 
-          screen: 'PokerTableMain',
+        // Wait till animations actualy disable.
+        requestAnimationFrame(() => {
 
-          params: {
-
-            openTableIds: [{
-              id: item.id,
-              roomId: item.roomId,
-              serverId: item.serverId,
-              tourneyId: item.tourneyId,
-              gameType: item.gameType,
-              lobbyId: lobbyId.cashGames,
-              serverUrl: item.serverUrl,
-              gameId
-            }],
-
-            // Need to disable navigation animation so that
-            // hiding modal dialog unveils game table.
-            disableAnimation: true
-
-          }
-
-        })
-
-        // console.log(Date.now(), '3')
-
-        // Wait till we navigate to game table.
-        InteractionManager.runAfterInteractions(() => {
-
-          // console.log(Date.now(), '4')
-
-          // Hides modal in an animated manner, unveiling
-          // game table.
+          // Go back to lobby home, so that when we
+          // choose to 'Go back to Lobby', we don't
+          // have to animate navigation through an
+          // already open 'Cash Games'.
           navigation.goBack()
 
-          // console.log(Date.now(), '5')
+          // Re-enable stack navigator animations.
+          navigation.setOptions({ stackAnimation: 'default' })
 
-          // Wait till modal dialog completes hiding.
-          InteractionManager.runAfterInteractions(() => {
-
-            // console.log(Date.now(), '6')
-
-            // Disable stack navigation animations.
-            navigation.setOptions({ stackAnimation: 'none' })
-
-            // Wait till animations actualy disable.
-            requestAnimationFrame(() => {
-
-              // console.log(Date.now(), '7')
-
-              // Go back to lobby home, so that when we
-              // choose to 'Go back to Lobby', we don't
-              // have to animate navigation through an
-              // already open 'Cash Games'.
-              navigation.goBack()
-
-              // Re-enable stack navigator animations.
-              navigation.setOptions({ stackAnimation: 'default' })
-
-              // Clear cash games list.
-              store.HomeCashGamesTables.clearList()
-
-              // console.log(Date.now(), '8')
-
-            })
-
-          })
+          // Clear cash games list.
+          store.HomeCashGamesTables.clearList()
 
         })
 
       })
-
     }
 
   }

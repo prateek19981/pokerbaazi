@@ -22,18 +22,19 @@ const InitialStepAwayItems = {
   sitOutAll: { title: 'Sitout All Tables', type: 4 },
 }
 
-interface PokerModalMenuComponentProps {}
+interface PokerModalMenuComponentProps {
+  exitTableHandler: () => void
+}
 
 const isOFC = false
 
 export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
-
+  const { exitTableHandler } = props
   const authDetails = store.AuthDetails
   const table = store.PokerTables.activeTable
   const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
-  const initialRender = useRef(true)
 
   const [isShowDropDown, triggerDropDown] = useState(false)
   const [itemsList, setActiveItems] = useState([])
@@ -121,44 +122,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     })
   }, [])
 
-  const exitTableHandler = async () => {
-    store.PokerTables.setShowPokerMenu(false)
-
-    // This requestAnimationFrame is required to
-    // prevent button from getting stuck.
-    requestAnimationFrame(() => {
-      const activeTable = store.PokerTables.activeTable
-
-      // Precalculate nextActiveTable, which is a
-      // table that will automatically activate after
-      // exiting currently active table.
-      const nextActiveTable = store.PokerTables.getNextActiveTable(activeTable)
-
-      // Navigate!
-      nextActiveTable
-        ? navigation.navigate(nextActiveTable.id)
-        : navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
-
-      // This requestAnimationFrame is required to
-      // let InteractionManager catch up with animations
-      // that's just started.
-      requestAnimationFrame(() => {
-        InteractionManager.runAfterInteractions(async () => {
-          await store.PokerTables.exitTable(activeTable)
-        })
-      })
-    })
-
-    // requestAnimationFrame(async () => {
-    //   await store.PokerTables.exitTable()
-    //   requestAnimationFrame(() => {
-    //     store.PokerTables.hasOpenTables
-    //       ? navigation.navigate(store.PokerTables.activeTable.id)
-    //       : navigation.navigate('HomeNavigator')
-    //   })
-    // })
-  }
-
   const onThemeSettingsPress = () => {
     store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(() => {
@@ -240,11 +203,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
       }
     }
   }, [userSeated, isTourney, gameAutoReBuyAllowed, gameAutoDoubleReBuyAllowed, gameAutoAddOnAllowed])
-
-  if (initialRender.current) {
-    initialRender.current = false
-    return null
-  }
 
   return (
     <SafeAreaView

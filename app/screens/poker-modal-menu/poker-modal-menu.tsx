@@ -1,5 +1,5 @@
-import React from 'react'
-import { StyleSheet } from 'react-native'
+import React, { useRef } from 'react'
+import { InteractionManager, StyleSheet } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { SwipeModal } from '@components'
@@ -7,6 +7,7 @@ import { Device } from '@utils'
 import { colors } from '@theme'
 
 import { PokerModalMenuComponent } from './poker-modal-menu-component'
+import { useNavigation } from '@react-navigation/native'
 
 const screenWidth = Device.screenWidth
 
@@ -22,12 +23,51 @@ const styles = StyleSheet.create({
 interface PokerModalMenuProps {}
 
 export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = observer(props => {
+  const navigation = useNavigation()
   const store = useStores()
+  const closingTable = useRef(false)
+
+  const exitTableHandler = async () => {
+    closingTable.current = true
+    store.PokerTables.setShowPokerMenu(false)
+  }
+
+  const onModalHide = async () => {
+    // This requestAnimationFrame is required to
+    // prevent button from getting stuck.
+    store.PokerTables.setShowPokerMenu(false)
+    if (closingTable.current) {
+      closingTable.current = false
+      requestAnimationFrame(() => {
+        const activeTable = store.PokerTables.activeTable
+
+        // Precalculate nextActiveTable, which is a
+        // table that will automatically activate after
+        // exiting currently active table.
+        const nextActiveTable = store.PokerTables.getNextActiveTable(activeTable)
+
+        // Navigate!
+        nextActiveTable
+          ? navigation.navigate(nextActiveTable.id)
+          : navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
+
+        // This requestAnimationFrame is required to
+        // let InteractionManager catch up with animations
+        // that's just started.
+        requestAnimationFrame(() => {
+          InteractionManager.runAfterInteractions(async () => {
+            await store.PokerTables.exitTable(activeTable)
+          })
+        })
+      })
+    }
+  }
+
   return (
     <SwipeModal
       isVisible={store.PokerTables.showPokerMenu.isVisible}
       onBackdropPress={() => store.PokerTables.setShowPokerMenu(false)}
-      onModalHide={() => store.PokerTables.setShowPokerMenu(false)}
+      onModalHide={onModalHide}
       slideDirection={'left'}
       showHeader={false}
       animationOffset={-200}
@@ -35,7 +75,7 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
       containerStyle={styles.PokerMenu}
       animatedContainerStyle={styles.PokerMenu}
     >
-      <PokerModalMenuComponent />
+      <PokerModalMenuComponent exitTableHandler={exitTableHandler}/>
     </SwipeModal>
   )
 })
