@@ -530,6 +530,9 @@ const pokerTableGameState = (self) => ({
   /** @param isAddOnAvailable: {types.boolean} */
   isAddOnAvailable: false, // FIXME: Remove this param once it is added to required response by BE
 
+  /** @param gameLevel: {types.number} */
+  gameLevel: null, // FIXME: Remove this param once it is added to required response by BE
+
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
   // hasStraddle: types.boolean, // Conflicting with gameOptionStraddle && showStraddleCheckbox.

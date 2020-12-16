@@ -361,6 +361,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameAutoDoubleReBuyAllowed: this.parseBool(source.doubleRebuyIn),
     gameAutoAddOnAllowed: this.parseBool(source.addon),
     gameReBuyAllowed: this.parseBool(source.rebuyIn),
+    gameLevel: this.parseInt(source.level),
     gameNumberOfCards,
     showTableMessages,
     showTourneyBreak,
@@ -444,7 +445,8 @@ function processInitDetails(this: TableConnector, response: any) {
     gameAutoDoubleReBuyAllowed,
     gameAutoAddOnAllowed,
     gameReBuyAllowed,
-    tourneyBreakTimer
+    tourneyBreakTimer,
+    gameLevel
   } = getGameStateInfo.call(this, response)
 
   const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
@@ -492,6 +494,7 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
   gameState.gameReBuyAllowed = gameReBuyAllowed
+  gameState.gameLevel = gameLevel
   gameState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId

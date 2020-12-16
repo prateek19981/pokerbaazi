@@ -2,5 +2,6 @@ export interface PokerModalMiniTourneyProps {
   data,
   stakeDetails,
   onTablePress,
-  isAddOnAvailable
+  isAddOnAvailable,
+  gameLevel
 }

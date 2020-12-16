@@ -32,7 +32,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
     bountyCollected,
   } = props.tourneyDetails || { }
 
-  const { isAddOnAvailable } = props || { }
+  const { isAddOnAvailable, gameLevel } = props || { }
 
   const formattedCurrentLevel = currentLevel
     ? convertNumberToCommasKLC(currentLevel.split("/")[0], true, false, true) +
@@ -71,7 +71,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
           <View style={styles.ContentFirstRowContainer}>
             <View style={[styles.InnerContainer, styles.InnerLevel]}>
               <View style={styles.LevelContainer}>
-                <Text style={styles.InnerHeader}>Level {9}</Text>
+                <Text style={styles.InnerHeader}>Level {gameLevel}</Text>
                 <Text style={styles.Contents}>{formattedCurrentLevel}</Text>
               </View>
               <View style={styles.BlindsContainer}>

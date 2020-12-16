@@ -22,4 +22,5 @@ export interface GameTableTournamentHeaderProps {
   rank: string,
 }
   isAddOnAvailable: boolean,
+  gameLevel: number
 }

@@ -111,6 +111,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameOptionAutoReBuyChecked: this.parseBool(source.autoRebuyChecked),
     gameOptionAutoDoubleReBuyChecked: this.parseBool(source.autoDoubleRebuyChecked),
     gameOptionAutoAddOnChecked: this.parseBool(source.autoAddonChecked),
+    gameLevel: this.parseInt(source.level),
     userInGame,
     userSeatId
   }
@@ -231,7 +232,8 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     gameTotalPotAmount,
     gameOptionAutoReBuyChecked,
     gameOptionAutoDoubleReBuyChecked,
-    gameOptionAutoAddOnChecked
+    gameOptionAutoAddOnChecked,
+    gameLevel
   } = getGameStateInfo.call(this, response)
 
   gameState.userSeatId = userSeatId
@@ -242,6 +244,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.userSeats = userSeats.seats
   gameState.isFolded = isFolded
   gameState.isSitOut = isSitOut
+  gameState.gameLevel = gameLevel
   // gameState.gameOptionAutoReBuyChecked = gameOptionAutoReBuyChecked
   // gameState.gameOptionAutoDoubleReBuyChecked = gameOptionAutoDoubleReBuyChecked
   // gameState.gameOptionAutoAddOnChecked = gameOptionAutoAddOnChecked
