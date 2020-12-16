@@ -22,11 +22,14 @@ const center = {
   x: Device.tableWidth / 2,
 }
 
-const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null).interpolate({
-  inputRange: [0, 1],
-  outputRange: [0, 1],
-  extrapolate: 'clamp',
-})
+const and = (...args) =>
+  args
+    .reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null)
+    .interpolate({
+      inputRange: [0, 1],
+      outputRange: [0, 1],
+      extrapolate: 'clamp',
+    })
 
 const useAfterInteractions = () => {
   const tasks = useRef([]).current
@@ -45,10 +48,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       pointOpened = { y: center.y - 14, x: center.x },
       marginX = 3,
       duration,
-      cardsTemplate = [
-        'flop', 'flop', 'flop', 'turn', 'river',
-        'flop', 'flop', 'flop', 'turn', 'river',
-      ],
+      cardsTemplate = ['flop', 'flop', 'flop', 'turn', 'river', 'flop', 'flop', 'flop', 'turn', 'river'],
     } = props
 
     const [cards, setCards] = useState([])
@@ -58,63 +58,62 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       const timeline = new Animated.Value(duration.OPEN_CARDS_START)
       const highlight = {
         main: new Animated.Value(0),
-        enabled: cardsTemplate.map(() => new Animated.Value(0))
+        enabled: cardsTemplate.map(() => new Animated.Value(0)),
       }
 
       const getValue = (id: number, rit = false) => {
         switch (id) {
           case 4:
             return timeline.interpolate({
-              inputRange:
-              rit
+              inputRange: rit
                 ? [
-                  duration.OPEN_CARDS_RIVER_START_RIT,
-                  duration.OPEN_CARDS_RIVER_POSITION_RIT,
-                  duration.OPEN_CARDS_RIVER_RIT,
-                  duration.OPEN_CARDS_END_RIT,
-                ]
+                    duration.OPEN_CARDS_RIVER_START_RIT,
+                    duration.OPEN_CARDS_RIVER_POSITION_RIT,
+                    duration.OPEN_CARDS_RIVER_RIT,
+                    duration.OPEN_CARDS_END_RIT,
+                  ]
                 : [
-                  duration.OPEN_CARDS_RIVER_START,
-                  duration.OPEN_CARDS_RIVER_POSITION,
-                  duration.OPEN_CARDS_RIVER,
-                  duration.OPEN_CARDS_END,
-                ],
+                    duration.OPEN_CARDS_RIVER_START,
+                    duration.OPEN_CARDS_RIVER_POSITION,
+                    duration.OPEN_CARDS_RIVER,
+                    duration.OPEN_CARDS_END,
+                  ],
               outputRange: [0, 1, 1, 2],
               extrapolate: 'clamp',
             })
           case 3:
             return timeline.interpolate({
-              inputRange:
-                rit
-                  ? [
+              inputRange: rit
+                ? [
                     duration.OPEN_CARDS_TURN_START_RIT,
                     duration.OPEN_CARDS_TURN_POSITION_RIT,
                     duration.OPEN_CARDS_RIVER_RIT,
-                    duration.OPEN_CARDS_END_RIT
+                    duration.OPEN_CARDS_END_RIT,
                   ]
-                  : [
+                : [
                     duration.OPEN_CARDS_TURN_START,
                     duration.OPEN_CARDS_TURN_POSITION,
                     duration.OPEN_CARDS_RIVER,
-                    duration.OPEN_CARDS_END],
+                    duration.OPEN_CARDS_END,
+                  ],
               outputRange: [0, 1, 1, 2],
               extrapolate: 'clamp',
             })
           default:
             return timeline.interpolate({
-              inputRange:
-                rit
-                  ? [
+              inputRange: rit
+                ? [
                     duration.OPEN_CARDS_FLOP_START_RIT,
                     duration.OPEN_CARDS_FLOP_RIT,
                     duration.OPEN_CARDS_RIVER_RIT,
-                    duration.OPEN_CARDS_END_RIT
+                    duration.OPEN_CARDS_END_RIT,
                   ]
-                  : [
+                : [
                     duration.OPEN_CARDS_FLOP_START,
                     duration.OPEN_CARDS_FLOP,
                     duration.OPEN_CARDS_RIVER,
-                    duration.OPEN_CARDS_END],
+                    duration.OPEN_CARDS_END,
+                  ],
               outputRange: [0, 2, 2, 3],
               extrapolate: 'clamp',
             })
@@ -128,20 +127,20 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             return card.interpolate({
               inputRange: [0, 0.4, 1],
               outputRange: [0, 1, 1],
-              extrapolate: 'clamp'
+              extrapolate: 'clamp',
             })
           case 1:
           case 0:
             return card.interpolate({
               inputRange: [0, 0.99, 1, 2],
               outputRange: [0, 0, 1, 1],
-              extrapolate: 'clamp'
+              extrapolate: 'clamp',
             })
           default:
             return card.interpolate({
               inputRange: [0, 0.4, 2],
               outputRange: [0, 1, 1],
-              extrapolate: 'clamp'
+              extrapolate: 'clamp',
             })
         }
       }
@@ -187,12 +186,10 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             return rit
               ? x.firstCard + (width + marginX) * id
               : card.interpolate({
-                inputRange: [0, 0.65],
-                outputRange: [
-                  x.initial,
-                  x.firstCard + (width + marginX) * id],
-                extrapolate: 'clamp',
-              })
+                  inputRange: [0, 0.65],
+                  outputRange: [x.initial, x.firstCard + (width + marginX) * id],
+                  extrapolate: 'clamp',
+                })
           case 2:
             return card.interpolate({
               inputRange: [0, 0.65, 1, 1.325, 1.65],
@@ -217,11 +214,13 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
               extrapolate: 'clamp',
             })
           default:
-            return rit ? x.firstCard : card.interpolate({
-              inputRange: [0, 0.65],
-              outputRange: [x.initial, x.firstCard],
-              extrapolate: 'clamp',
-            })
+            return rit
+              ? x.firstCard
+              : card.interpolate({
+                  inputRange: [0, 0.65],
+                  outputRange: [x.initial, x.firstCard],
+                  extrapolate: 'clamp',
+                })
         }
       }
 
@@ -251,35 +250,32 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         switch (id) {
           case 4:
             return timeline.interpolate({
-              inputRange:
-                rit
-                  ? [duration.OPEN_CARDS_RIVER_POSITION_RIT, duration.OPEN_CARDS_RIVER_RIT]
-                  : [duration.OPEN_CARDS_RIVER_POSITION, duration.OPEN_CARDS_RIVER],
+              inputRange: rit
+                ? [duration.OPEN_CARDS_RIVER_POSITION_RIT, duration.OPEN_CARDS_RIVER_RIT]
+                : [duration.OPEN_CARDS_RIVER_POSITION, duration.OPEN_CARDS_RIVER],
               outputRange: [0, 1],
               extrapolate: 'clamp',
             })
           case 3:
             return timeline.interpolate({
-              inputRange:
-                rit
-                  ? [duration.OPEN_CARDS_TURN_POSITION_RIT, duration.OPEN_CARDS_TURN_RIT]
-                  : [duration.OPEN_CARDS_TURN_POSITION, duration.OPEN_CARDS_TURN],
+              inputRange: rit
+                ? [duration.OPEN_CARDS_TURN_POSITION_RIT, duration.OPEN_CARDS_TURN_RIT]
+                : [duration.OPEN_CARDS_TURN_POSITION, duration.OPEN_CARDS_TURN],
               outputRange: [0, 1],
               extrapolate: 'clamp',
             })
           default:
             return timeline.interpolate({
-              inputRange:
-                rit
-                  ? [duration.OPEN_CARDS_FLOP_POSITION_RIT, duration.OPEN_CARDS_FLOP_RIT]
-                  : [duration.OPEN_CARDS_FLOP_POSITION, duration.OPEN_CARDS_FLOP],
+              inputRange: rit
+                ? [duration.OPEN_CARDS_FLOP_POSITION_RIT, duration.OPEN_CARDS_FLOP_RIT]
+                : [duration.OPEN_CARDS_FLOP_POSITION, duration.OPEN_CARDS_FLOP],
               outputRange: [0, 1],
               extrapolate: 'clamp',
             })
         }
       }
 
-      const getShadow = (card) => ({
+      const getShadow = card => ({
         backgroundColor: 'transparent',
         shadowColor: colors.palette.shadowColor,
         shadowOpacity: card.interpolate({
@@ -288,7 +284,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         }),
         shadowRadius: card.interpolate({
           inputRange: [0, 1],
-          outputRange: [6.27, 16.00],
+          outputRange: [6.27, 16.0],
         }),
         shadowOffset: {
           width: 0,
@@ -318,7 +314,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       const items = cardsTemplate.map((template, index) => {
         const id = index % 5
         const rit = index > 4
-        const ratio = rit ? 0.80 : 1
+        const ratio = rit ? 0.8 : 1
         const width = size.width * ratio
         const height = size.height * ratio
         const coordinates = {
@@ -338,17 +334,14 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         const card = getValue(id, rit)
         const isOpen = geOpenValue(id, rit)
 
-        const opacity = Animated.multiply(
-          Animated.multiply(getOpacity(id, card), enabled),
-          isReset
-        )
+        const opacity = Animated.multiply(Animated.multiply(getOpacity(id, card), enabled), isReset)
 
         const shadow = getShadow(
           isOpen.interpolate({
             inputRange: [0, 0.5, 1],
             outputRange: [0, 1, 0],
             extrapolate: 'clamp',
-          })
+          }),
         )
         const isHighlight = and(
           highlight.main,
@@ -362,7 +355,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             inputRange: [0, 0.2],
             outputRange: [1, 0],
             extrapolate: 'clamp',
-          })
+          }),
         )
 
         const offsetY = rit ? 60 : 0
@@ -373,7 +366,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         const translateX = Animated.multiply(getTranslateX(id, rit, coordinates, card), isReset)
         const translateY = Animated.add(
           Animated.add(offsetY, getTranslateY(id, rit, coordinates, card)),
-          Animated.multiply(rit ? -33 : 33, notReset)
+          Animated.multiply(rit ? -33 : 33, notReset),
         )
 
         const transform = [
@@ -393,11 +386,14 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             },
             shadow,
             card: { opacity, transform },
-          }
+          },
         }
       })
 
       return {
+        animations: {
+          open: null,
+        },
         timeline,
         highlight,
         reset,
@@ -407,53 +403,53 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
 
     /* Api
     ------------------------------ */
-    const open = useCallback((time, newCards) => {
-      if (!newCards.length) {
-        return null
-      }
-
-      const { timeline } = metadata
-
-      const getValue = (cardsLength) => {
-        let value = 0
-        if (cardsLength > 0 && cardsLength <= 3) {
-          value = duration.OPEN_CARDS_FLOP
+    const open = useCallback(
+      (time, newCards) => {
+        if (!newCards.length) {
+          return null
         }
 
-        if (cardsLength === 4) {
-          value = duration.OPEN_CARDS_TURN
+        const { timeline } = metadata
+
+        const getValue = cardsLength => {
+          let value = 0
+          if (cardsLength > 0 && cardsLength <= 3) {
+            value = duration.OPEN_CARDS_FLOP
+          }
+
+          if (cardsLength === 4) {
+            value = duration.OPEN_CARDS_TURN
+          }
+
+          if (cardsLength === 5) {
+            value = duration.OPEN_CARDS_RIVER
+          }
+
+          if (cardsLength > 5 && cardsLength < 9) {
+            value = duration.OPEN_CARDS_FLOP_RIT
+          }
+
+          if (cardsLength === 9) {
+            value = duration.OPEN_CARDS_TURN_RIT
+          }
+
+          if (cardsLength === 10) {
+            value = duration.OPEN_CARDS_RIVER_RIT
+          }
+          return value
         }
 
-        if (cardsLength === 5) {
-          value = duration.OPEN_CARDS_RIVER
-        }
+        const oldCardsLength = cards.length
+        const toValue = getValue(newCards.length)
+        let fromValue = getValue(oldCardsLength) + time
 
-        if (cardsLength > 5 && cardsLength < 9) {
-          value = duration.OPEN_CARDS_FLOP_RIT
-        }
-
-        if (cardsLength === 9) {
-          value = duration.OPEN_CARDS_TURN_RIT
-        }
-
-        if (cardsLength === 10) {
-          value = duration.OPEN_CARDS_RIVER_RIT
-        }
-        return value
-      }
-
-      const oldCardsLength = cards.length
-      const toValue = getValue(newCards.length)
-      let fromValue = getValue(oldCardsLength) + time
-      let durationOpen = toValue - fromValue
-      const DURATION_END = newCards.length > 5
-        ? duration.OPEN_CARDS_END_RIT
-        : duration.OPEN_CARDS_END
+        let durationOpen = toValue - fromValue
+        const DURATION_END = newCards.length > 5 ? duration.OPEN_CARDS_END_RIT : duration.OPEN_CARDS_END
 
       createAfterInteractions(() => {
-        console.log('newCards')
         setCards(newCards)
       })
+
       newCards.slice(oldCardsLength).forEach((card, index) => {
         const id = oldCardsLength + index
         const meta = metadata.items[id]
@@ -464,58 +460,72 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           fromValue = getValue(id) + time
           durationOpen = toValue - fromValue
         }
-
       })
+        if (isNumber(time) && DURATION_END > durationOpen) {
+          !!onAnimationStart && onAnimationStart()
 
-      if (isNumber(time) && DURATION_END > durationOpen) {
-        !!onAnimationStart && onAnimationStart()
+          if (!metadata.animations.open && fromValue > 0) {
+            timeline.setValue(fromValue)
+          }
 
-        if (fromValue > 0) {
-          timeline.setValue(fromValue)
+          const animation = () => {
+            metadata.animations.open = Animated.timing(timeline, {
+              toValue,
+              duration: durationOpen,
+              easing: Easing.linear,
+              useNativeDriver: true,
+            })
+           
+            metadata.animations.open.start(({ finished }) => {
+              if (finished) { 
+                metadata.animations.open = null
+              }
+              !!onAnimationEnd && onAnimationEnd()
+            })
+          }
+
+          metadata.animations.open
+            ? metadata.animations.open.start(animation)
+            : animation()
+
+        } else {
+          timeline.setValue(toValue)
         }
-        requestAnimationFrame(() => {
-          Animated.timing(timeline, {
-            toValue,
-            duration: durationOpen,
-            easing: Easing.linear,
-            useNativeDriver: true,
-          }).start(() => {
-            !!onAnimationEnd && onAnimationEnd()
+      },
+      [cards, metadata.animations.open],
+    )
+
+    const highlight = useCallback(
+      (time, bestHandCards) => {
+        const { main, enabled } = metadata.highlight
+        const indexes = bestHandCards
+          .map(bestHandCard => cards.findIndex(card => card === bestHandCard))
+          .filter(index => index !== -1)
+
+        if (!indexes.length) {
+          return null
+        }
+        indexes.forEach(index => enabled[index].setValue(1))
+
+        if (isNumber(time) && time < duration.OPEN_CARDS_HIGHLIGHT) {
+          time > 0 && main.setValue(time / duration.OPEN_CARDS_HIGHLIGHT)
+          requestAnimationFrame(() => {
+            !!onHighlightAnimationStart && onHighlightAnimationStart()
+            Animated.timing(main, {
+              toValue: 1,
+              duration: duration.OPEN_CARDS_HIGHLIGHT - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            }).start(() => {
+              !!onHighlightAnimationEnd && onHighlightAnimationEnd()
+            })
           })
-        })
-      } else {
-        timeline.setValue(toValue)
-      }
-    }, [cards])
-
-    const highlight = useCallback((time, bestHandCards) => {
-      const { main, enabled } = metadata.highlight
-      const indexes = bestHandCards
-        .map(bestHandCard => cards.findIndex((card) => card === bestHandCard))
-        .filter(index => index !== -1)
-
-      if (!indexes.length) {
-        return null
-      }
-      indexes.forEach(index => enabled[index].setValue(1))
-
-      if (isNumber(time) && time < duration.OPEN_CARDS_HIGHLIGHT) {
-        time > 0 && main.setValue(time / duration.OPEN_CARDS_HIGHLIGHT)
-        requestAnimationFrame(() => {
-          !!onHighlightAnimationStart && onHighlightAnimationStart()
-          Animated.timing(main, {
-            toValue: 1,
-            duration: duration.OPEN_CARDS_HIGHLIGHT - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(() => {
-            !!onHighlightAnimationEnd && onHighlightAnimationEnd()
-          })
-        })
-      } else {
-        main.setValue(1)
-      }
-    }, [cards])
+        } else {
+          main.setValue(1)
+        }
+      },
+      [cards],
+    )
 
     const reset = useCallback((time = 0) => {
       const { reset, timeline, highlight } = metadata
@@ -560,15 +570,16 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       />
     )
 
-    const preRenderHighlights = useMemo(() => (
-      <>{metadata.items.map(
-        (meta, key) => (
-          <Animated.View
-            key={`highlight-${key}`}
-            style={[styles.Highlight, meta.style.highlight]} />
-        )
-      )}</>
-    ), [])
+    const preRenderHighlights = useMemo(
+      () => (
+        <>
+          {metadata.items.map((meta, key) => (
+            <Animated.View key={`highlight-${key}`} style={[styles.Highlight, meta.style.highlight]} />
+          ))}
+        </>
+      ),
+      [],
+    )
 
     return (
       <>

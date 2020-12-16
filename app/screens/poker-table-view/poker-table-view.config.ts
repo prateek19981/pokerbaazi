@@ -129,7 +129,7 @@ const EVENTS_EXPIRY = {
   'table-player-badge-hide': DURATION_BLOCKS.PLAYER_BADGE_HIDE,
 
   'table-move-chips-bet-chips': DURATION_BLOCKS.MOVE_CHIPS_CHIP_BET,
-  'table-move-chips-win-chips': DURATION_BLOCKS.MOVE_CHIPS_POTS_WIN,
+  'table-move-chips-win-chips': DURATION_BLOCKS.MOVE_CHIPS_POTS_WIN_END_RIT,
   'table-move-chips-collect-chips': DURATION_BLOCKS.MOVE_CHIPS_CHIP_COLLECTION,
   'table-move-chips-update-pot-amounts': DURATION_BLOCKS.MOVE_CHIPS_POTS_ACTIVE,
 
