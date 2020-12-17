@@ -5,7 +5,7 @@ import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } fr
 import { setAuthToken } from '../../services/account-api/utils'
 import { useStores } from '@models'
 import { NotificationData, NotificationDataType } from './user-notifications-data-store'
-import { TransactionData } from '../wallet-transaction/wallet-transaction-data-store'
+import { TransactionData } from '../wallet-transaction-old/wallet-transaction-data-store'
 import { get } from 'lodash'
 
 const UserNotificationsStore = types

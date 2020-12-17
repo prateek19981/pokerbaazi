@@ -10,6 +10,7 @@ import { FilterButtonsProps } from '../../../home-tourney-details/components/fil
 import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
 import { convertNumberToCommasKLC } from '@utils'
+import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 
 const ScreenID = 'WithdrawalsMyTransaction'
 
@@ -19,32 +20,65 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const rootStore = useStores()
   const isFocused = useIsFocused()
   const [revertTransId, setRevertTransId] = useState('')
+  const [isRefreshing, setIsRefreshing] = useState(false)
 
-  const {
+  /* const {
     getSelectedTransactionType,
     setSelectedIndex,
-    updateSelectedIndex
+    updateSelectedIndex,
+    selectedIndex
   } = rootStore.WalletTransactionStore
   const transactionTypeData = getSelectedTransactionType()
   const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
-  const { transData, totalPages, isWalletTransactionLoading, revertTransaction } = transactionSubTypeData
+  const { transData, totalPages, isWalletTransactionLoading, revertTransaction, isRevertSuccessful } = transactionSubTypeData */
   const { personalInformation, getProfileDetails } = rootStore.UserStore
-  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog } = rootStore.WithDrawStore
+  const {
+    isOTPDialogOpen,
+    requestOtp,
+    sendingOTP,
+    toggleOTPDialog,
+    showDialog,
+    toggleWithdrawDoneStatus,
+    isPostWithdrawAmoutLoading,
+    isWithdrawAmoutLoading,
+    otpError,
+  } = rootStore.WithDrawStore
+
+  const {
+    fetchTransactions,
+    isWalletTransactionLoading,
+    totalPages,
+    transactions,
+    isRevertSuccessful,
+    revertTransaction,
+    resetData
+  } = rootStore.WalletTransactionStore
 
   useToaster(ScreenID, rootStore.WithDrawStore)
-  useEffect(() => {
+  useToaster(ScreenID, rootStore.WalletTransactionStore)
+  /* useEffect(() => {
     updateSelectedIndex(ScreenID, 0)
-    // transactionTypeData.setSelectedIndex(ScreenID, 1)
-  }, [])
+  }, []) */
+
+  useEffect(() => {
+    if (isRevertSuccessful) {
+      fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+    }
+  }, [isRevertSuccessful])
 
   useEffect(() => {
     if (isFocused) {
-      getProfileDetails("PersonalInfo", ['personal_info'])
-      // console.log("personalInformation :", personalInformation)
-      updateSelectedIndex(ScreenID, 0)
-      transactionTypeData.setSelectedIndex(ScreenID, 2)
+      resetData()
+      getProfileDetails('PersonalInfo', ['personal_info'])
+      fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
     }
   }, [isFocused])
+
+  const onRefresh = async () => {
+    setIsRefreshing(true)
+    await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+    setIsRefreshing(false)
+  }
 
   const otpRequest = () => {
     requestOtp(ScreenID)
@@ -83,8 +117,8 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }, [])
 
   const onEndReached = () => {
-    if (totalPages > transData.length) {
-      transactionSubTypeData.fetchData('Real.setSelectedIndex', 'real', 50)
+    if (totalPages > transactions.length) {
+      fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal, 50)
     }
   }
 
@@ -96,14 +130,30 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
           <LoadProgress visible={isWalletTransactionLoading} />
         </View>
       )}
+      {(sendingOTP) && (
+        <View style={styles.LoaderContainer}>
+          <LoadProgress visible={true}/>
+        </View>
+      )}
       <FlatList
-        keyExtractor={(item) => (item.transId)}
-        data={transData}
+        keyExtractor={(item) => (item.transId + item.date)}
+        data={transactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.1}
+        onRefresh={onRefresh}
+        refreshing={isRefreshing}
+        ListEmptyComponent={!isWalletTransactionLoading && <View><Text>No transaction to display</Text></View>}
       />
-      <OtpModal enabled={isOTPDialogOpen} phoneNo={personalInformation.mobile} email={personalInformation.email} onOTPSubmit={onOTPSubmit} onResend={otpRequest}/>
+      <OtpModal
+        enabled={isOTPDialogOpen}
+        phoneNo={String(personalInformation.mobile)}
+        email={personalInformation.email}
+        onOTPSubmit={onOTPSubmit}
+        onResend={otpRequest}
+        onClose={() => { toggleOTPDialog(false) }}
+        isIncorrectOtp={otpError}
+      />
     </View>
   )
 })

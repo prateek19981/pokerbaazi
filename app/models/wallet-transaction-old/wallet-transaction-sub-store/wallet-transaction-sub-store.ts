@@ -22,7 +22,7 @@ const TransactionSubTypes = types
   .volatile(() => ({
     isWalletTransactionLoading: false,
     isRevertWalletTransactionLoading: false,
-
+    isRevertSuccessful: false,
   }))
   .actions((self) => {
     // resets the offset
@@ -36,6 +36,9 @@ const TransactionSubTypes = types
 
     const hideDialog = (screenId: string) => {
       self.dialogs.delete(screenId)
+    }
+    const toggleRevertStatus = (status: boolean) => {
+      self.isRevertSuccessful = status
     }
 
     // formats the account-api-invokes response
@@ -90,6 +93,7 @@ const TransactionSubTypes = types
     const fetchData = flow(function* (screenId: string, transactionType, offset) {
       const type = transactionType
       const subType = self.apiKey
+      console.log("fetchData apiKey: ", screenId, subType, transactionType)
       self.offset = self.offset + offset
       self.limit = WALLET_TRANSACTION_CONSTANTS.DEFAULT_LIMIT
       self.isWalletTransactionLoading = true
@@ -118,6 +122,7 @@ const TransactionSubTypes = types
 
     // revert transaction account-api-invokes call
     const revertTransaction = flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number) {
+      toggleRevertStatus(false)
       const payload = {
         'txn_id': transactionId,
         'otp': otp,
@@ -126,19 +131,29 @@ const TransactionSubTypes = types
       self.isRevertWalletTransactionLoading = true
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
-        yield Api.revertWalletTransaction(payload)
+        const result = yield Api.revertWalletTransaction(payload)
         self.isRevertWalletTransactionLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
-        showDialog(screenId, DialogStateEnum.UPDATED)
-        yield fetchData(screenId, transactionType, 0)
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: 'Successfully reverted the transaction' })
+        // showDialog(screenId, DialogStateEnum.UPDATED)
+        toggleRevertStatus(true)
+        // yield fetchData(screenId, transactionType, 0)
       } catch (error) {
-        self.isRevertWalletTransactionLoading = false
-        self.snackbars.put({
-          id: screenId,
-          status: SnackbarStatusEnum.ERROR,
-          error: 'accountApi.revertWalletTransactionFailed',
-        })
-        showDialog(screenId, DialogStateEnum.FAILURE)
+        console.log("OTPCorrectness", error.code)
+        if (error.code === 422006) {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.otpNotVerified',
+          })
+        } else {
+          self.isRevertWalletTransactionLoading = false
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.revertWalletTransactionFailed',
+          })
+        }
+        // showDialog(screenId, DialogStateEnum.FAILURE)
       }
     })
 

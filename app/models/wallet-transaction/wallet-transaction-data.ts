@@ -1,92 +1,9 @@
+import { types } from 'mobx-state-tree'
+import { TransactionData } from '../wallet-transaction-old/wallet-transaction-data-store'
 export const WalletTransactionStoreData = {
   selectedIndex: 0,
-  transactionTypes: [
-    {
-      apiKey: 'real',
-      id: 0,
-      selectedIndex: 0,
-      transactionSubTypes: [
-        {
-          apiKey: 'all',
-          id: 0,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.allTransactions',
-        },
-        {
-          apiKey: 'purchase',
-          id: 1,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.deposit',
-        },
-        {
-          apiKey: 'withdrawals',
-          id: 2,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.withdrawals',
-        },
-      ],
-      transKey: 'walletTransactionsStore.headerTab.real',
-    },
-    {
-      apiKey: 'tds',
-      id: 1,
-      selectedIndex: 0,
-      transactionSubTypes: [
-        {
-          apiKey: 'real-cash',
-          id: 0,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.realCash',
-        },
-        {
-          apiKey: 'commission',
-          id: 1,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.commission',
-        },
-      ],
-      transKey: 'walletTransactionsStore.headerTab.tds',
-    },
-    {
-      apiKey: 'bonus',
-      id: 2,
-      selectedIndex: 0,
-      transactionSubTypes: [
-        {
-          apiKey: 'bonus',
-          id: 0,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.bonus',
-        },
-        {
-          apiKey: 'refer',
-          id: 1,
-          offset: 0,
-          limit: 0,
-          totalPages: 0,
-          transData: [],
-          transKey: 'walletTransactionsStore.filterTab.referAFriend',
-        },
-      ],
-      transKey: 'walletTransactionsStore.headerTab.bonus',
-    }
-  ],
+  transactions: [],
+  offset: 0,
+  limit: 0,
+  totalPages: 0,
 }

@@ -1,5 +1,8 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
+import { Device } from '@utils'
+
+const width = Device.screenWidth
 
 export const styles = StyleSheet.create({
   Container: {
@@ -20,4 +23,9 @@ export const styles = StyleSheet.create({
     flex: 1,
     height: 43,
   } as ViewStyle,
+
+  InitialLayout: {
+    width,
+    height: 100,
+  },
 })
