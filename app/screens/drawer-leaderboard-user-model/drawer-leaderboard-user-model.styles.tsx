@@ -69,6 +69,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   UserHistoryInfo: {
+    marginLeft: 5,
     textAlign: 'left',
     fontFamily: fonts.medium,
     fontSize: 10,

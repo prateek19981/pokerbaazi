@@ -25,7 +25,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
   return (
-    <View style={{ paddingBottom: 10 }}>
+    <View style={styles.TabWrapper}>
       <CardView style={styles.Container}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key]

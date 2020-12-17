@@ -182,4 +182,10 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 4,
   } as ViewStyle,
+
+  NoDataText: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle
 })

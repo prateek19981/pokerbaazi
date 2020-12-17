@@ -131,4 +131,8 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 15
   } as TextStyle,
+
+  MB10: {
+    marginBottom: 5
+  }
 })

@@ -48,7 +48,28 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
       prize: currentUser.prize,
     }
 
+    const topUsers = {}
+
     const userList = users.map(item => {
+
+      if (item.rank === 1 || item.rank === 2 || item.rank === 3) {
+        topUsers[`rank${item.rank}`] = {
+          rank: item.rank,
+          fullName: item.full_name,
+          img: item.img,
+          mobile: item.mobile,
+          location: item.location,
+          regDate: item.reg_date,
+          gameName: item.game_name,
+          totalWinnings: item.total_winnings,
+          tournamentsWon: item.tournaments_won,
+          tournamentsCashed: item.tournaments_cashed,
+          tournamentsPlayed: item.tournaments_played,
+          username: item.username,
+          points: item.points,
+          prize: item.prize,
+        }
+      }
       return {
         rank: item.rank,
         fullName: item.full_name,
@@ -66,8 +87,7 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
         prize: item.prize,
       }
     })
-
-    return { userList, currentUserData }
+    return { userList, currentUserData, topUsers }
   }
 
 }

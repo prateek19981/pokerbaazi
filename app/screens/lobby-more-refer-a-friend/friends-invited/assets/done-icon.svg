@@ -1,16 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-     viewBox="0 0 16 16">
+<svg id="friends-invited-done-kyc" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16" viewBox="0 0 16 16">
   <defs>
-    <style>.a{fill:#d8d6d6;}.b{clip-path:url(#a);}.c{fill:#fafafa;}</style>
-    <clipPath id="a">
-      <rect class="a" width="16" height="16"/>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_17855"  width="16" height="16" fill="#d8d6d6"/>
     </clipPath>
   </defs>
-  <g class="b">
-    <g transform="translate(4.417 5.167)">
-      <path class="c"
-            d="M14.263,7.945a.666.666,0,0,1,0,.943L9.93,13.221a.666.666,0,0,1-.943,0L6.82,11.055a.667.667,0,0,1,.943-.943l1.7,1.7L13.32,7.945A.666.666,0,0,1,14.263,7.945Zm0,0"
-            transform="translate(-6.625 -7.75)"/>
+  <rect id="Rectangle_17989"  width="14" height="14" rx="7" transform="translate(1 1)" fill="#22c347"/>
+  <g id="Mask_Group_464"  clip-path="url(#clip-path)">
+    <g id="interface_1_"  transform="translate(4.417 5.167)">
+      <path id="Path_7124"  d="M14.263,7.945a.666.666,0,0,1,0,.943L9.93,13.221a.666.666,0,0,1-.943,0L6.82,11.055a.667.667,0,0,1,.943-.943l1.7,1.7L13.32,7.945A.666.666,0,0,1,14.263,7.945Zm0,0" transform="translate(-6.625 -7.75)" fill="#fafafa"/>
     </g>
   </g>
 </svg>

@@ -6,8 +6,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: colors.palette.white,
     borderRadius: 0,
-    // marginRight: 40,
-    // marginBottom: 10
+  } as ViewStyle,
+
+  TabWrapper: {
+    paddingBottom: 10,
   } as ViewStyle,
 
   ButtonContainer: {
@@ -21,7 +23,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     marginVertical: 5,
-    fontFamily: fonts.medium
+    fontFamily: fonts.regular
   } as TextStyle,
 
   IndicatorStyle: {

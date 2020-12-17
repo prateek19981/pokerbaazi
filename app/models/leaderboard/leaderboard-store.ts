@@ -30,6 +30,12 @@ const LeaderBoardUserListTypes = types
     prize: types.string,
   })
 
+const LeaderBoardTopsUserTypes = types.model('LeaderBoardTopsUserTypes', {
+  rank1: LeaderBoardUserListTypes,
+  rank2: LeaderBoardUserListTypes,
+  rank3: LeaderBoardUserListTypes,
+})
+
 const LeaderBoardHeader = types
   .model('LeaderBoard', {
     selectedIndex: types.number,
@@ -37,10 +43,12 @@ const LeaderBoardHeader = types
     leaderboarduserlist: types.array(LeaderBoardUserListTypes),
     currentUser: LeaderBoardUserListTypes,
     selectedLeaderboardListIndex: types.number,
+    topUsers: LeaderBoardTopsUserTypes,
   })
   .views((self) => ({}))
   .volatile(() => ({
     isLoading: false,
+    isLoadingUserList: false,
   }))
   .actions((self) => {
 
@@ -57,6 +65,12 @@ const LeaderBoardHeader = types
       console.log('leaderboardusers', self.leaderboarduserlist)
     }
 
+    const updateLeaderBoardTopUsers = (data) => {
+      self.topUsers = data
+
+      console.log('top user store', self.topUsers)
+    }
+
     const updateLeaderBoardCurrentUser = (data) => {
       self.currentUser = data
     }
@@ -70,11 +84,12 @@ const LeaderBoardHeader = types
         { key: 'game_type', value: gameType },
       ]
       try {
+        self.isLoading = true
         const { msg } = yield Api.getLeaderBoard(params)
+        self.isLoading = false
         const { response } = msg
         const { data } = response
         const { leaderboards } = data
-        console.log('leaderboard', leaderboards)
         updateHeaderData(leaderboards)
       } catch (e) {
         console.log(e)
@@ -87,12 +102,13 @@ const LeaderBoardHeader = types
         { key: 'lb_id', value: id },
       ]
       try {
-        self.isLoading = true
+        self.isLoadingUserList = true
         const { msg } = yield Api.getLeaderBoardUsers(params)
-        self.isLoading = false
-        const { userList, currentUserData } = msg
+        self.isLoadingUserList = false
+        const { userList, currentUserData, topUsers } = msg
         updateLeaderBoardUsers(userList)
         updateLeaderBoardCurrentUser(currentUserData)
+        updateLeaderBoardTopUsers(topUsers)
       } catch (e) {
         console.log(e)
       }

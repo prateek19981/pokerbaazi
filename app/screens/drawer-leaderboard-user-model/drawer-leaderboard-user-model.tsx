@@ -51,7 +51,6 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     isLoading,
   } = store.LeaderBoardStore
   const navigation = useNavigation()
-  // const promoData = leaderboarduserlist.map((item) => item)
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={20} color={colors.palette.white} />
@@ -63,10 +62,6 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
       <Text style={styles.TitleText}>{leaderboarduserlist[selectedLeaderboardListIndex].username}</Text>
     </View>
   )
-
-  // useEffect(() => {
-  //   fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament, '1')
-  // }, [])
 
   const renderItem = useCallback(item => {
     return (
@@ -86,13 +81,13 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
           <View style={styles.BreakLine} />
           <View style={styles.UserOtherInfoMain}>
             <View style={styles.UserHistoryView}>
-              <Icon size={14} name={'location-icon'} color={colors.palette.greyA2} />
+              <Icon size={14} name={'location-icon'} color={colors.palette.greyA2}/>
               <Text style={styles.UserHistoryInfo}>Bangalore,
                   Karnataka</Text>
             </View>
             <View style={{ flexDirection: 'row' }}>
               <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-              <Text style={{ ...styles.UserHistoryInfo, ...styles.FF }}>Playing
+              <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing
                   Since </Text>
               <Text style={styles.UserHistoryInfo}>{leaderboarduserlist[selectedLeaderboardListIndex].regDate}</Text>
             </View>

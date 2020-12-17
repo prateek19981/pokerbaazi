@@ -95,24 +95,27 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                   color: isCopy ? colors.palette.green22 : colors.palette.black4E,
                 }}>{isCopy ? 'COPIED' : 'COPY'}</Text>
               </TouchableOpacity>
-              <Text style={styles.ShareInfo}>Share <Text style={{
-                ...styles.ShareInfo, fontFamily: fonts.bold
-              }}>Referral
-                Code </Text>
+
+              <Text style={styles.ShareInfo}>Share <Text style={[styles.ShareInfo, { fontFamily: fonts.bold },
+              ]}>Referral
+                  Code </Text>
                   With Your
                   Friends and Earn More</Text>
               <View style={styles.SocialIcon}>
                 <Facebook />
-                <Twitter style={{ marginHorizontal: 10 }} />
+                <Twitter style={styles.MH10} />
                 <Whatsapp />
-                <Email style={{ marginHorizontal: 10 }} />
+                <Email style={styles.MH10} />
               </View>
               <Button title={'INVITE YOUR FRIENDS AND EARN!'}
                 onPress={onShare}
                 buttonStyle={styles.ShareButton}
                 titleStyle={styles.ShareButtonText} />
+
               <View style={styles.InformCard}>
-                <CardView style={{ ...styles.FriendInvitedCard, marginRight: 13 }}>
+                <CardView style={styles.FriendInvitedCard}
+                  isTouchable={true}
+                  onPress={() => navigation.navigate('Friends Invited')}>
                   <Friends height={30} width={30} />
                   <Text style={styles.FriendInvitedText}>
                     {referralCode.friendsInvited}
@@ -120,34 +123,35 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                   <Text style={styles.DetailText}>
                       Friends Invited</Text>
                 </CardView>
-                <CardView style={{ ...styles.FriendInvitedCard, marginLeft: 13 }}>
-                  {/* <Text style={{ fontSize: 14, textAlign: 'center', lineHeight: 20 }}> */}
-                  {/*  Friends */}
-                  {/* </Text> */}
+                <CardView isTouchable={true}
+                  style={styles.FriendInvitedCard}
+                  onPress={() => navigation.navigate('Transactions')}>
                   <Image source={Rakeback} height={30} width={30} />
                   <Text style={styles.FriendInvitedText}>
-                    {referralCode.rackbackEarned}
+                    {convertNumberToCommasKLC(referralCode.rackbackEarned, false, true)}
                   </Text>
                   <Text style={styles.DetailText}>
                       Rakeback Earned</Text>
                 </CardView>
 
               </View>
-
             </View>
-            <View style={{ flex: 0.6 }}>
+            <View style={styles.ImageContainer}>
+
               <ImageBackground source={require('./assets/RAF.png')}
                 style={styles.Flex}
+                imageStyle={{}}
                 resizeMode='contain'
               >
                 <View style={styles.MoreToEarnView}>
                   <Text style={styles.MoreToEarnAmount}>{'\u20B9'}{convertNumberToCommasKLC(referralCode.moreToEarn, false, true)}</Text>
                   <Text style={styles.MoreToEarnText}>More to
-                    Earn</Text>
+                      Earn</Text>
                 </View>
 
               </ImageBackground>
             </View>
+
           </View>
 
         </>

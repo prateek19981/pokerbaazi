@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   TitleContainer: {
@@ -11,11 +12,10 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.white,
     height: '100%',
-    padding: 0,
+    paddingBottom: 15,
   } as ViewStyle,
 
   TopInnerContainer: {
-    flex: 1,
     marginHorizontal: 30,
   } as ViewStyle,
 
@@ -28,12 +28,10 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ReferCodeContainer: {
-    flex: 1,
-    height: 50,
+    height: Device.verticalScale(30),
     borderStyle: 'dashed',
     borderColor: colors.palette.grey70,
     paddingHorizontal: 16,
-    // paddingVertical: 10,
     marginTop: 20,
     borderWidth: 1,
     borderRadius: 4,
@@ -43,7 +41,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ReferCode: {
-    // flex: 1,
     color: colors.palette.grey6C,
     textAlign: 'left',
     fontSize: 20,
@@ -61,22 +58,9 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
-  BlurStyle: {
-    position: 'absolute',
-    top: -30,
-    left: -30,
-    bottom: 0,
-    right: 0,
-  } as ViewStyle,
-
-  CrossIconStyle: {
-    bottom: 40,
-    position: 'absolute',
-    alignSelf: 'center',
-  },
-
   MoreToEarnView: {
     flex: 0.4,
+    alignSelf: 'center',
     justifyContent: 'center',
   } as ViewStyle,
 
@@ -90,7 +74,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MoreToEarnAmount: {
-    position: 'relative',
     fontFamily: fonts.semibold,
     fontSize: 18,
     lineHeight: 21,
@@ -101,53 +84,63 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'center',
     lineHeight: 17,
-    marginTop: 32,
+    marginTop: Device.verticalScale(19),
     color: colors.palette.grey6C,
   } as TextStyle,
 
   SocialIcon: {
-    flex: 1,
     marginTop: 12,
     flexDirection: 'row',
     justifyContent: 'center',
-    // paddingHorizontal: 80,
   } as ViewStyle,
 
   ShareButton: {
+    marginTop: Device.verticalScale(13),
     backgroundColor: colors.palette.green22,
     borderRadius: 5,
-    height: 50,
+    height: Device.verticalScale(30),
   } as ViewStyle,
 
   ShareButtonText: {
     textAlign: 'center',
     lineHeight: 20,
-    fontSize: 14
+    fontSize: 14,
   } as TextStyle,
 
   InformCard: {
-    flex: 2,
     flexDirection: 'row',
-    marginVertical: 28,
-    alignItems: 'center'
+    justifyContent: 'space-between',
   } as ViewStyle,
 
   FriendInvitedCard: {
-    flex: 1,
+    height: Device.verticalScale(64),
+    width: Device.horizontalScale(142),
     alignItems: 'center',
-    paddingVertical: 12
+    justifyContent: 'center',
+    marginVertical: 28,
   } as ViewStyle,
 
   FriendInvitedText: {
     fontSize: 18,
     textAlign: 'center',
-    lineHeight: 25
+    lineHeight: 25,
   } as TextStyle,
 
   DetailText: {
     fontSize: 14,
     textAlign: 'center',
     lineHeight: 20,
-    color: colors.palette.grey5D
+    color: colors.palette.grey5D,
   } as TextStyle,
+
+  ImageContainer: {
+    height: Device.verticalScale(160),
+    width: Device.verticalScale(160 * 1.47),
+    marginHorizontal: 16,
+    alignSelf: 'center',
+  } as ViewStyle,
+
+  MH10: {
+    marginHorizontal: 10
+  }
 })

@@ -26,6 +26,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   const rootStore = useStores()
   const isFocused = useIsFocused()
   const { getPromoCodes, promoCards, isPromoCodesLoading } = rootStore.PromoCardStore
+  const { updateAppliedDepositCode, appliedDepositCode } = rootStore.PaymentStore
   const promoData = promoCards.map((item) => item)
   const [isFetching, setIsFetching] = useState(false)
   useEffect(() => {
@@ -36,9 +37,8 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   }, [isFocused])
 
   const applyForCoupan = (coupan) => {
-    navigation.navigate('CashierAddCash', {
-      coupanText: coupan,
-    })
+    updateAppliedDepositCode(coupan)
+    navigation.navigate('CashierAddCash')
   }
 
   const renderItem = useCallback((item, index) => {
@@ -103,15 +103,15 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
               </View>
               <View style={{ flex: 1, alignItems: 'flex-end' }}>
                 <Button
-                  title={item.isApplied === true ? 'APPLIED' : 'APPLY'}
+                  title={item.isApplied === true || item.code === appliedDepositCode ? 'APPLIED' : 'APPLY'}
                   type={'outline'}
                   titleStyle={{
                     ...styles.ApplyButtonText,
-                    color: item.isApplied ? colors.palette.green0F : colors.palette.black00,
+                    color: item.isApplied === true || item.code === appliedDepositCode ? colors.palette.green0F : colors.palette.black00,
                   }}
                   buttonStyle={{
                     ...styles.ApplyButton,
-                    borderColor: item.isApplied ? colors.palette.green0F : colors.palette.black00,
+                    borderColor: item.isApplied === true || item.code === appliedDepositCode ? colors.palette.green0F : colors.palette.black00,
                   }}
                   onPress={() => applyForCoupan(item.code)}
                 />
@@ -127,9 +127,8 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
     <View style={styles.Container}>
       {isPromoCodesLoading ? (
         <LoadProgress visible={true} />
-      ) : (
+      ) : promoCards.length ? (
         <FlatList
-          // data={tableList.slice()}
           onRefresh={() => {
             getPromoCodes('My Offers', 'my_offers', true)
           }
@@ -140,7 +139,11 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
           keyExtractor={(item, index) => String(index)}
           contentContainerStyle={styles.FlatListContentContainer}
         />
-      )}
+      )
+        : <View style={styles.NoDataText}>
+          <Text>No Data Available</Text>
+        </View>
+      }
     </View>
   )
 })

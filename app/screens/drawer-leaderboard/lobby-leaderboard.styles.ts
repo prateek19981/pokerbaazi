@@ -14,6 +14,7 @@ export const styles = StyleSheet.create({
   HeaderContentContainer: {
     backgroundColor: colors.palette.white,
     flexDirection: 'row',
+    marginTop: 52,
     paddingVertical: 10,
     justifyContent: 'space-between',
   } as ViewStyle,
@@ -70,6 +71,7 @@ export const styles = StyleSheet.create({
 
   SecondItemRowContent: {
     flex: 1,
+    alignItems: 'center'
   } as ViewStyle,
 
   ThirdItemRowContent: {
@@ -127,22 +129,21 @@ export const styles = StyleSheet.create({
   },
 
   Points: {
-    alignSelf: 'center',
-    top: 110,
+    // alignSelf: 'center',
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 16,
-    textAlign: 'center',
+    // textAlign: 'center',
     lineHeight: 23,
   } as TextStyle,
 
   PointsText: {
-    alignSelf: 'center',
-    top: 110,
+    // alignSelf: 'center',
+
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 10,
-    textAlign: 'center',
+    // textAlign: 'center',
     lineHeight: 15,
   } as TextStyle,
 
@@ -157,9 +158,10 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TopWinnerView: {
-    flex: 1,
+    // flex: 1,
     flexDirection: 'row',
-    marginTop: 14,
+    paddingBottom: 20,
+    // marginTop: 14,
     marginHorizontal: 5,
   } as ViewStyle,
 
@@ -167,37 +169,37 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
     lineHeight: 20,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   BadgeView: {
-    flex: 1,
-    marginTop: 6
+    // flex: 1,
+    marginTop: 6,
   } as ViewStyle,
 
   Badge: {
-    position: 'absolute',
-    alignSelf: 'center'
+    // position: 'absolute',
+    alignSelf: 'center',
   } as ViewStyle,
 
   BadgeInnerView: {
     flex: 1,
-    alignSelf: 'flex-start',
-    alignItems: 'center',
-    top: 40
+    // alignSelf: 'flex-start',
+    // alignItems: 'center',
+    top: 40,
   } as ViewStyle,
 
   BadgeTopWinner: {
     flex: 1,
     alignSelf: 'flex-start',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   TournamentFilterText: {
     fontSize: 12,
     textAlign: 'left',
     lineHeight: 17,
-    color: colors.palette.blue04
+    color: colors.palette.blue04,
   } as TextStyle,
 
   ActiveTournamentFilterText: {
@@ -227,8 +229,15 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   WinnerTopContainer: {
-    flex: 0.7,
-    alignContent: 'center'
+    // flex: 0.7,
+    justifyContent: 'center',
+    // marginBottom: 32
   } as ViewStyle,
 
+  floatView: {
+    position: 'absolute',
+    bottom: 28,
+    marginHorizontal: 16,
+    alignSelf: 'center'
+  } as ViewStyle,
 })

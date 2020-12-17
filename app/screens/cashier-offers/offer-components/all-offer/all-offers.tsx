@@ -24,7 +24,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   const navigation = useNavigation()
   const rootStore = useStores()
   const isFocused = useIsFocused()
-  const { updateAppliedDepositCode } = rootStore.PaymentStore
+  const { updateAppliedDepositCode, appliedDepositCode } = rootStore.PaymentStore
   const { getPromoCodes, promoCards, isPromoCodesLoading } = rootStore.PromoCardStore
   // const [applied, isapplied] = useState<boolean>(false)
 
@@ -103,15 +103,15 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
               </View>
               <View style={{ flex: 1, alignItems: 'flex-end' }}>
                 <Button
-                  title={item.isApplied === true ? 'APPLIED' : 'APPLY'}
+                  title={item.isApplied === true || item.code === appliedDepositCode ? 'APPLIED' : 'APPLY'}
                   type={'outline'}
                   titleStyle={{
                     ...styles.ApplyButtonText,
-                    color: item.isApplied ? colors.palette.green0F : colors.palette.black00,
+                    color: item.isApplied === true || item.code === appliedDepositCode ? colors.palette.green0F : colors.palette.black00,
                   }}
                   buttonStyle={{
                     ...styles.ApplyButton,
-                    borderColor: item.isApplied ? colors.palette.green0F : colors.palette.black00,
+                    borderColor: item.isApplied === true || item.code === appliedDepositCode ? colors.palette.green0F : colors.palette.black00,
                   }}
                   onPress={() => applyForCoupan(item.code)}
                 />
@@ -127,7 +127,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
     <View style={styles.Container}>
       {isPromoCodesLoading ? (
         <LoadProgress />
-      ) : (
+      ) : promoCards.length ? (
         <FlatList
           // data={tableList.slice()}
           onRefresh={() => {
@@ -145,7 +145,10 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
             </View>
           }
         />
-      )}
+
+      ) : <View style={styles.NoDataText}>
+        <Text>No Data Available</Text>
+      </View>}
     </View>
   )
 })
