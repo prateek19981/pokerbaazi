@@ -70,7 +70,7 @@ export const useGameEvents = (table, points, blocks) => {
     else if (type === 'table-spinner-timing-show') {
       if (params.spinnerInfo.turnSeatId === table.userSeatId) {
         vibrate()
-        timerRef.current = setTimeout(() => { play('timeEnding') }, (params.spinnerInfo.timerTime - 3) * 1000)
+        timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 3) * 1000)
       }
       blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
@@ -136,17 +136,17 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-move-chips-bet-chips') {
-      play('betChips')
+      play('betChips').then(() => {})
       blocks.moveChips.current.betChips(time, params.betChipsInfo)
     }
 
     else if (type === 'table-move-chips-win-chips') {
-      play('win')
+      play('win').then(() => {})
       blocks.moveChips.current.winChips(0, params.winnerInfo)
     }
 
     else if (type === 'table-move-chips-collect-chips') {
-      play('collectionChips')
+      play('collectionChips').then(() => {})
       blocks.moveChips.current.collectChips(time)
     }
 
@@ -175,7 +175,7 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-deal-cards-deal-cards') {
-      play('cardsDeal')
+      play('cardsDeal').then(() => {})
       blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId)
     }
 
@@ -190,9 +190,9 @@ export const useGameEvents = (table, points, blocks) => {
     else if (type === 'table-open-cards-open') {
       const numberOfCards = params.openCards.length
 
-      if (numberOfCards === 5) play('river')
-      else if (numberOfCards === 4) play('turn')
-      else play('flop')
+      if (numberOfCards === 5) play('river').then(() => {})
+      else if (numberOfCards === 4) play('turn').then(() => {})
+      else play('flop').then(() => {})
 
       blocks.openCards.current.open(time, params.openCards)
     }

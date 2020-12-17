@@ -56,11 +56,7 @@ const UserNotificationsStore = types
       self.notifications = result.map((item) => NotificationData.create(item))
     }
     const updateNotificationStatus = (data) => {
-      if (data.unread_notification_status > 0) {
-        self.isNewNotificationsAvailable = true
-      } else {
-        self.isNewNotificationsAvailable = false
-      }
+      self.isNewNotificationsAvailable = data.unread_notification_status > 0
     }
     const clearNotifications = flow(function* (screenId: string) {
       try {
