@@ -66,6 +66,7 @@ const rootStoreProps = {
   TicketOffersStore: types.optional(TicketOffersModel, TicketOffersStoreData),
   UserStore: types.optional(UserModel, UserStoreData),
   WalletTransactionStore: types.optional(WalletTransactionModel, WalletTransactionStoreData),
+  // NewWalletTransactionStore: types.optional(UpWalletTransactionModel, WalletTransactionsStoreData),
   LeaderBoardStore: types.optional(LeaderBoardModel, LeaderBoardStoreData),
   ReferralStore: types.optional(ReferralModel, ReferralData),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),

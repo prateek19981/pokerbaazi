@@ -32,7 +32,7 @@ export enum DialogStatus {
  * Success - Green, Error - Red, Info - Blue, Warn - Orange
  * */
 export const SnackbarStatusColor = {
-  [SnackbarStatus.SUCCESS]: colors.palette.goldFB,
-  [SnackbarStatus.ERROR]: colors.palette.redFF3,
+  [SnackbarStatus.SUCCESS]: colors.palette.green76,
+  [SnackbarStatus.ERROR]: colors.palette.goldFB,
   [SnackbarStatus.REQUESTED]: colors.palette.goldFB,
 }

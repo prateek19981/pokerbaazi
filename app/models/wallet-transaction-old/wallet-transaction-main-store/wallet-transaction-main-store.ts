@@ -34,10 +34,12 @@ const TransactionTypes = types
      * setSelectedIndex indicates the active filter tab index
      */
     const setSelectedIndex = (screenId: string, index: number) => {
+      console.log("in main store: ", self.transactionSubTypes.length, index, self.apiKey)
       // Needed to reset sub category
       index <= 2 && self.transactionSubTypes.length > index ? (self.selectedIndex = index) : (self.selectedIndex = 0)
       self.transactionSubTypes[self.selectedIndex].resetOffset()
       self.transactionSubTypes[self.selectedIndex].reset() // On change filter need to reset list
+      console.log("fetching from main store: ")
       self.transactionSubTypes[self.selectedIndex].fetchData(screenId, self.apiKey, WALLET_TRANSACTION_CONSTANTS.DEFAULT_OFFSET)
     }
     return { setSelectedIndex }
