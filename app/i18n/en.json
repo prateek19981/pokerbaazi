@@ -82,6 +82,10 @@
     "postWithdrawKycIncomplete": "KYC not completed",
     "selfExclusionFailed": "Self exclusion failed!",
     "addCashInvalidOfferCode": "Invalid offer code!",
+    "revertWalletTransactionFailed": "There is not a pending withdraw transaction with this reference no.",
+    "otpNotVerified": "Not able to verify OTP",
+    "revertedSuccessfully": "Successfully reverted the transaction",
+    "otpLimitExceeded": "Your otp send limit exceeded. Try after 30 minutes.",
     "depositCashFailed": "Unable to add cash",
     "invalidPaymentGateway": "Unable to validate payment gateway"
   }

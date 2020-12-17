@@ -76,4 +76,3 @@ export const easing = {
 
 const isUndefined = (val) => val === undefined
 const isNumber = (num) => typeof num === 'number'
-

@@ -7,8 +7,9 @@ import { colors } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { convertNumberToCommasKLC } from '@utils'
+import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 
 export interface TdsScreenProps {
 }
@@ -16,21 +17,36 @@ export interface TdsScreenProps {
 export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   const rootStore = useStores()
   const isFocused = useIsFocused()
+  const [isRefreshing, setIsRefreshing] = useState(false)
 
-  const {
+  /* const {
     getSelectedTransactionType,
     setSelectedIndex,
-    transactionTypes,
   } = rootStore.WalletTransactionStore
   const transactionTypeData = getSelectedTransactionType()
   const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
-  const { transData, totalPages, isWalletTransactionLoading } = transactionSubTypeData
+  const { transData, totalPages, isWalletTransactionLoading } = transactionSubTypeData */
+  const {
+    fetchTransactions,
+    isWalletTransactionLoading,
+    totalPages,
+    transactions,
+    resetData
+  } = rootStore.WalletTransactionStore
 
   useEffect(() => {
+    console.log("check focused tds: ", isFocused)
     if (isFocused) {
-      setSelectedIndex('Tds.setSelectedIndex', 1)
+      resetData()
+      fetchTransactions('TDS', WalletTransactionTabs.tds)
     }
   }, [isFocused])
+
+  const onRefresh = async() => {
+    setIsRefreshing(true)
+    await fetchTransactions('TDS', WalletTransactionTabs.tds)
+    setIsRefreshing(false)
+  }
 
   const renderItem = useCallback(({ item, index }) => {
     const statusColor = item.status === 'In-Process' ? 'yellow00' : item.status === 'Approved' ? 'green22' : 'brown73'
@@ -42,12 +58,13 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <Text style={styles.LeftText}>TDS</Text>
+            <Text style={styles.LeftText}>{item.subType}</Text>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
           <View style={styles.Content}>
             <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
-            <Text style={styles.RightText}>Withdrawal Amount: {'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
+            <Text style={styles.RightText}>Withdrawal
+              Amount: {'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
           </View>
         </View>
       </CardView>
@@ -55,8 +72,8 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   }, [])
 
   const onEndReached = () => {
-    if (totalPages > transData.length) {
-      transactionSubTypeData.fetchData('Tds.setSelectedIndex', 'tds', 50)
+    if (totalPages > transactions.length) {
+      fetchTransactions('TDS', WalletTransactionTabs.tds, 50)
     }
   }
 
@@ -68,12 +85,15 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
         </View>
       )}
       <FlatList
-        keyExtractor={(item) => (item.transId)}
+        keyExtractor={(item) => (item.transId + item.date)}
         // keyExtractor={(item, index) => `${item.transId}${+Math.random()}`}
-        data={transData}
+        data={transactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.1}
+        onRefresh={onRefresh}
+        refreshing={isRefreshing}
+        ListEmptyComponent={<View><Text>No transaction to display</Text></View>}
       />
     </View>
   )

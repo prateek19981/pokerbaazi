@@ -17,6 +17,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     height: 60,
     marginHorizontal: 15,
+    paddingHorizontal: 10
   } as ViewStyle,
 
   MessageContainer: {
@@ -33,5 +34,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 12,
     lineHeight: 17,
+    textAlign: 'center'
   } as TextStyle
 })

@@ -207,7 +207,6 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   )
 })
 
-
 const useAfterInteractions = () => {
   const tasks = useRef([]).current
   useEffect(() => () => tasks.forEach(task => task.cancel()), [])

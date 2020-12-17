@@ -7,29 +7,45 @@ import { CardView, LoadProgress } from '../../../../components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { convertNumberToCommasKLC } from '@utils'
+import { observer } from 'mobx-react-lite'
+import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 
 export interface BonusScreenProps {
 }
 
-export const Bonuses: React.FunctionComponent<BonusScreenProps> = () => {
+export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() => {
   const rootStore = useStores()
   const isFocused = useIsFocused()
-  const {
+  const [isRefreshing, setIsRefreshing] = useState(false)
+  /* const {
     getSelectedTransactionType,
     setSelectedIndex,
-    transactionTypes,
   } = rootStore.WalletTransactionStore
   const transactionTypeData = getSelectedTransactionType()
   const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
-  const { transData, totalPages, isWalletTransactionLoading } = transactionSubTypeData
+  const { transData, totalPages, isWalletTransactionLoading } = transactionSubTypeData */
+
+  const {
+    fetchTransactions,
+    isWalletTransactionLoading,
+    totalPages,
+    transactions,
+    resetData
+  } = rootStore.WalletTransactionStore
 
   useEffect(() => {
     if (isFocused) {
-      setSelectedIndex('Bonus.setSelectedIndex', 2)
+      resetData()
+      fetchTransactions('Bonus', WalletTransactionTabs.bonus)
     }
   }, [isFocused])
+  const onRefresh = async() => {
+    setIsRefreshing(true)
+    await fetchTransactions('Bonus', WalletTransactionTabs.bonus)
+    setIsRefreshing(false)
+  }
 
   const renderItem = useCallback(({ item, index }) => {
     const statusColor = item.status === 'Pending' ? 'yellow00' : item.status === 'Approved' ? 'green22' : 'brown73'
@@ -54,8 +70,8 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = () => {
   }, [])
 
   const onEndReached = () => {
-    if (totalPages > transData.length) {
-      transactionSubTypeData.fetchData('Bonus.setSelectedIndex', 'bonus', 50)
+    if (totalPages > transactions.length) {
+      fetchTransactions('Bonus', WalletTransactionTabs.bonus, 50)
     }
   }
 
@@ -67,13 +83,16 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = () => {
         </View>
       )}
       <FlatList
-        keyExtractor={(item) => (item.transId)}
+        keyExtractor={(item) => (item.transId + item.date)}
         // keyExtractor={(item, index) => `${item.transId}`}
-        data={transData}
+        data={transactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.1}
+        onRefresh={onRefresh}
+        refreshing={isRefreshing}
+        ListEmptyComponent={<View><Text>No transaction to display</Text></View>}
       />
     </View>
   )
-}
+})

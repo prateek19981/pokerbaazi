@@ -171,16 +171,26 @@ const WithDrawStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const response = yield Api.sendOtp({ 'send_to': 'both' })
         self.sendingOTP = false
+        toggleOTPDialog(true)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = response
         if (msg.response) {
           return msg.status
         }
       } catch (error) {
-        toggleOTPDialog(false)
-        self.sendingOTP = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.requestOtpFailed' })
-        showDialog(screenId, DialogStateEnum.FAILURE)
+        if (error.code === 422006) {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.otpLimitExceeded',
+          })
+        } else {
+          toggleOTPDialog(false)
+          self.sendingOTP = false
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.requestOtpFailed' })
+          showDialog(screenId, DialogStateEnum.FAILURE)
+        }
+
       }
     })
 

@@ -10,7 +10,7 @@ export class SendOTP implements BaseApiHandler {
       payload,
       API_ENDPOINTS.PB_API_ENDPOINT,
     )
-
+    // console.log("in send otp: ", result)
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

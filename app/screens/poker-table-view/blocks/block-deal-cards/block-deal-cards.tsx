@@ -195,7 +195,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const dealing = useRef(new Animated.Value(0)).current
     const visibleToggle = useRef(new Animated.Value(0)).current
-    const visibleCount =  useRef(new Animated.Value(1)).current
+    const visibleCount = useRef(new Animated.Value(1)).current
     const highlightAll = useRef(new Animated.Value(1)).current
     const dealingStatus = useRef<number>(0)
     const isOpen = cardId => !!cardsUsers[cardId]
@@ -204,8 +204,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       deal: null
     }).current
 
-   // const afterInteractions = useRef().current
-
+    // const afterInteractions = useRef().current
 
     const seats = useMemo(
       () =>

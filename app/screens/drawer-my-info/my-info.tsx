@@ -123,7 +123,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
         <TouchableOpacity style={styles.Link} onPress={() => { navigation.navigate('BrowserView', { uri: URL.NEED_HELP, title: 'Helpdesk' }) }}>
           <Text style={styles.ContactText}>click here to chat with a support representative</Text>
         </TouchableOpacity>
-        {addressProof.address.addressFirst.length === 0 && <TouchableOpacity style={styles.VerifyKyc} onPress={() => { navigation.navigate('CashierVerifyAccount') }}>
+        {addressProof.address.addressFirst.length === 0 && <TouchableOpacity style={styles.VerifyKyc} onPress={() => { navigation.navigate('CashierVerifyAccount', { 'tab': 'AddressProof' }) }}>
           <View style={{ flexDirection: 'row', justifyContent: 'center' }}><Text style={[styles.ContactText, { color: colors.palette.grey9E }]}>Note: To fill your address information, </Text>
             <Text style={styles.ContactText}>verify your KYC</Text></View>
         </TouchableOpacity>}
