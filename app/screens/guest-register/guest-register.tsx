@@ -3,12 +3,12 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOp
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useNavigation } from '@react-navigation/native'
-
-import Facebook from './assets/facebook-logo.svg'
-import Google from './assets/google-logo.svg'
 import { styles } from './guest-register.styles'
 import { BetterInput, CardView, ScreenHeader } from '../../components'
-import { Device } from '@utils'
+import { countryCode, Device, validate } from '@utils'
+import { GuestRegisterProvider } from '../guest-register-providers/guest-register-provider'
+import { useRegisterHook } from './guest-register-hook'
+import { Button } from 'react-native-elements'
 
 export interface GuestRegisterProps {
 }
@@ -16,17 +16,49 @@ export interface GuestRegisterProps {
 const buttonActiveOpacity = 0.6
 const maxLengthMobNumber = 10
 
+const registrationConstraints = {
+  mobile: {
+    presence: true,
+    length: {
+      minimum: 10,
+      maximum: 10,
+      message: '^Invalid mobile length',
+    },
+  },
+  username: {
+    presence: true,
+    length: {
+      minimum: 3,
+      message: '^Invalid username length',
+    },
+  },
+  email: {
+    presence: true,
+    email: true,
+  },
+}
+
 export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => {
   const navigation = useNavigation()
   const [mobile, setMobile] = useState('')
   const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const [username, setUsername] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
-  const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
+  const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
+  const { isLoading, submitDetails } = useRegisterHook()
 
   const onSubmit = async () => {
     Keyboard.dismiss()
+    const error = validate(registrationConstraints, { mobile, email, username })
+    if (error && (error.mobile || error.email || error.username)) {
+      error.mobile && setErrorMsgForMobile(error.mobile[0])
+      error.username && setErrorMsgForUsername(error.username[0])
+      error.email && setErrorMsgForEmail(error.email[0])
+    } else {
+      // Form is validated, proceed next
+      submitDetails(mobile, email, username)
+    }
   }
 
   const handleMobileTextChange = (text) => {
@@ -41,9 +73,9 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
     setErrorMsgForEmail('')
   }
 
-  const handlePasswordChanges = (text) => {
-    setPassword(text)
-    setErrorMsgForPassword('')
+  const handleUsernameChanges = (text) => {
+    setUsername(text)
+    setErrorMsgForUsername('')
   }
 
   const handleContactUsButton = () => {
@@ -62,7 +94,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Register'}/>
+      <ScreenHeader title={'Register'} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         // keyboardVerticalOffset={64}
@@ -75,37 +107,12 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           <CardView
             style={styles.Form}
           >
-            <View style={styles.LoginButtonContainer}>
-              <CardView
-                style={[styles.GoogleCardViewContainer, styles.CardPosition]}
-              >
-                <TouchableOpacity
-                  style={styles.GoogleButtonContainer}
-                  onPress={() => {
-                  }}
-                >
-                  <Facebook width={16}/>
-                  <Text style={styles.FacebookText}>Facebook</Text>
-                </TouchableOpacity>
-              </CardView>
-              <CardView
-                style={styles.GoogleCardViewContainer}
-              >
-                <TouchableOpacity
-                  style={styles.GoogleButtonContainer}
-                  onPress={() => {
-                  }}
-                >
-                  <Google width={16}/>
-                  <Text style={styles.GoogleText}>Google</Text>
-                </TouchableOpacity>
-              </CardView>
-            </View>
+            <GuestRegisterProvider />
             <Text style={styles.OptionDivider}>or</Text>
             <BetterInput
               placeholder={'Mobile No.'}
               keyboardType={'number-pad'}
-              leftIcon="+91"
+              leftIcon={countryCode}
               maxLength={maxLengthMobNumber}
               returnKeyType={'done'}
               descriptiveText="You’ll receive an OTP for verification"
@@ -125,24 +132,28 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
               onChangeText={handleEmailTextChanges}
             />
             <BetterInput
-              placeholder={'Password'}
-              value={password}
+              placeholder={'Username'}
+              value={username}
               returnKeyType={'done'}
-              secureTextEntry={true}
-              descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"
-              isError={errorMsgForPassword}
-              errorText={errorMsgForPassword}
-              onChangeText={handlePasswordChanges}
+              descriptiveText="Cannot be changed later. Choose wisely!"
+              isError={errorMsgForUsername}
+              errorText={errorMsgForUsername}
+              onChangeText={handleUsernameChanges}
               onSubmitEditing={() => {
               }}
             />
-            <TouchableOpacity
-              activeOpacity={buttonActiveOpacity}
-              style={styles.RegistrationButton}
-              onPress={() => navigation.navigate('GuestOneTimePassword', { username: '', password: '' })}
-            >
-              <Text style={styles.RegisterButtonText}>REGISTER</Text>
-            </TouchableOpacity>
+            <View style={styles.RegistrationButton}>
+              <Button
+                title="REGISTER"
+                type="solid"
+                raised={true}
+                disabled={ !mobile || !email || !username || isLoading}
+                buttonStyle={styles.RegistrationButtonContainer}
+                titleStyle={styles.RegisterButtonText}
+                onPress={onSubmit}
+                loading={isLoading}
+              />
+            </View>
             <TouchableOpacity
               activeOpacity={buttonActiveOpacity}
               style={styles.TNCButton}
@@ -174,7 +185,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
             <TouchableOpacity
               hitSlop={styles.HitSlop}
               activeOpacity={buttonActiveOpacity}
-              onPress={() => navigation.navigate('GuestLoginUsername')}
+              onPress={() => navigation.navigate('GuestLoginMobileNumber')}
             >
               <Text style={styles.LoginTextOne}>Already a user?</Text>
               <Text style={[styles.LoginTextTwo, styles.LoginTextPosition]}>Login</Text>

@@ -13,7 +13,11 @@ module.exports = api => {
     '@utils': './app/utils',
   }
 
-  if (process.env.BABEL_ENV === 'development') {
+  // This is how we know metro isn't running from under XCode.
+  // In other word, if CONFIGURATION environment variable was
+  // set, we are running from under XCode. So, disabling stubs.
+  //
+  if (!process.env.CONFIGURATION) {
     aliases['react-native-branch'] = './typings/react-native-branch.d.ts'
     aliases['react-native-push-notification'] = './typings/push-notification.d.ts'
     aliases['@react-native-community/push-notification-ios'] = './typings/push-notification-ios.d.ts'
@@ -23,6 +27,7 @@ module.exports = api => {
     aliases['react-native-sound'] = './typings/react-native-sound.d'
     aliases['react-native-video'] = './typings/react-native-video.d'
   }
+
   const plugins = [
     ['@babel/plugin-proposal-decorators', { legacy: true }],
     ['@babel/plugin-proposal-optional-catch-binding'],

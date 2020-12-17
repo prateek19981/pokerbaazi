@@ -57,12 +57,19 @@ export const styles = StyleSheet.create({
     textAlign: 'right',
   } as TextStyle,
 
+  RegistrationButtonContainer: {
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: colors.palette.blue04,
+    justifyContent: 'center',
+  } as ViewStyle,
+
   RegisterButtonText: {
     fontSize: 16,
-    color: colors.palette.white,
     fontFamily: fonts.regular,
+    color: colors.palette.white,
     textAlign: 'center',
-    lineHeight: 50,
+    lineHeight: 30,
   } as TextStyle,
 
   RegistrationBonusContainer: {

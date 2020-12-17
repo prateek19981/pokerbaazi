@@ -35,7 +35,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   } = rootStore.WalletTransactionStore
 
   useEffect(() => {
-    console.log("check focused tds: ", isFocused)
+    // console.log("check focused tds: ", isFocused)
     if (isFocused) {
       resetData()
       fetchTransactions('TDS', WalletTransactionTabs.tds)

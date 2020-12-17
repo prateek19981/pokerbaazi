@@ -59,75 +59,15 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
   } as ViewStyle,
 
-  FacebookText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.black,
-    marginHorizontal: 7,
-  } as TextStyle,
-
   Form: {
     borderRadius: 6,
     marginHorizontal: 20,
     marginTop: 24,
   } as ViewStyle,
 
-  GoogleButtonContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
-    height: '100%',
-
-    // shadowColor: '#000',
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.23,
-    // shadowRadius: 2.62,
-    //
-    // elevation: 7,
-  } as ViewStyle,
-
-  GoogleCardViewContainer: {
-    flex: 1,
-    height: 35,
-    borderColor: colors.palette.greyE2,
-    borderWidth: 0.5,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 4,
-
-    backgroundColor: colors.palette.white,
-
-    // shadowColor: colors.palette.shadowColor,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 4.5,
-  } as ViewStyle,
-
-  GoogleText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.black,
-    marginHorizontal: 7,
-  } as TextStyle,
-
   KeyboardAvoidingViewStyle: {
     flex: 1,
     justifyContent: 'flex-end',
-  } as ViewStyle,
-
-  LoginButtonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 10,
-    marginVertical: 13,
   } as ViewStyle,
 
   LoginContainer: {
@@ -167,8 +107,15 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     textAlign: 'center',
-    lineHeight: 50,
+    lineHeight: 30,
   } as TextStyle,
+
+  RegistrationButtonContainer: {
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: colors.palette.blue04,
+    justifyContent: 'center',
+  } as ViewStyle,
 
   RegistrationButton: {
     marginHorizontal: 10,

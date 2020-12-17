@@ -14,6 +14,7 @@ import {
 import { styles } from './guest-verify-mobile.styles'
 import { colors } from '../../../app/theme'
 import { BetterInput, ScreenHeader, CardView } from '../../components'
+import { countryCode } from '@utils'
 
 export interface LoginVerifyMobileScreenProps {
 }
@@ -56,7 +57,7 @@ export const GuestVerifyMobile: React.FunctionComponent<LoginVerifyMobileScreenP
               <View style={styles.InputContainer}>
                 <BetterInput
                   placeholder={'Mobile No.'}
-                  leftIcon="+91"
+                  leftIcon={countryCode}
                   keyboardType={'number-pad'}
                   maxLength={MAX_LENGTH}
                   returnKeyType={'done'}

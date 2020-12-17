@@ -11,7 +11,7 @@ const ThingModel = types
   .extend(withStatus)
   .actions(self => ({
     switchToError() {
-      self.status = 'error'
+      self.setStatus('error')
     },
   }))
 
@@ -49,6 +49,6 @@ it('has a setter', () => {
   const thing = ThingModel.create()
   thing.switchToError()
   expect(thing.status).toBe('error')
-  thing.status = 'pending'
+  thing.setStatus('pending')
   expect(thing.status).toBe('pending')
 })

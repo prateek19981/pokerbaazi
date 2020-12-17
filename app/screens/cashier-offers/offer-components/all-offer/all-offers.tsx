@@ -34,7 +34,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
       getPromoCodes('All Offers', 'other_offers')
     }
   }, [isFocused])
-  console.log('offers data', promoCards)
+  // console.log('offers data', promoCards)
 
   const applyForCoupan = (coupan) => {
     updateAppliedDepositCode(coupan)

@@ -1,4 +1,4 @@
-import { IObservableValue, observable } from 'mobx'
+import { types } from 'mobx-state-tree'
 
 export type StatusType = 'idle' | 'pending' | 'done' | 'error'
 
@@ -23,22 +23,20 @@ export type StatusType = 'idle' | 'pending' | 'done' | 'error'
  *   .status = "done"   // change the status directly
  *   .setStatus("done") // change the status and trigger an mst action
  */
-export const withStatus = () => {
+export const withStatus = (self) => {
   /**
    * The observable backing store for the status field.
    */
-  const status: IObservableValue<string> = observable.box('idle')
+  // const status: IObservableValue<string> = observable.box('idle')
 
   return {
+    state: {
+      statusValue: 'idle'
+    },
     views: {
-      // a getter
       get status() {
-        return status.get() as StatusType
-      },
-      // as setter
-      set status(value: StatusType) {
-        status.set(value)
-      },
+        return self.statusValue
+      }
     },
     actions: {
       /**
@@ -47,7 +45,7 @@ export const withStatus = () => {
        * @param value The new status.
        */
       setStatus(value: StatusType) {
-        status.set(value)
+        self.statusValue = value
       },
     },
   }

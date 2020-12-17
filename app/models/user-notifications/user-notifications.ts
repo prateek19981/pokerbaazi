@@ -22,7 +22,7 @@ const UserNotificationsStore = types
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      console.log(screenId, status, header, message, note, buttons)
+      // console.log(screenId, status, header, message, note, buttons)
       self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
     }
     const hideDialog = (screenId: string) => {

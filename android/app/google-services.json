@@ -1,45 +1,37 @@
 {
   "project_info": {
-    "project_number": "135371130900",
-    "project_id": "developer-pokerbase",
-    "storage_bucket": "developer-pokerbase.appspot.com"
+    "project_number": "88513268070",
+    "firebase_url": "https://pokerbaazi-qa.firebaseio.com",
+    "project_id": "pokerbaazi-qa",
+    "storage_bucket": "pokerbaazi-qa.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:135371130900:android:5cfc8d20cbbdfd9b4bbf01",
+        "mobilesdk_app_id": "1:88513268070:android:c52ab260691a5ab853a0a7",
         "android_client_info": {
-          "package_name": "com.moonshinetechnology.newpokerbase"
+          "package_name": "com.baazigames.newpoker.debug"
         }
       },
       "oauth_client": [
         {
-          "client_id": "135371130900-nn68u8m762rj8t0khj1hghaqt452fbpc.apps.googleusercontent.com",
+          "client_id": "88513268070-tufnoamkgovefagk6b6h9dh03hud0ea7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.baazigames.newpoker.debug",
+            "certificate_hash": "f2256b86f4a1018d2d9d495d4469f6984e38880b"
+          }
+        },
+        {
+          "client_id": "88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBuhXVa5JeVmeSYhngS-WubhxfAwBFqiM4"
+          "current_key": "AIzaSyCY3ktDTNUsPiQGSnTuDY2QPtjRc1rnZ7E"
         }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "135371130900-nn68u8m762rj8t0khj1hghaqt452fbpc.apps.googleusercontent.com",
-              "client_type": 3
-            },
-            {
-              "client_id": "135371130900-1dh7bk1bsj233qa7banp0baq1vkkiqc1.apps.googleusercontent.com",
-              "client_type": 2,
-              "ios_info": {
-                "bundle_id": "com.baazigames.newpoker.staging"
-              }
-            }
-          ]
-        }
-      }
+      ]
     }
   ],
   "configuration_version": "1"

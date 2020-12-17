@@ -161,10 +161,6 @@ export const Device = {
     return Constants.appOwnership === 'expo'
   },
 
-  get isBare() {
-    return Constants.appOwnership === 'standalone'
-  },
-
 }
 
 setAccessibility()

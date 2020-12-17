@@ -2,6 +2,7 @@ import { ApiResponse, ApisauceInstance, create } from 'apisauce'
 import { getGeneralApiProblem } from './login-api-problem'
 import * as Types from './login-api.types'
 import { config } from '@config'
+import { getSignInParams } from '@utils'
 
 export interface ApiConfig {
   API_URL: string
@@ -92,6 +93,32 @@ export class LoginApi {
         authToken: response.data.authToken,
       }
       return { kind: 'ok', data: resultUser }
+    } catch {
+      return { kind: 'bad-data' }
+    }
+  }
+
+  async getGameToken(firebaseIdToken: string, userId: string): Promise<Types.GameAuthTokenResult> {
+    const signInParams = await getSignInParams()
+    const requestData = {
+      'firebase_id_token': firebaseIdToken,
+      'user_id': userId,
+      ...signInParams,
+    }
+    const response: ApiResponse<any> = await this.apiSauce.post(`/v2/login-token`, requestData)
+    if (!response.ok) {
+      const problem = getGeneralApiProblem(response)
+      if (problem) return problem
+    }
+    if (response.data.status === 'error') {
+      return response.data.message
+    }
+
+    try {
+      const gameAuthResult: Types.GameAuthResponse = {
+        ...response.data.response[0]
+      }
+      return { kind: 'ok', data: gameAuthResult }
     } catch {
       return { kind: 'bad-data' }
     }

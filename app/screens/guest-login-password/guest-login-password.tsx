@@ -66,7 +66,7 @@ export const GuestLoginPassword: React.FunctionComponent<LoginWithPasswordScreen
       // navigating back. We don't want that.
       // navigation.setOptions({ stackAnimation: 'fade' })
 
-      const loginResult = await authDetails.login(username, password)
+      const loginResult: any = await authDetails.login(username, password)
       if (loginResult && loginResult.message) {
         setErrorMsgForPassword(loginResult.message)
         setIsloading(false)

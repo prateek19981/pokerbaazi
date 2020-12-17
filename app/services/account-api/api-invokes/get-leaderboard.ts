@@ -12,7 +12,7 @@ export class GetLeaderBoard implements BaseApiHandler {
   async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
     const queryString = getQueryString(params)
-    console.log('fullpath', `${API_PATH.RETRIEVE_LEADERBOARD}?${queryString}`)
+    // console.log('fullpath', `${API_PATH.RETRIEVE_LEADERBOARD}?${queryString}`)
     const result = await ApiService.getInstance().get(
       `${API_PATH.RETRIEVE_LEADERBOARD}?${queryString}`,
       API_ENDPOINTS.PB_API_ENDPOINT,

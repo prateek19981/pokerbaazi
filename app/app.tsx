@@ -56,15 +56,19 @@ const App: React.FunctionComponent = observer(() => {
 
   const appInitialize = async () => {
 
-    await initFonts()
-    await initIcons()
-    await initSounds()
-    await initImages()
-    await initVideo()
+    const result = await Promise.all([
+      initFonts(),
+      initIcons(),
+      initSounds(),
+      initImages(),
+      initVideo(),
+    ])
 
     rootTheme = rootThemeRef.current = await initTheme()
     rootStore = rootStoreRef.current = await initStore()
 
+    // Initialize firebase app
+    await rootStore.AuthDetails.init()
     return true
 
   }

@@ -69,7 +69,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
         // dismissed
       }
     } catch (error) {
-      console.log(error.message)
+      console.error(error.message)
     }
   }
 

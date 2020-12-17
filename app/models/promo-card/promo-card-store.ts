@@ -26,7 +26,7 @@ const PromoCardStore = types
       // console.log(promoCardsData)
       const data = { ...promoCardsData }
       delete data.status
-      console.log('promocards', data)
+      // console.log('promocards', data)
       self.numberOfPages = Math.ceil(promoCardsData.length / PROMO_CARD_IN_ONE_PAGE)
       self.currentPage = CURRENT_PAGE_NUMBER
       // self.promoCards = promoCardsData

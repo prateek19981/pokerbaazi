@@ -28,7 +28,7 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
       <Text style={styles.ErrorDetail}>
         please{' '}
         <Text onPress={() => {
-          navigation.navigate('GuestLoginUsername')
+          navigation.navigate('GuestLoginMobileNumber')
         }} style={styles.TryAgain}>login</Text>
         {' '}here
       </Text>

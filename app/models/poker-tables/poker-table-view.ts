@@ -543,7 +543,7 @@ const pokerTableModelHooks = (self) => ({
 
   afterAttach: flow(function*() {
 
-    console.log(Date.now(), 'PokerTableView::afterAttach, roomId: ', self.roomId)
+    // console.log(Date.now(), 'PokerTableView::afterAttach, roomId: ', self.roomId)
 
     self.events = new EventEmitter.EventEmitter()
 
@@ -593,7 +593,7 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function*() {
 
-    console.log('PokerTableView::beforeDetach, roomId: ', self.roomId)
+    console.log(Date.now(), 'PokerTableView::beforeDetach, roomId: ', self.roomId)
     self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
     self.c.removeAllListeners('error')
     self.c.removeAllListeners('failed')

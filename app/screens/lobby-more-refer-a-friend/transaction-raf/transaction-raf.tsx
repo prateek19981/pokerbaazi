@@ -62,7 +62,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
         }
 
         const handleFilterButtonPress = () => {
-          console.log('current index', index)
+          // console.log('current index', index)
           if (!buttons[index].check[0]) {
             if (index === 0) {
               fetchReferralTransaction('ReferralTransaction', 'new')

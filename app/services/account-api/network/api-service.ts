@@ -79,7 +79,7 @@ class ApiService {
    * @memberof ApiService
    */
   errorHandler = (error) => {
-    console.log("errorHandler: ", error)
+    // console.log("errorHandler: ", error)
     return getGeneralApiProblem(error)
   }
 
@@ -138,7 +138,7 @@ class ApiService {
     transformRequest?: Function,
   ) => {
 
-    console.log('requ', apiPath)
+    // console.log('requ', apiPath)
     return await this.axiosClient
       .get(apiPath, {
         baseURL,

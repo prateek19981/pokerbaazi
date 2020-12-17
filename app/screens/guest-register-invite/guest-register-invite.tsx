@@ -1,12 +1,15 @@
 import React, { useState } from 'react'
-import { KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { BetterInput, CardView, ScreenHeader } from '../../components'
+import { Button } from 'react-native-elements'
 
 import { styles } from './guest-register-invite.styles'
 
 import WalletIcon from './assets/wallet-icon.svg'
+import { countryCode, validate } from '@utils'
+import { useRegisterHook } from '../guest-register/guest-register-hook'
 
 export interface GuestRegisterInviteProps {
 }
@@ -15,6 +18,35 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 const CODE_LENGTH = { min: 10, max: 10 }
 const PHONE_LENGTH = { min: 10, max: 10 }
 
+const registrationConstraints = {
+  mobile: {
+    presence: true,
+    length: {
+      minimum: 10,
+      maximum: 10,
+      message: '^Invalid mobile length',
+    },
+  },
+  username: {
+    presence: true,
+    length: {
+      minimum: 3,
+      message: '^Invalid username length',
+    },
+  },
+  email: {
+    presence: true,
+    email: true,
+  },
+  inviteCode: {
+    presence: true,
+    length: {
+      minimum: 3,
+      message: '^Invalid invite code',
+    },
+  },
+}
+
 export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInviteProps> = () => {
   const navigation = useNavigation()
 
@@ -22,12 +54,28 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const [mobile, setMobile] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [username, setUsername] = useState('')
   const [errorMsgForInviteCode, setErrorMsgForInviteCode] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
-  const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
+  const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
+  const { isLoading, submitDetails } = useRegisterHook()
 
-  const handleTextChange = (text) => {
+  const onSubmit = async () => {
+    Keyboard.dismiss()
+    const error = validate(registrationConstraints, { mobile, email, username, inviteCode })
+    if (error && (error.mobile || error.email || error.username)) {
+      error.inviteCode && setErrorMsgForInviteCode(error.inviteCode[0])
+      error.mobile && setErrorMsgForMobile(error.mobile[0])
+      error.username && setErrorMsgForUsername(error.username[0])
+      error.email && setErrorMsgForEmail(error.email[0])
+    } else {
+      // Form is validated, proceed next
+      submitDetails(mobile, email, username, inviteCode)
+    }
+  }
+
+  const handleInviteCodeChange = (text) => {
     setInviteCode(text)
     setErrorMsgForInviteCode('')
   }
@@ -44,9 +92,9 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
     setErrorMsgForEmail('')
   }
 
-  const handlePasswordChange = (text) => {
-    setPassword(text)
-    setErrorMsgForPassword('')
+  const handleUsernameChanges = (text) => {
+    setUsername(text)
+    setErrorMsgForUsername('')
   }
 
   const handleTNCBtn = () => {
@@ -95,13 +143,13 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
               descriptiveText="Your invite code given to you by your friend."
               isError={errorMsgForInviteCode}
               errorText={errorMsgForInviteCode}
-              onChangeText={handleTextChange}
+              onChangeText={handleInviteCodeChange}
               onSubmitEditing={() => {
               }}
             />
             <BetterInput
               placeholder={'Mobile No.'}
-              leftIcon="+91"
+              leftIcon={countryCode}
               keyboardType={'number-pad'}
               maxLength={PHONE_LENGTH.max}
               returnKeyType={'done'}
@@ -126,24 +174,28 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
               }}
             />
             <BetterInput
-              placeholder={'Password'}
-              value={password}
+              placeholder={'Username'}
+              value={username}
               returnKeyType={'done'}
-              secureTextEntry={true}
-              descriptiveText="Must be 8 to 16 characters with 1 number, 1 alphabet & 1 symbol"
-              isError={errorMsgForPassword}
-              errorText={errorMsgForPassword}
-              onChangeText={handlePasswordChange}
+              descriptiveText="Cannot be changed later. Choose wisely!"
+              isError={errorMsgForUsername}
+              errorText={errorMsgForUsername}
+              onChangeText={handleUsernameChanges}
               onSubmitEditing={() => {
               }}
             />
-            <TouchableOpacity
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
-              style={styles.RegistrationButton}
-              onPress={() => navigation.navigate('GuestOneTimePassword', { username: '', password: '' })}
-            >
-              <Text style={styles.RegisterButtonText}>REGISTER</Text>
-            </TouchableOpacity>
+            <View style={styles.RegistrationButton}>
+              <Button
+                title="REGISTER"
+                type="solid"
+                raised={true}
+                disabled={ !mobile || !email || !username || !inviteCode || isLoading}
+                buttonStyle={styles.RegistrationButtonContainer}
+                titleStyle={styles.RegisterButtonText}
+                onPress={onSubmit}
+                loading={isLoading}
+              />
+            </View>
             <TouchableOpacity
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={styles.TNCBtnContainer}
@@ -167,7 +219,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
             <TouchableOpacity
               hitSlop={styles.HitSlop}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
-              onPress={() => navigation.navigate('GuestLoginUsername')}
+              onPress={() => navigation.navigate('GuestLoginMobileNumber')}
             >
               <Text style={styles.LoginTextOne}>Already a user?</Text>
               <Text style={styles.LoginTextTwo}>Login</Text>

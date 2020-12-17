@@ -62,7 +62,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament, '1')
   }, [])
 
-  console.log('lobby current user', currentUser.username)
+  // console.log('lobby current user', currentUser.username)
 
   const keyboardHandler = () => {
     Keyboard.dismiss()

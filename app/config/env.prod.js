@@ -1,7 +1,7 @@
 module.exports = {
 
   // Authentication method
-  AUTH_METHOD: 'new',
+  AUTH_METHOD: 'old',
 
   // Auth API
   API_URL: 'https://prodmain.pokerbaazi.com:80',

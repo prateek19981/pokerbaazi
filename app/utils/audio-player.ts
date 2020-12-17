@@ -100,7 +100,7 @@ const loadSound = async (id: string, source?: string | number): Promise<void | S
       return sound
     })
     .catch((err) => {
-      console.log('[loadSound]', err)
+      // console.log('[loadSound]', err)
       delete assets[id]
     })
   return assets[id]

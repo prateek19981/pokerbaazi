@@ -17,13 +17,13 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.baazigames.newpoker.staging"
+      "bundleIdentifier": "com.baazigames.newpoker.debug"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "android": {
-      "package": "com.moonshinetechnology.newpoker"
+      "package": "com.baazigames.newpoker.debug"
     },
     "entryPoint": "node_modules/expo/AppEntry.js",
     "androidNavigationBar": {

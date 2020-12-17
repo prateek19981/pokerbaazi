@@ -2,7 +2,6 @@ import { flow, Instance, SnapshotOut, types } from 'mobx-state-tree'
 import { HomeCashGamesTablesItemModel } from './home-cash-games-tables-item'
 import { defaultFilterValues, HomeCashGamesTablesFilterModel } from './home-cash-games-tables-filter'
 import { withEnvironment } from '../extensions/with-environment'
-import { values } from "mobx"
 export const HomeCashGamesTablesListModel = types
   .model('HomeCashGamesTablesListModel')
   .extend(withEnvironment)
@@ -36,8 +35,7 @@ export const HomeCashGamesTablesListModel = types
         filteredListData = self.filterDetails.sortList(filteredListData)
         return filteredListData
       }
-
-      return self.filterDetails.sortList(values(self.list))
+      return self.filterDetails.sortList(self.list.toJS())
     },
 
   }))

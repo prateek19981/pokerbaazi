@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { useEffect, useState } from 'react'
 import {
+  Alert,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
@@ -92,6 +93,10 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
     })
   }
 
+  const onPress = () => {
+    Alert.alert('This only works in production build')
+  }
+
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Username'}/>
@@ -107,8 +112,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
                 containerStyle={styles.SocialLoginButtonContainer}
                 buttonStyle={styles.SocialLoginButton}
                 titleStyle={styles.SocialLoginButtonText}
-                onPress={() => {
-                }}
+                onPress={onPress}
                 icon={
                   <View style={styles.SocialLoginButtonIcon}>
                     <Facebook/>
@@ -122,8 +126,7 @@ export const GuestLoginUsername: React.FunctionComponent<LoginCredentialsProps> 
                 containerStyle={styles.SocialLoginButtonContainer}
                 buttonStyle={styles.SocialLoginButton}
                 titleStyle={styles.SocialLoginButtonText}
-                onPress={() => {
-                }}
+                onPress={onPress}
                 icon={
                   <View style={styles.SocialLoginButtonIcon}>
                     <Google/>

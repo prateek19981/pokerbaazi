@@ -93,7 +93,7 @@ const TransactionSubTypes = types
     const fetchData = flow(function* (screenId: string, transactionType, offset) {
       const type = transactionType
       const subType = self.apiKey
-      console.log("fetchData apiKey: ", screenId, subType, transactionType)
+      // console.log("fetchData apiKey: ", screenId, subType, transactionType)
       self.offset = self.offset + offset
       self.limit = WALLET_TRANSACTION_CONSTANTS.DEFAULT_LIMIT
       self.isWalletTransactionLoading = true
@@ -138,7 +138,7 @@ const TransactionSubTypes = types
         toggleRevertStatus(true)
         // yield fetchData(screenId, transactionType, 0)
       } catch (error) {
-        console.log("OTPCorrectness", error.code)
+        // console.log("OTPCorrectness", error.code)
         if (error.code === 422006) {
           self.snackbars.put({
             id: screenId,

@@ -14,17 +14,26 @@ import {
 import { styles } from './guest-one-time-password.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { colors } from '@theme'
-import { CardView, ScreenHeader } from '../../components'
+import { CardView, LoadProgress, ScreenHeader } from '../../components'
 import { useStores } from '@models'
+import { useSignInCred, useSignInOTP } from '../../services/firebase-oauth/react-hooks'
+import { FlowType, MfaType } from '@utils'
+import { signInCreds } from '../../services/firebase-oauth'
+import { useGuestOTPHook } from './guest-one-time-password-hook'
 
 export interface LoginOneTimePasswordScreenProps {
-  route: any
+  route: {
+    params: {
+      flowType: FlowType,
+      mfaType: MfaType,
+      phoneNo: string,
+      creds: any
+    }
+  }
 }
 
 export const Otp = (props) => {
-  const { shouldAutoFocus = true, username = '', password = '' } = props
-  const store = useStores()
-  const authDetails = store.AuthDetails
+  const { shouldAutoFocus = true, } = props
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
   const [hasFocus, setHasFocus] = useState(false)
@@ -46,7 +55,9 @@ export const Otp = (props) => {
     if (/^\d*$/.test(value)) {
       setValue(value)
       setInput(value.split(''))
-      if (value.length === 6) authDetails.login(username, password)
+      if (value.length === 6) {
+        props.onSubmit(value)
+      }
     }
     setErrorMsg('')
   }
@@ -136,7 +147,9 @@ export const Otp = (props) => {
 
 export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = ({ route }) => {
   const [timerValue, setTimerValue] = useState(25)
-  const { username = '', password = '' } = route.params
+  const { flowType, mfaType, phoneNo, creds } = route.params
+  const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo)
+
   const navigation = useNavigation()
   const goToContactUs = () => {
     navigation.navigate('BrowserView', {
@@ -157,6 +170,10 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
     }
   }, [timerValue])
 
+  const onResendOtpPress = () => {
+    setTimerValue(25)
+    resendOtp()
+  }
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'One time password'}/>
@@ -165,33 +182,38 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
         // keyboardVerticalOffset={64}
         style={styles.KeyboardView}
       >
-        <ScrollView contentContainerStyle={styles.ContentContainer}>
-          <View style={styles.OtpNumberView}>
-            <Text>OTP sent to 9090909090</Text>
-          </View>
-          <CardView style={styles.OtpContainer}>
-            <Otp username={username} password={password}/>
-          </CardView>
-          <View style={styles.MiddleContainer}>
-            <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
-            {timerValue > 0 ? (
-              <>
-                <Text style={styles.NoOtpText}>Request for a new one in </Text>
-                <View style={styles.TimerView}>
-                  <Text style={styles.TimerText}>{timerValue} Seconds.</Text>
-                </View>
-              </>
-            ) : (
-              <TouchableOpacity activeOpacity={0.6}>
-                <Text style={styles.ResendOtpText}>Resend OTP</Text>
-              </TouchableOpacity>
-            )}
-          </View>
-          <TouchableOpacity activeOpacity={0.6} style={styles.BottomContainerView} onPress={goToContactUs}>
-            <Text style={styles.NeedHelpText}>Need Help?</Text>
-            <Text style={styles.ContactUsText}>Contact us</Text>
-          </TouchableOpacity>
-        </ScrollView>
+        {isLoading ? (
+          <LoadProgress visible={true} />
+        ) : (
+          <ScrollView contentContainerStyle={styles.ContentContainer}>
+            <View style={styles.OtpNumberView}>
+              <Text>{`OTP sent to ${phoneNo}`}</Text>
+            </View>
+            <CardView style={styles.OtpContainer}>
+              <Otp onSubmit={submit} />
+            </CardView>
+            <View style={styles.MiddleContainer}>
+              <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
+              {timerValue > 0 ? (
+                <>
+                  <Text style={styles.NoOtpText}>Request for a new one in </Text>
+                  <View style={styles.TimerView}>
+                    <Text style={styles.TimerText}>{timerValue} Seconds.</Text>
+                  </View>
+                </>
+              ) : (
+                <TouchableOpacity activeOpacity={0.6} onPress={onResendOtpPress}>
+                  <Text style={styles.ResendOtpText}>Resend OTP</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+            <TouchableOpacity activeOpacity={0.6} style={styles.BottomContainerView} onPress={goToContactUs}>
+              <Text style={styles.NeedHelpText}>Need Help?</Text>
+              <Text style={styles.ContactUsText}>Contact us</Text>
+            </TouchableOpacity>
+          </ScrollView>
+        )
+        }
       </KeyboardAvoidingView>
     </View>
   )

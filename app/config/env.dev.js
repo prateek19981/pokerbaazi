@@ -19,7 +19,7 @@
 
 module.exports = {
   // Authentication method
-  AUTH_METHOD: 'old',
+  AUTH_METHOD: 'new',
 
   // Auth API
   API_URL: 'https://qamain.alphabetabox.com:80',

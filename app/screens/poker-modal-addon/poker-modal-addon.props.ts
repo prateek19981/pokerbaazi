@@ -1,3 +1,3 @@
 export interface PokerModalAddonProps {
-  table
+  table?: any
 }

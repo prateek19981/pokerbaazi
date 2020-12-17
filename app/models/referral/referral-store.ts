@@ -44,18 +44,18 @@ const Referral = types
 
     const updateReferralCodeData = (data) => {
       self.referralCode = data
-      console.log('referralcode', self.referralCode)
+      // console.log('referralcode', self.referralCode)
     }
 
     const updateReferralTransactionData = (data) => {
       self.referralTransacion = data
-      console.log('referraltransaction', self.referralTransacion)
+      // console.log('referraltransaction', self.referralTransacion)
 
     }
 
     const updateReferralListData = (data) => {
       self.referralList = data
-      console.log('referrallist', self.referralList)
+      // console.log('referrallist', self.referralList)
 
     }
 
@@ -68,12 +68,12 @@ const Referral = types
         updateReferralCodeData(referralCodeData)
       } catch (e) {
         self.isLoading = false
-        console.log(e)
+        console.error(e)
       }
     })
 
     const fetchReferralTransaction = flow(function* (screenId: string, tranxPeriod?: string) {
-      console.log('tranxperiod', tranxPeriod)
+      // console.log('tranxperiod', tranxPeriod)
       const params = [
         { key: 'txn_period', value: tranxPeriod },
       ]
@@ -84,7 +84,7 @@ const Referral = types
         const { referralTransaction } = msg
         updateReferralTransactionData(referralTransaction)
       } catch (e) {
-        console.log(e)
+        console.error(e)
       }
     })
 
@@ -96,7 +96,7 @@ const Referral = types
         const { referralList } = msg
         updateReferralListData(referralList)
       } catch (e) {
-        console.log(e)
+        console.error(e)
       }
     })
 

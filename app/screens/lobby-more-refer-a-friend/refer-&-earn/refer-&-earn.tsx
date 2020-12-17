@@ -59,7 +59,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         // dismissed
       }
     } catch (error) {
-      console.log(error.message)
+      console.error(error.message)
     }
   }
   useEffect(() => {

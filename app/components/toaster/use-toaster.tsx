@@ -1,13 +1,13 @@
 
 import React, { FunctionComponent, useContext, useEffect, useState } from 'react'
 import { DialogStatus, SnackbarDuration, SnackbarStatus } from './constants'
-import { autorun } from 'mobx'
 import { SnackbarStatusEnum } from '../../models/constants'
 import { translate } from '../../i18n'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { Snackbar } from './component/snackbar/snackbar'
 import { Dialog } from './component/dialog/dialog'
+import { onSnapshot } from 'mobx-state-tree'
 
 interface SnackbarInfo {
   code: string,
@@ -29,7 +29,7 @@ export function useSnackbars(key: string, store: any, autoHide?: boolean) {
 
   const [snackbarInfo, setSnackbarInfo] = useState<SnackbarInfo>(null)
 
-  const snackbarCB = autorun(() => {
+  const snackbarCB = onSnapshot(store, snapshot => {
     try {
       if (store.snackbars.has(key) && store.snackbars.get(key).error) {
         const { error, status } = store.snackbars.get(key)
@@ -39,7 +39,7 @@ export function useSnackbars(key: string, store: any, autoHide?: boolean) {
         addSnackbar(errorMessage, status, autoHide, SnackbarDuration)
       }
     } catch (e) {
-      console.log('Error in snackbar handling: ', e)
+      console.error('Error in snackbar handling: ', e)
     }
   })
 
@@ -54,7 +54,7 @@ export function useDialogs(key: string, store: any) {
 
   const [dialogInfo, setDialogInfo] = useState<DialogInfo>(null)
 
-  const dialogCB = autorun(() => {
+  const dialogCB = onSnapshot(store, snapshot => {
     try {
       if (store.dialogs && store.dialogs.has(key) && store.dialogs.get(key).message) {
         const { header, message, status, note, buttons } = store.dialogs.get(key)
@@ -63,7 +63,7 @@ export function useDialogs(key: string, store: any) {
         addDialog(getTranslation(header), getTranslation(message), status, getTranslation(note), buttons)
       }
     } catch (e) {
-      console.log('Error in modal handling: ', e)
+      console.error('Error in modal handling: ', e)
     }
   })
 

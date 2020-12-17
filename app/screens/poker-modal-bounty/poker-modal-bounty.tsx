@@ -28,7 +28,7 @@ const getCardWinnerImage = (place) => {
 }
 
 interface PokerModalBountyProps {
-  table: any
+  table?: any
 }
 
 export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, ref) => {

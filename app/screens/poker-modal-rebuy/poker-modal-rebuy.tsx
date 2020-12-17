@@ -8,7 +8,7 @@ import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
 
 interface PokerModalRebuyProps {
-  table: any
+  table?: any
 }
 
 export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref) => {

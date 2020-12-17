@@ -88,7 +88,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
     await AsyncStorage.setItem('env', activateConfig(env))
     store.AuthDetails.isLoggedIn
       ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
-      : navigation.navigate('MainStack', { screen: 'GuestLoginUsername' })
+      : navigation.navigate('MainStack', { screen: 'GuestLoginMobileNumber' })
   }, [])
 
   const startLinks = [{

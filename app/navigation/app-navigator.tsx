@@ -28,8 +28,11 @@ import {
   GuestAutoLogout,
   GuestLoginPassword,
   GuestLoginUsername,
+  GuestLoginUsernamePassword,
+  GuestLoginMobileNumber,
   GuestOneTimePassword,
   GuestRegister,
+  GuestRegisterMoreDetails,
   GuestRegisterInvite,
   GuestResetPassword,
   GuestSplash,
@@ -82,7 +85,7 @@ const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
 const SwitchTabs = createCustomTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
-const DebugStack = Device.isBare ? null : createNativeStackNavigator()
+const DebugStack = Device.isExpo ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = observer((props) => {
   const getTabOptions = useCallback((icon, label) => {
@@ -224,6 +227,11 @@ const SwitchTabsNavigator = observer((props) => {
 })
 
 const GuestStackNavigator = observer((props) => {
+  // FIXME need to remove the workaround once auth server is deployed on production
+  let loginInitialScreen = GuestLoginUsername
+  if (config.AUTH_METHOD === 'new') {
+    loginInitialScreen = GuestLoginMobileNumber
+  }
   const store = useStores()
   return (
     <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
@@ -232,9 +240,12 @@ const GuestStackNavigator = observer((props) => {
       )}
       <GuestStack.Screen name="GuestWelcome" component={GuestWelcome} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestLoginUsername" component={GuestLoginUsername} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestLoginUsernamePassword" component={GuestLoginUsernamePassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestLoginMobileNumber" component={loginInitialScreen} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestLoginPassword" component={GuestLoginPassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestRegister" component={GuestRegister} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestRegisterMoreDetails" component={GuestRegisterMoreDetails} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestResetPassword" component={GuestResetPassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestSplash" component={GuestSplash} options={styles.mainScreenConfig}/>
@@ -267,6 +278,6 @@ const DebugTabsNavigator = observer((props) => {
   )
 })
 
-export const RootNavigator = Device.isBare
-  ? MainStackNavigator
-  : DebugTabsNavigator
+export const RootNavigator = Device.isExpo
+  ? DebugTabsNavigator
+  : MainStackNavigator

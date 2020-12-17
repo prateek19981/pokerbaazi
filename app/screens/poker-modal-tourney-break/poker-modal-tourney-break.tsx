@@ -6,7 +6,7 @@ import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 
 interface ModalTournamentBreakProps {
-  table: any
+  table?: any
 }
 
 export const PokerModalTourneyBreak = memo(forwardRef((props: ModalTournamentBreakProps, ref) => {
