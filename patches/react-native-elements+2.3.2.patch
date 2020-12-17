@@ -11,7 +11,7 @@ index 5db6737..1663d69 100644
  import getIconType from '../helpers/getIconType';
  
 diff --git a/node_modules/react-native-elements/src/helpers/getIconType.js b/node_modules/react-native-elements/src/helpers/getIconType.js
-index eb6bec5..5c6c6fc 100644
+index 621aef0..438a93b 100644
 --- a/node_modules/react-native-elements/src/helpers/getIconType.js
 +++ b/node_modules/react-native-elements/src/helpers/getIconType.js
 @@ -1,17 +1,34 @@
