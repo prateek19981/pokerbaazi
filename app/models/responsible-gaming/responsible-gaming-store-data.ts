@@ -21,7 +21,7 @@ export const ResponsibleGamingStoreData = {
   },
   depositLimitStore: {
     originalStore: {
-      limitPerTransaction: { numberOfTransactions: '', depositLimitAmount: '' },
+      limitPerTransaction: { numberOfTransactions: '1', depositLimitAmount: '' },
       limitPerDay: { numberOfTransactions: '', depositLimitAmount: '' },
       limitPerWeek: { numberOfTransactions: '', depositLimitAmount: '' },
       limitPerMonth: { numberOfTransactions: '', depositLimitAmount: '' },
@@ -31,6 +31,18 @@ export const ResponsibleGamingStoreData = {
       limitPerDay: { numberOfTransactions: '', depositLimitAmount: '' },
       limitPerWeek: { numberOfTransactions: '', depositLimitAmount: '' },
       limitPerMonth: { numberOfTransactions: '', depositLimitAmount: '' },
+    },
+    errors: {
+      numberOfTransactions: {
+        dayLowerthanPerTransaction: false,
+        weekLowerthanPerDay: false,
+        monthLowerthanWeek: false
+      },
+      depositLimitAmount: {
+        dayLowerthanPerTransaction: false,
+        weekLowerthanPerDay: false,
+        monthLowerthanWeek: false
+      }
     },
     updatedDate: '',
   },

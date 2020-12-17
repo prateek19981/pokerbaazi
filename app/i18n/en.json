@@ -81,6 +81,8 @@
     "practiceChipsAlreadyClaimedNote": "Please try again tomorrow",
     "postWithdrawKycIncomplete": "KYC not completed",
     "selfExclusionFailed": "Self exclusion failed!",
-    "addCashInvalidOfferCode": "Invalid offer code!"
+    "addCashInvalidOfferCode": "Invalid offer code!",
+    "depositCashFailed": "Unable to add cash",
+    "invalidPaymentGateway": "Unable to validate payment gateway"
   }
 }

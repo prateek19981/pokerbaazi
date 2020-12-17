@@ -34,6 +34,12 @@ const KEYS = {
   NUMBER_OF_TRANSACTION: 'numberOfTransactions'
 }
 
+const ERROR = {
+  DAY_LOWER_THAN_PER_TRANSACTION: 'dayLowerthanPerTransaction',
+  WEEK_LOWER_THAN_PER_DAY: 'weekLowerthanPerDay',
+  MONTH_LOWER_THAN_WEEK: 'monthLowerthanWeek'
+}
+
 const ScreenID = 'ResponsibleGaming.DepositLimit'
 
 export interface DepositLimitProps {}
@@ -61,7 +67,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     handleValueChange,
     showDialog,
     isPostDepositLimitDataLoading,
-    isUserInCooldown
+    isUserInCooldown,
+    errors
   } = rootStore.ResponsibleGamingStore.depositLimitStore
   useToaster(ScreenID, rootStore.ResponsibleGamingStore.depositLimitStore)
   const [fomData, setFormData] = useState<DepositLimit>(editStore)
@@ -125,18 +132,20 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       fields: [
         {
           header: 'Transaction count',
-          desciption: 'Cannot be greater than limit per week/month',
+          desciption: 'Cannot be greater than limit per transaction',
           value: fomData[TYPES.LIMIT_PER_DAY][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_DAY),
-          editable: editText
+          editable: editText,
+          errorText: errors[KEYS.NUMBER_OF_TRANSACTION][ERROR.DAY_LOWER_THAN_PER_TRANSACTION] ? 'Day transaction count must be 1' : ''
         },
         {
           header: 'Transaction amount',
-          desciption: 'Cannot be greater than limit per week/month',
+          desciption: 'Cannot be greater than limit per transaction',
           amount: true,
           value: fomData[TYPES.LIMIT_PER_DAY][KEYS.DEPOSIT_LIMIT_AMOUNT],
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_DAY),
-          editable: editText
+          editable: editText,
+          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.DAY_LOWER_THAN_PER_TRANSACTION] ? 'Per day transaction amount cannot be less than per transaction amount' : ''
         }
       ]
     },
@@ -148,7 +157,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           desciption: 'Cannot be greater than limit per month',
           value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_WEEK),
-          editable: editText
+          editable: editText,
+          errorText: errors[KEYS.NUMBER_OF_TRANSACTION][ERROR.WEEK_LOWER_THAN_PER_DAY] ? 'Week transaction count cannot be less than per day transaction count' : ''
         },
         {
           header: 'Transaction amount',
@@ -156,7 +166,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.DEPOSIT_LIMIT_AMOUNT],
           amount: true,
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_WEEK),
-          editable: editText
+          editable: editText,
+          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.WEEK_LOWER_THAN_PER_DAY] ? 'Per week transaction amount cannot be less than per day transaction amount' : ''
         }
       ]
     },
@@ -168,7 +179,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           desciption: 'Cannot be less than limit per week/day/transaction',
           value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_MONTH),
-          editable: editText
+          editable: editText,
+          errorText: errors[KEYS.NUMBER_OF_TRANSACTION][ERROR.MONTH_LOWER_THAN_WEEK] ? 'Month transaction count cannot be less than per week transaction count' : ''
         },
         {
           header: 'Transaction amount',
@@ -176,7 +188,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.DEPOSIT_LIMIT_AMOUNT],
           amount: true,
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_MONTH),
-          editable: editText
+          editable: editText,
+          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.MONTH_LOWER_THAN_WEEK] ? 'Per month transaction amount cannot be less than per week transaction amount' : ''
         }
       ]
     }
@@ -200,23 +213,23 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                   <Text style={[styles.LimitText, styles.DecreaeLimitText]}>Decrease Limit</Text>
                 </TouchableOpacity>
               </View>
-              <ScrollView keyboardShouldPersistTaps={'handled'} style={styles.ScrollView}>
+              <ScrollView contentContainerStyle={styles.ScrollView}>
                 {depositLimitFields.map((item, index) => {
                   return <ListItem key={`${index}`} {...item} />
                 })}
-                {editText && (
+              </ScrollView>
+              {editText && (
+                <CardView style={styles.FooterContainer}>
                   <TouchableOpacity onPress={saveDecreasedLimit} style={styles.ButtonContainer}>
                     <Text style={styles.ButtonText}>SAVE</Text>
                   </TouchableOpacity>
-                )}
-                {editText && (
                   <Text style={styles.FooterText}>
                     By clicking save, I confirm my self-exclusion and agree to have read
                     <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
                     of Responsible Gaming
                   </Text>
-                )}
-              </ScrollView>
+                </CardView>
+              )}
             </View>
           </KeyboardAvoidingView>
         </View>
@@ -236,16 +249,21 @@ const ListItem = memo((props: ListItemProps) => {
     <View style={styles.CardWraper}>
       <Text style={styles.CardHeaderText}>{title}</Text>
       <CardView style={styles.CardInner}>
-        {fields.map(({ header = '', desciption = '', value, amount, onChangeText = () => {}, editable }, index) => {
+        {fields.map(({ header = '', desciption = '', value, amount, onChangeText = () => {}, editable, errorText = '' }, index) => {
           return (
-            <View key={`${index}`} style={styles.CardItemContainer}>
-              <View>
-                <Text style={styles.TransText}>{header}</Text>
-                <Text style={styles.DescText}>{desciption}</Text>
+            <View key={index} style={[styles.ItemContainer, index !== 0 && styles.FieldBetweenMargin]}>
+              <View key={`${index}`} style={styles.CardItemContainer}>
+                <View>
+                  <Text style={styles.TransText}>{header}</Text>
+                  <Text style={styles.DescText}>{desciption}</Text>
+                </View>
+                <View style={styles.RowCenter}>
+                  {amount && !!value && !editable && <Text style={styles.InputContainerText}>{'\u20B9'}</Text>}
+                  <ResponsibleGamingInput amount={amount} value={value} onChangeText={onChangeText} editText={editable}/>
+                </View>
               </View>
-              <View style={styles.RowCenter}>
-                {amount && !!value && !editable && <Text style={styles.InputContainerText}>{'\u20B9'}</Text>}
-                <ResponsibleGamingInput amount={amount} value={value} onChangeText={onChangeText} editText={editable}/>
+              <View style={styles.ErrorContainer}>
+                {!!errorText && editable && (<Text style={styles.ErrorText}>{errorText}</Text>)}
               </View>
             </View>
           )

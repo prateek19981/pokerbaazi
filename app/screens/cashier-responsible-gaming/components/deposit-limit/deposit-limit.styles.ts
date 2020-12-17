@@ -24,12 +24,13 @@ export const styles = StyleSheet.create({
 
   RowCenter: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   Container: {
     justifyContent: 'center',
     marginTop: 15,
+    flex: 1
   } as ViewStyle,
 
   UpperInnerContainer: {
@@ -79,7 +80,7 @@ export const styles = StyleSheet.create({
 
   ScrollView: {
     padding: 2,
-    height: '100%'
+    paddingBottom: 20
   } as ViewStyle,
 
   DecreaeLimitText: {
@@ -100,7 +101,8 @@ export const styles = StyleSheet.create({
 
   InputContainerStyle: {
     minWidth: 70,
-    margin: 10
+    marginBottom: 0,
+    marginTop: 0
   } as TextStyle,
 
   TextInputView: {
@@ -127,15 +129,35 @@ export const styles = StyleSheet.create({
     paddingTop: 14,
     paddingLeft: 10,
     paddingRight: 13,
+    paddingBottom: 10
+  } as ViewStyle,
+
+  ItemContainer: {
+    width: '100%'
+  } as ViewStyle,
+
+  FieldBetweenMargin: {
+    marginTop: 10
   } as ViewStyle,
 
   CardItemContainer: {
-    marginBottom: 14,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    width: '100%'
+    justifyContent: 'space-between'
   } as ViewStyle,
+
+  ErrorContainer: {
+    alignItems: 'flex-end',
+    width: '100%',
+    minHeight: 12
+  } as ViewStyle,
+
+  ErrorText: {
+    fontSize: 10,
+    lineHeight: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.red06
+  } as TextStyle,
 
   TransText: {
     fontSize: 12,
@@ -157,7 +179,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: 18,
-    backgroundColor: colors.palette.blue04
+    backgroundColor: colors.palette.blue04,
+    width: '50%',
+    alignSelf: 'center'
   } as ViewStyle,
 
   ButtonText: {
@@ -183,4 +207,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.red56,
     textAlign: 'center'
   } as TextStyle,
+
+  FooterContainer: {
+    backgroundColor: colors.palette.white,
+    paddingTop: 15,
+    paddingBottom: 20
+  } as ViewStyle
 })
