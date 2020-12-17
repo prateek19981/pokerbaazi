@@ -38,7 +38,7 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
   }
 
   return (
-    <SafeAreaView edges={Device.isIOS ? ['bottom'] : []} style={{ flex: 1 }}>
+    <View style={{ flex: 1 }}>
       <ScreenHeader
         title={'Responsible Gaming'}
         rightComponent={
@@ -61,6 +61,6 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
           {props => <OFCLimit {...props}/>}
         </Tab.Screen>
       </Tab.Navigator>
-    </SafeAreaView>
+    </View>
   )
 })
