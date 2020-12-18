@@ -152,19 +152,21 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
 
       // 04 - Everything's ready...
-      else if (table.connected && table.initialized && table.pointsReady) {
+      else if (table.connected && table.initialized && table.pointsReady && !table.blocksReady) {
 
         console.log(Date.now(), 'PokerTableView - 04 - Everything\'s ready, roomId: ', table.roomId)
 
-        blocks.showBlocks() // Animation
-
         table.setHideBlocker(true)
+
+      } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
+
+        blocks.showBlocks() // Animation
 
       }
 
     })()
 
-  }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady])
+  }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.blocksReady])
 
   return (
     <View style={styles.Container}>

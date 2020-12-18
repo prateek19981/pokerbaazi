@@ -980,7 +980,7 @@ index a6cd166..4eb9871 100644
      };
  };
 diff --git a/node_modules/react-native-tab-view/src/Pager.tsx b/node_modules/react-native-tab-view/src/Pager.tsx
-index 3441d69..6b97c07 100644
+index 3441d69..3c974a6 100644
 --- a/node_modules/react-native-tab-view/src/Pager.tsx
 +++ b/node_modules/react-native-tab-view/src/Pager.tsx
 @@ -10,8 +10,8 @@ import { PanGestureHandler, State } from 'react-native-gesture-handler';
@@ -1029,7 +1029,29 @@ index 3441d69..6b97c07 100644
    // The reason for using this value instead of simply passing `this._velocity`
    // into a spring animation is that we need to reverse it if we're using RTL mode.
    // Also, it's not possible to pass multiplied value there, because
-@@ -472,7 +476,6 @@ export default class Pager<T extends Route> extends React.Component<
+@@ -463,6 +467,21 @@ export default class Pager<T extends Route> extends React.Component<
+     this.enterListeners.forEach((listener) => listener(index));
+   };
+ 
++  private animationHandle : number | null = null
++
++  private createTransitionHandle = () => {
++    if(!this.animationHandle) {
++      this.animationHandle = InteractionManager.createInteractionHandle()
++    }
++  };
++
++  private clearTransitionHandle = () => {
++    if(this.animationHandle) {
++      InteractionManager.clearInteractionHandle(this.animationHandle)
++      this.animationHandle = null
++    }
++  };
++
+   private transitionTo = (index: Animated.Node<number>) => {
+     const toValue = new Value(0);
+     const frameTime = new Value(0);
+@@ -472,7 +491,6 @@ export default class Pager<T extends Route> extends React.Component<
        time: new Value(0),
        finished: new Value(FALSE),
      };
@@ -1037,7 +1059,7 @@ index 3441d69..6b97c07 100644
      return block([
        cond(clockRunning(this.clock), NOOP, [
          // Animation wasn't running before
-@@ -505,12 +508,24 @@ export default class Pager<T extends Route> extends React.Component<
+@@ -505,12 +523,24 @@ export default class Pager<T extends Route> extends React.Component<
              { ...SPRING_CONFIG, ...this.springConfig, toValue }
            ),
          ],
@@ -1053,7 +1075,7 @@ index 3441d69..6b97c07 100644
 +          cond(eq(this.timingConfig.duration,0),
 +            [
 +              set(state.position, toValue),
-+              set(state.finished, TRUE),
++              cond(clockRunning(this.clock), set(state.finished, TRUE)),
 +            ],
 +            [
 +              timing(
@@ -1067,7 +1089,17 @@ index 3441d69..6b97c07 100644
        ),
        cond(not(clockRunning(this.clock)), startClock(this.clock)),
        cond(state.finished, [
-@@ -639,9 +654,11 @@ export default class Pager<T extends Route> extends React.Component<
+@@ -520,6 +550,9 @@ export default class Pager<T extends Route> extends React.Component<
+         set(this.velocityX, 0),
+         // When the animation finishes, stop the clock
+         stopClock(this.clock),
++        call([], this.clearTransitionHandle)
++      ],[
++        call([], this.createTransitionHandle)
+       ]),
+     ]);
+   };
+@@ -639,9 +672,11 @@ export default class Pager<T extends Route> extends React.Component<
                    : TextInput.State.currentlyFocusedField();
  
                  // When a gesture begins, blur the currently focused input
@@ -1079,7 +1111,7 @@ index 3441d69..6b97c07 100644
                  this.previouslyFocusedTextInput = input;
                } else if (keyboardDismissMode === 'on-drag') {
                  Keyboard.dismiss();
-@@ -661,6 +678,7 @@ export default class Pager<T extends Route> extends React.Component<
+@@ -661,6 +696,7 @@ export default class Pager<T extends Route> extends React.Component<
                    const input = this.previouslyFocusedTextInput;
  
                    if (input) {

@@ -91,7 +91,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useFocusEffect(
     useCallback(() => {
-      InteractionManager.runAfterInteractions(async () => {
+      (async () => {
         const openTableIds = (props?.route?.params?.openTableIds) || []
         console.log(Date.now(), 'PokerTableMain - OPENING TABLES, roomIds: ', openTableIds.map(id => id.roomId).join(', '))
         if (openTableIds.length) {
@@ -99,10 +99,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
           store.PokerTables.setActiveTable(tables[tables.length - 1])
           const activeTable = store.PokerTables.activeTable
-          if (activeTable) requestAnimationFrame(() => navigation.navigate(activeTable.id))
-          // if (activeTable) navigation.navigate(activeTable.id)
+          if (activeTable) requestAnimationFrame(() => navigation.navigate(activeTable.id, { disableAnimation: true }))
+          if (store.PokerTables.openTables.length === 1) {
+            store.PokerTables.setTransitionComplete(true)
+          } else {
+            InteractionManager.runAfterInteractions(() => {
+              store.PokerTables.setTransitionComplete(true)
+            })
+          }
         }
-      })
+      })()
     }, [props?.route?.params?.openTableIds])
   )
 
@@ -149,11 +155,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           blockerRef.current.show(0, 'Initializing...')
         }
 
-      } else {
+      } else if (store.PokerTables.blocksReady) {
         console.log(Date.now(), 'PokerTableMain - UNBLOCK')
         blockerRef.current.hide(200)
       }
-    }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect])
+    }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady])
   )
 
   const stub = useMemo(() => {

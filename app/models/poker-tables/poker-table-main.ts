@@ -101,6 +101,10 @@ const pokerTableMainActions = (self) => ({
     if (self.isFocused !== value) self.isFocused = value
   },
 
+  setTransitionComplete: (value: boolean) => {
+    if (self.isTransitionComplete !== value) self.isTransitionComplete = value
+  },
+
 })
 
 const pokerTableMainViews = (self) => ({
@@ -118,6 +122,14 @@ const pokerTableMainViews = (self) => ({
     let result = !!self.openTables.length
     self.openTables.forEach((table: any) => {
       result = result && table.isReady
+    })
+    return result
+  },
+
+  get blocksReady() {
+    let result = !!self.openTables.length
+    self.openTables.forEach((table: any) => {
+      result = result && table.blocksReady
     })
     return result
   },
@@ -180,6 +192,10 @@ const pokerTableMainProps = {
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
 }
+
+const pokerTableMainInstances = self => ({
+  isTransitionComplete: false,
+})
 
 const pokerTableModalProps = {
   pokerTableSettings: types.optional(PokerTableSettingsModel, {}),
@@ -290,6 +306,7 @@ export const PokerTableMainModel = types
   .extend(withRootStore)
   .extend(withEnvironment)
   .props(pokerTableMainProps)
+  .volatile(pokerTableMainInstances)
   .views(pokerTableMainViews)
   .actions(pokerTableMainActions)
   .props(pokerTableModalProps)

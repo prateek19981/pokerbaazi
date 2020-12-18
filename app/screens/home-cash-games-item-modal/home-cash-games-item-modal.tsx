@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { Header } from 'react-native-elements'
@@ -62,7 +62,37 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const handleOnScroll = (event) => {}
 
-  React.useEffect(() => {
+  const navigateToTableNavigator = (item) => {
+    // Go back to HomeCashGames to close model/popup.
+    // Otherwise it's it will display over the game table!
+    // navigation.navigate('HomeCashGames')
+    if (item.isPrivate) {
+      Alert.alert('Private Table', 'This is a private table please try to open some other table.')
+
+    } else {
+      navigation.navigate('SwitchTabs', {
+        screen: 'PokerTableMain',
+        params: {
+          openTableIds: [{
+            id: item.id,
+            roomId: item.roomId,
+            serverId: item.serverId,
+            tourneyId: item.tourneyId,
+            gameType: item.gameType,
+            lobbyId: lobbyId.cashGames,
+            serverUrl: item.serverUrl,
+            gameId
+          }],
+
+          // Need to disable navigation animation so that
+          // hiding modal dialog unveils game table.
+          disableAnimation: true
+        }
+      })
+    }
+  }
+
+  useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
       await getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
     })
@@ -71,6 +101,36 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       task.cancel()
     }
   }, [gameType, getCashGameTableList, item.bigBlind, item.coinType, item.gameId])
+
+  useEffect(() => {
+    if (store.PokerTables.isTransitionComplete) {
+      // Hides modal in an animated manner, unveiling
+      // game table.
+      navigation.goBack()
+
+      // Wait till modal dialog completes hiding.
+      InteractionManager.runAfterInteractions(() => {
+        // Disable stack navigation animations.
+        navigation.setOptions({ stackAnimation: 'none' })
+
+        // Wait till animations actualy disable.
+        requestAnimationFrame(() => {
+
+          // Go back to lobby home, so that when we
+          // choose to 'Go back to Lobby', we don't
+          // have to animate navigation through an
+          // already open 'Cash Games'.
+          navigation.goBack()
+
+          // Re-enable stack navigator animations.
+          navigation.setOptions({ stackAnimation: 'default' })
+
+          // Clear cash games list.
+          store.HomeCashGamesTables.clearList()
+        })
+      })
+    }
+  }, [store.PokerTables.isTransitionComplete])
 
   const getTableContentIcon = (icon) => {
     if (icon === 'anonymous') { return <Anonymous height={17} width={16} /> }
@@ -96,74 +156,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       <Text style={styles.TitleText}>{item.gameTitle}</Text>
     </View>
   )
-
-  const navigateToTableNavigator = (item) => {
-    // Go back to HomeCashGames to close model/popup.
-    // Otherwise it's it will display over the game table!
-    // navigation.navigate('HomeCashGames')
-    if (item.isPrivate) {
-
-      Alert.alert('Private Table', 'This is a private table please try to open some other table.')
-
-    } else {
-      navigation.navigate('SwitchTabs', {
-
-        screen: 'PokerTableMain',
-
-        params: {
-
-          openTableIds: [{
-            id: item.id,
-            roomId: item.roomId,
-            serverId: item.serverId,
-            tourneyId: item.tourneyId,
-            gameType: item.gameType,
-            lobbyId: lobbyId.cashGames,
-            serverUrl: item.serverUrl,
-            gameId
-          }],
-
-          // Need to disable navigation animation so that
-          // hiding modal dialog unveils game table.
-          disableAnimation: true
-
-        }
-
-      })
-
-      // Hides modal in an animated manner, unveiling
-      // game table.
-      navigation.goBack()
-
-      // Wait till modal dialog completes hiding.
-      InteractionManager.runAfterInteractions(() => {
-
-        // console.log(Date.now(), '6')
-
-        // Disable stack navigation animations.
-        navigation.setOptions({ stackAnimation: 'none' })
-
-        // Wait till animations actualy disable.
-        requestAnimationFrame(() => {
-
-          // Go back to lobby home, so that when we
-          // choose to 'Go back to Lobby', we don't
-          // have to animate navigation through an
-          // already open 'Cash Games'.
-          navigation.goBack()
-
-          // Re-enable stack navigator animations.
-          navigation.setOptions({ stackAnimation: 'default' })
-
-          // Clear cash games list.
-          store.HomeCashGamesTables.clearList()
-
-        })
-
-      })
-    }
-
-  }
 
   const _renderListItem = ({ item }) => {
     const averageStackValue = item.averageStack

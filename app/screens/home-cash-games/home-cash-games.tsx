@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent, useRef, useState } from 'react'
+import { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 import { translate } from '../../i18n/translate'
@@ -60,6 +60,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const groups = store.HomeCashGamesGroups
   const { isTimeoutError, filterDetails } = store.HomeCashGamesGroups
+
+  useEffect(() => {
+    if (store.PokerTables.isTransitionComplete) {
+      store.PokerTables.setTransitionComplete(false)
+    }
+  }, [])
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>

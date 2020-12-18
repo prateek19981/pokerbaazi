@@ -288,6 +288,7 @@ const pokerTableInitState = (self) => ({
 
   initialized: false,
   pointsReady: false,
+  blocksReady: false,
   hideBlocker: false,
 })
 
@@ -813,6 +814,10 @@ const pokerTableSetActions = (self) => ({
 
   setPointsReady: (value: boolean) => {
     if (self.pointsReady !== value) self.pointsReady = value
+  },
+
+  setBlocksReady: (value: boolean) => {
+    if (self.blocksReady !== value) self.blocksReady = value
   },
 
   setHideBlocker: (value: boolean) => {

@@ -21,6 +21,7 @@ export const useGameBlocks = (table, points) => {
 
   const store = useStores()
   const opacity = useRef(new Animated.Value(0)).current
+  const blocksRef = useRef(null)
 
   const blocks = {
     dealCards: useRef(null),
@@ -47,6 +48,10 @@ export const useGameBlocks = (table, points) => {
     }
   }, [table])
 
+  const onBlocksLayout = useCallback(() => {
+    blocksRef.current.measure(() => table.setBlocksReady(true))
+  }, [table])
+
   const showBlocks = () => {
     Animated.timing(opacity, {
       toValue: 1,
@@ -65,12 +70,16 @@ export const useGameBlocks = (table, points) => {
 
   const cachedBlocks = useMemo(() => {
     return table.pointsReady && (
-      <Animated.View style={{
-        position: 'absolute',
-        width: '100%',
-        height: '100%',
-        opacity: opacity,
-      }}>
+      <Animated.View
+        ref={blocksRef}
+        style={{
+          position: 'absolute',
+          width: '100%',
+          height: '100%',
+          opacity: opacity,
+        }}
+        onLayout={onBlocksLayout}
+      >
         <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS}/>
         <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>
         <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>
