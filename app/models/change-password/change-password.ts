@@ -68,34 +68,41 @@ const ChangePasswordStore = types
         }
         const data = yield Api.changePassword(reqParams)
         self.isLoading = false
-        if (data.msg) {
-          // updatePassword(data.msg.data)
-          self.snackbars.put({
-            id: screenId,
-            status: SnackbarStatusEnum.SUCCESS,
-            error: 'accountApi.changePasswordSuccess',
-          })
-        } else {
-          self.snackbars.put({
-            id: screenId,
-            status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.changePasswordFailed',
-          })
-        }
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.SUCCESS,
+          error: 'accountApi.changePasswordSuccess',
+        })
       } catch (error) {
         self.isLoading = false
-        if (error.code === 422036) {
-          self.snackbars.put({
-            id: screenId,
-            status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.changePasswordInvalidCurrentPassword',
-          })
-        } else {
-          self.snackbars.put({
-            id: screenId,
-            status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.changePasswordFailed',
-          })
+        switch (error.code) {
+          case 422036 :
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.changePasswordInvalidCurrentPassword',
+            })
+            break
+          case 422004 :
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.invalidNewPassword',
+            })
+            break
+          case 422037 :
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.samePassword',
+            })
+            break
+          default :
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.changePasswordFailed',
+            })
         }
         // console.log('account-api-invokes.getCashierBalances.failed')
       }

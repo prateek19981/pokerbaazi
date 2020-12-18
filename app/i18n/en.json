@@ -49,6 +49,8 @@
     "changePasswordSuccess": "Password Successfully Updated",
     "changePasswordFailed": "Password Updation Failed",
     "changePasswordInvalidCurrentPassword": "Invalid current password",
+    "invalidNewPassword": "Password must fulfill criteria specified",
+    "samePassword": "New and old password cannot be same",
     "changePasswordStatusFailed": "Password doesnot exist",
     "userNotificationsFailed": "Error fetching Notifications",
     "clearNotificationConfirmationMessage": "Do you want to clear all the notification?",

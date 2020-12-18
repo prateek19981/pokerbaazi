@@ -123,6 +123,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
   const { userNickname } = rootStore.AuthDetails
 
   const [passwordState, setPasswordState] = useState(PasswordValidationRules)
+  const [buttonState, setButtonState] = useState(false)
   const [passwordStrength, setPasswordStrength] = useState(false)
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
@@ -184,10 +185,15 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
   }
 
   useEffect(() => {
+    const buttonStatus = []
     const copyList = [...passwordState]
     for (let index = 0; index < copyList.length; index++) {
       copyList[index].flag = !!newPassword.match(copyList[index].regexType)
+      if (copyList[index].flag) {
+        buttonStatus.push(copyList[index].flag)
+      }
     }
+    setButtonState(buttonStatus.length >= 5)
     setPasswordState(copyList)
   }, [newPassword])
 
@@ -270,7 +276,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
               </View>
               <TouchableOpacity
                 activeOpacity={BUTTON_ACTIVE_OPACITY}
-                style={styles.RegistrationButton}
+                style={[styles.RegistrationButton, { backgroundColor: buttonState ? colors.palette.cyan0F : colors.palette.greyA2 }]}
                 onPress={onSubmit}
               >
                 <Text style={styles.RegisterButtonText}>CHANGE PASSWORD</Text>

@@ -85,7 +85,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
         <CardView style={styles.Form}>
           <View style={styles.AvatarWrapper}>
             <IconAvatar style={styles.AvatarImage} icon={'avatar-0'}/>
-            <Feild label={'Name'} value={personalInformation.firstName + '' + personalInformation.lastName}/>
+            <Feild label={'Name'} value={personalInformation.firstName + ' ' + personalInformation.lastName}/>
           </View>
           <Feild label={'Password'} value={'*********'} actionText={'CHANGE'} onPress={() => navigation.navigate('AccountChangePassword')}/>
           <Feild label={'Phone Number'} value={String(personalInformation.mobile)} actionText={'VERIFIED'} actionCompleted={true} onPress={() => {}}/>
