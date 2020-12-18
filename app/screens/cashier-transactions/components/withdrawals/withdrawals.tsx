@@ -53,7 +53,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     transactions,
     isRevertSuccessful,
     revertTransaction,
-    resetData
+    resetData,
   } = rootStore.WalletTransactionStore
 
   useToaster(ScreenID, rootStore.WithDrawStore)
@@ -94,7 +94,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   } */
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = item.status === 'Pending' ? 'yellow00' : item.status === 'Success' ? 'green22' : 'brown73'
+    const statusColor = (item.status === 'Pending' || item.status === 'Initiated') ? 'yellow00' : (item.status === 'Success' || item.status === 'Approved') ? 'green22' : 'brown73'
     return (
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.TextContainer}>
@@ -106,7 +106,8 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
             <Text style={styles.LeftText}>{item.subType}</Text>
             <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
           </View>
-          {item.status === 'Pending' && <InfoButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
+          {item.status === 'Pending' &&
+          <InfoButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
           <View style={styles.CashBalanceValue}>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
@@ -131,7 +132,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       )}
       {(sendingOTP) && (
         <View style={styles.LoaderContainer}>
-          <LoadProgress visible={true}/>
+          <LoadProgress visible={true} />
         </View>
       )}
       <FlatList

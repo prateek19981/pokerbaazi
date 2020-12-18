@@ -57,7 +57,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = item.status === 'Pending' ? 'yellow00' : item.status === 'Success' ? 'green22' : 'brown73'
+    const statusColor = (item.status === 'Pending' || item.status === 'Initiated') ? 'yellow00' : (item.status === 'Success' || item.status === 'Approved') ? 'green22' : 'brown73'
     return (
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.TextContainer}>

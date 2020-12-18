@@ -48,7 +48,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = item.status === 'In-Process' ? 'yellow00' : item.status === 'Approved' ? 'green22' : 'brown73'
+    const statusColor = (item.status === 'Pending' || item.status === 'Initiated') ? 'yellow00' : (item.status === 'Success' || item.status === 'Approved') ? 'green22' : 'brown73'
     return (
       <CardView key={item.transId} style={[styles.CardContainer, index === 0 && { marginTop: 7 }]}>
         <View style={styles.TextContainer}>
