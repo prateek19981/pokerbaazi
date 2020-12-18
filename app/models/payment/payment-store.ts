@@ -39,7 +39,7 @@ const PaymentStore = types
     ),
     selectedPaymentMethodId: types.string,
     amount: types.number,
-    appliedDepositCode: types.string,
+    appliedDepositCode: types.maybeNull(types.string),
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
     newCard: card

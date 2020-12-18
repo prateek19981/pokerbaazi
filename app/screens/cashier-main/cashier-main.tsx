@@ -38,7 +38,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     getCashierData,
     showDialog,
     isClaimingPracticeChips,
-    claimPracticeChips
+    claimPracticeChips,
   } = store.CashierStore
   const authDetails = store.AuthDetails
 
@@ -56,7 +56,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       DialogStateEnum.NONE,
       'accountApi.withdrawableBalanceInfoHeader',
       'accountApi.withdrawableBalanceInfoMessage',
-      'accountApi.withdrawableBalanceInfoNote'
+      'accountApi.withdrawableBalanceInfoNote',
     )
   }
 
@@ -66,7 +66,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       DialogStateEnum.NONE,
       'accountApi.realCashInfoHeader',
       'accountApi.realCashInfoMessage',
-      'accountApi.realCashInfoNote'
+      'accountApi.realCashInfoNote',
     )
   }
 
@@ -75,7 +75,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       ScreenID,
       DialogStateEnum.NONE,
       'accountApi.praticeChipInfoHeader',
-      'accountApi.praticeChipInfoMessage'
+      'accountApi.praticeChipInfoMessage',
     )
   }
 
@@ -84,7 +84,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       ScreenID,
       DialogStateEnum.NONE,
       'accountApi.rewardsPointsInfoHaeder',
-      'accountApi.rewardsPointsInfoMessage'
+      'accountApi.rewardsPointsInfoMessage',
     )
   }
 
@@ -223,7 +223,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           </View>
           <View style={styles.TableTopButtons}>
             <TouchableOpacity
-              onPress={() => navigation.navigate('CashierAddCash')}
+              onPress={() => navigation.navigate('CashierAddCash', { goBackRoute: 'CashierMain' })}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={[styles.Button, styles.LeftButton]}
             >

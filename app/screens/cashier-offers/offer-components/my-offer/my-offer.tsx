@@ -43,7 +43,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
 
   const renderItem = useCallback((item, index) => {
     const [skip, tableNumber] = typeof item.id === 'string' ? item.id.split('#') : [0, 0]
-
+    const isCodeApplied = item.isApplied === true || item.code === appliedDepositCode
     const renderPopover = () =>
       item.isApplied === true || item.isExpired === true ? null : (
         <View style={styles.DropDownContentContainer}>
@@ -98,20 +98,23 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
               </Tooltip>
             </View>
             <View style={styles.BonusDetail}>
-              <View style={{ flex: 1, marginRight: 5, paddingLeft: 14 }}>
+              <View style={styles.DescriptionBox}>
                 <Text style={styles.BonusDetailText}>{item.description}</Text>
               </View>
-              <View style={{ flex: 1, alignItems: 'flex-end' }}>
+              <View style={styles.ButtonView}>
                 <Button
-                  title={item.isApplied === true || item.code === appliedDepositCode ? 'APPLIED' : 'APPLY'}
+                  disabled={isCodeApplied}
+                  disabledStyle={styles.DisableStyle}
+                  disabledTitleStyle={styles.DisableText}
+                  title={isCodeApplied ? 'APPLIED' : 'APPLY'}
                   type={'outline'}
                   titleStyle={{
                     ...styles.ApplyButtonText,
-                    color: item.isApplied === true || item.code === appliedDepositCode ? colors.palette.green0F : colors.palette.black00,
+                    color: isCodeApplied ? colors.palette.green5F : colors.palette.black00,
                   }}
                   buttonStyle={{
                     ...styles.ApplyButton,
-                    borderColor: item.isApplied === true || item.code === appliedDepositCode ? colors.palette.green0F : colors.palette.black00,
+                    borderColor: isCodeApplied ? colors.palette.green5F : colors.palette.black00,
                   }}
                   onPress={() => applyForCoupan(item.code)}
                 />
@@ -121,7 +124,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
         </CardView>
       </View>
     )
-  }, [])
+  }, [appliedDepositCode])
 
   return (
     <View style={styles.Container}>
