@@ -47,9 +47,9 @@ const authSessionActions = (self) => ({
       yield self.newInit()
     }
 
-    if (config.AUTH_METHOD === 'old') {
-      console.warn("Init firebase action is not supported in production mode")
-    }
+    // if (config.AUTH_METHOD === 'old') {
+    //   console.warn("Init firebase action is not supported in production mode")
+    // }
 
   }),
 
