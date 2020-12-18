@@ -1,4 +1,4 @@
-import WalletTransactionModel from './wallet-transaction-store'
+import WalletTransactionModell from './wallet-transaction-store'
 
 // export { WalletTransactionModel }
-export type WalletTransactionStoreType = typeof WalletTransactionModel.Type;
+export type WalletTransactionStoreType = typeof WalletTransactionModell.Type;

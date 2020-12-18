@@ -16,13 +16,13 @@ const WithDrawStore = types
   .volatile(() => ({
     isKYCDialogOpen: false,
     isTDSDialogOpen: false,
-    isOTPDialogOpen: false,
+    isOTPDialogOpen: {},
     isWithdrawAmoutLoading: false,
     isPostWithdrawAmoutLoading: false,
     intAmount: 0,
     otpError: false,
     sendingOTP: false,
-    withdrawDone: false
+    withdrawDone: false,
   }))
   .actions((self) => {
     // TODO: need to reset store on screen change and after post account-api-invokes call
@@ -35,8 +35,8 @@ const WithDrawStore = types
       self.isTDSDialogOpen = status
     }
 
-    const toggleOTPDialog = (status = false): void => {
-      self.isOTPDialogOpen = status
+    const toggleOTPDialog = (screenId: string, status = false): void => {
+      self.isOTPDialogOpen[screenId] = status
     }
 
     const toggleWithdrawDoneStatus = (status = false): void => {
@@ -75,7 +75,7 @@ const WithDrawStore = types
         self.isWithdrawAmoutLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = result
-        toggleOTPDialog(false)
+        toggleOTPDialog(screenId, false)
         /**
          * to save the error message to be used in catch block in case
          * of withdraw amount validation error
@@ -98,7 +98,7 @@ const WithDrawStore = types
         if (err.code === 422006) {
           setOtpError(true)
         } else {
-          toggleOTPDialog(false)
+          toggleOTPDialog(screenId, false)
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
@@ -136,7 +136,7 @@ const WithDrawStore = types
         if (tdsRequired) {
           toggleTDSDialog(true)
         } else {
-          toggleOTPDialog(true)
+          toggleOTPDialog(screenId, true)
         }
         self.tdsStore.updateTdsDetails(msg)
         self.amount = ''
@@ -168,10 +168,10 @@ const WithDrawStore = types
     const requestOtp = flow(function* (screenId: string) {
       try {
         self.sendingOTP = true
+        toggleOTPDialog(screenId, true)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const response = yield Api.sendOtp({ 'send_to': 'both' })
         self.sendingOTP = false
-        toggleOTPDialog(true)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = response
         if (msg.response) {
@@ -185,12 +185,11 @@ const WithDrawStore = types
             error: 'accountApi.otpLimitExceeded',
           })
         } else {
-          toggleOTPDialog(false)
-          self.sendingOTP = false
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.requestOtpFailed' })
           showDialog(screenId, DialogStateEnum.FAILURE)
         }
-
+        toggleOTPDialog(screenId, false)
+        self.sendingOTP = false
       }
     })
 

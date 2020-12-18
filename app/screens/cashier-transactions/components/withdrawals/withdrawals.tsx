@@ -14,7 +14,9 @@ import { WalletTransactionTabs } from '../../../../models/wallet-transaction/con
 
 const ScreenID = 'WithdrawalsMyTransaction'
 
-export interface WithdrawalsScreenProps {}
+export interface WithdrawalsScreenProps {
+  onRevert: (arg) => void
+}
 
 export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = observer(props => {
   const rootStore = useStores()
@@ -56,12 +58,9 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
 
   useToaster(ScreenID, rootStore.WithDrawStore)
   useToaster(ScreenID, rootStore.WalletTransactionStore)
-  /* useEffect(() => {
-    updateSelectedIndex(ScreenID, 0)
-  }, []) */
 
   useEffect(() => {
-    if (isRevertSuccessful) {
+    if (isRevertSuccessful && isFocused) {
       fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
     }
   }, [isRevertSuccessful])
@@ -80,7 +79,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     setIsRefreshing(false)
   }
 
-  const otpRequest = () => {
+  /* const otpRequest = () => {
     requestOtp(ScreenID)
   }
 
@@ -90,9 +89,9 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }
 
   const onOTPSubmit = (otp) => {
-    toggleOTPDialog(false)
+    toggleOTPDialog(ScreenID, false)
     revertTransaction(ScreenID, revertTransId, 'cash', otp)
-  }
+  } */
 
   const renderItem = useCallback(({ item, index }) => {
     const statusColor = item.status === 'Pending' ? 'yellow00' : item.status === 'Success' ? 'green22' : 'brown73'
@@ -107,7 +106,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
             <Text style={styles.LeftText}>{item.subType}</Text>
             <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
           </View>
-          {item.status === 'Pending' && <InfoButton onPress={() => { onRevert(item.transId) }} label={'Revert'} />}
+          {item.status === 'Pending' && <InfoButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
           <View style={styles.CashBalanceValue}>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
@@ -144,15 +143,6 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         onRefresh={onRefresh}
         refreshing={isRefreshing}
         ListEmptyComponent={!isWalletTransactionLoading && <View><Text>No transaction to display</Text></View>}
-      />
-      <OtpModal
-        enabled={isOTPDialogOpen}
-        phoneNo={String(personalInformation.mobile)}
-        email={personalInformation.email}
-        onOTPSubmit={onOTPSubmit}
-        onResend={otpRequest}
-        onClose={() => { toggleOTPDialog(false) }}
-        isIncorrectOtp={otpError}
       />
     </View>
   )

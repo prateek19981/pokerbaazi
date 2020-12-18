@@ -7,8 +7,8 @@ import { get } from 'lodash'
 import { WalletTransactionTabs } from './constant'
 import { TransactionData, TransactionDataType } from '../wallet-transaction-old/wallet-transaction-data-store'
 
-const WalletTransaction = types
-  .model('LeaderBoard', {
+const WalletTransactionModel = types
+  .model('WalletTransactionModel', {
     selectedIndex: types.number,
     transactions: types.optional(types.array(TransactionData), []),
     offset: types.number,
@@ -159,5 +159,4 @@ const WalletTransaction = types
 
   })
 
-// @ts-ignore
-export default WalletTransaction
+export default WalletTransactionModel

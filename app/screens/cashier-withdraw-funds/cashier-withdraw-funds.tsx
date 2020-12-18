@@ -93,10 +93,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   useEffect(() => {
-    if (isOTPDialogOpen) {
+    if (isOTPDialogOpen[ScreenID]) {
       otpRequest()
     }
-  }, [isOTPDialogOpen])
+  }, [isOTPDialogOpen[ScreenID]])
 
   const onWithdrawDone = () => {
     setWithdrawalAmount('')
@@ -286,12 +286,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             </View>
           </ScrollView>
           <OtpModal
-            enabled={isOTPDialogOpen}
+            enabled={isOTPDialogOpen[ScreenID]}
             phoneNo={String(personalInformation.mobile)}
             email={personalInformation.email}
             onOTPSubmit={onOTPSubmit}
             onResend={otpRequest}
-            onClose={() => { toggleOTPDialog(false) }}
+            onClose={() => { toggleOTPDialog(ScreenID, false) }}
             isIncorrectOtp={otpError}
           />
         </>

@@ -154,7 +154,6 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
       clearTimeout(timerInterval)
     }
   }, [timerValue, visible])
-
   useEffect(() => {
     if (enabled) {
       setOTP('')

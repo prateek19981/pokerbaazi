@@ -143,7 +143,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       </TouchableOpacity>
       <TouchableOpacity onPress={() => navigation.navigate('UserNotifications')}>
         <IconHeader icon="header-notification" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
-        {isNotificationAvailable &&
+        {isNewNotificationsAvailable &&
         <Svg height="8" width="8" style={styles.NotificationDot}>
           <Circle cx="4" cy="4" r="4" fill={colors.palette.red06} />
         </Svg>}
