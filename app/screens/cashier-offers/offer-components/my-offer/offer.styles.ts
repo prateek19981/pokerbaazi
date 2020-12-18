@@ -187,5 +187,24 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  DisableStyle: {
+    borderColor: colors.palette.green5F
+  } as ViewStyle,
+
+  DisableText: {
+    color: colors.palette.green5F
+  } as TextStyle,
+
+  DescriptionBox: {
+    flex: 1,
+    marginRight: 5,
+    paddingLeft: 14
+  } as ViewStyle,
+
+  ButtonView: {
+    flex: 1,
+    alignItems: 'flex-end'
+  } as ViewStyle,
 })

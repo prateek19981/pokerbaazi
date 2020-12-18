@@ -31,13 +31,15 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     validateDepositAmount,
     isValidateDepositAmountLoading,
     isDepositValid,
-    updateIsDepositValid
+    updateIsDepositValid,
   } = store.PaymentStore
 
   useToaster(ScreenId, store.PaymentStore)
 
   const onBackButtonPress = () => {
     if (goBackRoute) {
+      if (goBackRoute === 'CashierMain')
+        updateAppliedDepositCode(null)
       navigation.navigate(goBackRoute)
     } else {
       navigation.goBack()
@@ -191,7 +193,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       <ScreenHeader title={'Add Cash'} onBackButtonPress={onBackButtonPress} />
       {isValidateDepositAmountLoading && (
         <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
+          <LoadProgress visible={true} />
         </View>
       )}
       <KeyboardAvoidingView
