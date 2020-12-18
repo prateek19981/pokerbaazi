@@ -127,7 +127,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
           <TouchableOpacity
             activeOpacity={BUTTON_ACTIVE_OPACITY}
             style={styles.LoginWithPhoneView}
-            onPress={() => props.navigation.navigate('GuestLoginUsernamePassword')}
+            onPress={() => props.navigation.navigate('GuestLoginCredentials')}
           >
             <Text style={styles.LoginText}>Login using email/username</Text>
           </TouchableOpacity>

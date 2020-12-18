@@ -28,7 +28,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
       style={styles.Container}
       edges={Device.isIOS ? ['bottom'] : []}
     >
-      <ScreenHeader title={'Register'} />
+      <ScreenHeader title={'Register'} showBackButton={Device.isExpo} />
       <StatusBar barStyle={'light-content'} translucent={true}/>
       <View style={styles.Container}>
         <View style={styles.UserInfoContainer}>

@@ -13,15 +13,16 @@ import {
 
 import { SafeAreaView } from 'react-native-safe-area-context'
 
-import { styles } from './guest-login-username-password.styles'
+import { styles } from './guest-login-credentials.styles'
 import { Device, validate } from '@utils'
 import { Button } from 'react-native-elements'
 import { BetterInput, CardView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { useLoginCredentials } from './guest-login-username-password-hook'
+import { useLoginCredentials } from './guest-login-credentials-hook'
 import isEmpty from 'lodash/isEmpty'
 import { signInCreds } from '../../services/firebase-oauth'
+import { config } from '@config'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const usernamePasswordConstraints = {
@@ -43,11 +44,11 @@ const usernamePasswordConstraints = {
   },
 }
 
-export interface LoginUsernamePasswordProps {
+export interface LoginCredentialsProps {
   navigation: any
 }
 
-export const GuestLoginUsernamePassword: React.FunctionComponent<LoginUsernamePasswordProps> = observer(({ navigation }) => {
+export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProps> = observer(({ navigation }) => {
 
   const store = useStores()
   const authDetails = store.AuthDetails
@@ -56,16 +57,18 @@ export const GuestLoginUsernamePassword: React.FunctionComponent<LoginUsernamePa
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
   const { isLoading, submitDetails } = useLoginCredentials()
+  const [isLoadingOldAuthentication, setIsLoadingOldAuthentication] = useState<boolean>(false)
 
-  // TODO: Need to prefill username from last login
-  // useEffect(() => {
-  //   (async () => {
-  //     const username = await authDetails.getLastUsername()
-  //     setEmailUsername(username || '')
-  //   })()
-  //   return () => {
-  //   }
-  // }, [authDetails])
+  useEffect(() => {
+    if (config.AUTH_METHOD === 'old') {
+      (async () => {
+        const username = await authDetails.getLastUsername()
+        const password = await authDetails.getLastPassword(username)
+        setEmailUsername(username || '')
+        setPassword(password || '')
+      })()
+    }
+  }, [authDetails])
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -78,7 +81,17 @@ export const GuestLoginUsernamePassword: React.FunctionComponent<LoginUsernamePa
         setErrorMsgForPassword(error.password[0])
       }
     } else {
-      submitDetails(emailUsername, password)
+      if (config.AUTH_METHOD === 'new') {
+        submitDetails(emailUsername, password)
+      }
+      if (config.AUTH_METHOD === 'old') {
+        setIsLoadingOldAuthentication(true)
+        const loginResult: any = await authDetails.login(emailUsername, password)
+        if (loginResult && loginResult.message) {
+          setErrorMsgForPassword(loginResult.message)
+          setIsLoadingOldAuthentication(false)
+        }
+      }
     }
   }
 
@@ -139,11 +152,11 @@ export const GuestLoginUsernamePassword: React.FunctionComponent<LoginUsernamePa
                 title="NEXT"
                 type="solid"
                 raised={true}
-                disabled={!emailUsername || !password || isLoading}
+                disabled={!emailUsername || !password || isLoading || isLoadingOldAuthentication}
                 buttonStyle={styles.NextButtonContainer}
                 titleStyle={styles.NextText}
                 onPress={onSubmit}
-                loading={isLoading}
+                loading={isLoading || isLoadingOldAuthentication}
               />
             </View>
           </CardView>

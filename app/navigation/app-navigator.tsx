@@ -26,9 +26,7 @@ import {
   CashierWithdrawFunds,
   CashierBalanceDetails,
   GuestAutoLogout,
-  GuestLoginPassword,
-  GuestLoginUsername,
-  GuestLoginUsernamePassword,
+  GuestLoginCredentials,
   GuestLoginMobileNumber,
   GuestOneTimePassword,
   GuestRegister,
@@ -228,7 +226,7 @@ const SwitchTabsNavigator = observer((props) => {
 
 const GuestStackNavigator = observer((props) => {
   // FIXME need to remove the workaround once auth server is deployed on production
-  let loginInitialScreen = GuestLoginUsername
+  let loginInitialScreen = GuestLoginCredentials
   if (config.AUTH_METHOD === 'new') {
     loginInitialScreen = GuestLoginMobileNumber
   }
@@ -239,10 +237,8 @@ const GuestStackNavigator = observer((props) => {
         <GuestStack.Screen name="GuestAutoLogout" component={GuestAutoLogout} options={styles.mainScreenConfig}/>
       )}
       <GuestStack.Screen name="GuestWelcome" component={GuestWelcome} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name="GuestLoginUsername" component={GuestLoginUsername} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name="GuestLoginUsernamePassword" component={GuestLoginUsernamePassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestLoginCredentials" component={GuestLoginCredentials} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestLoginMobileNumber" component={loginInitialScreen} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name="GuestLoginPassword" component={GuestLoginPassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestOneTimePassword" component={GuestOneTimePassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestRegister" component={GuestRegister} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestRegisterMoreDetails" component={GuestRegisterMoreDetails} options={styles.mainScreenConfig}/>

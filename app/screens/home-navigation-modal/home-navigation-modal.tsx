@@ -14,7 +14,7 @@ export interface ModalProps {
 
 export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer(props => {
   const navigation: any = useNavigation()
-  const { activeRoute = 'GuestLoginPassword' } = props.route?.params
+  const { activeRoute = 'GuestLoginCredentials' } = props.route?.params
 
   return (
     <BlurView tint={'dark'} intensity={80} style={styles.Container}>

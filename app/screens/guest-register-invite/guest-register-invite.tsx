@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { BetterInput, CardView, ScreenHeader } from '../../components'
+import { BetterInput, CardView, ScreenHeader, StatusBar } from '../../components'
 import { Button } from 'react-native-elements'
 
 import { styles } from './guest-register-invite.styles'
@@ -114,6 +114,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   return (
     <>
       <ScreenHeader title={'Invite'}/>
+      <StatusBar barStyle={'light-content'} translucent={true}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         // keyboardVerticalOffset={64}

@@ -32,16 +32,6 @@ export const GuestScreens: React.FunctionComponent = observer(() => {
       <Story>
         <UseCase>
           <Button
-            title="Login Username"
-            onPress={() => navigation.navigate('GuestLoginUsername')}
-            containerStyle={{ margin: 10 }}
-          />
-          <Button
-            title="Login Password"
-            onPress={() => navigation.navigate('GuestLoginPassword', { userName: 'Test' })}
-            containerStyle={{ margin: 10 }}
-          />
-          <Button
             title="One Time Password"
             onPress={() => navigation.navigate('GuestOneTimePassword', { userName: 'Test' })}
             containerStyle={{ margin: 10 }}

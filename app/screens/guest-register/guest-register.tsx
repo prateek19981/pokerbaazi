@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-register.styles'
-import { BetterInput, CardView, ScreenHeader } from '../../components'
+import { BetterInput, CardView, ScreenHeader, StatusBar } from '../../components'
 import { countryCode, Device, validate } from '@utils'
 import { GuestRegisterProvider } from '../guest-register-providers/guest-register-provider'
 import { useRegisterHook } from './guest-register-hook'
@@ -94,7 +94,8 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Register'} />
+      <ScreenHeader title={'Register'} showBackButton={Device.isExpo}/>
+      <StatusBar barStyle={'light-content'} translucent={true}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         // keyboardVerticalOffset={64}
