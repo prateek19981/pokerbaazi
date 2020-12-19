@@ -223,7 +223,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           </View>
           <View style={styles.TableTopButtons}>
             <TouchableOpacity
-              onPress={() => navigation.navigate('CashierAddCash', { goBackRoute: 'CashierMain' })}
+              onPress={() => navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={[styles.Button, styles.LeftButton]}
             >
@@ -387,7 +387,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const goToOffers = () => {
-    navigation.navigate('CashierOffers')
+    navigation.navigate('CashierOffers', { goBackRoute: 'Cashier' })
   }
 
   const offersAndPromotionsCard = () => {
@@ -432,7 +432,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
 
   const renderRightHeaderComponent = () => (
     <TouchableOpacity
-      onPress={() => navigation.navigate('CashierAddCash', { goBackRoute: 'CashierMain' })}
+      onPress={() => navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })}
       style={styles.RightComponent}
     >
       <Text style={styles.RightComponentText}>ADD CASH</Text>

@@ -27,13 +27,15 @@ const Tab = createMaterialTopTabNavigator()
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 export interface LobbyOffersProps {
+  route
 }
 
-export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer(props => {
+export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer(({ route }) => {
   const navigation = useNavigation()
   const couponRef = useRef(null)
   const rootStore = useStores()
   const { updateAppliedDepositCode } = rootStore.PaymentStore
+  const goBackRoute = route.params?.goBackRoute
   useFocusEffect(
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
@@ -43,6 +45,14 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
       return () => task.cancel()
     }, []),
   )
+
+  useEffect(() => {
+    return () => {
+      // resetting applied deposit code on unmount
+      if (goBackRoute === 'Cashier')
+        updateAppliedDepositCode(null)
+    }
+  }, [])
 
   const [coupanCode, updateCoupanCode] = useState('')
 
