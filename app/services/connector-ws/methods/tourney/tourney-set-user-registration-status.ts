@@ -3,11 +3,38 @@ import { TourneyConnector } from '../../connector'
 function processTourneyRegStatus(this: TourneyConnector, response: any) {
   const source = response.classObj
 
+  const result = { regMessage: null, isUserRegistered: false, lateRegAvailable: false, tourneyStatus: null }
+
   if (source.action === 'TournamentRegResponse') {
-    return { isRegistered: this.parseBool(source.success), regMessage: this.parseString(source.message) }
+
+    if (this.parseInt(source.errorCode) === 1) {
+      result.regMessage = 'Your balance is insufficient. Please buy chips.'
+    } else if (this.parseInt(source.errorCode) === 2) {
+      result.regMessage = 'Registration Failed'
+    } else {
+      result.regMessage = this.parseString(source.message)
+    }
+
+    result.isUserRegistered = this.parseBool(source.success)
+
   } else {
-    return { isRegistered: !this.parseBool(source.success), regMessage: this.parseString(source.message) }
+
+    if (this.parseInt(source.errorCode) === 1) {
+      result.regMessage = 'UnRegistration Failed.'
+    } else {
+      result.regMessage = this.parseString(source.message)
+    }
+
+    result.isUserRegistered = !this.parseBool(source.success)
+
   }
+
+  const regFlag = result.regMessage === 'Tournament UnRegistration closed'
+
+  result.lateRegAvailable = this.parseBool(source.lateRegistration)
+  result.tourneyStatus = result.isUserRegistered ? ((result.lateRegAvailable || regFlag) ? 0 : 2) : 1
+
+  return result
 }
 
 async function setUserRegistrationStatus(this: TourneyConnector, action, tourneyId, gameType) {

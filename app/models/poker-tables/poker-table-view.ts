@@ -222,6 +222,7 @@ const PokerTableMiniTourneyModel = types.model({
 const PokerTableMessagesModel = types.model({
   id: types.number,
   message: types.string,
+  headerLabel: types.string,
   time: types.maybeNull(types.number), // In secs
   hideMessage: types.boolean,
   isAddOn: types.maybe(types.boolean)
@@ -370,6 +371,9 @@ const pokerTableGameState = (self) => ({
 
   /** @param showTableMessages: {types.boolean} */
   showTableMessages: false,
+
+  /** @param showTableMessages: {types.boolean} */
+  showTableNoBalanceMessage: false,
 
   /** @param showTourneyBreak: {types.boolean} */
   showTourneyBreak: false,

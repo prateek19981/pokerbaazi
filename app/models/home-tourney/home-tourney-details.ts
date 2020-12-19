@@ -64,15 +64,13 @@ export const HomeTourneyDetailsModel = types
         Object.keys(data).forEach(key => {
           self[key] = data[key]
         })
-
-      self.isRegistered = self.isUserRegistered
       self.isLoading = false
 
     },
     setRegStatus: (data) => {
-      self.isRegistered = data.isRegistered
+      self.isUserRegistered = data.isUserRegistered
       self.regMessage = data.regMessage
-      self.tourneyStatus = data.isRegistered ? 2 : 1
+      self.tourneyStatus = data.tourneyStatus
     },
 
     setRegMessage: () => {

@@ -8,10 +8,18 @@ import { TourneyConnector } from '../../connector'
  * @param status = Status of tournament
  */
 
-function getTourneyStatus(this: TourneyConnector, type, coinType, isLateReg, status, joinNow) {
+function getTourneyStatus(this: TourneyConnector, type: number, coinType: number, isLateReg: boolean, status: number, joinNow: number, isUserRegistered: boolean) {
   if (status === 5 || status === 6) return 0
 
-  if (type === 1 && status === 8) {
+  if (type === 2) {
+    return type
+  }
+  // else if (isUserRegistered && isLateReg) {
+  //   console.log('here1')
+  //   return 0
+  // }
+
+  else if (type === 1 && status === 8 && !isUserRegistered) {
     return 8
   } else if (type === 1) {
     return type
@@ -20,14 +28,16 @@ function getTourneyStatus(this: TourneyConnector, type, coinType, isLateReg, sta
     else return 6
   } else if (type === 4) {
     if (joinNow) {
-      if (isLateReg === 1) return 11
+      if (isLateReg) return 11
       return type
     }
     return 0
   } else if (type === 0) {
     return 9
-  } else if (type === 2) return type
-  else return 0
+  }
+  else {
+    return 0
+  }
 }
 
 function processMainTourneyDetails(this: TourneyConnector, response: any) {
@@ -64,7 +74,6 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.regStartTime = this.parseString(mainTourneyDetails.regStartTime)
   data.tourneyStartTime = this.parseString(mainTourneyDetails.tournmentStartTime)
   data.lateRegEndLevel = this.parseInt(mainTourneyDetails.lateRegEndLevel)
-  data.tourneyStatus = getTourneyStatus.call(this, source.registerType, mainTourneyDetails.tournmentCoinType, source.lateRegAvailable, mainTourneyDetails.tournmentStatus, source.joinNow)
   data.smallestStake = this.parseInt(mainTourneyDetails.smallestStake)
   data.largestStake = this.parseInt(mainTourneyDetails.largestStake)
   data.nextLevel = this.parseInt(mainTourneyDetails.nextLevel)
@@ -73,6 +82,18 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.isBounty = this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament))
   data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
   data.lateRegAvailable = this.parseBool(source.lateRegAvailable)
+
+  data.isUserRegistered = this.parseString(source.isRegisteredUser) === 'true'
+
+  data.tourneyStatus = getTourneyStatus.call(
+    this,
+    this.parseInt(source.registerType),
+    this.parseInt(mainTourneyDetails.tournmentCoinType),
+    this.parseBool(source.lateRegAvailable),
+    this.parseInt(mainTourneyDetails.tournmentStatus),
+    this.parseBool(source.joinNow),
+    data.isUserRegistered
+  )
 
   mainTourneyDetails.nextLevelIn && (data.nextLevelIn = this.parseInt(mainTourneyDetails.nextLevelIn))
 
@@ -129,8 +150,6 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
       tourneyId: this.parseInt(source.parentTournamentDetails.id)
     })
   }
-
-  data.isUserRegistered = this.parseString(source.isRegisteredUser) === 'true'
 
   data.timestamp = source.timestamp
 

@@ -35,7 +35,7 @@ export const withNewAuthentication = (self) => {
 
               const { data: { gameAuthToken } } = gameTokenResponse
 
-              const lobbyConnector = self.env.getLobbyConnector({ SESSION_ID: gameAuthToken, USER_ID: gameUserId })
+              const lobbyConnector = self.env.getLobbyConnector({ SESSION_ID: gameAuthToken, USER_ID: Number(gameUserId) })
 
               lobbyConnector.removeAllListeners('error')
               lobbyConnector.on('error', data => self.eject())
@@ -66,7 +66,7 @@ export const withNewAuthentication = (self) => {
 
               }
 
-              self.userId = gameUserId
+              self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
 
               self.userNickname = gameTokenResponse.data?.['user_details']?.['username']

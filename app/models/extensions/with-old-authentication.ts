@@ -70,7 +70,7 @@ export const withOldAuthentication = (self) => {
         self.userLevel = loginSocketResponse.loyaltyLevelText
         self.userBalance = Number(loginSocketResponse.realTotalBalance)
         self.sessionId = loginSocketResponse.sessionId
-        self.userId = String(userId)
+        self.userId = userId
         self.isLoggedIn = true
         self.autoLogout = false
         self.isVerified = true

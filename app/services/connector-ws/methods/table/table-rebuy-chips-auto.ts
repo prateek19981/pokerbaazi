@@ -28,7 +28,7 @@ function processReBuyAutoResponse (this: TableConnector, response: any) {
 
     userBalanceDetails.betChipsInfo = [{
       balance: this.parseFloat(source.balance),
-      seaId: this.parseInt(source.tableIndex)
+      seatId: this.parseInt(source.tableIndex)
     }]
 
     userBalanceDetails.timestamp = source.timestamp

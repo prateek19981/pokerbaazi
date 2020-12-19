@@ -5,6 +5,7 @@ import { colors, Icon } from '@theme'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { convertNumberToCommasKLC } from '@utils'
 import Preset from './tourney-header.presets'
+import { BlurView } from 'expo-blur'
 
 const cup = require('./assets/cup.png')
 
@@ -46,7 +47,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
     : '-'
 
   const formatPrizeAmount = convertNumberToCommasKLC(prizeAmount, true, false, true)
-  const lateRegValue = lateRegAvailable ? lateRegEndTime + 'm' : 'Late Reg closed'
+  const lateRegValue = lateRegAvailable ? `Late reg ends in ${lateRegEndTime}m` : 'Late Reg closed'
 
   const formattedLargestStake = largestStake
     ? convertNumberToCommasKLC(largestStake, true, false, true)
@@ -61,7 +62,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
   const tourneyBadge = Preset[tourneyStatus] || Preset[1]
 
   return (
-    <View style={styles.Container}>
+    <BlurView style={styles.Container} tint={'dark'} intensity={1}>
       <View style={{ backgroundColor: colors.palette.black11 }}>
         <Text style={styles.TitleLabel}>{tourneyName}</Text>
       </View>
@@ -111,11 +112,11 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
                   <View style={[styles.LateRegButton, { backgroundColor: tourneyBadge.backgroundColor }]}>
                     <Text style={[styles.Contents, styles.PD0]}>{tourneyBadge.title}</Text>
                   </View>
-                  {lateRegAvailable && (
+                  {lateRegAvailable ? (
                     <Text style={[styles.Contents, styles.FS11]}>
                       {lateRegValue}
                     </Text>
-                  )}
+                  ) : null }
                 </>
               </View>
               <View style={styles.EntrantsContainer}>
@@ -154,7 +155,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
         )}
         <View style={styles.Separator} />
       </View>
-    </View>
+    </BlurView>
   )
 }
 )

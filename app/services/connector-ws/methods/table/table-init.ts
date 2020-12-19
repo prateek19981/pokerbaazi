@@ -1,6 +1,8 @@
 import { TableConnector } from '../../connector'
 import { union } from 'lodash'
 
+const AUTO_HIDE_MESSAGE_TIME = 3000
+
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
   else if (rank === '12') return 'Q'
@@ -45,7 +47,9 @@ function getFormattedCards(this: TableConnector, cards: any) {
       } else {
         const cardsSplitted = item.split('_')
         const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
-        const cardRank = this.parseInt(cardsSplitted[1]) > 10 ? getCardRank.call(this, this.parseString(cardsSplitted[1])) : this.parseString(cardsSplitted[1])
+        const cardRank = this.parseInt(cardsSplitted[1]) > 10
+          ? getCardRank.call(this, this.parseString(cardsSplitted[1]))
+          : this.parseString(cardsSplitted[1])
         result.push(cardRank + cardSuit)
       }
     })
@@ -318,24 +322,125 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
   let showTableMessages = false
   let showTourneyBreak = false
+  let showTourneyWinner = false
   let tourneyBreakTimer = null
-  let gameTableMessagesDetails: any = { }
+
+  const gameTableMessagesDetails: any = { }
+  const gameTourneyWinnerDetails: any = { }
 
   if (this.parseInt(source.messageId) > 0 && this.isTourney && this.parseInt(source.messageId) !== 301) {
-    gameTableMessagesDetails = {
-      id: this.parseInt(source.messageId),
-      message: this.parseString(source.message),
-      hideMessage: this.parseBool(source.hide),
-      time: (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null,
+
+    const message = this.parseString(source.message)
+    const messageId = this.parseInt(source.messageId)
+
+    gameTableMessagesDetails.id = messageId
+    gameTableMessagesDetails.headerLabel = 'Info'
+    gameTableMessagesDetails.time = null
+
+    if (messageId === 301) {
+
+      // Ignore response with messageId 301
+
+    } else if (messageId === 306 || messageId === 307) {
+
+      showTableMessages = false
+      showTourneyBreak = true
+      gameTableMessagesDetails.hideMessage = false
+      tourneyBreakTimer = (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null
+      gameTableMessagesDetails.isAddOn = this.parseString(source.message).includes('add-on') // FIXME: Add required param here once its added at BE.
+
+    } else if (messageId === 308) {
+
+      const rank = this.parseInt(this.parseString(source.message).replace(/[^0-9]/g, ''))
+
+      if (rank && (rank === 1 || rank === 2 || rank === 3)) {
+
+        gameTourneyWinnerDetails.rank = rank
+        gameTourneyWinnerDetails.amount = 1000 // FIXME: Add required param here once its added at BE.
+        gameTourneyWinnerDetails.isBounty = false
+
+        showTourneyWinner = true
+
+      } else {
+
+        gameTableMessagesDetails.hideMessage = false
+        showTableMessages = true
+
+      }
+
+    } else {
+
+      if (messageId === 302) {
+
+        gameTableMessagesDetails.hideMessage = false
+        gameTableMessagesDetails.message = 'Table closed'
+
+      } else if (messageId === 303) {
+
+        const blindsTextIndex = message.indexOf('Blinds ')
+        const blindsString = message.substring(blindsTextIndex + 7, message.length)
+
+        const spaceIndex = blindsString.indexOf(' ')
+        const blindAmount = blindsString.substring(0, spaceIndex)
+
+        const anteTextIndex = message.indexOf('ante ')
+        const anteString = message.substring(anteTextIndex + 5, message.length)
+
+        const anteAmount = anteString.substring(0, anteString.length)
+
+        gameTableMessagesDetails.hideMessage = true
+        gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
+        gameTableMessagesDetails.message = blindAmount + ', ' + anteAmount
+        gameTableMessagesDetails.headerLabel = 'Blinds up'
+
+      } else if (messageId === 304) {
+
+        gameTableMessagesDetails.hideMessage = false
+        gameTableMessagesDetails.message = 'Tournament finished'
+
+      } else if (messageId === 305) {
+        gameTableMessagesDetails.hideMessage = true // Hide this message when break starts, so not passing time here
+        gameTableMessagesDetails.message = 'Break will start when hands on all tables are finished'
+
+      } else if (messageId === 309) {
+
+        gameTableMessagesDetails.hideMessage = true
+        gameTableMessagesDetails.message = 'Hand will start in ' + source.remainingSeconds + ' seconds'
+        gameTableMessagesDetails.time = (this.parseInt(source.remainingMinutes) * 60) + this.parseInt(source.remainingSeconds)
+
+      } else if (messageId === 310) {
+
+        gameTableMessagesDetails.hideMessage = false
+        gameTableMessagesDetails.message = message
+
+      } else if (messageId === 311) { // Final bubble
+
+        gameTableMessagesDetails.hideMessage = true
+        gameTableMessagesDetails.message = message
+        gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
+
+      } else if (messageId === 312) {
+
+        gameTableMessagesDetails.hideMessage = true
+        gameTableMessagesDetails.message = 'In the money'
+        gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
+
+        const emojiState = { timestamp: source.timestamp }
+
+        this.fireAnimationEvent('table-show-emoji', emojiState)
+
+      } else if (messageId === 313) {
+
+        gameTableMessagesDetails.hideMessage = true
+        gameTableMessagesDetails.message = 'Hand for Hand'
+        gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
+
+      }
+
+      showTableMessages = true
+
     }
 
-    if (source.messageId !== 306 && source.messageId !== 307) {
-      showTableMessages = true
-    } else {
-      showTourneyBreak = true
-      tourneyBreakTimer = (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null
-      gameTableMessagesDetails.isAddOn = this.parseString(source.message).includes('add-on') // Find a better way to filter out add on break.
-    }
   }
 
   return {
@@ -366,7 +471,9 @@ function getGameStateInfo(this: TableConnector, response: any) {
     showTableMessages,
     showTourneyBreak,
     gameTableMessagesDetails,
-    tourneyBreakTimer
+    tourneyBreakTimer,
+    showTourneyWinner,
+    gameTourneyWinnerDetails
   }
 }
 
@@ -446,7 +553,9 @@ function processInitDetails(this: TableConnector, response: any) {
     gameAutoAddOnAllowed,
     gameReBuyAllowed,
     tourneyBreakTimer,
-    gameLevel
+    gameLevel,
+    showTourneyWinner,
+    gameTourneyWinnerDetails
   } = getGameStateInfo.call(this, response)
 
   const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
@@ -495,6 +604,8 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
   gameState.gameReBuyAllowed = gameReBuyAllowed
   gameState.gameLevel = gameLevel
+  gameState.showTourneyWinner = showTourneyWinner
+  gameState.gameTourneyWinnerDetails = gameTourneyWinnerDetails
   gameState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId

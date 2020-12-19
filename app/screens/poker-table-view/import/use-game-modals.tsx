@@ -13,6 +13,7 @@ import { PokerModalTourneyBreak } from '../../poker-modal-tourney-break/poker-mo
 import { PokerModalRebuy } from '../../poker-modal-rebuy/poker-modal-rebuy'
 import { PokerModalAddon } from '../../poker-modal-addon/poker-modal-addon'
 import { PokerModalBounty } from '../../poker-modal-bounty/poker-modal-bounty'
+import { PokerModalTourneyMessage } from '../../poker-modal-tourney-message/poker-modal-tourney-message'
 
 export const useGameModals = function(table) {
   const store = useStores()
@@ -37,7 +38,6 @@ export const useGameModals = function(table) {
     userState,
     isAutoSitout,
     showRebuy,
-    // gameShowRebuy, ??
     isTopUpPending,
     isTopUpSuccess,
     isSitOut,
@@ -54,7 +54,8 @@ export const useGameModals = function(table) {
     showBounty,
     gameBountyDetails,
     showTourneyWinner,
-    gameTourneyWinnerDetails
+    gameTourneyWinnerDetails,
+    showTableNoBalanceMessage
   } = table
 
   const isTopupVisible = store.PokerTables.showTopup.isVisible
@@ -73,6 +74,7 @@ export const useGameModals = function(table) {
   const addOnModal = useRef(null)
   const tourneyBreak = useRef(null)
   const bountyModal = useRef(null)
+  const tourneyMessageModal = useRef(null)
 
   const showMainActions = useRef(() => {
     userActionAdvance.current && userActionAdvance.current.hide()
@@ -118,10 +120,10 @@ export const useGameModals = function(table) {
     hidePostBlinds()
   }).current
 
-  const hideCommonModal = () => {
+  const hideCommonModal = useRef(() => {
     commonModal.current && commonModal.current.hide()
     table && table.setTableMessagesDetails()
-  }
+  }).current
 
   const topUpAction = useRef(() => {
     hideCommonModal()
@@ -140,29 +142,29 @@ export const useGameModals = function(table) {
 
   // FIXME: I am not able to wrap showCommonModal in useRef - Discuss.
 
-  const showCommonModal = () => {
+  const showCommonModal = useRef((messageDetails) => {
     let data = { }
 
-    if (gameTableMessagesDetails.id === 299) {
+    if (messageDetails.id === 299) {
       data = {
         buttons: [
           { label: 'Top-up', handler: topUpAction },
           { label: 'Buy chips', handler: buyChips },
           { label: 'Leave seat', handler: leaveSeatAction }
         ],
-        description: gameTableMessagesDetails.message,
+        description: messageDetails.message,
         header: 'Rebuy',
       }
     } else {
       data = {
         buttons: [{ label: 'Ok', handler: hideCommonModal }],
-        description: gameTableMessagesDetails.message,
+        description: messageDetails.message,
         header: 'Info',
       }
     }
 
     commonModal.current && commonModal.current.show(data)
-  }
+  }).current
 
   const showBreakModal = useRef((data) => {
     tourneyBreak.current && tourneyBreak.current.show(data)
@@ -214,6 +216,14 @@ export const useGameModals = function(table) {
     bountyModal.current.hide()
   }).current
 
+  const showTourneyMessageModal = useRef((data) => {
+    tourneyMessageModal.current.show(data)
+  }).current
+
+  const hideTourneyMessageModal = useRef(() => {
+    tourneyMessageModal.current.hide()
+  }).current
+
   useEffect(() => {
     if (!userSeated || !userInGame) {
       hideUserActions()
@@ -263,10 +273,18 @@ export const useGameModals = function(table) {
   }, [showReJoin])
 
   useEffect(() => {
-    if (showTableMessages) {
-      showCommonModal()
+    if (showTableNoBalanceMessage) {
+      showCommonModal(gameTableMessagesDetails)
     } else {
       hideCommonModal()
+    }
+  }, [showTableNoBalanceMessage])
+
+  useEffect(() => {
+    if (showTableMessages) {
+      showTourneyMessageModal(gameTableMessagesDetails)
+    } else {
+      hideTourneyMessageModal()
     }
   }, [showTableMessages])
 
@@ -335,6 +353,7 @@ export const useGameModals = function(table) {
       <PokerModalRebuy ref={reBuyModal} table={table}/>
       <PokerModalAddon ref={addOnModal} table={table}/>
       <PokerModalTourneyBreak ref={tourneyBreak} table={table}/>
+      <PokerModalTourneyMessage ref={tourneyMessageModal} table={table}/>
       <PokerModalCommon ref={commonModal} />
     </>
   ), [])

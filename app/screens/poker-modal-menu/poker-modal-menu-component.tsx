@@ -232,7 +232,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
         </TouchableOpacity>
 
-        {userSeated ? (
+        {userSeated && !isTourney ? (
           <TouchableOpacity onPress={leaveSeatHandler} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Leave Seat</Text>

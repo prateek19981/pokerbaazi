@@ -31,7 +31,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo
 
   const authDetails = store.AuthDetails
   const balance = authDetails.userBalance
-  const { buyIn, isRegistered, setTourneyRegistration } = store.HomeTourneysDetails
+  const { buyIn, isUserRegistered, setTourneyRegistration } = store.HomeTourneysDetails
 
   const [isModalVisible, setModalVisible] = useState<boolean>(true)
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -49,7 +49,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo
   }
 
   const register = async () => {
-    const action = isRegistered ? 'UNREGISTER' : 'REGISTER'
+    const action = isUserRegistered ? 'UNREGISTER' : 'REGISTER'
     setLoading(true)
     await setTourneyRegistration(action, item.tourneyId, item.serverId, item.gameType, item.serverUrl)
     setLoading(false)
@@ -58,20 +58,6 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo
     Alert.alert('Information', "Unfortunately, current app doesn't support 9-player tables. If you get assigned a 9-player table, it won't be open.",
       [{ text: "Ok", onPress: close }])
   }
-
-  // useEffect(() => {
-  //   if (!store.HomeTourneysDetails.isRegistrationDone) {
-  //     if (!store.HomeTourneysDetails.isRegistered)) {
-  //       Alert.alert('Registration failed')
-  //     } else {
-  //       close()
-  //     }
-  //   }
-  // }, [store.HomeTourneysDetails.isRegistrationDone])
-
-  // useEffect(() => {
-  // unsubscribe.current && unsubscribe.current()
-  // }, [])
 
   return (
     <View style={styles.Container}>
@@ -84,7 +70,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo
       <View style={styles.ModalContainer}>
         <View style={styles.TitleContainer}>
           <Text style={styles.TitleText}>
-            {isBalance ? isRegistered ? 'Are you sure you want to Unregister?' : 'Are you sure you want to register?' : 'Insufficient balance'}
+            {isBalance ? isUserRegistered ? 'Are you sure you want to Unregister?' : 'Are you sure you want to register?' : 'Insufficient balance'}
           </Text>
         </View>
         <View style={styles.ContentContainer}>
@@ -107,7 +93,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo
           </View>
           <TouchableOpacity onPress={isBalance ? register : close} disabled={isLoading} style={styles.Button}>
             { !isLoading
-              ? <Text style={styles.ButtonText}> {isBalance ? isRegistered ? 'UNREGISTER' : 'REGISTER' : 'ADD CASH'} </Text>
+              ? <Text style={styles.ButtonText}> {isBalance ? isUserRegistered ? 'UNREGISTER' : 'REGISTER' : 'ADD CASH'} </Text>
               : <ActivityIndicator />
             }
           </TouchableOpacity>

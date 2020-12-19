@@ -9,19 +9,10 @@ import { Alert } from 'react-native'
 import { withOldAuthentication } from '../extensions/with-old-authentication'
 import { withNewAuthentication } from '../extensions/with-new-authentication'
 
-interface InterfaceUserData {
-  userId: string
-  sessionId: string
-  userName: string
-  avatarNumber: number
-  loyaltyLevelText: string
-  realTotalBalance: number,
-}
-
 const authProps = {
   isVerified: false,
   sessionId: types.maybeNull(types.string),
-  userId: types.maybeNull(types.string),
+  userId: types.maybeNull(types.number),
   isLoggedIn: false,
   autoLogout: false,
   userNickname: '',

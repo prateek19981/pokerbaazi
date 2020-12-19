@@ -92,7 +92,7 @@ export const styles = StyleSheet.create({
 
   Separator: {
     height: 1,
-    backgroundColor: colors.palette.black11,
+    backgroundColor: colors.palette.blackE6,
   },
 
   PD8: {
@@ -130,7 +130,7 @@ export const styles = StyleSheet.create({
   },
 
   FS11: {
-    fontSize: 11,
+    fontSize: 10,
   },
 
   Container: {
