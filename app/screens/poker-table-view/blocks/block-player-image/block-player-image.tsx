@@ -8,11 +8,10 @@ import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
 
 const sunFlare = require('./assets/sun-flare.png')
-// const seat = require('./assets/seat.png')
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
-const getAvatarIcon = themeEngineObject => {
+const getAvatarIcon = (themeEngineObject ?: any) => {
   let name = 'avatar-1'
 
   if (themeEngineObject) {
@@ -78,7 +77,7 @@ const useRequestAnimationFrames = () => {
 
 export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   const {
-    user,
+    avatarRef,
     seatId,
     onPress,
     point,
@@ -87,6 +86,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     visibleAll,
     visibleAction,
   } = props
+ 
   const anim = useMemo(() => {
 
     const isVisible = Animated.multiply(Animated.multiply(visibleAll, visible), invert(status.Reserved))
@@ -205,7 +205,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       {crossImage}
       {backgroundImage}
 
-      <IconAvatar animated={true} icon={getAvatarIcon(user)} style={[styles.AvatarInner, anim.avatar]} />
+      <IconAvatar ref={avatarRef} animated={true} icon={getAvatarIcon()} style={[styles.AvatarInner, anim.avatar]} />
       {blackout}
 
       {statuses}
@@ -217,11 +217,6 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     </>
   )
 })
-const useAfterInteractions = () => {
-  const tasks = useRef([]).current
-  useEffect(() => () => tasks.forEach(task => task.cancel()), [])
-  return useCallback(cb => tasks.push(InteractionManager.runAfterInteractions(cb)), [])
-}
 
 export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = memo(
   forwardRef((props: BlockPlayerImageProps, ref: Ref<BlockPlayerImageRef>) => {
@@ -238,12 +233,14 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       onShowAnimationEnd,
       duration,
     } = props
-    const [users, setUsers] = useState([])
+ 
     const animationRequests = useRequestAnimationFrames()
     const visibleAll = useRef(new Animated.Value(0)).current
     const visibleAction = useRef(new Animated.Value(0)).current
-    const createAfterInteractions = useAfterInteractions()
+
     const metadata = useMemo(() => points.playerImages.map(point => {
+      const avatarRef = { current: null}
+      const setAvatar = (avatar?:any) => avatarRef.current && avatarRef.current.setIcon(getAvatarIcon(avatar))
       const visible = new Animated.Value(0)
       const status = {
         sitOut: new Animated.Value(0),
@@ -252,9 +249,12 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         waitingForBlinds: new Animated.Value(0),
         disconnected: new Animated.Value(0),
       }
-      return { point, visible, status, statusName: 'none' }
+    
+      return { avatarRef, setAvatar, point, visible, status, statusName: 'none' }
     }), [points])
 
+
+    
     const status = (time, seatId, statusName) => {
       const meta = metadata[seatId]
       if (meta) {
@@ -331,19 +331,15 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }
 
     const init = (time, userList = []) => {
-      const newUsers = [...users]
-
       userList.forEach(user => {
         const meta = metadata[user.seatId]
         if (meta) {
-          newUsers[user.seatId] = user
           status(time, user.seatId, user.state)
           meta.visible.setValue(1)
+          meta.setAvatar(user)
         }
       })
-      createAfterInteractions(() => {
-        setUsers(newUsers)
-      })
+   
       if (isNumber(time) && time < duration.PLAYER_IMAGE_INIT) {
         onInitAnimationStart && onInitAnimationStart()
         time > 0 && visibleAll.setValue(time / duration.PLAYER_IMAGE_INIT)
@@ -364,15 +360,11 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }
 
     const show = (time, user) => {
-      const newUsers = [...users]
       const meta = metadata[user.seatId]
       if (meta) {
         onShowAnimationStart && onShowAnimationStart()
-        newUsers[user.seatId] = user
         status(time, user.seatId, user.state)
-        createAfterInteractions(() => {
-          setUsers(newUsers)
-        })
+        meta.setAvatar(user)
         if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
           animationRequests.create('show', () => {
             time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
@@ -393,7 +385,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }
 
     const hide = (time, seatId) => {
-      const newUsers = [...users]
+  
       const meta = metadata[seatId]
       if (meta) {
         if (isNumber(time) && time < duration.PLAYER_IMAGE_HIDE) {
@@ -407,10 +399,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
               useNativeDriver: true,
               easing: Easing.linear,
             }).start(() => {
-              newUsers[seatId] = undefined
-              createAfterInteractions(() => {
-                setUsers(newUsers)
-              })
+              meta.setAvatar()
               animationRequests.clear('hide')
               onHideAnimationEnd && onHideAnimationEnd()
             })
@@ -433,7 +422,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
             visible={meta.visible}
             key={`player-image-${key}`}
             point={meta.point}
-            user={users[key]}
+            avatarRef={meta.avatarRef}
             status={meta.status}
             onPress={onPress}
           />

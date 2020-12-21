@@ -9,10 +9,50 @@ import { Device, isNumber } from '@utils'
 const trunc = v => Animated.subtract(v, Animated.modulo(v, 1))
 const modo = (a, n) => Animated.subtract(a, Animated.multiply(n, trunc(Animated.divide(a, n))))
 
+const useAfterInteractions = () => {
+  const tasks = useRef([]).current
+  useEffect(() => () => tasks.forEach(task => task.cancel()), [])
+  return useCallback(cb => tasks.push(InteractionManager.runAfterInteractions(cb)), [])
+}
+
+const useRequestAnimationFrames = () => {
+  const requests = useRef({}).current
+
+  useEffect(() => {
+    return () => {
+      const arrRequests = Object.keys(requests)
+
+      if (arrRequests.length) {
+        arrRequests.forEach(key => {
+          cancelAnimationFrame(requests[key])
+        })
+      }
+    }
+  }, [])
+
+  const clear = useCallback(name => {
+    if (requests[name]) {
+      cancelAnimationFrame(requests[name])
+      requests[name] = null
+    }
+
+  }, [])
+
+  const create = useCallback((name, cb) => {
+    requests[name] = requestAnimationFrame(cb)
+  }, [])
+
+  return {
+    clear,
+    create,
+  }
+}
+
 const CardDeal: FunctionComponent<any> = memo(props => {
   const {
     id,
     seat,
+    cardRef,
     visibleToggle,
     visibleCount,
     position,
@@ -72,12 +112,6 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     )
 
     const opacity = Animated.multiply(
-      Animated.multiply(seat.dim, isOpen)
-        .interpolate({
-          inputRange: [0, 1],
-          outputRange: [1, 0.75],
-        }),
-      Animated.multiply(
         Animated.multiply(
           isVisible,
           move.interpolate({
@@ -90,8 +124,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
           inputRange: [0, 0.5, 1],
           outputRange: [1, 0, 1],
         }),
-      ),
-    )
+      )
 
     const offset = 15
     const initAlpha = (offset * (numberOfCards - 1)) / 2
@@ -116,7 +149,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       card: {
         transform,
         opacity,
-      },
+      }
     }
   }, [id, visibleCount, dealing, seat, position, center, cardNumber])
 
@@ -125,51 +158,17 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       <Animated.View style={[styles.Container, styles.Highlight, anim.highlight]} />
       <Animated.View style={[styles.Container, anim.card]}>
         <View style={styles.Shadow}>
-          <IconCard style={styles.Card} card={face || 'BK'} />
+          <IconCard
+            ref={cardRef}
+            supportDim
+            supportHighlight
+            style={styles.Card}
+            card={face || 'BK'} />
         </View>
       </Animated.View>
     </>
   )
 })
-
-const useAfterInteractions = () => {
-  const tasks = useRef([]).current
-  useEffect(() => () => tasks.forEach(task => task.cancel()), [])
-  return useCallback(cb => tasks.push(InteractionManager.runAfterInteractions(cb)), [])
-}
-
-const useRequestAnimationFrames = () => {
-  const requests = useRef({}).current
-
-  useEffect(() => {
-    return () => {
-      const arrRequests = Object.keys(requests)
-
-      if (arrRequests.length) {
-        arrRequests.forEach(key => {
-          cancelAnimationFrame(requests[key])
-        })
-      }
-    }
-  }, [])
-
-  const clear = useCallback(name => {
-    if (requests[name]) {
-      cancelAnimationFrame(requests[name])
-      requests[name] = null
-    }
-
-  }, [])
-
-  const create = useCallback((name, cb) => {
-    requests[name] = requestAnimationFrame(cb)
-  }, [])
-
-  return {
-    clear,
-    create,
-  }
-}
 
 export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
   forwardRef((props, ref) => {
@@ -204,8 +203,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       deal: null
     }).current
 
-    // const afterInteractions = useRef().current
-
     const seats = useMemo(
       () =>
         Array(points.numberOfSeats)
@@ -213,7 +210,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           .map(() => ({
             open: new Animated.Value(0),
             visible: new Animated.Value(0),
-            dim: new Animated.Value(0),
             isCurrentUser: new Animated.Value(0),
             highlight: new Animated.Value(0),
           })),
@@ -225,8 +221,10 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         .fill(0)
         .map((_, id) => {
           const seatID = id % points.numberOfSeats
+          const cardRef = { current: null}
           return {
             seatID,
+            cardRef,
             seat: seats[seatID],
             id: new Animated.Value(0),
             cardNumber: Math.floor(id / points.numberOfSeats),
@@ -254,10 +252,12 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       dealing.setValue(0)
       highlightAll.setValue(0)
       seats.forEach(seat => {
-        seat.dim.setValue(0)
         seat.visible.setValue(0)
         seat.open.setValue(0)
         seat.highlight.setValue(0)
+      })
+      metadata.forEach(meta => {
+        meta.cardRef.current && meta.cardRef.current.setDim(false, duration.DEAL_CARDS_DIM, null)
       })
     }
 
@@ -344,28 +344,12 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       if (dealingStatus.current < 2) {
         return null
       }
-      cards.forEach(({ seatId, userCards = [], winCards }) => {
-        const seat = seats[seatId]
-        userCards.forEach(card => {
-          if (seat && winCards && winCards.length > 0 && winCards.indexOf(card)) {
-            !!seat.highlight && seat.highlight.setValue(1)
-          }
+      const seatIDS = cards.map(card => card.seatId)
+      metadata
+        .filter(meta => seatIDS.includes(meta.seatID)) 
+        .forEach(meta => {
+          meta.cardRef.current && meta.cardRef.current.setHighlight(true, duration.DEAL_CARDS_DIM, time)
         })
-      })
-      if (isNumber(time) && time < duration.DEAL_CARDS_HIGHLIGHT) {
-        onHighlightAnimationStart && onHighlightAnimationStart()
-        animationRequests.create('status', () => {
-          time > 0 && highlightAll.setValue(time / duration.DEAL_CARDS_HIGHLIGHT)
-          Animated.timing(highlightAll, {
-            toValue: 1,
-            duration: duration.DEAL_CARDS_HIGHLIGHT - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(() => onHighlightAnimationEnd && onHighlightAnimationEnd())
-        })
-      } else {
-        highlightAll.setValue(1)
-      }
     }
 
     const removeCards = (time, seatId) => {
@@ -489,32 +473,19 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
     }
 
-    const dimCards = (time, seatId) => {
-      const seat = seats[seatId]
+    const dimCards = (time, seatID) => {
       if (dealingStatus.current < 2) {
         return null
       }
-      if (!seats[seatId]) {
+      if (!seats[seatID]) {
         return null
       }
-      if (isNumber(time) && time < duration.DEAL_CARDS_DIM) {
-        animationRequests.create('dimCards', () => {
-          time > 0 && seat.dim.setValue(time / duration.DEAL_CARDS_DIM)
 
-          Animated.timing(seat.dim, {
-            toValue: 1,
-            duration: duration.DEAL_CARDS_DIM - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(() => {
-            animationRequests.clear('dimCards')
-            onRemoveAnimationEnd && onRemoveAnimationEnd()
-          })
+      metadata
+        .filter(meta => meta.seatID === seatID) 
+        .forEach(meta => {
+          meta.cardRef.current && meta.cardRef.current.setDim(true, duration.DEAL_CARDS_DIM, time)
         })
-
-      } else {
-        seat.dim.setValue(0)
-      }
     }
 
     useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, dimCards, resetCards, highlightCards }))
@@ -526,6 +497,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           return (
             <CardDeal
               id={meta.id}
+              cardRef={meta.cardRef}
               seat={meta.seat}
               visibleToggle={visibleToggle}
               visibleCount={visibleCount}

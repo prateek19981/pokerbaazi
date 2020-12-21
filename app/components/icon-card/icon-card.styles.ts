@@ -7,10 +7,23 @@ export const styles = StyleSheet.create({
   Container: {
     overflow: 'hidden',
     width: 40 * Device.tableScale,
-    borderWidth: 1 * Device.tableScale,
     borderRadius: 5 * Device.tableScale,
+    borderWidth: 1 * Device.tableScale,
     borderColor: colors.palette.white,
     aspectRatio: cardAspectRatio,
     backgroundColor: colors.palette.white,
   } as ViewStyle,
+
+  Dim: {
+    position: 'absolute',
+    borderColor: colors.palette.black00,
+    backgroundColor: colors.palette.black00,
+  } as ViewStyle,
+
+  Highlight: {
+    position: 'absolute',
+    borderWidth: 2 * Device.tableScale,
+    borderColor: colors.palette.blue01,
+    backgroundColor: 'transparent',
+  }
 })

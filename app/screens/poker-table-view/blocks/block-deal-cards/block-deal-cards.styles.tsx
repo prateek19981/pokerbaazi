@@ -23,6 +23,13 @@ export const styles = StyleSheet.create({
     borderRadius: 7 * Device.tableScale,
   },
 
+  Dim: {
+    height: cardHeight,
+    width: cardWidth,
+    borderRadius: 5 * Device.tableScale,
+    backgroundColor: colors.palette.black00,
+  } as ViewStyle,
+
   Card: {
     height: cardHeight,
     width: cardWidth,

@@ -21,7 +21,7 @@ import { images } from '../../../app/screens/poker-table-view/poker-table-view.i
 
 const cardsArr = [
   '3S', '4S', 'QH', 'AH', '8H',
-  'QH', 'AH', '8H', '4S', 'QH',
+  null, null, null, '4S', 'QH',
 ]
 
 const userInfo = {
