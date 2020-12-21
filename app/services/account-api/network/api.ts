@@ -54,6 +54,7 @@ import { GetHandHistory } from '../api-invokes/get-hand-history'
 import { GetTableHistoryDetail } from '../api-invokes/get-hand-history-detail'
 import { PostAddCash } from '../api-invokes/post-add-cash'
 import { PostCliamPracticeChips } from '../api-invokes/post-cliam-practice-chips'
+import { GetPaymentStatus } from '../api-invokes/get-payment-status'
 
 /**
  * Manages all requests to the API.
@@ -453,5 +454,12 @@ export class Api {
    */
   static async claimPracticeChips(): Promise<Types.APIResult> {
     return new PostCliamPracticeChips().invoke()
+  }
+
+  /**
+   * Get payment status data
+   */
+  static async getPaymentStatus(payload) {
+    return new GetPaymentStatus().invoke(payload)
   }
 }

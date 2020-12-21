@@ -25,6 +25,8 @@ import {
   CashierVerifyAccount,
   CashierWithdrawFunds,
   CashierBalanceDetails,
+  CahierPaymentStatus,
+  CashierNetBanking,
   GuestAutoLogout,
   GuestLoginCredentials,
   GuestLoginMobileNumber,
@@ -201,6 +203,8 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name={"DrawerHandHistorySession"} component={DrawerHandHistorySession} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name={"DrawerHandHistoryItemModal"} component={DrawerHandHistoryItemModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name={"DrawerMyCareer"} component={DrawerMyCareer} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name={'CahierPaymentStatus'} component={CahierPaymentStatus} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name={'CashierNetBanking'} component={CashierNetBanking} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
     </>

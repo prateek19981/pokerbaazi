@@ -1,0 +1,37 @@
+import ApiService from '../network/api-service'
+import { BaseApiHandler, APIResult } from '../network/api-types'
+import { getQueryString } from '@utils'
+
+import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+
+export class GetPaymentStatus implements BaseApiHandler {
+  /**
+   * Function to invoke GET API to fetch payment status
+   */
+  async invoke(params): Promise<APIResult> {
+    const queryString = getQueryString(params)
+    const result = await ApiService.getInstance().get(
+      `${API_PATH.RETRIEVE_PAYMENT_STATUS}?${queryString}`,
+      API_ENDPOINTS.PB_API_ENDPOINT,
+      this.transformResponse,
+    )
+    const { data = {}, kind = '' } = result
+    return { kind, msg: data }
+  }
+
+  /** func to transform account-api-invokes response */
+  transformResponse = ({ response }) => {
+    const { data } = response
+    const result = {
+      amount: data.amount,
+      createdDate: data.created_date,
+      depositCode: data.deposit_code,
+      paymentStatus: data.status,
+      txnid: data.txnid,
+      updatedDate: data.updated_date,
+      tickets: data.deposit_code_offers?.tickets || [],
+      rcb: data.deposit_code_offers?.rcb || []
+    }
+    return result
+  }
+}

@@ -8,6 +8,17 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 
+  AbsoluteCenter: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 2,
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0
+  } as ViewStyle,
+
   AddAmountContainer: {
     height: 50,
     backgroundColor: colors.palette.white,
@@ -249,7 +260,8 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.palette.green22,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    margin: 0
   } as ViewStyle,
 
   PayButton: {

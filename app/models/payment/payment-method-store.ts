@@ -22,14 +22,31 @@ const NetBankingStore = types
   .model({
     bankList: types.array(bank),
     lastUsed: bank,
-  })
-  .actions((self) => ({
+    searchedText: types.string
+  }).views(self => ({
+    searchedBankList() {
+      if (self.searchedText) {
+        return self.bankList.filter((bank) => {
+          const bankName = bank.label.toLowerCase()
+          return bankName.includes(self.searchedText.toLowerCase())
+        })
+      } else {
+        return self.bankList
+      }
+    }
+  })).actions((self) => ({
     updateBankList(bankList) {
       self.bankList = bankList
     },
     updateLastUsed(lastUsed) {
       self.lastUsed = lastUsed
     },
+    searhBank(text) {
+      self.searchedText = text
+    },
+    clearBankSearch() {
+      self.searchedText = ''
+    }
   }))
 
 const CardStore = types

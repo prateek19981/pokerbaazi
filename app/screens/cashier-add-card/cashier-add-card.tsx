@@ -32,7 +32,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
   const [errorMsgForCardNumber, setErrorMsgForCardNumber] = useState('')
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
-  const { addNewCard, updateNewCardStatus } = rootStore.PaymentStore
+  const { addNewCard, updateNewCardStatus, updateSelectedCardCVV } = rootStore.PaymentStore
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -59,6 +59,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
       }
       addNewCard(card)
       updateNewCardStatus(true)
+      updateSelectedCardCVV(card.cvv)
       navigation.goBack()
     }
   }

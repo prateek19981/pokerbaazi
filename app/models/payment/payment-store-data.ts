@@ -17,11 +17,25 @@ export const PaymentStoreData = {
     netBankingStore: {
       bankList: [{ label: '', value: '' }],
       lastUsed: { label: '', value: '' },
+      searchedText: ''
     },
   },
   selectedPaymentMethod: PaymentMethods.NONE,
+  paymentStatusInfo: {
+    amount: '',
+    createdDate: '',
+    depositCode: null,
+    paymentStatus: '',
+    txnid: '',
+    updatedDate: '',
+    tickets: [],
+    rcb: []
+  },
   selectedPaymentMethodId: '',
   amount: 0,
   appliedDepositCode: '',
-  newCard: card
+  newCard: card,
+  paymentUrl: '',
+  selectedCardCvv: '',
+  selectedNetBankingCode: ''
 }

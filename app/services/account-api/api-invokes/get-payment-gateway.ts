@@ -52,7 +52,7 @@ export class GetPaymentGateway implements BaseApiHandler {
         expiry: expiryDate = '',
       } = card
       const cardDetails = {
-        paymentOptionId,
+        paymentOptionId: String(paymentOptionId),
         cardNo,
         name,
         expiryDate,

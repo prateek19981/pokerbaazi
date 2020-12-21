@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
@@ -74,14 +74,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   useToaster(ScreenID, rootStore.WithDrawStore)
 
-  useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      getLockedAmountDetails(ScreenID)
-      getWithDrawableBalance(ScreenID)
-      getProfileDetails(ScreenID, ['personal_info', 'account_detail'])
-    })
-    return () => task.cancel()
-  }, [])
+  useFocusEffect(useCallback(() => {
+    getLockedAmountDetails(ScreenID)
+    getWithDrawableBalance(ScreenID)
+    getProfileDetails(ScreenID, ['personal_info', 'account_detail'])
+  }, []))
 
   const onWithdraw = async () => {
     await updateAmountToWithDraw(withdrawalAmount)

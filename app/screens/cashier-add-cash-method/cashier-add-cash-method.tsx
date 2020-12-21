@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {
   Image,
   Keyboard,
@@ -50,18 +50,14 @@ const CASH_FREE_METHOD = require('./assets/cashfree-small/logo-dark.png')
 const PAY_U_METHOD = require('./assets/payu/payu.png')
 
 const AddCardTypes = [{ img: VISA }, { img: MASTER }, { img: AMAX }]
-const AddedCards = [
-  { img: VISA, cardNumber: '5244 XXXX XXXX 8007' },
-  { img: MASTER, cardNumber: '5244 XXXX XXXX 8008' },
-  { img: AMAX, cardNumber: '5244 XXXX XXXX 8009' },
-]
 const InternetBanking = [
-  { img: AXIS, name: 'AXIS' },
-  { img: ICICI, name: 'ICICI' },
-  { img: HDFC, name: 'HDFC' },
-  { img: SBI, name: 'SBI' },
-  { img: YES, name: 'YES' },
+  { img: AXIS, name: 'AXIS', code: 'AXIB' },
+  { img: ICICI, name: 'ICICI', code: 'ICIB' },
+  { img: HDFC, name: 'HDFC', code: 'HDFB' },
+  { img: SBI, name: 'SBI', code: 'SBIB' },
+  { img: YES, name: 'YES', code: 'YESB' },
 ]
+
 const MoreOptions = [
   { img: UPI, name: 'UPI' },
   { SVG: Wallet, name: 'Wallets' },
@@ -72,6 +68,13 @@ const PayMethod = [
   [VISA_METHOD, MASTER_METHOD, RUPAY_METHOD, AMEX_METHOD],
   [PAYTM_METHOND, GPAY_METHOD, CASH_FREE_METHOD, PAY_U_METHOD],
 ]
+
+enum PaymentMethods {
+  CARD = 'card',
+  UPI = 'upi',
+  NETBANKING = 'netbanking',
+  NONE = 'none',
+}
 
 const ScreenId = 'Cashier.AddCashMethod'
 
@@ -89,21 +92,88 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     isNewCardAdded,
     getPaymentStoreData,
     isPaymentGatewayLoading,
-    updateSelectedPaymentMethod
+    updateSelectedPaymentMethod,
+    updateNewCardStatus,
+    updateSelectedPaymentMethodId,
+    paymentUrl,
+    paymentParameters,
+    isDepositingCash,
+    clearPaymentState,
+    selectedNetBankingOption,
+    updateSelectedNetBankingOption,
+    updateSelectedCardCVV
   } = rootStore.PaymentStore
   const { cardStore, upiStore, netBankingStore } = paymentMethods
 
   useToaster(ScreenId, rootStore.PaymentStore)
 
   // This need to be test before uncomment
-  // useEffect(() => { getPaymentStoreData(ScreenId) }, [])
-  //
-  // useEffect(() => {
-  //   if (isNewCardAdded) {
-  //     updateSelectedPaymentMethod('card')
-  //     depositCash(ScreenId)
-  //   }
-  // }, [isNewCardAdded])
+  useEffect(() => { getPaymentStoreData(ScreenId) }, [])
+
+  const paymentThroughCard = () => {
+    updateSelectedPaymentMethod(PaymentMethods.CARD)
+    depositCash(ScreenId)
+  }
+
+  const paymentThroughNetBanking = () => {
+    updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
+    depositCash(ScreenId)
+  }
+
+  useEffect(() => {
+    if (isNewCardAdded) paymentThroughCard()
+  }, [isNewCardAdded])
+
+  useEffect(() => {
+    if (selectedNetBankingOption.value) paymentThroughNetBanking()
+  }, [selectedNetBankingOption.value])
+
+  const onPayPress = (card) => {
+    updateNewCardStatus(false)
+    updateSelectedPaymentMethodId(card.paymentOptionId)
+    updateSelectedCardCVV(card.cvv)
+    paymentThroughCard()
+  }
+
+  const onQuickNetBankingIconPress = (bank) => {
+    const { name, code } = bank
+    updateSelectedNetBankingOption({ value: code, label: name })
+    paymentThroughNetBanking()
+  }
+
+  const getPaymentFormData = () => {
+    const formBody = []
+    for (const key in paymentParameters) {
+      const encodedKey = encodeURIComponent(key)
+      const encodedValue = encodeURIComponent(paymentParameters[key])
+      formBody.push(encodedKey + "=" + encodedValue)
+    }
+    return formBody.join("&")
+  }
+
+  const onWebViewStateChange = (webViewState) => {
+    const { url: currentWebViewUrl } = webViewState
+    const { surl = '', furl = '' } = paymentParameters
+    if ([surl, furl].includes(currentWebViewUrl)) {
+      navigation.goBack()
+      navigation.navigate('CahierPaymentStatus')
+    }
+  }
+
+  useEffect(() => {
+    if (paymentUrl.length > 0) {
+      const formData = getPaymentFormData()
+      navigation.navigate('BrowserView', {
+        uri: paymentUrl,
+        title: 'Payment',
+        method: 'POST',
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formData,
+        onNavigationStateChange: onWebViewStateChange
+      })
+      clearPaymentState()
+    }
+  }, [paymentUrl])
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
@@ -113,13 +183,18 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       ) : (
         <>
           <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
+            {isDepositingCash && (
+              <View style={styles.AbsoluteCenter}>
+                <LoadProgress visible={true}/>
+              </View>
+            )}
             <View style={styles.AddAmountContainer}>
               <Text style={styles.AddAmountText}>Amount to be added</Text>
               <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
             </View>
             <Text style={styles.SectionTitleText}>SAVED CARDS</Text>
             <View style={styles.SaveCardSectionContainer}>
-              <AddedCard cards={cardStore.cardList}/>
+              <AddedCard onPayPress={onPayPress} cards={cardStore.cardList}/>
               <TouchableOpacity
                 onPress={() => { navigation.navigate('CashierAddCard') }}
                 style={styles.AddNewCardContainer}
@@ -146,16 +221,16 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               <View style={styles.BanksWraper}>
                 {InternetBanking.map((bank, index) => {
                   return (
-                    <View key={`bank-${index}`} style={styles.BankImageConatiner}>
+                    <TouchableOpacity onPress={() => { onQuickNetBankingIconPress(bank) }} key={`bank-${index}`} style={styles.BankImageConatiner}>
                       <Image source={bank.img} />
                       <Text style={styles.BankNameText}>{bank.name}</Text>
-                    </View>
+                    </TouchableOpacity>
                   )
                 })}
               </View>
               <TouchableOpacity
                 onPress={() => {
-                  navigation.navigate('NetBanking')
+                  navigation.navigate('CashierNetBanking')
                 }}
                 style={styles.MoreBankWrapper}
               >
@@ -196,7 +271,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   )
 })
 
-const AddedCard = ({ cards }) => {
+const AddedCard = ({ cards, onPayPress }) => {
   const [selectedCard, setSelectedCard] = useState('')
   const toggleRadio = (cardNumber) => {
     setSelectedCard(selectedCard === cardNumber ? '' : cardNumber)
@@ -208,7 +283,7 @@ const AddedCard = ({ cards }) => {
           <View key={`card-${index}`} style={styles.AddedCardContainer}>
             <View style={styles.AddedCardInfoContainer}>
               <View style={styles.CardNumberCntainer}>
-                {/* <View style={styles.CardImageContainer}><Image source={card.img} /></View> */}
+                <View style={styles.CardImageContainer}><Image source={MASTER} /></View>
                 <Text style={styles.CardNumberText}>{card.cardNo}</Text>
               </View>
               <TouchableHighlight
@@ -225,7 +300,10 @@ const AddedCard = ({ cards }) => {
 
               </TouchableHighlight>
             </View>
-            <AnimatedCVVInputBox shouldShow={card.cardNo === selectedCard} />
+            <AnimatedCVVInputBox
+              onPayPress={(cvv) => { onPayPress({ ...card, cvv }) }}
+              shouldShow={card.cardNo === selectedCard}
+            />
           </View>
         )
       })}
@@ -233,8 +311,9 @@ const AddedCard = ({ cards }) => {
   )
 }
 
-const AnimatedCVVInputBox = ({ shouldShow }) => {
+const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
   const animatedValue = useRef(new Animated.Value(0)).current
+  const [cvv, setCvv] = useState('')
 
   useEffect(() => {
     Animated.timing(animatedValue, {
@@ -245,6 +324,14 @@ const AnimatedCVVInputBox = ({ shouldShow }) => {
     }).start()
   }, [shouldShow])
 
+  const onPay = () => {
+    if (/^[0-9]{3,4}$/.test(cvv)) {
+      onPayPress(cvv)
+    } else {
+      // TODO: Invalid cvv steps
+    }
+  }
+
   return (
     <Animated.View style={[
       styles.AddedCardCVVContainer,
@@ -252,9 +339,9 @@ const AnimatedCVVInputBox = ({ shouldShow }) => {
       { opacity: animatedValue },
     ]}>
       <View style={styles.CVVTextContainer}>
-        <TextInput placeholder={'CVV'} style={styles.CVVText} />
+        <TextInput maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
       </View>
-      <TouchableOpacity style={styles.PayButton}>
+      <TouchableOpacity onPress={onPay} style={styles.PayButton}>
         <Text style={styles.PayButtonText}>PAY</Text>
       </TouchableOpacity>
     </Animated.View>

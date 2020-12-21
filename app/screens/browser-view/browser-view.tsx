@@ -11,7 +11,15 @@ interface BrowserViewProps {
 }
 
 export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }) => {
-  const { uri, title, showHeader = true } = route.params || {}
+  const {
+    uri,
+    method = 'GET',
+    headers,
+    body,
+    title,
+    showHeader = true,
+    onNavigationStateChange = () => {}
+  } = route.params || {}
 
   return uri ? (
     <View style={styles.Container}>
@@ -22,10 +30,11 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
       )}
       <StatusBar barStyle={'light-content'} translucent={true}/>
       <RealWebView
-        source={{ uri }}
+        source={{ uri, method, headers, body }}
         javaScriptEnabled={true}
         domStorageEnabled={true}
         startInLoadingState={true}
+        onNavigationStateChange={onNavigationStateChange}
       />
     </View>
   ) : null
