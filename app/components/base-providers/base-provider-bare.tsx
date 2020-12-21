@@ -13,6 +13,7 @@ import { colors } from '@theme'
 import { getFirebaseAuthInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { GoogleSignin } from '@react-native-community/google-signin'
 import { LoginManager, AccessToken } from 'react-native-fbsdk'
+import { config } from '@config'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const MAX_LENGTH = 10
@@ -84,7 +85,7 @@ export const BaseProviderBare: React.FunctionComponent<LoginProviderProps> = (pr
     try {
       setIsLoadingGoogle(true)
       GoogleSignin.configure({
-        webClientId: '88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com',
+        webClientId: config.GOOGLE_WEB_CLIENT_ID,
         offlineAccess: true,
       })
       // Get the users ID token

@@ -12,7 +12,7 @@ import {
   MfaType,
   validate,
 } from '@utils'
-import { BetterInput, CardView, ScreenHeader } from '@components'
+import { BetterInput, CardView, ScreenHeader, StatusBar } from '@components'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useStores } from '@models'
 import { useSignUpProvider } from '../../services/firebase-oauth/react-hooks'
@@ -144,6 +144,7 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Few More Details'} />
+      <StatusBar barStyle={'light-content'} translucent={true}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         style={styles.KeyboardView}>

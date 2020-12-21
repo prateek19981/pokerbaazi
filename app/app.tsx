@@ -146,7 +146,8 @@ const App: React.FunctionComponent = observer(() => {
     ;(async () => {
 
       // Restore config
-      activateConfig(await AsyncStorage.getItem('env') || null)
+      const defaultEnv = Device.isExpo ? 'dev' : 'prod'
+      activateConfig(await AsyncStorage.getItem('env') || defaultEnv)
 
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.
