@@ -1,4 +1,4 @@
-package com.moonshinetechnology.newpokerbase;
+package com.baazigames.newpoker;
 
 import android.os.Bundle;
 

@@ -59,6 +59,7 @@ export const styles = StyleSheet.create({
   Text: {
     paddingRight: chipHeight / 2,
     textAlign: 'center',
+    paddingVertical: 0,
     color: colors.palette.white,
     fontSize: 12 * Device.tableScale,
     width: textWidth,

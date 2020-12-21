@@ -7,6 +7,8 @@ import { Device } from '@utils'
 const containerHeight = 32 * Device.tableScale
 const containerWidth = 64 * Device.tableScale
 
+ 
+
 export const styles = StyleSheet.create({
 
   Touchable: {
@@ -48,6 +50,7 @@ export const styles = StyleSheet.create({
     height: containerHeight / 2,
     includeFontPadding: false,
     width: 60 * Device.tableScale,
+    paddingVertical: 0,
   },
 
   BadgeTitle: {
@@ -60,6 +63,7 @@ export const styles = StyleSheet.create({
     height: containerHeight / 2,
     width: 60 * Device.tableScale,
     includeFontPadding: false,
+    paddingVertical: 0,
   },
 
   BadgeWrapper: {
