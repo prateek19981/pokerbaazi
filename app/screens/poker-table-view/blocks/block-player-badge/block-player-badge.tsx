@@ -10,7 +10,7 @@ const divider = require('./assets/divider.png')
 const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
-const getBudgeStyle = (turn) => {
+const getBadgeStyle = (turn) => {
   if (turn) {
     return styles[upperFirst(turn)]
   }
@@ -76,19 +76,28 @@ const labels = [{
 }, {
   title: 'All in',
   value: 'allin',
-},
-{
+}, {
+  title: 'Straddle',
+  value: 'straddle',
+}, {
   title: 'Waiting for Blinds',
   value: 'waitingForBlinds',
   black: true
-},
-{
+}, {
   title: 'Extra Timer',
   value: 'extraTime',
   black: true
 }, {
   title: 'Disconnect Time',
   value: 'disconnectedTime',
+  black: true
+}, {
+  title: 'Waiting For Rebuy',
+  value: 'waitingForRebuy',
+  black: true
+}, {
+  title: 'Muck',
+  value: 'muck',
   black: true
 }]
 
@@ -123,7 +132,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   } = props
 
   const anim = useMemo(() => {
-    const isVisible = and(visibleAll, visible, invert(status.Reserved))
+    const isVisible = and(visibleAll, visible, invert(status.reserved))
     const isVisibleAction = and(isVisible, visibleAction)
 
     const transform: any = [
@@ -167,7 +176,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
         key={value}
         style={[
           black ? styles.BadgeBlack : styles.LastTurnBadge,
-          !black && getBudgeStyle(value),
+          !black && getBadgeStyle(value),
           {
             opacity: animatedValue,
             transform: anim.transform.concat([{ scale: animatedValue }])
@@ -246,7 +255,10 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       extraTime: new Animated.Value(0),
       disconnectedTime: new Animated.Value(0),
       waitingForBlinds: new Animated.Value(0),
-      Reserved: new Animated.Value(0),
+      reserved: new Animated.Value(0),
+      waitingForRebuy: new Animated.Value(0),
+      muck: new Animated.Value(0),
+      straddle: new Animated.Value(0),
     }
     const nameRef = { current: null }
     const balanceRef = { current: null }
@@ -261,12 +273,12 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     return { statusAnimated, point, visible, statusName: 'none', status, nameRef, balanceRef, setName, setBalance }
   }), [points])
 
-  const turns = ['call', 'fold', 'raise', 'allin', 'check']
+  const turns = ['call', 'fold', 'raise', 'allin', 'check', 'straddle']
   const status = (time = 0, seatId, statusName, previous = true) => {
     visibleAction.setValue(1)
 
     previous && turns.includes(statusName) && metadata.forEach((meta, id) => {
-      if (['call', 'raise', 'check'].includes(meta.statusName)) {
+      if (['call', 'raise', 'check', 'straddle'].includes(meta.statusName)) {
         status(time, id, 'none', false)
       }
     })

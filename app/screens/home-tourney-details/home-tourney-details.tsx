@@ -65,6 +65,8 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const status = MainTourneyDetails.tourneyStatus
   const { buyIn, isRegistered, setTourneyRegistration } = MainTourneyDetails
 
+  const buttonDisabled = status === 5
+
   const buttonDetails = Presets[status]
 
   const closeCommonModal = () => {
@@ -151,6 +153,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
           {buttonDetails && (
             <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>
               <TouchableOpacity
+                disabled={buttonDisabled}
                 activeOpacity={buttonActiveOpacity}
                 style={styles.ButtonTriggerTable}
                 onPress={onButtonPress}

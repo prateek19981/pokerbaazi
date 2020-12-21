@@ -9,13 +9,14 @@ import { TourneyConnector } from '../../connector'
  */
 
 function getTourneyStatus(this: TourneyConnector, type: number, coinType: number, isLateReg: boolean, status: number, joinNow: number, isUserRegistered: boolean) {
-  if (status === 5 || status === 6) return 0
+  if (status === 5 || status === 6) {
+    return 0
+  }
 
   if (type === 2) {
     return type
   }
   // else if (isUserRegistered && isLateReg) {
-  //   console.log('here1')
   //   return 0
   // }
 
@@ -24,11 +25,17 @@ function getTourneyStatus(this: TourneyConnector, type: number, coinType: number
   } else if (type === 1) {
     return type
   } else if (type === 3) {
-    if (coinType === 8) return 5
-    else return 6
+    if (coinType === 8) {
+      return 5
+    }
+    else {
+      return 6
+    }
   } else if (type === 4) {
     if (joinNow) {
-      if (isLateReg) return 11
+      if (isLateReg) {
+        return 11
+      }
       return type
     }
     return 0
@@ -83,7 +90,8 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
   data.lateRegAvailable = this.parseBool(source.lateRegAvailable)
 
-  data.isUserRegistered = this.parseString(source.isRegisteredUser) === 'true'
+  // data.isUserRegistered = this.parseString(source.isRegisteredUser) === 'true'
+  data.isUserRegistered = this.parseInt(source.registerType) === 2
 
   data.tourneyStatus = getTourneyStatus.call(
     this,
@@ -121,8 +129,12 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
       serverId: this.parseInt(ele.serverId),
       tourneyId: this.parseInt(ele.id)
     }))
+
     data.satelliteTourneyCount = this.parseInt(source.childTournamentDetails.length)
-  } else data.satelliteTourneyList = []
+
+  } else {
+    data.satelliteTourneyList = []
+  }
 
   const winnerList = source.tournamentWinnerList
 

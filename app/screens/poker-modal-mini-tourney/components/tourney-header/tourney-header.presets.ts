@@ -15,7 +15,7 @@ export default {
   },
   5: {
     title: 'Finished',
-    backgroundColor: colors.palette.red4E,
+    backgroundColor: colors.palette.red45,
   },
   6: {
     title: 'Cancelled',

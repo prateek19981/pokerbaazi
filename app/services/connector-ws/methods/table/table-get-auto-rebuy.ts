@@ -25,7 +25,7 @@ function processAutoRebuy(this: TableConnector, response: any) {
 
   seatIds.forEach(id => {
     userBadgeDetails.seatId = id
-    userBadgeDetails.state = 'reBuy'
+    userBadgeDetails.state = 'waitingForRebuy'
     userBadgeDetails.timestamp = source.timestamp
 
     this.fireAnimationEvent('table-player-badge-status', userBadgeDetails)

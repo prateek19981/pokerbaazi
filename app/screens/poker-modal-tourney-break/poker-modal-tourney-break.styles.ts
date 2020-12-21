@@ -1,44 +1,29 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  AddOnButton: {
-    backgroundColor: colors.palette.green4E,
-    height: 35,
-    width: 115,
-    borderRadius: 5,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  AddOnButtonText: {
-    fontSize: 14,
-    fontFamily: fonts.medium,
-    color: colors.palette.white,
-    textAlign: 'center'
-  },
 
   BreakFE: {
     justifyContent: 'flex-end',
-  },
+  } as ViewStyle,
 
   BreakCR: {
     justifyContent: 'center',
-  },
+  } as ViewStyle,
 
   Colon: {
     alignItems: 'center',
     justifyContent: 'center',
-  },
+  } as ViewStyle,
 
   MR120: {
     marginBottom: 120,
-  },
+  } as ViewStyle,
 
   MR150: {
     marginBottom: 150,
-  },
+  } as ViewStyle,
 
   BreakContainer: {
     flexDirection: 'row',
@@ -46,7 +31,7 @@ export const styles = StyleSheet.create({
     marginBottom: 7,
     marginTop: 8,
     justifyContent: 'center',
-  },
+  } as ViewStyle,
 
   BreakLabel: {
     color: colors.palette.white,
@@ -54,14 +39,14 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     marginLeft: 5,
     marginTop: 5,
-  },
+  } as TextStyle,
 
   TimerColon: {
     fontSize: 17,
     color: colors.palette.white,
     textAlign: 'center',
     marginLeft: 3,
-  },
+  } as TextStyle,
 
   BreakModal: {
     height: 84,
@@ -69,11 +54,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 4,
     backgroundColor: colors.palette.transparent,
-  },
+  } as ViewStyle,
 
   SVGLabel: {
     marginLeft: 3,
-  },
+  } as ViewStyle,
 
   TimerLabel: {
     fontFamily: fonts.regular,
@@ -81,29 +66,36 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.palette.black,
     height: 39,
-  },
+  } as TextStyle,
 
   TimerContainer: {
-    flex: 0.95,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-
-  AddOnButtonContainer: {
-    display: 'none',
-    flex: 0.1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingBottom: Device.insetBottom + 12,
-  },
+  } as ViewStyle,
 
   FlexRow: {
     flexDirection: 'row',
-  },
+  } as ViewStyle,
 
   Modal: {
     justifyContent: 'center',
     alignItems: 'center',
-  },
+  } as ViewStyle,
+
+  ModalContainer: {
+    display: 'none',
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 110,
+    top: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  ModalBackdropContainer: {
+    height: 84,
+    width: 219,
+  } as ViewStyle
 
 })

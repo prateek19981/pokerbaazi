@@ -993,9 +993,9 @@ const pokerTableUpdateModal = (self) => ({
     self.handHistory = []
   },
 
-  setTableMessagesDetails: () => {
+  setTableMessagesDetails: (value: boolean) => {
     self.gameTableMessagesDetails = {}
-    self.showTableMessages = false
+    if (value !== self.showTableMessages) self.showTableMessages = value
   },
 
 })

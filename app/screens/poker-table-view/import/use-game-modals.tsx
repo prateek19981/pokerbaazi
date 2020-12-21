@@ -14,6 +14,7 @@ import { PokerModalRebuy } from '../../poker-modal-rebuy/poker-modal-rebuy'
 import { PokerModalAddon } from '../../poker-modal-addon/poker-modal-addon'
 import { PokerModalBounty } from '../../poker-modal-bounty/poker-modal-bounty'
 import { PokerModalTourneyMessage } from '../../poker-modal-tourney-message/poker-modal-tourney-message'
+import { PokerModalAddOnAction } from '../../poker-modal-addon-action/poker-modal-add-on-action'
 
 export const useGameModals = function(table) {
   const store = useStores()
@@ -75,6 +76,7 @@ export const useGameModals = function(table) {
   const tourneyBreak = useRef(null)
   const bountyModal = useRef(null)
   const tourneyMessageModal = useRef(null)
+  const tourneyAddOnAction = useRef(null)
 
   const showMainActions = useRef(() => {
     userActionAdvance.current && userActionAdvance.current.hide()
@@ -224,6 +226,14 @@ export const useGameModals = function(table) {
     tourneyMessageModal.current.hide()
   }).current
 
+  const showTourneyAddOnActionModal = useRef(() => {
+    tourneyAddOnAction.current.show()
+  }).current
+
+  const hideTourneyAddOnActionModal = useRef(() => {
+    tourneyAddOnAction.current.hide()
+  }).current
+
   useEffect(() => {
     if (!userSeated || !userInGame) {
       hideUserActions()
@@ -334,6 +344,14 @@ export const useGameModals = function(table) {
     }
   }, [showTourneyWinner])
 
+  useEffect(() => {
+    if (gameAddOn) {
+      showTourneyAddOnActionModal()
+    } else {
+      hideTourneyAddOnActionModal()
+    }
+  }, [gameAddOn])
+
   const testUserTurnModal = useRef(() => showMainActions()).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
@@ -353,6 +371,7 @@ export const useGameModals = function(table) {
       <PokerModalRebuy ref={reBuyModal} table={table}/>
       <PokerModalAddon ref={addOnModal} table={table}/>
       <PokerModalTourneyBreak ref={tourneyBreak} table={table}/>
+      <PokerModalAddOnAction ref={tourneyAddOnAction} table={table}/>
       <PokerModalTourneyMessage ref={tourneyMessageModal} table={table}/>
       <PokerModalCommon ref={commonModal} />
     </>

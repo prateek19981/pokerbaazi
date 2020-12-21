@@ -9,14 +9,19 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    marginTop: 240,
     alignItems: 'center',
   } as ViewStyle,
 
   HeaderContainer: {
+    position: 'absolute',
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     height: 25,
+    // top: 0,
+    // bottom: 0,
+    left: 0,
+    right: 0,
   } as ViewStyle,
 
   HeaderLabel: {
@@ -35,7 +40,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MessageContainer: {
-    height: 45,
+    height: 90,
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
@@ -53,6 +58,22 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     marginRight: 4,
     display: 'none'
-  } as ViewStyle
+  } as ViewStyle,
+
+  ModalBackdropContainer: {
+    height: 84,
+    width: 219,
+  } as ViewStyle,
+
+  ModalContainer: {
+    display: 'none',
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 110,
+    top: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
 
 })

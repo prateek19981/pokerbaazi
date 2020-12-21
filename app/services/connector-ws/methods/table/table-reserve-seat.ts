@@ -23,7 +23,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
   const gameState: any = { }
 
   result.seatId = this.parseInt(source.tableIndex)
-  result.status = 'Reserved'
+  result.status = 'reserved'
   result.timestamp = source.timestamp
 
   if (this.parseInt(source.userId) === session.USER_ID) {

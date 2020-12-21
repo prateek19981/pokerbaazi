@@ -2,11 +2,14 @@ import { LobbyConnector } from '../../connector'
 
 function processCashGameTableDetails(this: LobbyConnector, response: any) {
   const source = response.classObj
-  let result = []
+  const result = []
 
   if (source.cashGameGroupTables) {
-    result = source.cashGameGroupTables.map(table =>
-      ({
+    source.cashGameGroupTables.forEach(table => {
+
+      const isPrivate = this.parseInt(table.privateTable) !== 0
+
+      !isPrivate && result.push({
         id: this.getId('table', this.parseString(table.id)),
         averageStack: this.parseInt(table.averageStack),
         runItTwice: this.parseInt(table.runItTwiceTable) !== 0,
@@ -25,6 +28,8 @@ function processCashGameTableDetails(this: LobbyConnector, response: any) {
         bigBlind: this.parseInt(source.bigBlind),
         lobbyId: this.parseInt(source.lobbyId),
       })
+
+    }
     )
   }
 

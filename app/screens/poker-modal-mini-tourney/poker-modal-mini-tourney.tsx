@@ -3,7 +3,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { PokerModalMiniTourneyComponent } from './poker-modal-mini-tourney-component'
-import { InteractionManager } from 'react-native'
+import { Alert, InteractionManager } from 'react-native'
 
 export const PokerModalMiniTourney: Component = observer(() => {
   const store = useStores()
@@ -17,11 +17,24 @@ export const PokerModalMiniTourney: Component = observer(() => {
   const miniTounreyRef = useRef(null)
 
   const onTablePress = useCallback(async item => {
+
     const tableInfo = await table.spectateTourneyTable(item.tableId, item.gameType)
-    if (tableInfo) {
-      miniTounreyRef.current.hide()
-      navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+    if (store.PokerTables.canJoinTables) {
+      if (tableInfo) {
+        miniTounreyRef.current.hide()
+        navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+      }
+    } else {
+      Alert.alert(
+        'You are only allowed to open 3 tables at a time',
+        null,
+        [
+          // { text: 'Go to my tables', onPress: () => { navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] }) } },
+          { text: 'OK', onPress: () => { } }
+        ]
+      )
     }
+
   }, [table])
 
   useEffect(() => {

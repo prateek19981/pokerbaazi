@@ -11,8 +11,6 @@ const chips = require('./assets/chips.png')
 export const TableList: Component<TableListProps> = memo((props) => {
   const { tableList, onTablePress } = props
 
-  // FIXME: Replace gameType from server response.
-
   const renderItems = ({ item }) => {
     const disableTableOpening = item.playerCount <= 0 || item.status === 0 || item.status === 5
     const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]

@@ -162,6 +162,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     const currentPlayersCount = item.currentPlayersCount
     const maxPlayersCount = item.maxPlayersCount
     const isRIT = item.runItTwice
+    const isStraddle = item.straddle
     const isAnonymous = item.isAnonymous
     const iconTitle = isAnonymous ? 'Anonymous' : 'feature'
     const icon = isAnonymous ? 'anonymous' : 'feature'
@@ -192,9 +193,14 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isRIT && (
-                <Rit />
-              )}
+              {/* {isStraddle && (<Straddle />)} FIXME: Remove text and replace with Straddle icon */}
+              {isStraddle && (<Text style={styles.StraddleText}>[S]</Text>)}
+            </View>
+            <Text style={styles.TableDetailsValuesRit}>{isStraddle ? 'Straddle' : '' }</Text>
+          </View>
+          <View style={styles.TableDetailsContainer}>
+            <View style={styles.TableContentIcon}>
+              {isRIT && (<Rit />)}
             </View>
             <Text style={styles.TableDetailsValuesRit}>{isRIT ? 'Run it Twice' : '' }</Text>
           </View>

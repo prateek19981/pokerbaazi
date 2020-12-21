@@ -120,5 +120,6 @@ export const styles = StyleSheet.create({
   Fold: { backgroundColor: colors.palette.grey4D },
   Call: { backgroundColor: colors.palette.green4C },
   Check: { backgroundColor: colors.palette.green4C },
+  Straddle: { backgroundColor: colors.palette.blueC9 },
 
 })

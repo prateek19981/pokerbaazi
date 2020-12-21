@@ -89,7 +89,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
  
   const anim = useMemo(() => {
 
-    const isVisible = Animated.multiply(Animated.multiply(visibleAll, visible), invert(status.Reserved))
+    const isVisible = Animated.multiply(Animated.multiply(visibleAll, visible), invert(status.reserved))
     const opacity = isVisible.interpolate({
       inputRange: [0, 0.01, 1],
       outputRange: [0, 0.05, 1],
@@ -129,7 +129,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         transform,
       },
       reserved: {
-        opacity: status.Reserved,
+        opacity: status.reserved,
         transform,
       },
       blackout: {
@@ -245,7 +245,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       const status = {
         sitOut: new Animated.Value(0),
         fold: new Animated.Value(0),
-        Reserved: new Animated.Value(0),
+        reserved: new Animated.Value(0),
         waitingForBlinds: new Animated.Value(0),
         disconnected: new Animated.Value(0),
       }

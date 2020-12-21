@@ -4,7 +4,9 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
+
   Container: {
+    display: 'none',
     ...StyleSheet.absoluteFillObject,
     height: Device.screenHeight,
     alignItems: 'center',
@@ -35,7 +37,8 @@ export const styles = StyleSheet.create({
   ButtonContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
+  } as ViewStyle,
+
   Button: {
     margin: 10,
     paddingTop: 5,
@@ -47,10 +50,21 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.blue06,
     alignItems: 'center',
     justifyContent: 'center',
-  },
+  } as ViewStyle,
+
   ButtonText: {
     fontSize: 14,
     fontFamily: fonts.medium,
     color: colors.palette.white,
-  }
+  } as TextStyle,
+
+  SubContainer: {
+    flex: 1,
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 20,
+    elevation: 10,
+  } as ViewStyle,
+
 })

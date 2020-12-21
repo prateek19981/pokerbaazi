@@ -296,6 +296,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey9D,
     marginTop: 2,
     width: 60,
+    textAlign: 'center'
   } as TextStyle,
 
   TableDetailsValuesMiddle: {
@@ -319,6 +320,11 @@ export const styles = StyleSheet.create({
     bottom: 20,
     left: 50,
     right: 50,
-  },
+  } as ViewStyle,
+
+  StraddleText: {
+    textAlign: 'center',
+    fontSize: 16
+  } as TextStyle,
 
 })
