@@ -538,6 +538,9 @@ const pokerTableGameState = (self) => ({
   /** @param gameLevel: {types.number} */
   gameLevel: null, // FIXME: Remove this param once it is added to required response by BE
 
+  /** @param disabled: {types.boolean} */
+  exitInProgress: false
+
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
   // hasStraddle: types.boolean, // Conflicting with gameOptionStraddle && showStraddleCheckbox.
@@ -834,6 +837,10 @@ const pokerTableSetActions = (self) => ({
 
   setForceActive: (value: boolean) => {
     if (value !== self.forceActive) self.forceActive = value
+  },
+
+  setExitInProgress: (value: boolean) => {
+    if (value !== self.exitInProgress) self.exitInProgress = value
   },
 
   toggleRit: () => {

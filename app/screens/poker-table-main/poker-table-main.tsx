@@ -77,14 +77,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleJoinTable = useCallback(async () => {
-    blockerRef.current.show(200, 'Joining a table...')
+    store.PokerTables.setJoinSimilarPending(true)
     const table = await store.PokerTables.joinTable()
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
-        onPress: () => blockerRef.current.hide(200)
+        onPress: () => store.PokerTables.setJoinSimilarPending(false)
       }])
     } else {
+      store.PokerTables.setJoinSimilarPending(false)
       store.PokerTables.setActiveTable(table)
+      blockerRef.current.show(200, 'Joining a table...')
       requestAnimationFrame(() => navigation.navigate(table.id))
     }
   }, [])

@@ -104,6 +104,9 @@ const pokerTableMainActions = (self) => ({
   setTransitionComplete: (value: boolean) => {
     if (self.isTransitionComplete !== value) self.isTransitionComplete = value
   },
+  setJoinSimilarPending: (value: boolean) => {
+    if (self.joinSimilarPending !== value) self.joinSimilarPending = value
+  },
 
 })
 
@@ -172,6 +175,10 @@ const pokerTableMainViews = (self) => ({
       self.pokerTableSettings.currentSettings.listSwitchItems[1].isSelected
   },
 
+  get isTableExitInProgress() {
+    return !!self.openTables.filter(table => table.exitInProgress).length
+  },
+
   // get activeTable() {
   //   // if (!self.activeTableId) {
   //   //   return null
@@ -195,6 +202,7 @@ const pokerTableMainProps = {
 
 const pokerTableMainInstances = self => ({
   isTransitionComplete: false,
+  joinSimilarPending: false
 })
 
 const pokerTableModalProps = {

@@ -29,10 +29,11 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
 
   const exitTableHandler = async () => {
     closingTable.current = true
+    store.PokerTables.activeTable.setExitInProgress(true)
     store.PokerTables.setShowPokerMenu(false)
   }
 
-  const onModalHide = async () => {
+  const onModalClosing = async () => {
     // This requestAnimationFrame is required to
     // prevent button from getting stuck.
     store.PokerTables.setShowPokerMenu(false)
@@ -48,7 +49,7 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
 
         // Navigate!
         nextActiveTable
-          ? navigation.navigate(nextActiveTable.id)
+          ? navigation.navigate(nextActiveTable.id, { disableAnimation: true })
           : navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
 
         // This requestAnimationFrame is required to
@@ -56,7 +57,7 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
         // that's just started.
         requestAnimationFrame(() => {
           InteractionManager.runAfterInteractions(async () => {
-            await store.PokerTables.exitTable(activeTable)
+            await store.PokerTables.exitTable(activeTable, true)
           })
         })
       })
@@ -67,7 +68,7 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
     <SwipeModal
       isVisible={store.PokerTables.showPokerMenu.isVisible}
       onBackdropPress={() => store.PokerTables.setShowPokerMenu(false)}
-      onModalHide={onModalHide}
+      onModalClosing={onModalClosing}
       slideDirection={'left'}
       showHeader={false}
       animationOffset={-200}

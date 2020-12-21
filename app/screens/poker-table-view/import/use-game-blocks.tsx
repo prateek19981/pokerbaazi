@@ -52,18 +52,18 @@ export const useGameBlocks = (table, points) => {
     blocksRef.current.measure(() => table.setBlocksReady(true))
   }, [table])
 
-  const showBlocks = () => {
+  const showBlocks = (duration = FADE_DURATION) => {
     Animated.timing(opacity, {
       toValue: 1,
-      duration: FADE_DURATION,
+      duration: duration,
       useNativeDriver: true,
     }).start()
   }
 
-  const hideBlocks = () => {
+  const hideBlocks = (duration = FADE_DURATION) => {
     Animated.timing(opacity, {
       toValue: 0,
-      duration: FADE_DURATION,
+      duration: duration,
       useNativeDriver: true,
     }).start()
   }

@@ -27,7 +27,7 @@ import Reanimated, {
 import uniq from 'lodash/uniq'
 
 import { Image, Text, TouchableOpacity, View } from 'react-native'
-import { IconCard } from '@components'
+import { IconCard, Loader } from '@components'
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 
@@ -81,12 +81,13 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   }, [tableTabTimers])
 
   useEffect(() => {
-    if (screensCount.current !== state.routes.length) {
-      screensCount.current = state.routes.length
+    const enabledTablesCount = store.PokerTables.openTables.map(table => !table.exitInProgress).length
+    if (screensCount.current !== enabledTablesCount) {
+      screensCount.current = enabledTablesCount
       timing(
         tabAnimatedValue,
         {
-          toValue: state.routes.length,
+          toValue: enabledTablesCount,
           duration: tabAnimationDuration,
           easing: Easing.linear
         },
@@ -121,7 +122,7 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
 
   const joinAnimationValue = interpolate(
     tabAnimatedValue, {
-      inputRange: [0, maximumTabs - 1, maximumTabs, maximumTabs + 1],
+      inputRange: [0, maximumTabs - 1, maximumTabs - 0.5, maximumTabs + 1],
       outputRange: [1, 1, 0, 0]
     })
 
@@ -140,7 +141,7 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
         const opacity = range.length <= 1 ? 1 : interpolate(position, {
           inputRange: range, outputRange: range.map(i => (i === index ? 1 : 0)),
         })
-        const interpolationConfig = { inputRange: [index - 1, index, index + 1, index + 2], outputRange: [0, 0, 1, 1] }
+        const interpolationConfig = { inputRange: [index - 1, index + (index === (maximumTabs - 1) ? 0.25 : 0), index + 1, index + 2], outputRange: [0, 0, 1, 1] }
         const tabAnimationValue = interpolate(tabAnimatedValue, interpolationConfig)
 
         return (
@@ -211,11 +212,18 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           },
         ]}
       >
-        <TouchableOpacity style={styles.Button} onPress={handleJoinSimilarTable}>
-          <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
-          <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
-          <Text style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</Text>
-        </TouchableOpacity>
+        {
+          store.PokerTables.joinSimilarPending || store.PokerTables.openTables.length === maximumTabs
+            ? <View style={styles.Button}>
+              <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
+              <Loader blockStyle={styles.LoaderBlockStyle} count={4}/>
+            </View>
+            : <TouchableOpacity style={styles.Button} onPress={handleJoinSimilarTable}>
+              <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
+              <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
+              <Text style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</Text>
+            </TouchableOpacity>
+        }
       </Reanimated.View>
 
     </View>

@@ -168,6 +168,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.blocksReady])
 
+  useEffect(() => {
+    if (table.blocksReady) {
+      if (store.PokerTables.isTableExitInProgress) {
+        blocks.hideBlocks(0)
+      } else {
+        blocks.showBlocks()
+      }
+    }
+  }, [store.PokerTables.isTableExitInProgress, table.blocksReady])
+
   return (
     <View style={styles.Container}>
       <View style={styles.TableContainer}>
