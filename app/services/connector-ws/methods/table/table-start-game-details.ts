@@ -25,7 +25,8 @@ function getGameStateInfo(this: TableConnector, response: any) {
     userInGame: this.parseBool(source.playing),
     gameTotalPotAmount: this.parseFloat(source.totalPotAmount),
     flopState: 'preFlop',
-    gameLevel: this.parseInt(source.level),
+    handStrength: null,
+    gameLevel: this.parseInt(source.level)
   }
 
   if (source.details) {
@@ -261,7 +262,8 @@ function processStartGame(this: TableConnector, response: any) {
     userSeatId,
     flopState,
     gameTotalPotAmount,
-    gameLevel
+    gameLevel,
+    handStrength
   } = getGameStateInfo.call(this, response)
 
   gameState.userSeatId = userSeatId
@@ -277,6 +279,7 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.showPostBlindCheckbox = showPostBlindCheckbox
   gameState.sitOutOptions = sitOutOptions
   gameState.gameLevel = gameLevel
+  gameState.handStrength = handStrength
   gameState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId

@@ -53,11 +53,15 @@ function getSplitPotsInfo(this: TableConnector, response: any) {
 function getHandStrengthInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
-  if (source.handStrength) {
-    return this.parseString(source.handStrength)
+  const result: any = { }
+
+  if (this.parseBool(source.handStrength)) {
+    result.handStrength = this.parseString(source.handStrength)
   }
 
-  return ''
+  result.timestamp = source.timestamp
+
+  return result
 }
 
 function getUsersBalanceInfo(this: TableConnector, response: any) {
@@ -103,15 +107,16 @@ function processRoundDetails(this: TableConnector, response: any) {
   const gameState: any = { }
   const collectChips: any = { }
 
+  const handStrengthInfo = getHandStrengthInfo.call(this, response)
   const gamePots = getSplitPotsInfo.call(this, response)
   const openCards = getOpenCardsInfo.call(this, response)
-  const handStrength = getHandStrengthInfo.call(this, response)
   const usersBalance = getUsersBalanceInfo.call(this, response)
+  const showHandStrength = this.parseBool(response.classObj.dealerBestCards) && this.parseBool(response.classObj.userBestCards)
   const flopState = 'postFlop'
 
   gameState.flopState = flopState
-  gameState.openCards = openCards // FIXME: Do we need this in model also?
-  gameState.handStrength = handStrength
+  gameState.openCards = openCards
+  gameState.handStrength = handStrengthInfo.handStrength
   gameState.currentBetAmount = 0
   gameState.timestamp = response.classObj.timestamp
 
@@ -125,6 +130,11 @@ function processRoundDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
   this.fireAnimationEvent('table-move-chips-update-pot-amounts', gamePots)
   this.fireAnimationEvent('table-player-badge-balance', usersBalance)
+  this.fireAnimationEvent('table-player-badge-balance', usersBalance)
+
+  if (showHandStrength) {
+    this.fireAnimationEvent('table-player-hand-strength-show', handStrengthInfo)
+  }
 
 }
 

@@ -21,13 +21,15 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
   const highlight = useRef(new Animated.Value(0)).current
 
   const metadata = useMemo(() => {
-  
+
     return {
-      dim: { opacity: dim.interpolate({
-        inputRange: [0, 1],
-        outputRange: [0, 0.75],
-      })},
-      highlight: { 
+      dim: {
+        opacity: dim.interpolate({
+          inputRange: [0, 1],
+          outputRange: [0, 0.75],
+        })
+      },
+      highlight: {
         opacity: highlight
       }
     }
@@ -62,7 +64,6 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
       highlight.setValue(toValue)
     }
   }, [])
-
 
   useImperativeHandle(ref, () => ({ setDim, setHighlight }))
 

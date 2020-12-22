@@ -52,7 +52,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     } = props
 
     const STEPS = [
-      { key: 'START', value: 0},
+      { key: 'START', value: 0 },
 
       { key: 'FLOP_START', value: 0 },
       { key: 'FLOP_POSITION', value: duration.OPEN_CARDS_FLOP_MOVE_1 },
@@ -62,29 +62,29 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       { key: 'TURN_POSITION', value: 500 },
       { key: 'TURN_END', value: duration.OPEN_CARDS_TURN_OPEN_1 },
 
-      { key: 'RIVER_START', value: 0},
+      { key: 'RIVER_START', value: 0 },
       { key: 'RIVER_POSITION', value: 500 },
       { key: 'RIVER_END', value: duration.OPEN_CARDS_RIVER_OPEN_1 },
 
       { key: 'END', value: 500 },
-      { key: 'START_RIT', value: 0},
-      
-      { key: 'FLOP_START_RIT', value: 0},
-      { key: 'FLOP_POSITION_RIT', value: 500 },
-      { key: 'FLOP_END_RIT', value: duration.OPEN_CARDS_FLOP_OPEN_2},
+      { key: 'START_RIT', value: 0 },
 
-      { key: 'TURN_START_RIT', value: 0},
-      { key: 'TURN_POSITION_RIT', value: 500},
+      { key: 'FLOP_START_RIT', value: 0 },
+      { key: 'FLOP_POSITION_RIT', value: 500 },
+      { key: 'FLOP_END_RIT', value: duration.OPEN_CARDS_FLOP_OPEN_2 },
+
+      { key: 'TURN_START_RIT', value: 0 },
+      { key: 'TURN_POSITION_RIT', value: 500 },
       { key: 'TURN_END_RIT', value: duration.OPEN_CARDS_TURN_OPEN_2 },
 
-      { key: 'RIVER_START_RIT', value: 0},
-      { key: 'RIVER_POSITION_RIT', value: 500},
-      { key: 'RIVER_END_RIT', value: duration.OPEN_CARDS_RIVER_OPEN_2},
+      { key: 'RIVER_START_RIT', value: 0 },
+      { key: 'RIVER_POSITION_RIT', value: 500 },
+      { key: 'RIVER_END_RIT', value: duration.OPEN_CARDS_RIVER_OPEN_2 },
 
-      { key: 'END_RIT', value: 500},
+      { key: 'END_RIT', value: 500 },
     ].reduce((total, delay, index) => {
       const prev = total[index - 1]
-      delay.value = (prev && prev.value || 0) + delay.value
+      delay.value = ((prev && prev.value) || 0) + delay.value
       total.push(delay)
       return total
     }, []).reduce((total, delay) => {

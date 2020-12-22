@@ -30,6 +30,13 @@ export const useGameEvents = (table, points, blocks) => {
     }
   }, [table])
 
+  useEffect(() => {
+
+    const usersBalance = table.userSeats.map(user => ({ seatId: user.seatId, balance: user.stake }))
+    blocks.playerBadge.current && blocks.playerBadge.current.formatBalance(usersBalance, store.PokerTables.isBBSelected, table.gameBigBlind)
+
+  }, [store.PokerTables.isBBSelected, table.gameBigBlind])
+
   const handleMain = useCallback((type, params) => {
 
     const time = params.timestamp ? Date.now() - params.timestamp : null
@@ -63,6 +70,8 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.openCards.current.reset(0)
       blocks.playerImage.current.clean(time)
       blocks.playerBadge.current.clean(time)
+      blocks.handStrength.current.hide()
+      blocks.winningHand.current.hide()
       blocks.timing.current.hide()
       clearTimeout(timerRef.current)
     }
@@ -210,6 +219,14 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (type === 'table-shift-seats') {
       points.shiftSeats(table.userSeatId, 0, DURATION_BLOCKS.SHIFT_SEATS)
+    }
+
+    else if (type === 'table-player-hand-strength-show') {
+      blocks.handStrength.current.show(params.handStrength)
+    }
+
+    else if (type === 'table-winning-hand-show') {
+      blocks.winningHand.current.show(params.winningHand, params.isRITCardsOpen)
     }
 
     else if (type === 'table-top-up-show-status') {

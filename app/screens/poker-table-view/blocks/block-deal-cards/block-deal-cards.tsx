@@ -112,19 +112,19 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     )
 
     const opacity = Animated.multiply(
-        Animated.multiply(
-          isVisible,
-          move.interpolate({
-            inputRange: [start, 1],
-            extrapolate: 'clamp',
-            outputRange: [0, 1],
-          }),
-        ),
-        isOpen.interpolate({
-          inputRange: [0, 0.5, 1],
-          outputRange: [1, 0, 1],
+      Animated.multiply(
+        isVisible,
+        move.interpolate({
+          inputRange: [start, 1],
+          extrapolate: 'clamp',
+          outputRange: [0, 1],
         }),
-      )
+      ),
+      isOpen.interpolate({
+        inputRange: [0, 0.5, 1],
+        outputRange: [1, 0, 1],
+      }),
+    )
 
     const offset = 15
     const initAlpha = (offset * (numberOfCards - 1)) / 2
@@ -221,7 +221,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         .fill(0)
         .map((_, id) => {
           const seatID = id % points.numberOfSeats
-          const cardRef = { current: null}
+          const cardRef = { current: null }
           return {
             seatID,
             cardRef,
@@ -346,7 +346,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
       const seatIDS = cards.map(card => card.seatId)
       metadata
-        .filter(meta => seatIDS.includes(meta.seatID)) 
+        .filter(meta => seatIDS.includes(meta.seatID))
         .forEach(meta => {
           meta.cardRef.current && meta.cardRef.current.setHighlight(true, duration.DEAL_CARDS_DIM, time)
         })
@@ -482,7 +482,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
 
       metadata
-        .filter(meta => meta.seatID === seatID) 
+        .filter(meta => meta.seatID === seatID)
         .forEach(meta => {
           meta.cardRef.current && meta.cardRef.current.setDim(true, duration.DEAL_CARDS_DIM, time)
         })

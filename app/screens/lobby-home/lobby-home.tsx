@@ -4,7 +4,7 @@ import Svg, { Circle, Ellipse } from 'react-native-svg'
 import { DrawerActions, TabActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
 
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader, StatusBar } from '../../components'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
@@ -129,9 +129,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   }, [])
 
   const renderGoToPoker = () => {
-    return store.PokerTables.openTables.length ? (
-      <TouchableOpacity style={styles.OpenTable} onPress={openGameTables}>
-        <Text style={styles.OpenTableText}>Go to Poker Tables</Text>
+    const numberOfTables = store.PokerTables.openTables.length
+    return numberOfTables ? (
+      <TouchableOpacity style={styles.OpenTable} onPress={openGameTables} activeOpacity={0.6}>
+        <Text style={styles.OpenTableText}>{numberOfTables} Active table{numberOfTables > 1 && 's'}</Text>
+        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14}/>
       </TouchableOpacity>
     ) : null
   }

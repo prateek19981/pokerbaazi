@@ -266,6 +266,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const setName = (name?: string) => {
       nameRef.current && nameRef.current.setNativeProps({ text: `${name || ''}` })
     }
+
     const setBalance = (balance?: string) => {
       balanceRef.current && balanceRef.current.setNativeProps({ text: `${balance || '0'}` })
     }
@@ -468,15 +469,10 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     })
   }
 
-  const formatBalance = (useBigBlindFormat, bigBlind) => {
-    const newUser = [...users]
+  const formatBalance = (users: [{seatId: number, balance: number}], useBigBlindFormat: boolean, bigBlind: number) => {
     users.forEach(({ seatId, balance }) => {
-      if (seatId && newUser[seatId]) {
-        newUser[seatId] = Object.assign({}, newUser[seatId], { balance, useBigBlindFormat, bigBlind })
-      }
-    })
-    createAfterInteractions(() => {
-      setUsers(newUser)
+      const meta = metadata[seatId]
+      meta && meta.setBalance(getBalance(balance, useBigBlindFormat, bigBlind))
     })
   }
 

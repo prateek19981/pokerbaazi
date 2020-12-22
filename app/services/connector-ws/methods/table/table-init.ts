@@ -300,7 +300,7 @@ function getGameChipsInfo(this: TableConnector, response: any) {
     const userInfo: any = Object.values(source.spectators.details)
 
     for (const user of userInfo) {
-      const amount = parseInt(user.betAmount)
+      const amount = parseFloat(user.betAmount)
       const seatId = parseInt(user.tableIndex)
       if (amount) {
         result.push({ seatId, amount })
@@ -467,6 +467,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameAutoAddOnAllowed: this.parseBool(source.addon),
     gameReBuyAllowed: this.parseBool(source.rebuyIn),
     gameLevel: this.parseInt(source.level),
+    showHandStrength: this.parseBool(source.handStrength) && this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards),
     gameNumberOfCards,
     showTableMessages,
     showTourneyBreak,
@@ -497,6 +498,20 @@ function getUserStateInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getHandStrengthInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  const result: any = { }
+
+  if (this.parseBool(source.handStrength)) {
+    result.handStrength = this.parseString(source.handStrength)
+  }
+
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 function processInitDetails(this: TableConnector, response: any) {
 
   const gameState: any = { }
@@ -514,6 +529,7 @@ function processInitDetails(this: TableConnector, response: any) {
   const waitingListDetails = getWaitingListInfo.call(this, response)
   const userTurnOptions = getTurnInfo.call(this, response)
   const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
+  const handStrength = getHandStrengthInfo.call(this, response)
 
   const {
     isFolded,
@@ -555,7 +571,8 @@ function processInitDetails(this: TableConnector, response: any) {
     tourneyBreakTimer,
     gameLevel,
     showTourneyWinner,
-    gameTourneyWinnerDetails
+    gameTourneyWinnerDetails,
+    showHandStrength,
   } = getGameStateInfo.call(this, response)
 
   const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
@@ -606,6 +623,7 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.gameLevel = gameLevel
   gameState.showTourneyWinner = showTourneyWinner
   gameState.gameTourneyWinnerDetails = gameTourneyWinnerDetails
+  gameState.handStrength = handStrength
   gameState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId
@@ -621,6 +639,10 @@ function processInitDetails(this: TableConnector, response: any) {
 
   if (gameSpinner.spinnerInfo) {
     this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
+  }
+
+  if (showHandStrength) {
+    this.fireAnimationEvent('table-player-hand-strength-show', handStrength)
   }
 
 }

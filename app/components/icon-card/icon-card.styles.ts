@@ -24,6 +24,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     borderWidth: 2 * Device.tableScale,
     borderColor: colors.palette.blue01,
-    backgroundColor: 'transparent',
+    backgroundColor: colors.transparent,
   }
 })

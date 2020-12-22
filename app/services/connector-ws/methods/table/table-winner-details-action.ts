@@ -38,9 +38,21 @@ function getFormattedCards(this: TableConnector, cards: any) {
   return result
 }
 
-function getWinType(this: TableConnector, winningType: any) {
-  const winType = this.parseString(winningType.winTypeRit) || this.parseString(winningType.winType)
-  const result = winType.split('|')[0].split("_").join(" ").toUpperCase()
+function getWinType(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  const result: any = { }
+
+  const winType = this.parseString(source.winTypeRit) || this.parseString(source.winType)
+
+  const winningHandData = winType.split('|')[0].split("_").join(" ")
+
+  if (winningHandData) {
+    result.winningHand = winningHandData.charAt(0).toUpperCase() + winningHandData.slice(1)
+    result.isRITCardsOpen = this.parseString(source.dealerCardsRit)?.length > 0
+  }
+
+  result.timestamp = source.timestamp
 
   return result
 }
@@ -170,7 +182,6 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
   winningUserIds.forEach((userId, index) => {
     const { seatId, balance, userCards } = getUserInfo.call(this, this.parseInt(userId), source)
-    const winnerHand = getWinType.call(this, source)
     const winnerProfit = getWinnerProfitInfo.call(this, this.parseString(source.gameProfit), this.parseString(source.gameProfitRit), index)
     const winnerAmount = getWinnerAmountInfo.call(this, this.parseString(source.winAmountNoRake), this.parseString(source.winAmountNoRakeRit), index)
 
@@ -178,7 +189,7 @@ function getWinnerInfo(this: TableConnector, response: any) {
     const winCards = getFormattedCards.call(this, this.parseString(source.dealerCards))
 
     result.betChipsInfo.push({ seatId, balance })
-    result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards, winnerHand })
+    result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards })
   })
 
   const userCards = getUserCardsInfo.call(this, result.winnerInfo, response)
@@ -195,22 +206,22 @@ function processWinnerDetails(this: TableConnector, response: any) {
   const stopSpinner = { timestamp: 0 }
 
   const winnerInfo = getWinnerInfo.call(this, response)
+  const winnerHand = getWinType.call(this, response)
 
   gameState.userTurnOptions = null
   gameState.userAdvanceTurnOptions = null
   gameState.currentBetAmount = 0
-  // gameState.userState = '' // FIXME: Test do we need this here
   gameState.timestamp = response.classObj.timestamp
 
   stopSpinner.timestamp = response.classObj.timestamp
 
   collectChips.timestamp = response.classObj.timestamp
 
+  // Data events
   this.fireDataEvent('table-state-update', gameState)
   this.fireDataEvent('table-winner', winnerInfo)
 
   // Animation events
-
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
   this.fireAnimationEvent('table-spinner-timing-hide', collectChips)
   this.fireAnimationEvent('table-player-badge-balance', winnerInfo)
@@ -218,6 +229,11 @@ function processWinnerDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-winner-show', winnerInfo)
   this.fireAnimationEvent('table-deal-cards-open-cards', winnerInfo)
   this.fireAnimationEvent('table-open-cards-highlight', winnerInfo)
+
+  if (winnerHand.winningHand) {
+    this.fireAnimationEvent('table-winning-hand-show', winnerHand)
+  }
+
 }
 
 export default {

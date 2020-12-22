@@ -797,7 +797,15 @@ const pokerTableEventQueue = (self) => ({
     else if (event === 'table-bet-chips') {
       if (params.betChipsInfo) {
         const user = params.betChipsInfo.find(user => user.seatId === self.userSeatId)
-        if (user) self.currentBetAmount = user.amount
+        if (user) self.currentBetAmount = user.amount // Why to store current bet amount ? We are not using it anywhere.
+
+        params.betChipsInfo.forEach(user => {
+          const userIndex = self.userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
+          if (userIndex >= 0) {
+            self.userSeats[userIndex].stake = user.balance
+          }
+        })
+
       }
     }
 

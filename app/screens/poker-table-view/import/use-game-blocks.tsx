@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState, useEffect, useMemo } from 'react'
+import React, { useCallback, useRef, useMemo } from 'react'
 import { Animated } from 'react-native'
 import { useStores } from '@models'
 import {
@@ -12,6 +12,8 @@ import {
   BlockPlayerImage,
   BlockTiming,
   BlockWinner,
+  BlockPlayerHandStrength,
+  BlockWinningHand
 } from '../blocks'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 
@@ -33,7 +35,9 @@ export const useGameBlocks = (table, points) => {
     winner: useRef(null),
     dealer: useRef(null),
     chatBubble: useRef(null),
-    emoji: useRef(null)
+    emoji: useRef(null),
+    handStrength: useRef(null),
+    winningHand: useRef(null),
   }
 
   const onPlayerImagePress = useCallback(seatIdPressed => {
@@ -90,6 +94,8 @@ export const useGameBlocks = (table, points) => {
         <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>
         <BlockChatBubble ref={blocks.chatBubble} points={points} />
         <BlockEmoji ref={blocks.emoji} points={points} />
+        <BlockPlayerHandStrength ref={blocks.handStrength} />
+        <BlockWinningHand ref={blocks.winningHand} />
       </Animated.View>
     )
   }, [table.pointsReady])

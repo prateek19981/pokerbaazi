@@ -11,7 +11,7 @@ const sunFlare = require('./assets/sun-flare.png')
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
-const getAvatarIcon = (themeEngineObject ?: any) => {
+const getAvatarIcon = (themeEngineObject?: any) => {
   let name = 'avatar-1'
 
   if (themeEngineObject) {
@@ -86,7 +86,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     visibleAll,
     visibleAction,
   } = props
- 
+
   const anim = useMemo(() => {
 
     const isVisible = Animated.multiply(Animated.multiply(visibleAll, visible), invert(status.reserved))
@@ -233,14 +233,14 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       onShowAnimationEnd,
       duration,
     } = props
- 
+
     const animationRequests = useRequestAnimationFrames()
     const visibleAll = useRef(new Animated.Value(0)).current
     const visibleAction = useRef(new Animated.Value(0)).current
 
     const metadata = useMemo(() => points.playerImages.map(point => {
-      const avatarRef = { current: null}
-      const setAvatar = (avatar?:any) => avatarRef.current && avatarRef.current.setIcon(getAvatarIcon(avatar))
+      const avatarRef = { current: null }
+      const setAvatar = (avatar?: any) => avatarRef.current && avatarRef.current.setIcon(getAvatarIcon(avatar))
       const visible = new Animated.Value(0)
       const status = {
         sitOut: new Animated.Value(0),
@@ -249,12 +249,10 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         waitingForBlinds: new Animated.Value(0),
         disconnected: new Animated.Value(0),
       }
-    
+
       return { avatarRef, setAvatar, point, visible, status, statusName: 'none' }
     }), [points])
 
-
-    
     const status = (time, seatId, statusName) => {
       const meta = metadata[seatId]
       if (meta) {
@@ -339,7 +337,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
           meta.setAvatar(user)
         }
       })
-   
+
       if (isNumber(time) && time < duration.PLAYER_IMAGE_INIT) {
         onInitAnimationStart && onInitAnimationStart()
         time > 0 && visibleAll.setValue(time / duration.PLAYER_IMAGE_INIT)
@@ -385,7 +383,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     }
 
     const hide = (time, seatId) => {
-  
+
       const meta = metadata[seatId]
       if (meta) {
         if (isNumber(time) && time < duration.PLAYER_IMAGE_HIDE) {

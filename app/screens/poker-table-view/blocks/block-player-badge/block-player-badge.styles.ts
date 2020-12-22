@@ -7,8 +7,6 @@ import { Device } from '@utils'
 const containerHeight = 32 * Device.tableScale
 const containerWidth = 64 * Device.tableScale
 
- 
-
 export const styles = StyleSheet.create({
 
   Touchable: {

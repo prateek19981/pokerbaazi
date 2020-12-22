@@ -58,13 +58,30 @@ export const styles = StyleSheet.create({
 
   OpenTable: {
     position: 'absolute',
-    bottom: 25,
+    flexDirection: 'row',
+    bottom: 11,
+    height: 32,
+    width: 128,
+    borderRadius: 20,
     alignSelf: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.black1F,
+    shadowColor: colors.palette.black4D,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 1,
+    shadowRadius: 20,
+    elevation: 4.5,
   },
 
   OpenTableText: {
-    color: colors.palette.goldFB,
+    color: colors.palette.whiteFF,
     textAlign: 'center',
+    fontSize: 12,
+    marginLeft: 16,
+    marginRight: 11
   } as TextStyle,
 
   NotificationDot: {
