@@ -1,4 +1,4 @@
-import { FIREBASE_CONFIG } from '../config'
+import { config } from '@config'
 import { Device } from '@utils'
 
 const firebaseAppName = 'POKERBAAZI_AUTH'
@@ -28,7 +28,7 @@ export const getFirebaseAuthInstance = () => {
     if (alreadyIntializedInstance) {
       return alreadyIntializedInstance
     }
-    return firebaseApp.initializeApp(FIREBASE_CONFIG, firebaseAppName)
+    return firebaseApp.initializeApp(config.FIREBASE_CONFIG, firebaseAppName)
   }
   return firebaseApp
 }

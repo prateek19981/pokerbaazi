@@ -5,7 +5,7 @@
  */
 
 import { Response } from './api-types'
-import { BASE_URL, SUPPORTED_API_CODE_MAX, SUPPORTED_API_CODE_MIN } from './config'
+import { SUPPORTED_API_CODE_MAX, SUPPORTED_API_CODE_MIN } from './config'
 import { OauthApiError } from './oauth-errors'
 import { SDK_API_UNKOWN_SERVER_ERROR, SDK_API_VERSION_NOT_SUPPORTED, SDK_ERROR_CODE } from './oauth-errors/err-codes'
 import { ajax, AjaxResponse } from 'rxjs/ajax'
@@ -13,6 +13,7 @@ import { from, Observable } from 'rxjs'
 import { map } from 'rxjs/operators'
 import { SendOtp } from './types/others/send-otp'
 import { getFirebaseAuthInstance } from './react-hooks/firebase-config'
+import { config } from '@config'
 
 /**
  *
@@ -83,7 +84,7 @@ export function sendOTP(request: SendOtp, isProtected = true): Observable<boolea
     // make the firebase anon token here
   }
   return ajax({
-    url: `${BASE_URL}${contextUrl}`,
+    url: `${config.AUTH_URL}${contextUrl}`,
     method: 'post',
     headers: {
       'Content-Type': 'application/json',

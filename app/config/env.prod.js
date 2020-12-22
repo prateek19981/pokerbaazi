@@ -40,4 +40,18 @@ module.exports = {
   NEW_ZONE: 'PokerGame',
   NEW_DEBUG: false,
 
+  // Firebase config, need to update with production config
+  FIREBASE_CONFIG: {
+    apiKey: "AIzaSyDUfKNKiwgAmnj5VNe1TBiT64heClStJsc",
+    authDomain: "pokerbaazi-qa.firebaseapp.com",
+    databaseURL: "https://pokerbaazi-qa.firebaseio.com",
+    projectId: "pokerbaazi-qa",
+    storageBucket: "pokerbaazi-qa.appspot.com",
+    messagingSenderId: "88513268070",
+    appId: "1:88513268070:web:5b440f66f7858f5753a0a7",
+    measurementId: "G-GLXN097XM7"
+  },
+
+  // New firebase authentication end point, need to update with production auth url
+  AUTH_URL: 'http://nextgenapi.alphabetabox.com',
 }

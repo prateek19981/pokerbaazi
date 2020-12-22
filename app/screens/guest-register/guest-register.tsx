@@ -94,7 +94,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Register'} showBackButton={Device.isExpo}/>
+      <ScreenHeader title={'Register'}/>
       <StatusBar barStyle={'light-content'} translucent={true}/>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}

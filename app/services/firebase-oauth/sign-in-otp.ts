@@ -4,7 +4,7 @@
  */
 
 import { Observable, of } from 'rxjs'
-import { BASE_URL, DEFAULT_MFA, SERVER_MFA_SUPPORT } from './config'
+import { DEFAULT_MFA, SERVER_MFA_SUPPORT } from './config'
 import { OauthApiError } from './oauth-errors'
 import { API_NOT_IMPLEMENTED } from './oauth-errors/err-codes'
 import { ajax } from 'rxjs/ajax'
@@ -13,6 +13,7 @@ import { makeFirebaseSession, sendOTP, validateAjaxResp } from './util'
 import { SignInOtp } from './types/sign-in/sign-in-otp'
 import { MfaChannels } from './types/others/mfa-helper'
 import { SignInOTPType } from './api-types'
+import { config } from '@config'
 
 /**
  * Starts the whole Process to sign in the user using the OTP
@@ -78,7 +79,7 @@ export function signInOtp(signInOtp: SignInOtp) {
   ) { throw new OauthApiError(API_NOT_IMPLEMENTED.errCode, `${API_NOT_IMPLEMENTED.errMessage}, Preliminary check`) }
 
   return ajax({
-    url: `${BASE_URL}/oauth/user/signin/otp`,
+    url: `${config.AUTH_URL}/oauth/user/signin/otp`,
     method: 'post',
     headers: {
       'Content-Type': 'application/json',

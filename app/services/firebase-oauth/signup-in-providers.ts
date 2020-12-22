@@ -6,7 +6,7 @@
 import { SignUpCredentials } from './types/sign-up/sign-up-credentials'
 import { Observable, of } from 'rxjs'
 import { signInMfaRequiredType, SignUpFlowTypes } from './api-types'
-import { BASE_URL, DEFAULT_MFA, SERVER_MFA_SUPPORT, SERVER_SIGNUP_MFA_REQUIRED } from './config'
+import { DEFAULT_MFA, SERVER_MFA_SUPPORT, SERVER_SIGNUP_MFA_REQUIRED } from './config'
 import { OauthApiError } from './oauth-errors'
 import { API_NOT_IMPLEMENTED, MFA_REQUIRED, SDK_API_UNKOWN_SERVER_ERROR } from './oauth-errors/err-codes'
 import { ajax } from 'rxjs/ajax'
@@ -15,6 +15,7 @@ import { makeFirebaseSession, sendOTP, validateAjaxResp } from './util'
 import { MfaChannels } from './types/others/mfa-helper'
 import { SignUpProviders } from './types/sign-up/sign-up-providers'
 import { SignInProviders } from './types/sign-in/sign-in-providers'
+import { config } from '@config'
 
 /**
  * Signs up  the user with the providers info.
@@ -52,7 +53,7 @@ export function signUpProviders(userInfo: SignUpProviders): Observable<SignUpFlo
   }
 
   return ajax({
-    url: `${BASE_URL}/oauth/user/signup/providers`,
+    url: `${config.AUTH_URL}/oauth/user/signup/providers`,
     method: 'post',
     headers: {
       'Content-Type': 'application/json',
@@ -121,7 +122,7 @@ export function signInProviders(creds: SignInProviders): Observable<SignUpFlowTy
   ) { throw new OauthApiError(API_NOT_IMPLEMENTED.errCode, API_NOT_IMPLEMENTED.errMessage) }
 
   return ajax({
-    url: `${BASE_URL}/oauth/user/signin/providers`,
+    url: `${config.AUTH_URL}/oauth/user/signin/providers`,
     method: 'post',
     headers: {
       'Content-Type': 'application/json',

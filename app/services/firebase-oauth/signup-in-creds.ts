@@ -7,7 +7,8 @@ import { catchError, map, mergeMap } from 'rxjs/operators'
 import { OauthApiError } from './oauth-errors'
 import { makeFirebaseSession, sendOTP, validateAjaxResp } from './util'
 import { API_NOT_IMPLEMENTED, MFA_REQUIRED, SDK_API_UNKOWN_SERVER_ERROR } from './oauth-errors/err-codes'
-import { BASE_URL, DEFAULT_MFA, SERVER_MFA_SUPPORT, SERVER_SIGNUP_MFA_REQUIRED } from './config'
+import { DEFAULT_MFA, SERVER_MFA_SUPPORT, SERVER_SIGNUP_MFA_REQUIRED } from './config'
+import { config } from '@config'
 
 /* ----
  * import the types
@@ -48,7 +49,7 @@ export function signInCreds(creds: SignInCredentials): Observable<SignUpFlowType
   }
 
   return ajax({
-    url: `${BASE_URL}/oauth/user/signin/creds`,
+    url: `${config.AUTH_URL}/oauth/user/signin/creds`,
     method: 'post',
     headers: {
       'Content-Type': 'application/json',
@@ -116,7 +117,7 @@ export function signUpCreds(userInfo: SignUpCredentials): Observable<SignUpFlowT
   ) { throw new OauthApiError(API_NOT_IMPLEMENTED.errCode, API_NOT_IMPLEMENTED.errMessage) }
 
   return ajax({
-    url: `${BASE_URL}/oauth/user/signup/creds`,
+    url: `${config.AUTH_URL}/oauth/user/signup/creds`,
     method: 'post',
     headers: {
       'Content-Type': 'application/json',
