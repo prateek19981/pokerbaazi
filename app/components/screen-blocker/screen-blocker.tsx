@@ -95,27 +95,23 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
       style={[styles.Container, { opacity: blockerFadeOpacity }]}
     >
 
-      <View style={styles.SubContainer} pointerEvents={'none'}>
-
-        <View style={styles.RowContainer}>
-          <Image style={styles.PokerBaaziImage} source={logoIcon}/>
-          <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
-        </View>
-
-        <ActivityIndicator
-          color={colors.palette.white}
-          size={'large'}
-        />
-
-        <TextInput
-          style={styles.MessageText}
-          ref={blockerMessageRef}
-          defaultValue={'Initializing...'}
-          editable={false}
-          underlineColorAndroid={null}
-        />
-
+      <View style={styles.RowContainer}>
+        <Image style={styles.PokerBaaziImage} source={logoIcon}/>
+        <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
       </View>
+
+      <ActivityIndicator
+        color={colors.palette.white}
+        size={'large'}
+      />
+
+      <TextInput
+        style={styles.MessageText}
+        ref={blockerMessageRef}
+        defaultValue={'Initializing...'}
+        editable={false}
+        underlineColorAndroid={null}
+      />
 
     </Animated.View>
   )

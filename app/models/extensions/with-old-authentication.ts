@@ -106,7 +106,7 @@ export const withOldAuthentication = (self) => {
 
               // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
               // What about using REST API for the same?
-              yield self.env.lobbyConnector.connect()
+              yield self.env.lobbyConnector.connect() // This connect is causing additional checks at connector level, maybe verify session from REST API
 
             } catch (err) {
               self.env.lobbyConnector && self.env.lobbyConnector.disconnect()

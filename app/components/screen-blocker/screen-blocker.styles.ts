@@ -56,15 +56,6 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.medium,
     color: colors.palette.white,
-  } as TextStyle,
-
-  SubContainer: {
-    flex: 1,
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 20,
-    elevation: 10,
-  } as ViewStyle,
+  } as TextStyle
 
 })
