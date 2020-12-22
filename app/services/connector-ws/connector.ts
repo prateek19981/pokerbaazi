@@ -94,40 +94,6 @@ export interface SessionData {
   USERNAME: string
 }
 
-// FIXME: Remove below animationEvents.
-
-export const animationEvents = [
-  'showStaticBackCards',
-  'staticTableCards',
-  'tableChips',
-  'seatInfo',
-  'potInfo',
-  'showSpinner',
-  'tableInitData',
-  'collectTableChips',
-  'dealCards',
-  'stopSpinner',
-  'betChips',
-  'advancePlayerAction',
-  'lastUserTurnDetails',
-  'playerStateChange',
-  'resetGameTable',
-  'roundStop',
-  'showChatMessage',
-  'showSmiley',
-  'showRit',
-  'showStraddle',
-  'winnerBalance',
-  'winnerInfo',
-  'autoMuckCards',
-  'leaveSeat',
-  'revealCards',
-  'userJoinGame',
-  'openCards',
-  'showRebuy',
-  'flipCardAction',
-]
-
 export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   readonly _config: ConnectorConfig
@@ -157,15 +123,17 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   protected socketOpen(url, params): SocketClient {
     return new Promise((resolve, reject) => {
-      if (!this._socket || !this._socket.connected) {
+
+      if (!this._socket) {
+
         const ED = require('expo-device')
         const UA = [
-          `${ED.modelName} `,
-          `${ED.manufacturer} `,
-          `${ED.brand} (`,
-          `${ED.osName} `,
-          `${ED.osVersion}; Build/`,
-          `${ED.osBuildId};)`,
+            `${ED.modelName} `,
+            `${ED.manufacturer} `,
+            `${ED.brand} (`,
+            `${ED.osName} `,
+            `${ED.osVersion}; Build/`,
+            `${ED.osBuildId};)`,
         ]
 
         const socket = SocketClient.connect(url, {
@@ -175,6 +143,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         })
 
         this._socket = socket
+
         socket.on('connect', data => { this.emit('connected', data); resolve(socket) })
         socket.on('connect_error', data => { this.emit('connect_error', data); reject(data) })
         socket.on('reconnect_attempt', data => this.emit('reconnect_attempt', data))
@@ -186,6 +155,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
       } else {
         resolve(this._socket)
       }
+
     })
   }
 
@@ -430,6 +400,10 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   public disconnect() {
     this._socket && this._socket.disconnect()
+    // this._socket = null
+  }
+
+  public destroy() {
     this._socket = null
   }
 
