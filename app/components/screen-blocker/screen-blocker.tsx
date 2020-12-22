@@ -22,7 +22,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
     return new Promise((resolve, reject) => {
       !!onOpen && onOpen()
-
+      console.log(JSON.stringify({ duration }), blockerFadeOpacity)
       blockerMessageRef.current.setNativeProps({ text: message })
       blockerContainerRef.current.setNativeProps({ display: 'flex' })
 

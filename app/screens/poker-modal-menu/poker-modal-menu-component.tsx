@@ -22,16 +22,13 @@ const InitialStepAwayItems = {
   sitOutAll: { title: 'Sitout All Tables', type: 4 },
 }
 
-interface PokerModalMenuComponentProps {
-  exitTableHandler: () => void
-}
+interface PokerModalMenuComponentProps {}
 
 const isOFC = false
 
 export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
-  const { exitTableHandler } = props
   const authDetails = store.AuthDetails
   const table = store.PokerTables.activeTable
   const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
@@ -157,6 +154,20 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
   const updateStepAwayData = async (type: number, sitOut: boolean) => {
     await table.c.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
+  }
+  const exitTableHandler = async () => {
+    store.PokerTables.activeTable.setExitInProgress(true)
+    store.PokerTables.setShowPokerMenu(false)
+
+    // Precalculate nextActiveTable, which is a
+    // table that will automatically activate after
+    // exiting currently active table.
+    const nextActiveTable = store.PokerTables.getNextActiveTable(store.PokerTables.activeTable)
+
+    // Navigate!
+    nextActiveTable
+      ? navigation.navigate(nextActiveTable.id, { disableAnimation: true })
+      : navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   }
 
   useEffect(() => {

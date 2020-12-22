@@ -77,17 +77,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleJoinTable = useCallback(async () => {
-    store.PokerTables.setJoinSimilarPending(true)
+    store.PokerTables.setJoinSimilarInProgress(true)
     const table = await store.PokerTables.joinTable()
     if (!table) {
       Alert.alert('Information', 'No similar table found!', [{
-        onPress: () => store.PokerTables.setJoinSimilarPending(false)
+        onPress: () => store.PokerTables.setJoinSimilarInProgress(false)
       }])
     } else {
-      store.PokerTables.setJoinSimilarPending(false)
+      await blockerRef.current.show(200, 'Joining a table...')
+      store.PokerTables.setJoinSimilarInProgress(false)
       store.PokerTables.setActiveTable(table)
-      blockerRef.current.show(200, 'Joining a table...')
-      requestAnimationFrame(() => navigation.navigate(table.id))
+      navigation.navigate(table.id, { disableAnimation: true })
     }
   }, [])
 
@@ -153,7 +153,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           blockerRef.current.show(200, 'Cannot connect...')
         } else if (store.PokerTables.isReconnecting) {
           blockerRef.current.show(200, 'Reconnecting...')
-        } else {
+        } else if (!store.PokerTables.isJoinSimilarInProgress) {
           blockerRef.current.show(0, 'Initializing...')
         }
 

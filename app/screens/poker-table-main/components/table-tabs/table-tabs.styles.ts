@@ -114,8 +114,10 @@ export const styles = StyleSheet.create({
 
   LoaderBlockStyle: {
     backgroundColor: colors.palette.white,
-    height: 12,
-    width: 6,
+  } as ViewStyle,
+
+  LoaderBorderStyle: {
+    borderColor: colors.palette.white,
     marginTop: 5
   } as ViewStyle,
 

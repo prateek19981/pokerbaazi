@@ -6,10 +6,14 @@ export const styles = StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
+  BorderStyle: {
+    marginHorizontal: 1.5,
+    borderWidth: 1,
+  } as ViewStyle,
+
   BlockStyle: {
-    height: 20,
-    width: 10,
+    height: 15,
+    width: 5,
     backgroundColor: colors.palette.black,
-    marginHorizontal: 2.5,
   } as ViewStyle
 })

@@ -104,8 +104,8 @@ const pokerTableMainActions = (self) => ({
   setTransitionComplete: (value: boolean) => {
     if (self.isTransitionComplete !== value) self.isTransitionComplete = value
   },
-  setJoinSimilarPending: (value: boolean) => {
-    if (self.joinSimilarPending !== value) self.joinSimilarPending = value
+  setJoinSimilarInProgress: (value: boolean) => {
+    if (self.isJoinSimilarInProgress !== value) self.isJoinSimilarInProgress = value
   },
 
 })
@@ -202,7 +202,7 @@ const pokerTableMainProps = {
 
 const pokerTableMainInstances = self => ({
   isTransitionComplete: false,
-  joinSimilarPending: false
+  isJoinSimilarInProgress: false
 })
 
 const pokerTableModalProps = {

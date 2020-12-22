@@ -21,6 +21,7 @@ interface InfoButtonProps {
   count?: number
   duration?: number,
   blockStyle?: ViewStyle
+  borderStyle?: ViewStyle
 }
 
 export const Loader: FunctionComponent<InfoButtonProps> = (props) => {
@@ -30,6 +31,7 @@ export const Loader: FunctionComponent<InfoButtonProps> = (props) => {
     count = 5,
     duration = 1000,
     blockStyle,
+    borderStyle,
   } = props
 
   const clock = useRef(new Clock()).current
@@ -77,13 +79,18 @@ export const Loader: FunctionComponent<InfoButtonProps> = (props) => {
       />
       {
         new Array(count).fill(0).map((_, i) => {
-          const interpolationConfig = { inputRange: [i - 3, i - 2, i + 1, i + 2], outputRange: [0, 0, 1, 1] }
-          const opacity = state.position.interpolate(interpolationConfig)
+          const blockOpacityInterpolationConfig = { inputRange: [i - 1, i, i + 1, i + 2], outputRange: [0, 1, 0.2, 0.2] }
+          const borderOpacityInterpolationConfig = { inputRange: [i - 1, i, i + 1, i + 2], outputRange: [0, 1, 1, 1] }
+          const scaleInterpolationConfig = { inputRange: [i - 1, i, i + 1, i + 2], outputRange: [1, 1, 0.7, 0.7] }
 
-          return (<Reanimated.View
-            key={`item-${i}`}
-            style={[styles.BlockStyle, blockStyle, { opacity }]}
-          />)
+          const blockOpacity = state.position.interpolate(blockOpacityInterpolationConfig)
+          const borderOpacity = state.position.interpolate(borderOpacityInterpolationConfig)
+          const scaleY = state.position.interpolate(scaleInterpolationConfig)
+
+          return (
+            <Reanimated.View key={`item-${i}`} style={[styles.BorderStyle, borderStyle, { transform: [{ scaleY }], opacity: borderOpacity }]}>
+              <Reanimated.View style={[styles.BlockStyle, blockStyle, { opacity: blockOpacity }]} />
+            </Reanimated.View>)
         })
       }
 

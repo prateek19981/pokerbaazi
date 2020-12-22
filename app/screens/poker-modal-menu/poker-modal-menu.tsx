@@ -25,42 +25,11 @@ interface PokerModalMenuProps {}
 export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
-  const closingTable = useRef(false)
 
-  const exitTableHandler = async () => {
-    closingTable.current = true
-    store.PokerTables.activeTable.setExitInProgress(true)
-    store.PokerTables.setShowPokerMenu(false)
-  }
-
-  const onModalClosing = async () => {
-    // This requestAnimationFrame is required to
-    // prevent button from getting stuck.
-    store.PokerTables.setShowPokerMenu(false)
-    if (closingTable.current) {
-      closingTable.current = false
-      requestAnimationFrame(() => {
-        const activeTable = store.PokerTables.activeTable
-
-        // Precalculate nextActiveTable, which is a
-        // table that will automatically activate after
-        // exiting currently active table.
-        const nextActiveTable = store.PokerTables.getNextActiveTable(activeTable)
-
-        // Navigate!
-        nextActiveTable
-          ? navigation.navigate(nextActiveTable.id, { disableAnimation: true })
-          : navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
-
-        // This requestAnimationFrame is required to
-        // let InteractionManager catch up with animations
-        // that's just started.
-        requestAnimationFrame(() => {
-          InteractionManager.runAfterInteractions(async () => {
-            await store.PokerTables.exitTable(activeTable, true)
-          })
-        })
-      })
+  const onModalHide = async () => {
+    const tableToExit = store.PokerTables.openTables.find(table => table.exitInProgress)
+    if (tableToExit) {
+      await store.PokerTables.exitTable(tableToExit, true)
     }
   }
 
@@ -68,7 +37,7 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
     <SwipeModal
       isVisible={store.PokerTables.showPokerMenu.isVisible}
       onBackdropPress={() => store.PokerTables.setShowPokerMenu(false)}
-      onModalClosing={onModalClosing}
+      onModalHide={onModalHide}
       slideDirection={'left'}
       showHeader={false}
       animationOffset={-200}
@@ -76,7 +45,7 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
       containerStyle={styles.PokerMenu}
       animatedContainerStyle={styles.PokerMenu}
     >
-      <PokerModalMenuComponent exitTableHandler={exitTableHandler}/>
+      <PokerModalMenuComponent/>
     </SwipeModal>
   )
 })

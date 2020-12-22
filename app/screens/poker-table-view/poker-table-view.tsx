@@ -82,12 +82,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useEffect(() => {
-    if (table.isReady && table.isActive) {
+    if (table.isReady && table.isActive && !store.PokerTables.isTableExitInProgress) {
       console.log(Date.now(), 'Executing event queue, table.roomId: ', table.roomId)
       table.executeEventQueue(false)
     }
 
-  }, [table.isReady, table.isActive])
+  }, [table.isReady, table.isActive, store.PokerTables.isTableExitInProgress])
 
   useEffect(() => {
 
@@ -170,13 +170,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     if (table.blocksReady) {
-      if (store.PokerTables.isTableExitInProgress) {
-        blocks.hideBlocks(0)
+      if (store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress) {
+        blocks.hideBlocks()
       } else {
         blocks.showBlocks()
       }
     }
-  }, [store.PokerTables.isTableExitInProgress, table.blocksReady])
+  }, [store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress, table.blocksReady])
 
   return (
     <View style={styles.Container}>

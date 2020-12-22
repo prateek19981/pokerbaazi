@@ -42,6 +42,7 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   const tabAnimatedValue = useRef(new Value(state.routes.length)).current
   const exclamationOpacity = useRef(tabs.map(_ => new Value(0))).current
   const tableTabTimers = store.PokerTables.openTables.map(table => table.tableTabTimer)
+  const enabledTablesCount = store.PokerTables.openTables.filter(table => !table.exitInProgress).length
 
   const updateTabStatus = useCallback(
     ([value]) => {
@@ -81,19 +82,18 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   }, [tableTabTimers])
 
   useEffect(() => {
-    const enabledTablesCount = store.PokerTables.openTables.map(table => !table.exitInProgress).length
     if (screensCount.current !== enabledTablesCount) {
       screensCount.current = enabledTablesCount
       timing(
         tabAnimatedValue,
         {
           toValue: enabledTablesCount,
-          duration: tabAnimationDuration,
+          duration: store.PokerTables.isTableExitInProgress ? 0 : tabAnimationDuration,
           easing: Easing.linear
         },
       ).start()
     }
-  }, [state])
+  }, [state, enabledTablesCount])
 
   const precision = 0.001
 
@@ -213,10 +213,10 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
         ]}
       >
         {
-          store.PokerTables.joinSimilarPending || store.PokerTables.openTables.length === maximumTabs
+          store.PokerTables.isJoinSimilarInProgress || enabledTablesCount === maximumTabs
             ? <View style={styles.Button}>
               <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
-              <Loader blockStyle={styles.LoaderBlockStyle} count={4}/>
+              <Loader blockStyle={styles.LoaderBlockStyle} borderStyle={styles.LoaderBorderStyle} count={5}/>
             </View>
             : <TouchableOpacity style={styles.Button} onPress={handleJoinSimilarTable}>
               <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
