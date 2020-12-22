@@ -31,9 +31,9 @@ export const withNewAuthentication = (self) => {
             self.env.loginApi.setup()
             const gameTokenResponse = yield self.env.loginApi.getGameToken(firebaseIdToken, gameUserId)
 
-            if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.data?.gameAuthToken) {
+            if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.data?.['game_auth_token']) {
 
-              const { data: { gameAuthToken } } = gameTokenResponse
+              const gameAuthToken = gameTokenResponse?.data?.['game_auth_token']
 
               const lobbyConnector = self.env.getLobbyConnector({ SESSION_ID: gameAuthToken, USER_ID: Number(gameUserId) })
 
