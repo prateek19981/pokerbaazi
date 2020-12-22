@@ -114,13 +114,13 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Login Using Password'}/>
+      <ScreenHeader title={'Login'}/>
       <StatusBar barStyle={'light-content'} translucent={true}/>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.CardWrapper}>
             <BetterInput
-              placeholder={'Username/Email Address'}
+              placeholder={'Username or Email'}
               keyboardType={'email-address'}
               value={emailUsername}
               returnKeyType={'next'}
@@ -149,7 +149,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
             </View>
             <View style={styles.LoginButtonWrapperContainer}>
               <Button
-                title="NEXT"
+                title="SUBMIT"
                 type="solid"
                 raised={true}
                 disabled={!emailUsername || !password || isLoading || isLoadingOldAuthentication}
