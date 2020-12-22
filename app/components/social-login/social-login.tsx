@@ -1,11 +1,9 @@
 import * as React from 'react'
-import { useEffect, useState } from 'react'
-import { View } from 'react-native'
-import FacebookIcon from './assets/facebook-logo.svg'
-import GoogleIcon from './assets/google-logo.svg'
+import { useCallback, useEffect, useState } from 'react'
+import { Alert, View } from 'react-native'
 import auth from '@react-native-firebase/auth'
 
-import { styles } from './base-provider.styles'
+import { styles } from './social-login.styles'
 import { Button } from 'react-native-elements'
 import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
@@ -14,23 +12,24 @@ import { getFirebaseAuthInstance } from '../../services/firebase-oauth/react-hoo
 import { GoogleSignin } from '@react-native-community/google-signin'
 import { LoginManager, AccessToken } from 'react-native-fbsdk'
 import { config } from '@config'
+import { Device } from '@utils'
 
-const BUTTON_ACTIVE_OPACITY = 0.6
-const MAX_LENGTH = 10
+import FacebookIcon from './assets/facebook-logo.svg'
+import GoogleIcon from './assets/google-logo.svg'
 
-export interface LoginProviderProps {
+export interface SocialLoginProps {
   onProcess: Function,
   isLoadingFacebook: boolean,
   isLoadingGoogle: boolean,
 }
 
-export const BaseProviderBare: React.FunctionComponent<LoginProviderProps> = (props) => {
+export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) => {
   const rootStore = useStores()
   const [isLoadingFacebook, setIsLoadingFacebook] = useState(false)
   const [isLoadingGoogle, setIsLoadingGoogle] = useState(false)
   const { addSnackbar } = rootStore.ToasterStore
 
-  const attachAuthListener = async () => {
+  const getUserInfo = async () => {
     return new Promise((resolve, reject) => {
       const unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
         unsubscribe()
@@ -38,74 +37,60 @@ export const BaseProviderBare: React.FunctionComponent<LoginProviderProps> = (pr
           const idToken = await firebaseUser.getIdToken()
           resolve({ idToken, firebaseUser })
         } else {
-          reject(new Error("User not found"))
+          reject(new Error('User not found'))
         }
       })
     })
   }
 
-  const signInWithFacebook = async () => {
-    setIsLoadingFacebook(true)
+  const signInWithFacebook = useCallback(async () => {
+
+    if (Device.isExpo) return Alert.alert('Social login only works in bare build')
+
     try {
-      // Attempt login with permissions
-      const result = await LoginManager.logInWithPermissions(['public_profile', 'email'])
-
-      if (result.isCancelled) {
-        setIsLoadingFacebook(false)
-        addSnackbar('Authentication failed. Please try again', SnackbarStatus.ERROR, true, SnackbarDuration)
-        return
-      }
-
-      // Once signed in, get the users AccesToken
-      const accessTokenData = await AccessToken.getCurrentAccessToken()
-
-      if (!accessTokenData) {
-        setIsLoadingFacebook(false)
-        addSnackbar('Authentication failed. Please try again', SnackbarStatus.ERROR, true, SnackbarDuration)
-        return
-      }
-
-      // Create a Firebase credential with the AccessToken
-      const facebookCredential = auth.FacebookAuthProvider.credential(accessTokenData.accessToken)
-
-      // Sign-in the user with the credential
+      setIsLoadingFacebook(true)
+      const { isCancelled } = await LoginManager.logInWithPermissions(['public_profile', 'email'])
+      if (isCancelled) throw new Error('User authentication failed')
+      const { accessToken } = await AccessToken.getCurrentAccessToken()
+      if (!accessToken) throw new Error('User authentication failed')
+      const facebookCredential = auth.FacebookAuthProvider.credential(accessToken)
       await auth().signInWithCredential(facebookCredential)
-
-      const response: any = await attachAuthListener()
-      setIsLoadingFacebook(false)
-      props.onProcess(response.idToken, 'facebook', response.firebaseUser)
+      const userInfo: any = await getUserInfo()
+      props.onProcess(userInfo.idToken, 'facebook', userInfo.firebaseUser)
     } catch (error) {
-      setIsLoadingFacebook(false)
-      addSnackbar('Authentication failed. Please try again', SnackbarStatus.ERROR, true, SnackbarDuration)
+      addSnackbar('Social login failed: ', SnackbarStatus.ERROR, true, SnackbarDuration)
       console.error('Error while signin using google', error)
+    } finally {
+      setIsLoadingFacebook(false)
     }
-  }
 
-  const signInWithGoogle = async () => {
+  }, [])
+
+  const signInWithGoogle = useCallback(async () => {
+
+    if (Device.isExpo) return Alert.alert('Social login only works in bare build')
+
     try {
       setIsLoadingGoogle(true)
-      GoogleSignin.configure({
-        webClientId: config.GOOGLE_WEB_CLIENT_ID,
-        offlineAccess: true,
-      })
-      // Get the users ID token
+      GoogleSignin.configure() // GoogleSignin.configure({ webClientId: config.GOOGLE_WEB_CLIENT_ID, offlineAccess: true })
       const { idToken } = await GoogleSignin.signIn()
-      // Create a Google credential with the token
+      if (!idToken) throw new Error('User authentication failed')
       const googleCredential = auth.GoogleAuthProvider.credential(idToken)
-      // Sign-in the user with the credential
       await auth().signInWithCredential(googleCredential)
-      const response: any = await attachAuthListener()
-      setIsLoadingGoogle(false)
-      props.onProcess(response.idToken, 'google', response.firebaseUser)
+      const userInfo: any = await getUserInfo()
+      props.onProcess(userInfo.idToken, 'google', userInfo.firebaseUser)
     } catch (error) {
-      setIsLoadingGoogle(false)
-      addSnackbar('Authentication failed. Please try again', SnackbarStatus.ERROR, true, SnackbarDuration)
+      addSnackbar('Social login failed: ', SnackbarStatus.ERROR, true, SnackbarDuration)
       console.error('Error while signin using google', error)
+    } finally {
+      setIsLoadingGoogle(false)
     }
-  }
+
+  }, [])
 
   return (
     <View style={styles.LoginButtonContainer}>
+
       <Button
         title="Facebook"
         type="solid"
@@ -117,12 +102,9 @@ export const BaseProviderBare: React.FunctionComponent<LoginProviderProps> = (pr
         disabled={isLoadingFacebook || props.isLoadingFacebook}
         loading={isLoadingFacebook || props.isLoadingFacebook}
         loadingProps={{ color: colors.palette.darkGrey }}
-        icon={
-          <View style={styles.SocialLoginButtonIcon}>
-            <FacebookIcon />
-          </View>
-        }
+        icon={<View style={styles.SocialLoginButtonIcon}><FacebookIcon /></View>}
       />
+
       <Button
         title="Google"
         type="solid"
@@ -134,12 +116,9 @@ export const BaseProviderBare: React.FunctionComponent<LoginProviderProps> = (pr
         disabled={isLoadingGoogle || props.isLoadingGoogle}
         loading={isLoadingGoogle || props.isLoadingGoogle}
         loadingProps={{ color: colors.palette.darkGrey }}
-        icon={
-          <View style={styles.SocialLoginButtonIcon}>
-            <GoogleIcon />
-          </View>
-        }
+        icon={<View style={styles.SocialLoginButtonIcon}><GoogleIcon /></View>}
       />
+
     </View>
   )
 }

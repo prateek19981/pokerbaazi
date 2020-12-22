@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useSignInProvider } from '../../services/firebase-oauth/react-hooks'
 import { USER_NOT_FOUND } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { FlowType, getMessage, getSignInParams, MfaType } from '@utils'
-import { BaseProvider } from '../../components/base-providers'
+import { SocialLogin } from '../../components/social-login/social-login'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const MAX_LENGTH = 10
@@ -79,7 +79,7 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
   }
 
   return (
-    <BaseProvider onProcess={signIn}
+    <SocialLogin onProcess={signIn}
       isLoadingGoogle={provider === 'google' && isLoading}
       isLoadingFacebook={provider === 'facebook' && isLoading}
     />
