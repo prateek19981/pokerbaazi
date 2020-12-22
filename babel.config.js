@@ -13,11 +13,9 @@ module.exports = api => {
     '@utils': './app/utils',
   }
 
-  // This is how we know metro isn't running from under XCode.
-  // In other word, if CONFIGURATION environment variable was
-  // set, we are running from under XCode. So, disabling stubs.
-  //
-  if (!process.env.CONFIGURATION) {
+  // FIXME: Should detect expo, no matter how it's been started.
+  // if (!process.env.CONFIGURATION) {
+  if (process.env.BABEL_ENV === 'development') {
     aliases['react-native-branch'] = './typings/react-native-branch.d.ts'
     aliases['react-native-push-notification'] = './typings/push-notification.d.ts'
     aliases['@react-native-community/push-notification-ios'] = './typings/push-notification-ios.d.ts'
