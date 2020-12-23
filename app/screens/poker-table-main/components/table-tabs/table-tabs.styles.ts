@@ -40,6 +40,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     right: 0,
   },
+  JoinSimilarSubContainer: {
+    position: 'absolute',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 
   PokerTableTabsButtonImage: {
     position: 'absolute',

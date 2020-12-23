@@ -724,7 +724,12 @@ const pokerTableEventQueue = (self) => ({
         self.executeEventQueue(true)
       }
 
-      if ((!self.isReady || !self.isActive) && event !== 'table-reset') {
+      if ((
+        !self.isReady ||
+        !self.isActive ||
+        self.rootStore.PokerTables.isTableExitInProgress ||
+        self.rootStore.PokerTables.isJoinSimilarInProgress
+      ) && event !== 'table-reset') {
         // console.log(`RoomId: ${self.roomId} - ${event} - QUEUE`, self.isReady, self.isActive)
         self.addEventToQueue(event, params)
       } else {

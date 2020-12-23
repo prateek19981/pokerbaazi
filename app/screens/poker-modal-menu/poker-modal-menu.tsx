@@ -27,7 +27,19 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
   const store = useStores()
 
   const onModalHide = async () => {
-    const tableToExit = store.PokerTables.openTables.find(table => table.exitInProgress)
+
+    const tableToExit = store.PokerTables.activeTable
+
+    // Precalculate nextActiveTable, which is a
+    // table that will automatically activate after
+    // exiting currently active table.
+    const nextActiveTable = store.PokerTables.getNextActiveTable(tableToExit)
+
+    // Navigate!
+    nextActiveTable
+      ? navigation.navigate(nextActiveTable.id, { disableAnimation: true })
+      : navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
+
     if (tableToExit) {
       await store.PokerTables.exitTable(tableToExit, true)
     }

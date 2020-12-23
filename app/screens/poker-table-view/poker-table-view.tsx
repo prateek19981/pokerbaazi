@@ -82,14 +82,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useEffect(() => {
-    if (table.isReady && table.isActive && !store.PokerTables.isTableExitInProgress) {
-      console.log(Date.now(), 'Executing event queue, table.roomId: ', table.roomId)
-      table.executeEventQueue(false)
-    }
-
-  }, [table.isReady, table.isActive, store.PokerTables.isTableExitInProgress])
-
-  useEffect(() => {
 
     // Do nothing if minimized
     if (store.isAppMinimized)
@@ -159,24 +151,20 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         table.setHideBlocker(true)
 
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
-
-        blocks.showBlocks() // Animation
-
+        if (store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress) {
+          await blocks.hideBlocks()
+        } else {
+          await blocks.showBlocks()
+          if (table.isReady && table.isActive) {
+            console.log(Date.now(), 'Executing event queue, table.roomId: ', table.roomId)
+            table.executeEventQueue(false)
+          }
+        }
       }
 
     })()
 
-  }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.blocksReady])
-
-  useEffect(() => {
-    if (table.blocksReady) {
-      if (store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress) {
-        blocks.hideBlocks()
-      } else {
-        blocks.showBlocks()
-      }
-    }
-  }, [store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress, table.blocksReady])
+  }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.blocksReady, table.isReady, table.isActive, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
 
   return (
     <View style={styles.Container}>

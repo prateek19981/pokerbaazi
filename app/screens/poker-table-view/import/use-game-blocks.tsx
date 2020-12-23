@@ -57,19 +57,23 @@ export const useGameBlocks = (table, points) => {
   }, [table])
 
   const showBlocks = (duration = FADE_DURATION) => {
-    Animated.timing(opacity, {
-      toValue: 1,
-      duration: duration,
-      useNativeDriver: true,
-    }).start()
+    return new Promise((resolve, reject) => {
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: duration,
+        useNativeDriver: true,
+      }).start(resolve)
+    })
   }
 
   const hideBlocks = (duration = FADE_DURATION) => {
-    Animated.timing(opacity, {
-      toValue: 0,
-      duration: duration,
-      useNativeDriver: true,
-    }).start()
+    return new Promise((resolve, reject) => {
+      Animated.timing(opacity, {
+        toValue: 0,
+        duration: duration,
+        useNativeDriver: true,
+      }).start(resolve)
+    })
   }
 
   const cachedBlocks = useMemo(() => {

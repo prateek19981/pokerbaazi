@@ -79,17 +79,15 @@ export const Loader: FunctionComponent<InfoButtonProps> = (props) => {
       />
       {
         new Array(count).fill(0).map((_, i) => {
-          const blockOpacityInterpolationConfig = { inputRange: [i - 1, i, i + 1, i + 2], outputRange: [0, 1, 0.2, 0.2] }
-          const borderOpacityInterpolationConfig = { inputRange: [i - 1, i, i + 1, i + 2], outputRange: [0, 1, 1, 1] }
+          const opacityInterpolationConfig = { inputRange: [i - 1, i, i + 1, i + 2], outputRange: [0, 1, 0.2, 0.2] }
           const scaleInterpolationConfig = { inputRange: [i - 1, i, i + 1, i + 2], outputRange: [1, 1, 0.7, 0.7] }
 
-          const blockOpacity = state.position.interpolate(blockOpacityInterpolationConfig)
-          const borderOpacity = state.position.interpolate(borderOpacityInterpolationConfig)
+          const opacity = state.position.interpolate(opacityInterpolationConfig)
           const scaleY = state.position.interpolate(scaleInterpolationConfig)
 
           return (
-            <Reanimated.View key={`item-${i}`} style={[styles.BorderStyle, borderStyle, { transform: [{ scaleY }], opacity: borderOpacity }]}>
-              <Reanimated.View style={[styles.BlockStyle, blockStyle, { opacity: blockOpacity }]} />
+            <Reanimated.View key={`item-${i}`} style={[styles.BorderStyle, borderStyle, { transform: [{ scaleY }] }]}>
+              <Reanimated.View style={[styles.BlockStyle, blockStyle, { opacity }]} />
             </Reanimated.View>)
         })
       }

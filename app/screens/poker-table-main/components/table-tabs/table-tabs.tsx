@@ -39,10 +39,13 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   const store = useStores()
   const tabs = new Array(maximumTabs || state.routes.length).fill(0)
   const screensCount = useRef(0)
-  const tabAnimatedValue = useRef(new Value(state.routes.length)).current
-  const exclamationOpacity = useRef(tabs.map(_ => new Value(0))).current
+
   const tableTabTimers = store.PokerTables.openTables.map(table => table.tableTabTimer)
   const enabledTablesCount = store.PokerTables.openTables.filter(table => !table.exitInProgress).length
+
+  const tabAnimatedValue = useRef(new Value(state.routes.length)).current
+  const exclamationOpacity = useRef(tabs.map(_ => new Value(0))).current
+  const loaderOpacity = useRef(new Value(0)).current
 
   const updateTabStatus = useCallback(
     ([value]) => {
@@ -94,6 +97,17 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
       ).start()
     }
   }, [state, enabledTablesCount])
+
+  useEffect(() => {
+    timing(
+      loaderOpacity,
+      {
+        toValue: (store.PokerTables.isJoinSimilarInProgress || enabledTablesCount === maximumTabs) ? 1 : 0,
+        duration: 200,
+        easing: Easing.linear
+      },
+    ).start()
+  }, [store.PokerTables.isJoinSimilarInProgress, enabledTablesCount])
 
   const precision = 0.001
 
@@ -212,18 +226,19 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           },
         ]}
       >
-        {
-          store.PokerTables.isJoinSimilarInProgress || enabledTablesCount === maximumTabs
-            ? <View style={styles.Button}>
+        <TouchableOpacity activeOpacity={1} style={styles.Button} onPress={handleJoinSimilarTable} disabled={store.PokerTables.isJoinSimilarInProgress || enabledTablesCount === maximumTabs}>
+          <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
+          <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.8, 1], outputRange: [1, 0, 0] }) }]}>
+            <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
+            <Text style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</Text>
+          </Reanimated.View>
+          <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 0, 1] }) }]}>
+            <View style={styles.Button}>
               <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
               <Loader blockStyle={styles.LoaderBlockStyle} borderStyle={styles.LoaderBorderStyle} count={5}/>
             </View>
-            : <TouchableOpacity style={styles.Button} onPress={handleJoinSimilarTable}>
-              <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
-              <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
-              <Text style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</Text>
-            </TouchableOpacity>
-        }
+          </Reanimated.View>
+        </TouchableOpacity>
       </Reanimated.View>
 
     </View>

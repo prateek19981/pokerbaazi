@@ -158,16 +158,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const exitTableHandler = async () => {
     store.PokerTables.activeTable.setExitInProgress(true)
     store.PokerTables.setShowPokerMenu(false)
-
-    // Precalculate nextActiveTable, which is a
-    // table that will automatically activate after
-    // exiting currently active table.
-    const nextActiveTable = store.PokerTables.getNextActiveTable(store.PokerTables.activeTable)
-
-    // Navigate!
-    nextActiveTable
-      ? navigation.navigate(nextActiveTable.id, { disableAnimation: true })
-      : navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   }
 
   useEffect(() => {
