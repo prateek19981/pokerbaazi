@@ -13,6 +13,7 @@ const {
 } = Animated
 
 function CardTurn({
+  cardRef,
   height,
   width,
   translateZValue = 1,
@@ -78,6 +79,7 @@ function CardTurn({
 
       <Animated.View style={[styles.face, { transform: backTransform }]}>
         <IconCard
+          ref={cardRef}
           style={size}
           {...props}
         />

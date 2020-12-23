@@ -43,14 +43,14 @@ export const styles = StyleSheet.create({
     aspectRatio: cardWidth / cardHeight,
     backgroundColor: colors.palette.white,
     borderRadius: 5 * Device.tableScale,
-    elevation: 5,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 7,
     },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
+    shadowOpacity: 0.43,
+    shadowRadius: 9.51,
+    elevation: 15,
   } as ViewStyle,
 
 })

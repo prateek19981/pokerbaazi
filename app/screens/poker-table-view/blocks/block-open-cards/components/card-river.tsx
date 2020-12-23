@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useMemo, useImperativeHandle, useRef, useCallback } from 'react'
 import { Animated, View } from 'react-native'
 
 import { getTransXValue, getY, translateZ } from '@utils'
@@ -33,6 +33,7 @@ function CardRiver({
   animatedValue = new Value(0),
   shadow,
   style,
+  cardRef,
   ...props
 }: CardProps) {
   // all animation should have values from 0 until 1
@@ -210,6 +211,17 @@ function CardRiver({
     }
   }, [_animatedValue, perspective, sideWidth.large, sideWidth.small, translateZValue])
 
+
+  const refs = useRef([]).current
+
+  const setIcon = useCallback(icon => {
+    refs.forEach((ref) => {
+      ref.setIcon(icon)
+    })
+  }, [])
+
+  useImperativeHandle(cardRef, () => ({ setIcon }))
+
   return (
     <Animated.View
       style={[
@@ -254,6 +266,7 @@ function CardRiver({
         ]}>
         <IconCard
           style={size}
+          ref={(ref) => refs.push(ref)}
           {...props}
         />
         <ShadowInside
@@ -288,6 +301,7 @@ function CardRiver({
           { transform: faceSmallTransform },
         ]}>
         <IconCard
+          ref={(ref) => refs.push(ref)}
           style={size}
           {...props}
         />

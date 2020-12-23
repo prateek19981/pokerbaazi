@@ -15,5 +15,6 @@ export interface CardProps extends CardViewProps {
   animatedValue: Animated.Value | Animated.AnimatedInterpolation,
   style: ViewStyle | Record<string, any>,
   shadow: ViewStyle | Record<string, any>,
-  type: CardType
+  type: CardType,
+  cardRef: any
 }

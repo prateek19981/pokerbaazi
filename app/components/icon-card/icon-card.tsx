@@ -1,5 +1,5 @@
 import React, { forwardRef, useMemo, useRef, useCallback, useImperativeHandle } from 'react'
-import { Animated, Easing, View } from 'react-native'
+import { Animated, Image, Easing, View } from 'react-native'
 
 import { isNumber } from '@utils'
 import { IconCardProps } from './icon-card.props'
@@ -14,6 +14,7 @@ const getIcon = (deck, card) => {
 export const IconCard = forwardRef((props: IconCardProps, ref) => {
   const { animated, supportHighlight, supportDim, deck = 'line', card, style } = props
 
+  const imageRef = useRef(null)
   const Icon = getIcon(deck, card)
   const Tag = animated ? Animated.View : View
 
@@ -21,17 +22,16 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
   const highlight = useRef(new Animated.Value(0)).current
 
   const metadata = useMemo(() => {
-
     return {
       dim: {
         opacity: dim.interpolate({
           inputRange: [0, 1],
           outputRange: [0, 0.75],
-        })
+        }),
       },
       highlight: {
-        opacity: highlight
-      }
+        opacity: highlight,
+      },
     }
   }, [])
 
@@ -65,14 +65,20 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
     }
   }, [])
 
-  useImperativeHandle(ref, () => ({ setDim, setHighlight }))
+  const setIcon = useCallback(icon => {
+    imageRef.current && imageRef.current.setNativeProps({ source: [Image.resolveAssetSource(getIcon(deck, icon))] })
+  }, [])
+
+  useImperativeHandle(ref, () => ({ setIcon, setDim, setHighlight }))
 
   return (
     <>
       <Tag {...props} style={[styles.Container, style]}>
-        {Icon ? <Icon fill="black" /> : null}
+        {Icon ? <Image ref={imageRef} style={styles.Image} source={Icon} /> : null}
       </Tag>
-      {supportHighlight ? <Animated.View style={[styles.Container, style, styles.Highlight, metadata.highlight]} /> : null}
+      {supportHighlight ? (
+        <Animated.View style={[styles.Container, style, styles.Highlight, metadata.highlight]} />
+      ) : null}
       {supportDim ? <Animated.View style={[styles.Container, style, styles.Dim, metadata.dim]} /> : null}
     </>
   )

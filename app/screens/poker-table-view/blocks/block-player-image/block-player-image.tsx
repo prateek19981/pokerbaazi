@@ -1,5 +1,5 @@
-import React, { forwardRef, memo, useEffect, Ref, useRef, useCallback, useImperativeHandle, useMemo, useState } from 'react'
-import { Animated, Easing, ImageStyle, InteractionManager, Text, TouchableOpacity } from 'react-native'
+import React, { forwardRef, memo, useEffect, Ref, useRef, useCallback, useImperativeHandle, useMemo } from 'react'
+import { Animated, Easing, ImageStyle, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
 import { Device, isNumber } from '@utils'

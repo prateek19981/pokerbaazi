@@ -25,36 +25,15 @@ const Ten: React.FunctionComponent<any> = memo(props => {
 })
 
 const useRequestAnimationFrames = () => {
-  const requests = useRef({}).current
-
-  useEffect(() => {
-    return () => {
-      const arrRequests = Object.keys(requests)
-
-      if (arrRequests.length) {
-        arrRequests.forEach(key => {
-          cancelAnimationFrame(requests[key])
-        })
-      }
-    }
+  const tasks = useRef({}).current
+  useEffect(() => () => Object.keys(tasks).forEach(key => cancelAnimationFrame(tasks[key])), [])
+  return useCallback((name, task) => {
+    tasks[name] = requestAnimationFrame(() => {
+      task()
+      cancelAnimationFrame(tasks[name])
+      tasks[name] = null
+    })
   }, [])
-
-  const clear = useCallback(name => {
-    if (requests[name]) {
-      cancelAnimationFrame(requests[name])
-      requests[name] = null
-    }
-
-  }, [])
-
-  const create = useCallback((name, cb) => {
-    requests[name] = requestAnimationFrame(cb)
-  }, [])
-
-  return {
-    clear,
-    create,
-  }
 }
 
 export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
@@ -154,14 +133,13 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       const meta = metadata[toggleRef.current]
       if (meta && !meta.isHide) {
         meta.isHide = true
-        animationRequests.create('hide', () => {
+        animationRequests('hide', () => {
           Animated.timing(meta.abort, {
             toValue: 1,
             duration: duration.TIMING_HIDE,
             useNativeDriver: true,
             easing: Easing.linear,
           }).start(() => {
-            animationRequests.clear('hide')
             meta.progress.setValue(0)
             meta.ms.setValue(0)
             meta.abort.setValue(0)
@@ -180,7 +158,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
 
       if (meta) {
         meta.isHide = false
-        animationRequests.create('show', () => {
+        animationRequests('show', () => {
           meta.ms.setValue(durationShow)
           if (isNumber(time) && time < durationShow) {
             time > 0 && meta.progress.setValue(time / durationShow)
@@ -190,7 +168,6 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
               useNativeDriver: true,
               easing: Easing.linear,
             }).start(({ finished }) => {
-              animationRequests.clear('show')
               onShowAnimationEnd && onShowAnimationEnd()
               if (finished) { hide() }
             })

@@ -25,5 +25,11 @@ export const styles = StyleSheet.create({
     borderWidth: 2 * Device.tableScale,
     borderColor: colors.palette.blue01,
     backgroundColor: colors.transparent,
+  },
+
+  Image: {
+    width: '100%',
+    height: '100%',
   }
+
 })
