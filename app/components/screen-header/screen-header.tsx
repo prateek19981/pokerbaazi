@@ -65,9 +65,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   return (
     <Header
       containerStyle={[styles.Container, containerStyle]}
-      leftComponent={
-        leftComponent || (showUserAvatar && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent())
-      }
+      leftComponent={leftComponent || (showUserAvatar && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent())}
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent()}
     />
