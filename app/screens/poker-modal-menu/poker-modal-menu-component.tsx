@@ -158,6 +158,9 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const exitTableHandler = async () => {
     store.PokerTables.activeTable.setExitInProgress(true)
     store.PokerTables.setShowPokerMenu(false)
+    if (store.PokerTables.openTables.length === 1) {
+      navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
+    }
   }
 
   useEffect(() => {
