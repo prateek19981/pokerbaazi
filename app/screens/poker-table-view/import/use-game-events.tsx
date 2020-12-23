@@ -43,6 +43,8 @@ export const useGameEvents = (table, points, blocks) => {
 
   const handleMain = useCallback((type, params) => {
 
+    const seatsArray = new Array(table.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
+
     const time = params.timestamp ? Date.now() - params.timestamp : null
 
     // QUEUED EVENTS FROM THE MODEL:
@@ -56,15 +58,18 @@ export const useGameEvents = (table, points, blocks) => {
 
       const seats = [...params.userSeats]
 
+      // Formatting user balances
       params.userSeats = seats.map(user => {
         const stake = store.PokerTables.getFormattedBalance(user.stake, table.gameBigBlind)
         user.stake = stake
         return user
       })
 
+      // Formatting pot amount
       const pots = [...params.gamePots]
       params.gamePots = pots.map(pot => store.PokerTables.getFormattedAmount(pot))
 
+      // Formatting chip amount
       const userChips = [...params.gameChips]
       params.gameChips = userChips.map(user => {
         const amount = store.PokerTables.getFormattedAmount(user.amount)
@@ -72,7 +77,18 @@ export const useGameEvents = (table, points, blocks) => {
         return user
       })
 
+      // Formatting total pot amount
       const totalPotAmount = store.PokerTables.getFormattedAmount(params.gameTotalPotAmount)
+
+      // Setting seats with no player to cross or empty icon
+      if (table.isTourney || params.userSeated) {
+        seatsArray.forEach((_, index) => {
+          // In tourneys empty seats will always have empty icon
+          if (params.userSeats.findIndex(user => user.seatId !== index) >= 0) {
+            blocks.playerImage.current.status(null, index, 'empty')
+          }
+        })
+      }
 
       blocks.playerBadge.current.init(null, params.userSeats)
       blocks.playerImage.current.init(null, params.userSeats)
@@ -121,10 +137,10 @@ export const useGameEvents = (table, points, blocks) => {
     else if (type === 'table-player-image-show') {
       blocks.playerImage.current.show(time, params.joinSeat)
 
-      if (params.userSeated) {
-        [...Array(table.gameNumberOfSeats).keys()].forEach(id => {
-          if (id !== params.joinSeat.seatId && table.userSeats.findIndex(user => user.seatId !== id) >= 0) {
-            blocks.playerImage.current.status(time, id, 'empty')
+      if (params.userSeated && !table.isTourney) {
+        seatsArray.forEach((_, index) => {
+          if (index !== params.joinSeat.seatId && table.userSeats.findIndex(user => user.seatId !== index) >= 0) {
+            blocks.playerImage.current.status(time, index, 'empty')
           }
         })
       }
@@ -145,14 +161,13 @@ export const useGameEvents = (table, points, blocks) => {
     else if (type === 'table-player-image-hide') {
       blocks.playerImage.current.hide(time, params.seatId)
 
-      if (params.userWasSeated) {
-        [...Array(table.gameNumberOfSeats).keys()].forEach(id => {
-          if (!(table.userSeats.findIndex(user => user.seatId === id) >= 0)) {
-            blocks.playerImage.current.status(time, id, 'none')
+      if (params.userWasSeated && !table.isTourney) {
+        seatsArray.forEach((_, index) => {
+          if (!(table.userSeats.findIndex(user => user.seatId === index) >= 0)) {
+            blocks.playerImage.current.status(time, index, 'none')
           }
         })
       }
-
     }
 
     else if (type === 'table-player-badge-init') {

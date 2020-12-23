@@ -456,7 +456,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             durationOpen = toValue - fromValue
           }
         })
-    
+
         if (isNumber(time) && DURATION_END > durationOpen) {
           !!onAnimationStart && onAnimationStart()
 

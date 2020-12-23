@@ -83,10 +83,8 @@ export const PokerModalTourneyMessage = memo(
 
     return (
       <View ref={modalContainerRef} style={styles.ModalContainer} pointerEvents={'box-none'}>
-        {/* <View ref={modalContainerRef} style={{ height: 84, width: 219, }} pointerEvents={'box-none'}> */}
         <SwipeModal
           ref={tourneyMessageModalRef}
-          // onModalHide={hide}
           showHeader={false}
           inOutAnimation={'fade'}
           animationDuration={75}
@@ -135,7 +133,6 @@ export const PokerModalTourneyMessage = memo(
             </View>
           </View>
         </SwipeModal>
-        {/* </View> */}
       </View>
     )
   }))

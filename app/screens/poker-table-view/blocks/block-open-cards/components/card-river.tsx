@@ -211,7 +211,6 @@ function CardRiver({
     }
   }, [_animatedValue, perspective, sideWidth.large, sideWidth.small, translateZValue])
 
-
   const refs = useRef([]).current
 
   const setIcon = useCallback(icon => {

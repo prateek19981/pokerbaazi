@@ -633,10 +633,10 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         newPots.forEach((amount, index) => {
           const meta = metadata.pots[index]
           const update = () => {
-            if (amount > 0) {
-              meta.setAmount(amount)
-              meta.visible.setValue(index === 0 ? duration.MOVE_CHIPS_POTS_ACTIVE : duration.MOVE_CHIPS_POTS_HIDDEN)
-            }
+            // if (amount > 0) {
+            meta.setAmount(amount)
+            meta.visible.setValue(index === 0 ? duration.MOVE_CHIPS_POTS_ACTIVE : duration.MOVE_CHIPS_POTS_HIDDEN)
+            // }
           }
 
           if (!isNumber(potsAmounts.current[index])) {

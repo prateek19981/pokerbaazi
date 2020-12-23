@@ -20,6 +20,7 @@ import StakesIcon from './assets/stakes-icon.svg'
 import Anonymous from './assets/anonymous-available-icon.svg'
 import Features from './assets/features-icon.svg'
 import Rit from './assets/rit-icon.svg'
+import Straddle from './assets/straddle-icon.svg'
 
 import { colors, Icon } from '@theme'
 
@@ -193,8 +194,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {/* {isStraddle && (<Straddle />)} FIXME: Remove text and replace with Straddle icon */}
-              {isStraddle && (<Text style={styles.StraddleText}>[S]</Text>)}
+              {isStraddle && (<Straddle height={16} width={16}/>)}
             </View>
             <Text style={styles.TableDetailsValuesRit}>{isStraddle ? 'Straddle' : '' }</Text>
           </View>
