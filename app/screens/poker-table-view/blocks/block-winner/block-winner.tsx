@@ -3,7 +3,7 @@ import { forwardRef, memo, useEffect, useCallback, Ref, useImperativeHandle, use
 import { Animated, Image, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { convertNumberToCommasKLC, Device, hash } from '@utils'
+import { Device, hash } from '@utils'
 import AnimatedMath from 'react-native-animated-math'
 import images from './block-winner.images'
 
@@ -361,7 +361,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
           points.shiftPoint(winner.seatId, meta.point)
           meta.amount.current &&
             meta.amount.current.setNativeProps({
-              text: `+${convertNumberToCommasKLC(winner.winnerProfit, false, false, false)}`,
+              text: `+${winner.winnerProfit}`,
             })
           meta.visible.setValue(1)
         }

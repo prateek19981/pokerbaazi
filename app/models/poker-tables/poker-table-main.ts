@@ -2,7 +2,7 @@ import { Instance, destroy, detach, flow, types, resolveIdentifier, cast } from 
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
-import { Storage } from '@utils'
+import { convertNumberToCommasKLC, Storage } from '@utils'
 
 export const MAX_OPEN_TABLES = 3
 
@@ -39,7 +39,7 @@ const pokerTableMainActions = (self) => ({
     if (!self.canJoinTables) return null
     const sameTable = self.openTables.find(table => table.id === tableInfo.id)
     if (sameTable) return sameTable
-    const table = PokerTableViewModel.create(tableInfo) // FIXME: Check tableInfo contains serverUrl and not serverURL
+    const table = PokerTableViewModel.create(tableInfo)
     self.openTables.push(table)
     return table
   }),
@@ -52,7 +52,7 @@ const pokerTableMainActions = (self) => ({
     const sameTable = self.openTables.find(table => table.id === tableInfo.id)
     if (sameTable) return null
     if (tableInfo) {
-      const table = PokerTableViewModel.create(tableInfo) // FIXME: Check tableInfo contains serverUrl and not serverURL
+      const table = PokerTableViewModel.create(tableInfo)
       self.openTables.push(table)
       return table
     }
@@ -104,6 +104,7 @@ const pokerTableMainActions = (self) => ({
   setTransitionComplete: (value: boolean) => {
     if (self.isTransitionComplete !== value) self.isTransitionComplete = value
   },
+
   setJoinSimilarInProgress: (value: boolean) => {
     if (self.isJoinSimilarInProgress !== value) self.isJoinSimilarInProgress = value
   },
@@ -178,6 +179,22 @@ const pokerTableMainViews = (self) => ({
   get isTableExitInProgress() {
     return !!self.openTables.filter(table => table.exitInProgress).length
   },
+
+  getFormattedBalance(balance: number, bigBlind: number) {
+    if (balance) {
+      if (self.isBBSelected) {
+        return convertNumberToCommasKLC(Math.round(balance / bigBlind)) + 'BB'
+      } else {
+        return convertNumberToCommasKLC(balance)
+      }
+    } else {
+      return '0'
+    }
+  },
+
+  getFormattedAmount(amount: number) {
+    return convertNumberToCommasKLC(amount)
+  }
 
   // get activeTable() {
   //   // if (!self.activeTableId) {

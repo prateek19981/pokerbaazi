@@ -14,7 +14,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
 function getJoinSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { joinSeat: { }, timestamp: 0 }
+  const result = { joinSeat: { }, userSeated: false, timestamp: 0 }
 
   result.joinSeat = {
     seatId: this.parseInt(source.tableIndex),
@@ -53,6 +53,8 @@ function processUserJoinGame(this: TableConnector, response: any) {
     const joinSeatDetails = getJoinSeatInfo.call(this, response)
     const { userSeatId, userSeated } = getGameStateInfo.call(this, response)
     const { gamePostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
+
+    joinSeatDetails.userSeated = userSeated
 
     gameState.userSeatId = userSeatId
     gameState.userSeated = userSeated

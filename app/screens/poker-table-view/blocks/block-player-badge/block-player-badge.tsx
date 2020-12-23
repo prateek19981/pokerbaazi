@@ -1,6 +1,6 @@
 import React, { useEffect, forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing, Image, InteractionManager, Text, TextInput, TouchableOpacity } from 'react-native'
-import { convertNumberToCommasKLC, Device, isNumber } from '@utils'
+import { Device, isNumber } from '@utils'
 
 import { styles } from './block-player-badge.styles'
 import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'
@@ -13,18 +13,6 @@ const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpaci
 const getBadgeStyle = (turn) => {
   if (turn) {
     return styles[upperFirst(turn)]
-  }
-}
-
-const getBalance = (stake, useBigBlindFormat, bigBlind) => {
-  if (stake) {
-    if (useBigBlindFormat) {
-      return convertNumberToCommasKLC(Math.round(stake / bigBlind)) + 'BB'
-    } else {
-      return convertNumberToCommasKLC(stake)
-    }
-  } else {
-    return '0'
   }
 }
 
@@ -405,12 +393,12 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const show = (time = 0, user, useBigBlindFormat, bigBlind) => {
+  const show = (time = 0, user) => {
     const meta = metadata[user.seatId]
     if (meta) {
       status(time, user.seatId, user.state)
       meta.setName(user.username)
-      meta.setBalance(getBalance(user.stake, useBigBlindFormat, bigBlind))
+      meta.setBalance(user.stake)
 
       if (isNumber(time) && time < duration.PLAYER_BADGE_SHOW) {
         onShowAnimationStart && onShowAnimationStart()
@@ -432,12 +420,12 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const init = (time = 0, userList = [], useBigBlindFormat, bigBlind) => {
+  const init = (time = 0, userList = []) => {
     userList.forEach(user => {
       const meta = metadata[user.seatId]
       if (meta) {
         meta.setName(user.username)
-        meta.setBalance(getBalance(user.stake, useBigBlindFormat, bigBlind))
+        meta.setBalance(user.stake)
         status(null, user.seatId, user.state)
         meta.visible.setValue(1)
       }
@@ -462,21 +450,14 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const balance = (amounts = [], useBigBlindFormat, bigBlind) => {
+  const balance = (amounts = []) => {
     amounts.forEach(({ seatId, balance }) => {
       const meta = metadata[seatId]
-      meta && meta.setBalance(getBalance(balance, useBigBlindFormat, bigBlind))
+      meta && meta.setBalance(balance)
     })
   }
 
-  const formatBalance = (users: [{seatId: number, balance: number}], useBigBlindFormat: boolean, bigBlind: number) => {
-    users.forEach(({ seatId, balance }) => {
-      const meta = metadata[seatId]
-      meta && meta.setBalance(getBalance(balance, useBigBlindFormat, bigBlind))
-    })
-  }
-
-  useImperativeHandle(ref, () => ({ hide, init, show, status, balance, clean, formatBalance }))
+  useImperativeHandle(ref, () => ({ hide, init, show, status, balance, clean }))
 
   return (
     <>

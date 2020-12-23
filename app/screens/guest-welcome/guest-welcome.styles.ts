@@ -6,9 +6,11 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.greyFE,
   } as ViewStyle,
+
   LoginTextPosition: {
     textAlign: 'right',
   } as ViewStyle,
+
   UserInfoContainer: {
     position: 'absolute',
     top: 0,

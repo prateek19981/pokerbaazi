@@ -132,6 +132,10 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         opacity: status.reserved,
         transform,
       },
+      empty: {
+        opacity: status.empty,
+        transform,
+      },
       blackout: {
         transform,
         opacity: and(opacity, isVisible, or(status.sitOut, status.disconnected, status.waitingForBlinds, status.fold))
@@ -143,8 +147,6 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     onPress && onPress(seatId)
   }, [onPress, seatId])
 
-  /* Render
-  ------------------------ */
   const crossImage = useMemo(
     () => (
       <>
@@ -153,6 +155,10 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         </Animated.View>
         <Animated.View style={[styles.Cross, anim.reserved]}>
           <Icon name={'hourglass'} size={18} color={colors.palette.whiteFF} />
+        </Animated.View>
+        <Animated.View style={[styles.Cross, anim.empty]}>
+          {/* <Icon name={'table-empty-seat'} size={8} color={colors.palette.whiteFF} /> */}
+          <Text style={styles.EmptyText}>Empty</Text>
         </Animated.View>
       </>
     ),
@@ -169,10 +175,12 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     ),
     [anim.background],
   )
+
   const blackout = useMemo(() => <Animated.View style={[
     styles.AvatarInner,
     styles.Blackout, anim.blackout
   ]} />, [anim.blackout])
+
   const statuses = useMemo(
     () => (
       <>
@@ -248,6 +256,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         reserved: new Animated.Value(0),
         waitingForBlinds: new Animated.Value(0),
         disconnected: new Animated.Value(0),
+        empty: new Animated.Value(0),
       }
 
       return { avatarRef, setAvatar, point, visible, status, statusName: 'none' }
@@ -255,10 +264,12 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
 
     const status = (time, seatId, statusName) => {
       const meta = metadata[seatId]
+
       if (meta) {
         if (meta.statusName === statusName) {
           return
         }
+
         visibleAction.setValue(1)
         onStatusAnimationStart && onStatusAnimationStart()
         const current = meta.status[statusName]
@@ -270,6 +281,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
             current && current.setValue(time / duration.PLAYER_IMAGE_STATUS)
             prev && prev.setValue(time / duration.PLAYER_IMAGE_STATUS)
           }
+
           const toggle = [
             current && Animated.timing(current, {
               toValue: 1,
@@ -277,6 +289,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
               easing: Easing.linear,
               useNativeDriver: true
             }),
+
             prev && Animated.timing(prev, {
               toValue: 0,
               duration: duration.PLAYER_IMAGE_STATUS - time,
@@ -284,6 +297,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
               easing: Easing.linear
             }),
           ]
+
           animationRequests.create('status', () => {
             Animated.parallel(toggle).start(() => {
               animationRequests.clear('status')

@@ -132,8 +132,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     const numberOfTables = store.PokerTables.openTables.length
     return numberOfTables ? (
       <TouchableOpacity style={styles.OpenTable} onPress={openGameTables} activeOpacity={0.6}>
-        <Text style={styles.OpenTableText}>{numberOfTables} Active table{numberOfTables > 1 && 's'}</Text>
-        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14}/>
+        <Text style={styles.OpenTableText}>{numberOfTables} Active Table{numberOfTables > 1 && 's'}</Text>
+        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={{ marginRight: 11 }}/>
       </TouchableOpacity>
     ) : null
   }

@@ -634,7 +634,7 @@ function processInitDetails(this: TableConnector, response: any) {
   // Animation events
   this.fireAnimationEvent('table-init', gameState)
   this.fireAnimationEvent('table-player-image-init', userSeats)
-  this.fireAnimationEvent('table-player-badge-init', userSeats)
+  // this.fireAnimationEvent('table-player-badge-init', userSeats)
   this.fireAnimationEvent('table-dealer-show', dealerState)
 
   if (gameSpinner.spinnerInfo) {

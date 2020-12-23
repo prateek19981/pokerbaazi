@@ -14,13 +14,13 @@ export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActi
     await table.getUserAddOnAvailability()
   }
 
-  const show = (data) => {
+  const show = useRef((data) => {
     addOnButtonRef.current && addOnButtonRef.current.setNativeProps({ display: 'flex' })
-  }
+  }).current
 
-  const hide = () => {
+  const hide = useRef(() => {
     addOnButtonRef.current && addOnButtonRef.current.setNativeProps({ display: 'none' })
-  }
+  }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 

@@ -60,6 +60,7 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%'
   },
+
   Cross: {
     position: 'absolute',
     height: 35 * Device.tableScale,
@@ -72,8 +73,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black0E,
     justifyContent: 'center',
     alignItems: 'center',
-
   },
+
   CrossContainer: {
     ...StyleSheet.absoluteFillObject,
     justifyContent: 'center',
@@ -95,5 +96,10 @@ export const styles = StyleSheet.create({
   Blackout: {
     zIndex: 1.2,
     backgroundColor: colors.palette.black50,
+  },
+  EmptyText: {
+    fontSize: 9,
+    textAlign: 'center',
+    color: colors.palette.whiteFF
   }
 })

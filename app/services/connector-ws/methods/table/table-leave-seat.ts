@@ -3,7 +3,7 @@ import { TableConnector } from '../../connector'
 function processLeaveSeat(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
-  const freeSeat = { seatId: null, timestamp: 0 }
+  const freeSeat = { seatId: null, userWasSeated: false, timestamp: 0 }
 
   gameState.userInGame = false
   gameState.userSeated = false
@@ -17,6 +17,7 @@ function processLeaveSeat(this: TableConnector, response: any) {
   gameState.timestamp = source.timestamp
 
   freeSeat.seatId = this.parseInt(source.tableIndex)
+  freeSeat.userWasSeated = true
   freeSeat.timestamp = source.timestamp
 
   this.fireDataEvent('table-free-seat', gameState)
@@ -33,7 +34,7 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
 
   const source = response.classObj
   const gameState: any = { }
-  const freeSeat = { seatId: null, timestamp: 0 }
+  const freeSeat = { seatId: null, userWasSeated: false, timestamp: 0 }
 
   freeSeat.seatId = this.parseInt(source.tableIndex)
   freeSeat.timestamp = source.timestamp
@@ -44,12 +45,12 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
   if (this.parseInt(source.userId) === session.USER_ID) {
     gameState.userInGame = false
     gameState.userSeated = false
-    // gameState.userState = null
     gameState.isSitOut = false
     gameState.isFolded = false
     gameState.userSeatId = null
     gameState.gamePostBlind = false
     gameState.showPostBlindCheckbox = false
+    freeSeat.userWasSeated = true
   }
 
   // Data events

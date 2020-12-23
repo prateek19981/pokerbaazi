@@ -130,7 +130,6 @@ function processRoundDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
   this.fireAnimationEvent('table-move-chips-update-pot-amounts', gamePots)
   this.fireAnimationEvent('table-player-badge-balance', usersBalance)
-  this.fireAnimationEvent('table-player-badge-balance', usersBalance)
 
   if (showHandStrength) {
     this.fireAnimationEvent('table-player-hand-strength-show', handStrengthInfo)

@@ -1,12 +1,6 @@
 import React, { forwardRef, useEffect, memo, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, TextInput } from 'react-native'
-
-import {
-  convertNumberToCommasKLC,
-  Device,
-  interpolate,
-  isNumber,
-} from '@utils'
+import { Device, interpolate, isNumber, } from '@utils'
 import { chipHeight, chipWidth, styles, textWidth } from './block-move-chips.style'
 import { IconChip, IconChipTypes } from '@components'
 import { ChipProps, MoveChipsProps } from './block-move-chips.props'
@@ -352,7 +346,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         const setAmount = (amount: number) => {
           if (amountRef.current) {
             amountCache.current = amount
-            const text = `${convertNumberToCommasKLC(amount)} `
+            const text = `${amount} `
             amountRef.current.setNativeProps({ text })
           }
         }
@@ -371,7 +365,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
         const setAmount = (amount: number) => {
           if (amountRef.current) {
             amountCache.current = amount
-            const text = `${convertNumberToCommasKLC(amount)} `
+            const text = `${amount} `
             amountRef.current.setNativeProps({ text })
           }
         }
@@ -420,7 +414,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     const setTotalPotAmount = amount => {
       totalPotAmountRef.current &&
-        totalPotAmountRef.current.setNativeProps({ text: `Pot: ${convertNumberToCommasKLC(amount)}` })
+        totalPotAmountRef.current.setNativeProps({ text: `Pot: ${amount}` })
     }
 
     const reset = () => {
@@ -756,11 +750,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       setTotalPotAmount(newTotalPotAmount)
     }
 
-    const bank = () => {
-    }
-
     useImperativeHandle(ref, () => ({
-      bank,
       betChips,
       collectChips,
       winChips,
