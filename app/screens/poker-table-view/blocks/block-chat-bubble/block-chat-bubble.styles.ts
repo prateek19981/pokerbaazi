@@ -49,7 +49,7 @@ export const styles = StyleSheet.create({
     minWidth: 35 * tableScale,
     minHeight: 22 * tableScale,
     alignItems: 'center',
-    backgroundColor: colors.palette.black,
+    backgroundColor: colors.palette.black75,
     borderRadius: 4 * tableScale,
     display: 'none',
   } as ViewStyle,
@@ -57,7 +57,6 @@ export const styles = StyleSheet.create({
   MessageTextInput: {
     color: colors.palette.whiteFF,
     fontSize: isIOS ? 7.5 * Device.tableScale : 7.5 * Device.tableScale,
-    backgroundColor: colors.palette.black,
     marginHorizontal: isIOS ? 4 : 5.3,
     paddingHorizontal: 0,
     paddingTop: isIOS ? 8 : 0,
@@ -69,7 +68,6 @@ export const styles = StyleSheet.create({
   MessageText: {
     color: colors.palette.whiteFF,
     fontSize: isIOS ? 8 * tableScale : 7.5 * tableScale,
-    backgroundColor: colors.palette.black,
     marginHorizontal: isIOS ? 4 * tableScale : 7.8 * tableScale,
     paddingHorizontal: 0,
     paddingTop: isIOS ? 8 * tableScale : 7 * tableScale,

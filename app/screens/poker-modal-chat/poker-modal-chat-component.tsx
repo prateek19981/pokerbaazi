@@ -20,6 +20,7 @@ import { PokerModalChatProps } from './poker-modal-chat.props'
 import { useStores } from '@models'
 import SendButton from './assets/send-button.svg'
 import PaperPlane from './assets/send.svg'
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
 const chatOptions = ({ item, index }) => {
   return (
@@ -67,6 +68,7 @@ export const PokerModalChatComponent = memo(
     const store = useStores()
     const auth = store.AuthDetails
     const userId = auth.userId
+    const username = auth.userNickname
 
     const translateY = new Animated.Value(0)
 
@@ -174,12 +176,12 @@ export const PokerModalChatComponent = memo(
     ]
 
     const renderItem = ({ item }) => {
-      if (item.userId !== userId) {
+      if (item.username !== username) {
         return (
           <View style={styles.FlatListItemContainer}>
             <IconAvatar icon={getAvatarIcon(item.avatarId)} style={styles.AvatarStyle} />
-            <View style={[styles.BalloonSelf, { backgroundColor: colors.palette.gray39 }]}>
-              <Text style={{ color: colors.palette.white20 }}>{item.username}</Text>
+            <View style={styles.BalloonOpponent}>
+              <Text style={{ color: colors.palette.greyCC }}>{item.username}</Text>
               <Text style={styles.ChatText}>{item.message}</Text>
               <View style={[styles.ArrowContainer, styles.ArrowLeftContainer]}>
                 <View style={styles.ArrowLeft} />
@@ -190,7 +192,7 @@ export const PokerModalChatComponent = memo(
       } else {
         return (
           <View style={[styles.FlatListItemContainer, styles.OpponentChatContainer]}>
-            <View style={[styles.BalloonSelf, { backgroundColor: colors.palette.blue }]}>
+            <View style={styles.BalloonSelf}>
               <Text style={styles.ChatText}>{item.message}</Text>
               <View style={[styles.ArrowContainer, styles.ArrowLeftContainer]}>
                 <View style={styles.ArrowLeft} />

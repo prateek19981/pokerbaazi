@@ -88,10 +88,23 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingTop: 10,
     paddingBottom: 15,
+    marginRight: 10,
+    borderBottomLeftRadius: 20,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    backgroundColor: colors.palette.blue,
+  },
+
+  BalloonOpponent: {
+    width: 240,
+    paddingHorizontal: 15,
+    paddingTop: 10,
+    paddingBottom: 15,
     marginLeft: 10,
-    borderBottomRightRadius: 15,
-    borderTopLeftRadius: 15,
-    borderTopRightRadius: 15,
+    borderBottomRightRadius: 20,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    backgroundColor: colors.palette.gray39,
   },
 
   AvatarStyle: {
