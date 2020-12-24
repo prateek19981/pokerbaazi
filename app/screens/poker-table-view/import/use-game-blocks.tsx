@@ -67,7 +67,6 @@ export const useGameBlocks = (table, points) => {
           useNativeDriver: true,
         }).start(resolve)
       } else {
-        table.setBlocksVisible(true)
         resolve()
       }
     })

@@ -150,7 +150,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         socket.on('reconnect_attempt', data => this.emit('reconnect_attempt', data))
         socket.on('reconnect_failed', data => this.emit('reconnect_failed', data))
         socket.on('disconnect', data => this.emit('disconnect', data))
-        // socket.on('error', data => this.emit('error', data))
+        // socket.on('error', data => this.emit('error', data)) // Temporary fix prevent auto logout happening on android
         socket.on('response', data => this.handleAutoResponse(data))
 
       } else {
@@ -338,6 +338,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
             if (!waitForResponses) {
               try {
                 data = JSON.parse(data)
+                if (!data.classObj) data.classObj = {}
               } catch (e) {
                 // Remove below replacement once it is fixed on backend, backend team has been informed.
                 data = data.replace(',', '')

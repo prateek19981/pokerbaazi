@@ -167,6 +167,8 @@ export const useGameEvents = (table, points, blocks) => {
             blocks.playerImage.current.status(time, index, 'none')
           }
         })
+      } else if (table.userSeated && !table.isTourney) {
+        blocks.playerImage.current.status(time, params.seatId, 'empty')
       }
     }
 

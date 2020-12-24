@@ -143,7 +143,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
                 errorText={errorMsgForPassword}
                 onChangeText={handlePasswordChange}
                 onSubmitEditing={onSubmit}
-                autoFocus={true}
+                autoFocus={false}
                 editable={!isLoading}
               />
             </View>

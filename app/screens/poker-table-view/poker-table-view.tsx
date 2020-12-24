@@ -159,6 +159,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         } else {
 
           await blocks.showBlocks()
+          table.setBlocksVisible(true)
           if (table.isReady && table.isActive) {
             console.log(Date.now(), 'Executing event queue, table.roomId: ', table.roomId)
             table.executeEventQueue(false)
