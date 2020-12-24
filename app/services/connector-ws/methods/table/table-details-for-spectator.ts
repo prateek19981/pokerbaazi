@@ -26,6 +26,8 @@ function getUserCaption(this: TableConnector, user: any) {
     return 'fold'
   } else if (this.parseBool(user.userAction)) {
     return this.parseString(user.userAction).toLowerCase()
+  } else if (this.parseBool(user.straddle)) {
+    return 'straddle'
   } else {
     return 'none'
   }
