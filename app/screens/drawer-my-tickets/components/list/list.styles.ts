@@ -1,0 +1,19 @@
+import { StyleSheet, ViewStyle } from 'react-native'
+import { Device } from '../../../../utils/device'
+
+export const styles = StyleSheet.create({
+  Container: {
+    flex: 1,
+  } as ViewStyle,
+
+  List: {
+    flexGrow: 1
+  } as ViewStyle,
+
+  EmptyListComponent: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: Device.screenWidth,
+    position: 'absolute'
+  } as ViewStyle,
+})
