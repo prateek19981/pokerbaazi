@@ -1,138 +1,119 @@
 import * as React from 'react'
-import { Image, Text, View } from 'react-native'
+import { Animated, Easing, Image, Text, TouchableOpacity, View } from 'react-native'
 
 import { useObserver } from 'mobx-react-lite'
 
 import { styles } from './list-item.styles'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import SmallCupIcon from './assets/small-cup-icon.svg'
-import RibbonUpper from './assets/ribbon-upper.svg'
-import RibbonLower from './assets/ribbon-lower.svg'
-
-import { ListItemProps } from './list-item.props'
+import { ListComponentProps } from './list-item.props'
 import { CardView } from '../../../../components'
-
-import Presets from './list-item.presets'
-
-import TournamentCardIcon from './assets'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, getDate, getTime } from '../../../../utils/format'
+import { memo, useEffect, useRef, useState } from 'react'
 
-const cashGamesPlayersIcon = require('./assets/cash-games-players-icon.png')
-const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
-
-export const ListItem: React.FunctionComponent<ListItemProps> = (
+const ListItemComponent: React.FunctionComponent<ListComponentProps> = (
   props,
 ) => {
   const {
-    featured = true,
-    gameCardIcon = 1,
-    gameCardTitle = 'The Summit: 15 Lac GTD',
-    totalValue = 15,
-    totalPlayersCount = 564,
-    minBuyInValue = 5.5,
-    currentDate,
-    preset = 0,
-    onViewTapped,
-    onPress,
-    showTicket = true,
+    item
   } = props
 
-  const TournamentCardUri = TournamentCardIcon.get(gameCardIcon)
-  // const date = getDate(currentDate)
-  // const time = getTime(currentDate)
+  const [isExpended, setIsExpended] = useState(false)
+  const animatedValue = useRef(new Animated.Value(0)).current
 
-  const date = '26 Sep'
-  const time = '18:30'
+  const toggleArrow = () => {
+    setIsExpended(prevState => !prevState)
+  }
+
+  const AnimatedArrow = ({ shouldRotate }) => {
+
+    useEffect(() => {
+      Animated.timing(animatedValue, {
+        toValue: shouldRotate ? 1 : 0,
+        duration: 250,
+        easing: Easing.linear,
+        useNativeDriver: false,
+      }).start()
+    }, [shouldRotate])
+
+    return (
+      <Animated.View style={{
+        transform: [
+          {
+            rotate: animatedValue.interpolate({
+              inputRange: [0, 1],
+              outputRange: ['0deg', '180deg'],
+            }),
+          },
+        ],
+      }}>
+        <Icon name={'table-arrow-down'} size={10} />
+      </Animated.View>
+    )
+  }
+
+  const AnimatedBox = ({ shouldShow }) => {
+
+    useEffect(() => {
+      Animated.timing(animatedValue, {
+        toValue: shouldShow ? 1 : 0,
+        duration: 250,
+        easing: Easing.linear,
+        useNativeDriver: false,
+      }).start()
+    }, [shouldShow])
+
+    return (
+      <Animated.View style={[
+        styles.AnimationContainer,
+        { marginVertical: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) },
+        { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 57] }) },
+        { opacity: animatedValue },
+      ]}>
+        <View style={styles.AnimatedDetailsBox}>
+          <Text style={styles.FTDText}>{item.tournamentDate}</Text>
+          <Text style={styles.ContentText}>Start Date | Time</Text>
+        </View>
+        <View style={styles.AnimatedDetailsBox}>
+          <View style={styles.BuyInContainer}>
+            <Image source={require('./assets/buy-in-icon.png')}
+              height={16}
+              width={16}
+              style={styles.BuyInIconMR} />
+            <Text style={styles.FTDText}>{item.ticketValue}</Text>
+          </View>
+          <Text style={styles.ContentText}>Buy In</Text>
+        </View>
+        <View style={styles.AnimatedDetailsBox}>
+          <Text style={styles.FTDText}>{item.ticketRewards}</Text>
+          <Text style={styles.ContentText}>Rewards</Text>
+        </View>
+      </Animated.View>
+    )
+  }
 
   return useObserver(() => (
-    <View
-      style={styles.Container}
+    <CardView
+      style={styles.CardView}
     >
-      {featured && <View
-        style={styles.GameTypeBadge}
-      >
-        <View style={styles.RibbonLowerPaddings}>
-          <RibbonLower height={22} width={7}/>
+      <View style={styles.ContentContainer}>
+        <View style={styles.TopContent}>
+          <Text style={styles.ContentValue}>{item.ticketName}</Text>
+          <Text style={styles.ContentText}>Source</Text>
         </View>
-        <RibbonUpper height={34} width={84}/>
-        <Text style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</Text>
+        <View style={styles.MiddleContent}>
+          <Text style={styles.ExpireInValue}>
+            {item.ticketExpiry}
+          </Text>
+          <Text style={styles.ContentText}>Expires In</Text>
+        </View>
+        <TouchableOpacity onPress={toggleArrow} hitSlop={{ top: 20, left: 40, right: 40, bottom: 20 }}>
+          <AnimatedArrow shouldRotate={isExpended} />
+        </TouchableOpacity>
       </View>
-      }
-
-      <CardView style={styles.ShadowWrapper} onPress={onPress}>
-        <View style={styles.UserInfoContainer}>
-          <View style={[styles.Content, styles.ContentPadding]}>
-            <TournamentCardUri style={styles.RibbonIcon}/>
-          </View>
-          <View style={[styles.ContentContainer, styles.Flex]}>
-            <View style={styles.MainContent}>
-              <View>
-                <Text numberOfLines={1} style={styles.ContentHeader}>{gameCardTitle}</Text>
-              </View>
-              <View style={styles.ContentContainer}>
-                <View>
-                  <SmallCupIcon style={styles.ContentIcon}/>
-                  <Text style={styles.ContentValue}>{convertNumberToCommasKLC(totalValue, true, false, true)}</Text>
-                </View>
-                <View>
-                  <Image
-                    style={styles.ContentIcon}
-                    source={cashGamesPlayersIcon}
-                  />
-                  <Text style={styles.ContentValue}>{totalPlayersCount}</Text>
-                </View>
-              </View>
-
-              <View style={styles.BuyInContainer}>
-                <View style={styles.BuyIn}>
-                  <Text style={[styles.ContentText, styles.ContentLineHeight]}>Buy-in:</Text>
-                </View>
-                <View style={styles.BuyInWrapper}>
-                  <Image
-                    style={[styles.ContentIcon, styles.ContentIconPosition]}
-                    source={cashGamesBuyInIcon}
-                  />
-                  <Text style={[styles.ContentValue, styles.BuyInValue, styles.ContentLineHeight]}>
-                    {minBuyInValue}k
-                    { /* {convertNumberToCommasKLC(minBuyInValue, true, false, true)} */ }
-                  </Text>
-                </View>
-              </View>
-            </View>
-            <View style={[styles.Content, styles.ContentPosition]}>
-              <Text style={[styles.ContentText, styles.CurrentDate]}>{date}</Text>
-              <View style={[styles.ContentContainer, styles.IconPosition]}>
-                <Svg style={styles.CurrentTimeGradient} height="20" width="45">
-                  <Defs>
-                    <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-                      <Stop offset="0" stopColor={colors.palette.grey8B} stopOpacity="0.3"/>
-                      <Stop offset="1" stopColor={colors.palette.greyE5} stopOpacity="0.7"/>
-                    </LinearGradient>
-                    <Text style={styles.CurrentTime}>{time}</Text>
-                  </Defs>
-                  <Rect rx={4} ry={4} height="20" width="45" stroke="none" fill="url(#grad)"/>
-                </Svg>
-              </View>
-            </View>
-          </View>
-          <View
-            style={[
-              styles.RegistrationTextContainer,
-              { backgroundColor: Presets[preset].backgroundColor },
-            ]}
-          >
-            <Text style={styles.RegistrationText}>{Presets[preset].registrationAvailability}</Text>
-            <View style={styles.ArrowWrapper}>
-              <View
-                style={styles.Arrow}
-                hitSlop={styles.ArrowPosition}
-                onStartShouldSetResponder={onViewTapped}
-              />
-            </View>
-          </View>
-        </View>
-      </CardView>
-    </View>
+      <AnimatedBox shouldShow={isExpended} />
+    </CardView>
   ))
 }
+
+export const ListItem = memo(ListItemComponent)
