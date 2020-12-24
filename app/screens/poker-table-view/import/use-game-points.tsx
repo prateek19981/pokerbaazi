@@ -161,6 +161,7 @@ export interface PlayerPoints {
 
   playerImages?: AnimatedPoint[],
   playerBadges?: AnimatedPoint[],
+  playerSeats?: AnimatedPoint[],
   playerCards?: AnimatedPoint[],
   playerChips?: AnimatedPoint[],
   playerChatBubbles?: AnimatedPoint[],
@@ -208,6 +209,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
 
     const playerImages = []
     const playerBadges = []
+    const playerSeats = []
     const playerCards = []
     const playerChips = []
     const playerChatBubbles = []
@@ -279,16 +281,30 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       const playerBadgeX = Animated.add(playerImageX, 0)
       const playerBadgeY = Animated.add(playerImageY, badgeDistanceFromImage)
 
+      // Player seats
+      //
+      const playerSeatsRadius = seatValue.interpolate({
+        inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+        outputRange: [20, 20, 20, 47, 20, 20, 15, 20, 20, 47, 20, 20, 20],
+      })
+      const playerSeatsAngle = seatValue.interpolate({
+        inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+        outputRange: [0, 0, 0, 90, 180, 180, 270, 360, 360, 450, 540, 540, 540].map(v => v * PI / 180),
+      })
+      const playerSeatsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerSeatsAngle), Animated.multiply(playerSeatsRadius, Device.tableScale)))
+      const playerSeatsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerSeatsAngle), Animated.multiply(playerSeatsRadius, Device.tableScale)))
+
       // Player cards
       //
-      const playerCardsAngle = seatValue.interpolate({
-        // Initial layout for the player cards
-        // inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
-        // outputRange: [-180, -180, -180, 0, 0, 0, 180, 180, 180, 360, 360, 360, 540].map(v => v * PI / 180),
-        // inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
-        inputRange: [0, 115, 155, 270, 300, 360, 500, 640, 700, 730, 845, 885, 1000, 1115, 1155, 1270, 1300, 1360, 1500, 1640, 1700, 1730, 1845, 1885, 2000].map(v => v * pointsFactor),
-        outputRange: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0].map(v => v * PI / 180),
-      })
+      // const playerCardsAngle = seatValue.interpolate({
+      //   // Initial layout for the player cards
+      //   // inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+      //   // outputRange: [-180, -180, -180, 0, 0, 0, 180, 180, 180, 360, 360, 360, 540].map(v => v * PI / 180),
+      //   // inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
+      //   inputRange: [0, 115, 155, 270, 300, 360, 500, 640, 700, 730, 845, 885, 1000, 1115, 1155, 1270, 1300, 1360, 1500, 1640, 1700, 1730, 1845, 1885, 2000].map(v => v * pointsFactor),
+      //   outputRange: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0].map(v => v * PI / 180),
+      // })
+      const playerCardsAngle = 0
       const playerCardsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerCardsAngle), cardsDistanceFromImage))
       const playerCardsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerCardsAngle), cardsDistanceFromImage))
 
@@ -349,6 +365,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
 
       playerImages.push({ x: playerImageX, y: playerImageY })
       playerBadges.push({ x: playerBadgeX, y: playerBadgeY })
+      playerSeats.push({ x: playerSeatsX, y: playerSeatsY })
       playerCards.push({ x: playerCardsX, y: playerCardsY })
       playerChips.push({ x: playerChipsX, y: playerChipsY })
       playerChatBubbles.push({ x: playerChatBubblesX, y: playerChatBubblesY })
@@ -361,6 +378,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       shiftSeats,
       playerImages,
       playerBadges,
+      playerSeats,
       playerCards,
       playerChips,
       playerChatBubbles,
@@ -506,6 +524,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   ref.current.shiftSeats = seatBoundPositions.shiftSeats
   ref.current.playerImages = seatBoundPositions.playerImages
   ref.current.playerBadges = seatBoundPositions.playerBadges
+  ref.current.playerSeats = seatBoundPositions.playerSeats
   ref.current.playerCards = seatBoundPositions.playerCards
   ref.current.playerChips = seatBoundPositions.playerChips
   ref.current.playerChatBubbles = seatBoundPositions.playerChatBubbles

@@ -81,6 +81,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     seatId,
     onPress,
     point,
+    seatPoint,
     status,
     visible,
     visibleAll,
@@ -99,6 +100,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
 
     const transparency = 0.75
     const transform = [{ translateX: point.x }, { translateY: point.y }]
+    const seatTransform = [{ translateX: seatPoint.x }, { translateY: seatPoint.y }]
     return {
       visible: isVisible,
       isVisibleTurn,
@@ -126,15 +128,15 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       },
       cross: {
         opacity: invert(opacity),
-        transform,
+        transform: seatTransform,
       },
       reserved: {
         opacity: status.reserved,
-        transform,
+        transform: seatTransform,
       },
       empty: {
         opacity: status.empty,
-        transform,
+        transform: seatTransform,
       },
       blackout: {
         transform,
@@ -246,7 +248,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     const visibleAll = useRef(new Animated.Value(0)).current
     const visibleAction = useRef(new Animated.Value(0)).current
 
-    const metadata = useMemo(() => points.playerImages.map(point => {
+    const metadata = useMemo(() => points.playerImages.map((point, index) => {
       const avatarRef = { current: null }
       const setAvatar = (avatar?: any) => avatarRef.current && avatarRef.current.setIcon(getAvatarIcon(avatar))
       const visible = new Animated.Value(0)
@@ -259,7 +261,9 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         empty: new Animated.Value(0),
       }
 
-      return { avatarRef, setAvatar, point, visible, status, statusName: 'none' }
+      const seatPoint = points.playerSeats[index]
+
+      return { avatarRef, setAvatar, point, seatPoint, visible, status, statusName: 'none' }
     }), [points])
 
     const status = (time, seatId, statusName) => {
@@ -434,6 +438,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
             visible={meta.visible}
             key={`player-image-${key}`}
             point={meta.point}
+            seatPoint={meta.seatPoint}
             avatarRef={meta.avatarRef}
             status={meta.status}
             onPress={onPress}

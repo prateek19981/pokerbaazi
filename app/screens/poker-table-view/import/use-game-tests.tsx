@@ -40,8 +40,7 @@ export const useGameTests = function(table, points, modals) {
   const store = useStores()
 
   const handleTest = useCallback(async () => {
-    console.log(Date.now(), 'Disconnecting table socket - ', table.roomId)
-    table.c.disconnect()
+    // points.shiftSeats(0, 0, 0)
   }, [])
 
   const renderButtons = useCallback(() => {
