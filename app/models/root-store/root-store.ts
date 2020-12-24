@@ -49,6 +49,8 @@ import { ChangePasswordData } from '../change-password/change-password-data'
 import { ReferralData } from '../referral/referral-data'
 import UserNotificationsModel from '../user-notifications/user-notifications'
 import { UserNotificationsData } from '../user-notifications/user-notifications-data'
+import UserTicketsStore from '../user-tickets/user-tickets'
+import TicketsData from '../user-tickets/user-tickets-data-store/user-tickets-data-store'
 
 const rootStoreProps = {
   BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
@@ -81,6 +83,7 @@ const rootStoreProps = {
   ToasterStore: types.optional(ToasterStore, {}),
   ChangePasswordStore: types.optional(ChangePasswordModel, ChangePasswordData),
   UserNotificationsStore: types.optional(UserNotificationsModel, UserNotificationsData),
+  UserTicketsStore: types.optional(UserTicketsStore, TicketsData),
 }
 
 const rootStoreVolatileProps = (self) => ({

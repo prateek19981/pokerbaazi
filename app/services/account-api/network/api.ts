@@ -55,6 +55,7 @@ import { GetTableHistoryDetail } from '../api-invokes/get-hand-history-detail'
 import { PostAddCash } from '../api-invokes/post-add-cash'
 import { PostCliamPracticeChips } from '../api-invokes/post-cliam-practice-chips'
 import { GetPaymentStatus } from '../api-invokes/get-payment-status'
+import { GetUserTickets } from '../api-invokes/get-user-tickets'
 
 /**
  * Manages all requests to the API.
@@ -375,6 +376,13 @@ export class Api {
    */
   static async getUserNotificationsStatus() {
     return new GetUserNotificationsStatus().invoke()
+  }
+
+  /**
+   * Get User Tickets data
+   */
+  static async getUserTickets(params): Promise<Types.APIResult> {
+    return new GetUserTickets().invoke(params)
   }
 
   /**

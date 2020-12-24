@@ -66,7 +66,8 @@ export const API_PATH = {
   RETRIEVE_HAND_HISTORY_DETAIL: '/user/game/hand-detail',
   DEPOSIT_PAYMENT: '/user/payment/deposit',
   CLAIM_PRACTICE_CHIPS: '/user/cashier/claim-practice-chips',
-  RETRIEVE_PAYMENT_STATUS: '/user/payment/status'
+  RETRIEVE_PAYMENT_STATUS: '/user/payment/status',
+  RETRIEVE_USER_TICKETS: '/user/tickets'
 }
 
 // Axios config
