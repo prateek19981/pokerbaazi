@@ -3,7 +3,19 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
+
+  AddOnButtonContainer: {
+    position: 'absolute',
+    bottom: 0,
+    alignItems: 'center',
+    alignSelf: 'center',
+    justifyContent: 'center',
+    zIndex: 11,
+    paddingBottom: Device.insetBottom + 16,
+  } as ViewStyle,
+
   AddOnButton: {
+    display: 'none',
     backgroundColor: colors.palette.green4E,
     height: 35,
     width: 115,
@@ -19,16 +31,4 @@ export const styles = StyleSheet.create({
     textAlign: 'center'
   } as TextStyle,
 
-  AddOnButtonContainer: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    // top: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 11,
-    display: 'flex',
-    paddingBottom: Device.insetBottom + 16,
-  } as ViewStyle,
 })

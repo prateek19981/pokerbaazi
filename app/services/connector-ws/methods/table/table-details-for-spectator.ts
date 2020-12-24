@@ -257,11 +257,11 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameSplitPots.gamePots = [response.classObj.totalAnteAmount]
   gameSplitPots.timestamp = response.classObj.timestamp
 
+  // Data events
   this.fireDataEvent('table-state-update', gameState)
   this.fireDataEvent('table-bet-chips', betChips)
 
-  // Animation event
-
+  // Animation events
   if (this.isTourney) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }
@@ -272,7 +272,6 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-player-badge-balance', betChips)
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
-
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
 }
 

@@ -3,15 +3,13 @@ import { TableConnector } from '../../connector'
 function getUserStatusInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = {
-    turnInfo: {
-      seatId: null,
-      status: 'none'
-    },
+    seatId: null,
+    status: 'none',
     timestamp: 0
   }
 
-  result.turnInfo.seatId = this.parseInt(source.tableIndex)
-  result.turnInfo.status = this.parseString(source.actionPerformed).toLowerCase()
+  result.seatId = this.parseInt(source.tableIndex)
+  result.status = this.parseString(source.actionPerformed).toLowerCase()
   result.timestamp = source.timestamp
 
   return result
@@ -25,9 +23,8 @@ function processUserCheckAction(this: TableConnector, response: any) {
   stopSpinner.timestamp = response.classObj.timestamp
 
   // Animation events
-
-  this.fireAnimationEvent('table-player-image-status', userStatus.turnInfo)
-  this.fireAnimationEvent('table-player-badge-status', userStatus.turnInfo)
+  this.fireAnimationEvent('table-player-image-status', userStatus)
+  this.fireAnimationEvent('table-player-badge-status', userStatus)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
 }
 

@@ -8,7 +8,7 @@ interface PokerModalAddOnActionProps {
 
 export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActionProps, ref) => {
   const { table } = props
-  const addOnButtonRef = useRef<View>(null)
+  const addOnButtonRef = useRef<TouchableOpacity>(null)
 
   const getUserAddOnAvailability = async () => {
     await table.getUserAddOnAvailability()
@@ -25,8 +25,8 @@ export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActi
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <View ref={addOnButtonRef} style={styles.AddOnButtonContainer} pointerEvents={'box-none'}>
-      <TouchableOpacity activeOpacity={0.6} style={styles.AddOnButton} onPress={getUserAddOnAvailability}>
+    <View style={styles.AddOnButtonContainer} pointerEvents={'box-none'}>
+      <TouchableOpacity ref={addOnButtonRef} activeOpacity={0.6} style={styles.AddOnButton} onPress={getUserAddOnAvailability}>
         <Text style={styles.AddOnButtonText}>Add on</Text>
       </TouchableOpacity>
     </View>

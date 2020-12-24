@@ -234,6 +234,7 @@ const GuestStackNavigator = observer((props) => {
   if (config.AUTH_METHOD === 'new') {
     loginInitialScreen = GuestLoginMobileNumber
   }
+
   const store = useStores()
   return (
     <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>

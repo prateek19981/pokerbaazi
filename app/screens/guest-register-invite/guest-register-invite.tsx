@@ -114,7 +114,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   return (
     <>
       <ScreenHeader title={'Invite'}/>
-      <StatusBar barStyle={'light-content'} translucent={true}/>
+      {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         // keyboardVerticalOffset={64}

@@ -87,7 +87,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Login'}/>
-      <StatusBar barStyle={'light-content'} translucent={true}/>
+      {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.CardWrapper}>

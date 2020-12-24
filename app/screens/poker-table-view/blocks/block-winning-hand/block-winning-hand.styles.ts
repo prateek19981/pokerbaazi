@@ -1,10 +1,15 @@
-import { ImageStyle, StyleSheet, TextStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
 const containerHeight = 55 * Device.tableScale
 
 export const styles = StyleSheet.create({
+
+  Container: {
+    position: 'absolute',
+    alignSelf: 'center',
+  } as ViewStyle,
 
   HandStrengthInput: {
     color: colors.palette.yellow8D,
@@ -17,11 +22,8 @@ export const styles = StyleSheet.create({
 
   ImageBackground: {
     display: 'none',
-    position: 'absolute',
-    top: Device.tableHeight / 2 - 8 * Device.tableScale,
     justifyContent: "center",
     alignItems: 'center',
-    alignSelf: 'center',
     height: containerHeight,
   } as ImageStyle
 

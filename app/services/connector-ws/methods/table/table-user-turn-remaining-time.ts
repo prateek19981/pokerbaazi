@@ -49,11 +49,6 @@ function getSpinnerInfo(this: TableConnector, response: any) {
     timestamp: 0
   }
 
-  // if (this.parseInt(source.totalTimerValue) !== this.parseInt(source.timeCounter)) {
-  //   result.timestamp = source.timestamp
-  //   return result
-  // }
-
   result.spinnerInfo.timerName = getTimerName.call(this, response)
   result.spinnerInfo.timerTime = this.parseInt(source.timeCounter)
   result.spinnerInfo.turnSeatId = this.parseInt(source.tableIndex)
@@ -91,15 +86,13 @@ function getStatusName(this: TableConnector, response: any) {
 function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
   const source = response.classObj
   const result = {
-    turnInfo: {
-      seatId: null,
-      status: 'none'
-    },
+    seatId: null,
+    status: 'none',
     timestamp: 0
   }
 
-  result.turnInfo.seatId = this.parseInt(source.tableIndex)
-  result.turnInfo.status = getStatusName.call(this, response)
+  result.seatId = this.parseInt(source.tableIndex)
+  result.status = getStatusName.call(this, response)
   result.timestamp = source.timestamp
 
   return result
@@ -117,7 +110,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     const gameSpinner = getSpinnerInfo.call(this, response)
     const userStatus = getUserStatusInfo.call(this, response)
 
-    if (userStatus.turnInfo.status === 'none' && this.parseBool(source.playing)) {
+    if (userStatus.status === 'none' && this.parseBool(source.playing)) {
       gameState.userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
       gameState.userAdvanceTurnOptions = !isCurrentUserTurn ? getAdvanceTurnInfo.call(this, response) : null
       gameState.turnSeatId = this.parseInt(source.tableIndex)
@@ -127,11 +120,10 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     }
 
     // Animation events
-
     this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
-    if (userStatus.turnInfo.status !== 'none') {
-      this.fireAnimationEvent('table-player-image-status', userStatus.turnInfo)
-      this.fireAnimationEvent('table-player-badge-status', userStatus.turnInfo)
+    if (userStatus.status !== 'none') {
+      this.fireAnimationEvent('table-player-image-status', userStatus)
+      this.fireAnimationEvent('table-player-badge-status', userStatus)
     }
   }
 }

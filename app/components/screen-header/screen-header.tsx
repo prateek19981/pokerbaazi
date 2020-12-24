@@ -8,6 +8,7 @@ import { ScreenHeaderProps } from './screen-header.props'
 import { styles } from './screen-header.styles'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
+import { Device } from '@utils'
 
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const {
@@ -64,8 +65,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
 
   return (
     <Header
-      containerStyle={[styles.Container, containerStyle]}
-      leftComponent={leftComponent || (showUserAvatar && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent())}
+      barStyle={'light-content'}
+      containerStyle={[styles.Container, Device.isAndroid && { paddingTop: 15 + Device.insetTop, height: 70 + Device.insetTop }, containerStyle]}
+      leftComponent={ leftComponent || (showUserAvatar && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent()) }
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent()}
     />

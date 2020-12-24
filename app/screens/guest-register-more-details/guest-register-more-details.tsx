@@ -144,7 +144,7 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Few More Details'} />
-      <StatusBar barStyle={'light-content'} translucent={true}/>
+      {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         style={styles.KeyboardView}>

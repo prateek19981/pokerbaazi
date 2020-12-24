@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { ImageBackground, TextInput } from 'react-native'
+import { ImageBackground, TextInput, View } from 'react-native'
 import { styles } from './block-winning-hand.styles'
 import { BlockWinningHandProps, BlockWinningHandRef } from './block-winning-hand.props'
 import { Device } from '@utils'
@@ -28,23 +28,23 @@ export const BlockWinningHand: React.FunctionComponent<any> = memo(
     useImperativeHandle(ref, () => ({ show, hide }))
 
     return (
+      <View style={styles.Container}>
+        <ImageBackground
+          ref={winningHandContainerRef}
+          source={require('./assets/winning-hand-background.png')}
+          style={styles.ImageBackground}
+          resizeMode={'stretch'}
+        >
 
-      <ImageBackground
-        ref={winningHandContainerRef}
-        source={require('./assets/winning-hand-background.png')}
-        style={styles.ImageBackground}
-        resizeMode={'stretch'}
-      >
+          <TextInput
+            ref={winningHandInputRef}
+            style={styles.HandStrengthInput}
+            editable={false}
+            underlineColorAndroid={null}
+          />
 
-        <TextInput
-          ref={winningHandInputRef}
-          style={styles.HandStrengthInput}
-          editable={false}
-          underlineColorAndroid={null}
-        />
-
-      </ImageBackground>
-
+        </ImageBackground>
+      </View>
     )
   })
 )

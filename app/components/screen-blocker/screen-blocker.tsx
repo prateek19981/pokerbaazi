@@ -23,6 +23,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
     return new Promise((resolve, reject) => {
       !!onOpen && onOpen()
       blockerMessageRef.current.setNativeProps({ text: message })
+      blockerContainerRef.current.setNativeProps({ style: { position: 'absolute' } })
       blockerContainerRef.current.setNativeProps({ display: 'flex' })
 
       if (visibilityState.current) {
@@ -69,6 +70,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
           visibilityState.current = false
           blockerContainerRef.current.setNativeProps({ display: 'none' })
+          blockerContainerRef.current.setNativeProps({ style: { position: 'relative' } })
           resolve()
 
         })
@@ -78,6 +80,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         blockerFadeOpacity.setValue(0)
         visibilityState.current = false
         blockerContainerRef.current.setNativeProps({ display: 'none' })
+        blockerContainerRef.current.setNativeProps({ style: { position: 'relative' } })
         resolve()
 
       }

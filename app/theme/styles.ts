@@ -7,5 +7,6 @@ export const commonStyles = StyleSheet.create({
     fontSize: 18,
     fontFamily: fonts.regular,
     color: colors.palette.white,
+    textAlign: 'center'
   } as TextStyle,
 })

@@ -68,6 +68,7 @@ import tableOtherUserSitOut from './methods/table/table-other-user-sit-out'
 import tableUserTurnRemainingTime from './methods/table/table-user-turn-remaining-time'
 import tableWinnerDetailsAction from './methods/table/table-winner-details-action'
 import tableGetBountyDetails from './methods/table/table-get-bounty-details'
+import tableShiftPlayers from './methods/table/table-shift-players-init'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
 import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
@@ -149,7 +150,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         socket.on('reconnect_attempt', data => this.emit('reconnect_attempt', data))
         socket.on('reconnect_failed', data => this.emit('reconnect_failed', data))
         socket.on('disconnect', data => this.emit('disconnect', data))
-        socket.on('error', data => this.emit('error', data))
+        // socket.on('error', data => this.emit('error', data))
         socket.on('response', data => this.handleAutoResponse(data))
 
       } else {
@@ -580,6 +581,7 @@ export class TableConnector extends BaseConnector {
       'AddonResponse': tableAddOnUserChips,
       'AddonAutoButtonShowHideResponse': tableGetAddOnDetails,
       'ResetRebuyAutoButtonResponse': tableResetOnReBuy,
+      'TournamentTableWindowRefreshResponse': tableShiftPlayers,
       'BountyEliminatedResponse': tableGetBountyDetails,
       'UserButtonActionResponse:Call': tableGameCallAction,
       'UserButtonActionResponse:Check': tableGameCheckAction,
