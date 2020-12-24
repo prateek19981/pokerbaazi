@@ -79,8 +79,14 @@ export const Loader: FunctionComponent<InfoButtonProps> = (props) => {
       />
       {
         new Array(count).fill(0).map((_, i) => {
-          const opacityInterpolationConfig = { inputRange: [i - 1, i, i + 1, i + 2], outputRange: [0, 1, 0.2, 0.2] }
-          const scaleInterpolationConfig = { inputRange: [i - 1, i, i + 1, i + 2], outputRange: [1, 1, 0.7, 0.7] }
+          const opacityInterpolationConfig = {
+            inputRange: [i - 2, i - 1, i, i + 1, i + 2],
+            outputRange: [0.2, 0.2, 1, 0.2, 0.2],
+          }
+          const scaleInterpolationConfig = {
+            inputRange: [i - 3, i - 2, i - 1, i, i + 1, i + 2, i + 3],
+            outputRange: [0.6, 0.6, 0.8, 1, 0.8, 0.6, 0.6]
+          }
 
           const opacity = state.position.interpolate(opacityInterpolationConfig)
           const scaleY = state.position.interpolate(scaleInterpolationConfig)

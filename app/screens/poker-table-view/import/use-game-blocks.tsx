@@ -24,6 +24,7 @@ export const useGameBlocks = (table, points) => {
   const store = useStores()
   const opacity = useRef(new Animated.Value(0)).current
   const blocksRef = useRef(null)
+  const blockerVisible = useRef(false)
 
   const blocks = {
     dealCards: useRef(null),
@@ -58,21 +59,33 @@ export const useGameBlocks = (table, points) => {
 
   const showBlocks = (duration = FADE_DURATION) => {
     return new Promise((resolve, reject) => {
-      Animated.timing(opacity, {
-        toValue: 1,
-        duration: duration,
-        useNativeDriver: true,
-      }).start(resolve)
+      if (!blockerVisible.current) {
+        blockerVisible.current = true
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: duration,
+          useNativeDriver: true,
+        }).start(resolve)
+      } else {
+        table.setBlocksVisible(true)
+        resolve()
+      }
     })
   }
 
   const hideBlocks = (duration = FADE_DURATION) => {
     return new Promise((resolve, reject) => {
-      Animated.timing(opacity, {
-        toValue: 0,
-        duration: duration,
-        useNativeDriver: true,
-      }).start(resolve)
+      table.setBlocksVisible(false)
+      if (blockerVisible.current) {
+        blockerVisible.current = false
+        Animated.timing(opacity, {
+          toValue: 0,
+          duration: duration,
+          useNativeDriver: true,
+        }).start(resolve)
+      } else {
+        resolve()
+      }
     })
   }
 

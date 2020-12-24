@@ -290,6 +290,7 @@ const pokerTableInitState = (self) => ({
   initialized: false,
   pointsReady: false,
   blocksReady: false,
+  blocksVisible: false,
   hideBlocker: false,
 })
 
@@ -684,6 +685,12 @@ const pokerTableEventQueue = (self) => ({
     }
   },
 
+  executeInitEvent: () => {
+    const index = self.eventQueue.findIndex(e => (e.type === 'table-init'))
+    const event = index >= 0 ? self.eventQueue.splice(index, 1)[0] : null
+    if (event) self.events.emit('model', event.type, { ...event.params, timestamp: null })
+  },
+
   attachQueueHandler: (eventHandler: (event: string, params: any) => void) => {
     self.events.on('model', eventHandler)
   },
@@ -720,13 +727,18 @@ const pokerTableEventQueue = (self) => ({
       if (event === 'table-reset')
         self.clearEventQueue()
 
-      if (self.isReady && !self.isActive) {
+      if (self.isReady &&
+        !self.isActive &&
+        !self.rootStore.PokerTables.isTableExitInProgress &&
+        !self.rootStore.PokerTables.isJoinSimilarInProgress
+      ) {
         self.executeEventQueue(true)
       }
 
       if ((
         !self.isReady ||
         !self.isActive ||
+        !self.blocksVisible ||
         self.rootStore.PokerTables.isTableExitInProgress ||
         self.rootStore.PokerTables.isJoinSimilarInProgress
       ) && event !== 'table-reset') {
@@ -838,6 +850,10 @@ const pokerTableSetActions = (self) => ({
 
   setBlocksReady: (value: boolean) => {
     if (self.blocksReady !== value) self.blocksReady = value
+  },
+
+  setBlocksVisible: (value: boolean) => {
+    if (self.blocksVisible !== value) self.blocksVisible = value
   },
 
   setHideBlocker: (value: boolean) => {

@@ -22,7 +22,7 @@ import Reanimated, {
   round,
   lessThan,
   neq,
-  interpolate,
+  interpolate, debug,
 } from 'react-native-reanimated'
 import uniq from 'lodash/uniq'
 
@@ -38,14 +38,17 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props
   const store = useStores()
   const tabs = new Array(maximumTabs || state.routes.length).fill(0)
-  const screensCount = useRef(0)
+  const screensCount = useRef({ current: 0, prev: 0 }).current
 
   const tableTabTimers = store.PokerTables.openTables.map(table => table.tableTabTimer)
   const enabledTablesCount = store.PokerTables.openTables.filter(table => !table.exitInProgress).length
 
-  const tabAnimatedValue = useRef(new Value(state.routes.length)).current
-  const exclamationOpacity = useRef(tabs.map(_ => new Value(0))).current
-  const loaderOpacity = useRef(new Value(0)).current
+  const tabAnimatedValue = useRef(new Value<number>(state.routes.length)).current
+  const prevTabAnimatedValue = useRef(new Value<number>(0)).current
+  const exclamationOpacity = useRef(tabs.map(_ => new Value<number>(0))).current
+  const loaderOpacity = useRef(new Value<number>(0)).current
+  const positionOffset = useRef(new Value<number>(0)).current
+  const positionOffsetNeg = useRef(new Value<number>(0)).current
 
   const updateTabStatus = useCallback(
     ([value]) => {
@@ -66,7 +69,7 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
       } else {
         result.push(limit(value))
       }
-
+      prevTabAnimatedValue.setValue(screensCount.current)
       onActiveScreenChange && onActiveScreenChange(result)
     },
     [onActiveScreenChange],
@@ -86,15 +89,18 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
 
   useEffect(() => {
     if (screensCount.current !== enabledTablesCount) {
+      screensCount.prev = screensCount.current
       screensCount.current = enabledTablesCount
-      timing(
-        tabAnimatedValue,
-        {
-          toValue: enabledTablesCount,
-          duration: store.PokerTables.isTableExitInProgress ? 0 : tabAnimationDuration,
-          easing: Easing.linear
-        },
-      ).start()
+      if (!store.PokerTables.isTableExitInProgress) {
+        timing(
+          tabAnimatedValue,
+          {
+            toValue: enabledTablesCount,
+            duration: tabAnimationDuration,
+            easing: Easing.linear,
+          },
+        ).start()
+      }
     }
   }, [state, enabledTablesCount])
 
@@ -103,11 +109,35 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
       loaderOpacity,
       {
         toValue: (store.PokerTables.isJoinSimilarInProgress || enabledTablesCount === maximumTabs) ? 1 : 0,
-        duration: 200,
+        duration: tabAnimationDuration,
         easing: Easing.linear
       },
     ).start()
   }, [store.PokerTables.isJoinSimilarInProgress, enabledTablesCount])
+
+  useEffect(() => {
+    if (store.PokerTables.isJoinSimilarInProgress || screensCount.prev === screensCount.current) {
+      screensCount.prev = screensCount.current
+      timing(
+        positionOffset,
+        {
+          toValue: store.PokerTables.isJoinSimilarInProgress ? 1 : 0,
+          duration: tabAnimationDuration,
+          easing: Easing.linear,
+        },
+      ).start()
+    }
+  }, [store.PokerTables.isJoinSimilarInProgress])
+
+  useEffect(() => {
+    tabAnimatedValue.setValue(enabledTablesCount)
+    prevTabAnimatedValue.setValue(enabledTablesCount)
+    if (store.PokerTables.isTableExitInProgress) {
+      positionOffsetNeg.setValue(1)
+    } else {
+      positionOffsetNeg.setValue(0)
+    }
+  }, [store.PokerTables.isTableExitInProgress])
 
   const precision = 0.001
 
@@ -120,6 +150,7 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   useCode(() => {
     return [
       set(main, position),
+      set(positionOffset, 0),
       cond(
         lessThan(abs(sub(main, round(main))), precision),
         [set(newMid, round(main))],
@@ -129,7 +160,9 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
           set(newMid, add(newMin, divide(sub(newMax, newMin), 2))),
         ],
       ),
-      cond(neq(newMid, oldMid), call([newMid], updateTabStatus)),
+      cond(neq(newMid, oldMid), [
+        call([newMid], updateTabStatus),
+      ]),
       set(oldMid, newMid),
     ]
   }, [position])
@@ -147,12 +180,13 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
 
   return (
     <View style={styles.TableTabs}>
+
       {tabs.map((_, index: number) => {
         const table = index < store.PokerTables.openTables.length ? store.PokerTables.openTables[index] : null
         const isFocused = state.index === index
-        const range = store.PokerTables.openTables.map((_, i) => i)
+        const range = tabs.map((_, i) => i)
 
-        const opacity = range.length <= 1 ? 1 : interpolate(position, {
+        const opacity = interpolate(sub(add(position, positionOffset), positionOffsetNeg), {
           inputRange: range, outputRange: range.map(i => (i === index ? 1 : 0)),
         })
         const interpolationConfig = { inputRange: [index - 1, index + (index === (maximumTabs - 1) ? 0.25 : 0), index + 1, index + 2], outputRange: [0, 0, 1, 1] }
@@ -227,12 +261,28 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
         ]}
       >
         <TouchableOpacity activeOpacity={1} style={styles.Button} onPress={handleJoinSimilarTable} disabled={store.PokerTables.isJoinSimilarInProgress || enabledTablesCount === maximumTabs}>
-          <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
-          <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.8, 1], outputRange: [1, 0, 0] }) }]}>
+          <Image
+            style={styles.PokerTableTabsButtonImage}
+            source={tableTabsButtonNormal}
+            fadeDuration={0}
+            resizeMode={'contain'}
+          />
+
+          <Reanimated.Image
+            style={[styles.PokerTableTabsButtonImage,
+              {
+                opacity: sub(positionOffset, sub(tabAnimatedValue, prevTabAnimatedValue))
+              }]}
+            source={tableTabsButtonActive}
+            fadeDuration={0}
+            resizeMode={'contain'}
+          />
+
+          <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0, 0] }) }]}>
             <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
             <Text style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</Text>
           </Reanimated.View>
-          <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0, 0, 1] }) }]}>
+          <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.49, 1], outputRange: [0, 0, 1] }) }]}>
             <View style={styles.Button}>
               <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
               <Loader blockStyle={styles.LoaderBlockStyle} borderStyle={styles.LoaderBorderStyle} count={5}/>

@@ -38,7 +38,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useFocusEffect(useCallback(() => {
-    table.executeEventQueue(false)
     store.PokerTables.setActiveTable(table)
   }, []))
 
@@ -172,6 +171,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     })()
 
   }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.blocksReady, table.isReady, table.isActive, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
+
+  useEffect(() => {
+    if (table.isReady) table.executeInitEvent()
+  }, [table.isReady])
 
   return (
     <View style={styles.Container}>
