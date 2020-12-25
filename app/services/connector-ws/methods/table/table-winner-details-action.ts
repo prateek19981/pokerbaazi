@@ -229,6 +229,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-winner-show', winnerInfo)
   this.fireAnimationEvent('table-deal-cards-open-cards', winnerInfo)
   this.fireAnimationEvent('table-open-cards-highlight', winnerInfo)
+  this.fireAnimationEvent('table-deal-cards-highlight', winnerInfo)
 
   if (winnerHand.winningHand) {
     this.fireAnimationEvent('table-winning-hand-show', winnerHand)

@@ -1,5 +1,5 @@
-import React, { useEffect, forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, Image, InteractionManager, Text, TextInput, TouchableOpacity } from 'react-native'
+import React, { useEffect, forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
+import { Animated, Easing, Image, Text, TextInput, TouchableOpacity } from 'react-native'
 import { Device, isNumber } from '@utils'
 
 import { styles } from './block-player-badge.styles'
@@ -204,12 +204,6 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   )
 })
 
-const useAfterInteractions = () => {
-  const tasks = useRef([]).current
-  useEffect(() => () => tasks.forEach(task => task.cancel()), [])
-  return useCallback(cb => tasks.push(InteractionManager.runAfterInteractions(cb)), [])
-}
-
 export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps> = memo(forwardRef((props: AnimationPlayerBadgeProps, ref: Ref<AnimatedPlayerBadgeRef>) => {
   const {
     points,
@@ -224,12 +218,11 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     onShowAnimationStart,
     onShowAnimationEnd,
   } = props
-  const [users, setUsers] = useState([])
   const animationRequests = useRequestAnimationFrames()
   const visibleAll = useRef(new Animated.Value(0)).current
   const visibleAction = useRef(new Animated.Value(0)).current
   const cleanAnimated = useRef(null)
-  const createAfterInteractions = useAfterInteractions()
+
   const metadata = useMemo(() => points.playerBadges.map(point => {
     const visible = new Animated.Value(0)
     const statusAnimated = null

@@ -1,7 +1,7 @@
 import React, { forwardRef, useMemo, useRef, useCallback, useImperativeHandle } from 'react'
 import { Animated, Image, Easing, View } from 'react-native'
 
-import { isNumber } from '@utils'
+import { isNumber, Device } from '@utils'
 import { IconCardProps } from './icon-card.props'
 import { styles } from './icon-card.styles'
 import { cardBack, cardDecks } from './assets/index'
@@ -66,8 +66,12 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
   }, [])
 
   const setIcon = useCallback(icon => {
-    imageRef.current && imageRef.current.setNativeProps({ source: [Image.resolveAssetSource(getIcon(deck, icon))] })
-  }, [])
+    if (imageRef.current) {
+      const key = Device.isIOS ? 'source' : 'src'
+      const source = Image.resolveAssetSource(getIcon(deck, icon))
+      imageRef.current.setNativeProps({ [key]: [source] })
+    }
+  }, [imageRef.current])
 
   useImperativeHandle(ref, () => ({ setIcon, setDim, setHighlight }))
 

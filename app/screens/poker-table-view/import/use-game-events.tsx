@@ -273,8 +273,11 @@ export const useGameEvents = (table, points, blocks) => {
         winner.winnerProfit = winnerProfit
         return winner
       })
-
       blocks.winner.current.show(time, params.winnerInfo)
+    }
+
+    else if (type === 'table-deal-cards-highlight') {
+      blocks.dealCards.current.highlightCards(time, params.winnerInfo)
     }
 
     else if (type === 'table-deal-cards-open-cards') {

@@ -13,9 +13,7 @@ module.exports = api => {
     '@utils': './app/utils',
   }
 
-  // FIXME: Should detect expo, no matter how it's been started.
-  // if (!process.env.CONFIGURATION) {
-  if (process.env.BABEL_ENV === 'development') {
+  if (process.env.IS_EXPO) {
     aliases['react-native-branch'] = './typings/react-native-branch.d.ts'
     aliases['react-native-push-notification'] = './typings/push-notification.d.ts'
     aliases['@react-native-community/push-notification-ios'] = './typings/push-notification-ios.d.ts'

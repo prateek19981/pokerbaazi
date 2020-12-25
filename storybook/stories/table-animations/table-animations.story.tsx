@@ -387,14 +387,24 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(150, users)}
+                onPress={() => dealCardsRef.current.openCards(150, users.map((users) => {
+                  return {
+                    ...users,
+                    cards: ['3S', '4S']
+                  }
+                }), 0)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'null'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(null, users)}
+                onPress={() => dealCardsRef.current.openCards(null, users.map((users) => {
+                  return {
+                    ...users,
+                    cards: ['3S', '4S']
+                  }
+                }), 0)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
