@@ -1,14 +1,12 @@
 import * as React from 'react'
 import { useCallback, useEffect, useState } from 'react'
 import { Alert, View } from 'react-native'
-import auth from '@react-native-firebase/auth'
-
 import { styles } from './social-login.styles'
 import { Button } from 'react-native-elements'
 import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { colors } from '@theme'
-import { getFirebaseAuthInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
+import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { GoogleSignin } from '@react-native-community/google-signin'
 import { LoginManager, AccessToken } from 'react-native-fbsdk'
 import { config } from '@config'
@@ -31,7 +29,7 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
 
   const getUserInfo = async () => {
     return new Promise((resolve, reject) => {
-      const unsubscribe = auth().onAuthStateChanged(async firebaseUser => {
+      const unsubscribe = getFirebaseInstance().auth().onAuthStateChanged(async firebaseUser => {
         unsubscribe()
         if (firebaseUser) {
           const idToken = await firebaseUser.getIdToken()
@@ -53,8 +51,8 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
       if (isCancelled) throw new Error('User authentication failed')
       const { accessToken } = await AccessToken.getCurrentAccessToken()
       if (!accessToken) throw new Error('User authentication failed')
-      const facebookCredential = auth.FacebookAuthProvider.credential(accessToken)
-      await auth().signInWithCredential(facebookCredential)
+      const facebookCredential = getFirebaseInstance().auth.FacebookAuthProvider.credential(accessToken)
+      await getFirebaseInstance().auth().signInWithCredential(facebookCredential)
       const userInfo: any = await getUserInfo()
       props.onProcess(userInfo.idToken, 'facebook', userInfo.firebaseUser)
     } catch (error) {
@@ -72,12 +70,11 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
 
     try {
       setIsLoadingGoogle(true)
-      // GoogleSignin.configure()
       GoogleSignin.configure({ webClientId: config.GOOGLE_WEB_CLIENT_ID, offlineAccess: true })
       const { idToken } = await GoogleSignin.signIn()
       if (!idToken) throw new Error('User authentication failed')
-      const googleCredential = auth.GoogleAuthProvider.credential(idToken)
-      await auth().signInWithCredential(googleCredential)
+      const googleCredential = getFirebaseInstance().auth.GoogleAuthProvider.credential(idToken)
+      await getFirebaseInstance().auth().signInWithCredential(googleCredential)
       const userInfo: any = await getUserInfo()
       props.onProcess(userInfo.idToken, 'google', userInfo.firebaseUser)
     } catch (error) {

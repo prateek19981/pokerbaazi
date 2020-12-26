@@ -12,7 +12,7 @@ import { ajax, AjaxResponse } from 'rxjs/ajax'
 import { from, Observable } from 'rxjs'
 import { map } from 'rxjs/operators'
 import { SendOtp } from './types/others/send-otp'
-import { getFirebaseAuthInstance } from './react-hooks/firebase-config'
+import { getFirebaseInstance } from './react-hooks/firebase-config'
 import { config } from '@config'
 
 /**
@@ -58,7 +58,7 @@ export function validateAjaxResp<K>(resp: AjaxResponse): Response<K> {
  * Updates the react Context
  * */
 export const makeFirebaseSession = function(customToken: string) {
-  return from(getFirebaseAuthInstance().auth().signInWithCustomToken(customToken)).pipe(
+  return from(getFirebaseInstance().auth().signInWithCustomToken(customToken)).pipe(
     map(session => {
       const { user } = session
       return !!user

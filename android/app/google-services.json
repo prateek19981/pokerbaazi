@@ -8,14 +8,14 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:88513268070:android:c52ab260691a5ab853a0a7",
+        "mobilesdk_app_id": "1:88513268070:android:e1f880fd9602ef0053a0a7",
         "android_client_info": {
           "package_name": "com.baazigames.newpoker.debug"
         }
       },
       "oauth_client": [
         {
-          "client_id": "88513268070-tufnoamkgovefagk6b6h9dh03hud0ea7.apps.googleusercontent.com",
+          "client_id": "88513268070-k4jgjhel11iat79lgc968p9a38si4fu5.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.baazigames.newpoker.debug",
@@ -29,9 +29,26 @@
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyCY3ktDTNUsPiQGSnTuDY2QPtjRc1rnZ7E"
+          "current_key": "AIzaSyCmodSp7M1CbPUnA1k5xo9kPM106bpzzxg"
         }
-      ]
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "88513268070-i3aq7jo6au7hdm0d27m386q0cinl68e8.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.baazigames.newpoker.debug"
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

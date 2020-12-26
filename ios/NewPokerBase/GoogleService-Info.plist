@@ -3,11 +3,9 @@
 <plist version="1.0">
 <dict>
   <key>CLIENT_ID</key>
-  <string>88513268070-99ofe01j93s58s86id3o2jflhag5hen9.apps.googleusercontent.com</string>
+  <string>88513268070-i3aq7jo6au7hdm0d27m386q0cinl68e8.apps.googleusercontent.com</string>
   <key>REVERSED_CLIENT_ID</key>
-  <string>com.googleusercontent.apps.88513268070-99ofe01j93s58s86id3o2jflhag5hen9</string>
-  <key>ANDROID_CLIENT_ID</key>
-  <string>88513268070-4t4il8ttefviiniie6elisfcefi91qqp.apps.googleusercontent.com</string>
+  <string>com.googleusercontent.apps.88513268070-i3aq7jo6au7hdm0d27m386q0cinl68e8</string>
   <key>API_KEY</key>
   <string>AIzaSyAQJlNM92oi0CnzBuyAQsFYrJeW2OW6CJQ</string>
   <key>GCM_SENDER_ID</key>
@@ -31,7 +29,7 @@
   <key>IS_SIGNIN_ENABLED</key>
   <true></true>
   <key>GOOGLE_APP_ID</key>
-  <string>1:88513268070:ios:26159860f03ef2c453a0a7</string>
+  <string>1:88513268070:ios:bf3d0dd6c6e14d0553a0a7</string>
   <key>DATABASE_URL</key>
   <string>https://pokerbaazi-qa.firebaseio.com</string>
 </dict>

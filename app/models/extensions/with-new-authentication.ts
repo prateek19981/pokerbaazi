@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import {
-  getFirebaseAuthInstance,
+  getFirebaseInstance,
   getFirebaseCustomClaimsUserId,
   initFirebase,
 } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -106,7 +106,7 @@ export const withNewAuthentication = (self) => {
         self.env.loginApi.setup()
 
         // Logout from firebase
-        yield getFirebaseAuthInstance().auth().signOut()
+        yield getFirebaseInstance().auth().signOut()
 
         yield self.reset(true, false)
         const result = yield self.env.loginApi.logout('')

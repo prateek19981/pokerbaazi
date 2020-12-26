@@ -22,7 +22,7 @@ export const getFirebaseCustomClaimsUserId = async (user) => {
   return idTokenResult?.claims?.['cst_uid']?.toString()
 }
 
-export const getFirebaseAuthInstance = () => {
+export const getFirebaseInstance = () => {
   if (Device.isExpo) {
     const alreadyIntializedInstance = firebaseApp?.apps.find(app => app.name === firebaseAppName)
     if (alreadyIntializedInstance) {
@@ -37,7 +37,7 @@ export function initFirebase() {
   return new Promise((resolve, reject) => {
     let firebaseApp
     try {
-      firebaseApp = getFirebaseAuthInstance()
+      firebaseApp = getFirebaseInstance()
     } catch (error) {
       reject(error)
     }

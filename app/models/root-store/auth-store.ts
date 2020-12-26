@@ -3,7 +3,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { Storage } from '@utils'
 import ApiService from '../../services/account-api/network/api-service'
-import { getFirebaseAuthInstance, getFirebaseCustomClaimsUserId, initFirebase } from '../../services/firebase-oauth/react-hooks/firebase-config'
+import { getFirebaseInstance, getFirebaseCustomClaimsUserId, initFirebase } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { config } from '@config'
 import { Alert } from 'react-native'
 import { withOldAuthentication } from '../extensions/with-old-authentication'
@@ -26,7 +26,7 @@ const authViews = (self) => ({
     return 'avatar-' + (self.avatarId % 8)
   },
   get user() {
-    return getFirebaseAuthInstance()?.auth()?.currentUser
+    return getFirebaseInstance()?.auth()?.currentUser
   }
 })
 
