@@ -1,4 +1,5 @@
 import { TableConnector } from '@services'
+import { config } from '@config'
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -22,15 +23,19 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
       item = this.parseString(item)
 
-      if (item === 'card_back') {
-        result.push('CB')
-      } else if (item === '0' || item === '1') {
-      } else {
-        const cardsSplitted = item.split('_')
-        const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
-        const cardRank = this.parseInt(cardsSplitted[1]) > 10 ? getCardRank.call(this, this.parseString(cardsSplitted[1])) : this.parseString(cardsSplitted[1])
-        const card = cardRank + cardSuit
-        result.push(card)
+      if (item) {
+
+        if (item === 'card_back') {
+          result.push('CB')
+        } else if (item === '0' || item === '1') {
+        } else {
+          const cardsSplitted = item.split('_')
+          const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
+          const cardRank = this.parseInt(cardsSplitted[1]) > 10 ? getCardRank.call(this, this.parseString(cardsSplitted[1])) : this.parseString(cardsSplitted[1])
+          const card = cardRank + cardSuit
+          result.push(card)
+        }
+
       }
     })
   }
@@ -40,11 +45,12 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getSplitPotsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gamePots: [], timestamp: 0 }
+  const result = { gamePots: [], isRITPot: false, timestamp: 0 }
 
   Object.values(source.potBetOrder || { }).forEach(pot => result.gamePots.push(this.parseFloat(pot)))
   Object.values(source.potBetOrderRit || { }).forEach(pot => result.gamePots.push(this.parseFloat(pot)))
 
+  result.isRITPot = this.parseBool(source.runItTwice)
   result.timestamp = source.timestamp
 
   return result
@@ -84,7 +90,68 @@ function getUsersBalanceInfo(this: TableConnector, response: any) {
   return userInfo
 }
 
+function getModifiedTableCards(this: TableConnector, roundName: string, tableCards: string) {
+  let modifiedTableCards = ''
+
+  if (roundName === 'FLOP') {
+
+    tableCards.split(',').forEach((card, index) => {
+      if (index === 0 || index === 1 || index === 2) modifiedTableCards = modifiedTableCards + card + ','
+      else if (index === 2) modifiedTableCards = modifiedTableCards + card
+
+    })
+
+  } else if (roundName === 'TURN') {
+
+    tableCards.split(',').forEach((card, index) => {
+      if (index === 3) modifiedTableCards += card
+    })
+
+  } else {
+
+    tableCards.split(',').forEach((card, index) => {
+      if (index === 4) modifiedTableCards += card
+    })
+
+  }
+
+  return modifiedTableCards
+}
+
 function getOpenCardsInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { openCards: [], isRITRound: false, roundName: null, timestamp: 0 }
+
+  const isRITRound = this.parseBool(source.runItTwice)
+  const roundName = this.parseString(source.roundName)
+
+  if (isRITRound) {
+    const modifiedTableCardsRit = getModifiedTableCards.call(this, roundName, this.parseString(source.dealerCardsRit || ''))
+
+    // console.log('modifiedTableCardsRit', JSON.stringify(modifiedTableCardsRit))
+
+    result.openCards = getFormattedCards.call(this, this.parseString(modifiedTableCardsRit))
+
+  } else {
+
+    const modifiedTableCards = getModifiedTableCards.call(this, roundName, this.parseString(source.dealerCards || ''))
+
+    // console.log('modifiedTableCards', JSON.stringify(modifiedTableCards))
+
+    result.openCards = getFormattedCards.call(this, this.parseString(modifiedTableCards))
+
+  }
+
+  result.isRITRound = isRITRound
+  result.roundName = roundName
+  result.timestamp = source.timestamp
+
+  console.log('Event: table-open-cards-open ', JSON.stringify(result))
+
+  return result
+}
+
+function _getOpenCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { openCards: { }, timestamp: 0 }
 
@@ -104,37 +171,46 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
 }
 
 function processRoundDetails(this: TableConnector, response: any) {
+  const source = response.classObj
   const gameState: any = { }
   const collectChips: any = { }
 
+  const isProdEnv = config.AUTH_ENV === 'prod'
+
   const handStrengthInfo = getHandStrengthInfo.call(this, response)
   const gamePots = getSplitPotsInfo.call(this, response)
-  const openCards = getOpenCardsInfo.call(this, response)
+  const openCards = isProdEnv ? _getOpenCardsInfo.call(this, response) : getOpenCardsInfo.call(this, response)
   const usersBalance = getUsersBalanceInfo.call(this, response)
-  const showHandStrength = this.parseBool(response.classObj.dealerBestCards) && this.parseBool(response.classObj.userBestCards)
+  const showHandStrength = this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards)
   const flopState = 'postFlop'
 
   gameState.flopState = flopState
   gameState.openCards = openCards
   gameState.handStrength = handStrengthInfo.handStrength
   gameState.currentBetAmount = 0
-  gameState.timestamp = response.classObj.timestamp
+  gameState.timestamp = source.timestamp
 
-  collectChips.timestamp = response.classObj.timestamp
+  collectChips.timestamp = source.timestamp
 
-  // Data events
+  // Data event
   this.fireDataEvent('table-reveal-cards', gameState)
 
   // Animation events
   this.fireAnimationEvent('table-open-cards-open', openCards)
-  this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
   this.fireAnimationEvent('table-move-chips-update-pot-amounts', gamePots)
   this.fireAnimationEvent('table-player-badge-balance', usersBalance)
+
+  // console.log('Event: table-move-chips-update-pot-amounts', JSON.stringify(gamePots))
 
   if (showHandStrength) {
     this.fireAnimationEvent('table-player-hand-strength-show', handStrengthInfo)
   }
 
+  // FIXME: Uncomment following when collectChips gets implemented at BE
+
+  // if (this.parseBool(source.collectChips)) {
+  this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
+  // }
 }
 
 export default {
@@ -143,3 +219,7 @@ export default {
     processMethod: processRoundDetails
   }]
 }
+
+// 1. Find out whether the response is for RIT round or not
+// 2. Find out whether the response is FLOP/TURN/RIVER
+// 3. Modify events data accordingly

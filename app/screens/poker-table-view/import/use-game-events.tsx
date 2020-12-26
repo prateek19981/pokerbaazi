@@ -3,6 +3,7 @@ import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { Alert, AppState, Vibration } from 'react-native'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
+import { config } from '@config'
 
 export const useGameEvents = (table, points, blocks) => {
 
@@ -233,7 +234,14 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (type === 'table-move-chips-win-chips') {
       play('win').then(() => {})
-      blocks.moveChips.current.winChips(0, params.winnerInfo)
+
+      const isProdEnv = config.AUTH_ENV === 'prod'
+
+      if (isProdEnv) {
+        blocks.moveChips.current.winChips(0, params.winnerInfo)
+      } else {
+        blocks.moveChips.current.winChips(0, params.winnerInfo, params.isRITWinner)
+      }
     }
 
     else if (type === 'table-move-chips-collect-chips') {
@@ -298,13 +306,31 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-open-cards-open') {
-      const numberOfCards = params.openCards.length
 
-      if (numberOfCards === 5) play('river').then(() => {})
-      else if (numberOfCards === 4) play('turn').then(() => {})
-      else play('flop').then(() => {})
+      const isProdEnv = config.AUTH_ENV === 'prod'
 
-      blocks.openCards.current.open(time, params.openCards)
+      if (isProdEnv) {
+
+        const numberOfCards = params.openCards.length
+
+        if (numberOfCards === 5) play('river').then(() => {})
+        else if (numberOfCards === 4) play('turn').then(() => {})
+        else play('flop').then(() => {})
+
+        blocks.openCards.current.open(time, params.openCards)
+
+      } else {
+
+        const roundName = params.openCards.roundName
+
+        if (roundName === 'RIVER') play('river').then(() => {})
+        else if (roundName === "TURN") play('turn').then(() => {})
+        else play('flop').then(() => {})
+
+        blocks.openCards.current.open(time, params.openCards, params.isRITRound, params.roundName)
+
+      }
+
     }
 
     else if (type === 'table-open-cards-highlight') {

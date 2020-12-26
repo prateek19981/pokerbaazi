@@ -20,6 +20,10 @@
 module.exports = {
   // Authentication method
   AUTH_METHOD: 'new',
+
+  // Authentication environment
+  AUTH_ENV: 'qa',
+
   GOOGLE_WEB_CLIENT_ID: '88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com',
   // Auth API
   API_URL: 'https://qamain.alphabetabox.com:80',

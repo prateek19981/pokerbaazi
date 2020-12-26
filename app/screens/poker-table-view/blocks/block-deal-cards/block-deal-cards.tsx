@@ -211,7 +211,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       dealing.setValue(0)
       seats.forEach(seat => {
         seat.visible.setValue(0)
-        seat.open.setValue(0) 
+        seat.open.setValue(0)
       })
       metadata.forEach(meta => {
         if (meta.cardRef.current) {
