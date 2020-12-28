@@ -1,0 +1,108 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+export const styles = StyleSheet.create({
+
+  TableTabs: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    paddingLeft: 8
+  },
+  Button: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  PokerTableTabsButton: {
+    width: 86 * Device.tableScale,
+    height: 46 * Device.tableScale,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginStart: -8 * Device.tableScale
+  },
+
+  JoinSimilarTableTabButton: {
+    position: 'absolute',
+    width: 86 * Device.tableScale,
+    height: 46 * Device.tableScale,
+    alignItems: 'center',
+    justifyContent: 'center',
+    right: 0,
+  },
+  JoinSimilarSubContainer: {
+    position: 'absolute',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  PokerTableTabsButtonImage: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+  },
+
+  PokerTableTabsButtonTitle: {
+    color: colors.palette.whiteFF,
+    fontSize: 12 * Device.tableScale,
+    includeFontPadding: false,
+  },
+
+  TabsButtonTitleWithCards: {
+    position: 'absolute',
+    height: 26 * Device.tableScale,
+    lineHeight: 30 * Device.tableScale,
+    color: colors.palette.whiteFF,
+    fontSize: 12 * Device.tableScale,
+  },
+
+  PokerTableTabsButtonJoinTitle: {
+    color: colors.palette.whiteFF,
+    fontSize: 10 * Device.tableScale,
+  },
+
+  PokerTableTabsButtonJoinIcon: {
+    marginTop: -4 * Device.tableScale,
+    fontSize: 12 * Device.tableScale,
+  },
+
+  Exclamation: {
+    color: colors.palette.whiteFF,
+    fontSize: 13 * Device.tableScale,
+    fontFamily: fonts.regular,
+    padding: 1,
+  } as TextStyle,
+
+  UserTurnNotification: {
+    position: 'absolute',
+    width: 16 * Device.tableScale,
+    height: 16 * Device.tableScale,
+    top: 5 * Device.tableScale,
+    right: 5 * Device.tableScale,
+    backgroundColor: colors.palette.redCC0,
+    borderRadius: 500,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TabCardsContainer: {
+    flexDirection: 'row',
+    marginLeft: -6 * Device.tableScale,
+  } as ViewStyle,
+
+  TabCard: {
+    width: 15 * Device.tableScale,
+    borderRadius: 2 * Device.tableScale,
+    marginRight: -6 * Device.tableScale,
+    borderColor: colors.palette.greyDivider,
+  } as ViewStyle,
+
+  LoaderBlockStyle: {
+    backgroundColor: colors.palette.white,
+  } as ViewStyle,
+
+  LoaderBorderStyle: {
+    borderColor: colors.palette.white,
+  } as ViewStyle,
+
+})

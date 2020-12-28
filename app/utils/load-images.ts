@@ -1,6 +1,5 @@
 import { Asset } from 'expo-asset'
 import { Image } from 'react-dom'
-import imagePaths from '../../assets/images.json'
 
 export const loadImage = image => {
   if (typeof image === 'string') {
@@ -264,8 +263,8 @@ export const initImages = async () => {
     require('../screens/lobby-more-refer-a-friend/friends-invited/assets/money-earned/money-earned.png'),
     require('../screens/poker-modal-mini-tourney/components/table-list/assets/chips.png'),
     require('../screens/poker-modal-mini-tourney/components/tourney-header/assets/cup.png'),
-    require('../screens/poker-table-main/components/table-tabs/assets/table-switch-active.png'),
-    require('../screens/poker-table-main/components/table-tabs/assets/table-switch-normal.png'),
+    require('../screens/poker-table-main/components/tabs/assets/table-switch-active.png'),
+    require('../screens/poker-table-main/components/tabs/assets/table-switch-normal.png'),
     require('../screens/poker-table-view/blocks/block-player-image/assets/seat.png'),
     require('../screens/poker-table-view/blocks/block-player-image/assets/sun-flare.png'),
     require('../screens/poker-table-view/blocks/block-timing/assets/progress-glow.png'),
