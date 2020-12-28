@@ -66,12 +66,6 @@ export const withNewAuthentication = (self) => {
 
               }
 
-              self.userId = Number(gameUserId)
-              self.sessionId = gameAuthToken
-
-              self.userNickname = gameTokenResponse.data?.['user_details']?.['username']
-              self.avatarId = gameTokenResponse.data?.['user_settings']?.['avatar_id']
-
               // Should send a getUserInfo request to server after successful lobby socket connection
               try {
                 yield lobbyConnector.getUserInfo(4, gameAuthToken, 2, 1, gameAuthToken, 1)
@@ -80,6 +74,10 @@ export const withNewAuthentication = (self) => {
                 return false
               }
 
+              self.userId = Number(gameUserId)
+              self.sessionId = gameAuthToken
+              self.userNickname = gameTokenResponse.data?.['user_details']?.['username']
+              self.avatarId = gameTokenResponse.data?.['user_settings']?.['avatar_id']
               self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true

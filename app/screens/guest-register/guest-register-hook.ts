@@ -51,15 +51,25 @@ export const useRegisterHook = () => {
     setIsloading(false)
   }, [apiError])
 
+  // This will return random uuid of type 4, It will be used as password
+  // Once server upgraded, this should be removed
+  const getRandomUUID = () => {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+      const r = Math.random() * 16 | 0
+      const v = c === 'x' ? r : (r & 0x3 | 0x8)
+      return v.toString(16)
+    })
+  }
+
   const submitDetails = async (phoneNumber, email, username, inviteCode?) => {
     const signUpParams = await getSignUpParams(inviteCode)
     setIsloading(true)
-    // TODO: Need to remove name and password from payload, once server is updated
+    // FIXME: Need to remove name and password from payload, once server upgraded
     setCreds({
       email: email,
       name: '',
       username: username,
-      pass: '',
+      pass: getRandomUUID(),
       phno: getPhoneNumberWithCountryCode(phoneNumber),
       extras: { ...signUpParams },
     })

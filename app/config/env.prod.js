@@ -1,12 +1,12 @@
 module.exports = {
 
   // Authentication method
-  AUTH_METHOD: 'old',
+  AUTH_METHOD: 'new',
 
   // Authentication environment
   AUTH_ENV: 'prod',
 
-  GOOGLE_WEB_CLIENT_ID: '88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com',
+  GOOGLE_WEB_CLIENT_ID: '845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com',
   // Auth API
   API_URL: 'https://prodmain.pokerbaazi.com:80',
   API_TIMEOUT: 10000,
@@ -44,18 +44,17 @@ module.exports = {
   NEW_ZONE: 'PokerGame',
   NEW_DEBUG: false,
 
-  // Firebase config, need to update with production config
+  // Firebase config
   FIREBASE_CONFIG: {
-    apiKey: "AIzaSyDUfKNKiwgAmnj5VNe1TBiT64heClStJsc",
-    authDomain: "pokerbaazi-qa.firebaseapp.com",
-    databaseURL: "https://pokerbaazi-qa.firebaseio.com",
-    projectId: "pokerbaazi-qa",
-    storageBucket: "pokerbaazi-qa.appspot.com",
-    messagingSenderId: "88513268070",
-    appId: "1:88513268070:web:5b440f66f7858f5753a0a7",
-    measurementId: "G-GLXN097XM7"
+    apiKey: "AIzaSyD8y-MWVdLsK7HOCfKETa4GFLQ0fBjt7g4",
+    authDomain: "pokerbaazi-29f6b.firebaseapp.com",
+    projectId: "pokerbaazi-29f6b",
+    storageBucket: "pokerbaazi-29f6b.appspot.com",
+    messagingSenderId: "845609414838",
+    appId: "1:845609414838:web:c62dcbb67c5d4fc809b617",
+    measurementId: "G-7QSH2CQGHG"
   },
 
-  // New firebase authentication end point, need to update with production auth url
-  AUTH_URL: 'http://nextgenapi.alphabetabox.com',
+  // New firebase authentication end point
+  AUTH_URL: 'http://nextgenpreprodapi.alphabetabox.com',
 }
