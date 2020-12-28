@@ -66,6 +66,13 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   }, [store.PokerTables.isJoinSimilarInProgress])
 
   useEffect(() => {
+    const activeIndex = store.PokerTables.openTables.findIndex(table => table === store.PokerTables.activeTable)
+    if (activeIndex >= 0) {
+      tabsRef.current.setHighlight(activeIndex)
+    }
+  }, [store.PokerTables.activeTable])
+
+  useEffect(() => {
     tableTabTimers.forEach((timer, index) => {
       if (timer) {
         tabsRef.current.showTurnIndicator(index)
