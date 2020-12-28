@@ -105,7 +105,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = message
 
-    } else if (messageId === 311) { // Final bubble
+    } else if (messageId === 311) { // Bubble time
 
       gameState.gameTableMessagesDetails.hideMessage = true
       gameState.gameTableMessagesDetails.message = message
@@ -117,17 +117,24 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.message = 'In the money'
       gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
 
-      const emojiState = { timestamp: source.timestamp }
+      const emojiState = { emojiId: 1, showOnAllPlayers: true, timestamp: source.timestamp }
 
-      this.fireAnimationEvent('table-show-emoji', emojiState)
+      this.fireAnimationEvent('table-emoji-show', emojiState)
 
-    } else if (messageId === 313) {
+    } else if (messageId === 318) { // Final bubble time
 
       gameState.gameTableMessagesDetails.hideMessage = true
-      gameState.gameTableMessagesDetails.message = 'Hand for Hand'
+      gameState.gameTableMessagesDetails.message = message
       gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
 
     }
+    // else if (messageId === 313) { // Changed to Bubble time
+    //
+    //   gameState.gameTableMessagesDetails.hideMessage = true
+    //   gameState.gameTableMessagesDetails.message = 'Hand for Hand'
+    //   gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
+    //
+    // }
 
     gameState.showTableMessages = true
 

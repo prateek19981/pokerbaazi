@@ -265,13 +265,14 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-emoji-show') {
-      blocks.emoji.current.show(params.emojiSeatId, params.emojiId)
-    }
+      if (params.showOnAllPlayers && table.isTourney) {
+        table.userSeats.forEach(user => {
+          blocks.emoji.current.show(user.seatId, params.emojiId)
+        })
+      } else {
+        blocks.emoji.current.show(params.emojiSeatId, params.emojiId)
+      }
 
-    else if (type === 'table-emoji-show-all-seats') {
-      table.userSeats.forEach(user => {
-        blocks.emoji.current.show(user.seatId, 1)
-      })
     }
 
     else if (type === 'table-winner-show') {

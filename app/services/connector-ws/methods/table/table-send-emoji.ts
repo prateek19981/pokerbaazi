@@ -1,8 +1,8 @@
 import { TableConnector } from '../../connector'
 
 function processShowEmoji(this: TableConnector, response: any) {
-  const result = { emojiId: null, emojiSeatId: null, timestamp: 0 }
   const source = response.classObj
+  const result = { emojiId: null, emojiSeatId: null, showOnAllPlayers: false, timestamp: 0 }
 
   result.emojiId = this.parseInt(source.smilyId)
   result.emojiSeatId = this.parseInt(source.tableIndex)

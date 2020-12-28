@@ -12,7 +12,7 @@ import {
   BlockPlayerImage,
   BlockTiming,
   BlockWinner,
-  BlockPlayerHandStrength,
+  BlockHandStrength,
   BlockWinningHand
 } from '../blocks'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
@@ -110,7 +110,7 @@ export const useGameBlocks = (table, points) => {
         <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>
         <BlockChatBubble ref={blocks.chatBubble} points={points} />
         <BlockEmoji ref={blocks.emoji} points={points} />
-        <BlockPlayerHandStrength ref={blocks.handStrength} />
+        <BlockHandStrength ref={blocks.handStrength} />
         <BlockWinningHand ref={blocks.winningHand} />
       </Animated.View>
     )
