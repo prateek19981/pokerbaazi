@@ -18,7 +18,6 @@ export class GetUserTickets implements BaseApiHandler {
       API_ENDPOINTS.PB_API_ENDPOINT,
       this.transformResponse,
     )
-
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {
       return { kind, msg: data }
@@ -29,26 +28,45 @@ export class GetUserTickets implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-    const tournamentList = {}
-    for (const id in response.data.tournaments) {
-      const {
-        name,
-        type_id: typeId,
-        type,
-        start_date: startDate,
-        buy_in: buyIn,
-        tickets,
-      } = response.data.tournaments[id]
-      const newTickets = tickets.map((item) => ({
-        ticketId: item.ticket_id,
-        source: item.source,
-        used: item.used,
-        expireOn: item.expire_on,
-        buyIn: item.buy_in,
-      }))
-      tournamentList[id] = { name, typeId, type, startDate, buyIn, tickets: newTickets }
-      // self.tournaments.set(Number(id), result[id])
+    if (response.data.tournaments) {
+      const tournamentList = {}
+      for (const id in response.data.tournaments) {
+        const {
+          name,
+          type_id: typeId,
+          type,
+          start_date: startDate,
+          expire_on: expireOn,
+          buy_in: buyIn,
+          tickets,
+        } = response.data.tournaments[id]
+        const newTickets = tickets.map((item) => ({
+          ticketId: item.ticket_id,
+          source: item.source,
+          used: item.used,
+          expireOn: item.expire_on,
+          buyIn: item.buy_in,
+        }))
+        tournamentList[id] = { name, typeId, type, startDate, expireOn, buyIn, tickets: newTickets }
+      }
+      return tournamentList
+    } else {
+      const ticketList = []
+      response.data.list.map((item) => {
+        const {
+          name,
+          type_id: typeId,
+          type,
+          start_date: startDate,
+          expire_on: expireOn,
+          buy_in: buyIn,
+          ticket_id: ticketId,
+          source,
+          used,
+        } = item
+        ticketList.push({ name, typeId, type, startDate, expireOn, buyIn, ticketId, source, used })
+      })
+      return ticketList
     }
-    return tournamentList
   }
 }

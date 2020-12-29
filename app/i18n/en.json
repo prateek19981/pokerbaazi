@@ -89,6 +89,7 @@
     "revertedSuccessfully": "Successfully reverted the transaction",
     "otpLimitExceeded": "Your otp send limit exceeded. Try after 30 minutes.",
     "depositCashFailed": "Unable to add cash",
-    "invalidPaymentGateway": "Unable to validate payment gateway"
+    "invalidPaymentGateway": "Unable to validate payment gateway",
+    "userTicketFailed": "Unable to fetch data"
   }
 }

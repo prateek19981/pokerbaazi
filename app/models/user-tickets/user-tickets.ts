@@ -4,9 +4,8 @@ import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { setAuthToken } from '../../services/account-api/utils'
 import { useStores } from '@models'
-import { TransactionData } from '../wallet-transaction-old/wallet-transaction-data-store'
 import { get } from 'lodash'
-import { UserTicketsModel } from './user-tickets-data'
+import { UserTicketsModel, UserTicketsData, UserPastTicketsData } from './user-tickets-data'
 
 const UserTicketsStore = types
   .model('UserTicketsStore')
@@ -17,6 +16,12 @@ const UserTicketsStore = types
   })
   .volatile(() => ({
     isLoading: false,
+    /** @param pastTickets: {UserPastTicketsData[]} */
+    pastTickets: [],
+    /** @param usedPastTickets: {UserPastTicketsData[]} */
+    usedPastTickets: [],
+    /** @param expiredPastTickets: {UserPastTicketsData[]} */
+    expiredPastTickets: [],
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
@@ -31,10 +36,26 @@ const UserTicketsStore = types
         self.tournaments.set((id), result[id])
       }
     }
+    const updatePastTickets = (result: any) => {
+      self.pastTickets = Object.values(result)
+      self.usedPastTickets = []
+      self.expiredPastTickets = []
+      self.pastTickets.forEach((item) => {
+        if (item.used)
+          self.usedPastTickets.push(item)
+      })
+      self.pastTickets.forEach((item) => {
+        if (!item.used)
+          self.expiredPastTickets.push(item)
+      })
+      /* console.log("self.pastTickets: ", self.pastTickets)
+      console.log(self.usedPastTickets)
+      console.log(self.expiredPastTickets) */
+    }
     const getTicketDataById = (id: string) => {
       return self.tournaments.get(id)
     }
-    const getUserTickets = flow(function* (screenId: string, type = 'upcoming', offset = 0, limit = 10) {
+    const getUserTickets = flow(function* (screenId: string, type = 'upcoming', offset = 0, limit = 50) {
       try {
         self.isLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
@@ -42,16 +63,20 @@ const UserTicketsStore = types
           { key: 'type', value: type },
           { key: 'offset', value: offset },
           { key: 'limit', value: limit },
+          { key: 'sub_type', value: 'app' },
         ]
         const data = yield Api.getUserTickets(params)
         self.isLoading = false
         if (data.msg) {
-          updateTickets(data.msg)
+          if (type === 'upcoming')
+            updateTickets(data.msg)
+          else
+            updatePastTickets(data.msg)
         } else {
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
-            error: 'accountApi.userNotificationsFailed',
+            error: 'accountApi.userTicketFailed',
           })
         }
       } catch (error) {
@@ -59,7 +84,7 @@ const UserTicketsStore = types
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
-          error: 'accountApi.userNotificationsFailed',
+          error: 'accountApi.userTicketFailed',
         })
       }
     })

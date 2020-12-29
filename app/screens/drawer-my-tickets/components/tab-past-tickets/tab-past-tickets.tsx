@@ -9,6 +9,7 @@ import { convertNumberToCommasKLC, Device } from '@utils'
 import { colors, Icon } from '@theme'
 import { List } from '../list/list'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
+import { useStores } from '@models'
 // import { useNavigation } from "@react-navigation/native"
 // import { useStores } from "../../models"
 
@@ -20,7 +21,11 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = prop
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
-  // const rootStore = useStores()
+  const rootStore = useStores()
+  const { getUserTickets, pastTickets } = rootStore.UserTicketsStore
+  useEffect(() => {
+    getUserTickets(ScreenID, 'past', 0, 50)
+  }, [])
   let pullTimeoutValue
   const preset = 0
   // Pull in navigation via hook

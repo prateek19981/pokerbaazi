@@ -6,6 +6,7 @@ const TicketsData = {
   typeId: 0,
   type: 0,
   startDate: "",
+  expireOn: "",
   buyIn: 0,
   tickets: [],
   id: 1
