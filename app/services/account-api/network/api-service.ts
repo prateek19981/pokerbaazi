@@ -47,11 +47,9 @@ class ApiService {
    * @static
    * @memberof ApiService
    */
-  static getInstance = (userId = null) => {
-    if (userId) {
-      // const rootStore = getStore()
-      // const { userId } = rootStore['AuthDetails']
-      const authToken = `Bearer ${userId}`
+  static getInstance = (firebaseIdToken = null) => {
+    if (firebaseIdToken) {
+      const authToken = `Bearer ${firebaseIdToken}`
       ApiService.instance = new ApiService(authToken)
     }
     return ApiService.instance

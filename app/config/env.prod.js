@@ -1,12 +1,8 @@
 module.exports = {
 
-  // Authentication method
-  AUTH_METHOD: 'new',
-
   // Authentication environment
   AUTH_ENV: 'prod',
 
-  GOOGLE_WEB_CLIENT_ID: '845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com',
   // Auth API
   API_URL: 'https://prodmain.pokerbaazi.com:80',
   API_TIMEOUT: 10000,

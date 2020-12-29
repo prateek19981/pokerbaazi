@@ -70,7 +70,7 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
 
     try {
       setIsLoadingGoogle(true)
-      GoogleSignin.configure({ webClientId: config.GOOGLE_WEB_CLIENT_ID, offlineAccess: true })
+      GoogleSignin.configure()
       const { idToken } = await GoogleSignin.signIn()
       if (!idToken) throw new Error('User authentication failed')
       const googleCredential = getFirebaseInstance().auth.GoogleAuthProvider.credential(idToken)

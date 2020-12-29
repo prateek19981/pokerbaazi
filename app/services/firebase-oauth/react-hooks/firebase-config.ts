@@ -1,8 +1,6 @@
 import { config } from '@config'
 import { Device } from '@utils'
 
-const firebaseAppName = 'POKERBAAZI_AUTH'
-
 let firebaseApp
 let firebaseAuth
 if (Device.isExpo) {
@@ -24,11 +22,11 @@ export const getFirebaseCustomClaimsUserId = async (user) => {
 
 export const getFirebaseInstance = () => {
   if (Device.isExpo) {
-    const alreadyIntializedInstance = firebaseApp?.apps.find(app => app.name === firebaseAppName)
+    const alreadyIntializedInstance = firebaseApp?.apps.find(app => app.name === config.FIREBASE_CONFIG.apiKey)
     if (alreadyIntializedInstance) {
       return alreadyIntializedInstance
     }
-    return firebaseApp.initializeApp(config.FIREBASE_CONFIG, firebaseAppName)
+    return firebaseApp.initializeApp(config.FIREBASE_CONFIG, config.FIREBASE_CONFIG.apiKey)
   }
   return firebaseApp
 }

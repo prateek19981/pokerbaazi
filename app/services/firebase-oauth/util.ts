@@ -59,7 +59,7 @@ export function validateAjaxResp<K>(resp: AjaxResponse): Response<K> {
  * */
 export const makeFirebaseSession = function(customToken: string) {
   return from(getFirebaseInstance().auth().signInWithCustomToken(customToken)).pipe(
-    map(session => {
+    map((session: any) => {
       const { user } = session
       return !!user
     }),
