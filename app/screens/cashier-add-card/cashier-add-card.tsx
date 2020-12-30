@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-card.styles'
 import { BetterInput, CardView, ScreenHeader } from '@components'
-import { Device } from '@utils'
+import { convertNumberToCommasKLC, Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import Lock from './assets/lock.svg'
 import InfoIcon from './assets/info.svg'
@@ -32,14 +32,19 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
   const [errorMsgForCardNumber, setErrorMsgForCardNumber] = useState('')
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
-  const { addNewCard, updateNewCardStatus, updateSelectedCardCVV } = rootStore.PaymentStore
+  const { addNewCard, updateNewCardStatus, updateSelectedCardCVV, amount } = rootStore.PaymentStore
 
   const onSubmit = async () => {
     Keyboard.dismiss()
     let hasError = false
     if (!REGEX.EXPITY_DATE.test(expiry)) {
+      const [expiryMonth, expiryYear] = expiry.split('/')
       hasError = true
-      setErrorMsgForExpiry('Invalid expiry date')
+      if ((expiryYear || '').length < 4) {
+        setErrorMsgForExpiry('Plaese add full year')
+      } else {
+        setErrorMsgForExpiry('Invalid expiry date')
+      }
     }
     if (!REGEX.CVV.test(cvv)) {
       hasError = true
@@ -64,6 +69,19 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     }
   }
 
+  const expiryFormat = (text) => {
+    const length = text.length
+    if (length === 1 && +text > 1) {
+      return `0${text}/`
+    } else if (length === 3 && !text.includes('/')) {
+      const textArray = text.split("")
+      textArray.splice(2, 0, '/')
+      return textArray.join("")
+    } else {
+      return text
+    }
+  }
+
   const handleCardNumberTextChange = (text) => {
     if (/^\d*$/.test(text)) {
       setCardNumber(text)
@@ -71,6 +89,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     setErrorMsgForCardNumber('')
   }
   const handleExpiryTextChanges = (text) => {
+    text = expiryFormat(text)
     setExpiry(text)
     setErrorMsgForExpiry('')
   }
@@ -86,7 +105,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
       <ScreenHeader title={'Add Card'} />
       <View style={styles.AddAmountContainer}>
         <Text style={styles.AddAmountText}>Amount to be added</Text>
-        <Text style={styles.AddAmountValue}>₹1,500</Text>
+        <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</Text>
       </View>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}

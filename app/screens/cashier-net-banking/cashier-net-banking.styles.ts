@@ -31,7 +31,8 @@ export const styles = StyleSheet.create({
     paddingVertical: 15,
     backgroundColor: colors.palette.white,
     borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyEB
+    borderBottomColor: colors.palette.greyEB,
+    alignItems: 'center'
   } as ViewStyle,
 
   AbsoluteCenter: {

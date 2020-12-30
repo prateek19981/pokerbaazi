@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { CardStore, NetBankingStore, UPIStore, card } from './payment-method-store'
+import { CardStore, NetBankingStore, UPIStore, card, Wallets } from './payment-method-store'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../constants'
 
 const PaymentStatusInfo = types.model('PaymentStatusInfo', {
@@ -27,6 +27,7 @@ export enum PaymentMethods {
   CARD = 'card',
   UPI = 'upi',
   NETBANKING = 'netbanking',
+  WALLET = 'wallet',
   NONE = 'none',
 }
 
@@ -43,6 +44,7 @@ const PaymentStore = types
       cardStore: CardStore,
       upiStore: UPIStore,
       netBankingStore: NetBankingStore,
+      walletStore: Wallets
     }),
     selectedPaymentMethod: types.enumeration<PaymentMethods>(
       'PaymentMethods',
@@ -56,7 +58,8 @@ const PaymentStore = types
     dialogs: types.map(DialogModel),
     newCard: card,
     selectedCardCvv: types.string,
-    paymentUrl: types.string
+    paymentUrl: types.string,
+    newUPI: types.string
   })
   .volatile(() => ({
     isPaymentGatewayLoading: false,
@@ -66,7 +69,9 @@ const PaymentStore = types
     isNewCardAdded: false,
     selectedNetBankingOption: { value: '', label: '' },
     paymentParameters: { surl: '', furl: '', txnid: '' },
-    isGettingPaymentStatus: false
+    isGettingPaymentStatus: false,
+    isNewUpiAdded: false,
+    selectedWallet: ''
   }))
   .actions((self) => {
 
@@ -92,6 +97,10 @@ const PaymentStore = types
 
     const updateSelectedNetBankingOption = (value) => {
       self.selectedNetBankingOption = value
+    }
+
+    const updateSelectedWallet = (value) => {
+      self.selectedWallet = value
     }
 
     const updateSelectedPaymentMethod = (selectedPaymentMethod) => {
@@ -120,14 +129,27 @@ const PaymentStore = types
       self.paymentMethods.upiStore.updateUPIList(UPIList)
     }
 
-    const updatepaymentMethods = ({ bankStore, cardList, UPIList }) => {
+    const updateWalletList = (walletList) => {
+      self.paymentMethods.walletStore.updateWalletsList(walletList)
+    }
+
+    const updatepaymentMethods = ({ bankStore, cardList, UPIList, walletList }) => {
       updateCardStore(cardList)
       updateNetBankingStore(bankStore)
       updateUPIStore(UPIList)
+      updateWalletList(walletList)
     }
 
     const addNewCard = (card) => {
       self.newCard = card
+    }
+
+    const addNewUpi = (vpa: string) => {
+      self.newUPI = vpa
+    }
+
+    const updateNewUpiStatus = (status: boolean) => {
+      self.isNewUpiAdded = status
     }
 
     const updatePaymentUrl = (url: string) => {
@@ -144,6 +166,10 @@ const PaymentStore = types
 
     const hideDialog = (screenId: string) => {
       self.dialogs.delete(screenId)
+    }
+
+    const showInvalidCvvSnackbar = (screenId: string) => {
+      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidCvv' })
     }
 
     const getErrorMessage = (errorCode) => {
@@ -167,17 +193,14 @@ const PaymentStore = types
       try {
         const response = yield Api.getPaymentGateway()
         const { msg } = response
-        const { paymentModes, bankStore, cardList, UPIList } = msg
-        // For now only payu has integrated
-        updateSelectedPaymentMode(PaymentModes.PAYU)
-        // Need to uncomment once juspay integrated
-        // updatePaymentModes(paymentModes)
-        // if (paymentModes.includes(PaymentModes.JUSPAY)) {
-        //   updateSelectedPaymentMode(PaymentModes.JUSPAY)
-        // } else if (paymentModes.includes(PaymentModes.PAYU)) {
-        //   updateSelectedPaymentMode(PaymentModes.PAYU)
-        // }
-        updatepaymentMethods({ bankStore, cardList, UPIList })
+        const { paymentModes, bankStore, cardList, UPIList, walletList } = msg
+        updatePaymentModes(paymentModes)
+        if (paymentModes.includes(PaymentModes.JUSPAY)) {
+          updateSelectedPaymentMode(PaymentModes.JUSPAY)
+        } else if (paymentModes.includes(PaymentModes.PAYU)) {
+          updateSelectedPaymentMode(PaymentModes.PAYU)
+        }
+        updatepaymentMethods({ bankStore, cardList, UPIList, walletList })
         self.isPaymentGatewayLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
@@ -203,69 +226,65 @@ const PaymentStore = types
       }
     })
 
-    const updatePaymentParameters = (data) => {
-      const params = {
-        'hash': data.hash,
-        'key': data.key,
-        'txnid': data.txnid,
-        'amount': data.amount,
-        'productinfo': data.productinfo,
-        'firstname': data.first_name,
-        'lastname': data.last_name,
-        'email': data.email,
-        'phone': data.mobile,
-        'service_provider': data.gateway_code,
-        'pg': data.payment_method,
-        'bankcode': data.bank_code,
-        'ccnum': data.card_number,
-        'ccname': data.ccname,
-        'ccexpmon': data.expiry_month,
-        'ccexpyr': data.expiry_year,
-        'ccvv': self.selectedCardCvv,
-        'surl': data.surl,
-        'furl': data.furl,
-        udf1: data.udf1,
-        udf2: data.udf2,
-        // Below data still need to fetch from server
-        'deposit_code': "",
-      }
-      self.paymentParameters = params
-      updatePaymentUrl(data.redirect_url)
-    }
-
     const clearPaymentState = () => {
       updatePaymentUrl('')
       updateSelectedNetBankingOption({ value: '', label: '' })
+      self.isNewUpiAdded = false
+      self.isNewCardAdded = false
+      self.selectedWallet = ''
     }
 
-    const depositCash = flow(function* (screenId: string) {
-      const [expiryMonth, expiryYear] = self.newCard.expiryDate.split('/')
-      const cardValues = self.isNewCardAdded ? {
-        'card_number': self.newCard.cardNo,
-        'name': self.newCard.name,
-        'expiry_month': expiryMonth,
-        'expiry_year': expiryYear,
-        'cvv': self.selectedCardCvv
-      } : {
-        'payment_option_id': self.selectedPaymentMethodId,
-        'cvv': self.selectedCardCvv
-      }
-      const payload = {
+    const getAddCashPayloads = () => {
+      const paymentMethodPayloads = {
         'amount': self.amount,
         'code': self.appliedDepositCode,
         'gateway_code': self.selectedPaymentMode,
         'payment_method': self.selectedPaymentMethod,
         'save_payment_details': true,
-        'nb_code': self.selectedNetBankingOption.value,
-        ...cardValues
-        // 'vpa': '',
       }
+      switch (self.selectedPaymentMethod) {
+        case 'card': {
+          const [expiryMonth, expiryYear] = self.newCard.expiryDate.split('/')
+          if (self.isNewCardAdded) {
+            paymentMethodPayloads['card_number'] = self.newCard.cardNo
+            paymentMethodPayloads['name'] = self.newCard.name
+            paymentMethodPayloads['expiry_month'] = expiryMonth
+            paymentMethodPayloads['expiry_year'] = expiryYear
+            paymentMethodPayloads['cvv'] = self.selectedCardCvv
+          } else {
+            paymentMethodPayloads['payment_option_id'] = self.selectedPaymentMethodId
+            paymentMethodPayloads['cvv'] = self.selectedCardCvv
+          }
+          break
+        }
+        case 'netbanking': {
+          paymentMethodPayloads['nb_code'] = self.selectedNetBankingOption.value
+          break
+        }
+        case 'upi': {
+          if (self.isNewUpiAdded) {
+            paymentMethodPayloads['vpa'] = self.newUPI
+          } else {
+            paymentMethodPayloads['payment_option_id'] = self.selectedPaymentMethodId
+          }
+          break
+        }
+        case 'wallet': {
+          paymentMethodPayloads['wallet_code'] = self.selectedWallet
+          break
+        }
+      }
+      return paymentMethodPayloads
+    }
+
+    const depositCash = flow(function* (screenId: string) {
       try {
+        const payload = getAddCashPayloads()
         self.isDepositingCash = true
         const result = yield Api.postAddCash(payload)
         const { kind, msg } = result
-        const { data } = msg?.response || {}
-        updatePaymentParameters(data)
+        self.paymentParameters = { ...msg.paymentParams, ccvv: self.selectedCardCvv }
+        updatePaymentUrl(msg.paymentUrl)
         self.isDepositingCash = false
       } catch (error) {
         self.isDepositingCash = false
@@ -322,7 +341,11 @@ const PaymentStore = types
       updatePaymentUrl,
       getPaymentStatus,
       updateSelectedNetBankingOption,
-      clearPaymentState
+      clearPaymentState,
+      addNewUpi,
+      updateNewUpiStatus,
+      showInvalidCvvSnackbar,
+      updateSelectedWallet
     }
   })
 

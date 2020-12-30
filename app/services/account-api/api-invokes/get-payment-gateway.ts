@@ -21,7 +21,7 @@ export class GetPaymentGateway implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data = {} } = response
-    const { list: paymentModesList = {}, bank = {}, saved_list: savedList = {} } = data
+    const { list: paymentModesList = {}, bank = {}, saved_list: savedList = {}, wallets = { list: [] } } = data
     const paymentModeKeys = Object.keys(paymentModesList)
     const paymentModes = paymentModeKeys.map((id) => {
       const mode = paymentModesList[id]
@@ -63,9 +63,9 @@ export class GetPaymentGateway implements BaseApiHandler {
     const UPIList = []
     upis.forEach((upi) => {
       const { payment_option_id: paymentOptionId = '', id = '', provider = '' } = upi
-      UPIList.push({ paymentOptionId, id, provider })
+      UPIList.push({ paymentOptionId: String(paymentOptionId), id, provider })
     })
 
-    return { paymentModes, bankStore, cardList, UPIList }
+    return { paymentModes, bankStore, cardList, UPIList, walletList: wallets.list }
   }
 }
