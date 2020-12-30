@@ -1,3 +1,5 @@
+import moment from 'moment'
+
 const min = 60 * 1000
 const hour = 60 * min
 const day = 24 * hour
@@ -35,4 +37,12 @@ export const getFormattedDate = (timeInMilis) => {
   const [hours, resMs2] = getInFormat(restMs, 'hour')
   const [minutes] = getInFormat(resMs2, 'min')
   return [days, hours, minutes]
+}
+
+export const getDurationFromNow = (date) => {
+  const dateValue = moment(date, 'YYYYMMDD hh:mm:ss')
+  const duration = moment.duration(dateValue.diff(moment.now()))
+  const durationInDays = duration.days() > 0 ? `${duration.days()}d ` : ''
+  const durationInHours = duration.hours() > 0 ? `${duration.hours()}hrs ` : ''
+  return `${durationInDays}${durationInHours}`
 }

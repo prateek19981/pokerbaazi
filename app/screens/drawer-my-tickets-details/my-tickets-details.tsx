@@ -1,20 +1,31 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { View, Text, Image, FlatList } from 'react-native'
+import moment from 'moment'
+
 import { styles } from './my-ticket-details.styles'
 import { CardView, InternetError, LoadProgress, ScreenHeader } from '@components'
 import { colors, fonts } from '@theme'
-// import { useNavigation } from "@react-navigation/native"
-// import { useStores } from "../../models"
 import TicketExpiredIcon from './components/list-item/assets/ticket-expired-icon.svg'
 import { List } from '../drawer-my-tickets-details/components'
 import Data from './components/list/assets/data.json'
+import { useStores } from '@models'
+import { getDateDiffInMiliseconds } from '../../utils/date'
 
 interface MyTicketsDetailsProps {
-  route?: any
+  route?: {
+    params?: {
+      tournamentName: string,
+      tournamentStartDate: string,
+      tournamentKey: string,
+      tournamentBuyIn: string
+    }
+  }
 }
 
-export const MyTicketsDetails: React.FunctionComponent<MyTicketsDetailsProps> = ({ route }) => {
+const ScreenID = 'MyTicketsDetails'
+
+export const MyTicketsDetails: React.FunctionComponent<MyTicketsDetailsProps> = observer((props) => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
@@ -22,17 +33,24 @@ export const MyTicketsDetails: React.FunctionComponent<MyTicketsDetailsProps> = 
 
   // Pull in navigation via hook
   // const navigation = useNavigation()
-  const [loading, setLoading] = useState(true)
-  const { tournamentName, tournamentDate } = route?.params
+  const rootStore = useStores()
+  const [ticketsData, setTicketsData] = useState([])
+  const { getUserTickets, getTicketDataById } = rootStore.UserTicketsStore
+  const { tournamentName, tournamentStartDate, tournamentKey, tournamentBuyIn } = props.route?.params
+  const [isLoading, setIsLoading] = useState(false)
+
+  const fetch = async () => {
+    await getUserTickets(ScreenID, 'upcoming', 0, 50)
+    const { tickets } = getTicketDataById(tournamentKey)
+    setTicketsData(tickets)
+  }
 
   useEffect(() => {
-    const loadTimeoutValue = setTimeout(() => {
-      setLoading(false)
-    }, 1000)
-
-    return () => {
-      clearTimeout(loadTimeoutValue)
-    }
+    (async () => {
+      setIsLoading(true)
+      await fetch()
+      setIsLoading(false)
+    })()
   }, [])
 
   return (
@@ -40,7 +58,7 @@ export const MyTicketsDetails: React.FunctionComponent<MyTicketsDetailsProps> = 
       <ScreenHeader
         title={tournamentName}
       />
-      {loading ? <LoadProgress visible={true} /> : <List ticketsData = {Data} tournamentDate={tournamentDate}/>}
+      {isLoading ? <LoadProgress visible={true}/> : <List ticketsData={ticketsData} tournamentDate={tournamentStartDate} buyIn={tournamentBuyIn} fetchData={fetch}/>}
     </View>
   )
-}
+})

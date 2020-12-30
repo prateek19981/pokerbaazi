@@ -1,33 +1,34 @@
 import React, { memo } from 'react'
 import { Image, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import moment from 'moment'
 
 import { CardView } from '../../../../components'
 import { styles } from './list-item.styles'
-import Presets from './list-item.presets'
 import { ListItemProps } from './list-item.props'
 import { useStores } from '@models'
 
 import ExpiredIcon from './assets/expired-icon.svg'
 import UsedIcon from './assets/used-icon.svg'
+import { convertNumberToCommasKLC } from '@utils'
+import { getDurationFromNow } from '../../../../utils/date'
 const buyInIcon = require('./assets/buy-in-icon.png')
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
-  const { item, onPress, index } = props
+  const { item, tabName } = props
   const navigation = useNavigation()
 
-  const store = useStores()
   return (
     <View
       style={styles.Container}
     >
-      <CardView isTouchable={!item.ticketUsed && !item.ticketExpired} key={item.tournamentDate} style={styles.CardContainer} onPress={() => { navigation.navigate('MyTicketsDetails', { tournamentName: item.tournamentName, ticketdescription: item.ticketDescription, tournamentDate: item.tournamentDate }) }}>
+      <CardView isTouchable={tabName !== 'Past'} key={item.startDate} style={styles.CardContainer} onPress={() => { navigation.navigate('MyTicketsDetails', { tournamentName: item.name, tournamentStartDate: item.startDate, tournamentKey: item.tournamentKey, tournamentBuyIn: item.buyIn }) }}>
         <View style={styles.CardContent1}>
-          <Text style={styles.TicketDate}>{item.tournamentDate}</Text>
+          <Text style={styles.TicketDate}>{moment(item.startDate).format('MMM D, YYYY | h:mm A')}</Text>
           <View style={styles.TicketDescContainer}>
             <View style={styles.TicketDesc}>
-              <Text style={styles.TicketTournament}>{item.tournamentName}</Text>
-              <Text style={styles.TicketType}>{item.ticketType}</Text>
+              <Text style={styles.TicketTournament}>{item.name}</Text>
+              <Text style={styles.TicketType}>{item.type}</Text>
             </View>
           </View>
           <View style={styles.TicketWorthContainer}>
@@ -35,12 +36,12 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
             <Image style={styles.TicketIcon}
               source={buyInIcon}
             />
-            <Text style={styles.TicketValue}>{item.ticketValue}</Text>
+            <Text style={styles.TicketValue}>{convertNumberToCommasKLC(item.buyIn, true, false, false)}</Text>
           </View>
         </View>
-        <View style={[styles.CardContent2, { justifyContent: item.ticketUsed || item.ticketExpired ? 'center' : 'space-between' }]}>
-          {item.ticketUsed || item.ticketExpired ? <View>{item.ticketExpired ? <ExpiredIcon/> : <UsedIcon/>}</View> : (<><View style={styles.TicketStatusContainer}>
-            <Text style={styles.TicketStatusText}>{item.tournamentExpiry}</Text>
+        <View style={[styles.CardContent2, { justifyContent: tabName === 'Past' ? 'center' : 'space-between' }]}>
+          {tabName === 'Past' ? <View>{item.used ? <UsedIcon/> : <ExpiredIcon/>}</View> : (<><View style={styles.TicketStatusContainer}>
+            <Text style={styles.TicketStatusText}>Expires in {getDurationFromNow(item.expireOn)}</Text>
           </View>
           <View style={styles.ArrowWrapper}>
             <View
@@ -48,7 +49,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
               hitSlop={styles.ArrowPosition}
             />
           </View>
-          <Text style={styles.TicketRemaining}>{item.ticketRemaining}</Text></>) }
+          <Text style={styles.TicketRemaining}>{item.tickets && item.tickets.length} available</Text></>) }
         </View>
       </CardView>
     </View>

@@ -1,18 +1,16 @@
 export interface TicketListProps {
-  tournamentDate: string
-  tournamentExpiry: string
-  tournamentName: string
-  ticketValue: string
-  ticketType: string
-  ticketRemaining: string
-  ticketDescription?: string
-  ticketUsed: boolean
-  ticketExpired: boolean
+  name?: string
+  startDate?: string
+  tournamentKey?: string,
+  buyIn?: string
+  type?: string
+  expireOn?: string
+  used?: boolean
+  ticketExpired?: boolean
+  tickets?: Array<string>
 }
 
 export interface ListItemProps {
-  onPress?: (item: object) => void
-  item?: TicketListProps
-  isLoading?: boolean
-  index?: number
+  item?: TicketListProps,
+  tabName?: string
 }

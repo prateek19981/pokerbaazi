@@ -3,14 +3,15 @@ import { GestureResponderEvent } from 'react-native'
 
 export interface ListItemProps {
   id: string,
-  ticketName: string,
-  ticketExpiry: string,
+  source: string,
+  expireOn: string,
   tournamentDate: string,
-  ticketValue: string,
-  ticketRewards: string,
-  fTD: number
+  buyIn: string,
+  ticketRewards: string
 }
 
 export interface ListComponentProps {
-  item: ListItemProps
+  item: ListItemProps,
+  tournamentDate: string,
+  buyIn: string
 }
