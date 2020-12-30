@@ -46,7 +46,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const renderHeaderListComponent = () => {
     return (
       <View>
-        <Text style={styles.HeaderListComponent}>{ticketsData.length} Tickets for this Tournament</Text>
+        <Text style={styles.HeaderListComponent}>{ticketsData.length > 1 ? `${ticketsData.length} Tickets` : `${ticketsData.length} Ticket`} for this Tournament</Text>
       </View>
     )
   }
