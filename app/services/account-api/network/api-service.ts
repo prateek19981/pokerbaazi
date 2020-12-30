@@ -2,6 +2,7 @@ import axios from 'axios'
 import { getGeneralApiProblem } from './api-problem'
 
 import * as ApiConstants from './api-constants'
+import { getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
 
 const responseTransformer = (res, transformResponse) => {
   if (typeof res === 'string' || res instanceof String) {
@@ -59,7 +60,7 @@ class ApiService {
    * Updates the auth token
    */
   updateAuthToken = (token: string) => {
-    this.axiosClient.defaults.headers.common.Authorization = token
+    this.axiosClient.defaults.headers.common.Authorization = `Bearer ${token}`
   }
 
   /**
@@ -105,6 +106,8 @@ class ApiService {
       delete data.status
       response.kind = ApiConstants.API_OK
       return { ...response, data }
+    } else if (response.status === 401) {
+      return this.handleUnauthorizedError(response)
     } else {
       return this.errorHandler(data)
     }
@@ -122,6 +125,40 @@ class ApiService {
       (response) => this.successHandler(response),
       (error) => this.errorHandler(error),
     )
+  }
+
+  /**
+   * Handle unauthorized error
+   * fetch new token from firebase
+   * re-run the api call
+   * */
+  handleUnauthorizedError = (response: any) => {
+
+    if (!getFirebaseInstance()?.auth()?.currentUser) return Promise.reject(response.error)
+
+    return new Promise((resolve, reject) => {
+      (async () => {
+        try {
+
+          // original requst, with old auth header
+          const originalRequest = response.config
+
+          // Fetch new idToken from firebase, using forcre refresh = true
+          const idToken = await getFirebaseInstance().auth().currentUser.getIdToken(true)
+
+          // Update auth token so upcoming requests will have a valid idToken
+          this.updateAuthToken(idToken)
+
+          // Updating original request to use new valid idToken as authorization header
+          originalRequest.headers.Authorization = 'Bearer ' + idToken
+
+          const resonse = await this.axiosClient.request(originalRequest)
+          resolve(resonse)
+        } catch (error) {
+          reject(error)
+        }
+      })()
+    })
   }
 
   /**
