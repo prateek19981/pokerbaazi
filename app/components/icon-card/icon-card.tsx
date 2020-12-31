@@ -15,6 +15,7 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
   const { animated, supportHighlight, supportDim, deck = 'line', deckType = 'classic', card, style } = props
 
   const imageRef = useRef(null)
+  const imageContainerRef = useRef(null)
   const Icon = getIcon(deck, deckType, card)
   const Tag = animated ? Animated.View : View
 
@@ -91,6 +92,10 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
     }
   }).current
 
+  const setNativeProps = useRef((nativeProps: object) => {
+    imageContainerRef.current.setNativeProps(nativeProps)
+  }).current
+
   useEffect(() => {
     deckTypeRef.current = deckType
   }, [deckType])
@@ -99,11 +104,11 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
     iconRef.current = card
   }, [card])
 
-  useImperativeHandle(ref, () => ({ setIcon, setDim, setHighlight, setDeckType }))
+  useImperativeHandle(ref, () => ({ setIcon, setDim, setHighlight, setDeckType, setNativeProps }))
 
   return (
     <>
-      <Tag {...props} style={[styles.Container, style]}>
+      <Tag {...props} ref = {imageContainerRef} style={[styles.Container, style]}>
         {Icon ? <Image ref={imageRef} style={styles.Image} source={Icon} /> : null}
       </Tag>
       {supportHighlight ? (

@@ -1,4 +1,4 @@
-import React, { forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { memo, forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import { observer } from 'mobx-react-lite'
@@ -8,7 +8,6 @@ import Reanimated, {
   Easing,
   timing,
   useCode,
-  block,
   call,
   cond,
   set,
@@ -26,17 +25,16 @@ import Reanimated, {
 } from 'react-native-reanimated'
 import uniq from 'lodash/uniq'
 
-import { Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { IconCard, Loader } from '@components'
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { between } from 'react-native-redash'
-import { IconCardProps } from '../../../../components/icon-card/icon-card.props'
 
 const tableTabsButtonNormal = require('./assets/table-switch-normal.png')
 const tableTabsButtonActive = require('./assets/table-switch-active.png')
 
-export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) => {
+export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, ref) => {
   const {
     onTabPress,
     onJoinSimilarPress,
@@ -52,13 +50,15 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
   const activeTabsCount = useRef(0)
   const positionAnimationEnabled = useRef(new Value<number>(1)).current
   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme?.frontCardType
-
+  const tabCards = new Array(5).fill('')
   const tabsInfo = useRef(new Array(maximumTabs).fill(0).map((_, i) => ({
     active: false,
     visiblity: new Value<number>(openTables.length > i ? 1 : 0),
     highlightOpacity: new Value<number>(0),
     turnIndicatorOpacity: new Value<number>(0),
-    tabCardsRef: []
+    cardsOpacity: new Value<number>(0),
+    tabCardsRef: [],
+    tabTitleRef: null
   }))).current
 
   const joinSimilarInfo = useRef({
@@ -276,16 +276,28 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
     }
   }).current
 
-  const showCards = useRef((index: number, cards: string[], duration = animationDuration) => {}).current
-
-  const hideCards = useRef((index: number, cards: string[], duration = animationDuration) => {}).current
-
-  const updateTabDeckType = useRef((deckType: string) => {
-    tabsInfo.forEach(tab => {
-      tab.tabCardsRef.forEach(cardRef => {
-        cardRef && cardRef.setDeckType(deckType)
-      })
+  const showCards = useRef((index: number, cards: string[], deckType: string, duration = animationDuration) => {
+    tabsInfo[index].tabCardsRef.forEach((cardRef, index) => {
+      if (cards[index]) {
+        cardRef.setIcon(cards[index], deckType)
+        cardRef.setNativeProps({ display: 'flex' })
+      } else {
+        cardRef.setNativeProps({ display: 'none' })
+      }
     })
+    timing(tabsInfo[index].cardsOpacity, {
+      toValue: 1,
+      duration,
+      easing: Easing.linear,
+    }).start()
+  }).current
+
+  const hideCards = useRef((index: number, duration = animationDuration) => {
+    timing(tabsInfo[index].cardsOpacity, {
+      toValue: 0,
+      duration,
+      easing: Easing.linear,
+    }).start()
   }).current
 
   useImperativeHandle(ref, () => ({
@@ -302,7 +314,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
     hideJoinSimilarLoader,
     showTurnIndicator,
     hideTurnIndicator,
-    updateTabDeckType
+    showCards,
+    hideCards,
   }))
 
   const precision = 0.001
@@ -380,7 +393,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
       {tabsInfo.map((tabInfo, index: number) => {
         const range = tabsInfo.map((_, i) => i)
         const table = index < openTables.length && openTables[index]
-        const tabCards = table?.tableTabCards
         const gameTitle = table?.gameTitle || `Table-${index + 1}`
 
         return (
@@ -417,20 +429,17 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
                 resizeMode={'contain'}
               />
 
-              {tabCards ? (
-                <View style={styles.TabCardsContainer}>
-                  {tabCards.map((item, cardIndex) => (
-                    <IconCard
-                      ref={ref => { tabInfo.tabCardsRef[cardIndex] = ref }}
-                      key={item + cardIndex}
-                      card={item} deck={'tab'}
-                      deckType={currentTheme}
-                      style={styles.TabCard} />
-                  ))}
-                </View>
-              ) : (
-                <Text style={styles.PokerTableTabsButtonTitle}>{gameTitle}</Text>
-              )}
+              <Reanimated.View style={[styles.TabCardsContainer, { opacity: tabInfo.cardsOpacity }]}>
+                {tabCards.map((item, cardIndex) => (
+                  <IconCard
+                    ref={ref => { tabInfo.tabCardsRef[cardIndex] = ref }}
+                    key={item + cardIndex}
+                    card={item} deck={'tab'}
+                    deckType={currentTheme}
+                    style={styles.TabCard} />
+                ))}
+              </Reanimated.View>
+              <Reanimated.Text ref ={ref => { tabInfo.tabTitleRef = ref }} style={[styles.PokerTableTabsButtonTitle, { opacity: sub(1, tabInfo.cardsOpacity) }]}>{gameTitle}</Reanimated.Text>
 
             </TouchableOpacity>
 
@@ -456,7 +465,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
           },
         ]}
       >
-        <TouchableOpacity activeOpacity={1} style={styles.Button} onPress={onJoinSimilarPress}>
+        <TouchableOpacity
+          activeOpacity={1}
+          style={styles.Button}
+          onPress={() => {
+            console.log('onPress')
+            onJoinSimilarPress()
+          }}>
           <Image
             style={styles.PokerTableTabsButtonImage}
             source={tableTabsButtonNormal}
@@ -486,4 +501,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
 
     </View>
   )
+}), (prevProps, nextProps) => {
+  return prevProps.openTables.length === nextProps.openTables.length
 })

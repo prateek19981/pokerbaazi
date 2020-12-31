@@ -1,4 +1,4 @@
-export interface TabsProps {
+export interface TableTabsProps {
   state?: any
   navigation?: any
   position?: any

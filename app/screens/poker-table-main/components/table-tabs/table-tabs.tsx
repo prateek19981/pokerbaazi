@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react'
-import { TabsProps } from './table-tabs.props'
+import { View } from 'react-native'
+
+import { TableTabsProps } from './table-tabs.props'
 import { styles } from './table-tabs.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -19,10 +21,8 @@ import {
   useCode,
   Value,
 } from 'react-native-reanimated'
-import { uniq } from 'ramda'
-import { View } from 'react-native'
 
-export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
+export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props => {
   const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props
   const store = useStores()
 
@@ -31,7 +31,7 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   const tabsRef = useRef(null)
   const tableTabTimers = store.PokerTables.openTables.map(table => table.tableTabTimer)
   const tableTabCards = store.PokerTables.openTables.map(table => table.tableTabCards)
-  const enabledTablesCount = store.PokerTables.openTables.filter(table => !table.exitInProgress).length
+  const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
 
   const screensCount = useRef({ current: 0, prev: 0 }).current
 
@@ -76,6 +76,16 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
   }, [store.PokerTables.activeTable])
 
   useEffect(() => {
+    tableTabCards.forEach((cards, index) => {
+      if (cards) {
+        tabsRef.current.showCards(index, cards, currentTheme.frontCardType, 75)
+      } else {
+        tabsRef.current.hideCards(index, 75)
+      }
+    })
+  }, [tableTabCards, currentTheme])
+
+  useEffect(() => {
     tableTabTimers.forEach((timer, index) => {
       if (timer) {
         tabsRef.current.showTurnIndicator(index)
@@ -85,10 +95,6 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
     })
   }, [tableTabTimers])
 
-  useEffect(() => {
-    currentTheme && tabsRef.current.updateTabDeckType(currentTheme.frontCardType)
-  }, [currentTheme])
-
   return (
     <View style={styles.TableTabs}>
       <Tabs
@@ -97,7 +103,7 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(props => {
         onTabPress={onTabPress}
         onJoinSimilarPress={onJoinSimilarPress}
         onActiveScreenChange={onActiveScreenChange}
-        openTables={store.PokerTables.openTables}
+        openTables={openTables}
         position={position}
       />
     </View>

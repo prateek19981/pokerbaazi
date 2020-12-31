@@ -46,6 +46,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.whiteFF,
     fontSize: 12 * Device.tableScale,
     includeFontPadding: false,
+    position: 'absolute',
   },
 
   TabsButtonTitleWithCards: {
