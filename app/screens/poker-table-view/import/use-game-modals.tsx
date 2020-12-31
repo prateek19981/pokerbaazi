@@ -124,7 +124,6 @@ export const useGameModals = function(table) {
 
   const hideCommonModal = useRef(() => {
     commonModal.current && commonModal.current.hide()
-    table && table.setTableMessagesDetails()
   }).current
 
   const topUpAction = useRef(() => {
@@ -142,8 +141,6 @@ export const useGameModals = function(table) {
     navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
   }).current
 
-  // FIXME: I am not able to wrap showCommonModal in useRef - Discuss.
-
   const showCommonModal = useRef((messageDetails) => {
     let data = { }
 
@@ -156,6 +153,7 @@ export const useGameModals = function(table) {
         ],
         description: messageDetails.message,
         header: 'Rebuy',
+        id: 299
       }
     } else {
       data = {

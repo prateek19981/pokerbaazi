@@ -1,26 +1,12 @@
-import React, { useRef } from 'react'
-import { InteractionManager, StyleSheet } from 'react-native'
+import React from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { SwipeModal } from '@components'
-import { Device } from '@utils'
-import { colors } from '@theme'
-
 import { PokerModalMenuComponent } from './poker-modal-menu-component'
 import { useNavigation } from '@react-navigation/native'
+import { styles } from './poker-modal-menu.styles'
 
-const screenWidth = Device.screenWidth
-
-const styles = StyleSheet.create({
-  PokerMenu: {
-    flex: 1,
-    width: screenWidth * 0.8,
-    backgroundColor: colors.transparent,
-    alignSelf: 'flex-start'
-  }
-})
-
-interface PokerModalMenuProps {}
+interface PokerModalMenuProps { }
 
 export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = observer(props => {
   const navigation = useNavigation()
@@ -54,8 +40,8 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
       showHeader={false}
       animationOffset={-200}
       animationDuration={300}
-      containerStyle={styles.PokerMenu}
-      animatedContainerStyle={styles.PokerMenu}
+      containerStyle={styles.PokerMenuModal}
+      animatedContainerStyle={styles.PokerMenuModal}
     >
       <PokerModalMenuComponent/>
     </SwipeModal>

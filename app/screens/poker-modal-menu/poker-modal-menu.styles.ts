@@ -2,9 +2,17 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
+const screenWidth = Device.screenWidth
+
 export const styles = StyleSheet.create({
+
+  PokerMenuModal: {
+    flex: 1,
+    width: screenWidth * 0.8,
+    backgroundColor: colors.transparent,
+    alignSelf: 'flex-start'
+  },
   Container: {
-    // flex: 1,
     paddingTop: Device.insetTop,
     height: '100%',
     backgroundColor: colors.palette.green29,
@@ -26,8 +34,6 @@ export const styles = StyleSheet.create({
     height: 48,
     marginLeft: 16,
     marginRight: 8,
-    // borderWidth: 1,
-    // borderColor: colors.palette.white20,
   } as ImageStyle,
 
   UserDetails: {

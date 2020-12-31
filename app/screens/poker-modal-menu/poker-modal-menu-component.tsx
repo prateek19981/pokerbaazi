@@ -155,6 +155,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const updateStepAwayData = async (type: number, sitOut: boolean) => {
     await table.c.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
   }
+
   const exitTableHandler = async () => {
     store.PokerTables.activeTable.setExitInProgress(true)
     store.PokerTables.setShowPokerMenu(false)
