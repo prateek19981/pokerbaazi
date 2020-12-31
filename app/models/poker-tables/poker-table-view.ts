@@ -6,6 +6,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { translate } from '../../i18n'
 import EventEmitter from "events"
 import { getEventExpiry } from '../../screens/poker-table-view/poker-table-view.config'
+import { EventQueueManager } from './event-queue-manager'
 
 const EVENT_EXEC_TIMEOUT = 5000
 
@@ -296,8 +297,8 @@ const pokerTableInitState = (self) => ({
 
 const pokerTableGameState = (self) => ({
 
-  /** @param eventQueue: {PokerTableEventModel[]} */
-  eventQueue: [],
+  /** @param eventQueueManager: {EventQueueManager} */
+  eventQueueManager: new EventQueueManager(self.roomId),
 
   // Table state (constants)
   /** @param gameNumberOfSeats: {types.integer} */
@@ -646,110 +647,6 @@ const pokerTableModelHooks = (self) => ({
 })
 
 const pokerTableEventQueue = (self) => ({
-
-  clearEventQueue: () => {
-    self.eventQueue.splice(0, self.eventQueue.length)
-  },
-
-  addEventToQueue: (type: string, params?: any) => {
-
-    // Remove previous spinner animation event because only latest spinner will be required
-    if (type === 'table-spinner-timing-show') {
-      const index = self.eventQueue.findIndex(event => event.type === 'table-spinner-timing-show')
-      self.eventQueue.splice(index, 1)
-    }
-
-    self.eventQueue.push({ type, params })
-  },
-
-  executeEventQueue: (drainMode = false) => {
-    let count = 0
-    if (drainMode) {
-      while (true) {
-        const index = self.eventQueue.findIndex(e => (e.params.timestamp < (Date.now() - (getEventExpiry(e) || 0))))
-        const event = index >= 0 ? self.eventQueue.splice(index, 1)[0] : null
-
-        if (event) self.events.emit('model', event.type, { ...event.params, timestamp: null }); else break
-        count++
-      }
-
-      if (count > 0) console.log(`Drained ${count} events, roomId: ${self.roomId}`)
-
-    } else {
-      while (self.eventQueue.length > 0) {
-        const event = self.eventQueue.splice(0, 1)[0] // shift() - LIFO STACK
-        self.events.emit('model', event.type, { ...event.params })
-        count++
-      }
-      if (count > 0) console.log(`Executed ${count} events, roomId: ${self.roomId}`)
-    }
-  },
-
-  executeInitEvent: () => {
-    const index = self.eventQueue.findIndex(e => (e.type === 'table-init'))
-    const event = index >= 0 ? self.eventQueue.splice(index, 1)[0] : null
-    if (event) self.events.emit('model', event.type, { ...event.params, timestamp: null })
-  },
-
-  attachQueueHandler: (eventHandler: (event: string, params: any) => void) => {
-    self.events.on('model', eventHandler)
-  },
-
-  detachQueueHandler: () => {
-    self.events.removeAllListeners('model')
-  },
-
-  handleEvent: (type, event, params) => {
-
-    // REALTIME EVENTS FROM THE CONNECTOR
-    // const time = Date.now() - params.timestamp
-    // console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
-
-    // Update table model immediately, queue is for animations only.
-    if (type === 'data') {
-      self.updateModel(event, params)
-
-      // After handling tale-init, we're initialized.
-      // Note that table-init is still in the queue
-      // and will only execute in the end of table
-      // initialization.
-      if (event === 'table-init' && !self.initialized)
-        self.setInitialized(true)
-
-    } else if (type === 'animation') {
-
-      // Ignore any events before table-init is received.
-      if (event !== 'table-init' && !self.initialized)
-        return
-
-      // Reset event queue upon receiving table-reset, but
-      // still process the event.
-      if (event === 'table-reset')
-        self.clearEventQueue()
-
-      if (self.isReady &&
-        !self.isActive &&
-        !self.rootStore.PokerTables.isTableExitInProgress &&
-        !self.rootStore.PokerTables.isJoinSimilarInProgress
-      ) {
-        self.executeEventQueue(true)
-      }
-
-      if ((
-        !self.isReady ||
-        !self.isActive ||
-        !self.blocksVisible ||
-        self.rootStore.PokerTables.isTableExitInProgress ||
-        self.rootStore.PokerTables.isJoinSimilarInProgress
-      ) && event !== 'table-reset') {
-        // console.log(`RoomId: ${self.roomId} - ${event} - QUEUE`, self.isReady, self.isActive)
-        self.addEventToQueue(event, params)
-      } else {
-        // console.log(`RoomId: ${self.roomId} - ${event} - PROCESS`, self.isReady, self.isActive)
-        self.events.emit('model', event, params)
-      }
-    }
-  },
 
   updateModel: (event, params) => {
 
