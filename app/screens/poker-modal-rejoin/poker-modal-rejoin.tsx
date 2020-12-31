@@ -52,7 +52,7 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const onReJoinPress = useRef(() => {
-      hide()
+      // hide()
       table.reJoinTable()
     }).current
 

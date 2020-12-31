@@ -924,6 +924,14 @@ const pokerTableUpdateModal = (self) => ({
     if (value !== self.showTableMessages) self.showTableMessages = value
   },
 
+  setTableNoBalanceMessage: (value: boolean) => {
+    if (value !== self.showTableNoBalanceMessage) self.showTableNoBalanceMessage = value
+  },
+
+  setTopUpSucess: (value: boolean) => {
+    if (value !== self.isTopUpSuccess) self.isTopUpSuccess = value
+  },
+
 })
 
 const fixedMin = 0

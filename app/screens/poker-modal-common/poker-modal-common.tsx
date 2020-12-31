@@ -2,30 +2,39 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-common.styles'
 import { SwipeModal } from '@components'
+import { useStores } from '@models'
 
 interface PokerModalCommonComponentProps { }
 
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
+  const store = useStores()
+
   const [buttons, setButtons] = useState([])
 
   const commmonModalRef = useRef(null)
   const headerInputRef = useRef<TextInput>(null)
   const descriptionInputRef = useRef<TextInput>(null)
+  const messageId = useRef<number>(null)
 
-  const setData = (data) => {
+  const setData = useRef((data) => {
     headerInputRef.current.setNativeProps({ text: `${data.header || ''}` })
     descriptionInputRef.current.setNativeProps({ text: `${data.description || ''}` })
+    messageId.current = data.id
     setButtons(data.buttons)
-  }
+  }).current
 
-  const show = (data) => {
+  const show = useRef((data) => {
     commmonModalRef.current.show()
     setData(data)
-  }
+  }).current
 
-  const hide = () => {
+  const hide = useRef(() => {
     commmonModalRef.current.hide()
-  }
+    if (messageId.current === 299) {
+      store.PokerTables.activeTable && store.PokerTables.activeTable.setTableNoBalanceMessage(false)
+    }
+    messageId.current = null
+  }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 

@@ -337,7 +337,7 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-top-up-show-status') {
-      Alert.alert('Top up', `${params.topUpMessage}`)
+      Alert.alert('Top up', `${params.topUpMessage}`, [{ text: 'OK', onPress: () => table.setTopUpSucess(false) }])
     }
 
     else if (type === 'table-rebuy-status') {

@@ -2,7 +2,7 @@ import { TableConnector } from '../../connector'
 
 function getGameStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { userSeatId: null, userSeated: false, userState: null, }
+  const result = { userSeatId: null, userSeated: false }
 
   result.userSeatId = this.parseInt(source.tableIndex)
   result.userSeated = true
@@ -14,7 +14,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
 function getJoinSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { joinSeat: { }, userSeated: false, timestamp: 0 }
+  const result = { joinSeat: { }, timestamp: 0 }
 
   result.joinSeat = {
     seatId: this.parseInt(source.tableIndex),
@@ -58,7 +58,6 @@ function processUserJoinGame(this: TableConnector, response: any) {
 
     gameState.userSeatId = userSeatId
     gameState.userSeated = userSeated
-    // gameState.userState = userState
     gameState.gamePostBlind = gamePostBlind
     gameState.showPostBlindCheckbox = showPostBlindCheckbox
     gameState.timestamp = response.classObj.timestamp
@@ -82,11 +81,9 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
   const joinSeat = getJoinSeatInfo.call(this, response)
 
   // Data event
-
   this.fireDataEvent('table-join-seat', joinSeat)
 
   // Animation events
-
   this.fireAnimationEvent('table-player-image-show', joinSeat)
   this.fireAnimationEvent('table-player-badge-show', joinSeat)
 }
