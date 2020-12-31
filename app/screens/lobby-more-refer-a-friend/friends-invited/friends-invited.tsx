@@ -100,12 +100,12 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
 
 const RenderItem = ({ item }) => {
   const [isExpended, setIsExpended] = useState(false)
+  const animatedValue = useRef(new Animated.Value(0)).current
 
   const toggleArrow = () => {
     setIsExpended(!isExpended)
   }
   const AnimatedBox = ({ shouldShow }) => {
-    const animatedValue = useRef(new Animated.Value(0)).current
     useEffect(() => {
       Animated.timing(animatedValue, {
         toValue: shouldShow ? 1 : 0,
@@ -117,10 +117,10 @@ const RenderItem = ({ item }) => {
 
     return (
       <>
-        {isExpended && (
+        {(
           <Animated.View style={[
             styles.AnimationContainer,
-            { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 57] }) },
+            { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 97] }) },
             { opacity: animatedValue },
           ]}>
             <View style={styles.AnimatedDetailsBox}>
@@ -141,7 +141,6 @@ const RenderItem = ({ item }) => {
     )
   }
   const AnimatedArrow = ({ shouldRotate }) => {
-    const animatedValue = useRef(new Animated.Value(0)).current
     useEffect(() => {
       Animated.timing(animatedValue, {
         toValue: shouldRotate ? 1 : 0,

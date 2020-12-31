@@ -13,10 +13,11 @@ const ANIMATION_DURATION = 150
 
 export interface FilterButtonsProps {
   filters?: Array<string>
+  toggleData?: Function
 }
 
 export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observer(props => {
-  const { filters = [] } = props
+  const { filters = [], toggleData } = props
   const buttons = filters.map(() => ({
     check: useState(false),
     value: useState(new Animated.Value(0)),
@@ -56,12 +57,12 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
         const handleFilterButtonPress = () => {
           if (!buttons[index].check[0]) {
             if (index === 0) {
-              // fetchReferralTransaction('ReferralTransaction', 'new')
-
-            } else {
-              // fetchReferralTransaction('ReferralTransaction', 'old')
-
+              toggleData('usedPastTickets')
+            } else if (index === 1) {
+              toggleData('expiredPastTickets')
             }
+          } else {
+            toggleData('pastTickets')
           }
 
           buttons.map((item, i) => {
@@ -78,7 +79,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
                 useNativeDriver: false,
                 toValue: 0,
               }).start()
-              buttons[i].check[1](v => false)
+              buttons[i].check[1](false)
             }
           })
         }

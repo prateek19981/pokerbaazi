@@ -10,12 +10,14 @@ import { CardView } from '../../../../components'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, getDate, getTime } from '../../../../utils/format'
 import { memo, useEffect, useRef, useState } from 'react'
+import moment from 'moment'
+import { getDurationFromNow } from '../../../../utils/date'
 
 const ListItemComponent: React.FunctionComponent<ListComponentProps> = (
   props,
 ) => {
   const {
-    item
+    item, tournamentDate, buyIn
   } = props
 
   const [isExpended, setIsExpended] = useState(false)
@@ -66,44 +68,44 @@ const ListItemComponent: React.FunctionComponent<ListComponentProps> = (
     return (
       <Animated.View style={[
         styles.AnimationContainer,
-        { marginVertical: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) },
-        { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 57] }) },
+        { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 97] }) },
         { opacity: animatedValue },
       ]}>
         <View style={styles.AnimatedDetailsBox}>
-          <Text style={styles.FTDText}>{item.tournamentDate}</Text>
+          <Text style={styles.TicketText}>{moment(tournamentDate).format('MMM D, YYYY')}</Text>
+          <Text style={styles.TicketText}>{moment(tournamentDate).format('h:mm A')}</Text>
           <Text style={styles.ContentText}>Start Date | Time</Text>
         </View>
         <View style={styles.AnimatedDetailsBox}>
-          <View style={styles.BuyInContainer}>
+          { item.buyIn ? <View style={styles.BuyInContainer}>
             <Image source={require('./assets/buy-in-icon.png')}
               height={16}
               width={16}
               style={styles.BuyInIconMR} />
-            <Text style={styles.FTDText}>{item.ticketValue}</Text>
-          </View>
+            <Text style={styles.TicketText}>{convertNumberToCommasKLC(buyIn, true, false, false)}</Text>
+          </View> : <Text style={styles.TicketText}>-</Text>}
           <Text style={styles.ContentText}>Buy In</Text>
         </View>
         <View style={styles.AnimatedDetailsBox}>
-          <Text style={styles.FTDText}>{item.ticketRewards}</Text>
+          <Text style={styles.TicketText}>{item.ticketRewards ? item.ticketRewards : '-'}</Text>
           <Text style={styles.ContentText}>Rewards</Text>
         </View>
       </Animated.View>
     )
   }
 
-  return useObserver(() => (
+  return (
     <CardView
       style={styles.CardView}
     >
       <View style={styles.ContentContainer}>
         <View style={styles.TopContent}>
-          <Text style={styles.ContentValue}>{item.ticketName}</Text>
+          <Text style={styles.ContentValue}>{item.source}</Text>
           <Text style={styles.ContentText}>Source</Text>
         </View>
         <View style={styles.MiddleContent}>
           <Text style={styles.ExpireInValue}>
-            {item.ticketExpiry}
+            {getDurationFromNow(item.expireOn)}
           </Text>
           <Text style={styles.ContentText}>Expires In</Text>
         </View>
@@ -113,7 +115,7 @@ const ListItemComponent: React.FunctionComponent<ListComponentProps> = (
       </View>
       <AnimatedBox shouldShow={isExpended} />
     </CardView>
-  ))
+  )
 }
 
 export const ListItem = memo(ListItemComponent)

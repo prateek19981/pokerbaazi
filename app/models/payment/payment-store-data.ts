@@ -19,6 +19,10 @@ export const PaymentStoreData = {
       lastUsed: { label: '', value: '' },
       searchedText: ''
     },
+    walletStore: {
+      walletsList: [],
+      searchedText: ''
+    }
   },
   selectedPaymentMethod: PaymentMethods.NONE,
   paymentStatusInfo: {
@@ -37,5 +41,6 @@ export const PaymentStoreData = {
   newCard: card,
   paymentUrl: '',
   selectedCardCvv: '',
-  selectedNetBankingCode: ''
+  selectedNetBankingCode: '',
+  newUPI: ''
 }

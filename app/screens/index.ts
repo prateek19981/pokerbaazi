@@ -60,6 +60,8 @@ export * from './cashier-offers/cashier-offers'
 export * from './cashier-balance-details/cashier-balance-details'
 export * from './cashier-payment-status/cashier-payment-status'
 export * from './cashier-net-banking/cashier-net-banking'
+export * from './cashier-add-upi/cashier-add-upi'
+export * from './cashier-wallet-list/cashier-wallet-list'
 
 export * from './poker-modal-menu/poker-modal-menu'
 export * from './poker-modal-addon/poker-modal-addon'

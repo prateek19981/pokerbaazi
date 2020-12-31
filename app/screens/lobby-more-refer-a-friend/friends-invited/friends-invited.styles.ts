@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     marginHorizontal: 16,
-    marginVertical: 20,
+    // marginVertical: 20,
   } as ViewStyle,
 
   ContentContainer: {

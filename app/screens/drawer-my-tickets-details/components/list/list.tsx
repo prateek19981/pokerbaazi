@@ -13,36 +13,25 @@ import { ListItem } from '../list-item/list-item'
 export interface ListComponentProps {
   ticketsData: Array<ListItemProps>
   tournamentDate: string
+  buyIn: string
+  fetchData: () => {}
 }
 
-const ListComponent: React.FunctionComponent<ListComponentProps> = props => {
+const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const [refresh, setRefresh] = useState(false)
   const navigation = useNavigation()
   const [loading, setLoading] = useState(true)
-  const { ticketsData } = props
+  const { ticketsData, tournamentDate, buyIn, fetchData } = props
 
-  let pullTimer
-  const onRefresh = () => {
+  const onRefresh = async () => {
     setRefresh(true)
-    pullTimer = setTimeout(() => {
-      setRefresh(false)
-    }, 2000)
+    await fetchData()
+    setRefresh(false)
   }
-
-  useEffect(() => {
-    const loadTimer = setTimeout(() => {
-      setLoading(false)
-    }, 1000)
-
-    return () => {
-      clearTimeout(loadTimer)
-      clearTimeout(pullTimer)
-    }
-  }, [])
 
   const renderListItem = ({ item, index }) => {
     return (
-      <ListItem item={item} />
+      <ListItem item={item} tournamentDate={tournamentDate} buyIn={buyIn}/>
     )
   }
 
@@ -57,7 +46,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = props => {
   const renderHeaderListComponent = () => {
     return (
       <View>
-        <Text style={styles.HeaderListComponent}>5 Tickets for this Tournament</Text>
+        <Text style={styles.HeaderListComponent}>{ticketsData.length > 1 ? `${ticketsData.length} Tickets` : `${ticketsData.length} Ticket`} for this Tournament</Text>
       </View>
     )
   }
@@ -65,7 +54,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = props => {
   return (
     <View style={styles.Container}>
       <FlatList
-        keyExtractor={(item, index) => item.id}
+        keyExtractor={(item, index) => String(item.ticketId)}
         data={ticketsData}
         renderItem={renderListItem}
         refreshing={refresh}
@@ -77,4 +66,4 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = props => {
   )
 }
 
-export const List: React.FunctionComponent<ListComponentProps> = observer(ListComponent)
+export const List: React.FunctionComponent<ListComponentProps> = ListComponent

@@ -18,6 +18,13 @@ const bank = types.model({
   label: types.string, // name of the bank
   value: types.string, // code of the bank
 })
+
+const Wallet = types.model({
+  code: types.string,
+  logo: types.string,
+  name: types.string
+})
+
 const NetBankingStore = types
   .model({
     bankList: types.array(bank),
@@ -83,4 +90,30 @@ const UPIStore = types
     },
   }))
 
-export { CardStore, UPIStore, NetBankingStore, card }
+const Wallets = types.model({
+  walletsList: types.array(Wallet),
+  searchedText: types.string
+}).views(self => ({
+  searchedWalletList() {
+    if (self.searchedText) {
+      return self.walletsList.filter((wallet) => {
+        const bankName = wallet.name.toLowerCase()
+        return bankName.includes(self.searchedText.toLowerCase())
+      })
+    } else {
+      return self.walletsList
+    }
+  }
+})).actions((self) => ({
+  updateWalletsList(walletsList) {
+    self.walletsList = walletsList
+  },
+  searchWallet(text) {
+    self.searchedText = text
+  },
+  clearWalletSearch() {
+    self.searchedText = ''
+  }
+}))
+
+export { CardStore, UPIStore, NetBankingStore, card, Wallets }

@@ -18,10 +18,7 @@ const Tab = createMaterialTopTabNavigator()
 export interface MyTicketsProps {
 }
 
-export const MyTickets: React.FunctionComponent<MyTicketsProps> = observer(props => {
-  const unsubscribe = useRef(null)
-  const store = useStores()
-
+export const MyTickets: React.FunctionComponent<MyTicketsProps> = props => {
   // NOTE: These values are consistent with YouTube
   // header/footer, this is approved by Avneet. Do
   // not change.
@@ -38,4 +35,4 @@ export const MyTickets: React.FunctionComponent<MyTicketsProps> = observer(props
       </Tab.Navigator>
     </View>
   )
-})
+}

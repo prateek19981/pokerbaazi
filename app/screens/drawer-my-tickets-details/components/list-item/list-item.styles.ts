@@ -63,7 +63,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  FTDText: {
+  TicketText: {
     fontSize: 16,
     fontFamily: fonts.medium,
     lineHeight: 23,

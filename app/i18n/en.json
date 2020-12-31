@@ -90,6 +90,17 @@
     "otpLimitExceeded": "Your otp send limit exceeded. Try after 30 minutes.",
     "depositCashFailed": "Unable to add cash",
     "invalidPaymentGateway": "Unable to validate payment gateway",
+    "fetchPaymentStatusFailed": "Unable to fetch payment status",
+    "validateDepositAmountFailed": "Unable to validate payment amount or deposit code",
+    "addCashMonthlyCountLimitExceeded": "Monthly add cash count limit exceeded",
+    "addCashMonthlyTransactionLimitExceeded": "Monthly add cash amount limit exceeded",
+    "addCashWeeklyCountLimitExceeded": "Weekly add cash count limit exceeded",
+    "addCashWeeklyTransactionLimitExceeded": "Weekly add cash amount limit exceeded",
+    "addCashDailyCountLimitExceeded": "Daily add cash count limit exceeded",
+    "addCashDailyTransactionLimitExceeded": "Daily add cash amount limit exceeded",
+    "addCashTransactionAmountLimitExceeded": "Add cash per transaction amount limit exceeded",
+    "invalidCvv": "Invalid cvv!",
+    "getKycRemainingStepsFailed": "Unable to fetch KYC status",
     "userTicketFailed": "Unable to fetch data"
   }
 }

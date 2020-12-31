@@ -27,6 +27,8 @@ import {
   CashierBalanceDetails,
   CahierPaymentStatus,
   CashierNetBanking,
+  CashierAddUpi,
+  CashierWalletList,
   GuestAutoLogout,
   GuestLoginCredentials,
   GuestLoginMobileNumber,
@@ -205,6 +207,8 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name={"DrawerMyCareer"} component={DrawerMyCareer} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name={'CahierPaymentStatus'} component={CahierPaymentStatus} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name={'CashierNetBanking'} component={CashierNetBanking} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name={'CashierAddUpi'} component={CashierAddUpi} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name={'CashierWalletList'} component={CashierWalletList} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
     </>
