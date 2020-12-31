@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import { observer } from 'mobx-react-lite'
@@ -31,6 +31,7 @@ import { IconCard, Loader } from '@components'
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { between } from 'react-native-redash'
+import { IconCardProps } from '../../../../components/icon-card/icon-card.props'
 
 const tableTabsButtonNormal = require('./assets/table-switch-normal.png')
 const tableTabsButtonActive = require('./assets/table-switch-active.png')
@@ -47,14 +48,17 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
   } = props
 
   const store = useStores()
+
   const activeTabsCount = useRef(0)
   const positionAnimationEnabled = useRef(new Value<number>(1)).current
+  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme?.frontCardType
 
   const tabsInfo = useRef(new Array(maximumTabs).fill(0).map((_, i) => ({
     active: false,
     visiblity: new Value<number>(openTables.length > i ? 1 : 0),
     highlightOpacity: new Value<number>(0),
     turnIndicatorOpacity: new Value<number>(0),
+    tabCardsRef: []
   }))).current
 
   const joinSimilarInfo = useRef({
@@ -276,6 +280,14 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
 
   const hideCards = useRef((index: number, cards: string[], duration = animationDuration) => {}).current
 
+  const updateTabDeckType = useRef((deckType: string) => {
+    tabsInfo.forEach(tab => {
+      tab.tabCardsRef.forEach(cardRef => {
+        cardRef && cardRef.setDeckType(deckType)
+      })
+    })
+  }).current
+
   useImperativeHandle(ref, () => ({
     insertButton,
     removeButton,
@@ -290,6 +302,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
     hideJoinSimilarLoader,
     showTurnIndicator,
     hideTurnIndicator,
+    updateTabDeckType
   }))
 
   const precision = 0.001
@@ -364,7 +377,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
   return (
     <View style={styles.TableTabs}>
 
-      {tabsInfo.map((_, index: number) => {
+      {tabsInfo.map((tabInfo, index: number) => {
         const range = tabsInfo.map((_, i) => i)
         const table = index < openTables.length && openTables[index]
         const tabCards = table?.tableTabCards
@@ -376,9 +389,9 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
             style={[
               styles.PokerTableTabsButton,
               {
-                opacity: tabsInfo[index].visiblity,
+                opacity: tabInfo.visiblity,
                 transform: [
-                  { scale: tabsInfo[index].visiblity },
+                  { scale: tabInfo.visiblity },
                   { translateX: index === 0 ? multiply(sub(1, tabsInfo[1].visiblity), 39 * Device.tableScale) : 0 }
                 ]
               },
@@ -398,7 +411,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
 
               <Reanimated.Image
                 style={[styles.PokerTableTabsButtonImage,
-                  { opacity: sub(tabsInfo[index].highlightOpacity, joinSimilarInfo.highlightOpacity) }]}
+                  { opacity: sub(tabInfo.highlightOpacity, joinSimilarInfo.highlightOpacity) }]}
                 source={tableTabsButtonActive}
                 fadeDuration={0}
                 resizeMode={'contain'}
@@ -406,8 +419,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
 
               {tabCards ? (
                 <View style={styles.TabCardsContainer}>
-                  {tabCards.map((item, index) => (
-                    <IconCard key={item + index} card={item} deck={'tab'} style={styles.TabCard} />
+                  {tabCards.map((item, cardIndex) => (
+                    <IconCard
+                      ref={ref => { tabInfo.tabCardsRef[cardIndex] = ref }}
+                      key={item + cardIndex}
+                      card={item} deck={'tab'}
+                      deckType={currentTheme}
+                      style={styles.TabCard} />
                   ))}
                 </View>
               ) : (
@@ -418,7 +436,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
 
             <Reanimated.View style={[
               styles.UserTurnNotification,
-              { opacity: tabsInfo[index].turnIndicatorOpacity, transform: [{ scale: tabsInfo[index].turnIndicatorOpacity }] }
+              { opacity: tabInfo.turnIndicatorOpacity, transform: [{ scale: tabInfo.turnIndicatorOpacity }] }
             ]}>
               <Text style={styles.Exclamation}>!</Text>
             </Reanimated.View>

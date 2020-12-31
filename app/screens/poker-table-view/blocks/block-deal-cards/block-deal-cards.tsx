@@ -184,13 +184,21 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       return Array(points.numberOfCards * points.numberOfSeats)
         .fill(0)
         .map((_, id) => {
+
           const seatID = id % points.numberOfSeats
           const cardRef = { current: null }
           const face = { current: null }
-          const setCard = (icon?: string) => {
+
+          const setCard = (icon?: string, cardType?: string) => {
             if (cardRef.current) {
               face.current = icon
-              cardRef.current.setIcon(icon || 'CB')
+              cardRef.current.setIcon(icon || 'CB', cardType)
+            }
+          }
+
+          const updateDeckType = (cardType: string) => {
+            if (cardRef.current) {
+              cardRef.current.setDeckType(cardType)
             }
           }
 
@@ -198,6 +206,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             seatID,
             cardRef,
             setCard,
+            updateDeckType,
             face,
             seat: seats[seatID],
             id: new Animated.Value(0),
@@ -222,7 +231,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       })
     }
 
-    const openCards = (time, userSeats = [], userCurrentSeatId = -1) => {
+    const openCards = (time, userSeats = [], userCurrentSeatId = -1, decktype: string) => {
 
       if (dealingStatus.current < 2) {
         return null
@@ -257,7 +266,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           current && meta.isCurrentUser.setValue(1)
           return total.concat(cards)
         }, [])
-          .forEach(({ meta, face }) => meta.setCard(face))
+          .forEach(({ meta, face }) => meta.setCard(face, decktype))
 
         if (isNumber(time) && time < durationCards) {
           const anims = openSeats.map(
@@ -312,6 +321,10 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       })
     }
 
+    const updateCards = useCallback((cardType: string) => {
+      metadata.forEach(meta => { meta.updateDeckType(cardType) })
+    }, [metadata])
+
     const removeCards = (time, seatId) => {
       const seat = seats[seatId]
       if (dealingStatus.current < 2) {
@@ -360,7 +373,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       })
     }
 
-    const dealCards = (time, userSeats = [], userCurrentSeatId) => {
+    const dealCards = (time, userSeats = [], userCurrentSeatId, decktype: string) => {
       if (dealingStatus.current !== 0) {
         return null
       }
@@ -421,14 +434,14 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             if (finished) {
               dealingStatus.current = 2
               const start = time > durationCards ? time - durationCards : 0
-              openCards(start, userSeats, userCurrentSeatId)
+              openCards(start, userSeats, userCurrentSeatId, decktype)
             }
           })
         })
       } else {
         dealingStatus.current = 2
         dealing.setValue(1)
-        openCards(null, userSeats, userCurrentSeatId)
+        openCards(null, userSeats, userCurrentSeatId, decktype)
       }
     }
 
@@ -447,7 +460,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         })
     }
 
-    useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, dimCards, resetCards, highlightCards }))
+    useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, dimCards, resetCards, highlightCards, updateCards }))
 
     const components = useMemo(
       () =>

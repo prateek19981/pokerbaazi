@@ -4,36 +4,18 @@ import { RangeSlider, SwipeModal, Switch } from '@components'
 import { colors } from '@theme'
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { useStores } from '@models'
+import { initialListSwitchItems, initialPostFlops, initialPreFlops } from '../../models/poker-tables/poker-table-main'
 
-const initialListSwitchItems = [
-  { title: 'Show Hand Strength', isSelected: false },
-  { title: 'Show Stack in BB', isSelected: false },
-  { title: 'Show Rounded Chip Stack', isSelected: false },
-  { title: 'Auto Table Switching', isSelected: false },
-  { title: 'Muck Hand', isSelected: false },
-  { title: 'Sounds', isSelected: false },
-  { title: 'Vibration', isSelected: false },
-]
-
-const initialPreFlops = [
-  { label: '2BB', value: 2, isSelected: true },
-  { label: '3BB', value: 3, isSelected: false },
-  { label: '6BB', value: 6, isSelected: false },
-]
-
-const initialPostFlops = [
-  { label: '20%', value: 20, isSelected: true },
-  { label: '50%', value: 50, isSelected: false },
-  { label: '75%', value: 75, isSelected: false },
-]
-
-interface PokerModalSettingsProps {}
+interface PokerModalSettingsProps {
+  tableSettings
+}
 
 export const PokerModalSettingsComponent = memo(
   forwardRef((props: PokerModalSettingsProps, ref) => {
+    const { tableSettings } = props
     const store = useStores()
 
-    const listSwitchItems = useRef<Array<any>>(initialListSwitchItems).current
+    const settingOptions = useRef<Array<{title: string, isSelected: boolean}>>(initialListSwitchItems).current
 
     const preFlopList = useRef(initialPreFlops)
     const preFlop = useRef<Array<TouchableOpacity>>([]).current
@@ -47,17 +29,15 @@ export const PokerModalSettingsComponent = memo(
 
     const settingsRef = useRef(null)
     const switchRefs = useRef<Array<any>>([]).current
-    const switchContainerRefs = useRef<Array<TouchableOpacity>>([]).current
 
     useImperativeHandle(ref, () => ({
       show: settingsRef.current.show,
       hide: settingsRef.current.hide,
     }))
 
-    const setValue = (index, value) => {
-      listSwitchItems[index].isSelected = value
+    const setValue = (index: number, value: boolean) => {
+      settingOptions[index].isSelected = value
       switchRefs[index].setValue(value)
-      // switchRefs[index]._nativeSwitchRef.setNativeProps({ value: value })
     }
 
     const setActiveButton = (index, items, identifier) => {
@@ -106,68 +86,63 @@ export const PokerModalSettingsComponent = memo(
     }
 
     useEffect(() => {
-      const data = store.PokerTables.pokerTableSettings.currentSettings
-      if (data && data.listSwitchItems) {
-        data.listSwitchItems.forEach((ele, index) => {
-          listSwitchItems[index] = ele
-          switchRefs[index].setValue(ele.isSelected, false)
+      if (tableSettings) {
+        if (tableSettings.settingOptions) {
+          tableSettings.settingOptions.forEach((ele, index) => {
+            settingOptions[index] = ele
+            switchRefs[index].setValue(ele.isSelected, false)
+          })
+
+          preFlopList.current = tableSettings.preFlop
+          postFlopList.current = tableSettings.postFlop
+        }
+
+        preFlopList.current.forEach((item, index) => {
+          if (item.isSelected) {
+            preFlopSliderRef.current.setValue(item.value)
+          }
+          preFlopInputRef[index].setNativeProps({ text: `${item.value}BB` })
+          if (item.isSelected)
+            preFlop[index].setNativeProps({
+              style: { borderColor: colors.palette.blue },
+            })
+          else preFlop[index].setNativeProps({
+            style: { borderColor: colors.palette.grey },
+          })
         })
 
-        preFlopList.current = data.preFlop
-        postFlopList.current = data.postFlop
+        postFlopList.current.forEach((item, index) => {
+          if (item.isSelected) {
+            postFlopSliderRef.current.setValue(item.value)
+          }
+          postFlopInputRef[index].setNativeProps({ text: `${item.value}%` })
+          if (item.isSelected)
+            postFlop[index].setNativeProps({
+              style: { borderColor: colors.palette.blue },
+            })
+          else postFlop[index].setNativeProps({
+            style: { borderColor: colors.palette.grey },
+          })
+        })
       }
-
-      preFlopList.current.forEach((item, index) => {
-        if (item.isSelected) {
-          preFlopSliderRef.current.setValue(item.value)
-        }
-        preFlopInputRef[index].setNativeProps({ text: `${item.value}BB` })
-        if (item.isSelected)
-          preFlop[index].setNativeProps({
-            style: { borderColor: colors.palette.blue },
-          })
-        else preFlop[index].setNativeProps({
-          style: { borderColor: colors.palette.grey },
-        })
-      })
-
-      postFlopList.current.forEach((item, index) => {
-        if (item.isSelected) {
-          postFlopSliderRef.current.setValue(item.value)
-        }
-        postFlopInputRef[index].setNativeProps({ text: `${item.value}%` })
-        if (item.isSelected)
-          postFlop[index].setNativeProps({
-            style: { borderColor: colors.palette.blue },
-          })
-        else postFlop[index].setNativeProps({
-          style: { borderColor: colors.palette.grey },
-        })
-      })
-    }, [store.PokerTables.pokerTableSettings.currentSettings])
+    }, [tableSettings])
 
     const saveModalSettings = async () => {
-      const tableSettings = { listSwitchItems, preFlop: preFlopList.current, postFlop: postFlopList.current }
+      const tableSettings = { settingOptions, preFlop: preFlopList.current, postFlop: postFlopList.current }
       await store.PokerTables.saveTableSettings(tableSettings)
-      await store.PokerTables.setTableSettings()
     }
 
-    const _renderListItem = ({ item, index }) => {
+    const renderListItem = ({ item, index }) => {
       return (
         <TouchableOpacity
-          ref={ref => {
-            switchContainerRefs[index] = ref
-          }}
           style={styles.ItemContainer}
           activeOpacity={1}
-          onPress={() => setValue(index, !listSwitchItems[index].isSelected)}
+          onPress={() => { setValue(index, !settingOptions[index].isSelected) }}
         >
           <Text style={styles.ItemText}>{item.title}</Text>
           <Switch
             disabled={true}
-            ref={ref => {
-              switchRefs[index] = ref
-            }}
+            ref={ref => { switchRefs[index] = ref }}
             style={styles.SwitchStyle}
           />
         </TouchableOpacity>
@@ -196,10 +171,10 @@ export const PokerModalSettingsComponent = memo(
           </View>
           <View style={styles.ContentContainer}>
             <FlatList
-              scrollEnabled={false}
-              data={listSwitchItems}
-              renderItem={_renderListItem}
               keyExtractor={(item, index) => index.toString()}
+              data={settingOptions}
+              scrollEnabled={false}
+              renderItem={renderListItem}
             />
 
             <Text style={styles.SepratorText}>Customised Raise Actions</Text>

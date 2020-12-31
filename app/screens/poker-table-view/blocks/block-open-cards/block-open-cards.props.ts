@@ -4,9 +4,9 @@ interface Point{
     y: number
 }
 export interface OpenCardsRef{
-    open: (time: number, cards: string[]) => void
-    highlight: (time: number, cards: string[]) => void
-    reset: (time?: number) => void
+    open: (time: number|null, cards: string[], deckType: string) => void
+    highlight: (time: number|null, cards: string[]) => void
+    reset: (time?: number|null) => void
 }
 
 interface Duration {

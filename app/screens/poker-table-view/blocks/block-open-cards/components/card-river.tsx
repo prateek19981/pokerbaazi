@@ -213,13 +213,19 @@ function CardRiver({
 
   const refs = useRef([]).current
 
-  const setIcon = useCallback(icon => {
+  const setIcon = useCallback((icon: string, deckType?: string) => {
     refs.forEach((ref) => {
-      ref.setIcon(icon)
+      ref.setIcon(icon, deckType)
     })
   }, [])
 
-  useImperativeHandle(cardRef, () => ({ setIcon }))
+  const setDeckType = useCallback((deckType: string) => {
+    refs.forEach((ref) => {
+      ref.setDeckType(deckType)
+    })
+  }, [])
+
+  useImperativeHandle(cardRef, () => ({ setIcon, setDeckType }))
 
   return (
     <Animated.View
@@ -265,9 +271,10 @@ function CardRiver({
         ]}>
         <IconCard
           style={size}
-          ref={(ref) => refs.push(ref)}
+          ref={(ref) => { refs[0] = ref }}
           {...props}
         />
+
         <ShadowInside
           {...size}
           width={sideWidth.small * 3}
@@ -300,7 +307,7 @@ function CardRiver({
           { transform: faceSmallTransform },
         ]}>
         <IconCard
-          ref={(ref) => refs.push(ref)}
+          ref={(ref) => { refs[1] = ref }}
           style={size}
           {...props}
         />

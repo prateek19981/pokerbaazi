@@ -2,7 +2,18 @@ import { LobbyConnector } from '@services'
 
 function processUserInfo(this: LobbyConnector, response: any) {
   const source = response.classObj
-  // console.log('response', JSON.stringify(response))
+
+  if (source.themeEngineObject) {
+
+    return {
+      autoMuck: this.parseBool(source.themeEngineObject.autoMuck),
+      showHandStrength: this.parseBool(source.themeEngineObject.showHandStrength),
+    }
+
+  } else {
+    return null
+  }
+
 }
 
 async function getUserInfo(this: LobbyConnector, appType, authToken, deviceType, gameType, sessionId, mobileRequest) {

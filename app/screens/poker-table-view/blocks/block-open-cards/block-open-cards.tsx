@@ -78,7 +78,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         return total
       }, {})
 
-    const cards = useRef([])
+    const cards = useRef<string[]>([])
+
     const metadata = useMemo(() => {
       const reset = new Animated.Value(0)
       const timeline = new Animated.Value(STEPS.START)
@@ -369,13 +370,15 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           { translateY },
           { scale },
         ]
-        const setCard = icon => cardRef.current && cardRef.current.setIcon(icon)
+        const setCard = (icon: string, deckType?: string) => { cardRef.current && cardRef.current.setIcon(icon, deckType) }
+        const updateDeckType = (deckType: string) => { cardRef.current && cardRef.current.setDeckType(deckType) }
         return {
           isOpen,
           template,
           enabled,
           cardRef,
           setCard,
+          updateDeckType,
           style: {
             highlight: {
               transform,
@@ -401,11 +404,11 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     /* Api
     ------------------------------ */
     const open = useCallback(
-      (time, newCards) => {
+      (time: number|null, newCards: string[], deckType: string) => {
         if (!newCards.length) {
           return null
         }
-
+        // console.log('newCards', JSON.stringify(newCards))
         const { timeline } = metadata
 
         const getValue = cardsLength => {
@@ -449,8 +452,9 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           const meta = metadata.items[id]
           if (card && meta) {
             meta.enabled.setValue(1)
-            meta.setCard(card)
+            meta.setCard(card, deckType)
           }
+
           if (!card) {
             fromValue = getValue(id) + time
             durationOpen = toValue - fromValue
@@ -487,6 +491,15 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       },
       [cards, metadata.animations.open],
     )
+
+    const updateCards = useCallback((deckType: string) => {
+      cards.current.forEach((card, index) => {
+        const meta = metadata.items[index]
+        if (card && meta) {
+          meta.updateDeckType(deckType)
+        }
+      })
+    }, [cards.current])
 
     const highlight = useCallback(
       (time, bestHandCards) => {
@@ -547,7 +560,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       }
     }, [])
 
-    useImperativeHandle(ref, () => ({ open, highlight, reset }))
+    useImperativeHandle(ref, () => ({ open, updateCards, highlight, reset }))
 
     /* Render
     ------------------------------ */

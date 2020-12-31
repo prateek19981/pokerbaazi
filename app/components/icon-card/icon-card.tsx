@@ -1,4 +1,4 @@
-import React, { forwardRef, useMemo, useRef, useCallback, useImperativeHandle } from 'react'
+import React, { forwardRef, useMemo, useRef, useCallback, useImperativeHandle, useEffect } from 'react'
 import { Animated, Image, Easing, View } from 'react-native'
 
 import { isNumber, Device } from '@utils'
@@ -6,20 +6,23 @@ import { IconCardProps } from './icon-card.props'
 import { styles } from './icon-card.styles'
 import { cardBack, cardDecks } from './assets/index'
 
-const getIcon = (deck, card) => {
-  const iconDeck = cardDecks[deck]
+const getIcon = (deck: string, type: string, card: string) => {
+  const iconDeck = cardDecks[deck][type]
   return iconDeck[card] || cardBack.back
 }
 
 export const IconCard = forwardRef((props: IconCardProps, ref) => {
-  const { animated, supportHighlight, supportDim, deck = 'line', card, style } = props
+  const { animated, supportHighlight, supportDim, deck = 'line', deckType = 'classic', card, style } = props
 
   const imageRef = useRef(null)
-  const Icon = getIcon(deck, card)
+  const Icon = getIcon(deck, deckType, card)
   const Tag = animated ? Animated.View : View
 
   const dim = useRef(new Animated.Value(0)).current
   const highlight = useRef(new Animated.Value(0)).current
+
+  const iconRef = useRef<string>()
+  const deckTypeRef = useRef<string>(deckType)
 
   const metadata = useMemo(() => {
     return {
@@ -65,15 +68,38 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
     }
   }, [])
 
-  const setIcon = useCallback(icon => {
+  const setIcon = useRef((icon: string, deckType?: string) => {
     if (imageRef.current) {
+
+      iconRef.current = icon
+
+      if (deckType) {
+        deckTypeRef.current = deckType
+      }
+
       const key = Device.isIOS ? 'source' : 'src'
-      const source = Image.resolveAssetSource(getIcon(deck, icon))
+      const source = Image.resolveAssetSource(getIcon(deck, deckTypeRef.current, icon))
+
       imageRef.current.setNativeProps({ [key]: [source] })
     }
-  }, [imageRef.current])
+  }).current
 
-  useImperativeHandle(ref, () => ({ setIcon, setDim, setHighlight }))
+  const setDeckType = useRef((deckType: string) => {
+    if (deckType) {
+      deckTypeRef.current = deckType
+      setIcon(iconRef.current, deckType)
+    }
+  }).current
+
+  useEffect(() => {
+    deckTypeRef.current = deckType
+  }, [deckType])
+
+  useEffect(() => {
+    iconRef.current = card
+  }, [card])
+
+  useImperativeHandle(ref, () => ({ setIcon, setDim, setHighlight, setDeckType }))
 
   return (
     <>
