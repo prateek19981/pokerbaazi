@@ -229,6 +229,21 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     if (table.isReady) table.eventQueueManager.executeInitEvent()
   }, [table.isReady])
 
+  useEffect(() => {
+    const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+    if (currentTheme) {
+      const { backCardType, frontCardType } = currentTheme
+      blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType)
+      blocks.dealCards.current && blocks.dealCards.current.updateCards(frontCardType)
+    }
+  }, [store.PokerTables.pokerTableSettings.currentTheme])
+
+  useEffect(() => {
+    if (!store.PokerTables.isShowHandStrengthSelected) {
+      blocks.handStrength.current && blocks.handStrength.current.hide()
+    }
+  }, [store.PokerTables.isShowHandStrengthSelected])
+
   return (
     <View style={styles.Container}>
       <View style={styles.TableContainer}>

@@ -21,24 +21,24 @@ const tabItems = [
   { name: 'Card Back', isActive: false },
 ]
 const themeTabItems = [
-  { name: 'Classic', isActive: false },
-  { name: 'Modern', isActive: false },
-  { name: 'Futuristic', isActive: false },
-  { name: 'Retro', isActive: false },
+  { key: 'classic', name: 'Classic', isActive: false },
+  { key: 'modern', name: 'Modern', isActive: false },
+  { key: 'futuristic', name: 'Futuristic', isActive: false },
+  { key: 'retro', name: 'Retro', isActive: false },
 ]
 
 const cardsTabItems = [
-  { name: 'Classic', isActive: false },
-  { name: 'Full Color', isActive: false },
-  { name: '4 Color', isActive: false },
-  { name: 'Big Foot', isActive: false },
+  { key: 'classic', name: 'Classic', isActive: false },
+  { key: 'fullColor', name: 'Full Color', isActive: false },
+  { key: 'fourColor', name: '4 Color', isActive: false },
+  { key: 'bigFoot', name: 'Big Foot', isActive: false },
 ]
 
 const cardBackTabItems = [
-  { name: 'Classic', isActive: false },
-  { name: 'Modern', isActive: false },
-  { name: 'Futuristic', isActive: false },
-  { name: 'Retro', isActive: false },
+  { key: 'classic', name: 'Classic', isActive: false },
+  { key: 'fullColor', name: 'Modern', isActive: false },
+  { key: 'fourColor', name: 'Futuristic', isActive: false },
+  { key: 'bigFoot', name: 'Retro', isActive: false },
 ]
 
 export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
@@ -109,28 +109,30 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
   }))
 
   const getValue = () => {
-    const { backgroundType, frontCardType, backCardType } = store.PokerTables.pokerTableSettings
+    if (store.PokerTables.pokerTableSettings.currentTheme) {
+      const { backgroundType, frontCardType, backCardType } = store.PokerTables.pokerTableSettings.currentTheme
 
-    setSelectedTheme(themeTabItems ? themeTabItems.findIndex(theme => theme.name === backgroundType) : 0)
-    setSelectedCards(cardsTabItems ? cardsTabItems.findIndex(card => card.name === frontCardType) : 0)
-    setSelectedCardsBack(cardBackTabItems ? cardBackTabItems.findIndex(cardBack => cardBack.name === backCardType) : 0)
+      setSelectedTheme(themeTabItems ? themeTabItems.findIndex(theme => theme.key === backgroundType) : 0)
+      setSelectedCards(cardsTabItems ? cardsTabItems.findIndex(card => card.key === frontCardType) : 0)
+      setSelectedCardsBack(cardBackTabItems ? cardBackTabItems.findIndex(cardBack => cardBack.key === backCardType) : 0)
+    }
   }
 
-  const applyTheme = async () => {
+  const applyTheme = () => {
     store.PokerTables.setThemeSettings(
-      themeItemsList[selectedThemeIndex.current].name,
-      cardsItemsList[selectedCardIndex.current].name,
-      cardBackItemsList[selectedCardBackIndex.current].name
+      themeItemsList[selectedThemeIndex.current].key,
+      cardsItemsList[selectedCardIndex.current].key,
+      cardBackItemsList[selectedCardBackIndex.current].key
     )
 
     store.PokerTables.setShowThemeSettings(false)
   }
 
-  const resetThemes = async () => {
+  const resetThemes = () => {
     store.PokerTables.setThemeSettings(
-      themeItemsList[0].name,
-      cardsItemsList[0].name,
-      cardBackItemsList[0].name
+      themeItemsList[0].key,
+      cardsItemsList[0].key,
+      cardBackItemsList[0].key
     )
 
     setSelectedTheme(0)

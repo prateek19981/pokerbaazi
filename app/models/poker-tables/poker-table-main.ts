@@ -2,9 +2,53 @@ import { Instance, destroy, detach, flow, types, resolveIdentifier, cast } from 
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
-import { convertNumberToCommasKLC, Storage } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 
 export const MAX_OPEN_TABLES = 3
+
+interface PokerTableSettingOptions {
+  settingOptions: Array<{title: string, isSelected: boolean}>
+  preFlop: Array<{ label: string, value: number, isSelected: boolean }>
+  postFlop: Array<{ label: string, value: number, isSelected: boolean }>
+}
+
+interface PokerTableThemes {
+  backgroundType: 'classic'|'modern'|'futuristic'|'retro'
+  backCardType: 'classic'|'fullColor'|'fourColor'|'bigFoot'
+  frontCardType: 'classic'|'fullColor'|'fourColor'|'bigFoot'
+}
+
+export enum SETTINGS_OPTIONS {
+  showHandStrength,
+  showStackInBB,
+  showRoundedChipStack,
+  autoTableSwitching,
+  muckHand,
+  sounds,
+  vibration
+}
+
+export const initialListSwitchItems = [
+  { title: 'Show Hand Strength', isSelected: false },
+  { title: 'Show Stack in BB', isSelected: false },
+  { title: 'Show Rounded Chip Stack', isSelected: false },
+  { title: 'Auto Table Switching', isSelected: false },
+  { title: 'Muck Hand', isSelected: false },
+  { title: 'Sounds', isSelected: false },
+  { title: 'Vibration', isSelected: false },
+]
+
+export const initialPreFlops = [
+  { label: '2BB', value: 2, isSelected: true },
+  { label: '3BB', value: 3, isSelected: false },
+  { label: '6BB', value: 6, isSelected: false },
+]
+
+export const initialPostFlops = [
+  { label: '20%', value: 20, isSelected: true },
+  { label: '50%', value: 50, isSelected: false },
+  { label: '75%', value: 75, isSelected: false },
+]
 
 const PokerModalsModel = types.model({
   seatId: -1,
@@ -14,14 +58,16 @@ const PokerModalsModel = types.model({
 const PokerTableSettingsModel = types.model({
   preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
   postFlopLabels: types.optional(types.array(types.number), [20, 50, 75]),
-  currentSettings: types.frozen(),
-  backCardType: 'Classic',
-  backgroundType: 'Classic',
-  frontCardType: 'Classic',
-  sound: false,
-  autoMuck: false,
-  showBBDetails: false,
-  showHandStrength: false,
+  currentSettings: types.frozen<PokerTableSettingOptions>({
+    settingOptions: initialListSwitchItems,
+    preFlop: initialPreFlops,
+    postFlop: initialPostFlops
+  }),
+  currentTheme: types.frozen<PokerTableThemes>({
+    backgroundType: 'classic',
+    backCardType: 'classic',
+    frontCardType: 'classic'
+  }),
 })
 
 const pokerTableMainActions = (self) => ({
@@ -96,10 +142,6 @@ const pokerTableMainActions = (self) => ({
       self.activeTable = table || undefined
       self.openTables.forEach(table => table.setForceActive(false))
     }
-    // if (table.id && self.activeTableId !== table.id) {
-    //   self.openTables.forEach(table => table.setForceActive(false))
-    //   self.activeTableId = table.id
-    // }
   },
 
   setFocused: (value: boolean) => {
@@ -178,7 +220,22 @@ const pokerTableMainViews = (self) => ({
 
   get isBBSelected() {
     return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.listSwitchItems[1].isSelected
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].isSelected
+  },
+
+  get isSoundSelected() {
+    return self.pokerTableSettings.currentSettings &&
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.sounds].isSelected
+  },
+
+  get isShowHandStrengthSelected() {
+    return self.pokerTableSettings.currentSettings &&
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
+  },
+
+  get isVibrationSelected() {
+    return self.pokerTableSettings.currentSettings &&
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.vibration].isSelected
   },
 
   get isTableExitInProgress() {
@@ -201,22 +258,11 @@ const pokerTableMainViews = (self) => ({
     return convertNumberToCommasKLC(amount)
   }
 
-  // get activeTable() {
-  //   // if (!self.activeTableId) {
-  //   //   return null
-  //   // }
-  //   // return resolveIdentifier(PokerTableViewModel, self, self.activeTableId)
-  //
-  //   return !self.activeTableId ? null :
-  //
-  //
-  // },
-
 })
 
 const pokerTableMainProps = {
   activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
-  // activeTableId: ty pes.maybe(types.string),
+  // activeTableId: types.maybe(types.string),
   // activeTable: types.safeReference(PokerTableViewModel),
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
@@ -296,25 +342,7 @@ const pokerTableModalActions = self => ({
 
 const pokerTableSettingsActions = self => ({
 
-  saveTableSettings: (tableSettings: any) => {
-    const { listSwitchItems, preFlop, postFlop } = tableSettings
-    self.pokerTableSettings.preFlopLabels = preFlop.map(ele => Number(ele.value))
-    self.pokerTableSettings.postFlopLabels = postFlop.map(ele => Number(ele.value))
-    self.pokerTableSettings.currentSettings = tableSettings
-  },
-
-  setThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string) => {
-    self.pokerTableSettings.backCardType = backCardType
-    self.pokerTableSettings.backgroundType = backgroundType
-    self.pokerTableSettings.frontCardType = frontCardType
-  },
-
-  setData: (data: any) => {
-    data && Object.keys(data).forEach(key => { self.pokerTableSettings[key] = data[key] })
-  },
-
-  setTableSettings: flow(function*() {
-    const { autoMuck, showBBDetails, showHandStrength, sound, } = self.pokerTableSettings
+  setTableSettings: flow(function*(settingOptions) {
 
     const tableSetingsListener = (type, event, data) => {
       if (event === 'lobby-table-settings') {
@@ -322,12 +350,39 @@ const pokerTableSettingsActions = self => ({
       }
     }
 
-    // Where should we remove this listener or it will be removed once poker-table-main unmounts.
-    self.env.lobbyConnector.on('connector', tableSetingsListener)
+    self.env.lobbyConnector.once('connector', tableSetingsListener)
 
-    yield self.env.lobbyConnector.setTableSettings(autoMuck, showBBDetails, showHandStrength, sound)
+    yield self.env.lobbyConnector.setTableSettings(
+      settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
+      settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
+    )
 
   }),
+
+  saveTableSettings: flow(function*(tableSettings: any) {
+    const { settingOptions, preFlop, postFlop } = tableSettings
+    self.pokerTableSettings.preFlopLabels = preFlop.map(ele => Number(ele.value))
+    self.pokerTableSettings.postFlopLabels = postFlop.map(ele => Number(ele.value))
+    self.pokerTableSettings.currentSettings = tableSettings
+    yield self.setTableSettings(settingOptions)
+  }),
+
+  setThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string) => {
+    self.pokerTableSettings.currentTheme = { backCardType, backgroundType, frontCardType }
+  },
+
+  setData: (data: any) => {
+    if (data) {
+      const { autoMuck, showHandStrength } = data
+      const oldSettings = self.pokerTableSettings.currentSettings
+      const settingOptions = [...oldSettings.settingOptions]
+
+      settingOptions[SETTINGS_OPTIONS.muckHand].isSelected = autoMuck
+      settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected = showHandStrength
+
+      self.pokerTableSettings.currentSettings = { ...oldSettings, settingOptions: [...settingOptions] }
+    }
+  },
 
 })
 

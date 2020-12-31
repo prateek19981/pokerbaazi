@@ -414,16 +414,16 @@ const pokerTableGameState = (self) => ({
   /** @param userSeats: {PokerTableUserSeatModel[]} */
   userSeats: [],
 
-  /** @param gameStats: {PokerTableProfitLossModel} */
+  /** @param userProfitLossList: {PokerTableProfitLossModel} */
   userProfitLossList: [],
 
   /** @param gameStats: {PokerTableStatsModel} */
   gameStats: {},
 
-  /** @param gameStats: {PokerTableMiniTourneyModel} */
+  /** @param gameMiniTourney: {PokerTableMiniTourneyModel} */
   gameMiniTourney: {},
 
-  /** @param gameStats: {PokerTableTourneyStakeModel} */
+  /** @param gameTourneyStakeDetails: {PokerTableTourneyStakeModel} */
   gameTourneyStakeDetails: [],
 
   /** @param openCards: {types.string[]} */
@@ -1023,7 +1023,18 @@ const pokerTableViews = (self) => ({
       self.rootStore.PokerTables &&
       self.rootStore.PokerTables.isReady && // Shound not play any sounds if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
-      self.rootStore.PokerTables.activeTable === self // Should ONLY play sounds for an active table
+      self.rootStore.PokerTables.activeTable === self && // Should ONLY play sounds for an active table
+      self.rootStore.PokerTables.isSoundSelected // Should ONLY play sounds if sound is selected in settings modal
+  },
+
+  get canVibrate() {
+    return isAlive(self) &&
+      self.rootStore &&
+      self.rootStore.PokerTables &&
+      self.rootStore.PokerTables.isReady && // Shound not vibrate if at least one table is loading
+      self.rootStore.PokerTables.isFocused && // Should not vibrate if we're not at PokerTableMain (e.g. on lobby)
+      self.rootStore.PokerTables.activeTable === self && // Should ONLY vibrate for an active table
+      self.rootStore.PokerTables.isVibrationSelected // Should ONLY vibrate if vibration is selected in settings modal
   },
 
   get tableTabCards() {

@@ -90,7 +90,8 @@ const authSessionActions = (self) => ({
 
           // Should send a getUserInfo request to server after successful lobby socket connection
           try {
-            yield lobbyConnector.getUserInfo(4, gameAuthToken, 2, 1, gameAuthToken, 1)
+            const userInfo = yield lobbyConnector.getUserInfo(4, gameAuthToken, 2, 1, gameAuthToken, 1)
+            self.rootStore.PokerTables.setData(userInfo)
           } catch (error) {
             yield self.reset(true, false)
             return false

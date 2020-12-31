@@ -23,7 +23,7 @@ export const useGameEvents = (table, points, blocks) => {
 
   const vibrate = useCallback(() => {
     try {
-      if (table.isAudible && !store.isAppMinimized) {
+      if (table.canVibrate && !store.isAppMinimized) {
         Vibration.vibrate()
       }
     } catch (err) {
@@ -45,6 +45,7 @@ export const useGameEvents = (table, points, blocks) => {
   const handleMain = useCallback((type, params) => {
 
     const seatsArray = new Array(table.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
+    const theme = store.PokerTables.pokerTableSettings.currentTheme
 
     const time = params.timestamp ? Date.now() - params.timestamp : null
 
@@ -93,8 +94,8 @@ export const useGameEvents = (table, points, blocks) => {
 
       blocks.playerBadge.current.init(null, params.userSeats)
       blocks.playerImage.current.init(null, params.userSeats)
-      blocks.openCards.current.open(null, params.openCards)
-      blocks.dealCards.current.dealCards(null, params.userSeats, params.userSeatId)
+      blocks.openCards.current.open(null, params.openCards, theme.frontCardType)
+      blocks.dealCards.current.dealCards(null, params.userSeats, params.userSeatId, theme.frontCardType)
       blocks.moveChips.current.updateTotalPotAmount(totalPotAmount)
       blocks.moveChips.current.updatePotsAmounts(null, params.gamePots)
       blocks.moveChips.current.betChips(null, params.gameChips)
@@ -290,12 +291,12 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-deal-cards-open-cards') {
-      blocks.dealCards.current.openCards(time, params.userCards, table.userSeatId)
+      blocks.dealCards.current.openCards(time, params.userCards, table.userSeatId, theme.frontCardType)
     }
 
     else if (type === 'table-deal-cards-deal-cards') {
       play('cardsDeal').then(() => {})
-      blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId)
+      blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId, theme.frontCardType)
     }
 
     else if (type === 'table-deal-cards-remove-cards') {
@@ -308,29 +309,13 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (type === 'table-open-cards-open') {
 
-      const isProdEnv = config.AUTH_ENV === 'prod'
+      const numberOfCards = params.openCards.length
 
-      if (isProdEnv) {
+      if (numberOfCards === 5) play('river').then(() => {})
+      else if (numberOfCards === 4) play('turn').then(() => {})
+      else play('flop').then(() => {})
 
-        const numberOfCards = params.openCards.length
-
-        if (numberOfCards === 5) play('river').then(() => {})
-        else if (numberOfCards === 4) play('turn').then(() => {})
-        else play('flop').then(() => {})
-
-        blocks.openCards.current.open(time, params.openCards)
-
-      } else {
-
-        const roundName = params.openCards.roundName
-
-        if (roundName === 'RIVER') play('river').then(() => {})
-        else if (roundName === "TURN") play('turn').then(() => {})
-        else play('flop').then(() => {})
-
-        blocks.openCards.current.open(time, params.openCards, params.isRITRound, params.roundName)
-
-      }
+      blocks.openCards.current.open(time, params.openCards, theme.frontCardType)
 
     }
 

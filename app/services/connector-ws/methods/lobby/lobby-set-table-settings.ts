@@ -7,23 +7,17 @@ function processTableSettings(this: LobbyConnector, response: any) {
     // backCardType: this.parseInt(source.backCardType),
     // backgroundType: this.parseInt(source.backGroundType),
     // frontCardType: this.parseInt(source.frontCardType),
-    autoMuck: this.parseBool(source.muck),
-    showBBDetails: this.parseBool(source.showBBDetails),
-    showHandStrength: this.parseBool(source.showHandStrength),
-    sound: this.parseBool(source.soundType),
+    // showBBDetails: this.parseBool(source.showBBDetails),
+    // sound: this.parseBool(source.soundType),
+    autoMuck: this.parseBool(source.themeEngineObject.autoMuck),
+    showHandStrength: this.parseBool(source.themeEngineObject.showHandStrength),
     timestamp: source.timestamp
   }
 
   this.fireDataEvent('lobby-table-settings', gameState)
 }
 
-async function setTableSettings(
-  this: LobbyConnector,
-  autoMuck,
-  showBBDetails,
-  showHandStrength,
-  soundType
-) {
+async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHandStrength: boolean) {
   const session = this.getSession()
 
   const response: any = await this.emitAsync(
@@ -39,10 +33,10 @@ async function setTableSettings(
         backCardType: 1,
         backGroundType: 1,
         frontCardType: 1,
-        autoMuck: autoMuck ? 1 : 0,
-        showBBDetails: showBBDetails ? 1 : 0,
+        showBBDetails: 1,
+        soundType: 1,
         showHandStrength: showHandStrength ? 1 : 0,
-        soundType: soundType ? 1 : 0,
+        autoMuck: autoMuck ? 1 : 0,
       }
     }, [{
       triggerAction: 'ThemeEngineResponse',

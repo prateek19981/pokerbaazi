@@ -24,16 +24,20 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
       item = this.parseString(item)
 
-      if (item === 'card_back') {
-        result.push('CB')
-      } else if (item === '0' || item === '1') {
-      } else {
-        const cardsSplitted = item.split('_')
-        const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
-        const cardRank = this.parseInt(cardsSplitted[1]) > 10
-          ? getCardRank.call(this, this.parseString(cardsSplitted[1]))
-          : this.parseString(cardsSplitted[1])
-        result.push(cardRank + cardSuit)
+      if (item) {
+
+        if (item === 'card_back') {
+          result.push('CB')
+        } else if (item === '0' || item === '1') {
+        } else {
+          const cardsSplitted = item.split('_')
+          const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
+          const cardRank = this.parseInt(cardsSplitted[1]) > 10
+            ? getCardRank.call(this, this.parseString(cardsSplitted[1]))
+            : this.parseString(cardsSplitted[1])
+          result.push(cardRank + cardSuit)
+        }
+
       }
     })
   }
@@ -351,8 +355,6 @@ function processWinnerDetails(this: TableConnector, response: any) {
 
   const winnerInfo = isProdEnv ? _getWinnerInfo.call(this, response) : getWinnerInfo.call(this, response)
   const winnerHand = getWinType.call(this, response)
-
-  console.log('Event: ', JSON.stringify(winnerInfo))
 
   gameState.userTurnOptions = null
   gameState.userAdvanceTurnOptions = null

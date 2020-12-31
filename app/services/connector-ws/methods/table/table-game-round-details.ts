@@ -146,8 +146,6 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
   result.roundName = roundName
   result.timestamp = source.timestamp
 
-  console.log('Event: table-open-cards-open ', JSON.stringify(result))
-
   return result
 }
 
