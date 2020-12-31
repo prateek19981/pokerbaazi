@@ -411,6 +411,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           >
             <TouchableOpacity
               activeOpacity={1}
+              disabled={openTables.length < 2}
               onPress={() => onTabPress && onTabPress(index)}
               style={styles.Button}
             >
@@ -468,10 +469,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
         <TouchableOpacity
           activeOpacity={1}
           style={styles.Button}
-          onPress={() => {
-            console.log('onPress')
-            onJoinSimilarPress()
-          }}>
+          onPress={() => onJoinSimilarPress && onJoinSimilarPress()}>
           <Image
             style={styles.PokerTableTabsButtonImage}
             source={tableTabsButtonNormal}

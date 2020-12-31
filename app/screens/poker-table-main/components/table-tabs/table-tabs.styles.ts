@@ -6,18 +6,14 @@ export const styles = StyleSheet.create({
 
   TableTabs: {
     position: 'absolute',
-    top: -9 * Device.tableScale + Device.insetTop,
-    left: '50%',
+    top: 7 * Device.tableScale + Device.insetTop,
+    left: 0,
+    right: 0,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.transparent,
-    width: 260 * Device.tableScale,
-    height: 72 * Device.tableScale,
-    marginLeft: (-1 / 2) * 260 * Device.tableScale,
     zIndex: 100,
-    margin: 0,
-    padding: 0,
   },
   Button: {
     flex: 1,

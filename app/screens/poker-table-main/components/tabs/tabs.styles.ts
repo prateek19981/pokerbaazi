@@ -1,23 +1,26 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import Reanimated from 'react-native-reanimated'
+import React from 'react'
 
 export const styles = StyleSheet.create({
 
   TableTabs: {
     flexDirection: 'row',
     justifyContent: 'center',
-    paddingLeft: 8
+    paddingLeft: 8,
   },
   Button: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    width: '100%',
+    height: '100%',
   },
   PokerTableTabsButton: {
     width: 86 * Device.tableScale,
     height: 46 * Device.tableScale,
-    alignItems: 'center',
     justifyContent: 'center',
     marginStart: -8 * Device.tableScale
   },
@@ -29,6 +32,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     right: 0,
+    elevation: 100
   },
   JoinSimilarSubContainer: {
     position: 'absolute',
@@ -47,6 +51,10 @@ export const styles = StyleSheet.create({
     fontSize: 12 * Device.tableScale,
     includeFontPadding: false,
     position: 'absolute',
+    width: '100%',
+    height: '100%',
+    textAlign: 'center',
+    textAlignVertical: 'center',
   },
 
   TabsButtonTitleWithCards: {
@@ -87,8 +95,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabCardsContainer: {
+    position: 'absolute',
     flexDirection: 'row',
-    marginLeft: -6 * Device.tableScale,
+    paddingEnd: 6 * Device.tableScale,
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   TabCard: {
