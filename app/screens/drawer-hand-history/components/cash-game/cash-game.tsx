@@ -11,6 +11,8 @@ import { props } from 'ramda'
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
+import moment from 'moment'
+import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 
 const Cash = require('../../assets/cash/cash.png')
 const Coin = require('../../assets/coin/coin.png')
@@ -29,11 +31,19 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
     getTableHistory,
     cashGameTableHistoryList,
     setSelectedInternalRef,
-    isTableHistoryLoading
+    isTableHistoryLoading,
+    totalRecords,
+    increaseOffset,
+    resetOffset,
+    gameType,
+    isTableHistoryAppending
   } = rootStore.GamingHistoryStore
 
   useToaster(ScreenID, rootStore.GamingHistoryStore)
-  useEffect(() => { getTableHistory(ScreenID, GAME_TYPES.CASH) }, [])
+  useEffect(() => {
+    getTableHistory(ScreenID, GAME_TYPES.CASH)
+    return () => { resetOffset(GAME_TYPES.CASH) }
+  }, [])
 
   useEffect(() => {
     if (isFocused) {
@@ -45,16 +55,33 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
     return <CashGameItem {...item} setSelectedInternalRef={setSelectedInternalRef}/>
   }, [])
 
+  const onEndReached = () => {
+    if (gameType === GAME_TYPES.CASH && totalRecords[GAME_TYPES.CASH] > cashGameTableHistoryList.length) {
+      increaseOffset(GAME_TYPES.CASH)
+      getTableHistory(ScreenID, GAME_TYPES.CASH)
+    }
+  }
+
   return (
     <View style={styles.FullFlex}>
-      {isTableHistoryLoading ? (
+      {isTableHistoryLoading[GAME_TYPES.CASH] ? (
         <LoadProgress visible={true}/>
       ) : (
-        <FlatList
-          data={cashGameTableHistoryList}
-          renderItem={renderItem}
-          keyExtractor={(item, index) => `${index}`}
-        />
+        <>
+          {isTableHistoryAppending[GAME_TYPES.CASH] && (
+            <View style={styles.AbsoluteCenter}>
+              <LoadProgress visible={true}/>
+            </View>
+          )}
+          <FlatList
+            contentContainerStyle={styles.FlatListConatiner}
+            data={cashGameTableHistoryList}
+            renderItem={renderItem}
+            keyExtractor={(item, index) => `${index}`}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.1}
+          />
+        </>
       )}
     </View>
   )
@@ -63,11 +90,15 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
 const CashGameItem = (props) => {
   const navigation = useNavigation()
   const { blinds, buyIn, gameType, minigamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef } = props
-  const SVG = winLoss > 0 ? UpArrow : DownArrow
+  const SVG = +winLoss > 0 ? UpArrow : DownArrow
 
   const onItemPress = () => {
     setSelectedInternalRef(internalRef)
     navigation.navigate('DrawerHandHistorySession')
+  }
+
+  const formatDate = (date) => {
+    return moment(date).format("DD MMMM YYYY, h:mm A")
   }
 
   return (
@@ -76,7 +107,7 @@ const CashGameItem = (props) => {
         <Text style={styles.HeaderLeftText}>{gameType.toUpperCase()}</Text>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-          <Text style={styles.HeaderRightText}>{startGameTime}</Text>
+          <Text style={styles.HeaderRightText}>{formatDate(startGameTime)}</Text>
         </View>
       </View>
       <View style={styles.ItemBody}>

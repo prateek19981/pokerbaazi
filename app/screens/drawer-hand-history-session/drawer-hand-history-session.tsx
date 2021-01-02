@@ -10,6 +10,8 @@ import { types } from 'mobx-state-tree'
 import UpArrow from './assets/up-arrow.svg'
 import DownArrow from './assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
+import moment from 'moment'
+import { GAME_TYPES } from '../drawer-hand-history/constants'
 
 const Cash = require('./assets/cash/cash.png')
 const Coin = require('./assets/coin/coin.png')
@@ -20,9 +22,24 @@ interface DrawerHandHistorySessionProps {}
 
 const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
+const formatDate = (date) => {
+  return moment(date).format("DD MMMM YYYY, h:mm A")
+}
+
+const OFFSET_KEY = 'session'
+
 export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessionProps) => {
   const rootStore = useStores()
-  const { getHandHistory, handsHistory, setSelectedHandIndex, isHandHistoryLoading } = rootStore.GamingHistoryStore
+  const {
+    getHandHistory,
+    handsHistory,
+    setSelectedHandIndex,
+    isHandHistoryLoading,
+    gameType: game,
+    increaseOffset,
+    resetOffset,
+    isHandSessionHistoryAppending
+  } = rootStore.GamingHistoryStore
   const {
     blinds,
     buyIn,
@@ -31,17 +48,31 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
     startDateTime,
     tournamentName,
     winLoss,
-    hands
+    hands,
+    rank,
+    totalRecords
   } = handsHistory
 
   useToaster(ScreenID, rootStore.GamingHistoryStore)
-  useEffect(() => { getHandHistory(ScreenID) }, [])
+  useEffect(() => {
+    getHandHistory(ScreenID)
+    return () => { resetOffset(OFFSET_KEY) }
+  }, [])
+
+  const isTournament = game === 'tournament'
 
   const renderItem = useCallback(({ item, index }) => {
     return <HandItem {...item} index={index} setSelectedHandIndex={setSelectedHandIndex}/>
   }, [])
 
-  const SVG = winLoss > 0 ? UpArrow : DownArrow
+  const SVG = +winLoss > 0 ? UpArrow : DownArrow
+
+  const onEndReached = () => {
+    if (totalRecords > hands.length) {
+      increaseOffset(OFFSET_KEY)
+      getHandHistory(ScreenID)
+    }
+  }
 
   return (
     <View style={styles.Container}>
@@ -52,37 +83,74 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
         <>
           <View style={styles.HeaderContainer}>
             <View style={styles.ItemHeader}>
-              <Text style={styles.HeaderLeftText}>{gameType.toUpperCase()}</Text>
-              <Text style={styles.HeaderRightText}>{startDateTime}</Text>
+              {isTournament ? (
+                <Text style={styles.TounamentNameText}>{tournamentName}</Text>
+              ) : (
+                <Text style={styles.HeaderLeftText}>{gameType.toUpperCase()}</Text>
+              )}
+              <Text style={styles.HeaderRightText}>{formatDate(startDateTime)}</Text>
             </View>
-            <View style={styles.ItemBody}>
-              <View style={styles.TextInfoWrapper}>
-                <View style={styles.RowCenter}>
-                  <Image source={Coin}/>
-                  <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{blinds}</Text>
+            {isTournament ? (
+              <View style={styles.ItemBody}>
+                <View style={styles.TextInfoWrapper}>
+                  <View style={styles.RowCenter}>
+                    <Image source={Cash}/>
+                    <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
+                  </View>
+                  <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
                 </View>
-                <Text style={styles.CardInfoDescText}>Blinds</Text>
-              </View>
-              <View style={styles.TextInfoWrapper}>
-                <View style={styles.RowCenter}>
-                  <Image source={Cash}/>
-                  <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
+                <View style={styles.TextInfoWrapper}>
+                  <View style={[styles.RowCenter, styles.RightAlign]}>
+                    <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+                    <SVG/>
+                  </View>
+                  <Text style={styles.CardInfoDescText}>Winnings</Text>
                 </View>
-                <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
-              </View>
-              <View style={styles.TextInfoWrapper}>
-                <View style={[styles.RowCenter, styles.RightAlign]}>
-                  <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
-                  <SVG/>
+                <View style={styles.TextInfoWrapper}>
+                  <View style={styles.RowCenter}>
+                    <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{rank}</Text>
+                  </View>
+                  <Text style={styles.CardInfoDescText}>Rank</Text>
                 </View>
-                <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
               </View>
-            </View>
+            ) : (
+              <View style={styles.ItemBody}>
+                <View style={styles.TextInfoWrapper}>
+                  <View style={styles.RowCenter}>
+                    <Image source={Coin}/>
+                    <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{blinds}</Text>
+                  </View>
+                  <Text style={styles.CardInfoDescText}>Blinds</Text>
+                </View>
+                <View style={styles.TextInfoWrapper}>
+                  <View style={styles.RowCenter}>
+                    <Image source={Cash}/>
+                    <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
+                  </View>
+                  <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
+                </View>
+                <View style={styles.TextInfoWrapper}>
+                  <View style={[styles.RowCenter, styles.RightAlign]}>
+                    <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+                    <SVG/>
+                  </View>
+                  <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
+                </View>
+              </View>
+            )}
           </View>
+          {isHandSessionHistoryAppending && (
+            <View style={styles.AbsoluteCenter}>
+              <LoadProgress visible={true}/>
+            </View>
+          )}
           <FlatList
+            contentContainerStyle={styles.FlatListConatiner}
             data={hands}
             renderItem={renderItem}
             keyExtractor={(item, index) => `${index}`}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.1}
           />
         </>
       )}
@@ -116,7 +184,7 @@ const HandItem = (props) => {
         <Text style={styles.ItemLeftText}>Hand ID: <Text style={styles.HandIdText}>{handId}</Text></Text>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-          <Text style={styles.ItemRightText}>{startDateTime}</Text>
+          <Text style={styles.ItemRightText}>{formatDate(startDateTime)}</Text>
         </View>
       </View>
       <View style={styles.ItemBody}>

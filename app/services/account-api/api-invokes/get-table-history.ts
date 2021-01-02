@@ -18,7 +18,7 @@ export class GetTableHistory implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-    const { game_type: gameType, list = [] } = response?.data || {}
+    const { game_type: gameType, list = [], total_records: totalRecords } = response?.data || {}
     if (gameType === 'cash') {
       const cashGameTableList = list.map((item, index) => {
         const {
@@ -32,7 +32,7 @@ export class GetTableHistory implements BaseApiHandler {
         } = item
         return { blinds, buyIn, gameType, minigamesTypeId, startGameTime, winLoss, internalRef }
       })
-      return { gameType, cashGameTableList }
+      return { gameType, cashGameTableList, totalRecords }
     } else if (gameType === "tournament") {
       const tournamentGameTableList = list.map((item, index) => {
         const {
@@ -42,11 +42,11 @@ export class GetTableHistory implements BaseApiHandler {
           minigames_type_id: minigamesTypeId,
           start_datetime: startGameTime,
           tournament_name: tournamentName,
-          winnings
+          win_loss: winLoss
         } = item
-        return { rank, buyIn, internalRef, minigamesTypeId, startGameTime, tournamentName, winnings }
+        return { rank, buyIn, internalRef, minigamesTypeId, startGameTime, tournamentName, winLoss }
       })
-      return { gameType, tournamentGameTableList }
+      return { gameType, tournamentGameTableList, totalRecords }
     } else {
       return response
     }

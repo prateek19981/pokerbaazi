@@ -7,13 +7,14 @@ export const GamingHistoryData = {
   handsHistory: {
     totalRecords: 0,
     blinds: '',
-    buyIn: 0,
+    buyIn: '0',
     gameType: '',
     minigamesTypeId: 0,
     startDateTime: '',
     tournamentName: '',
-    winLoss: 0,
-    hands: []
+    winLoss: '0',
+    hands: [],
+    rank: 0
   },
   handHistorySummaryList: [],
   handHistoryDetail: {
@@ -33,5 +34,15 @@ export const GamingHistoryData = {
       tableCards: [],
       usersAction: []
     },
+  },
+  totalRecords: {
+    cash: 0,
+    tournament: 0,
+    session: 0
+  },
+  offsets: {
+    cash: 0,
+    tournament: 0,
+    session: 0
   },
 }

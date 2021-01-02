@@ -6,6 +6,21 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  FlatListConatiner: {
+    paddingBottom: 20
+  } as ViewStyle,
+
+  AbsoluteCenter: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 2
+  } as ViewStyle,
+
   HeaderContainer: {
     paddingHorizontal: 15,
     paddingTop: 14,
@@ -38,6 +53,13 @@ export const styles = StyleSheet.create({
     paddingVertical: 1,
     backgroundColor: colors.palette.blue67,
     borderRadius: 2
+  } as TextStyle,
+
+  TounamentNameText: {
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: fonts.regular,
+    color: colors.palette.black00,
   } as TextStyle,
 
   TimeContainer: {
