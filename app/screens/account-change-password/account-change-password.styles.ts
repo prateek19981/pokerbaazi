@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
   RegistrationButton: {
     marginHorizontal: 10,
     marginVertical: 18,
-    backgroundColor: colors.palette.cyan0F,
+    backgroundColor: colors.palette.blue04,
     borderRadius: 5,
   } as ViewStyle,
 
@@ -65,4 +65,9 @@ export const styles = StyleSheet.create({
   KeyboardView: {
     flex: 1,
   } as ViewStyle,
+
+  Loader: {
+    zIndex: 100,
+    ...StyleSheet.absoluteFillObject
+  } as ViewStyle
 })

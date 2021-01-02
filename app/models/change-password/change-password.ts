@@ -43,6 +43,7 @@ const ChangePasswordStore = types
       try {
         self.isLoading = true
         const resData = yield Api.getChangePasswordStatus()
+        self.isLoading = false
         self.passwordStatus = resData.msg.data.status
       } catch (error) {
         self.isLoading = false

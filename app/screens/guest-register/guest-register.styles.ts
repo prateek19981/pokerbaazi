@@ -175,4 +175,7 @@ export const styles = StyleSheet.create({
   KeyboardView: {
     flex: 1
   },
+  Input: {
+    marginTop: 13
+  } as ViewStyle
 })

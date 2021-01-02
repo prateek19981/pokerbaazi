@@ -48,9 +48,9 @@ const UserTicketsStore = types
         if (!item.used)
           self.expiredPastTickets.push(item)
       })
-      /* console.log("self.pastTickets: ", self.pastTickets)
-      console.log(self.usedPastTickets)
-      console.log(self.expiredPastTickets) */
+      // console.log("self.pastTickets: ", JSON.stringify(self.pastTickets))
+      // console.log(self.usedPastTickets)
+      // console.log(self.expiredPastTickets) */
     }
     const getTicketDataById = (id: string) => {
       return self.tournaments.get(id)

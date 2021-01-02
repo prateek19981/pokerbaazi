@@ -113,7 +113,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
 
   return (
     <>
-      <ScreenHeader title={'Invite'}/>
+      <ScreenHeader title={'Invite'} />
       {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
@@ -125,7 +125,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           keyboardShouldPersistTaps={'handled'}
         >
           <View style={styles.RegistrationBonusContainer}>
-            <WalletIcon/>
+            <WalletIcon />
             <View style={styles.RegistrationBonusTextContainer}>
               <Text style={styles.RegistrationBonusTextOne}>₹100 just a step away</Text>
               <Text style={styles.RegistrationBonusTextTwo}>
@@ -136,61 +136,69 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           <CardView
             style={styles.Form}
           >
-            <BetterInput
-              placeholder={'Invite Code'}
-              value={inviteCode}
-              maxLength={CODE_LENGTH.max}
-              returnKeyType={'next'}
-              descriptiveText="Your invite code given to you by your friend."
-              isError={errorMsgForInviteCode}
-              errorText={errorMsgForInviteCode}
-              onChangeText={handleInviteCodeChange}
-              onSubmitEditing={() => {
-              }}
-            />
-            <BetterInput
-              placeholder={'Mobile No.'}
-              leftIcon={countryCode}
-              keyboardType={'number-pad'}
-              maxLength={PHONE_LENGTH.max}
-              returnKeyType={'done'}
-              descriptiveText="You’ll receive an OTP for verification"
-              isError={errorMsgForMobile}
-              errorText={errorMsgForMobile}
-              value={mobile}
-              onChangeText={handleMobileChange}
-              onSubmitEditing={() => {
-              }}
-            />
-            <BetterInput
-              placeholder={'Email'}
-              keyboardType={'email-address'}
-              value={email}
-              returnKeyType={'next'}
-              descriptiveText="No spam, we promise!"
-              isError={errorMsgForEmail}
-              errorText={errorMsgForEmail}
-              onChangeText={handleEmailTextChange}
-              onSubmitEditing={() => {
-              }}
-            />
-            <BetterInput
-              placeholder={'Username'}
-              value={username}
-              returnKeyType={'done'}
-              descriptiveText="Cannot be changed later. Choose wisely!"
-              isError={errorMsgForUsername}
-              errorText={errorMsgForUsername}
-              onChangeText={handleUsernameChanges}
-              onSubmitEditing={() => {
-              }}
-            />
+            <View style={styles.Input}>
+              <BetterInput
+                placeholder={'Invite Code'}
+                value={inviteCode}
+                maxLength={CODE_LENGTH.max}
+                returnKeyType={'next'}
+                descriptiveText="Your invite code given to you by your friend."
+                isError={errorMsgForInviteCode}
+                errorText={errorMsgForInviteCode}
+                onChangeText={handleInviteCodeChange}
+                onSubmitEditing={() => {
+                }}
+              />
+            </View>
+            <View style={styles.Input}>
+              <BetterInput
+                placeholder={'Mobile No.'}
+                leftIcon={countryCode}
+                keyboardType={'number-pad'}
+                maxLength={PHONE_LENGTH.max}
+                returnKeyType={'done'}
+                descriptiveText="You’ll receive an OTP for verification"
+                isError={errorMsgForMobile}
+                errorText={errorMsgForMobile}
+                value={mobile}
+                onChangeText={handleMobileChange}
+                onSubmitEditing={() => {
+                }}
+              />
+            </View>
+            <View style={styles.Input}>
+              <BetterInput
+                placeholder={'Email'}
+                keyboardType={'email-address'}
+                value={email}
+                returnKeyType={'next'}
+                descriptiveText="No spam, we promise!"
+                isError={errorMsgForEmail}
+                errorText={errorMsgForEmail}
+                onChangeText={handleEmailTextChange}
+                onSubmitEditing={() => {
+                }}
+              />
+            </View>
+            <View style={styles.Input}>
+              <BetterInput
+                placeholder={'Username'}
+                value={username}
+                returnKeyType={'done'}
+                descriptiveText="Cannot be changed later. Choose wisely!"
+                isError={errorMsgForUsername}
+                errorText={errorMsgForUsername}
+                onChangeText={handleUsernameChanges}
+                onSubmitEditing={() => {
+                }}
+              />
+            </View>
             <View style={styles.RegistrationButton}>
               <Button
                 title="REGISTER"
                 type="solid"
                 raised={true}
-                disabled={ !mobile || !email || !username || !inviteCode || isLoading}
+                disabled={!mobile || !email || !username || !inviteCode || isLoading}
                 buttonStyle={styles.RegistrationButtonContainer}
                 titleStyle={styles.RegisterButtonText}
                 onPress={onSubmit}

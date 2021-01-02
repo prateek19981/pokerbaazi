@@ -94,7 +94,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Register'}/>
+      <ScreenHeader title={'Register'} />
       {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
@@ -110,45 +110,51 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           >
             <GuestRegisterProvider />
             <Text style={styles.OptionDivider}>or</Text>
-            <BetterInput
-              placeholder={'Mobile No.'}
-              keyboardType={'number-pad'}
-              leftIcon={countryCode}
-              maxLength={maxLengthMobNumber}
-              returnKeyType={'done'}
-              descriptiveText="You’ll receive an OTP for verification"
-              isError={errorMsgForMobile}
-              errorText={errorMsgForMobile}
-              value={mobile}
-              onChangeText={handleMobileTextChange}
-            />
-            <BetterInput
-              placeholder={'Email'}
-              keyboardType={'email-address'}
-              value={email}
-              returnKeyType={'next'}
-              descriptiveText="No spam, we promise!"
-              isError={errorMsgForEmail}
-              errorText={errorMsgForEmail}
-              onChangeText={handleEmailTextChanges}
-            />
-            <BetterInput
-              placeholder={'Username'}
-              value={username}
-              returnKeyType={'done'}
-              descriptiveText="Cannot be changed later. Choose wisely!"
-              isError={errorMsgForUsername}
-              errorText={errorMsgForUsername}
-              onChangeText={handleUsernameChanges}
-              onSubmitEditing={() => {
-              }}
-            />
+            <View style={styles.Input}>
+              <BetterInput
+                placeholder={'Mobile No.'}
+                keyboardType={'number-pad'}
+                leftIcon={countryCode}
+                maxLength={maxLengthMobNumber}
+                returnKeyType={'done'}
+                descriptiveText="You’ll receive an OTP for verification"
+                isError={errorMsgForMobile}
+                errorText={errorMsgForMobile}
+                value={mobile}
+                onChangeText={handleMobileTextChange}
+              />
+            </View>
+            <View style={styles.Input}>
+              <BetterInput
+                placeholder={'Email'}
+                keyboardType={'email-address'}
+                value={email}
+                returnKeyType={'next'}
+                descriptiveText="No spam, we promise!"
+                isError={errorMsgForEmail}
+                errorText={errorMsgForEmail}
+                onChangeText={handleEmailTextChanges}
+              />
+            </View>
+            <View style={styles.Input}>
+              <BetterInput
+                placeholder={'Username'}
+                value={username}
+                returnKeyType={'done'}
+                descriptiveText="Cannot be changed later. Choose wisely!"
+                isError={errorMsgForUsername}
+                errorText={errorMsgForUsername}
+                onChangeText={handleUsernameChanges}
+                onSubmitEditing={() => {
+                }}
+              />
+            </View>
             <View style={styles.RegistrationButton}>
               <Button
                 title="REGISTER"
                 type="solid"
                 raised={true}
-                disabled={ !mobile || !email || !username || isLoading}
+                disabled={!mobile || !email || !username || isLoading}
                 buttonStyle={styles.RegistrationButtonContainer}
                 titleStyle={styles.RegisterButtonText}
                 onPress={onSubmit}

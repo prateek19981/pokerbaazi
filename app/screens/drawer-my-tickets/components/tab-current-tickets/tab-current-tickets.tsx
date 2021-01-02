@@ -1,14 +1,12 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View, Text, FlatList, Animated, TouchableOpacity, Image, InteractionManager } from 'react-native'
+import { InteractionManager } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { CardView, InfoButton, InternetError, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { styles } from '../tab-current-tickets/tab-current-tickets.styles'
-import { convertNumberToCommasKLC, Device } from '@utils'
-import { colors, Icon } from '@theme'
+import { Device } from '@utils'
 import { List } from '../list/list'
 import { useStores } from '@models'
-import { is } from 'ramda'
 
 const ScreenID = 'TabCurrentTickets'
 
@@ -20,7 +18,7 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   // OR
   const rootStore = useStores()
   const { tournaments, getUserTickets } = rootStore.UserTicketsStore
-  const [isLoading, setIsLoading] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
   const [tournamentsData, setTournamentsData] = useState([])
 
   /**
