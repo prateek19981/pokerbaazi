@@ -11,6 +11,21 @@ export const styles = StyleSheet.create({
     marginTop: 14
   } as ViewStyle,
 
+  FlatListConatiner: {
+    paddingBottom: 20
+  } as ViewStyle,
+
+  AbsoluteCenter: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 2
+  } as ViewStyle,
+
   ItemHeader: {
     flexDirection: 'row',
     minHeight: 35,

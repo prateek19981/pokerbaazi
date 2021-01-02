@@ -7,13 +7,13 @@ const HandSummaryListItem = types.model('HandSummaryListItem', {
   playerCards: types.array(types.string),
   position: types.string,
   username: types.string,
-  winLoss: types.number,
+  winLoss: types.string,
   winType: types.string,
 })
 
 const usersActionItem = types.model('usersAction', {
   action: types.string,
-  bet: types.number,
+  bet: types.string,
   position: types.string,
   username: types.string
 })
@@ -32,44 +32,57 @@ const HandHistoryDetail = types.model('HandDetailList', {
 
 const CashGameTableItem = types.model('CashGameTableItem', {
   blinds: types.string,
-  buyIn: types.number,
+  buyIn: types.string,
   gameType: types.string,
   minigamesTypeId: types.number,
   startGameTime: types.string,
-  winLoss: types.number,
-  internalRef: types.optional(types.string, '')
+  winLoss: types.string,
+  internalRef: types.string
 })
 
 const TournamentGameTableItem = types.model('TournamentGameTableItem', {
   rank: types.number,
-  buyIn: types.number,
+  buyIn: types.string,
   internalRef: types.string,
   minigamesTypeId: types.number,
   startGameTime: types.string,
   tournamentName: types.string,
-  winnings: types.number
+  winLoss: types.string
 })
 
 const HandItem = types.model('HandItem', {
   handId: types.string,
   startDateTime: types.string,
   tableRit: types.boolean,
-  winLoss: types.number,
+  winLoss: types.string,
   playerCards: types.array(types.string),
   tableCards: types.array(types.string),
   tableRitCards: types.array(types.maybeNull(types.string))
 })
 
 const HandsHistory = types.model('HandsHistory', {
-  totalRecords: types.number,
+  totalRecords: types.maybeNull(types.number),
   blinds: types.string,
-  buyIn: types.number,
+  buyIn: types.string,
   gameType: types.string,
   minigamesTypeId: types.number,
   startDateTime: types.string,
-  tournamentName: types.string,
-  winLoss: types.number,
-  hands: types.array(HandItem)
+  tournamentName: types.maybeNull(types.string),
+  winLoss: types.string,
+  hands: types.array(HandItem),
+  rank: types.maybeNull(types.number)
+})
+
+const TotalRecords = types.model('TotalRecords', {
+  cash: types.number,
+  tournament: types.number,
+  session: types.number
+})
+
+const Offsets = types.model('TotalRecords', {
+  cash: types.number,
+  tournament: types.number,
+  session: types.number
 })
 
 const GamingHistoryStore = types
@@ -83,10 +96,20 @@ const GamingHistoryStore = types
     handHistorySummaryList: types.array(HandSummaryListItem),
     handHistoryDetail: HandHistoryDetail,
     snackbars: types.map(SnackbarModel),
+    totalRecords: TotalRecords,
+    offsets: Offsets
   })
   .volatile(() => ({
-    isTableHistoryLoading: false,
+    isTableHistoryLoading: {
+      cash: false,
+      tournament: false
+    },
+    isTableHistoryAppending: {
+      cash: false,
+      tournament: false
+    },
     isHandHistoryLoading: false,
+    isHandSessionHistoryAppending: false,
     isHandHistoryDetailLoading: false,
     selectedFilter: {}
   }))
@@ -98,23 +121,31 @@ const GamingHistoryStore = types
     const getTableHistory = flow(function* (screenId: string, game: string) {
       const DEFAULT_DATE = moment().format('YYYY-MM-DD')
       try {
-        self.isTableHistoryLoading = true
+        const isOffsetIncreased = self.offsets[game] > 0
+        self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: !isOffsetIncreased }
+        self.isTableHistoryAppending = { ...self.isTableHistoryAppending, [game]: isOffsetIncreased }
+        const { fromDate = '', toDate = '' } = self.selectedFilter[game] || {}
         const payload = [
           { key: 'game_type', value: game },
-          { key: 'from_date', value: self.selectedFilter[game]?.fromDate || DEFAULT_DATE },
-          { key: 'to_date', value: self.selectedFilter[game]?.toDate || DEFAULT_DATE }
+          { key: 'from_date', value: fromDate },
+          { key: 'to_date', value: toDate },
+          { key: 'offset', value: self.offsets[game] }
         ]
         const data = yield Api.getTableHistory(payload)
         const { kind, msg } = data
-        const { gameType, cashGameTableList, tournamentGameTableList } = msg
+        const { gameType, cashGameTableList, tournamentGameTableList, totalRecords } = msg
         if (gameType === 'cash') {
-          self.cashGameTableHistoryList = cashGameTableList
+          self.cashGameTableHistoryList = isOffsetIncreased ? self.cashGameTableHistoryList.concat(cashGameTableList) : cashGameTableList
+          self.totalRecords.cash = totalRecords
         } else if (gameType === "tournament") {
-          self.tournamentGameTableHistoryList = tournamentGameTableList
+          self.tournamentGameTableHistoryList = isOffsetIncreased ? self.tournamentGameTableHistoryList.concat(tournamentGameTableList) : tournamentGameTableList
+          self.totalRecords.tournament = totalRecords
         }
-        self.isTableHistoryLoading = false
+        self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: false }
+        self.isTableHistoryAppending = { ...self.isTableHistoryAppending, [game]: false }
       } catch (error) {
-        self.isTableHistoryLoading = false
+        self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: false }
+        self.isTableHistoryAppending = { ...self.isTableHistoryAppending, [game]: false }
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
@@ -125,17 +156,27 @@ const GamingHistoryStore = types
 
     const getHandHistory = flow(function* (screenId: string) {
       try {
-        self.isHandHistoryLoading = true
+        const isOffsetIncreased = self.offsets.session > 0
+        self.isHandHistoryLoading = !isOffsetIncreased
+        self.isHandSessionHistoryAppending = isOffsetIncreased
         const payload = [
           { key: 'game_type', value: self.gameType },
-          { key: 'internal_ref_no', value: self.selectedInternalRef }
+          { key: 'internal_ref_no', value: self.selectedInternalRef },
+          { key: 'offset', value: self.offsets.session }
         ]
         const data = yield Api.getHandHistory(payload)
         const { kind, msg } = data
-        self.handsHistory = msg
+        if (isOffsetIncreased) {
+          const hands = self.handsHistory.hands.concat(msg.hands)
+          self.handsHistory = { ...msg, hands }
+        } else {
+          self.handsHistory = msg
+        }
         self.isHandHistoryLoading = false
+        self.isHandSessionHistoryAppending = false
       } catch (error) {
         self.isHandHistoryLoading = false
+        self.isHandSessionHistoryAppending = false
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
@@ -199,9 +240,18 @@ const GamingHistoryStore = types
           ...self.selectedFilter,
           [self.gameType]: { value: selectedFilter, fromDate, toDate }
         }
+        self.offsets[self.gameType] = 0
         yield getTableHistory(screenId, self.gameType)
       }
     })
+
+    const increaseOffset = (offsetKey) => {
+      self.offsets[offsetKey] = self.offsets[offsetKey] + 1
+    }
+
+    const resetOffset = (offsetKey) => {
+      self.offsets[offsetKey] = 0
+    }
 
     const clearRequests = () => {
       self.snackbars.clear()
@@ -220,7 +270,9 @@ const GamingHistoryStore = types
       setSelectedInternalRef,
       getHandHistory,
       setSelectedHandIndex,
-      getHandHistoryDetail
+      getHandHistoryDetail,
+      increaseOffset,
+      resetOffset
     }
   })
 

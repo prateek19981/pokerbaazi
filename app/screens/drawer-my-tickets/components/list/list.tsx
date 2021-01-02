@@ -1,11 +1,8 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { FlatList, Image, InteractionManager, Text, View, ViewStyle } from 'react-native'
+import React, { useState } from 'react'
+import { FlatList, Image, InteractionManager, Text, View } from 'react-native'
 
 import { styles } from './list.styles'
 import { ListItem } from '../list-item/list-item'
-import { CardView, LoadProgress } from '@components'
-import { Device } from '@utils'
-import { observer } from 'mobx-react-lite'
 import { TicketListProps } from '../list-item/list-item.props'
 
 export interface ListComponentProps {
@@ -35,11 +32,9 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
     )
   }
 
-  const renderListItem = useCallback(
-    ({ item, index }) => {
-      return <ListItem item={item} tabName={tabName}/>
-    }, []
-  )
+  const renderListItem = ({ item }) => {
+    return <ListItem item={item} tabName={tabName}/>
+  }
 
   // const onEndReached = () => {
   //   if (totalPages > ticketsData.length) {

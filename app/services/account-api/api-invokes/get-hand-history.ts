@@ -46,8 +46,9 @@ export class GetHandHistory implements BaseApiHandler {
       minigames_type_id: minigamesTypeId,
       start_datetime: startDateTime,
       tournament_name: tournamentName,
-      win_loss: winLoss
+      win_loss: winLoss,
+      rank
     } = tournamentDetail
-    return { totalRecords, blinds, buyIn, gameType, minigamesTypeId, startDateTime, tournamentName, winLoss, hands }
+    return { totalRecords, blinds, buyIn, gameType, minigamesTypeId, startDateTime, tournamentName, winLoss, hands, rank }
   }
 }

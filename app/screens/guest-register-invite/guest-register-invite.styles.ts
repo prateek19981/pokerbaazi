@@ -162,4 +162,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
     fontSize: 14,
   },
+  Input: {
+    marginTop: 13
+  } as ViewStyle
 })

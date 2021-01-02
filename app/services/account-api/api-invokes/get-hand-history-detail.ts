@@ -19,12 +19,12 @@ export class GetTableHistoryDetail implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { type, hand_detail: handDetail = {} } = response?.data || {}
-    const { summary, detail } = handDetail || {}
+    const { summary, details } = handDetail || {}
     const summaryList = summary.map((item, index) => {
       const { position, username, player_cards: playerCards, win_type: winType, win_loss: winLoss } = item
       return { position, username, winType, winLoss, playerCards: modifyCardsValue(playerCards || []) }
     })
-    const { pre_flop: preFlop, flop, turn, river } = detail
+    const { pre_flop: preFlop, flop, turn, river } = details
     const detailList = {}
     Object.entries({ preFlop, flop, turn, river }).map((item) => {
       const [key, value] = item

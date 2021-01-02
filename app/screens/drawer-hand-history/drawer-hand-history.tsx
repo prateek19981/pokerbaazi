@@ -17,7 +17,7 @@ export interface HandHistoryProps {}
 
 export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = (props) => {
   return (
-    <SafeAreaView edges={Device.isIOS ? ['bottom'] : []} style={{ flex: 1 }}>
+    <View style={{ flex: 1 }}>
       <ScreenHeader
         title={'Hand History'}
         rightComponent={
@@ -31,6 +31,6 @@ export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = (pro
         <Tab.Screen name={'TOURNAMENTS'} component={TournamentHandHistory}/>
         <Tab.Screen name={'OFC'} component={OFCHandHistory}/>
       </Tab.Navigator>
-    </SafeAreaView>
+    </View>
   )
 }

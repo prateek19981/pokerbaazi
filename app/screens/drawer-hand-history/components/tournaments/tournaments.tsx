@@ -10,6 +10,7 @@ import { convertNumberToCommasKLC } from '@utils'
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
+import moment from 'moment'
 
 const Cash = require('../../assets/cash/cash.png')
 const ScreenID = 'HandHistory.Tournament'
@@ -27,11 +28,19 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
     getTableHistory,
     tournamentGameTableHistoryList,
     setSelectedInternalRef,
-    isTableHistoryLoading
+    isTableHistoryLoading,
+    totalRecords,
+    increaseOffset,
+    resetOffset,
+    gameType,
+    isTableHistoryAppending
   } = rootStore.GamingHistoryStore
 
   useToaster(ScreenID, rootStore.GamingHistoryStore)
-  useEffect(() => { getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT) }, [])
+  useEffect(() => {
+    getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
+    return () => { resetOffset(GAME_TYPES.TOURNAMENT) }
+  }, [])
 
   useEffect(() => {
     if (isFocused) {
@@ -43,16 +52,34 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
     return <TournamentListItem {...item} setSelectedInternalRef={setSelectedInternalRef}/>
   }, [])
 
+  const onEndReached = () => {
+    if (gameType === GAME_TYPES.TOURNAMENT && totalRecords[GAME_TYPES.TOURNAMENT] > tournamentGameTableHistoryList.length) {
+      increaseOffset(GAME_TYPES.TOURNAMENT)
+      getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
+    }
+    return false
+  }
+
   return (
     <View style={styles.FullFlex}>
-      {isTableHistoryLoading ? (
+      {isTableHistoryLoading[GAME_TYPES.TOURNAMENT] ? (
         <LoadProgress visible={true}/>
       ) : (
-        <FlatList
-          data={tournamentGameTableHistoryList}
-          renderItem={renderItem}
-          keyExtractor={(item, index) => `${index}`}
-        />
+        <>
+          {isTableHistoryAppending[GAME_TYPES.TOURNAMENT] && (
+            <View style={styles.AbsoluteCenter}>
+              <LoadProgress visible={true}/>
+            </View>
+          )}
+          <FlatList
+            contentContainerStyle={styles.FlatListConatiner}
+            data={tournamentGameTableHistoryList}
+            renderItem={renderItem}
+            keyExtractor={(item, index) => `${index}`}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.1}
+          />
+        </>
       )}
     </View>
   )
@@ -60,12 +87,16 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
 
 const TournamentListItem = (props) => {
   const navigation = useNavigation()
-  const { rank, buyIn, internalRef, minigamesTypeId, startGameTime, tournamentName, winnings, setSelectedInternalRef } = props
-  const SVG = winnings > 0 ? UpArrow : DownArrow
+  const { rank, buyIn, internalRef, minigamesTypeId, startGameTime, tournamentName, winLoss, setSelectedInternalRef } = props
+  const SVG = +winLoss > 0 ? UpArrow : DownArrow
 
   const onPress = () => {
     setSelectedInternalRef(internalRef)
     navigation.navigate('DrawerHandHistorySession')
+  }
+
+  const formatDate = (date) => {
+    return moment(date).format("DD MMMM YYYY, h:mm A")
   }
 
   return (
@@ -74,7 +105,7 @@ const TournamentListItem = (props) => {
         <Text style={styles.HeaderLeftText}>{tournamentName}</Text>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-          <Text style={styles.HeaderRightText}>{startGameTime}</Text>
+          <Text style={styles.HeaderRightText}>{formatDate(startGameTime)}</Text>
         </View>
       </View>
       <View style={styles.ItemBody}>
@@ -87,7 +118,7 @@ const TournamentListItem = (props) => {
         </View>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winnings, true)}</Text>
+            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
             <SVG/>
           </View>
           <Text style={styles.CardInfoDescText}>Winnings</Text>
