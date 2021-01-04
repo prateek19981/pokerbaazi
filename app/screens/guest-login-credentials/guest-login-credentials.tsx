@@ -59,6 +59,15 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   const { isLoading, submitDetails } = useLoginCredentials()
   const [isLoadingOldAuthentication, setIsLoadingOldAuthentication] = useState<boolean>(false)
 
+  useEffect(() => {
+    (async () => {
+      const username = await authDetails.getLastUsername()
+      const password = await authDetails.getLastPassword(username)
+      setEmailUsername(username || '')
+      setPassword(password || '')
+    })()
+  }, [authDetails])
+
   const onSubmit = async () => {
     Keyboard.dismiss()
     const error = validate(usernamePasswordConstraints, { emailUsername, password })

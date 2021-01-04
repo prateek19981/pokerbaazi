@@ -150,7 +150,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         socket.on('reconnect_attempt', data => this.emit('reconnect_attempt', data))
         socket.on('reconnect_failed', data => this.emit('reconnect_failed', data))
         socket.on('disconnect', data => this.emit('disconnect', data))
-        // socket.on('error', data => this.emit('error', data)) // Temporary fix prevent auto logout happening on android
+        socket.on('error', data => { this.emit('error', data) })
         socket.on('response', data => this.handleAutoResponse(data))
 
       } else {

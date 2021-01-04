@@ -52,6 +52,9 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo) => {
       if (typeof apiStatus === 'boolean' && apiStatus) {
         // Sign in / sign up opertation success, Redirect user to dashboard
         await rootStore.AuthDetails.check(true)
+        if (flowType === FlowType.SignInCredential) {
+          await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
+        }
         if (!unmounted) setIsloading(false)
       } else {
         setIsloading(false)

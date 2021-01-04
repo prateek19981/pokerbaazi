@@ -28,6 +28,9 @@ export class Environment {
   getLobbyConnector(sessionData) {
     if (!this.lobbyConnector && sessionData.SESSION_ID) {
       this.lobbyConnector = new LobbyConnector(config, sessionData)
+    } else if (this.lobbyConnector && sessionData.SESSION_ID && sessionData.SESSION_ID !== this.lobbyConnector.getSession().SESSION_ID) {
+      this.lobbyConnector.destroy()
+      this.lobbyConnector = new LobbyConnector(config, sessionData)
     }
     return this.lobbyConnector
   }
