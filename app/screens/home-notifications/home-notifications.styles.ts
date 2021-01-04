@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 20,
     paddingTop: 10,
+    flex: 1
   } as ViewStyle,
 
   MainContainer: {
@@ -79,4 +80,9 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'center',
   } as ViewStyle,
+
+  NoNotificationContainer: {
+    padding: 10,
+    justifyContent: 'center'
+  } as ViewStyle
 })

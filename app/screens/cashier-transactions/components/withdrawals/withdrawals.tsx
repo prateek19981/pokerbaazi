@@ -51,6 +51,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     isWalletTransactionLoading,
     totalPages,
     transactions,
+    withdrawalTransactions,
     isRevertSuccessful,
     revertTransaction,
     resetData,
@@ -66,8 +67,8 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }, [isRevertSuccessful])
 
   useEffect(() => {
-    if (isFocused) {
-      resetData()
+    if (isFocused && withdrawalTransactions.length === 0) {
+      resetData(WalletTransactionTabs.withdrawal)
       getProfileDetails('PersonalInfo', ['personal_info'])
       fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
     }
@@ -117,7 +118,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }, [])
 
   const onEndReached = () => {
-    if (totalPages > transactions.length) {
+    if (totalPages > withdrawalTransactions.length) {
       fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal, 50)
     }
   }
@@ -125,7 +126,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   return (
     <View style={styles.Container}>
       {/* <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']} transactionTypeData={transactionTypeData}/> */}
-      {isWalletTransactionLoading && (
+      {isWalletTransactionLoading && !isRefreshing && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={isWalletTransactionLoading} />
         </View>
@@ -137,13 +138,13 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       )}
       <FlatList
         keyExtractor={(item) => (item.transId + item.date)}
-        data={transactions}
+        data={withdrawalTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.1}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
-        ListEmptyComponent={!isWalletTransactionLoading && <View><Text>No transaction to display</Text></View>}
+        ListEmptyComponent={!isWalletTransactionLoading && <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
       />
     </View>
   )

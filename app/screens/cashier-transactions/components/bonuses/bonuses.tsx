@@ -32,16 +32,17 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
     isWalletTransactionLoading,
     totalPages,
     transactions,
-    resetData
+    bonusTransactions,
+    resetData,
   } = rootStore.WalletTransactionStore
 
   useEffect(() => {
-    if (isFocused) {
-      resetData()
+    if (isFocused && bonusTransactions.length === 0) {
+      resetData(WalletTransactionTabs.bonus)
       fetchTransactions('Bonus', WalletTransactionTabs.bonus)
     }
   }, [isFocused])
-  const onRefresh = async() => {
+  const onRefresh = async () => {
     setIsRefreshing(true)
     await fetchTransactions('Bonus', WalletTransactionTabs.bonus)
     setIsRefreshing(false)
@@ -70,14 +71,14 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   }, [])
 
   const onEndReached = () => {
-    if (totalPages > transactions.length) {
+    if (totalPages > bonusTransactions.length) {
       fetchTransactions('Bonus', WalletTransactionTabs.bonus, 50)
     }
   }
 
   return (
     <View style={styles.Container}>
-      {isWalletTransactionLoading && (
+      {isWalletTransactionLoading && !isRefreshing && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={isWalletTransactionLoading} />
         </View>
@@ -85,13 +86,13 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
       <FlatList
         keyExtractor={(item) => (item.transId + item.date)}
         // keyExtractor={(item, index) => `${item.transId}`}
-        data={transactions}
+        data={bonusTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.1}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
-        ListEmptyComponent={<View><Text>No transaction to display</Text></View>}
+        ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
       />
     </View>
   )

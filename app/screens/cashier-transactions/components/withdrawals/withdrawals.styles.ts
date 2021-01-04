@@ -128,4 +128,9 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     fontFamily: fonts.medium,
   } as TextStyle,
+
+  NoDataContainer: {
+    padding: 10,
+    justifyContent: 'center'
+  } as ViewStyle
 })

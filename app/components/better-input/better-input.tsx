@@ -106,8 +106,8 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     if (secureTextEntry) {
       return (
         <TouchableOpacity hitSlop={styles.HitSlop} style={styles.EyeIcon} onPress={() => setSecureEntry(!secureEntry)}>
-          {secureEntry ? <Icon name={'password-invisible-icon'} size={18} color={colors.palette.grey7b} /> :
-            <Icon name={'password-visible-icon'} size={18} color={colors.palette.grey7b} />}
+          {secureEntry ? <Icon name={'password-invisible-icon'} size={18} color={colors.palette.grey7b} />
+            : <Icon name={'password-visible-icon'} size={18} color={colors.palette.grey7b} />}
         </TouchableOpacity>
       )
     }
@@ -130,9 +130,9 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     }, placeholderStyle]}>
       {placeholder}
     </Animated.Text>
-      <Animated.Text style={[styles.ActiveTitleStyle, { opacity: animatedValue, color }, placeholderStyle]}>
-        {placeholder}
-      </Animated.Text></>
+    <Animated.Text style={[styles.ActiveTitleStyle, { opacity: animatedValue, color }, placeholderStyle]}>
+      {placeholder}
+    </Animated.Text></>
   } else {
     placeholderJSX = <><Animated.Text style={[styles.ActiveTitleStyle, {
       opacity: (isFocused || isValue) ? 0 : 1,

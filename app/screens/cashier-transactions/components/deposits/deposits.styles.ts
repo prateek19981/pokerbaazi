@@ -156,4 +156,9 @@ export const styles = StyleSheet.create({
     color: colors.palette.greyFC,
     padding: 3,
   } as TextStyle,
+
+  NoDataContainer: {
+    padding: 10,
+    justifyContent: 'center'
+  } as ViewStyle
 })

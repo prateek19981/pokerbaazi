@@ -114,7 +114,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
               onRefresh={() => { setIsMarked(false)
                 getNotifications(ScreenID) }}
               refreshing={isLoading}
-              ListEmptyComponent={<View><Text>No Notification available</Text></View>}
+              ListEmptyComponent={<View style={styles.NoNotificationContainer}><Text>No Notification available</Text></View>}
               // onEndReached={onEndReached}
               // onEndReachedThreshold={0.1}
             />

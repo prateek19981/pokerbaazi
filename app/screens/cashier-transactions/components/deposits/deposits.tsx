@@ -38,19 +38,20 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
     isWalletTransactionLoading,
     totalPages,
     transactions,
-    resetData
+    depositTransactions,
+    resetData,
   } = rootStore.WalletTransactionStore
 
   useToaster(ScreenID, rootStore.WithDrawStore)
 
   useEffect(() => {
-    if (isFocused) {
-      resetData()
+    if (isFocused && depositTransactions.length === 0) {
+      resetData(WalletTransactionTabs.deposit)
       fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
     }
   }, [isFocused])
 
-  const onRefresh = async() => {
+  const onRefresh = async () => {
     setIsRefreshing(true)
     await fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
     setIsRefreshing(false)
@@ -86,7 +87,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   }, [])
 
   const onEndReached = () => {
-    if (totalPages > transactions.length) {
+    if (totalPages > depositTransactions.length) {
       fetchTransactions(ScreenID, WalletTransactionTabs.deposit, 50)
       // transactionSubTypeData.fetchData('Real.setSelectedIndex', 'deposit', 50)
     }
@@ -103,13 +104,13 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
       <FlatList
         keyExtractor={(item) => (item.transId + item.date)}
         // keyExtractor={(item, index) => `${item.transId}${+Math.random()}`}
-        data={transactions}
+        data={depositTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.1}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
-        ListEmptyComponent={<View><Text>No transaction to display</Text></View>}
+        ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
       />
     </View>
   )

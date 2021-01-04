@@ -22,6 +22,10 @@ const WalletTransactionModel = types
     isWalletTransactionLoading: false,
     isRevertWalletTransactionLoading: false,
     isRevertSuccessful: false,
+    depositTransactions: [],
+    withdrawalTransactions: [],
+    tdsTransactions: [],
+    bonusTransactions: [],
   }))
   .actions((self) => {
 
@@ -68,12 +72,32 @@ const WalletTransactionModel = types
     }
 
     // make account-api-invokes call with different offset and limit
-    const updateTransData = (data) => {
+    const updateTransData = (data, type, subType) => {
       const updatedTrans = data.map((item) => TransactionData.create(item))
-      if (self.offset === 0) {
-        self.transactions = updatedTrans
-      } else {
-        self.transactions.push(...updatedTrans)
+      if (type === 'real' && subType === 'purchase') {
+        if (self.offset === 0) {
+          self.depositTransactions = updatedTrans
+        } else {
+          self.depositTransactions.push(...updatedTrans)
+        }
+      } else if (type === 'real' && subType === 'withdrawals') {
+        if (self.offset === 0) {
+          self.withdrawalTransactions = updatedTrans
+        } else {
+          self.withdrawalTransactions.push(...updatedTrans)
+        }
+      } else if (type === 'tds') {
+        if (self.offset === 0) {
+          self.tdsTransactions = updatedTrans
+        } else {
+          self.tdsTransactions.push(...updatedTrans)
+        }
+      } else if (type === 'bonus') {
+        if (self.offset === 0) {
+          self.bonusTransactions = updatedTrans
+        } else {
+          self.bonusTransactions.push(...updatedTrans)
+        }
       }
       // console.log("updated data: ", self.transactions)
     }
@@ -81,10 +105,12 @@ const WalletTransactionModel = types
     const updateTotalPages = (totalPages) => {
       self.totalPages = totalPages
     }
-    const resetData = () => {
+    const resetData = (selectedTab) => {
+      const type = selectedTab['transaction_type']
+      const subType = selectedTab['transaction_sub_type']
       self.isWalletTransactionLoading = true
       self.offset = 0
-      updateTransData([])
+      updateTransData([], type, subType)
     }
 
     const fetchTransactions = flow(function* (screenId: string, selectedTab, offset = 0) {
@@ -108,7 +134,7 @@ const WalletTransactionModel = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         self.isWalletTransactionLoading = false
         const newData = getTransformedData(get(data, ['list'], []))
-        updateTransData(newData)
+        updateTransData(newData, type, subType)
         updateTotalPages(get(data, ['total_records'], 0))
       } catch (error) {
         self.isWalletTransactionLoading = false
@@ -134,7 +160,11 @@ const WalletTransactionModel = types
       try {
         const result = yield Api.revertWalletTransaction(payload)
         self.isRevertWalletTransactionLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.revertedSuccessfully' })
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.SUCCESS,
+          error: 'accountApi.revertedSuccessfully',
+        })
         // showDialog(screenId, DialogStateEnum.UPDATED)
         toggleRevertStatus(true)
       } catch (error) {

@@ -32,10 +32,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   IndicatorStyle: {
-    height: 3,
+    // height: 20,
     width: 54,
     backgroundColor: colors.palette.blue04,
-    marginHorizontal: (width / 5 - 52) / 2,
+    marginHorizontal: (width / 4 - 54) / 2,
   },
 
   LabelStyle: {

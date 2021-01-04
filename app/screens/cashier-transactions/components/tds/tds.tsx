@@ -31,17 +31,18 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
     isWalletTransactionLoading,
     totalPages,
     transactions,
-    resetData
+    tdsTransactions,
+    resetData,
   } = rootStore.WalletTransactionStore
 
   useEffect(() => {
-    if (isFocused) {
-      resetData()
+    if (isFocused && tdsTransactions.length === 0) {
+      resetData(WalletTransactionTabs.tds)
       fetchTransactions('TDS', WalletTransactionTabs.tds)
     }
   }, [isFocused])
 
-  const onRefresh = async() => {
+  const onRefresh = async () => {
     setIsRefreshing(true)
     await fetchTransactions('TDS', WalletTransactionTabs.tds)
     setIsRefreshing(false)
@@ -71,14 +72,14 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   }, [])
 
   const onEndReached = () => {
-    if (totalPages > transactions.length) {
+    if (totalPages > tdsTransactions.length) {
       fetchTransactions('TDS', WalletTransactionTabs.tds, 50)
     }
   }
 
   return (
     <View style={styles.Container}>
-      {isWalletTransactionLoading && (
+      {isWalletTransactionLoading && !isRefreshing && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={isWalletTransactionLoading} />
         </View>
@@ -86,13 +87,13 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
       <FlatList
         keyExtractor={(item) => (item.transId + item.date)}
         // keyExtractor={(item, index) => `${item.transId}${+Math.random()}`}
-        data={transactions}
+        data={tdsTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.1}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
-        ListEmptyComponent={<View><Text>No transaction to display</Text></View>}
+        ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
       />
     </View>
   )
