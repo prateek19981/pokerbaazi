@@ -34,19 +34,19 @@ import { trim } from 'ramda'
 
 const GENDERS = [
   {
-    name: 'Male',
+    name: 'MALE',
     value: 'male',
     SVG: { Active: ActiveMaleIcon, Inactive: InactiveMaleIcon },
     color: colors.palette.blue6F3,
   },
   {
-    name: 'Female',
+    name: 'FEMALE',
     value: 'female',
     SVG: { Active: ActiveFemaleIcon, Inactive: InactiveFemaleIcon },
     color: colors.palette.redD5,
   },
   {
-    name: 'Other',
+    name: 'OTHER',
     value: 'other',
     SVG: { Active: InactiveLgbtIcon, Inactive: InactiveLgbtIcon },
     color: colors.palette.blue67,

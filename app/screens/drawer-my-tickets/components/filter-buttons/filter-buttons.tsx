@@ -16,7 +16,7 @@ export interface FilterButtonsProps {
   toggleData?: Function
 }
 
-export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = props => {
+export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observer(props => {
   const { filters = [], toggleData } = props
   const buttons = filters.map(() => ({
     check: useState(false),
@@ -109,4 +109,4 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = props 
       })}
     </View>
   ))
-}
+})
