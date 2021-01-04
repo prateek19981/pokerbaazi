@@ -87,6 +87,7 @@
     "revertWalletTransactionFailed": "There is not a pending withdraw transaction with this reference no.",
     "otpNotVerified": "Not able to verify OTP",
     "revertedSuccessfully": "Successfully reverted the transaction",
+    "getWalletTransactionFailed": "Unable to fetch data",
     "otpLimitExceeded": "Your otp send limit exceeded. Try after 30 minutes.",
     "depositCashFailed": "Unable to add cash",
     "invalidPaymentGateway": "Unable to validate payment gateway",
@@ -101,6 +102,7 @@
     "addCashTransactionAmountLimitExceeded": "Add cash per transaction amount limit exceeded",
     "invalidCvv": "Invalid cvv!",
     "getKycRemainingStepsFailed": "Unable to fetch KYC status",
-    "userTicketFailed": "Unable to fetch data"
+    "userTicketFailed": "Unable to fetch data",
+    "changePasswordStatusFailed": "Password doesn't exist"
   }
 }

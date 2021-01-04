@@ -10,6 +10,7 @@ import { useIsFocused } from '@react-navigation/native'
 import { useCallback, useEffect, useState } from 'react'
 import { convertNumberToCommasKLC } from '@utils'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
+import moment from 'moment'
 
 export interface TdsScreenProps {
 }
@@ -36,7 +37,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   } = rootStore.WalletTransactionStore
 
   useEffect(() => {
-    if (isFocused && tdsTransactions.length === 0) {
+    if (isFocused && (!tdsTransactions || tdsTransactions.length === 0)) {
       resetData(WalletTransactionTabs.tds)
       fetchTransactions('TDS', WalletTransactionTabs.tds)
     }
@@ -54,7 +55,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
       <CardView key={item.transId} style={[styles.CardContainer, index === 0 && { marginTop: 7 }]}>
         <View style={styles.TextContainer}>
           <Text style={styles.LeftText}>{item.transId}</Text>
-          <Text style={styles.RightText}>{item.date}</Text>
+          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY h:mm:ss')}</Text>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>

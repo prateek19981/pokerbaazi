@@ -12,7 +12,7 @@ import { Button } from 'react-native-elements'
 export interface AccountChangePasswordProps {}
 
 const BUTTON_ACTIVE_OPACITY = 0.6
-const CODE_LENGTH = { min: 10, max: 15 }
+const CODE_LENGTH = { min: 10, max: 16 }
 const ScreenID = 'ChangePassword'
 
 /**

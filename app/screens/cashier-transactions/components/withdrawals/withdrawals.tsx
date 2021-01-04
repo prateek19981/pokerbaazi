@@ -11,6 +11,7 @@ import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
 import { convertNumberToCommasKLC } from '@utils'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
+import moment from 'moment'
 
 const ScreenID = 'WithdrawalsMyTransaction'
 
@@ -67,7 +68,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }, [isRevertSuccessful])
 
   useEffect(() => {
-    if (isFocused && withdrawalTransactions.length === 0) {
+    if (isFocused && (!withdrawalTransactions || withdrawalTransactions.length === 0)) {
       resetData(WalletTransactionTabs.withdrawal)
       getProfileDetails('PersonalInfo', ['personal_info'])
       fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
@@ -100,7 +101,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.TextContainer}>
           <Text style={styles.LeftText}>{item.transId}</Text>
-          <Text style={styles.RightText}>{item.date}</Text>
+          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY h:mm:ss')}</Text>
         </View>
         <View style={styles.CardContent}>
           <View style={{ flex: 1 }}>
@@ -144,7 +145,8 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         onEndReachedThreshold={0.1}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
-        ListEmptyComponent={!isWalletTransactionLoading && <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+        ListEmptyComponent={!isWalletTransactionLoading &&
+        <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
       />
     </View>
   )

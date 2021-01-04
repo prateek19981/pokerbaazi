@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { convertNumberToCommasKLC } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
+import moment from 'moment'
 
 export interface BonusScreenProps {
 }
@@ -37,7 +38,7 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   } = rootStore.WalletTransactionStore
 
   useEffect(() => {
-    if (isFocused && bonusTransactions.length === 0) {
+    if (isFocused && (!bonusTransactions || bonusTransactions.length === 0)) {
       resetData(WalletTransactionTabs.bonus)
       fetchTransactions('Bonus', WalletTransactionTabs.bonus)
     }
@@ -54,7 +55,7 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
       <CardView style={[styles.CardContainer, index === 0 && { marginTop: 7 }]}>
         <View style={styles.TextContainer}>
           <Text style={styles.LeftText}>{item.transId}</Text>
-          <Text style={styles.RightText}>{item.date}</Text>
+          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY h:mm:ss')}</Text>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
