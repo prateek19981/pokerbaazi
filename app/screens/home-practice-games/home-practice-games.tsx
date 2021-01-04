@@ -1,0 +1,133 @@
+import * as React from 'react'
+import { FunctionComponent, useEffect, useRef, useState } from 'react'
+import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { Tooltip } from 'react-native-elements'
+import { translate } from '../../i18n/translate'
+import { IconHeader, InternetError } from '../../components'
+import { colors, Icon } from '@theme'
+import { useNavigation } from '@react-navigation/native'
+import { FreerollsGamesList, FreerollsTourneyList, Tabs } from './components'
+import { styles } from './home-practice-games.styles'
+import { ScreenHeader } from '../../components/screen-header/screen-header'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+
+const buttonActiveOpacity = 0.6
+
+export interface HomePracticeGamesProps { }
+
+const customProps = {
+  title: 'Freerolls & Practice',
+  dropDownHeight: 220,
+  dropDownWidth: 230,
+}
+
+const dropDownData = [
+  {
+    title: 'My Tickets',
+    IconName: 'my-tickets',
+    navigateTo: 'MyTickets'
+  },
+  {
+    title: 'Registered Tourneys',
+    IconName: 'registered-tourneys',
+    navigateTo: ''
+  },
+  {
+    title: 'Leaderboards',
+    IconName: 'leader-boards',
+    navigateTo: ''
+  },
+  {
+    title: 'Tutorial',
+    IconName: 'leader-boards',
+    navigateTo: ''
+  },
+  {
+    title: 'How to play tournaments',
+    IconName: 'leader-boards',
+    navigateTo: ''
+  },
+]
+
+const Tab = createMaterialTopTabNavigator()
+
+export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
+  const navigation = useNavigation()
+  const tooltipRef = useRef(null)
+
+  const renderPopover = () => (
+    <View style={styles.DropDownContentContainer}>
+      {dropDownData.map(({ IconName, title, navigateTo }, index) => (
+        <TouchableOpacity
+          key={`key-${index}`}
+          activeOpacity={buttonActiveOpacity}
+          style={styles.DropDownItem}
+          onPress={() => { navigateTo && navigation.navigate(navigateTo); tooltipRef.current.toggleTooltip() } }
+        >
+          <Icon name={IconName} size={16} />
+          <Text style={styles.DropDownText}>{title}</Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  )
+
+  const getRightComponent = () => (
+    <>
+      <IconHeader icon="header-wallet"
+        color={colors.palette.white}
+        onPress={() => navigation.navigate('Cashier')}
+        size={24}
+        style={[styles.TableRoundButton, styles.IconWallet]}/>
+      <Tooltip
+        ref={tooltipRef}
+        containerStyle={styles.DropDownContainer}
+        backgroundColor={colors.palette.white}
+        overlayColor={colors.palette.transparent}
+        popover={renderPopover()}
+        height={customProps.dropDownHeight}
+        width={customProps.dropDownWidth}
+      >
+        <IconHeader icon="header-more"
+          color={colors.palette.white}
+          size={24}
+          style={[styles.TableRoundButton, styles.IconMore]}/>
+      </Tooltip>
+    </>
+  )
+
+  return (
+    <View style={styles.Container}>
+      <ScreenHeader
+        rightComponent={getRightComponent()}
+        title={customProps.title}
+        showTitleDropDown
+      />
+      <View style={styles.ListContainer}>
+        <Tab.Navigator
+          initialLayout={styles.InitialLayout}
+          // lazy={false}
+          tabBarOptions={{
+            style: styles.TabBarStyle,
+            indicatorStyle: styles.IndicatorStyle,
+            showIcon: true,
+            activeTintColor: colors.palette.blue04,
+            inactiveTintColor: colors.palette.grey71,
+            labelStyle: styles.LabelStyle,
+            iconStyle: styles.NavigatorIconStyle,
+            pressColor: colors.palette.transparent,
+          }}
+          tabBar={ props => <Tabs {...props} />}
+        >
+          <Tab.Screen name={'FREE ENTRY TOURNAMENTS'}>
+            {props => (<FreerollsTourneyList {...props}/>)}
+          </Tab.Screen>
+
+          <Tab.Screen name={'PRACTICE GAMES'}>
+            {props => (<FreerollsGamesList {...props} />)}
+          </Tab.Screen>
+
+        </Tab.Navigator>
+      </View>
+    </View>
+  )
+}

@@ -117,6 +117,7 @@ export const HomeCashGamesListFilterModel = types
         (self.gameType.plo && item.gameId === 2)
       )
     },
+
   }))
   .actions(self => ({
     setFilter: (identifier, key, value) => {

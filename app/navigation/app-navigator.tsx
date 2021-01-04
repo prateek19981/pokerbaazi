@@ -50,6 +50,7 @@ import {
   HomeTourneyDetailsModal,
   HomeTourneyFilterModal,
   HomeTourney,
+  HomePracticeGames,
   PokerTableMain,
   Referral,
   TourneySatelliteListing,
@@ -177,6 +178,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="HomeTourney" component={HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="HomePracticeGames" component={HomePracticeGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeOpenFace" component={HomeOpenFace} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="Referral" component={Referral} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={styles.fadeModalConfig}/>

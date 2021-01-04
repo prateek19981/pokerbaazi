@@ -5,11 +5,13 @@ import { colors } from '@theme'
 const width = Dimensions.get('window').width
 
 export const styles = StyleSheet.create({
+
   CardViewContainer: {
     width,
     alignItems: 'center',
     borderRadius: 8,
   } as ViewStyle,
+
   CardView: {
     marginTop: 10,
     marginBottom: 20,
@@ -19,18 +21,21 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
+
   CardViewImage: {
     width: width - 30,
     height: 66,
     borderRadius: 8,
   } as ImageStyle,
+
   Gradient: {
     position: 'absolute',
     flex: 1,
     zIndex: 100,
-  },
+  } as ViewStyle,
 
   PaginationContainer: {
     marginBottom: 14,
   } as ViewStyle,
+
 })

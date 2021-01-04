@@ -1,12 +1,11 @@
 import * as React from 'react'
-import { useCallback } from 'react'
+import { memo, useCallback } from 'react'
 import { Dimensions, Image, View, ViewStyle } from 'react-native'
-import { useObserver } from 'mobx-react-lite'
-import { CardView, Carousel, Pagination } from '../../../../components'
+import { CardView, Carousel, Pagination } from '@components'
 import { styles } from './tiny-carousel.styles'
 import { LinearGradient } from 'expo-linear-gradient'
 
-const banner = require('../../assets/banner.png')
+const banner = require('./assets/banner.png')
 
 export interface TinyCarouselProps {
   style?: ViewStyle | Array<ViewStyle>
@@ -15,7 +14,7 @@ export interface TinyCarouselProps {
 
 const ENTRIES = ['banner-1', 'banner-2', 'banner-3']
 
-export const TinyCarousel: React.FunctionComponent<TinyCarouselProps> = (props) => {
+const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props) => {
   const width = Dimensions.get('window').width
 
   const renderTinyItem = () => (
@@ -39,7 +38,7 @@ export const TinyCarousel: React.FunctionComponent<TinyCarouselProps> = (props) 
     [],
   )
 
-  return useObserver(() => (
+  return (
     <Carousel
       width={width}
       itemWidth={width}
@@ -47,5 +46,7 @@ export const TinyCarousel: React.FunctionComponent<TinyCarouselProps> = (props) 
       renderItem={renderTinyItem}
       renderPagination={renderTinyPagination}
     />
-  ))
+  )
 }
+
+export const TinyCarousel = memo(TinyCarouselComponent)

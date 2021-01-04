@@ -1,27 +1,22 @@
-import * as React from 'react'
+import React, { FunctionComponent as Component, memo } from 'react'
 import { Image, Text, View } from 'react-native'
-
-import { useObserver } from 'mobx-react-lite'
-
-import { styles } from './list-item.styles'
+import { styles } from './tourney-list-item.styles'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { TourneyListItemProps } from './tourney-list-item.props'
+import Presets from './tourney-list-item.presets'
+import TournamentCardIcon from './assets'
+import { CardView } from '@components'
+import { colors } from '@theme'
+import { convertNumberToCommasKLC, getDate, getTime } from '@utils'
+
 import SmallCupIcon from './assets/small-cup-icon.svg'
 import RibbonUpper from './assets/ribbon-upper.svg'
 import RibbonLower from './assets/ribbon-lower.svg'
 
-import { ListItemProps } from './list-item.props'
-import { CardView } from '../../../../components'
-
-import Presets from './list-item.presets'
-
-import TournamentCardIcon from './assets'
-import { colors } from '@theme'
-import { convertNumberToCommasKLC, getDate, getTime } from '../../../../utils/format'
-
 const cashGamesPlayersIcon = require('./assets/cash-games-players-icon.png')
 const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
 
-export const ListItem: React.FunctionComponent<ListItemProps> = (
+const TourneyListItemComponent: Component<TourneyListItemProps> = (
   props,
 ) => {
   const {
@@ -42,13 +37,9 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
   const date = getDate(currentDate)
   const time = getTime(currentDate)
 
-  return useObserver(() => (
-    <View
-      style={styles.Container}
-    >
-      {featured && <View
-        style={styles.GameTypeBadge}
-      >
+  return (
+    <View style={styles.Container}>
+      {featured && <View style={styles.GameTypeBadge}>
         <View style={styles.RibbonLowerPaddings}>
           <RibbonLower height={22} width={7}/>
         </View>
@@ -130,5 +121,7 @@ export const ListItem: React.FunctionComponent<ListItemProps> = (
         </View>
       </CardView>
     </View>
-  ))
+  )
 }
+
+export const TourneyListItem = memo(TourneyListItemComponent)

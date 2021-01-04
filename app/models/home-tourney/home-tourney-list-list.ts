@@ -39,7 +39,6 @@ export const HomeTourneyListModel = types
         return isAllowed
       })
       return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
-        // return item.type.includes(tourneyType.satellite)
         return item.type === TourneyType.satellite
       })
     },
@@ -53,8 +52,7 @@ export const HomeTourneyListModel = types
         return isAllowed
       })
       return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
-        // return item.type.includes(tourneyType.special1)
-        return item.type === TourneyType.satellite
+        return item.type === TourneyType.special1
       })
     },
 
@@ -67,8 +65,7 @@ export const HomeTourneyListModel = types
         return isAllowed
       })
       return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
-        // return item.type.includes(tourneyType.special2)
-        return item.type === TourneyType.satellite
+        return item.type === TourneyType.special2
       })
     },
   }))
@@ -100,14 +97,14 @@ export const HomeTourneyListModel = types
 
   }))
   .actions(self => ({
-    fetch: flow(function*() {
-      const result = yield self.env.lobbyConnector.getTableGroupList(LobbyType.tourney, 1)
+    fetch: flow(function*(lobbyType: number) {
+      const result = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
       self.setList(result)
     }),
   }))
   .actions(self => ({
 
-    subscribe: flow(function*() {
+    subscribe: flow(function*(lobbyType: number) {
       self.isLoading = true
       self.isTimeoutError = false
 
@@ -129,7 +126,7 @@ export const HomeTourneyListModel = types
 
       self.env.lobbyConnector.on('connector', refreshTourneyListListener)
 
-      yield self.fetch()
+      yield self.fetch(lobbyType)
 
       return unsubscribe
     })

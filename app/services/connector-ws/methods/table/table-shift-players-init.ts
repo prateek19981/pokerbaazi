@@ -2,10 +2,10 @@ import { TableConnector } from '@services'
 
 function processTableShiftPlayers(this: TableConnector, response: any) {
   const result: any = { }
-  const resetState = { turnSeatId: null, handStrength: null, timestamp: 0 }
+  const resetState: any = { }
 
-  resetState.turnSeatId = null
-  resetState.handStrength = null
+  // resetState.turnSeatId = null
+  // resetState.handStrength = null
   resetState.timestamp = response.classObj.timestamp
 
   result.roomId = this.parseInt(response.classObj.newTableId)

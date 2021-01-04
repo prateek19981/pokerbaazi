@@ -10,9 +10,9 @@ import SatellitesIcon from '../../assets/satellites-icon.svg'
 import NpsIcon from '../../assets/nps-icon.svg'
 import PplIcon from '../../assets/ppl-icon.svg'
 import { useStores } from '@models'
-import { TinyCarousel } from '../tiny-carousel/tiny-carousel'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
-import { CardView } from '../../../../components'
+import { CardView } from '@components'
+import { TinyCarousel } from '../../../../components/tiny-carousel/tiny-carousel'
 
 const getIcon = (index) => {
   switch (index) {

@@ -10,15 +10,11 @@ export const CashGameVariants = {
 export enum LobbyType {
   cashGame = 1,
   tourney = 2,
+  practiceGame = 9,
   ofc = 10,
-  freeTourney = 9,
 }
 
 export enum TourneyType {
-  // all,
-  // satellite,
-  // special1,
-  // special2,
   all = 1,
   satellite = 2,
   special1 = 3,

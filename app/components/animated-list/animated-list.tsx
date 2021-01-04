@@ -92,14 +92,15 @@ export const AnimatedList = ({
         keyExtractor={keyExtractor}
         {...props}
         scrollEnabled={!isAnimating && scrollEnabled}
+        ListEmptyComponent={ListEmptyComponent}
       />
-      {!!ListEmptyComponent && (
-        <EmptyListComponent
-          isVisible={isEmptyList}
-        >
-          {ListEmptyComponent}
-        </EmptyListComponent>
-      )}
+      {/* {!!ListEmptyComponent && ( */}
+      {/*  <EmptyListComponent */}
+      {/*    isVisible={isEmptyList} */}
+      {/*  > */}
+      {/*    {ListEmptyComponent} */}
+      {/*  </EmptyListComponent> */}
+      {/* )} */}
     </View>
   )
 }

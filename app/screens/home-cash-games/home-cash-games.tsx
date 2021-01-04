@@ -1,22 +1,22 @@
 import * as React from 'react'
 import { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 import { translate } from '../../i18n/translate'
 import { observer } from 'mobx-react-lite'
-import { IconHeader, InternetError } from '../../components'
+import { IconHeader, InternetError } from '@components'
+import { GameList } from '../../components/game-list/game-list'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 
-import { FilterButtons, List } from './components'
+import { FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 
 const buttonActiveOpacity = 0.6
 
-export interface HomeCashGamesProps {
-}
+export interface HomeCashGamesProps { }
 
 const customProps = {
   title: 'Cash Games',
@@ -53,19 +53,74 @@ const dropDownData = [
 ]
 
 export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((props) => {
-  const [isShowReconnectingLoader] = useState(false)
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
 
-  const groups = store.HomeCashGamesGroups
-  const { isTimeoutError, filterDetails } = store.HomeCashGamesGroups
+  const { isLoading, filteredList, fetch, subscribe, clearList, isTimeoutError, filterDetails } = store.HomeCashGamesGroups
+
+  const [isRefreshing, setRefreshing] = useState(false)
+  const [isMount, setMount] = useState(false)
+  const timer = useRef(null)
+
+  const self = useRef({
+    isLoading,
+    isRefreshing,
+    unsubscribe: null,
+  }).current
+
+  self.isLoading = isLoading
+  self.isRefreshing = isRefreshing
+
+  const onPress = useRef((item) => {
+    const { isLoading, isRefreshing } = self
+
+    if (!isLoading || !isRefreshing) {
+      navigation.navigate('HomeCashGamesItemModal', { item })
+    }
+  }).current
+
+  const onRefresh = useRef(async () => {
+    try {
+      setRefreshing(true)
+      await fetch('cashGame')
+    } finally {
+      setRefreshing(false)
+    }
+  }).current
 
   useEffect(() => {
     if (store.PokerTables.isTransitionComplete) {
       store.PokerTables.setTransitionComplete(false)
     }
   }, [])
+
+  useEffect(() => {
+    return () => {
+      clearList()
+    }
+  }, [clearList])
+
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(async () => {
+      self.unsubscribe = await subscribe('cashGame')
+
+      // fix: transition animation
+      timer.current = setTimeout(() => {
+        setMount(true)
+      }, 200)
+    })
+
+    return () => {
+      task.cancel()
+      clearTimeout(timer.current)
+      if (self.unsubscribe) {
+        self.unsubscribe()
+      }
+    }
+  }, [self, subscribe])
+
+  const isPlaceholderVisible = !isMount || isLoading
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -114,7 +169,16 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         {
           isTimeoutError
             ? (<InternetError connectionStatus={() => {}}/>)
-            : (<List connected={!isShowReconnectingLoader} groups={groups}/>)
+            : (
+              <GameList
+                isLoading={isLoading}
+                isRefreshing={isRefreshing}
+                isPlaceholderVisible={isPlaceholderVisible}
+                list={filteredList}
+                onRefresh={onRefresh}
+                onItemPress={onPress}
+              />
+            )
         }
       </View>
     </View>

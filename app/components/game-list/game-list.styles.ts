@@ -5,11 +5,13 @@ export const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     alignItems: 'center',
     justifyContent: 'center',
-  },
+  } as ViewStyle,
+
   FlatList: {
     flexGrow: 1,
     paddingVertical: 6,
   } as ViewStyle,
+
   Gradient: {
     height: 18,
     zIndex: 100,
@@ -19,14 +21,17 @@ export const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
   } as ViewStyle,
+
   Placeholder: {
     elevation: 25,
     marginHorizontal: 16,
     marginVertical: 12,
   } as ViewStyle,
+
   Container: {
     flex: 1,
   } as ViewStyle,
+
   FlatListHeader: {
     position: 'absolute',
     top: 0,
@@ -34,4 +39,5 @@ export const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
   } as ViewStyle,
+
 })

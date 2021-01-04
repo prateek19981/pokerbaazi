@@ -46,6 +46,8 @@ export * from './home-open-face/home-open-face'
 export * from './home-tourney-sattelites/home-tourney-sattelites'
 export * from './home-notifications/home-notifications'
 
+export * from './home-practice-games/home-practice-games'
+
 export * from './cashier-main/cashier-main'
 export * from './cashier-add-cash/cashier-add-cash'
 export * from './cashier-transactions/cashier-transactions'

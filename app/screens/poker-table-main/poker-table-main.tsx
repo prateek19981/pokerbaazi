@@ -24,7 +24,6 @@ import { StatusBar, ScreenBlocker } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { TableTabs } from './components/table-tabs/table-tabs'
 
-import { onPatch } from 'mobx-state-tree'
 import { images } from '../poker-table-view/poker-table-view.images'
 
 const Tab = createCustomTopTabNavigator()

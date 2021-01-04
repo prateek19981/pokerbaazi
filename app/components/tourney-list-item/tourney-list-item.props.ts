@@ -1,7 +1,7 @@
 import React from 'react'
 import { GestureResponderEvent } from 'react-native'
 
-export interface ListItemProps {
+export interface TourneyListItemProps {
   children?: React.ReactNode
   preset?: string
   featured?: boolean

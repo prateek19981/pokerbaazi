@@ -1,17 +1,15 @@
 import * as React from 'react'
-import { useEffect, useRef } from 'react'
-import { InteractionManager, View } from 'react-native'
-
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { InteractionManager, Vibration, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { ScreenHeader } from '../../components'
-
+import { ScreenHeader } from '@components'
+import { TourneyList } from '../../components/tourney-list/tourney-list'
 import { styles } from './home-tourney.styles'
-
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { Device } from '@utils'
-
 import { useStores } from '@models'
-import { TabAll, TabNps, TabPpl, Tabs, TabSatellites } from './components'
+import { Tabs } from './components'
+import { LobbyType } from '../../models/constants'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -39,16 +37,44 @@ const customProps = {
   dropDownWidth: 213,
 }
 
+const width = Device.screenWidth
+
 export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(props => {
-  const unsubscribe = useRef(null)
   const store = useStores()
 
-  const { subscribe, clearList } = store.HomeTourneysList
+  const {
+    isLoading,
+    filteredList,
+    plsList,
+    nlpList,
+    satelliteList,
+    fetch,
+    subscribe,
+    clearList,
+    isTimeoutError
+  } = store.HomeTourneysList
 
-  // NOTE: These values are consistent with YouTube
-  // header/footer, this is approved by Avneet. Do
-  // not change.
-  const width = Device.screenWidth
+  const [isRefreshing, setRefreshing] = useState(false)
+  const [isMount, setMount] = useState(false)
+  const timer = useRef(null)
+
+  const self = useRef({
+    isLoading,
+    isRefreshing,
+    unsubscribe: null,
+  }).current
+
+  self.isLoading = isLoading
+  self.isRefreshing = isRefreshing
+
+  const onRefresh = useRef(async () => {
+    try {
+      setRefreshing(true)
+      await fetch(LobbyType.tourney)
+    } finally {
+      setRefreshing(false)
+    }
+  }).current
 
   useEffect(() => {
     return () => {
@@ -58,49 +84,67 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
-      unsubscribe.current = await subscribe()
+      self.unsubscribe = await subscribe(LobbyType.tourney)
+
+      timer.current = setTimeout(() => {
+        setMount(true)
+      }, 200)
+
+      const unsubscribeVibration = props.navigation.addListener('tabPress', e => {
+        Vibration.vibrate(200)
+      })
+      return unsubscribeVibration
     })
 
     return () => {
       task.cancel()
-      if (unsubscribe.current) {
-        unsubscribe.current()
+      clearTimeout(timer.current)
+      if (self.unsubscribe) {
+        self.unsubscribe()
       }
     }
-  }, [subscribe])
+  }, [self, subscribe, props.navigation])
 
-  // const getRightComponent = () => (
-  //   <>
-  //     <TouchableOpacity
-  //       activeOpacity={0.6}
-  //       style={styles.IconStyle}
-  //       hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-  //     >
-  //       <customProps.headerIcon2/>
-  //     </TouchableOpacity>
-  //     <TouchableOpacity
-  //       activeOpacity={0.6}
-  //       onPress={infoActionMethod}
-  //       style={styles.IconStyle}
-  //       hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-  //     >
-  //       <customProps.headerIcon3/>
-  //     </TouchableOpacity>
-  //   </>
-  // )
+  const isPlaceholderVisible = !isMount || isLoading
+
+  const tabs = useCallback(() => [{
+    name: 'All',
+    list: filteredList
+  }, {
+    name: 'Satellites',
+    list: satelliteList
+  }, {
+    name: 'Nps',
+    list: nlpList
+  }, {
+    name: 'Ppl',
+    list: plsList
+  }],
+  [filteredList, satelliteList, nlpList, plsList])
 
   return (
     <View style={styles.Container}>
       <ScreenHeader
         title={customProps.title}
         showTitleDropDown
-        // rightComponent={getRightComponent()}
       />
-      <Tab.Navigator lazy={true} initialLayout={{ width: width, height: 100 }} tabBar={props => <Tabs {...props} />}>
-        <Tab.Screen name="All" component={TabAll} />
-        <Tab.Screen name="Satellites" component={TabSatellites} />
-        <Tab.Screen name="Nps" component={TabNps} />
-        <Tab.Screen name="Ppl" component={TabPpl} />
+      <Tab.Navigator
+        lazy={true}
+        initialLayout={{ width: width, height: 100 }}
+        tabBar={props => <Tabs {...props} />}
+      >
+        {tabs().map(tab => (
+          <Tab.Screen name={tab.name} key={tab.name}>
+            {props => (
+              <TourneyList
+                tourneyList={tab.list}
+                onRefresh={onRefresh}
+                isRefreshing={isRefreshing}
+                isPlaceholderVisible={isPlaceholderVisible}
+              />
+            )}
+          </Tab.Screen>
+        ))}
       </Tab.Navigator>
     </View>
   )

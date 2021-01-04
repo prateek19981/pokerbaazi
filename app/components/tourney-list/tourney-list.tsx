@@ -1,26 +1,24 @@
-import * as React from 'react'
-import { useMemo, useState } from 'react'
+import React, { memo, useMemo, FunctionComponent as Component } from 'react'
 import { SectionList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-
-import { styles } from './list.styles'
-
-import { ListItem } from '../list-item/list-item'
-import { observer } from 'mobx-react-lite'
+import { styles } from './tourney-list.styles'
 import { colors, Icon } from '@theme'
+import { LoadProgress } from '@components'
+import { TourneyListItem } from '../../components/tourney-list-item/tourney-list-item'
 
-export interface MainTourneysListProps {
+export interface TourneysListProps {
   tourneyList?: any
-  getTourneyList?: () => void
-  setPullToRefresh?: (boolean) => void
-  pullToRefresh?: boolean
+  onRefresh: () => void
+  isRefreshing: boolean
+  isPlaceholderVisible: boolean
 }
 
-export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = observer(props => {
-  const [refresh, setRefresh] = useState(false)
+const titles = ['Late reg available', 'Starting in next 2 hours', 'Starting later', 'Started/Finished']
+
+const TourneyListComponent: Component<TourneysListProps> = props => {
+  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible } = props
+
   const navigation = useNavigation()
-  const { tourneyList = [], getTourneyList, setPullToRefresh, pullToRefresh } = props
-  const titles = ['Late reg available', 'Starting in next 2 hours', 'Starting later', 'Started/Finished']
 
   const data = useMemo(() => {
     const DATA = [
@@ -75,10 +73,9 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
     )
   }
 
-  // @ts-ignore
   const _renderListItem = ({ item, index }) => {
     return (
-      <ListItem
+      <TourneyListItem
         gameCardTitle={item.name}
         gameCardIcon={Math.ceil(index % 2) + 1}
         featured={item.featured}
@@ -103,6 +100,7 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
       />
     )
   }
+
   const _renderEmptyListComponent = () => {
     return (
       <View style={styles.EmptyListComponent}>
@@ -111,32 +109,27 @@ export const MainTourneysList: React.FunctionComponent<MainTourneysListProps> = 
     )
   }
 
-  const onRefresh = async () => {
-    try {
-      setPullToRefresh(true)
-      await getTourneyList()
-    } finally {
-      setTimeout(() => {
-        setPullToRefresh(false)
-      }, 1000)
-    }
-  }
-
   return (
     <View style={styles.Container}>
-      <SectionList
-        sections={data}
-        bounces={true}
-        overScrollMode={'always'}
-        renderItem={_renderListItem}
-        maxToRenderPerBatch={10}
-        keyExtractor={item => item.id}
-        refreshing={pullToRefresh}
-        onRefresh={onRefresh}
-        ListEmptyComponent={_renderEmptyListComponent}
-        stickySectionHeadersEnabled={false}
-        renderSectionHeader={({ section: { title } }) => renderSectionTitle(title)}
-      />
+      {isPlaceholderVisible ? (
+        <LoadProgress visible={true} />
+      ) : (
+        <SectionList
+          sections={data}
+          bounces={true}
+          overScrollMode={'always'}
+          renderItem={_renderListItem}
+          maxToRenderPerBatch={10}
+          keyExtractor={item => item.id}
+          refreshing={isRefreshing}
+          onRefresh={onRefresh}
+          ListEmptyComponent={_renderEmptyListComponent}
+          stickySectionHeadersEnabled={false}
+          renderSectionHeader={({ section: { title } }) => renderSectionTitle(title)}
+        />
+      )}
     </View>
   )
-})
+}
+
+export const TourneyList = memo(TourneyListComponent)
