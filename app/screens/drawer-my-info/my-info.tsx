@@ -112,7 +112,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
               actionText={'CHANGE'}
               onPress={() => navigation.navigate('AccountChangePassword')} />
             <Feild label={'Phone Number'}
-              value={String(personalInformation.mobile)}
+              value={personalInformation.mobile ? String(personalInformation.mobile) : ''}
               actionText={'VERIFIED'}
               actionCompleted={true}
               onPress={() => {}} />
@@ -120,8 +120,8 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
               value={personalInformation.email}
               actionCompleted={personalInformation.emailVerified === 1}
               actionText={personalInformation.emailVerified === 1 ? 'VERIFIED' : 'VERIFY'}
-              onPress={() => { personalInformation.emailVerified === 1 && navigation.navigate('CashierVerifyAccount') }} />
-            <Feild label={'DATE OF BIRTH'} value={moment(personalInformation.dateOfBirth).format('ll')} />
+              onPress={() => { personalInformation.emailVerified === 0 && navigation.navigate('CashierVerifyAccount') }} />
+            <Feild label={'DATE OF BIRTH'} value={personalInformation.dateOfBirth && moment(personalInformation.dateOfBirth).format('ll')} />
             <Text style={styles.Label}>Gender</Text>
             <View style={{ flexDirection: 'row', marginTop: 4 }}>
               {GENDERS.map(({ name, value, SVG, color }, index) => {

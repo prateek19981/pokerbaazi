@@ -41,27 +41,6 @@ const UserStore = types
     }
 
     /**
-     * set user authentication
-     * @param status
-     */
-    const setAuthenticated = (status) => {
-      self.isAuthenticated = status
-      if (!status) {
-        ApiService.getInstance().updateAuthToken('')
-        resetStore()
-      }
-    }
-
-    /**
-     * Set the authToken
-     * @param authToken
-     */
-    const setAuthToken = (authToken: string) => {
-      self.authToken = authToken
-      ApiService.getInstance().updateAuthToken(authToken)
-    }
-
-    /**
      *
      * updates the model based on the data received in account-api-invokes response
      */
@@ -168,8 +147,6 @@ const UserStore = types
       getProfileDetails,
       getKycRemainingSteps,
       updateProfileDetails,
-      setAuthToken,
-      setAuthenticated,
       clearRequests,
       removeRequest,
     }
