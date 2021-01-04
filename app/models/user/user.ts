@@ -22,8 +22,6 @@ const UserStore = types
     account: types.maybeNull(Account),
     kycRemainingStep: types.number,
     supportedDocuments: types.maybeNull(SupportedDocumentsArray),
-    authToken: types.string,
-    isAuthenticated: types.boolean,
     snackbars: types.map(SnackbarModel),
   })
   .volatile(() => ({
@@ -32,13 +30,6 @@ const UserStore = types
     isUpdatingProfileDetails: false,
   }))
   .actions((self) => {
-    /**
-     * reset the values to default value
-     */
-    const resetStore = () => {
-      self.authToken = ''
-      self.isAuthenticated = false
-    }
 
     /**
      *

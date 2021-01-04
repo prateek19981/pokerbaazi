@@ -7,11 +7,12 @@ import { colors, fonts } from '@theme'
 import { validate } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import { Button } from 'react-native-elements'
 
 export interface AccountChangePasswordProps {}
 
 const BUTTON_ACTIVE_OPACITY = 0.6
-const CODE_LENGTH = { min: 10, max: 10 }
+const CODE_LENGTH = { min: 10, max: 15 }
 const ScreenID = 'ChangePassword'
 
 /**
@@ -119,7 +120,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
   ]
   const rootStore = useStores()
   useToaster(ScreenID, rootStore.ChangePasswordStore)
-  const { getPasswordStatus, changePassword, passwordStatus, isLoading } = rootStore.ChangePasswordStore
+  const { getPasswordStatus, changePassword, passwordStatus, isLoading, isStatusLoading } = rootStore.ChangePasswordStore
   const { userNickname } = rootStore.AuthDetails
 
   const [passwordState, setPasswordState] = useState(PasswordValidationRules)
@@ -150,14 +151,6 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
         error.confirmPassword && setErrorMsgForConfirmPassword(error.confirmPassword[0])
         setPasswordStrength(false)
       } else {
-        // Call to API
-        /* passwordState.forEach(val => {
-          if (val.flag) {
-            setPasswordStrength(false)
-          } else {
-            setPasswordStrength(true)
-          }
-        }) */
         const payload = {
           'password': newPassword,
           'auth_token': currentPassword,
@@ -200,10 +193,9 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
   return (
     <>
       <ScreenHeader title={'Change Password'} />
-      {isLoading ? <View style={styles.Loader}><LoadProgress visible={true} /></View>
+      {isStatusLoading ? <View style={styles.Loader}><LoadProgress visible={true} /></View>
         : <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : null}
-          // keyboardVerticalOffset={64}
           style={styles.KeyboardView}
         >
           <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
@@ -221,12 +213,13 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
                     onChangeText={handleCurrentPasswordChange}
                     onSubmitEditing={() => {}}
                     rightIcon={false}
+                    editable={!isLoading}
                   />
                 </View>
                 <BetterInput
                   placeholder={'New Password'}
-                  keyboardType={'email-address'}
                   value={newPassword}
+                  maxLength={CODE_LENGTH.max}
                   returnKeyType={'next'}
                   secureTextEntry={true}
                   isError={errorMsgForNewPassword}
@@ -234,6 +227,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
                   onChangeText={handleNewPasswordChange}
                   onSubmitEditing={() => {}}
                   rightIcon={false}
+                  editable={!isLoading}
                 />
                 {passwordStrength ? (
                   <Text style={styles.PasswordStrength}>Password must quailfy the criteria specified.</Text>
@@ -242,6 +236,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
                   <BetterInput
                     placeholder={'Confirm New Password'}
                     value={confirmPassword}
+                    maxLength={CODE_LENGTH.max}
                     returnKeyType={'done'}
                     secureTextEntry={true}
                     isError={errorMsgForConfirmPassword}
@@ -249,9 +244,10 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
                     onChangeText={handleConfirmPasswordChange}
                     onSubmitEditing={() => {}}
                     rightIcon={false}
+                    editable={!isLoading}
                   />
                 </View>
-                <View style={styles.ContainerPasswordStrenght}>
+                <View style={styles.ContainerPasswordStrengh}>
                   {passwordState.map(item => {
                     return (
                       <View key={item.header}>
@@ -275,13 +271,18 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
                     )
                   })}
                 </View>
-                <TouchableOpacity
-                  activeOpacity={BUTTON_ACTIVE_OPACITY}
-                  style={[styles.RegistrationButton, { backgroundColor: buttonState ? colors.palette.blue04 : colors.palette.greyBF }]}
-                  onPress={onSubmit}
-                >
-                  <Text style={styles.RegisterButtonText}>CHANGE PASSWORD</Text>
-                </TouchableOpacity>
+                <View style={styles.ChangeButtonContainer}>
+                  <Button
+                    title="CHANGE PASSWORD"
+                    type="solid"
+                    raised={true}
+                    disabled={isLoading}
+                    buttonStyle={[styles.ChangeButton, { backgroundColor: buttonState ? colors.palette.blue04 : colors.palette.greyBF }]}
+                    titleStyle={styles.ChangeButtonText}
+                    onPress={onSubmit}
+                    loading={isLoading}
+                  />
+                </View>
               </CardView>) : (<View>
                 <Text style={styles.PasswordFailureText}>You cannot change your password as you have a password-less
                   account. You can login to your account via your phone number/OTP or using social login if you have
@@ -291,5 +292,4 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
         </KeyboardAvoidingView>}
     </>
   )
-},
-)
+})

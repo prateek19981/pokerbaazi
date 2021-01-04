@@ -24,6 +24,7 @@ const ChangePasswordStore = types
   })
   .volatile(() => ({
     isLoading: false,
+    isStatusLoading: false
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
@@ -41,12 +42,12 @@ const ChangePasswordStore = types
     }
     const getPasswordStatus = flow(function* (screenId: string) {
       try {
-        self.isLoading = true
+        self.isStatusLoading = true
         const resData = yield Api.getChangePasswordStatus()
-        self.isLoading = false
+        self.isStatusLoading = false
         self.passwordStatus = resData.msg.data.status
       } catch (error) {
-        self.isLoading = false
+        self.isStatusLoading = false
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,

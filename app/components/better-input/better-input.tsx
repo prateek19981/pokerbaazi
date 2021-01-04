@@ -6,6 +6,7 @@ import isString from 'lodash/isString'
 import { colors, Icon } from '@theme'
 import { BetterInputProps } from './better-input.props'
 import { styles } from './better-input.styles'
+
 export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef((props, ref) => {
   const {
     autoFocus = false,
@@ -66,7 +67,11 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     }
   }, [animatedConfig, animatedValue, isValue, value])
   useEffect(() => {
-    animatedValue.setValue(0)
+    if (isValue) {
+      animatedValue.setValue(1)
+    } else {
+      animatedValue.setValue(0)
+    }
     if (defaultValue) {
       // @ts-ignore
       setValue(defaultValue)
@@ -101,7 +106,8 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     if (secureTextEntry) {
       return (
         <TouchableOpacity hitSlop={styles.HitSlop} style={styles.EyeIcon} onPress={() => setSecureEntry(!secureEntry)}>
-          {secureEntry ? <Icon name={'password-invisible-icon'} size={18} color={colors.palette.grey7b}/> : <Icon name={'password-visible-icon'} size={18} color={colors.palette.grey7b}/>}
+          {secureEntry ? <Icon name={'password-invisible-icon'} size={18} color={colors.palette.grey7b} /> :
+            <Icon name={'password-visible-icon'} size={18} color={colors.palette.grey7b} />}
         </TouchableOpacity>
       )
     }
@@ -118,14 +124,20 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   }
   let placeholderJSX
   if (isAnimationRequired) {
-    placeholderJSX = <><Animated.Text style={[styles.InActiveTitleStyle, { opacity: titleOpacity, color }, placeholderStyle]}>
+    placeholderJSX = <><Animated.Text style={[styles.InActiveTitleStyle, {
+      opacity: titleOpacity,
+      color,
+    }, placeholderStyle]}>
       {placeholder}
     </Animated.Text>
-    <Animated.Text style={[styles.ActiveTitleStyle, { opacity: animatedValue, color }, placeholderStyle]}>
-      {placeholder}
-    </Animated.Text></>
+      <Animated.Text style={[styles.ActiveTitleStyle, { opacity: animatedValue, color }, placeholderStyle]}>
+        {placeholder}
+      </Animated.Text></>
   } else {
-    placeholderJSX = <><Animated.Text style={[styles.ActiveTitleStyle, { opacity: (isFocused || isValue) ? 0 : 1, color }, placeholderStyle]}>
+    placeholderJSX = <><Animated.Text style={[styles.ActiveTitleStyle, {
+      opacity: (isFocused || isValue) ? 0 : 1,
+      color,
+    }, placeholderStyle]}>
       {placeholder}
     </Animated.Text></>
   }
