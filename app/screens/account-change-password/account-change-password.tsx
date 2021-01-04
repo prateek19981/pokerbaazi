@@ -277,7 +277,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
                 </View>
                 <TouchableOpacity
                   activeOpacity={BUTTON_ACTIVE_OPACITY}
-                  style={[styles.RegistrationButton, { backgroundColor: buttonState ? colors.palette.blue04 : colors.palette.greyA2 }]}
+                  style={[styles.RegistrationButton, { backgroundColor: buttonState ? colors.palette.blue04 : colors.palette.greyBF }]}
                   onPress={onSubmit}
                 >
                   <Text style={styles.RegisterButtonText}>CHANGE PASSWORD</Text>
