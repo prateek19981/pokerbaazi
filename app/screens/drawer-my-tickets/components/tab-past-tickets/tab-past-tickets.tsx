@@ -40,7 +40,7 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
     } else {
       setTicketsData(pastTickets)
     }
-  }, [pastTickets, usedPastTickets, expiredPastTickets])
+  }, [pastTickets, usedPastTickets, expiredPastTickets, filter])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -54,18 +54,7 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   }, [])
 
   const showFilterData = (dataType) => {
-    setTicketsData(pastTickets)
     setFilter(dataType)
-    switch (dataType) {
-      case 'usedPastTickets':
-        setTicketsData(usedPastTickets)
-        setFilter(dataType)
-        break
-      case 'expiredPastTickets':
-        setTicketsData(expiredPastTickets)
-        setFilter(dataType)
-        break
-    }
   }
 
   return (

@@ -137,9 +137,9 @@ export const PokerModalSettingsComponent = memo(
         <TouchableOpacity
           style={styles.ItemContainer}
           activeOpacity={1}
-          onPress={() => { setValue(index, !settingOptions[index].isSelected) }}
+          onPress={() => { !item.isDisabled && setValue(index, !settingOptions[index].isSelected) }}
         >
-          <Text style={styles.ItemText}>{item.title}</Text>
+          <Text style={[styles.ItemText, item.isDisabled && { color: colors.palette.white86 }]}>{item.title}</Text>
           <Switch
             disabled={true}
             ref={ref => { switchRefs[index] = ref }}

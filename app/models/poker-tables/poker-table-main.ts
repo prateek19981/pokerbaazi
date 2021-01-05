@@ -32,7 +32,7 @@ export const initialListSwitchItems = [
   { title: 'Show Hand Strength', isSelected: false },
   { title: 'Show Stack in BB', isSelected: false },
   { title: 'Show Rounded Chip Stack', isSelected: false },
-  { title: 'Auto Table Switching', isSelected: false },
+  { title: 'Auto Table Switching (Coming soon)', isSelected: false, isDisabled: true },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: false },
   { title: 'Vibration', isSelected: false },
