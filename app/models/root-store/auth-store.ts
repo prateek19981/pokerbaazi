@@ -11,16 +11,19 @@ import {
 import includes from "lodash/includes"
 
 const authProps = {
-  isVerified: false,
   sessionId: types.maybeNull(types.string),
   userId: types.maybeNull(types.number),
+}
+
+const authInstance = self => ({
+  isVerified: false,
   isLoggedIn: false,
   autoLogout: false,
   userNickname: '',
-  userBalance: types.optional(types.maybeNull(types.number), 0),
+  userBalance: 0,
   avatarId: 0,
   userLevel: 'Bronze',
-}
+})
 
 const authViews = (self) => ({
   get avatarImage() {
@@ -211,6 +214,7 @@ export const AuthStoreModel = types
   .extend(withEnvironment)
   .extend(withRootStore)
   .props(authProps)
+  .volatile(authInstance)
   .views(authViews)
   .actions(authSessionActions)
   .actions(authUserDataActions)
