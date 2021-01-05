@@ -3,34 +3,32 @@
 <plist version="1.0">
 <dict>
   <key>CLIENT_ID</key>
-  <string>88513268070-i3aq7jo6au7hdm0d27m386q0cinl68e8.apps.googleusercontent.com</string>
+  <string>845609414838-qrpdrf3fid55lh47i81nb5v9sst1ae9p.apps.googleusercontent.com</string>
   <key>REVERSED_CLIENT_ID</key>
-  <string>com.googleusercontent.apps.88513268070-i3aq7jo6au7hdm0d27m386q0cinl68e8</string>
+  <string>com.googleusercontent.apps.845609414838-qrpdrf3fid55lh47i81nb5v9sst1ae9p</string>
   <key>API_KEY</key>
-  <string>AIzaSyAQJlNM92oi0CnzBuyAQsFYrJeW2OW6CJQ</string>
+  <string>AIzaSyCx_L9YoHrXuwHYm3E8jwaKZdQHeo5njf8</string>
   <key>GCM_SENDER_ID</key>
-  <string>88513268070</string>
+  <string>845609414838</string>
   <key>PLIST_VERSION</key>
   <string>1</string>
   <key>BUNDLE_ID</key>
-  <string>com.baazigames.newpoker.debug</string>
+  <string>com.baazigames.newpoker.staging</string>
   <key>PROJECT_ID</key>
-  <string>pokerbaazi-qa</string>
+  <string>pokerbaazi-29f6b</string>
   <key>STORAGE_BUCKET</key>
-  <string>pokerbaazi-qa.appspot.com</string>
+  <string>pokerbaazi-29f6b.appspot.com</string>
   <key>IS_ADS_ENABLED</key>
-  <false></false>
+  <false/>
   <key>IS_ANALYTICS_ENABLED</key>
-  <false></false>
+  <false/>
   <key>IS_APPINVITE_ENABLED</key>
-  <true></true>
+  <true/>
   <key>IS_GCM_ENABLED</key>
-  <true></true>
+  <true/>
   <key>IS_SIGNIN_ENABLED</key>
-  <true></true>
+  <true/>
   <key>GOOGLE_APP_ID</key>
-  <string>1:88513268070:ios:bf3d0dd6c6e14d0553a0a7</string>
-  <key>DATABASE_URL</key>
-  <string>https://pokerbaazi-qa.firebaseio.com</string>
+  <string>1:845609414838:ios:0dd359da9735d58309b617</string>
 </dict>
 </plist>
