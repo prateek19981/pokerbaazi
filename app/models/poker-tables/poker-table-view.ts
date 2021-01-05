@@ -540,8 +540,11 @@ const pokerTableGameState = (self) => ({
   /** @param gameLevel: {types.number} */
   gameLevel: null, // FIXME: Remove this param once it is added to required response by BE
 
-  /** @param disabled: {types.boolean} */
-  exitInProgress: false
+  /** @param exitInProgress: {types.boolean} */
+  exitInProgress: false,
+
+  /** @param isReplacingTable: {types.boolean} */
+  isReplacingTable: false
 
   // Game state (boolean flags)
   // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
@@ -556,6 +559,22 @@ const pokerTableModelHooks = (self) => ({
     // console.log(Date.now(), 'PokerTableView::afterAttach, roomId: ', self.roomId)
 
     self.events = new EventEmitter.EventEmitter()
+    self.initializeConnector()
+  }),
+
+  beforeDetach: flow(function*() {
+
+    console.log(Date.now(), 'PokerTableView::beforeDetach, roomId: ', self.roomId)
+    self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
+    self.c.removeAllListeners('error')
+    self.c.removeAllListeners('failed')
+    self.c.removeAllListeners('disconnect')
+    self.c.removeAllListeners('reconnecting')
+    self.c.removeAllListeners('connected')
+    self.c.disconnect()
+  }),
+
+  initializeConnector: flow(function*() {
 
     self.connector = self.env.getTableConnector(
       self.gameType,
@@ -600,19 +619,6 @@ const pokerTableModelHooks = (self) => ({
     })
 
   }),
-
-  beforeDetach: flow(function*() {
-
-    console.log(Date.now(), 'PokerTableView::beforeDetach, roomId: ', self.roomId)
-    self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
-    self.c.removeAllListeners('error')
-    self.c.removeAllListeners('failed')
-    self.c.removeAllListeners('disconnect')
-    self.c.removeAllListeners('reconnecting')
-    self.c.removeAllListeners('connected')
-    self.c.disconnect()
-  }),
-
   connect: flow(function*() {
     try {
       yield self.connector.connect()
@@ -624,6 +630,17 @@ const pokerTableModelHooks = (self) => ({
 
   initialize: flow(function*() {
     yield self.connector.init()
+  }),
+
+  replaceTable: flow(function*(roomId: number) {
+    self.setReplacingTable(true)
+    self.connector.destroy()
+    self.roomId = roomId
+    self.initializeConnector()
+    yield self.connect()
+    yield self.initialize()
+    self.setReplacingTable(false)
+
   }),
 
   exit: flow(function*() {
@@ -699,7 +716,7 @@ const pokerTableEventQueue = (self) => ({
       self.userSeats.splice(userPosition, 1)
     }
 
-    else if (event === 'table-reset') {
+    else if (event === 'table-reset' || event === 'table-shift-players') {
       const userSeatIndex = self.userInGame ? self.userSeats.findIndex(user => user.seatId === self.userSeatId) : -1
       if (userSeatIndex >= 0) { // Added this quick fix condition to prevent error 'seats[userPosition].cards is undefined' sometimes.
         const seats = [...self.userSeats]
@@ -767,6 +784,10 @@ const pokerTableSetActions = (self) => ({
 
   setExitInProgress: (value: boolean) => {
     if (value !== self.exitInProgress) self.exitInProgress = value
+  },
+
+  setReplacingTable: (value: boolean) => {
+    if (value !== self.isReplacingTable) self.isReplacingTable = value
   },
 
   toggleRit: () => {

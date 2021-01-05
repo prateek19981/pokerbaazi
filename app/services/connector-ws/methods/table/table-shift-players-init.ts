@@ -10,8 +10,10 @@ function processTableShiftPlayers(this: TableConnector, response: any) {
 
   result.roomId = this.parseInt(response.classObj.newTableId)
 
-  this.fireDataEvent('table-reset', resetState)
+  this.fireDataEvent('table-shift-players', resetState)
+
   this.fireAnimationEvent('table-reset', resetState)
+  this.fireAnimationEvent('table-shift-players', resetState)
 }
 
 export default {

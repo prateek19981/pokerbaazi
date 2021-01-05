@@ -64,10 +64,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       if (event !== 'table-init' && !table.initialized)
         return
 
-      // Reset event queue upon receiving table-reset, but
-      // still process the event.
-      if (event === 'table-reset')
+      // Reset event queue upon receiving table-reset
+      if (event === 'table-reset') {
         table.eventQueueManager.clearEventQueue()
+        table.eventQueueManager.emit('model', event, params)
+        return
+
+      } else if (event === 'table-shift-players') {
+        table.eventQueueManager.clearEventQueue()
+        table.replaceTable(params.roomId)
+        return
+      }
 
       if (table.isReady &&
         !table.isActive &&
@@ -77,13 +84,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         table.eventQueueManager.executeEventQueue(true)
       }
 
-      if ((
+      if (
         !table.isReady ||
         !table.isActive ||
         !table.blocksVisible ||
         table.rootStore.PokerTables.isTableExitInProgress ||
         table.rootStore.PokerTables.isJoinSimilarInProgress
-      ) && event !== 'table-reset') {
+      ) {
         // console.log(`RoomId: ${table.roomId} - ${event} - QUEUE`, table.isReady, table.isActive)
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
@@ -95,13 +102,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
 
-    console.log(Date.now(), 'PokerTableView - MOUNT')
-
     // Pass events from connector to event queue
     table.c.attachEventHandler(handleEvent)
 
     // Update game table and start animation
     table.eventQueueManager.attachQueueHandler(events.handleMain)
+
+  }, [table.c])
+
+  useEffect(() => {
+    console.log(Date.now(), 'PokerTableView - MOUNT')
 
     return async () => {
 

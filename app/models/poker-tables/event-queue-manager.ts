@@ -60,7 +60,9 @@ export class EventQueueManager {
   }
 
   attachQueueHandler = (eventHandler: (event: string, params: any) => void) => {
-    this.events.on('model', eventHandler)
+    if (!this.events.eventNames().length) {
+      this.events.on('model', eventHandler)
+    }
   }
 
   detachQueueHandler = () => {
