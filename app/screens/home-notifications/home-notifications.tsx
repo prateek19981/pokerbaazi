@@ -21,6 +21,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   const { getNotifications, notifications, isLoading, showDialog, clearNotifications, markNotificationRead } = rootStore.UserNotificationsStore
   const userNotifications = notifications
   const [isMarked, setIsMarked] = useState(false)
+  const [isRefreshing, setIsRefreshing] = useState(false)
   useEffect(() => {
     setIsMarked(false)
     getNotifications(ScreenID)
@@ -99,11 +100,17 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
       </TouchableOpacity>
     </>
   )
+  const onRefresh = async () => {
+    setIsRefreshing(true)
+    setIsMarked(false)
+    await getNotifications(ScreenID)
+    setIsRefreshing(false)
+  }
   return (
     // <SafeAreaView edges={Device.isIOS ? ['bottom'] : []}>
     <View style={styles.MainContainer}>
       <ScreenHeader title={'Notifications'} showBackButton={true} rightComponent={getRightComponent()} />
-      {isLoading
+      {isLoading && !isRefreshing
         ? (<LoadProgress visible={true} />)
         : (
           <View style={styles.Container}>
@@ -111,9 +118,8 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
               keyExtractor={(item) => (item.date)}
               data={notifications}
               renderItem={renderItem}
-              onRefresh={() => { setIsMarked(false)
-                getNotifications(ScreenID) }}
-              refreshing={isLoading}
+              onRefresh={onRefresh}
+              refreshing={isRefreshing}
               ListEmptyComponent={<View style={styles.NoNotificationContainer}><Text>No Notification available</Text></View>}
               // onEndReached={onEndReached}
               // onEndReachedThreshold={0.1}
