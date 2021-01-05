@@ -45,7 +45,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   return (
     <View style={styles.Container}>
       <FlatList contentContainerStyle={styles.List}
-        keyExtractor={(item) => item.name}
+        keyExtractor={(item) => (tabName && String(item.ticketId)) || String(item.typeId)}
         data={ticketsData}
         renderItem={renderListItem}
         onEndReachedThreshold={0.1}

@@ -51,7 +51,7 @@
     "changePasswordInvalidCurrentPassword": "Invalid current password",
     "invalidNewPassword": "Password must fulfill criteria specified",
     "samePassword": "New and old password cannot be same",
-    "changePasswordStatusFailed": "Password doesnot exist",
+    "changePasswordStatusFailed": "Password doesn't exist",
     "userNotificationsFailed": "Error fetching Notifications",
     "clearNotificationConfirmationMessage": "Do you want to clear all the notification?",
     "clearNotificationHeader": "Clear Notifications",
@@ -102,7 +102,6 @@
     "addCashTransactionAmountLimitExceeded": "Add cash per transaction amount limit exceeded",
     "invalidCvv": "Invalid cvv!",
     "getKycRemainingStepsFailed": "Unable to fetch KYC status",
-    "userTicketFailed": "Unable to fetch data",
-    "changePasswordStatusFailed": "Password doesn't exist"
+    "userTicketFailed": "Unable to fetch data"
   }
 }
