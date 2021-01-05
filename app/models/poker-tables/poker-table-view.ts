@@ -1,4 +1,4 @@
-import { Instance, flow, isAlive, types, applyPatch, detach, destroy } from 'mobx-state-tree'
+import { Instance, flow, isAlive, types, destroy } from 'mobx-state-tree'
 import { TableConnector } from '@services'
 import { RootStore } from '@models'
 import { withEnvironment } from '../extensions/with-environment'

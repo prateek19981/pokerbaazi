@@ -32,15 +32,13 @@ export const useGameEvents = (table, points, blocks) => {
   }, [table])
 
   useEffect(() => {
-
     const usersBalance = table.userSeats.map(user => {
       const balance = store.PokerTables.getFormattedBalance(user.stake, table.gameBigBlind)
       return { seatId: user.seatId, balance }
     })
 
     blocks.playerBadge.current && blocks.playerBadge.current.balance(usersBalance)
-
-  }, [store.PokerTables.isBBSelected, table.gameBigBlind])
+  }, [store.PokerTables.isBBSelected, store.PokerTables.isShowStackInBB, table.gameBigBlind])
 
   const handleMain = useCallback((type, params) => {
 
@@ -58,25 +56,19 @@ export const useGameEvents = (table, points, blocks) => {
       const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0
       points.shiftSeats(shiftSeatId, 0, 0)
 
-      const seats = [...params.userSeats]
-
-      // Formatting user balances
-      params.userSeats = seats.map(user => {
+      // Formatting users balances
+      const seats = params.userSeats.map(user => {
         const stake = store.PokerTables.getFormattedBalance(user.stake, table.gameBigBlind)
-        user.stake = stake
-        return user
+        return { ...user, stake }
       })
 
-      // Formatting pot amount
-      const pots = [...params.gamePots]
-      params.gamePots = pots.map(pot => store.PokerTables.getFormattedAmount(pot))
+      // Formatting pots amount
+      const pots = [...params.gamePots].map(pot => store.PokerTables.getFormattedAmount(pot))
 
-      // Formatting chip amount
-      const userChips = [...params.gameChips]
-      params.gameChips = userChips.map(user => {
+      // Formatting chips amount
+      const userChips = params.gameChips.map(user => {
         const amount = store.PokerTables.getFormattedAmount(user.amount)
-        user.amount = amount
-        return user
+        return { ...user, amount }
       })
 
       // Formatting total pot amount
@@ -92,13 +84,13 @@ export const useGameEvents = (table, points, blocks) => {
         })
       }
 
-      blocks.playerBadge.current.init(null, params.userSeats)
-      blocks.playerImage.current.init(null, params.userSeats)
+      blocks.playerBadge.current.init(null, seats)
+      blocks.playerImage.current.init(null, seats)
       blocks.openCards.current.open(null, params.openCards, theme.frontCardType)
-      blocks.dealCards.current.dealCards(null, params.userSeats, params.userSeatId, theme.frontCardType)
+      blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType)
       blocks.moveChips.current.updateTotalPotAmount(totalPotAmount)
-      blocks.moveChips.current.updatePotsAmounts(null, params.gamePots)
-      blocks.moveChips.current.betChips(null, params.gameChips)
+      blocks.moveChips.current.updatePotsAmounts(null, pots)
+      blocks.moveChips.current.betChips(null, userChips)
       blocks.dealer.current.show(null, params.dealSeatId)
 
     }
@@ -175,15 +167,13 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-player-badge-init') {
-      const seats = [...params.seats]
 
-      params.seats = seats.map(user => {
+      const seats = params.seats.map(user => {
         const stake = store.PokerTables.getFormattedBalance(user.stake, table.gameBigBlind)
-        user.stake = stake
-        return user
+        return { ...user, stake }
       })
 
-      blocks.playerBadge.current.init(null, params.seats)
+      blocks.playerBadge.current.init(null, seats)
     }
 
     else if (type === 'table-player-badge-show') {
@@ -206,14 +196,12 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (type === 'table-player-badge-balance') {
 
-      const userChips = [...params.betChipsInfo]
-      params.betChipsInfo = userChips.map(user => {
+      const userChips = params.betChipsInfo.map(user => {
         const balance = store.PokerTables.getFormattedBalance(user.balance, table.gameBigBlind)
-        user.balance = balance
-        return user
+        return { ...user, balance }
       })
 
-      blocks.playerBadge.current.balance(params.betChipsInfo)
+      blocks.playerBadge.current.balance(userChips)
     }
 
     else if (type === 'table-player-badge-hide') {
@@ -223,14 +211,12 @@ export const useGameEvents = (table, points, blocks) => {
     else if (type === 'table-move-chips-bet-chips') {
       play('betChips').then(() => {})
 
-      const userChips = [...params.betChipsInfo]
-      params.betChipsInfo = userChips.map(user => {
+      const userChips = params.betChipsInfo.map(user => {
         const amount = store.PokerTables.getFormattedAmount(user.amount)
-        user.amount = amount
-        return user
+        return { ...user, amount }
       })
 
-      blocks.moveChips.current.betChips(time, params.betChipsInfo)
+      blocks.moveChips.current.betChips(time, userChips)
     }
 
     else if (type === 'table-move-chips-win-chips') {
@@ -251,8 +237,7 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-move-chips-update-pot-amounts') {
-      const pots = [...params.gamePots]
-      params.gamePots = pots.map(pot => store.PokerTables.getFormattedAmount(pot))
+      const pots = [...params.gamePots].map(pot => store.PokerTables.getFormattedAmount(pot))
 
       blocks.moveChips.current.updatePotsAmounts(time, params.gamePots)
     }
@@ -320,7 +305,8 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-open-cards-highlight') {
-      const bestHandCards = params.winnerInfo.reduce((prev, winner) => prev.concat(winner.bestHandCards.filter(card => !prev.includes(card))), [])
+      const bestHandCards = params.winnerInfo.reduce((prev, winner) =>
+        prev.concat(winner.bestHandCards.filter(card => !prev.includes(card))), [])
       blocks.openCards.current.highlight(0, bestHandCards)
     }
 
@@ -337,7 +323,8 @@ export const useGameEvents = (table, points, blocks) => {
     }
 
     else if (type === 'table-top-up-show-status') {
-      Alert.alert('Top up', `${params.topUpMessage}`, [{ text: 'OK', onPress: () => table.setTopUpSucess(false) }])
+      Alert.alert('Top up', `${params.topUpMessage}`,
+        [{ text: 'OK', onPress: () => table.setTopUpSucess(false) }])
     }
 
     else if (type === 'table-rebuy-status') {

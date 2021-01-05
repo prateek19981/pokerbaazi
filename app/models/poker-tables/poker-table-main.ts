@@ -233,6 +233,11 @@ const pokerTableMainViews = (self) => ({
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
   },
 
+  get isShowStackInBB() {
+    return self.pokerTableSettings.currentSettings &&
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showRoundedChipStack].isSelected
+  },
+
   get isVibrationSelected() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.vibration].isSelected
@@ -245,9 +250,16 @@ const pokerTableMainViews = (self) => ({
   getFormattedBalance(balance: number, bigBlind: number) {
     if (balance) {
       if (self.isBBSelected) {
-        return convertNumberToCommasKLC(Math.round(balance / bigBlind)) + 'BB'
+
+        return convertNumberToCommasKLC(
+          Math.round(balance / bigBlind),
+          false,
+          self.isShowStackInBB,
+          false
+        ) + 'BB'
+
       } else {
-        return convertNumberToCommasKLC(balance)
+        return convertNumberToCommasKLC(balance, false, self.isShowStackInBB, false)
       }
     } else {
       return '0'
@@ -255,7 +267,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   getFormattedAmount(amount: number) {
-    return convertNumberToCommasKLC(amount)
+    return convertNumberToCommasKLC(amount, false, self.isShowStackInBB, false)
   }
 
 })
