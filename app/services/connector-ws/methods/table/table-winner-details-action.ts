@@ -346,6 +346,27 @@ function _getWinnerInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getMuckInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = []
+
+  const isRITWinner = this.parseBool(source.runItTwice)
+
+  const userInfo = isRITWinner ? (source.otherDetailsRit || { }) : (source.otherDetails || { })
+
+  for (const user in userInfo) {
+    if (this.parseInt(userInfo[user].autoMuck) === 1 && !this.parseBool(userInfo[user].isFoldedUser)) {
+      result.push({
+        seatId: this.parseInt(userInfo[user].tableIndex),
+        status: 'muck',
+        timestamp: source.timestamp
+      })
+    }
+  }
+
+  return result
+}
+
 function processWinnerDetails(this: TableConnector, response: any) {
   const collectChips: any = { }
   const gameState: any = { }
@@ -355,6 +376,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
 
   const winnerInfo = isProdEnv ? _getWinnerInfo.call(this, response) : getWinnerInfo.call(this, response)
   const winnerHand = getWinType.call(this, response)
+  const muckInfo = getMuckInfo.call(this, response)
 
   gameState.userTurnOptions = null
   gameState.userAdvanceTurnOptions = null
@@ -378,6 +400,10 @@ function processWinnerDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-deal-cards-open-cards', winnerInfo)
   this.fireAnimationEvent('table-open-cards-highlight', winnerInfo)
   this.fireAnimationEvent('table-deal-cards-highlight', winnerInfo)
+
+  muckInfo.forEach(muckData => {
+    this.fireAnimationEvent('table-player-badge-status', muckData)
+  })
 
   if (winnerHand.winningHand) {
     this.fireAnimationEvent('table-winning-hand-show', winnerHand)
