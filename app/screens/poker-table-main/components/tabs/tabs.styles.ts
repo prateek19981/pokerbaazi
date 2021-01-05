@@ -52,9 +52,7 @@ export const styles = StyleSheet.create({
     includeFontPadding: false,
     position: 'absolute',
     width: '100%',
-    height: '100%',
     textAlign: 'center',
-    textAlignVertical: 'center',
   },
 
   TabsButtonTitleWithCards: {
