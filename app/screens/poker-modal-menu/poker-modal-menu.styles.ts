@@ -119,7 +119,7 @@ export const styles = StyleSheet.create({
     marginLeft: 24,
     marginVertical: 5,
     alignItems: 'center',
-    justifyContent:'space-between'
+    justifyContent: 'space-between'
   },
 
   FirstDrawerIconTextContainer: {
