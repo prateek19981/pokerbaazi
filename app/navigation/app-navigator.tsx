@@ -55,10 +55,11 @@ import {
   Referral,
   TourneySatelliteListing,
   LeaderboardUserModal,
+  LobbyWinnersModal,
   LobbyHome,
   LobbyDrawer,
   LobbyRewardsStub,
-  LobbyExploreStub,
+  LobbyWinners,
   LobbyMoreStub,
   LockedAmountDetail,
   ResponsibleGaming,
@@ -109,7 +110,7 @@ const LobbyTabsNavigator = observer((props) => {
     <LobbyTabs.Navigator lazy={false} tabBarOptions={styles.tabBarOptions} {...props}>
       <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('footer-rewards', 'Rewards')} />
-      <LobbyTabs.Screen name="Explore" component={LobbyExploreStub} options={getTabOptions('footer-explore', 'Explore')} />
+      <LobbyTabs.Screen name="Winners" component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
       <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
       <LobbyTabs.Screen name="More" component={LobbyMore} options={getTabOptions('footer-more', 'More')} />
     </LobbyTabs.Navigator>
@@ -194,6 +195,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="TournamentLeaderboard" component={TournamentLeaderboard}/>
         <LobbyStack.Screen name="LeaderboardUserModal" component={LeaderboardUserModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name="LobbyWinnersModal" component={LobbyWinnersModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="MyInfo" component={MyInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="MyTickets" component={MyTickets} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="MyTicketsDetails" component={MyTicketsDetails} options={styles.mainScreenConfig}/>

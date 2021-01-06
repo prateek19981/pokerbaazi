@@ -31,7 +31,8 @@ export * from './account-change-password/account-change-password'
 
 export * from './lobby-drawer/lobby-drawer'
 export * from './lobby-home/lobby-home'
-
+export * from './lobby-winners/lobby-winners'
+export * from './lobby-winners/lobby-winners-model'
 export * from './lobby-more-refer-a-friend/lobby-more-refer-a-friend'
 export * from './home-cash-games/home-cash-games'
 export * from './home-cash-games-filter-modal/home-cash-games-filter-modal'
