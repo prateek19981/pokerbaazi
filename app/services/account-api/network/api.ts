@@ -56,6 +56,7 @@ import { PostAddCash } from '../api-invokes/post-add-cash'
 import { PostCliamPracticeChips } from '../api-invokes/post-cliam-practice-chips'
 import { GetPaymentStatus } from '../api-invokes/get-payment-status'
 import { GetUserTickets } from '../api-invokes/get-user-tickets'
+import { MyCareerStats } from '../api-invokes/get-my-career-stats'
 
 /**
  * Manages all requests to the API.
@@ -469,5 +470,12 @@ export class Api {
    */
   static async getPaymentStatus(payload) {
     return new GetPaymentStatus().invoke(payload)
+  }
+
+  /**
+   * Get My Career stats
+   */
+  static async getMyCareerStats() {
+    return new MyCareerStats().invoke()
   }
 }

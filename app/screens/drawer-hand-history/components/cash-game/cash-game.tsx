@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
-import { FlatList, Image, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
 import { CardView, LoadProgress, useToaster } from '@components'
 import { styles } from './cash-game.styles'
@@ -68,11 +68,6 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
         <LoadProgress visible={true}/>
       ) : (
         <>
-          {isTableHistoryAppending[GAME_TYPES.CASH] && (
-            <View style={styles.AbsoluteCenter}>
-              <LoadProgress visible={true}/>
-            </View>
-          )}
           <FlatList
             contentContainerStyle={styles.FlatListConatiner}
             data={cashGameTableHistoryList}
@@ -80,6 +75,17 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
             keyExtractor={(item, index) => `${index}`}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.1}
+            ListFooterComponent={
+              isTableHistoryAppending[GAME_TYPES.CASH]
+                ? (
+                  <ActivityIndicator
+                    style={styles.ActivityIndicator}
+                    hidesWhenStopped={true}
+                    color={colors.palette.blue04}
+                    size="large"
+                  />)
+                : null
+            }
           />
         </>
       )}

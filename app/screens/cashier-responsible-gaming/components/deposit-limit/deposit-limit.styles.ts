@@ -11,6 +11,16 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  CancelKYCButton: {
+    backgroundColor: colors.palette.white,
+    borderWidth: 2,
+    borderColor: colors.palette.blue67
+  } as ViewStyle,
+
+  CancelKYCText: {
+    color: colors.palette.blue67
+  } as TextStyle,
+
   AbsoluteCenter: {
     position: 'absolute',
     top: 0,
@@ -75,6 +85,10 @@ export const styles = StyleSheet.create({
   IncreaseLimitText: {
     color: colors.palette.green22
   } as TextStyle,
+
+  GreyedOutBox: {
+    opacity: 0.6
+  } as ViewStyle,
 
   Rotate180: { transform: [{ rotate: '180deg' }] } as ViewStyle,
 
@@ -147,16 +161,18 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ErrorContainer: {
-    alignItems: 'flex-end',
+    alignItems: 'center',
     width: '100%',
-    minHeight: 12
+    minHeight: 12,
+    marginTop: 4
   } as ViewStyle,
 
   ErrorText: {
     fontSize: 10,
     lineHeight: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.red06
+    color: colors.palette.red06,
+    textAlign: 'center'
   } as TextStyle,
 
   TransText: {

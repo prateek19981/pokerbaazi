@@ -21,6 +21,7 @@ import { Button } from 'react-native-elements'
 import { Modal } from '../modal/modal'
 import { forEach } from 'ramda'
 import { DialogStateEnum } from '../../../../models/constants'
+import { useNavigation } from '@react-navigation/native'
 
 const TYPES = {
   LIMIT_PER_TRANSACTION: 'limitPerTransaction',
@@ -57,6 +58,7 @@ interface DepositLimit {
 }
 
 export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer(props => {
+  const navigation = useNavigation()
   const rootStore = useStores()
   const {
     getDespositLimitData,
@@ -68,17 +70,32 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     showDialog,
     isPostDepositLimitDataLoading,
     isUserInCooldown,
-    errors
+    errors,
+    clearErrors
   } = rootStore.ResponsibleGamingStore.depositLimitStore
+  const { getKycRemainingSteps, kycRemainingStep } = rootStore.UserStore
+
   useToaster(ScreenID, rootStore.ResponsibleGamingStore.depositLimitStore)
   const [fomData, setFormData] = useState<DepositLimit>(editStore)
   const [editText, setEditText] = useState(false)
 
-  useEffect(() => { getDespositLimitData(ScreenID) }, [])
+  useEffect(() => {
+    getDespositLimitData(ScreenID)
+    getKycRemainingSteps(ScreenID)
+    return clearErrors
+  }, [])
 
   const saveDecreasedLimit = () => {
-    setEditText(false)
-    postDepositLimitData(ScreenID)
+    let hasError = false
+    Object.values(KEYS).forEach(key => {
+      Object.values(ERROR).forEach(error => {
+        hasError = hasError || errors[key][error]
+      })
+    })
+    if (!hasError) {
+      setEditText(false)
+      postDepositLimitData(ScreenID)
+    }
   }
 
   const openIncreasedModal = () => {
@@ -102,9 +119,38 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     }
   }
 
+  const showKycPendingModal = () => {
+    showDialog(
+      ScreenID,
+      DialogStateEnum.FAILURE,
+      'accountApi.kycPendingHeader',
+      'accountApi.kycPendingIncreaseDepositLimitMessage',
+      null,
+      [
+        {
+          actionText: 'PROCEED',
+          action: () => { navigation.navigate('CashierVerifyAccount') },
+        },
+        {
+          actionText: 'CANCEL',
+          action: () => {},
+          style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
+        },
+      ]
+    )
+  }
+
   const onDecreaseLimit = () => {
     setEditText(true)
     updateDecreaseLimitMode(true)
+  }
+
+  const onIncreaseLimit = () => {
+    if (!kycRemainingStep) {
+      openIncreasedModal()
+    } else {
+      showKycPendingModal()
+    }
   }
 
   const textUpdater = useCallback((key, type) => {
@@ -145,7 +191,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[TYPES.LIMIT_PER_DAY][KEYS.DEPOSIT_LIMIT_AMOUNT],
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_DAY),
           editable: editText,
-          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.DAY_LOWER_THAN_PER_TRANSACTION] ? 'Per day transaction amount cannot be less than per transaction amount' : ''
+          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.DAY_LOWER_THAN_PER_TRANSACTION] ? 'Per day transaction cannot be less than per transaction amount' : ''
         }
       ]
     },
@@ -158,7 +204,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_WEEK),
           editable: editText,
-          errorText: errors[KEYS.NUMBER_OF_TRANSACTION][ERROR.WEEK_LOWER_THAN_PER_DAY] ? 'Week transaction count cannot be less than per day transaction count' : ''
+          errorText: errors[KEYS.NUMBER_OF_TRANSACTION][ERROR.WEEK_LOWER_THAN_PER_DAY] ? 'Weekly count cannot be less than per day transaction count' : ''
         },
         {
           header: 'Transaction amount',
@@ -167,7 +213,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           amount: true,
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_WEEK),
           editable: editText,
-          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.WEEK_LOWER_THAN_PER_DAY] ? 'Per week transaction amount cannot be less than per day transaction amount' : ''
+          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.WEEK_LOWER_THAN_PER_DAY] ? 'Per week transaction cannot be less than per day transaction amount' : ''
         }
       ]
     },
@@ -180,7 +226,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_MONTH),
           editable: editText,
-          errorText: errors[KEYS.NUMBER_OF_TRANSACTION][ERROR.MONTH_LOWER_THAN_WEEK] ? 'Month transaction count cannot be less than per week transaction count' : ''
+          errorText: errors[KEYS.NUMBER_OF_TRANSACTION][ERROR.MONTH_LOWER_THAN_WEEK] ? 'Monthly count cannot be less than per week transaction count' : ''
         },
         {
           header: 'Transaction amount',
@@ -189,7 +235,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           amount: true,
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_MONTH),
           editable: editText,
-          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.MONTH_LOWER_THAN_WEEK] ? 'Per month transaction amount cannot be less than per week transaction amount' : ''
+          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.MONTH_LOWER_THAN_WEEK] ? 'Per month transaction cannot be less than per week transaction amount' : ''
         }
       ]
     }
@@ -204,7 +250,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.FullFlex}>
             <View style={styles.Container}>
               <View style={styles.UpperInnerContainer}>
-                <TouchableOpacity onPress={openIncreasedModal} style={[styles.LimitButton, styles.IncreaseLimit]}>
+                <TouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingStep && styles.GreyedOutBox]}>
                   <Icon name={'arrow-up'} color={colors.palette.green22} />
                   <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Request Limit Increase</Text>
                 </TouchableOpacity>
@@ -263,7 +309,7 @@ const ListItem = memo((props: ListItemProps) => {
                 </View>
               </View>
               <View style={styles.ErrorContainer}>
-                {!!errorText && editable && (<Text style={styles.ErrorText}>{errorText}</Text>)}
+                {!!errorText && editable && (<Text numberOfLines={1} style={styles.ErrorText}>{errorText}</Text>)}
               </View>
             </View>
           )

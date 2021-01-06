@@ -6,6 +6,10 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  ActivityIndicator: {
+    marginVertical: 20
+  } as ViewStyle,
+
   ItemConatiner: {
     marginHorizontal: 15,
     marginTop: 14

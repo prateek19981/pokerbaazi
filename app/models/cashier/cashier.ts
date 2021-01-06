@@ -12,6 +12,9 @@ const CashierStore = types
     lockedAmount: types.number,
     rewardPoints: types.number,
     practiceChips: types.number,
+    availableLimit: types.number,
+    minimumDeposit: types.number,
+    isPracticeChipsClaimed: types.boolean,
     withdrawableAmount: types.number,
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
@@ -36,6 +39,9 @@ const CashierStore = types
       self.practiceChips = balances.practice.total
       self.rewardPoints = balances.reward_points.total
       self.withdrawableAmount = balances.real.withdrawable
+      self.availableLimit = balances.real.available_limit
+      self.minimumDeposit = balances.real.minimum_deposit
+      self.isPracticeChipsClaimed = balances.practice.is_practice_chips_claimed
     }
 
     const getCashierData = flow(function* (screenId: string) {

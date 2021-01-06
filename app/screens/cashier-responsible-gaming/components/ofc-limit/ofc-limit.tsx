@@ -20,8 +20,10 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
     getFilteredOptionsList,
     isLoading
   } = rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore
+  const { kycRemainingStep } = rootStore.UserStore
+
   useToaster(ScreenID, rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore)
-  const ofcLimitOptionList = getFilteredOptionsList()
+  const ofcLimitOptionList = getFilteredOptionsList(!kycRemainingStep)
   const items = ofcLimitOptionList.map(({ label, value }, index) => ({ label, value }))
 
   const onValueChange = useCallback((itemValue, index) => {

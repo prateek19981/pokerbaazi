@@ -51,6 +51,7 @@ import UserNotificationsModel from '../user-notifications/user-notifications'
 import { UserNotificationsData } from '../user-notifications/user-notifications-data'
 import UserTicketsStore from '../user-tickets/user-tickets'
 import TicketsData from '../user-tickets/user-tickets-data-store/user-tickets-data-store'
+import { MyCareerModel, MyCareerData } from '../my-career'
 
 const rootStoreProps = {
   BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
@@ -84,6 +85,7 @@ const rootStoreProps = {
   ChangePasswordStore: types.optional(ChangePasswordModel, ChangePasswordData),
   UserNotificationsStore: types.optional(UserNotificationsModel, UserNotificationsData),
   UserTicketsStore: types.optional(UserTicketsStore, TicketsData),
+  MyCareerStore: types.optional(MyCareerModel, MyCareerData)
 }
 
 const rootStoreVolatileProps = (self) => ({

@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
-import { FlatList, Image, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
 import { styles } from './tournaments.styles'
 import { CardView, LoadProgress, useToaster } from '@components'
 import { colors, Icon } from '@theme'
@@ -66,11 +66,6 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
         <LoadProgress visible={true}/>
       ) : (
         <>
-          {isTableHistoryAppending[GAME_TYPES.TOURNAMENT] && (
-            <View style={styles.AbsoluteCenter}>
-              <LoadProgress visible={true}/>
-            </View>
-          )}
           <FlatList
             contentContainerStyle={styles.FlatListConatiner}
             data={tournamentGameTableHistoryList}
@@ -78,6 +73,17 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
             keyExtractor={(item, index) => `${index}`}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.1}
+            ListFooterComponent={
+              isTableHistoryAppending[GAME_TYPES.TOURNAMENT]
+                ? (
+                  <ActivityIndicator
+                    style={styles.ActivityIndicator}
+                    hidesWhenStopped={true}
+                    color={colors.palette.blue04}
+                    size="large"
+                  />)
+                : null
+            }
           />
         </>
       )}
