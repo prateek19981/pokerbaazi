@@ -1,4 +1,5 @@
-import { types } from 'mobx-state-tree'
+import { IMSTArray, types } from 'mobx-state-tree'
+import { RootStoreModel } from '@models'
 
 export const HomeTourneyListItemModel = types.model('TourneyListItem').props({
   id: types.identifier,
@@ -31,3 +32,5 @@ export const HomeTourneyListItemModel = types.model('TourneyListItem').props({
   tourneyId: 0,
   multiDay: 0,
 })
+
+export interface HomeTourneyListItemInstance extends IMSTArray<typeof HomeTourneyListItemModel> { }

@@ -63,14 +63,6 @@ export const defaultFilterValues = {
     liveTournaments: false,
     counter: 0,
   },
-  // category: {
-  //   lateRegistration: { label: 'Last Registration', defaultValue: false },
-  //   upcoming: { label: 'Last Registration', defaultValue: false },
-  //   started: { label: 'Last Registration', defaultValue: false },
-  //   finished: { label: 'Last Registration', defaultValue: false },
-  //   hideSatellites: { label: 'Last Registration', defaultValue: false },
-  //   counter: 0,
-  // },
   category: {
     lateRegistration: false,
     upcoming: false,
@@ -107,16 +99,8 @@ export const HomeTourneyFilterModel = types
       multiFight: false,
       knockOut: false,
       winTheButtons: false,
-      liveTournaments: false,
       counter: 0,
     }),
-    // category: types.model(
-    //   'category',
-    //   Object.keys(category).reduce((acc, ele) => {
-    //     acc[ele] = category[ele].defaultValue
-    //     return acc
-    //   }, {}),
-    // ),
     category: types.model('Category', {
       lateRegistration: false,
       upcoming: false,
@@ -134,10 +118,6 @@ export const HomeTourneyFilterModel = types
 
     getCurrentFormatState(key) {
       return self.format[key]
-    },
-
-    getCurrentBuyInState(key) {
-      return { minBuyIn: self.buyIn.minBuyIn, maxBuyIn: self.buyIn.maxBuyIn }
     },
 
     getCurrentCategoryState(key) {
@@ -160,7 +140,6 @@ export const HomeTourneyFilterModel = types
         self.format.multiFight && counter++
         self.format.knockOut && counter++
         self.format.winTheButtons && counter++
-        self.format.liveTournaments && counter++
         return counter
       } else if (identifier === 'category') {
         let counter = 0
@@ -187,8 +166,8 @@ export const HomeTourneyFilterModel = types
           !self.format.timeBomb &&
           !self.format.multiFight &&
           !self.format.knockOut &&
-          !self.format.winTheButtons &&
-          !self.format.liveTournaments)
+          !self.format.winTheButtons
+        )
       ) {
         return true
       }
@@ -200,31 +179,9 @@ export const HomeTourneyFilterModel = types
         (self.format.timeBomb && item.timerTournament && !item.parentTournamentId) ||
         (self.format.multiFight && item.multiDay === 2) ||
         (self.format.knockOut && item.bountyTournament) ||
-        (self.format.winTheButtons && item.winTheButtons) ||
-        (self.format.liveTournaments && item.activeTournament)
+        (self.format.winTheButtons && item.winTheButtons)
       )
     },
-
-    setBuyInRange(list) {
-      let maxBuyIn = 0
-      let minBuyIn = Number.MAX_VALUE
-      list.map(ele => {
-        ele.buyIn > maxBuyIn && (maxBuyIn = ele.buyIn)
-        ele.buyIn < minBuyIn && (minBuyIn = ele.buyIn)
-      })
-      self.buyIn.minBuyIn = minBuyIn
-      self.buyIn.maxBuyIn = maxBuyIn
-    },
-
-    // getBuyInFilteredResult(item) {
-    //   if (!self.buyIn.low && !self.buyIn.mid && !self.buyIn.high) return true
-    //
-    //   return (
-    //     (self.buyIn.low && item.buyIn <= lowBuyIn) ||
-    //     (self.buyIn.mid && item.buyIn > lowBuyIn && item.buyIn < highBuyIn) ||
-    //     (self.buyIn.high && item.buyIn >= highBuyIn)
-    //   )
-    // },
 
     getCategoryFilteredResult(item) {
       if (

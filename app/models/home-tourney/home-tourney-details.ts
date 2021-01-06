@@ -135,7 +135,6 @@ export const HomeTourneyDetailsModel = types
           console.warn('Could not pick a non-empty random table!')
         }
 
-        // FIXME: In the calling code show alert
         return null
       }),
 

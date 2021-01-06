@@ -19,7 +19,6 @@ export const defaultFilterValues = {
   sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
   gameType: { texas: false, plo: false, counter: 0 },
   blinds: { low: false, mid: false, high: false, counter: 0 },
-  buyInRange: { minBuyIn: 0, maxBuyIn: 500000 },
   totalFilterCount: 0,
 }
 
@@ -37,10 +36,6 @@ export const HomeCashGamesListFilterModel = types
       high: false,
       counter: 0,
     }),
-    buyInRange: types.model('BuyInRange', {
-      minBuyIn: 0,
-      maxBuyIn: 300000,
-    }),
     totalFilterCount: types.integer,
   })
   .views(self => ({
@@ -50,10 +45,6 @@ export const HomeCashGamesListFilterModel = types
 
     getCurrentBlindsState(title) {
       return self.blinds[title.toLowerCase()]
-    },
-
-    getBuyInRangeState() {
-      return { minBuyIn: self.buyInRange.minBuyIn, maxBuyIn: self.buyInRange.maxBuyIn }
     },
 
     getCounter(identifier) {
@@ -77,14 +68,11 @@ export const HomeCashGamesListFilterModel = types
       return self.gameType.counter + self.blinds.counter
     },
 
-    getBuyInRangeFilteredResult(item) {
-      return self.buyInRange.minBuyIn <= item.minBuyIn && self.buyInRange.maxBuyIn >= item.minBuyIn
-    },
-
     getBlindsFilteredResult(item) {
       if (!self.blinds.low && !self.blinds.mid && !self.blinds.high) {
         return true
       }
+
       return (
         (self.blinds.low && item.smallBlind <= lowBlinds.small && item.bigBlind <= lowBlinds.big) ||
         (self.blinds.mid &&
@@ -111,10 +99,8 @@ export const HomeCashGamesListFilterModel = types
     getGameTypeFilteredResult(item) {
       return (
         (!self.gameType.plo && !self.gameType.texas) ||
-        (self.gameType.texas && item.gameId === 1) ||
-        (self.gameType.texas && item.gameId === 18) ||
-        (self.gameType.plo && item.gameId === 17) ||
-        (self.gameType.plo && item.gameId === 2)
+        (self.gameType.texas && (item.gameId === 1 || item.gameId === 18)) ||
+        (self.gameType.plo && (item.gameId === 17 || item.gameId === 2))
       )
     },
 
@@ -132,17 +118,6 @@ export const HomeCashGamesListFilterModel = types
           self.blinds.counter = self.getCounter(identifier)
         }
       }
-    },
-
-    setBuyInRange: list => {
-      let maxBuyIn = 50000
-      let minBuyIn = 20
-      list.map(ele => {
-        ele.minBuyIn > maxBuyIn && (maxBuyIn = ele.minBuyIn)
-        ele.minBuyIn < minBuyIn && (minBuyIn = ele.minBuyIn)
-      })
-      self.buyInRange.minBuyIn = minBuyIn
-      self.buyInRange.maxBuyIn = maxBuyIn
     },
 
     resetFilter: () => {

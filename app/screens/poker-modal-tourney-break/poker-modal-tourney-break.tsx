@@ -91,7 +91,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
   }
 
   const show = (data) => {
-    modalContainerRef.current.setNativeProps({ display: 'flex' }) 
+    modalContainerRef.current.setNativeProps({ display: 'flex' })
     breakModalRef.current.show()
     setData(data)
   }

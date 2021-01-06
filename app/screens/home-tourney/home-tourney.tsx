@@ -137,7 +137,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
           <Tab.Screen name={tab.name} key={tab.name}>
             {props => (
               <TourneyList
-                tourneyList={tab.list}
+                tourneyList={tab.list.slice()}
                 onRefresh={onRefresh}
                 isRefreshing={isRefreshing}
                 isPlaceholderVisible={isPlaceholderVisible}
