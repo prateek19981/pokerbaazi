@@ -76,7 +76,7 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListPr
 
   return (
     <TourneyList
-      tourneyList={list}
+      tourneyList={list.slice()}
       onRefresh={onRefresh}
       isRefreshing={isRefreshing}
       isPlaceholderVisible={isPlaceholderVisible}

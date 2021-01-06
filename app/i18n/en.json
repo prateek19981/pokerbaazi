@@ -102,6 +102,7 @@
     "addCashTransactionAmountLimitExceeded": "Add cash per transaction amount limit exceeded",
     "invalidCvv": "Invalid cvv!",
     "getKycRemainingStepsFailed": "Unable to fetch KYC status",
-    "userTicketFailed": "Unable to fetch data"
+    "userTicketFailed": "Unable to fetch data",
+    "changePasswordStatusFailed": "Password doesn't exist"
   }
 }

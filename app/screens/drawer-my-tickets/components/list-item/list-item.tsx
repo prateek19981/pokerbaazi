@@ -22,7 +22,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
     <View
       style={styles.Container}
     >
-      <CardView isTouchable={tabName !== 'Past'} key={item.startDate} style={styles.CardContainer} onPress={() => { navigation.navigate('MyTicketsDetails', { tournamentName: item.name, tournamentStartDate: item.startDate, tournamentKey: item.tournamentKey, tournamentBuyIn: item.buyIn }) }}>
+      <CardView isTouchable={tabName !== 'past'} key={item.startDate} style={styles.CardContainer} onPress={() => { navigation.navigate('MyTicketsDetails', { tournamentName: item.name, tournamentStartDate: item.startDate, tournamentKey: item.tournamentKey, tournamentBuyIn: item.buyIn }) }}>
         <View style={styles.CardContent1}>
           <Text style={styles.TicketDate}>{moment(item.startDate).format('MMM D, YYYY | h:mm A')}</Text>
           <View style={styles.TicketDescContainer}>
@@ -39,8 +39,8 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
             <Text style={styles.TicketValue}>{convertNumberToCommasKLC(item.buyIn, true, false, false)}</Text>
           </View>
         </View>
-        <View style={[styles.CardContent2, { justifyContent: tabName === 'Past' ? 'center' : 'space-between' }]}>
-          {tabName === 'Past' ? <View>{item.used ? <UsedIcon/> : <ExpiredIcon/>}</View> : (<><View style={styles.TicketStatusContainer}>
+        <View style={[styles.CardContent2, { justifyContent: tabName === 'past' ? 'center' : 'space-between' }]}>
+          {tabName === 'past' ? <View>{item.used ? <UsedIcon/> : <ExpiredIcon/>}</View> : (<><View style={styles.TicketStatusContainer}>
             <Text style={styles.TicketStatusText}>Expires in {getDurationFromNow(item.expireOn)}</Text>
           </View>
           <View style={styles.ArrowWrapper}>

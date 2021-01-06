@@ -18,18 +18,18 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
-  const { getUserTickets, pastTickets, usedPastTickets, expiredPastTickets } = rootStore.UserTicketsStore
+  const { getUserTickets, totalPastRecords, pastTickets, usedPastTickets, expiredPastTickets } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(false)
   const [ticketsdata, setTicketsData] = useState([])
-  const [filter, setFilter] = useState('')
+  const [filter, setFilter] = useState('pastTickets')
 
   /**
    * Will show messages for given key thrown by API call
    * */
   useToaster(ScreenID, rootStore.UserTicketsStore)
 
-  const fetch = async () => {
-    await getUserTickets(ScreenID, 'past', 0, 50)
+  const fetch = async (tab = 'past', offset = 0, limit = 10) => {
+    await getUserTickets(ScreenID, tab, offset, limit)
   }
 
   useEffect(() => {
@@ -64,7 +64,7 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
           filters={['Used', 'Expired']} toggleData={showFilterData}
         />
       </View>
-      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={ticketsdata} tabName = 'Past' fetchData={fetch}/>}
+      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={ticketsdata} tabName = 'past' fetchData={fetch} totalRecords={totalPastRecords}/>}
     </SafeAreaView>
   )
 })

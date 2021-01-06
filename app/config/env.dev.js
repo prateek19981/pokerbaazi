@@ -72,5 +72,5 @@ module.exports = {
   },
 
   // New firebase authentication end point
-  AUTH_URL: 'http://nextgenapi.alphabetabox.com',
+  AUTH_URL: 'https://nextgenapi.alphabetabox.com',
 }
