@@ -49,7 +49,7 @@ export class GetUserTickets implements BaseApiHandler {
         }))
         tournamentList[id] = { name, typeId, type, startDate, expireOn, buyIn, tickets: newTickets }
       }
-      return tournamentList
+      return { tournamentList, totalRecords: response.data.total_records }
     } else {
       const ticketList = []
       response.data.list.map((item) => {
