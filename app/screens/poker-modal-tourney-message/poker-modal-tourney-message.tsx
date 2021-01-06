@@ -89,7 +89,7 @@ export const PokerModalTourneyMessage = memo(
           inOutAnimation={'fade'}
           animationDuration={75}
           animationOffset={-200}
-          style={styles.ModalBackdropContainer}
+          modalStyle={styles.ModalBackdropContainer}
           containerStyle={styles.Modal}
           backdropColor={colors.transparent}
         >

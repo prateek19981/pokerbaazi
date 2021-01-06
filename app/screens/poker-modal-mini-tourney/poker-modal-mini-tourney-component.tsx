@@ -80,7 +80,7 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
             }}
             tabs={[
               { Tab: RankingList, props: { isBounty: tourneyDetails?.isBounty, playerEntriesList } },
-              { Tab: PrizeList, props: { prizeList, winnerList } },
+              { Tab: PrizeList, props: { prizeList, winnerList } }, 
               { Tab: TableList, props: { tableList, onTablePress } },
               { Tab: BlindList, props: { stakeDetails } }
             ]}

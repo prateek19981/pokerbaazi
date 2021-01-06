@@ -91,7 +91,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
   }
 
   const show = (data) => {
-    modalContainerRef.current.setNativeProps({ display: 'flex' })
+    modalContainerRef.current.setNativeProps({ display: 'flex' }) 
     breakModalRef.current.show()
     setData(data)
   }
@@ -117,7 +117,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
         inOutAnimation={'fade'}
         animationDuration={75}
         backdropColor={colors.transparent}
-        style={styles.ModalBackdropContainer}
+        modalStyle={styles.ModalBackdropContainer}
         containerStyle={styles.Modal}
       >
         <View style={styles.TimerContainer} >
