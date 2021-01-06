@@ -128,6 +128,20 @@ const rootNavStateActions = (self) => {
     resetNavState: flow(function* () {
       self.NavigationState = { state: null }
     }),
+    validateNavState: flow(function* () {
+      if (self.NavigationState.state) {
+        let stack
+        if (Device.isExpo) {
+          stack = self.NavigationState.state.routes.find(route => route.name === 'MainStack')
+        } else {
+          stack = self.NavigationState.state
+        }
+        const guestStack = stack?.state?.routeNames?.find(routeName => routeName === 'GuestStack')
+        if ((self.AuthDetails.isLoggedIn && guestStack) || (!self.AuthDetails.isLoggedIn && !guestStack)) {
+          self.NavigationState = { state: null }
+        }
+      }
+    }),
   }
 }
 

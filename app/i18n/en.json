@@ -107,5 +107,10 @@
     "cvvInfoMessage": "The CVV/CVC is used to help validate that a genuine card is being used during a transaction. The credit card company uses those codes to verify that the person making this purchase actually has the credit card in their possession.\nWith a Visa or MasterCard the CVV/CVC is a three-digit security code printed on the back side of the card. On a American Express card, the number is four digits shown on the front of the card.",
     "getMyCarrerStatsFailed": "Unable to fetch my career statistics",
     "kycPendingIncreaseDepositLimitMessage": "Your KYC is pending, please complete your KYC process to increase limits"
+  },
+  "authApi": {
+    "getGameTokenFailed": "Failed to fetch cashier balance",
+    "lobbyConnectionFailed": "Failed to connect to game lobby",
+    "getUserInfoFailed": "Failed to fetch user info"
   }
 }
