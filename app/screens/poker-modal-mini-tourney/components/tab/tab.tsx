@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent as Component, useRef, useState } from 'react'
+import { FunctionComponent as Component, useRef } from 'react'
 import { StyleSheet, Text, TextInput, TextStyle, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { TabsProps } from './tab.props'
 import { colors, fonts } from '@theme'

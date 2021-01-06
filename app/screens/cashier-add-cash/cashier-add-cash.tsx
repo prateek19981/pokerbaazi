@@ -10,6 +10,7 @@ import { colors, Icon } from '@theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
+import { convertNumberToCommasKLC } from '@utils'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -33,6 +34,12 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     isDepositValid,
     updateIsDepositValid,
   } = store.PaymentStore
+
+  const {
+    totalBalance,
+    availableLimit,
+    minimumDeposit
+  } = store.CashierStore
 
   useToaster(ScreenId, store.PaymentStore)
 
@@ -145,19 +152,18 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     )
   }
 
-  const goToOffers = () => {
-    navigation.navigate('CashierOffers')
-  }
+  const goToOffers = () => { navigation.navigate('CashierOffers') }
+  const goToDeopsitLimits = () => { navigation.navigate('ResponsibleGaming') }
 
   const offersAndPromotionsCard = () => {
     return (
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToOffers}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={styles.SpaceBetweenRow}>
+          <View style={styles.SpaceBetweenRow}>
             <OfferIcon style={styles.ButtonIconPosition} />
             <View style={styles.ButtonTextContainer}>
-              <Text style={styles.OtherGreyStaticText}>Offers & Promotions</Text>
-              <Text style={styles.OtherGreySubText}>View latest offers and promotions</Text>
+              <Text style={styles.OtherGreyStaticText}>Offers</Text>
+              <Text style={styles.OtherGreySubText}>Deposit codes & offers</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
@@ -170,14 +176,13 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const responsibleGamingCard = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {
-      }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={goToDeopsitLimits}>
+        <View style={styles.SpaceBetweenRow}>
+          <View style={styles.SpaceBetweenRow}>
             <LockIcon style={styles.CardIconOffset} />
             <View style={styles.ButtonTextContainer}>
-              <Text style={styles.OtherGreyStaticText}>Responsible Gaming</Text>
-              <Text style={styles.OtherGreySubText}>Responsible Gaming</Text>
+              <Text style={styles.OtherGreyStaticText}>Deposit Limits</Text>
+              <Text style={styles.OtherGreySubText}>Set your deposit limits</Text>
             </View>
           </View>
           <View style={styles.ArrowContainer}>
@@ -206,20 +211,21 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
               <Text style={styles.StaticText}>Cash Balance</Text>
             </View>
             <View style={styles.CashBalanceValue}>
-              <Text style={styles.BalanceText}>{'\u20B9'}25,568</Text>
+              <Text style={styles.BalanceText}>
+                {'\u20B9'}{convertNumberToCommasKLC(totalBalance, false, true)}
+              </Text>
             </View>
           </View>
-
           {addCashCardView()}
           <CardView style={[styles.MainCardView, { marginTop: 16, marginBottom: 16 }]}>
             <View style={styles.FirstDetailView}>
               <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
-              <Text style={styles.AmountText}>{'\u20B9'}25</Text>
+              <Text style={styles.AmountText}>{'\u20B9'}{minimumDeposit}</Text>
             </View>
 
             <View style={styles.SecondDetailView}>
               <Text style={styles.OtherGreyStaticText}>Available Limit</Text>
-              <Text style={styles.AmountText}>{'\u20B9'}85,000</Text>
+              <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(availableLimit, false, true)}</Text>
             </View>
             <View style={styles.ThirdDetailView}>
               <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
@@ -227,7 +233,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             </View>
           </CardView>
           {offersAndPromotionsCard()}
-          {/* {responsibleGamingCard()} */}
+          {responsibleGamingCard()}
           <View style={styles.PaddingBottom} />
         </ScrollView>
       </KeyboardAvoidingView>

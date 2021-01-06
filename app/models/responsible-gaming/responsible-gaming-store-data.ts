@@ -1,3 +1,16 @@
+export const transactionLimitValidationErrors = {
+  numberOfTransactions: {
+    dayLowerthanPerTransaction: false,
+    weekLowerthanPerDay: false,
+    monthLowerthanWeek: false
+  },
+  depositLimitAmount: {
+    dayLowerthanPerTransaction: false,
+    weekLowerthanPerDay: false,
+    monthLowerthanWeek: false
+  }
+}
+
 export const ResponsibleGamingStoreData = {
   pokerBreakStore: {
     pokerBreakOptionList: [{ label: '', value: '' }],
@@ -32,18 +45,7 @@ export const ResponsibleGamingStoreData = {
       limitPerWeek: { numberOfTransactions: '', depositLimitAmount: '' },
       limitPerMonth: { numberOfTransactions: '', depositLimitAmount: '' },
     },
-    errors: {
-      numberOfTransactions: {
-        dayLowerthanPerTransaction: false,
-        weekLowerthanPerDay: false,
-        monthLowerthanWeek: false
-      },
-      depositLimitAmount: {
-        dayLowerthanPerTransaction: false,
-        weekLowerthanPerDay: false,
-        monthLowerthanWeek: false
-      }
-    },
+    errors: transactionLimitValidationErrors,
     updatedDate: '',
   },
 }

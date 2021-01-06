@@ -9,6 +9,8 @@ import {
   initFirebase,
 } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import includes from "lodash/includes"
+import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { translate } from '../../i18n'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -101,6 +103,8 @@ const authSessionActions = (self) => ({
 
               yield self.reset(true, false)
 
+              self.rootStore.ToasterStore.addSnackbar(translate("authApi.lobbyConnectionFailed"), SnackbarStatus.ERROR, true, SnackbarDuration)
+
               return false
 
             }
@@ -111,6 +115,7 @@ const authSessionActions = (self) => ({
               self.rootStore.PokerTables.setData(userInfo)
             } catch (error) {
               yield self.reset(true, false)
+              self.rootStore.ToasterStore.addSnackbar(translate("authApi.getUserInfoFailed"), SnackbarStatus.ERROR, true, SnackbarDuration)
               return false
             }
 
@@ -128,6 +133,11 @@ const authSessionActions = (self) => ({
 
           }
 
+          else {
+            self.rootStore.ToasterStore.addSnackbar(translate("authApi.getGameTokenFailed"), SnackbarStatus.ERROR, true, SnackbarDuration)
+            yield self.reset(true, false)
+            return false
+          }
         }
 
         return true

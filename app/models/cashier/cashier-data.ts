@@ -5,4 +5,7 @@ export const CashierData = {
   bonus: 0,
   practiceChips: 0,
   lockedAmount: 0,
+  availableLimit: 0,
+  minimumDeposit: 0,
+  isPracticeChipsClaimed: false
 }

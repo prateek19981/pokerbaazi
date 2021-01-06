@@ -59,17 +59,6 @@ export const HomeCashGamesTablesListModel = types
       const response = yield self.env.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
 
       self.setList(response)
-
-      // const listener = (event, data) => {
-      //   if (event === 'game-cash-game-table-list-response') {
-      //     self.setList(data)
-      //   }
-      // }
-      //
-      // // FIXME: Should rewrite following into emitAsync, so that we don't need to explciitly unsubscribe.
-      // self.env.lobbyConnector.on('mobx', listener)
-      // return () => self.env.lobbyConnector.removeListener('mobx', listener)
-
     })
 
   }))

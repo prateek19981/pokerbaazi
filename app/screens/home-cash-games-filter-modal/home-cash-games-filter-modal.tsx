@@ -5,9 +5,7 @@ import { CheckBox, Header } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
-// import toLower from 'lodash/toLower'
 
-import { RangeSlider } from '../../components/range-slider/range-slider'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
@@ -27,7 +25,6 @@ const _filterOptions = [
   'Sort By',
   'Blinds',
   'Game Type',
-  // 'Buy In', // PB-1469
 ]
 
 export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModalProps> = observer(props => {
@@ -81,16 +78,6 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
           newForm = {
             ...prevForm,
             sortBy: value,
-          }
-          break
-        case 'buyInRange':
-          newForm = {
-            ...prevForm,
-            buyInRange: {
-              ...prevForm.buyInRange,
-              minBuyIn: value.minimum,
-              maxBuyIn: value.maximum,
-            },
           }
           break
         default:
@@ -198,39 +185,6 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
     )
   }
 
-  const renderForthFilterSection = () => {
-    return (
-      <View style={styles.BuyInFilterContainer}>
-        <View style={styles.BuyInValuesContainer}>
-          <Text style={styles.BuyInTitle}>Buy In</Text>
-          <Text style={styles.BuyInRange}>
-            {convertNumberToCommasKLC(form.buyInRange.minBuyIn, true, false, true)} - {convertNumberToCommasKLC(form.buyInRange.maxBuyIn, true, false, true)}
-          </Text>
-        </View>
-        <View style={styles.SliderContainer}>
-          <View style={styles.SliderContentContainer}>
-            <Text style={styles.BuyInLabel}>Min BuyIn</Text>
-            <RangeSlider
-              horizontal={false}
-              type={'range'}
-              sliderMin={filter.buyInRange.minBuyIn}
-              sliderMax={filter.buyInRange.maxBuyIn}
-              valueMin={form.buyInRange.minBuyIn}
-              valueMax={form.buyInRange.maxBuyIn}
-              handleSize={20}
-              barWidth={10}
-              containerStyle={styles.Slider}
-              onSelectedRangeChange={onSelectedRangeChange}
-              debounceDelay={0}
-            />
-            <Text style={styles.BuyInLabel}>Max BuyIn</Text>
-          </View>
-        </View>
-        <View style={styles.EmptyContainer} />
-      </View>
-    )
-  }
-
   const sections = [
     {
       render: renderFirstFilterSection,
@@ -243,11 +197,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
     {
       render: renderThirdFilterSection,
       modelKey: 'gameType',
-    },
-    {
-      render: renderForthFilterSection,
-      modelKey: 'buyIn',
-    },
+    }
   ]
 
   const renderFilter = () => {
@@ -346,8 +296,6 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
                   <Animated.Text style={styles.SelectedFilterValue}>
                     {index === 0 && form.sortBy}
                     {(index === 1 || index === 2) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
-                    {index === 3 &&
-                    convertNumberToCommasKLC(form.buyInRange.minBuyIn, true, false, true) + ' - ' + convertNumberToCommasKLC(form.buyInRange.maxBuyIn, true, false, true)}
                   </Animated.Text>
                 </TouchableOpacity>
               )

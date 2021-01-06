@@ -51,6 +51,7 @@ import UserNotificationsModel from '../user-notifications/user-notifications'
 import { UserNotificationsData } from '../user-notifications/user-notifications-data'
 import UserTicketsStore from '../user-tickets/user-tickets'
 import TicketsData from '../user-tickets/user-tickets-data-store/user-tickets-data-store'
+import { MyCareerModel, MyCareerData } from '../my-career'
 
 const rootStoreProps = {
   BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
@@ -84,6 +85,7 @@ const rootStoreProps = {
   ChangePasswordStore: types.optional(ChangePasswordModel, ChangePasswordData),
   UserNotificationsStore: types.optional(UserNotificationsModel, UserNotificationsData),
   UserTicketsStore: types.optional(UserTicketsStore, TicketsData),
+  MyCareerStore: types.optional(MyCareerModel, MyCareerData)
 }
 
 const rootStoreVolatileProps = (self) => ({
@@ -125,6 +127,20 @@ const rootNavStateActions = (self) => {
     },
     resetNavState: flow(function* () {
       self.NavigationState = { state: null }
+    }),
+    validateNavState: flow(function* () {
+      if (self.NavigationState.state) {
+        let stack
+        if (Device.isExpo) {
+          stack = self.NavigationState.state.routes.find(route => route.name === 'MainStack')
+        } else {
+          stack = self.NavigationState.state
+        }
+        const guestStack = stack?.state?.routeNames?.find(routeName => routeName === 'GuestStack')
+        if ((self.AuthDetails.isLoggedIn && guestStack) || (!self.AuthDetails.isLoggedIn && !guestStack)) {
+          self.NavigationState = { state: null }
+        }
+      }
     }),
   }
 }

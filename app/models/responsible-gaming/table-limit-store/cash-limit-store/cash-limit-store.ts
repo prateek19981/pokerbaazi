@@ -46,11 +46,10 @@ const CashLimitStore = types
       self.updatedDate = updatedDate
     }
 
-    const getFilteredOptionsList = () => {
+    const getFilteredOptionsList = (isKYCApproved: boolean) => {
       const defaultIndex = self.cashLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
       return self.cashLimitOptionList.filter(({ label, value }, index) => {
-        // added 1 because we need to show only next option that user can update
-        return index <= defaultIndex + 1 || defaultIndex === -1
+        return isKYCApproved || (!isKYCApproved && index <= defaultIndex)
       })
     }
 

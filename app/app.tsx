@@ -93,10 +93,12 @@ const App: React.FunctionComponent = observer(() => {
     // If we reopen/reload the app and the
     // session is no longer valid, we reset
     // user session.
-    else if (!await rootStore.AuthDetails.check(true)) {
+    if (!await rootStore.AuthDetails.check(true)) {
       if (prevIsLoggedIn !== isLoggedIn)
         await appResetSession()
     }
+
+    await rootStore.validateNavState()
 
   }
 

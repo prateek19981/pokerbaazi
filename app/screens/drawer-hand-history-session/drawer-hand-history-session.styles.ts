@@ -6,6 +6,10 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  ActivityIndicator: {
+    marginVertical: 20
+  } as ViewStyle,
+
   FlatListConatiner: {
     paddingBottom: 20
   } as ViewStyle,

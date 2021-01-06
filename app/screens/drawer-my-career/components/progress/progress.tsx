@@ -5,10 +5,7 @@ import { styles } from './progress.styles'
 import { colors } from '@theme'
 
 export const CircleProgress = (props) => {
-  const { VPIPProgressColor, PFRProgressColor, children } = props
-  const pfr = 0.4
-  const vpip = 0.20
-  const start = -75 + (pfr * 1.5)
+  const { VPIPProgressColor, PFRProgressColor, vpip, pfr, children } = props
   return (
     <View>
       <ProgressCircle
@@ -16,7 +13,7 @@ export const CircleProgress = (props) => {
         endAngle={Math.PI * 0.75}
         strokeWidth={7}
         style={styles.CicleProgressContainer}
-        progress={pfr}
+        progress={vpip / 100}
         progressColor={PFRProgressColor}
         cornerRadius={0}
       >
@@ -24,11 +21,11 @@ export const CircleProgress = (props) => {
       </ProgressCircle>
       <View style={StyleSheet.absoluteFill}>
         <ProgressCircle
-          startAngle={Math.PI * start}
+          startAngle={Math.PI * -0.75}
           endAngle={Math.PI * 0.75}
           strokeWidth={7}
           style={styles.CicleProgressContainer}
-          progress={vpip}
+          progress={pfr / 100}
           progressColor={VPIPProgressColor}
           backgroundColor={'transparent'}
           cornerRadius={0}
@@ -45,19 +42,18 @@ export const StackedProgress = (props) => {
     WSDProgressColor,
     WTSDProgress,
     WSDProgress,
-    inactiveProgress,
     style
   } = props
   const data = [
     {
       WTSD: WTSDProgress,
       WSD: WSDProgress,
-      total: inactiveProgress
+      inactive: 100 - WTSDProgress
     }
   ]
 
   const colors = [WTSDProgressColor, WSDProgressColor, inactiveProgressColor]
-  const keys = ['WTSD', 'WSD', 'total']
+  const keys = ['WTSD', 'WSD', 'inactive']
 
   return (
     <StackedBarChart
@@ -76,18 +72,17 @@ export const HorizontalPropgress = (props) => {
     inactiveProgressColor,
     progressColor,
     progress,
-    inactiveProgress,
     style
   } = props
   const data = [
     {
       progress: progress,
-      total: inactiveProgress
+      inactive: (100 - progress)
     }
   ]
 
   const colors = [progressColor, inactiveProgressColor]
-  const keys = ['progress', 'total']
+  const keys = ['progress', 'inactive']
 
   return (
     <StackedBarChart

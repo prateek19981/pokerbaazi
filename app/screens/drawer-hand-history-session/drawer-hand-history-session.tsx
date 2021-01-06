@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
-import { FlatList, Image, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
 import { CardView, IconCard, ScreenHeader, OverlapCardHolder, useToaster, LoadProgress } from '@components'
 import { styles } from './drawer-hand-history-session.styles'
@@ -150,7 +150,18 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
             renderItem={renderItem}
             keyExtractor={(item, index) => `${index}`}
             onEndReached={onEndReached}
-            onEndReachedThreshold={0.1}
+            onEndReachedThreshold={0.2}
+            ListFooterComponent={
+              isHandSessionHistoryAppending
+                ? (
+                  <ActivityIndicator
+                    style={styles.ActivityIndicator}
+                    hidesWhenStopped={true}
+                    color={colors.palette.blue04}
+                    size="large"
+                  />)
+                : null
+            }
           />
         </>
       )}

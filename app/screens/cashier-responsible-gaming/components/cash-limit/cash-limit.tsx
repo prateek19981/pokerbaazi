@@ -21,8 +21,10 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(props => {
     getFilteredOptionsList,
     isLoading
   } = cashLimitStore
+  const { kycRemainingStep } = rootStore.UserStore
+
   useToaster(ScreenID, rootStore.ResponsibleGamingStore.tableLimitStore.cashLimitStore)
-  const cashLimitOptionList = getFilteredOptionsList()
+  const cashLimitOptionList = getFilteredOptionsList(!kycRemainingStep)
 
   const items = cashLimitOptionList.map(({ label, value }, index) => ({ label, value }))
 

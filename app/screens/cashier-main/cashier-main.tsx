@@ -39,6 +39,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     showDialog,
     isClaimingPracticeChips,
     claimPracticeChips,
+    isPracticeChipsClaimed
   } = store.CashierStore
   const authDetails = store.AuthDetails
 
@@ -85,6 +86,16 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       DialogStateEnum.NONE,
       'accountApi.rewardsPointsInfoHaeder',
       'accountApi.rewardsPointsInfoMessage',
+    )
+  }
+
+  const openLockedAmountModal = () => {
+    showDialog(
+      ScreenID,
+      DialogStateEnum.NONE,
+      'accountApi.lockedAmountInfoHeader',
+      'accountApi.lockedAmountInfoMessage',
+      'accountApi.lockedAmountInfoNote'
     )
   }
 
@@ -175,16 +186,10 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
-                <Image
-                  style={styles.BuyInIcon}
-                  source={cashGamesBuyInIcon}
-                />
+                <Image style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
                 <Text style={styles.ContentText}>Withdrawable</Text>
                 <TouchableOpacity onPress={openWithdrawableModal}>
-                  <Image
-                    style={styles.InfoIcon}
-                    source={info}
-                  />
+                  <Image style={styles.InfoIcon} source={info} />
                 </TouchableOpacity>
                 {!!kycRemainingStep && (
                   <TouchableOpacity
@@ -192,9 +197,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                     activeOpacity={BUTTON_ACTIVE_OPACITY}
                     style={styles.VerifyButton}
                   >
-                    <Text style={styles.VerifyNowText}>
-                      VERIFY NOW
-                    </Text>
+                    <Text style={styles.VerifyNowText}>VERIFY NOW</Text>
                   </TouchableOpacity>
                 )}
               </View>
@@ -294,6 +297,24 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     )
   }
 
+  const balancesField = ({ title, infoButtonText, value, isRealMoney, onInfoIconPress, onFieldAction, isGreyedOutAction = false }) => {
+    return (
+      <View style={styles.BalnceFieldWrapper}>
+        <View style={styles.LeftColumn}>
+          <Image style={styles.ChipIcon} source={chip} />
+          <Text style={styles.ContentText}>{title}</Text>
+          <TouchableOpacity onPress={onInfoIconPress}>
+            <Image style={styles.InfoIcon} source={info} />
+          </TouchableOpacity>
+          <InfoButton style={isGreyedOutAction && styles.GreyedOutButton} onPress={onFieldAction} label={infoButtonText} />
+        </View>
+        <Text style={styles.AmountText}>
+          {isRealMoney ? '\u20B9' : ''}{convertNumberToCommasKLC(value, false, true)}
+        </Text>
+      </View>
+    )
+  }
+
   const otherBalancesCard = () => {
     const { CashierStore } = store
     return (
@@ -303,63 +324,32 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
             <Text style={styles.StaticText}>Other Balances</Text>
           </View>
         </View>
-        <CardView style={styles.CardView}>
-          <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
-            <View style={styles.CardViewContent}>
-              <TouchableOpacity onPress={openPracticeChipsModal} style={styles.LeftColumn}>
-                <Image
-                  style={styles.ChipIcon}
-                  source={chip}
-                />
-                <Text style={styles.ContentText}>Practice Chips</Text>
-                <Image
-                  style={styles.InfoIcon}
-                  source={info}
-                />
-                <InfoButton onPress={onClaimPracticeChips} label={'CLAIM'} />
-              </TouchableOpacity>
-              <View>
-                <Text style={styles.AmountText}>{convertNumberToCommasKLC(CashierStore.practiceChips, false, true)}</Text>
-              </View>
-            </View>
-          </View>
-          <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
-            <View style={styles.CardViewContent}>
-              <TouchableOpacity onPress={openRewardPointsModal} style={styles.LeftColumn}>
-                <Image
-                  style={styles.ChipIcon}
-                  source={chip}
-                />
-                <Text style={styles.ContentText}>Reward Points</Text>
-                <Image
-                  style={styles.InfoIcon}
-                  source={info}
-                />
-                <InfoButton onPress={() => {}} label={'STORE'} />
-              </TouchableOpacity>
-              <View>
-                <Text style={styles.AmountText}>{convertNumberToCommasKLC(CashierStore.rewardPoints, false, true)}</Text>
-              </View>
-            </View>
-          </View>
-          <View style={styles.CardViewContentContainer}>
-            <View style={styles.CardViewContent}>
-              <TouchableOpacity onPress={() => { navigation.navigate('LockedAmountDetail') }} style={styles.LeftColumn}>
-                <Image
-                  style={styles.ChipIcon}
-                  source={chip}
-                />
-                <Text style={styles.ContentText}>Locked Amount</Text>
-                <Image
-                  style={styles.InfoIcon}
-                  source={info}
-                />
-              </TouchableOpacity>
-              <View>
-                <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.lockedAmount, false, true)}</Text>
-              </View>
-            </View>
-          </View>
+        <CardView style={styles.OtherBalanceCardView}>
+          {balancesField({
+            title: "Practice Chips",
+            infoButtonText: 'CLAIM',
+            value: CashierStore.practiceChips,
+            isRealMoney: false,
+            onInfoIconPress: openPracticeChipsModal,
+            onFieldAction: onClaimPracticeChips,
+            isGreyedOutAction: isPracticeChipsClaimed
+          })}
+          {balancesField({
+            title: "Reward Points",
+            infoButtonText: 'STORE',
+            value: CashierStore.rewardPoints,
+            isRealMoney: false,
+            onInfoIconPress: openRewardPointsModal,
+            onFieldAction: () => {}
+          })}
+          {balancesField({
+            title: "Locked Amount",
+            infoButtonText: 'DETAIL',
+            value: CashierStore.lockedAmount,
+            isRealMoney: true,
+            onInfoIconPress: openLockedAmountModal,
+            onFieldAction: () => { navigation.navigate('LockedAmountDetail') }
+          })}
         </CardView>
       </>
     )
@@ -458,10 +448,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           {/* {commissionBalanceCard()} */}
           {otherBalancesCard()}
           <View style={styles.CardsContainer}>
-            <View style={styles.CashBalanceHeader}>
-              <View style={styles.CashBalanceTitle}>
-                <Text style={styles.StaticText}>Others</Text>
-              </View>
+            <View style={[styles.CashBalanceTitle, styles.OthersTitleWrapper]}>
+              <Text style={styles.StaticText}>Others</Text>
             </View>
             {myTransactionsCard()}
             {offersAndPromotionsCard()}

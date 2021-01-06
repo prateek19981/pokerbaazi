@@ -3,7 +3,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOp
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-card.styles'
-import { BetterInput, CardView, ScreenHeader } from '@components'
+import { BetterInput, CardView, ScreenHeader, useToaster } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import Lock from './assets/lock.svg'
@@ -11,9 +11,12 @@ import InfoIcon from './assets/info.svg'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { types } from 'mobx-state-tree'
+import { DialogStateEnum } from '../../models/constants'
 
 const ACTIVE_BUTTON_OPACITY = 0.6
-const MAX_CARD_NUMBER_LENGTH = 16
+const MAX_CARD_NUMBER_LENGTH = 19
+
+const ScreenId = 'Cashier.AddCard'
 
 const REGEX = {
   CVV: /^[0-9]{3,4}$/,
@@ -32,7 +35,9 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
   const [errorMsgForCardNumber, setErrorMsgForCardNumber] = useState('')
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
-  const { addNewCard, updateNewCardStatus, updateSelectedCardCVV, amount } = rootStore.PaymentStore
+  const { addNewCard, updateNewCardStatus, updateSelectedCardCVV, amount, showDialog } = rootStore.PaymentStore
+
+  useToaster(ScreenId, rootStore.PaymentStore)
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -100,6 +105,15 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     setErrorMsgForCVV('')
   }
 
+  const openCvvInfoDialog = () => {
+    showDialog(
+      ScreenId,
+      DialogStateEnum.NONE,
+      'accountApi.cvvInfoHeader',
+      'accountApi.cvvInfoMessage'
+    )
+  }
+
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add Card'} />
@@ -148,7 +162,11 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
                   value={cvv}
                   returnKeyType={'done'}
                   isError={errorMsgForCVV}
-                  rightIcon={<InfoIcon height={14} width={14}/>}
+                  rightIcon={
+                    <TouchableOpacity onPress={openCvvInfoDialog}>
+                      <InfoIcon height={14} width={14}/>
+                    </TouchableOpacity>
+                  }
                   errorText={errorMsgForCVV}
                   onChangeText={handleCVVChanges}
                   autoFocus={false}
