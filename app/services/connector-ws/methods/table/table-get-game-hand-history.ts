@@ -1,5 +1,4 @@
 import { TableConnector } from '../../connector'
-import { types } from 'mobx-state-tree'
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'

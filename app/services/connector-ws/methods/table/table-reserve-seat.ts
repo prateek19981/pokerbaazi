@@ -4,10 +4,10 @@ let peviousReserveSeatTimer = -1
 
 function processUserAutoReserveCancellation(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { seatId: null, state: null, timestamp: 0 }
+  const result = { seatId: null, status: null, timestamp: 0 }
 
   result.seatId = this.parseInt(source.tableIndex)
-  result.state = 'none'
+  result.status = 'none'
   result.timestamp = source.timestamp
 
   this.fireAnimationEvent('table-player-image-status', result)
@@ -19,7 +19,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
-  const result: any = { seatId: null, state: null, timestamp: 0 }
+  const result = { seatId: null, status: null, timestamp: 0 }
   const gameState: any = { }
 
   result.seatId = this.parseInt(source.tableIndex)

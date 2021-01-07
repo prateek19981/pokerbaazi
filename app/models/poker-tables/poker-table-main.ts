@@ -241,7 +241,7 @@ const pokerTableMainViews = (self) => ({
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
   },
 
-  get isShowStackInBB() {
+  get isShowRoundedChipStack() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showRoundedChipStack].isSelected
   },
@@ -262,12 +262,12 @@ const pokerTableMainViews = (self) => ({
         return convertNumberToCommasKLC(
           Math.round(balance / bigBlind),
           false,
-          self.isShowStackInBB,
+          self.isShowRoundedChipStack,
           false
         ) + 'BB'
 
       } else {
-        return convertNumberToCommasKLC(balance, false, self.isShowStackInBB, false)
+        return convertNumberToCommasKLC(balance, false, self.isShowRoundedChipStack, false)
       }
     } else {
       return '0'
@@ -275,7 +275,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   getFormattedAmount(amount: number) {
-    return convertNumberToCommasKLC(amount, false, self.isShowStackInBB, false)
+    return convertNumberToCommasKLC(amount)
   }
 
 })

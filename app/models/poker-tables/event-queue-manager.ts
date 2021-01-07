@@ -17,11 +17,14 @@ export class EventQueueManager {
   }
 
   addEventToQueue = (type: string, params?: any) => {
+    // Remove previous spinner show and hide event because only latest spinner will be required
+    if (type === 'table-spinner-timing-show' || type === 'table-spinner-timing-hide') {
+      const showIndex = this.eventQueue.findIndex(event => event.type === 'table-spinner-timing-show')
+      const hideIndex = this.eventQueue.findIndex(event => event.type === 'table-spinner-timing-hide')
 
-    // Remove previous spinner animation event because only latest spinner will be required
-    if (type === 'table-spinner-timing-show') {
-      const index = this.eventQueue.findIndex(event => event.type === 'table-spinner-timing-show')
-      this.eventQueue.splice(index, 1)
+      if (showIndex >= 0) this.eventQueue.splice(showIndex, 1)
+      if (hideIndex >= 0) this.eventQueue.splice(hideIndex, 1)
+
     }
     this.eventQueue.push({ type, params })
   }

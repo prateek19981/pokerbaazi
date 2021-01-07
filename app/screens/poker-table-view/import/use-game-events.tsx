@@ -13,7 +13,6 @@ export const useGameEvents = (table, points, blocks) => {
   const play = useCallback(async (sound: string) => {
     try {
       if (table.isAudible && !store.isAppMinimized) {
-        // console.log('Playing sound: ', table.id, sound, table.isAudible)
         await AudioPlayer.playSound(sound)
       }
     } catch (err) {
@@ -38,7 +37,7 @@ export const useGameEvents = (table, points, blocks) => {
     })
 
     blocks.playerBadge.current && blocks.playerBadge.current.balance(usersBalance)
-  }, [store.PokerTables.isBBSelected, store.PokerTables.isShowStackInBB, table.gameBigBlind])
+  }, [store.PokerTables.isBBSelected, store.PokerTables.isShowRoundedChipStack, table.gameBigBlind])
 
   const handleMain = useCallback((type, params) => {
 
@@ -78,7 +77,7 @@ export const useGameEvents = (table, points, blocks) => {
       if (table.isTourney || params.userSeated) {
         seatsArray.forEach((_, index) => {
           // In tourneys empty seats will always have empty icon
-          if (params.userSeats.findIndex(user => user.seatId !== index) >= 0) {
+          if (params.userSeats.findIndex(user => user.seatId === index) < 0) {
             blocks.playerImage.current.status(null, index, 'empty')
           }
         })
@@ -131,10 +130,12 @@ export const useGameEvents = (table, points, blocks) => {
     else if (type === 'table-player-image-show') {
       blocks.playerImage.current.show(time, params.joinSeat)
 
+      blocks.playerImage.current.status(time, params.joinSeat.seatId, 'none')
+
       if (params.userSeated && !table.isTourney) {
         seatsArray.forEach((_, index) => {
-          if (index !== params.joinSeat.seatId && table.userSeats.findIndex(user => user.seatId !== index) >= 0) {
-            blocks.playerImage.current.status(time, index, 'empty')
+          if (index !== params.joinSeat.seatId && table.userSeats.findIndex(user => user.seatId === index) < 0) {
+            blocks.playerImage.current.status(null, index, 'empty')
           }
         })
       }
@@ -147,6 +148,8 @@ export const useGameEvents = (table, points, blocks) => {
         // and this event applies only to users which are in the game.
         const user = table.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
         !user && blocks.playerImage.current.status(time, params.seatId, params.status)
+      } else if (params.status === 'none' && table.userSeated) {
+        blocks.playerImage.current.status(time, params.seatId, 'empty')
       } else {
         blocks.playerImage.current.status(time, params.seatId, params.status)
       }
@@ -157,7 +160,7 @@ export const useGameEvents = (table, points, blocks) => {
 
       if (params.userWasSeated && !table.isTourney) {
         seatsArray.forEach((_, index) => {
-          if (!(table.userSeats.findIndex(user => user.seatId === index) >= 0)) {
+          if (table.userSeats.findIndex(user => user.seatId === index) < 0) {
             blocks.playerImage.current.status(time, index, 'none')
           }
         })
@@ -239,7 +242,7 @@ export const useGameEvents = (table, points, blocks) => {
     else if (type === 'table-move-chips-update-pot-amounts') {
       const pots = [...params.gamePots].map(pot => store.PokerTables.getFormattedAmount(pot))
 
-      blocks.moveChips.current.updatePotsAmounts(time, params.gamePots)
+      blocks.moveChips.current.updatePotsAmounts(time, pots)
     }
 
     else if (type === 'table-move-chips-update-total-pot-amount') {

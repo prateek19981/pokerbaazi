@@ -6,14 +6,14 @@ function processPlayerStateChange(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
-  const result: any = { seatId: null, state: null, timestamp: 0 }
+  const result: any = { }
 
   result.seatId = this.parseInt(source.tableIndex)
   const isCurrentUser = this.parseInt(source.userId) === session.USER_ID
 
   if (this.parseInt(source.status) === 2) {
 
-    result.state = 'disconnected'
+    result.status = 'disconnected'
     result.timestamp = source.timestamp
 
     // Data event
@@ -26,7 +26,7 @@ function processPlayerStateChange(this: TableConnector, response: any) {
   } else {
     if (this.parseInt(source.status) === 3) {
 
-      result.state = 'sitOut'
+      result.status = 'sitOut'
 
       if (isCurrentUser) {
         result.isSitOut = true
@@ -34,14 +34,15 @@ function processPlayerStateChange(this: TableConnector, response: any) {
       }
 
     } else {
-      result.state = 'none'
+      result.status = 'none'
     }
 
     result.timestamp = source.timestamp
+
+    // Data event
     this.fireDataEvent('table-user-sit-out', result)
 
     // Animation events
-
     this.fireAnimationEvent('table-player-image-status', result)
     this.fireAnimationEvent('table-player-badge-status', result)
 
