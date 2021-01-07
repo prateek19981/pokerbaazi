@@ -8,7 +8,7 @@ import { Device } from '@utils'
 
 import { styles } from './poker-modal-menu.styles'
 import { IconAvatar } from '../../components'
-import {  Divider , CheckBox} from 'react-native-elements'
+import { Divider, CheckBox } from 'react-native-elements'
 import { colors, Icon } from '@theme'
 
 const userLevel = require('./assets/user-level.png')
@@ -78,7 +78,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     }
   }]).current
 
-
   const updateActiveItems = index => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
@@ -138,7 +137,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     await table.c.reBuyAvailability(table.userSeatId)
   }
 
-
   const exitTableHandler = async () => {
     store.PokerTables.activeTable.setExitInProgress(true)
     store.PokerTables.setShowPokerMenu(false)
@@ -164,7 +162,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const updateStepAwayData = async (type: number, sitOut: boolean) => {
     await table.c.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
   }
-``
+
   useEffect(() => {
     if (userSeated && isTourney) {
       if (gameAutoReBuyAllowed) {
@@ -247,20 +245,20 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
         {userSeated ? (
           <>
-            <TouchableOpacity onPress={() => { updateStepAwayData(1, !sitOutOptions["sitOutNextHand"]) }} style={styles.DrawerRowContainer} activeOpacity={0.6}>
+            <TouchableOpacity onPress={() => updateStepAwayData(1, !sitOutOptions["sitOutNextHand"]) } style={styles.DrawerRowContainer} activeOpacity={0.6}>
               <View style={styles.RightRowContainer}>
                 <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
                 <Text style={styles.MenuItemText}>Sitout Next Hand</Text>
               </View>
               <View style={styles.LeftRowContainer}>
-              <CheckBox
+                <CheckBox
                   checkedIcon={<Icon name={'tick'} size={20} color={colors.palette.blue2F} />}
                   uncheckedIcon={<Icon name={'tick'} size={20} color={colors.palette.grey57} />}
                   checked={sitOutOptions["sitOutNextHand"]}
                   containerStyle={styles.CheckBoxContainerStyle}
                   title={null}
-                  />
-                </View>
+                />
+              </View>
             </TouchableOpacity>
           </>
         ) : null}
