@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '../../utils/device'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -82,7 +83,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NoNotificationContainer: {
-    padding: 10,
-    justifyContent: 'center'
-  } as ViewStyle
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: Device.screenWidth,
+    position: 'absolute'
+  } as ViewStyle,
+
 })
