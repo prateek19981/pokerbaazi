@@ -1,3 +1,4 @@
+import { Platform } from 'react-native'
 import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
 import { isEqualWith } from 'lodash'
@@ -132,7 +133,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
             `${ED.modelName} `,
             `${ED.manufacturer} `,
             `${ED.brand} (`,
-            `${ED.osName} `,
+            `${Platform.OS} `,
             `${ED.osVersion}; Build/`,
             `${ED.osBuildId};)`,
         ]

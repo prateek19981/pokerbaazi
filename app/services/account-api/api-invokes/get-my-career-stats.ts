@@ -64,4 +64,3 @@ export class MyCareerStats implements BaseApiHandler {
     // return { kind, msg: response.data && response.data.remaining_steps }
   }
 }
-
