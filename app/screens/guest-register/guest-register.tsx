@@ -13,6 +13,7 @@ import { Button } from 'react-native-elements'
 export interface GuestRegisterProps {
 }
 
+const CODE_LENGTH = { min: 8, max: 16 }
 const buttonActiveOpacity = 0.6
 const maxLengthMobNumber = 10
 
@@ -20,15 +21,16 @@ const registrationConstraints = {
   mobile: {
     presence: true,
     length: {
-      minimum: 10,
-      maximum: 10,
+      minimum: maxLengthMobNumber,
+      maximum: maxLengthMobNumber,
       message: '^Invalid mobile length',
     },
   },
   username: {
     presence: true,
     length: {
-      minimum: 3,
+      minimum: CODE_LENGTH.min,
+      maximum: CODE_LENGTH.max,
       message: '^Invalid username length',
     },
   },
@@ -147,6 +149,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
                 onChangeText={handleUsernameChanges}
                 onSubmitEditing={() => {
                 }}
+                maxLength={CODE_LENGTH.max}
               />
             </View>
             <View style={styles.RegistrationButton}>

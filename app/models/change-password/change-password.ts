@@ -24,7 +24,8 @@ const ChangePasswordStore = types
   })
   .volatile(() => ({
     isLoading: false,
-    isStatusLoading: false
+    isStatusLoading: false,
+    ispasswordUpdated: false
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
@@ -34,11 +35,8 @@ const ChangePasswordStore = types
     const hideDialog = (screenId: string) => {
       self.dialogs.delete(screenId)
     }
-    const updatePasswordStatus = (status) => {
-      self.passwordStatus = status
-    }
-    const updatePassword = (result) => {
-      // self.withdrawableAmount = balances.real.withdrawable
+    const setIsPasswordUpdated = (status: boolean) => {
+      self.ispasswordUpdated = status
     }
     const getPasswordStatus = flow(function* (screenId: string) {
       try {
@@ -47,6 +45,7 @@ const ChangePasswordStore = types
         self.isStatusLoading = false
         self.passwordStatus = resData.msg.data.status
       } catch (error) {
+        console.log("error", error)
         self.isStatusLoading = false
         self.snackbars.put({
           id: screenId,
@@ -69,7 +68,9 @@ const ChangePasswordStore = types
           'branch_fingerprint_id': 'fdkfhdkfdkhfkdhfdhfkdf',
         }
         const data = yield Api.changePassword(reqParams)
+        console.log("Data in success", data)
         self.isLoading = false
+        self.ispasswordUpdated = true
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.SUCCESS,
@@ -118,6 +119,6 @@ const ChangePasswordStore = types
       self.snackbars.delete(id)
     }
 
-    return { changePassword, getPasswordStatus, clearRequests, removeRequest, showDialog, hideDialog }
+    return { changePassword, getPasswordStatus, clearRequests, removeRequest, showDialog, hideDialog, setIsPasswordUpdated }
   })
 export default ChangePasswordStore

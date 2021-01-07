@@ -83,6 +83,6 @@ export const API_CONFIG = {
 
 export const API_ENDPOINTS = {
   // PB_API_ENDPOINT: 'http://newdevapi.alphabetabox.com//v2.0.0',
-  PB_API_ENDPOINT: 'http://newqaapi.alphabetabox.com/v2.0.0',
+  PB_API_ENDPOINT: 'https://newqaapi.alphabetabox.com/v2.0.0',
   MOCK_API_ENDPOINT: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 }
