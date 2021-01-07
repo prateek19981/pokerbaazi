@@ -85,7 +85,7 @@ export const PokerModalSettingsComponent = memo(
       return selectedItem.value
     }
 
-    useEffect(() => {
+    const handleTableSetting = useRef(() => {
       if (tableSettings) {
         if (tableSettings.settingOptions) {
           tableSettings.settingOptions.forEach((ele, index) => {
@@ -125,7 +125,7 @@ export const PokerModalSettingsComponent = memo(
           })
         })
       }
-    }, [tableSettings])
+    }).current
 
     const saveModalSettings = async () => {
       const tableSettings = { settingOptions, preFlop: preFlopList.current, postFlop: postFlopList.current }
@@ -161,6 +161,7 @@ export const PokerModalSettingsComponent = memo(
           store.PokerTables.setShowTableSettings(false)
         }}
         showHeader={false}
+        onModalOpening={handleTableSetting}
         animationOffset={-300}
         containerStyle={styles.Modal}
       >

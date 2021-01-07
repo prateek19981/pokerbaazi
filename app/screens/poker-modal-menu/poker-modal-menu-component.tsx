@@ -8,19 +8,11 @@ import { Device } from '@utils'
 
 import { styles } from './poker-modal-menu.styles'
 import { IconAvatar } from '../../components'
-import { CheckBox, Divider } from 'react-native-elements'
+import {  Divider , CheckBox} from 'react-native-elements'
 import { colors, Icon } from '@theme'
 
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
-
-const InitialStepAwayItems = {
-  sitOutNextHand: { title: 'Sitout Next Hand', type: 1 },
-  sitOutNextBB: { title: 'Sitout Next BB', type: 5 },
-  sitOutCash: { title: 'Sitout Cash Tables', type: 2 },
-  sitOutTourney: { title: 'Sitout Tourney Tables', type: 3 },
-  sitOutAll: { title: 'Sitout All Tables', type: 4 },
-}
 
 interface PokerModalMenuComponentProps {}
 
@@ -32,10 +24,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const authDetails = store.AuthDetails
   const table = store.PokerTables.activeTable
   const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
-
-  const [isShowDropDown, triggerDropDown] = useState(false)
   const [itemsList, setActiveItems] = useState([])
-  const [stepAwayItems, setStepAwayItems] = useState(InitialStepAwayItems)
 
   const {
     userSeated,
@@ -89,9 +78,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     }
   }]).current
 
-  useEffect(() => {
-    !isMenuOpen && isShowDropDown && triggerDropDown(false)
-  }, [isMenuOpen])
 
   const updateActiveItems = index => {
     const copyList = [...itemsList]
@@ -152,9 +138,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     await table.c.reBuyAvailability(table.userSeatId)
   }
 
-  const updateStepAwayData = async (type: number, sitOut: boolean) => {
-    await table.c.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
-  }
 
   const exitTableHandler = async () => {
     store.PokerTables.activeTable.setExitInProgress(true)
@@ -178,6 +161,10 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
   const toggleStraddle = () => table.toggleStraddle()
 
+  const updateStepAwayData = async (type: number, sitOut: boolean) => {
+    await table.c.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
+  }
+``
   useEffect(() => {
     if (userSeated && isTourney) {
       if (gameAutoReBuyAllowed) {
@@ -260,46 +247,21 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
         {userSeated ? (
           <>
-            <TouchableOpacity onPress={() => triggerDropDown(!isShowDropDown)} style={styles.DrawerRowContainer} activeOpacity={0.6}>
+            <TouchableOpacity onPress={() => { updateStepAwayData(1, !sitOutOptions["sitOutNextHand"]) }} style={styles.DrawerRowContainer} activeOpacity={0.6}>
               <View style={styles.RightRowContainer}>
                 <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
-                <Text style={styles.MenuItemText}>Step Away</Text>
+                <Text style={styles.MenuItemText}>Sitout Next Hand</Text>
               </View>
               <View style={styles.LeftRowContainer}>
-                {!isShowDropDown ? (
-                  <Icon name={'lobby-drawer-arrow'} size={12} style={styles.SitOutArrow} />
-                ) : (
-                  <Icon name={'table-arrow-down'} size={12} style={styles.SitOutArrow} />
-                )}
-              </View>
+              <CheckBox
+                  checkedIcon={<Icon name={'tick'} size={20} color={colors.palette.blue2F} />}
+                  uncheckedIcon={<Icon name={'tick'} size={20} color={colors.palette.grey57} />}
+                  checked={sitOutOptions["sitOutNextHand"]}
+                  containerStyle={styles.CheckBoxContainerStyle}
+                  title={null}
+                  />
+                </View>
             </TouchableOpacity>
-
-            {isShowDropDown && (
-              <View style={styles.DropDownContainer}>
-                {Object.keys(stepAwayItems).map((key, index) => {
-                  const isSelected: boolean = sitOutOptions[key]
-                  const item = stepAwayItems[key]
-                  return (
-                    <TouchableOpacity
-                      key={`item-${key}`}
-                      activeOpacity={0.8}
-                      style={styles.StepAwayItems}
-                      onPress={() => updateStepAwayData(item.type, !isSelected)}
-                    >
-                      <Text style={styles.MenuItemText}>- {item.title}</Text>
-                      <CheckBox
-                        checkedIcon={<Icon name={'tick'} size={20} color={colors.palette.blue2F} />}
-                        uncheckedIcon={<Icon name={'tick'} size={20} color={colors.palette.grey57} />}
-                        checked={isSelected}
-                        onPress={() => updateStepAwayData(item.type, !isSelected)}
-                        containerStyle={styles.CheckBoxContainerStyle}
-                        title={null}
-                      />
-                    </TouchableOpacity>
-                  )
-                })}
-              </View>
-            )}
           </>
         ) : null}
 

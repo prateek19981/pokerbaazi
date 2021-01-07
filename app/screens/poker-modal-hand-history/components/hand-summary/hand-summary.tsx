@@ -21,7 +21,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
   useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
   return (
-    <ScrollView style={styles.ScrollView} contentContainerStyle={{ flex: 1 }}>
+    <ScrollView style={styles.ScrollView}>
       <View style={styles.Container}>
         <View ref={noRecordAvailable} style={[styles.Center, { display: 'none' }]}>
           <Text style={styles.NoHandText}>
