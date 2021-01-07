@@ -115,7 +115,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
         : (
           <View style={styles.Container}>
             <FlatList
-              keyExtractor={(item) => (item.date)}
+              keyExtractor={(item) => (String(item.notificationUserId))}
               data={notifications}
               renderItem={renderItem}
               onRefresh={onRefresh}

@@ -2,36 +2,30 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  Container: {
-    flex: 1,
-    borderRadius: 8
-  } as ViewStyle,
-
   CardContainer: {
     flexDirection: 'row',
-    // paddingVertical: 4,
     marginHorizontal: 15,
-    marginTop: 17,
-    height: 99
+    marginTop: 16,
   } as ViewStyle,
 
   CardContent1: {
     flex: 1,
     paddingHorizontal: 14,
-    paddingTop: 4,
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    // backgroundColor: 'red'
+    paddingVertical: 8
   } as ViewStyle,
 
   TicketDate: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey70
+    color: colors.palette.grey70,
+    lineHeight: 15
   } as TextStyle,
 
   TicketDescContainer: {
     paddingTop: 14,
+    paddingBottom: 6,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
@@ -45,26 +39,26 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: fonts.medium,
     color: colors.palette.black00,
-    // paddingTop: 14,
+    lineHeight: 19
   } as TextStyle,
 
   TicketType: {
     fontSize: 11,
     fontFamily: fonts.regular,
     color: colors.palette.gray52,
-    paddingBottom: 6
+    paddingBottom: 6,
+    lineHeight: 16
   } as TextStyle,
 
   TicketWorthContainer: {
-    flexDirection: 'row',
-    paddingBottom: 6
-    // flex: 1
+    flexDirection: 'row'
   } as ViewStyle,
 
   TicketWorth: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.gray52
+    color: colors.palette.gray52,
+    lineHeight: 19
   } as TextStyle,
 
   TicketIcon: {
@@ -82,18 +76,20 @@ export const styles = StyleSheet.create({
   CardContent2: {
     flex: 1,
     paddingRight: 14,
-    paddingVertical: 4,
-    justifyContent: 'space-between',
-    alignItems: 'flex-end'
+    paddingBottom: 6,
+    alignItems: 'flex-end',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  Content2Icon: {
+    justifyContent: 'center',
+    paddingBottom: 0
   } as ViewStyle,
 
   TicketStatusContainer: {
     borderBottomLeftRadius: 8,
     borderTopRightRadius: 8,
-    marginTop: -4,
     marginRight: -14,
-    width: 120,
-    height: 24,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.green0F
@@ -103,6 +99,10 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.palette.white,
+    lineHeight: 17,
+    paddingVertical: 4,
+    paddingLeft: 9,
+    paddingRight: 7
   } as TextStyle,
 
   ArrowWrapper: {
@@ -130,7 +130,8 @@ export const styles = StyleSheet.create({
   TicketRemaining: {
     fontFamily: fonts.medium,
     fontSize: 13,
-    color: colors.palette.gray52
+    color: colors.palette.gray52,
+    lineHeight: 19
   } as ViewStyle,
 
 })

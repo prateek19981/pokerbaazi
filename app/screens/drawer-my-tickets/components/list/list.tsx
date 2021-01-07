@@ -17,12 +17,11 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const { ticketsData, fetchData, tabName, totalRecords } = props
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
-  const ref = useRef({ offset: 0, limit: 10 }).current
+  const ref = useRef({ offset: 0 }).current
 
   const onRefresh = async () => {
     try {
       ref.offset = 0
-      ref.limit = 10
       setRefreshing(true)
       await fetchData(tabName)
     } finally {
@@ -52,11 +51,10 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
 
   const onEndReached = useRef(async () => {
     if (totalRecords > ticketsData.length) {
-      ref.offset = ref.offset + 10
-      ref.limit = ref.limit + 10
+      ref.offset = ref.offset + 1
 
       setIsLoading(true)
-      await fetchData(tabName, ref.offset, ref.limit)
+      await fetchData(tabName, ref.offset)
       setIsLoading(false)
     }
   }).current
@@ -64,7 +62,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   return (
     <View style={styles.Container}>
       <FlatList contentContainerStyle={styles.List}
-        keyExtractor={(item) => (tabName === 'past' && String(item.ticketId)) || (tabName === 'upcoming' && String(item.typeId))}
+        keyExtractor={(item) => (tabName === 'past' && String(item.ticketId)) || (tabName === 'upcoming' && String(item.tournamentKey))}
         data={ticketsData}
         renderItem={renderItemListComponent}
         refreshing={isRefreshing}

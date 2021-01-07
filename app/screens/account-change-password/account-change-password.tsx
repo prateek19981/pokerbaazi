@@ -12,7 +12,7 @@ import { Button } from 'react-native-elements'
 export interface AccountChangePasswordProps {}
 
 const BUTTON_ACTIVE_OPACITY = 0.6
-const CODE_LENGTH = { min: 10, max: 16 }
+const CODE_LENGTH = { min: 8, max: 16 }
 const ScreenID = 'ChangePassword'
 
 /**
@@ -49,21 +49,24 @@ const passwordConstraints = {
   currentPassword: {
     presence: true,
     length: {
-      minimum: 8,
+      minimum: CODE_LENGTH.min,
+      maximum: CODE_LENGTH.max,
       message: '^Invalid current password length',
     },
   },
   newPassword: {
     presence: true,
     length: {
-      minimum: 8,
+      minimum: CODE_LENGTH.min,
+      maximum: CODE_LENGTH.max,
       message: '^Invalid new password length',
     },
   },
   confirmPassword: {
     presence: true,
     length: {
-      minimum: 8,
+      minimum: CODE_LENGTH.min,
+      maximum: CODE_LENGTH.max,
       message: '^Invalid confirm password length',
     },
   },
@@ -88,7 +91,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
    */
   const PasswordValidationRules = [
     {
-      symbol: '8+',
+      symbol: '8-16',
       header: 'Characters',
       regexType: MAX_CHAR_LENGTH_REGEX,
       flag: false,
@@ -120,7 +123,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
   ]
   const rootStore = useStores()
   useToaster(ScreenID, rootStore.ChangePasswordStore)
-  const { getPasswordStatus, changePassword, passwordStatus, isLoading, isStatusLoading } = rootStore.ChangePasswordStore
+  const { getPasswordStatus, changePassword, passwordStatus, isLoading, isStatusLoading, ispasswordUpdated, setIsPasswordUpdated } = rootStore.ChangePasswordStore
   const { userNickname } = rootStore.AuthDetails
 
   const [passwordState, setPasswordState] = useState(PasswordValidationRules)
@@ -136,6 +139,11 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
   useEffect(() => {
     getPasswordStatus(ScreenID)
   }, [])
+
+  useEffect(() => {
+    ispasswordUpdated && navigation.navigate('MyInfo')
+    setIsPasswordUpdated(false)
+  }, [ispasswordUpdated])
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -156,7 +164,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
           'auth_token': currentPassword,
           'uuid': userNickname,
         }
-        changePassword(ScreenID, payload)
+        await changePassword(ScreenID, payload)
       }
     }
   }
@@ -281,6 +289,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
                     titleStyle={styles.ChangeButtonText}
                     onPress={onSubmit}
                     loading={isLoading}
+                    containerStyle={styles.ButtonRadius}
                   />
                 </View>
               </CardView>) : (<View>
