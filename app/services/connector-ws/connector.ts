@@ -403,10 +403,10 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   public disconnect() {
     this._socket && this._socket.disconnect()
-    // this._socket = null
   }
 
   public destroy() {
+    this._socket && this._socket.disconnect()
     this._socket = null
   }
 

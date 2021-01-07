@@ -148,7 +148,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       if (!store.PokerTables.isReady) {
 
         console.log(Date.now(), 'PokerTableMain - BLOCK')
-        if (store.PokerTables.isCannotConnect) {
+        if (store.PokerTables.isReplacingTable) {
+          blockerRef.current.show(200, 'Shifting to new table...')
+        } else if (store.PokerTables.isCannotConnect) {
           blockerRef.current.show(200, 'Cannot connect...')
         } else if (store.PokerTables.isReconnecting) {
           blockerRef.current.show(200, 'Reconnecting...')
@@ -160,7 +162,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         console.log(Date.now(), 'PokerTableMain - UNBLOCK')
         blockerRef.current.hide(200)
       }
-    }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady])
+    }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable])
   )
 
   const stub = useMemo(() => {
