@@ -51,7 +51,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo) => {
     ;(async () => {
       if (typeof apiStatus === 'boolean' && apiStatus) {
         // Sign in / sign up opertation success, Redirect user to dashboard
-        await rootStore.AuthDetails.check(true)
+        await rootStore.AuthDetails.login()
         if (flowType === FlowType.SignInCredential) {
           await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
         }
@@ -65,6 +65,9 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo) => {
 
   useEffect(() => {
     if (!!apiError && 'errCode' in apiError) {
+      addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+    } else if (apiError) {
+      console.log("Error validating otp", apiError)
       addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
     }
     setIsloading(false)

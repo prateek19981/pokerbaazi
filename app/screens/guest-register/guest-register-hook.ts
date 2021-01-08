@@ -17,7 +17,7 @@ export const useRegisterHook = () => {
     let unmounted = false
     ;(async () => {
       if (typeof apiStatus === 'boolean' && apiStatus) {
-        await rootStore.AuthDetails.check(true)
+        await rootStore.AuthDetails.login()
         if (!unmounted) setIsloading(false)
       } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {
         setIsloading(false)
@@ -47,6 +47,9 @@ export const useRegisterHook = () => {
       } else {
         addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
+    } else if (apiError) {
+      console.log("Error in sign up credentials", apiError)
+      addSnackbar("Server error", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
     }
     setIsloading(false)
   }, [apiError])

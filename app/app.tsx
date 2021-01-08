@@ -86,9 +86,9 @@ const App: React.FunctionComponent = observer(() => {
     // As required by Avneet, in production
     // we should not persist session. Will
     // remove after having Firebase OAuth.
-    if (!Device.isExpo) {
-      await appResetSession()
-    }
+    // if (!Device.isExpo) {
+    //   await appResetSession()
+    // }
 
     // If we reopen/reload the app and the
     // session is no longer valid, we reset
@@ -106,28 +106,30 @@ const App: React.FunctionComponent = observer(() => {
 
     const appState = appStateRef.current
 
-    if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
+    if (rootStore) {
 
-      await rootStore.setAppMinimized(false)
+      if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
+        console.log("App maximize")
+        await rootStore.setAppMinimized(false)
 
-      // We don't know for how long our app was minimized,
-      // so need to make sure our session is still valid.
-      await rootStore.AuthDetails.check()
+        // We don't know for how long our app was minimized,
+        // so need to make sure our session is still valid.
+        await rootStore.AuthDetails.check()
 
+      }
+
+      if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
+        console.log("App minimize")
+        await rootStore.AuthDetails.reset()
+        await rootStore.setAppMinimized(true)
+
+        // DEBUG: Uncomment following to disconnect socket right after minimize and see how it's gonna restore
+        // connection after app maximize.
+        // console.log('[app.tsx] Before DISCONNECTING all tables: ', rootStore.PokerTables.openTables.length)
+        // rootStore.PokerTables.openTables.forEach(table => table.c.disconnect())
+
+      }
     }
-
-    if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
-
-      await rootStore.AuthDetails.reset()
-      await rootStore.setAppMinimized(true)
-
-      // DEBUG: Uncomment following to disconnect socket right after minimize and see how it's gonna restore
-      // connection after app maximize.
-      // console.log('[app.tsx] Before DISCONNECTING all tables: ', rootStore.PokerTables.openTables.length)
-      // rootStore.PokerTables.openTables.forEach(table => table.c.disconnect())
-
-    }
-
     appStateRef.current = nextAppState
 
   }

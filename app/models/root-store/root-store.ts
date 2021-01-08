@@ -94,14 +94,12 @@ const rootStoreProps = {
 
 const rootStoreVolatileProps = (self) => ({
   isAppMinimized: false,
+  lobbyConnector: null,
 })
 
 const rootStoreViews = (self) => ({
   get isPlayingTable() {
     return self.PokerTables.autoOpenTables && self.PokerTables.autoOpenTables.length > 0
-  },
-  get lobbyConnector() {
-    return self.env.lobbyConnector
   },
 })
 
@@ -111,6 +109,11 @@ const rootAppStateActions = (self) => {
       if (self.isAppMinimized !== value)
         self.isAppMinimized = value
     }),
+    setLobbyConnector: (value) => {
+      if (self.lobbyConnector !== value) {
+        self.lobbyConnector = value
+      }
+    }
   }
 }
 

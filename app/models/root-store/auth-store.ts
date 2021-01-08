@@ -43,7 +43,21 @@ const authSessionActions = (self) => ({
     yield initFirebase()
   }),
 
-  check: flow(function*(force = false) {
+  login: flow(function*() {
+
+    const completed = yield self.check(true, false)
+
+    if (!completed) {
+      // Failed to connect to game
+      // Sign out from firebase
+      yield getFirebaseInstance().auth().signOut()
+      return false
+    }
+
+    return true
+  }),
+
+  check: flow(function*(force = false, autoLogin = true) {
 
     if (!self.isVerified || force) {
       self.isVerified = false
@@ -69,11 +83,12 @@ const authSessionActions = (self) => ({
               SESSION_ID: gameAuthToken,
               USER_ID: Number(gameUserId)
             })
+            self.rootStore.setLobbyConnector(lobbyConnector)
 
             lobbyConnector.removeAllListeners('error')
             lobbyConnector.on('error', data => {
-              if (includes(data, 'Invalid Session')) {
-                // Auto login on 'Invalid Session' error
+              if (autoLogin && (includes(data, 'Invalid Session') || (typeof data === 'object' && data.type === 'TransportError'))) {
+                // Auto login on 'Invalid Session' error and 'Transport Error'
                 self.reset()
                 self.check()
               } else {
@@ -127,6 +142,8 @@ const authSessionActions = (self) => ({
             self.isLoggedIn = true
             self.autoLogout = false
             self.isVerified = true
+
+            autoLogin = true
 
             ApiService.getInstance(firebaseIdToken) // Initialize ApiService
 

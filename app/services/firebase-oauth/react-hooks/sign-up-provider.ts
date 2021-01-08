@@ -21,6 +21,9 @@ export function useSignUpProvider() {
     // call the back end API
     if (!creds) return
 
+    // Clearing exising apiStatus
+    setStatus(null)
+
     signUpProviders(creds).subscribe({
       error(err) {
         console.log(err.errCode, err.errMessage)

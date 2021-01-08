@@ -22,6 +22,9 @@ export function useSignInCred() {
     // call the back end API
     if (!creds) return
 
+    // Clearing exising apiStatus
+    setStatus(null)
+
     signInCreds(creds).subscribe({
       error(err) {
         // console.error(err.errCode, err.errMessage)

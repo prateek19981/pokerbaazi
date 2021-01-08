@@ -15,6 +15,8 @@ const responseTransformer = (res, transformResponse) => {
   return res.status === 'success' ? { ...transformedResponse, status: res.status } : transformedResponse
 }
 
+const MAX_RETRY = 2
+
 class ApiService {
   /**
    *
@@ -33,12 +35,15 @@ class ApiService {
    */
   axiosClient
 
+  private readonly unauthApiCount: {}
+
   /**
    *
    */
   constructor(authToken) {
     ApiConstants.API_CONFIG.headers.common['Authorization'] = authToken
     this.axiosClient = axios.create(ApiConstants.API_CONFIG)
+    this.unauthApiCount = {}
     this.configureInterceptors()
   }
 
@@ -133,8 +138,19 @@ class ApiService {
    * re-run the api call
    * */
   handleUnauthorizedError = (response: any) => {
-
     if (!getFirebaseInstance()?.auth()?.currentUser) return Promise.reject(response.error)
+
+    // Checking the count of unauthorised api call to prevent infinite call to the function
+    if (this.unauthApiCount[response.request.responseURL]) {
+      if (this.unauthApiCount[response.request.responseURL] >= MAX_RETRY) {
+        delete this.unauthApiCount[response.request.responseURL]
+        return Promise.reject(response.error)
+      } else {
+        this.unauthApiCount[response.request.responseURL] += 1
+      }
+    } else {
+      this.unauthApiCount[response.request.responseURL] = 1
+    }
 
     return new Promise((resolve, reject) => {
       (async () => {
