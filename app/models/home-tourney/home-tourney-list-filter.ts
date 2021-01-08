@@ -1,13 +1,8 @@
 import { Instance, types } from 'mobx-state-tree'
 import { TourneyStatus, TourneyType } from '../constants'
 import { checkUpcomingTorney } from '../../utils/date'
-import merge from 'lodash/merge'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
-
-const lowBuyIn = 5
-const midBuyIn = 10
-const highBuyIn = 50
 
 export enum SortByEnum {
   TIME_ASCENDING = 'Time: Ascending',
@@ -30,14 +25,6 @@ export const BuyIn: BuyInInterface = {
   high: true,
   counter: 0,
 }
-const obj = {
-  lateRegistration: false,
-  upcoming: false,
-  started: false,
-  finished: false,
-  hideSatellites: false,
-  counter: 0,
-}
 
 export const category = {
   lateRegistration: { label: 'Last Registration', defaultValue: false },
@@ -49,28 +36,27 @@ export const category = {
 
 export const defaultFilterValues = {
   sortBy: SortByEnum.TIME_ASCENDING,
-  gameType: { texas: false, plo: false, counter: 0 },
-  buyIn: { minBuyIn: 0, maxBuyIn: 300000 },
-  format: {
-    all: false,
-    freezeOut: false,
-    reEntry: false,
-    reBuyAddOn: false,
-    timeBomb: false,
-    multiFight: false,
-    knockOut: false,
-    winTheButtons: false,
-    liveTournaments: false,
-    counter: 0,
-  },
-  category: {
-    lateRegistration: false,
-    upcoming: false,
-    started: false,
-    finished: false,
-    hideSatellites: false,
-    counter: 0,
-  },
+  gameTypeTexas: false,
+  gameTypePlo: false,
+  minBuyIn: 0,
+  maxBuyIn: 300000,
+
+  formatAll: false,
+  formatFreezeOut: false,
+  formatReEntry: false,
+  formatReBuyAddOn: false,
+  formatTimeBomb: false,
+  formatMultiFight: false,
+  formatKnockOut: false,
+  formatWinTheButtons: false,
+  formatLiveTournaments: false,
+
+  categoryLateRegistration: false,
+  categoryUpcoming: false,
+  categoryStarted: false,
+  categoryFinished: false,
+  categoryHideSatellites: false,
+
   totalFilterCount: 0,
 }
 
@@ -81,128 +67,119 @@ export const HomeTourneyFilterModel = types
   .model('TourneyFilter')
   .props({
     sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
-    gameType: types.model('GameType', {
-      texas: false,
-      plo: false,
-      counter: 0,
-    }),
-    buyIn: types.model('BuyIn', {
-      minBuyIn: 0,
-      maxBuyIn: 300000,
-    }),
-    format: types.model('Format', {
-      all: false,
-      freezeOut: false,
-      reEntry: false,
-      reBuyAddOn: false,
-      timeBomb: false,
-      multiFight: false,
-      knockOut: false,
-      winTheButtons: false,
-      counter: 0,
-    }),
-    category: types.model('Category', {
-      lateRegistration: false,
-      upcoming: false,
-      started: false,
-      finished: false,
-      hideSatellites: false,
-      counter: 0,
-    }),
+    gameTypeTexas: false,
+    gameTypePlo: false,
+
+    minBuyIn: 0,
+    maxBuyIn: 300000,
+    formatAll: false,
+    formatFreezeOut: false,
+    formatReEntry: false,
+    formatReBuyAddOn: false,
+    formatTimeBomb: false,
+    formatMultiFight: false,
+    formatKnockOut: false,
+    formatWinTheButtons: false,
+    formatLiveTournaments: false,
+
+    categoryLateRegistration: false,
+    categoryUpcoming: false,
+    categoryStarted: false,
+    categoryFinished: false,
+    categoryHideSatellites: false,
+
     totalFilterCount: 0,
   })
   .views(self => ({
-    getCurrentGameTypeState(key) {
-      return self.gameType[key]
-    },
-
-    getCurrentFormatState(key) {
-      return self.format[key]
-    },
-
-    getCurrentCategoryState(key) {
-      return self.category[key]
-    },
-
-    getCounter(identifier) {
-      if (identifier === 'gameType') {
-        let counter = 0
-        self.gameType.texas && counter++
-        self.gameType.plo && counter++
-        return counter
-      } else if (identifier === 'format') {
-        let counter = 0
-        self.format.all && counter++
-        self.format.freezeOut && counter++
-        self.format.reEntry && counter++
-        self.format.reBuyAddOn && counter++
-        self.format.timeBomb && counter++
-        self.format.multiFight && counter++
-        self.format.knockOut && counter++
-        self.format.winTheButtons && counter++
-        return counter
-      } else if (identifier === 'category') {
-        let counter = 0
-        self.category.lateRegistration && counter++
-        self.category.upcoming && counter++
-        self.category.started && counter++
-        self.category.finished && counter++
-        self.category.hideSatellites && counter++
-        return counter
-      } else {
-        return 0
-      }
-    },
-    get numberOfFilters() {
-      return self.gameType.counter + self.format.counter + self.category.counter
-    },
 
     getFormatFilteredResult(item) {
       if (
-        self.format.all ||
-        (!self.format.freezeOut &&
-          !self.format.reEntry &&
-          !self.format.reBuyAddOn &&
-          !self.format.timeBomb &&
-          !self.format.multiFight &&
-          !self.format.knockOut &&
-          !self.format.winTheButtons
-        )
+        self.formatAll ||
+        (!self.formatFreezeOut &&
+          !self.formatReEntry &&
+          !self.formatReBuyAddOn &&
+          !self.formatTimeBomb &&
+          !self.formatMultiFight &&
+          !self.formatKnockOut &&
+          !self.formatWinTheButtons &&
+          !self.formatLiveTournaments)
       ) {
         return true
       }
 
       return (
-        (self.format.freezeOut && !item.isRebuy) ||
-        (self.format.reEntry && !item.isAddon) ||
-        (self.format.reBuyAddOn && item.isRebuy && item.isAddon) ||
-        (self.format.timeBomb && item.timerTournament && !item.parentTournamentId) ||
-        (self.format.multiFight && item.multiDay === 2) ||
-        (self.format.knockOut && item.bountyTournament) ||
-        (self.format.winTheButtons && item.winTheButtons)
+        (self.formatFreezeOut && !item.isRebuy) ||
+        (self.formatReEntry && !item.isAddon) ||
+        (self.formatReBuyAddOn && item.isRebuy && item.isAddon) ||
+        (self.formatTimeBomb && item.timerTournament && !item.parentTournamentId) ||
+        (self.formatMultiFight && item.multiDay === 2) ||
+        (self.formatKnockOut && item.bountyTournament) ||
+        (self.formatWinTheButtons && item.winTheButtons)
       )
     },
 
     getCategoryFilteredResult(item) {
       if (
-        !self.category.lateRegistration &&
-        !self.category.upcoming &&
-        !self.category.started &&
-        !self.category.finished &&
-        !self.category.hideSatellites
+        !self.categoryLateRegistration &&
+        !self.categoryUpcoming &&
+        !self.categoryStarted &&
+        !self.categoryFinished &&
+        !self.categoryHideSatellites
       ) {
         return true
       }
 
       return (
-        (self.category.lateRegistration && item.status === TourneyStatus.lateRegistration) ||
-        (self.category.upcoming && checkUpcomingTorney(item)) ||
-        (self.category.started && item.status === TourneyStatus.started) ||
-        (self.category.finished && item.status === TourneyStatus.finished) ||
-        (self.category.hideSatellites && item.type === TourneyType.satellite)
+        (self.categoryLateRegistration && item.status === TourneyStatus.lateRegistration) ||
+        (self.categoryUpcoming && checkUpcomingTorney(item)) ||
+        (self.categoryStarted && item.status === TourneyStatus.started) ||
+        (self.categoryFinished && item.status === TourneyStatus.finished) ||
+        (self.categoryHideSatellites && item.type === TourneyType.satellite)
       )
     },
 
+    getGameTypeFilteredResult(item) {
+      return (
+        (!self.gameTypePlo && !self.gameTypeTexas) ||
+        (self.gameTypeTexas && item.gameType === 1) ||
+        (self.gameTypeTexas && item.gameType === 18) ||
+        (self.gameTypePlo && item.gameType === 17) ||
+        (self.gameTypePlo && item.gameType === 2)
+      )
+    },
+    get gameTypeCounter () {
+      let counter = 0
+      self.gameTypeTexas && counter++
+      self.gameTypePlo && counter++
+      return counter
+    },
+    get formatCounter () {
+      let counter = 0
+      self.formatAll && counter++
+      self.formatFreezeOut && counter++
+      self.formatReEntry && counter++
+      self.formatReBuyAddOn && counter++
+      self.formatTimeBomb && counter++
+      self.formatMultiFight && counter++
+      self.formatKnockOut && counter++
+      self.formatWinTheButtons && counter++
+      self.formatLiveTournaments && counter++
+      return counter
+    },
+    get categoryCounter () {
+      let counter = 0
+      self.categoryLateRegistration && counter++
+      self.categoryUpcoming && counter++
+      self.categoryStarted && counter++
+      self.categoryFinished && counter++
+      self.categoryHideSatellites && counter++
+      return counter
+    }
+  }))
+  .views(self => ({
+    get numberOfFilters() {
+      return self.gameTypeCounter + self.formatCounter + self.categoryCounter
+    },
     sortList(filteredArray) {
       if (self.sortBy === 'Time: Ascending') {
         return filteredArray.sort((a, b) => a.startTime - b.startTime)
@@ -216,44 +193,28 @@ export const HomeTourneyFilterModel = types
         return filteredArray.sort((a, b) => b.winAmount - a.winAmount)
       }
     },
-
-    getGameTypeFilteredResult(item) {
-      return (
-        (!self.gameType.plo && !self.gameType.texas) ||
-        (self.gameType.texas && item.gameType === 1) ||
-        (self.gameType.texas && item.gameType === 18) ||
-        (self.gameType.plo && item.gameType === 17) ||
-        (self.gameType.plo && item.gameType === 2)
-      )
-    },
+  }))
+  .views(self => ({
+    filter: (list = [], type?: number) => {
+      const filteredList = list.filter(item => {
+        let isAllowed = true
+        if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+        if (isAllowed) isAllowed = self.getFormatFilteredResult(item)
+        if (isAllowed) isAllowed = self.getCategoryFilteredResult(item)
+        return isAllowed
+      })
+      self.sortList(filteredList)
+      return typeof type === 'undefined' ? filteredList : filteredList.filter(item => item.type === type)
+    }
   }))
   .actions(self => ({
-    setFilter: (identifier, key, value) => {
-      if (identifier === 'sortBy') {
-        self.sortBy = key
-      } else {
-        if (identifier === 'gameType') {
-          self.gameType[key] = value
-          self.gameType.counter = self.getCounter(identifier)
-        } else if (identifier === 'format') {
-          self.format[key] = value
-          self.format.counter = self.getCounter(identifier)
-        } else if (identifier === 'category') {
-          self.category[key] = value
-          self.category.counter = self.getCounter(identifier)
-        }
-      }
-    },
 
     resetFilter: () => {
-      merge(self, defaultFilterValues)
+      Object.assign(self, defaultFilterValues)
     },
 
     applyFilter: filter => {
-      merge(self, filter)
-      self.gameType.counter = self.getCounter('gameType')
-      self.format.counter = self.getCounter('format')
-      self.category.counter = self.getCounter('category')
+      Object.assign(self, filter)
     },
   }))
 

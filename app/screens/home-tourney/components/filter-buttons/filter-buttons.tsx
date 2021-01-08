@@ -8,26 +8,12 @@ import { styles } from './filter-buttons.styles'
 
 import { AnimatedButton } from './animated-button'
 
-const names = {
-  // Texas: 'Texas', // may be this filters will be need in future
-  // PLO: 'PLO',
-  // freezeOut: 'Freeze-Out',
-  // reEntry: 'Re-Entry',
-  // reBuyAddOn: 'Rebuy+Addon',
-  // timeBomb: 'Time Bomb',
-  // multiFight: 'Multi Fight',
-  // knockOut: 'Knockout',
-  // winTheButtons: 'Win The Buttons',
-  // liveTournaments: 'Live Tournaments',
-  lateRegistration: 'Late Registration',
-  upcoming: 'Upcoming',
-  started: 'Started',
-  finished: 'Finished',
-  hideSatellites: 'Hide Satellites',
-}
 const filters = [
-  // 'Texas', 'PLO', 'freezeOut', 'reEntry', 'reBuyAddOn', 'timeBomb', 'multiFight', 'knockOut', 'winTheButtons', 'liveTournaments',
-  'lateRegistration', 'upcoming', 'started', 'finished', 'hideSatellites',
+  { title: 'lateRegistration', name: 'Late Registration', key: 'categoryLateRegistration' },
+  { title: 'upcoming', name: 'Upcoming', key: 'categoryUpcoming' },
+  { title: 'started', name: 'Started', key: 'categoryStarted' },
+  { title: 'finished', name: 'Finished', key: 'categoryFinished' },
+  { title: 'hideSatellites', name: 'Hide Satellites', key: 'categoryHideSatellites' },
 ]
 
 export interface FilterButtonsProps {
@@ -37,11 +23,9 @@ export interface FilterButtonsProps {
 const ANIMATION_DURATION = 150
 
 export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
-  const { filterDetails, filterOfTourney } = props
+  const { filterOfTourney } = props
 
   const totalFilterCount = filterOfTourney.numberOfFilters
-
-  // console.warn(filterOfTourney.totalFilterCount)
 
   const navigation = useNavigation()
 
@@ -49,17 +33,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const buttons = useRef(filters.map(el => new Animated.Value(0))).current
   const timing = useRef(null)
 
-  const getFilterPrams = (filter) => {
-    const isGameType = filter === 'Texas' || filter === 'PLO'
-    const isCategory = filter === 'lateRegistration' || filter === 'upcoming' ||
-      filter === 'started' || filter === 'finished' || filter === 'hideSatellites'
-    const id = isGameType ? 'gameType' : isCategory ? 'category' : 'format'
-    const key = isGameType ? (filter).toLowerCase() : filter
-    const value = !!filterOfTourney[id][key]
-
-    return { id, key, value }
-  }
-
+  const getFilterPrams = (filter) => ({ key: filter.key, value: filterOfTourney[filter.key] })
   const filterValues = filters.map(getFilterPrams)
 
   useEffect(() => {
@@ -80,7 +54,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     }
 
     const animatedButton = buttons[index]
-    const { id, key, value } = filterValues[index]
+    const { key, value } = filterValues[index]
 
     const newValue = !value
 
@@ -106,7 +80,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     timing.current = Animated.parallel(timing.current).start(() => {
       InteractionManager.runAfterInteractions(() => {
-        filterOfTourney.setFilter(id, key, newValue)
+        filterOfTourney.applyFilter({ [key]: newValue })
       })
     })
   }
@@ -132,7 +106,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
             overScrollMode={'always'}
             showsHorizontalScrollIndicator={false}
           >
-            {filters.map((title, index) => {
+            {filters.map(({ title, name }, index) => {
               const animatedValue = buttons[index]
 
               return (
@@ -140,7 +114,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
                   key={'button-' + index}
                   animatedValue={animatedValue}
                   title={title}
-                  displayTitle={names[title]}
+                  displayTitle={name}
                   iconPosition="right"
                   index={index}
                   onPress={onPressButtonFilter}

@@ -3,7 +3,7 @@ import { hash } from '@utils'
 
 function parseCashGameGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = { cashGame: [], practiceGame: [] }
+  const result = { game: [] }
 
   if (source.cashGameGroupingDetails) {
     const data = source.cashGameGroupingDetails
@@ -15,7 +15,7 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
 
           const gameVariant = this.parseInt(coinType) === 1 ? 'cashGame' : 'practiceGame'
 
-          result[gameVariant].push({
+          result.game.push({
             id,
             gameId: this.parseInt(gameId),
             coinType: this.parseInt(coinType),
@@ -23,13 +23,13 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
             smallBlind: this.parseInt(tableInfo.smallBlind),
             playersCount: this.parseInt(tableInfo.playersCount),
             minBuyIn: this.parseInt(tableInfo.minBuyIn),
+            listType: gameVariant
           })
         }
       }
     }
 
-    result['cashGame'].sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
-    result['practiceGame'].sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
+    result.game.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
   }
 
   return result

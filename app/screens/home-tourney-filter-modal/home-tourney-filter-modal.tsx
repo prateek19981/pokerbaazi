@@ -42,7 +42,6 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
 
   const animCurrentSection = useRef(new Animated.Value(0)).current
   const [form, setForm] = useState<any>(cloneDeep(filter))
-  const sliderMinVal = filter.buyIn.minBuyIn
   const [currentSection, setCurrentSection] = useState(0)
 
   const onSubmit = () => {
@@ -55,16 +54,11 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
     navigation.goBack()
   }
 
-  const getNumSelectedFilters = modelKey => {
-    if (modelKey === 'sortBy' || modelKey === 'buyIn') {
-      return 0
+  const getNumSelectedFilters = (options = []) => {
+    if (options.length) {
+      return options.map(({ key }) => form[key]).reduce((prev, c) => (prev as number) + (c ? 1 : 0), 0)
     }
-
-    const { counter, ...filter } = form[modelKey]
-
-    delete filter.counter
-
-    return Object.values(filter).reduce((prev, c) => (prev as number) + (c ? 1 : 0), 0)
+    return 0
   }
 
   const updateValue = useCallback((filterName, value, key = null) => {
@@ -81,42 +75,32 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
         case 'format':
           if (key === 'all') {
             const formatValues = prevForm[filterName]
-            Object.keys(formatValues).forEach(key => {
-              if (key !== 'counter') formatValues[key] = value
+            formatFilterValues.forEach(key => {
+              prevForm[key] = value
             })
             newForm = {
               ...prevForm,
               format: formatValues,
             }
           } else {
-            const allKey = 'all'
             newForm = {
               ...prevForm,
-              [filterName]: {
-                ...prevForm[filterName],
-                [key]: value,
-                all: false,
-              },
+              [key]: value,
+              all: false,
             }
           }
           break
         case 'buyIn':
           newForm = {
             ...prevForm,
-            buyIn: {
-              ...prevForm.buyIn,
-              minBuyIn: value.minimum,
-              maxBuyIn: value.maximum,
-            },
+            minBuyIn: value.minimum,
+            maxBuyIn: value.maximum,
           }
           break
         default:
           newForm = {
             ...prevForm,
-            [filterName]: {
-              ...prevForm[filterName],
-              [key]: value,
-            },
+            [key]: value,
           }
           break
       }
@@ -156,7 +140,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
     return (
       <View style={styles.CheckboxFilterContainer}>
         {formatFilterValues.map((item, index) => {
-          const isSelected = form.format[item.key]
+          const isSelected = form[item.key]
 
           return (
             <TouchableOpacity
@@ -184,9 +168,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
   const renderThirdFilterSection = () => {
     return (
       <View style={styles.CheckboxFilterContainer}>
-        {gameTypeFilterValues.map((title, index) => {
-          const key = (title).toLowerCase()
-          const isSelected = form.gameType[key]
+        {gameTypeFilterValues.map(({ title, key }, index) => {
+          const isSelected = form[key]
 
           return (
             <TouchableOpacity
@@ -212,14 +195,14 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
   }
 
   const renderForthFilterSection = () => {
-    const minBuyIn = form.buyIn ? form.buyIn.minBuyIn : DEFAULT_MIN_BUY_RANGE
-    const maxBuyIn = form.buyIn ? form.buyIn.maxBuyIn : DEFAULT_MAX_BUY_RANGE
+    const minBuyIn = form.buyIn ? form.minBuyIn : DEFAULT_MIN_BUY_RANGE
+    const maxBuyIn = form.buyIn ? form.maxBuyIn : DEFAULT_MAX_BUY_RANGE
     return (
       <View style={styles.BuyInFilterContainer}>
         <View style={styles.BuyInValuesContainer}>
           <Text style={styles.BuyInTitle}>Buy In</Text>
           <Text style={styles.BuyInRange}>
-            {convertNumberToCommasKLC(form.buyIn.minBuyIn, true, false, true)} - {convertNumberToCommasKLC(form.buyIn.maxBuyIn, true, false, true)}
+            {convertNumberToCommasKLC(form.minBuyIn, true, false, true)} - {convertNumberToCommasKLC(form.maxBuyIn, true, false, true)}
           </Text>
         </View>
         <View style={styles.SliderContainer}>
@@ -228,8 +211,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
             <RangeSlider
               horizontal={false}
               type={'range'}
-              sliderMin={filter.buyIn.minBuyIn || DEFAULT_MIN_BUY_RANGE}
-              sliderMax={filter.buyIn.maxBuyIn || DEFAULT_MAX_BUY_RANGE}
+              sliderMin={filter.minBuyIn || DEFAULT_MIN_BUY_RANGE}
+              sliderMax={filter.maxBuyIn || DEFAULT_MAX_BUY_RANGE}
               step={1000}
               valueMin={minBuyIn}
               valueMax={maxBuyIn}
@@ -270,7 +253,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
     return (
       <View style={styles.CheckboxFilterContainer}>
         {categoryFilterValues.map((item, index) => {
-          const isSelected = form.category[item.key]
+          const isSelected = form[item.key]
 
           return (
             <TouchableOpacity
@@ -299,22 +282,27 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
     {
       render: renderFirstFilterSection,
       modelKey: 'sortBy',
+      options: [],
     },
     {
       render: renderSecondFilterSection,
       modelKey: 'format',
+      options: formatFilterValues,
     },
     {
       render: renderThirdFilterSection,
       modelKey: 'gameType',
+      options: gameTypeFilterValues,
     },
     // {
     //   render: renderForthFilterSection,
     //   modelKey: 'buyIn',
+    //   options: [],
     // },
     {
       render: renderFifthFilterSection,
       modelKey: 'category',
+      options: categoryFilterValues,
     },
   ]
 
@@ -361,10 +349,10 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
             />
             {filterOptions.map((title, index) => {
               const isCurrentSection = currentSection === index
-              const { modelKey } = sections[index]
-              const numSelectedFilters = getNumSelectedFilters(modelKey)
-              const minBuyIn = convertNumberToCommasKLC(form.buyIn.minBuyIn, true, false, true)
-              const maxBuyIn = convertNumberToCommasKLC(form.buyIn.maxBuyIn, true, false, true)
+              const { options } = sections[index]
+              const numSelectedFilters = getNumSelectedFilters(options)
+              const minBuyIn = convertNumberToCommasKLC(form.minBuyIn, true, false, true)
+              const maxBuyIn = convertNumberToCommasKLC(form.maxBuyIn, true, false, true)
 
               return (
                 <TouchableOpacity

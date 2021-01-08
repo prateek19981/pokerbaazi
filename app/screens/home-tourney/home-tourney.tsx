@@ -51,7 +51,6 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
     fetch,
     subscribe,
     clearList,
-    isTimeoutError
   } = store.HomeTourneysList
 
   const [isRefreshing, setRefreshing] = useState(false)

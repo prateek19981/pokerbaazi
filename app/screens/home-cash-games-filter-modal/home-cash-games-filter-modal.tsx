@@ -13,8 +13,16 @@ import { MENU_ITEM_HEIGHT, styles } from './home-cash-games-filter-modal.styles'
 import { HomeCashGamesFilterModalProps } from './home-cash-games-filter-modal.props'
 import { Device, convertNumberToCommasKLC } from '@utils'
 
-const _blindsFilterValues = ['Low', 'Mid', 'High']
-const _gameTypeFilterValues = ['Texas', 'PLO']
+const _gameTypeFilterValues = [
+  { title: 'Texas', key: 'gameTypeTexas' },
+  { title: 'PLO', key: 'gameTypePlo' },
+]
+const _blindsFilterValues = [
+  { title: 'Low', key: 'blindsLow' },
+  { title: 'Mid', key: 'blindsMid' },
+  { title: 'High', key: 'blindsHigh' }
+]
+
 const _sortByValues = [
   { label: 'Players: Low to High', value: 0 },
   { label: 'Players: High to Low', value: 1 },
@@ -56,16 +64,11 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
     navigation.goBack()
   }
 
-  const getNumSelectedFilters = modelKey => {
-    if (modelKey === 'sortBy' || modelKey === 'buyIn') {
-      return 0
+  const getNumSelectedFilters = (options = []) => {
+    if (options.length) {
+      return options.map(({ key }) => form[key]).reduce((prev, c) => (prev as number) + (c ? 1 : 0), 0)
     }
-
-    const { counter, ...filter } = form[modelKey]
-
-    delete filter.counter
-
-    return Object.values(filter).reduce((prev, c) => (prev as number) + (c ? 1 : 0), 0)
+    return 0
   }
 
   const updateValue = useCallback((filterName, value, key = null) => {
@@ -83,10 +86,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
         default:
           newForm = {
             ...prevForm,
-            [filterName]: {
-              ...prevForm[filterName],
-              [key]: value,
-            },
+            [key]: value,
           }
           break
       }
@@ -128,9 +128,8 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   const renderSecondFilterSection = () => {
     return (
       <View style={styles.CheckboxFilterContainer}>
-        {blindsFilterValues.map((title, index) => {
-          const key = title.toLowerCase()
-          const isSelected = form.blinds[key]
+        {blindsFilterValues.map(({ title, key }, index) => {
+          const isSelected = form[key]
           const textStyle = StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])
           return (
             <TouchableOpacity
@@ -158,9 +157,8 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   const renderThirdFilterSection = () => {
     return (
       <View style={styles.CheckboxFilterContainer}>
-        {gameTypeFilterValues.map((title, index) => {
-          const key = title.toLowerCase()
-          const isSelected = form.gameType[key]
+        {gameTypeFilterValues.map(({ title, key }, index) => {
+          const isSelected = form[key]
           const textStyle = StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])
           return (
             <TouchableOpacity
@@ -189,14 +187,17 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
     {
       render: renderFirstFilterSection,
       modelKey: 'sortBy',
+      options: [],
     },
     {
       render: renderSecondFilterSection,
       modelKey: 'blinds',
+      options: blindsFilterValues
     },
     {
       render: renderThirdFilterSection,
       modelKey: 'gameType',
+      options: gameTypeFilterValues
     }
   ]
 
@@ -263,8 +264,8 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
             />
             {filterOptions.map((title, index) => {
               const isCurrentSection = currentSection === index
-              const { modelKey } = sections[index]
-              const numSelectedFilters = getNumSelectedFilters(modelKey)
+              const { options } = sections[index]
+              const numSelectedFilters = getNumSelectedFilters(options)
 
               return (
                 <TouchableOpacity
