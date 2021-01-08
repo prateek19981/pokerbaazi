@@ -83,13 +83,15 @@ import { LobbyMore } from '../screens/lobby-more/lobby-more'
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
+const DEBUG_MODE = Device.isExpo || true // FIXME : Needs to disable for production release
+
 const MainStack = createNativeStackNavigator()
 const LobbyStack = createNativeStackNavigator()
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
 const SwitchTabs = createCustomTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
-const DebugStack = Device.isExpo ? createNativeStackNavigator() : null
+const DebugStack = DEBUG_MODE ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = observer((props) => {
   const getTabOptions = useCallback((icon, label) => {
@@ -272,7 +274,7 @@ const MainStackNavigator = observer((props) => {
   )
 })
 
-const DebugTabsNavigator = observer((props) => {
+const DebugTabsNavigator = (props) => {
   return (
     <DebugStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       <DebugStack.Screen name="AppDebug" component={AppDebug} options={styles.mainScreenConfig}/>
@@ -280,11 +282,8 @@ const DebugTabsNavigator = observer((props) => {
       <DebugStack.Screen name="MainStack" component={MainStackNavigator} options={styles.mainScreenConfig}/>
     </DebugStack.Navigator>
   )
-})
+}
 
-// FIXME : Needs to enable the check for production release
-
-export const RootNavigator = DebugTabsNavigator
-// export const RootNavigator = Device.isExpo
-//   ? DebugTabsNavigator
-//   : MainStackNavigator
+export const RootNavigator = DEBUG_MODE
+  ? DebugTabsNavigator
+  : MainStackNavigator
