@@ -116,7 +116,6 @@ const WalletTransactionModel = types
     const fetchTransactions = flow(function* (screenId: string, selectedTab, offset = 0) {
       const type = selectedTab['transaction_type']
       const subType = selectedTab['transaction_sub_type']
-      // console.log('fetchData apiKey: ', screenId, subType, type)
       self.offset = self.offset + offset
       self.limit = WALLET_TRANSACTION_CONSTANTS.DEFAULT_LIMIT
       self.isWalletTransactionLoading = true

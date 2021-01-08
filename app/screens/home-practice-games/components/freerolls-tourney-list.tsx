@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
 export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListProps> = observer((props) => {
   const store = useStores()
 
-  const { isLoading, list, fetch, subscribe, clearList, isTimeoutError } = store.HomeTourneysList
+  const { isLoading, list, fetch, subscribe, clearList } = store.HomeTourneysList
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)

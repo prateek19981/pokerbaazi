@@ -356,8 +356,8 @@ export class Api {
   /**
    * Get User Notifications
    */
-  static async getUserNotifications() {
-    return new GetUserNotifications().invoke()
+  static async getUserNotifications(params) {
+    return new GetUserNotifications().invoke(params)
   }
 
   /**

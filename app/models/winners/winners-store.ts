@@ -76,9 +76,7 @@ const WinnersHeader = types
           { key: 'limit', value: limit }
         ]
         const { msg } = yield Api.getWinners(params)
-        // console.log('winnerData234', msg)
         const { winnersListData } = msg
-        // console.log('winnerData589', winnersListData)
         if (msg) {
           updateWinnerListData(winnersListData)
         } else {

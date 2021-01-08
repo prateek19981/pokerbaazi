@@ -240,4 +240,10 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     alignSelf: 'center'
   } as ViewStyle,
+
+  NoDataAvailable: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
 })

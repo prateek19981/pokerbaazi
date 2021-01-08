@@ -89,4 +89,9 @@ export const styles = StyleSheet.create({
     position: 'absolute'
   } as ViewStyle,
 
+  FooterLoader: {
+    marginTop: 20,
+    alignItems: 'center'
+  }
+
 })

@@ -8,7 +8,13 @@ import { styles } from './filter-buttons.styles'
 
 import { AnimatedButton } from './animated-button'
 
-const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
+const filters = [
+  { title: 'Texas', key: 'gameTypeTexas' },
+  { title: 'PLO', key: 'gameTypePlo' },
+  { title: 'Low', key: 'blindsLow' },
+  { title: 'Mid', key: 'blindsMid' },
+  { title: 'High', key: 'blindsHigh' }
+]
 
 export interface FilterButtonsProps {
   filterDetails: any
@@ -25,16 +31,11 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(el => new Animated.Value(0))).current
   const timing = useRef(null)
-
-  const getFilterPrams = (filter) => {
-    const isGameType = filter === 'Texas' || filter === 'PLO'
-    const id = isGameType ? 'gameType' : 'blinds'
-    const key = (filter).toLowerCase()
-    const value = !!filterDetails[id][key]
-
-    return { id, key, value }
-  }
-
+  const getFilterPrams = (filter) => ({
+    title: filter.title,
+    key: filter.key,
+    value: !!filterDetails[filter.key]
+  })
   const filterValues = filters.map(getFilterPrams)
 
   useEffect(() => {
@@ -55,7 +56,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     }
 
     const animatedButton = buttons[index]
-    const { id, key, value } = filterValues[index]
+    const { key, value } = filterValues[index]
 
     const newValue = !value
 
@@ -81,7 +82,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     timing.current = Animated.parallel(timing.current).start(() => {
       InteractionManager.runAfterInteractions(() => {
-        filterDetails.setFilter(id, key, newValue)
+        filterDetails.applyFilter({ [key]: newValue })
       })
     })
   }
@@ -107,14 +108,14 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
             onPress={() => navigation.navigate('HomeCashGamesFilterModal')}
           />
           <ScrollView horizontal>
-            {filters.map((title, index) => {
+            {filters.map((filter, index) => {
               const animatedValue = buttons[index]
 
               return (
                 <AnimatedButton
                   key={'button-' + index}
                   animatedValue={animatedValue}
-                  title={title}
+                  title={filter.title}
                   iconPosition="right"
                   index={index}
                   onPress={onPressButtonFilter}

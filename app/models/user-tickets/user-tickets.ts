@@ -43,10 +43,12 @@ const UserTicketsStore = types
       }
     }
     const updatePastTickets = (result: any, reset: boolean) => {
+      const { ticketList, totalRecords } = result
+      self.totalPastRecords = totalRecords
       if (reset) {
-        self.pastTickets = Object.values(result)
+        self.pastTickets = Object.values(ticketList)
       } else {
-        self.pastTickets.concat(Object.values(result))
+        self.pastTickets.concat(Object.values(ticketList))
       }
       self.usedPastTickets = []
       self.expiredPastTickets = []

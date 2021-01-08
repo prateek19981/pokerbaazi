@@ -19,7 +19,7 @@ export interface HomeCashGamesFilterModalProps {
   /**
    * Filter values for blind option.
    */
-  blindsFilterValues?: Array<string>
+  blindsFilterValues?: Array<{title: string, key: string}>
 
   /**
    * Filter values for buy in option.
@@ -29,7 +29,7 @@ export interface HomeCashGamesFilterModalProps {
   /**
    * Filter values for game type option.
    */
-  gameTypeFilterValues?: Array<string>
+  gameTypeFilterValues?: Array<{title: string, key: string}>
 
   /**
    * Filter options in filter modal.

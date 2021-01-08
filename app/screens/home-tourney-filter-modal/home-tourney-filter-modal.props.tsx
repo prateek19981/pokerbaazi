@@ -34,7 +34,7 @@ export interface HomeTourneyFilterModalProps {
   /**
    * Filter values for game type option.
    */
-  gameTypeFilterValues?: Array<string>
+  gameTypeFilterValues?: Array<any>
 
   /**
    * Filter options in filter modal.

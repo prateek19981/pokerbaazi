@@ -18,7 +18,6 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
       API_ENDPOINTS.PB_API_ENDPOINT,
       this.transformResponse,
     )
-
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {
       return { kind, msg: data }
