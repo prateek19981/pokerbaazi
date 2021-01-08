@@ -282,6 +282,9 @@ const DebugTabsNavigator = observer((props) => {
   )
 })
 
-export const RootNavigator = Device.isExpo
-  ? DebugTabsNavigator
-  : MainStackNavigator
+// FIXME : Needs to enable the check for production release
+
+export const RootNavigator = DebugTabsNavigator
+// export const RootNavigator = Device.isExpo
+//   ? DebugTabsNavigator
+//   : MainStackNavigator
