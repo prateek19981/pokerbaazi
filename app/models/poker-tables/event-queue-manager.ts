@@ -18,6 +18,7 @@ export class EventQueueManager {
 
   addEventToQueue = (type: string, params?: any) => {
 
+    // console.log(`Event added to queue --------> [${this.roomId}]-------->[${type}]`)
     // Remove previous spinner animation event because only latest spinner will be required
     if (type === 'table-spinner-timing-show') {
       const index = this.eventQueue.findIndex(event => event.type === 'table-spinner-timing-show')
@@ -31,6 +32,7 @@ export class EventQueueManager {
   }
 
   executeEventQueue = (drainMode = false) => {
+    // console.log(`Event queue executed --------> [${this.roomId}]-------->[${drainMode}]`)
     let count = 0
     if (drainMode) {
       while (true) {

@@ -76,21 +76,15 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         return
       }
 
-      if (table.isReady &&
-        !table.isActive &&
-        !table.rootStore.PokerTables.isTableExitInProgress &&
-        !table.rootStore.PokerTables.isJoinSimilarInProgress
-      ) {
+      if (table.isEventQueueEnabled && table.isReady && !table.isActive && !store.PokerTables.isTableExitInProgress && !store.PokerTables.isJoinSimilarInProgress) {
         table.eventQueueManager.executeEventQueue(true)
       }
 
-      if (
+      if ((
         !table.isReady ||
-        !table.isActive ||
-        !table.blocksVisible ||
-        table.rootStore.PokerTables.isTableExitInProgress ||
-        table.rootStore.PokerTables.isJoinSimilarInProgress
-      ) {
+        (table.isEventQueueEnabled &&
+        (!table.isActive || !table.blocksVisible || store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress))
+      )) {
         // console.log(`RoomId: ${table.roomId} - ${event} - QUEUE`, table.isReady, table.isActive)
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
@@ -222,7 +216,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
           await blocks.showBlocks()
           table.setBlocksVisible(true)
-          if (table.isReady && table.isActive) {
+          if (table.isEventQueueEnabled && table.isReady && table.isActive) {
             console.log(Date.now(), 'Executing event queue, table.roomId: ', table.roomId)
             table.eventQueueManager.executeEventQueue(false)
           }
