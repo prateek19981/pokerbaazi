@@ -18,7 +18,7 @@ export const useLoginCredentials = () => {
     ;(async () => {
       if (typeof apiStatus === 'boolean' && apiStatus) {
         // Sign in success. MFA not required. Redirecting user to dashboard
-        await rootStore.AuthDetails.check(true)
+        await rootStore.AuthDetails.login()
         await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
         if (!unmounted) setIsloading(false)
       } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {
@@ -54,6 +54,7 @@ export const useLoginCredentials = () => {
       }
     } else if (apiError) {
       addSnackbar("Server error", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      console.log("Error in sign in credentials", apiError)
     }
     setIsloading(false)
   }, [apiError])

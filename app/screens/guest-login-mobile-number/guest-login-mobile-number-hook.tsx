@@ -22,6 +22,9 @@ export const useLoginMobile = () => {
       } else {
         addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
+    } else if (apiError) {
+      console.log("Error in sign in using mobile number", apiError)
+      addSnackbar("Server error", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
     }
     setIsloading(false)
   }, [apiError])

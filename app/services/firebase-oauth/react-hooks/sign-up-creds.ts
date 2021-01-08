@@ -20,6 +20,10 @@ export function useSignUpCred() {
   useEffect(() => {
     // call the back end API
     if (!creds) return
+
+    // Clearing exising apiStatus
+    setStatus(null)
+
     signUpCreds(creds).subscribe({
       error(err) {
         setApiErr(err)
