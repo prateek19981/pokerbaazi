@@ -1,11 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { View, Text, ScrollView, TouchableOpacity, Image, RefreshControl } from 'react-native'
+import { useNavigation, useFocusEffect } from '@react-navigation/native'
 // import { useStores } from "../../models"
 import { colors, fonts, Icon } from '@theme'
 import { styles } from '../lobby-winners/lobby-winners.styles'
-import { CardView, ScreenHeader } from '@components'
+import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { useStores } from '@models'
 import { NavigationActions } from 'react-navigation'
 import { URL } from '../static-screen-urls'
@@ -14,82 +14,112 @@ import TotalPrize from './assets/prize/total-prize.svg'
 // import navigate = NavigationActions.navigate
 
 export interface LobbyWinners {}
+const ScreenId = 'LobbyWinners'
 
-export const LobbyWinners: React.FunctionComponent<LobbyWinners> = () => {
+export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
   const store = useStores()
+  const [refreshing, setRefreshing] = useState(false)
+  const { fetchHeader, winnersList, fetchUserDetails, isLoading } = store.WinnersStore
   const authDetails = store.AuthDetails
   // Pull in navigation via hook
 
-  const [item, setItem] = useState([1, 2, 3, 4, 5])
+  const [innerItem, setItem] = useState([1, 2, 3, 4, 5])
 
   const navigation = useNavigation()
+
+  useToaster(ScreenId, store.WinnersStore)
+
+  const fetch = (ScreenID, offset = 0, limit = 40) => {
+    fetchHeader(ScreenID, offset, limit)
+  }
+
+  useFocusEffect(React.useCallback(() => {
+    // fetchHeader('LobbyWinners')
+    fetch(ScreenId)
+  }, []))
+
+  const onRefresh = async () => {
+    setRefreshing(true)
+    await fetch(ScreenId)
+    setRefreshing(false)
+  }
+
+  const tourneyWinners = winnersList.map((item, index) => {
+    return (
+      <CardView key={index} style={styles.Margin}>
+        <View>
+          <View style={styles.TourneyDetailContainer}>
+            <Text style={styles.TourneyName}>{item.tournamentName}</Text>
+            <Text style={styles.TourneyDate}>{item.date}</Text>
+          </View>
+
+          <View style={styles.BreakLine} />
+          <View style={styles.TourneyAmountContainer}>
+            <Image source={require('./assets/prize/total-prize.png')} />
+            <Text style={styles.TourneyAmount}>{item.prize}</Text>
+          </View>
+
+          <ScrollView horizontal={true}
+            style={styles.InnerCardContainer}
+            showsHorizontalScrollIndicator={false}>
+            {item.winners.map((item, i) => {
+              return (
+                <CardView key={i}
+                  style={styles.InnerCard}
+                  isTouchable={true}
+                  onPress={() => navigation.navigate('LobbyWinnersModal', { winnerId: item.winnerId })}>
+                  <View style={styles.PH}>
+                    <Text style={styles.Rank}>
+                        Rank #{item.rank}
+                    </Text>
+                    <Text style={styles.UserName}>
+                      {item.userName}
+                    </Text>
+                    <Image
+                      source={require('../../theme/icons/player-icon.svg')}
+                      style={styles.Avatar} />
+                  </View>
+
+                  <View style={styles.InnerCardBottom}>
+                    <Text style={styles.WinningAmount}>
+                        Won ₹{item.amount}
+                    </Text>
+                  </View>
+
+                </CardView>
+              )
+            },
+            )}
+          </ScrollView>
+        </View>
+
+      </CardView>
+    )
+  })
 
   return (
     <View style={styles.Container}>
       <ScreenHeader
         title={'Winners'}
         // leftComponent={null}
-        showUserAvatar={true}
-        avatarImage={authDetails.avatarImage}
+        showUserAvatar={authDetails.isLoggedIn}
+        avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
       />
       <View style={styles.FF}>
         <Text style={styles.HeadingText}>
           Last 30 Days Winners
         </Text>
-        <CardView style={styles.Margin}>
-          <View>
-            <View style={styles.TourneyDetailContainer}>
-              <Text style={styles.TourneyName}>The Summit 50 LAC GTD</Text>
-              <Text style={styles.TourneyDate}>13th May</Text>
-            </View>
-
-            <View style={styles.BreakLine} />
-            <View style={styles.TourneyAmountContainer}>
-              <Image source={require('./assets/prize/total-prize.png')}/>
-              <Text style={styles.TourneyAmount}>52 lac</Text>
-            </View>
-            <ScrollView horizontal={true}
-              style={styles.InnerCardContainer}
-              showsHorizontalScrollIndicator={false}>
-              {item.map((item, i) => {
-                return (
-                  <CardView key={i}
-                    style={styles.InnerCard}
-                    isTouchable={true}
-                    onPress={() => {
-                      navigation.navigate('LobbyWinnersModal')
-                    }}>
-                    <View style={styles.PH}>
-                      <Text style={styles.Rank}>
-                          Rank #1
-                      </Text>
-                      <Text style={styles.UserName}>
-                          QueensBoulevard
-                      </Text>
-                      <Image
-                        source={require('../../theme/icons/player-icon.svg')}
-                        style={styles.Avatar} />
-                    </View>
-
-                    <View style={styles.InnerCardBottom}>
-                      <Text style={styles.WinningAmount}>
-                          Won ₹12.56 LAC
-                      </Text>
-                    </View>
-
-                  </CardView>
-                )
-              },
-              )}
-            </ScrollView>
-          </View>
-
-        </CardView>
-
+        {isLoading && !refreshing ? (<LoadProgress visible={true} />)
+          : (<ScrollView showsVerticalScrollIndicator={false} refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          }>
+            {tourneyWinners}
+          </ScrollView>)
+        }
       </View>
     </View>
   )
-}
+})

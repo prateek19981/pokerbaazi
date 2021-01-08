@@ -56,6 +56,8 @@ import { PostAddCash } from '../api-invokes/post-add-cash'
 import { PostCliamPracticeChips } from '../api-invokes/post-cliam-practice-chips'
 import { GetPaymentStatus } from '../api-invokes/get-payment-status'
 import { GetUserTickets } from '../api-invokes/get-user-tickets'
+import { GetWinners } from '../api-invokes/get-winners'
+import { GetWinnersUser } from '../api-invokes/get-winner-user'
 import { MyCareerStats } from '../api-invokes/get-my-career-stats'
 
 /**
@@ -362,7 +364,7 @@ export class Api {
    * Clear User Notifications
    */
   static async clearUserNotifications() {
-    return new ClearUserNotifications().invoke("")
+    return new ClearUserNotifications().invoke('')
   }
 
   /**
@@ -470,6 +472,20 @@ export class Api {
    */
   static async getPaymentStatus(payload) {
     return new GetPaymentStatus().invoke(payload)
+  }
+
+  /**
+   * Get Tournament Top 5 Winners data
+   */
+  static async getWinners(params): Promise<Types.APIResult> {
+    return new GetWinners().invoke(params)
+  }
+
+  /**
+   * Get Winner User data
+   */
+  static async getWinnersUser(params): Promise<Types.APIResult> {
+    return new GetWinnersUser().invoke(params)
   }
 
   /**

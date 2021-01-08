@@ -20,7 +20,6 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './lobby-winners-model.styles'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
-import { HomeCashGamesItemInterface } from '../home-cash-games/components/list-item/list-item.props'
 import { MENU_ITEM_HEIGHT } from '../home-tourney-filter-modal/home-tourney-filter-modal.styles'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import TotalPoints from './assets/points-icon.svg'
@@ -28,22 +27,28 @@ import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
 import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
 import Avatar from './assets/avatar-icon.svg'
-import { LeaderBoardGameType } from '../../models/leaderboard/constant'
+import moment from 'moment'
 
 const totalWinning = require('./assets/total-winnings/total-winnings.png')
 
 export interface LobbyWinnersModalProps {
   route: {
     params: {
-      item?: HomeCashGamesItemInterface
-      gameType?: number
+      winnerId: number
     }
   }
 }
 
-export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> = observer((props) => {
+export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> = observer(({ route }) => {
   const store = useStores()
+  const { userData, fetchUserDetails, isLoading } = store.WinnersStore
   const navigation = useNavigation()
+  const winnerId = route.params.winnerId
+  console.log('UserData', userData)
+  useEffect(() => {
+    fetchUserDetails('LobbyWinnersModal', winnerId)
+  }, [])
+
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={20} color={colors.palette.white} />
@@ -52,7 +57,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>UserName</Text>
+      <Text style={styles.TitleText}>{userData.userName}</Text>
     </View>
   )
 
@@ -65,10 +70,11 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
 
               <Avatar style={styles.Avatar} />
 
-              <View >
-                <Text style={styles.UserName}>Rahul Singh</Text>
+              <View>
+                {userData.fullName === "" ? <Text style={styles.UserName}>- -</Text>
+                  : <Text style={styles.UserName}>{userData.fullName}</Text>}
                 <Text style={styles.UserPhone}>Phone
-                    Number: 99XXXXXX01</Text>
+                    Number: {userData.mobile}</Text>
               </View>
 
             </View>
@@ -76,14 +82,15 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
             <View style={styles.UserOtherInfoMain}>
               <View style={styles.UserHistoryView}>
                 <Icon size={14} name={'location-icon'} color={colors.palette.greyA2} />
-                <Text style={styles.UserHistoryInfo}>Bangalore,
-                    Karnataka</Text>
+                {userData.location === "" ? <Text style={styles.UserHistoryInfo}>N/A</Text>
+                  : <Text style={styles.UserHistoryInfo}>{userData.location}</Text>}
+
               </View>
               <View style={{ flexDirection: 'row' }}>
                 <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
                 <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing
                     Since </Text>
-                <Text style={styles.UserHistoryInfo}>Oct 2018</Text>
+                <Text style={styles.UserHistoryInfo}>{moment(item.date).format('MMM, yyyy')}</Text>
               </View>
             </View>
           </CardView>
@@ -107,12 +114,12 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                 {/* </View> */}
                 <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
                   <Image source={totalWinning} style={styles.TotalWinning} />
-                  <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC(['454'], false, true)}</Text>
+                  <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC(userData.totalWinnings, false, true)}</Text>
                   <Text style={styles.LeaderboardDescription}>Total Winnings</Text>
                 </View>
                 <View style={styles.LeaderboardValuesContainer}>
                   <TournamentCashedAmount height={30} width={30} />
-                  <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(['576'], true, false)}</Text>
+                  <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(userData.tournamentsCashed, true, false)}</Text>
                   <Text style={styles.LeaderboardDescription}>No. of tourneys cashed</Text>
                 </View>
               </View>
@@ -125,13 +132,13 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                 <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
                   <TournamentsWon height={30} width={30} />
 
-                  <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(['464'], false, true)}</Text>
+                  <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(userData.tournamentsWon, false, true)}</Text>
                   <Text style={styles.LeaderboardDescription}>Tournaments Won</Text>
                 </View>
                 <View style={styles.LeaderboardValuesContainer}>
 
                   <TournamentsPlayed height={30} width={30} />
-                  <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(['57'], true, true)}</Text>
+                  <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(userData.tournamentsPlayed, true, true)}</Text>
                   <Text style={styles.LeaderboardDescription}>Tournaments Played</Text>
                 </View>
               </View>
@@ -141,19 +148,25 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
             <Text style={[styles.LeaderboardName, styles.MB15]}>
                 Recent Tournament Activity
             </Text>
-            <CardView style={styles.RecentActivityCardContainer}>
+            {userData.recentAcitivities.length === 0 ? (
+              <View style={styles.NoActivity}>
+                <Text>
+                    no recent activity found for the user
+                </Text>
+              </View>) : userData.recentAcitivities.map((item, i) => <CardView key={i}
+              style={styles.RecentActivityCardContainer}>
               <View>
                 <View style={styles.RecentActivityCardTop}>
                   <View style={styles.RecentActivityInnerView}>
                     <Image source={require('./assets/tourney-icon/tourney-icon.png')} style={styles.TorneyImage} />
                     <Text style={styles.RecentActivityText}>
-                        The Summit 25 LAC GTD
+                      {item.tournamentName}
                     </Text>
                   </View>
 
-                  <View >
+                  <View>
                     <Text style={styles.RankText}>
-                        12
+                      {item.rank}
                     </Text>
                     <Text style={styles.RecentActivityText}>
                         Rank
@@ -168,159 +181,15 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                     </Text>
                     <Image source={require('./assets/buy-in/buy-in.png')} style={styles.PrizeImage} />
                     <Text style={styles.RecentActivityText}>
-                      {'\u20B9'}1.5L
+                      {'\u20B9'}{item.prize}
                     </Text>
                   </View>
                   <Text style={styles.RecentActivityText}>
-                      13th May, 2020
+                    {moment(item.date).format('Do MMM, yyyy')}
                   </Text>
                 </View>
               </View>
-            </CardView>
-            <CardView style={styles.RecentActivityCardContainer}>
-              <View>
-                <View style={styles.RecentActivityCardTop}>
-                  <View style={styles.RecentActivityInnerView}>
-                    <Image source={require('./assets/tourney-icon/tourney-icon.png')} style={styles.TorneyImage} />
-                    <Text style={styles.RecentActivityText}>
-                      The Summit 25 LAC GTD
-                    </Text>
-                  </View>
-
-                  <View >
-                    <Text style={styles.RankText}>
-                      12
-                    </Text>
-                    <Text style={styles.RecentActivityText}>
-                      Rank
-                    </Text>
-                  </View>
-                </View>
-
-                <View style={styles.RecentActivityCardBottom}>
-                  <View style={styles.RecentActivityInnerView}>
-                    <Text style={styles.RecentActivityText}>
-                      Prize:
-                    </Text>
-                    <Image source={require('./assets/buy-in/buy-in.png')} style={styles.PrizeImage} />
-                    <Text style={styles.RecentActivityText}>
-                      {'\u20B9'}1.5L
-                    </Text>
-                  </View>
-                  <Text style={styles.RecentActivityText}>
-                    13th May, 2020
-                  </Text>
-                </View>
-              </View>
-            </CardView>
-            <CardView style={styles.RecentActivityCardContainer}>
-              <View>
-                <View style={styles.RecentActivityCardTop}>
-                  <View style={styles.RecentActivityInnerView}>
-                    <Image source={require('./assets/tourney-icon/tourney-icon.png')} style={styles.TorneyImage} />
-                    <Text style={styles.RecentActivityText}>
-                      The Summit 25 LAC GTD
-                    </Text>
-                  </View>
-
-                  <View >
-                    <Text style={styles.RankText}>
-                      12
-                    </Text>
-                    <Text style={styles.RecentActivityText}>
-                      Rank
-                    </Text>
-                  </View>
-                </View>
-
-                <View style={styles.RecentActivityCardBottom}>
-                  <View style={styles.RecentActivityInnerView}>
-                    <Text style={styles.RecentActivityText}>
-                      Prize:
-                    </Text>
-                    <Image source={require('./assets/buy-in/buy-in.png')} style={styles.PrizeImage} />
-                    <Text style={styles.RecentActivityText}>
-                      {'\u20B9'}1.5L
-                    </Text>
-                  </View>
-                  <Text style={styles.RecentActivityText}>
-                    13th May, 2020
-                  </Text>
-                </View>
-              </View>
-            </CardView>
-            <CardView style={styles.RecentActivityCardContainer}>
-              <View>
-                <View style={styles.RecentActivityCardTop}>
-                  <View style={styles.RecentActivityInnerView}>
-                    <Image source={require('./assets/tourney-icon/tourney-icon.png')} style={styles.TorneyImage} />
-                    <Text style={styles.RecentActivityText}>
-                      The Summit 25 LAC GTD
-                    </Text>
-                  </View>
-
-                  <View >
-                    <Text style={styles.RankText}>
-                      12
-                    </Text>
-                    <Text style={styles.RecentActivityText}>
-                      Rank
-                    </Text>
-                  </View>
-                </View>
-
-                <View style={styles.RecentActivityCardBottom}>
-                  <View style={styles.RecentActivityInnerView}>
-                    <Text style={styles.RecentActivityText}>
-                      Prize:
-                    </Text>
-                    <Image source={require('./assets/buy-in/buy-in.png')} style={styles.PrizeImage} />
-                    <Text style={styles.RecentActivityText}>
-                      {'\u20B9'}1.5L
-                    </Text>
-                  </View>
-                  <Text style={styles.RecentActivityText}>
-                    13th May, 2020
-                  </Text>
-                </View>
-              </View>
-            </CardView>
-            <CardView style={styles.RecentActivityCardContainer}>
-              <View>
-                <View style={styles.RecentActivityCardTop}>
-                  <View style={styles.RecentActivityInnerView}>
-                    <Image source={require('./assets/tourney-icon/tourney-icon.png')} style={styles.TorneyImage} />
-                    <Text style={styles.RecentActivityText}>
-                      The Summit 25 LAC GTD
-                    </Text>
-                  </View>
-
-                  <View >
-                    <Text style={styles.RankText}>
-                      12
-                    </Text>
-                    <Text style={styles.RecentActivityText}>
-                      Rank
-                    </Text>
-                  </View>
-                </View>
-
-                <View style={styles.RecentActivityCardBottom}>
-                  <View style={styles.RecentActivityInnerView}>
-                    <Text style={styles.RecentActivityText}>
-                      Prize:
-                    </Text>
-                    <Image source={require('./assets/buy-in/buy-in.png')} style={styles.PrizeImage} />
-                    <Text style={styles.RecentActivityText}>
-                      {'\u20B9'}1.5L
-                    </Text>
-                  </View>
-                  <Text style={styles.RecentActivityText}>
-                    13th May, 2020
-                  </Text>
-                </View>
-              </View>
-            </CardView>
+            </CardView>)}
           </View>
         </ScrollView>
       </View>
@@ -333,12 +202,21 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <View style={styles.ModalContainer}>
-        <Header
-          leftComponent={getLeftComponent()}
-          centerComponent={getCenterComponent()}
-          containerStyle={styles.HeaderContainer}
-        />
-        <UserInfo />
+        {isLoading ? (
+          <LoadProgress visible={true} />
+        )
+          : (
+            <>
+              <Header
+                leftComponent={getLeftComponent()}
+                centerComponent={getCenterComponent()}
+                containerStyle={styles.HeaderContainer}
+              />
+              <UserInfo />
+            </>
+
+          )}
+
       </View>
     </SafeAreaView>
   )

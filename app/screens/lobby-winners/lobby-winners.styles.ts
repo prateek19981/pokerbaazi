@@ -16,7 +16,8 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     marginTop: 16,
     marginLeft: 21,
-    lineHeight: 20
+    lineHeight: 20,
+    marginBottom: 10,
   } as TextStyle,
 
   Margin: {

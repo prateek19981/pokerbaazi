@@ -244,4 +244,9 @@ export const styles = StyleSheet.create({
     marginTop: 30
   } as ViewStyle,
 
+  NoActivity: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
 })
