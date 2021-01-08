@@ -1,7 +1,8 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
-import { API_PATH, API_OK, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH, API_OK } from '../network/api-constants'
+import { config } from '@config'
 
 export class GetStaticContent implements BaseApiHandler {
   async invoke(): Promise<DefaultResult> {
@@ -16,7 +17,7 @@ export class GetStaticContent implements BaseApiHandler {
     const queryParams = `keys=[${keys}]`
     const result = await ApiService.getInstance().get(
       `${API_PATH.RETRIEVE_STATIC_CONTENT}?${queryParams}`,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
     )
     const { data = {}, kind = '' } = result
 

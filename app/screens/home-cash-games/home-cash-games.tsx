@@ -57,7 +57,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const store = useStores()
   const tooltipRef = useRef(null)
 
-  const { isLoading, filteredList, fetch, subscribe, clearList, isTimeoutError, filterDetails } = store.HomeCashGamesGroups
+  const { isLoading, filteredList, fetch, subscribe, clearList, isTimeout, filterDetails } = store.HomeCashGamesGroups
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
@@ -167,7 +167,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       <FilterButtons filterDetails={filterDetails}/>
       <View style={styles.ListContainer}>
         {
-          isTimeoutError
+          isTimeout
             ? (<InternetError connectionStatus={() => {}}/>)
             : (
               <GameList

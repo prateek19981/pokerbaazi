@@ -9,6 +9,7 @@ export const HomeCashGamesListItemModel = types.model('HomeCashGamesListItemMode
   smallBlind: 0,
   playersCount: 0,
   minBuyIn: 0,
+  listType: 'cashGame'
 })
   .views(self => ({
     get gameTitle() {

@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   ScrollableContainer: {
@@ -82,6 +83,11 @@ export const styles = StyleSheet.create({
   InternalCardView: {
     marginTop: 16,
     paddingVertical: 14,
+  } as ViewStyle,
+
+  SpaceBetweenRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   } as ViewStyle,
 
   ButtonIconPosition: {
@@ -197,7 +203,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     height: 32,
-    width: 92,
+    width: Device.horizontalScale(96),
     borderRadius: 2,
     borderColor: colors.palette.blue04,
     borderWidth: 1,
@@ -207,7 +213,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.blue04,
     fontFamily: fonts.regular,
     fontSize: 14,
-    lineHeight: 17,
+    lineHeight: 20,
   } as TextStyle,
 
   AddCashText: {

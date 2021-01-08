@@ -55,10 +55,11 @@ import {
   Referral,
   TourneySatelliteListing,
   LeaderboardUserModal,
+  LobbyWinnersModal,
   LobbyHome,
   LobbyDrawer,
   LobbyRewardsStub,
-  LobbyExploreStub,
+  LobbyWinners,
   LobbyMoreStub,
   LockedAmountDetail,
   ResponsibleGaming,
@@ -82,13 +83,15 @@ import { LobbyMore } from '../screens/lobby-more/lobby-more'
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
+const DEBUG_MODE = Device.isExpo
+
 const MainStack = createNativeStackNavigator()
 const LobbyStack = createNativeStackNavigator()
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
 const SwitchTabs = createCustomTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
-const DebugStack = Device.isExpo ? createNativeStackNavigator() : null
+const DebugStack = DEBUG_MODE ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = observer((props) => {
   const getTabOptions = useCallback((icon, label) => {
@@ -109,7 +112,7 @@ const LobbyTabsNavigator = observer((props) => {
     <LobbyTabs.Navigator lazy={false} tabBarOptions={styles.tabBarOptions} {...props}>
       <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('footer-rewards', 'Rewards')} />
-      <LobbyTabs.Screen name="Explore" component={LobbyExploreStub} options={getTabOptions('footer-explore', 'Explore')} />
+      <LobbyTabs.Screen name="Winners" component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
       <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
       <LobbyTabs.Screen name="More" component={LobbyMore} options={getTabOptions('footer-more', 'More')} />
     </LobbyTabs.Navigator>
@@ -194,6 +197,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="TournamentLeaderboard" component={TournamentLeaderboard}/>
         <LobbyStack.Screen name="LeaderboardUserModal" component={LeaderboardUserModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name="LobbyWinnersModal" component={LobbyWinnersModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="MyInfo" component={MyInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="MyTickets" component={MyTickets} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="MyTicketsDetails" component={MyTicketsDetails} options={styles.mainScreenConfig}/>
@@ -270,7 +274,7 @@ const MainStackNavigator = observer((props) => {
   )
 })
 
-const DebugTabsNavigator = observer((props) => {
+const DebugTabsNavigator = (props) => {
   return (
     <DebugStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       <DebugStack.Screen name="AppDebug" component={AppDebug} options={styles.mainScreenConfig}/>
@@ -278,8 +282,8 @@ const DebugTabsNavigator = observer((props) => {
       <DebugStack.Screen name="MainStack" component={MainStackNavigator} options={styles.mainScreenConfig}/>
     </DebugStack.Navigator>
   )
-})
+}
 
-export const RootNavigator = Device.isExpo
+export const RootNavigator = DEBUG_MODE
   ? DebugTabsNavigator
   : MainStackNavigator

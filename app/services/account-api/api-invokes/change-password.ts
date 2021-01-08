@@ -5,7 +5,8 @@ import {
   ChangePasswordRequest,
 } from '../network/api-types'
 
-import { API_ENDPOINTS, API_OK, API_PATH } from '../network/api-constants'
+import { API_OK, API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class ChangePassword implements BaseApiHandler {
   /**
@@ -16,7 +17,7 @@ export class ChangePassword implements BaseApiHandler {
     const response = await ApiService.getInstance().put(
       API_PATH.RETRIEVE_CHANGE_PASSWORD,
       payload,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
       this.transformResponse
     )
     const { data = {}, kind = '' } = response

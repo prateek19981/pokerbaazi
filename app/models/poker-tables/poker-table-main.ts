@@ -32,7 +32,7 @@ export const initialListSwitchItems = [
   { title: 'Show Hand Strength', isSelected: false },
   { title: 'Show Stack in BB', isSelected: false },
   { title: 'Show Rounded Chip Stack', isSelected: false },
-  { title: 'Auto Table Switching', isSelected: false },
+  { title: 'Auto Table Switching (Coming soon)', isSelected: false, isDisabled: true },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: false },
   { title: 'Vibration', isSelected: false },
@@ -156,6 +156,10 @@ const pokerTableMainActions = (self) => ({
     if (self.isJoinSimilarInProgress !== value) self.isJoinSimilarInProgress = value
   },
 
+  setEventQueueEnabled: (value: boolean) => {
+    if (self.isEventQueueEnabled !== value) self.isEventQueueEnabled = value
+  },
+
 })
 
 const pokerTableMainViews = (self) => ({
@@ -201,6 +205,14 @@ const pokerTableMainViews = (self) => ({
     return result
   },
 
+  get isReplacingTable() {
+    let result = false
+    self.openTables.forEach((table: any) => {
+      result = result || table.isReplacingTable
+    })
+    return result
+  },
+
   get canJoinTables() { return self.openTables.length < MAX_OPEN_TABLES },
 
   get hasOpenTables() { return self.openTables.length > 0 },
@@ -233,6 +245,11 @@ const pokerTableMainViews = (self) => ({
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
   },
 
+  get isShowRoundedChipStack() {
+    return self.pokerTableSettings.currentSettings &&
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showRoundedChipStack].isSelected
+  },
+
   get isVibrationSelected() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.vibration].isSelected
@@ -245,9 +262,16 @@ const pokerTableMainViews = (self) => ({
   getFormattedBalance(balance: number, bigBlind: number) {
     if (balance) {
       if (self.isBBSelected) {
-        return convertNumberToCommasKLC(Math.round(balance / bigBlind)) + 'BB'
+
+        return convertNumberToCommasKLC(
+          Math.round(balance / bigBlind),
+          false,
+          self.isShowRoundedChipStack,
+          false
+        ) + 'BB'
+
       } else {
-        return convertNumberToCommasKLC(balance)
+        return convertNumberToCommasKLC(balance, false, self.isShowRoundedChipStack, false)
       }
     } else {
       return '0'
@@ -266,6 +290,7 @@ const pokerTableMainProps = {
   // activeTable: types.safeReference(PokerTableViewModel),
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
+  isEventQueueEnabled: true,
 }
 
 const pokerTableMainInstances = self => ({

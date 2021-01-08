@@ -17,7 +17,7 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
-  const { tournaments, getUserTickets } = rootStore.UserTicketsStore
+  const { tournaments, totalUpcomingRecords, getUserTickets } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(false)
   const [tournamentsData, setTournamentsData] = useState([])
 
@@ -26,8 +26,8 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
    * */
   useToaster(ScreenID, rootStore.UserTicketsStore)
 
-  const fetch = useCallback(async () => {
-    await getUserTickets(ScreenID, 'upcoming', 0, 50)
+  const fetch = useCallback(async (tab = 'upcoming', offset = 0, limit = 10) => {
+    await getUserTickets(ScreenID, tab, offset, limit)
     const updatedTournament = []
     for (const [key, value] of tournaments) {
       updatedTournament.push({ tournamentKey: key, ...value })
@@ -48,7 +48,7 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={tournamentsData} fetchData={fetch}/>}
+      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={tournamentsData} tabName = 'upcoming' fetchData={fetch} totalRecords={totalUpcomingRecords}/>}
     </SafeAreaView>
   )
 })

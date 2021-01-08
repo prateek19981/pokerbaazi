@@ -198,17 +198,11 @@ function processRoundDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-update-pot-amounts', gamePots)
   this.fireAnimationEvent('table-player-badge-balance', usersBalance)
 
-  // console.log('Event: table-move-chips-update-pot-amounts', JSON.stringify(gamePots))
-
   if (showHandStrength) {
     this.fireAnimationEvent('table-player-hand-strength-show', handStrengthInfo)
   }
 
-  // FIXME: Uncomment following when collectChips gets implemented at BE
-
-  // if (this.parseBool(source.collectChips)) {
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
-  // }
 }
 
 export default {
@@ -217,7 +211,3 @@ export default {
     processMethod: processRoundDetails
   }]
 }
-
-// 1. Find out whether the response is for RIT round or not
-// 2. Find out whether the response is FLOP/TURN/RIVER
-// 3. Modify events data accordingly

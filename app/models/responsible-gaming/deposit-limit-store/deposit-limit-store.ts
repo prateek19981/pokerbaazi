@@ -3,6 +3,7 @@ import { types, getRoot, clone, flow } from 'mobx-state-tree'
 import { Api } from '../../../services/account-api/network/api'
 import { cooldownDaysCalculator } from '../../../services/account-api/utils'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../../constants'
+import { transactionLimitValidationErrors } from '../responsible-gaming-store-data'
 
 const limits = types.model('limits', {
   numberOfTransactions: types.string,
@@ -219,6 +220,10 @@ const DepositLimitStore = types
       }
     }
 
+    const clearErrors = () => {
+      self.errors = transactionLimitValidationErrors
+    }
+
     const clearRequests = () => {
       self.snackbars.clear()
     }
@@ -239,7 +244,8 @@ const DepositLimitStore = types
       hideDialog,
       clearRequests,
       removeRequest,
-      updateEditStore
+      updateEditStore,
+      clearErrors
     }
   })
 

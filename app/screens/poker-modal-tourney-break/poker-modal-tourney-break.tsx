@@ -117,7 +117,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
         inOutAnimation={'fade'}
         animationDuration={75}
         backdropColor={colors.transparent}
-        style={styles.ModalBackdropContainer}
+        modalStyle={styles.ModalBackdropContainer}
         containerStyle={styles.Modal}
       >
         <View style={styles.TimerContainer} >

@@ -324,7 +324,6 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       })
     }
 
-    // Rename to Clean Turn
     const clean = (time) => {
       if (isNumber(time) && time < duration.PLAYER_IMAGE_CLEAN) {
         animationRequests.create('hide', () => {

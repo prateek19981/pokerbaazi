@@ -1,12 +1,12 @@
 import * as Device from 'expo-device'
 import Constants from 'expo-constants'
-import { Dimensions } from 'react-native'
+import { Dimensions, Platform } from 'react-native'
 
 const getAppType = (): number => {
-  switch (Device.osName) {
-    case "iOS":
+  switch (Platform.OS) {
+    case "ios":
       return 6
-    case "Android":
+    case "android":
       return 5
     default:
       throw new Error("Unsupported osName")
@@ -25,7 +25,7 @@ const getCommonParams = async () => {
     "device_fingerprint": Constants.deviceId,
     "app_type": getAppType(),
     "screen_size": getScreenSize(),
-    "operating_system": Device.osName,
+    "operating_system": Platform.OS,
     "device_type": "2", // Default for mobile
   }
 }

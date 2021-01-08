@@ -1,5 +1,4 @@
 import { TableConnector } from '@services'
-import { config } from '@config'
 import { union } from 'lodash'
 
 function getCardRank(this: TableConnector, rank: string) {
@@ -235,11 +234,9 @@ function getUserShowCards(this: TableConnector, response: any) {
   const source = response.classObj
   const result = []
 
-  const isProdEnv = config.AUTH_ENV === 'prod'
-
   if (source.showCardDetails) {
     return Object.entries(source.showCardDetails).map(user => ({
-      seatId: isProdEnv ? _getSeatId.call(this, this.parseInt(user[0]), response) : getSeatId.call(this, this.parseInt(user[0]), response),
+      seatId: _getSeatId.call(this, this.parseInt(user[0]), response),
       cards: getFormattedCards.call(this, this.parseString(user[1]))
     }))
   }
@@ -251,9 +248,7 @@ function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any
   const source = response.classObj
   const result = []
 
-  const isProdEnv = config.AUTH_ENV === 'prod'
-
-  const autoMuckCards = isProdEnv ? _getAutoMuckCards.call(this, response) : getAutoMuckCards.call(this, response)
+  const autoMuckCards = _getAutoMuckCards.call(this, response)
   const showCards = getUserShowCards.call(this, response)
 
   winnerInfo.forEach(winner => {
@@ -346,15 +341,35 @@ function _getWinnerInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getMuckInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = []
+
+  const isRITWinner = this.parseBool(source.runItTwice)
+
+  const userInfo = isRITWinner ? (source.otherDetailsRit || { }) : (source.otherDetails || { })
+
+  for (const user in userInfo) {
+    if (this.parseInt(userInfo[user].autoMuck) === 1 && !this.parseBool(userInfo[user].isFoldedUser)) {
+      result.push({
+        seatId: this.parseInt(userInfo[user].tableIndex),
+        status: 'muck',
+        timestamp: source.timestamp
+      })
+    }
+  }
+
+  return result
+}
+
 function processWinnerDetails(this: TableConnector, response: any) {
   const collectChips: any = { }
   const gameState: any = { }
-  const stopSpinner = { timestamp: 0 }
+  const stopSpinner: any = { }
 
-  const isProdEnv = config.AUTH_ENV === 'prod'
-
-  const winnerInfo = isProdEnv ? _getWinnerInfo.call(this, response) : getWinnerInfo.call(this, response)
+  const winnerInfo = _getWinnerInfo.call(this, response)
   const winnerHand = getWinType.call(this, response)
+  const muckInfo = getMuckInfo.call(this, response)
 
   gameState.userTurnOptions = null
   gameState.userAdvanceTurnOptions = null
@@ -371,13 +386,17 @@ function processWinnerDetails(this: TableConnector, response: any) {
 
   // Animation events
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
-  this.fireAnimationEvent('table-spinner-timing-hide', collectChips)
+  this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
   this.fireAnimationEvent('table-player-badge-balance', winnerInfo)
   this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
   this.fireAnimationEvent('table-winner-show', winnerInfo)
   this.fireAnimationEvent('table-deal-cards-open-cards', winnerInfo)
   this.fireAnimationEvent('table-open-cards-highlight', winnerInfo)
   this.fireAnimationEvent('table-deal-cards-highlight', winnerInfo)
+
+  muckInfo.forEach(muckData => {
+    this.fireAnimationEvent('table-player-badge-status', muckData)
+  })
 
   if (winnerHand.winningHand) {
     this.fireAnimationEvent('table-winning-hand-show', winnerHand)

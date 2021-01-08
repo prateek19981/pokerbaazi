@@ -33,7 +33,7 @@ async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHan
         backCardType: 1,
         backGroundType: 1,
         frontCardType: 1,
-        showBBDetails: 1,
+        showBBDetails: 0,
         soundType: 1,
         showHandStrength: showHandStrength ? 1 : 0,
         autoMuck: autoMuck ? 1 : 0,

@@ -72,6 +72,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   if (tourneyStatus === 1 || tourneyStatus === 2) {
     timeHeading = 'Starting in'
   } else if (
+    tourneyStatus === 3 ||
     tourneyStatus === 4 ||
     tourneyStatus === 5 ||
     tourneyStatus === 6 ||

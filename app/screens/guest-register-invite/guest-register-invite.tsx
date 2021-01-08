@@ -15,22 +15,24 @@ export interface GuestRegisterInviteProps {
 }
 
 const BUTTON_ACTIVE_OPACITY = 0.6
-const CODE_LENGTH = { min: 10, max: 10 }
+const CODE_LENGTH = { min: 8, max: 16 }
 const PHONE_LENGTH = { min: 10, max: 10 }
+const INVITE_CODE_LENGTH = { min: 3, max: 10 }
 
 const registrationConstraints = {
   mobile: {
     presence: true,
     length: {
-      minimum: 10,
-      maximum: 10,
+      minimum: PHONE_LENGTH.min,
+      maximum: PHONE_LENGTH.max,
       message: '^Invalid mobile length',
     },
   },
   username: {
     presence: true,
     length: {
-      minimum: 3,
+      minimum: CODE_LENGTH.min,
+      maximum: CODE_LENGTH.max,
       message: '^Invalid username length',
     },
   },
@@ -41,7 +43,8 @@ const registrationConstraints = {
   inviteCode: {
     presence: true,
     length: {
-      minimum: 3,
+      minimum: INVITE_CODE_LENGTH.min,
+      maximum: INVITE_CODE_LENGTH.max,
       message: '^Invalid invite code',
     },
   },
@@ -100,7 +103,8 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const handleTNCBtn = () => {
     navigation.navigate('BrowserView', {
       headerTitle: 'Terms & Conditions',
-      uri: 'https://pokerbaazi.com',
+      uri: 'https://www.pokerbaazi.com/terms-and-conditions',
+      title: 'Terms and Conditions',
     })
   }
 
@@ -140,7 +144,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
               <BetterInput
                 placeholder={'Invite Code'}
                 value={inviteCode}
-                maxLength={CODE_LENGTH.max}
+                maxLength={INVITE_CODE_LENGTH.max}
                 returnKeyType={'next'}
                 descriptiveText="Your invite code given to you by your friend."
                 isError={errorMsgForInviteCode}
@@ -191,6 +195,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
                 onChangeText={handleUsernameChanges}
                 onSubmitEditing={() => {
                 }}
+                maxLength={CODE_LENGTH.max}
               />
             </View>
             <View style={styles.RegistrationButton}>

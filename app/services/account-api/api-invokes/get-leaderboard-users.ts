@@ -2,8 +2,9 @@ import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
 import { getQueryString } from '@utils'
 
-import { API_PATH, API_OK, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH, API_OK } from '../network/api-constants'
 import { types } from 'mobx-state-tree'
+import { config } from '@config'
 
 export class GetLeaderBoardUsers implements BaseApiHandler {
   /**
@@ -15,10 +16,9 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(
       `${API_PATH.RETRIEVE_LEADERBOARD_USERS}?${queryString}`,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
       this.transformResponse,
     )
-
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {
       return { kind, msg: data }

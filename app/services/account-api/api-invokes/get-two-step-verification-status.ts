@@ -1,7 +1,8 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, TwoStepVerificationStatusResponse } from '../network/api-types'
 
-import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class GetTwoStepVerificationStatus implements BaseApiHandler {
   /**
@@ -10,7 +11,7 @@ export class GetTwoStepVerificationStatus implements BaseApiHandler {
   async invoke(): Promise<TwoStepVerificationStatusResponse> {
     const result = await ApiService.getInstance().get(
       API_PATH.RETRIEVE_TWO_STEP_VERIFICATION,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
     )
 
     const { kind, data } = result

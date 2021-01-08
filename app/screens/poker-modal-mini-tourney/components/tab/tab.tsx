@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent as Component, useRef, useState } from 'react'
+import { FunctionComponent as Component, useRef } from 'react'
 import { StyleSheet, Text, TextInput, TextStyle, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { TabsProps } from './tab.props'
 import { colors, fonts } from '@theme'
@@ -44,7 +44,7 @@ export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress
       <View style={styles.FullFex}>
         {tabs.map(({ Tab, props }, index) => {
           return (
-            <View key={`tab${index}`} ref={ref => { tabRefs[index] = ref }} style={{ height: '100%' }} >
+            <View key={`tab${index}`} ref={ref => { tabRefs[index] = ref }} style={{ height: '100%', display: index === activeTabIndex.current ? 'flex' : 'none' }} >
               <Tab {...props} />
             </View>
           )

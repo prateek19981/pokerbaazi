@@ -19,6 +19,7 @@ const UserNotificationsStore = types
   .volatile(() => ({
     // notifications: [],
     isLoading: false,
+    totalRecords: 0
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
@@ -52,8 +53,12 @@ const UserNotificationsStore = types
       })
       return dataList
     }
-    const updateNotifications = (result) => {
-      self.notifications = result.map((item) => NotificationData.create(item))
+    const updateNotifications = (result, reset: boolean) => {
+      if (reset) {
+        self.notifications = result.map((item) => NotificationData.create(item))
+      } else {
+        self.notifications.push(...result.map((item) => NotificationData.create(item)))
+      }
     }
     const updateNotificationStatus = (data) => {
       self.isNewNotificationsAvailable = data.unread_notification_status > 0
@@ -64,7 +69,7 @@ const UserNotificationsStore = types
         const resData = yield Api.clearUserNotifications()
         self.isLoading = false
         if (resData.msg) {
-          updateNotifications([])
+          updateNotifications([], true)
         }
       } catch (error) {
         self.isLoading = false
@@ -112,15 +117,20 @@ const UserNotificationsStore = types
       }
     })
 
-    const getNotifications = flow(function* (screenId: string) {
+    const getNotifications = flow(function* (screenId: string, offset = 0, limit = 10) {
       try {
         self.isLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
-        const data = yield Api.getUserNotifications()
+        const params = [
+          { key: 'offset', value: offset },
+          { key: 'limit', value: limit }
+        ]
+        const data = yield Api.getUserNotifications(params)
         self.isLoading = false
         if (data.msg) {
-          const transformedData = getTransformedData(data.msg)// getTransformedData(data.msg)
-          updateNotifications(transformedData)
+          self.totalRecords = data.msg.total_records
+          const transformedData = getTransformedData(data.msg.list)// getTransformedData(data.msg)
+          updateNotifications(transformedData, offset === 0)
         } else {
           self.snackbars.put({
             id: screenId,

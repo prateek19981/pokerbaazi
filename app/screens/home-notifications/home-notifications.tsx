@@ -1,12 +1,12 @@
 import * as React from 'react'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './home-notifications.styles'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { useEffect, useCallback, useState } from 'react'
+import { useEffect, useCallback, useState, useRef } from 'react'
 import ClearNotificationIcon from './assets/clear-notification-icon.svg'
 import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
@@ -18,12 +18,25 @@ const ScreenID = 'UserNotifications'
 export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
   const rootStore = useStores()
   useToaster(ScreenID, rootStore.UserNotificationsStore)
-  const { getNotifications, notifications, isLoading, showDialog, clearNotifications, markNotificationRead } = rootStore.UserNotificationsStore
+  const { getNotifications, notifications, isLoading, showDialog, clearNotifications, markNotificationRead, totalRecords } = rootStore.UserNotificationsStore
   const userNotifications = notifications
   const [isMarked, setIsMarked] = useState(false)
+  const [isRefreshing, setIsRefreshing] = useState(false)
+  const [initalLoader, setInitalLoader] = useState(false)
+  const ref = useRef({ offset: 0 }).current
+  const [isScrollLoading, setIsScrollLoading] = useState(false)
+
+  const fetchNotifications = (ScreenID, offset = 0, limit = 10) => {
+    getNotifications(ScreenID, offset, limit)
+  }
+
   useEffect(() => {
-    setIsMarked(false)
-    getNotifications(ScreenID)
+    (async () => {
+      setInitalLoader(true)
+      setIsMarked(false)
+      await fetchNotifications(ScreenID)
+      setInitalLoader(false)
+    })()
   }, [])
 
   useEffect(() => {
@@ -99,28 +112,49 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
       </TouchableOpacity>
     </>
   )
+  const onRefresh = async () => {
+    setIsRefreshing(true)
+    setIsMarked(false)
+    await fetchNotifications(ScreenID)
+    setIsRefreshing(false)
+  }
+
+  const renderFooterListComponent = () => {
+    return (
+      isScrollLoading ? <View style={styles.FooterLoader}>
+        <ActivityIndicator size="large" />
+      </View> : null
+    )
+  }
+
+  const onEndReached = useRef(async () => {
+    if (totalRecords > notifications.length) {
+      ref.offset = ref.offset + 1
+      setIsScrollLoading(true)
+      await fetchNotifications(ScreenID, ref.offset)
+      setIsScrollLoading(false)
+    }
+  }).current
+
   return (
-    // <SafeAreaView edges={Device.isIOS ? ['bottom'] : []}>
     <View style={styles.MainContainer}>
       <ScreenHeader title={'Notifications'} showBackButton={true} rightComponent={getRightComponent()} />
-      {isLoading
+      {initalLoader
         ? (<LoadProgress visible={true} />)
         : (
           <View style={styles.Container}>
             <FlatList
-              keyExtractor={(item) => (item.date)}
+              keyExtractor={(item) => (String(item.notificationUserId))}
               data={notifications}
               renderItem={renderItem}
-              onRefresh={() => { setIsMarked(false)
-                getNotifications(ScreenID) }}
-              refreshing={isLoading}
+              onRefresh={onRefresh}
+              refreshing={isRefreshing}
               ListEmptyComponent={<View style={styles.NoNotificationContainer}><Text>No Notification available</Text></View>}
-              // onEndReached={onEndReached}
-              // onEndReachedThreshold={0.1}
+              onEndReached={onEndReached}
+              onEndReachedThreshold={0.7}
             />
           </View>
         )}
     </View>
-    // </SafeAreaView>
   )
 })

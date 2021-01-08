@@ -22,16 +22,22 @@ function getTourneyStatus(this: TourneyConnector, type: number, coinType: number
 
   else if (type === 1 && status === 8 && !isUserRegistered) {
     return 8
-  } else if (type === 1) {
+  }
+
+  else if (type === 1) {
     return type
-  } else if (type === 3) {
+  }
+
+  else if (type === 3) {
     if (coinType === 8) {
       return 5
     }
     else {
       return 6
     }
-  } else if (type === 4) {
+  }
+
+  else if (type === 4) {
     if (joinNow) {
       if (isLateReg) {
         return 11
@@ -39,9 +45,16 @@ function getTourneyStatus(this: TourneyConnector, type: number, coinType: number
       return type
     }
     return 0
-  } else if (type === 0) {
+  }
+
+  else if (type === 0 && status === 3) {
     return 9
   }
+
+  else if (type === 0 && status === 0) {
+    return 3
+  }
+
   else {
     return 0
   }

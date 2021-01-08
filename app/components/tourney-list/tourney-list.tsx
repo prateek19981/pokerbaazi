@@ -27,7 +27,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
       { title: 2, data: [] },
       { title: 3, data: [] },
     ]
-    tourneyList.forEach((el, index) => {
+    tourneyList.forEach(el => {
       if (el.status === 8) {
         DATA[0].data.push(el)
       }

@@ -70,7 +70,7 @@ export interface SwipeModalProps {
   /**
    * Set whole modal container style.
    */
-  style?: ViewStyle
+  modalStyle?: ViewStyle
 
   /**
    * Set container style. It does not include the overlay.

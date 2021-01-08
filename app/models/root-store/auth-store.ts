@@ -9,18 +9,23 @@ import {
   initFirebase,
 } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import includes from "lodash/includes"
+import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { translate } from '../../i18n'
 
 const authProps = {
-  isVerified: false,
   sessionId: types.maybeNull(types.string),
   userId: types.maybeNull(types.number),
+}
+
+const authInstance = self => ({
+  isVerified: false,
   isLoggedIn: false,
   autoLogout: false,
   userNickname: '',
-  userBalance: types.optional(types.maybeNull(types.number), 0),
+  userBalance: 0,
   avatarId: 0,
   userLevel: 'Bronze',
-}
+})
 
 const authViews = (self) => ({
   get avatarImage() {
@@ -38,7 +43,21 @@ const authSessionActions = (self) => ({
     yield initFirebase()
   }),
 
-  check: flow(function*(force = false) {
+  login: flow(function*() {
+
+    const completed = yield self.check(true, false)
+
+    if (!completed) {
+      // Failed to connect to game
+      // Sign out from firebase
+      yield getFirebaseInstance().auth().signOut()
+      return false
+    }
+
+    return true
+  }),
+
+  check: flow(function*(force = false, autoLogin = true) {
 
     if (!self.isVerified || force) {
       self.isVerified = false
@@ -64,11 +83,12 @@ const authSessionActions = (self) => ({
               SESSION_ID: gameAuthToken,
               USER_ID: Number(gameUserId)
             })
+            self.rootStore.setLobbyConnector(lobbyConnector)
 
             lobbyConnector.removeAllListeners('error')
             lobbyConnector.on('error', data => {
-              if (includes(data, 'Invalid Session')) {
-                // Auto login on 'Invalid Session' error
+              if (autoLogin && (includes(data, 'Invalid Session') || (typeof data === 'object' && data.type === 'TransportError'))) {
+                // Auto login on 'Invalid Session' error and 'Transport Error'
                 self.reset()
                 self.check()
               } else {
@@ -98,6 +118,8 @@ const authSessionActions = (self) => ({
 
               yield self.reset(true, false)
 
+              self.rootStore.ToasterStore.addSnackbar(translate("authApi.lobbyConnectionFailed"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+
               return false
 
             }
@@ -105,9 +127,11 @@ const authSessionActions = (self) => ({
             // Should send a getUserInfo request to server after successful lobby socket connection
             try {
               const userInfo = yield lobbyConnector.getUserInfo(4, gameAuthToken, 2, 1, gameAuthToken, 1)
+              self.userBalance = userInfo.userBalance
               self.rootStore.PokerTables.setData(userInfo)
             } catch (error) {
               yield self.reset(true, false)
+              self.rootStore.ToasterStore.addSnackbar(translate("authApi.getUserInfoFailed"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
               return false
             }
 
@@ -119,12 +143,19 @@ const authSessionActions = (self) => ({
             self.autoLogout = false
             self.isVerified = true
 
+            autoLogin = true
+
             ApiService.getInstance(firebaseIdToken) // Initialize ApiService
 
             return true
 
           }
 
+          else {
+            self.rootStore.ToasterStore.addSnackbar(translate("authApi.getGameTokenFailed"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+            yield self.reset(true, false)
+            return false
+          }
         }
 
         return true
@@ -211,6 +242,7 @@ export const AuthStoreModel = types
   .extend(withEnvironment)
   .extend(withRootStore)
   .props(authProps)
+  .volatile(authInstance)
   .views(authViews)
   .actions(authSessionActions)
   .actions(authUserDataActions)

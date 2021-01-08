@@ -29,6 +29,7 @@ function processUserBackAction(this: TableConnector, response: any) {
 
   gameState.timestamp = response.classObj.timestamp
 
+  // Data event
   this.fireDataEvent('table-state-update', gameState)
 
   // Animation event

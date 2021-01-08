@@ -11,6 +11,10 @@ export function useSignInOTP() {
   const signIn = useRef<(code: string) => Observable<boolean>>(null)
 
   const sendOTP = (phoneNo) => {
+
+    // Clearing exising apiStatus
+    setStatus(null)
+
     sendOtp(phoneNo).subscribe({
       error(err) {
         setApiErr(err)

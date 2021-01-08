@@ -30,7 +30,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     showHeader = true,
     backdropColor = colors.palette.black90,
     modalCloseGestureThreshhold = 0,
-    style,
+    modalStyle,
     containerStyle,
     animatedContainerStyle,
     contentContainerStyle,
@@ -255,7 +255,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
 
   return (
-    <View ref={containerRef} style={[styles.Container, style, visibleInitially && { opacity: 1 }]} pointerEvents={'none'}>
+    <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && { opacity: 1 }]} pointerEvents={'none'}>
       <TouchableWithoutFeedback onPress={onBackdropPress || null}>
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>

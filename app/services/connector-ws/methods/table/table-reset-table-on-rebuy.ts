@@ -4,17 +4,17 @@ function processResetAutoRebuy(this: TableConnector, response: any) {
   const source = response.classObj
 
   if (source.userDetails) {
-    const gameState: any = { }
+    const playerBadgeDetails = { status: 'none', seatId: null, timestamp: 0 }
 
     for (const user in source.userDetails) {
       const userInfo = source.userDetails[user]
       if (this.parseBool(userInfo.rebuyIn)) {
 
-        gameState.state = 'none'
-        gameState.seatId = this.parseInt(userInfo.tableIndex)
-        gameState.timestamp = source.timestamp
+        playerBadgeDetails.status = 'none'
+        playerBadgeDetails.seatId = this.parseInt(userInfo.tableIndex)
+        playerBadgeDetails.timestamp = source.timestamp
 
-        this.fireAnimationEvent('table-player-badge-status', gameState)
+        this.fireAnimationEvent('table-player-badge-status', playerBadgeDetails)
       }
     }
   }

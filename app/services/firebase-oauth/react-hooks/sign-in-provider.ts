@@ -22,6 +22,9 @@ export function useSignInProvider() {
     // call the back end API
     if (!creds) return
 
+    // Clearing exising apiStatus
+    setStatus(null)
+
     signInProviders(creds).subscribe({
       error(err) {
         console.log(err.errCode, err.errMessage, err)

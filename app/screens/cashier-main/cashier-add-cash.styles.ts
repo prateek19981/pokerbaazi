@@ -1,7 +1,25 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
+  BalnceFieldWrapper: {
+    marginBottom: 30,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  GreyedOutButton: {
+    opacity: 0.6
+  } as ViewStyle,
+
+  OtherBalanceCardView: {
+    paddingTop: 20,
+    paddingHorizontal: 10,
+    justifyContent: 'center',
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 15,
+  } as ViewStyle,
 
   ContentText: {
     color: colors.palette.greyFC,
@@ -122,6 +140,11 @@ export const styles = StyleSheet.create({
   CashBalanceTitle: {
     flex: 0.5,
     alignItems: 'flex-start',
+  } as ViewStyle,
+
+  OthersTitleWrapper: {
+    marginHorizontal: 15,
+    marginBottom: 8
   } as ViewStyle,
 
   CashBalanceValue: {

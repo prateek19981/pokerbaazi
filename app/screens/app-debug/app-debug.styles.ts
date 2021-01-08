@@ -111,7 +111,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  ClearStoreButton: {
+  Button: {
     marginTop: 32,
     flexDirection: 'row',
   },
@@ -120,7 +120,7 @@ export const styles = StyleSheet.create({
     marginRight: 6,
   },
 
-  ClearStoreButtonText: {
+  ButtonText: {
     color: colors.palette.blue,
   },
 

@@ -2,35 +2,35 @@ import { SortByEnum } from '../../models/home-tourney/home-tourney-list-filter'
 
 export const _formatFilterValues = [
   {
-    key: 'all',
+    key: 'formatAll',
     title: 'All',
   },
   {
-    key: 'freezeOut',
+    key: 'formatFreezeOut',
     title: 'Freeze-Out',
   },
   {
-    key: 'reEntry',
+    key: 'formatReEntry',
     title: 'Re-Entry',
   },
   {
-    key: 'reBuyAddOn',
+    key: 'formatReBuyAddOn',
     title: 'Rebuy+Addon',
   },
   {
-    key: 'timeBomb',
+    key: 'formatTimeBomb',
     title: 'Time Bomb',
   },
   {
-    key: 'multiFight',
+    key: 'formatMultiFight',
     title: 'Multi-Fight',
   },
   {
-    key: 'knockOut',
+    key: 'formatKnockOut',
     title: 'Knockout',
   },
   {
-    key: 'winTheButtons',
+    key: 'formatWinTheButtons',
     title: 'Win The Buttons',
   },
   // { // This field is not present in the web application
@@ -40,28 +40,36 @@ export const _formatFilterValues = [
 ]
 export const _categoryFilterValues = [
   {
-    key: 'lateRegistration',
+    key: 'category.lateRegistration',
     title: 'Late Registration',
   },
   {
-    key: 'upcoming',
+    key: 'categoryUpcoming',
     title: 'Upcoming',
   },
   {
-    key: 'started',
+    key: 'categoryStarted',
     title: 'Started',
   },
   {
-    key: 'finished',
+    key: 'categoryFinished',
     title: 'Finished',
   },
   {
-    key: 'hideSatellites',
+    key: 'categoryHideSatellites',
     title: 'Hide Satellites',
   },
 ]
 
-export const _gameTypeFilterValues = ['PLO', 'Texas']
+export const _gameTypeFilterValues = [
+  {
+    key: 'gameTypeTexas',
+    title: 'Texas',
+  },
+  {
+    key: 'gameTypePlo',
+    title: 'PLO',
+  }]
 export const _sortByValues = [
   { label: 'Time: Ascending', value: SortByEnum.TIME_ASCENDING },
   { label: 'Time: Descending', value: SortByEnum.TIME_DESCENDING },

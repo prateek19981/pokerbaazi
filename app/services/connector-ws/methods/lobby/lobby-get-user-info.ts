@@ -6,6 +6,7 @@ function processUserInfo(this: LobbyConnector, response: any) {
   if (source.themeEngineObject) {
 
     return {
+      userBalance: this.parseFloat(source.realTotalBalance),
       autoMuck: this.parseBool(source.themeEngineObject.autoMuck),
       showHandStrength: this.parseBool(source.themeEngineObject.showHandStrength),
     }

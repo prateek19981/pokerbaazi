@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FlatList, ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-native'
 
 import { styles } from './tds.styles'
 import { CardView, LoadProgress } from '../../../../components'
@@ -19,6 +19,7 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   const rootStore = useStores()
   const isFocused = useIsFocused()
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
 
   /* const {
     getSelectedTransactionType,
@@ -37,11 +38,11 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   } = rootStore.WalletTransactionStore
 
   useEffect(() => {
-    if (isFocused && (!tdsTransactions || tdsTransactions.length === 0)) {
-      resetData(WalletTransactionTabs.tds)
-      fetchTransactions('TDS', WalletTransactionTabs.tds)
-    }
-  }, [isFocused])
+    // if (isFocused && (!tdsTransactions || tdsTransactions.length === 0)) {
+    resetData(WalletTransactionTabs.tds)
+    fetchTransactions('TDS', WalletTransactionTabs.tds)
+    // }
+  }, [])
 
   const onRefresh = async () => {
     setIsRefreshing(true)
@@ -72,15 +73,17 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
     )
   }, [])
 
-  const onEndReached = () => {
+  const onEndReached = async () => {
     if (totalPages > tdsTransactions.length) {
-      fetchTransactions('TDS', WalletTransactionTabs.tds, 50)
+      setIsRefreshingFromBottom(true)
+      await fetchTransactions('TDS', WalletTransactionTabs.tds, 1)
+      setIsRefreshingFromBottom(false)
     }
   }
 
   return (
     <View style={styles.Container}>
-      {isWalletTransactionLoading && !isRefreshing && (
+      {isWalletTransactionLoading && !isRefreshing && !isRefreshingFromBottom && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={isWalletTransactionLoading} />
         </View>
@@ -91,10 +94,21 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
         data={tdsTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
-        onEndReachedThreshold={0.1}
+        onEndReachedThreshold={0.7}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
         ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+        ListFooterComponent={
+          isRefreshingFromBottom && !isWalletTransactionLoading
+            ? (
+              <ActivityIndicator
+                style={styles.ActivityIndicator}
+                hidesWhenStopped={true}
+                color={colors.palette.blue04}
+                size="large"
+              />)
+            : null
+        }
       />
     </View>
   )

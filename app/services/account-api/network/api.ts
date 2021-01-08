@@ -56,6 +56,9 @@ import { PostAddCash } from '../api-invokes/post-add-cash'
 import { PostCliamPracticeChips } from '../api-invokes/post-cliam-practice-chips'
 import { GetPaymentStatus } from '../api-invokes/get-payment-status'
 import { GetUserTickets } from '../api-invokes/get-user-tickets'
+import { GetWinners } from '../api-invokes/get-winners'
+import { GetWinnersUser } from '../api-invokes/get-winner-user'
+import { MyCareerStats } from '../api-invokes/get-my-career-stats'
 
 /**
  * Manages all requests to the API.
@@ -353,15 +356,15 @@ export class Api {
   /**
    * Get User Notifications
    */
-  static async getUserNotifications() {
-    return new GetUserNotifications().invoke()
+  static async getUserNotifications(params) {
+    return new GetUserNotifications().invoke(params)
   }
 
   /**
    * Clear User Notifications
    */
   static async clearUserNotifications() {
-    return new ClearUserNotifications().invoke("")
+    return new ClearUserNotifications().invoke('')
   }
 
   /**
@@ -469,5 +472,26 @@ export class Api {
    */
   static async getPaymentStatus(payload) {
     return new GetPaymentStatus().invoke(payload)
+  }
+
+  /**
+   * Get Tournament Top 5 Winners data
+   */
+  static async getWinners(params): Promise<Types.APIResult> {
+    return new GetWinners().invoke(params)
+  }
+
+  /**
+   * Get Winner User data
+   */
+  static async getWinnersUser(params): Promise<Types.APIResult> {
+    return new GetWinnersUser().invoke(params)
+  }
+
+  /**
+   * Get My Career stats
+   */
+  static async getMyCareerStats() {
+    return new MyCareerStats().invoke()
   }
 }

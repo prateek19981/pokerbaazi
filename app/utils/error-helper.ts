@@ -3,7 +3,7 @@ const Messages = {
     "message": "User MFA Required"
   },
   "101": {
-    "message": "User MFA Failed"
+    "message": "Please enter a valid OTP"
   },
   "102": {
     "message": "Error sending custom OTP"

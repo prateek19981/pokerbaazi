@@ -1,5 +1,4 @@
 import { types } from 'mobx-state-tree'
-import merge from 'lodash/merge'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
@@ -16,83 +15,62 @@ export enum SortByEnum {
 }
 
 export const defaultFilterValues = {
+  listType: 'cashGame',
   sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
-  gameType: { texas: false, plo: false, counter: 0 },
-  blinds: { low: false, mid: false, high: false, counter: 0 },
-  buyInRange: { minBuyIn: 0, maxBuyIn: 500000 },
+  gameTypeTexas: false,
+  gameTypePlo: false,
+  blindsLow: false,
+  blindsMid: false,
+  blindsHigh: false,
   totalFilterCount: 0,
 }
 
 export const HomeCashGamesListFilterModel = types
   .model('CashGamesGroupFilter', {
+    listType: types.string,
     sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
-    gameType: types.model('GameType', {
-      texas: false,
-      plo: false,
-      counter: 0,
-    }),
-    blinds: types.model('Blinds', {
-      low: false,
-      mid: false,
-      high: false,
-      counter: 0,
-    }),
-    buyInRange: types.model('BuyInRange', {
-      minBuyIn: 0,
-      maxBuyIn: 300000,
-    }),
+    gameTypeTexas: false,
+    gameTypePlo: false,
+    blindsLow: false,
+    blindsMid: false,
+    blindsHigh: false,
+    minBuyIn: 0,
+    maxBuyIn: 300000,
     totalFilterCount: types.integer,
   })
   .views(self => ({
-    getCurrentGameTypeState(title) {
-      return self.gameType[title.toLowerCase()]
+    getGameListTypeResult(item) {
+      return self.listType === item.listType
     },
 
-    getCurrentBlindsState(title) {
-      return self.blinds[title.toLowerCase()]
+    get gameTypeCounter () {
+      let counter = 0
+      self.gameTypeTexas && counter++
+      self.gameTypePlo && counter++
+      return counter
     },
 
-    getBuyInRangeState() {
-      return { minBuyIn: self.buyInRange.minBuyIn, maxBuyIn: self.buyInRange.maxBuyIn }
-    },
-
-    getCounter(identifier) {
-      if (identifier === 'gameType') {
-        let counter = 0
-        self.gameType.texas && counter++
-        self.gameType.plo && counter++
-        return counter
-      } else if (identifier === 'blinds') {
-        let counter = 0
-        self.blinds.low && counter++
-        self.blinds.mid && counter++
-        self.blinds.high && counter++
-        return counter
-      } else {
-        return 0
-      }
-    },
-
-    get numberOfFilters() {
-      return self.gameType.counter + self.blinds.counter
-    },
-
-    getBuyInRangeFilteredResult(item) {
-      return self.buyInRange.minBuyIn <= item.minBuyIn && self.buyInRange.maxBuyIn >= item.minBuyIn
+    get blindsCounter () {
+      let counter = 0
+      self.blindsLow && counter++
+      self.blindsMid && counter++
+      self.blindsHigh && counter++
+      return counter
     },
 
     getBlindsFilteredResult(item) {
-      if (!self.blinds.low && !self.blinds.mid && !self.blinds.high) {
+      if (!self.blindsLow && !self.blindsMid && !self.blindsHigh) {
         return true
       }
+
       return (
-        (self.blinds.low && item.smallBlind <= lowBlinds.small && item.bigBlind <= lowBlinds.big) ||
-        (self.blinds.mid &&
+        (self.blindsLow && item.smallBlind <= lowBlinds.small && item.bigBlind <= lowBlinds.big) ||
+        (self.blindsMid &&
           item.smallBlind >= midLowerBlinds.small &&
           item.smallBlind <= midUpperBlinds.small &&
           item.bigBlind <= midUpperBlinds.big &&
           item.bigBlind >= midLowerBlinds.big) ||
-        (self.blinds.high && item.smallBlind >= highBlinds.small && item.bigBlind >= highBlinds.big)
+        (self.blindsHigh && item.smallBlind >= highBlinds.small && item.bigBlind >= highBlinds.big)
       )
     },
 
@@ -110,49 +88,51 @@ export const HomeCashGamesListFilterModel = types
 
     getGameTypeFilteredResult(item) {
       return (
-        (!self.gameType.plo && !self.gameType.texas) ||
-        (self.gameType.texas && item.gameId === 1) ||
-        (self.gameType.texas && item.gameId === 18) ||
-        (self.gameType.plo && item.gameId === 17) ||
-        (self.gameType.plo && item.gameId === 2)
+        (!self.gameTypePlo && !self.gameTypeTexas) ||
+        (self.gameTypeTexas && (item.gameId === 1 || item.gameId === 18)) ||
+        (self.gameTypePlo && (item.gameId === 17 || item.gameId === 2))
       )
     },
 
   }))
+  .views(self => ({
+    get numberOfFilters() {
+      return self.gameTypeCounter + self.blindsCounter
+    },
+    filter: (list = []) => {
+      return list.filter(item => {
+        let isAllowed = self.getBlindsFilteredResult(item)
+        if (isAllowed) isAllowed = self.getGameListTypeResult(item)
+        if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+        return isAllowed
+      })
+    }
+  }))
   .actions(self => ({
-    setFilter: (identifier, key, value) => {
-      if (identifier === 'sortBy') {
-        self.sortBy = key
-      } else {
-        if (identifier === 'gameType') {
-          self.gameType[key.toLowerCase()] = value
-          self.gameType.counter = self.getCounter(identifier)
-        } else if (identifier === 'blinds') {
-          self.blinds[key.toLowerCase()] = value
-          self.blinds.counter = self.getCounter(identifier)
-        }
-      }
+    setSortBy: (key) => {
+      self.sortBy = key
     },
 
-    setBuyInRange: list => {
+    setListType: (listType) => {
+      self.listType = listType
+    },
+
+    setBuyInRange: (list) => {
       let maxBuyIn = 50000
       let minBuyIn = 20
       list.map(ele => {
         ele.minBuyIn > maxBuyIn && (maxBuyIn = ele.minBuyIn)
         ele.minBuyIn < minBuyIn && (minBuyIn = ele.minBuyIn)
       })
-      self.buyInRange.minBuyIn = minBuyIn
-      self.buyInRange.maxBuyIn = maxBuyIn
+      self.minBuyIn = minBuyIn
+      self.maxBuyIn = maxBuyIn
     },
 
     resetFilter: () => {
-      merge(self, defaultFilterValues)
+      Object.assign(self, defaultFilterValues)
     },
 
     applyFilter: (filter) => {
-      merge(self, filter)
-      self.gameType.counter = self.getCounter('gameType')
-      self.blinds.counter = self.getCounter('blinds')
-    }
-
+      Object.assign(self, filter)
+    },
   }))

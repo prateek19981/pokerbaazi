@@ -59,7 +59,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
 
   useEffect(() => {
     fetchHeader('leaderboard', LeaderBoardGameType.Tournament)
-    fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament, '1')
+    if (leaderboardHeader.length > 0) fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament, '1')
   }, [])
 
   // console.log('lobby current user', currentUser.username)
@@ -131,7 +131,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
 
       <ScreenHeader title={'Leaderboards'} />
-      {isLoading ? <LoadProgress /> : (
+      {isLoading ? <LoadProgress /> : leaderboardHeader.length > 0 ? (
         <>
           <View>
             <ScrollView
@@ -266,7 +266,9 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               </View>
             </TouchableOpacity> : null}
           </View>
-        </>)
+        </>) : (<View style={styles.NoDataAvailable}>
+        <Text>No LeaderBoard Avaialble</Text>
+      </View>)
       }
     </SafeAreaView>
   )

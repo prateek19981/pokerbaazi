@@ -118,8 +118,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     marginLeft: 24,
     marginVertical: 5,
-    marginEnd: 20,
     alignItems: 'center',
+    justifyContent: 'space-between'
   },
 
   FirstDrawerIconTextContainer: {

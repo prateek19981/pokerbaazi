@@ -20,7 +20,7 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './drawer-leaderboard-user-model.styles'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
-import { HomeCashGamesItemInterface } from '../home-cash-games/components/list-item/list-item.props'
+// import { HomeCashGamesItemInterface } from '../home-cash-games/components/list-item/list-item.props'
 import { MENU_ITEM_HEIGHT } from '../home-tourney-filter-modal/home-tourney-filter-modal.styles'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import TotalPoints from './assets/points-icon.svg'
@@ -36,7 +36,7 @@ const totalWinning = require('./assets/total-winnings/total-winnings.png')
 export interface DrawerLeaderboardUserProps {
   route: {
     params: {
-      item?: HomeCashGamesItemInterface
+      // item?: HomeCashGamesItemInterface
       gameType?: number
     }
   }

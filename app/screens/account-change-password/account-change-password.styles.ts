@@ -52,12 +52,17 @@ export const styles = StyleSheet.create({
   ChangeButtonContainer: {
     marginVertical: 18,
     paddingLeft: 10,
-    paddingRight: 5
+    paddingRight: 6
   } as ViewStyle,
 
   ChangeButton: {
-    paddingVertical: 9,
+    paddingTop: 9,
+    paddingBottom: 8,
     backgroundColor: colors.palette.blue04,
+    borderRadius: 5
+  } as ViewStyle,
+
+  ButtonRadius: {
     borderRadius: 5
   } as ViewStyle,
 

@@ -1,3 +1,5 @@
+import { config } from '@config'
+
 // API status
 export const API_ERROR = 'error'
 export const API_FAIL = 'fail'
@@ -67,22 +69,17 @@ export const API_PATH = {
   DEPOSIT_PAYMENT: '/user/payment/deposit',
   CLAIM_PRACTICE_CHIPS: '/user/cashier/claim-practice-chips',
   RETRIEVE_PAYMENT_STATUS: '/user/payment/status',
-  RETRIEVE_USER_TICKETS: '/user/tickets'
+  RETRIEVE_USER_TICKETS: '/user/tickets',
+  RETRIEVE_WINNERS: '/tournament/winners',
+  RETRIEVE_WINNERS_DETAIL: '/tournament/winner-detail'
 }
 
 // Axios config
 export const API_CONFIG = {
-  baseURL: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
   headers: {
     common: {
       'Content-Type': 'application/json',
       Accept: 'application/json',
     },
   },
-}
-
-export const API_ENDPOINTS = {
-  // PB_API_ENDPOINT: 'http://newdevapi.alphabetabox.com//v2.0.0',
-  PB_API_ENDPOINT: 'http://newqaapi.alphabetabox.com/v2.0.0',
-  MOCK_API_ENDPOINT: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 }

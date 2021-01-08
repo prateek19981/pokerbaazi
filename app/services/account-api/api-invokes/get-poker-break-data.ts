@@ -2,7 +2,8 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import { getQueryString } from '@utils'
 
-import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class GetPokerBreakData implements BaseApiHandler {
   /**
@@ -14,7 +15,7 @@ export class GetPokerBreakData implements BaseApiHandler {
 
     const result = await ApiService.getInstance().get(
       `${API_PATH.RETRIEVE_POKER_BREAK}?${queryString}`,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
       this.transformResponse,
     )
     const { data = {}, kind = '' } = result

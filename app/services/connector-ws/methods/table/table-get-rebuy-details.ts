@@ -7,7 +7,7 @@ function processAutoRebuy(this: TableConnector, response: any) {
   const source = response.classObj
   const reBuyDetails = source.userDetails[session.USER_ID]
   const resetTableDetails = { turnSeatId: null, timestamp: 0 }
-  const userBadgeDetails = { seatId: null, state: null, timestamp: 0 }
+  const userBadgeDetails = { seatId: null, status: null, timestamp: 0 }
 
   const seatIds: number[] = []
 
@@ -25,7 +25,7 @@ function processAutoRebuy(this: TableConnector, response: any) {
 
   seatIds.forEach(id => {
     userBadgeDetails.seatId = id
-    userBadgeDetails.state = 'waitingForRebuy'
+    userBadgeDetails.status = 'waitingForRebuy'
     userBadgeDetails.timestamp = source.timestamp
 
     this.fireAnimationEvent('table-player-badge-status', userBadgeDetails)

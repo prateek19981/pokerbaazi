@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
-import { HomeTourneyListItemModel } from './home-tourney-list-item'
-import { LobbyType, TourneyType } from '../constants'
+import { HomeTourneyListItemInstance, HomeTourneyListItemModel } from './home-tourney-list-item'
+import { TourneyType } from '../constants'
 import { defaultFilterValues, HomeTourneyFilterModel } from './home-tourney-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 
@@ -14,81 +14,41 @@ export const HomeTourneyListModel = types
     list: types.optional(types.array(HomeTourneyListItemModel), []),
     filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues),
     isLoading: false,
-    isTimeoutError: false,
+    isTimeout: false,
   })
   .views(self => ({
     get filteredList() {
-      const filteredList = self.list.filter(item => {
-        let isAllowed = true
-        // isAllowed = self.filterDetails.getBuyInFilteredResult(item)
-        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
-        if (isAllowed) isAllowed = self.filterDetails.getFormatFilteredResult(item)
-        if (isAllowed) isAllowed = self.filterDetails.getCategoryFilteredResult(item)
-        return isAllowed
-      })
-      self.filterDetails.sortList(filteredList)
-      return filteredList
+      return self.filterDetails.filter(self.list)
     },
 
     get satelliteList() {
-      const filteredList = self.list.filter(item => {
-        let isAllowed = true
-        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
-        if (isAllowed) isAllowed = self.filterDetails.getFormatFilteredResult(item)
-        if (isAllowed) isAllowed = self.filterDetails.getCategoryFilteredResult(item)
-        return isAllowed
-      })
-      return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
-        return item.type === TourneyType.satellite
-      })
+      return self.filterDetails.filter(self.list, TourneyType.satellite)
     },
 
     get plsList() {
-      const filteredList = self.list.filter(item => {
-        let isAllowed = true
-        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
-        if (isAllowed) isAllowed = self.filterDetails.getFormatFilteredResult(item)
-        if (isAllowed) isAllowed = self.filterDetails.getCategoryFilteredResult(item)
-        return isAllowed
-      })
-      return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
-        return item.type === TourneyType.special1
-      })
+      return self.filterDetails.filter(self.list, TourneyType.special1)
     },
 
     get nlpList() {
-      const filteredList = self.list.filter(item => {
-        let isAllowed = true
-        if (isAllowed) isAllowed = self.filterDetails.getGameTypeFilteredResult(item)
-        if (isAllowed) isAllowed = self.filterDetails.getFormatFilteredResult(item)
-        if (isAllowed) isAllowed = self.filterDetails.getCategoryFilteredResult(item)
-        return isAllowed
-      })
-      return filteredList.sort((a, b) => a.startTime - b.startTime).filter(item => {
-        return item.type === TourneyType.special2
-      })
+      return self.filterDetails.filter(self.list, TourneyType.special2)
     },
   }))
   .actions(self => ({
 
     setList: list => {
       self.list = list
-      self.filterDetails.setBuyInRange(list)
-      self.isLoading = false
-      self.isTimeoutError = false
     },
 
     updateList: list => {
       for (let i = 0; i < list.length; i++) {
         for (let j = 0; j < self.list.length; j++) {
           if (list[i].tourneyId === self.list[j].tourneyId) {
-            self.list[j].playerCount = list[i].playerCount
-            self.list[j].winAmount = list[i].winAmount
-            self.list[j].type = list[i].type
-            self.list[j].status = list[i].status
+            list[i] = self.list[j]
           }
         }
       }
+
+      self.list = [...self.list] as HomeTourneyListItemInstance
     },
 
     clearList: () => {
@@ -98,36 +58,18 @@ export const HomeTourneyListModel = types
   }))
   .actions(self => ({
     fetch: flow(function*(lobbyType: number) {
-      const result = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
-      self.setList(result)
+      self.isLoading = true
+      const data = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
+      self.isLoading = false
+      self.isTimeout = false
+      self.setList(data)
     }),
   }))
   .actions(self => ({
-
     subscribe: flow(function*(lobbyType: number) {
-      self.isLoading = true
-      self.isTimeoutError = false
-
-      const groupListListener = (data) => {
-        self.setList(data)
-      }
-
-      const refreshTourneyListListener = (event, data) => {
-        if (event === 'lobby-refresh-tourney-list') {
-          self.updateList(data)
-        }
-      }
-
-      const unsubscribe = () => {
-        if (self.env.lobbyConnector) {
-          self.env.lobbyConnector.removeListener('connector', refreshTourneyListListener)
-        }
-      }
-
-      self.env.lobbyConnector.on('connector', refreshTourneyListListener)
-
+      const listener = (type, event, data) => self.updateList(data)
+      const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-tourney-list')
       yield self.fetch(lobbyType)
-
       return unsubscribe
     })
   }))

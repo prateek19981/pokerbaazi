@@ -22,22 +22,34 @@ const UserTicketsStore = types
     usedPastTickets: [],
     /** @param expiredPastTickets: {UserPastTicketsData[]} */
     expiredPastTickets: [],
+    /** total no of records in upcoming tickets */
+    totalUpcomingRecords: 0,
+    /** total no of records in past tickets */
+    totalPastRecords: 0
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      // console.log(screenId, status, header, message, note, buttons)
       self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
     }
     const hideDialog = (screenId: string) => {
       self.dialogs.delete(screenId)
     }
-    const updateTickets = (result) => {
-      for (const id in result) {
-        self.tournaments.set((id), result[id])
+    const updateTickets = (result: any, reset: boolean) => {
+      const { tournamentList, totalRecords } = result
+      self.totalUpcomingRecords = totalRecords
+      if (reset) self.tournaments.clear()
+      for (const id in tournamentList) {
+        self.tournaments.set((id), tournamentList[id])
       }
     }
-    const updatePastTickets = (result: any) => {
-      self.pastTickets = Object.values(result)
+    const updatePastTickets = (result: any, reset: boolean) => {
+      const { ticketList, totalRecords } = result
+      self.totalPastRecords = totalRecords
+      if (reset) {
+        self.pastTickets = Object.values(ticketList)
+      } else {
+        self.pastTickets.concat(Object.values(ticketList))
+      }
       self.usedPastTickets = []
       self.expiredPastTickets = []
       self.pastTickets.forEach((item) => {
@@ -55,7 +67,7 @@ const UserTicketsStore = types
     const getTicketDataById = (id: string) => {
       return self.tournaments.get(id)
     }
-    const getUserTickets = flow(function* (screenId: string, type = 'upcoming', offset = 0, limit = 50) {
+    const getUserTickets = flow(function* (screenId: string, type = 'upcoming', offset = 0, limit = 10) {
       try {
         self.isLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
@@ -69,9 +81,9 @@ const UserTicketsStore = types
         self.isLoading = false
         if (data.msg) {
           if (type === 'upcoming')
-            updateTickets(data.msg)
+            updateTickets(data.msg, offset === 0)
           else
-            updatePastTickets(data.msg)
+            updatePastTickets(data.msg, offset === 0)
         } else {
           self.snackbars.put({
             id: screenId,

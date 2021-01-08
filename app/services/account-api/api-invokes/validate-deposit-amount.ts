@@ -1,7 +1,8 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
-import { API_ENDPOINTS, API_PATH } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class ValidateDepositAmount implements BaseApiHandler {
   /**
@@ -11,7 +12,7 @@ export class ValidateDepositAmount implements BaseApiHandler {
     const result = await ApiService.getInstance().post(
       API_PATH.VALIDATE_DEPOSIT_AMOUNT,
       payload,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
     )
     const { data = {}, kind = '' } = result
     return { kind, msg: data }

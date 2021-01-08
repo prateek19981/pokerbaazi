@@ -51,7 +51,7 @@
     "changePasswordInvalidCurrentPassword": "Invalid current password",
     "invalidNewPassword": "Password must fulfill criteria specified",
     "samePassword": "New and old password cannot be same",
-    "changePasswordStatusFailed": "Password doesnot exist",
+    "changePasswordStatusFailed": "Unable to get the password status",
     "userNotificationsFailed": "Error fetching Notifications",
     "clearNotificationConfirmationMessage": "Do you want to clear all the notification?",
     "clearNotificationHeader": "Clear Notifications",
@@ -76,9 +76,9 @@
     "addCashMinimumDepositValidation": "The amount must be at least 25",
     "getPaymentStoreDataFailed": "Unable to fetch paymentment details",
     "invalidPaymentMethod": "Invalid payment method",
-    "practiceChipsClaimedHeader": "50,000 Chips Credited!",
+    "practiceChipsClaimedHeader": "50,000 Practice Chips Credited!",
     "practiceChipsClaimedMessage": "Your 50,000 practice chips for today have been credited successfully.",
-    "practiceChipsAlreadyClaimedHeader": "Chips already credited",
+    "practiceChipsAlreadyClaimedHeader": "Practice chips already credited",
     "practiceChipsAlreadyClaimedMessage": "Your practice chips for today have already been credited.",
     "practiceChipsAlreadyClaimedNote": "Please try again tomorrow",
     "postWithdrawKycIncomplete": "KYC not completed",
@@ -103,6 +103,14 @@
     "invalidCvv": "Invalid cvv!",
     "getKycRemainingStepsFailed": "Unable to fetch KYC status",
     "userTicketFailed": "Unable to fetch data",
-    "changePasswordStatusFailed": "Password doesn't exist"
+    "cvvInfoHeader": "CVC NUMBER",
+    "cvvInfoMessage": "The CVV/CVC is used to help validate that a genuine card is being used during a transaction. The credit card company uses those codes to verify that the person making this purchase actually has the credit card in their possession.\nWith a Visa or MasterCard the CVV/CVC is a three-digit security code printed on the back side of the card. On a American Express card, the number is four digits shown on the front of the card.",
+    "getMyCarrerStatsFailed": "Unable to fetch my career statistics",
+    "kycPendingIncreaseDepositLimitMessage": "Your KYC is pending, please complete your KYC process to increase limits"
+  },
+  "authApi": {
+    "getGameTokenFailed": "Failed to fetch game token",
+    "lobbyConnectionFailed": "Failed to connect to game lobby",
+    "getUserInfoFailed": "Failed to fetch user info"
   }
 }

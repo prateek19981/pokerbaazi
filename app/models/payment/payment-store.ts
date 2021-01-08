@@ -202,7 +202,6 @@ const PaymentStore = types
         }
         updatepaymentMethods({ bankStore, cardList, UPIList, walletList })
         self.isPaymentGatewayLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {
         self.isPaymentGatewayLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getPaymentStoreDataFailed' })
@@ -286,6 +285,7 @@ const PaymentStore = types
         self.paymentParameters = { ...msg.paymentParams, ccvv: self.selectedCardCvv }
         updatePaymentUrl(msg.paymentUrl)
         self.isDepositingCash = false
+        yield getPaymentStoreData(screenId)
       } catch (error) {
         self.isDepositingCash = false
         if (error.code === 422039) {

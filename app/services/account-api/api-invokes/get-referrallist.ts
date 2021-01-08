@@ -2,7 +2,8 @@ import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
 import { getQueryString } from '@utils'
 
-import { API_PATH, API_OK, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH, API_OK } from '../network/api-constants'
+import { config } from '@config'
 
 export class GetReferralList implements BaseApiHandler {
   /**
@@ -12,7 +13,7 @@ export class GetReferralList implements BaseApiHandler {
   async invoke(): Promise<APIResult> {
     const result = await ApiService.getInstance().get(
       API_PATH.RETRIEVE_REFERRALLIST,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
       this.transformResponse,
     )
 

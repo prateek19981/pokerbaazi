@@ -27,10 +27,13 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
   useEffect(() => {
     if (!!apiError && 'errCode' in apiError) {
       if (apiError.errCode === USER_NOT_FOUND.errCode) {
-        addSnackbar('User not found', SnackbarStatus.ERROR, true, SnackbarDuration)
+        addSnackbar('User not found', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       } else {
-        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration)
+        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
+    } else if (apiError) {
+      console.log("Error in sign provider", apiError)
+      addSnackbar("Server error", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
     }
     setIsLoading(false)
   }, [apiError])
@@ -41,7 +44,7 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
     ;(async () => {
       if (typeof apiStatus === 'boolean' && apiStatus) {
         // Sign in success. MFA not required. Redirecting user to dashboard
-        await rootStore.AuthDetails.check(true)
+        await rootStore.AuthDetails.login()
         if (!unmounted) setIsLoading(false)
       } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {
         setIsLoading(false)

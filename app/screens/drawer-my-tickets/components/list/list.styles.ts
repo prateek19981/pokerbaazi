@@ -1,9 +1,9 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, ViewStyle, Dimensions } from 'react-native'
 import { Device } from '../../../../utils/device'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
+    flex: 1
   } as ViewStyle,
 
   List: {
@@ -16,4 +16,9 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth,
     position: 'absolute'
   } as ViewStyle,
+
+  FooterLoader: {
+    marginTop: 20,
+    alignItems: 'center'
+  }
 })

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FlatList, ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-native'
 
 import { styles } from './bonuses.styles'
 import { FilterButtons } from '../real-cash/real-cash'
@@ -20,6 +20,7 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   const rootStore = useStores()
   const isFocused = useIsFocused()
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   /* const {
     getSelectedTransactionType,
     setSelectedIndex,
@@ -38,11 +39,11 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   } = rootStore.WalletTransactionStore
 
   useEffect(() => {
-    if (isFocused && (!bonusTransactions || bonusTransactions.length === 0)) {
-      resetData(WalletTransactionTabs.bonus)
-      fetchTransactions('Bonus', WalletTransactionTabs.bonus)
-    }
-  }, [isFocused])
+    // if (isFocused && (!bonusTransactions || bonusTransactions.length === 0)) {
+    resetData(WalletTransactionTabs.bonus)
+    fetchTransactions('Bonus', WalletTransactionTabs.bonus)
+    // }
+  }, [])
   const onRefresh = async () => {
     setIsRefreshing(true)
     await fetchTransactions('Bonus', WalletTransactionTabs.bonus)
@@ -71,15 +72,17 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
     )
   }, [])
 
-  const onEndReached = () => {
+  const onEndReached = async () => {
     if (totalPages > bonusTransactions.length) {
-      fetchTransactions('Bonus', WalletTransactionTabs.bonus, 50)
+      setIsRefreshingFromBottom(true)
+      await fetchTransactions('Bonus', WalletTransactionTabs.bonus, 1)
+      setIsRefreshingFromBottom(false)
     }
   }
 
   return (
     <View style={styles.Container}>
-      {isWalletTransactionLoading && !isRefreshing && (
+      {isWalletTransactionLoading && !isRefreshing && !isRefreshingFromBottom && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={isWalletTransactionLoading} />
         </View>
@@ -90,10 +93,21 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
         data={bonusTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
-        onEndReachedThreshold={0.1}
+        onEndReachedThreshold={0.7}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
         ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+        ListFooterComponent={
+          isRefreshingFromBottom && !isWalletTransactionLoading
+            ? (
+              <ActivityIndicator
+                style={styles.ActivityIndicator}
+                hidesWhenStopped={true}
+                color={colors.palette.blue04}
+                size="large"
+              />)
+            : null
+        }
       />
     </View>
   )

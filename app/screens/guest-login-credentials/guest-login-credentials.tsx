@@ -24,12 +24,13 @@ import isEmpty from 'lodash/isEmpty'
 import { signInCreds } from '../../services/firebase-oauth'
 import { config } from '@config'
 
+const CODE_LENGTH = { min: 8, max: 16 }
 const BUTTON_ACTIVE_OPACITY = 0.6
 const usernamePasswordConstraints = {
   emailUsername: {
     presence: true,
     length: {
-      minimum: 3,
+      minimum: 2,
       maximum: 50,
       message: '^Invalid email/username length',
     },
@@ -37,9 +38,9 @@ const usernamePasswordConstraints = {
   password: {
     presence: true,
     length: {
-      minimum: 6,
-      maximum: 16,
-      message: '^Your password must between 6 to 16 characters',
+      minimum: CODE_LENGTH.min,
+      maximum: CODE_LENGTH.max,
+      message: '^Your password must between 8 to 16 characters',
     },
   },
 }
@@ -133,6 +134,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
                 onSubmitEditing={onSubmit}
                 autoFocus={false}
                 editable={!isLoading}
+                maxLength={CODE_LENGTH.max}
               />
             </View>
             <View style={styles.LoginButtonWrapperContainer}>

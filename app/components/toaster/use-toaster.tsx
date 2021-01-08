@@ -36,7 +36,7 @@ export function useSnackbars(key: string, store: any, autoHide?: boolean) {
         store.removeRequest(key)
         const errorMessage = translate(error) || error
         setSnackbarInfo({ code: error, message: errorMessage })
-        addSnackbar(errorMessage, status, autoHide, SnackbarDuration)
+        addSnackbar(errorMessage, status, autoHide, SnackbarDuration.MEDIUM)
       }
     } catch (e) {
       console.error('Error in snackbar handling: ', e)

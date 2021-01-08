@@ -17,8 +17,8 @@ import GoogleIcon from './assets/google-logo.svg'
 
 export interface SocialLoginProps {
   onProcess: Function,
-  isLoadingFacebook: boolean,
-  isLoadingGoogle: boolean,
+  isLoadingFacebook?: boolean,
+  isLoadingGoogle?: boolean,
 }
 
 export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) => {
@@ -56,8 +56,8 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
       const userInfo: any = await getUserInfo()
       props.onProcess(userInfo.idToken, 'facebook', userInfo.firebaseUser)
     } catch (error) {
-      addSnackbar('Social login failed: ', SnackbarStatus.ERROR, true, SnackbarDuration)
-      console.error('Error while signin using google', error)
+      addSnackbar('Social login failed: ', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      console.error('Error while signin using facebook', error)
     } finally {
       setIsLoadingFacebook(false)
     }
@@ -78,7 +78,7 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
       const userInfo: any = await getUserInfo()
       props.onProcess(userInfo.idToken, 'google', userInfo.firebaseUser)
     } catch (error) {
-      addSnackbar('Social login failed: ', SnackbarStatus.ERROR, true, SnackbarDuration)
+      addSnackbar('Social login failed: ', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       console.error('Error while signin using google', error)
     } finally {
       setIsLoadingGoogle(false)

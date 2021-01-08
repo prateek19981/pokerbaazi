@@ -22,19 +22,18 @@ function processUserSitAction(this: TableConnector, response: any) {
 
   const source = response.classObj
   const gameState: any = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: 0 }
-  const userState = { seatId: null, state: null, timestamp: 0 }
+  const userState = { seatId: null, status: null, timestamp: 0 }
 
   const { gamePostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
 
   userState.seatId = this.parseInt(source.tableIndex)
-  userState.state = 'sitOut'
+  userState.status = 'sitOut'
   userState.timestamp = source.timestamp
 
   gameState.gamePostBlind = gamePostBlind
   gameState.showPostBlindCheckbox = showPostBlindCheckbox
 
   if (this.parseInt(source.userId) === session.USER_ID) {
-    // gameState.userState = 'sitOut'
     gameState.isSitOut = true
     gameState.userInGame = this.isTourney
     gameState.isAutoSitout = this.parseBool(source.autoBurstSitOut)
@@ -44,7 +43,7 @@ function processUserSitAction(this: TableConnector, response: any) {
 
   this.fireDataEvent('table-state-update', gameState)
 
-  // Animation event
+  // Animation events
   this.fireAnimationEvent('table-player-image-status', userState)
   this.fireAnimationEvent('table-player-badge-status', userState)
 

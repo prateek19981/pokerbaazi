@@ -36,7 +36,7 @@ const WithDrawStore = types
     }
 
     const toggleOTPDialog = (screenId: string, status = false): void => {
-      self.isOTPDialogOpen[screenId] = status
+      self.isOTPDialogOpen = { ...self.isOTPDialogOpen, [screenId]: status }
     }
 
     const toggleWithdrawDoneStatus = (status = false): void => {
