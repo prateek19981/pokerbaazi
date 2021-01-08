@@ -364,11 +364,7 @@ export const useGameModals = function(table) {
       <PokerModalRejoin ref={reJoinTable} table={table}/>
       <PokerModalRebuy ref={reBuyModal} table={table}/>
       <PokerModalAddon ref={addOnModal} table={table}/>
-      <PokerModalRebuy ref={reBuyModal} table={table}/>
       <PokerModalBounty ref={bountyModal} table={table}/>
-      <PokerModalRebuy ref={reBuyModal} table={table}/>
-      <PokerModalAddon ref={addOnModal} table={table}/>
-      <PokerModalTourneyBreak ref={tourneyBreak} table={table}/>
       <PokerModalAddOnAction ref={tourneyAddOnAction} table={table}/>
       <PokerModalTourneyMessage ref={tourneyMessageModal} table={table}/>
       <PokerModalCommon ref={commonModal} />
