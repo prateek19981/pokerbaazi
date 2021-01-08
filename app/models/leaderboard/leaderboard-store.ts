@@ -62,13 +62,11 @@ const LeaderBoardHeader = types
 
     const updateLeaderBoardUsers = (data) => {
       self.leaderboarduserlist = data
-      // console.log('leaderboardusers', self.leaderboarduserlist)
     }
 
     const updateLeaderBoardTopUsers = (data) => {
       self.topUsers = data
 
-      // console.log('top user store', self.topUsers)
     }
 
     const updateLeaderBoardCurrentUser = (data) => {
@@ -92,6 +90,7 @@ const LeaderBoardHeader = types
         const { leaderboards } = data
         updateHeaderData(leaderboards)
       } catch (e) {
+        self.isLoading = false
         console.error(e)
       }
     })
@@ -110,6 +109,7 @@ const LeaderBoardHeader = types
         updateLeaderBoardCurrentUser(currentUserData)
         updateLeaderBoardTopUsers(topUsers)
       } catch (e) {
+        self.isLoadingUserList = false
         console.error(e)
       }
     })
