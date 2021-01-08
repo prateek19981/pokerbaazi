@@ -156,6 +156,10 @@ const pokerTableMainActions = (self) => ({
     if (self.isJoinSimilarInProgress !== value) self.isJoinSimilarInProgress = value
   },
 
+  setEventQueueEnabled: (value: boolean) => {
+    if (self.isEventQueueEnabled !== value) self.isEventQueueEnabled = value
+  },
+
 })
 
 const pokerTableMainViews = (self) => ({
@@ -286,6 +290,7 @@ const pokerTableMainProps = {
   // activeTable: types.safeReference(PokerTableViewModel),
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
+  isEventQueueEnabled: true,
 }
 
 const pokerTableMainInstances = self => ({

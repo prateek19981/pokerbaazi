@@ -22,11 +22,10 @@ const ready = require('./assets/ready.png')
 
 const testID = 'StartScreen'
 
-export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
+export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props) => {
 
   const navigation = useNavigation()
   const store = useStores()
-  // const authDetails = store.AuthDetails
 
   const version = getVersion(true)
 
@@ -74,6 +73,10 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
       // eslint-disable-next-line @typescript-eslint/no-use-before-define
     }).start(() => hideAlert(500))
   }, [])
+
+  const toggleEventQueue = useCallback(() => {
+    store.PokerTables.setEventQueueEnabled(!store.PokerTables.isEventQueueEnabled)
+  }, [store.PokerTables.isEventQueueEnabled])
 
   const resetAsyncStorage = useCallback(async () => {
     try {
@@ -155,8 +158,12 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
 
       <View style={styles.ClearStore}>
 
-        <TouchableOpacity style={styles.ClearStoreButton} onPress={resetAsyncStorage} activeOpacity={0.2}>
-          <Text style={styles.ClearStoreButtonText}>Forcefully clear AsyncStorage</Text>
+        <TouchableOpacity style={styles.Button} onPress={toggleEventQueue} activeOpacity={0.2}>
+          <Text style={styles.ButtonText}>{`${store.PokerTables.isEventQueueEnabled ? 'Disable' : 'Enable'} event queue`}</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.Button} onPress={resetAsyncStorage} activeOpacity={0.2}>
+          <Text style={styles.ButtonText}>Forcefully clear AsyncStorage</Text>
         </TouchableOpacity>
 
         <Animated.View style={[styles.ClearStoreAlert, alertStyle]} >
@@ -168,4 +175,4 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = (props) => {
 
     </ScrollView>
   )
-}
+})

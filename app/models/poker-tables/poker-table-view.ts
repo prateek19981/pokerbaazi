@@ -1081,6 +1081,10 @@ const pokerTableViews = (self) => ({
 
   get isTourney() {
     return self.lobbyId !== 1
+  },
+
+  get isEventQueueEnabled() {
+    return self.rootStore.PokerTables.isEventQueueEnabled
   }
 })
 
