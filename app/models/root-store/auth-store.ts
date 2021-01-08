@@ -103,7 +103,7 @@ const authSessionActions = (self) => ({
 
               yield self.reset(true, false)
 
-              self.rootStore.ToasterStore.addSnackbar(translate("authApi.lobbyConnectionFailed"), SnackbarStatus.ERROR, true, SnackbarDuration)
+              self.rootStore.ToasterStore.addSnackbar(translate("authApi.lobbyConnectionFailed"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
 
               return false
 
@@ -116,7 +116,7 @@ const authSessionActions = (self) => ({
               self.rootStore.PokerTables.setData(userInfo)
             } catch (error) {
               yield self.reset(true, false)
-              self.rootStore.ToasterStore.addSnackbar(translate("authApi.getUserInfoFailed"), SnackbarStatus.ERROR, true, SnackbarDuration)
+              self.rootStore.ToasterStore.addSnackbar(translate("authApi.getUserInfoFailed"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
               return false
             }
 
@@ -135,7 +135,7 @@ const authSessionActions = (self) => ({
           }
 
           else {
-            self.rootStore.ToasterStore.addSnackbar(translate("authApi.getGameTokenFailed"), SnackbarStatus.ERROR, true, SnackbarDuration)
+            self.rootStore.ToasterStore.addSnackbar(translate("authApi.getGameTokenFailed"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
             yield self.reset(true, false)
             return false
           }

@@ -27,9 +27,9 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
   useEffect(() => {
     if (!!apiError && 'errCode' in apiError) {
       if (apiError.errCode === USER_NOT_FOUND.errCode) {
-        addSnackbar('User not found', SnackbarStatus.ERROR, true, SnackbarDuration)
+        addSnackbar('User not found', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       } else {
-        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration)
+        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     }
     setIsLoading(false)

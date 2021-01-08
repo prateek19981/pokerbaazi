@@ -109,7 +109,7 @@
     "kycPendingIncreaseDepositLimitMessage": "Your KYC is pending, please complete your KYC process to increase limits"
   },
   "authApi": {
-    "getGameTokenFailed": "Failed to fetch cashier balance",
+    "getGameTokenFailed": "Failed to fetch game token",
     "lobbyConnectionFailed": "Failed to connect to game lobby",
     "getUserInfoFailed": "Failed to fetch user info"
   }

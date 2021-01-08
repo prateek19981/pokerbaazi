@@ -114,9 +114,9 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
     if (!!apiError && 'errCode' in apiError) {
       // If, user account not found, redirecting to signup flow
       if (apiError.errCode === USER_ALREADY_EXIST.errCode) {
-        addSnackbar('User already exist', SnackbarStatus.ERROR, true, SnackbarDuration)
+        addSnackbar('User already exist', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       } else {
-        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration)
+        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     }
     setIsloading(false)

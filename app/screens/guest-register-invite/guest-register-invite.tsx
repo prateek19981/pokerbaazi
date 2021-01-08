@@ -103,7 +103,8 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const handleTNCBtn = () => {
     navigation.navigate('BrowserView', {
       headerTitle: 'Terms & Conditions',
-      uri: 'https://pokerbaazi.com',
+      uri: 'https://www.pokerbaazi.com/terms-and-conditions',
+      title: 'Terms and Conditions',
     })
   }
 

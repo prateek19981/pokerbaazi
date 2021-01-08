@@ -65,7 +65,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo) => {
 
   useEffect(() => {
     if (!!apiError && 'errCode' in apiError) {
-      addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration)
+      addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
     }
     setIsloading(false)
   }, [apiError])

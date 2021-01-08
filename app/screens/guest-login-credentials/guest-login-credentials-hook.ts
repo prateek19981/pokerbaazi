@@ -48,12 +48,12 @@ export const useLoginCredentials = () => {
     if (!!apiError && 'errCode' in apiError) {
       // If, user account not found, redirecting to signup flow
       if (apiError.errCode === USER_NOT_FOUND.errCode) {
-        addSnackbar('User not found', SnackbarStatus.ERROR, true, SnackbarDuration)
+        addSnackbar('User not found', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       } else {
-        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration)
+        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     } else if (apiError) {
-      addSnackbar("Server error", SnackbarStatus.ERROR, true, SnackbarDuration)
+      addSnackbar("Server error", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
     }
     setIsloading(false)
   }, [apiError])

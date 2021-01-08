@@ -43,9 +43,9 @@ export const useRegisterHook = () => {
   useEffect(() => {
     if (!!apiError && 'errCode' in apiError) {
       if (apiError.errCode === USER_ALREADY_EXIST.errCode) {
-        addSnackbar('User already exist', SnackbarStatus.ERROR, true, SnackbarDuration)
+        addSnackbar('User already exist', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       } else {
-        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration)
+        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }
     }
     setIsloading(false)

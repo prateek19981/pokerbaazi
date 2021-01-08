@@ -3,7 +3,11 @@ import { colors } from '@theme'
 /**
  * Toast auto hide duration in milliseconds
  * */
-export const SnackbarDuration = 2000
+export const SnackbarDuration = {
+  SHORT: 2000,
+  MEDIUM: 4000,
+  LONG: 6000
+}
 
 /**
  * Diffferent toaster variants
