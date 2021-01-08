@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { observer, useObserver } from 'mobx-react-lite'
-import { Animated, ScrollView, Text, TouchableOpacity, View, FlatList } from 'react-native'
+import { Animated, ScrollView, Text, TouchableOpacity, View, FlatList, ActivityIndicator } from 'react-native'
 import { styles } from './deposits.styles'
 import { CardView, InfoButton, LoadProgress, OtpModal, useToaster } from '../../../../components'
 import { colors, Icon } from '@theme'
@@ -11,6 +11,7 @@ import { useIsFocused } from '@react-navigation/native'
 import { convertNumberToCommasKLC } from '@utils'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import moment from 'moment'
+import { GAME_TYPES } from '../../../drawer-hand-history/constants'
 
 const ScreenID = 'DepositsMyTransaction'
 
@@ -20,6 +21,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   const rootStore = useStores()
   const isFocused = useIsFocused()
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
 
   /* const {
     getSelectedTransactionType,
@@ -46,11 +48,11 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   useToaster(ScreenID, rootStore.WithDrawStore)
 
   useEffect(() => {
-    if (isFocused && (!depositTransactions || depositTransactions.length === 0)) {
-      resetData(WalletTransactionTabs.deposit)
-      fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
-    }
-  }, [isFocused])
+    // if (isFocused && (!depositTransactions || depositTransactions.length === 0)) {
+    resetData(WalletTransactionTabs.deposit)
+    fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
+    // }
+  }, [])
 
   const onRefresh = async () => {
     setIsRefreshing(true)
@@ -87,9 +89,11 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
     )
   }, [])
 
-  const onEndReached = () => {
+  const onEndReached = async() => {
     if (totalPages > depositTransactions.length) {
-      fetchTransactions(ScreenID, WalletTransactionTabs.deposit, 50)
+      setIsRefreshingFromBottom(true)
+      await fetchTransactions(ScreenID, WalletTransactionTabs.deposit, 1)
+      setIsRefreshingFromBottom(false)
       // transactionSubTypeData.fetchData('Real.setSelectedIndex', 'deposit', 50)
     }
   }
@@ -97,7 +101,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   return (
     <View style={styles.Container}>
       {/* <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']} transactionTypeData={transactionTypeData}/> */}
-      {isWalletTransactionLoading && !isRefreshing && (
+      {isWalletTransactionLoading && !isRefreshing && !isRefreshingFromBottom && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={isWalletTransactionLoading} />
         </View>
@@ -108,10 +112,21 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
         data={depositTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
-        onEndReachedThreshold={0.1}
+        onEndReachedThreshold={0.7}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
         ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+        ListFooterComponent={
+          isRefreshingFromBottom && !isWalletTransactionLoading
+            ? (
+              <ActivityIndicator
+                style={styles.ActivityIndicator}
+                hidesWhenStopped={true}
+                color={colors.palette.blue04}
+                size="large"
+              />)
+            : null
+        }
       />
     </View>
   )

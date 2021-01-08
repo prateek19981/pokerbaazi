@@ -135,6 +135,10 @@ export const styles = StyleSheet.create({
   NoDataContainer: {
     padding: 10,
     justifyContent: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  ActivityIndicator: {
+    marginVertical: 20
+  } as ViewStyle,
 
 })

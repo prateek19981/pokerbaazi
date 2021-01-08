@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { observer, useObserver } from 'mobx-react-lite'
-import { Animated, ScrollView, Text, TouchableOpacity, View, FlatList } from 'react-native'
+import { Animated, ScrollView, Text, TouchableOpacity, View, FlatList, ActivityIndicator } from 'react-native'
 import { styles } from './withdrawals.styles'
 import { CardView, InfoButton, LoadProgress, OtpModal, useToaster } from '../../../../components'
 import { colors, Icon } from '@theme'
@@ -24,6 +24,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const isFocused = useIsFocused()
   const [revertTransId, setRevertTransId] = useState('')
   const [isRefreshing, setIsRefreshing] = useState(false)
+  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
 
   /* const {
     getSelectedTransactionType,
@@ -68,12 +69,12 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }, [isRevertSuccessful])
 
   useEffect(() => {
-    if (isFocused && (!withdrawalTransactions || withdrawalTransactions.length === 0)) {
-      resetData(WalletTransactionTabs.withdrawal)
-      getProfileDetails('PersonalInfo', ['personal_info'])
-      fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
-    }
-  }, [isFocused])
+    // if (isFocused && (!withdrawalTransactions || withdrawalTransactions.length === 0)) {
+    resetData(WalletTransactionTabs.withdrawal)
+    getProfileDetails('PersonalInfo', ['personal_info'])
+    fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+    // }
+  }, [])
 
   const onRefresh = async () => {
     setIsRefreshing(true)
@@ -118,16 +119,18 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     )
   }, [])
 
-  const onEndReached = () => {
+  const onEndReached = async () => {
     if (totalPages > withdrawalTransactions.length) {
-      fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal, 50)
+      setIsRefreshingFromBottom(true)
+      await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal, 1)
+      setIsRefreshingFromBottom(false)
     }
   }
 
   return (
     <View style={styles.Container}>
       {/* <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']} transactionTypeData={transactionTypeData}/> */}
-      {isWalletTransactionLoading && !isRefreshing && (
+      {isWalletTransactionLoading && !isRefreshing && !isRefreshingFromBottom && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={isWalletTransactionLoading} />
         </View>
@@ -142,11 +145,22 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         data={withdrawalTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
-        onEndReachedThreshold={0.1}
+        onEndReachedThreshold={0.7}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
         ListEmptyComponent={!isWalletTransactionLoading &&
         <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+        ListFooterComponent={
+          isRefreshingFromBottom && !isWalletTransactionLoading
+            ? (
+              <ActivityIndicator
+                style={styles.ActivityIndicator}
+                hidesWhenStopped={true}
+                color={colors.palette.blue04}
+                size="large"
+              />)
+            : null
+        }
       />
     </View>
   )
