@@ -5,7 +5,8 @@ import {
   TwoStepVerificationStatusRequest,
 } from '../network/api-types'
 
-import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class UpdateTwoStepVerificationStatus implements BaseApiHandler {
   /**
@@ -22,7 +23,7 @@ export class UpdateTwoStepVerificationStatus implements BaseApiHandler {
         'auth_token': 'jjeerjourlfmdfmd79879879',
         status: payload.status,
       },
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
     )
 
     const { data = {}, kind = '' } = result

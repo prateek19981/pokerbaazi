@@ -1,7 +1,8 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
-import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class MarkUserNotificationsRead implements BaseApiHandler {
   /**
@@ -11,7 +12,7 @@ export class MarkUserNotificationsRead implements BaseApiHandler {
     const result = await ApiService.getInstance().put(
       API_PATH.MARK_USER_NOTIFICATIONS_READ,
       params,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
       this.transformResponse,
     )
     const { data = {}, kind = '' } = result

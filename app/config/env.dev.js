@@ -73,4 +73,8 @@ module.exports = {
 
   // New firebase authentication end point
   AUTH_URL: 'https://nextgenapi.alphabetabox.com',
+
+  // Account api end point
+  ACCOUNT_API: 'https://newqaapi.alphabetabox.com/v2.0.0',
+  ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 }

@@ -1,10 +1,11 @@
 import ApiService from '../network/api-service'
 import { APIResult, BaseApiHandler, DefaultResult } from '../network/api-types'
 
-import { API_PATH, API_ENDPOINTS, API_OK } from '../network/api-constants'
+import { API_PATH, API_OK } from '../network/api-constants'
 import { getQueryString } from '@utils'
 import { types } from 'mobx-state-tree'
 import { UserTicketsData } from '../../../models/user-tickets/user-tickets-data'
+import { config } from '@config'
 
 export class GetUserTickets implements BaseApiHandler {
   /**
@@ -15,7 +16,7 @@ export class GetUserTickets implements BaseApiHandler {
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(
       `${API_PATH.RETRIEVE_USER_TICKETS}?${queryString}`,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
       this.transformResponse,
     )
     const { data = {}, kind = '' } = result

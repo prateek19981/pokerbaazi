@@ -1,7 +1,8 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
 
-import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class GetDespositLimitData implements BaseApiHandler {
   /**
@@ -10,7 +11,7 @@ export class GetDespositLimitData implements BaseApiHandler {
   async invoke(): Promise<APIResult> {
     const result = await ApiService.getInstance().get(
       `${API_PATH.RETRIEVE_DEPOSIT_LIMIT}`,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
       this.transformResponse,
     )
     const { data = {}, kind = '' } = result

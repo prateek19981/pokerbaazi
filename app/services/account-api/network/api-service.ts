@@ -3,6 +3,7 @@ import { getGeneralApiProblem } from './api-problem'
 
 import * as ApiConstants from './api-constants'
 import { getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
+import { config } from '@config'
 
 const responseTransformer = (res, transformResponse) => {
   if (typeof res === 'string' || res instanceof String) {
@@ -42,7 +43,7 @@ class ApiService {
    */
   constructor(authToken) {
     ApiConstants.API_CONFIG.headers.common['Authorization'] = authToken
-    this.axiosClient = axios.create(ApiConstants.API_CONFIG)
+    this.axiosClient = axios.create({ ...ApiConstants.API_CONFIG, baseURL: config.ACCOUNT_MOCK_API })
     this.unauthApiCount = {}
     this.configureInterceptors()
   }

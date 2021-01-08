@@ -3,7 +3,8 @@ import { BaseApiHandler, DefaultResult } from '../network/api-types'
 import { get } from 'lodash'
 import { getQueryString } from '@utils'
 
-import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 const FEATURED_PROMO_CARD = 'feature'
 
@@ -17,7 +18,7 @@ export class GetPromoCards implements BaseApiHandler {
     const queryString = getQueryString(params)
     const response = await ApiService.getInstance().get(
       `${API_PATH.RETRIEVE_DEPOSIT_CODE}?${queryString}`,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
       this.transformResponse,
       (data, headers) => this.transformRequest(data, headers, withAuth),
     )

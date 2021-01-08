@@ -1,8 +1,9 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
-import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
 import { getQueryString } from '@utils'
+import { config } from '@config'
 
 export class GetUserNotifications implements BaseApiHandler {
   /**
@@ -12,7 +13,7 @@ export class GetUserNotifications implements BaseApiHandler {
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(
       `${API_PATH.RETRIEVE_USER_NOTIFICATIONS}?${queryString}`,
-      API_ENDPOINTS.PB_API_ENDPOINT
+      config.ACCOUNT_API
     )
     const { data = [], kind = '' } = result
     return { kind, msg: data.response.data }

@@ -1,7 +1,8 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, UserLoginRequest, UserLoginResponse } from '../network/api-types'
 
-import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class UserLogIn implements BaseApiHandler {
   /**
@@ -13,7 +14,7 @@ export class UserLogIn implements BaseApiHandler {
     const result = await ApiService.getInstance().post(
       `${API_PATH.LOGIN}`,
       payload,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
     )
     const { data = {}, headers = {}, kind = '' } = result
     const { response } = data

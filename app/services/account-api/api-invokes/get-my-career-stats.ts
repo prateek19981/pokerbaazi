@@ -1,7 +1,7 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
 
-import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
 
 // This is temporary data of my career stats
 const TEMP_RESULT = {

@@ -1,7 +1,8 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
-import { API_ENDPOINTS, API_PATH } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class GetLockedAmount implements BaseApiHandler {
   /**
@@ -10,7 +11,7 @@ export class GetLockedAmount implements BaseApiHandler {
   async invoke(): Promise<DefaultResult> {
     const result = await ApiService.getInstance().get(
       `${API_PATH.LOCKED_AMOUNT}`,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
       this.transformResponse,
     )
     const { data = {}, kind = '' } = result

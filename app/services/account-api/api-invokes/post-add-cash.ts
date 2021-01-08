@@ -2,7 +2,8 @@
 import ApiService from '../network/api-service'
 import { APIResult, BaseApiHandler } from '../network/api-types'
 
-import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 const removeHttp = (url) => {
   if (url.includes('http')) {
@@ -20,7 +21,7 @@ export class PostAddCash implements BaseApiHandler {
     const result = await ApiService.getInstance().post(
       `${API_PATH.DEPOSIT_PAYMENT}`,
       payload,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
       this.transformResponse
     )
     const { data = {}, kind = '' } = result

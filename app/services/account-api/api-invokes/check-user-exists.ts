@@ -2,7 +2,8 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, UserExistsResponse } from '../network/api-types'
 import { getQueryString } from '@utils'
 
-import { API_PATH, API_ENDPOINTS } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class UserExists implements BaseApiHandler {
   /**
@@ -13,7 +14,7 @@ export class UserExists implements BaseApiHandler {
     const queryString = getQueryString(queryParams)
     const result = await ApiService.getInstance().get(
       `${API_PATH.USER_EXISTS}?${queryString}`,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
     )
     const { response = {} } = result.data
     const { data = {} } = response

@@ -2,7 +2,8 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { getQueryString } from '@utils'
-import { API_ENDPOINTS, API_PATH } from '../network/api-constants'
+import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 export class GetTicketOffers implements BaseApiHandler {
   /**
@@ -12,7 +13,7 @@ export class GetTicketOffers implements BaseApiHandler {
     const queryString = getQueryString(payload)
     const result = await ApiService.getInstance().get(
       `${API_PATH.TICKET_OFFERS_PATH}?${queryString}`,
-      API_ENDPOINTS.PB_API_ENDPOINT,
+      config.ACCOUNT_API,
     )
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
