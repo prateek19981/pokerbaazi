@@ -90,5 +90,6 @@ export function sendOTP(request: SendOtp, isProtected = true): Observable<boolea
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(request),
+    timeout: config.AUTH_API_TIMEOUT,
   }).pipe(map(_ => !!validateAjaxResp<null>(_)))
 }

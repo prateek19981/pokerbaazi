@@ -31,6 +31,11 @@ const Messages = {
   }
 }
 
-export function getMessage(errCode: number): string {
-  return Messages[errCode].message
+export function getMessage(apiError): string {
+  if (!!apiError && 'errCode' in apiError) {
+    return Messages[apiError.errCode].message
+  } else if (apiError && 'name' in apiError && apiError.name === 'AjaxTimeoutError') {
+    return 'Network Error'
+  } else
+    return 'Server error'
 }

@@ -45,16 +45,9 @@ export const useLoginCredentials = () => {
   }, [apiStatus])
 
   useEffect(() => {
-    if (!!apiError && 'errCode' in apiError) {
-      // If, user account not found, redirecting to signup flow
-      if (apiError.errCode === USER_NOT_FOUND.errCode) {
-        addSnackbar('User not found', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      } else {
-        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      }
-    } else if (apiError) {
-      addSnackbar("Server error", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      console.log("Error in sign in credentials", apiError)
+    if (apiError) {
+      addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      console.log("Error in sign in credentials", JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])

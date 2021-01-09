@@ -47,7 +47,6 @@ export function signInCreds(creds: SignInCredentials): Observable<SignUpFlowType
   ) {
     throw new OauthApiError(API_NOT_IMPLEMENTED.errCode, API_NOT_IMPLEMENTED.errMessage)
   }
-
   return ajax({
     url: `${config.AUTH_URL}/oauth/user/signin/creds`,
     method: 'post',
@@ -55,6 +54,7 @@ export function signInCreds(creds: SignInCredentials): Observable<SignUpFlowType
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(creds),
+    timeout: config.AUTH_API_TIMEOUT,
   }).pipe(
     mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)),
     catchError((err, obc) => {
@@ -123,6 +123,7 @@ export function signUpCreds(userInfo: SignUpCredentials): Observable<SignUpFlowT
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(userInfo),
+    timeout: config.AUTH_API_TIMEOUT,
   }).pipe(
     mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)),
     catchError(err => {

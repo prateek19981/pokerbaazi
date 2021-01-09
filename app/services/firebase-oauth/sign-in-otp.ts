@@ -85,5 +85,6 @@ export function signInOtp(signInOtp: SignInOtp) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(signInOtp),
+    timeout: config.AUTH_API_TIMEOUT,
   }).pipe(mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)))
 }

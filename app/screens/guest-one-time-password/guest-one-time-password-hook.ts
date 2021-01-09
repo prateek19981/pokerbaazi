@@ -64,11 +64,9 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo) => {
   }, [apiStatus])
 
   useEffect(() => {
-    if (!!apiError && 'errCode' in apiError) {
-      addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-    } else if (apiError) {
-      console.log("Error validating otp", apiError)
-      addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+    if (apiError) {
+      addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      console.log("Error in sign in credentials", JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])

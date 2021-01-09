@@ -59,6 +59,7 @@ export function signUpProviders(userInfo: SignUpProviders): Observable<SignUpFlo
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(userInfo),
+    timeout: config.AUTH_API_TIMEOUT,
   }).pipe(
     mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)),
     catchError(err => {
@@ -128,6 +129,7 @@ export function signInProviders(creds: SignInProviders): Observable<SignUpFlowTy
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(creds),
+    timeout: config.AUTH_API_TIMEOUT,
   }).pipe(
     mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)),
     catchError(err => {

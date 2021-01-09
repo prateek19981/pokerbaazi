@@ -53,6 +53,7 @@ module.exports = {
 
   // New firebase authentication end point
   AUTH_URL: 'https://nextgenpreprodapi.alphabetabox.com',
+  AUTH_API_TIMEOUT: 15000,
 
   // Account api end point
   ACCOUNT_API: 'https://qanewapiapp.alphabetabox.com/v2.0.0',

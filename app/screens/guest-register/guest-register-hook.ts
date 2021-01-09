@@ -41,15 +41,9 @@ export const useRegisterHook = () => {
   }, [apiStatus])
 
   useEffect(() => {
-    if (!!apiError && 'errCode' in apiError) {
-      if (apiError.errCode === USER_ALREADY_EXIST.errCode) {
-        addSnackbar('User already exist', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      } else {
-        addSnackbar(getMessage(apiError.errCode), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      }
-    } else if (apiError) {
-      console.log("Error in sign up credentials", apiError)
-      addSnackbar("Server error", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+    if (apiError) {
+      addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      console.log("Error in sign in credentials", JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])
