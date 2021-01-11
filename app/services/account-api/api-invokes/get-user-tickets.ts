@@ -67,7 +67,7 @@ export class GetUserTickets implements BaseApiHandler {
         } = item
         ticketList.push({ name, typeId, type, startDate, expireOn, buyIn, ticketId, source, used })
       })
-      return { ticketList, totalRecords: response.data.total_records}
+      return { ticketList, totalRecords: response.data.total_records }
     }
   }
 }
