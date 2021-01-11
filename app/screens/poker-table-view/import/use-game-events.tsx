@@ -321,6 +321,10 @@ export const useGameEvents = (table, points, blocks) => {
       blocks.handStrength.current.show(params.handStrength)
     }
 
+    else if (type === 'table-player-hand-strength-hide') {
+      blocks.handStrength.current.hide()
+    }
+
     else if (type === 'table-winning-hand-show') {
       blocks.winningHand.current.show(params.winningHand, params.isRITCardsOpen)
     }

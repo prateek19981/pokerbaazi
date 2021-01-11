@@ -159,7 +159,6 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
           <Icon name={'hourglass'} size={18} color={colors.palette.whiteFF} />
         </Animated.View>
         <Animated.View style={[styles.Cross, anim.empty]}>
-          {/* <Icon name={'table-empty-seat'} size={8} color={colors.palette.whiteFF} /> */}
           <Text style={styles.EmptyText}>Empty</Text>
         </Animated.View>
       </>

@@ -8,7 +8,7 @@ import { Device } from '@utils'
 
 import { styles } from './poker-modal-menu.styles'
 import { IconAvatar } from '../../components'
-import { Divider, CheckBox } from 'react-native-elements'
+import { Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
 
 const userLevel = require('./assets/user-level.png')
@@ -245,18 +245,19 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
         {userSeated ? (
           <>
-            <TouchableOpacity onPress={() => updateStepAwayData(1, !sitOutOptions["sitOutNextHand"]) } style={styles.DrawerRowContainer} activeOpacity={0.6}>
-              <View style={styles.RightRowContainer}>
+            <TouchableOpacity
+              onPress={() => { updateStepAwayData(1, !sitOutOptions['sitOutNextHand']).then() } }
+              style={styles.DrawerRowContainer}
+              activeOpacity={0.6}
+            >
+              <View style={styles.RightRowContainer} >
                 <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
                 <Text style={styles.MenuItemText}>Sitout Next Hand</Text>
               </View>
               <View style={styles.LeftRowContainer}>
-                <CheckBox
-                  checkedIcon={<Icon name={'tick'} size={20} color={colors.palette.blue2F} />}
-                  uncheckedIcon={<Icon name={'tick'} size={20} color={colors.palette.grey57} />}
-                  checked={sitOutOptions["sitOutNextHand"]}
-                  containerStyle={styles.CheckBoxContainerStyle}
-                  title={null}
+                <Image
+                  style={sitOutOptions["sitOutNextHand"] ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                  source={checkboxIcon}
                 />
               </View>
             </TouchableOpacity>

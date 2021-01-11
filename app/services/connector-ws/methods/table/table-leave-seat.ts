@@ -4,10 +4,10 @@ function processLeaveSeat(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
   const freeSeat = { seatId: null, userWasSeated: false, timestamp: 0 }
+  const handStrength: any = { }
 
   gameState.userInGame = false
   gameState.userSeated = false
-  // gameState.userState = null
   gameState.seatId = this.parseInt(source.tableIndex)
   gameState.isSitOut = false
   gameState.isFolded = false
@@ -20,9 +20,12 @@ function processLeaveSeat(this: TableConnector, response: any) {
   freeSeat.userWasSeated = true
   freeSeat.timestamp = source.timestamp
 
+  handStrength.timestamp = source.timestamp
+
   this.fireDataEvent('table-free-seat', gameState)
 
-  // Animation event
+  // Animation events
+  this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
   this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
   this.fireAnimationEvent('table-player-image-hide', freeSeat)
   this.fireAnimationEvent('table-player-badge-hide', freeSeat)
@@ -35,12 +38,15 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
   const freeSeat = { seatId: null, userWasSeated: false, timestamp: 0 }
+  const handStrength: any = { }
 
   freeSeat.seatId = this.parseInt(source.tableIndex)
   freeSeat.timestamp = source.timestamp
 
   gameState.seatId = this.parseInt(source.tableIndex)
   gameState.timestamp = source.timestamp
+
+  handStrength.timestamp = source.timestamp
 
   if (this.parseInt(source.userId) === session.USER_ID) {
     gameState.userInGame = false
@@ -50,6 +56,7 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
     gameState.userSeatId = null
     gameState.gamePostBlind = false
     gameState.showPostBlindCheckbox = false
+
     freeSeat.userWasSeated = true
   }
 
@@ -57,10 +64,13 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
   this.fireDataEvent('table-free-seat', gameState)
 
   // Animation events
-
   this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
   this.fireAnimationEvent('table-player-image-hide', freeSeat)
   this.fireAnimationEvent('table-player-badge-hide', freeSeat)
+
+  if (freeSeat.userWasSeated) {
+    this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
+  }
 }
 
 async function leaveSeat(this: TableConnector, seatId) {
