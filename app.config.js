@@ -16,13 +16,13 @@ export default {
   assetBundlePatterns: ['**/*'],
   ios: {
     supportsTablet: true,
-    bundleIdentifier: 'com.baazigames.newpoker.debug',
+    bundleIdentifier: 'com.baazigames.newpoker.staging',
   },
   web: {
     favicon: './assets/favicon.png',
   },
   android: {
-    package: 'com.baazigames.newpoker.debug',
+    package: 'com.baazigames.newpoker.staging',
   },
   entryPoint: 'node_modules/expo/AppEntry.js',
   androidNavigationBar: {

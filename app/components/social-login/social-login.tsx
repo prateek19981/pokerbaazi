@@ -56,7 +56,7 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
       const userInfo: any = await getUserInfo()
       props.onProcess(userInfo.idToken, 'facebook', userInfo.firebaseUser)
     } catch (error) {
-      addSnackbar('Social login failed: ', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      addSnackbar('Social login failed', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       console.error('Error while signin using facebook', error)
     } finally {
       setIsLoadingFacebook(false)
@@ -78,7 +78,7 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
       const userInfo: any = await getUserInfo()
       props.onProcess(userInfo.idToken, 'google', userInfo.firebaseUser)
     } catch (error) {
-      addSnackbar('Social login failed: ', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      addSnackbar('Social login failed', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       console.error('Error while signin using google', error)
     } finally {
       setIsLoadingGoogle(false)

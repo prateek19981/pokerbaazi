@@ -25,7 +25,7 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>fb500668337563975</string>
+				<string>fb378086333414385</string>
 			</array>
 		</dict>
 		<dict>
@@ -33,7 +33,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.845609414838-qrpdrf3fid55lh47i81nb5v9sst1ae9p</string>
+				<string>com.googleusercontent.apps.88513268070-8j5hrr7kleo5iu9lpsm86pvplk7p6ses</string>
 			</array>
 		</dict>
 	</array>
@@ -42,7 +42,7 @@
 	<key>CodePushDeploymentKey</key>
 	<string>K3gXTAe3ic4fVIUTuAIYC1P_94pduOxKyP3Hd</string>
 	<key>FacebookAppID</key>
-	<string>500668337563975</string>
+	<string>378086333414385</string>
 	<key>FacebookDisplayName</key>
 	<string>PokerBaazi</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
