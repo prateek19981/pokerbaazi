@@ -7,7 +7,8 @@ import { styles } from './icon-card.styles'
 import { cardBack, cardDecks } from './assets/index'
 
 const getIcon = (deck: string, type: string, card: string) => {
-  const iconDeck = cardDecks[deck][type]
+  const isTabDeck = deck === 'tab'
+  const iconDeck = isTabDeck ? cardDecks[deck] : cardDecks[deck][type]
   return iconDeck[card] || cardBack.back
 }
 
