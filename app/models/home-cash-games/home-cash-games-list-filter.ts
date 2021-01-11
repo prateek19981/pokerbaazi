@@ -101,9 +101,11 @@ export const HomeCashGamesListFilterModel = types
     },
     filter: (list = []) => {
       return list.filter(item => {
-        let isAllowed = self.getBlindsFilteredResult(item)
-        if (isAllowed) isAllowed = self.getGameListTypeResult(item)
-        if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+        let isAllowed = self.getGameListTypeResult(item)
+        if (self.listType !== 'practiceGame') {
+          if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
+          if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+        }
         return isAllowed
       })
     }

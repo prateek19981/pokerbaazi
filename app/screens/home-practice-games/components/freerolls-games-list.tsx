@@ -15,7 +15,7 @@ export const FreerollsGamesList: React.FunctionComponent<FreerollGamesListProps>
   const store = useStores()
   const navigation = useNavigation()
 
-  const { isLoading, list, fetch, subscribe, clearList } = store.HomeCashGamesGroups
+  const { isLoading, filteredList, fetch, subscribe, clearList } = store.HomeCashGamesGroups
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
@@ -85,7 +85,7 @@ export const FreerollsGamesList: React.FunctionComponent<FreerollGamesListProps>
       isLoading={isLoading}
       isRefreshing={isRefreshing}
       isPlaceholderVisible={isPlaceholderVisible}
-      list={list.practiceGame}
+      list={filteredList}
       onRefresh={onRefresh}
       onItemPress={onPress}
     />

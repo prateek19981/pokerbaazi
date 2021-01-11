@@ -41,7 +41,7 @@ export interface GameListProps {
 }
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list, onRefresh, onItemPress, isPlaceholderVisible, isRefreshing } = props
+  const { isLoading, list = [], onRefresh, onItemPress, isPlaceholderVisible, isRefreshing } = props
   const navigation = useNavigation()
 
   const [isShimmerFinished, setShimmerFinished] = useState(true)
