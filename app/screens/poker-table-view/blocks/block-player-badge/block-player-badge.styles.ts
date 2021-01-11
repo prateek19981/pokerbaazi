@@ -42,9 +42,9 @@ export const styles = StyleSheet.create({
   BadgeMoney: {
     color: colors.palette.yellow0B,
     fontFamily: fonts.regular,
-    fontSize: 10 * Device.tableScale,
+    fontSize: 12 * Device.tableScale,
     textAlign: 'center',
-    lineHeight: 11 * Device.tableScale,
+    lineHeight: 13 * Device.tableScale,
     height: containerHeight / 2,
     includeFontPadding: false,
     width: 60 * Device.tableScale,

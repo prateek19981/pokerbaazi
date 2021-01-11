@@ -50,11 +50,11 @@ export const styles = StyleSheet.create({
 
   AmountText: {
     width: 60 * Device.tableScale,
-    marginTop: -25 * Device.tableScale,
+    marginTop: -16 * Device.tableScale,
     color: colors.palette.yellowE3,
     fontFamily: fonts.medium,
     textAlign: 'center',
-    fontSize: 16 * Device.tableScale,
+    fontSize: 18 * Device.tableScale,
     zIndex: 1,
   } as TextStyle,
 })
