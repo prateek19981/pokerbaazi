@@ -118,6 +118,7 @@ export const Otp = (props) => {
           selectionColor={colors.palette.black0E}
           selectTextOnFocus={false}
           onTouchStart={handleTouchStart}
+          underlineColorAndroid="transparent"
         />
       </View>
       {flag && (

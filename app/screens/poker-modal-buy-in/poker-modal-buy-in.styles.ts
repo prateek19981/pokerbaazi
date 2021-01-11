@@ -201,8 +201,8 @@ export const styles = StyleSheet.create({
   },
 
   TopUpButtonContainer: {
-    marginTop: 56,
-    marginBottom: 51,
+    marginTop: 40,
+    marginBottom: 70,
     alignItems: 'center',
   },
 
