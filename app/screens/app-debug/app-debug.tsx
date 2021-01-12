@@ -11,6 +11,7 @@ import { observer } from 'mobx-react-lite'
 import AsyncStorage from '@react-native-community/async-storage'
 import { AppDebugProps } from './app-debug.props'
 import { config, activateConfig } from '@config'
+import deployConfig from '../../config/deploy.json'
 
 const modeProd = require('./assets/mode.prod.png')
 const modeTest = require('./assets/mode.test.png')
@@ -95,19 +96,19 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
   }, [])
 
   const startLinks = [{
-    enabled: true,
+    enabled: ['debug', 'release'].includes(deployConfig.MODE),
     icon: modeProd,
     title: 'Main Application - PROD MODE',
     description: 'Use https://prodmain.pokerbaazi.com',
     onPress: useCallback(async () => await setEnvAndProceed('prod'), []),
   }, {
-    enabled: true,
+    enabled: ['debug', 'staging', 'testing'].includes(deployConfig.MODE),
     icon: modeTest,
     title: 'Main Application - TEST MODE',
     description: 'Use https://qamain.alphabetabox.com',
     onPress: useCallback(async () => await setEnvAndProceed('dev'), []),
   }, {
-    enabled: true,
+    enabled: ['debug'].includes(deployConfig.MODE),
     icon: storybook,
     title: 'Storybook prototypes',
     description: 'Components playground',
