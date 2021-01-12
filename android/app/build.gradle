@@ -162,13 +162,20 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
-            applicationIdSuffix ".debug"
         }
         release {
             signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-            applicationIdSuffix ".staging"
+        }
+    }
+    flavorDimensions "version"
+    productFlavors {
+        staging {
+          applicationIdSuffix ".staging"
+        }
+        prod {
+          applicationIdSuffix ".release"
         }
     }
 
