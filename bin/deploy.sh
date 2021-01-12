@@ -28,7 +28,7 @@ function BooleanString () {
   if ($1)
   then
     echo $2
-  else 
+  else
     echo $3
   fi
 }
@@ -39,7 +39,7 @@ function Badge () {
     if [ "$1" == 'Progress' ]
     then
         sed  -i "" -e "/\[.*(BADGE START)/,/\[.*(BADGE END)/{//!d;};" README.md
-        body="$(Shields 'BADGE_PROGRESS' 'build'  "$(BooleanString $2 'progress' 'failed')" "$(BooleanString $2 'orange' 'red')")" 
+        body="$(Shields 'BADGE_PROGRESS' 'build'  "$(BooleanString $2 'progress' 'failed')" "$(BooleanString $2 'orange' 'red')")"
     else
         sed  -i "" '/\[BADGE_PROGRESS\]/d' README.md
         deploy=$(Shields 'BADGE_IPA' 'deploy' "$(BooleanString $2 'success' 'failed')" "$(BooleanString $2 'green' 'red')")
@@ -75,7 +75,7 @@ function Config () {
     cd $FASTLANE_ROOT_PATH
     git remote add central "https://${BITBUCKET_USERNAME}:${BITBUCKET_PASSWORD}@bitbucket.org/newpoker/new-poker-base.git"
     git config --global user.name ${BITBUCKET_USERNAME}
-    git config --global user.email ${BITBUCKET_EMAIL} 
+    git config --global user.email ${BITBUCKET_EMAIL}
 }
 
 function Install()
@@ -101,6 +101,8 @@ function Install()
 function TestIOS()
 {
     cd $FASTLANE_TOOLS_PATH
+    # We should run clean command for iOS as well
+    # to make it consistent with android
     bundle exec fastlane ios build mode:testing
     bundle exec fastlane ios test mode:testing
 }
@@ -108,6 +110,7 @@ function TestIOS()
 function TestAndroid()
 {
     cd $FASTLANE_TOOLS_PATH
+    bundle exec fastlane android clean all mode:testing
     bundle exec fastlane android build mode:testing
     bundle exec fastlane android test mode:testing
 }
@@ -147,7 +150,7 @@ function Lint() {
     fi
 }
 
- 
+
 
 function Throw () {
     if (! $1)
