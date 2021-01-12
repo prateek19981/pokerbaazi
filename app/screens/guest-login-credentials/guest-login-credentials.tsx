@@ -24,7 +24,7 @@ import isEmpty from 'lodash/isEmpty'
 import { signInCreds } from '../../services/firebase-oauth'
 import { config } from '@config'
 
-const CODE_LENGTH = { min: 8, max: 16 }
+const CODE_LENGTH = { min: 4, max: 16 }
 const BUTTON_ACTIVE_OPACITY = 0.6
 const usernamePasswordConstraints = {
   emailUsername: {
@@ -40,7 +40,7 @@ const usernamePasswordConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: '^Your password must between 8 to 16 characters',
+      message: `^Your password must between ${CODE_LENGTH.min} to ${CODE_LENGTH.max} characters`,
     },
   },
 }

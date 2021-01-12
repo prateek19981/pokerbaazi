@@ -83,7 +83,7 @@ import { LobbyMore } from '../screens/lobby-more/lobby-more'
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
-const DEBUG_MODE = Device.isExpo
+const DEBUG_MODE = Device.isExpo || true
 
 const MainStack = createNativeStackNavigator()
 const LobbyStack = createNativeStackNavigator()
