@@ -22,8 +22,7 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   const [isLoading, setIsLoading] = useState(false)
   const [ticketsdata, setTicketsData] = useState([])
   const [filter, setFilter] = useState('pastTickets')
-
-  console.log("TotalRecords", totalPastRecords)
+  
   /**
    * Will show messages for given key thrown by API call
    * */

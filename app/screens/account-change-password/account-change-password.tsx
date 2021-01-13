@@ -207,7 +207,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
           style={styles.KeyboardView}
         >
           <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-            {passwordStatus
+            {passwordStatus === 1
               ? (<CardView style={styles.Form}>
                 <View style={styles.mv14}>
                   <BetterInput

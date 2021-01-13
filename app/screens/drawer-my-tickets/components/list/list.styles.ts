@@ -4,7 +4,7 @@ import { Device } from '../../../../utils/device'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    marginTop: 15
+    marginTop: 14
   } as ViewStyle,
 
   List: {

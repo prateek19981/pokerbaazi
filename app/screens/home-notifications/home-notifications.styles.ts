@@ -92,6 +92,10 @@ export const styles = StyleSheet.create({
   FooterLoader: {
     marginTop: 20,
     alignItems: 'center'
+  } as ViewStyle,
+
+  Header: {
+    marginBottom: 4
   }
 
 })

@@ -104,7 +104,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   }
   const getRightComponent = () => (
     <>
-      <TouchableOpacity onPress={() => {
+      <TouchableOpacity style={styles.Header} onPress={() => {
         clearAllNotifications()
       }}>
         <ClearNotificationIcon />
@@ -150,7 +150,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
               renderItem={renderItem}
               onRefresh={onRefresh}
               refreshing={isRefreshing}
-              ListEmptyComponent={<View style={styles.NoNotificationContainer}><Text>No Notification available</Text></View>}
+              ListEmptyComponent={<View style={styles.NoNotificationContainer}><Text>No notifications available</Text></View>}
               ListFooterComponent={renderFooterListComponent}
               onEndReached={onEndReached}
               onEndReachedThreshold={0.7}

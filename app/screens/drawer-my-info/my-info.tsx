@@ -105,7 +105,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
           <CardView style={styles.Form}>
             <View style={styles.AvatarWrapper}>
               <IconAvatar style={styles.AvatarImage} icon={'avatar-0'} />
-              <Feild label={'Name'} value={personalInformation.firstName + ' ' + personalInformation.lastName} />
+              <Feild label={'Name'} value={personalInformation.firstName && `${personalInformation.firstName !== 'none' ? personalInformation.firstName : ''} ${personalInformation.lastName !== 'none' ? personalInformation.lastName : ''}`} />
             </View>
             <Feild label={'Password'}
               value={'*********'}
@@ -121,7 +121,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
               actionCompleted={personalInformation.emailVerified === 1}
               actionText={personalInformation.emailVerified === 1 ? 'VERIFIED' : 'VERIFY'}
               onPress={() => { personalInformation.emailVerified === 0 && navigation.navigate('CashierVerifyAccount') }} />
-            <Feild label={'DATE OF BIRTH'} value={personalInformation.dateOfBirth && moment(personalInformation.dateOfBirth).format('ll')} />
+            <Feild label={'DATE OF BIRTH'} value={personalInformation.dateOfBirth !== '0000-00-00' && moment(personalInformation.dateOfBirth).format('ll')} />
             <Text style={styles.Label}>Gender</Text>
             <View style={styles.GenderButtonContainer}>
               {GENDERS.map(({ name, value, SVG, color }, index) => {
@@ -145,9 +145,9 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
           <CardView style={styles.Form}>
             <Feild lowSpace={true}
               label={'Address'}
-              value={`${addressProof.address.addressFirst} ${addressProof.address.addressSecond}`} />
+              value={`${addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
             <Feild lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
-            <Feild lowSpace={true} label={'City'} value={addressProof.address.city} />
+            <Feild lowSpace={true} label={'City'} value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
             <Feild lowSpace={true} label={'State'} value={addressProof.address.state} />
           </CardView>
           <Text style={styles.NoteText}>
@@ -157,7 +157,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
             onPress={() => { navigation.navigate('BrowserView', { uri: URL.NEED_HELP, title: 'Helpdesk' }) }}>
             <Text style={styles.ContactText}>click here to chat with a support representative</Text>
           </TouchableOpacity>
-          {addressProof.address.addressFirst.length === 0 && <TouchableOpacity style={styles.VerifyKyc}
+          {(addressProof.address.addressFirst === '' || addressProof.address.addressFirst === 'none' || addressProof.address.addressFirst === null) && <TouchableOpacity style={styles.VerifyKyc}
             onPress={() => { navigation.navigate('CashierVerifyAccount', { 'tab': 'AddressProof' }) }}>
             <View style={{
               flexDirection: 'row',

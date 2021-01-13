@@ -79,6 +79,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey9E,
     fontFamily: fonts.regular,
     textAlign: 'center',
-    padding: 10
+    lineHeight: 17,
+    marginTop: 25,
+    marginHorizontal: 19
   } as TextStyle
 })

@@ -6,7 +6,7 @@ const PersonalInformation = types.model('PersonalInformation', {
   mobile: types.number,
   firstName: types.maybeNull(types.string),
   lastName: types.maybeNull(types.string),
-  gender: types.string,
+  gender: types.maybeNull(types.string),
   dateOfBirth: types.string,
   facebookId: types.maybeNull(types.string),
   googleId: types.maybeNull(types.string),
