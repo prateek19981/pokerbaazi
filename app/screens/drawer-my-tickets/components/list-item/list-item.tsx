@@ -48,17 +48,17 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
       </View>
       <View style={[styles.CardContent2, tabName === 'past' ? styles.Content2Icon : null]}>
         {tabName === 'past' ? <>{item.used ? <UsedIcon /> : <ExpiredIcon />}</> : (<>
-          <View style={styles.TicketStatusContainer}>
-            <Text style={styles.TicketStatusText}>Expires in {getDurationFromNow(item.expireOn)}</Text>
-          </View>
           <View style={styles.ArrowWrapper}>
             <View
               style={styles.Arrow}
               hitSlop={styles.ArrowPosition}
             />
           </View>
-          <Text style={styles.TicketRemaining}>{item.tickets && item.tickets.length} available</Text></>)}
+          <View style={styles.TicketRemainingContainer}><Text style={styles.TicketRemaining}>{item.tickets && item.tickets.length} available</Text></View></>)}
       </View>
+      {tabName === 'upcoming' && <View style={styles.TicketStatusContainer}>
+        <Text style={styles.TicketStatusText}>Expires in {getDurationFromNow(item.expireOn)}</Text>
+      </View>}
     </CardView>
   )
 }

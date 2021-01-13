@@ -19,15 +19,14 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   const rootStore = useStores()
   useToaster(ScreenID, rootStore.UserNotificationsStore)
   const { getNotifications, notifications, isLoading, showDialog, clearNotifications, markNotificationRead, totalRecords } = rootStore.UserNotificationsStore
-  const userNotifications = notifications
   const [isMarked, setIsMarked] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [initalLoader, setInitalLoader] = useState(false)
   const ref = useRef({ offset: 0 }).current
   const [isScrollLoading, setIsScrollLoading] = useState(false)
 
-  const fetchNotifications = (ScreenID, offset = 0, limit = 10) => {
-    getNotifications(ScreenID, offset, limit)
+  const fetchNotifications = async (ScreenID, offset = 0, limit = 10) => {
+    await getNotifications(ScreenID, offset, limit)
   }
 
   useEffect(() => {
@@ -112,10 +111,12 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
       </TouchableOpacity>
     </>
   )
+
   const onRefresh = async () => {
     setIsRefreshing(true)
     setIsMarked(false)
-    await fetchNotifications(ScreenID)
+    ref.offset = ref.offset + 1
+    await fetchNotifications(ScreenID, ref.offset)
     setIsRefreshing(false)
   }
 
@@ -127,14 +128,14 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
     )
   }
 
-  const onEndReached = useRef(async () => {
+  const onEndReached = async () => {
     if (totalRecords > notifications.length) {
       ref.offset = ref.offset + 1
       setIsScrollLoading(true)
       await fetchNotifications(ScreenID, ref.offset)
       setIsScrollLoading(false)
     }
-  }).current
+  }
 
   return (
     <View style={styles.MainContainer}>
@@ -150,6 +151,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
               onRefresh={onRefresh}
               refreshing={isRefreshing}
               ListEmptyComponent={<View style={styles.NoNotificationContainer}><Text>No Notification available</Text></View>}
+              ListFooterComponent={renderFooterListComponent}
               onEndReached={onEndReached}
               onEndReachedThreshold={0.7}
             />

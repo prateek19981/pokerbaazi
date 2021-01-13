@@ -123,7 +123,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
               onPress={() => { personalInformation.emailVerified === 0 && navigation.navigate('CashierVerifyAccount') }} />
             <Feild label={'DATE OF BIRTH'} value={personalInformation.dateOfBirth && moment(personalInformation.dateOfBirth).format('ll')} />
             <Text style={styles.Label}>Gender</Text>
-            <View style={{ flexDirection: 'row', marginTop: 4 }}>
+            <View style={styles.GenderButtonContainer}>
               {GENDERS.map(({ name, value, SVG, color }, index) => {
                 const theme = personalInformation.gender === value ? color : colors.palette.grey5C5
                 const SVGIcon = personalInformation.gender === value ? SVG.Active : SVG.Inactive

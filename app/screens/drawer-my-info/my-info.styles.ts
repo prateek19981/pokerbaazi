@@ -32,11 +32,17 @@ export const styles = StyleSheet.create({
     paddingBottom: 23
   } as ViewStyle,
 
+  GenderButtonContainer: {
+    flexDirection: 'row',
+    marginTop: 4,
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
   GenderButton: {
     borderRadius: 6,
     height: 30,
     // marginRight: 16,
-    width: Device.horizontalScale(102)
+    width: Device.horizontalScale(92)
   } as ViewStyle,
 
   Link: {

@@ -78,7 +78,6 @@ const UserNotificationsStore = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userNotificationsFailed',
         })
-        // console.log('account-api-invokes.getCashierBalances.failed')
       }
     })
     const markNotificationRead = flow(function* (screenId, data) {
@@ -95,7 +94,6 @@ const UserNotificationsStore = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userNotificationsFailed',
         })
-        // console.log('account-api-invokes.getCashierBalances.failed')
       }
     })
     const getNotificationsStatus = flow(function* (screenId: string) {
@@ -113,7 +111,6 @@ const UserNotificationsStore = types
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.userNotificationsFailed',
         })
-        // console.log('account-api-invokes.getCashierBalances.failed')
       }
     })
 

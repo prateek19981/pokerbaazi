@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MiddleContent: {
-    flex: 1,
+    flex: 0.5,
   } as ViewStyle,
 
   ExpireInValue: {

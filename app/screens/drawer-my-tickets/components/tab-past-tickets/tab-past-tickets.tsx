@@ -18,11 +18,12 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
-  const { getUserTickets, totalPastRecords, pastTickets, usedPastTickets, expiredPastTickets } = rootStore.UserTicketsStore
+  const { getUserTickets, totalPastRecords, pastTickets, usedPastTickets, expiredPastTickets, filterFlag } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(false)
   const [ticketsdata, setTicketsData] = useState([])
   const [filter, setFilter] = useState('pastTickets')
 
+  console.log("TotalRecords", totalPastRecords)
   /**
    * Will show messages for given key thrown by API call
    * */
@@ -58,13 +59,13 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <View style={styles.Container}>
       <View style={styles.Filters}>
         <FilterButtons
           filters={['Used', 'Expired']} toggleData={showFilterData}
         />
       </View>
-      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={ticketsdata} tabName = 'past' fetchData={fetch} totalRecords={totalPastRecords}/>}
-    </SafeAreaView>
+      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={ticketsdata} tabName = 'past' fetchData={fetch} totalRecords={totalPastRecords} loadMore={filterFlag}/>}
+    </View>
   )
 })

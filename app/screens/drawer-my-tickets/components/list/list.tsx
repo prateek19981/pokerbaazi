@@ -11,10 +11,11 @@ export interface ListComponentProps {
   fetchData?: Function
   tabName?: string
   totalRecords?: number
+  loadMore?: boolean
 }
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
-  const { ticketsData, fetchData, tabName, totalRecords } = props
+  const { ticketsData, fetchData, tabName, totalRecords, loadMore } = props
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const ref = useRef({ offset: 0 }).current
@@ -49,15 +50,15 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
     )
   }
 
-  const onEndReached = useRef(async () => {
-    if (totalRecords > ticketsData.length) {
+  const onEndReached = async () => {
+    if ((totalRecords > ticketsData.length) && loadMore) {
       ref.offset = ref.offset + 1
 
       setIsLoading(true)
       await fetchData(tabName, ref.offset)
       setIsLoading(false)
     }
-  }).current
+  }
 
   return (
     <View style={styles.Container}>

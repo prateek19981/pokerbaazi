@@ -1,15 +1,17 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   CardContainer: {
     flexDirection: 'row',
     marginHorizontal: 15,
     marginTop: 16,
+    height: 99
   } as ViewStyle,
 
   CardContent1: {
-    flex: 1,
+    flex: 3,
     paddingHorizontal: 14,
     justifyContent: 'space-between',
     alignItems: 'flex-start',
@@ -24,8 +26,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TicketDescContainer: {
-    paddingTop: 14,
-    paddingBottom: 6,
+    paddingTop: 10,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between'
@@ -87,12 +88,14 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TicketStatusContainer: {
+    position: 'absolute',
     borderBottomLeftRadius: 8,
     borderTopRightRadius: 8,
-    marginRight: -14,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.green0F
+    backgroundColor: colors.palette.green0F,
+    right: 0,
+    top: 0
   } as ViewStyle,
 
   TicketStatusText: {
@@ -107,7 +110,10 @@ export const styles = StyleSheet.create({
 
   ArrowWrapper: {
     alignItems: 'flex-end',
-    paddingRight: 9
+    justifyContent: 'flex-end',
+    paddingRight: 9,
+    // backgroundColor: 'blue',
+    flex: 1
   } as ViewStyle,
 
   Arrow: {
@@ -126,6 +132,11 @@ export const styles = StyleSheet.create({
     left: 5,
     right: 5,
   },
+
+  TicketRemainingContainer: {
+    flex: 0.7,
+    justifyContent: 'flex-end'
+  } as ViewStyle,
 
   TicketRemaining: {
     fontFamily: fonts.medium,

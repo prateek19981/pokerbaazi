@@ -84,6 +84,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
             <View style={styles.CouponCode}>
               <Text style={styles.TextMinion}>{item.code}</Text>
               <Tooltip
+                skipAndroidStatusBar={true}
                 pointerColor={colors.palette.white}
                 // withPointer={false}
                 containerStyle={styles.DropDownContainer}

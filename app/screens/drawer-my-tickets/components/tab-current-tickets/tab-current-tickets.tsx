@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { InteractionManager } from 'react-native'
+import { InteractionManager, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { styles } from '../tab-current-tickets/tab-current-tickets.styles'
@@ -17,7 +17,7 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
-  const { tournaments, totalUpcomingRecords, getUserTickets } = rootStore.UserTicketsStore
+  const { tournaments, totalUpcomingRecords, getUserTickets, filterFlag } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(false)
   const [tournamentsData, setTournamentsData] = useState([])
 
@@ -47,8 +47,8 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   }, [])
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={tournamentsData} tabName = 'upcoming' fetchData={fetch} totalRecords={totalUpcomingRecords}/>}
-    </SafeAreaView>
+    <View style={styles.Container}>
+      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={tournamentsData} tabName = 'upcoming' fetchData={fetch} totalRecords={totalUpcomingRecords} loadMore={filterFlag}/>}
+    </View>
   )
 })

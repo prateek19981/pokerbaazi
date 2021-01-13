@@ -5,7 +5,6 @@ import { Device } from '../../utils/device'
 export const styles = StyleSheet.create({
   Container: {
     justifyContent: 'center',
-    paddingHorizontal: 20,
     paddingTop: 10,
     flex: 1
   } as ViewStyle,
@@ -15,7 +14,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NotificationContainer: {
-    marginVertical: 8
+    marginVertical: 8,
+    marginHorizontal: 20
   } as ViewStyle,
 
   TopContainer: {
@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
     borderBottomEndRadius: 8,
     borderBottomStartRadius: 8,
     borderBottomWidth: 1,
-    borderColor: colors.palette.greyEB,
+    borderColor: colors.palette.greyEB
   } as ViewStyle,
 
   NotificationHeader: {

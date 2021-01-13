@@ -3,7 +3,8 @@ import { Device } from '../../../../utils/device'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1
+    flex: 1,
+    marginTop: 15
   } as ViewStyle,
 
   List: {

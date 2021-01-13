@@ -25,7 +25,9 @@ const UserTicketsStore = types
     /** total no of records in upcoming tickets */
     totalUpcomingRecords: 0,
     /** total no of records in past tickets */
-    totalPastRecords: 0
+    totalPastRecords: 0,
+    /** flag to determine if loadmore request need to send */
+    filterFlag: true
   }))
   .actions((self) => {
     const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
@@ -46,9 +48,11 @@ const UserTicketsStore = types
       const { ticketList, totalRecords } = result
       self.totalPastRecords = totalRecords
       if (reset) {
+        self.filterFlag = true
         self.pastTickets = Object.values(ticketList)
       } else {
-        self.pastTickets.concat(Object.values(ticketList))
+        if (ticketList.length < 10) self.filterFlag = false
+        self.pastTickets = [...self.pastTickets, ...Object.values(ticketList)]
       }
       self.usedPastTickets = []
       self.expiredPastTickets = []
