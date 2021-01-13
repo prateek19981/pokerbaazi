@@ -28,13 +28,13 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
   const {
     userSeated,
-    sitOutOptions = {},
+    sitOutOptions = { },
     isTourney,
     gameReBuyAllowed,
     gameAutoReBuyAllowed,
     gameAutoDoubleReBuyAllowed,
     gameAutoAddOnAllowed
-  } = table || {}
+  } = table || { }
 
   const tourneyOptionRef = useRef<Array<{view: TouchableOpacity, image: Image}>>([1, 2, 3].map(ele => ({
     view: null,

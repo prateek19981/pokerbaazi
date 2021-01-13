@@ -204,7 +204,7 @@ export const PokerModalBuyInComponent = memo(
         animationOffset={-500}
         containerStyle={{ justifyContent: 'flex-end' }}
       >
-        <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
+        <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => { Keyboard.dismiss() }}>
           <View ref={loadingTrueRef} style={[styles.Container, styles.LoaderContainer]}>
             <ActivityIndicator size="large" />
           </View>

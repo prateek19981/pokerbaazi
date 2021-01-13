@@ -28,11 +28,11 @@ const getCardWinnerImage = (place) => {
 }
 
 interface PokerModalBountyProps {
-  table?: any
+  state: any
 }
 
 export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, ref) => {
-  const { table } = props
+  const { state } = props
 
   const bountyModalRef = useRef(null)
 
@@ -80,8 +80,8 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
 
   const hide = useRef(() => {
     bountyModalRef.current && bountyModalRef.current.hide()
-    table.setShowBounty(false)
-    table.setShowTourneyWinner(false)
+    state.setState({ showBounty: false })
+    state.setState({ showTourneyWinner: false })
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -149,4 +149,6 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
       </TouchableOpacity>
     </SwipeModal>
   )
-}))
+}),
+() => true
+)

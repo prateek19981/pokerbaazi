@@ -31,4 +31,6 @@ export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActi
       </TouchableOpacity>
     </View>
   )
-}))
+}),
+() => true
+)

@@ -149,7 +149,7 @@ export const RangeSlider = React.memo(
           }
         }
       },
-      [type, horizontal, getValueFromCoordinate, _onSelectedRangeChange, _roundDigits, _onValueChange],
+      [type, horizontal, getValueFromCoordinate, _onSelectedRangeChange, _roundDigits, _onValueChange]
     )
 
     const onMaxRangeGestureEvent = useRef(
@@ -158,6 +158,7 @@ export const RangeSlider = React.memo(
         listener: maxRangeGestureEventListener,
       }),
     ).current
+
     const onMinRangeGestureEvent = useRef(
       Animated.event([{ nativeEvent: { translationX: animatedRangeMinX, translationY: animatedRangeMinY } }], {
         useNativeDriver: true,

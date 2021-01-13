@@ -16,31 +16,19 @@ import { PokerModalBounty } from '../../poker-modal-bounty/poker-modal-bounty'
 import { PokerModalTourneyMessage } from '../../poker-modal-tourney-message/poker-modal-tourney-message'
 import { PokerModalAddOnAction } from '../../poker-modal-addon-action/poker-modal-add-on-action'
 
-export const useGameModals = function(table) {
+export const useGameModals = function(table, state) {
   const store = useStores()
   const navigation = useNavigation()
 
   const {
-    roomId: tableId,
-    connected,
-    initialized,
-    userSeated,
     userInGame,
-    isAutoPostBB,
-    userSeatId,
-    allSeatsInfo,
     userTurnOptions,
     userAdvanceTurnOptions,
     currentBetAmount,
     showPostBlindCheckbox,
-    gamePostBlind,
-    userSeats,
     waitingListDetails,
-    userState,
     isAutoSitout,
     showRebuy,
-    isTopUpPending,
-    isTopUpSuccess,
     isSitOut,
     isFolded,
     showTableMessages,
@@ -56,11 +44,19 @@ export const useGameModals = function(table) {
     gameBountyDetails,
     showTourneyWinner,
     gameTourneyWinnerDetails,
-    showTableNoBalanceMessage
-  } = table
+    showTableNoBalanceMessage,
+    gamePostBlind
+  } = state.gameState || { }
+
+  const {
+    isTopUpPending,
+    isTopUpSuccess,
+    userSeated,
+    userSeats,
+    userSeatId
+  } = table || { }
 
   const isTopupVisible = store.PokerTables.showTopup.isVisible
-  // const showReJoin = isSitOut && userSeated && !gameShowRebuy && !isTopUpPending && !isTopUpSuccess && !isTopupVisible
   const showReJoin = isSitOut && userSeated && !isTopUpPending && !isTopUpSuccess && !isTopupVisible
   const userActionsData = useRef(null)
 
@@ -114,12 +110,6 @@ export const useGameModals = function(table) {
 
   const hidePostBlinds = useRef(() => {
     userPostBlinds.current && userPostBlinds.current.hide()
-  }).current
-
-  const hideAllModals = useRef(() => {
-    hideUserActions()
-    hideAdvanceActions()
-    hidePostBlinds()
   }).current
 
   const hideCommonModal = useRef(() => {
@@ -298,7 +288,7 @@ export const useGameModals = function(table) {
 
   useEffect(() => {
     if (showTourneyBreak) {
-      showBreakModal(table.gameTableMessagesDetails)
+      showBreakModal(gameTableMessagesDetails)
     } else {
       hideBreakModal()
     }
@@ -356,24 +346,24 @@ export const useGameModals = function(table) {
   const cachedModals = useMemo(() => (
     <>
       <PokerModalPlayerAction ref={userActionMain} table={table} onRaisePress={showRaiseActions} />
-      <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} onCloseModal={showMainActions} />
+      <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} state={state} onCloseModal={showMainActions} />
       <PokerModalPlayerAdvanceAction ref={userActionAdvance} table={table} onCloseModal={hideAdvanceActions} />
-      <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table}/>
-      <PokerModalJoinWaitingList ref={joinWaitingList} table={table}/>
-      <PokerModalTourneyBreak ref={tourneyBreak} table={table}/>
-      <PokerModalRejoin ref={reJoinTable} table={table}/>
-      <PokerModalRebuy ref={reBuyModal} table={table}/>
-      <PokerModalAddon ref={addOnModal} table={table}/>
-      <PokerModalBounty ref={bountyModal} table={table}/>
-      <PokerModalAddOnAction ref={tourneyAddOnAction} table={table}/>
-      <PokerModalTourneyMessage ref={tourneyMessageModal} table={table}/>
-      <PokerModalCommon ref={commonModal} />
+      <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table} state={state}/>
+      <PokerModalJoinWaitingList ref={joinWaitingList} table={table} />
+      <PokerModalTourneyBreak ref={tourneyBreak} state={state}/>
+      <PokerModalRejoin ref={reJoinTable} table={table} state={state}/>
+      <PokerModalAddon ref={addOnModal} table={table} state={state}/>
+      <PokerModalBounty ref={bountyModal} state={state}/>
+      <PokerModalRebuy ref={reBuyModal} table={table} state={state}/>
+      <PokerModalAddOnAction ref={tourneyAddOnAction} table={table} />
+      <PokerModalTourneyMessage ref={tourneyMessageModal} state={state} />
+      <PokerModalCommon ref={commonModal} state={state}/>
     </>
-  ), [])
+  ), [state])
 
   return {
     testBuyInModal,
     testUserTurnModal,
-    renderModals: () => cachedModals,
+    renderModals: () => cachedModals
   }
 }

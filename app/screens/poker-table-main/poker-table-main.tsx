@@ -219,7 +219,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       >
         {store.PokerTables.openTables.map((table, index) => (
           <Tab.Screen key={table.id} name={table.id}>
-            {() => <PokerTableView table={table} />}
+            {() => <PokerTableView table={table} index={index}/>}
           </Tab.Screen>
         ))}
       </Tab.Navigator>

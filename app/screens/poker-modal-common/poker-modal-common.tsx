@@ -4,10 +4,12 @@ import { styles } from './poker-modal-common.styles'
 import { SwipeModal } from '@components'
 import { useStores } from '@models'
 
-interface PokerModalCommonComponentProps { }
+interface PokerModalCommonComponentProps {
+  state?: any
+}
 
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
-  const store = useStores()
+  const { state } = props
 
   const [buttons, setButtons] = useState([])
 
@@ -31,7 +33,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const hide = useRef(() => {
     commmonModalRef.current.hide()
     if (messageId.current === 299) {
-      store.PokerTables.activeTable && store.PokerTables.activeTable.setTableNoBalanceMessage(false)
+      state.setState({ showTableNoBalanceMessage: false })
     }
     messageId.current = null
   }).current
@@ -80,4 +82,6 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       </View>
     </SwipeModal>
   )
-}))
+}),
+() => true
+)

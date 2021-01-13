@@ -101,4 +101,4 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       </View>
     )
   }),
-)
+  () => true)

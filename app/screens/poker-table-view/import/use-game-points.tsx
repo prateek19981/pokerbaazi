@@ -541,6 +541,7 @@ export const useGamePoints = (table): PlayerPoints => {
     initialize: (numberOfSeats = 8, numberOfCards = 5, numberOfPoints = 500) => {
       initialize(points, numberOfSeats, numberOfCards, numberOfPoints)
     },
+
     renderTestPoints: () => <></>,
   })
   return points.current

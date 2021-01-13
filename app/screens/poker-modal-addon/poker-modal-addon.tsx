@@ -8,7 +8,7 @@ import { convertNumberToCommasKLC } from '@utils'
 
 export const PokerModalAddon = memo(
   forwardRef((props: PokerModalAddonProps, ref) => {
-    const { table } = props
+    const { table, state } = props
 
     const store = useStores()
     const addOnModalRef = useRef(null)
@@ -24,7 +24,7 @@ export const PokerModalAddon = memo(
 
     const hide = () => {
       addOnModalRef.current.hide()
-      table.setShowAddOn(false)
+      state.setState({ showAddOn: false })
     }
 
     const addOn = async () => {
@@ -52,11 +52,8 @@ export const PokerModalAddon = memo(
         showHeader={false}
         animationOffset={-200}
         containerStyle={styles.Modal}
+        modalStyle={{ zIndex: 12 }}
       >
-
-        {/* <View ref={loaderRef} style={styles.LoaderContainer}> */}
-        {/*  <ActivityIndicator size={'large'}/> */}
-        {/* </View> */}
 
         <View ref={mainContentRef} style={styles.Container}>
 
@@ -102,4 +99,6 @@ export const PokerModalAddon = memo(
 
       </SwipeModal>
     )
-  }))
+  }),
+  () => true
+)

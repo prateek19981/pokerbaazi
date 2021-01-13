@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
   MessageContainer: {
     height: 90,
     justifyContent: 'center',
-    alignItems: 'center'
+    // alignItems: 'center'
   } as ViewStyle,
 
   HeaderLabelContainer: {

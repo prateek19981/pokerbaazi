@@ -219,17 +219,6 @@ const pokerTableMainViews = (self) => ({
 
   get openTableCount() { return self.openTables.length },
 
-  get raiseValue() { return self.raiseLabel },
-
-  getRaisePresetLabels() {
-    if (self.activeTable) {
-      const flop = self.activeTable.flopState
-      if (flop === 'preFlop') return self.pokerTableSettings.preFlopLabels.map(ele => ele + 'BB')
-      else return self.pokerTableSettings.postFlopLabels.map(ele => ele + '%')
-    }
-    return []
-  },
-
   get isBBSelected() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].isSelected

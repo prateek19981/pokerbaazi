@@ -15,6 +15,7 @@ import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 import { isAlive } from 'mobx-state-tree'
 import { Device } from '@utils'
+import { useGameState } from './import/use-game-state'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -22,12 +23,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const navigation = useNavigation()
   const store = useStores()
-  const { table } = props
+  const { table, index } = props
 
   const points = useGamePoints(table)
-  const modals = useGameModals(table)
+  const state = useGameState(table, index)
+  const modals = useGameModals(table, state)
   const blocks = useGameBlocks(table, points)
-  const events = useGameEvents(table, points, blocks)
+  const events = useGameEvents(table, state, points, blocks)
   const tests = useGameTests(table, points, modals)
   const deskTheme = useRef<Image>(null)
 
@@ -51,7 +53,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     // Update table model immediately, queue is for animations only.
     if (type === 'data') {
-      table.updateModel(event, params)
+
+      // table.updateModel(event, params)
+      state.updateGameState(event, params)
 
       // After handling tale-init, we're initialized.
       // Note that table-init is still in the queue
@@ -196,7 +200,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         console.log(Date.now(), 'PokerTableView - 03 - Initializing game points, roomId: ', table.roomId)
 
         // Initialize points and blocks.
-        points.initialize(table.gameNumberOfSeats, table.gameNumberOfCards, PERIMETER_POINTS_COUNT)
+        points.initialize(state.staticGameState.gameNumberOfSeats, state.staticGameState.gameNumberOfCards, PERIMETER_POINTS_COUNT)
 
         // Set player seat rotation.
         // const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0

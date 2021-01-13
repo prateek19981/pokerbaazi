@@ -81,4 +81,4 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
       </View>
     )
   }),
-)
+  () => true)

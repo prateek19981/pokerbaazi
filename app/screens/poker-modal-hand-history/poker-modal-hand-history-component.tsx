@@ -92,6 +92,9 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
     tabsRef.forEach(tab => {
       tab.updateHandIndex(currentHandIndex.current)
     })
+
+    table && table.setHandHistory()
+
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))

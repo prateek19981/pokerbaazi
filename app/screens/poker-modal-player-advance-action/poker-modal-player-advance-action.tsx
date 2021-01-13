@@ -93,4 +93,4 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     </View>
   )
 }),
-)
+() => true)

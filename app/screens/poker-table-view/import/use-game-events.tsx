@@ -5,10 +5,12 @@ import { Alert, AppState, Vibration } from 'react-native'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { config } from '@config'
 
-export const useGameEvents = (table, points, blocks) => {
+export const useGameEvents = (table, state, points, blocks) => {
 
   const timerRef = useRef(null)
   const store = useStores()
+
+  const { staticGameState } = state
 
   const play = useCallback(async (sound: string) => {
     try {
@@ -41,7 +43,7 @@ export const useGameEvents = (table, points, blocks) => {
 
   const handleMain = useCallback((type, params) => {
 
-    const seatsArray = new Array(table.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
+    const seatsArray = new Array(staticGameState.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
     const theme = store.PokerTables.pokerTableSettings.currentTheme
 
     const time = params.timestamp ? Date.now() - params.timestamp : null
@@ -74,9 +76,14 @@ export const useGameEvents = (table, points, blocks) => {
       const totalPotAmount = store.PokerTables.getFormattedAmount(params.gameTotalPotAmount)
 
       // Setting seats with no player to cross or empty icon
-      if (table.isTourney || params.userSeated) {
+
+      if (table.isTourney) {
         seatsArray.forEach((_, index) => {
           // In tourneys empty seats will always have empty icon
+          blocks.playerImage.current.status(null, index, 'empty')
+        })
+      } else if (table.isTourney || params.userSeated) {
+        seatsArray.forEach((_, index) => {
           if (params.userSeats.findIndex(user => user.seatId === index) < 0) {
             blocks.playerImage.current.status(null, index, 'empty')
           }
@@ -164,7 +171,7 @@ export const useGameEvents = (table, points, blocks) => {
             blocks.playerImage.current.status(time, index, 'none')
           }
         })
-      } else if (table.userSeated && !table.isTourney) {
+      } else if (table.userSeated || table.isTourney) {
         blocks.playerImage.current.status(time, params.seatId, 'empty')
       }
     }
@@ -224,14 +231,7 @@ export const useGameEvents = (table, points, blocks) => {
 
     else if (type === 'table-move-chips-win-chips') {
       play('win').then(() => {})
-
-      const isProdEnv = config.AUTH_ENV === 'prod'
-
-      if (isProdEnv) {
-        blocks.moveChips.current.winChips(0, params.winnerInfo)
-      } else {
-        blocks.moveChips.current.winChips(0, params.winnerInfo, params.isRITWinner)
-      }
+      blocks.moveChips.current.winChips(0, params.winnerInfo)
     }
 
     else if (type === 'table-move-chips-collect-chips') {

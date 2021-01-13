@@ -6,7 +6,7 @@ import { useStores } from '@models'
 import { CheckButtonGlow } from '@components'
 
 export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlayerPostBlindsProps> = memo(forwardRef((props, ref) => {
-  const { table, onCloseModal } = props
+  const { table, state, onCloseModal } = props
   const store = useStores()
   const containerRef = useRef(null)
   const isVisible = useRef(false)
@@ -44,10 +44,10 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
 
   useImperativeHandle(ref, () => ({ show, hide, setChecked }))
 
-  const onPostBlindPress = useCallback(() => {
-    table.c.setWaitForBigBlindState(!isChecked, table.userSeatId)
+  const onPostBlindPress = useCallback(async () => {
+    await table.c.setWaitForBigBlindState(!isChecked, table.userSeatId)
     setChecked(!isChecked)
-    table.setGamePostBlind(!isChecked)
+    state.setState({ gamePostBlind: !isChecked })
   }, [isChecked])
 
   return (
@@ -62,4 +62,4 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
     </View>
   )
 }),
-)
+() => true)

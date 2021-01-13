@@ -8,11 +8,12 @@ import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
 
 interface PokerModalRebuyProps {
-  table?: any
+  table: any
+  state: any
 }
 
 export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref) => {
-  const { table } = props
+  const { table, state } = props
 
   const store = useStores()
 
@@ -56,7 +57,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   const hide = () => {
     resetTimer()
     reBuyRef.current.hide()
-    table.setShowReBuy(false)
+    state.setState({ showRebuy: false })
   }
 
   const cancelRebuy = async () => {
@@ -64,6 +65,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
       isAutoRebuy.current = false
       await table.autoReBuyChips(false, false, true)
     }
+    hide()
   }
 
   const setData = (data) => {
@@ -150,11 +152,9 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     <SwipeModal
       ref={reBuyRef}
       onBackdropPress={async () => {
-        hide()
         await cancelRebuy()
       }}
       onModalHide={async () => {
-        hide()
         await cancelRebuy()
       }}
       showHeader={false}
@@ -257,4 +257,6 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     </SwipeModal>
   )
 
-}))
+}),
+() => true
+)

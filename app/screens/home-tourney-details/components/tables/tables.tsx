@@ -39,6 +39,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     const minStake = convertNumberToCommasKLC(item.minStake, true, false, true)
     const maxStake = convertNumberToCommasKLC(item.maxStake, true, false, true)
     const isEmptyTable = item.status === 0
+
     return (
       <View style={styles.ItemContainer}>
         <CardView isTouchable={!isEmptyTable}
@@ -66,7 +67,6 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   const renderHeader = () => {
     return (
       <View>
-        {/* <View style={styles.Line}/> */}
         <View style={styles.HeaderContainer}>
           <View style={styles.HeaderRowContainer}>
             <View style={styles.HeaderFirstItemOfRow}>

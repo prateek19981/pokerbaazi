@@ -183,7 +183,7 @@ export const initImages = async () => {
     require('../components/icon-card/assets/line/deck-1/9C.png'),
     require('../components/icon-card/assets/line/deck-1/9D.png'),
     require('../components/icon-card/assets/line/deck-1/9H.png'),
-    require('../components/icon-card/assets/line/deck-1/9S.png'), 
+    require('../components/icon-card/assets/line/deck-1/9S.png'),
     require('../components/icon-card/assets/line/deck-1/AC.png'),
     require('../components/icon-card/assets/line/deck-1/AD.png'),
     require('../components/icon-card/assets/line/deck-1/AH.png'),

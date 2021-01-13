@@ -6,7 +6,7 @@ import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 
 interface PokerModalTourneyMessageProps {
-  table
+  state
 }
 
 enum MESSAGE_ID {
@@ -17,7 +17,7 @@ enum MESSAGE_ID {
 
 export const PokerModalTourneyMessage = memo(
   forwardRef((props: PokerModalTourneyMessageProps, ref) => {
-    const { table } = props
+    const { state } = props || { }
     const tourneyMessageModalRef = useRef(null)
     const modalContainerRef = useRef<View>(null)
     const crossIconContainerRef = useRef<TouchableOpacity>(null)
@@ -33,7 +33,7 @@ export const PokerModalTourneyMessage = memo(
       clearInterval(hideTimerRef.current)
       clearInterval(intervalRef.current)
 
-      table && table.setTableMessagesDetails(false)
+      state && state.setState({ showTableMessages: false, gameTableMessagesDetails: { } })
     }).current
 
     const show = useRef((data) => {
@@ -135,4 +135,6 @@ export const PokerModalTourneyMessage = memo(
         </SwipeModal>
       </View>
     )
-  }))
+  }),
+  () => true
+)

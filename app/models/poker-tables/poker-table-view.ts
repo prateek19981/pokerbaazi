@@ -301,11 +301,6 @@ const pokerTableGameState = (self) => ({
   eventQueueManager: new EventQueueManager(self.roomId),
 
   // Table state (constants)
-  /** @param gameNumberOfSeats: {types.integer} */
-  gameNumberOfSeats: 0,
-
-  /** @param gameNumberOfCards: {types.integer} */
-  gameNumberOfCards: 0,
 
   /** @param gameMinBuyIn: {types.number} */
   gameMinBuyIn: 0,
@@ -316,17 +311,11 @@ const pokerTableGameState = (self) => ({
   /** @param gameAntiBankingTime: {types.number} */
   gameAntiBankingTime: 0,
 
-  /** @param gameAnonymous: {types.boolean} */
-  gameAnonymous: false,
-
   /** @param gameBigBlind: {types.number} */
   gameBigBlind: 0,
 
   /** @param gameSmallBlind: {types.number} */
   gameSmallBlind: 0,
-
-  /** @param gameChips: {PokerTableGameChipsDetailsModel[]} */
-  gameChips: types.array(PokerTableGameChipsDetailsModel),
 
   // Table options (constants)
 
@@ -344,9 +333,6 @@ const pokerTableGameState = (self) => ({
 
   /** @param gameOptionAutoAddOnChecked: {types.boolean} */
   gameOptionAutoAddOnChecked: false,
-
-  /** @param gamePostBlind: {types.boolean} */
-  gamePostBlind: false,
 
   // Table UI flags / info
 
@@ -368,30 +354,6 @@ const pokerTableGameState = (self) => ({
   /** @param gameAutoAddOnAllowed: {types.boolean} */
   gameAutoAddOnAllowed: false,
 
-  /** @param showPostBlindCheckbox: {types.boolean} */
-  showPostBlindCheckbox: false,
-
-  /** @param showTableMessages: {types.boolean} */
-  showTableMessages: false,
-
-  /** @param showTableMessages: {types.boolean} */
-  showTableNoBalanceMessage: false,
-
-  /** @param showTourneyBreak: {types.boolean} */
-  showTourneyBreak: false,
-
-  /** @param showRebuy: {types.boolean} */
-  showRebuy: false,
-
-  /** @param showAddOn: {types.boolean} */
-  showAddOn: false,
-
-  /** @param showBounty: {types.boolean} */
-  showBounty: false,
-
-  /** @param showTourneyWinner: {types.boolean} */
-  showTourneyWinner: false,
-
   /** @param sitOutOptions: {PokerTableSitOutModel} */
   sitOutOptions: {},
 
@@ -400,16 +362,6 @@ const pokerTableGameState = (self) => ({
 
   /** @param handHistory: {PokerTableHandHistoryItemModel[]} */
   handHistory: [],
-
-  /** @param waitingListDetails: {PokerTableWaitingListDetailsModel} */
-  waitingListDetails: null,
-
-  /** @param gamePots: {types.integer[]} */
-  gamePots: [], // types.array(types.integer)
-
-  // Game state (core params)
-  /** @param userNotes: {PokerTableUserNoteModel[]} */
-  userNotes: [],
 
   /** @param userSeats: {PokerTableUserSeatModel[]} */
   userSeats: [],
@@ -426,50 +378,11 @@ const pokerTableGameState = (self) => ({
   /** @param gameTourneyStakeDetails: {PokerTableTourneyStakeModel} */
   gameTourneyStakeDetails: [],
 
-  /** @param openCards: {types.string[]} */
-  openCards: [],
-
-  /** @param gameTotalPotAmount: {types.integer} */
-  gameTotalPotAmount: null,
-
   /** @param userSeated: {types.boolean} */
   userSeated: false,
 
-  /** @param userInGame: {types.boolean} */
-  userInGame: false,
-
   /** @param userSeatId: {types.integer} */
   userSeatId: null,
-
-  /** @param isAutoSitout: {types.boolean} */
-  isAutoSitout: false,
-
-  /** @param currentBetAmount: {types.number} */
-  currentBetAmount: 0,
-
-  /** @param userTurnOptions: {PokerTableUserTurnOptions} */
-  userTurnOptions: null,
-
-  /** @param raiseValue: {types.number} */
-  raiseValue: 0,
-
-  /** @param minRaiseValue: {types.number} */
-  minRaiseValue: 0,
-
-  /** @param maxRaiseValue: {types.number} */
-  maxRaiseValue: 1,
-
-  /** @param userAdvanceTurnOptions: {PokerTableUserAdvanceTurnOptions} */
-  userAdvanceTurnOptions: null,
-
-  /** @param turnSeatId: {types.integer} */
-  turnSeatId: null,
-
-  /** @param dealSeatId: {types.integer} */
-  dealSeatId: null,
-
-  /** @param flopState: {types.string} */
-  flopState: null,
 
   /** @param userStake: {types.number} */
   userStake: 0,
@@ -486,36 +399,6 @@ const pokerTableGameState = (self) => ({
   /** @param topUpAvailabilityMessage: {types.string} */
   topUpAvailabilityMessage: '',
 
-  /** @param topUpMessageStatus: {types.number} */
-  topUpMessageStatus: null,
-
-  /** @param gameAddOn: {types.boolean} */
-  gameAddOn: false,
-
-  /** @param addOnAvailabilityMessage: {types.string} */
-  addOnAvailabilityMessage: '',
-
-  /** @param gameTableMessagesDetails: {PokerTableMessagesModel} */
-  gameTableMessagesDetails: {},
-
-  /** @param gameTourneyWinnerDetails: {PokerTableTourneyWinnerModel} */
-  gameTourneyWinnerDetails: {},
-
-  /** @param gameReBuyDetails: {PokerTableReBuyDetails} */
-  gameReBuyDetails: {},
-
-  /** @param gameAddOnDetails: {PokerTableAddOnDetails} */
-  gameAddOnDetails: {},
-
-  /** @param gameBountyDetails: {PokerTableBountyDetails} */
-  gameBountyDetails: {},
-
-  /** @param isReBuyAllowed: {types.boolean} */
-  isReBuyAllowed: false,
-
-  /** @param reBuyAvailabilityMessage: {types.string} */
-  reBuyAvailabilityMessage: '',
-
   /** @param isTopUpAllowed: {types.boolean} */
   isTopUpAllowed: false,
 
@@ -524,15 +407,6 @@ const pokerTableGameState = (self) => ({
 
   /** @param isTopUpSuccess: {types.boolean} */
   isTopUpSuccess: false,
-
-  /** @param isSitOut: {types.boolean} */
-  isSitOut: false,
-
-  /** @param isFold: {types.boolean} */
-  isFolded: false,
-
-  /** @param tourneyBreakTimer: {types.number} */
-  tourneyBreakTimer: null, // This param is for tourney break time. We update this after every minute and for last minute, we update it for every sec.
 
   /** @param isAddOnAvailable: {types.boolean} */
   isAddOnAvailable: false, // FIXME: Remove this param once it is added to required response by BE
@@ -545,10 +419,6 @@ const pokerTableGameState = (self) => ({
 
   /** @param isReplacingTable: {types.boolean} */
   isReplacingTable: false
-
-  // Game state (boolean flags)
-  // hasRit: types.boolean, // Conflicting with gameOptionRit && showRitCheckbox.
-  // hasStraddle: types.boolean, // Conflicting with gameOptionStraddle && showStraddleCheckbox.
 
 })
 
@@ -640,7 +510,6 @@ const pokerTableModelHooks = (self) => ({
     yield self.connect()
     yield self.initialize()
     self.setReplacingTable(false)
-
   }),
 
   exit: flow(function*() {
@@ -665,86 +534,14 @@ const pokerTableModelHooks = (self) => ({
 
 const pokerTableEventQueue = (self) => ({
 
-  updateModel: (event, params) => {
-
-    const time = Date.now() - params.timestamp
+  updateModel: (params) => {
 
     if (params) {
-      Object.keys(params).forEach(key => { self[key] = params[key] })
+      Object.keys(params).forEach(key => {
+        self[key] = params[key]
+      })
     }
-
-    if (event === 'table-chat-message') {
-      self.chatHistory = [...self.chatHistory, params.chatMessage]
-    }
-
-    else if (event === 'table-winner') {
-      const { userCards } = params
-      if (userCards.length) {
-        userCards.forEach(cardsInfo => {
-          self.userSeats.forEach((user, index) => {
-            if (user.seatId === cardsInfo.seatId) {
-              self.userSeats[index].cards = cardsInfo.cards
-            }
-          })
-        })
-      }
-
-      if (self.userSeated && self.showPostBlindCheckbox && !self.isTourney) {
-        self.postBlind()
-      }
-    }
-
-    else if (event === 'table-show-cards') {
-      const { userCards } = params
-      if (userCards.length) {
-        userCards.forEach(cardsInfo => {
-          self.userSeats.forEach((user, index) => {
-            if (user.seatId === cardsInfo.seatId) {
-              self.userSeats[index].cards = cardsInfo.cards
-            }
-          })
-        })
-      }
-    }
-
-    else if (event === 'table-join-seat') {
-      self.userSeats.push(params.joinSeat)
-    }
-
-    else if (event === 'table-free-seat') {
-      const userPosition = self.userSeats.findIndex(user => user.seatId === params.seatId)
-      self.userSeats.splice(userPosition, 1)
-    }
-
-    else if (event === 'table-reset' || event === 'table-shift-players') {
-      const userSeatIndex = self.userInGame ? self.userSeats.findIndex(user => user.seatId === self.userSeatId) : -1
-      if (userSeatIndex >= 0) { // Added this quick fix condition to prevent error 'seats[userPosition].cards is undefined' sometimes.
-        const seats = [...self.userSeats]
-        seats[userSeatIndex].cards = []
-        self.userSeats = [...seats]
-      }
-    }
-
-    else if (event === 'table-bet-chips') {
-      if (params.betChipsInfo) {
-        const user = params.betChipsInfo.find(user => user.seatId === self.userSeatId)
-        if (user) self.currentBetAmount = user.amount // Why to store current bet amount ? We are not using it anywhere.
-
-        params.betChipsInfo.forEach(user => {
-          const userIndex = self.userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
-          if (userIndex >= 0) {
-            self.userSeats[userIndex].stake = user.balance
-          }
-        })
-
-      }
-    }
-
-    else if (event === 'table-block-user') {
-      self.reserveSeatMessage = 'Please join another table as some one has already joined this table with the same IP address.'
-    }
-
-  },
+  }
 
 })
 
@@ -798,6 +595,27 @@ const pokerTableSetActions = (self) => ({
   toggleStraddle: () => {
     self.gameOptionStraddleChecked = !self.gameOptionStraddleChecked
     self.c.setStraddle(self.gameOptionStraddleChecked)
+  },
+
+  setUserSeats: (seats: any[]) => {
+    self.userSeats = seats
+  },
+
+  addUserSeat: (seat) => {
+    self.userSeats.push(seat)
+  },
+
+  removeUserSeat: (seatId: number) => {
+    const userPosition = self.userSeats.findIndex(user => user.seatId === seatId)
+    userPosition >= 0 && self.userSeats.splice(userPosition, 1)
+  },
+
+  setUserChips: (userIndex: number, balance: number) => {
+    self.userSeats[userIndex].stake = balance
+  },
+
+  setChatHistory: (chatMessage) => {
+    self.chatHistory = [...self.chatHistory, chatMessage]
   }
 
 })
@@ -838,10 +656,8 @@ const pokerTableUpdateModal = (self) => ({
     Object.keys(data).forEach(key => { self[key] = data[key] })
   }),
 
-  getUserAddOnAvailability: flow(function*(override: number) {
+  getUserAddOnAvailability: flow(function*() {
     yield self.c.getUserAddOnAvailability(self.userSeatId)
-    // Object.keys(data).forEach(key => { self[key] = data[key] })
-    // return data
   }),
 
   topUpUserChips: flow(function*(topUpAmount: number) {
@@ -867,17 +683,17 @@ const pokerTableUpdateModal = (self) => ({
     }
   }),
 
-  reJoinTable: flow(function*() {
-    if (self.isAutoSitout) {
-      yield self.c.showNoBalancePopUp(self.userSeatId)
-    } else {
-      yield self.c.userSitOut(false, 1)
-    }
-  }),
+  // reJoinTable: flow(function*() {
+  //   if (self.isAutoSitout) {
+  //     yield self.c.showNoBalancePopUp(self.userSeatId)
+  //   } else {
+  //     yield self.c.userSitOut(false, 1)
+  //   }
+  // }),
 
-  postBlind: flow(function*() {
-    yield self.c.setWaitForBigBlindState(self.gamePostBlind, self.userSeatId)
-    yield self.c.setWaitForBigBlindTurn(self.gamePostBlind)
+  postBlind: flow(function*(gamePostBlind) {
+    yield self.c.setWaitForBigBlindState(gamePostBlind, self.userSeatId)
+    yield self.c.setWaitForBigBlindTurn(gamePostBlind)
   }),
 
   reBuyChips: flow(function*() {
@@ -908,102 +724,12 @@ const pokerTableUpdateModal = (self) => ({
     if (value !== self.reserveSeatMessage) self.reserveSeatMessage = value
   },
 
-  setCurrentBetAmount: (value: number) => {
-    if (value !== self.currentBetAmount) self.currentBetAmount = value
-  },
-
-  setShowReBuy: (value: boolean) => {
-    if (value !== self.showRebuy) self.showRebuy = value
-  },
-
-  setShowAddOn: (value: boolean) => {
-    if (value !== self.showAddOn) self.showAddOn = value
-  },
-
-  setGamePostBlind: (value: boolean) => {
-    if (value !== self.gamePostBlind) self.gamePostBlind = value
-  },
-
-  setShowTourneyBreak: (value: boolean) => {
-    if (value !== self.showTourneyBreak) self.showTourneyBreak = value
-  },
-
-  setShowBounty: (value: boolean) => {
-    if (value !== self.showBounty) self.showBounty = value
-  },
-
-  setShowTourneyWinner: (value: boolean) => {
-    if (value !== self.showTourneyWinner) self.showTourneyWinner = value
-  },
-
   setHandHistory: () => {
     self.handHistory = []
   },
 
-  setTableMessagesDetails: (value: boolean) => {
-    self.gameTableMessagesDetails = {}
-    if (value !== self.showTableMessages) self.showTableMessages = value
-  },
-
-  setTableNoBalanceMessage: (value: boolean) => {
-    if (value !== self.showTableNoBalanceMessage) self.showTableNoBalanceMessage = value
-  },
-
   setTopUpSucess: (value: boolean) => {
     if (value !== self.isTopUpSuccess) self.isTopUpSuccess = value
-  },
-
-})
-
-const fixedMin = 0
-const fixedMax = 1000
-
-const pokerTableRaiseActions = self => ({
-
-  setRaiseLabelRange: (min, max) => {
-    self.minRaiseValue = Math.ceil(min)
-    self.maxRaiseValue = Math.ceil(max)
-  },
-
-  getRaiseValueFromSliderValue: (value) => {
-    const factor = (self.maxRaiseValue - self.minRaiseValue) / fixedMax
-    return Math.ceil(factor * value + self.minRaiseValue)
-  },
-
-  getRaiseSliderValue: () => {
-    const factor = fixedMax / (self.maxRaiseValue - self.minRaiseValue)
-    return Math.ceil(factor * (self.raiseValue - self.minRaiseValue))
-  },
-
-  validateRaiseValue: (value: number) => {
-    if (value < self.minRaiseValue) { value = self.minRaiseValue }
-    else if (value > self.maxRaiseValue) { value = self.maxRaiseValue }
-    else { value = Math.ceil(value) }
-
-    return value
-  },
-
-  setRaiseValue: (value: number) => { self.raiseValue = value },
-
-  onSliderIncrease: () => {
-    const value = self.validateRaiseValue(self.raiseValue + self.gameBigBlind)
-    self.setRaiseValue(value)
-  },
-
-  onSliderDecrease: () => {
-    const value = self.validateRaiseValue(self.raiseValue - self.gameBigBlind)
-    self.setRaiseValue(value)
-  },
-
-  onRaisePresetPress: (index: number) => {
-    const { preFlopLabels, postFlopLabels } = self.rootStore.PokerTables.pokerTableSettings
-    if (self.flopState === 'preFlop') {
-      const value = self.validateRaiseValue(preFlopLabels[index] * self.gameBigBlind)
-      self.setRaiseValue(value)
-    } else {
-      const value = self.validateRaiseValue((postFlopLabels[index] / 100) * self.gameTotalPotAmount)
-      self.setRaiseValue(value)
-    }
   },
 
 })
@@ -1100,7 +826,6 @@ export const PokerTableViewModel = types
   .actions(pokerTableEventQueue)
   .actions(pokerTableSetActions)
   .actions(pokerTableUpdateModal)
-  .actions(pokerTableRaiseActions)
   .views(pokerTableViews)
 
 export interface PokerTableView extends Instance<typeof PokerTableViewModel> {}

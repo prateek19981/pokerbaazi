@@ -8,7 +8,7 @@ import { toPosition } from '../../utils/number'
 
 export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = memo(
   forwardRef((props, ref) => {
-    const { table } = props
+    const { table, state } = props
     const store = useStores()
 
     const [isAutoSitout, setAutoSitOut] = useState(false)
@@ -51,10 +51,13 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
-    const onReJoinPress = useRef(() => {
-      // hide()
-      table.reJoinTable()
-    }).current
+    const onReJoinPress = async () => {
+      if (state.gameState.isAutoSitout) {
+        await table.c.showNoBalancePopUp(table.userSeatId)
+      } else {
+        await table.c.userSitOut(false, 1)
+      }
+    }
 
     return (
       <View ref={containerRef} style={styles.Container}>
