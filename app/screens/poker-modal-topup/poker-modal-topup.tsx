@@ -19,18 +19,20 @@ const PokerModalTopupInternal: Component = observer(() => {
   const updateModalUI = useCallback((data) => {
     if (data) {
       const { isTopUpAllowed, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, topUpMessageStatus } = data
+      const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
+      const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
       if (userStake || userStake === 0) topUpModalRef.current.setBalance(userStake)
       topUpModalRef.current.setTopUpAvailabilityMessage(topUpAvailabilityMessage)
       topUpModalRef.current.setTopUpMessageStatus(topUpMessageStatus)
-      gameMinBuyIn && topUpModalRef.current.setMinBuyInRef(gameMinBuyIn)
-      gameMaxBuyIn && topUpModalRef.current.setMaxBuyInRef(gameMaxBuyIn)
-      gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setBuyInData(gameMinBuyIn, gameMaxBuyIn)
+      gameMinBuyIn && topUpModalRef.current.setMinBuyInRef(roundedMinBuyIn)
+      gameMaxBuyIn && topUpModalRef.current.setMaxBuyInRef(roundedMaxBuyIn)
+      gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
       topUpModalRef.current.setTopUpLoad(isTopUpAllowed)
 
       if (isTopUpAllowed && gameMaxBuyIn) {
-        sliderContent.current = `${gameMaxBuyIn}`
-        topUpModalRef.current.setTopUpInput(gameMaxBuyIn)
-        topUpModalRef.current.setSliderContent(gameMaxBuyIn)
+        sliderContent.current = `${roundedMaxBuyIn}`
+        topUpModalRef.current.setTopUpInput(roundedMaxBuyIn)
+        topUpModalRef.current.setSliderContent(roundedMaxBuyIn)
       }
 
       topUpModalRef.current.setIsLoading(false)

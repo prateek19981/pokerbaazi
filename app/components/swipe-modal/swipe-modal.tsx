@@ -41,7 +41,8 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     onBackdropPress,
     avoidKeyboard,
     tag,
-    visibleInitially = false
+    visibleInitially = false,
+    keyboardVerticalOffset = 0
   } = props
   const horizontal = slideDirection === 'left' || slideDirection === 'right'
   const isReversed = slideDirection === 'left' || slideDirection === 'top'
@@ -260,7 +261,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>
 
-      <SubContainer behavior={ Device.isIOS ? 'padding' : undefined} style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'}>
+      <SubContainer behavior={'padding'} style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'} keyboardVerticalOffset={keyboardVerticalOffset}>
         <PanGestureHandler
           // activeOffsetX={[-SWIPE_DISTANCE_MINIMUM, SWIPE_DISTANCE_MINIMUM]}
           // failOffsetY={[-SWIPE_DISTANCE_MINIMUM, SWIPE_DISTANCE_MINIMUM]}

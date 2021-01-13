@@ -34,17 +34,19 @@ const PokerModalBuyInInternal: Component = observer(() => {
 
   const updateModalUI = useRef((table) => {
     const { reserveSeatMessage = '', userStake, reserveSeatTimer, gameMinBuyIn, gameMaxBuyIn, reservedSeatId } = table
+    const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
+    const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
     if (userStake || userStake === 0) { buyInModalRef.current.setBalance(userStake) }
 
     buyInModalRef.current.setReserveSeatMessage(reserveSeatMessage || '')
     buyInModalRef.current.setReserveTimer(reserveSeatTimer)
 
     if (reserveSeatTimer) {
-      buyInModalRef.current.setMinBuyInRef(gameMinBuyIn)
-      buyInModalRef.current.setMaxBuyInRef(gameMaxBuyIn)
-      buyInModalRef.current.setBuyInData(gameMinBuyIn, gameMaxBuyIn)
-      buyInModalRef.current.setSliderContent(gameMaxBuyIn)
-      buyInModalRef.current.setBuyInInput(gameMaxBuyIn)
+      buyInModalRef.current.setMinBuyInRef(roundedMinBuyIn)
+      buyInModalRef.current.setMaxBuyInRef(roundedMaxBuyIn)
+      buyInModalRef.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
+      buyInModalRef.current.setSliderContent(roundedMaxBuyIn)
+      buyInModalRef.current.setBuyInInput(roundedMaxBuyIn)
 
       let count = reserveSeatTimer
       buyInModalRef.current.setCountDown(count)

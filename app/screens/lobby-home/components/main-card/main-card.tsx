@@ -51,8 +51,11 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       }
     }
     const _onViewTapped = useCallback(() => {
+      if (info) {
+        showInfo(false)
+      }
       !!onViewTapped && onViewTapped(preset)
-    }, [onViewTapped, preset])
+    }, [onViewTapped, preset, info])
 
     // const _onSeatTapped = useCallback((e) => {
     //   !!onSeatTapped && onSeatTapped(e)
@@ -103,7 +106,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         onPress={_onViewTapped}
       >
         {info && enabled && (
-          <CardView style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]}>
+          <CardView style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]} onPress={setInfo} isTouchable={true}>
             <Text style={styles.ToolTipText}>{customProps.tooolTipText}</Text>
             <View style={styles.Triangle} />
           </CardView>

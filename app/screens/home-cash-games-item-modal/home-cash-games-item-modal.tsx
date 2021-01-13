@@ -238,6 +238,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View>
             <FlatList
               ref={scrollViewRef}
+              contentContainerStyle={styles.FlatListContentContainer}
               style={styles.FlatListStyle}
               onScroll={handleOnScroll}
               data={itemTables}
@@ -249,6 +250,11 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               ListHeaderComponentStyle={{}}
               keyExtractor={item => item.id.toString()}
               extraData={item}
+              ListEmptyComponent={
+                <View style={styles.EmptyList}>
+                  <Text style={styles.TextCaption}>There are no tables</Text>
+                </View>
+              }
             />
           </View>
         </>

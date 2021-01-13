@@ -137,7 +137,7 @@ export const RangeSlider = React.memo(
                 getValueFromCoordinate(currentOffsetMin.current + (horizontal ? translationX : translationY)),
               )
             if (newValue !== currentValue.current) {
-              currentValue.current = _step.current * Math.round(newValue / _step.current)
+              currentValue.current = Math.round(_step.current * (newValue / _step.current))
               _onValueChange &&
                 _onValueChange(
                   +(horizontal

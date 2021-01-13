@@ -1,5 +1,13 @@
 import { RangeSlider, SwipeModal } from '@components'
-import { ActivityIndicator, Image, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Image,
+  Keyboard,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { styles } from './poker-modal-topup.styles'
 import { convertNumberToCommasKLC } from '@utils'
 import { colors } from '@theme'
@@ -182,6 +190,8 @@ export const PokerModalTopupComponent = memo(
         showHeader={false}
         animationOffset={-500}
         containerStyle={styles.SwipeModalWrapper}
+        avoidKeyboard={true}
+        keyboardVerticalOffset={-100}
       >
         <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
           <View ref={errorFalseRef}>

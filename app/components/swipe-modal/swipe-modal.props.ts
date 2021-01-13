@@ -130,5 +130,10 @@ export interface SwipeModalProps {
   /**
    * Visible on load
    */
-  visibleInitially?: boolean
+  visibleInitially?: boolean,
+
+  /**
+   * To set keyboardVerticalOffset if using KeyboardAvoidingView.
+   */
+  keyboardVerticalOffset?: number
 }

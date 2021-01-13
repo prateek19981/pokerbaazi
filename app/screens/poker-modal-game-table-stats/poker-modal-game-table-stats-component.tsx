@@ -106,6 +106,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
       </View>
     )
   }
+  const totalDown = showDown + noShowDown
   return (
     <SwipeModal
       ref={gameStatsModalRef}
@@ -196,9 +197,9 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
                         <PieChart
                           radius={35}
                           strokeWidth={5}
-                          segmentPercents={[getPercent(showDown, wonHands), getPercent(noShowDown, wonHands)]}
-                          gaugeText={wonHands || '-'}
-                          segmentColors={[colors.palette.orange43, colors.palette.green8B]}
+                          segmentPercents={[getPercent(showDown, totalDown), getPercent(noShowDown, totalDown)]}
+                          gaugeText={totalDown || '-'}
+                          segmentColors={[colors.palette.green8B, colors.palette.orange43]}
                           gaugeTextStyle={styles.GaugeText}
                         />
                       </View>
@@ -208,11 +209,11 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
                       <View style={styles.FlopSeenInfoContainer}>
                         <View style={styles.SB}>
                           <View style={styles.ContentSB}/>
-                          <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnBB || '-'}</Text>
+                          <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnSB || '-'}</Text>
                         </View>
                         <View style={styles.SB}>
                           <View style={styles.ContentBB}/>
-                          <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnSB || '-'}</Text>
+                          <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnBB || '-'}</Text>
                         </View>
                         <View style={styles.SB}>
                           <View style={styles.ContentOthers}/>

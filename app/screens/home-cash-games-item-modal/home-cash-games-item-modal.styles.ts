@@ -60,6 +60,21 @@ export const styles = StyleSheet.create({
     marginBottom: Device.isIphoneX ? 100 : 80
   } as ViewStyle,
 
+  FlatListContentContainer: {
+    paddingBottom: 35
+  } as ViewStyle,
+
+  EmptyList: {
+    flex: 1,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TextCaption: {
+    fontSize: 12,
+    color: colors.palette.grey9D,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
   CloseHandleContainer: {
     backgroundColor: colors.palette.grey9D,
     height: 4,

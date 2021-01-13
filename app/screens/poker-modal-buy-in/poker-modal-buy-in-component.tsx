@@ -1,5 +1,13 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import { ActivityIndicator, Image, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Image,
+  Keyboard,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { Button } from 'react-native-elements'
 import { RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-buy-in.styles'
@@ -203,6 +211,8 @@ export const PokerModalBuyInComponent = memo(
         showHeader={false}
         animationOffset={-500}
         containerStyle={{ justifyContent: 'flex-end' }}
+        avoidKeyboard={true}
+        keyboardVerticalOffset={-140}
       >
         <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => { Keyboard.dismiss() }}>
           <View ref={loadingTrueRef} style={[styles.Container, styles.LoaderContainer]}>
