@@ -10,11 +10,10 @@
 import * as React from 'react'
 import App from './app/app'
 import { config } from '@config'
-import { Device } from '@utils'
 
 let RootComponent = App
 
-if (Device.isBare) {
+if (['staging', 'release'].includes(config.MODE)) {
   const codePush = require('react-native-code-push')
   RootComponent = codePush({
     checkFrequency: codePush.CheckFrequency.MANUAL,

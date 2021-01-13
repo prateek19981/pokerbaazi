@@ -14,7 +14,6 @@ import { RootNavigator, canExit } from '@navigation'
 import { AppUpdate, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
 import { config, activateConfig } from '@config'
-import deployConfig from './config/deploy.json'
 
 import {
   Device,
@@ -152,8 +151,8 @@ const App: React.FunctionComponent = observer(() => {
     ;(async () => {
 
       // Restore config
-      if (deployConfig.MODE !== 'debug') {
-        activateConfig(deployConfig.MODE === 'release' ? 'prod' : 'dev')
+      if (config.MODE !== 'dev') {
+        activateConfig(config.MODE === 'release' ? 'prod' : 'dev')
       } else {
         activateConfig(await AsyncStorage.getItem('env') || 'dev')
       }

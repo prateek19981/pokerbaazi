@@ -28,19 +28,23 @@ export async function initStore() {
   if (!rootStore) {
     let dataFromStorage
     const env = await createEnvironment()
-    try {
-      dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
-      rootStore = RootStoreModel.create(dataFromStorage, env)
-    } catch (e) {
+    if (config.MODE === 'dev') {
+      try {
+        dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
+        rootStore = RootStoreModel.create(dataFromStorage, env)
+      } catch (e) {
+        rootStore = RootStoreModel.create({}, env)
+        Device.isExpo && console.tron.error(e.message, null)
+      }
+      if (Device.isExpo) {
+        env.reactotron.setRootStore(rootStore, dataFromStorage)
+      }
+      onSnapshot(rootStore, snapshot => {
+        Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false)
+      })
+    } else {
       rootStore = RootStoreModel.create({}, env)
-      Device.isExpo && console.tron.error(e.message, null)
     }
-    if (Device.isExpo) {
-      env.reactotron.setRootStore(rootStore, dataFromStorage)
-    }
-    onSnapshot(rootStore, snapshot => {
-      Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false)
-    })
   }
   return rootStore
 }
