@@ -26,8 +26,6 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props
   const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props
   const store = useStores()
 
-  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-
   const tabsRef = useRef(null)
   const tableTabTimers = store.PokerTables.openTables.map(table => table.tableTabTimer)
   const tableTabCards = store.PokerTables.openTables.map(table => table.tableTabCards)
@@ -78,12 +76,12 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props
   useEffect(() => {
     tableTabCards.forEach((cards, index) => {
       if (cards) {
-        tabsRef.current.showCards(index, cards, currentTheme.frontCardType, 75)
+        tabsRef.current.showCards(index, cards, 75)
       } else {
         tabsRef.current.hideCards(index, 75)
       }
     })
-  }, [tableTabCards, currentTheme])
+  }, [tableTabCards])
 
   useEffect(() => {
     tableTabTimers.forEach((timer, index) => {

@@ -7,13 +7,14 @@ import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 import { PokerTableViewProps } from './poker-table-view.props'
-
+import { tableImage } from '../../components/icon-card/assets/index'
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 import { isAlive } from 'mobx-state-tree'
+import { Device } from '@utils'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -28,6 +29,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, points)
   const events = useGameEvents(table, points, blocks)
   const tests = useGameTests(table, points, modals)
+  const deskTheme = useRef<Image>(null)
 
   const handleHandHistory = useCallback(() => {
     store.PokerTables.setShowHandHistory(true)
@@ -104,9 +106,27 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   }, [table.c])
 
+  const setDeskTheme = useRef((theme) => {
+    // set the table theme as per the user preference
+    if (Device.isIOS) {
+      deskTheme.current.setNativeProps({ source: [Image.resolveAssetSource(theme)] })
+    } else {
+      deskTheme.current.setNativeProps({ src: [Image.resolveAssetSource(theme)] })
+    }
+  }).current
+
+  const setThemes = () => {
+    if (store.PokerTables.pokerTableSettings.currentTheme) {
+      const { backgroundType, frontCardType } = store.PokerTables.pokerTableSettings.currentTheme
+      setDeskTheme(images.Desk[backgroundType])
+      blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType)
+      blocks.dealCards.current && blocks.dealCards.current.updateCards(frontCardType)
+    }
+  }
+
   useEffect(() => {
     console.log(Date.now(), 'PokerTableView - MOUNT')
-
+    setThemes()
     return async () => {
 
       console.log(Date.now(), 'PokerTableView - UNMOUNT')
@@ -236,9 +256,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   useEffect(() => {
     const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
     if (currentTheme) {
-      const { backCardType, frontCardType } = currentTheme
-      blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType)
-      blocks.dealCards.current && blocks.dealCards.current.updateCards(frontCardType)
+      setThemes()
     }
   }, [store.PokerTables.pokerTableSettings.currentTheme])
 
@@ -253,8 +271,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       <View style={styles.TableContainer}>
         <Image
           style={styles.TableBackground}
-          source={images.Desk}
+          source={images.Desk['classic']}
           fadeDuration={0}
+          ref={deskTheme}
           resizeMode={'contain'}
         />
         {blocks.renderBlocks()}

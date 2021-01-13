@@ -134,6 +134,21 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  themeImage: {
+    width: '100%',
+    height: '100%'
+  },
+  cardBackPreviewImage: {
+    resizeMode: 'contain',
+    width: 45,
+    height: 56,
+    marginBottom: 3
+  },
+  cardPreviewImage: {
+    resizeMode: 'contain',
+    width: 45,
+    height: 65,
+  },
   TabContainer: {
     flexDirection: 'row',
     height: 43,
@@ -262,9 +277,15 @@ export const styles = StyleSheet.create({
   CardView: {
     flexDirection: 'row',
     position: 'absolute',
+    alignItems: 'center',
   },
 
-  SmallTableImg: { alignSelf: 'center' },
+  SmallTableImg: {
+    alignSelf: 'center',
+    height: '100%',
+    width: '100%',
+    resizeMode: 'contain'
+  },
 
   TabComponentContainer: { alignItems: 'center' },
   TabComponent: {

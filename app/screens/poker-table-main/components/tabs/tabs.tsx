@@ -276,10 +276,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     }
   }).current
 
-  const showCards = useRef((index: number, cards: string[], deckType: string, duration = animationDuration) => {
+  const showCards = useRef((index: number, cards: string[], duration = animationDuration) => {
     tabsInfo[index].tabCardsRef.forEach((cardRef, index) => {
       if (cards[index]) {
-        cardRef.setIcon(cards[index], deckType)
+        cardRef.setIcon(cards[index])
         cardRef.setNativeProps({ display: 'flex' })
       } else {
         cardRef.setNativeProps({ display: 'none' })
@@ -435,8 +435,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                   <IconCard
                     ref={ref => { tabInfo.tabCardsRef[cardIndex] = ref }}
                     key={item + cardIndex}
-                    card={item} deck={'tab'}
-                    deckType={currentTheme}
+                    card={item}
+                    deck={'tab'}
                     style={styles.TabCard} />
                 ))}
               </Reanimated.View>

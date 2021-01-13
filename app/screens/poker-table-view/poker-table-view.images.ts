@@ -1,8 +1,12 @@
 import StarIcon from './assets/star.svg'
-
-const Desk = require('./assets/desk.png')
+import { tableImage } from '../../components/icon-card/assets/index'
 
 export const images = {
   StarIcon,
-  Desk,
+  Desk: {
+    'classic': tableImage.TI1,
+    'modern': tableImage.TI2,
+    'futuristic': tableImage.TI3,
+    'retro': tableImage.TI4
+  },
 }

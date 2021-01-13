@@ -162,7 +162,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const updateStepAwayData = async (type: number, sitOut: boolean) => {
     await table.c.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
   }
-
   useEffect(() => {
     if (userSeated && isTourney) {
       if (gameAutoReBuyAllowed) {
