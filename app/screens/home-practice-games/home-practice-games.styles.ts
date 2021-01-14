@@ -19,8 +19,8 @@ export const styles = StyleSheet.create({
   // header
 
   TableRoundButton: {
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
+    justifyContent: 'center',
+    alignItems: 'center',
     height: 32,
     width: 24,
   },
@@ -30,6 +30,7 @@ export const styles = StyleSheet.create({
   },
   IconMore: {
     marginLeft: 0,
+    marginTop: -2
   },
 
   // ------------ modal-styles ----------- //
