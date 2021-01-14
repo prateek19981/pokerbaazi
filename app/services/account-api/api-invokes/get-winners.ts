@@ -3,7 +3,6 @@ import ApiService from '../network/api-service'
 import { getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
-import { config } from '@config'
 
 export class GetWinners implements BaseApiHandler {
   /**
@@ -13,11 +12,9 @@ export class GetWinners implements BaseApiHandler {
   async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_WINNERS}?${queryString}`,
-      config.ACCOUNT_API,
-      this.transformResponse,
-    )
+    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_WINNERS}?${queryString}`, {
+      transformResponse: this.transformResponse
+    })
 
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {

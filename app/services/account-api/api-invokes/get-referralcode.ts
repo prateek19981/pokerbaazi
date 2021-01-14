@@ -3,7 +3,6 @@ import ApiService from '../network/api-service'
 import { getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
-import { config } from '@config'
 
 export class GetReferralCode implements BaseApiHandler {
   /**
@@ -11,11 +10,9 @@ export class GetReferralCode implements BaseApiHandler {
    * @param params
    */
   async invoke(): Promise<APIResult> {
-    const result = await ApiService.getInstance().get(
-      API_PATH.RETRIEVE_REFERRALCODE,
-      config.ACCOUNT_API,
-      this.transformResponse,
-    )
+    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_REFERRALCODE, {
+      transformResponse: this.transformResponse
+    })
 
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {

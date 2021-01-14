@@ -2,18 +2,15 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 
 export class GetDespositLimitData implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch deposit limit data
    */
   async invoke(): Promise<APIResult> {
-    const result = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_DEPOSIT_LIMIT}`,
-      config.ACCOUNT_API,
-      this.transformResponse,
-    )
+    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_DEPOSIT_LIMIT, {
+      transformResponse: this.transformResponse
+    })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

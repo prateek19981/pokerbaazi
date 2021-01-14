@@ -3,7 +3,6 @@ import ApiService from '../network/api-service'
 import { APIResult, BaseApiHandler } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 
 const removeHttp = (url) => {
   if (url.includes('http')) {
@@ -18,12 +17,9 @@ export class PostAddCash implements BaseApiHandler {
    * Function to invoke POST API to add cash
    */
   async invoke(payload): Promise<APIResult> {
-    const result = await ApiService.getInstance().post(
-      `${API_PATH.DEPOSIT_PAYMENT}`,
-      payload,
-      config.ACCOUNT_API,
-      this.transformResponse
-    )
+    const result = await ApiService.getInstance().post(API_PATH.DEPOSIT_PAYMENT, payload, {
+      transformResponse: this.transformResponse
+    })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

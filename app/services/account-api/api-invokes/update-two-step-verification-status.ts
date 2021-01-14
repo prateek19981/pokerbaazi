@@ -6,7 +6,6 @@ import {
 } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 
 export class UpdateTwoStepVerificationStatus implements BaseApiHandler {
   /**
@@ -16,14 +15,12 @@ export class UpdateTwoStepVerificationStatus implements BaseApiHandler {
     payload: TwoStepVerificationStatusRequest,
   ): Promise<TwoStepVerificationStatusResponse> {
     console.info('Update Two Verification Request ', JSON.stringify(payload))
-    const result = await ApiService.getInstance().put(
-      API_PATH.CHANGE_TWO_STEP_VERIFICATION,
+    const result = await ApiService.getInstance().put(API_PATH.CHANGE_TWO_STEP_VERIFICATION,
       {
         'firebase_id': 'u4034030llfldj98797',
         'auth_token': 'jjeerjourlfmdfmd79879879',
         status: payload.status,
-      },
-      config.ACCOUNT_API,
+      }
     )
 
     const { data = {}, kind = '' } = result

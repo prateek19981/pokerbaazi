@@ -2,7 +2,6 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 const PaymentModes = { NONE: "None" }
 
 export class GetPaymentGateway implements BaseApiHandler {
@@ -10,11 +9,9 @@ export class GetPaymentGateway implements BaseApiHandler {
    * Function to invoke GET API to fetch payment gateway data
    */
   async invoke(): Promise<APIResult> {
-    const result = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_PAYMENT_GATEWAY}`,
-      config.ACCOUNT_API,
-      this.transformResponse,
-    )
+    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_PAYMENT_GATEWAY,{
+      transformResponse: this.transformResponse
+    })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

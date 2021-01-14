@@ -18,6 +18,12 @@ const responseTransformer = (res, transformResponse) => {
 
 const MAX_RETRY = 2
 
+interface Options {
+  transformRequest?: Function,
+  transformResponse?: Function,
+  baseURL?: Function,
+}
+
 class ApiService {
   /**
    *
@@ -43,7 +49,7 @@ class ApiService {
    */
   constructor(authToken) {
     ApiConstants.API_CONFIG.headers.common['Authorization'] = authToken
-    this.axiosClient = axios.create({ ...ApiConstants.API_CONFIG, baseURL: config.ACCOUNT_MOCK_API })
+    this.axiosClient = axios.create({ ...ApiConstants.API_CONFIG, baseURL: config.ACCOUNT_API })
     this.unauthApiCount = {}
     this.configureInterceptors()
   }
@@ -183,27 +189,20 @@ class ApiService {
    * GET request method
    * @memberof ApiService
    */
-  get = async (
-    apiPath: string,
-    baseURL?: string,
-    transformResponse?: Function,
-    transformRequest?: Function,
-  ) => {
+  get = async (apiPath: string, options?: Options) => {
 
-    // console.log('requ', apiPath)
     return await this.axiosClient
       .get(apiPath, {
-        baseURL,
+        baseURL: options?.baseURL,
         transformRequest: [
           (data, headers) => {
-            return transformRequest ? transformRequest(data, headers) : data
+            return options?.transformRequest ? options.transformRequest(data, headers) : data
           },
         ],
         transformResponse: (res) => {
           // Do your own parsing here if needed ie JSON.parse(res);
-          // return transformResponse ? transformResponse(res) : res
-          if (transformResponse) {
-            const transformedResponse = transformResponse(res)
+          if (options?.transformResponse) {
+            const transformedResponse = options.transformResponse(res)
             return { ...transformedResponse, status: res.status }
           } else {
             return res
@@ -236,23 +235,17 @@ class ApiService {
    * POST request method
    * @memberof ApiService
    */
-  post = async (
-    apiPath: string,
-    payload: Record<string, any>,
-    baseURL?: string,
-    transformResponse?: Function,
-    transformRequest?: Function,
-  ) => {
+  post = async (apiPath: string, payload: Record<string, any>, options?: Options) => {
     return await this.axiosClient
       .post(apiPath, JSON.stringify(payload), {
-        baseURL,
+        baseURL: options?.baseURL,
         headers: this.axiosClient.defaults.headers.common,
         transformRequest: [
           (data) => {
-            return transformRequest ? transformRequest(data) : data
+            return options?.transformRequest ? options.transformRequest(data) : data
           },
         ],
-        transformResponse: (res) => (responseTransformer(res, transformResponse)),
+        transformResponse: (res) => (responseTransformer(res, options?.transformResponse)),
         /*
             validateStatus returns the response in case of error
         */
@@ -268,12 +261,12 @@ class ApiService {
    * PUT request method
    * @memberof ApiService
    */
-  put = async (apiPath: string, payload: Record<string, any>, baseURL?: string, transformResponse?: Function) => {
+  put = async (apiPath: string, payload: Record<string, any>, options?: Options) => {
     return await this.axiosClient
       .put(apiPath, JSON.stringify(payload), {
-        baseURL,
+        baseURL: options?.baseURL,
         headers: this.axiosClient.defaults.headers.common,
-        transformResponse: (res) => (responseTransformer(res, transformResponse)),
+        transformResponse: (res) => (responseTransformer(res, options?.transformResponse)),
         /*
          validateStatus returns the response in case of error
         */

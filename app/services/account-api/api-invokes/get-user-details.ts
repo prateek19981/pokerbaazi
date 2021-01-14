@@ -1,7 +1,6 @@
 /* eslint-disable camelcase */
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
-import { config } from '@config'
 
 import { API_PATH } from '../network/api-constants'
 
@@ -14,11 +13,9 @@ export class GetProfileDetails implements BaseApiHandler {
       return `'${key}'`
     })
     const queryString = `${params.key}=[${queryParams}]`
-    const result = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_PROFILE}?${queryString}`,
-      config.ACCOUNT_API,
-      this.transformResponse,
-    )
+    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_PROFILE}?${queryString}`, {
+      transformResponse: this.transformResponse
+    })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

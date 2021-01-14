@@ -4,7 +4,6 @@ import { get } from 'lodash'
 import { getQueryString } from '@utils'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 
 const FEATURED_PROMO_CARD = 'feature'
 
@@ -17,11 +16,10 @@ export class GetPromoCards implements BaseApiHandler {
     const { withAuth, params } = payload
     const queryString = getQueryString(params)
     const response = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_DEPOSIT_CODE}?${queryString}`,
-      config.ACCOUNT_API,
-      this.transformResponse,
-      (data, headers) => this.transformRequest(data, headers, withAuth),
-    )
+      `${API_PATH.RETRIEVE_DEPOSIT_CODE}?${queryString}`, {
+        transformResponse: this.transformResponse,
+        transformRequest: (data, headers) => this.transformRequest(data, headers, withAuth),
+      })
     return { kind: response.kind, msg: response.data }
   }
 

@@ -3,16 +3,13 @@ import { APIResult, BaseApiHandler, UserExistsResponse } from '../network/api-ty
 import { getQueryString } from '@utils'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 
 export class GetTableHistory implements BaseApiHandler {
   async invoke(params): Promise<APIResult> {
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_TABLE_HISTORY}?${queryString}`,
-      config.ACCOUNT_API,
-      this.transformResponse
-    )
+    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_TABLE_HISTORY}?${queryString}`, {
+      transformResponse: this.transformResponse
+    })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

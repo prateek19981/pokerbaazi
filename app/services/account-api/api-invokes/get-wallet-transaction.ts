@@ -3,7 +3,6 @@ import ApiService from '../network/api-service'
 import { getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
-import { config } from '@config'
 
 export class GetWalletTransaction implements BaseApiHandler {
   /**
@@ -14,10 +13,7 @@ export class GetWalletTransaction implements BaseApiHandler {
     // TODO: define request type.
     // console.log("in GetWalletTransaction: ", params, API_PATH.RETRIEVE_WALLET_TRANSACTION)
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_WALLET_TRANSACTION}?${queryString}`,
-      config.ACCOUNT_API,
-    )
+    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_WALLET_TRANSACTION}?${queryString}`)
     // console.log("WALLET_TRANSACTION: ", result)
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {

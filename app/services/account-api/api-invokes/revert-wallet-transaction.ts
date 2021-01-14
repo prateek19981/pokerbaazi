@@ -1,6 +1,5 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
-import { config } from '@config'
 import { API_OK, API_PATH } from '../network/api-constants'
 
 export class RevertWalletTransaction implements BaseApiHandler {
@@ -9,11 +8,7 @@ export class RevertWalletTransaction implements BaseApiHandler {
    */
   async invoke(payload): Promise<APIResult> {
     // console.log("revert payload", payload)
-    const result = await ApiService.getInstance().put(
-      API_PATH.REVERT_WALLET_TRANSACTION,
-      payload,
-      config.ACCOUNT_API,
-    )
+    const result = await ApiService.getInstance().put(API_PATH.REVERT_WALLET_TRANSACTION, payload)
     // console.log("revert response: ", result)
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {

@@ -3,16 +3,13 @@ import { APIResult, BaseApiHandler, UserExistsResponse } from '../network/api-ty
 import { getQueryString, modifyCardsValue } from '@utils'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 
 export class GetTableHistoryDetail implements BaseApiHandler {
   async invoke(params): Promise<APIResult> {
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_HAND_HISTORY_DETAIL}?${queryString}`,
-      config.ACCOUNT_API,
-      this.transformResponse
-    )
+    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_HAND_HISTORY_DETAIL}?${queryString}`, {
+      transformResponse: this.transformResponse
+    })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

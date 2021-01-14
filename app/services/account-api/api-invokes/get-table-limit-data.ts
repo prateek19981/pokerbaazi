@@ -3,7 +3,6 @@ import { BaseApiHandler, APIResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
 import { getQueryString } from '@utils'
-import { config } from '@config'
 
 export class GetTableLimitData implements BaseApiHandler {
   /**
@@ -15,12 +14,9 @@ export class GetTableLimitData implements BaseApiHandler {
       { key: 'ofc_table_limit', value: '1' },
     ]
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_TABLE_LIMIT_DATA}?${queryString}`,
-      config.ACCOUNT_API,
-      this.transformResponse,
-      undefined,
-    )
+    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_TABLE_LIMIT_DATA}?${queryString}`, {
+      transformResponse: this.transformResponse
+    })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

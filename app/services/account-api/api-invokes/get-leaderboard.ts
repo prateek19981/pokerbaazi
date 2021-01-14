@@ -3,7 +3,6 @@ import ApiService from '../network/api-service'
 import { getQueryString } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
-import { config } from '@config'
 
 export class GetLeaderBoard implements BaseApiHandler {
   /**
@@ -13,10 +12,7 @@ export class GetLeaderBoard implements BaseApiHandler {
   async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_LEADERBOARD}?${queryString}`,
-      config.ACCOUNT_API,
-    )
+    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_LEADERBOARD}?${queryString}`)
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {
       return { kind, msg: data }

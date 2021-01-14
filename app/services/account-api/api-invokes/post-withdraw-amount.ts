@@ -6,19 +6,15 @@ import { get } from 'lodash'
 import { BaseApiHandler, APIResult, ObjectInterface } from '../network/api-types'
 
 import { API_PATH, API_OK } from '../network/api-constants'
-import { config } from '@config'
 
 export class PostWithdrawAmount implements BaseApiHandler {
   /**
    * Function to invoke PUT account-api-invokes to put deposit limit data
    */
   async invoke(payload: ObjectInterface): Promise<APIResult> {
-    const result = await ApiService.getInstance().post(
-      API_PATH.CHANGE_WITHDRAW_CHECK,
-      payload,
-      config.ACCOUNT_API,
-      this.transformResponse,
-    )
+    const result = await ApiService.getInstance().post(API_PATH.CHANGE_WITHDRAW_CHECK, payload, {
+      transformResponse: this.transformResponse
+    })
     const { kind = '', data = {} } = result
     if (kind === API_OK) {
       return { kind, msg: data }

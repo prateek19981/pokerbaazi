@@ -3,7 +3,6 @@ import { BaseApiHandler, APIResult } from '../network/api-types'
 import { getQueryString } from '@utils'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 
 export class GetPokerBreakData implements BaseApiHandler {
   /**
@@ -13,11 +12,9 @@ export class GetPokerBreakData implements BaseApiHandler {
     const params = [{ key: 'poker_break', value: '1' }]
     const queryString = getQueryString(params)
 
-    const result = await ApiService.getInstance().get(
-      `${API_PATH.RETRIEVE_POKER_BREAK}?${queryString}`,
-      config.ACCOUNT_API,
-      this.transformResponse,
-    )
+    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_POKER_BREAK}?${queryString}`, {
+      transformResponse: this.transformResponse
+    })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }

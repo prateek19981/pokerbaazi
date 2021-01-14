@@ -2,7 +2,6 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, UserLoginRequest, UserLoginResponse } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
 
 export class UserLogIn implements BaseApiHandler {
   /**
@@ -11,11 +10,7 @@ export class UserLogIn implements BaseApiHandler {
    */
   async invoke(payload: UserLoginRequest): Promise<UserLoginResponse> {
     console.info('User Login Request: ', payload)
-    const result = await ApiService.getInstance().post(
-      `${API_PATH.LOGIN}`,
-      payload,
-      config.ACCOUNT_API,
-    )
+    const result = await ApiService.getInstance().post(API_PATH.LOGIN, payload)
     const { data = {}, headers = {}, kind = '' } = result
     const { response } = data
 
