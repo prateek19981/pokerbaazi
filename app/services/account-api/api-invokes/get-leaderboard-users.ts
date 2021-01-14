@@ -46,13 +46,13 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
       username: currentUser.username,
       points: currentUser.points,
       prize: currentUser.prize,
-    }
-
+    } || null
+    // const currentUserData = {}
     const topUsers = {}
 
     const userList = users.map(item => {
 
-      if (item.rank === 1 || item.rank === 2 || item.rank === 3) {
+      if (item.rank === "1" || item.rank === "2" || item.rank === "3") {
         topUsers[`rank${item.rank}`] = {
           rank: item.rank,
           fullName: item.full_name,

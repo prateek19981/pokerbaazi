@@ -114,7 +114,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                 {/* </View> */}
                 <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
                   <Image source={totalWinning} style={styles.TotalWinning} />
-                  <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC(userData.totalWinnings, false, true)}</Text>
+                  <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC(userData.totalWinnings, true, false)}</Text>
                   <Text style={styles.LeaderboardDescription}>Total Winnings</Text>
                 </View>
                 <View style={styles.LeaderboardValuesContainer}>

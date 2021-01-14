@@ -5,7 +5,7 @@ export const LeaderBoardStoreData = {
   leaderboardHeader: [],
   leaderboarduserlist: [],
   currentUser: {
-    rank: 32,
+    rank: "",
     fullName: 'fullName',
     img: 'img',
     mobile: 'mobile',
@@ -22,7 +22,7 @@ export const LeaderBoardStoreData = {
   },
   topUsers: {
     rank1: {
-      rank: 32,
+      rank: "",
       fullName: 'fullName',
       img: 'img',
       mobile: 'mobile',
@@ -38,7 +38,7 @@ export const LeaderBoardStoreData = {
       prize: 'prize',
     },
     rank2: {
-      rank: 32,
+      rank: "",
       fullName: 'fullName',
       img: 'img',
       mobile: 'mobile',
@@ -54,7 +54,7 @@ export const LeaderBoardStoreData = {
       prize: 'prize',
     },
     rank3: {
-      rank: 32,
+      rank: "",
       fullName: 'fullName',
       img: 'img',
       mobile: 'mobile',

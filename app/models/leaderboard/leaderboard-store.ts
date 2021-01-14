@@ -14,20 +14,20 @@ const LeaderBoardHeaderTypes = types
 
 const LeaderBoardUserListTypes = types
   .model('LeaderBoardHeaderTypes', {
-    rank: types.number,
-    fullName: types.string,
-    img: types.string,
-    mobile: types.string,
-    location: types.string,
-    regDate: types.string,
-    gameName: types.string,
-    totalWinnings: types.number,
-    tournamentsWon: types.number,
-    tournamentsCashed: types.number,
-    tournamentsPlayed: types.number,
-    username: types.string,
-    points: types.number,
-    prize: types.string,
+    rank: types.optional(types.string, ""),
+    fullName: types.optional(types.string, ""),
+    img: types.optional(types.string, ""),
+    mobile: types.optional(types.string, ""),
+    location: types.maybeNull(types.string),
+    regDate: types.optional(types.string, ""),
+    gameName: types.optional(types.string, ""),
+    totalWinnings: types.maybeNull(types.number),
+    tournamentsWon: types.maybeNull(types.number),
+    tournamentsCashed: types.optional(types.number, 0),
+    tournamentsPlayed: types.optional(types.number, 0),
+    username: types.optional(types.string, ""),
+    points: types.optional(types.number, 0),
+    prize: types.optional(types.string, ""),
   })
 
 const LeaderBoardTopsUserTypes = types.model('LeaderBoardTopsUserTypes', {
@@ -41,7 +41,7 @@ const LeaderBoardHeader = types
     selectedIndex: types.number,
     leaderboardHeader: types.array(LeaderBoardHeaderTypes),
     leaderboarduserlist: types.array(LeaderBoardUserListTypes),
-    currentUser: LeaderBoardUserListTypes,
+    currentUser: types.optional(LeaderBoardUserListTypes, {}),
     selectedLeaderboardListIndex: types.number,
     topUsers: LeaderBoardTopsUserTypes,
   })

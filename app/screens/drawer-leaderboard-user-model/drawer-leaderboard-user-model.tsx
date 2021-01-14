@@ -126,7 +126,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
             <View style={styles.CareerOuterViewTwo}>
               <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
                 <Prize height={30} width={30} />
-                <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC([leaderboarduserlist[selectedLeaderboardListIndex].prize], true, false)}</Text>
+                <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC([leaderboarduserlist[selectedLeaderboardListIndex].prize.split(' ')[0]], true, false)}</Text>
                 <Text style={styles.LeaderboardDescription}>Prize</Text>
               </View>
               <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>

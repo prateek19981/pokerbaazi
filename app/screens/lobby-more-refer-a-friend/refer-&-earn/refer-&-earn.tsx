@@ -42,12 +42,12 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   const { fetchReferralCode, referralCode, isLoading } = store.ReferralStore
   const [isCopy, setIsCopy] = useState(false)
   const width = Device.screenWidth
-
+  const Code = referralCode.referalCode
   const onShare = async () => {
     try {
       const result = await Share.share({
         message:
-            'Share Referal Code -  With Your Friends and Earn More',
+            `I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code ${referralCode.referalCode} at: I'll see you at the felts!`,
       })
       if (result.action === Share.sharedAction) {
         if (result.activityType) {

@@ -49,6 +49,7 @@ const WinnersHeader = types
   })
   .volatile(() => ({
     isLoading: false,
+    loadMore: true,
   }))
   .actions((self) => {
 
@@ -59,26 +60,36 @@ const WinnersHeader = types
       self.dialogs.delete(screenId)
     }
 
-    const updateWinnerListData = (data) => {
-      self.winnersList = data
+    const updateWinnerListData = (data, reset) => {
+      if (reset) {
+        if (data.length < 10) {
+          self.loadMore = false
+        } else {
+          self.loadMore = true
+        }
+        self.winnersList = data
+      } else {
+        if (data.length < 10) self.loadMore = false
+        self.winnersList.push(...data)
+      }
     }
 
     const updateWinnerUserData = (data) => {
       self.userData = data
     }
 
-    const fetchHeader = flow(function* (screenId: string, offset = 0, limit = 40) {
+    const fetchHeader = flow(function* (screenId: string, offset = 0, limit = 10) {
       try {
         self.isLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const params = [
           { key: 'offset', value: offset },
-          { key: 'limit', value: limit }
+          { key: 'limit', value: limit },
         ]
         const { msg } = yield Api.getWinners(params)
         const { winnersListData } = msg
         if (msg) {
-          updateWinnerListData(winnersListData)
+          updateWinnerListData(winnersListData, offset === 0)
         } else {
           self.snackbars.put({
             id: screenId,

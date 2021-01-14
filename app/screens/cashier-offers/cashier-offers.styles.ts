@@ -71,7 +71,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ApplyText: {
-    position: 'absolute',
     right: 17,
     fontFamily: fonts.regular,
     color: colors.palette.blue04,

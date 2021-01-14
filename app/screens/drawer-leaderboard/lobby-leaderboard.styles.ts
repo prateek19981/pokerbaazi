@@ -81,7 +81,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FourthItemRowContent: {
-    alignItems: 'flex-end',
+    alignItems: 'center',
+    alignContent: 'center',
+    // justifyContent: 'flex-end',
     flexDirection: 'row',
   },
 

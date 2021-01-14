@@ -114,4 +114,9 @@ export const styles = StyleSheet.create({
     paddingVertical: 4,
   } as TextStyle,
 
+  FooterLoader: {
+    marginTop: 20,
+    alignItems: 'center'
+  } as ViewStyle,
+
 })

@@ -28,6 +28,7 @@ import LeaderBoardTwo from './assets/winner-two-icon.svg'
 import LeaderBoardThree from './assets/winner-three-icon.svg'
 import { LeaderBoardGameType } from '../../models/leaderboard/constant'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { split } from 'ramda'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -48,7 +49,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     isLoadingUserList,
     fetchHeader,
     leaderboardHeader,
-    leaderboarduserlist = [],
+    leaderboarduserlist,
     fetchLeaderBoardUserLists,
     currentUser,
     setSelectedLeaderboardListIndex,
@@ -59,7 +60,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
 
   useEffect(() => {
     fetchHeader('leaderboard', LeaderBoardGameType.Tournament)
-    if (leaderboardHeader.length > 0) fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament, '1')
+    fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament, '1')
   }, [])
 
   // console.log('lobby current user', currentUser.username)
@@ -100,7 +101,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 </View>
                 <View style={styles.FourthItemRowContent}>
                   <Image source={prizeIcon} style={styles.PrizeIcon} />
-                  <Text style={styles.LinearGradientText}>{'\u20B9'} {convertNumberToCommasKLC(item.prize, true, false)}</Text>
+                  <Text style={styles.LinearGradientText}>{'\u20B9'}{convertNumberToCommasKLC(item.prize.split(' ')[0], true, false)}</Text>
                 </View>
               </View>
             </View>
@@ -119,7 +120,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
             </View>
             <View style={styles.FourthItemRowContent}>
               <Image source={prizeIcon} style={styles.PrizeIcon} />
-              <Text style={styles.TextPrimaryLevel}>{'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}</Text>
+              <Text style={styles.TextPrimaryLevel}>{'\u20B9'}{convertNumberToCommasKLC(item.prize.split(' ')[0], true, false)}</Text>
             </View>
           </CardView>
         )}
@@ -131,7 +132,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
 
       <ScreenHeader title={'Leaderboards'} />
-      {isLoading ? <LoadProgress /> : leaderboardHeader.length > 0 ? (
+      {isLoading ? <LoadProgress /> : (
         <>
           <View>
             <ScrollView
@@ -161,7 +162,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 <Text style={styles.WinnerName}>{topUsers['rank2'].username}</Text>
                 <View style={styles.BadgeView}>
                   <LeaderBoardTwo style={styles.Badge} />
-                  <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank2'].prize, true, false)}</Text>
+                  <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}</Text>
                   <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
                     <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank2'].points, false, true)}</Text>
                     <Text style={styles.PointsText}>Points</Text>
@@ -173,7 +174,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 <Text style={styles.WinnerName}>{topUsers['rank1'].username}</Text>
                 <View style={styles.BadgeView}>
                   <LeaderBoardOne style={styles.Badge} />
-                  <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank1'].prize, true, false)}</Text>
+                  <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}</Text>
                   <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
                     <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank1'].points, false, true)}</Text>
                     <Text style={styles.PointsText}>Points </Text>
@@ -185,7 +186,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 <Text style={styles.WinnerName}>{topUsers['rank3'].username}</Text>
                 <View style={styles.BadgeView}>
                   <LeaderBoardThree style={styles.Badge} />
-                  <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank3'].prize, true, false)}</Text>
+                  <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}</Text>
                   <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
                     <Text style={styles.Points}>{convertNumberToCommasKLC(topUsers['rank3'].points, false, true)}</Text>
                     <Text style={styles.PointsText}>Points</Text>
@@ -212,7 +213,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
             </View>
             <FlatList
               ref={flatListRef}
-              data={leaderboarduserlist.slice()}
+              data={leaderboarduserlist}
               onRefresh={() => {
                 fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament, '1')
                 setFloatView(true)
@@ -229,9 +230,9 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 </View>
               }
             />
-            {floatView ? <TouchableOpacity onPress={
+            {floatView && !!currentUser.rank ? <TouchableOpacity onPress={
               () => {
-                flatListRef.current.scrollToIndex({ index: currentUser.rank - 2 })
+                flatListRef.current.scrollToIndex({ index: parseInt(currentUser.rank) - 2 })
                 setFloatView(false)
               }
             }
@@ -259,17 +260,14 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                     </View>
                     <View style={styles.FourthItemRowContent}>
                       <Image source={prizeIcon} style={styles.PrizeIcon} />
-                      <Text style={styles.LinearGradientText}>{'\u20B9'} {convertNumberToCommasKLC(currentUser.prize, true, false)}</Text>
+                      <Text style={styles.LinearGradientText}>{'\u20B9'} {convertNumberToCommasKLC(currentUser.prize.split(' ')[0], true, false)}</Text>
                     </View>
                   </View>
                 </View>
               </View>
             </TouchableOpacity> : null}
           </View>
-        </>) : (<View style={styles.NoDataAvailable}>
-        <Text>No LeaderBoard Avaialble</Text>
-      </View>)
-      }
+        </>)}
     </SafeAreaView>
   )
-})
+},)
