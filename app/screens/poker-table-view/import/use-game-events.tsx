@@ -137,7 +137,7 @@ export const useGameEvents = (table, state, points, blocks) => {
     else if (type === 'table-player-image-show') {
       blocks.playerImage.current.show(time, params.joinSeat)
 
-      blocks.playerImage.current.status(time, params.joinSeat.seatId, 'none')
+      blocks.playerImage.current.status(null, params.joinSeat.seatId, 'none')
 
       if (params.userSeated && !table.isTourney) {
         seatsArray.forEach((_, index) => {

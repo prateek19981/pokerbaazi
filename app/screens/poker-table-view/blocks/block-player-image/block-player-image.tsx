@@ -90,7 +90,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
 
   const anim = useMemo(() => {
 
-    const isVisible = Animated.multiply(Animated.multiply(visibleAll, visible), invert(status.reserved))
+    const isVisible = Animated.multiply(visibleAll, visible)
     const opacity = isVisible.interpolate({
       inputRange: [0, 0.01, 1],
       outputRange: [0, 0.05, 1],
@@ -127,15 +127,15 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         ],
       },
       cross: {
-        opacity: invert(opacity),
-        transform: seatTransform,
-      },
-      reserved: {
-        opacity: status.reserved,
+        opacity: Animated.subtract(invert(opacity), Animated.add(status.reserved, status.empty)),
         transform: seatTransform,
       },
       empty: {
-        opacity: status.empty,
+        opacity: Animated.subtract(status.empty, Animated.add(status.reserved, opacity)),
+        transform: seatTransform,
+      },
+      reserved: {
+        opacity: Animated.subtract(status.reserved, opacity),
         transform: seatTransform,
       },
       blackout: {
@@ -152,15 +152,15 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   const crossImage = useMemo(
     () => (
       <>
-        <Animated.View style={[styles.Cross, anim.cross]}>
-          <Icon name={'addition'} size={18} color={colors.palette.whiteFF} />
-        </Animated.View>
         <Animated.View style={[styles.Cross, anim.reserved]}>
           <Icon name={'hourglass'} size={18} color={colors.palette.whiteFF} />
         </Animated.View>
         <Animated.View style={[styles.Cross, anim.empty]}>
           <Text style={styles.EmptyText}>Empty</Text>
         </Animated.View>
+        <AnimatedTouchableOpacity style={[styles.Cross, anim.cross]} activeOpacity={1} onPress={onPressHandler}>
+          <Icon name={'addition'} size={18} color={colors.palette.whiteFF} />
+        </AnimatedTouchableOpacity>
       </>
     ),
     [anim.cross],
@@ -282,7 +282,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         if (isNumber(time) && time < duration.PLAYER_IMAGE_STATUS) {
           if (time > 0) {
             current && current.setValue(time / duration.PLAYER_IMAGE_STATUS)
-            prev && prev.setValue(time / duration.PLAYER_IMAGE_STATUS)
+            prev && prev.setValue(1 - (time / duration.PLAYER_IMAGE_STATUS))
           }
 
           const toggle = [
