@@ -30,6 +30,7 @@ import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
 import Avatar from './assets/avatar-icon.svg'
 import { LeaderBoardGameType } from '../../models/leaderboard/constant'
+import moment from 'moment'
 
 const totalWinning = require('./assets/total-winnings/total-winnings.png')
 
@@ -72,10 +73,17 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
             <Avatar style={styles.Avatar} />
 
             <View style={styles.Flx}>
-              <Text style={styles.UserName}>{leaderboarduserlist[selectedLeaderboardListIndex].fullName}</Text>
+              {leaderboarduserlist[selectedLeaderboardListIndex].fullName === null ? <Text style={styles.UserName}>- -</Text>
+                : <Text style={styles.UserName}>{leaderboarduserlist[selectedLeaderboardListIndex].fullName}</Text>}
               <Text style={styles.UserPhone}>Phone
-                  Number: {leaderboarduserlist[selectedLeaderboardListIndex].mobile}</Text>
+                Number: {leaderboarduserlist[selectedLeaderboardListIndex].mobile}</Text>
             </View>
+
+            {/* <View > */}
+            {/*  <Text style={styles.UserName}>{leaderboarduserlist[selectedLeaderboardListIndex].fullName}</Text> */}
+            {/*  <Text style={styles.UserPhone}>Phone */}
+            {/*      Number: {leaderboarduserlist[selectedLeaderboardListIndex].mobile}</Text> */}
+            {/* </View> */}
 
           </View>
           <View style={styles.BreakLine} />
@@ -89,7 +97,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
               <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
               <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing
                   Since </Text>
-              <Text style={styles.UserHistoryInfo}>{leaderboarduserlist[selectedLeaderboardListIndex].regDate}</Text>
+              <Text style={styles.UserHistoryInfo}>{moment(leaderboarduserlist[selectedLeaderboardListIndex].regDate).format('MMM, yyyy')}</Text>
             </View>
           </View>
         </CardView>
@@ -114,7 +122,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
               </View>
               <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
                 <Image source={totalWinning} style={styles.TotalWinning} />
-                <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC([leaderboarduserlist[selectedLeaderboardListIndex].totalWinnings], false, true)}</Text>
+                <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC([leaderboarduserlist[selectedLeaderboardListIndex].totalWinnings], true, false)}</Text>
                 <Text style={styles.LeaderboardDescription}>Total Winnings</Text>
               </View>
               <View style={styles.LeaderboardValuesContainer}>

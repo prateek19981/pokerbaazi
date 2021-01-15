@@ -82,7 +82,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
             <View style={styles.UserOtherInfoMain}>
               <View style={styles.UserHistoryView}>
                 <Icon size={14} name={'location-icon'} color={colors.palette.greyA2} />
-                {userData.location === "" ? <Text style={styles.UserHistoryInfo}>N/A</Text>
+                {userData.location === "" || null ? <Text style={styles.UserHistoryInfo}>N/A</Text>
                   : <Text style={styles.UserHistoryInfo}>{userData.location}</Text>}
 
               </View>
@@ -181,7 +181,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                     </Text>
                     <Image source={require('./assets/buy-in/buy-in.png')} style={styles.PrizeImage} />
                     <Text style={styles.RecentActivityText}>
-                      {'\u20B9'}{item.prize}
+                      {'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}
                     </Text>
                   </View>
                   <Text style={styles.RecentActivityText}>
@@ -200,25 +200,23 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
   const UserInfo = renderItem
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <View style={styles.ModalContainer}>
-        {isLoading ? (
-          <LoadProgress visible={true} />
-        )
-          : (
-            <>
-              <Header
-                leftComponent={getLeftComponent()}
-                centerComponent={getCenterComponent()}
-                containerStyle={styles.HeaderContainer}
-              />
-              <UserInfo />
-            </>
+    <View style={styles.ModalContainer}>
+      {isLoading ? (
+        <LoadProgress visible={true} />
+      )
+        : (
+          <>
+            <Header
+              leftComponent={getLeftComponent()}
+              centerComponent={getCenterComponent()}
+              containerStyle={styles.HeaderContainer}
+            />
+            <UserInfo />
+          </>
 
-          )}
+        )}
 
-      </View>
-    </SafeAreaView>
+    </View>
   )
 },
 )

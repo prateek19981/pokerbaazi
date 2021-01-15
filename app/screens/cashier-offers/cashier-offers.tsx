@@ -36,6 +36,15 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const rootStore = useStores()
   const { updateAppliedDepositCode } = rootStore.PaymentStore
   const goBackRoute = route.params?.goBackRoute
+
+  useEffect(() => {
+    return () => {
+      // resetting applied deposit code on unmount
+      if (goBackRoute === 'Cashier')
+        updateAppliedDepositCode(null)
+    }
+  }, [])
+
   useFocusEffect(
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
@@ -46,14 +55,6 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
     }, []),
   )
 
-  useEffect(() => {
-    return () => {
-      // resetting applied deposit code on unmount
-      if (goBackRoute === 'Cashier')
-        updateAppliedDepositCode(null)
-    }
-  }, [])
-
   const [coupanCode, updateCoupanCode] = useState('')
 
   const keyboardHandler = () => {
@@ -63,6 +64,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const AllOffers = () => {
     return (
       <ScrollView
+        // contentContainerStyle={{flexGrow:1}}
         onStartShouldSetResponder={() => {
           keyboardHandler()
           return true
@@ -109,60 +111,60 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   }
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <View style={styles.Container}>
+    // <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <View style={styles.Container}>
 
-        <ScreenHeader title={'Offers'} />
-        {/* Enter Coupon View */}
-        <View
-          style={styles.TopContainer}
-        >
-          <View style={styles.InputContainer}>
-            <BetterInput
-              placeholder={'Enter Coupon Code'}
-              isAnimationRequired={false}
-              autoFocus={false}
-              // placeholderY={null}
-              containerStyle={{ flex: 1, borderBottom: 0 }}
-              isUnderline={false}
-              onChangeText={text => onChangeHandler(text)}
-              ref={couponRef}
-              value={coupanCode}
-              returnKeyType={'done'}
-            />
-            <TouchableOpacity
-              activeOpacity={BUTTON_ACTIVE_OPACITY}
-              style={styles.ForgotPasswordView}
-              onPress={() => applyForCoupan()}
-            >
-              <Text style={styles.ApplyText}>APPLY</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        <View style={styles.TabsContainer}>
-          <Tab.Navigator
-            initialLayout={styles.InitialLayout}
-            tabBarOptions={{
-              indicatorStyle: styles.IndicatorStyle,
-              // showIcon: true,
-              activeTintColor: colors.palette.blue04,
-              inactiveTintColor: colors.palette.grey9E,
-              labelStyle: styles.LabelStyle,
-              pressColor: colors.palette.transparent,
-            }}
+      <ScreenHeader title={'Offers'} />
+      {/* Enter Coupon View */}
+      <View
+        style={styles.TopContainer}
+      >
+        <View style={styles.InputContainer}>
+          <BetterInput
+            placeholder={'Enter Coupon Code'}
+            isAnimationRequired={false}
+            autoFocus={false}
+            // placeholderY={null}
+            containerStyle={{ flex: 1, borderBottom: 0 }}
+            isUnderline={false}
+            onChangeText={text => onChangeHandler(text)}
+            ref={couponRef}
+            value={coupanCode}
+            returnKeyType={'done'}
+          />
+          <TouchableOpacity
+            activeOpacity={BUTTON_ACTIVE_OPACITY}
+            style={styles.ForgotPasswordView}
+            onPress={() => applyForCoupan()}
           >
-            {tabs.map(({ ...el }) => (
-              <Tab.Screen
-                key={el.name}
-
-                {...el}
-              />
-            ))}
-          </Tab.Navigator>
+            <Text style={styles.ApplyText}>APPLY</Text>
+          </TouchableOpacity>
         </View>
-
       </View>
-    </SafeAreaView>
+
+      <View style={styles.TabsContainer}>
+        <Tab.Navigator
+          initialLayout={styles.InitialLayout}
+          tabBarOptions={{
+            indicatorStyle: styles.IndicatorStyle,
+            // showIcon: true,
+            activeTintColor: colors.palette.blue04,
+            inactiveTintColor: colors.palette.grey9E,
+            labelStyle: styles.LabelStyle,
+            pressColor: colors.palette.transparent,
+          }}
+        >
+          {tabs.map(({ ...el }) => (
+            <Tab.Screen
+              key={el.name}
+
+              {...el}
+            />
+          ))}
+        </Tab.Navigator>
+      </View>
+
+    </View>
+    // </SafeAreaView>
   )
 })

@@ -19,6 +19,8 @@ import { useStores } from '@models'
 import { NavigationActions } from 'react-navigation'
 import { URL } from '../static-screen-urls'
 import TotalPrize from './assets/prize/total-prize.svg'
+import moment from 'moment'
+import { convertNumberToCommasKLC } from '@utils'
 
 // import navigate = NavigationActions.navigate
 
@@ -88,13 +90,13 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
         <View>
           <View style={styles.TourneyDetailContainer}>
             <Text style={styles.TourneyName}>{item.tournamentName}</Text>
-            <Text style={styles.TourneyDate}>{item.date}</Text>
+            <Text style={styles.TourneyDate}>{moment(item.date).format('Do, MMM')}</Text>
           </View>
 
           <View style={styles.BreakLine} />
           <View style={styles.TourneyAmountContainer}>
             <Image source={require('./assets/prize/total-prize.png')} />
-            <Text style={styles.TourneyAmount}>{item.prize}</Text>
+            <Text style={styles.TourneyAmount}>{convertNumberToCommasKLC(item.prize, true, false)}</Text>
           </View>
 
           <ScrollView horizontal={true}
@@ -120,7 +122,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
                   <View style={styles.InnerCardBottom}>
                     <Text style={styles.WinningAmount}>
-                        Won ₹{item.amount}
+                        Won {'\u20B9'}{convertNumberToCommasKLC(item.amount, true, false)}
                     </Text>
                   </View>
 

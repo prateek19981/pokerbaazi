@@ -177,7 +177,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
             // contentContainerStyle={{ paddingVertical: 15 }}
           />
         }
-        <View style={{ marginBottom: 10 }} />
+
       </View>
     </View>
   )

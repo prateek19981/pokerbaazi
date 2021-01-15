@@ -9,7 +9,7 @@ export class GetPaymentGateway implements BaseApiHandler {
    * Function to invoke GET API to fetch payment gateway data
    */
   async invoke(): Promise<APIResult> {
-    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_PAYMENT_GATEWAY,{
+    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_PAYMENT_GATEWAY, {
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

@@ -11,8 +11,8 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.white,
-    height: '100%',
-    paddingBottom: 15,
+    // height: '100%',
+    // paddingBottom: 15,
   } as ViewStyle,
 
   TopInnerContainer: {

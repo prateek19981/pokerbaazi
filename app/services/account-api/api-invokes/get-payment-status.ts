@@ -10,7 +10,7 @@ export class GetPaymentStatus implements BaseApiHandler {
    */
   async invoke(params): Promise<APIResult> {
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_PAYMENT_STATUS}?${queryString}`,{
+    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_PAYMENT_STATUS}?${queryString}`, {
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     marginTop: 52,
     paddingVertical: 10,
-    justifyContent: 'space-between',
+    justifyContent: 'space-around',
   } as ViewStyle,
 
   RankContainer: {
@@ -32,7 +32,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   FlatListContentContainer: {
-    paddingVertical: 10,
+    // flexGrow: 1 ,
+    marginVertical: 10,
+    // paddingBottom: 10
   } as ViewStyle,
 
   EmptyList: {
@@ -71,7 +73,8 @@ export const styles = StyleSheet.create({
 
   SecondItemRowContent: {
     flex: 1,
-    alignItems: 'center'
+    alignItems: 'flex-end',
+    // justifyContent: 'center'
   } as ViewStyle,
 
   ThirdItemRowContent: {
@@ -240,7 +243,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 28,
     marginHorizontal: 16,
-    alignSelf: 'center'
+    alignSelf: 'center',
   } as ViewStyle,
 
   NoDataAvailable: {

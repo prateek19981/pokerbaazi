@@ -6,7 +6,7 @@ export const LeaderBoardStoreData = {
   leaderboarduserlist: [],
   currentUser: {
     rank: "",
-    fullName: 'fullName',
+    fullName: null,
     img: 'img',
     mobile: 'mobile',
     location: 'location',

@@ -128,9 +128,9 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   }, [appliedDepositCode])
 
   return (
-    <View style={styles.Container}>
+    <View style={styles.Container} >
       {isPromoCodesLoading ? (
-        <LoadProgress />
+        <LoadProgress visible={true}/>
       ) : promoCards.length ? (
         <FlatList
           // data={tableList.slice()}

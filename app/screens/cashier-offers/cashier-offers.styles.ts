@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
+    // backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 
   Wrapper: {
@@ -82,7 +83,7 @@ export const styles = StyleSheet.create({
   TabsContainer: {
     height: 43,
     backgroundColor: colors.palette.white,
-    flex: 1,
+    flexGrow: 1,
   } as ViewStyle,
 
   TabsShadowContainer: {

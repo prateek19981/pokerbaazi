@@ -50,11 +50,15 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TourneyName: {
+    flex: 1,
+    paddingRight: 8,
     fontSize: 14,
     fontFamily: fonts.medium
   } as TextStyle,
 
   TourneyDate: {
+    // flex:1,
+    paddingLeft: 8,
     fontSize: 10,
     lineHeight: 15
   } as TextStyle,

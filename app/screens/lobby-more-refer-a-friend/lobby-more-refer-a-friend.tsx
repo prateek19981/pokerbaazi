@@ -30,7 +30,7 @@ export interface ReferralProps {
 export const Referral: React.FunctionComponent<ReferralProps> = (props) => {
   const { tab } = props.route?.params || {}
   return (
-    <SafeAreaView edges={Device.isIOS ? ['bottom'] : []} style={{ flex: 1 }}>
+    <View style={{ flex: 1 }}>
       <ScreenHeader
         title={'Referrals'}
       />
@@ -48,6 +48,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = (props) => {
         </Tab.Navigator>
       </View>
 
-    </SafeAreaView>
+    </View>
   )
 }

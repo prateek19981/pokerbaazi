@@ -14,8 +14,8 @@ const LeaderBoardHeaderTypes = types
 
 const LeaderBoardUserListTypes = types
   .model('LeaderBoardHeaderTypes', {
-    rank: types.optional(types.string, ""),
-    fullName: types.optional(types.string, ""),
+    rank: types.optional(types.string, "",),
+    fullName: types.maybeNull(types.string),
     img: types.optional(types.string, ""),
     mobile: types.optional(types.string, ""),
     location: types.maybeNull(types.string),
@@ -49,11 +49,13 @@ const LeaderBoardHeader = types
   .volatile(() => ({
     isLoading: false,
     isLoadingUserList: false,
+    isHeaderFetched: false,
   }))
   .actions((self) => {
 
     const updateHeaderData = (data) => {
       self.leaderboardHeader = data
+      self.isHeaderFetched = true
     }
 
     const updateHeaderOnClick = (currentIndex) => {
@@ -95,7 +97,8 @@ const LeaderBoardHeader = types
       }
     })
 
-    const fetchLeaderBoardUserLists = flow(function* (screenId: string, gameType: string, id: string) {
+    const fetchLeaderBoardUserLists = flow(function* (screenId: string, gameType: string) {
+      const id = self.leaderboardHeader[self.selectedIndex]?.id
       const params = [
         { key: 'game_type', value: gameType },
         { key: 'lb_id', value: id },

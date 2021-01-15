@@ -185,7 +185,8 @@ export const styles = StyleSheet.create({
 
   NoDataText: {
     flex: 1,
-    justifyContent: 'center',
+    padding: 10,
+    // justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
 
