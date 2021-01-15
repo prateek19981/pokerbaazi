@@ -3,6 +3,8 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
+    borderTopWidth: 10,
+    borderColor: colors.palette.greyF2,
   } as ViewStyle,
 
   FlatListContentContainer: {
@@ -177,6 +179,7 @@ export const styles = StyleSheet.create({
     padding: 5,
     height: 30,
     width: 86,
+    // alignItems: 'center',
     marginRight: 7,
     marginBottom: 19,
     borderWidth: 1,

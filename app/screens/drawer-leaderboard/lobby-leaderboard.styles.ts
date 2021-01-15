@@ -12,6 +12,8 @@ export const styles = StyleSheet.create({
   },
 
   HeaderContentContainer: {
+    borderBottomWidth: 10,
+    borderColor: colors.palette.greyF2,
     backgroundColor: colors.palette.white,
     flexDirection: 'row',
     marginTop: 52,
@@ -34,7 +36,7 @@ export const styles = StyleSheet.create({
   FlatListContentContainer: {
     // flexGrow: 1 ,
     marginVertical: 10,
-    // paddingBottom: 10
+    paddingBottom: 20
   } as ViewStyle,
 
   EmptyList: {

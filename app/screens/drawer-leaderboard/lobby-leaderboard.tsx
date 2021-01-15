@@ -66,6 +66,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
 
     return () => {
       updateHeaderOnClick(0)
+      setFloatView(true)
     }
   }, [])
 
@@ -243,6 +244,9 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               </View>
             </View>
             <FlatList
+              // onScroll={() => {
+              //   if (flatListRef.current)
+              //     setFloatView(true) } }
               ref={flatListRef}
               data={leaderboarduserlist}
               renderItem={({ item, index }) => renderItem(item, index)}

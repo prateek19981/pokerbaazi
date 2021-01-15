@@ -69,7 +69,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
       fetchReferralCode('ReferAndEarn')
     }
 
-  }, [isFocused])
+  }, [])
 
   return (
     <>

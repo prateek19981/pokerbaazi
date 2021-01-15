@@ -45,7 +45,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   const unsubscribe = useRef(null)
   const store = useStores()
   const isFocused = useIsFocused()
-
+  const [active, setActive] = useState(false)
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
   const navigation = useNavigation()
@@ -53,30 +53,11 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   const referList = referralList.map((item) => item)
   const width = Device.screenWidth
 
-  const onShare = async () => {
-    try {
-      const result = await Share.share({
-        message:
-          'Share Referal Code With Your Friends and Earn More',
-      })
-      if (result.action === Share.sharedAction) {
-        if (result.activityType) {
-          // shared with activity type of result.activityType
-        } else {
-          // shared
-        }
-      } else if (result.action === Share.dismissedAction) {
-        // dismissed
-      }
-    } catch (error) {
-      console.error(error.message)
-    }
-  }
-
   useEffect(() => {
-    if (isFocused) {
+    if (!active && isFocused) {
       // afterCreate()
       fetchReferralList('ReferAndEarn')
+      setActive(true)
     }
   }, [isFocused])
 

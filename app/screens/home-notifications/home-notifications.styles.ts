@@ -83,10 +83,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NoNotificationContainer: {
-    justifyContent: 'center',
     alignItems: 'center',
-    width: Device.screenWidth,
-    position: 'absolute'
   } as ViewStyle,
 
   FooterLoader: {

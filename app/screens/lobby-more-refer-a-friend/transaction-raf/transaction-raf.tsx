@@ -122,6 +122,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
 export const Transactions: React.FunctionComponent<TransactionsProps> = observer(props => {
   const store = useStores()
   const isFocused = useIsFocused()
+  const [active, setActive] = useState(false)
   // const { isOTPDialogOpen, requestOtp, toggleOTPDialog } = rootStore.CommonStore.WithDrawStore
   // const { getProfileDetails, personalInformation } = rootStore.CommonStore.UserStore
   const { fetchReferralTransaction, referralTransacion, isLoading } = store.ReferralStore
@@ -133,9 +134,10 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
    * */
 
   useEffect(() => {
-    if (isFocused) {
+    if (!active && isFocused) {
       // afterCreate()
       fetchReferralTransaction('ReferralTransaction')
+      setActive(true)
     }
   }, [isFocused])
 
