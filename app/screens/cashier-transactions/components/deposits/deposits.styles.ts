@@ -41,7 +41,8 @@ export const styles = StyleSheet.create({
   CardContainer: {
     paddingVertical: 12,
     marginHorizontal: 15,
-    marginTop: 17,
+    marginTop: 7,
+    marginBottom: 10,
   } as ViewStyle,
 
   LeftText: {
@@ -130,10 +131,12 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   DepositCodeContainer: {
-    justifyContent: 'flex-start',
+    justifyContent: 'center',
     alignItems: 'center',
     height: 21,
     width: 91,
+    marginLeft: -30,
+    marginTop: -15
   } as ViewStyle,
 
   DepositCodeButton: {
@@ -150,20 +153,26 @@ export const styles = StyleSheet.create({
     // alignItems: 'center',
   } as ViewStyle,
 
+  ScissorIcon: {
+    alignSelf: 'flex-start',
+    marginTop: -8
+  } as ViewStyle,
+
   DepositCodeButtonText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.greyFC,
     padding: 3,
+    textAlign: 'center'
   } as TextStyle,
 
   NoDataContainer: {
     padding: 10,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   ActivityIndicator: {
-    marginVertical: 20
+    marginVertical: 20,
   } as ViewStyle,
 })

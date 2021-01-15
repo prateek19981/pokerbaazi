@@ -1,7 +1,7 @@
 import ApiService from '../network/api-service'
 import {
   BaseApiHandler,
-  DefaultResult
+  DefaultResult,
 } from '../network/api-types'
 
 import { API_OK, API_PATH } from '../network/api-constants'
@@ -12,7 +12,9 @@ export class ChangePasswordStatus implements BaseApiHandler {
    * @param data
    */
   async invoke(): Promise<DefaultResult> {
-    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_CHANGE_PASSWORD_STATUS)
+    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_CHANGE_PASSWORD_STATUS, {
+      transformResponse: this.transformResponse,
+    })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }
@@ -21,7 +23,7 @@ export class ChangePasswordStatus implements BaseApiHandler {
     const { data } = response
 
     return {
-      data
+      data,
     }
   }
 }

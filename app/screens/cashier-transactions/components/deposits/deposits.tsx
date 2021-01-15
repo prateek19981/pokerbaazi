@@ -56,7 +56,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
 
   const onRefresh = async () => {
     setIsRefreshing(true)
-    await fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
+    await fetchTransactions(ScreenID, WalletTransactionTabs.deposit, 1)
     setIsRefreshing(false)
   }
 
@@ -66,18 +66,20 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.TextContainer}>
           <Text style={styles.LeftText}>{item.transId}</Text>
-          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY h:mm:ss')}</Text>
+          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY HH:MM:SS')}</Text>
         </View>
         <View style={styles.CardContent}>
           <View style={{ flex: 1 }}>
             <Text style={styles.LeftText}>{item.subType}</Text>
             <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
           </View>
-          {item.deposit_code && item.deposit_code !== '' &&
+          { (item.depositCode !== '') &&
           <View style={styles.DepositCodeContainer}>
-            <Icon size={14} name={'scissor-icon'} color={colors.palette.blue67} />
+            <View style={styles.ScissorIcon}>
+              <Icon size={14} name={'scissor-icon'} color={colors.palette.blue67} />
+            </View>
             <TouchableOpacity style={styles.DepositCodeButton}>
-              <Text style={styles.DepositCodeButtonText}>Welcome 100</Text>
+              <Text style={styles.DepositCodeButtonText}>{item.depositCode}</Text>
             </TouchableOpacity>
           </View>
           }
@@ -89,7 +91,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
     )
   }, [])
 
-  const onEndReached = async() => {
+  const onEndReached = async () => {
     if (totalPages > depositTransactions.length) {
       setIsRefreshingFromBottom(true)
       await fetchTransactions(ScreenID, WalletTransactionTabs.deposit, 1)
@@ -107,7 +109,8 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
         </View>
       )}
       <FlatList
-        keyExtractor={(item) => (item.transId + item.date)}
+        // item.balance to be removed from keyExtractor
+        keyExtractor={(item) => (item.transId + item.date + item.balance)}
         // keyExtractor={(item, index) => `${item.transId}${+Math.random()}`}
         data={depositTransactions}
         renderItem={renderItem}
@@ -123,7 +126,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
                 style={styles.ActivityIndicator}
                 hidesWhenStopped={true}
                 color={colors.palette.blue04}
-                size="large"
+                size='large'
               />)
             : null
         }

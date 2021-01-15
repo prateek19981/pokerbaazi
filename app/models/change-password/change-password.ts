@@ -45,7 +45,6 @@ const ChangePasswordStore = types
         self.isStatusLoading = false
         self.passwordStatus = resData.msg.data.status
       } catch (error) {
-        console.log("error", error)
         self.isStatusLoading = false
         self.snackbars.put({
           id: screenId,
@@ -68,7 +67,6 @@ const ChangePasswordStore = types
           'branch_fingerprint_id': 'fdkfhdkfdkhfkdhfdhfkdf',
         }
         const data = yield Api.changePassword(reqParams)
-        console.log("Data in success", data)
         self.isLoading = false
         self.ispasswordUpdated = true
         self.snackbars.put({

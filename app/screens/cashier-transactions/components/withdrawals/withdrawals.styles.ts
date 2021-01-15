@@ -41,7 +41,8 @@ export const styles = StyleSheet.create({
   CardContainer: {
     paddingVertical: 12,
     marginHorizontal: 15,
-    marginTop: 17
+    marginTop: 7,
+    marginBottom: 10
   } as ViewStyle,
 
   LeftText: {

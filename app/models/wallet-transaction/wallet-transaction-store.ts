@@ -99,7 +99,7 @@ const WalletTransactionModel = types
           self.bonusTransactions.push(...updatedTrans)
         }
       }
-      // console.log("updated data: ", self.transactions)
+      // console.log("updated data: ", self.depositTransactions)
     }
 
     const updateTotalPages = (totalPages) => {
