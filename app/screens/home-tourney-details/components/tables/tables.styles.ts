@@ -8,6 +8,7 @@ export const styles = StyleSheet.create({
 
   FlatListContentContainer: {
     paddingBottom: 20,
+    flexGrow: 1
   } as ViewStyle,
 
   ItemContainer: {
@@ -126,6 +127,7 @@ export const styles = StyleSheet.create({
 
   EmptyList: {
     flex: 1,
-    alignItems: 'center'
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 })

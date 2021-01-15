@@ -54,6 +54,7 @@
     "expo-blur": "~8.2.0",
     "expo-constants": "~9.2.0",
     "expo-device": "~2.3.0",
+    "expo-haptics": "~8.3.0",
     "expo-image-picker": "~9.1.0",
     "expo-keep-awake": "~8.3.0",
     "expo-localization": "~9.0.0",
@@ -113,8 +114,7 @@
     "sfs2x-api": "^1.7.17-a",
     "socket.io-client": "^2.3.0",
     "validate.js": "0.13.1",
-    "webdriverio": "^6.10.5",
-    "expo-haptics": "~8.3.0"
+    "webdriverio": "^6.10.5"
   },
   "devDependencies": {
     "@babel/core": "^7.8.6",

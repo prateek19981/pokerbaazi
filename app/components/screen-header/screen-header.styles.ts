@@ -28,8 +28,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   IconBack: {
-    height: 40,
-    width: 40,
+    height: 32,
+    width: 32,
   } as ViewStyle,
 
   IconAvatar: {

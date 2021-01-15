@@ -30,6 +30,7 @@ export const styles = StyleSheet.create({
   },
   IconMore: {
     marginLeft: 0,
+    marginTop: -2
   },
 
   // ------------ modal-styles ----------- //
