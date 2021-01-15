@@ -33,7 +33,7 @@ const MAX_RETRY = 2
 interface Options {
   transformRequest?: Function,
   transformResponse?: Function,
-  baseURL?: Function,
+  baseURL?: string,
 }
 
 class ApiService {

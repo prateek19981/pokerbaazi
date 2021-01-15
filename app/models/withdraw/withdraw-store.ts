@@ -126,7 +126,6 @@ const WithDrawStore = types
      * make post withdraw check account-api-invokes call
      */
     const postWithdrawAmount = flow(function* (screenId: string) {
-      /* eslint-disable */
       const payload = {
         'amount': self.intAmount,
         'type': 'cash',
@@ -157,9 +156,9 @@ const WithDrawStore = types
         // showDialog(screenId, DIALOG_STATE.FAILURE, 'Header', 'Here is some temporary message.')
         if (error.code === 422046) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountInsufficientFailed' })
-        } else if(error.code === 422050){
+        } else if (error.code === 422050) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountAtleastFailed' })
-        } else if(error.code === 422047) {
+        } else if (error.code === 422047) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawKycIncomplete' })
         } else {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountFailed' })

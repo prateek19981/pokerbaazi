@@ -4,7 +4,8 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     paddingHorizontal: 15,
-    paddingTop: 15
+    paddingTop: 15,
+    flex: 1
   } as ViewStyle,
 
   CircularProgressContainer: {
