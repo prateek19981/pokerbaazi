@@ -162,7 +162,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
             <View style={{
               flexDirection: 'row',
               justifyContent: 'center',
-            }}><Text style={[styles.ContactText, { color: colors.palette.grey9E }]}>Note: To fill your address
+            }}><Text style={[styles.ContactText, { color: colors.palette.grey9E, fontFamily: fonts.regular }]}>Note: To fill your address
               information, </Text>
               <Text style={styles.ContactText}>verify your KYC</Text></View>
           </TouchableOpacity>}

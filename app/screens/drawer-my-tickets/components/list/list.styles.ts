@@ -8,7 +8,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   List: {
-    flexGrow: 1
+    flexGrow: 1,
+    paddingBottom: 15
   } as ViewStyle,
 
   EmptyListComponent: {

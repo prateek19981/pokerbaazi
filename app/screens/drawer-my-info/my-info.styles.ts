@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 15,
     color: colors.palette.redD5,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.bold,
   } as TextStyle,
 
   NoteText: {
@@ -123,7 +123,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.palette.black131,
     fontFamily: fonts.regular,
-    marginBottom: 7
+    marginBottom: 7,
   } as TextStyle,
 
   TopMargin: {
@@ -136,6 +136,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 14,
     marginLeft: 5,
+    marginRight: 2,
     color: colors.palette.blackA64
   } as TextStyle,
 

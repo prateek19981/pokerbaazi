@@ -110,7 +110,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
     },
     {
       symbol: '0-9',
-      header: 'Number',
+      header: 'Numbers',
       regexType: AT_LEAST_ONE_NUMBER_REGEX,
       flag: false,
     },
