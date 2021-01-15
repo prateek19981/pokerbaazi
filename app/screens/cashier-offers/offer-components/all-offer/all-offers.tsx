@@ -24,14 +24,16 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   const navigation = useNavigation()
   const rootStore = useStores()
   const isFocused = useIsFocused()
+  const [active, setActive] = useState(false)
   const { updateAppliedDepositCode, appliedDepositCode } = rootStore.PaymentStore
-  const { getPromoCodes, promoCards, isPromoCodesLoading } = rootStore.PromoCardStore
+  const { getPromoCodes, allPromoCards, isPromoCodesLoading } = rootStore.PromoCardStore
   // const [applied, isapplied] = useState<boolean>(false)
 
   useEffect(() => {
-    if (isFocused) {
+    if (!active && isFocused) {
       // afterCreate()
       getPromoCodes('All Offers', 'other_offers')
+      setActive(true)
     }
   }, [isFocused])
   // console.log('offers data', promoCards)
@@ -131,7 +133,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
     <View style={styles.Container} >
       {isPromoCodesLoading ? (
         <LoadProgress visible={true}/>
-      ) : promoCards.length ? (
+      ) : allPromoCards.length ? (
         <FlatList
           // data={tableList.slice()}
           onRefresh={() => {
@@ -139,7 +141,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
           }
           }
           refreshing={isPromoCodesLoading}
-          data={promoCards}
+          data={allPromoCards}
           renderItem={({ item, index }) => renderItem(item, index)}
           keyExtractor={(item, index) => String(index)}
           contentContainerStyle={styles.FlatListContentContainer}

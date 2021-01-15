@@ -14,6 +14,7 @@ const PromoCardStore = types
     currentPage: types.number,
     numberOfPages: types.number,
     promoCards: types.array(PromoCard),
+    allPromoCards: types.array(PromoCard),
     snackbars: types.map(SnackbarModel),
   })
   .volatile(() => ({
@@ -22,7 +23,7 @@ const PromoCardStore = types
   }))
   .actions((self) => {
 
-    const updatePromoCards = (promoCardsData) => {
+    const updatePromoCards = (promoCardsData, codeType) => {
       // console.log(promoCardsData)
       const data = { ...promoCardsData }
       delete data.status
@@ -35,7 +36,13 @@ const PromoCardStore = types
       const newData: any = Object.keys(data).map(key => {
         return PromoCard.create(data[key])
       })
-      self.promoCards = newData
+      if (codeType === 'my_offers') {
+        self.promoCards = newData
+
+      } else {
+        self.allPromoCards = newData
+
+      }
     }
 
     /**
@@ -54,7 +61,8 @@ const PromoCardStore = types
         self.isPromoCodesLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const data = yield Api.getPromoCards(payload)
-        updatePromoCards(data.msg)
+        // updatePromoCards(data.msg)
+        updatePromoCards(data.msg, codeType)
         self.isPromoCodesLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
       } catch (error) {

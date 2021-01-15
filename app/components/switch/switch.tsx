@@ -3,8 +3,7 @@ import { SwitchProps } from '../switch/switch.props'
 import { TouchableOpacity, Vibration, View } from 'react-native'
 import { colors } from '@theme'
 import { styles } from './switch.styles'
-import * as Haptics from 'expo-haptics';
-
+import * as Haptics from 'expo-haptics'
 
 const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   const {
