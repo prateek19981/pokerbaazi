@@ -15,15 +15,12 @@ export class GameLogout implements BaseApiHandler {
     const response = await ApiService.getInstance().post(
       `${API_PATH.GAME_LOGOUT}`,
       {},
-      config.API_BASE_URL,
-      this.transformResponse,
-      (data, headers) => this.transformRequest(data, headers),
+      {
+        baseURL: config.API_BASE_URL,
+        transformRequest: this.transformRequest,
+      },
     )
     return { kind: response.kind, msg: response.data }
-  }
-
-  transformResponse = (res) => {
-    return res
   }
 
   transformRequest = (data, headers) => {

@@ -18,9 +18,11 @@ export class GameLogin implements BaseApiHandler {
     const response = await ApiService.getInstance().post(
       `${API_PATH.GET_LOGIN_TOKEN}`,
       payload,
-      config.API_BASE_URL,
-      this.transformResponse,
-      (data, headers) => this.transformRequest(data, headers),
+      {
+        baseURL: config.API_BASE_URL,
+        transformResponse: this.transformResponse,
+        transformRequest: this.transformRequest
+      },
     )
     return { kind: response.kind, msg: response.data }
   }
