@@ -21,7 +21,6 @@ export const useGameModals = function(table, state) {
   const navigation = useNavigation()
 
   const {
-    userInGame,
     userTurnOptions,
     userAdvanceTurnOptions,
     currentBetAmount,
@@ -53,7 +52,8 @@ export const useGameModals = function(table, state) {
     isTopUpSuccess,
     userSeated,
     userSeats,
-    userSeatId
+    userSeatId,
+    userInGame,
   } = table || { }
 
   const isTopupVisible = store.PokerTables.showTopup.isVisible

@@ -23,7 +23,7 @@ import {
 } from 'react-native-reanimated'
 
 export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props => {
-  const { state, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props
+  const { navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props
   const store = useStores()
 
   const tabsRef = useRef(null)

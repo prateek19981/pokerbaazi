@@ -117,7 +117,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  SliderContentContainer: {},
   SmallText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
@@ -130,24 +129,23 @@ export const styles = StyleSheet.create({
     width: 180,
     marginBottom: 8,
     marginTop: 5,
-    backgroundColor: colors.palette.black38,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  themeImage: {
-    width: '100%',
-    height: '100%'
+  ThemeImage: {
+    height: '100%',
   },
-  cardBackPreviewImage: {
+  CardBackPreviewImage: {
     resizeMode: 'contain',
     width: 45,
     height: 56,
     marginBottom: 3
   },
-  cardPreviewImage: {
-    resizeMode: 'contain',
+  CardPreviewImage: {
+    resizeMode: 'cover',
     width: 45,
     height: 65,
+    marginHorizontal: 5
   },
   TabContainer: {
     flexDirection: 'row',
@@ -168,7 +166,8 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
     borderRadius: 2,
     width: 65,
-
+    justifyContent: 'center',
+    alignItems: 'center'
   },
   ThemeBorderBlue: {
     borderWidth: 1.5,
@@ -186,7 +185,7 @@ export const styles = StyleSheet.create({
   ThemesItems: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.black,
+    // backgroundColor: colors.palette.black,
     paddingHorizontal: 9,
   },
   ThemesLabel: {
@@ -195,8 +194,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   },
   ThemesSmallImageContainer: {
-    backgroundColor: colors.palette.black38,
-    height: 80,
+    // backgroundColor: colors.palette.black38,
+    height: 75,
     justifyContent: 'center',
   },
   Title: {
@@ -281,10 +280,9 @@ export const styles = StyleSheet.create({
   },
 
   SmallTableImg: {
-    alignSelf: 'center',
-    height: '100%',
+    height: 75,
     width: '100%',
-    resizeMode: 'contain'
+    resizeMode: 'contain',
   },
 
   TabComponentContainer: { alignItems: 'center' },
@@ -292,4 +290,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     display: 'none'
   },
+
+  H65: {
+    height: 65
+  }
 })

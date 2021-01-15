@@ -1,10 +1,15 @@
-const back = require('./back.png')
-
 export interface CardMap {
   [key: string]: any
 }
 
-export const cardBack: CardMap = { back }
+export const cardBack: CardMap = {
+
+  classic: require('./back/back-1.png'),
+  bigFoot: require('./back/back-2.png'),
+  fourColor: require('./back/back-3.png'),
+  fullColor: require('./back/back-4.png'),
+
+}
 
 export const lineIcons: CardMap = {
 
@@ -231,6 +236,7 @@ export const lineIcons: CardMap = {
 }
 
 export const tabIcons: CardMap = {
+
   '2C': require('./tab/2C.png'),
   '3C': require('./tab/3C.png'),
   '4C': require('./tab/4C.png'),
@@ -283,20 +289,7 @@ export const tabIcons: CardMap = {
   'JS': require('./tab/JS.png'),
   'KS': require('./tab/KS.png'),
   'QS': require('./tab/QS.png'),
-}
 
-export const tableImage: CardMap = {
-  'TI1': require('./table-image/table-image-1.png'),
-  'TI2': require('./table-image/table-image-2.png'),
-  'TI3': require('./table-image/table-image-3.png'),
-  'TI4': require('./table-image/table-image-4.png'),
-}
-
-export const cardBackImages: CardMap = {
-  'CB1': require('./card-back-1.png'),
-  'CB2': require('./card-back-2.png'),
-  'CB3': require('./card-back-3.png'),
-  'CB4': require('./card-back-4.png'),
 }
 
 export const cardDecks = {

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useCallback, useRef } from 'react'
-import { Image, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { useStores } from '@models'
@@ -7,15 +7,14 @@ import { colors, Icon } from '@theme'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 import { PokerTableViewProps } from './poker-table-view.props'
-import { tableImage } from '../../components/icon-card/assets/index'
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
+import { useGameState } from './import/use-game-state'
 import { isAlive } from 'mobx-state-tree'
 import { Device } from '@utils'
-import { useGameState } from './import/use-game-state'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -31,7 +30,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, points)
   const events = useGameEvents(table, state, points, blocks)
   const tests = useGameTests(table, points, modals)
-  const deskTheme = useRef<Image>(null)
+
+  const deskRef = useRef<Image>(null)
+  const backgroundRef = useRef<Image>(null)
 
   const handleHandHistory = useCallback(() => {
     store.PokerTables.setShowHandHistory(true)
@@ -82,15 +83,21 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         return
       }
 
-      if (table.isEventQueueEnabled && table.isReady && !table.isActive && !store.PokerTables.isTableExitInProgress && !store.PokerTables.isJoinSimilarInProgress) {
+      if (
+        table.isEventQueueEnabled &&
+        table.isReady &&
+        !table.isActive &&
+        !store.PokerTables.isTableExitInProgress &&
+        !store.PokerTables.isJoinSimilarInProgress
+      ) {
         table.eventQueueManager.executeEventQueue(true)
       }
 
-      if ((
+      if (
         !table.isReady ||
         (table.isEventQueueEnabled &&
         (!table.isActive || !table.blocksVisible || store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress))
-      )) {
+      ) {
         // console.log(`RoomId: ${table.roomId} - ${event} - QUEUE`, table.isReady, table.isActive)
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
@@ -110,27 +117,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   }, [table.c])
 
-  const setDeskTheme = useRef((theme) => {
-    // set the table theme as per the user preference
-    if (Device.isIOS) {
-      deskTheme.current.setNativeProps({ source: [Image.resolveAssetSource(theme)] })
-    } else {
-      deskTheme.current.setNativeProps({ src: [Image.resolveAssetSource(theme)] })
-    }
-  }).current
-
-  const setThemes = () => {
-    if (store.PokerTables.pokerTableSettings.currentTheme) {
-      const { backgroundType, frontCardType } = store.PokerTables.pokerTableSettings.currentTheme
-      setDeskTheme(images.Desk[backgroundType])
-      blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType)
-      blocks.dealCards.current && blocks.dealCards.current.updateCards(frontCardType)
-    }
-  }
-
   useEffect(() => {
     console.log(Date.now(), 'PokerTableView - MOUNT')
-    setThemes()
     return async () => {
 
       console.log(Date.now(), 'PokerTableView - UNMOUNT')
@@ -156,6 +144,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
       // live reloads. Therefore, invalidating socket connection.
       // table.c.disconnect()
+
+      // Resetting state from custom state management
+      state.reset()
 
     }
 
@@ -260,7 +251,21 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   useEffect(() => {
     const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
     if (currentTheme) {
-      setThemes()
+      const { backgroundType, frontCardType, backCardType } = currentTheme
+
+      const key = Device.isIOS ? 'source' : 'src'
+
+      // Updating Desk image
+      const deskSource = Image.resolveAssetSource(images.Desk[backgroundType])
+      deskRef.current.setNativeProps({ [key]: [deskSource] })
+
+      // Updating Background image
+      const backgroundSource = Image.resolveAssetSource(images.Background[backgroundType])
+      backgroundRef.current.setNativeProps({ [key]: [backgroundSource] })
+
+      // Updating table and deal cards front and back
+      blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)
+      blocks.dealCards.current && blocks.dealCards.current.updateCards(frontCardType, backCardType)
     }
   }, [store.PokerTables.pokerTableSettings.currentTheme])
 
@@ -271,13 +276,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [store.PokerTables.isShowHandStrengthSelected])
 
   return (
-    <View style={styles.Container}>
+    <ImageBackground
+      imageRef={(ref) => { backgroundRef.current = ref }}
+      source={images.Background['classic']}
+      style={styles.Container}
+    >
       <View style={styles.TableContainer}>
         <Image
-          style={styles.TableBackground}
+          ref={deskRef}
           source={images.Desk['classic']}
+          style={styles.TableBackground}
           fadeDuration={0}
-          ref={deskTheme}
           resizeMode={'contain'}
         />
         {blocks.renderBlocks()}
@@ -290,7 +299,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         {tests.renderButtons()}
       </View>
       {modals.renderModals()}
-    </View>
+    </ImageBackground>
   )
 
 })

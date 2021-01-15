@@ -378,11 +378,17 @@ const pokerTableGameState = (self) => ({
   /** @param gameTourneyStakeDetails: {PokerTableTourneyStakeModel} */
   gameTourneyStakeDetails: [],
 
+  /** @param userInGame: {types.boolean} */
+  userInGame: null,
+
   /** @param userSeated: {types.boolean} */
   userSeated: false,
 
   /** @param userSeatId: {types.integer} */
   userSeatId: null,
+
+  /** @param turnSeatId: {types.integer} */
+  turnSeatId: null,
 
   /** @param userStake: {types.number} */
   userStake: 0,
@@ -691,7 +697,7 @@ const pokerTableUpdateModal = (self) => ({
   //   }
   // }),
 
-  postBlind: flow(function*(gamePostBlind) {
+  postBlind: flow(function*(gamePostBlind: boolean) {
     yield self.c.setWaitForBigBlindState(gamePostBlind, self.userSeatId)
     yield self.c.setWaitForBigBlindTurn(gamePostBlind)
   }),

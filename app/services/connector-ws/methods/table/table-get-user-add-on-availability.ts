@@ -13,7 +13,7 @@ function processAddOnAvailability(this: TableConnector, response: any) {
     addOnChips: this.parseFloat(source.chipsToBeAdded),
   }
 
-  gameState.gameAddOn = !this.parseBool(source.addonLoad)
+  // gameState.gameAddOn = !this.parseBool(source.addonLoad)
   gameState.showAddOn = true
 
   gameState.timestamp = source.timestamp

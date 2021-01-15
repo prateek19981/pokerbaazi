@@ -92,8 +92,8 @@ export const useGameEvents = (table, state, points, blocks) => {
 
       blocks.playerBadge.current.init(null, seats)
       blocks.playerImage.current.init(null, seats)
-      blocks.openCards.current.open(null, params.openCards, theme.frontCardType)
-      blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType)
+      blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
+      blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
       blocks.moveChips.current.updateTotalPotAmount(totalPotAmount)
       blocks.moveChips.current.updatePotsAmounts(null, pots)
       blocks.moveChips.current.betChips(null, userChips)
@@ -279,12 +279,12 @@ export const useGameEvents = (table, state, points, blocks) => {
     }
 
     else if (type === 'table-deal-cards-open-cards') {
-      blocks.dealCards.current.openCards(time, params.userCards, table.userSeatId, theme.frontCardType)
+      blocks.dealCards.current.openCards(time, params.userCards, table.userSeatId, theme.frontCardType, theme.backCardType)
     }
 
     else if (type === 'table-deal-cards-deal-cards') {
       play('cardsDeal').then(() => {})
-      blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId, theme.frontCardType)
+      blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId, theme.frontCardType, theme.backCardType)
     }
 
     else if (type === 'table-deal-cards-remove-cards') {
@@ -303,7 +303,7 @@ export const useGameEvents = (table, state, points, blocks) => {
       else if (numberOfCards === 4) play('turn').then(() => {})
       else play('flop').then(() => {})
 
-      blocks.openCards.current.open(time, params.openCards, theme.frontCardType)
+      blocks.openCards.current.open(time, params.openCards, theme.frontCardType, theme.backCardType)
 
     }
 

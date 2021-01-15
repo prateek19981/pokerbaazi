@@ -211,17 +211,26 @@ function CardRiver({
     }
   }, [_animatedValue, perspective, sideWidth.large, sideWidth.small, translateZValue])
 
-  const refs = useRef([]).current
+  const frontCardRefs = useRef([]).current
+  const backCardRefs = useRef([]).current
 
-  const setIcon = useCallback((icon: string, deckType?: string) => {
-    refs.forEach((ref) => {
-      ref.setIcon(icon, deckType)
+  const setIcon = useCallback((icon: string, frontDeckType?: string, backDeckType?: string) => {
+    frontCardRefs.forEach((ref) => {
+      ref.setIcon(icon, frontDeckType)
+    })
+
+    backCardRefs.forEach((ref) => {
+      ref.setIcon('CB', backDeckType)
     })
   }, [])
 
-  const setDeckType = useCallback((deckType: string) => {
-    refs.forEach((ref) => {
-      ref.setDeckType(deckType)
+  const setDeckType = useCallback((frontDeckType: string, backDeckType: string) => {
+    frontCardRefs.forEach((ref) => {
+      ref.setDeckType(frontDeckType)
+    })
+
+    backCardRefs.forEach((ref) => {
+      ref.setDeckType(backDeckType)
     })
   }, [])
 
@@ -251,6 +260,7 @@ function CardRiver({
         ]}>
 
         <IconCard
+          ref={(ref) => { backCardRefs[0] = ref }}
           style={size}
         />
 
@@ -271,7 +281,7 @@ function CardRiver({
         ]}>
         <IconCard
           style={size}
-          ref={(ref) => { refs[0] = ref }}
+          ref={(ref) => { frontCardRefs[0] = ref }}
           {...props}
         />
 
@@ -290,7 +300,10 @@ function CardRiver({
           { ...size, width: sideWidth.small },
           { transform: backSmallTransform },
         ]}>
-        <IconCard style={size} />
+        <IconCard
+          ref={(ref) => { backCardRefs[1] = ref }}
+          style={size}
+        />
         <ShadowInside
           {...size}
           width={sideWidth.small * 2}
@@ -307,7 +320,7 @@ function CardRiver({
           { transform: faceSmallTransform },
         ]}>
         <IconCard
-          ref={(ref) => { refs[1] = ref }}
+          ref={(ref) => { frontCardRefs[1] = ref }}
           style={size}
           {...props}
         />
