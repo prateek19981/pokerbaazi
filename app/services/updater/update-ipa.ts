@@ -41,9 +41,7 @@ export class UpdaterIpa {
     const response = await fetch(url)
     const remotePackage: AppStoreVersion = await response.json()
 
-    if (
-      !remotePackage || !satisfies(RNUpdateAPK.versionName, remotePackage.version)
-    ) {
+    if (!remotePackage || satisfies(RNUpdateAPK.versionName, remotePackage.version)) {
       return null
     }
 
