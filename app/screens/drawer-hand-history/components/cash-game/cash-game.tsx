@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
 import { CardView, LoadProgress, useToaster } from '@components'
@@ -24,6 +24,7 @@ interface CashGameHandHistoryProps {}
 const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
 export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) => {
+  const [isPullToRefresh, setIsPullToRefresh] = useState(false)
   const isFocused = useIsFocused()
   const rootStore = useStores()
   const {
@@ -51,6 +52,12 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
     }
   }, [isFocused])
 
+  useEffect(() => {
+    if (isPullToRefresh) {
+      setIsPullToRefresh(isTableHistoryLoading[GAME_TYPES.CASH])
+    }
+  }, [isTableHistoryLoading[GAME_TYPES.CASH]])
+
   const renderItem = useCallback(({ item, index }) => {
     return <CashGameItem {...item} setSelectedInternalRef={setSelectedInternalRef}/>
   }, [])
@@ -62,9 +69,15 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
     }
   }
 
+  const onPullToRefresh = () => {
+    setIsPullToRefresh(true)
+    resetOffset(GAME_TYPES.CASH)
+    getTableHistory(ScreenID, GAME_TYPES.CASH)
+  }
+
   return (
     <View style={styles.FullFlex}>
-      {isTableHistoryLoading[GAME_TYPES.CASH] ? (
+      {(isTableHistoryLoading[GAME_TYPES.CASH] && !isPullToRefresh) ? (
         <LoadProgress visible={true}/>
       ) : (
         <>
@@ -73,6 +86,8 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
             data={cashGameTableHistoryList}
             renderItem={renderItem}
             keyExtractor={(item, index) => `${index}`}
+            refreshing={isPullToRefresh}
+            onRefresh={onPullToRefresh}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.1}
             ListFooterComponent={

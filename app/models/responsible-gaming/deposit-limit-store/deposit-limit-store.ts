@@ -34,6 +34,7 @@ const DepositLimitStore = types
     editStore: depositStore,
     errors: errors,
     updatedDate: types.string,
+    isWinningPlayer: types.boolean,
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
   })
@@ -109,7 +110,8 @@ const DepositLimitStore = types
       try {
         const response = yield Api.getDespositLimitData()
         const { msg } = response
-        const { updatedDate } = msg
+        const { updatedDate, isWinningPlayer } = msg
+        self.isWinningPlayer = isWinningPlayer
         updateUpdatedDate(updatedDate)
         updateOriginalStore(msg)
         updateEditStore(msg)
@@ -123,18 +125,18 @@ const DepositLimitStore = types
 
     const postDepositLimitData = flow(function* (screenId: string) {
       const editStore = self.editStore
+      const updatedData = {
+        'transaction_amt_limit': parseInt(editStore.limitPerTransaction.depositLimitAmount),
+        'daily_amt_limit': parseInt(editStore.limitPerDay.depositLimitAmount),
+        'daily_no_of_trans': parseInt(editStore.limitPerDay.numberOfTransactions),
+        'weekly_amt_limit': parseInt(editStore.limitPerWeek.depositLimitAmount),
+        'weekly_no_of_trans': parseInt(editStore.limitPerWeek.numberOfTransactions),
+        'monthly_amt_limit': parseInt(editStore.limitPerMonth.depositLimitAmount),
+        'monthly_no_of_trans': parseInt(editStore.limitPerMonth.numberOfTransactions),
+      }
       const payload = self.isDecreaseLimitMode
-        ? {
-          'transaction_amt_limit': parseInt(editStore.limitPerTransaction.depositLimitAmount),
-          'daily_amt_limit': parseInt(editStore.limitPerDay.depositLimitAmount),
-          'daily_no_of_trans': parseInt(editStore.limitPerDay.numberOfTransactions),
-          'weekly_amt_limit': parseInt(editStore.limitPerWeek.depositLimitAmount),
-          'weekly_no_of_trans': parseInt(editStore.limitPerWeek.numberOfTransactions),
-          'monthly_amt_limit': parseInt(editStore.limitPerMonth.depositLimitAmount),
-          'monthly_no_of_trans': parseInt(editStore.limitPerMonth.numberOfTransactions),
-          'operation_type': 'decrease',
-        }
-        : { 'operation_type': 'increase' }
+        ? { 'operation_type': 'decrease', ...updatedData }
+        : self.isWinningPlayer ? { 'operation_type': 'increase', ...updatedData } : { 'operation_type': 'increase' }
       self.isPostDepositLimitDataLoading = true
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
@@ -180,43 +182,85 @@ const DepositLimitStore = types
       const WEEK_LOWER_THAN_PER_DAY = 'weekLowerthanPerDay'
       const MONTH_LOWER_THAN_WEEK = 'monthLowerthanWeek'
       const minValue = 0
-      const NUMBER_OF_DAY_IN_WEEK = 5
-      const NUMBER_OF_WEEK_IN_MONTH = 4
+      const maxValue = 500000
+      const NUMBER_OF_DAY_IN_WEEK = 4
+      const NUMBER_OF_WEEK_IN_MONTH = 3
       const parsedValue = value
       const newValue = parsedValue ? parseInt(parsedValue) : minValue
       updateActiveField(name, id)
-      switch (id) {
-        case LIMIT_PER_TRANSACTION:
-          if (newValue <= originalLimitPerTransaction[name] && newValue >= minValue) {
-            limitPerTransaction[name] = newValue.toString()
-          }
-          break
-        case LIMIT_PER_DAY:
-          if (newValue <= originalLimitPerDay[name] && newValue >= minValue) {
-            limitPerDay[name] = newValue.toString()
-            limitPerWeek[name] = (NUMBER_OF_DAY_IN_WEEK * newValue).toString()
-            limitPerMonth[name] = (NUMBER_OF_DAY_IN_WEEK * NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
-            errors[name][DAY_LOWER_THAN_PER_TRANSACTION] = newValue < parseInt(limitPerTransaction[name])
-            errors[name][WEEK_LOWER_THAN_PER_DAY] = false
-            errors[name][MONTH_LOWER_THAN_WEEK] = false
-          }
-          break
-        case LIMIT_PER_WEEK:
-          if (newValue <= originalLimitPerWeek[name] && newValue >= minValue) {
-            limitPerWeek[name] = newValue.toString()
-            limitPerMonth[name] = (NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
-            errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < parseInt(limitPerDay[name])
-            errors[name][MONTH_LOWER_THAN_WEEK] = false
-          }
-          break
-        case LIMIT_PER_MONTH:
-          if (newValue <= originalLimitPerMonth[name] && newValue >= minValue) {
-            limitPerMonth[name] = newValue.toString()
-            errors[name][MONTH_LOWER_THAN_WEEK] = newValue < parseInt(limitPerWeek[name])
-          }
-          break
-        default:
-          break
+      if (self.isDecreaseLimitMode) {
+        switch (id) {
+          case LIMIT_PER_TRANSACTION:
+            if (newValue <= originalLimitPerTransaction[name] && newValue >= minValue) {
+              limitPerTransaction[name] = newValue.toString()
+            }
+            break
+          case LIMIT_PER_DAY:
+            if (newValue <= originalLimitPerDay[name] && newValue >= minValue) {
+              limitPerDay[name] = newValue.toString()
+              limitPerWeek[name] = (NUMBER_OF_DAY_IN_WEEK * newValue).toString()
+              limitPerMonth[name] = (NUMBER_OF_DAY_IN_WEEK * NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              errors[name][DAY_LOWER_THAN_PER_TRANSACTION] = newValue < parseInt(limitPerTransaction[name])
+              errors[name][WEEK_LOWER_THAN_PER_DAY] = false
+              errors[name][MONTH_LOWER_THAN_WEEK] = false
+            }
+            break
+          case LIMIT_PER_WEEK:
+            if (newValue <= originalLimitPerWeek[name] && newValue >= minValue) {
+              limitPerWeek[name] = newValue.toString()
+              limitPerMonth[name] = (NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < parseInt(limitPerDay[name])
+              errors[name][MONTH_LOWER_THAN_WEEK] = false
+            }
+            break
+          case LIMIT_PER_MONTH:
+            if (newValue <= originalLimitPerMonth[name] && newValue >= minValue) {
+              limitPerMonth[name] = newValue.toString()
+              errors[name][MONTH_LOWER_THAN_WEEK] = newValue < parseInt(limitPerWeek[name])
+            }
+            break
+          default:
+            break
+        }
+      } else {
+        switch (id) {
+          case LIMIT_PER_TRANSACTION:
+            if (newValue >= originalLimitPerTransaction[name] && newValue <= maxValue) {
+              limitPerTransaction[name] = newValue.toString()
+              if (newValue > limitPerDay[name]) {
+                limitPerDay[name] = newValue.toString()
+                limitPerWeek[name] = (NUMBER_OF_DAY_IN_WEEK * newValue).toString()
+                limitPerMonth[name] = (NUMBER_OF_DAY_IN_WEEK * NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              }
+            }
+            break
+          case LIMIT_PER_DAY:
+            if (newValue >= originalLimitPerDay[name] && newValue <= maxValue) {
+              limitPerDay[name] = newValue.toString()
+              limitPerWeek[name] = (NUMBER_OF_DAY_IN_WEEK * newValue).toString()
+              limitPerMonth[name] = (NUMBER_OF_DAY_IN_WEEK * NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              errors[name][DAY_LOWER_THAN_PER_TRANSACTION] = newValue < parseInt(limitPerTransaction[name])
+              errors[name][WEEK_LOWER_THAN_PER_DAY] = false
+              errors[name][MONTH_LOWER_THAN_WEEK] = false
+            }
+            break
+          case LIMIT_PER_WEEK:
+            if (newValue >= originalLimitPerWeek[name] && newValue <= maxValue) {
+              limitPerWeek[name] = newValue.toString()
+              limitPerMonth[name] = (NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < parseInt(limitPerDay[name])
+              errors[name][MONTH_LOWER_THAN_WEEK] = false
+            }
+            break
+          case LIMIT_PER_MONTH:
+            if (newValue >= originalLimitPerMonth[name] && newValue <= maxValue) {
+              limitPerMonth[name] = newValue.toString()
+              errors[name][MONTH_LOWER_THAN_WEEK] = newValue < parseInt(limitPerWeek[name])
+            }
+            break
+          default:
+            break
+        }
       }
     }
 

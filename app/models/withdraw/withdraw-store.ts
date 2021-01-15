@@ -17,6 +17,7 @@ const WithDrawStore = types
     isKYCDialogOpen: false,
     isTDSDialogOpen: false,
     isOTPDialogOpen: {},
+    isOtpRequesting: {},
     isWithdrawAmoutLoading: false,
     isPostWithdrawAmoutLoading: false,
     intAmount: 0,
@@ -37,6 +38,10 @@ const WithDrawStore = types
 
     const toggleOTPDialog = (screenId: string, status = false): void => {
       self.isOTPDialogOpen = { ...self.isOTPDialogOpen, [screenId]: status }
+    }
+
+    const otpRequestStatus = (screenId: string, status = false): void => {
+      self.isOtpRequesting = { ...self.isOtpRequesting, [screenId]: status }
     }
 
     const toggleWithdrawDoneStatus = (status = false): void => {
@@ -136,7 +141,8 @@ const WithDrawStore = types
         if (tdsRequired) {
           toggleTDSDialog(true)
         } else {
-          toggleOTPDialog(screenId, true)
+          otpRequestStatus(screenId, true)
+          // toggleOTPDialog(screenId, true)
         }
         self.tdsStore.updateTdsDetails(msg)
         self.amount = ''
@@ -168,9 +174,10 @@ const WithDrawStore = types
     const requestOtp = flow(function* (screenId: string) {
       try {
         self.sendingOTP = true
-        toggleOTPDialog(screenId, true)
+        otpRequestStatus(screenId, false)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const response = yield Api.sendOtp({ 'send_to': 'both' })
+        toggleOTPDialog(screenId, true)
         self.sendingOTP = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = response

@@ -74,9 +74,10 @@ const PokerBreakStore = types
       const transKey = 'message.responsibleGaming.pokerBreak'
       const updatedSelectedValue = {
         'poker_break': self.selectedOption.value,
-        'custom_date': moment(self.customDate).format('YYYY-MM-DD')
+        'custom_date': moment(new Date(self.customDate)).format('YYYY-MM-DD')
       }
       try {
+        self.isPostPokerBreakDataLoading = true
         const { msg } = yield Api.putResponsibleGamingData(updatedSelectedValue)
         const { response } = msg
         const { data } = response

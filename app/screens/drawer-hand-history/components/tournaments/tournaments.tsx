@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
 import { styles } from './tournaments.styles'
 import { CardView, LoadProgress, useToaster } from '@components'
@@ -20,6 +20,7 @@ interface TournamentHandHistoryProps {}
 const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
 export const TournamentHandHistory = observer((props: TournamentHandHistoryProps) => {
+  const [isPullToRefresh, setIsPullToRefresh] = useState(false)
   const isFocused = useIsFocused()
   const rootStore = useStores()
 
@@ -48,6 +49,12 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
     }
   }, [isFocused])
 
+  useEffect(() => {
+    if (isPullToRefresh) {
+      setIsPullToRefresh(isTableHistoryLoading[GAME_TYPES.TOURNAMENT])
+    }
+  }, [isTableHistoryLoading[GAME_TYPES.TOURNAMENT]])
+
   const renderItem = useCallback(({ item, index }) => {
     return <TournamentListItem {...item} setSelectedInternalRef={setSelectedInternalRef}/>
   }, [])
@@ -60,9 +67,15 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
     return false
   }
 
+  const onPullToRefresh = () => {
+    setIsPullToRefresh(true)
+    resetOffset(GAME_TYPES.TOURNAMENT)
+    getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
+  }
+
   return (
     <View style={styles.FullFlex}>
-      {isTableHistoryLoading[GAME_TYPES.TOURNAMENT] ? (
+      {(isTableHistoryLoading[GAME_TYPES.TOURNAMENT] && !isPullToRefresh) ? (
         <LoadProgress visible={true}/>
       ) : (
         <>
@@ -71,6 +84,8 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
             data={tournamentGameTableHistoryList}
             renderItem={renderItem}
             keyExtractor={(item, index) => `${index}`}
+            refreshing={isPullToRefresh}
+            onRefresh={onPullToRefresh}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.1}
             ListFooterComponent={

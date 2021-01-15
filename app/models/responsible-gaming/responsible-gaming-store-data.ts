@@ -47,5 +47,6 @@ export const ResponsibleGamingStoreData = {
     },
     errors: transactionLimitValidationErrors,
     updatedDate: '',
+    isWinningPlayer: false
   },
 }

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Image, Text, View } from 'react-native'
+import { Image, ScrollView, Text, View } from 'react-native'
 import { styles } from './tournaments.styles'
 import { CardView } from '@components'
 import { CircleProgress, HorizontalPropgress, StackedProgress } from '../progress/progress'
@@ -64,7 +64,7 @@ export const Tournaments = observer(() => {
   ]
 
   return (
-    <View style={styles.Container}>
+    <ScrollView style={styles.Container}>
       <CardView style={styles.CircularProgressContainer}>
         <CircleProgress
           VPIPProgressColor={colors.palette.red06}
@@ -155,6 +155,6 @@ export const Tournaments = observer(() => {
           )
         })}
       </CardView>
-    </View>
+    </ScrollView>
   )
 })

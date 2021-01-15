@@ -74,16 +74,19 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     }
   }
 
-  const expiryFormat = (text) => {
+  const setFormatedExpiry = (text) => {
     const length = text.length
-    if (length === 1 && +text > 1) {
-      return `0${text}/`
-    } else if (length === 3 && !text.includes('/')) {
-      const textArray = text.split("")
-      textArray.splice(2, 0, '/')
-      return textArray.join("")
-    } else {
-      return text
+    const [month = 0, year = 0] = text.split('/')
+    if (/^\d*$/.test(month) && /^\d*$/.test(year) && text.split('/').length <= 2) {
+      if (length === 1 && +text > 1) {
+        setExpiry(`0${text}/`)
+      } else if (length === 3 && !text.includes('/')) {
+        const textArray = text.split("")
+        textArray.splice(2, 0, '/')
+        setExpiry(textArray.join(""))
+      } else {
+        setExpiry(text)
+      }
     }
   }
 
@@ -94,8 +97,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     setErrorMsgForCardNumber('')
   }
   const handleExpiryTextChanges = (text) => {
-    text = expiryFormat(text)
-    setExpiry(text)
+    setFormatedExpiry(text)
     setErrorMsgForExpiry('')
   }
   const handleCVVChanges = (text) => {
@@ -147,10 +149,11 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
                   keyboardType={'numbers-and-punctuation'}
                   value={expiry}
                   returnKeyType={'next'}
-                  descriptiveText="MM/YY"
+                  descriptiveText="MM/YYYY"
                   isError={errorMsgForExpiry}
                   errorText={errorMsgForExpiry}
                   autoFocus={false}
+                  maxLength={7}
                   onChangeText={handleExpiryTextChanges}
                 />
               </View>
@@ -162,6 +165,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
                   value={cvv}
                   returnKeyType={'done'}
                   isError={errorMsgForCVV}
+                  secureTextEntry={true}
                   rightIcon={
                     <TouchableOpacity onPress={openCvvInfoDialog}>
                       <InfoIcon height={14} width={14}/>
