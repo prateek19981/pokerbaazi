@@ -33,7 +33,7 @@ const MAX_RETRY = 2
 interface Options {
   transformRequest?: Function,
   transformResponse?: Function,
-  baseURL?: Function,
+  baseURL?: string,
 }
 
 class ApiService {
@@ -74,6 +74,7 @@ class ApiService {
    */
   static getInstance = (firebaseIdToken = null) => {
     if (firebaseIdToken) {
+      console.log(firebaseIdToken)
       const authToken = `Bearer ${firebaseIdToken}`
       ApiService.instance = new ApiService(authToken)
     }

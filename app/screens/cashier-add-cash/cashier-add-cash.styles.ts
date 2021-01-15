@@ -189,7 +189,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyDB,
     height: 1,
     borderRadius: 2,
-    marginTop: 10,
+    marginTop: 4,
   } as ViewStyle,
 
   AddDefaultMoneyContainer: {
@@ -291,7 +291,7 @@ export const styles = StyleSheet.create({
   BetterInputContainer: {
     flex: 1,
     marginHorizontal: 0,
-    marginBottom: 5
+    marginBottom: 0,
   } as ViewStyle,
 
   CouponCodeText: {
@@ -328,11 +328,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TextInput: {
-    flex: 1,
     fontFamily: fonts.regular,
     paddingVertical: 0,
     fontSize: 22,
-    height: 30,
     paddingHorizontal: 0,
     color: colors.palette.blue04,
   } as TextStyle,

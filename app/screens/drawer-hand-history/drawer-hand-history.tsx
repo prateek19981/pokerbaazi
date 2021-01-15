@@ -29,7 +29,8 @@ export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = (pro
       <Tab.Navigator tabBar={ props => <Tabs {...props} />}>
         <Tab.Screen name={'CASH GAMES'} component={CashGameHandHistory}/>
         <Tab.Screen name={'TOURNAMENTS'} component={TournamentHandHistory}/>
-        <Tab.Screen name={'OFC'} component={OFCHandHistory}/>
+        {/* Temporarily commented untill finalization */}
+        {/* <Tab.Screen name={'OFC'} component={OFCHandHistory}/> */}
       </Tab.Navigator>
     </View>
   )

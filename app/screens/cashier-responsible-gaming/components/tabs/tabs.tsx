@@ -20,6 +20,13 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 const { multiply, Extrapolate } = Animated
 
+const getTabContentTitle = (tabName) => {
+  switch (tabName) {
+    case 'Cash Limits': return 'Cash Table Limits'
+    default: return tabName
+  }
+}
+
 export const Tabs: React.FunctionComponent<TabsProps> = ({
   state,
   descriptors,
@@ -121,7 +128,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
       </CardView>
       <View style={styles.UpperInnerContainer}>
         <View style={styles.RowCenter}>
-          <Text style={styles.HaederText}>{route}</Text>
+          <Text style={styles.HaederText}>{getTabContentTitle(route)}</Text>
           <TouchableOpacity onPress={() => openTabInfoModal(route)}>
             <Icon name={'info-icon-big'} size={14} color={colors.palette.grey90} />
           </TouchableOpacity>

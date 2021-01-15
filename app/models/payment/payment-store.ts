@@ -288,7 +288,9 @@ const PaymentStore = types
         yield getPaymentStoreData(screenId)
       } catch (error) {
         self.isDepositingCash = false
-        if (error.code === 422039) {
+        if (error.code === 422099) {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidCardsDetails' })
+        } else if (error.code === 422039) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidPaymentMethod' })
         } else if (error.code === 422038) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidPaymentGateway' })

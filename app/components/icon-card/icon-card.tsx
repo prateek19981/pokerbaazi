@@ -9,16 +9,17 @@ import { cardBack, cardDecks } from './assets/index'
 const getIcon = (deck: string, type: string, card: string) => {
   const isTabDeck = deck === 'tab'
   const iconDeck = isTabDeck ? cardDecks[deck] : cardDecks[deck][type]
-  return iconDeck[card] || cardBack.back
+  return iconDeck[card] || cardBack[type]
 }
 
 export const IconCard = forwardRef((props: IconCardProps, ref) => {
   const { animated, supportHighlight, supportDim, deck = 'line', deckType = 'classic', card, style } = props
 
-  const imageRef = useRef(null)
-  const imageContainerRef = useRef(null)
   const Icon = getIcon(deck, deckType, card)
   const Tag = animated ? Animated.View : View
+
+  const imageRef = useRef(null)
+  const imageContainerRef = useRef(null)
 
   const dim = useRef(new Animated.Value(0)).current
   const highlight = useRef(new Animated.Value(0)).current

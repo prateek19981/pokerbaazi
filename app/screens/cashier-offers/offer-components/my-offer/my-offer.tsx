@@ -25,14 +25,17 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   const navigation = useNavigation()
   const rootStore = useStores()
   const isFocused = useIsFocused()
+  const [active, setActive] = useState(false)
   const { getPromoCodes, promoCards, isPromoCodesLoading } = rootStore.PromoCardStore
   const { updateAppliedDepositCode, appliedDepositCode } = rootStore.PaymentStore
   const promoData = promoCards.map((item) => item)
   const [isFetching, setIsFetching] = useState(false)
+
   useEffect(() => {
-    if (isFocused) {
+    if (!active && isFocused) {
       // reset()
       getPromoCodes('My Offers', 'my_offers', true)
+      setActive(true)
     }
   }, [isFocused])
 

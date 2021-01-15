@@ -4,6 +4,7 @@ import { Animated, Easing, Image, ScrollView, Text, TouchableOpacity, View, Refr
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
+import StarIcon from './assets/star-icon.svg'
 
 import { CardView, InfoButton, LoadProgress, useToaster } from '../../components'
 
@@ -297,11 +298,11 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     )
   }
 
-  const balancesField = ({ title, infoButtonText, value, isRealMoney, onInfoIconPress, onFieldAction, isGreyedOutAction = false }) => {
+  const balancesField = ({ title, infoButtonText, value, isRealMoney, onInfoIconPress, onFieldAction, isGreyedOutAction = false, IconSvg = undefined }) => {
     return (
       <View style={styles.BalnceFieldWrapper}>
         <View style={styles.LeftColumn}>
-          <Image style={styles.ChipIcon} source={chip} />
+          {IconSvg ? <IconSvg style={styles.ChipIcon}/> : <Image style={styles.ChipIcon} source={chip} />}
           <Text style={styles.ContentText}>{title}</Text>
           <TouchableOpacity onPress={onInfoIconPress}>
             <Image style={styles.InfoIcon} source={info} />
@@ -340,7 +341,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
             value: CashierStore.rewardPoints,
             isRealMoney: false,
             onInfoIconPress: openRewardPointsModal,
-            onFieldAction: () => {}
+            onFieldAction: () => {},
+            isGreyedOutAction: true,
+            IconSvg: StarIcon
           })}
           {balancesField({
             title: "Locked Amount",

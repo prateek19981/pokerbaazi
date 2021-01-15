@@ -230,12 +230,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         <LoadProgress visible={true}/>
       ) : (
         <>
+          {isDepositingCash && (
+            <View style={styles.AbsoluteCenter}>
+              <LoadProgress visible={true}/>
+            </View>
+          )}
           <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-            {isDepositingCash && (
-              <View style={styles.AbsoluteCenter}>
-                <LoadProgress visible={true}/>
-              </View>
-            )}
             <View style={styles.AddAmountContainer}>
               <Text style={styles.AddAmountText}>Amount to be added</Text>
               <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
@@ -402,7 +402,7 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
       { opacity: animatedValue },
     ]}>
       <View style={styles.CVVTextContainer}>
-        <TextInput maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
+        <TextInput secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
       </View>
       <TouchableOpacity onPress={onPay} style={styles.PayButton}>
         <Text style={styles.PayButtonText}>PAY</Text>

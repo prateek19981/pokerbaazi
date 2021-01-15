@@ -20,6 +20,26 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
+
+  RupeePrefixStaticText: {
+    lineHeight: 30,
+    color: colors.palette.blue04,
+    fontSize: 22,
+  } as TextStyle,
+
+  PlaceholderText: {
+    fontSize: 22,
+    fontFamily: fonts.regular,
+    position: 'absolute',
+    alignSelf: 'center',
+    left: 0,
+  } as TextStyle,
+
+  BetterInputContainer: {
+    marginHorizontal: 0,
+    marginBottom: 0,
+  } as ViewStyle,
+
   ContentContainer: {
     paddingTop: 25,
     paddingBottom: 62,
@@ -54,8 +74,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.blue67,
     fontFamily: fonts.regular,
     fontSize: 22,
-    lineHeight: 31,
-    paddingBottom: 8
   } as TextStyle,
   WithdrawalInputBoxContainer: {
     height: 42,
@@ -204,7 +222,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyDB,
     height: 1,
     borderRadius: 2,
-    marginTop: 10,
-    marginBottom: 19,
+    marginVertical: 4
   } as ViewStyle,
 })

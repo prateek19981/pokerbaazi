@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
 import { CardProps } from './card.props'
 import { IconCard } from '@components'
@@ -69,17 +69,35 @@ function CardTurn({
     }
   }, [_animatedValue, perspective, size.width, translateZValue])
 
+  const backCardRef = useRef(null)
+  const frontCardRef = useRef(null)
+
+  const setIcon = useCallback((icon: string, frontDeckType?: string, backDeckType?: string) => {
+    frontCardRef.current.setIcon(icon, frontDeckType)
+    backCardRef.current.setIcon('CB', backDeckType)
+  }, [])
+
+  const setDeckType = useCallback((frontDeckType: string, backDeckType: string) => {
+    frontCardRef.current.setDeckType(frontDeckType)
+    backCardRef.current.setDeckType(backDeckType)
+  }, [])
+
+  useImperativeHandle(cardRef, () => ({ setIcon, setDeckType }))
+
   return (
     <Animated.View style={[styles.card, shadow, size, style]}>
       <Animated.View style={[styles.back, { transform: faceTransform }]}>
-        <IconCard style={size} />
+        <IconCard
+          ref={backCardRef}
+          style={size}
+        />
         <Animated.View
           style={[styles.shadow, { opacity, borderRadius: size.radius }]}/>
       </Animated.View>
 
       <Animated.View style={[styles.face, { transform: backTransform }]}>
         <IconCard
-          ref={cardRef}
+          ref={frontCardRef}
           style={size}
           {...props}
         />

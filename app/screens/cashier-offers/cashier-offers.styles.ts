@@ -81,6 +81,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TabsContainer: {
+    // borderBottomWidth: 10,
+    // borderColor: colors.palette.greyF2,
     height: 43,
     backgroundColor: colors.palette.white,
     flexGrow: 1,

@@ -61,9 +61,6 @@ const initialState = {
   /** @param gameTotalPotAmount: {types.integer} */
   gameTotalPotAmount: null,
 
-  /** @param userInGame: {types.boolean} */
-  userInGame: null,
-
   /** @param isAutoSitout: {types.boolean} */
   isAutoSitout: false,
 
@@ -75,9 +72,6 @@ const initialState = {
 
   /** @param userAdvanceTurnOptions: {PokerTableUserAdvanceTurnOptions} */
   userAdvanceTurnOptions: null,
-
-  /** @param turnSeatId: {types.integer} */
-  turnSeatId: null,
 
   /** @param dealSeatId: {types.integer} */
   dealSeatId: null,
@@ -175,6 +169,8 @@ const tableModelState = {
   gameMinBuyIn: true,
   gameMaxBuyIn: true,
   userStake: true,
+  userInGame: true,
+  turnSeatId: true,
 }
 
 export const useGameState = (table: any, index: number) => {
@@ -184,8 +180,6 @@ export const useGameState = (table: any, index: number) => {
   const [gameState, setGameState] = useState(stateArray[index])
 
   const staticGameState = useRef(initialStaticGameState).current
-
-  const state = stateArray[index]
 
   const store = useStores()
 
@@ -226,8 +220,8 @@ export const useGameState = (table: any, index: number) => {
     }
 
     else if (event === 'table-winner') {
-      if (table.userSeated && gameState.showPostBlindCheckbox && !table.isTourney) {
-        table.postBlind(gameState.gamePostBlind)
+      if (table.userSeated && stateArray[index].showPostBlindCheckbox && !table.isTourney) {
+        table.postBlind(stateArray[index].gamePostBlind)
       }
     }
 
@@ -240,7 +234,7 @@ export const useGameState = (table: any, index: number) => {
     }
 
     else if (event === 'table-reset') {
-      const userSeatIndex = gameState.userInGame ? table.userSeats.findIndex(user => user.seatId === table.userSeatId) : -1
+      const userSeatIndex = table.userInGame ? table.userSeats.findIndex(user => user.seatId === table.userSeatId) : -1
       if (userSeatIndex >= 0) {
         const seats = [...table.userSeats]
         seats[userSeatIndex].cards = []
@@ -324,6 +318,10 @@ export const useGameState = (table: any, index: number) => {
     else return store.PokerTables.pokerTableSettings.postFlopLabels.map(ele => ele + '%')
   }
 
+  const reset = () => {
+    stateArray.splice(0, stateArray.length)
+  }
+
   return {
     gameState,
     staticGameState,
@@ -338,6 +336,7 @@ export const useGameState = (table: any, index: number) => {
     getRaisePresetLabels,
     getRaiseValueFromSliderValue,
     getRaiseSliderValue,
+    reset
   }
 
 }

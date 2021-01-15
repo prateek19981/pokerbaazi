@@ -370,8 +370,15 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           { translateY },
           { scale },
         ]
-        const setCard = (icon: string, deckType?: string) => { cardRef.current && cardRef.current.setIcon(icon, deckType) }
-        const updateDeckType = (deckType: string) => { cardRef.current && cardRef.current.setDeckType(deckType) }
+
+        const setCard = (icon: string, frontDeckType?: string, backDeckType?: string) => {
+          cardRef.current && cardRef.current.setIcon(icon, frontDeckType, backDeckType)
+        }
+
+        const updateDeckType = (frontDeckType: string, backDeckType: string) => {
+          cardRef.current && cardRef.current.setDeckType(frontDeckType, backDeckType)
+        }
+
         return {
           isOpen,
           template,
@@ -404,7 +411,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     /* Api
     ------------------------------ */
     const open = useCallback(
-      (time: number|null, newCards: string[], deckType: string) => {
+      (time: number|null, newCards: string[], frontDeckType: string, backDeckType: string) => {
         if (!newCards.length) {
           return null
         }
@@ -452,7 +459,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           const meta = metadata.items[id]
           if (card && meta) {
             meta.enabled.setValue(1)
-            meta.setCard(card, deckType)
+            meta.setCard(card, frontDeckType, backDeckType)
           }
 
           if (!card) {
@@ -492,11 +499,11 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       [cards, metadata.animations.open],
     )
 
-    const updateCards = useCallback((deckType: string) => {
+    const updateCards = useCallback((frontDeckType: string, backDeckType: string) => {
       cards.current.forEach((card, index) => {
         const meta = metadata.items[index]
         if (card && meta) {
-          meta.updateDeckType(deckType)
+          meta.updateDeckType(frontDeckType, backDeckType)
         }
       })
     }, [cards.current])

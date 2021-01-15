@@ -81,7 +81,8 @@ export const styles = StyleSheet.create({
 
   FilterContainer: {
     flexDirection: 'row',
-    marginLeft: 16
+    marginLeft: 16,
+    marginBottom: 10
   } as ViewStyle,
 
   FilterButton: {

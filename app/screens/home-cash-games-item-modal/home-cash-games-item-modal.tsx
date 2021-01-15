@@ -17,8 +17,6 @@ import { convertNumberToCommasKLC } from '@utils'
 import BlindsIcon from './assets/blinds-icon.svg'
 import PlayerLogo from './assets/player-logo-icon.svg'
 import StakesIcon from './assets/stakes-icon.svg'
-import Anonymous from './assets/anonymous-available-icon.svg'
-import Features from './assets/features-icon.svg'
 import Rit from './assets/rit-icon.svg'
 import Straddle from './assets/straddle-icon.svg'
 
@@ -133,11 +131,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     }
   }, [store.PokerTables.isTransitionComplete])
 
-  const getTableContentIcon = (icon) => {
-    if (icon === 'anonymous') { return <Anonymous height={17} width={16} /> }
-    return <Features height={16} width={16} />
-  }
-
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
@@ -164,9 +157,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     const maxPlayersCount = item.maxPlayersCount
     const isRIT = item.runItTwice
     const isStraddle = item.straddle
-    const isAnonymous = item.isAnonymous
-    const iconTitle = isAnonymous ? 'Anonymous' : 'feature'
-    const icon = isAnonymous ? 'anonymous' : 'feature'
 
     return (
       <CardView
@@ -203,10 +193,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               {isRIT && (<Rit />)}
             </View>
             <Text style={styles.TableDetailsValuesRit}>{isRIT ? 'Run it Twice' : '' }</Text>
-          </View>
-          <View style={styles.TableDetailsContainer}>
-            <View style={styles.TableContentIcon}>{getTableContentIcon(icon)}</View>
-            <Text style={styles.TableDetailsValuesMiddle}>{iconTitle}</Text>
           </View>
           <View style={styles.TableDetailsContainer}>
             <Text style={styles.TableDetails}>
@@ -248,6 +234,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               renderItem={_renderListItem}
               ListHeaderComponent={() => <View style={styles.FlatListContainer} />}
               ListHeaderComponentStyle={{}}
+              ListFooterComponent={() => <View style={styles.FooterContainter} />}
               keyExtractor={item => item.id.toString()}
               extraData={item}
               ListEmptyComponent={

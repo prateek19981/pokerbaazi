@@ -1,5 +1,4 @@
 export interface TableTabsProps {
-  state?: any
   navigation?: any
   position?: any
   maximumTabs?: number

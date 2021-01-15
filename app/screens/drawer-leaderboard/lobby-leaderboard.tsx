@@ -66,6 +66,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
 
     return () => {
       updateHeaderOnClick(0)
+      // setFloatView(true)
     }
   }, [])
 
@@ -158,6 +159,23 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     }
   }
 
+  const onViewRef = React.useRef(({ viewableItems }) => {
+    const currentIndex = viewableItems.findIndex((item) => {
+      // console.log('abc', item)
+      return item.item.rank === currentUser.rank
+
+    })
+    // console.log("Current Index", currentIndex, +new Date())
+    if (currentIndex > -1 && floatView) {
+      setFloatView(false)
+    } else if (currentIndex < 0) {
+      // console.log("123456", floatView)
+      setFloatView(true)
+    }
+    // Use viewable items in state or as intended
+  })
+  const viewConfigRef = React.useRef({ viewAreaCoveragePercentThreshold: 50 })
+
   return (
     // <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
     <View style={styles.Container}>
@@ -243,6 +261,8 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               </View>
             </View>
             <FlatList
+              viewabilityConfig={viewConfigRef.current}
+              onViewableItemsChanged={onViewRef.current}
               ref={flatListRef}
               data={leaderboarduserlist}
               renderItem={({ item, index }) => renderItem(item, index)}

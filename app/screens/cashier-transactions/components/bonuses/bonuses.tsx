@@ -46,7 +46,7 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   }, [])
   const onRefresh = async () => {
     setIsRefreshing(true)
-    await fetchTransactions('Bonus', WalletTransactionTabs.bonus)
+    await fetchTransactions('Bonus', WalletTransactionTabs.bonus, 1)
     setIsRefreshing(false)
   }
 
@@ -56,7 +56,7 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
       <CardView style={[styles.CardContainer, index === 0 && { marginTop: 7 }]}>
         <View style={styles.TextContainer}>
           <Text style={styles.LeftText}>{item.transId}</Text>
-          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY h:mm:ss')}</Text>
+          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY HH:MM:SS')}</Text>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>

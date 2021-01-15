@@ -59,7 +59,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     toggleWithdrawDoneStatus,
     isPostWithdrawAmoutLoading,
     isWithdrawAmoutLoading,
-    otpError
+    otpError,
+    isOtpRequesting
   } = rootStore.WithDrawStore
   const {
     kycRemainingStep,
@@ -90,10 +91,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   useEffect(() => {
-    if (isOTPDialogOpen[ScreenID]) {
+    if (isOtpRequesting[ScreenID]) {
       otpRequest()
     }
-  }, [isOTPDialogOpen[ScreenID]])
+  }, [isOtpRequesting[ScreenID]])
 
   const onWithdrawDone = () => {
     setWithdrawalAmount('')
@@ -250,17 +251,24 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                   returnKeyType={'done'}
                   keyboardType={'number-pad'}
                   style={styles.WithdrawInput}
-                  value={withdrawalAmount}
+                  placeholderStyle={styles.PlaceholderText}
+                  containerStyle={styles.BetterInputContainer}
+                  value={withdrawalAmount.replace(/\s/g, '')}
+                  placeholderY={22}
+                  isUnderline={false}
+                  leftIcon={<Text style={styles.RupeePrefixStaticText}>{'\u20B9'}</Text>}
                   onChangeText={text => {
                     if (/^\d*$/.test(text)) {
                       setWithdrawalAmount(text)
                     }
                   }}
+                  setValue={setWithdrawalAmount}
                   onSubmitEditing={() => {
                     Keyboard.dismiss()
                   }}
                   autoFocus={false}
                 />
+                <View style={styles.SeparatorView} />
                 <TouchableOpacity onPress={onWithdraw} style={styles.WithdrawalButton}>
                   <Text style={styles.WithdrawalButtonText}>WITHDRAW</Text>
                 </TouchableOpacity>

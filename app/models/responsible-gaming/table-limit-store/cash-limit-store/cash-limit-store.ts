@@ -37,8 +37,8 @@ const CashLimitStore = types
     const updateCashLimitData = (pokerStoreData) => {
       const { defaultOption, options, updatedDate } = pokerStoreData
       const isOptionSelected = defaultOption.length > 0
-      const selectedOption = isOptionSelected
-        ? options.find((item) => item.value === defaultOption)
+      const selectedOption = (isOptionSelected && +defaultOption > 0)
+        ? options.find((item) => +item.value === +defaultOption)
         : { label: '', value: '' }
       self.defaultOption = selectedOption
       self.selectedOption = selectedOption

@@ -119,7 +119,6 @@ const GamingHistoryStore = types
     const setSelectedHandIndex = (index: number) => { self.selectedHandIndex = index }
 
     const getTableHistory = flow(function* (screenId: string, game: string) {
-      const DEFAULT_DATE = moment().format('YYYY-MM-DD')
       try {
         const isOffsetIncreased = self.offsets[game] > 0
         self.isTableHistoryLoading = { ...self.isTableHistoryLoading, [game]: !isOffsetIncreased }
