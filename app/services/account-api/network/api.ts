@@ -59,6 +59,8 @@ import { GetUserTickets } from '../api-invokes/get-user-tickets'
 import { GetWinners } from '../api-invokes/get-winners'
 import { GetWinnersUser } from '../api-invokes/get-winner-user'
 import { MyCareerStats } from '../api-invokes/get-my-career-stats'
+import { GameLogin } from '../api-invokes/game-login'
+import { GameLogout } from '../api-invokes/game-logout'
 
 /**
  * Manages all requests to the API.
@@ -493,5 +495,19 @@ export class Api {
    */
   static async getMyCareerStats() {
     return new MyCareerStats().invoke()
+  }
+
+  /**
+   * Game login
+   */
+  static async gameLogin(params) {
+    return new GameLogin().invoke(params)
+  }
+
+  /**
+   * Game logout
+   */
+  static async gameLogout() {
+    return new GameLogout().invoke()
   }
 }

@@ -71,7 +71,9 @@ export const API_PATH = {
   RETRIEVE_PAYMENT_STATUS: '/user/payment/status',
   RETRIEVE_USER_TICKETS: '/user/tickets',
   RETRIEVE_WINNERS: '/tournament/winners',
-  RETRIEVE_WINNERS_DETAIL: '/tournament/winner-detail'
+  RETRIEVE_WINNERS_DETAIL: '/tournament/winner-detail',
+  GET_LOGIN_TOKEN: '/v2/login-token',
+  GAME_LOGOUT: '/logout'
 }
 
 // Axios config

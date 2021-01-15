@@ -110,6 +110,7 @@
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",
+    "getGameTokenNotPresent": "Game token not present",
     "lobbyConnectionFailed": "Failed to connect to game lobby",
     "getUserInfoFailed": "Failed to fetch user info"
   }

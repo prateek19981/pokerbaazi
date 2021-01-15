@@ -3,8 +3,8 @@ module.exports = {
   // Authentication environment
   AUTH_ENV: 'prod',
 
-  // Auth API
-  API_URL: 'https://prodmain.pokerbaazi.com:80',
+  API_BASE_URL: 'https://prodmain.pokerbaazi.com:80',
+
   API_TIMEOUT: 10000,
 
   // Lobby socket

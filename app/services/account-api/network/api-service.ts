@@ -7,8 +7,20 @@ import { config } from '@config'
 
 const responseTransformer = (res, transformResponse) => {
   if (typeof res === 'string' || res instanceof String) {
-    res = JSON.parse(`${res}`)
+    try {
+      res = JSON.parse(`${res}`)
+    } catch (e) {
+      // String is not in JSON format
+      // handling specific case when api call is success and response is in string and equals to 'Success'
+      if (res === 'Success') {
+        res = { status: 'success', response: {} }
+      } else {
+        // For other case throwing json parse error
+        throw e
+      }
+    }
   }
+
   let transformedResponse = (transformResponse && res.status === 'success') ? transformResponse(res) : res
   if (typeof transformedResponse === 'string' || transformedResponse instanceof String) {
     transformedResponse = JSON.parse(`${transformedResponse}`)
@@ -241,8 +253,8 @@ class ApiService {
         baseURL: options?.baseURL,
         headers: this.axiosClient.defaults.headers.common,
         transformRequest: [
-          (data) => {
-            return options?.transformRequest ? options.transformRequest(data) : data
+          (data, headers) => {
+            return options?.transformRequest ? options.transformRequest(data, headers) : data
           },
         ],
         transformResponse: (res) => (responseTransformer(res, options?.transformResponse)),

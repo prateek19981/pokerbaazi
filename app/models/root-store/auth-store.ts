@@ -8,9 +8,11 @@ import {
   getFirebaseInstance,
   initFirebase,
 } from '../../services/firebase-oauth/react-hooks/firebase-config'
-import includes from "lodash/includes"
+import includes from 'lodash/includes'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { translate } from '../../i18n'
+import { Api } from '../../services/account-api/network/api'
+import { config } from "@config"
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -71,88 +73,99 @@ const authSessionActions = (self) => ({
 
           const firebaseIdToken = yield self.user.getIdToken(force)
 
-          // Create REST client and consider dynamic config
-          self.env.loginApi.setup()
-          const gameTokenResponse = yield self.env.loginApi.getGameToken(firebaseIdToken, gameUserId)
+          ApiService.getInstance(firebaseIdToken) // Initialize ApiService
 
-          if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.data?.['game_auth_token']) {
-
-            const gameAuthToken = gameTokenResponse?.data?.['game_auth_token']
-
-            const lobbyConnector = self.env.getLobbyConnector({
-              SESSION_ID: gameAuthToken,
-              USER_ID: Number(gameUserId)
+          try {
+            const gameTokenResponse = yield Api.gameLogin({
+              'firebase_id_token': firebaseIdToken,
+              'user_id': gameUserId,
             })
-            self.rootStore.setLobbyConnector(lobbyConnector)
+            if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.['game_auth_token']) {
 
-            lobbyConnector.removeAllListeners('error')
-            lobbyConnector.on('error', data => {
-              if (autoLogin && (includes(data, 'Invalid Session') || (typeof data === 'object' && data.type === 'TransportError'))) {
-                // Auto login on 'Invalid Session' error and 'Transport Error'
-                self.reset()
-                self.check()
-              } else {
+              const gameAuthToken = gameTokenResponse?.msg?.['game_auth_token']
+
+              const lobbyConnector = self.env.getLobbyConnector({
+                SESSION_ID: gameAuthToken,
+                USER_ID: Number(gameUserId),
+              })
+              self.rootStore.setLobbyConnector(lobbyConnector)
+
+              lobbyConnector.removeAllListeners('error')
+              lobbyConnector.on('error', data => {
+                if (autoLogin && (includes(data, 'Invalid Session') || (typeof data === 'object' && data.type === 'TransportError'))) {
+                  // Auto login on 'Invalid Session' error and 'Transport Error'
+                  self.reset()
+                  self.check()
+                } else {
+                  lobbyConnector && lobbyConnector.disconnect()
+                  self.reset(true, false)
+                }
+              })
+
+              lobbyConnector.detachEventHandler()
+              lobbyConnector.attachEventHandler((type, event) => event === 'lobby-auto-logout' && self.eject())
+
+              try {
+
+                // Now we're using an update tocken check on the server side (when client tries to
+                // establish a connection). For now we assume that same approach is used at the backend,
+                // which means: SERVER WILL TELL US TOKEN ISN'T VALID BY REJECTING A CONNECT (catch block).
+
+                // An improvement point is to make this server-client communication more explicit.
+
+                // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
+                // What about using REST API for the same?
+
+                yield lobbyConnector.connect()
+
+              } catch (err) {
+                console.log("Failed to connect to lobby", err)
                 lobbyConnector && lobbyConnector.disconnect()
-                self.reset(true, false)
+
+                yield self.reset(true, false)
+
+                self.rootStore.ToasterStore.addSnackbar(translate('authApi.lobbyConnectionFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+
+                return false
+
               }
-            })
 
-            lobbyConnector.detachEventHandler()
-            lobbyConnector.attachEventHandler((type, event) => event === 'lobby-auto-logout' && self.eject())
+              // Should send a getUserInfo request to server after successful lobby socket connection
+              try {
+                const userInfo = yield lobbyConnector.getUserInfo(4, gameAuthToken, 2, 1, gameAuthToken, 1)
+                self.userBalance = userInfo.userBalance
+                self.rootStore.PokerTables.setData(userInfo)
+              } catch (error) {
+                console.log("Failed to fetch user info request", error)
+                yield self.reset(true, false)
+                self.rootStore.ToasterStore.addSnackbar(translate('authApi.getUserInfoFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+                return false
+              }
 
-            try {
+              self.userId = Number(gameUserId)
+              self.sessionId = gameAuthToken
+              self.userNickname = gameTokenResponse.msg?.['user_details']?.['username']
+              self.avatarId = gameTokenResponse.msg?.['user_settings']?.['avatar_id']
+              self.isLoggedIn = true
+              self.autoLogout = false
+              self.isVerified = true
 
-              // Now we're using an update tocken check on the server side (when client tries to
-              // establish a connection). For now we assume that same approach is used at the backend,
-              // which means: SERVER WILL TELL US TOKEN ISN'T VALID BY REJECTING A CONNECT (catch block).
+              autoLogin = true
 
-              // An improvement point is to make this server-client communication more explicit.
-
-              // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
-              // What about using REST API for the same?
-
-              yield lobbyConnector.connect()
-
-            } catch (err) {
-              lobbyConnector && lobbyConnector.disconnect()
-
-              yield self.reset(true, false)
-
-              self.rootStore.ToasterStore.addSnackbar(translate("authApi.lobbyConnectionFailed"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-
-              return false
-
+              return true
+            } else {
+              console.log("Game token not presents", JSON.stringify(gameTokenResponse))
+              self.rootStore.ToasterStore.addSnackbar(translate("authApi.getGameTokenNotPresent"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
             }
-
-            // Should send a getUserInfo request to server after successful lobby socket connection
-            try {
-              const userInfo = yield lobbyConnector.getUserInfo(4, gameAuthToken, 2, 1, gameAuthToken, 1)
-              self.userBalance = userInfo.userBalance
-              self.rootStore.PokerTables.setData(userInfo)
-            } catch (error) {
-              yield self.reset(true, false)
-              self.rootStore.ToasterStore.addSnackbar(translate("authApi.getUserInfoFailed"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-              return false
+          } catch (error) {
+            console.log("Failed to fetch game token", error.code, error.message)
+            // FIXME: Need to remove hardcoded false flag
+            const isReleaseMode = config.MODE === 'release' || false
+            if (!isReleaseMode && error.message) {
+              self.rootStore.ToasterStore.addSnackbar(error.message, SnackbarStatus.ERROR, true, SnackbarDuration.LONG)
+            } else {
+              self.rootStore.ToasterStore.addSnackbar(translate("authApi.getGameTokenFailed"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
             }
-
-            self.userId = Number(gameUserId)
-            self.sessionId = gameAuthToken
-            self.userNickname = gameTokenResponse.data?.['user_details']?.['username']
-            self.avatarId = gameTokenResponse.data?.['user_settings']?.['avatar_id']
-            self.isLoggedIn = true
-            self.autoLogout = false
-            self.isVerified = true
-
-            autoLogin = true
-
-            ApiService.getInstance(firebaseIdToken) // Initialize ApiService
-
-            return true
-
-          }
-
-          else {
-            self.rootStore.ToasterStore.addSnackbar(translate("authApi.getGameTokenFailed"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
             yield self.reset(true, false)
             return false
           }
@@ -170,14 +183,10 @@ const authSessionActions = (self) => ({
 
   logout: flow(function*() {
 
-    // Create REST client and consider dynamic config
-    self.env.loginApi.setup()
-
+    yield self.reset(true, false)
+    const result = yield Api.gameLogout()
     // Logout from firebase
     yield getFirebaseInstance().auth().signOut()
-
-    yield self.reset(true, false)
-    const result = yield self.env.loginApi.logout('')
     yield self.env.lobbyConnector.logout()
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
     delete self.env.lobbyConnector
