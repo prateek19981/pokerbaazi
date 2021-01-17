@@ -34,6 +34,8 @@ PODS:
   - EXFont (8.3.0):
     - UMCore
     - UMFontInterface
+  - EXHaptics (8.3.0):
+    - UMCore
   - EXImageLoader (1.2.0):
     - React-Core
     - UMCore
@@ -557,6 +559,7 @@ DEPENDENCIES:
   - EXErrorRecovery (from `../node_modules/expo-error-recovery/ios`)
   - EXFileSystem (from `../node_modules/expo-file-system/ios`)
   - EXFont (from `../node_modules/expo-font/ios`)
+  - EXHaptics (from `../node_modules/expo-haptics/ios`)
   - EXImageLoader (from `../node_modules/expo-image-loader/ios`)
   - EXImagePicker (from `../node_modules/expo-image-picker/ios`)
   - EXKeepAwake (from `../node_modules/expo-keep-awake/ios`)
@@ -709,6 +712,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-file-system/ios"
   EXFont:
     :path: "../node_modules/expo-font/ios"
+  EXHaptics:
+    :path: "../node_modules/expo-haptics/ios"
   EXImageLoader:
     :path: "../node_modules/expo-image-loader/ios"
   EXImagePicker:
@@ -874,6 +879,7 @@ SPEC CHECKSUMS:
   EXErrorRecovery: cfb65ec51567cf57a00b2720a2367ac009298319
   EXFileSystem: efd6c0225f90c8b2c85131d578a09e13197e8b70
   EXFont: 91111ccdce7c739ff51c5fcb484f2dd9a9a4ce45
+  EXHaptics: a33aa57c3d780b4d94187c4eb7093ff472294a03
   EXImageLoader: 0b33400e65955c5510a09afc2f9bb369a81e1c6e
   EXImagePicker: 985ae75a3e0673101bdfc90a91e260d6a0fc2d3d
   EXKeepAwake: 4502a0ed7b7c5135587004e6d118acf8cea055fc
