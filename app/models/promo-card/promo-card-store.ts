@@ -18,8 +18,8 @@ const PromoCardStore = types
     snackbars: types.map(SnackbarModel),
   })
   .volatile(() => ({
-    isPromoCodesLoading: false,
-    isAllPromoCodesLoading: false,
+    isPromoCodesLoading: true,
+    isAllPromoCodesLoading: true,
   }))
   .actions((self) => {
 

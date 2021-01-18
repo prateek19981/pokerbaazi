@@ -176,7 +176,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
             data={transData}
             renderItem={({ item, index }) => renderItem(item, index)}
             keyExtractor={(item, index) => String(index)}
-            // contentContainerStyle={{ paddingVertical: 15 }}
+            contentContainerStyle={{ paddingHorizontal: 3 }}
           />
         }
 

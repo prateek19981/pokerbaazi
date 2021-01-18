@@ -19,7 +19,7 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   // OR
   const rootStore = useStores()
   const { getUserTickets, totalPastRecords, pastTickets, usedPastTickets, expiredPastTickets, filterFlag } = rootStore.UserTicketsStore
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
   const [ticketsdata, setTicketsData] = useState([])
   const [filter, setFilter] = useState('pastTickets')
 
