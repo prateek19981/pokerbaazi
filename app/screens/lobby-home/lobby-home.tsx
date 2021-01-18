@@ -56,8 +56,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const [isNotificationAvailable, setIsNotificationAvailable] = useState(isNewNotificationsAvailable)
 
   useEffect(() => {
-    getNotificationsStatus('Lobby-home')
-  }, [])
+    isFocused && getNotificationsStatus('Lobby-home')
+  }, [isFocused])
 
   const renderMainItem = useCallback(
     ({ item, animatedIndex, index }) => {
