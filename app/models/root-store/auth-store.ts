@@ -12,7 +12,7 @@ import includes from 'lodash/includes'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { translate } from '../../i18n'
 import { Api } from '../../services/account-api/network/api'
-import { config } from "@config"
+import { config } from '@config'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -35,17 +35,17 @@ const authViews = (self) => ({
   },
   get user() {
     return getFirebaseInstance()?.auth()?.currentUser
-  }
+  },
 })
 
 // An example of switching auth methods
 const authSessionActions = (self) => ({
 
-  init: flow(function*() {
+  init: flow(function* () {
     yield initFirebase()
   }),
 
-  login: flow(function*() {
+  login: flow(function* () {
 
     const completed = yield self.check(true, false)
 
@@ -59,7 +59,7 @@ const authSessionActions = (self) => ({
     return true
   }),
 
-  check: flow(function*(force = false, autoLogin = true) {
+  check: flow(function* (force = false, autoLogin = true) {
 
     if (!self.isVerified || force) {
       self.isVerified = false
@@ -70,28 +70,44 @@ const authSessionActions = (self) => ({
 
         if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected) {
           // Firebase user is presents and user signed in using custom token
-
+          self.rootStore.PokerTables.disconnectTables()
           const firebaseIdToken = yield self.user.getIdToken(force)
 
           ApiService.getInstance(firebaseIdToken) // Initialize ApiService
-
           try {
-            const gameTokenResponse = yield Api.gameLogin({
-              'firebase_id_token': firebaseIdToken,
-              'user_id': gameUserId,
-            })
-            if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.['game_auth_token']) {
+            let userSessionData = null
+            let gameAuthToken = ''
+            if (!force) {
+              // Get game auth token from async storage
+              userSessionData = yield self.getUserSession()
+              gameAuthToken = userSessionData?.['game_auth_token']
+            }
 
-              const gameAuthToken = gameTokenResponse?.msg?.['game_auth_token']
+            if (!gameAuthToken) {
+              const gameTokenResponse = yield Api.gameLogin({
+                'firebase_id_token': firebaseIdToken,
+                'user_id': gameUserId,
+              })
+              if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.['game_auth_token']) {
+                userSessionData = gameTokenResponse.msg
+                gameAuthToken = userSessionData['game_auth_token']
+              } else {
+                console.log('Game token not presents', JSON.stringify(gameTokenResponse))
+                self.rootStore.ToasterStore.addSnackbar(translate('authApi.getGameTokenNotPresent'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+              }
+            }
 
+            if (gameAuthToken) {
               const lobbyConnector = self.env.getLobbyConnector({
                 SESSION_ID: gameAuthToken,
                 USER_ID: Number(gameUserId),
               })
+
               self.rootStore.setLobbyConnector(lobbyConnector)
 
               lobbyConnector.removeAllListeners('error')
-              lobbyConnector.on('error', data => {
+              lobbyConnector.on('error', async data => {
+                await self.clearUserSession()
                 if (autoLogin && (includes(data, 'Invalid Session') || (typeof data === 'object' && data.type === 'TransportError'))) {
                   // Auto login on 'Invalid Session' error and 'Transport Error'
                   self.reset()
@@ -117,12 +133,14 @@ const authSessionActions = (self) => ({
                 // What about using REST API for the same?
 
                 yield lobbyConnector.connect()
+                self.rootStore.PokerTables.reconnectTables()
 
               } catch (err) {
-                console.log("Failed to connect to lobby", err)
+                console.log('Failed to connect to lobby', err)
                 lobbyConnector && lobbyConnector.disconnect()
 
                 yield self.reset(true, false)
+                yield self.clearUserSession()
 
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.lobbyConnectionFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
 
@@ -136,36 +154,37 @@ const authSessionActions = (self) => ({
                 self.userBalance = userInfo.userBalance
                 self.rootStore.PokerTables.setData(userInfo)
               } catch (error) {
-                console.log("Failed to fetch user info request", error)
+                console.log('Failed to fetch user info request', error)
                 yield self.reset(true, false)
+                yield self.clearUserSession()
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.getUserInfoFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
                 return false
               }
 
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
-              self.userNickname = gameTokenResponse.msg?.['user_details']?.['username']
-              self.avatarId = gameTokenResponse.msg?.['user_settings']?.['avatar_id']
+              self.userNickname = userSessionData?.['user_details']?.['username']
+              self.avatarId = userSessionData?.['user_settings']?.['avatar_id']
               self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true
 
               autoLogin = true
+              yield self.saveUserSession(userSessionData)
 
               return true
-            } else {
-              console.log("Game token not presents", JSON.stringify(gameTokenResponse))
-              self.rootStore.ToasterStore.addSnackbar(translate("authApi.getGameTokenNotPresent"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
             }
+
           } catch (error) {
-            console.log("Failed to fetch game token", error.code, error.message)
+            console.log('Failed to fetch game token', error.code, error.message)
             // FIXME: Need to remove hardcoded false flag
             const isReleaseMode = config.MODE === 'release' || false
             if (!isReleaseMode && error.message) {
               self.rootStore.ToasterStore.addSnackbar(error.message, SnackbarStatus.ERROR, true, SnackbarDuration.LONG)
             } else {
-              self.rootStore.ToasterStore.addSnackbar(translate("authApi.getGameTokenFailed"), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+              self.rootStore.ToasterStore.addSnackbar(translate('authApi.getGameTokenFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
             }
+            yield self.clearUserSession()
             yield self.reset(true, false)
             return false
           }
@@ -181,7 +200,7 @@ const authSessionActions = (self) => ({
     return false
   }),
 
-  logout: flow(function*() {
+  logout: flow(function* () {
 
     yield self.reset(true, false)
     const result = yield Api.gameLogout()
@@ -220,6 +239,7 @@ const authSessionActions = (self) => ({
 })
 
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
+const SECURE_STORAGE_USER_SESSION_DATA = 'USER_SESSION_DATA'
 
 const authUserDataActions = (self) => ({
 
@@ -243,6 +263,19 @@ const authUserDataActions = (self) => ({
     const userCredentials = credentialList && credentialList.find(item => item.username.toLowerCase() === username.toLowerCase())
     return userCredentials ? userCredentials.password : ''
   },
+
+  saveUserSession: async (userSessionData) => {
+    await Storage.save(SECURE_STORAGE_USER_SESSION_DATA, JSON.stringify(userSessionData), true)
+  },
+
+  getUserSession: async () => {
+    const userSession = await Storage.load(SECURE_STORAGE_USER_SESSION_DATA, true)
+    return userSession ? JSON.parse(userSession) : null
+  },
+
+  clearUserSession: async () => {
+    await Storage.remove(SECURE_STORAGE_USER_SESSION_DATA, true)
+  }
 
 })
 
