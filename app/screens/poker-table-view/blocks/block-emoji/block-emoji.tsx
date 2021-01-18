@@ -51,7 +51,7 @@ const Emoji = memo(
       Animated.timing(opacity, {
         toValue: 0,
         duration: DURATION_BLOCKS.EMOJI_HIDE,
-        delay: 2000,
+        delay: 5000,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(hideEmoji)
@@ -96,7 +96,7 @@ const Emoji = memo(
             source={emojiSource.lottieSource}
             stubImage={emojiSource.stubImage}
             style={styles.LottieView}
-            onAnimationFinish={hideEmoji}
+            // onAnimationFinish={hideEmoji}
           />
         </View>
       </Animated.View>
