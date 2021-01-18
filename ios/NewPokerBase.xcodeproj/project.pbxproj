@@ -20,7 +20,7 @@
 
 /* Begin PBXFileReference section */
 		008F07F21AC5B25A0029DE68 /* main.jsbundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = main.jsbundle; sourceTree = "<group>"; };
-		13B07F961A680F5B00A75B9A /* NewPokerBase.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NewPokerBase.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07F961A680F5B00A75B9A /* PokerBaazi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PokerBaazi.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = NewPokerBase/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = NewPokerBase/AppDelegate.m; sourceTree = "<group>"; };
 		13B07FB21A68108700A75B9A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
@@ -106,7 +106,7 @@
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				13B07F961A680F5B00A75B9A /* NewPokerBase.app */,
+				13B07F961A680F5B00A75B9A /* PokerBaazi.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -153,7 +153,7 @@
 			);
 			name = NewPokerBase;
 			productName = NewPokerBase;
-			productReference = 13B07F961A680F5B00A75B9A /* NewPokerBase.app */;
+			productReference = 13B07F961A680F5B00A75B9A /* PokerBaazi.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -342,7 +342,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
-				PRODUCT_NAME = NewPokerBase;
+				PRODUCT_NAME = PokerBaazi;
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -369,7 +369,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
-				PRODUCT_NAME = NewPokerBase;
+				PRODUCT_NAME = PokerBaazi;
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -453,7 +453,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
-				PRODUCT_NAME = NewPokerBase;
+				PRODUCT_NAME = PokerBaazi;
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -537,7 +537,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "com.baazigames.newpoker.${BUNDLE_ID_SUFFIX}";
-				PRODUCT_NAME = NewPokerBase;
+				PRODUCT_NAME = PokerBaazi;
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
