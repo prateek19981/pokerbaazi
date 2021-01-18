@@ -60,7 +60,7 @@ export class Updater {
   }
 
   private getKeysUpdaters = () => {
-    const updaters: string[] = []
+    const updaters: string[] = ['app']
 
     if (Platform.OS === 'ios') {
       updaters.push('ipa')
@@ -69,8 +69,6 @@ export class Updater {
     if (Platform.OS === 'android') {
       updaters.push('apk')
     }
-
-    updaters.push('app')
 
     return updaters
   }

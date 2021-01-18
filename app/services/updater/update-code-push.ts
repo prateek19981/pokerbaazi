@@ -27,7 +27,7 @@ export class UpdaterCodePush {
 
     this.info = Object.assign(this.info, {
       force: remotePackage.isMandatory,
-      promo: remotePackage.description.split(';'),
+      promo: remotePackage.description ? remotePackage.description.split(';') : [],
       version: remotePackage.label,
     })
 
