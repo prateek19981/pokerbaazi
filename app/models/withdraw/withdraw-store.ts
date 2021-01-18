@@ -64,7 +64,7 @@ const WithDrawStore = types
     /** account-api-invokes call for withdraw money */
     const withdrawMoney = flow(function* (screenId: string, otp) {
       const payload = {
-        'amount': self.tdsStore.intAmount,
+        'amount': self.intAmount,
         'type': 'cash',
         'txn_type': 'withdraw',
         'otp': otp,
@@ -89,6 +89,7 @@ const WithDrawStore = types
           err = msg.error[0].message
         }
         const { response } = msg
+        self.intAmount = 0
         // to open appropriate dialog on success
         if (response.data.status === 'approved') {
           showDialog(screenId, DialogStateEnum.UPDATED)
@@ -145,7 +146,6 @@ const WithDrawStore = types
         }
         self.tdsStore.updateTdsDetails(msg)
         self.amount = ''
-        self.intAmount = 0
         // remove loader
         self.isPostWithdrawAmoutLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
@@ -189,6 +189,12 @@ const WithDrawStore = types
             id: screenId,
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.otpLimitExceeded',
+          })
+        } else if (error.code === 422002) {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.invalidEmail',
           })
         } else {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.requestOtpFailed' })

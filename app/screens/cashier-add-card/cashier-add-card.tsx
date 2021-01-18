@@ -24,7 +24,13 @@ const REGEX = {
   CARD_NUMBER: /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/
 }
 
-export interface AddCardProps {}
+export interface AddCardProps {
+  route: {
+    params: {
+      paymentThroughCard: Function
+    }
+  }
+}
 
 export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((props) => {
   const rootStore = useStores()
@@ -36,6 +42,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
   const { addNewCard, updateNewCardStatus, updateSelectedCardCVV, amount, showDialog } = rootStore.PaymentStore
+  const { paymentThroughCard } = props.route?.params || {}
 
   useToaster(ScreenId, rootStore.PaymentStore)
 
@@ -68,9 +75,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
         cvv: String(cvv)
       }
       addNewCard(card)
-      updateNewCardStatus(true)
       updateSelectedCardCVV(card.cvv)
-      navigation.goBack()
+      paymentThroughCard()
     }
   }
 

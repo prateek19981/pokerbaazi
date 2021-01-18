@@ -110,6 +110,7 @@ export const Otp = props => {
           selectTextOnFocus={false}
           onTouchStart={handleTouchStart}
           underlineColorAndroid={colors.palette.transparent}
+          onSubmitEditing={Keyboard.dismiss}
         />
       </View>
       {/* {flag && ( */}

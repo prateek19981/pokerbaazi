@@ -134,13 +134,13 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     depositCash(ScreenId)
   }
 
-  useEffect(() => {
-    if (isNewCardAdded) paymentThroughCard()
-  }, [isNewCardAdded])
+  // useEffect(() => {
+  //   if (isNewCardAdded) paymentThroughCard()
+  // }, [isNewCardAdded])
 
-  useEffect(() => {
-    if (isNewUpiAdded) paymentThroughUpi()
-  }, [isNewUpiAdded])
+  // useEffect(() => {
+  //   if (isNewUpiAdded) paymentThroughUpi()
+  // }, [isNewUpiAdded])
 
   useEffect(() => {
     if (selectedWallet) paymentThroughWallet()
@@ -190,7 +190,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     const { url: currentWebViewUrl } = webViewState
     const { surl = '', furl = '' } = paymentParameters
     if ([surl, furl].includes(removeHttp(currentWebViewUrl))) {
-      navigation.goBack()
       navigation.navigate('CahierPaymentStatus')
     }
   }
@@ -244,7 +243,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             <View style={styles.SaveCardSectionContainer}>
               <AddedCard onPayPress={onPayPress} cards={cardStore.cardList}/>
               <TouchableOpacity
-                onPress={() => { navigation.navigate('CashierAddCard') }}
+                onPress={() => { navigation.navigate('CashierAddCard', { paymentThroughCard }) }}
                 style={styles.AddNewCardContainer}
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -288,7 +287,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             </View>
             <Text style={styles.SectionTitleText}>MORE OPTIONS</Text>
             <View style={styles.MoreOptionContainer}>
-              <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi') }} style={styles.MoreOptionWraper}>
+              <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi', { paymentThroughUpi }) }} style={styles.MoreOptionWraper}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
                   <View style={styles.OptionWrapper}><Image source={UPI} /></View>
                   <Text style={styles.MoreOptionText}>Pay via UPI</Text>

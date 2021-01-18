@@ -32,6 +32,10 @@ const CashierStore = types
       self.dialogs.delete(screenId)
     }
 
+    const updateLoadingStatus = (status: boolean) => {
+      self.isLoading = status
+    }
+
     const updateCashierBalance = (balances) => {
       self.bonus = balances.real.bonus
       self.totalBalance = balances.real.total
@@ -99,6 +103,6 @@ const CashierStore = types
       self.snackbars.delete(id)
     }
 
-    return { getCashierData, clearRequests, removeRequest, showDialog, hideDialog, claimPracticeChips }
+    return { getCashierData, clearRequests, removeRequest, showDialog, hideDialog, claimPracticeChips, updateLoadingStatus }
   })
 export default CashierStore

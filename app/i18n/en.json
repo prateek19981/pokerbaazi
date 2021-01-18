@@ -12,7 +12,7 @@
     "postWithdrawAmountFailed": "Failed to fetch withdrawal balance",
     "requestOtpLimitFailed": "Your otp send limit exceeded. Try after 30 minutes.",
     "requestOtpFailed": "Failed to send otp",
-    "withdrawMoneyFailed": "The otp field is required",
+    "withdrawMoneyFailed": "Withdraw request failed. Please try again",
     "updateProfileDetailsFailed": "Unable to update details",
     "updateProfileDetailsSuccess": "Details updated successfully",
     "getProfileDetailsFailed":  "Unable to fetch details",
@@ -108,7 +108,10 @@
     "getMyCarrerStatsFailed": "Unable to fetch my career statistics",
     "kycPendingIncreaseDepositLimitMessage": "Your KYC is pending, please complete your KYC process to increase limits",
     "getTableLimitDataFailed": "Unable to fetch limits",
-    "invalidCardsDetails": "Invalid Card Details"
+    "invalidCardsDetails": "Invalid Card Details",
+    "invalidEmail": "Your given email is invalid",
+    "invalidCardDetails": "Invalid card details",
+    "invalidVPA": "Invalid VPA"
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",

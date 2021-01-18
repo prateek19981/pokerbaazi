@@ -12,7 +12,13 @@ import { observer } from 'mobx-react-lite'
 import { types } from 'mobx-state-tree'
 import { styles } from '../cashier-add-card/cashier-add-card.styles'
 
-export interface AddUpiProps {}
+export interface AddUpiProps {
+  route: {
+    params: {
+      paymentThroughUpi: Function
+    }
+  }
+}
 
 export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((props) => {
   const rootStore = useStores()
@@ -20,13 +26,15 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
   const [vpa, setVpa] = useState('')
   const [errorMsgForVPA, setErrorMsgForVPA] = useState('')
   const { amount, addNewUpi, updateNewUpiStatus } = rootStore.PaymentStore
+  const { paymentThroughUpi } = props.route?.params || {}
 
   const onSubmit = async () => {
     Keyboard.dismiss()
     if (/^\w+@\w+$/.test(vpa)) {
       addNewUpi(vpa)
-      updateNewUpiStatus(true)
-      navigation.goBack()
+      // updateNewUpiStatus(true)
+      // navigation.goBack()
+      paymentThroughUpi()
     } else {
       setErrorMsgForVPA('Invalid VPA!')
     }
