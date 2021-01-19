@@ -148,7 +148,7 @@ export const styles = StyleSheet.create({
   ToolTip: {
     position: 'absolute',
     alignSelf: 'center',
-    top: 15,
+    top: 0,
     right: 60,
     zIndex: 1,
     justifyContent: 'center',
@@ -190,17 +190,28 @@ export const styles = StyleSheet.create({
   ToolTipText: {
     padding: 10,
   } as TextStyle,
-
-  Triangle: {
+  TriangleWrapper: {
     position: 'absolute',
-    top: 10,
-    left: '100%',
-    borderWidth: 10,
+    top: 20,
+    right: -15,
+    width: 24,
+    height: 26,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  Triangle: {
+    width: 0,
+    height: 0,
+    backgroundColor: colors.transparent,
+    borderStyle: "solid",
+    borderLeftWidth: 11,
+    borderRightWidth: 11,
+    borderBottomWidth: 19,
     borderLeftColor: colors.transparent,
     borderRightColor: colors.transparent,
-    borderBottomColor: colors.transparent,
-    borderTopColor: colors.transparent,
-  } as TextStyle,
+    borderBottomColor: colors.palette.white,
+    transform: [{ rotate: "90deg" }],
+  } as ViewStyle,
 
   Container: {
     justifyContent: 'flex-start',
