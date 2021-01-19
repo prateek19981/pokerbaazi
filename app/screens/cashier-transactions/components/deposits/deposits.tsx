@@ -73,7 +73,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
             <Text style={styles.LeftText}>{item.subType}</Text>
             <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
           </View>
-          { (item.depositCode !== '') &&
+          {(item.depositCode !== '') &&
           <View style={styles.DepositCodeContainer}>
             <View style={styles.ScissorIcon}>
               <Icon size={14} name={'scissor-icon'} color={colors.palette.blue67} />
@@ -118,7 +118,8 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
         onEndReachedThreshold={0.7}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
-        ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+        ListEmptyComponent={!isWalletTransactionLoading ? (
+          <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>) : null}
         ListFooterComponent={
           isRefreshingFromBottom && !isWalletTransactionLoading
             ? (

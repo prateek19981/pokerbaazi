@@ -97,7 +97,8 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
         onEndReachedThreshold={0.7}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
-        ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+        ListEmptyComponent={!isWalletTransactionLoading ? (
+          <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>) : null}
         ListFooterComponent={
           isRefreshingFromBottom && !isWalletTransactionLoading
             ? (
