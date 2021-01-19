@@ -58,6 +58,7 @@ export class UpdaterApk {
       force: isTrueString(remotePackage.force),
       promo: remotePackage.promo,
       version: remotePackage.version,
+      size: remotePackage.size
     })
 
     this.remotePackage = remotePackage

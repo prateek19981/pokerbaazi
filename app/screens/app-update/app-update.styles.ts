@@ -65,8 +65,7 @@ export const styles = StyleSheet.create({
 
   ProgressBarContainer: {
     position: 'absolute',
-    paddingTop: 50,
-    height: Device.windowHeight,
+    bottom: 50,
     width: Device.windowWidth,
     alignItems: 'center',
     justifyContent: 'center',
@@ -93,5 +92,104 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: Device.windowHeight * (1124 / 2436),
     height: Device.windowHeight
-  }
+  },
+
+  UpdateDialogContainer: {
+    borderRadius: 6,
+    width: '80%',
+    alignSelf: 'center',
+    overflow: 'hidden',
+    backgroundColor: colors.palette.white,
+    height: '100%'
+  },
+
+  UpdateDialogTitle: {
+    fontFamily: fonts.regular,
+    backgroundColor: colors.palette.blue67,
+    fontSize: 14,
+    paddingVertical: 14,
+    color: colors.palette.white,
+    textAlign: 'center',
+  },
+
+  ChangelogContainer: {
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    flex: 1
+  },
+
+  ChangelogTitle: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    paddingVertical: 12,
+    color: colors.palette.black,
+  },
+
+  UpdateDialogButtonContainer: {
+    flexDirection: 'row',
+  },
+
+  UpdateDialogButton: {
+    flex: 1,
+  },
+
+  TextLater: {
+    color: colors.palette.black,
+    paddingVertical: 12,
+    textAlign: 'center',
+    backgroundColor: colors.palette.greyF2,
+  },
+
+  TextUpdate: {
+    color: colors.palette.white,
+    paddingVertical: 12,
+    textAlign: 'center',
+    backgroundColor: colors.palette.blue67,
+  },
+
+  TextVersion: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    paddingVertical: 12,
+    color: colors.palette.black40,
+  },
+
+  ChangeLogItem: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+
+  Bullet: {
+    height: 4,
+    width: 4,
+    borderRadius: 2,
+    backgroundColor: colors.palette.black5C,
+    marginEnd: 5
+  },
+
+  TextChange: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.palette.black40,
+  },
+
+  UpdateStatusContainer: {
+    marginBottom: 50
+  },
+
+  UpdateStatus: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.palette.grey70,
+    textAlign: 'center',
+    marginBottom: 20
+  },
+
+  DownloadProgress: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.palette.grey70,
+    textAlign: 'center',
+    marginTop: 10
+  },
 })
