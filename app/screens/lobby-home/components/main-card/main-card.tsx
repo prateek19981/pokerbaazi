@@ -108,7 +108,9 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         {info && enabled && (
           <CardView style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]} onPress={setInfo} isTouchable={true}>
             <Text style={styles.ToolTipText}>{customProps.tooolTipText}</Text>
-            <View style={styles.Triangle} />
+            <View style={styles.TriangleWrapper} >
+              <View style={styles.Triangle} />
+            </View>
           </CardView>
         )}
         <TouchableOpacity
