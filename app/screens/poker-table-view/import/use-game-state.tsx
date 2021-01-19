@@ -281,7 +281,12 @@ export const useGameState = (table: any, index: number) => {
 
   const getRaiseValueFromSliderValue = (value: number) => {
     const factor = (stateArray[index].maxRaiseValue - stateArray[index].minRaiseValue) / fixedMaxRaiseValue
-    return Math.ceil(factor * value + stateArray[index].minRaiseValue)
+    const modifiedValue = validateRaiseValue(Math.ceil(factor * value + stateArray[index].minRaiseValue))
+
+    if (modifiedValue === stateArray[index].minRaiseValue || modifiedValue === stateArray[index].maxRaiseValue) {
+      return modifiedValue
+    }
+    return validateRaiseValue(modifiedValue - (modifiedValue % (0.2 * table.gameBigBlind)))
   }
 
   const getRaiseSliderValue = () => {
@@ -292,12 +297,12 @@ export const useGameState = (table: any, index: number) => {
   const setRaiseValue = (value: number) => { setState({ raiseValue: value }) }
 
   const onSliderIncrease = () => {
-    const value = validateRaiseValue(stateArray[index].raiseValue + (0.2 * table.gameBigBlind))
+    const value = validateRaiseValue(Math.ceil(stateArray[index].raiseValue + (0.2 * table.gameBigBlind)))
     setRaiseValue(value)
   }
 
   const onSliderDecrease = () => {
-    const value = validateRaiseValue(stateArray[index].raiseValue - (0.2 * table.gameBigBlind))
+    const value = validateRaiseValue(Math.floor(stateArray[index].raiseValue - (0.2 * table.gameBigBlind)))
     setRaiseValue(value)
   }
 
