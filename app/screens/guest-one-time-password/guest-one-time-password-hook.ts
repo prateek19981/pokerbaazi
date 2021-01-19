@@ -9,6 +9,8 @@ import { FlowType, getMessage, MfaType } from '@utils'
 import { useEffect, useState } from 'react'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { useStores } from '@models'
+import { MFA_FAILED } from '../../services/firebase-oauth/oauth-errors/err-codes'
+import { useNavigation } from '@react-navigation/native'
 
 /**
  * This will return respective hook, on the basis of flow type
@@ -41,6 +43,7 @@ export const useOauthHook = (flowType: FlowType): { apiStatus, apiError, setCred
 
 export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo) => {
   const [isLoading, setIsloading] = useState<boolean>(false)
+  const navigation = useNavigation()
   const rootStore = useStores()
   const { addSnackbar } = rootStore.ToasterStore
 
@@ -65,8 +68,15 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo) => {
 
   useEffect(() => {
     if (apiError) {
-      addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      console.log("Error in sign in credentials", JSON.stringify(apiError))
+      if (apiError?.errCode && apiError.errCode === MFA_FAILED.errCode) {
+        // Invalid OTP entered
+        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      } else {
+        // Show error message and redirect back user to parent screen
+        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        console.log("Error in sign in credentials", JSON.stringify(apiError))
+        navigation.goBack()
+      }
     }
     setIsloading(false)
   }, [apiError])
