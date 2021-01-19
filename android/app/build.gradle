@@ -181,9 +181,11 @@ android {
     productFlavors {
         staging {
           applicationIdSuffix ".staging"
+          resValue "string", "app_name", "PokerBaazi Staging"
         }
         prod {
           applicationIdSuffix ".release"
+          resValue "string", "app_name", "PokerBaazi"
         }
     }
 
