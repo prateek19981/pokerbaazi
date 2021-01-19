@@ -30,7 +30,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const { raiseValue, minRaiseValue, maxRaiseValue, flopState, currentBetAmount } = gameState
     const { gameBigBlind } = table
 
-    // const step = Math.ceil((0.2 * (gameBigBlind || 1)))
+    const factor = (maxRaiseValue - minRaiseValue) / 1000
+    const step = Math.ceil((0.2 * (gameBigBlind || 1)) / factor)
 
     const setData = useRef((minValue: number, maxValue: number) => {
       setRaiseLabelRange(minValue, maxValue)
@@ -143,7 +144,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                     returnKeyType={'done'}
                     inputContainerStyle={styles.InputUnderline}
                     containerStyle={styles.InputContainer}
-                    value={`${raiseValue === maxRaiseValue ? 'All In' : raiseValue}`}
+                    value={`${raiseValue >= maxRaiseValue ? 'All In' : raiseValue}`}
                     inputStyle={styles.InputText}
                     onChangeText={onChangeText}
                     underlineColorAndroid={null}
@@ -157,7 +158,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       horizontal={false}
                       sliderMin={0}
                       sliderMax={1000}
-                      step={1}
+                      step={step}
                       handleSize={25}
                       barWidth={6}
                       snapping={true}
