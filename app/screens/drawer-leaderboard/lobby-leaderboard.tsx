@@ -62,7 +62,9 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
   } = rootStore.LeaderBoardStore
 
   useEffect(() => {
-    fetchHeader('leaderboard', LeaderBoardGameType.Tournament)
+    if (leaderboardHeader.length === 0) {
+      fetchHeader('leaderboard', LeaderBoardGameType.Tournament)
+    }
 
     return () => {
       updateHeaderOnClick(0)
@@ -269,7 +271,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               keyExtractor={item => String(item.rank)}
               refreshing={isLoadingUserList}
               onRefresh={() => {
-                fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament)
+                fetchHeader('leaderboard', LeaderBoardGameType.Tournament)
                 setFloatView(true)
               }
               }

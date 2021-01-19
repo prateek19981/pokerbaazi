@@ -21,15 +21,15 @@ const tourneyDetails = require('./assets/tourney-details.png')
 
 export const update = new Updater({
   apk: {
-    enabled: !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: false && !(config.MODE === 'testing' || config.MODE === 'dev'),
     url: `${config.UPDATE_APK_URL}`,
   },
   ipa: {
-    enabled: !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: false && !(config.MODE === 'testing' || config.MODE === 'dev'),
     url: `${config.UPDATE_IPA_URL}`,
   },
   app: {
-    enabled: !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: false && !(config.MODE === 'testing' || config.MODE === 'dev'),
   },
 })
 

@@ -85,7 +85,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FooterContainer: {
-    height: 60,
+    height: 60 + Device.insetBottom / 2,
     paddingLeft: Device.horizontalScale(77),
     paddingRight: Device.horizontalScale(18),
     justifyContent: 'center',

@@ -154,6 +154,8 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         socket.on('error', data => { this.emit('error', data) })
         socket.on('response', data => this.handleAutoResponse(data))
 
+      } else if (!this._socket.connected) {
+        this._socket.connect()
       } else {
         resolve(this._socket)
       }

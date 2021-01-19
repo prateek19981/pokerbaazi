@@ -40,7 +40,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     showDialog,
     isClaimingPracticeChips,
     claimPracticeChips,
-    isPracticeChipsClaimed
+    isPracticeChipsClaimed,
+    updateLoadingStatus
   } = store.CashierStore
   const authDetails = store.AuthDetails
 
@@ -101,7 +102,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   useFocusEffect(useCallback(() => {
-    (async () => { await initCashierInfo() })()
+    (async () => {
+      await initCashierInfo()
+    })()
+    return () => {
+      updateLoadingStatus(true)
+    }
   }, []))
 
   const onRefresh = useCallback(async () => {

@@ -160,6 +160,14 @@ const pokerTableMainActions = (self) => ({
     if (self.isEventQueueEnabled !== value) self.isEventQueueEnabled = value
   },
 
+  reconnectTables: () => {
+    self.openTables.forEach(table => table.reconnectTable())
+  },
+
+  disconnectTables: () => {
+    self.openTables.forEach(table => table.setConnectStatus(-1))
+  }
+
 })
 
 const pokerTableMainViews = (self) => ({

@@ -30,6 +30,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const { raiseValue, minRaiseValue, maxRaiseValue, flopState, currentBetAmount } = gameState
     const { gameBigBlind } = table
 
+    // const step = Math.ceil((0.2 * (gameBigBlind || 1)))
+
     const setData = useRef((minValue: number, maxValue: number) => {
       setRaiseLabelRange(minValue, maxValue)
     }).current

@@ -38,6 +38,7 @@ export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress
               key={route.name}
               onPress={() => onPress(index)}
               style={styles.TabBar}
+              activeOpacity={0.6}
             >
               <View style={styles.TabLabelContainer} >
                 <Text style={styles.TabLabelText}>

@@ -518,6 +518,15 @@ const pokerTableModelHooks = (self) => ({
     self.setReplacingTable(false)
   }),
 
+  reconnectTable: flow(function*() {
+    self.initialized = false
+    self.connectStatus = -1
+    self.connector.destroy()
+    self.initializeConnector()
+    yield self.connect()
+    // yield self.initialize()
+  }),
+
   exit: flow(function*() {
 
     // Tell server player is leaving, but only

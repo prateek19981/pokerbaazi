@@ -38,9 +38,14 @@ const KEYS = {
 const ERROR = {
   DAY_LOWER_THAN_PER_TRANSACTION: 'dayLowerthanPerTransaction',
   WEEK_LOWER_THAN_PER_DAY: 'weekLowerthanPerDay',
-  MONTH_LOWER_THAN_WEEK: 'monthLowerthanWeek'
+  MONTH_LOWER_THAN_WEEK: 'monthLowerthanWeek',
+  LIMIT_PER_TRANSACTION: 'limitPerTransaction'
 }
 
+const ERROR_MODE = {
+  INCREASE_MODE: 'increaseMode',
+  DECREASE_MODE: 'decreaseMode'
+}
 const ScreenID = 'ResponsibleGaming.DepositLimit'
 
 export interface DepositLimitProps {}
@@ -62,6 +67,45 @@ const DEFAULT_EDIT_STATE = {
   transactionsLimits: false
 }
 
+const fieldErrors = {
+  depositLimitAmount: {
+    limitPerTransaction: {
+      increaseMode: 'Can\'t decrease limit under increase mode',
+      decreaseMode: ''
+    },
+    dayLowerthanPerTransaction: {
+      increaseMode: 'Can\'t decrease limit under increase mode',
+      decreaseMode: 'Per day transaction cannot be less than per transaction amount'
+    },
+    weekLowerthanPerDay: {
+      increaseMode: 'Can\'t decrease limit under increase mode',
+      decreaseMode: 'Per week transaction cannot be less than per day transaction amount'
+    },
+    monthLowerthanWeek: {
+      increaseMode: 'Can\'t decrease limit under increase mode',
+      decreaseMode: 'Per month transaction cannot be less than per week transaction amount'
+    }
+  },
+  numberOfTransactions: {
+    limitPerTransaction: {
+      increaseMode: '',
+      decreaseMode: ''
+    },
+    dayLowerthanPerTransaction: {
+      increaseMode: '',
+      decreaseMode: 'Day transaction count must be 1'
+    },
+    weekLowerthanPerDay: {
+      increaseMode: '',
+      decreaseMode: 'Weekly count cannot be less than per day transaction count'
+    },
+    monthLowerthanWeek: {
+      increaseMode: '',
+      decreaseMode: 'Monthly count cannot be less than per week transaction count'
+    }
+  }
+}
+
 export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
@@ -77,7 +121,9 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     isUserInCooldown,
     errors,
     clearErrors,
-    isWinningPlayer
+    isWinningPlayer,
+    isDecreaseLimitMode,
+    resetEditStore
   } = rootStore.ResponsibleGamingStore.depositLimitStore
   const { getKycRemainingSteps, kycRemainingStep } = rootStore.UserStore
 
@@ -156,11 +202,13 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   }
 
   const onDecreaseLimit = () => {
+    resetEditStore()
     setEditableBoolean({ countLimts: true, transactionsLimits: true })
     updateDecreaseLimitMode(true)
   }
 
   const onIncreaseLimit = () => {
+    resetEditStore()
     if (!kycRemainingStep) {
       openIncreasedModal()
     } else {
@@ -174,6 +222,14 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     }, [])
   }, [])
 
+  const getFieldError = (key, errorType) => {
+    if (errors[key][errorType]) {
+      const mode = isDecreaseLimitMode ? ERROR_MODE.DECREASE_MODE : ERROR_MODE.INCREASE_MODE
+      return fieldErrors[key][errorType][mode]
+    }
+    return ''
+  }
+
   const depositLimitFields = [
     {
       title: 'Limit/Transaction',
@@ -184,7 +240,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[TYPES.LIMIT_PER_TRANSACTION][KEYS.DEPOSIT_LIMIT_AMOUNT],
           amount: true,
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_TRANSACTION),
-          editable: isEditable.transactionsLimits
+          editable: isEditable.transactionsLimits,
+          errorText: getFieldError(KEYS.DEPOSIT_LIMIT_AMOUNT, ERROR.LIMIT_PER_TRANSACTION)
         }
       ]
     },
@@ -197,7 +254,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[TYPES.LIMIT_PER_DAY][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_DAY),
           editable: isEditable.countLimts,
-          errorText: errors[KEYS.NUMBER_OF_TRANSACTION][ERROR.DAY_LOWER_THAN_PER_TRANSACTION] ? 'Day transaction count must be 1' : ''
+          errorText: getFieldError(KEYS.NUMBER_OF_TRANSACTION, ERROR.DAY_LOWER_THAN_PER_TRANSACTION)
         },
         {
           header: 'Transaction amount',
@@ -206,7 +263,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[TYPES.LIMIT_PER_DAY][KEYS.DEPOSIT_LIMIT_AMOUNT],
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_DAY),
           editable: isEditable.transactionsLimits,
-          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.DAY_LOWER_THAN_PER_TRANSACTION] ? 'Per day transaction cannot be less than per transaction amount' : ''
+          errorText: getFieldError(KEYS.DEPOSIT_LIMIT_AMOUNT, ERROR.DAY_LOWER_THAN_PER_TRANSACTION)
         }
       ]
     },
@@ -219,7 +276,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_WEEK),
           editable: isEditable.countLimts,
-          errorText: errors[KEYS.NUMBER_OF_TRANSACTION][ERROR.WEEK_LOWER_THAN_PER_DAY] ? 'Weekly count cannot be less than per day transaction count' : ''
+          errorText: getFieldError(KEYS.NUMBER_OF_TRANSACTION, ERROR.WEEK_LOWER_THAN_PER_DAY)
         },
         {
           header: 'Transaction amount',
@@ -228,7 +285,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           amount: true,
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_WEEK),
           editable: isEditable.transactionsLimits,
-          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.WEEK_LOWER_THAN_PER_DAY] ? 'Per week transaction cannot be less than per day transaction amount' : ''
+          errorText: getFieldError(KEYS.DEPOSIT_LIMIT_AMOUNT, ERROR.WEEK_LOWER_THAN_PER_DAY)
         }
       ]
     },
@@ -241,7 +298,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_MONTH),
           editable: isEditable.countLimts,
-          errorText: errors[KEYS.NUMBER_OF_TRANSACTION][ERROR.MONTH_LOWER_THAN_WEEK] ? 'Monthly count cannot be less than per week transaction count' : ''
+          errorText: getFieldError(KEYS.NUMBER_OF_TRANSACTION, ERROR.MONTH_LOWER_THAN_WEEK)
         },
         {
           header: 'Transaction amount',
@@ -250,7 +307,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           amount: true,
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_MONTH),
           editable: isEditable.transactionsLimits,
-          errorText: errors[KEYS.DEPOSIT_LIMIT_AMOUNT][ERROR.MONTH_LOWER_THAN_WEEK] ? 'Per month transaction cannot be less than per week transaction amount' : ''
+          errorText: getFieldError(KEYS.DEPOSIT_LIMIT_AMOUNT, ERROR.MONTH_LOWER_THAN_WEEK)
         }
       ]
     }

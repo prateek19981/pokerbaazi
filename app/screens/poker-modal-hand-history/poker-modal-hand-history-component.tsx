@@ -112,7 +112,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
     >
       <SafeAreaView
         style={styles.SafeAreaContainer}
-        edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
+        edges={Device.isIOS ? ['top', 'right', 'left'] : ['top', 'right', 'left']}
       >
         <View style={styles.Container} >
           <View style={styles.HeaderContainer} >
@@ -150,11 +150,11 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
           <View style={styles.FooterContainer} >
             <View style={styles.FooterActionContainer} >
               <View style={styles.ArrowButtonContainer}>
-                <TouchableOpacity onPress={goToPreviousHand}>
+                <TouchableOpacity onPress={goToPreviousHand} activeOpacity={0.6}>
                   <LeftArrowIcon height={30} width={30}/>
                 </TouchableOpacity>
                 <TextInput ref={footerRecordIndexRef} style={styles.RecordText} editable={false} underlineColorAndroid={null}/>
-                <TouchableOpacity onPress={goToNextHand}>
+                <TouchableOpacity onPress={goToNextHand} activeOpacity={0.6}>
                   <RightArrowIcon height={30} width={30}/>
                 </TouchableOpacity>
               </View>

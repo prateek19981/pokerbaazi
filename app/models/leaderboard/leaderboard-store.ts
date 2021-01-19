@@ -39,7 +39,7 @@ const LeaderBoardTopsUserTypes = types.model('LeaderBoardTopsUserTypes', {
 const LeaderBoardHeader = types
   .model('LeaderBoard', {
     selectedIndex: types.number,
-    leaderboardHeader: types.array(LeaderBoardHeaderTypes),
+    // leaderboardHeader: types.array(LeaderBoardHeaderTypes),
     leaderboarduserlist: types.array(LeaderBoardUserListTypes),
     currentUser: types.optional(LeaderBoardUserListTypes, {}),
     selectedLeaderboardListIndex: types.number,
@@ -50,6 +50,7 @@ const LeaderBoardHeader = types
     isLoading: false,
     isLoadingUserList: false,
     isHeaderFetched: false,
+    leaderboardHeader: [],
   }))
   .actions((self) => {
 

@@ -2,12 +2,14 @@ export const transactionLimitValidationErrors = {
   numberOfTransactions: {
     dayLowerthanPerTransaction: false,
     weekLowerthanPerDay: false,
-    monthLowerthanWeek: false
+    monthLowerthanWeek: false,
+    limitPerTransaction: false
   },
   depositLimitAmount: {
     dayLowerthanPerTransaction: false,
     weekLowerthanPerDay: false,
-    monthLowerthanWeek: false
+    monthLowerthanWeek: false,
+    limitPerTransaction: false
   }
 }
 

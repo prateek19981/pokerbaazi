@@ -30,7 +30,7 @@ export const CahierPaymentStatus = observer(() => {
   useEffect(() => {
     getPaymentStatus(ScreenID)
     const goBackInterval = setTimeout(() => {
-      navigation.goBack()
+      navigation.navigate('Cashier')
     }, 30000)
 
     return () => {
@@ -39,15 +39,15 @@ export const CahierPaymentStatus = observer(() => {
   }, [])
 
   const onStratPlaying = () => {
-    navigation.goBack()
+    navigation.navigate('Cashier')
   }
 
   const onTryAgain = () => {
-    navigation.goBack()
+    navigation.navigate('Cashier')
   }
 
   const onGotoLobby = () => {
-    navigation.goBack()
+    navigation.navigate('Cashier')
   }
 
   return (

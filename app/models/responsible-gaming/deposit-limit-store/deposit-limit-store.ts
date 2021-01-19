@@ -20,7 +20,8 @@ const depositStore = types.model({
 const errortypes = types.model('errortypes', {
   dayLowerthanPerTransaction: types.boolean,
   weekLowerthanPerDay: types.boolean,
-  monthLowerthanWeek: types.boolean
+  monthLowerthanWeek: types.boolean,
+  limitPerTransaction: types.boolean
 })
 
 const errors = types.model('errors', {
@@ -76,12 +77,37 @@ const DepositLimitStore = types
       self.originalStore.limitPerWeek = limitPerWeek
     }
 
+    const clearErrors = () => {
+      self.errors = transactionLimitValidationErrors
+    }
+
     const updateEditStore = (data) => {
       const { limitPerTransaction, limitPerDay, limitPerWeek, limitPerMonth } = data
       self.editStore.limitPerDay = limitPerDay
       self.editStore.limitPerMonth = limitPerMonth
       self.editStore.limitPerTransaction = limitPerTransaction
       self.editStore.limitPerWeek = limitPerWeek
+    }
+
+    const resetEditStore = () => {
+      const { limitPerTransaction, limitPerDay, limitPerWeek, limitPerMonth } = self.originalStore
+      self.editStore.limitPerDay = {
+        numberOfTransactions: limitPerDay.numberOfTransactions,
+        depositLimitAmount: limitPerDay.depositLimitAmount
+      }
+      self.editStore.limitPerMonth = {
+        numberOfTransactions: limitPerMonth.numberOfTransactions,
+        depositLimitAmount: limitPerMonth.depositLimitAmount
+      }
+      self.editStore.limitPerTransaction = {
+        numberOfTransactions: limitPerTransaction.numberOfTransactions,
+        depositLimitAmount: limitPerTransaction.depositLimitAmount
+      }
+      self.editStore.limitPerWeek = {
+        numberOfTransactions: limitPerWeek.numberOfTransactions,
+        depositLimitAmount: limitPerWeek.depositLimitAmount
+      }
+      clearErrors()
     }
 
     const updateDecreaseLimitMode = (value) => {
@@ -225,17 +251,18 @@ const DepositLimitStore = types
       } else {
         switch (id) {
           case LIMIT_PER_TRANSACTION:
-            if (newValue >= originalLimitPerTransaction[name] && newValue <= maxValue) {
+            if (newValue <= maxValue) {
               limitPerTransaction[name] = newValue.toString()
               if (newValue > limitPerDay[name]) {
                 limitPerDay[name] = newValue.toString()
                 limitPerWeek[name] = (NUMBER_OF_DAY_IN_WEEK * newValue).toString()
                 limitPerMonth[name] = (NUMBER_OF_DAY_IN_WEEK * NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
               }
+              errors[name][LIMIT_PER_TRANSACTION] = newValue < originalLimitPerTransaction[name]
             }
             break
           case LIMIT_PER_DAY:
-            if (newValue >= originalLimitPerDay[name] && newValue <= maxValue) {
+            if (newValue <= maxValue) {
               limitPerDay[name] = newValue.toString()
               limitPerWeek[name] = (NUMBER_OF_DAY_IN_WEEK * newValue).toString()
               limitPerMonth[name] = (NUMBER_OF_DAY_IN_WEEK * NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
@@ -243,29 +270,28 @@ const DepositLimitStore = types
               errors[name][WEEK_LOWER_THAN_PER_DAY] = false
               errors[name][MONTH_LOWER_THAN_WEEK] = false
             }
+            errors[name][DAY_LOWER_THAN_PER_TRANSACTION] = newValue < originalLimitPerDay[name]
             break
           case LIMIT_PER_WEEK:
-            if (newValue >= originalLimitPerWeek[name] && newValue <= maxValue) {
+            if (newValue <= maxValue) {
               limitPerWeek[name] = newValue.toString()
               limitPerMonth[name] = (NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
               errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < parseInt(limitPerDay[name])
               errors[name][MONTH_LOWER_THAN_WEEK] = false
             }
+            errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < originalLimitPerWeek[name]
             break
           case LIMIT_PER_MONTH:
-            if (newValue >= originalLimitPerMonth[name] && newValue <= maxValue) {
+            if (newValue <= maxValue) {
               limitPerMonth[name] = newValue.toString()
               errors[name][MONTH_LOWER_THAN_WEEK] = newValue < parseInt(limitPerWeek[name])
             }
+            errors[name][MONTH_LOWER_THAN_WEEK] = newValue < originalLimitPerMonth[name]
             break
           default:
             break
         }
       }
-    }
-
-    const clearErrors = () => {
-      self.errors = transactionLimitValidationErrors
     }
 
     const clearRequests = () => {
@@ -289,7 +315,8 @@ const DepositLimitStore = types
       clearRequests,
       removeRequest,
       updateEditStore,
-      clearErrors
+      clearErrors,
+      resetEditStore
     }
   })
 

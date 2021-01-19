@@ -48,7 +48,7 @@ const WinnersHeader = types
     dialogs: types.map(DialogModel),
   })
   .volatile(() => ({
-    isLoading: false,
+    isLoading: true,
     loadMore: true,
   }))
   .actions((self) => {
@@ -62,11 +62,7 @@ const WinnersHeader = types
 
     const updateWinnerListData = (data, reset) => {
       if (reset) {
-        if (data.length < 10) {
-          self.loadMore = false
-        } else {
-          self.loadMore = true
-        }
+        self.loadMore = data.length >= 10
         self.winnersList = data
       } else {
         if (data.length < 10) self.loadMore = false

@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">NewPokerBase</string>
     <string moduleConfig="true" name="CodePushDeploymentKey">fFDJ2yNoRiWi1WRTobiZS_k6V0oqZgZtibFcb</string>
     <string name="BranchKey">key_test_ijV7eqsCPzueAq5pPgja3jmaBFo6Dmm2</string>
     <string name="BranchDomain">pokerneo.test-app.link</string>
