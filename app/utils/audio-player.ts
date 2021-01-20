@@ -2,6 +2,7 @@ import { Audio } from 'expo-av'
 import { Asset } from 'expo-asset'
 import RNSound from 'react-native-sound'
 import { Device } from './device'
+import { enableAudio } from '../screens/poker-table-view/poker-table-view.config'
 
 const files = {
   flop: require('../screens/poker-table-view/assets/sounds/sound-flop.mp3'),
@@ -86,7 +87,7 @@ const prepareSound = async () => {
 }
 
 const loadSound = async (id: string, source?: string | number): Promise<void | Sound> => {
-  if (Device.isAndroid && Device.isExpo) return null
+  if (Device.isAndroid && Device.isExpo && !enableAudio) return null
   if (assets[id]) {
     return assets[id]
   }
