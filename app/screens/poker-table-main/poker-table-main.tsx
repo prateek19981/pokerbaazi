@@ -25,6 +25,7 @@ import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { TableTabs } from './components/table-tabs/table-tabs'
 
 import { images } from '../poker-table-view/poker-table-view.images'
+import { ModalsEnabled } from '../poker-table-view/poker-table-view.config'
 
 const Tab = createCustomTopTabNavigator()
 
@@ -181,16 +182,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const modals = useMemo(() => {
     return !canRenderModals ? null : (
       <>
-        <PokerModalMenu />
-        <PokerModalSettings />
-        <PokerModalTheme />
-        <PokerModalPlayerDetails />
-        <PokerModalGameTableStats />
-        <PokerModalMiniTourney />
-        <PokerModalHandHistory />
-        <PokerModalChat/>
-        <PokerModalBuyIn />
-        <PokerModalTopup />
+        {ModalsEnabled.pokerModalMenu && <PokerModalMenu />}
+        {ModalsEnabled.pokerModalSettings && <PokerModalSettings />}
+        {ModalsEnabled.pokerModalTheme && <PokerModalTheme />}
+        {ModalsEnabled.pokerModalPlayerDetails && <PokerModalPlayerDetails />}
+        {ModalsEnabled.pokerModalGameTableStats && <PokerModalGameTableStats />}
+        {ModalsEnabled.pokerModalMiniTourney && <PokerModalMiniTourney />}
+        {ModalsEnabled.pokerModalHandHistory && <PokerModalHandHistory />}
+        {ModalsEnabled.pokerModalCha && <PokerModalChat />}
+        {ModalsEnabled.pokerModalBuyIn && <PokerModalBuyIn />}
+        {ModalsEnabled.pokerModalTopup && <PokerModalTopup />}
       </>
     )
   }, [canRenderModals])
