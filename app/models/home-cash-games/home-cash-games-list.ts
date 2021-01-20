@@ -37,6 +37,7 @@ export const HomeCashGamesGroupsListModel = types
       self.isTimeout = false
       self.filterDetails.setListType(listType)
       self.setList(response.game)
+      return response.game
     }),
   }))
   .actions(self => ({

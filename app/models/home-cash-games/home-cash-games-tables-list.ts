@@ -59,6 +59,7 @@ export const HomeCashGamesTablesListModel = types
       const response = yield self.env.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
 
       self.setList(response)
+      return response
     })
 
   }))
