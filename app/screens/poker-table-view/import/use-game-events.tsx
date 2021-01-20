@@ -2,7 +2,7 @@ import { useCallback, useRef, useState, useEffect } from 'react'
 import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { Alert, AppState, Vibration } from 'react-native'
-import { DURATION_BLOCKS } from '../poker-table-view.config'
+import { DURATION_BLOCKS, enableAudio } from '../poker-table-view.config'
 import { config } from '@config'
 
 export const useGameEvents = (table, state, points, blocks) => {
@@ -14,7 +14,7 @@ export const useGameEvents = (table, state, points, blocks) => {
 
   const play = useCallback(async (sound: string) => {
     try {
-      if (table.isAudible && !store.isAppMinimized) {
+      if (table.isAudible && !store.isAppMinimized && enableAudio) {
         await AudioPlayer.playSound(sound)
       }
     } catch (err) {

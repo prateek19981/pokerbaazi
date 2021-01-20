@@ -120,6 +120,7 @@ export const getEventExpiry = (event) => {
 }
 
 export const enableEventQueue = false
+export const enableAudio = false
 
 const enableAllBlocks = false
 
