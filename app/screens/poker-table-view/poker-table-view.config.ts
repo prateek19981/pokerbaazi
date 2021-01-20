@@ -119,53 +119,52 @@ export const getEventExpiry = (event) => {
 
 }
 
-export const enableEventQueue = false
+export const enableQueue = false
 export const enableAudio = false
-
-const enableAllBlocks = false
+const enableBlocks = false
+const enableMainModals = false
+const enableViewModals = false
 
 export const BlocksEnabled = {
-  dealCards: enableAllBlocks || false,
-  moveChips: enableAllBlocks || false,
-  openCards: enableAllBlocks || false,
-  playerImage: enableAllBlocks || false,
-  playerBadge: enableAllBlocks || false,
-  timing: enableAllBlocks || false,
-  winner: enableAllBlocks || false,
-  dealer: enableAllBlocks || false,
-  chatBubble: enableAllBlocks || false,
-  emoji: enableAllBlocks || false,
-  handStrength: enableAllBlocks || false,
-  winningHand: enableAllBlocks || false,
+  dealCards: enableBlocks || false,
+  moveChips: enableBlocks || false,
+  openCards: enableBlocks || false,
+  playerImage: enableBlocks || false,
+  playerBadge: enableBlocks || false,
+  timing: enableBlocks || false,
+  winner: enableBlocks || false,
+  dealer: enableBlocks || false,
+  chatBubble: enableBlocks || false,
+  emoji: enableBlocks || false,
+  handStrength: enableBlocks || false,
+  winningHand: enableBlocks || false,
 }
-
-const enableAllModals = false
 
 export const ModalsEnabled = {
   // Table Specific Modals
-  userActionMain: enableAllModals || false,
-  userActionRaise: enableAllModals || false,
-  userActionAdvance: enableAllModals || false,
-  userPostBlinds: enableAllModals || false,
-  joinWaitingList: enableAllModals || false,
-  tourneyBreak: enableAllModals || false,
-  reJoinTable: enableAllModals || false,
-  addOnModal: enableAllModals || false,
-  bountyModal: enableAllModals || false,
-  reBuyModal: enableAllModals || false,
-  tourneyAddOnAction: enableAllModals || false,
-  tourneyMessageModal: enableAllModals || false,
-  commonModal: enableAllModals || false,
+  userActionMain: enableViewModals || false,
+  userActionRaise: enableViewModals || false,
+  userActionAdvance: enableViewModals || false,
+  userPostBlinds: enableViewModals || false,
+  joinWaitingList: enableViewModals || false,
+  tourneyBreak: enableViewModals || false,
+  reJoinTable: enableViewModals || false,
+  addOnModal: enableViewModals || false,
+  bountyModal: enableViewModals || false,
+  reBuyModal: enableViewModals || false,
+  tourneyAddOnAction: enableViewModals || false,
+  tourneyMessageModal: enableViewModals || false,
+  commonModal: enableViewModals || false,
 
   // Common Modals
-  pokerModalMenu: enableAllModals || false,
-  pokerModalSettings: enableAllModals || false,
-  pokerModalTheme: enableAllModals || false,
-  pokerModalPlayerDetails: enableAllModals || false,
-  pokerModalGameTableStats: enableAllModals || false,
-  pokerModalMiniTourney: enableAllModals || false,
-  pokerModalHandHistory: enableAllModals || false,
-  pokerModalCha: enableAllModals || false,
-  pokerModalBuyIn: enableAllModals || false,
-  pokerModalTopup: enableAllModals || false,
+  pokerModalMenu: enableMainModals || false,
+  pokerModalSettings: enableMainModals || false,
+  pokerModalTheme: enableMainModals || false,
+  pokerModalPlayerDetails: enableMainModals || false,
+  pokerModalGameTableStats: enableMainModals || false,
+  pokerModalMiniTourney: enableMainModals || false,
+  pokerModalHandHistory: enableMainModals || false,
+  pokerModalCha: enableMainModals || false,
+  pokerModalBuyIn: enableMainModals || false,
+  pokerModalTopup: enableMainModals || false,
 }
