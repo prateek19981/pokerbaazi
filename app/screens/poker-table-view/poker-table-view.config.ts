@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+
 const WINNING_SHOW_DURATION = 5000
 const WINNING_HIDE_DURATION = 50
 export const DURATION_BLOCKS = {
@@ -115,4 +117,54 @@ export const getEventExpiry = (event) => {
     return EVENTS_EXPIRY[event.type]
   }
 
+}
+
+export const enableEventQueue = false
+
+const enableAllBlocks = false
+
+export const BlocksEnabled = {
+  dealCards: enableAllBlocks || false,
+  moveChips: enableAllBlocks || false,
+  openCards: enableAllBlocks || false,
+  playerImage: enableAllBlocks || false,
+  playerBadge: enableAllBlocks || false,
+  timing: enableAllBlocks || false,
+  winner: enableAllBlocks || false,
+  dealer: enableAllBlocks || false,
+  chatBubble: enableAllBlocks || false,
+  emoji: enableAllBlocks || false,
+  handStrength: enableAllBlocks || false,
+  winningHand: enableAllBlocks || false,
+}
+
+const enableAllModals = false
+
+export const ModalsEnabled = {
+  // Table Specific Modals
+  userActionMain: enableAllModals || false,
+  userActionRaise: enableAllModals || false,
+  userActionAdvance: enableAllModals || false,
+  userPostBlinds: enableAllModals || false,
+  joinWaitingList: enableAllModals || false,
+  tourneyBreak: enableAllModals || false,
+  reJoinTable: enableAllModals || false,
+  addOnModal: enableAllModals || false,
+  bountyModal: enableAllModals || false,
+  reBuyModal: enableAllModals || false,
+  tourneyAddOnAction: enableAllModals || false,
+  tourneyMessageModal: enableAllModals || false,
+  commonModal: enableAllModals || false,
+
+  // Common Modals
+  pokerModalMenu: enableAllModals || false,
+  pokerModalSettings: enableAllModals || false,
+  pokerModalTheme: enableAllModals || false,
+  pokerModalPlayerDetails: enableAllModals || false,
+  pokerModalGameTableStats: enableAllModals || false,
+  pokerModalMiniTourney: enableAllModals || false,
+  pokerModalHandHistory: enableAllModals || false,
+  pokerModalCha: enableAllModals || false,
+  pokerModalBuyIn: enableAllModals || false,
+  pokerModalTopup: enableAllModals || false,
 }

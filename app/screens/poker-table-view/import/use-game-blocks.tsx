@@ -15,7 +15,7 @@ import {
   BlockHandStrength,
   BlockWinningHand
 } from '../blocks'
-import { DURATION_BLOCKS } from '../poker-table-view.config'
+import { DURATION_BLOCKS, BlocksEnabled } from '../poker-table-view.config'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 
@@ -100,18 +100,18 @@ export const useGameBlocks = (table, points) => {
         }}
         onLayout={onBlocksLayout}
       >
-        <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS}/>
-        <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>
-        <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>
-        <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>
-        <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>
-        <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>
-        <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS}/>
-        <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>
-        <BlockChatBubble ref={blocks.chatBubble} points={points} />
-        <BlockEmoji ref={blocks.emoji} points={points} />
-        <BlockHandStrength ref={blocks.handStrength} />
-        <BlockWinningHand ref={blocks.winningHand} />
+        {BlocksEnabled.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS} />}
+        {BlocksEnabled.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>}
+        {BlocksEnabled.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>}
+        {BlocksEnabled.playerImage && <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>}
+        {BlocksEnabled.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>}
+        {BlocksEnabled.playerBadge && <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>}
+        {BlocksEnabled.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS}/>}
+        {BlocksEnabled.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>}
+        {BlocksEnabled.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}
+        {BlocksEnabled.emoji && <BlockEmoji ref={blocks.emoji} points={points} />}
+        {BlocksEnabled.handStrength && <BlockHandStrength ref={blocks.handStrength} />}
+        {BlocksEnabled.winningHand && <BlockWinningHand ref={blocks.winningHand} />}
       </Animated.View>
     )
   }, [table.pointsReady])

@@ -15,6 +15,7 @@ import { PokerModalAddon } from '../../poker-modal-addon/poker-modal-addon'
 import { PokerModalBounty } from '../../poker-modal-bounty/poker-modal-bounty'
 import { PokerModalTourneyMessage } from '../../poker-modal-tourney-message/poker-modal-tourney-message'
 import { PokerModalAddOnAction } from '../../poker-modal-addon-action/poker-modal-add-on-action'
+import { ModalsEnabled } from '../poker-table-view.config'
 
 export const useGameModals = function(table, state) {
   const store = useStores()
@@ -174,8 +175,8 @@ export const useGameModals = function(table, state) {
   }).current
 
   const showReJoinOption = useRef((isAutoSitout: boolean) => {
-    reJoinTable.current.setData()
-    reJoinTable.current.show()
+    reJoinTable.current && reJoinTable.current.setData()
+    reJoinTable.current && reJoinTable.current.show()
   }).current
 
   const hideReJoinOption = useRef(() => {
@@ -183,43 +184,43 @@ export const useGameModals = function(table, state) {
   }).current
 
   const showReBuyModal = useRef((gameReBuyDetails) => {
-    reBuyModal.current.show(gameReBuyDetails)
+    reBuyModal.current && reBuyModal.current.show(gameReBuyDetails)
   }).current
 
   const hideReBuyModal = useRef(() => {
-    reBuyModal.current.hide()
+    reBuyModal.current && reBuyModal.current.hide()
   }).current
 
   const showAddOnModal = useRef((gameAddOnDetails) => {
-    addOnModal.current.show(gameAddOnDetails)
+    addOnModal.current && addOnModal.current.show(gameAddOnDetails)
   }).current
 
   const hideAddOnModal = useRef(() => {
-    addOnModal.current.hide()
+    addOnModal.current && addOnModal.current.hide()
   }).current
 
   const showBountyModal = useRef((data) => {
-    bountyModal.current.show(data)
+    bountyModal.current && bountyModal.current.show(data)
   }).current
 
   const hideBountyModal = useRef(() => {
-    bountyModal.current.hide()
+    bountyModal.current && bountyModal.current.hide()
   }).current
 
   const showTourneyMessageModal = useRef((data) => {
-    tourneyMessageModal.current.show(data)
+    tourneyMessageModal.current && tourneyMessageModal.current.show(data)
   }).current
 
   const hideTourneyMessageModal = useRef(() => {
-    tourneyMessageModal.current.hide()
+    tourneyMessageModal.current && tourneyMessageModal.current.hide()
   }).current
 
   const showTourneyAddOnActionModal = useRef(() => {
-    tourneyAddOnAction.current.show()
+    tourneyAddOnAction.current && tourneyAddOnAction.current.show()
   }).current
 
   const hideTourneyAddOnActionModal = useRef(() => {
-    tourneyAddOnAction.current.hide()
+    tourneyAddOnAction.current && tourneyAddOnAction.current.hide()
   }).current
 
   useEffect(() => {
@@ -345,19 +346,19 @@ export const useGameModals = function(table, state) {
 
   const cachedModals = useMemo(() => (
     <>
-      <PokerModalPlayerAction ref={userActionMain} table={table} onRaisePress={showRaiseActions} />
-      <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} state={state} onCloseModal={showMainActions} />
-      <PokerModalPlayerAdvanceAction ref={userActionAdvance} table={table} onCloseModal={hideAdvanceActions} />
-      <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table} state={state}/>
-      <PokerModalJoinWaitingList ref={joinWaitingList} table={table} />
-      <PokerModalTourneyBreak ref={tourneyBreak} state={state}/>
-      <PokerModalRejoin ref={reJoinTable} table={table} state={state}/>
-      <PokerModalAddon ref={addOnModal} table={table} state={state}/>
-      <PokerModalBounty ref={bountyModal} state={state}/>
-      <PokerModalRebuy ref={reBuyModal} table={table} state={state}/>
-      <PokerModalAddOnAction ref={tourneyAddOnAction} table={table} />
-      <PokerModalTourneyMessage ref={tourneyMessageModal} state={state} />
-      <PokerModalCommon ref={commonModal} state={state}/>
+      {ModalsEnabled.userActionMain && <PokerModalPlayerAction ref={userActionMain} table={table} onRaisePress={showRaiseActions} />}
+      {ModalsEnabled.userActionRaise && <PokerModalPlayerRaiseAction ref={userActionRaise} table={table} state={state} onCloseModal={showMainActions} />}
+      {ModalsEnabled.userActionAdvance && <PokerModalPlayerAdvanceAction ref={userActionAdvance} table={table} onCloseModal={hideAdvanceActions} />}
+      {ModalsEnabled.userPostBlinds && <PokerModalPlayerPostBlinds ref={userPostBlinds} table={table} state={state} />}
+      {ModalsEnabled.joinWaitingList && <PokerModalJoinWaitingList ref={joinWaitingList} table={table} />}
+      {ModalsEnabled.tourneyBreak && <PokerModalTourneyBreak ref={tourneyBreak} state={state} />}
+      {ModalsEnabled.reJoinTable && <PokerModalRejoin ref={reJoinTable} table={table} state={state} />}
+      {ModalsEnabled.addOnModal && <PokerModalAddon ref={addOnModal} table={table} state={state} />}
+      {ModalsEnabled.bountyModal && <PokerModalBounty ref={bountyModal} state={state} />}
+      {ModalsEnabled.reBuyModal && <PokerModalRebuy ref={reBuyModal} table={table} state={state} />}
+      {ModalsEnabled.tourneyAddOnAction && <PokerModalAddOnAction ref={tourneyAddOnAction} table={table} />}
+      {ModalsEnabled.tourneyMessageModal && <PokerModalTourneyMessage ref={tourneyMessageModal} state={state} />}
+      {ModalsEnabled.commonModal && <PokerModalCommon ref={commonModal} state={state} />}
     </>
   ), [state])
 
