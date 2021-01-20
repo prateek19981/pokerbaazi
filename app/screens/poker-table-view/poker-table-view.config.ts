@@ -119,11 +119,11 @@ export const getEventExpiry = (event) => {
 
 }
 
-export const enableQueue = false
-export const enableAudio = false
-const enableBlocks = false
-const enableMainModals = false
-const enableViewModals = false
+export const enableQueue = true
+export const enableAudio = true
+const enableBlocks = true
+const enableMainModals = true
+const enableViewModals = true
 
 export const BlocksEnabled = {
   dealCards: enableBlocks || false,
