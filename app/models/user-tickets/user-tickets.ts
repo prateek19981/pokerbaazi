@@ -15,7 +15,7 @@ const UserTicketsStore = types
     dialogs: types.map(DialogModel),
   })
   .volatile(() => ({
-    isLoading: false,
+    isLoading: true,
     /** @param pastTickets: {UserPastTicketsData[]} */
     pastTickets: [],
     /** @param usedPastTickets: {UserPastTicketsData[]} */
@@ -105,6 +105,12 @@ const UserTicketsStore = types
       }
     })
 
+    const clearData = () => {
+      self.tournaments.clear()
+      self.pastTickets = []
+      self.usedPastTickets = []
+      self.expiredPastTickets = []
+    }
     const clearRequests = () => {
       self.snackbars.clear()
     }
@@ -120,6 +126,7 @@ const UserTicketsStore = types
       removeRequest,
       showDialog,
       hideDialog,
+      clearData
     }
   })
 export default UserTicketsStore

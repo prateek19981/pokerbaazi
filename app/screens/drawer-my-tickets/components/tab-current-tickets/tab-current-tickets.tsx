@@ -17,8 +17,8 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
-  const { tournaments, totalUpcomingRecords, getUserTickets, filterFlag } = rootStore.UserTicketsStore
-  const [isLoading, setIsLoading] = useState(false)
+  const { tournaments, totalUpcomingRecords, getUserTickets, filterFlag, clearRequests } = rootStore.UserTicketsStore
+  const [isLoading, setIsLoading] = useState(true)
   const [tournamentsData, setTournamentsData] = useState([])
 
   /**
@@ -43,7 +43,7 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
         setIsLoading(false)
       })()
     })
-    return () => task.cancel()
+    return () => { task.cancel(); clearRequests() }
   }, [])
 
   return (

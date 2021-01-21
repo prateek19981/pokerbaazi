@@ -7,6 +7,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CardContainer: {
+    marginTop: 18,
+  } as ViewStyle,
+
+  Card: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -18,12 +22,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PasswordCard: {
-    marginTop: 18,
-    marginVertical: 7,
-  } as ViewStyle,
-
-  TFACard: {
-    marginVertical: 7,
+    marginBottom: 14,
   } as ViewStyle,
 
   ContentsPassword: {

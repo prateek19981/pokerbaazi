@@ -5,6 +5,7 @@ import { styles } from './list.styles'
 import { ListItem } from '../list-item/list-item'
 import { TicketListProps } from '../list-item/list-item.props'
 import { LoadProgress } from '@components'
+import { colors } from '@theme'
 
 export interface ListComponentProps {
   ticketsData: Array<TicketListProps>
@@ -12,10 +13,11 @@ export interface ListComponentProps {
   tabName?: string
   totalRecords?: number
   loadMore?: boolean
+  filterType?: string
 }
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
-  const { ticketsData, fetchData, tabName, totalRecords, loadMore } = props
+  const { ticketsData, fetchData, tabName, totalRecords, loadMore, filterType } = props
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const ref = useRef({ offset: 0 }).current
@@ -33,7 +35,8 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const renderEmptyListComponent = () => {
     return (
       <View style={styles.EmptyListComponent}>
-        <Text>No tables match your filter criteria.</Text>
+        {tabName === 'upcoming' ? (<><Text>You don’t have any tickets yet.</Text>
+          <Text>Please check again later.</Text></>) : (<Text style={styles.EmptyStateText}>{filterType === 'usedPastTickets' ? 'Your used tickets will appear here.' : filterType === 'expiredPastTickets' ? 'Your expired tickets will appear here.' : 'Your used or expired tickets will appear here.'}</Text>)}
       </View>
     )
   }
@@ -45,7 +48,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const renderFooterListComponent = () => {
     return (
       isLoading ? <View style={styles.FooterLoader}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={colors.palette.blue04} />
       </View> : null
     )
   }

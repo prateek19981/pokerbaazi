@@ -1,4 +1,4 @@
-import { types, flow } from 'mobx-state-tree'
+import { types, flow, clone } from 'mobx-state-tree'
 
 import ApiService from '../../services/account-api/network/api-service'
 import { Api } from '../../services/account-api/network/api'
@@ -16,16 +16,57 @@ const SupportedDocumentsArray = types.array(SupportedDocuments)
 
 const UserStore = types
   .model('UserDetailsStore', {
-    personalInformation: types.maybeNull(PersonalInformation),
-    addressProof: types.maybeNull(AddressProof),
-    panCard: types.maybeNull(PanCard),
-    account: types.maybeNull(Account),
-    kycRemainingStep: types.number,
-    supportedDocuments: types.maybeNull(SupportedDocumentsArray),
     snackbars: types.map(SnackbarModel),
   })
   .volatile(() => ({
-    isLoadingProfileDetails: false,
+    personalInformation: {
+      email: '',
+      emailVerified: 0,
+      mobile: 0,
+      firstName: '',
+      lastName: '',
+      dateOfBirth: '',
+      gender: '',
+      docUpdatedDate: '',
+      facebookId: '',
+      googleId: '',
+    },
+    addressProof: {
+      documents: {
+        documentType: '',
+        documentNumber: 0,
+        verificationStatus: 0,
+        docUpdatedDate: '',
+      },
+      address: {
+        addressFirst: '',
+        addressSecond: '',
+        city: '',
+        state: '',
+        country: '',
+        pinCode: '',
+        verificationStatus: 0,
+        docUpdatedDate: '',
+      },
+    },
+    panCard: {
+      panNumber: '',
+      verificationStatus: 0,
+      docUpdatedDate: '',
+    },
+    account: {
+      accountHolderName: '',
+      accountType: '',
+      accountNumber: '',
+      verificationStatus: '',
+      bankName: '',
+      branchName: '',
+      ifscCode: '',
+      docUpdatedDate: '',
+    },
+    kycRemainingStep: 0,
+    supportedDocuments: [],
+    isLoadingProfileDetails: true,
     isLoadingKYCDetails: false,
     isUpdatingProfileDetails: false,
   }))
@@ -126,6 +167,41 @@ const UserStore = types
       }
     })
 
+    const clearData = () => {
+      // self.personalInformation = {
+      //   email: '',
+      //   emailVerified: 0,
+      //   mobile: 0,
+      //   firstName: '',
+      //   lastName: '',
+      //   dateOfBirth: '',
+      //   gender: '',
+      //   docUpdatedDate: '',
+      //   facebookId: '',
+      //   googleId: '',
+      // }
+      //
+      // self.addressProof = {
+      //   documents: {
+      //     documentType: '',
+      //     documentNumber: 0,
+      //     verificationStatus: 0,
+      //     docUpdatedDate: '',
+      //   },
+      //   address: {
+      //     addressFirst: '',
+      //     addressSecond: '',
+      //     city: '',
+      //     state: '',
+      //     country: '',
+      //     pinCode: '',
+      //     verificationStatus: 0,
+      //     docUpdatedDate: '',
+      //   },
+      // }
+      self.isLoadingProfileDetails = true
+    }
+
     const clearRequests = () => {
       self.snackbars.clear()
     }
@@ -140,6 +216,7 @@ const UserStore = types
       updateProfileDetails,
       clearRequests,
       removeRequest,
+      clearData
     }
   })
 

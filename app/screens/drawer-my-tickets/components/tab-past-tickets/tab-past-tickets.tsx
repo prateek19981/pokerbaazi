@@ -18,9 +18,9 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
-  const { getUserTickets, totalPastRecords, pastTickets, usedPastTickets, expiredPastTickets, filterFlag } = rootStore.UserTicketsStore
+  const { getUserTickets, totalPastRecords, pastTickets, usedPastTickets, expiredPastTickets, filterFlag, clearData, clearRequests } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(true)
-  const [ticketsdata, setTicketsData] = useState([])
+  const [ticketsData, setTicketsData] = useState([])
   const [filter, setFilter] = useState('pastTickets')
 
   /**
@@ -50,7 +50,7 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
         setIsLoading(false)
       })()
     })
-    return () => task.cancel()
+    return () => { task.cancel(); clearData(); clearRequests() }
   }, [])
 
   const showFilterData = (dataType) => {
@@ -59,12 +59,12 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
 
   return (
     <View style={styles.Container}>
-      <View style={styles.Filters}>
+      { ticketsData.length > 0 ? <View style={styles.Filters}>
         <FilterButtons
           filters={['Used', 'Expired']} toggleData={showFilterData}
         />
-      </View>
-      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={ticketsdata} tabName = 'past' fetchData={fetch} totalRecords={totalPastRecords} loadMore={filterFlag}/>}
+      </View> : null}
+      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={ticketsData} tabName = 'past' fetchData={fetch} totalRecords={totalPastRecords} loadMore={filterFlag} filterType={filter}/>}
     </View>
   )
 })
