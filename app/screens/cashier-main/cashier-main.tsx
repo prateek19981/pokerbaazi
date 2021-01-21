@@ -29,6 +29,7 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => {
   const [value, onChangeText] = useState('')
+  const [isPullToRefresh, setPullToRefreshBool] = useState(false)
   let [isFieldActive, setIsFieldActive] = useState(false)
   const titlePosition = new Animated.Value(isFieldActive ? 1 : 0)
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
@@ -41,7 +42,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     isClaimingPracticeChips,
     claimPracticeChips,
     isPracticeChipsClaimed,
-    updateLoadingStatus
+    updateLoadingStatus,
+    isLoading
   } = store.CashierStore
   const authDetails = store.AuthDetails
 
@@ -52,6 +54,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     await getCashierData(ScreenID)
     await getKycRemainingSteps(ScreenID)
   }
+
+  useEffect(() => {
+    if (isPullToRefresh && !isLoading) {
+      setPullToRefreshBool(false)
+    }
+  }, [isLoading])
 
   const openWithdrawableModal = () => {
     showDialog(
@@ -106,11 +114,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       await initCashierInfo()
     })()
     return () => {
-      updateLoadingStatus(true)
+      setTimeout(() => { updateLoadingStatus(true) }, 250)
     }
   }, []))
 
   const onRefresh = useCallback(async () => {
+    setPullToRefreshBool(true)
     await initCashierInfo()
   }, [])
 
@@ -193,9 +202,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           <View style={[styles.CardViewContentContainer, styles.FirstColumnCustom]}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
-                <Image style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
-                <Text style={styles.ContentText}>Withdrawable</Text>
-                <TouchableOpacity onPress={openWithdrawableModal}>
+                <TouchableOpacity style={styles.LeftColumn} onPress={openWithdrawableModal}>
+                  <Image style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
+                  <Text style={styles.ContentText}>Withdrawable</Text>
                   <Image style={styles.InfoIcon} source={info} />
                 </TouchableOpacity>
                 {!!kycRemainingStep && (
@@ -272,15 +281,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           <View style={[styles.CardViewContentContainer, styles.SecondColumnCustom]}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
-                <Image
-                  style={styles.BuyInIcon}
-                  source={cashGamesBuyInIcon}
-                />
+                <Image style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
                 <Text style={styles.ContentText}>Withdrawable</Text>
-                <Image
-                  style={styles.InfoIcon}
-                  source={info}
-                />
+                <Image style={styles.InfoIcon} source={info} />
               </View>
               <View>
                 <Text style={styles.AmountText}>{'\u20B9'}14,000</Text>
@@ -308,9 +311,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     return (
       <View style={styles.BalnceFieldWrapper}>
         <View style={styles.LeftColumn}>
-          {IconSvg ? <IconSvg style={styles.ChipIcon}/> : <Image style={styles.ChipIcon} source={chip} />}
-          <Text style={styles.ContentText}>{title}</Text>
-          <TouchableOpacity onPress={onInfoIconPress}>
+          <TouchableOpacity style={styles.LeftColumn} onPress={onInfoIconPress}>
+            {IconSvg ? <IconSvg style={styles.ChipIcon}/> : <Image style={styles.ChipIcon} source={chip} />}
+            <Text style={styles.ContentText}>{title}</Text>
             <Image style={styles.InfoIcon} source={info} />
           </TouchableOpacity>
           <InfoButton style={isGreyedOutAction && styles.GreyedOutButton} onPress={onFieldAction} label={infoButtonText} />
@@ -446,11 +449,11 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         rightComponent={renderRightHeaderComponent()}
         title={'Cashier'}
       />
-      {store.CashierStore.isLoading ? (
+      {(isLoading && !isPullToRefresh) ? (
         <LoadProgress visible={true} />
       ) : (
         <ScrollView
-          refreshControl={<RefreshControl refreshing={false} onRefresh={onRefresh} />}
+          refreshControl={<RefreshControl refreshing={isPullToRefresh} onRefresh={onRefresh} />}
           style={styles.ContentContainer}
         >
           {cashBalanceCard()}

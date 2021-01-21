@@ -23,20 +23,24 @@ const myCareerStore = types
     snackbars: types.map(SnackbarModel)
   })
   .volatile(() => ({
-    isStatsLoading: false
+    isStatsLoading: {}
   }))
   .actions((self) => {
-    const getMyCareerStats = flow(function* (screenId: string) {
+    const getMyCareerStats = flow(function* (screenId: string, gameType: string, userId: number) {
+      const payload = { gameType, userId }
       try {
-        self.isStatsLoading = true
-        const { kind, msg } = yield Api.getMyCareerStats()
-        // TODO: assign ratios according to game once its available from server
-        self.cashPercentage = msg.percentValue
-        self.tournamentPercentage = msg.percentValue
-        self.isStatsLoading = false
+        self.isStatsLoading = { ...self.isStatsLoading, [screenId]: true }
+        const { kind, msg } = yield Api.getMyCareerStats(payload)
+        if (gameType === 'tournament') {
+          self.tournamentPercentage = msg.percentValue
+        }
+        if (gameType === 'cash') {
+          self.cashPercentage = msg.percentValue
+        }
+        self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
       } catch (error) {
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getMyCarrerStatsFailed' })
-        self.isStatsLoading = false
+        self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
       }
     })
 

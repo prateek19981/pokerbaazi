@@ -30,7 +30,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
 
   const onSubmit = async () => {
     Keyboard.dismiss()
-    if (/^\w+@\w+$/.test(vpa)) {
+    if (/^[\w.-]+@[\w.-]+$/.test(vpa)) {
       addNewUpi(vpa)
       // updateNewUpiStatus(true)
       // navigation.goBack()

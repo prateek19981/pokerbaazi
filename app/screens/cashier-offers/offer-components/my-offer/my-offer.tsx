@@ -27,7 +27,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   const isFocused = useIsFocused()
   const [active, setActive] = useState(false)
   const { getPromoCodes, promoCards, isPromoCodesLoading } = rootStore.PromoCardStore
-  const { updateAppliedDepositCode, appliedDepositCode } = rootStore.PaymentStore
+  const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = rootStore.PaymentStore
   const promoData = promoCards.map((item) => item)
   const [isFetching, setIsFetching] = useState(false)
 
@@ -40,7 +40,8 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   }, [isFocused])
 
   const applyForCoupan = (coupan) => {
-    updateAppliedDepositCode(coupan)
+    updateMinDepositForApplyiedCode(coupan.minDeposit)
+    updateAppliedDepositCode(coupan.code)
     navigation.navigate('CashierAddCash')
   }
 
@@ -120,7 +121,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
                     ...styles.ApplyButton,
                     borderColor: isCodeApplied ? colors.palette.green5F : colors.palette.black00,
                   }}
-                  onPress={() => applyForCoupan(item.code)}
+                  onPress={() => applyForCoupan(item)}
                 />
               </View>
             </View>

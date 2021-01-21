@@ -32,7 +32,7 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
     winLoss,
     tableRit,
   } = handsHistory.hands[selectedHandIndex]
-  const SVG = winLoss > 0 ? UpArrow : DownArrow
+  const SVG = +winLoss > 0 ? UpArrow : DownArrow
 
   useToaster(ScreenId, rootStore.GamingHistoryStore)
   useEffect(() => { getHandHistoryDetail(ScreenId) }, [])

@@ -62,7 +62,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
       hasError = true
       setErrorMsgForCVV('Invalid CVV')
     }
-    if (!REGEX.CARD_NUMBER.test(cardNumber)) {
+    if (cardNumber.length < 13) {
       hasError = true
       setErrorMsgForCardNumber('Invalid card number')
     }
@@ -143,6 +143,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
               descriptiveText="Enter your credit/debit card number"
               isError={errorMsgForCardNumber}
               errorText={errorMsgForCardNumber}
+              allowSpacedValue={true}
               value={cardNumber}
               autoFocus={true}
               onChangeText={handleCardNumberTextChange}

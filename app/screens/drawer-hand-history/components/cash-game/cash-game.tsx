@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, Image, InteractionManager, Text, View } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
 import { CardView, LoadProgress, useToaster } from '@components'
 import { styles } from './cash-game.styles'
@@ -42,8 +42,15 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
 
   useToaster(ScreenID, rootStore.GamingHistoryStore)
   useEffect(() => {
-    getTableHistory(ScreenID, GAME_TYPES.CASH)
-    return () => { resetOffset(GAME_TYPES.CASH) }
+    const task = InteractionManager.runAfterInteractions(() => {
+      (async () => {
+        await getTableHistory(ScreenID, GAME_TYPES.CASH)
+      })()
+    })
+    return () => {
+      resetOffset(GAME_TYPES.CASH)
+      task.cancel()
+    }
   }, [])
 
   useEffect(() => {

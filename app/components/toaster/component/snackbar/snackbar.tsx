@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import { colors } from '@theme'
-import { Text, View } from 'react-native'
+import { Text, View, Vibration } from 'react-native'
 import { Device } from '@utils'
 import { SwipeModal } from '../../../swipe-modal/swipe-modal'
 import { SnackbarStatus, SnackbarStatusColor } from '../../constants'
@@ -14,11 +14,15 @@ interface ToastProps {
   autoHide: boolean,
   status: SnackbarStatus
 }
+
+const VIBRATION_PATTERN = [1000]
+
 export function Snackbar(props: ToastProps) {
   const removeRef = useRef(null)
   removeRef.current = props.remove
 
   useEffect(() => {
+    Vibration.vibrate(VIBRATION_PATTERN)
     if (props.autoHide) {
       const id = setTimeout(() => removeRef.current(), props.duration)
       return () => clearTimeout(id)

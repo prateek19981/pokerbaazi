@@ -286,6 +286,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'flex-end',
+    marginBottom: 10
   } as ViewStyle,
 
   BetterInputContainer: {

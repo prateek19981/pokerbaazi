@@ -25,7 +25,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   const rootStore = useStores()
   const isFocused = useIsFocused()
   const [active, setActive] = useState(false)
-  const { updateAppliedDepositCode, appliedDepositCode } = rootStore.PaymentStore
+  const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = rootStore.PaymentStore
   const { getPromoCodes, allPromoCards, isPromoCodesLoading } = rootStore.PromoCardStore
   // const [applied, isapplied] = useState<boolean>(false)
 
@@ -39,7 +39,8 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   // console.log('offers data', promoCards)
 
   const applyForCoupan = (coupan) => {
-    updateAppliedDepositCode(coupan)
+    updateMinDepositForApplyiedCode(coupan.minDeposit)
+    updateAppliedDepositCode(coupan.code)
     navigation.navigate('CashierAddCash')
   }
 
@@ -119,7 +120,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
                     ...styles.ApplyButton,
                     borderColor: isCodeApplied ? colors.palette.green0F : colors.palette.black00,
                   }}
-                  onPress={() => applyForCoupan(item.code)}
+                  onPress={() => applyForCoupan(item)}
                 />
               </View>
             </View>

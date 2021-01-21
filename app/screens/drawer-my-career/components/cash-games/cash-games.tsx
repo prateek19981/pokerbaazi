@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { StyleSheet, View, Text } from 'react-native'
-import { CardView, LoadProgress } from '@components'
+import { CardView, LoadProgress, useToaster } from '@components'
 import { styles } from './cash-games-style'
 import { CircleProgress, HorizontalPropgress, StackedProgress } from '../progress/progress'
 import { colors } from '@theme'
@@ -12,6 +12,7 @@ const ScreenId = 'MyCareer.CashGame'
 export const CashGames = observer(() => {
   const rootStore = useStores()
   const { getMyCareerStats, cashPercentage, isStatsLoading } = rootStore.MyCareerStore
+  const { userId } = rootStore.AuthDetails
   const {
     vpip,
     pfr,
@@ -24,8 +25,9 @@ export const CashGames = observer(() => {
     cbet,
     foldToCbet
   } = cashPercentage
+  useToaster(ScreenId, rootStore.MyCareerStore)
 
-  useEffect(() => { getMyCareerStats(ScreenId) }, [])
+  useEffect(() => { getMyCareerStats(ScreenId, 'cash', userId) }, [])
 
   const BetInfo = [
     {
@@ -48,7 +50,7 @@ export const CashGames = observer(() => {
 
   return (
     <View style={styles.Container}>
-      {isStatsLoading ? (
+      {isStatsLoading[ScreenId] ? (
         <LoadProgress visible={true}/>
       ) : (
         <>

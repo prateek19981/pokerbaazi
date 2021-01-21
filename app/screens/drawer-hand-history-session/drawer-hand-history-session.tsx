@@ -139,11 +139,6 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
               </View>
             )}
           </View>
-          {isHandSessionHistoryAppending && (
-            <View style={styles.AbsoluteCenter}>
-              <LoadProgress visible={true}/>
-            </View>
-          )}
           <FlatList
             contentContainerStyle={styles.FlatListConatiner}
             data={hands}

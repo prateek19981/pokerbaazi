@@ -127,12 +127,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
         })}
       </CardView>
       <View style={styles.UpperInnerContainer}>
-        <View style={styles.RowCenter}>
+        <TouchableOpacity onPress={() => openTabInfoModal(route)} style={styles.RowCenter}>
           <Text style={styles.HaederText}>{getTabContentTitle(route)}</Text>
-          <TouchableOpacity onPress={() => openTabInfoModal(route)}>
-            <Icon name={'info-icon-big'} size={14} color={colors.palette.grey90} />
-          </TouchableOpacity>
-        </View>
+          <Icon name={'info-icon-big'} size={14} color={colors.palette.grey90} />
+        </TouchableOpacity>
         <TouchableOpacity onPress={goToBaaziCare} style={styles.RowCenter}>
           <Image source={Care} />
           <Text style={[styles.HaederText, styles.BazeCareText]}>Baazi Care</Text>

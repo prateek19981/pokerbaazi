@@ -2,6 +2,7 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
+import { config } from '@config'
 
 const percentValueUptoTwoDecimal = (value) => {
   const percentage = +(value * 100).toFixed(2)
@@ -13,12 +14,10 @@ export class MyCareerStats implements BaseApiHandler {
    * Function to invoke GET API to fetch my career statistics
    */
 
-  async invoke(): Promise<APIResult> {
-    const TEMP_URL = 'https://alfred.alphabetabox.com'
-    const TEMP_PATH = '/stats/10404'
-    // TODO: remove TEMP_URL & TEMP_PATH and integrate actual api once its avilable from server
-    const result = await ApiService.getInstance().get(TEMP_PATH, {
-      baseURL: TEMP_URL,
+  async invoke(payload: any): Promise<APIResult> {
+    const { gameType, userId } = payload
+    const result = await ApiService.getInstance().get(`/${gameType}/${userId}`, {
+      baseURL: config.CAREER_STATS_API,
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

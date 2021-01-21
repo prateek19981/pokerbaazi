@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { Image, ScrollView, Text, View } from 'react-native'
 import { styles } from './tournaments.styles'
-import { CardView, LoadProgress } from '@components'
+import { CardView, LoadProgress, useToaster } from '@components'
 import { CircleProgress, HorizontalPropgress, StackedProgress } from '../progress/progress'
 import { colors } from '@theme'
 import Cup from '../../assets/cup.svg'
@@ -9,26 +9,24 @@ import Trophy from '../../assets/trophy.svg'
 import Medal from '../../assets/medal.svg'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import { GAME_TYPES } from '../../../drawer-hand-history/constants'
+import { convertNumberToCommasKLC } from '@utils'
 
 const Cash = require('../../assets/cash/cash.png')
-
-// These are temporary constants, used just for create screen
-const statsInfo = [
-  [
-    { value: '5,534', title: 'Total Winnings', img: Cash },
-    { value: '73', title: 'Tournaments Won', svg: Medal }
-  ],
-  [
-    { value: '352', title: 'No. of tourneys cashed', svg: Trophy },
-    { value: '874', title: 'Tournaments Played', svg: Cup }
-  ],
-]
 
 const ScreenId = 'MyCareer.Tournament'
 
 export const Tournaments = observer(() => {
   const rootStore = useStores()
+  const { userData, fetchUserDetails, isLoading } = rootStore.WinnersStore
+  const { userId } = rootStore.AuthDetails
   const { getMyCareerStats, tournamentPercentage, isStatsLoading } = rootStore.MyCareerStore
+  const {
+    totalWinnings,
+    tournamentsWon,
+    tournamentsCashed,
+    tournamentsPlayed,
+  } = userData
   const {
     vpip,
     pfr,
@@ -41,8 +39,26 @@ export const Tournaments = observer(() => {
     cbet,
     foldToCbet
   } = tournamentPercentage
+  useToaster(ScreenId, rootStore.MyCareerStore)
+  useToaster(ScreenId, rootStore.WinnersStore)
 
-  useEffect(() => { getMyCareerStats(ScreenId) }, [])
+  useEffect(() => {
+    (async () => {
+      await getMyCareerStats(ScreenId, 'tournament', userId)
+      await fetchUserDetails(ScreenId, userId)
+    })()
+  }, [])
+
+  const statsInfo = [
+    [
+      { value: totalWinnings, title: 'Total Winnings', img: Cash, isAmount: true },
+      { value: tournamentsWon, title: 'Tournaments Won', svg: Medal }
+    ],
+    [
+      { value: tournamentsCashed, title: 'No. of tourneys cashed', svg: Trophy },
+      { value: tournamentsPlayed, title: 'Tournaments Played', svg: Cup }
+    ],
+  ]
 
   const BetInfo = [
     {
@@ -65,7 +81,7 @@ export const Tournaments = observer(() => {
 
   return (
     <View style={styles.Container}>
-      {isStatsLoading ? (
+      {(isStatsLoading[ScreenId] || isLoading) ? (
         <LoadProgress visible={true}/>
       ) : (
         <ScrollView>
@@ -150,7 +166,7 @@ export const Tournaments = observer(() => {
                     return (
                       <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
                         {item.svg ? <Path/> : <Image source={Path}/>}
-                        <Text style={styles.InfoValueText}>{item.value}</Text>
+                        <Text style={styles.InfoValueText}>{item.isAmount ? '\u20B9' : ''}{convertNumberToCommasKLC(item.value, false, true)}</Text>
                         <Text style={styles.InfoTitleText}>{item.title}</Text>
                       </View>
                     )

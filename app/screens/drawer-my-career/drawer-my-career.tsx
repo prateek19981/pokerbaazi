@@ -12,7 +12,7 @@ export const DrawerMyCareer = () => {
   return (
     <View style={{ flex: 1 }}>
       <ScreenHeader title={'My Career'}/>
-      <Tab.Navigator tabBar={ props => <Tabs {...props} />}>
+      <Tab.Navigator lazy={true} tabBar={ props => <Tabs {...props} />}>
         <Tab.Screen name={'CASH GAMES'} component={CashGames}/>
         <Tab.Screen name={'TOURNAMENTS'} component={Tournaments}/>
       </Tab.Navigator>

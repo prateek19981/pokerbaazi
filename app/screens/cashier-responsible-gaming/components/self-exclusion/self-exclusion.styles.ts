@@ -10,6 +10,12 @@ export const styles = StyleSheet.create({
     marginTop: 11
   } as ViewStyle,
 
+  PickerStyle: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyDB,
+    color: colors.palette.black00
+  } as TextStyle,
+
   InputContainerText: {
     // borderWidth:1, borderColor: 'red',
   } as ViewStyle,
@@ -70,8 +76,9 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 16,
     color: colors.palette.darkGrey,
-    paddingBottom: 8,
-    marginBottom: 0
+    marginBottom: 0,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyDB
   } as TextStyle,
 
   DescriptionText: {

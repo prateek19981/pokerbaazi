@@ -51,6 +51,9 @@ module.exports = {
     measurementId: "G-7QSH2CQGHG"
   },
 
+  // My career stastics api end point
+  CAREER_STATS_API: 'https://alfred.alphabetabox.com/stats',
+
   // New firebase authentication end point
   AUTH_URL: 'https://nextgenpreprodapi.alphabetabox.com',
   AUTH_API_TIMEOUT: 15000,

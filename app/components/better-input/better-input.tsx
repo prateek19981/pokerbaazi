@@ -26,6 +26,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     setValue = '',
     defaultValue,
     isAnimationRequired = true,
+    allowSpacedValue = false,
     ...rest
   } = props
   const isValue = !!trim(value)
@@ -159,7 +160,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
         underlineColorAndroid={colors.palette.transparent}
         onFocus={handleFocus}
         onBlur={handleBlur}
-        value={value.replace(/\s/g, '')}
+        value={allowSpacedValue ? value : value.replace(/\s/g, '')}
         secureTextEntry={secureEntry}
         errorMessage={isError ? errorText : descriptiveText}
         errorStyle={isError ? styles.ErrorText : styles.DescriptiveText}

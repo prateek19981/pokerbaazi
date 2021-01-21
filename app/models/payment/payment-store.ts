@@ -54,6 +54,7 @@ const PaymentStore = types
     selectedPaymentMethodId: types.string,
     amount: types.number,
     appliedDepositCode: types.maybeNull(types.string),
+    minDepositForApplyiedCode: types.number,
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
     newCard: card,
@@ -87,8 +88,15 @@ const PaymentStore = types
       self.amount = amount
     }
 
+    const updateMinDepositForApplyiedCode = (minDeposit) => {
+      self.minDepositForApplyiedCode = minDeposit
+    }
+
     const updateAppliedDepositCode = (DepositCode) => {
       self.appliedDepositCode = DepositCode
+      if (!DepositCode) {
+        updateMinDepositForApplyiedCode(0)
+      }
     }
 
     const updateSelectedPaymentMode = (selectedPaymentMode) => {
@@ -181,7 +189,6 @@ const PaymentStore = types
         case 422011: return 'accountApi.addCashWeeklyCountLimitExceeded'
         case 422012: return 'accountApi.addCashMonthlyTransactionLimitExceeded'
         case 422013: return 'accountApi.addCashMonthlyCountLimitExceeded'
-        case 422028: return 'accountApi.addCashMinimumDepositValidation'
         case 422029: return 'accountApi.addCashInvalidOfferCode'
         default: return 'accountApi.validateDepositAmountFailed'
       }
@@ -220,8 +227,21 @@ const PaymentStore = types
       } catch (error) {
         updateIsDepositValid(false)
         self.isValidateDepositAmountLoading = false
-        const errorMeesage = getErrorMessage(error.code)
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMeesage })
+        if (error.code === 422028) {
+          const amount = error.message.split(':')[1]
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.addCashMinimumDepositValidation'
+          }).setDynamicValues({ 'AMOUNT': amount || 25 })
+        } else {
+          const errorMeesage = getErrorMessage(error.code)
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: errorMeesage
+          })
+        }
       }
     })
 
@@ -325,6 +345,14 @@ const PaymentStore = types
       self.snackbars.delete(id)
     }
 
+    const setError = (screenId: string, error: string, dynamicValues = {}) => {
+      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error }).setDynamicValues(dynamicValues)
+    }
+
+    const updateMessage = (data) => {
+      return data
+    }
+
     return {
       updateSelectedCardCVV,
       updateDepositAmount,
@@ -351,7 +379,10 @@ const PaymentStore = types
       addNewUpi,
       updateNewUpiStatus,
       showInvalidCvvSnackbar,
-      updateSelectedWallet
+      updateSelectedWallet,
+      setError,
+      updateMinDepositForApplyiedCode,
+      updateMessage
     }
   })
 

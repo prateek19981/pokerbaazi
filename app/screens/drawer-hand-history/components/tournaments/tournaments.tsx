@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, Image, InteractionManager, Text, View } from 'react-native'
 import { styles } from './tournaments.styles'
 import { CardView, LoadProgress, useToaster } from '@components'
 import { colors, Icon } from '@theme'
@@ -38,9 +38,17 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
   } = rootStore.GamingHistoryStore
 
   useToaster(ScreenID, rootStore.GamingHistoryStore)
+
   useEffect(() => {
-    getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
-    return () => { resetOffset(GAME_TYPES.TOURNAMENT) }
+    const task = InteractionManager.runAfterInteractions(() => {
+      (async () => {
+        await getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
+      })()
+    })
+    return () => {
+      resetOffset(GAME_TYPES.TOURNAMENT)
+      task.cancel()
+    }
   }, [])
 
   useEffect(() => {

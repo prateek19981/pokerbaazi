@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
   Animated,
-  TouchableHighlight, Easing, TextInput,
+  TouchableHighlight, Easing, TextInput, Vibration,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
@@ -79,6 +79,7 @@ enum PaymentModes {
 }
 
 const ScreenId = 'Cashier.AddCashMethod'
+const PAYMENT_VIBRATION_PATTERN = [800, 800]
 
 export interface CashierAddCashMethodProps {}
 
@@ -190,6 +191,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     const { url: currentWebViewUrl } = webViewState
     const { surl = '', furl = '' } = paymentParameters
     if ([surl, furl].includes(removeHttp(currentWebViewUrl))) {
+      Vibration.vibrate(PAYMENT_VIBRATION_PATTERN)
       navigation.navigate('CahierPaymentStatus')
     }
   }
@@ -340,14 +342,17 @@ const AddedCard = ({ cards, onPayPress }) => {
     <>
       {(cards || []).map((card, index) => {
         return (
-          <View key={`card-${index}`} style={styles.AddedCardContainer}>
+          <TouchableOpacity
+            onPress={() => { toggleRadio(card.cardNo) }}
+            key={`card-${index}`}
+            style={styles.AddedCardContainer}
+          >
             <View style={styles.AddedCardInfoContainer}>
               <View style={styles.CardNumberCntainer}>
                 <View style={styles.CardImageContainer}><Image source={MASTER} /></View>
                 <Text style={styles.CardNumberText}>{card.cardNo}</Text>
               </View>
-              <TouchableHighlight
-                onPress={() => { toggleRadio(card.cardNo) }}
+              <View
                 style={[
                   styles.RadioButton,
                   {
@@ -358,13 +363,13 @@ const AddedCard = ({ cards, onPayPress }) => {
               >
                 {card.cardNo === selectedCard ? <RadioButtonCheck/> : <View/>}
 
-              </TouchableHighlight>
+              </View>
             </View>
             <AnimatedCVVInputBox
               onPayPress={(cvv) => { onPayPress({ ...card, cvv }) }}
               shouldShow={card.cardNo === selectedCard}
             />
-          </View>
+          </TouchableOpacity>
         )
       })}
     </>
@@ -400,12 +405,16 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
       { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 50] }) },
       { opacity: animatedValue },
     ]}>
-      <View style={styles.CVVTextContainer}>
-        <TextInput secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
-      </View>
-      <TouchableOpacity onPress={onPay} style={styles.PayButton}>
-        <Text style={styles.PayButtonText}>PAY</Text>
-      </TouchableOpacity>
+      {shouldShow && (
+        <>
+          <View style={styles.CVVTextContainer}>
+            <TextInput secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
+          </View>
+          <TouchableOpacity onPress={onPay} style={styles.PayButton}>
+            <Text style={styles.PayButtonText}>PAY</Text>
+          </TouchableOpacity>
+        </>
+      )}
     </Animated.View>
   )
 }

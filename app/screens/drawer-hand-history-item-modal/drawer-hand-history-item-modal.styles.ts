@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   OverlapCardStyle: {
-    height: 53
+    height: 60
   } as ViewStyle,
 
   ItemConatiner: {
