@@ -16,7 +16,7 @@ export class MyCareerStats implements BaseApiHandler {
 
   async invoke(payload: any): Promise<APIResult> {
     const { gameType, userId } = payload
-    const result = await ApiService.getInstance().get(`/${gameType}/${userId}`, {
+    const result = await ApiService.getInstance().get(`/${gameType}?user_id=${userId}`, {
       baseURL: config.CAREER_STATS_API,
       transformResponse: this.transformResponse
     })
@@ -24,20 +24,25 @@ export class MyCareerStats implements BaseApiHandler {
     return { kind: 'ok', msg: data }
   }
 
-  transformResponse = ({ response }) => {
-    const { ratios } = response?.data || {}
-    const result = {
-      vpip: percentValueUptoTwoDecimal(ratios.vpip),
-      pfr: percentValueUptoTwoDecimal(ratios.pfr),
-      wtsd: percentValueUptoTwoDecimal(ratios.wtsd),
-      wsd: percentValueUptoTwoDecimal(ratios.wsd),
-      steal: percentValueUptoTwoDecimal(ratios.steal),
-      checkRaise: percentValueUptoTwoDecimal(ratios.check_raise),
-      threeBet: percentValueUptoTwoDecimal(ratios['3bet']),
-      foldToThreeBet: percentValueUptoTwoDecimal(ratios.fold_to_3bet),
-      cbet: percentValueUptoTwoDecimal(ratios.cbet),
-      foldToCbet: percentValueUptoTwoDecimal(ratios.fold_to_cbet)
+  transformResponse = (apiResponse) => {
+    const { error, response } = apiResponse
+    if (error) {
+      return { error }
+    } else {
+      const { ratios } = response?.data || {}
+      const result = {
+        vpip: percentValueUptoTwoDecimal(ratios.vpip),
+        pfr: percentValueUptoTwoDecimal(ratios.pfr),
+        wtsd: percentValueUptoTwoDecimal(ratios.wtsd),
+        wsd: percentValueUptoTwoDecimal(ratios.wsd),
+        steal: percentValueUptoTwoDecimal(ratios.steal),
+        checkRaise: percentValueUptoTwoDecimal(ratios.check_raise),
+        threeBet: percentValueUptoTwoDecimal(ratios['3bet']),
+        foldToThreeBet: percentValueUptoTwoDecimal(ratios.fold_to_3bet),
+        cbet: percentValueUptoTwoDecimal(ratios.cbet),
+        foldToCbet: percentValueUptoTwoDecimal(ratios.fold_to_cbet)
+      }
+      return { percentValue: result }
     }
-    return { percentValue: result }
   }
 }

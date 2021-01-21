@@ -5,7 +5,9 @@ import { styles } from './dialog.style'
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { fonts } from '@theme'
+import * as Haptics from 'expo-haptics'
 
 interface DialogProps {
   header: string
@@ -35,6 +37,12 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
 
   const description = message.split('\n')
 
+  useEffect(() => {
+    (async () => {
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+    })()
+  }, [])
+
   const removeDialogFromStore = () => {
     setTimeout(remove, 250)
   }
@@ -47,6 +55,19 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
   const onModalHide = () => {
     setIsvisible(false)
     removeDialogFromStore()
+  }
+
+  const styledText = (text) => {
+    const textArr = text.split('**')
+    const updatedText = []
+    for (let i = 0; i < textArr.length; i++) {
+      if (i % 2 !== 0) {
+        updatedText.push(<Text key={i} style={{ fontFamily: fonts.medium }}>{textArr[i]}</Text>)
+      } else {
+        updatedText.push(<Text key={i}>{textArr[i]}</Text>)
+      }
+    }
+    return updatedText
   }
 
   return (
@@ -68,7 +89,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
             <View>
               <Text style={styles.TitleText}>{header}</Text>
               {description.map((text, index) => {
-                return <Text key={index} style={styles.InfoText}>{text}</Text>
+                return <Text key={index} style={styles.InfoText}>{styledText(text)}</Text>
               })}
               {note && <Text style={styles.NoteText}>{note}</Text>}
             </View>

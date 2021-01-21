@@ -251,7 +251,8 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.black153
+    color: colors.palette.black153,
+    width: Device.horizontalScale(65)
   } as TextStyle,
 
   CVVTextContainer: {

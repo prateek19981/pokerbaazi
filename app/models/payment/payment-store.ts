@@ -318,6 +318,8 @@ const PaymentStore = types
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidCardDetails' })
         } else if (error.code === 422041) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidVPA' })
+        } else if (error.code === 422062) {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.failedToSavePaymentDetails' })
         } else {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.depositCashFailed' })
         }

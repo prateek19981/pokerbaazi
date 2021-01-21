@@ -1,7 +1,8 @@
-import { types, flow } from 'mobx-state-tree'
+import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { statsPercentage as defaultStatsPercentage } from './static-store-data'
 
 const StatsPercentage = types.model('', {
   cbet: types.number,
@@ -20,26 +21,47 @@ const myCareerStore = types
   .model('myCareerStore', {
     cashPercentage: StatsPercentage,
     tournamentPercentage: StatsPercentage,
-    snackbars: types.map(SnackbarModel)
+    snackbars: types.map(SnackbarModel),
+    dialogs: types.map(DialogModel)
   })
   .volatile(() => ({
     isStatsLoading: {}
   }))
   .actions((self) => {
+
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
+    }
+    const hideDialog = (screenId: string) => {
+      self.dialogs.delete(screenId)
+    }
+
+    const setValuesOfPercentage = (gameType, percentValue) => {
+      if (gameType === 'tournament') {
+        self.tournamentPercentage = percentValue
+      }
+      if (gameType === 'cash') {
+        self.cashPercentage = percentValue
+      }
+    }
+
     const getMyCareerStats = flow(function* (screenId: string, gameType: string, userId: number) {
       const payload = { gameType, userId }
       try {
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: true }
         const { kind, msg } = yield Api.getMyCareerStats(payload)
-        if (gameType === 'tournament') {
-          self.tournamentPercentage = msg.percentValue
-        }
-        if (gameType === 'cash') {
-          self.cashPercentage = msg.percentValue
+        const { percentValue } = msg
+        if (percentValue) {
+          setValuesOfPercentage(gameType, msg.percentValue)
         }
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
       } catch (error) {
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getMyCarrerStatsFailed' })
+        setValuesOfPercentage(gameType, defaultStatsPercentage)
+        if (error.code === 121) {
+          showDialog(screenId, DialogStateEnum.NONE, 'accountApi.noCareerStatisticsFoundHeader', 'accountApi.noCareerStatisticsFoundMessage')
+        } else {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.getMyCarrerStatsFailed' })
+        }
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
       }
     })
@@ -50,7 +72,9 @@ const myCareerStore = types
 
     return {
       removeRequest,
-      getMyCareerStats
+      getMyCareerStats,
+      showDialog,
+      hideDialog
     }
   })
 

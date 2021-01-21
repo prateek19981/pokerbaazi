@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
   Animated,
-  TouchableHighlight, Easing, TextInput, Vibration,
+  TouchableHighlight, Easing, TextInput,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
@@ -25,6 +25,7 @@ import RadioButtonCheck from './assets/radio-button-check.svg'
 import card from '../poker-table-view/blocks/block-open-cards/components/card'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import * as Haptics from 'expo-haptics'
 
 const VISA = require('./assets/visa/visa.png')
 const MASTER = require('./assets/master/master.png')
@@ -51,11 +52,11 @@ const PAY_U_METHOD = require('./assets/payu/payu.png')
 
 const AddCardTypes = [{ img: VISA }, { img: MASTER }, { img: AMAX }]
 const InternetBanking = [
-  { img: AXIS, name: 'AXIS', code: 'AXIB' },
-  { img: ICICI, name: 'ICICI', code: 'ICIB' },
-  { img: HDFC, name: 'HDFC', code: 'HDFB' },
-  { img: SBI, name: 'SBI', code: 'SBIB' },
-  { img: YES, name: 'YES', code: 'YESB' },
+  { img: AXIS, name: 'AXIS', code: 'NB_AXIS' },
+  { img: ICICI, name: 'ICICI', code: 'NB_ICICI' },
+  { img: HDFC, name: 'HDFC', code: 'NB_HDFC' },
+  { img: SBI, name: 'SBI', code: 'NB_SBI' },
+  { img: YES, name: 'YES', code: 'NB_YESB' },
 ]
 const PayMethod = [
   [VISA_METHOD, MASTER_METHOD, RUPAY_METHOD, AMEX_METHOD],
@@ -191,7 +192,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     const { url: currentWebViewUrl } = webViewState
     const { surl = '', furl = '' } = paymentParameters
     if ([surl, furl].includes(removeHttp(currentWebViewUrl))) {
-      Vibration.vibrate(PAYMENT_VIBRATION_PATTERN)
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
       navigation.navigate('CahierPaymentStatus')
     }
   }
@@ -245,7 +246,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             <View style={styles.SaveCardSectionContainer}>
               <AddedCard onPayPress={onPayPress} cards={cardStore.cardList}/>
               <TouchableOpacity
-                onPress={() => { navigation.navigate('CashierAddCard', { paymentThroughCard }) }}
+                onPress={() => { navigation.navigate('CashierAddCard') }}
                 style={styles.AddNewCardContainer}
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -289,7 +290,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             </View>
             <Text style={styles.SectionTitleText}>MORE OPTIONS</Text>
             <View style={styles.MoreOptionContainer}>
-              <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi', { paymentThroughUpi }) }} style={styles.MoreOptionWraper}>
+              <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi') }} style={styles.MoreOptionWraper}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
                   <View style={styles.OptionWrapper}><Image source={UPI} /></View>
                   <Text style={styles.MoreOptionText}>Pay via UPI</Text>

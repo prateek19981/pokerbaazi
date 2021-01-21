@@ -33,7 +33,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
       if (lottie.redirectionType && lottie.redirectionType === 'screen') {
         navigation.navigate(lottie.redirectionUrl)
       } else if (lottie.redirectionType && lottie.redirectionType === 'browser') {
-        if(lottie.redirectionParams && lottie.redirectionParams.browserRedirection && lottie.redirectionParams.browserRedirection === 'internal') {
+        if (lottie.redirectionParams && lottie.redirectionParams.browserRedirection && lottie.redirectionParams.browserRedirection === 'internal') {
           navigation.navigate('BrowserView', {
             uri: lottie.redirectionUrl,
             title: lottie.name
@@ -42,8 +42,8 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
           Linking.openURL(lottie.redirectionUrl)
         }
       } else if (lottie.redirectionType && lottie.redirectionType === 'game-listing') {
-        if(lottie.redirectionParams && lottie.redirectionParams.gameType) {
-          if(lottie.redirectionParams.gameType === 'CASH'){
+        if (lottie.redirectionParams && lottie.redirectionParams.gameType) {
+          if (lottie.redirectionParams.gameType === 'CASH') {
             navigation.navigate('HomeCashGames')
           } else if (lottie.redirectionParams.gameType === 'TOURNAMENT' && lottie.redirectionParams.subGameType) {
             navigation.navigate('HomeTourney', { 'tab': lottie.redirectionParams.subGameType })
@@ -66,19 +66,19 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
       <View style={styles.Container}>
         {lotties.map((lottie, index) => {
           return (
-            <TouchableOpacity onPress={() => handleRedirection(lottie)}>
+            <TouchableOpacity key={`lottie-${index}`} onPress={() => handleRedirection(lottie)}>
               <View key={index} style={styles.LottieView}>
-                {/*<LottieView*/}
-                {/*  ref={lottiesRef[index].ref}*/}
-                {/*  onAnimationFinish={() =>*/}
-                {/*    index < 2*/}
-                {/*      ? playLottie(lottiesRef[index + 1].ref.current)*/}
-                {/*      : playLottie(lottiesRef[0].ref.current)*/}
-                {/*  }*/}
-                {/*  style={styles.LottieIcon}*/}
-                {/*  source={lottie.source}*/}
-                {/*  loop={false}*/}
-                {/*/>*/}
+                {/* <LottieView */}
+                {/*  ref={lottiesRef[index].ref} */}
+                {/*  onAnimationFinish={() => */}
+                {/*    index < 2 */}
+                {/*      ? playLottie(lottiesRef[index + 1].ref.current) */}
+                {/*      : playLottie(lottiesRef[0].ref.current) */}
+                {/*  } */}
+                {/*  style={styles.LottieIcon} */}
+                {/*  source={lottie.source} */}
+                {/*  loop={false} */}
+                {/* /> */}
                 <Image style={styles.TinyCarouselImage} source={lottie.imageSource} />
                 <Text style={styles.LottieLabel}>{lottie.name}</Text>
               </View>

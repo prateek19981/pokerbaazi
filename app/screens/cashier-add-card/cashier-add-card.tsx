@@ -3,7 +3,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOp
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './cashier-add-card.styles'
-import { BetterInput, CardView, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import Lock from './assets/lock.svg'
@@ -24,13 +24,7 @@ const REGEX = {
   CARD_NUMBER: /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/
 }
 
-export interface AddCardProps {
-  route: {
-    params: {
-      paymentThroughCard: Function
-    }
-  }
-}
+export interface AddCardProps {}
 
 export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((props) => {
   const rootStore = useStores()
@@ -41,8 +35,22 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
   const [errorMsgForCardNumber, setErrorMsgForCardNumber] = useState('')
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
-  const { addNewCard, updateNewCardStatus, updateSelectedCardCVV, amount, showDialog } = rootStore.PaymentStore
-  const { paymentThroughCard } = props.route?.params || {}
+  const {
+    addNewCard,
+    updateNewCardStatus,
+    updateSelectedCardCVV,
+    amount,
+    showDialog,
+    updateSelectedPaymentMethod,
+    depositCash,
+    isDepositingCash
+  } = rootStore.PaymentStore
+
+  const paymentThroughCard = () => {
+    updateNewCardStatus(true)
+    updateSelectedPaymentMethod('card')
+    depositCash(ScreenId)
+  }
 
   useToaster(ScreenId, rootStore.PaymentStore)
 
@@ -125,6 +133,11 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add Card'} />
+      {isDepositingCash && (
+        <View style={styles.AbsoluteCenter}>
+          <LoadProgress visible={true}/>
+        </View>
+      )}
       <View style={styles.AddAmountContainer}>
         <Text style={styles.AddAmountText}>Amount to be added</Text>
         <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</Text>
@@ -181,7 +194,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
                   errorText={errorMsgForCVV}
                   onChangeText={handleCVVChanges}
                   autoFocus={false}
-                  maxLength={3}
+                  maxLength={4}
                 />
               </View>
             </View>

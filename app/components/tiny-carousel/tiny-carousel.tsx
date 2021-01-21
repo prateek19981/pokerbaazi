@@ -20,10 +20,10 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   const renderTinyItem = () => (
     <View style={styles.CardViewContainer}>
       <CardView style={styles.CardView}>
-        {/*<LinearGradient*/}
-        {/*  colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.47)', 'rgba(0, 0, 0, 1)']}*/}
-        {/*  style={[styles.CardViewImage, styles.Gradient]}*/}
-        {/*/>*/}
+        {/* <LinearGradient */}
+        {/*  colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.47)', 'rgba(0, 0, 0, 1)']} */}
+        {/*  style={[styles.CardViewImage, styles.Gradient]} */}
+        {/* /> */}
         <Image source={banner} style={styles.CardViewImage} />
       </CardView>
     </View>

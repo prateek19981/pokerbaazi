@@ -12,6 +12,8 @@ import { styles } from './swipe-modal.styles'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { SwipeModalProps } from './swipe-modal.props'
+import * as Haptics from 'expo-haptics'
+
 
 const SWIPE_DISTANCE_MINIMUM = 5
 
@@ -123,6 +125,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
   const show = useCallback(() => {
     if (!_isVisible.current) {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
       _isVisible.current = true
       containerRef.current && containerRef.current.setNativeProps({ opacity: 1, pointerEvents: 'box-none' })
       onModalOpening && onModalOpening()

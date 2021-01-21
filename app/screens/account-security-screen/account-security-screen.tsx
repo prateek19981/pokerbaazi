@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View, Text, Switch, Image, TouchableOpacity, Vibration } from 'react-native'
+import { View, Text, Switch, Image, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 // import { useStores } from "../../models"
 import { styles } from './account-security-screen.styles'
@@ -27,7 +27,6 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
   const VIBRATIONDURATION = [1000]
 
   const toggleSwitch = value => {
-    Vibration.vibrate(VIBRATIONDURATION)
     setIsDialogOpen(true)
   }
 

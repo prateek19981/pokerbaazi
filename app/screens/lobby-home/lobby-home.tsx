@@ -13,6 +13,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import CardsData from './components/main-card/main-card-data.json'
 import { config } from '@config'
+import * as Haptics from 'expo-haptics'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -80,6 +81,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       ]
 
       const switchTo = (preset) => {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':

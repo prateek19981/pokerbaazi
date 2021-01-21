@@ -16,9 +16,7 @@ export const CircleProgress = (props) => {
         progress={vpip / 100}
         progressColor={PFRProgressColor}
         cornerRadius={0}
-      >
-        {children}
-      </ProgressCircle>
+      />
       <View style={StyleSheet.absoluteFill}>
         <ProgressCircle
           startAngle={Math.PI * -0.75}
@@ -31,6 +29,7 @@ export const CircleProgress = (props) => {
           cornerRadius={0}
         />
       </View>
+      <View style={styles.ProgressDataContainer}>{children}</View>
     </View>
   )
 }

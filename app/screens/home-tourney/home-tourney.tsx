@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, Vibration, View } from 'react-native'
+import { InteractionManager, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { ScreenHeader } from '@components'
 import { TourneyList } from '../../components/tourney-list/tourney-list'
@@ -10,6 +10,7 @@ import { Device } from '@utils'
 import { useStores } from '@models'
 import { Tabs } from './components'
 import { LobbyType } from '../../models/constants'
+import * as Haptics from 'expo-haptics'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -46,7 +47,7 @@ const width = Device.screenWidth
 
 export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(props => {
   const store = useStores()
-  const { tab } = props.route?.params || {tab: 'TAB1'}
+  const { tab } = props.route?.params || { tab: 'TAB1' }
   const {
     isLoading,
     filteredList,
@@ -95,7 +96,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
       }, 200)
 
       const unsubscribeVibration = props.navigation.addListener('tabPress', e => {
-        Vibration.vibrate(200)
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
       })
       return unsubscribeVibration
     })

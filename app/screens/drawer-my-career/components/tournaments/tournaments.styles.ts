@@ -21,6 +21,11 @@ export const styles = StyleSheet.create({
     paddingBottom: 10
   } as ViewStyle,
 
+  CenteredRow: {
+    alignItems: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
   CircleProgressUpperText: {
     fontSize: 20,
     lineHeight: 20,
@@ -30,9 +35,9 @@ export const styles = StyleSheet.create({
 
   CircleProgressUpperTitle: {
     fontSize: 12,
-    lineHeight: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.grey777
+    color: colors.palette.grey777,
+    marginRight: 4
   } as TextStyle,
 
   CircleProgressLowerText: {
@@ -44,9 +49,9 @@ export const styles = StyleSheet.create({
 
   CircleProgressLowerTitle: {
     fontSize: 10,
-    lineHeight: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.grey777
+    color: colors.palette.grey777,
+    marginRight: 4
   } as TextStyle,
 
   ProgressText: {
@@ -60,7 +65,8 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.blue67
+    color: colors.palette.blue67,
+    marginRight: 4
   } as ViewStyle,
 
   SpaceBetweenRow: {
@@ -73,7 +79,8 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.orange1B
+    color: colors.palette.orange1B,
+    marginRight: 4
   } as TextStyle,
 
   MultiHorizontalProgressLeftValueText: {
@@ -88,7 +95,8 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.blue67
+    color: colors.palette.blue67,
+    marginLeft: 4
   } as TextStyle,
 
   MultiHorizontalProgressRightValueText: {
@@ -165,6 +173,7 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     fontFamily: fonts.regular,
     color: colors.palette.blue67,
+    marginRight: 4
   } as TextStyle,
 
   InfoDataContainer: {
@@ -196,6 +205,6 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 17,
     fontFamily: fonts.regular,
-    color: colors.palette.blackE6,
+    color: colors.palette.blackE6
   } as ViewStyle
 })

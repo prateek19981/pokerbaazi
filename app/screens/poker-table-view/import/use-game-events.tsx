@@ -4,6 +4,8 @@ import { useStores } from '@models'
 import { Alert, AppState, Vibration } from 'react-native'
 import { DURATION_BLOCKS, enableAudio } from '../poker-table-view.config'
 import { config } from '@config'
+import * as Haptics from 'expo-haptics'
+
 
 export const useGameEvents = (table, state, points, blocks) => {
 
@@ -25,7 +27,7 @@ export const useGameEvents = (table, state, points, blocks) => {
   const vibrate = useCallback(() => {
     try {
       if (table.canVibrate && !store.isAppMinimized) {
-        Vibration.vibrate()
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
       }
     } catch (err) {
       console.error('Cannot vibrate: ', err)
@@ -116,7 +118,7 @@ export const useGameEvents = (table, state, points, blocks) => {
     else if (type === 'table-spinner-timing-show') {
       if (params.spinnerInfo.turnSeatId === table.userSeatId) {
         vibrate()
-        timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 3) * 1000)
+        timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 5) * 1000)
       }
       blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }

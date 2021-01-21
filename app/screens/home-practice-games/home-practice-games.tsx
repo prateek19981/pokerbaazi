@@ -60,7 +60,7 @@ const Tab = createMaterialTopTabNavigator()
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
   const navigation = useNavigation()
   const tooltipRef = useRef(null)
-  const { tab } = props.route?.params || {tab: 'TAB1'}
+  const { tab } = props.route?.params || { tab: 'TAB1' }
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
