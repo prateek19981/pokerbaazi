@@ -45,6 +45,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   const unsubscribe = useRef(null)
   const store = useStores()
   const isFocused = useIsFocused()
+  const [refreshing, setRefreshing] = useState(false)
   const [active, setActive] = useState(false)
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
@@ -61,15 +62,23 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
     }
   }, [isFocused])
 
+  const onRefresh = async () => {
+    if (!isLoading) {
+      setRefreshing(true)
+      await fetchReferralList('ReferAndEarn')
+      setRefreshing(false)
+    }
+  }
+
   return (
 
     <View
       style={styles.Container}
     >
-      {isLoading ? <LoadProgress />
+      {isLoading && !refreshing ? <LoadProgress />
         : <FlatList data={referList}
-          onRefresh={ () => { fetchReferralList('ReferAndEarn') }}
-          refreshing={isLoading}
+          onRefresh={onRefresh}
+          refreshing={refreshing}
           renderItem={({ item, index }) => (<RenderItem item={item} />)}
           keyExtractor={(item, index) => String(index)}
           contentContainerStyle={{ paddingBottom: 0 }} />

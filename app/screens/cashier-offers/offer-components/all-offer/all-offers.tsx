@@ -24,6 +24,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   const navigation = useNavigation()
   const rootStore = useStores()
   const isFocused = useIsFocused()
+  const [refreshing, setRefreshing] = useState(false)
   const [active, setActive] = useState(false)
   const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = rootStore.PaymentStore
   const { getPromoCodes, allPromoCards, isPromoCodesLoading } = rootStore.PromoCardStore
@@ -37,6 +38,14 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
     }
   }, [isFocused])
   // console.log('offers data', promoCards)
+
+  const onRefresh = async () => {
+    if (!isPromoCodesLoading) {
+      setRefreshing(true)
+      await getPromoCodes('All Offers', 'other_offers')
+      setRefreshing(false)
+    }
+  }
 
   const applyForCoupan = (coupan) => {
     updateMinDepositForApplyiedCode(coupan.minDeposit)
@@ -137,16 +146,13 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
 
   return (
     <View style={styles.Container} >
-      {isPromoCodesLoading ? (
+      {isPromoCodesLoading && !refreshing ? (
         <LoadProgress visible={true}/>
-      ) : allPromoCards.length ? (
+      ) : (
         <FlatList
           // data={tableList.slice()}
-          onRefresh={() => {
-            getPromoCodes('All Offers', 'other_offers')
-          }
-          }
-          refreshing={isPromoCodesLoading}
+          onRefresh={onRefresh}
+          refreshing={refreshing}
           data={allPromoCards}
           renderItem={({ item, index }) => renderItem(item, index)}
           keyExtractor={(item, index) => String(index)}
@@ -158,9 +164,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
           }
         />
 
-      ) : <View style={styles.NoDataText}>
-        <Text>No Data Available</Text>
-      </View>}
+      ) }
     </View>
   )
 })

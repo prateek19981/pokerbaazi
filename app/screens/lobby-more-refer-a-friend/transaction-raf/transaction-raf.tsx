@@ -122,6 +122,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
 export const Transactions: React.FunctionComponent<TransactionsProps> = observer(props => {
   const store = useStores()
   const isFocused = useIsFocused()
+  const [refreshing, setRefreshing] = useState(false)
   const [active, setActive] = useState(false)
   // const { isOTPDialogOpen, requestOtp, toggleOTPDialog } = rootStore.CommonStore.WithDrawStore
   // const { getProfileDetails, personalInformation } = rootStore.CommonStore.UserStore
@@ -140,6 +141,14 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
       setActive(true)
     }
   }, [isFocused])
+
+  const onRefresh = async () => {
+    if (!isLoading) {
+      setRefreshing(true)
+      await fetchReferralTransaction('ReferralTransaction')
+      setRefreshing(false)
+    }
+  }
 
   const renderItem = useCallback((item, index) => {
     return (
@@ -169,10 +178,10 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
           filters={['Last 30 Days', 'Older Transactions']}
           fetchReferralTransaction={fetchReferralTransaction}
         />
-        {isLoading ? <LoadProgress />
+        {isLoading && !refreshing ? <LoadProgress />
           : <FlatList
-            onRefresh={ () => { fetchReferralTransaction('ReferralTransaction') }}
-            refreshing={isLoading}
+            onRefresh={onRefresh}
+            refreshing={refreshing}
             data={transData}
             renderItem={({ item, index }) => renderItem(item, index)}
             keyExtractor={(item, index) => String(index)}

@@ -82,16 +82,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
         await AsyncStorage.setItem('winnerScreen', 'true')
         setActive(true)
       }
-
-      // setInitialLoader(false)
-      // }
     })()
-
-    // return () => {
-    //   updateLoadingStatus(true)
-    // }
-    // fetchHeader('LobbyWinners')
-
   }, []))
 
   const onRefresh = async () => {

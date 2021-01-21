@@ -25,6 +25,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   const navigation = useNavigation()
   const rootStore = useStores()
   const isFocused = useIsFocused()
+  const [refreshing, setRefreshing] = useState(false)
   const [active, setActive] = useState(false)
   const { getPromoCodes, promoCards, isPromoCodesLoading } = rootStore.PromoCardStore
   const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = rootStore.PaymentStore
@@ -38,6 +39,14 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
       setActive(true)
     }
   }, [isFocused])
+
+  const onRefresh = async () => {
+    if (!isPromoCodesLoading) {
+      setRefreshing(true)
+      await getPromoCodes('My Offers', 'my_offers', true)
+      setRefreshing(false)
+    }
+  }
 
   const applyForCoupan = (coupan) => {
     updateMinDepositForApplyiedCode(coupan.minDeposit)
@@ -139,22 +148,23 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
     <View style={styles.Container}>
       {isPromoCodesLoading ? (
         <LoadProgress visible={true} />
-      ) : promoCards.length ? (
+      ) : (
         <FlatList
-          onRefresh={() => {
-            getPromoCodes('My Offers', 'my_offers', true)
-          }
-          }
-          refreshing={isPromoCodesLoading}
+          // data={tableList.slice()}
+          onRefresh={onRefresh}
+          refreshing={refreshing}
           data={promoData}
           renderItem={({ item, index }) => renderItem(item, index)}
           keyExtractor={(item, index) => String(index)}
           contentContainerStyle={styles.FlatListContentContainer}
+          ListEmptyComponent={
+            <View style={styles.EmptyList}>
+              <Text style={styles.TextCaption}>No offers available in this section</Text>
+            </View>
+          }
         />
+
       )
-        : <View style={styles.NoDataText}>
-          <Text>No Data Available</Text>
-        </View>
       }
     </View>
   )
