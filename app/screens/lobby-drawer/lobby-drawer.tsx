@@ -64,7 +64,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => { navigation.dispatch(DrawerActions.closeDrawer()); navigation.dispatch(jumpToCashier) }} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
           style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions & Offers' })} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen('CashierOffers')} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
           style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen('BrowserView', { uri: URL.REWARDS, title: 'Rewards' })} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20}/><Text
           style={styles.MenuItemText}>Rewards</Text></TouchableOpacity>

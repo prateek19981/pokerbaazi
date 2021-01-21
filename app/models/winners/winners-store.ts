@@ -2,7 +2,9 @@ import { applySnapshot, flow, types } from 'mobx-state-tree'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
+import { useLocalStore } from 'mobx-react-lite'
 // import { LeaderBoardGameType } from './constant'
+import AsyncStorage from '@react-native-community/async-storage'
 
 const WinnersList = types.model('WinnersList', {
   winnerId: types.number,
@@ -46,9 +48,10 @@ const WinnersHeader = types
     userData: WinnerUserData,
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
+    isLoad: false,
   })
   .volatile(() => ({
-    isLoading: true,
+    isLoading: false,
     loadMore: true,
   }))
   .actions((self) => {
@@ -58,6 +61,10 @@ const WinnersHeader = types
     }
     const hideDialog = (screenId: string) => {
       self.dialogs.delete(screenId)
+    }
+
+    const updateLoadingStatus = (status: boolean) => {
+      self.isLoading = status
     }
 
     const updateWinnerListData = (data, reset) => {
@@ -76,7 +83,7 @@ const WinnersHeader = types
 
     const fetchHeader = flow(function* (screenId: string, offset = 0, limit = 10) {
       try {
-        self.isLoading = true
+        // self.isLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const params = [
           { key: 'offset', value: offset },
@@ -94,6 +101,7 @@ const WinnersHeader = types
           })
         }
         self.isLoading = false
+        self.isLoad = true
         const { response } = msg
       } catch (e) {
         console.error(e)
@@ -137,7 +145,7 @@ const WinnersHeader = types
         })
       }
     })
-    return { fetchHeader, fetchUserDetails }
+    return { fetchHeader, fetchUserDetails, updateLoadingStatus }
   })
 
 export default WinnersHeader

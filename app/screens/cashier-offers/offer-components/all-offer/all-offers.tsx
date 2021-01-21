@@ -85,9 +85,8 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
               </View>
             ) : null}
             <View style={styles.CouponCode}>
-              <Text style={styles.TextMinion}>{item.code}</Text>
               <Tooltip
-                skipAndroidStatusBar= {true}
+                skipAndroidStatusBar={true}
                 pointerColor={colors.palette.white}
                 // withPointer={false}
                 containerStyle={styles.DropDownContainer}
@@ -97,10 +96,16 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
                 height={customProps.dropDownHeight}
                 width={customProps.dropDownWidth}
                 toggleOnPress={!(item.isApplied || item.isExpired)}
+
               >
-                <Icon name={'info-icon-big'} size={14} style={{ marginLeft: 6 }} color={colors.palette.greyA2} />
+                <View style={{ ...styles.CouponCode, marginLeft: 0, flex: 0 }}>
+                  <Text style={styles.TextMinion}>{item.code}</Text>
+
+                  <Icon name={'info-icon-big'} size={14} style={{ marginLeft: 6 }} color={colors.palette.greyA2} />
+                </View>
               </Tooltip>
             </View>
+
             <View style={styles.BonusDetail}>
               <View style={styles.DescriptionBox}>
                 <Text style={styles.BonusDetailText}>{item.description}</Text>

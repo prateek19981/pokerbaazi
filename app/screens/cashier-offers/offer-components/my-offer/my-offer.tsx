@@ -86,7 +86,6 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
               </View>
             ) : null}
             <View style={styles.CouponCode}>
-              <Text style={styles.TextMinion}>{item.code}</Text>
               <Tooltip
                 skipAndroidStatusBar={true}
                 pointerColor={colors.palette.white}
@@ -98,8 +97,13 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
                 height={customProps.dropDownHeight}
                 width={customProps.dropDownWidth}
                 toggleOnPress={!(item.isApplied || item.isExpired)}
+
               >
-                <Icon name={'info-icon-big'} size={14} style={{ marginLeft: 6 }} color={colors.palette.greyA2} />
+                <View style={{ ...styles.CouponCode, marginLeft: 0, flex: 0 }}>
+                  <Text style={styles.TextMinion}>{item.code}</Text>
+
+                  <Icon name={'info-icon-big'} size={14} style={{ marginLeft: 6 }} color={colors.palette.greyA2} />
+                </View>
               </Tooltip>
             </View>
             <View style={styles.BonusDetail}>

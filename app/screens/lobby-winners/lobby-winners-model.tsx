@@ -28,13 +28,15 @@ import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
 import Avatar from './assets/avatar-icon.svg'
 import moment from 'moment'
+import AsyncStorage from '@react-native-community/async-storage'
 
 const totalWinning = require('./assets/total-winnings/total-winnings.png')
 
 export interface LobbyWinnersModalProps {
   route: {
     params: {
-      winnerId: number
+      winnerId: number,
+      userName: string
     }
   }
 }
@@ -44,9 +46,13 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
   const { userData, fetchUserDetails, isLoading } = store.WinnersStore
   const navigation = useNavigation()
   const winnerId = route.params.winnerId
+  const userName = route.params.userName
   console.log('UserData', userData)
   useEffect(() => {
-    fetchUserDetails('LobbyWinnersModal', winnerId)
+
+    (async () => {
+      fetchUserDetails('LobbyWinnersModal', winnerId)
+    })()
   }, [])
 
   const getLeftComponent = () => (
@@ -57,7 +63,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{userData.userName}</Text>
+      <Text style={styles.TitleText}>{userName}</Text>
     </View>
   )
 
@@ -71,7 +77,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
               <Avatar style={styles.Avatar} />
 
               <View>
-                {userData.fullName === "" ? <Text style={styles.UserName}>- -</Text>
+                {userData.fullName === '' ? <Text style={styles.UserName}>- -</Text>
                   : <Text style={styles.UserName}>{userData.fullName}</Text>}
                 <Text style={styles.UserPhone}>Phone
                     Number: {userData.mobile}</Text>
@@ -82,7 +88,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
             <View style={styles.UserOtherInfoMain}>
               <View style={styles.UserHistoryView}>
                 <Icon size={14} name={'location-icon'} color={colors.palette.greyA2} />
-                {userData.location === "" || null ? <Text style={styles.UserHistoryInfo}>N/A</Text>
+                {userData.location === '' || null ? <Text style={styles.UserHistoryInfo}>N/A</Text>
                   : <Text style={styles.UserHistoryInfo}>{userData.location}</Text>}
 
               </View>
@@ -201,18 +207,17 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
 
   return (
     <View style={styles.ModalContainer}>
+
+      <Header
+        leftComponent={getLeftComponent()}
+        centerComponent={getCenterComponent()}
+        containerStyle={styles.HeaderContainer}
+      />
       {isLoading ? (
         <LoadProgress visible={true} />
       )
         : (
-          <>
-            <Header
-              leftComponent={getLeftComponent()}
-              centerComponent={getCenterComponent()}
-              containerStyle={styles.HeaderContainer}
-            />
-            <UserInfo />
-          </>
+          <UserInfo />
 
         )}
 

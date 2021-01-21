@@ -1,4 +1,5 @@
 import { types } from 'mobx-state-tree'
+import AsyncStorage from '@react-native-community/async-storage'
 
 export const WinnersData = {
   winnersList: [],

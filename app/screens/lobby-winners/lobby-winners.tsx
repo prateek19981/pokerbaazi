@@ -21,10 +21,12 @@ import { URL } from '../static-screen-urls'
 import TotalPrize from './assets/prize/total-prize.svg'
 import moment from 'moment'
 import { convertNumberToCommasKLC } from '@utils'
+import AsyncStorage from '@react-native-community/async-storage'
 
 // import navigate = NavigationActions.navigate
 
 export interface LobbyWinners {}
+
 const ScreenId = 'LobbyWinners'
 
 export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() => {
@@ -33,10 +35,18 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   // OR
   const store = useStores()
   const [refreshing, setRefreshing] = useState(false)
-  const [initialLoader, setInitialLoader] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  // const [initialLoader, setInitialLoader] = useState(false)
+  const [active, setActive] = useState(false)
   const ref = useRef({ offset: 0 }).current
-  const { fetchHeader, winnersList, fetchUserDetails, loadMore } = store.WinnersStore
+  const {
+    fetchHeader,
+    winnersList,
+    fetchUserDetails,
+    loadMore,
+    updateLoadingStatus,
+    isLoading,
+    isLoad,
+  } = store.WinnersStore
   const authDetails = store.AuthDetails
   // Pull in navigation via hook
 
@@ -50,12 +60,37 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
     await fetchHeader(ScreenID, offset, limit)
   }
 
-  useFocusEffect(React.useCallback(() => {
+  // useFocusEffect(React.useCallback(() => {
+  //   (async () => {
+  //     await fetch(ScreenId)
+  //   })()
+  //   return () => {
+  //     updateLoadingStatus(true)
+  //   }
+  // }, []))
+
+  useFocusEffect(useCallback(() => {
     (async () => {
-      setInitialLoader(true)
-      await fetch(ScreenId)
-      setInitialLoader(false)
+      const t = await AsyncStorage.getItem('winnerScreen')
+      // console.log('t getting', t)
+      // console.log('calling winner Api')
+      // if (updateLoadingStatus) {
+      //   setInitialLoader(true)
+      if (t === null) {
+        // console.log('calling winner Api', isLoad)
+        updateLoadingStatus(true)
+        await fetch(ScreenId)
+        await AsyncStorage.setItem('winnerScreen', 'true')
+        setActive(true)
+      }
+
+      // setInitialLoader(false)
+      // }
     })()
+
+    // return () => {
+    //   updateLoadingStatus(true)
+    // }
     // fetchHeader('LobbyWinners')
 
   }, []))
@@ -69,8 +104,8 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
   const renderFooterListComponent = () => {
     return (
-      isLoading ? <View style={styles.FooterLoader}>
-        <ActivityIndicator size="large" />
+      updateLoadingStatus ? <View style={styles.FooterLoader}>
+        <ActivityIndicator size='large' />
       </View> : null
     )
   }
@@ -78,9 +113,9 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   const onEndReached = async () => {
     if (loadMore) {
       ref.offset = ref.offset + 1
-      setIsLoading(true)
+      // setIsLoading(true)
       await fetch(ScreenId, ref.offset)
-      setIsLoading(false)
+      // setIsLoading(false)
     }
   }
 
@@ -107,7 +142,10 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
                 <CardView key={i}
                   style={styles.InnerCard}
                   isTouchable={true}
-                  onPress={() => navigation.navigate('LobbyWinnersModal', { winnerId: item.winnerId })}>
+                  onPress={() => navigation.navigate('LobbyWinnersModal', {
+                    winnerId: item.winnerId,
+                    userName: item.userName,
+                  })}>
                   <View style={styles.PH}>
                     <Text style={styles.Rank}>
                         Rank #{item.rank}
@@ -149,7 +187,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
         <Text style={styles.HeadingText}>
           Last 30 Days Winners
         </Text>
-        {initialLoader ? (<LoadProgress visible={true} />)
+        {isLoading ? (<LoadProgress visible={true} />)
           : (
             <FlatList
               data={winnersList}

@@ -48,7 +48,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     marginLeft: 14,
     flexDirection: 'row',
-    justifyContent: 'flex-start',
   } as ViewStyle,
 
   BonusDetail: {
@@ -127,6 +126,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   DropDownContainer: {
+    // alignSelf: 'flex-end',
     borderRadius: 4,
     backgroundColor: colors.palette.white,
     shadowColor: colors.palette.shadowColor,
@@ -137,7 +137,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 4.5,
-    zIndex: 1,
+    zIndex: 3,
   } as ViewStyle,
 
   DropDownContentContainer: {
