@@ -13,6 +13,17 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 const { multiply, Extrapolate } = Animated
 
+const getPracticeTabLabel = (index) => {
+  switch (index) {
+    case 0:
+      return "Free Entry Tournaments"
+    case 1:
+      return "Practice Games"
+    default:
+      return "Free Entry Tournaments"
+  }
+}
+
 export const Tabs: React.FunctionComponent<TabsProps> = ({
   state,
   descriptors,
@@ -84,7 +95,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
               onPress={onPress}
               style={styles.ButtonContainer}
             >
-              <Animated.Text style={[styles.LabelStyle, { opacity }]}>{label}</Animated.Text>
+              <Animated.Text style={[styles.LabelStyle, { opacity }]}>{getPracticeTabLabel(index)}</Animated.Text>
               <Animated.View
                 style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]}
               />

@@ -23,9 +23,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CardViewImage: {
-    width: width - 30,
-    height: 66,
+    width: 330,
+    height: 70,
     borderRadius: 8,
+    resizeMode: "center",
   } as ImageStyle,
 
   Gradient: {

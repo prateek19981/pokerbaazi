@@ -18,6 +18,7 @@ export const styles = StyleSheet.create({
   TextStyle: {
     fontSize: 10,
     marginVertical: 5,
+    textAlign: "center",
   } as TextStyle,
 
   IndicatorStyle: {

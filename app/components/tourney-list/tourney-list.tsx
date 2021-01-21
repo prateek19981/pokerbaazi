@@ -104,7 +104,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
   const _renderEmptyListComponent = () => {
     return (
       <View style={styles.EmptyListComponent}>
-        <Text>No tables match your filter criteria.</Text>
+        <Text>No tournaments match your filter criteria.</Text>
       </View>
     )
   }

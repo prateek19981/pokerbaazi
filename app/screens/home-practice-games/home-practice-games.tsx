@@ -13,7 +13,13 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 
 const buttonActiveOpacity = 0.6
 
-export interface HomePracticeGamesProps { }
+export interface HomePracticeGamesProps {
+  route: {
+    params: {
+      tab?: string
+    }
+  }
+}
 
 const customProps = {
   title: 'Freerolls & Practice',
@@ -54,6 +60,7 @@ const Tab = createMaterialTopTabNavigator()
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
   const navigation = useNavigation()
   const tooltipRef = useRef(null)
+  const { tab } = props.route?.params || {tab: 'TAB1'}
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -117,12 +124,13 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
             pressColor: colors.palette.transparent,
           }}
           tabBar={ props => <Tabs {...props} />}
+          initialRouteName={tab}
         >
-          <Tab.Screen name={'FREE ENTRY TOURNAMENTS'}>
+          <Tab.Screen name={'TAB1'}>
             {props => (<FreerollsTourneyList {...props}/>)}
           </Tab.Screen>
 
-          <Tab.Screen name={'PRACTICE GAMES'}>
+          <Tab.Screen name={'TAB2'}>
             {props => (<FreerollsGamesList {...props} />)}
           </Tab.Screen>
 

@@ -7,8 +7,8 @@ import { Device } from '@utils'
 
 import AllActiveIcon from '../../assets/all-active-icon.svg'
 import SatellitesIcon from '../../assets/satellites-icon.svg'
-import NpsIcon from '../../assets/nps-icon.svg'
-import PplIcon from '../../assets/ppl-icon.svg'
+import Special1Icon from '../../assets/nps-icon.svg'
+import Special2Icon from '../../assets/ppl-icon.svg'
 import { useStores } from '@models'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 import { CardView } from '@components'
@@ -21,11 +21,26 @@ const getIcon = (index) => {
     case 1:
       return <SatellitesIcon />
     case 2:
-      return <NpsIcon />
+      return <Special1Icon />
     case 3:
-      return <PplIcon />
+      return <Special2Icon />
     default:
       return <AllActiveIcon />
+  }
+}
+
+const getTournamentTabLabel = (index) => {
+  switch (index) {
+    case 0:
+      return "All"
+    case 1:
+      return "Satellites"
+    case 2:
+      return "APT"
+    case 3:
+      return "Bankroll Builder"
+    default:
+      return "All"
   }
 }
 
@@ -58,7 +73,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
                 : route.name
 
           const isFocused = state.index === index
-
           const onPress = () => {
             const event = navigation.emit({
               type: 'tabPress',
@@ -106,7 +120,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
               style={styles.ButtonContainer}
             >
               {getIcon(index)}
-              <Animated.Text style={[styles.TextStyle, { opacity }]}>{label}</Animated.Text>
+              <Animated.Text style={[styles.TextStyle, { opacity }]}>{getTournamentTabLabel(index)}</Animated.Text>
               <Animated.View
                 style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]}
               />

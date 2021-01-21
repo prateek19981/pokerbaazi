@@ -15,6 +15,11 @@ const Tab = createMaterialTopTabNavigator()
 
 export interface MainTourneyProps {
   navigation: any
+  route: {
+    params: {
+      tab?: string
+    }
+  }
 }
 
 const customProps = {
@@ -41,7 +46,7 @@ const width = Device.screenWidth
 
 export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(props => {
   const store = useStores()
-
+  const { tab } = props.route?.params || {tab: 'TAB1'}
   const {
     isLoading,
     filteredList,
@@ -107,16 +112,16 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   const isPlaceholderVisible = !isMount || isLoading
 
   const tabs = useCallback(() => [{
-    name: 'All',
+    name: 'TAB1',
     list: filteredList
   }, {
-    name: 'Satellites',
+    name: 'TAB2',
     list: satelliteList
   }, {
-    name: 'Nps',
+    name: 'TAB3',
     list: nlpList
   }, {
-    name: 'Ppl',
+    name: 'TAB4',
     list: plsList
   }],
   [filteredList, satelliteList, nlpList, plsList])
@@ -131,6 +136,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
         lazy={true}
         initialLayout={{ width: width, height: 100 }}
         tabBar={props => <Tabs {...props} />}
+        initialRouteName={tab}
       >
         {tabs().map(tab => (
           <Tab.Screen name={tab.name} key={tab.name}>

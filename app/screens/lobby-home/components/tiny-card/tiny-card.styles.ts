@@ -30,4 +30,9 @@ export const styles = StyleSheet.create({
     height: 120,
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
+
+  TinyCarouselImage: {
+    width: 42,
+    height: 42,
+  } as ImageStyle,
 })
