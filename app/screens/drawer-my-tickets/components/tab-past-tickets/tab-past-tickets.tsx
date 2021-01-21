@@ -59,7 +59,7 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
 
   return (
     <View style={styles.Container}>
-      { ticketsData.length > 0 ? <View style={styles.Filters}>
+      { pastTickets.length > 0 ? <View style={styles.Filters}>
         <FilterButtons
           filters={['Used', 'Expired']} toggleData={showFilterData}
         />

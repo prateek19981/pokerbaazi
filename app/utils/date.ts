@@ -42,7 +42,7 @@ export const getFormattedDate = (timeInMilis) => {
 export const getDurationFromNow = (date) => {
   const dateValue = moment(date, 'YYYYMMDD hh:mm:ss')
   const duration = moment.duration(dateValue.diff(moment.now()))
-  const durationInDays = duration.days() > 0 ? `${duration.days()}d ` : ''
+  const durationInDays = dateValue.diff(moment.now(), 'days') > 0 ? `${dateValue.diff(moment.now(), 'days')}d ` : ''
   const durationInHours = duration.hours() > 0 ? `${duration.hours()}hrs ` : ''
   return `${durationInDays}${durationInHours}`
 }

@@ -40,7 +40,7 @@ export const MyTicketsDetails: React.FunctionComponent<MyTicketsDetailsProps> = 
   const [isLoading, setIsLoading] = useState(false)
 
   const fetch = async () => {
-    await getUserTickets(ScreenID, 'upcoming', 0, 50)
+    await getUserTickets(ScreenID, 'upcoming', 0, 10)
     const { tickets } = getTicketDataById(tournamentKey)
     setTicketsData(tickets)
   }
