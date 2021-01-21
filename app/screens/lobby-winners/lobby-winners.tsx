@@ -45,7 +45,6 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
     loadMore,
     updateLoadingStatus,
     isLoading,
-    isLoad,
   } = store.WinnersStore
   const authDetails = store.AuthDetails
   // Pull in navigation via hook
@@ -104,7 +103,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
   const renderFooterListComponent = () => {
     return (
-      updateLoadingStatus ? <View style={styles.FooterLoader}>
+      loadMore ? <View style={styles.FooterLoader}>
         <ActivityIndicator size='large' />
       </View> : null
     )
@@ -113,9 +112,9 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   const onEndReached = async () => {
     if (loadMore) {
       ref.offset = ref.offset + 1
-      // setIsLoading(true)
+      // updateLoadingStatus(true)
       await fetch(ScreenId, ref.offset)
-      // setIsLoading(false)
+      updateLoadingStatus(false)
     }
   }
 
@@ -197,7 +196,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
               refreshing={refreshing}
               ListFooterComponent={renderFooterListComponent}
               onEndReached={onEndReached}
-              onEndReachedThreshold={0.9}
+              onEndReachedThreshold={0.7}
             />
           )
         }

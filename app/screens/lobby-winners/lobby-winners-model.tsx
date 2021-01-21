@@ -43,7 +43,7 @@ export interface LobbyWinnersModalProps {
 
 export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> = observer(({ route }) => {
   const store = useStores()
-  const { userData, fetchUserDetails, isLoading } = store.WinnersStore
+  const { userData, fetchUserDetails, isuserDetailLoading } = store.WinnersStore
   const navigation = useNavigation()
   const winnerId = route.params.winnerId
   const userName = route.params.userName
@@ -213,7 +213,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
         centerComponent={getCenterComponent()}
         containerStyle={styles.HeaderContainer}
       />
-      {isLoading ? (
+      {isuserDetailLoading ? (
         <LoadProgress visible={true} />
       )
         : (

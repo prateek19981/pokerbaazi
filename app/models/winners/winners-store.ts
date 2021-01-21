@@ -53,6 +53,7 @@ const WinnersHeader = types
   .volatile(() => ({
     isLoading: false,
     loadMore: true,
+    isuserDetailLoading: true,
   }))
   .actions((self) => {
 
@@ -119,7 +120,7 @@ const WinnersHeader = types
         { key: 'winner_id', value: winnerId },
       ]
       try {
-        self.isLoading = true
+        self.isuserDetailLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const { msg } = yield Api.getWinnersUser(params)
         const { winnerUserData } = msg
@@ -132,12 +133,12 @@ const WinnersHeader = types
             error: 'accountApi.winnerDataFailed',
           })
         }
-        self.isLoading = false
+        self.isuserDetailLoading = false
         const { response } = msg
       } catch (e) {
-        self.isLoading = false
+        self.isuserDetailLoading = false
         console.error(e)
-        self.isLoading = false
+        self.isuserDetailLoading = false
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
