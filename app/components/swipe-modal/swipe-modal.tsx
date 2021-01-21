@@ -14,7 +14,6 @@ import { colors } from '@theme'
 import { SwipeModalProps } from './swipe-modal.props'
 import * as Haptics from 'expo-haptics'
 
-
 const SWIPE_DISTANCE_MINIMUM = 5
 
 export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {

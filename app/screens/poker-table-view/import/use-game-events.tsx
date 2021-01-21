@@ -6,7 +6,6 @@ import { DURATION_BLOCKS, enableAudio } from '../poker-table-view.config'
 import { config } from '@config'
 import * as Haptics from 'expo-haptics'
 
-
 export const useGameEvents = (table, state, points, blocks) => {
 
   const timerRef = useRef(null)
