@@ -141,6 +141,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       }
       setRaiseLabel(value)
     }
+    console.log('raiseValue: ', raiseValue, gameState.state?.gameBigBlind, store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind))
 
     return (
       <SwipeModal
@@ -202,7 +203,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                     containerStyle={styles.InputContainer}
                     value={`${raiseValue >= values.max
                       ? 'All In'
-                      : raiseValue}`}
+                      : store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind)}`}
                     inputStyle={styles.InputText}
                     onChangeText={onChangeText}
                     underlineColorAndroid={null}

@@ -1,7 +1,7 @@
 import { Device } from '@utils'
 import { ViewStyle } from 'react-native'
 
-const seatEmojiRadius = 125 * Device.tableScale
+const seatEmojiRadius = 110 * Device.tableScale
 
 export const styles = {
   AnimatedContainer: {

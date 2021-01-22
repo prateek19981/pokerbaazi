@@ -30,6 +30,8 @@ import { LeaderBoardGameType } from '../../models/leaderboard/constant'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { split } from 'ramda'
 import { Touch } from 'react-powerplug'
+import { translate } from '../../i18n'
+import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -83,7 +85,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
       )()
     }
   },
-  [isHeaderFetched]
+  [isHeaderFetched],
   )
 
   // console.log('lobby current user', currentUser.username)
@@ -173,7 +175,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
 
   const onViewRef = React.useRef(({ viewableItems }) => {
     const currentIndex = viewableItems.findIndex((item) => {
-    // console.log('abc', item)
+      // console.log('abc', item)
       return item.item.rank === currentUser.rank
 
     })
@@ -181,15 +183,15 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     if (currentIndex > -1 && floatView) {
       setFloatView(false)
     } else if (currentIndex < 0) {
-    // console.log("123456", floatView)
+      // console.log("123456", floatView)
       setFloatView(true)
     }
-  // Use viewable items in state or as intended
+    // Use viewable items in state or as intended
   })
   const viewConfigRef = React.useRef({ viewAreaCoveragePercentThreshold: 50 })
-  console.log('topuser', leaderboarduserlist)
+  // console.log('topuser', leaderboarduserlist)
   return (
-  // <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    // <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
     <View style={styles.Container}>
       <ScreenHeader title={'Leaderboards'} />
       {isLoading ? <LoadProgress /> : (
@@ -300,10 +302,15 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 </View>
               }
             />
-            {floatView && !!currentUser.rank ? <TouchableOpacity onPress={
+            {/* {console.log('abcdddd', currentUser)} */}
+            {floatView ? <TouchableOpacity onPress={
               () => {
-                scrollToIndex(parseInt(currentUser.rank) - 5)
-                setFloatView(false)
+                if (currentUser.rank) {
+                  scrollToIndex(parseInt(currentUser.rank) - 5)
+                  setFloatView(false)
+                } else {
+                  rootStore.ToasterStore.addSnackbar(translate('accountApi.failedToBeTopUser'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+                }
               }
             }
             style={styles.floatView}>

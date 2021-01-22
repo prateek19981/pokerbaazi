@@ -63,9 +63,9 @@ export const useGameModals = function(table: PokerTableView, tableIndex: number)
 
   const cachedModals = useMemo(() => (
     <>
-      {ModalsEnabled.userActionMain && <PokerModalPlayerAction ref={modals.playerAction} table={table} onRaisePress={showRaiseActions} />}
+      {ModalsEnabled.userActionMain && <PokerModalPlayerAction ref={modals.playerAction} table={table} tableIndex={tableIndex} onRaisePress={showRaiseActions} />}
       {ModalsEnabled.userActionRaise && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} tableIndex={tableIndex} onCloseModal={showMainActions} />}
-      {ModalsEnabled.userActionAdvance && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} onCloseModal={hideAdvanceActions} />}
+      {ModalsEnabled.userActionAdvance && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} tableIndex={tableIndex} onCloseModal={hideAdvanceActions} />}
       {ModalsEnabled.userPostBlinds && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} tableIndex={tableIndex}/>}
       {ModalsEnabled.joinWaitingList && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
       {ModalsEnabled.tourneyBreak && <PokerModalTourneyBreak ref={modals.tourneyBreak}/>}
