@@ -44,7 +44,8 @@ export const PokerModalTopupComponent = memo(
     const topUpMessageRef = useRef<TextInput>(null)
     const sliderRef = useRef(null)
 
-    const loadingTrueRef = useRef<View>(null)
+    const loaderContainerRef = useRef<View>(null)
+    const loaderRef = useRef<ActivityIndicator>(null)
     const errorTrueRef = useRef<View>(null)
     const errorFalseRef = useRef<View>(null)
     const errorStatusRef = useRef<View>(null)
@@ -104,12 +105,14 @@ export const PokerModalTopupComponent = memo(
 
     const setIsLoading = useRef(loading => {
       if (loading) {
-        loadingTrueRef.current.setNativeProps({ display: 'flex' })
+        loaderContainerRef.current.setNativeProps({ display: 'flex' })
+        loaderRef.current.setNativeProps({ animating: true })
         errorFalseRef.current.setNativeProps({ display: 'none' })
         errorTrueRef.current.setNativeProps({ display: 'none' })
         errorStatusRef.current.setNativeProps({ display: 'none' })
       } else {
-        loadingTrueRef.current.setNativeProps({ display: 'none' })
+        loaderContainerRef.current.setNativeProps({ display: 'none' })
+        loaderRef.current.setNativeProps({ animating: false })
         if (topUpData.isTopUpAllowed) {
           errorFalseRef.current.setNativeProps({ display: 'flex' })
           errorTrueRef.current.setNativeProps({ display: 'none' })
@@ -308,8 +311,8 @@ export const PokerModalTopupComponent = memo(
               </TouchableOpacity>
             </View>
           </View>
-          <View ref={loadingTrueRef} style={styles.LoaderContainer}>
-            <ActivityIndicator size="large" />
+          <View ref={loaderContainerRef} style={styles.LoaderContainer}>
+            <ActivityIndicator ref={loaderRef} size="large" />
           </View>
         </TouchableOpacity>
       </SwipeModal>

@@ -17,6 +17,7 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
   const store = useStores()
   const unsubscribe = useRef(null)
   const pokerMiniTourneyModalRef = useRef(null)
+  const loaderContainerRef = useRef<View>(null)
   const loaderRef = useRef<View>(null)
   const contentRef = useRef<View>(null)
 
@@ -30,11 +31,13 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
 
   const toggleLoader = useRef((show: boolean) => {
     if (show) {
-      loaderRef.current && loaderRef.current.setNativeProps({ display: 'flex' })
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex' })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
       contentRef.current && contentRef.current.setNativeProps({ display: 'none' })
     } else {
       contentRef.current && contentRef.current.setNativeProps({ display: 'flex' })
-      loaderRef.current && loaderRef.current.setNativeProps({ display: 'none' })
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none' })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
     }
   }).current
 
@@ -59,7 +62,9 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
       contentContainerStyle={styles.ModalContainer}
     >
 
-      <View ref={loaderRef} style={styles.LoaderContainer}><ActivityIndicator size={'large'}/></View>
+      <View ref={loaderContainerRef} style={styles.LoaderContainer}>
+        <ActivityIndicator ref={loaderRef} size={'large'}/>
+      </View>
 
       <View ref={contentRef} style={styles.Container}>
 

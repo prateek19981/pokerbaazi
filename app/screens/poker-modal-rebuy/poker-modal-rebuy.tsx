@@ -19,7 +19,8 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   const reBuyRef = useRef(null)
   const balanceInputRef = useRef<TextInput>(null)
   const reBuyAmountRef = useRef<TextInput>(null)
-  const loadingRef = useRef<View>(null)
+  const loaderContainerRef = useRef<View>(null)
+  const loaderRef = useRef<ActivityIndicator>(null)
   const mainContentRef = useRef<View>(null)
   const countDownRef = useRef<TextInput>(null)
   const circularProgressRef = useRef<AnimatedCircularProgress>(null)
@@ -69,7 +70,8 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   }
 
   const setData = (data) => {
-    loadingRef.current.setNativeProps({ display: 'none' })
+    loaderContainerRef.current.setNativeProps({ display: 'none' })
+    loaderRef.current.setNativeProps({ animating: false })
     reBuyData.time = data.time
     let count = data.time
 
@@ -114,7 +116,8 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   }
 
   const show = (data) => {
-    // loadingRef.current.setNativeProps({ display: 'flex' })
+    // loaderContainerRef.current.setNativeProps({ display: 'flex' })
+    // loaderRef.current.setNativeProps({ animating: true })
 
     if (data.isReBuyAllowed) {
       setData(data)
@@ -153,17 +156,13 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   return (
     <SwipeModal
       ref={reBuyRef}
-      onBackdropPress={async () => {
-        await cancelRebuy()
-      }}
-      onModalHide={async () => {
-        await cancelRebuy()
-      }}
+      onBackdropPress={async () => { await cancelRebuy() }}
+      onModalHide={async () => { await cancelRebuy() }}
       showHeader={false}
       containerStyle={styles.Modal}
     >
-      <View ref={loadingRef} style={styles.LoaderContainer}>
-        <ActivityIndicator size={'large'}/>
+      <View ref={loaderContainerRef} style={styles.LoaderContainer}>
+        <ActivityIndicator ref={loaderRef} size={'large'}/>
       </View>
 
       <View ref={mainContentRef} style={styles.Container}>

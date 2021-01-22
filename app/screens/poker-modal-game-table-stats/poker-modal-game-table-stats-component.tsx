@@ -55,16 +55,19 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
   } = userStats || { }
 
   const gameStatsModalRef = useRef(null)
+  const loaderContainerRef = useRef<View>(null)
   const loaderRef = useRef<View>(null)
   const contentRef = useRef<View>(null)
 
   const toggleLoader = useRef((show: boolean) => {
     if (show) {
-      loaderRef.current && loaderRef.current.setNativeProps({ display: 'flex' })
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex' })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
       contentRef.current && contentRef.current.setNativeProps({ display: 'none' })
     } else {
       contentRef.current && contentRef.current.setNativeProps({ display: 'flex' })
-      loaderRef.current && loaderRef.current.setNativeProps({ display: 'none' })
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none' })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
     }
   }).current
 
@@ -121,8 +124,8 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
       animatedContainerStyle={styles.Container}
     >
       <View style={styles.BgContainer}>
-        <View ref={loaderRef} style={[styles.Container, styles.LoaderContainer]}>
-          <ActivityIndicator size="large"/>
+        <View ref={loaderContainerRef} style={[styles.Container, styles.LoaderContainer]}>
+          <ActivityIndicator ref={loaderRef} size="large"/>
         </View>
         <View ref={contentRef} style={styles.StatsContainer}>
           <View style={styles.GameResultContainer}>
