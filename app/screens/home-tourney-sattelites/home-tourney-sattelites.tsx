@@ -11,7 +11,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { Device } from '@utils'
 
 import { useStores } from '@models'
-import { ListItem } from '../home-tourney/components'
+import { TourneyListItem as ListItem } from '../../components/tourney-list-item/tourney-list-item'
 import { useNavigation } from '@react-navigation/native'
 
 const Tab = createMaterialTopTabNavigator()
@@ -34,8 +34,6 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
   const tourney = store.HomeTourneysDetails
   const { isLoading, satelliteTourneyList } = tourney
 
-  // header/footer, this is approved by Avneet. Do
-  // not change.
   const width = Device.screenWidth
 
   const _renderListItem = ({ item, index }) => {

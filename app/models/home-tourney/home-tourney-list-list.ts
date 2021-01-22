@@ -25,11 +25,11 @@ export const HomeTourneyListModel = types
       return self.filterDetails.filter(self.list, TourneyType.satellite)
     },
 
-    get plsList() {
+    get nlpList() {
       return self.filterDetails.filter(self.list, TourneyType.special1)
     },
 
-    get nlpList() {
+    get plsList() {
       return self.filterDetails.filter(self.list, TourneyType.special2)
     },
   }))

@@ -50,7 +50,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
           maxPlayers: this.parseInt(tourney.tournamentMaxPlayers),
           playerCount: this.parseInt(tourney.tournamentPlayerCount),
           roomId: this.parseInt(tourney.id),
-          type: this.parseInt(tourney.subTabDetails),
+          type: tourney.subTabDetails.map(ele => parseInt(ele)), // Array containing to which tab what item to be displayed
           gameType: this.parseInt(tourney.gameType),
           buyIn: this.parseInt(tourney.buyIn),
           serverId: this.parseInt(tourney.serverId),
