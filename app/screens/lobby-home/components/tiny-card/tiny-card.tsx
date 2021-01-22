@@ -36,7 +36,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
         if (lottie.redirectionParams && lottie.redirectionParams.browserRedirection && lottie.redirectionParams.browserRedirection === 'internal') {
           navigation.navigate('BrowserView', {
             uri: lottie.redirectionUrl,
-            title: lottie.name
+            title: lottie.name,
           })
         } else {
           Linking.openURL(lottie.redirectionUrl)

@@ -134,5 +134,16 @@ export const styles = StyleSheet.create({
 
   MB10: {
     marginBottom: 5
-  }
+  },
+
+  TextPrimaryBlack: {
+    fontSize: 14,
+    color: colors.palette.black54,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  EmptyList: {
+    flex: 1,
+    alignItems: 'center',
+  } as ViewStyle,
 })

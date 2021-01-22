@@ -1,6 +1,17 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { FlatList, Image, ImageBackground, Share, Text, TouchableOpacity, View, Clipboard } from 'react-native'
+import {
+  FlatList,
+  Image,
+  ImageBackground,
+  Share,
+  Text,
+  TouchableOpacity,
+  View,
+  Clipboard,
+  Linking,
+  Alert,
+} from 'react-native'
 
 import { observer } from 'mobx-react-lite'
 import { CardView, LoadProgress, ScreenHeader } from '@components'
@@ -11,7 +22,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { convertNumberToCommasKLC, Device } from '@utils'
 
 import { useStores } from '@models'
-import { useNavigation, useIsFocused } from '@react-navigation/native'
+import { useNavigation, useIsFocused, Link } from '@react-navigation/native'
 import { colors, fonts } from '@theme'
 import { Button } from 'react-native-elements'
 import Facebook from './assets/facebook-icon.svg'
@@ -43,11 +54,12 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   const [isCopy, setIsCopy] = useState(false)
   const width = Device.screenWidth
   const Code = referralCode.referalCode
+  const messageToShare = `I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code ${referralCode.referalCode} at: I'll see you at the felts!`
   const onShare = async () => {
     try {
       const result = await Share.share({
         message:
-            `I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code ${referralCode.referalCode} at: I'll see you at the felts!`,
+            `${messageToShare}`,
       })
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
@@ -70,6 +82,62 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
     }
 
   }, [])
+
+  const FacebookURL = `https://www.facebook.com/sharer/sharer.php?q=${encodeURI(messageToShare)}`
+  const TwitterURL = `twitter://post?message=${messageToShare}`
+  const WhatsappURL = `whatsapp://send?text=${messageToShare}`
+  // const downLink =
+
+  const HandlePress = async (link) => {
+    // Checking if the link is supported for links with custom URL scheme.
+    const supported = await Linking.canOpenURL(link)
+
+    if (supported) {
+      // Opening the link with some app, if the URL scheme is "http" the web link should be opened
+      // by some browser in the mobile
+      await Linking.openURL(link)
+    } else {
+
+      console.log(`Don't know how to open this URL: ${link}`)
+    }
+  }
+
+  const [facebookShareURL, setFacebookShareURL] = useState(
+    'https://www.pokerbaazi.com/',
+  )
+  const [postContent, setPostContent] = useState(
+    `${messageToShare}`,
+  )
+
+  const postOnFacebook = () => {
+    const facebookParameters = []
+    if (facebookShareURL)
+      facebookParameters.push('u=' + encodeURI(facebookShareURL))
+    if (postContent)
+      facebookParameters.push('quote=' + encodeURI(postContent))
+    const url =
+        'https://www.facebook.com/sharer/sharer.php?' +
+        facebookParameters.join('&')
+
+    Linking.openURL(url)
+      .then((data) => {
+        console.log('Facebook Opened')
+      })
+      .catch(() => {
+        console.log('Something went wrong')
+      })
+  }
+
+  // const HandleFacebook = () => {
+  //   Linking.canOpenURL('fb-messenger://').then(supported => {
+  //     if (!supported) {
+  //       console.log('Can\'t handle url: ' + "fb-messenger://user-thread/" + "facebook id")
+  //     } else {
+  //       Linking.openURL("fb-messenger://user-thread/" + "facebook id")
+  //     }
+  //   }).catch(err => console.log(err))
+  //
+  // }
 
   return (
     <>
@@ -102,10 +170,15 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                   With Your
                   Friends and Earn More</Text>
               <View style={styles.SocialIcon}>
-                <Facebook />
-                <Twitter style={styles.MH10} />
-                <Whatsapp />
-                <Email style={styles.MH10} />
+                <TouchableOpacity onPress={postOnFacebook}>
+                  <Facebook height={25} width={25}/>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.MH10} onPress={HandlePress.bind(null, TwitterURL)}>
+                  <Twitter height={25} width={25}/>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={HandlePress.bind(null, WhatsappURL)}>
+                  <Whatsapp height={25} width={25}/>
+                </TouchableOpacity>
               </View>
               <Button title={'INVITE YOUR FRIENDS AND EARN!'}
                 onPress={onShare}

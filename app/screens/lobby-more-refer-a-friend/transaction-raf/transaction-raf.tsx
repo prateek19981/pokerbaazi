@@ -186,6 +186,11 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
             renderItem={({ item, index }) => renderItem(item, index)}
             keyExtractor={(item, index) => String(index)}
             contentContainerStyle={{ paddingHorizontal: 3 }}
+            ListEmptyComponent={
+              <View style={styles.EmptyList}>
+                <Text style={styles.TextPrimaryBlack}>No Friend Invited Yet !?!</Text>
+              </View>
+            }
           />
         }
 

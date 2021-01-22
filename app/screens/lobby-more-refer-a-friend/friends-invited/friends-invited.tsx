@@ -81,9 +81,14 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
           refreshing={refreshing}
           renderItem={({ item, index }) => (<RenderItem item={item} />)}
           keyExtractor={(item, index) => String(index)}
-          contentContainerStyle={{ paddingBottom: 0 }} />
+          contentContainerStyle={{ paddingBottom: 0 }}
+          ListEmptyComponent={
+            <View style={styles.EmptyList}>
+              <Text style={styles.TextPrimaryBlack}>Please Invite Your Friends To Earn More Money</Text>
+            </View>
+          }
+        />
       }
-
     </View>
   )
 })
