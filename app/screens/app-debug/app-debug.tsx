@@ -12,9 +12,9 @@ import AsyncStorage from '@react-native-community/async-storage'
 import { AppDebugProps } from './app-debug.props'
 import { config, activateConfig } from '@config'
 
-const modeProd = require('./assets/mode.prod.png')
-const modeTest = require('./assets/mode.test.png')
-const modeStage = require('./assets/mode.stage.png')
+const modeProd = require('./assets/mode-prod.png')
+const modeTest = require('./assets/mode-test.png')
+const modeStage = require('./assets/mode-stage.png')
 const storybook = require('./assets/storybook.png')
 const door = require('./assets/door.png')
 const bug = require('./assets/bug.png')

@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
 import { CardView } from '../../../../components'
 
-const gamesChipIcon = require('../../assets/games-сhip.png')
+const gamesChipIcon = require('../../assets/games-chip.png')
 
 export interface EntriesScreenProps {
   tourneyInfo: any

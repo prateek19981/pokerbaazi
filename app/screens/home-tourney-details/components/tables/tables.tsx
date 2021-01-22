@@ -10,7 +10,7 @@ import { CardView } from '../../../../components'
 import { convertNumberToCommasKLC } from '@utils'
 
 const userIcon = require('../../assets/user.png')
-const gamesChipIcon = require('../../assets/games-сhip.png')
+const gamesChipIcon = require('../../assets/games-chip.png')
 
 export interface TablesScreenProps {
   tourneyInfo: any,
