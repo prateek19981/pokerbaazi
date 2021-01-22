@@ -27,6 +27,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
   const headerHandIdTextRef = useRef(null)
   const footerRecordIndexRef = useRef(null)
   const swipeModalRef = useRef(null)
+  const loaderContainerRef = useRef(null)
   const loaderRef = useRef(null)
   const mainContainerRef = useRef(null)
 
@@ -38,7 +39,8 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
 
   useEffect(() => {
     mainContainerRef.current.setNativeProps({ display: 'flex' })
-    loaderRef.current.setNativeProps({ display: 'none' })
+    loaderContainerRef.current.setNativeProps({ display: 'none' })
+    loaderRef.current.setNativeProps({ animating: false })
     if (handHistory) {
       handHistoryRef.current = handHistory
       if (handHistory.length) {
@@ -80,14 +82,16 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
 
   const show = () => {
     currentHandIndex.current = 0
-    loaderRef.current.setNativeProps({ display: 'flex' })
+    loaderContainerRef.current.setNativeProps({ display: 'flex' })
+    loaderRef.current.setNativeProps({ animating: true })
     mainContainerRef.current.setNativeProps({ display: 'none' })
     swipeModalRef.current.show()
   }
 
   const hide = () => {
     swipeModalRef.current.hide()
-    loaderRef.current.setNativeProps({ display: 'none' })
+    loaderContainerRef.current.setNativeProps({ display: 'none' })
+    loaderRef.current.setNativeProps({ animating: false })
     currentHandIndex.current = -1
     tabsRef.forEach(tab => {
       tab.updateHandIndex(currentHandIndex.current)
@@ -133,8 +137,8 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
               </View>
             </View>
           </View>
-          <View ref={loaderRef} style={[styles.AbsoluteCenter, { display: 'none' }]}>
-            <ActivityIndicator size={'large'}/>
+          <View ref={loaderContainerRef} style={[styles.AbsoluteCenter, { display: 'none' }]}>
+            <ActivityIndicator ref={loaderRef} size={'large'}/>
           </View>
           <View ref={mainContainerRef} style={styles.TabContainer} >
             <CustomisedTabBar
