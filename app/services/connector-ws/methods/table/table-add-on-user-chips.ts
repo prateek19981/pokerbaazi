@@ -16,9 +16,17 @@ function processAddOnChips(this: TableConnector, response: any) {
       addOnState.addOnMessage = 'Add on failed!'
     }
 
-    addOnState.timestamp = source.timestamp
+    addOnState.timestamp = null
 
     this.fireAnimationEvent('table-add-on-status', addOnState)
+
+    // Show/Hide addOn button
+    if (addOnState.gameAddOn) {
+      this.fireAnimationEvent('table-add-on-action-show', addOnState)
+    } else {
+      this.fireAnimationEvent('table-add-on-action-hide', null)
+    }
+
   }
 
   if (this.parseBool(source.addOn)) {
@@ -32,6 +40,7 @@ function processAddOnChips(this: TableConnector, response: any) {
 
     this.fireAnimationEvent('table-player-badge-balance', balanceDetails)
   }
+
 }
 
 async function addOnChips(this: TableConnector) {

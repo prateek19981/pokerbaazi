@@ -3,8 +3,8 @@ import { TableConnector } from '../../connector'
 function processLeaveSeat(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
-  const freeSeat = { seatId: null, userWasSeated: false, timestamp: 0 }
   const handStrength: any = { }
+  const freeSeat = { seatId: null, userWasSeated: false, timestamp: 0 }
 
   gameState.userInGame = false
   gameState.userSeated = false
@@ -12,9 +12,9 @@ function processLeaveSeat(this: TableConnector, response: any) {
   gameState.isSitOut = false
   gameState.isFolded = false
   gameState.userSeatId = null
-  gameState.gamePostBlind = false
-  gameState.showPostBlindCheckbox = false
-  gameState.timestamp = source.timestamp
+  // gameState.gamePostBlind = false
+  // gameState.showPostBlindCheckbox = false
+  gameState.timestamp = null
 
   freeSeat.seatId = this.parseInt(source.tableIndex)
   freeSeat.userWasSeated = true
@@ -29,6 +29,25 @@ function processLeaveSeat(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
   this.fireAnimationEvent('table-player-image-hide', freeSeat)
   this.fireAnimationEvent('table-player-badge-hide', freeSeat)
+
+  // Hide post blinds
+  this.fireAnimationEvent('table-post-blinds-hide', null)
+
+  // Hide advance actions
+  this.fireAnimationEvent('table-player-advance-action-hide', null)
+
+  // Hide user actions
+  this.fireAnimationEvent('table-player-action-hide', null)
+
+  // Hide reJoin action
+  this.fireAnimationEvent('table-rejoin-hide', null)
+
+  // Hide tab cards
+  this.fireAnimationEvent('table-player-tab-cards-hide', null)
+
+  // Hide tab indicator
+  this.fireAnimationEvent('table-player-tab-indicator-hide', null)
+
 }
 
 function processAutoLeaveSeat(this: TableConnector, response: any) {
@@ -37,8 +56,8 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
 
   const source = response.classObj
   const gameState: any = { }
-  const freeSeat = { seatId: null, userWasSeated: false, timestamp: 0 }
   const handStrength: any = { }
+  const freeSeat = { seatId: null, userWasSeated: false, timestamp: 0 }
 
   freeSeat.seatId = this.parseInt(source.tableIndex)
   freeSeat.timestamp = source.timestamp
@@ -54,13 +73,13 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
     gameState.isSitOut = false
     gameState.isFolded = false
     gameState.userSeatId = null
-    gameState.gamePostBlind = false
-    gameState.showPostBlindCheckbox = false
+    // gameState.gamePostBlind = false
+    // gameState.showPostBlindCheckbox = false
 
     freeSeat.userWasSeated = true
   }
 
-  // Data events
+  // Data event
   this.fireDataEvent('table-free-seat', gameState)
 
   // Animation events
@@ -70,6 +89,37 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
 
   if (freeSeat.userWasSeated) {
     this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
+
+    // Hide post blinds
+    this.fireAnimationEvent('table-post-blinds-hide', null)
+
+    // Hide advance actions
+    this.fireAnimationEvent('table-player-advance-action-hide', null)
+
+    // Hide user actions
+    this.fireAnimationEvent('table-player-action-hide', null)
+
+    // Hide reJoin action
+    this.fireAnimationEvent('table-rejoin-hide', null)
+
+    // Hide tab cards
+    this.fireAnimationEvent('table-player-tab-cards-hide', null)
+
+    // Hide tab indicator
+    this.fireAnimationEvent('table-player-tab-indicator-hide', null)
+
+    if (this.isTourney) {
+
+      // Hide reBuy action
+      this.fireAnimationEvent('table-rebuy-hide', null)
+
+      // Hide addOn modal
+      this.fireAnimationEvent('table-add-on-modal-hide', null)
+
+      // Hide addOn action
+      this.fireAnimationEvent('table-add-on-action-hide', null)
+
+    }
   }
 }
 

@@ -1,10 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { InteractionManager, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
+
+import { LoadProgress, useToaster } from '@components'
 import { styles } from '../tab-current-tickets/tab-current-tickets.styles'
-import { Device } from '@utils'
 import { List } from '../list/list'
 import { useStores } from '@models'
 
@@ -17,7 +16,7 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
-  const { tournaments, totalUpcomingRecords, getUserTickets, filterFlag, clearRequests } = rootStore.UserTicketsStore
+  const { tournaments, totalUpcomingRecords, getUserTickets, resetData, filterFlag, clearRequests } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(true)
   const [tournamentsData, setTournamentsData] = useState([])
 
@@ -28,12 +27,15 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
 
   const fetch = useCallback(async (tab = 'upcoming', offset = 0, limit = 10) => {
     await getUserTickets(ScreenID, tab, offset, limit)
+  }, [])
+
+  useEffect(() => {
     const updatedTournament = []
-    for (const [key, value] of tournaments) {
-      updatedTournament.push({ tournamentKey: key, ...value })
+    for (const id in tournaments) {
+      updatedTournament.push({ tournamentKey: id, ...tournaments[id] })
     }
     setTournamentsData(updatedTournament)
-  }, [])
+  }, [tournaments])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -43,7 +45,7 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
         setIsLoading(false)
       })()
     })
-    return () => { task.cancel(); clearRequests() }
+    return () => { task.cancel(); resetData(); clearRequests() }
   }, [])
 
   return (

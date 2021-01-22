@@ -4,14 +4,18 @@ import { styles } from './poker-modal-player-post-blinds.styles'
 import { PokerModalPlayerPostBlindsProps } from './poker-modal-player-post-blinds.props'
 import { useStores } from '@models'
 import { CheckButtonGlow } from '@components'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlayerPostBlindsProps> = memo(forwardRef((props, ref) => {
-  const { table, state, onCloseModal } = props
+  const { table, tableIndex, onCloseModal } = props
+
   const store = useStores()
   const containerRef = useRef(null)
   const isVisible = useRef(false)
   const opacity = useRef(new Animated.Value(0)).current
   const [isChecked, setChecked] = useState(false)
+
+  const gameState = useGameState(tableIndex)
 
   const start = useCallback(
     (show: boolean) => {
@@ -34,7 +38,8 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
     },
     [opacity],
   )
-  const show = useRef(() => {
+  const show = useRef((data) => {
+    setChecked(data?.gamePostBlind)
     start(true)
   }).current
 
@@ -42,13 +47,13 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
     start(false)
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide, setChecked }))
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   const onPostBlindPress = useCallback(async () => {
-    await table.c.setWaitForBigBlindState(!isChecked, table.userSeatId)
+    await table.c.setWaitForBigBlindState(!isChecked, gameState.state?.userSeatId)
     setChecked(!isChecked)
-    state.setState({ gamePostBlind: !isChecked })
-  }, [isChecked])
+    // setState(index, { gamePostBlind: !isChecked })
+  }, [isChecked, gameState.state])
 
   return (
     <View ref={containerRef} style={styles.Container} pointerEvents={'none'} >

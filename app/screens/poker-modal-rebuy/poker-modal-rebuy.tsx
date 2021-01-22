@@ -9,11 +9,10 @@ import { convertNumberToCommasKLC } from '@utils'
 
 interface PokerModalRebuyProps {
   table: any
-  state: any
 }
 
 export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref) => {
-  const { table, state } = props
+  const { table } = props
 
   const store = useStores()
 
@@ -53,18 +52,19 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     setCountDown(0)
     countDownRef.current.setNativeProps({ text: '' })
     timerRef.current && clearInterval(timerRef.current)
+    timerRef.current = null
   }).current
 
   const hide = () => {
     resetTimer()
     reBuyRef.current.hide()
-    state.setState({ showRebuy: false })
+    // state.setState({ showRebuy: false })
   }
 
   const cancelRebuy = async () => {
     if (isAutoRebuy.current) {
       isAutoRebuy.current = false
-      await table.autoReBuyChips(false, false, true)
+      await table.c.autoReBuyUserChips(false, false, true)
     }
     hide()
   }
@@ -76,10 +76,12 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     let count = data.time
 
     if (count) {
-      timerContainerRef.current.setNativeProps({ display: 'flex' })
-      timerRef.current = setInterval(() => {
-        if (count > 0) { setCountDown(count--) } else { hide() }
-      }, 1000)
+      if (!timerRef.current) {
+        timerContainerRef.current.setNativeProps({ display: 'flex' })
+        timerRef.current = setInterval(() => {
+          if (count > 0) { setCountDown(count--) } else { hide() }
+        }, 1000)
+      }
     } else {
       timerContainerRef.current.setNativeProps({ display: 'none' })
     }
@@ -114,8 +116,8 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   }
 
   const show = (data) => {
-    loaderContainerRef.current.setNativeProps({ display: 'flex' })
-    loaderRef.current.setNativeProps({ animating: true })
+    // loaderContainerRef.current.setNativeProps({ display: 'flex' })
+    // loaderRef.current.setNativeProps({ animating: true })
 
     if (data.isReBuyAllowed) {
       setData(data)
@@ -130,13 +132,13 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     if (isAutoRebuy.current) {
 
       if (isDoubleReBuy) {
-        await table.autoReBuyChips(false, true, false)
+        await table.c.autoReBuyUserChips(false, true, false)
       } else {
-        await table.autoReBuyChips(true, false, false)
+        await table.c.autoReBuyUserChips(true, false, false)
       }
 
     } else {
-      await table.reBuyChips()
+      await table.c.reBuyChips()
     }
 
     isAutoRebuy.current = false

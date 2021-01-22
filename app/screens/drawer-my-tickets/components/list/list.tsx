@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, Image, InteractionManager, Text, View } from 'react-native'
+import React, { useRef, useState } from 'react'
+import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 
+import { LoadProgress } from '@components'
+import { colors } from '@theme'
 import { styles } from './list.styles'
 import { ListItem } from '../list-item/list-item'
 import { TicketListProps } from '../list-item/list-item.props'
-import { LoadProgress } from '@components'
-import { colors } from '@theme'
 
 export interface ListComponentProps {
   ticketsData: Array<TicketListProps>

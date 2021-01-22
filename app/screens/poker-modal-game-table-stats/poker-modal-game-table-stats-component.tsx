@@ -51,9 +51,8 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
     numberOfPlayedHands = 0,
     profit = 0,
     showDown = 0,
-    totalBuyin = null,
     wonHands = 0,
-  } = userStats || {}
+  } = userStats || { }
 
   const gameStatsModalRef = useRef(null)
   const loaderContainerRef = useRef<View>(null)
@@ -128,7 +127,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
         <View ref={loaderContainerRef} style={[styles.Container, styles.LoaderContainer]}>
           <ActivityIndicator ref={loaderRef} size="large"/>
         </View>
-        <View ref = {contentRef} style = {styles.StatsContainer}>
+        <View ref={contentRef} style={styles.StatsContainer}>
           <View style={styles.GameResultContainer}>
             <View style={styles.HeaderContainer}>
               <Image style={styles.TopButtonIcon} source={stats} />

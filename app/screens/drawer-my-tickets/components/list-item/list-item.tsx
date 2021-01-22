@@ -3,15 +3,15 @@ import { Image, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
-import { CardView } from '../../../../components'
+import { CardView } from '@components'
 import { styles } from './list-item.styles'
 import { ListItemProps } from './list-item.props'
-import { useStores } from '@models'
-
 import ExpiredIcon from './assets/expired-icon.svg'
 import UsedIcon from './assets/used-icon.svg'
 import { convertNumberToCommasKLC } from '@utils'
 import { getDurationFromNow } from '../../../../utils/date'
+
+import { useStores } from '@models'
 
 const buyInIcon = require('./assets/buy-in-icon.png')
 

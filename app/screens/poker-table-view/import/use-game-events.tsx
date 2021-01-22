@@ -1,17 +1,19 @@
 import { useCallback, useRef, useState, useEffect } from 'react'
+import { Alert } from 'react-native'
+import * as Haptics from 'expo-haptics'
 import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
-import { Alert, AppState, Vibration } from 'react-native'
+import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
+import { PlayerPoints } from './use-game-points'
 import { DURATION_BLOCKS, enableAudio } from '../poker-table-view.config'
-import { config } from '@config'
-import * as Haptics from 'expo-haptics'
+import { useGameState } from '../../poker-table-main/poker-table-main-state'
 
-export const useGameEvents = (table, state, points, blocks) => {
+export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, tableIndex: number) => {
 
-  const timerRef = useRef(null)
+  const timerRef = useRef(null) // Maybe use NodeJS.Timeout as it's type, confirm if it is okay for desktop version
   const store = useStores()
 
-  const { staticGameState } = state
+  const gameState = useGameState(tableIndex)
 
   const play = useCallback(async (sound: string) => {
     try {
@@ -21,46 +23,46 @@ export const useGameEvents = (table, state, points, blocks) => {
     } catch (err) {
       console.error('Cannot play sound: ', sound, err)
     }
-  }, [table])
+  }, [table, store.isAppMinimized])
 
   const vibrate = useCallback(() => {
     try {
       if (table.canVibrate && !store.isAppMinimized) {
-        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).then()
       }
     } catch (err) {
       console.error('Cannot vibrate: ', err)
     }
-  }, [table])
+  }, [table, store.isAppMinimized])
 
   useEffect(() => {
-    const usersBalance = table.userSeats.map(user => {
-      const balance = store.PokerTables.getFormattedBalance(user.stake, table.gameBigBlind)
+    const usersBalance = gameState.state?.userSeats.map(user => {
+      const balance = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind)
       return { seatId: user.seatId, balance }
     })
 
     blocks.playerBadge.current && blocks.playerBadge.current.balance(usersBalance)
-  }, [store.PokerTables.isBBSelected, store.PokerTables.isShowRoundedChipStack, table.gameBigBlind])
+  }, [store.PokerTables.isBBSelected, store.PokerTables.isShowRoundedChipStack, gameState.state?.gameBigBlind])
 
-  const handleMain = useCallback((type, params) => {
+  const handleMain = useCallback((event: string, params: any) => {
 
-    const seatsArray = new Array(staticGameState.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
+    const seatsArray = new Array(gameState.state?.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
     const theme = store.PokerTables.pokerTableSettings.currentTheme
 
-    const time = params.timestamp ? Date.now() - params.timestamp : null
+    const time = params?.timestamp ? Date.now() - params.timestamp : null
 
     // QUEUED EVENTS FROM THE MODEL:
-    // console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
+    // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
 
-    if (type === 'table-init') {
+    if (event === 'table-init') {
 
       // Set player seat rotation.
-      const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0
+      const shiftSeatId = ((gameState.state?.userSeatId || gameState.state?.userSeatId === 0) && gameState.state?.userSeatId > -1) ? gameState.state?.userSeatId : 0
       points.shiftSeats(shiftSeatId, 0, 0)
 
       // Formatting users balances
       const seats = params.userSeats.map(user => {
-        const stake = store.PokerTables.getFormattedBalance(user.stake, table.gameBigBlind)
+        const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind)
         return { ...user, stake }
       })
 
@@ -78,148 +80,148 @@ export const useGameEvents = (table, state, points, blocks) => {
 
       // Setting seats with no player to cross or empty icon
 
-      if (table.isTourney) {
+      if (gameState.state?.isTourney) {
         seatsArray.forEach((_, index) => {
           // In tourneys empty seats will always have empty icon
-          blocks.playerImage.current && blocks.playerImage.current.status(null, index, 'empty')
+          blocks.playerImage.current.status(null, index, 'empty')
         })
-      } else if (table.isTourney || params.userSeated) {
+      } else if (gameState.state?.isTourney || params.userSeated) {
         seatsArray.forEach((_, index) => {
           if (params.userSeats.findIndex(user => user.seatId === index) < 0) {
-            blocks.playerImage.current && blocks.playerImage.current.status(null, index, 'empty')
+            blocks.playerImage.current.status(null, index, 'empty')
           }
         })
       }
 
-      blocks.playerBadge.current && blocks.playerBadge.current.init(null, seats)
-      blocks.playerImage.current && blocks.playerImage.current.init(null, seats)
-      blocks.openCards.current && blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
-      blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
-      blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(totalPotAmount)
-      blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(null, pots)
-      blocks.moveChips.current && blocks.moveChips.current.betChips(null, userChips)
-      blocks.dealer.current && blocks.dealer.current.show(null, params.dealSeatId)
+      blocks.playerBadge.current.init(null, seats)
+      blocks.playerImage.current.init(null, seats)
+      blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
+      blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
+      blocks.moveChips.current.updateTotalPotAmount(totalPotAmount)
+      blocks.moveChips.current.updatePotsAmounts(null, pots)
+      blocks.moveChips.current.betChips(null, userChips)
+      blocks.dealer.current.show(null, params.dealSeatId)
 
     }
 
-    else if (type === 'table-reset' || type === 'table-disconnect') {
-      blocks.dealCards.current && blocks.dealCards.current.resetCards(time)
-      blocks.moveChips.current && blocks.moveChips.current.reset()
-      blocks.openCards.current && blocks.openCards.current.reset(0)
-      blocks.playerImage.current && blocks.playerImage.current.clean(time)
-      blocks.playerBadge.current && blocks.playerBadge.current.clean(time)
-      blocks.handStrength.current && blocks.handStrength.current.hide()
-      blocks.winningHand.current && blocks.winningHand.current.hide()
-      blocks.timing.current && blocks.timing.current.hide()
+    else if (event === 'table-reset' || event === 'table-disconnect') {
+      blocks.dealCards.current.resetCards(time)
+      blocks.moveChips.current.reset()
+      blocks.openCards.current.reset(0)
+      blocks.playerImage.current.clean(time)
+      blocks.playerBadge.current.clean(time)
+      blocks.handStrength.current.hide()
+      blocks.winningHand.current.hide()
+      blocks.timing.current.hide()
       clearTimeout(timerRef.current)
     }
 
-    else if (type === 'table-spinner-timing-show') {
-      if (params.spinnerInfo.turnSeatId === table.userSeatId) {
+    else if (event === 'table-spinner-timing-show') {
+      if (params.spinnerInfo.turnSeatId === gameState.state?.userSeatId) {
         vibrate()
-        timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 5) * 1000)
+        timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 3) * 1000)
       }
-      blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
+      blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
     }
 
-    else if (type === 'table-spinner-timing-hide') {
+    else if (event === 'table-spinner-timing-hide') {
       clearTimeout(timerRef.current)
-      blocks.timing.current && blocks.timing.current.hide()
+      blocks.timing.current.hide()
     }
 
-    else if (type === 'table-dealer-show') {
-      blocks.dealer.current && blocks.dealer.current.show(time, params.dealSeatId)
+    else if (event === 'table-dealer-show') {
+      blocks.dealer.current.show(time, params.dealSeatId)
     }
 
-    else if (type === 'table-player-image-init') {
-      blocks.playerImage.current && blocks.playerImage.current.init(null, params.seats)
+    else if (event === 'table-player-image-init') {
+      blocks.playerImage.current.init(null, params.seats)
     }
 
-    else if (type === 'table-player-image-show') {
-      blocks.playerImage.current && blocks.playerImage.current.show(time, params.joinSeat)
+    else if (event === 'table-player-image-show') {
+      blocks.playerImage.current.show(time, params.joinSeat)
 
-      blocks.playerImage.current && blocks.playerImage.current.status(null, params.joinSeat.seatId, 'none')
+      blocks.playerImage.current.status(null, params.joinSeat.seatId, 'none')
 
-      if (params.userSeated && !table.isTourney) {
+      if (params.userSeated && !gameState.state?.isTourney) {
         seatsArray.forEach((_, index) => {
-          if (index !== params.joinSeat.seatId && table.userSeats.findIndex(user => user.seatId === index) < 0) {
-            blocks.playerImage.current && blocks.playerImage.current.status(null, index, 'empty')
+          if (index !== params.joinSeat.seatId && gameState.state?.userSeats.findIndex(user => user.seatId === index) < 0) {
+            blocks.playerImage.current.status(null, index, 'empty')
           }
         })
       }
 
     }
 
-    else if (type === 'table-player-image-status') {
+    else if (event === 'table-player-image-status') {
       if (params.status === 'waitingForBlinds') {
         // Here we have put check because we cannot limit this event at connector
         // and this event applies only to users which are in the game.
-        const user = table.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
-        !user && blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, params.status)
-      } else if (params.status === 'none' && table.userSeated) {
-        blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'empty')
+        const user = gameState.state?.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
+        !user && blocks.playerImage.current.status(time, params.seatId, params.status)
+      } else if (params.status === 'none' && gameState.state?.userSeated) {
+        blocks.playerImage.current.status(time, params.seatId, 'empty')
       } else {
-        blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, params.status)
+        blocks.playerImage.current.status(time, params.seatId, params.status)
       }
     }
 
-    else if (type === 'table-player-image-hide') {
-      blocks.playerImage.current && blocks.playerImage.current.hide(time, params.seatId)
+    else if (event === 'table-player-image-hide') {
+      blocks.playerImage.current.hide(time, params.seatId)
 
-      if (params.userWasSeated && !table.isTourney) {
+      if (params.userWasSeated && !gameState.state?.isTourney) {
         seatsArray.forEach((_, index) => {
-          if (table.userSeats.findIndex(user => user.seatId === index) < 0) {
-            blocks.playerImage.current && blocks.playerImage.current.status(time, index, 'none')
+          if (gameState.state?.userSeats.findIndex(user => user.seatId === index) < 0) {
+            blocks.playerImage.current.status(time, index, 'none')
           }
         })
-      } else if (table.userSeated || table.isTourney) {
-        blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'empty')
+      } else if (gameState.state?.userSeated || gameState.state?.isTourney) {
+        blocks.playerImage.current.status(time, params.seatId, 'empty')
       }
     }
 
-    else if (type === 'table-player-badge-init') {
+    else if (event === 'table-player-badge-init') {
 
       const seats = params.seats.map(user => {
-        const stake = store.PokerTables.getFormattedBalance(user.stake, table.gameBigBlind)
+        const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind)
         return { ...user, stake }
       })
 
-      blocks.playerBadge.current && blocks.playerBadge.current.init(null, seats)
+      blocks.playerBadge.current.init(null, seats)
     }
 
-    else if (type === 'table-player-badge-show') {
-      const stake = store.PokerTables.getFormattedBalance(params.joinSeat.stake, table.gameBigBlind)
+    else if (event === 'table-player-badge-show') {
+      const stake = store.PokerTables.getFormattedBalance(params.joinSeat.stake, gameState.state?.gameBigBlind)
       params.joinSeat.stake = stake
-      blocks.playerBadge.current && blocks.playerBadge.current.show(time, params.joinSeat)
+      blocks.playerBadge.current.show(time, params.joinSeat)
     }
 
-    else if (type === 'table-player-badge-status') {
+    else if (event === 'table-player-badge-status') {
       ['call', 'fold', 'raise', 'check'].includes(params.status) && play(params.status)
       if (params.status === 'waitingForBlinds') {
         // Here we have put check because we cannot limit this event at connector
         // and this event applies only to users which are in the game.
-        const user = table.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
-        !user && blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, params.status)
+        const user = gameState.state?.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
+        !user && blocks.playerBadge.current.status(time, params.seatId, params.status)
       } else {
-        blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, params.status)
+        blocks.playerBadge.current.status(time, params.seatId, params.status)
       }
     }
 
-    else if (type === 'table-player-badge-balance') {
+    else if (event === 'table-player-badge-balance') {
 
       const userChips = params.betChipsInfo.map(user => {
-        const balance = store.PokerTables.getFormattedBalance(user.balance, table.gameBigBlind)
+        const balance = store.PokerTables.getFormattedBalance(user.balance, gameState.state?.gameBigBlind)
         return { ...user, balance }
       })
 
-      blocks.playerBadge.current && blocks.playerBadge.current.balance(userChips)
+      blocks.playerBadge.current.balance(userChips)
     }
 
-    else if (type === 'table-player-badge-hide') {
-      blocks.playerBadge.current && blocks.playerBadge.current.hide(time, params.seatId)
+    else if (event === 'table-player-badge-hide') {
+      blocks.playerBadge.current.hide(time, params.seatId)
     }
 
-    else if (type === 'table-move-chips-bet-chips') {
+    else if (event === 'table-move-chips-bet-chips') {
       play('betChips').then(() => {})
 
       const userChips = params.betChipsInfo.map(user => {
@@ -227,76 +229,75 @@ export const useGameEvents = (table, state, points, blocks) => {
         return { ...user, amount }
       })
 
-      blocks.moveChips.current && blocks.moveChips.current.betChips(time, userChips)
+      blocks.moveChips.current.betChips(time, userChips)
     }
 
-    else if (type === 'table-move-chips-win-chips') {
+    else if (event === 'table-move-chips-win-chips') {
       play('win').then(() => {})
-      blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
+      blocks.moveChips.current.winChips(0, params.winnerInfo)
     }
 
-    else if (type === 'table-move-chips-collect-chips') {
+    else if (event === 'table-move-chips-collect-chips') {
       play('collectionChips').then(() => {})
-      blocks.moveChips.current && blocks.moveChips.current.collectChips(time)
+      blocks.moveChips.current.collectChips(time)
     }
 
-    else if (type === 'table-move-chips-update-pot-amounts') {
+    else if (event === 'table-move-chips-update-pot-amounts') {
       const pots = [...params.gamePots].map(pot => store.PokerTables.getFormattedAmount(pot))
 
-      blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(time, pots)
+      blocks.moveChips.current.updatePotsAmounts(time, pots)
     }
 
-    else if (type === 'table-move-chips-update-total-pot-amount') {
-      blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(store.PokerTables.getFormattedAmount(params.gameTotalPotAmount))
+    else if (event === 'table-move-chips-update-total-pot-amount') {
+      blocks.moveChips.current.updateTotalPotAmount(store.PokerTables.getFormattedAmount(params.gameTotalPotAmount))
     }
 
-    else if (type === 'table-chat-bubble-show') {
-      blocks.chatBubble.current && blocks.chatBubble.current.show(params.chatMessage.seatId, params.chatMessage.message)
+    else if (event === 'table-chat-bubble-show') {
+      blocks.chatBubble.current.show(params.chatMessage.seatId, params.chatMessage.message)
     }
 
-    else if (type === 'table-emoji-show') {
-      if (params.showOnAllPlayers && table.isTourney) {
-        table.userSeats.forEach(user => {
-          blocks.emoji.current && blocks.emoji.current.show(user.seatId, params.emojiId)
+    else if (event === 'table-emoji-show') {
+      if (params.showOnAllPlayers && gameState.state?.isTourney) {
+        gameState.state && gameState.state.userSeats.forEach(user => {
+          blocks.emoji.current.show(user.seatId, params.emojiId)
         })
       } else {
-        blocks.emoji.current && blocks.emoji.current.show(params.emojiSeatId, params.emojiId)
+        blocks.emoji.current.show(params.emojiSeatId, params.emojiId)
       }
-
     }
 
-    else if (type === 'table-winner-show') {
+    else if (event === 'table-winner-show') {
       const winners = [...params.winnerInfo]
       params.winnerInfo = winners.map(winner => {
         const winnerProfit = store.PokerTables.getFormattedAmount(winner.winnerProfit)
         winner.winnerProfit = winnerProfit
         return winner
       })
-      blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
+      blocks.winner.current.show(time, params.winnerInfo)
     }
 
-    else if (type === 'table-deal-cards-highlight') {
-      blocks.dealCards.current && blocks.dealCards.current.highlightCards(time, params.winnerInfo)
+    else if (event === 'table-deal-cards-highlight') {
+      blocks.dealCards.current.highlightCards(time, params.winnerInfo)
     }
 
-    else if (type === 'table-deal-cards-open-cards') {
-      blocks.dealCards.current && blocks.dealCards.current.openCards(time, params.userCards, table.userSeatId, theme.frontCardType, theme.backCardType)
+    else if (event === 'table-deal-cards-open-cards') {
+      blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType, theme.backCardType)
     }
 
-    else if (type === 'table-deal-cards-deal-cards') {
+    else if (event === 'table-deal-cards-deal-cards') {
       play('cardsDeal').then(() => {})
-      blocks.dealCards.current && blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId, theme.frontCardType, theme.backCardType)
+      blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId, theme.frontCardType, theme.backCardType)
     }
 
-    else if (type === 'table-deal-cards-remove-cards') {
-      blocks.dealCards.current && blocks.dealCards.current.removeCards(time, params.seatId)
+    else if (event === 'table-deal-cards-remove-cards') {
+      blocks.dealCards.current.removeCards(time, params.seatId)
     }
 
-    else if (type === 'table-deal-cards-dim-cards') {
-      blocks.dealCards.current && blocks.dealCards.current.dimCards(time, params.seatId)
+    else if (event === 'table-deal-cards-dim-cards') {
+      blocks.dealCards.current.dimCards(time, params.seatId)
     }
 
-    else if (type === 'table-open-cards-open') {
+    else if (event === 'table-open-cards-open') {
 
       const numberOfCards = params.openCards.length
 
@@ -304,54 +305,185 @@ export const useGameEvents = (table, state, points, blocks) => {
       else if (numberOfCards === 4) play('turn').then(() => {})
       else play('flop').then(() => {})
 
-      blocks.openCards.current && blocks.openCards.current.open(time, params.openCards, theme.frontCardType, theme.backCardType)
+      blocks.openCards.current.open(time, params.openCards, theme.frontCardType, theme.backCardType)
 
     }
 
-    else if (type === 'table-open-cards-highlight') {
+    else if (event === 'table-open-cards-highlight') {
       const bestHandCards = params.winnerInfo.reduce((prev, winner) =>
         prev.concat(winner.bestHandCards.filter(card => !prev.includes(card))), [])
-      blocks.openCards.current && blocks.openCards.current.highlight(0, bestHandCards)
+      blocks.openCards.current.highlight(0, bestHandCards)
     }
 
-    else if (type === 'table-shift-seats') {
-      points.shiftSeats(table.userSeatId, 0, DURATION_BLOCKS.SHIFT_SEATS)
+    else if (event === 'table-shift-seats') {
+      points.shiftSeats(gameState.state?.userSeatId, 0, DURATION_BLOCKS.SHIFT_SEATS)
     }
 
-    else if (type === 'table-player-hand-strength-show') {
-      blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
+    else if (event === 'table-player-hand-strength-show') {
+      blocks.handStrength.current.show(params.handStrength)
     }
 
-    else if (type === 'table-player-hand-strength-hide') {
-      blocks.handStrength.current && blocks.handStrength.current.hide()
+    else if (event === 'table-player-hand-strength-hide') {
+      blocks.handStrength.current.hide()
     }
 
-    else if (type === 'table-winning-hand-show') {
-      blocks.winningHand.current && blocks.winningHand.current.show(params.winningHand, params.isRITCardsOpen)
+    else if (event === 'table-winning-hand-show') {
+      blocks.winningHand.current.show(params.winningHand, params.isRITCardsOpen)
     }
 
-    else if (type === 'table-top-up-show-status') {
+    else if (event === 'table-top-up-show-status') {
       Alert.alert('Top up', `${params.topUpMessage}`,
-        [{ text: 'OK', onPress: () => table.setTopUpSucess(false) }])
+        [{ text: 'OK', onPress: () => {} }])
     }
 
-    else if (type === 'table-rebuy-status') {
+    else if (event === 'table-rebuy-status') {
       Alert.alert('Re Buy', `${params.reBuyMessage}`)
     }
 
-    else if (type === 'table-add-on-status') {
+    else if (event === 'table-add-on-status') {
       Alert.alert('Add On', `${params.addOnMessage}`)
+    }
+
+    // -------------------------------------- Modals Events ------------------------------------- //
+
+    else if (event === 'table-player-action-show') {
+      modals.playerAction.current.show(params)
+
+      if (params.raise) {
+        modals.raiseAction.current.setData(params.raise)
+      }
+    }
+
+    else if (event === 'table-player-action-hide') {
+      modals.playerAction.current.hide()
+      modals.raiseAction.current.hide()
+    }
+
+    else if (event === 'table-player-advance-action-show') {
+      if (!gameState.state.isSitOut) {
+        modals.advanceAction.current.show(params)
+      }
+    }
+
+    else if (event === 'table-player-advance-action-hide') {
+      modals.advanceAction.current.hide()
+    }
+
+    else if (event === 'table-tourney-message-show') {
+      modals.tourneyMessage.current.show(params.gameTableMessagesDetails)
+    }
+
+    else if (event === 'table-tourney-message-hide') {
+      modals.tourneyMessage.current.hide()
+    }
+
+    else if (event === 'table-tourney-break-show') {
+      modals.tourneyBreak.current.show(params)
+    }
+
+    else if (event === 'table-tourney-break-hide') {
+      modals.tourneyBreak.current.hide()
+    }
+
+    else if (event === 'table-tourney-break-timer-set') {
+      modals.tourneyBreak.current.setTimer(params.tourneyBreakTimer)
+    }
+
+    else if (event === 'table-tourney-winner-show') {
+      modals.bounty.current.show(params.gameTourneyWinnerDetails)
+    }
+
+    else if (event === 'table-tourney-bounty-show') {
+      modals.bounty.current.show(params)
+    }
+
+    else if (event === 'table-add-on-action-show') {
+      modals.addOnAction.current.show()
+    }
+
+    else if (event === 'table-add-on-action-hide') {
+      modals.addOnAction.current.hide()
+    }
+
+    else if (event === 'table-add-on-modal-show') {
+      modals.addOn.current.show(params.gameAddOnDetails)
+    }
+
+    else if (event === 'table-add-on-modal-hide') {
+      modals.addOn.current.hide()
+    }
+
+    else if (event === 'table-rejoin-show') {
+      modals.reJoin.current.show(params)
+    }
+
+    else if (event === 'table-rejoin-hide') {
+      modals.reJoin.current.hide()
+    }
+
+    else if (event === 'table-post-blinds-show') {
+      if (gameState.state?.userSeats.length > 2) {
+        modals.postBlinds.current.show(params)
+      }
+    }
+
+    else if (event === 'table-post-blinds-hide') {
+      modals.postBlinds.current.hide()
+    }
+
+    else if (event === 'table-waiting-list-show') {
+      modals.joinWaitingList.current.show(params)
+    }
+
+    else if (event === 'table-waiting-list-hide') {
+      modals.joinWaitingList.current.hide()
+    }
+
+    else if (event === 'table-rebuy-show') {
+      modals.rebuy.current.show(params.gameReBuyDetails)
+    }
+
+    else if (event === 'table-rebuy-hide') {
+      modals.rebuy.current.hide()
+    }
+
+    else if (event === 'table-common-message-show') {
+      modals.commonMessage.current.show(params)
+    }
+
+    else if (event === 'table-block-user') {
+      modals.commonMessage.current.show(params)
+    }
+
+    else if (event === 'table-buy-in-open') {
+      store.PokerTables.setShowBuyIn({ isVisible: true, autoOpen: true })
+    }
+
+    else if (event === 'table-player-tab-indicator-show') {
+      table.getTableTabTimer(true)
+    }
+
+    else if (event === 'table-player-tab-indicator-hide') {
+      table.getTableTabTimer(false)
+    }
+
+    else if (event === 'table-player-tab-cards-show') {
+      table.getTableTabCards(params)
+    }
+
+    else if (event === 'table-player-tab-cards-hide') {
+      table.getTableTabCards([])
     }
 
   }, [table.isReady])
 
-  const stopEvents = useCallback(() => {
+  const stopEvents = useRef(() => {
     clearTimeout(timerRef.current)
-  }, [])
+  }).current
 
   return {
     handleMain,
-    stopEvents,
+    stopEvents
   }
 
 }

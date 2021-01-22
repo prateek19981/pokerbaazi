@@ -71,10 +71,6 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   useFocusEffect(useCallback(() => {
     (async () => {
       const t = await AsyncStorage.getItem('winnerScreen')
-      // console.log('t getting', t)
-      // console.log('calling winner Api')
-      // if (updateLoadingStatus) {
-      //   setInitialLoader(true)
       if (t === null) {
         // console.log('calling winner Api', isLoad)
         updateLoadingStatus(true)

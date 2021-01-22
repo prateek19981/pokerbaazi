@@ -17,7 +17,7 @@ function processPlayerStateChange(this: TableConnector, response: any) {
     result.timestamp = source.timestamp
 
     // Data event
-    this.fireDataEvent('table-user-disconnect', result)
+    // this.fireDataEvent('table-user-disconnect', result)
 
     // Animation events
     this.fireAnimationEvent('table-player-image-status', result)

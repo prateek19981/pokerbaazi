@@ -186,7 +186,7 @@ function processRoundDetails(this: TableConnector, response: any) {
   gameState.openCards = openCards
   gameState.handStrength = handStrengthInfo.handStrength
   gameState.currentBetAmount = 0
-  gameState.timestamp = source.timestamp
+  gameState.timestamp = null
 
   collectChips.timestamp = source.timestamp
 

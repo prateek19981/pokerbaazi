@@ -1,40 +1,46 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, TouchableWithoutFeedback, TouchableOpacity, View } from 'react-native'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import { TouchableWithoutFeedback, TouchableOpacity, View, TextInput } from 'react-native'
 import { colors } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-player-raise-action.styles'
 import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-action.props'
 import { Button, Input } from 'react-native-elements'
 import { AudioPlayer } from '@utils'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { useStores } from '@models'
+
+const fixedMaxRaiseValue = 1000
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
-    const { table, state, onCloseModal } = props
+    const { table, tableIndex, onCloseModal } = props
+
+    const store = useStores()
+
+    const gameState = useGameState(tableIndex)
+    const [raiseValue, setRaiseValue] = useState(0)
+
+    const values = useRef({
+      min: 0,
+      max: 1,
+      // raise: 0
+    }).current
+
+    const factor = (values.max - values.min) / 1000
+    const step = Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1)) / factor)
+
+    // const { flopState, gameBigBlind, currentBetAmount, gameTotalPotAmount } = gameState.state || { }
 
     const raiseActionRef = useRef(null)
-    const raiseLabelRef = useRef(null)
+    const raiseSliderRef = useRef(null)
+    const raiseInputRef = useRef(null)
 
-    const {
-      setRaiseLabelRange,
-      validateRaiseValue,
-      setRaiseValue,
-      onSliderIncrease,
-      onSliderDecrease,
-      onRaisePresetPress,
-      getRaisePresetLabels,
-      getRaiseValueFromSliderValue,
-      getRaiseSliderValue,
-      gameState
-    } = state || { }
-
-    const { raiseValue, minRaiseValue, maxRaiseValue, flopState, currentBetAmount } = gameState
-    const { gameBigBlind } = table
-
-    const factor = (maxRaiseValue - minRaiseValue) / 1000
-    const step = Math.ceil((0.2 * (gameBigBlind || 1)) / factor)
-
-    const setData = useRef((minValue: number, maxValue: number) => {
-      setRaiseLabelRange(minValue, maxValue)
+    const setData = useRef(({ min, max }: {min: number, max: number}) => {
+      values.min = Math.ceil(min)
+      values.max = Math.ceil(max)
+      setRaiseValue(Math.ceil(min))
+      // values.raise = Math.ceil(minValue)
+      // setRaiseLabelRange(minValue, maxValue)
     }).current
 
     const start = useRef((show: boolean) => {
@@ -50,34 +56,97 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
-    const raiseStep = gameBigBlind || 1
+    const getRaisePresetLabels = () => {
+      if (gameState.state?.flopState === 'preFlop') {
+        return store.PokerTables.pokerTableSettings.preFlopLabels.map(ele => ele + 'BB')
+      } else {
+        return store.PokerTables.pokerTableSettings.postFlopLabels.map(ele => ele + '%')
+      }
+    }
+
+    const raiseStep = gameState.state?.gameBigBlind || 1
     const raisePresetLabels = getRaisePresetLabels()
 
+    const validateRaiseValue = (value: number) => {
+      if (value < values.min) {
+        value = values.min
+      } else if (value > values.max) {
+        value = values.max
+      } else {
+        value = Math.ceil(value)
+      }
+
+      return value
+    }
+
     const onRaiseRequest = async () => {
-      const raiseAmount = validateRaiseValue(raiseValue - currentBetAmount)
+      const value = raiseValue - gameState.state?.currentBetAmount
+      const raiseAmount = validateRaiseValue(raiseValue - gameState.state?.currentBetAmount)
       await table.c.gameRaiseAction(raiseAmount)
       start(false)
     }
 
+    const setRaiseLabel = (value: number) => {
+      // values.raise = value
+      setRaiseValue(value)
+      // raiseSliderRef.current.setValue(value)
+      raiseInputRef.current.setNativeProps({ text: `${value}` })
+    }
+
     const onChangeText = (value) => {
+      let modifiedValues
 
       value = value.replace(/[^0-9]/g, '')
       value = value ? parseInt(value) : ''
 
-      if (value && (value > maxRaiseValue || value === 'All In')) {
-        setRaiseValue(maxRaiseValue)
+      if (value && (value > values.max || value === 'All In')) {
+        modifiedValues = values.max
       } else {
-        setRaiseValue(value)
+        modifiedValues = value
       }
+
+      setRaiseLabel(modifiedValues)
+
     }
 
     const playSliderSound = () => {
       AudioPlayer.playSound('raiseBar').catch()
     }
 
+    const getRaiseSliderValue = () => {
+      const factor = fixedMaxRaiseValue / (values.max - values.min)
+      return Math.ceil(factor * (raiseValue - values.min))
+    }
+
+    const getRaiseValueFromSliderValue = (value: number) => {
+      const factor = (values.max - values.min) / fixedMaxRaiseValue
+      return Math.ceil(factor * value + values.min)
+    }
+
     const onSliderValueChange = (value: number) => {
       playSliderSound()
-      setRaiseValue(getRaiseValueFromSliderValue(value))
+      setRaiseLabel(getRaiseValueFromSliderValue(value))
+    }
+
+    const onSliderIncrease = () => {
+      playSliderSound()
+      setRaiseLabel(validateRaiseValue(raiseValue + gameState.state?.gameBigBlind))
+    }
+
+    const onSliderDecrease = () => {
+      playSliderSound()
+      setRaiseLabel(validateRaiseValue(raiseValue - gameState.state?.gameBigBlind))
+    }
+
+    const onRaisePresetPress = (index: number) => {
+      let value
+      const { preFlopLabels, postFlopLabels } = store.PokerTables.pokerTableSettings
+      if (gameState.state?.flopState === 'preFlop') {
+        value = validateRaiseValue(preFlopLabels[index] * gameState.state?.gameBigBlind)
+      } else {
+        value = validateRaiseValue((postFlopLabels[index] / 100) * gameState.state?.gameTotalPotAmount)
+      }
+      setRaiseLabel(value)
     }
 
     return (
@@ -100,10 +169,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
             containerStyle={{ borderRadius: 0 }}
             buttonStyle={styles.SliderButton}
             titleStyle={styles.SliderButtonText}
-            onPress={() => {
-              playSliderSound()
-              onSliderIncrease()
-            }}
+            onPress={onSliderIncrease}
           />
           <View style={styles.DividerContainer} />
           <Button
@@ -113,10 +179,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
             containerStyle={{ borderRadius: 0 }}
             buttonStyle={styles.SliderButton}
             titleStyle={styles.SliderButtonText}
-            onPress={() => {
-              playSliderSound()
-              onSliderDecrease()
-            }}
+            onPress={onSliderDecrease}
           />
         </View>
         <TouchableWithoutFeedback onPress={onCloseModal}>
@@ -139,12 +202,14 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
               <View style={styles.RaiseContainer}>
                 <View style={styles.SliderTextContainer}>
                   <Input
-                    ref={raiseLabelRef}
+                    ref={raiseInputRef}
                     keyboardType={'number-pad'}
                     returnKeyType={'done'}
                     inputContainerStyle={styles.InputUnderline}
                     containerStyle={styles.InputContainer}
-                    value={`${raiseValue >= maxRaiseValue ? 'All In' : raiseValue}`}
+                    value={`${raiseValue >= values.max
+                      ? 'All In'
+                      : raiseValue}`}
                     inputStyle={styles.InputText}
                     onChangeText={onChangeText}
                     underlineColorAndroid={null}
@@ -153,6 +218,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                 <TouchableWithoutFeedback style={styles.SliderContainer}>
                   <View style={styles.SliderContainer}>
                     <RangeSlider
+                      ref={raiseSliderRef}
                       activeColor={colors.palette.blue}
                       inActiveColor={colors.palette.grey36}
                       horizontal={false}

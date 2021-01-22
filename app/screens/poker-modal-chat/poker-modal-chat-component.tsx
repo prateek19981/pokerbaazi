@@ -221,7 +221,7 @@ export const PokerModalChatComponent = memo(
           <FlatList
             ref={chatList}
             style={styles.FlatList}
-            data={chatHistory}
+            data={chatHistory || []}
             renderItem={renderItem}
             onContentSizeChange={chatScrollToEnd}
             onLayout={chatScrollToEnd}
@@ -298,5 +298,4 @@ export const PokerModalChatComponent = memo(
       </SwipeModal>
     )
   }),
-  (prv, next) => prv.chatHistory.length === next.chatHistory.length && prv.tableId === next.tableId
 )

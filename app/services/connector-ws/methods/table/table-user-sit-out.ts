@@ -19,12 +19,13 @@ function getSitOutDetails(this: TableConnector, response: any) {
 }
 
 function processSitOutDetails(this: TableConnector, response: any) {
-  const gameState = { sitOutOptions: { }, timestamp: 0 }
+  const source = response.classObj
+  const gameState = { sitOutNextHand: false, timestamp: 0 }
 
-  const sitOutOptions = getSitOutDetails.call(this, response)
+  // const sitOutOptions = getSitOutDetails.call(this, response)
 
-  gameState.sitOutOptions = sitOutOptions
-  gameState.timestamp = response.classObj.timestamp
+  gameState.sitOutNextHand = this.parseBool(source.sitOutCheckBox.sitOutNextHand)
+  gameState.timestamp = source.timestamp
 
   this.fireDataEvent('table-state-update', gameState)
 }

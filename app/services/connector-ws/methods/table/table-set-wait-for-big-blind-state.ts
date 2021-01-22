@@ -21,9 +21,8 @@ function getUserStateInfo(this: TableConnector, response: any) {
 function processWaitBBState(this: TableConnector, response: any) {
   const userState = getUserStateInfo.call(this, response)
 
-  // Data events
-
-  this.fireDataEvent('table-wait-for-bb', userState)
+  // Data event
+  // this.fireDataEvent('table-wait-for-bb', userState)
 
   // Animation events
 

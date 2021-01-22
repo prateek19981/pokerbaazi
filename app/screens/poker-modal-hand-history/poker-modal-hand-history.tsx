@@ -1,24 +1,33 @@
 import * as React from 'react'
-import { FunctionComponent as Component, useEffect, useRef } from 'react'
+import { FunctionComponent as Component, useCallback, useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { PokerModalHandHistoryComponent } from './poker-modal-hand-history-component'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 interface PokerModalHandHistoryProps { }
 
 export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = observer(() => {
 
   const store = useStores()
-  const table = store.PokerTables.activeTable
   const handHistoryRef = useRef(null)
+
+  const table = store.PokerTables.activeTable
   const isVisible = store.PokerTables.showHandHistory.isVisible
-  const { gameSmallBlind, gameBigBlind, handHistory, gameTitle } = table || { }
+
+  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
+  const gameState = useGameState(tableIndex)
+
+  const { gameSmallBlind, gameBigBlind, handHistory, gameId } = gameState.state || { }
+
+  const [list, setList] = useState([])
 
   useEffect(() => {
     (async () => {
       if (table && isVisible) {
         handHistoryRef.current.show()
-        await table.getGameHandHistory()
+        const handHistory = await table.c.getGameHandHistory()
+        setList(handHistory)
       } else {
         handHistoryRef.current.hide()
       }
@@ -30,8 +39,9 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
       ref={handHistoryRef}
       smallBlind={gameSmallBlind}
       bigBlind={gameBigBlind}
-      handHistory={handHistory}
-      gameTitle={gameTitle}
+      handHistory={list}
+      gameId={gameId}
+      setHandHistory={setList}
     />
   )
 })

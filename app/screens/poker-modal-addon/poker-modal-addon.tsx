@@ -8,7 +8,7 @@ import { convertNumberToCommasKLC } from '@utils'
 
 export const PokerModalAddon = memo(
   forwardRef((props: PokerModalAddonProps, ref) => {
-    const { table, state } = props
+    const { table } = props
 
     const store = useStores()
     const addOnModalRef = useRef(null)
@@ -24,11 +24,10 @@ export const PokerModalAddon = memo(
 
     const hide = () => {
       addOnModalRef.current.hide()
-      state.setState({ showAddOn: false })
     }
 
     const addOn = async () => {
-      await table.addOnChips()
+      await table.c.addOnChips()
       hide()
     }
 
@@ -42,7 +41,7 @@ export const PokerModalAddon = memo(
       }
     }
 
-    useImperativeHandle(ref, () => ({ show, hide, }))
+    useImperativeHandle(ref, () => ({ show, hide }))
 
     return (
       <SwipeModal

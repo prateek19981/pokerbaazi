@@ -54,10 +54,6 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     table.c.setUserAdvanceAction(requestedkey, action.amount)
   }, [selectedKey])
 
-  const show = useRef(() => { start(true) }).current
-
-  const hide = useRef(() => { start(false) }).current
-
   const setData = useRef(actionData => {
     const { roundMaxBet, advanceBet, currentBetAmount } = actionData
     const buttons = [advanceOptions.FOLD_ANY]
@@ -75,7 +71,14 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     setButtonsData(buttons)
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide, setData }))
+  const show = useRef((data) => {
+    setData(data)
+    start(true)
+  }).current
+
+  const hide = useRef(() => { start(false) }).current
+
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   if (!buttonsData.length) return null
 

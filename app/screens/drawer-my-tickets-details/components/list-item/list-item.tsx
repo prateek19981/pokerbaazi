@@ -1,16 +1,14 @@
 import * as React from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Image, Text, TouchableOpacity, View } from 'react-native'
-
 import { useObserver } from 'mobx-react-lite'
+import moment from 'moment'
 
 import { styles } from './list-item.styles'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { ListComponentProps } from './list-item.props'
 import { CardView } from '../../../../components'
-import { colors, Icon } from '@theme'
+import { Icon } from '@theme'
 import { convertNumberToCommasKLC, getDate, getTime } from '../../../../utils/format'
-import { memo, useEffect, useRef, useState } from 'react'
-import moment from 'moment'
 import { getDurationFromNow } from '../../../../utils/date'
 
 const ListItemComponent: React.FunctionComponent<ListComponentProps> = (
@@ -100,7 +98,7 @@ const ListItemComponent: React.FunctionComponent<ListComponentProps> = (
     >
       <View style={styles.ContentContainer}>
         <View style={styles.TopContent}>
-          <Text style={styles.ContentValue}>{item.source}</Text>
+          <Text style={styles.ContentValue} numberOfLines={1} ellipsizeMode='tail'>{item.source}</Text>
           <Text style={styles.ContentText}>Source</Text>
         </View>
         <View style={styles.MiddleContent}>

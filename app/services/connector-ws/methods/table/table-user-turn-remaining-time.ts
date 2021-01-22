@@ -106,25 +106,47 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
   if (this.parseInt(source.totalTimerValue) === this.parseInt(source.timeCounter)) {
     const gameState: any = { }
     const isCurrentUserTurn = this.parseInt(source.userId) === this.parseInt(source.loggedInUserId)
+    const showAdvanceActions = !isCurrentUserTurn && this.parseBool(source.playing) && this.parseBool(source.playerInGame)
 
     const gameSpinner = getSpinnerInfo.call(this, response)
     const userStatus = getUserStatusInfo.call(this, response)
+    const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
+    const userAdvanceTurnOptions = showAdvanceActions ? getAdvanceTurnInfo.call(this, response) : null
 
     if (userStatus.status === 'none' && this.parseBool(source.playing)) {
-      gameState.userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
-      gameState.userAdvanceTurnOptions = !isCurrentUserTurn ? getAdvanceTurnInfo.call(this, response) : null
+      // gameState.userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
+      // gameState.userAdvanceTurnOptions = !isCurrentUserTurn ? getAdvanceTurnInfo.call(this, response) : null
       gameState.turnSeatId = this.parseInt(source.tableIndex)
-      gameState.timestamp = source.timestamp
+      // gameState.timestamp = null
 
+      // Data event
       this.fireDataEvent('table-user-turn-remaining-time', gameState)
     }
 
     // Animation events
     this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
+
     if (userStatus.status !== 'none') {
       this.fireAnimationEvent('table-player-image-status', userStatus)
       this.fireAnimationEvent('table-player-badge-status', userStatus)
     }
+
+    // Show/Hide user actions
+    if (userTurnOptions) {
+      this.fireAnimationEvent('table-player-tab-indicator-show', null)
+      this.fireAnimationEvent('table-player-action-show', userTurnOptions)
+    } else {
+      this.fireAnimationEvent('table-player-tab-indicator-hide', null)
+      this.fireAnimationEvent('table-player-action-hide', userTurnOptions)
+    }
+
+    // Show/Hide advance actions
+    if (userAdvanceTurnOptions) {
+      this.fireAnimationEvent('table-player-advance-action-show', userAdvanceTurnOptions)
+    } else {
+      this.fireAnimationEvent('table-player-advance-action-hide', userAdvanceTurnOptions)
+    }
+
   }
 }
 

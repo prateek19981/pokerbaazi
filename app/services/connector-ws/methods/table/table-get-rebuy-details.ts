@@ -18,7 +18,7 @@ function processAutoRebuy(this: TableConnector, response: any) {
   }
 
   resetTableDetails.turnSeatId = null
-  resetTableDetails.timestamp = response.classObj.timestamp
+  resetTableDetails.timestamp = null
 
   this.fireDataEvent('table-reset', resetTableDetails)
   this.fireAnimationEvent('table-reset', resetTableDetails)
@@ -57,10 +57,12 @@ function processAutoRebuy(this: TableConnector, response: any) {
         Math.floor(this.parseInt(source.doubleRebuyChipsToBeAdded))
     }
 
-    gameState.showRebuy = true
-    gameState.timestamp = source.timestamp
+    // gameState.showRebuy = true
+    // gameState.timestamp = source.timestamp
 
-    this.fireDataEvent('table-auto-rebuy', gameState)
+    // this.fireDataEvent('table-auto-rebuy', gameState)
+
+    this.fireAnimationEvent('table-rebuy-show', gameState)
   }
 }
 

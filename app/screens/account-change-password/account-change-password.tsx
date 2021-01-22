@@ -1,19 +1,18 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { BetterInput, CardView, ScreenHeader, LoadProgress, useToaster } from '../../components'
-import { styles } from './account-change-password.styles'
-import { colors, fonts } from '@theme'
-import { validate } from '@utils'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 
-export interface AccountChangePasswordProps {}
+import { BetterInput, CardView, ScreenHeader, useToaster } from '@components'
+import { colors } from '@theme'
+import { validate } from '@utils'
+import { styles } from './account-change-password.styles'
+
+import { useStores } from '@models'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const CODE_LENGTH = { min: 8, max: 16 }
-const ScreenID = 'ChangePassword'
 
 /**
  * regex expression for checking the password:
@@ -67,7 +66,7 @@ const passwordConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: '^Invalid confirm password length',
+      message: '^Invalid confirm new password length',
     },
   },
 }
@@ -84,45 +83,59 @@ const passwordEqualityConstraints = {
   },
 }
 
+/**
+ * password validation rules
+ */
+const PasswordValidationRules = [
+  {
+    symbol: '8-16',
+    header: 'Characters',
+    regexType: MAX_CHAR_LENGTH_REGEX,
+    flag: false,
+  },
+  {
+    symbol: 'A',
+    header: 'Uppercase',
+    regexType: AT_LEAST_ONE_UPPERCASE_REGEX,
+    flag: false,
+  },
+  {
+    symbol: 'a',
+    header: 'Lowercase',
+    regexType: AT_LEAST_ONE_LOWERCASE_REGEX,
+    flag: false,
+  },
+  {
+    symbol: '0-9',
+    header: 'Numbers',
+    regexType: AT_LEAST_ONE_NUMBER_REGEX,
+    flag: false,
+  },
+  {
+    symbol: '!*#',
+    header: 'Special',
+    regexType: AT_LEAST_ONE_SYMBOL_REGEX,
+    flag: false,
+  },
+]
+
+const ScreenID = 'ChangePassword'
+
+export interface AccountChangePasswordProps {}
+
 export const AccountChangePassword: React.FunctionComponent<AccountChangePasswordProps> = observer(() => {
-  const navigation = useNavigation()
-  /**
-   * password validation rules
-   */
-  const PasswordValidationRules = [
-    {
-      symbol: '8-16',
-      header: 'Characters',
-      regexType: MAX_CHAR_LENGTH_REGEX,
-      flag: false,
-    },
-    {
-      symbol: 'A',
-      header: 'Uppercase',
-      regexType: AT_LEAST_ONE_UPPERCASE_REGEX,
-      flag: false,
-    },
-    {
-      symbol: 'a',
-      header: 'Lowercase',
-      regexType: AT_LEAST_ONE_LOWERCASE_REGEX,
-      flag: false,
-    },
-    {
-      symbol: '0-9',
-      header: 'Numbers',
-      regexType: AT_LEAST_ONE_NUMBER_REGEX,
-      flag: false,
-    },
-    {
-      symbol: '!*#',
-      header: 'Special',
-      regexType: AT_LEAST_ONE_SYMBOL_REGEX,
-      flag: false,
-    },
-  ]
+  // Pull in one of our MST stores
+  // const { someStore, anotherStore } = useStores()
+  // OR
   const rootStore = useStores()
+  // Pull in navigation via hook
+  const navigation = useNavigation()
+
+  /**
+   * Will show messages for given key thrown by API call
+   * */
   useToaster(ScreenID, rootStore.ChangePasswordStore)
+
   const { changePassword, isLoading, ispasswordUpdated, setIsPasswordUpdated } = rootStore.ChangePasswordStore
   const { userNickname } = rootStore.AuthDetails
 
@@ -137,8 +150,10 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
   const [errorMsgForConfirmPassword, setErrorMsgForConfirmPassword] = useState('')
 
   useEffect(() => {
-    ispasswordUpdated && navigation.navigate('MyInfo')
-    setIsPasswordUpdated(false)
+    if (ispasswordUpdated) {
+      ispasswordUpdated && navigation.navigate('MyInfo')
+      setIsPasswordUpdated(false)
+    }
   }, [ispasswordUpdated])
 
   const onSubmit = async () => {

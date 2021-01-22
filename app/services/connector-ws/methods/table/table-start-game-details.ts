@@ -4,10 +4,34 @@ function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { gamePostBlind: false, showPostBlindCheckbox: false }
 
-  if (this.parseBool(source.autoPostBB) && !this.parseBool(source.autoPostBBButtonClicked)) {
-    result.gamePostBlind = true
-  } else {
-    result.showPostBlindCheckbox = true
+  // FIXME: Confirm below logic
+  //
+  // if (this.parseBool(source.autoPostBB) && this.parseBool(source.autoPostBBButtonClicked)) {
+  //   result.gamePostBlind = true
+  //   result.showPostBlindCheckbox = true
+  // } else {
+  //   result.showPostBlindCheckbox = true
+  // }
+
+  if (this.parseBool(source.autoPostBB) || this.parseInt(source.autoPostBB) === 0) {
+    if (source && source.details) {
+
+      const userDetails: any = Object.values(source.details)
+      const userId = this.parseInt(source.userId)
+      const autoPostBB = this.parseInt(source.autoPostBB)
+      const numberOfPlayersPlaying = this.parseInt(userDetails.length)
+
+      const user = userDetails.find(user => this.parseInt(user.userId) === userId)
+      if (user) {
+        const status = this.parseInt(user.status)
+        if (!this.parseBool(user.isSitOut) && autoPostBB === 1 && (status === 1 || (!this.parseBool(user.playersCards) && numberOfPlayersPlaying > 2))) {
+          result.gamePostBlind = true
+          result.showPostBlindCheckbox = true
+        } else if (!this.parseBool(user.isSitOut) && status === 1 && (!autoPostBB || autoPostBB === 2)) {
+          result.showPostBlindCheckbox = true
+        }
+      }
+    }
   }
 
   return result
@@ -26,7 +50,8 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameTotalPotAmount: this.parseFloat(source.totalPotAmount),
     flopState: 'preFlop',
     handStrength: null,
-    gameLevel: this.parseInt(source.level)
+    gameLevel: this.parseInt(source.level),
+    sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
   }
 
   if (source.details) {
@@ -250,13 +275,10 @@ function processStartGame(this: TableConnector, response: any) {
   const betChips = getBetChipsInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
-  const sitOutOptions = getSitOutInfo.call(this, response)
+  // const sitOutOptions = getSitOutInfo.call(this, response)
   const { isFolded, isSitOut } = getUserState.call(this, response)
 
-  const {
-    gamePostBlind,
-    showPostBlindCheckbox
-  } = getPostBlindInfo.call(this, response)
+  const postBlinds = getPostBlindInfo.call(this, response)
 
   const {
     userSeated,
@@ -265,11 +287,14 @@ function processStartGame(this: TableConnector, response: any) {
     flopState,
     gameTotalPotAmount,
     gameLevel,
-    handStrength
+    handStrength,
+    sitOutNextHand
   } = getGameStateInfo.call(this, response)
 
+  const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
+
   gameState.userSeatId = userSeatId
-  gameState.dealSeatId = dealSeatId
+  // gameState.dealSeatId = dealSeatId
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
   gameState.isFolded = isFolded
@@ -277,12 +302,12 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.flopState = flopState
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.userSeats = userSeats.seats
-  gameState.gamePostBlind = gamePostBlind
-  gameState.showPostBlindCheckbox = showPostBlindCheckbox
-  gameState.sitOutOptions = sitOutOptions
+  // gameState.gamePostBlind = gamePostBlind
+  // gameState.showPostBlindCheckbox = showPostBlindCheckbox
+  gameState.sitOutNextHand = sitOutNextHand
   gameState.gameLevel = gameLevel
   gameState.handStrength = handStrength
-  gameState.timestamp = response.classObj.timestamp
+  gameState.timestamp = null
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
@@ -297,6 +322,12 @@ function processStartGame(this: TableConnector, response: any) {
 
   // Animation events
 
+  if (gameState.userInGame && gameState.userSeated && userCards?.length) {
+    this.fireAnimationEvent('table-player-tab-cards-show', userCards)
+  } else {
+    this.fireAnimationEvent('table-player-tab-cards-hide', null)
+  }
+
   if (this.isTourney) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }
@@ -308,6 +339,13 @@ function processStartGame(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
+
+  // Show/Hide post blinds
+  if (postBlinds.showPostBlindCheckbox && !this.isTourney) {
+    this.fireAnimationEvent('table-post-blinds-show', postBlinds)
+  } else {
+    this.fireAnimationEvent('table-post-blinds-hide', null)
+  }
 
 }
 

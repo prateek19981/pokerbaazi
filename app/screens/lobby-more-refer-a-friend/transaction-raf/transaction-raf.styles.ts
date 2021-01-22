@@ -150,4 +150,15 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     fontFamily: fonts.medium,
   } as TextStyle,
+
+  TextPrimaryBlack: {
+    fontSize: 14,
+    color: colors.palette.black54,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  EmptyList: {
+    flex: 1,
+    alignItems: 'center',
+  } as ViewStyle,
 })

@@ -10,6 +10,7 @@ import { styles } from './poker-modal-menu.styles'
 import { IconAvatar } from '../../components'
 import { Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
@@ -25,33 +26,36 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const table = store.PokerTables.activeTable
   const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
   const [itemsList, setActiveItems] = useState([])
+  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
+  const gameState = useGameState(tableIndex)
 
-  const {
-    userSeated,
-    sitOutOptions = { },
-    isTourney,
-    gameReBuyAllowed,
-    gameAutoReBuyAllowed,
-    gameAutoDoubleReBuyAllowed,
-    gameAutoAddOnAllowed
-  } = table || { }
+  const sitOutImageRef = useRef<Image>(null)
+  const straddleImageRef = useRef<Image>(null)
+  const ritImageRef = useRef<Image>(null)
 
   const tourneyOptionRef = useRef<Array<{view: TouchableOpacity, image: Image}>>([1, 2, 3].map(ele => ({
     view: null,
     image: null,
   }))).current
 
-  const setAutoReBuy = async (value, isDoubleReBuy) => {
-    await table.setAutoReBuy(value, isDoubleReBuy)
+  const setAutoReBuy = async (value: number, isDoubleReBuy: boolean) => {
+    if (isDoubleReBuy) {
+      gameState.setState(tableIndex, { gameOptionAutoDoubleReBuyChecked: !gameState.state?.gameOptionAutoDoubleReBuyChecked })
+    } else {
+      gameState.setState(tableIndex, { gameOptionAutoReBuyChecked: !gameState.state?.gameOptionAutoReBuyChecked })
+    }
+
+    await table.c.setAutoRebuy(value, isDoubleReBuy)
   }
 
-  const setAutoAddOn = async (value) => {
-    await table.setAutoAddOn(value)
+  const setAutoAddOn = async (value: number) => {
+    gameState.setState(tableIndex, { gameOptionAutoAddOnChecked: !gameState.state?.gameOptionAutoAddOnChecked })
+    await table.c.setAutoAddOn(value)
   }
 
   const tourneyOptionsListRef = useRef([{
     name: 'Auto Re-buy',
-    isActive: table?.gameOptionAutoReBuyChecked,
+    isActive: gameState.state?.gameOptionAutoReBuyChecked,
     onPress: async () => {
       const isActive = tourneyOptionsListRef[0].isActive
       tourneyOptionsListRef[0].isActive = !isActive
@@ -60,7 +64,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     }
   }, {
     name: 'Auto 2x Re-buy',
-    isActive: table?.gameOptionAutoDoubleReBuyChecked,
+    isActive: gameState.state?.gameOptionAutoDoubleReBuyChecked,
     onPress: async () => {
       const isActive = tourneyOptionsListRef[1].isActive
       tourneyOptionsListRef[1].isActive = !tourneyOptionsListRef[1].isActive
@@ -69,7 +73,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     }
   }, {
     name: 'Auto Add-on',
-    isActive: table?.gameOptionAutoAddOnChecked,
+    isActive: gameState.state?.gameOptionAutoAddOnChecked,
     onPress: async () => {
       const isActive = tourneyOptionsListRef[2].isActive
       tourneyOptionsListRef[2].isActive = !tourneyOptionsListRef[2].isActive
@@ -114,7 +118,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const leaveSeatHandler = async () => {
     store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(async () => {
-      await table.c.leaveSeat(table.userSeatId)
+      await table.c.leaveSeat(gameState.state?.userSeatId)
     })
   }
 
@@ -123,6 +127,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     requestAnimationFrame(() => {
       store.PokerTables.setShowTableSettings(true)
     })
+
   }
 
   const onTopUpPress = () => {
@@ -134,7 +139,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
   const reBuy = async () => {
     store.PokerTables.setShowPokerMenu(false)
-    await table.c.reBuyAvailability(table.userSeatId)
+    await table.c.reBuyAvailability(gameState.state?.userSeatId)
   }
 
   const exitTableHandler = async () => {
@@ -147,58 +152,68 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
   useEffect(() => {
     const itemsForCheckboxList = []
-    if (userSeated) {
+    if (gameState.state?.userSeated) {
       if (isOFC) {
         itemsForCheckboxList.push({ name: 'Exit Next Hard', isActive: false }, { name: 'Auto Ready', isActive: false })
       }
       setActiveItems(itemsForCheckboxList)
     }
-  }, [isOFC, userSeated])
+  }, [isOFC, gameState.state?.userSeated])
 
-  const toggleRit = () => table.toggleRit()
+  const toggleRit = async () => {
+    gameState.setState(tableIndex, { gameOptionRitChecked: !gameState.state?.gameOptionRitChecked })
+    await table.c.setRit(gameState.state?.gameOptionRitChecked)
+    ritImageRef.current.setNativeProps({ style: gameState.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+  }
 
-  const toggleStraddle = () => table.toggleStraddle()
+  const toggleStraddle = async () => {
+    gameState.setState(tableIndex, { gameOptionStraddleChecked: !gameState.state?.gameOptionStraddleChecked })
+    await table.c.setStraddle(gameState.state?.gameOptionStraddleChecked)
+    straddleImageRef.current.setNativeProps({ style: gameState.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+
+  }
 
   const updateStepAwayData = async (type: number, sitOut: boolean) => {
-    await table.c.userSitOut(sitOut, type) // with error "table.userSitOut" undefined
+    await table.c.userSitOut(sitOut, type)
+    sitOutImageRef.current.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
   }
   useEffect(() => {
-    if (userSeated && isTourney) {
-      if (gameAutoReBuyAllowed) {
+    if (gameState.state?.userSeated && gameState.state?.isTourney) {
+      if (gameState.state?.gameAutoReBuyAllowed) {
         tourneyOptionRef[0].view && tourneyOptionRef[0].view.setNativeProps({ display: 'flex' })
         tourneyOptionRef[0].image && tourneyOptionRef[0].image.setNativeProps({
-          style: table.gameOptionAutoReBuyChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
+          style: gameState.state?.gameOptionAutoReBuyChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
         })
       } else {
         tourneyOptionRef[0].view && tourneyOptionRef[0].view.setNativeProps({ display: 'none' })
       }
 
-      if (gameAutoDoubleReBuyAllowed) {
+      if (gameState.state?.gameAutoDoubleReBuyAllowed) {
         tourneyOptionRef[1].view && tourneyOptionRef[1].view.setNativeProps({ display: 'flex' })
         tourneyOptionRef[1].image && tourneyOptionRef[1].image.setNativeProps({
-          style: table.gameOptionAutoDoubleReBuyChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
+          style: gameState.state?.gameOptionAutoDoubleReBuyChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
         })
       } else {
         tourneyOptionRef[1].view && tourneyOptionRef[1].view.setNativeProps({ display: 'none' })
       }
 
-      if (gameAutoAddOnAllowed) {
+      if (gameState.state?.gameAutoAddOnAllowed) {
         tourneyOptionRef[2].view && tourneyOptionRef[2].view.setNativeProps({ display: 'flex' })
         tourneyOptionRef[2].image && tourneyOptionRef[2].image.setNativeProps({
-          style: table.gameOptionAutoAddOnChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
+          style: gameState.state?.gameOptionAutoAddOnChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage
         })
       } else {
         tourneyOptionRef[2].view && tourneyOptionRef[2].view.setNativeProps({ display: 'none' })
       }
     }
-  }, [userSeated, isTourney, gameAutoReBuyAllowed, gameAutoDoubleReBuyAllowed, gameAutoAddOnAllowed])
+  }, [gameState.state?.userSeated, gameState.state?.isTourney, gameState.state?.gameAutoReBuyAllowed, gameState.state?.gameAutoDoubleReBuyAllowed, gameState.state?.gameAutoAddOnAllowed])
 
   return (
     <SafeAreaView
       style={styles.Container}
       edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
     >
-      <TouchableOpacity style={styles.UserInfoContainer} onPress={() => {}} activeOpacity={0.6}>
+      <TouchableOpacity style={styles.UserInfoContainer} activeOpacity={0.6}>
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
@@ -221,31 +236,31 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
         </TouchableOpacity>
 
-        {userSeated && !isTourney ? (
+        {gameState.state?.userSeated && !gameState.state?.isTourney ? (
           <TouchableOpacity onPress={leaveSeatHandler} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Leave Seat</Text>
           </TouchableOpacity>
         ) : null}
 
-        {userSeated && !isTourney ? (
+        {gameState.state?.userSeated && !gameState.state?.isTourney ? (
           <TouchableOpacity onPress={onTopUpPress} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Top up</Text>
           </TouchableOpacity>
         ) : null}
 
-        {userSeated && isTourney && gameReBuyAllowed ? (
+        {gameState.state?.userSeated && gameState.state?.isTourney && gameState.state?.gameReBuyAllowed ? (
           <TouchableOpacity onPress={reBuy} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Rebuy</Text>
           </TouchableOpacity>
         ) : null}
 
-        {userSeated ? (
+        {gameState.state?.userSeated ? (
           <>
             <TouchableOpacity
-              onPress={() => { updateStepAwayData(1, !sitOutOptions['sitOutNextHand']).then() } }
+              onPress={() => { updateStepAwayData(1, !gameState.state?.sitOutNextHand).then() } }
               style={styles.DrawerRowContainer}
               activeOpacity={0.6}
             >
@@ -255,7 +270,8 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
               </View>
               <View style={styles.LeftRowContainer}>
                 <Image
-                  style={sitOutOptions["sitOutNextHand"] ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                  ref={sitOutImageRef}
+                  style={gameState.state?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
                   source={checkboxIcon}
                 />
               </View>
@@ -275,7 +291,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
         <Divider style={styles.Divider} />
 
-        {userSeated && isTourney &&
+        {gameState.state?.userSeated && gameState.state?.isTourney &&
           (tourneyOptionsListRef.map((item, index) => (
             <TouchableOpacity
               key={item.name}
@@ -297,7 +313,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
             </TouchableOpacity>
           ))) }
 
-        {userSeated &&
+        {gameState.state?.userSeated &&
           itemsList.map((item, index) => {
             return (
               <TouchableOpacity
@@ -319,34 +335,37 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
             )
           })}
 
-        {userSeated && table.gameStraddleAllowed && (
-          <TouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer}>
+        {gameState.state?.userSeated && gameState.state?.gameStraddleAllowed && (
+          <TouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer} activeOpacity={0.6}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
               <Text style={styles.MenuItemText}>Straddle</Text>
             </View>
             <View style={styles.LeftRowContainer}>
               <Image
-                style={table.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                ref={straddleImageRef}
+                style={gameState.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
                 source={checkboxIcon}
               />
             </View>
           </TouchableOpacity>
         )}
-        {userSeated && table.gameRitAllowed && (
-          <TouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer}>
+        {gameState.state?.userSeated && gameState.state?.gameRitAllowed && (
+          <TouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer} activeOpacity={0.6}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
               <Text style={styles.MenuItemText}>Run it Twice</Text>
             </View>
             <View style={styles.LeftRowContainer}>
               <Image
-                style={table.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                ref={ritImageRef}
+                style={gameState.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
                 source={checkboxIcon}
               />
             </View>
           </TouchableOpacity>
         )}
+
         <Divider style={styles.Divider} />
 
         <TouchableOpacity onPress={exitTableHandler} style={styles.Button} activeOpacity={0.6}>

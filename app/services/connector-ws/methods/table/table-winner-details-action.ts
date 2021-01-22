@@ -371,18 +371,18 @@ function processWinnerDetails(this: TableConnector, response: any) {
   const winnerHand = getWinType.call(this, response)
   const muckInfo = getMuckInfo.call(this, response)
 
-  gameState.userTurnOptions = null
-  gameState.userAdvanceTurnOptions = null
+  // gameState.userTurnOptions = null
+  // gameState.userAdvanceTurnOptions = null
   gameState.currentBetAmount = 0
-  gameState.timestamp = response.classObj.timestamp
+  gameState.timestamp = null
 
   stopSpinner.timestamp = response.classObj.timestamp
 
   collectChips.timestamp = response.classObj.timestamp
 
   // Data events
-  this.fireDataEvent('table-state-update', gameState)
-  this.fireDataEvent('table-winner', winnerInfo)
+  this.fireDataEvent('table-winner-state-update', gameState)
+  this.fireDataEvent('table-winner', null)
 
   // Animation events
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
@@ -401,6 +401,9 @@ function processWinnerDetails(this: TableConnector, response: any) {
   if (winnerHand.winningHand) {
     this.fireAnimationEvent('table-winning-hand-show', winnerHand)
   }
+
+  this.fireAnimationEvent('table-player-action-hide', null)
+  this.fireAnimationEvent('table-player-advance-action-hide', null)
 
 }
 

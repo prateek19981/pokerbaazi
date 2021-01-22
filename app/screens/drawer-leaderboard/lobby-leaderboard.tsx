@@ -206,7 +206,8 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                     updateHeaderOnClick(i)
                     fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament)
                     setFloatView(true)
-                    scrollToIndex(-1)
+                    // scrollToIndex(0)
+                    flatListRef.current.scrollToIndex({ index: 0 })
                   }}
                   key={i}
                   style={i === selectedIndex ? styles.ActiveTournamentFilterView : styles.TournamentFilterView}>

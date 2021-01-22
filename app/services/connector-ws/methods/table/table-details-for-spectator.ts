@@ -238,8 +238,10 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     gameLevel
   } = getGameStateInfo.call(this, response)
 
+  const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
+
   gameState.userSeatId = userSeatId
-  gameState.dealSeatId = dealSeatId
+  // gameState.dealSeatId = dealSeatId
   gameState.userInGame = userInGame
   gameState.flopState = flopState
   gameState.gameTotalPotAmount = gameTotalPotAmount
@@ -260,10 +262,17 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameSplitPots.timestamp = response.classObj.timestamp
 
   // Data events
-  this.fireDataEvent('table-state-update', gameState)
+  this.fireDataEvent('table-spectator-state-update', gameState)
   this.fireDataEvent('table-bet-chips', betChips)
 
   // Animation events
+
+  if (gameState.userInGame && gameState.userSeated && userCards?.length) {
+    this.fireAnimationEvent('table-player-tab-cards-show', userCards)
+  } else {
+    this.fireAnimationEvent('table-player-tab-cards-hide', null)
+  }
+
   if (this.isTourney) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }

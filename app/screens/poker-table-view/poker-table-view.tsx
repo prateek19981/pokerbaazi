@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useCallback, useRef } from 'react'
-import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ImageBackground, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
+import { Device } from '@utils'
 import { images } from './poker-table-view.images'
 import { styles } from './poker-table-view.styles'
 import { PokerTableViewProps } from './poker-table-view.props'
@@ -12,23 +13,22 @@ import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
-import { useGameState } from './import/use-game-state'
-import { isAlive } from 'mobx-state-tree'
-import { Device } from '@utils'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 const PERIMETER_POINTS_COUNT = 500
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
-  const navigation = useNavigation()
   const store = useStores()
-  const { table, index } = props
+  const navigation = useNavigation()
+  const { table, tableIndex } = props
+
+  const gameState = useGameState(tableIndex)
 
   const points = useGamePoints(table)
-  const state = useGameState(table, index)
-  const modals = useGameModals(table, state)
-  const blocks = useGameBlocks(table, points)
-  const events = useGameEvents(table, state, points, blocks)
+  const modals = useGameModals(table, tableIndex)
+  const blocks = useGameBlocks(table, gameState, points)
+  const events = useGameEvents(table, points, blocks, modals, tableIndex)
   const tests = useGameTests(table, points, modals)
 
   const deskRef = useRef<Image>(null)
@@ -46,17 +46,55 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     store.PokerTables.setActiveTable(table)
   }, []))
 
-  const handleEvent = useRef((type, event, params) => {
+  useEffect(() => {
+    console.log(Date.now(), 'PokerTableView - MOUNT')
+
+    // gameState.initializeState(tableIndex)
+
+    return async () => {
+
+      console.log(Date.now(), 'PokerTableView - UNMOUNT')
+
+      // Stop events so that timeout-enabled events terminate gracefully.
+      // For example, we call setTimeout for playing time-is-out sound with a delay.
+      // If we don't clearTimeout, the sound will still play. Even after table has
+      // unmounted.
+      events.stopEvents()
+
+      // Hide animation blocks (user feedback first of all).
+      blocks.hideBlocks()
+
+      // When our game table screen unmounts, we should stop event handling ASAP,
+      // before DOM stops being unavailable and this results in an exception.
+      table.eventQueueManager.detachQueueHandler()
+      table.c.detachEventHandler()
+
+      // Destroy if player left this table
+      if (table.willDestroy)
+        table.destroy()
+
+      // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
+      // live reloads. Therefore, invalidating socket connection.
+      // table.c.disconnect()
+
+      // Resetting state from custom state management
+      gameState.resetGameState(tableIndex)
+
+    }
+
+  }, [])
+
+  const handleEvent = useRef((type: string, event: string, params: any) => {
 
     // REALTIME EVENTS FROM THE CONNECTOR
     // const time = Date.now() - params.timestamp
-    // console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
+    // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
 
     // Update table model immediately, queue is for animations only.
     if (type === 'data') {
 
       // table.updateModel(event, params)
-      state.updateGameState(event, params)
+      gameState.updateGameState(tableIndex, event, params)
 
       // After handling tale-init, we're initialized.
       // Note that table-init is still in the queue
@@ -118,41 +156,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.c])
 
   useEffect(() => {
-    console.log(Date.now(), 'PokerTableView - MOUNT')
-    return async () => {
-
-      console.log(Date.now(), 'PokerTableView - UNMOUNT')
-
-      // Stop events so that timeout-enabled events terminate gracefully.
-      // For example, we call setTimeout for playing time-is-out sound with a delay.
-      // If we don't clearTimeout, the sound will still play. Even after table has
-      // unmounted.
-      events.stopEvents()
-
-      // Hide animation blocks (user feedback first of all).
-      blocks.hideBlocks()
-
-      // When our game table screen unmounts, we should stop event handling ASAP,
-      // before DOM stops being unavailable and this results in an exception.
-      table.eventQueueManager.detachQueueHandler()
-      table.c.detachEventHandler()
-
-      // Destroy if player left this table
-      if (table.willDestroy)
-        table.destroy()
-
-      // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
-      // live reloads. Therefore, invalidating socket connection.
-      // table.c.disconnect()
-
-      // Resetting state from custom state management
-      state.reset()
-
-    }
-
-  }, [])
-
-  useEffect(() => {
 
     // Do nothing if minimized
     if (store.isAppMinimized)
@@ -191,7 +194,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         console.log(Date.now(), 'PokerTableView - 03 - Initializing game points, roomId: ', table.roomId)
 
         // Initialize points and blocks.
-        points.initialize(state.staticGameState.gameNumberOfSeats, state.staticGameState.gameNumberOfCards, PERIMETER_POINTS_COUNT)
+        points.initialize(gameState.state.gameNumberOfSeats, gameState.state.gameNumberOfCards, PERIMETER_POINTS_COUNT)
 
         // Set player seat rotation.
         // const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0

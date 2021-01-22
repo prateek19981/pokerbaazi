@@ -5,6 +5,7 @@ import { createMaterialTopTabNavigator, MaterialTopTabView } from '@react-naviga
 import { Value } from 'react-native-reanimated'
 import { useEffect, useRef } from 'react'
 import { isNumber } from '@utils'
+
 const Tab = createMaterialTopTabNavigator()
 
 const CustomTopTabNavigator = (props) => {
