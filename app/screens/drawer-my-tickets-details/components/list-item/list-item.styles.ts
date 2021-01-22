@@ -26,6 +26,7 @@ export const styles = StyleSheet.create({
 
   TopContent: {
     flex: 1,
+    marginRight: 15
   } as ViewStyle,
 
   ContentValue: {
@@ -36,7 +37,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MiddleContent: {
-    flex: 0.5,
+    flex: 1,
   } as ViewStyle,
 
   ExpireInValue: {

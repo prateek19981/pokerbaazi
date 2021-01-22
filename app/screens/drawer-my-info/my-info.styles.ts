@@ -174,5 +174,5 @@ export const styles = StyleSheet.create({
 
   VerifyKyc: {
     marginBottom: 24
-  }
+  } as ViewStyle
 })

@@ -10,12 +10,13 @@ import { UserTicketsModel, UserTicketsData, UserPastTicketsData } from './user-t
 const UserTicketsStore = types
   .model('UserTicketsStore')
   .props({
-    tournaments: types.map(UserTicketsModel),
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
   })
   .volatile(() => ({
     isLoading: true,
+    /** @param tournaments: {UserTicketsModel} */
+    tournaments: {},
     /** @param pastTickets: {UserPastTicketsData[]} */
     pastTickets: [],
     /** @param usedPastTickets: {UserPastTicketsData[]} */
@@ -39,9 +40,9 @@ const UserTicketsStore = types
     const updateTickets = (result: any, reset: boolean) => {
       const { tournamentList, totalRecords } = result
       self.totalUpcomingRecords = totalRecords
-      if (reset) self.tournaments.clear()
+      if (reset) self.tournaments = {}
       for (const id in tournamentList) {
-        self.tournaments.set((id), tournamentList[id])
+        self.tournaments[id] = { ...tournamentList[id] }
       }
     }
     const updatePastTickets = (result: any, reset: boolean) => {
@@ -69,7 +70,7 @@ const UserTicketsStore = types
       // console.log(self.expiredPastTickets) */
     }
     const getTicketDataById = (id: string) => {
-      return self.tournaments.get(id)
+      return self.tournaments[id]
     }
     const getUserTickets = flow(function* (screenId: string, type = 'upcoming', offset = 0, limit = 10) {
       try {
@@ -105,8 +106,8 @@ const UserTicketsStore = types
       }
     })
 
-    const clearData = () => {
-      self.tournaments.clear()
+    const resetData = () => {
+      self.tournaments = {}
       self.pastTickets = []
       self.usedPastTickets = []
       self.expiredPastTickets = []
@@ -126,7 +127,7 @@ const UserTicketsStore = types
       removeRequest,
       showDialog,
       hideDialog,
-      clearData
+      resetData
     }
   })
 export default UserTicketsStore

@@ -1,12 +1,8 @@
 import * as React from 'react'
-import { useEffect, useMemo, useState } from 'react'
-import { FlatList, SectionList, Text, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useState } from 'react'
+import { FlatList, Text, View } from 'react-native'
 
 import { styles } from './list.styles'
-
-import { observer } from 'mobx-react-lite'
-import { colors, fonts, Icon } from '@theme'
 import { ListItemProps } from '../list-item/list-item.props'
 import { ListItem } from '../list-item/list-item'
 
@@ -18,8 +14,15 @@ export interface ListComponentProps {
 }
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
+  // Pull in one of our MST stores
+  // const { someStore, anotherStore } = useStores()
+  // OR
+  // const rootStore = useStores()
+
+  // Pull in navigation via hook
+  // const navigation = useNavigation()
+
   const [refresh, setRefresh] = useState(false)
-  const navigation = useNavigation()
   const [loading, setLoading] = useState(true)
   const { ticketsData, tournamentDate, buyIn, fetchData } = props
 

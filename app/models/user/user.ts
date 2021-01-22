@@ -167,38 +167,7 @@ const UserStore = types
       }
     })
 
-    const clearData = () => {
-      // self.personalInformation = {
-      //   email: '',
-      //   emailVerified: 0,
-      //   mobile: 0,
-      //   firstName: '',
-      //   lastName: '',
-      //   dateOfBirth: '',
-      //   gender: '',
-      //   docUpdatedDate: '',
-      //   facebookId: '',
-      //   googleId: '',
-      // }
-      //
-      // self.addressProof = {
-      //   documents: {
-      //     documentType: '',
-      //     documentNumber: 0,
-      //     verificationStatus: 0,
-      //     docUpdatedDate: '',
-      //   },
-      //   address: {
-      //     addressFirst: '',
-      //     addressSecond: '',
-      //     city: '',
-      //     state: '',
-      //     country: '',
-      //     pinCode: '',
-      //     verificationStatus: 0,
-      //     docUpdatedDate: '',
-      //   },
-      // }
+    const resetData = () => {
       self.isLoadingProfileDetails = true
     }
 
@@ -216,7 +185,7 @@ const UserStore = types
       updateProfileDetails,
       clearRequests,
       removeRequest,
-      clearData
+      resetData
     }
   })
 

@@ -44,5 +44,13 @@ export const getDurationFromNow = (date) => {
   const duration = moment.duration(dateValue.diff(moment.now()))
   const durationInDays = dateValue.diff(moment.now(), 'days') > 0 ? `${dateValue.diff(moment.now(), 'days')}d ` : ''
   const durationInHours = duration.hours() > 0 ? `${duration.hours()}hrs ` : ''
-  return `${durationInDays}${durationInHours}`
+  const durationInMinutes = duration.minutes() > 0 ? `${duration.minutes()}m ` : ''
+  const durationInSeconds = duration.seconds() > 0 ? `${duration.seconds()}s ` : ''
+  if (!durationInDays && !durationInHours && !durationInMinutes) {
+    return `${durationInSeconds}`
+  } else if (!durationInDays && !durationInHours) {
+    return `${durationInMinutes}`
+  } else {
+    return `${durationInDays}${durationInHours}`
+  }
 }

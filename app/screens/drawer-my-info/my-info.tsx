@@ -2,23 +2,21 @@ import React, { memo, useEffect, useMemo, useState } from 'react'
 import {
   Image, InteractionManager,
   Keyboard,
-  KeyboardAvoidingView,
-  Platform,
   ScrollView,
   Text,
-  TextInput,
   TouchableOpacity,
-  View,
-  StyleSheet,
+  View
 } from 'react-native'
+import { Button } from 'react-native-elements'
+import { useNavigation } from '@react-navigation/native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import moment from 'moment'
+
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, fonts, Icon } from '@theme'
-import { Button, Input } from 'react-native-elements'
-import { useNavigation } from '@react-navigation/native'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import { BetterInput, CardView, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, IconAvatar, LoadProgress, ScreenHeader, useToaster } from '@components'
 
 import CardLockIcon from './assets/lock.svg'
 import ActiveMaleIcon from './assets/active-male-icon.svg'
@@ -27,10 +25,7 @@ import InactiveMaleIcon from './assets/inactive-male-icon.svg'
 import InactiveFemaleIcon from './assets/inactive-female-icon.svg'
 import InactiveLgbtIcon from './assets/lgbt.svg'
 import { styles } from './my-info.styles'
-import { IconAvatar, useToaster } from '../../components'
-import moment from 'moment'
 import { URL } from '../static-screen-urls'
-import { trim } from 'ramda'
 
 const GENDERS = [
   {
@@ -54,14 +49,18 @@ const GENDERS = [
 ]
 
 const ScreenID = 'MyProfile'
+const arrow = <Icon size={16} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
 export interface MyInfoProps {}
 
-const arrow = <Icon size={16} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
-
 export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
-  const navigation = useNavigation()
+  // Pull in one of our MST stores
+  // const { someStore, anotherStore } = useStores()
+  // OR
   const rootStore = useStores()
+
+  // Pull in navigation via hook
+  const navigation = useNavigation()
 
   const {
     personalInformation,
@@ -70,16 +69,15 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
     isLoadingProfileDetails,
     updateProfileDetails,
     isUpdatingProfileDetails,
-    clearRequests,
-    clearData
+    resetData: userData
   } = rootStore.UserStore
-  const { getPasswordStatus, passwordStatus, isStatusLoading } = rootStore.ChangePasswordStore
+  const { getPasswordStatus, resetData: changePasswordData, passwordStatus, isPasswordStatusLoading } = rootStore.ChangePasswordStore
 
   /**
      * Will show messages for given key thrown by API call
      * */
-
   useToaster(ScreenID, rootStore.UserStore)
+  useToaster(ScreenID, rootStore.ChangePasswordStore)
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -90,8 +88,8 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
     })
     return () => {
       task.cancel()
-      clearRequests()
-      clearData()
+      userData()
+      changePasswordData()
     }
   }, [])
 
@@ -103,10 +101,10 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'My Info'} />
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
-      {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+      {isLoadingProfileDetails || isPasswordStatusLoading ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.AccountSecurityView}>
-            <TouchableOpacity style={styles.RowCenter} onPress={() => navigation.navigate('AccountSecurityScreen')}>
+            <TouchableOpacity style={styles.RowCenter} onPress={() => navigation.navigate('AccountSecurityScreen', { passwordStatus: passwordStatus })}>
               <CardLockIcon height={18} width={18} />
               <Text style={styles.AccountSecurityText}>ACCOUNT SECURITY</Text>
               {arrow}
@@ -196,8 +194,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
 
 interface FeildProps {
   label: string,
-  value:
-    string,
+  value: string,
   onPress?: any,
   actionText?: string,
   actionCompleted?: boolean
@@ -226,5 +223,4 @@ const Feild = memo((props: FeildProps) => {
       </View>
     </View>
   )
-},
-)
+})

@@ -1,30 +1,35 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View, Text, Switch, Image, TouchableOpacity } from 'react-native'
+import { View, Text, Switch, Image } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-// import { useStores } from "../../models"
-import { styles } from './account-security-screen.styles'
+
 import { Icon, colors } from '@theme'
 import { ScreenHeader, CardView, OtpModal, LoadProgress } from '@components'
-import TwoFA from './assets/TwoFA.svg'
+import { styles } from './account-security-screen.styles'
+import TwoFAIcon from './assets/TwoFA.svg'
+
 import { useStores } from '@models'
 
-export interface AccountSecurityProps {}
+export interface AccountSecurityProps {
+  route?: {
+    params?: {
+      passwordStatus: number
+    }
+  }
+}
 
-export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps> = observer(() => {
+export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps> = observer((props) => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
-  const rootStore = useStores()
-
+  // const rootStore = useStores()
   // Pull in navigation via hook
   const navigation = useNavigation()
+
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [isActive, setIsActive] = useState(false)
-  const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(false)
-  const { getPasswordStatus, passwordStatus, isStatusLoading } = rootStore.ChangePasswordStore
-
-  const VIBRATIONDURATION = [1000]
+  const [isLoadingTwoFactorStatus, setIsLoadingTwoFactorStatus] = useState(true)
+  const { passwordStatus } = props.route?.params
 
   const toggleSwitch = value => {
     setIsDialogOpen(true)
@@ -36,9 +41,9 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
   }
 
   useEffect(() => {
-    setIsLoadingProfileDetails(true)
+    setIsLoadingTwoFactorStatus(true)
     const timeoutValue = setTimeout(() => {
-      setIsLoadingProfileDetails(false)
+      setIsLoadingTwoFactorStatus(false)
     }, 1000)
 
     return () => {
@@ -49,9 +54,9 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Account Security'} />
-      {(isLoadingProfileDetails) && <View style={styles.Loader}><LoadProgress visible={true} /></View>}
+      {(isLoadingTwoFactorStatus) ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       <View style={styles.CardContainer}>
-        {passwordStatus === 1 ? <CardView
+        {passwordStatus ? <CardView
           isTouchable={true}
           style={[styles.PasswordCard, styles.Card]}
           onPress={() => navigation.navigate('AccountChangePassword')}
@@ -64,7 +69,7 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
         </CardView> : null}
         <CardView style={styles.Card} isTouchable={true}>
           <View style={styles.ContentsPassword}>
-            <TwoFA />
+            <TwoFAIcon />
             <Text style={styles.TextPassword}>Two Factor Authentication</Text>
           </View>
           <Switch onValueChange={toggleSwitch} value={isActive} />

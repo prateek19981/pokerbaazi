@@ -112,7 +112,6 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
     justifyContent: 'flex-end',
     paddingRight: 9,
-    // backgroundColor: 'blue',
     flex: 1
   } as ViewStyle,
 
