@@ -263,9 +263,9 @@ const pokerTableMainViews = (self) => ({
       if (self.isBBSelected) {
 
         return convertNumberToCommasKLC(
-          Math.round(balance / bigBlind),
+          (balance / bigBlind),
           false,
-          self.isShowRoundedChipStack,
+          true,
           false
         ) + 'BB'
 
@@ -278,7 +278,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   getFormattedAmount(amount: number) {
-    return convertNumberToCommasKLC(amount)
+    return convertNumberToCommasKLC(amount, false, self.isShowRoundedChipStack, false)
   }
 
 })

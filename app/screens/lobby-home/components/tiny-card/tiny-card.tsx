@@ -39,7 +39,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
             title: lottie.name,
           })
         } else {
-          Linking.openURL(lottie.redirectionUrl)
+          Linking.openURL(lottie.redirectionUrl).then()
         }
       } else if (lottie.redirectionType && lottie.redirectionType === 'game-listing') {
         if (lottie.redirectionParams && lottie.redirectionParams.gameType) {
@@ -66,7 +66,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
       <View style={styles.Container}>
         {lotties.map((lottie, index) => {
           return (
-            <TouchableOpacity key={`lottie-${index}`} onPress={() => handleRedirection(lottie)}>
+            <TouchableOpacity key={`lottie-${index}`} onPress={() => handleRedirection(lottie)} activeOpacity={0.6}>
               <View key={index} style={styles.LottieView}>
                 {/* <LottieView */}
                 {/*  ref={lottiesRef[index].ref} */}

@@ -5,10 +5,14 @@ import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { Button } from 'react-native-elements'
 import { SwipeModal } from '@components'
 import { colors } from '@theme'
+import { useStores } from '@models'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
-    const { table, onRaisePress } = props
+    const { table, onRaisePress, tableIndex } = props
+    const store = useStores()
+    const gameState = useGameState(tableIndex)
     const opacity = useRef(new Animated.Value(0)).current
     const [actionData, setActionData] = useState<any>(null)
     const actionsRef = useRef(null)
@@ -69,7 +73,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
                 ) : null}
                 {actionData.callAmount ? (
                   <Button
-                    title={`Call ${actionData.callAmount}`}
+                    title={`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState.state?.gameBigBlind)}`}
                     containerStyle={styles.ButtonCommon}
                     buttonStyle={styles.ButtonCall}
                     titleStyle={styles.TableButtonTitle}

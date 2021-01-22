@@ -92,9 +92,16 @@ export const PokerModalChatComponent = memo(
     ]
 
     const getAvatarIcon = avatarId => {
+      avatarId = parseInt(avatarId)
       if (avatarId) {
-        return 'avatar-' + (avatarId % 8)
-      } else return 'avatar-0'
+        if (avatarId > 0 && avatarId <= 25) {
+          return 'avatar-' + avatarId
+        } else {
+          return 'avatar-1'
+        }
+      } else {
+        return 'avatar-1'
+      }
     }
 
     const chatScrollToEnd = () => {
@@ -193,11 +200,13 @@ export const PokerModalChatComponent = memo(
         return (
           <View style={[styles.FlatListItemContainer, styles.OpponentChatContainer]}>
             <View style={styles.BalloonSelf}>
+              <Text style={{ color: colors.palette.grey3E3 }}>{item.username}</Text>
               <Text style={styles.ChatText}>{item.message}</Text>
               <View style={[styles.ArrowContainer, styles.ArrowLeftContainer]}>
                 <View style={styles.ArrowLeft} />
               </View>
             </View>
+            <IconAvatar icon={getAvatarIcon(item.avatarId)} style={styles.AvatarStyle} />
           </View>
         )
       }

@@ -13,11 +13,18 @@ const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpaci
 
 const getAvatarIcon = (themeEngineObject?: any) => {
   let name = 'avatar-1'
-
   if (themeEngineObject) {
     const imageNumber = themeEngineObject.avatarImage || themeEngineObject.avatarId
-    const indexAvatar = imageNumber % 9
-    name = `avatar-${indexAvatar || 1}`
+    const indexAvatar = parseInt(imageNumber)
+    if (indexAvatar) {
+      if (indexAvatar >= 1 && indexAvatar <= 25) {
+        name = 'avatar-' + indexAvatar
+      } else {
+        name = 'avatar-1'
+      }
+    } else {
+      name = 'avatar-1'
+    }
   }
 
   return name

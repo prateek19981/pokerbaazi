@@ -22,9 +22,16 @@ interface PlayerInfoProps {
 }
 
 const getAvatarIcon = avatarId => {
+  avatarId = parseInt(avatarId)
   if (avatarId) {
-    return 'avatar-' + (avatarId % 8)
-  } else return 'avatar-0'
+    if (avatarId > 0 && avatarId <= 25) {
+      return 'avatar-' + avatarId
+    } else {
+      return 'avatar-1'
+    }
+  } else {
+    return 'avatar-1'
+  }
 }
 
 const tourneyProgress = () => (
