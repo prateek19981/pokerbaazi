@@ -20,7 +20,7 @@ function processChatMessages(this: TableConnector, response: any) {
   result.chatMessage = chatMessage
   result.timestamp = response.classObj.timestamp
 
-  this.fireDataEvent('table-chat-message', result)
+  this.fireAnimationEvent('table-chat-message', result)
 
   if (this.parseBool(response.classObj.chatBubble)) {
     this.fireAnimationEvent('table-chat-bubble-show', result)

@@ -336,7 +336,7 @@ export interface PokerTableState {
 
   gameMaxBuyIn: number | null,
 
-  chatMessages: PokerTableChatHistoryItemModel[], // FIXME: Maybe need to make it reactive
+  // chatMessages: PokerTableChatHistoryItemModel[], // FIXME: Maybe need to make it reactive
 
   gameTourneyStakeDetails: PokerTableStakeDetails[]
 }

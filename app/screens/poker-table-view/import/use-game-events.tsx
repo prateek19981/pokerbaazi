@@ -475,6 +475,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       table.getTableTabCards([])
     }
 
+    else if (event === 'table-chat-message') {
+      table.setChatMessages(params.chatMessage)
+    }
+
   }, [table.isReady])
 
   const stopEvents = useRef(() => {

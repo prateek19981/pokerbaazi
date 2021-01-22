@@ -65,7 +65,10 @@ const pokerTableGameState = (self) => ({
   userCards: [],
 
   /** @param userTabTimer: {types.boolean} */
-  userTabTimer: false
+  userTabTimer: false,
+
+  /** @param chatMessages: {types.array} */
+  chatMessages: []
 
 })
 
@@ -237,6 +240,10 @@ const pokerTableSetActions = (self) => ({
 
   getTableTabTimer(value: boolean) {
     self.userTabTimer = value
+  },
+
+  setChatMessages(value) {
+    self.chatMessages = [...self.chatMessages, value]
   },
 
 })

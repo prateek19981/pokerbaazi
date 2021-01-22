@@ -1,6 +1,5 @@
 import _ from 'lodash'
 import { PokerTableState } from './poker-table-main-state.props'
-import { useState } from 'react'
 
 const state: PokerTableState = {
 
@@ -97,7 +96,7 @@ const state: PokerTableState = {
 
   gameMaxBuyIn: null,
 
-  chatMessages: [], // FIXME: Maybe need to make it reactive
+  // chatMessages: [], // FIXME: Maybe need to make it reactive
 
   gameTourneyStakeDetails: [],
 
@@ -142,7 +141,7 @@ export function useGameState (tableIndex?: number) {
             user.seatId === gameState[tableIndex].userSeatId
         )
 
-        if (user) { params.currentBetAmount = user.amount }
+        if (user) { gameState[tableIndex].currentBetAmount = user.amount }
 
         params.betChipsInfo.forEach(user => {
           const userIndex = gameState[tableIndex].userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
