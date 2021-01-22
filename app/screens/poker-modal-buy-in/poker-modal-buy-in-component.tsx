@@ -38,7 +38,8 @@ export const PokerModalBuyInComponent = memo(
       itemsList: items,
     }).current
 
-    const loadingTrueRef = useRef<View>(null)
+    const loaderContainerRef = useRef<View>(null)
+    const loaderRef = useRef<View>(null)
     const circularProgressRef = useRef<AnimatedCircularProgress>(null)
     const errorTrueRef = useRef<View>(null)
     const errorFalseRef = useRef<View>(null)
@@ -82,11 +83,13 @@ export const PokerModalBuyInComponent = memo(
 
     const setIsLoading = useRef(loading => {
       if (loading) {
-        loadingTrueRef.current.setNativeProps({ display: 'flex' })
+        loaderContainerRef.current.setNativeProps({ display: 'flex' })
+        loaderRef.current.setNativeProps({ animating: true })
         errorFalseRef.current.setNativeProps({ display: 'none' })
         errorTrueRef.current.setNativeProps({ display: 'none' })
       } else {
-        loadingTrueRef.current.setNativeProps({ display: 'none' })
+        loaderContainerRef.current.setNativeProps({ display: 'none' })
+        loaderRef.current.setNativeProps({ animating: false })
         if (buyInData.reserveTimer) {
           errorFalseRef.current.setNativeProps({ display: 'flex' })
           errorTrueRef.current.setNativeProps({ display: 'none' })
@@ -215,8 +218,8 @@ export const PokerModalBuyInComponent = memo(
         keyboardVerticalOffset={-140}
       >
         <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => { Keyboard.dismiss() }}>
-          <View ref={loadingTrueRef} style={[styles.Container, styles.LoaderContainer]}>
-            <ActivityIndicator size="large" />
+          <View ref={loaderContainerRef} style={[styles.Container, styles.LoaderContainer]}>
+            <ActivityIndicator ref={loaderRef} size="large" />
           </View>
           <View ref={errorFalseRef}>
             <View style={styles.Header}>
