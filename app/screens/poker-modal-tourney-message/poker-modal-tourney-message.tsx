@@ -5,9 +5,7 @@ import { styles } from './poker-modal-tourney-message.styles'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 
-interface PokerModalTourneyMessageProps {
-  state
-}
+interface PokerModalTourneyMessageProps { }
 
 enum MESSAGE_ID {
  BLINDS_UP = 303,
@@ -17,7 +15,6 @@ enum MESSAGE_ID {
 
 export const PokerModalTourneyMessage = memo(
   forwardRef((props: PokerModalTourneyMessageProps, ref) => {
-    const { state } = props || { }
     const tourneyMessageModalRef = useRef(null)
     const modalContainerRef = useRef<View>(null)
     const crossIconContainerRef = useRef<TouchableOpacity>(null)
@@ -33,7 +30,7 @@ export const PokerModalTourneyMessage = memo(
       clearInterval(hideTimerRef.current)
       clearInterval(intervalRef.current)
 
-      state && state.setState({ showTableMessages: false, gameTableMessagesDetails: { } })
+      // state && state.setState({ showTableMessages: false, gameTableMessagesDetails: { } })
     }).current
 
     const show = useRef((data) => {

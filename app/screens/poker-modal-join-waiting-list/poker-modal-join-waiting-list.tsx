@@ -43,9 +43,6 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
       },
       [opacity],
     )
-    const show = useRef(() => start(true)).current
-
-    const hide = useRef(() => start(false)).current
 
     const setData = useRef(waitingListDetails => {
       const position = waitingListDetails.userPosition + 1
@@ -60,7 +57,14 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
       setChecked(waitingListDetails.joined)
     }).current
 
-    useImperativeHandle(ref, () => ({ show, hide, setData }))
+    const show = useRef((data) => {
+      start(true)
+      setData(data)
+    }).current
+
+    const hide = useRef(() => start(false)).current
+
+    useImperativeHandle(ref, () => ({ show, hide }))
 
     const onJoinWaitListPress = useCallback(() => {
       table.c.joinWaitingList(!isChecked)

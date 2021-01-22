@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, TouchableOpacity, View, Text, Image, InteractionManager } from 'react-native'
+import { Alert, TouchableOpacity, View, Image, InteractionManager } from 'react-native'
 import { createCustomTopTabNavigator } from '../../navigation/custom-top-tab-navigator'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -25,6 +25,7 @@ import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { TableTabs } from './components/table-tabs/table-tabs'
 
 import { images } from '../poker-table-view/poker-table-view.images'
+import { useGameState } from './poker-table-main-state'
 import { ModalsEnabled } from '../poker-table-view/poker-table-view.config'
 
 const Tab = createCustomTopTabNavigator()
@@ -63,12 +64,15 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleOpenStat = useCallback(() => {
-    if (store.PokerTables.activeTable.isTourney) {
+    const activeTableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === store.PokerTables.activeTable)
+    const gameState = useGameState(activeTableIndex)
+
+    if (gameState.state.isTourney) {
       store.PokerTables.setShowMiniTourneyLobby({ isVisible: true })
     } else {
       store.PokerTables.setShowGameStats({ isVisible: true })
     }
-  }, [])
+  }, [store.PokerTables.activeTable])
 
   const handleOpenTable = useCallback(async (table) => {
     requestAnimationFrame(() => {
@@ -218,9 +222,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           />
         )}
       >
-        {store.PokerTables.openTables.map((table, index) => (
+        {store.PokerTables.openTables.map((table, tableIndex) => (
           <Tab.Screen key={table.id} name={table.id}>
-            {() => <PokerTableView table={table} index={index}/>}
+            {() => <PokerTableView table={table} tableIndex={tableIndex}/>}
           </Tab.Screen>
         ))}
       </Tab.Navigator>

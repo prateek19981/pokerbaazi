@@ -21,6 +21,7 @@ import Rit from './assets/rit-icon.svg'
 import Straddle from './assets/straddle-icon.svg'
 
 import { colors, Icon } from '@theme'
+import { translate } from '../../i18n'
 
 const arrFilters = [
   { title: 'Heads Up', key: 'headsUp' },
@@ -61,6 +62,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const handleOnScroll = (event) => {}
 
+  const gameTitle = gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''
+
   const navigateToTableNavigator = (item) => {
     // Go back to HomeCashGames to close model/popup.
     // Otherwise it's it will display over the game table!
@@ -80,7 +83,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             gameType: item.gameType,
             lobbyId: lobbyId.cashGames,
             serverUrl: item.serverUrl,
-            gameId
+            gameId,
+            gameTitle
           }],
 
           // Need to disable navigation animation so that

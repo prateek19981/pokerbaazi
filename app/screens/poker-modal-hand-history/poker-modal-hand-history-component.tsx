@@ -13,12 +13,12 @@ import { HandDetail, HandSummary, CustomisedTabBar, HandDetailProps } from './co
 import LeftArrowIcon from './assets/left-arrow.svg'
 import RightArrowIcon from './assets/right-arrow.svg'
 import { Device } from '@utils'
+import { translate } from '../../i18n'
 
 export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
 
   const store = useStores()
-  const table = store.PokerTables.activeTable
-  const { handHistory = [], smallBlind, bigBlind, gameTitle } = props
+  const { handHistory = [], setHandHistory, smallBlind, bigBlind, gameId } = props
   const handHistoryRef = useRef([])
   const tabsRef = useRef([]).current
   const activeTabIndex = useRef(0)
@@ -97,7 +97,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
       tab.updateHandIndex(currentHandIndex.current)
     })
 
-    table && table.setHandHistory()
+    setHandHistory([])
 
   }
 
@@ -128,7 +128,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
               <View style={styles.StakeContainer} >
                 <TextInput editable={false} style={styles.StakeText}>Stakes </TextInput>
                 <TextInput editable={false} style={styles.IdText}>
-                  ({smallBlind}/{bigBlind} {gameTitle})
+                  ({smallBlind}/{bigBlind} {gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
                 </TextInput>
               </View>
               <View style={styles.IdContainer}>

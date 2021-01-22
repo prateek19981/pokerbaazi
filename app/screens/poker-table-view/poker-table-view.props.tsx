@@ -1,4 +1,6 @@
+import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+
 export interface PokerTableViewProps {
-  table: any
-  index: number
+  table: PokerTableView
+  tableIndex: number
 }

@@ -134,7 +134,7 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
     data.winnerList = null
   }
 
-  return { gameMiniTourney: data }
+  return data
 }
 
 async function getTourneyDetails(this: TableConnector, tourneyId, gameType) {

@@ -9,9 +9,12 @@ function processBurstPopup(this: TableConnector, response: any) {
   }
 
   gameState.showTableNoBalanceMessage = true
-  gameState.timestamp = response.classObj.timestamp
+  gameState.timestamp = null
 
-  this.fireDataEvent('table-show-no-balance-popup', gameState)
+  // this.fireDataEvent('table-show-no-balance-popup', gameState)
+
+  // Show/Hide rejoin
+  this.fireAnimationEvent('table-common-message-show', gameState)
 }
 
 async function showNoBalancePopUp(this: TableConnector, seatId) {

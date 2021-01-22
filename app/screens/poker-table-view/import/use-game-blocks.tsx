@@ -19,7 +19,7 @@ import { DURATION_BLOCKS, BlocksEnabled } from '../poker-table-view.config'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 
-export const useGameBlocks = (table, points) => {
+export const useGameBlocks = (table, gameState, points) => {
 
   const store = useStores()
   const opacity = useRef(new Animated.Value(0)).current
@@ -43,9 +43,9 @@ export const useGameBlocks = (table, points) => {
 
   const onPlayerImagePress = useCallback(seatIdPressed => {
 
-    const seatInfo = table.userSeats.find((user: any) => user.seatId === seatIdPressed)
+    const seatInfo = gameState.state.userSeats.find((user: any) => user.seatId === seatIdPressed)
     if (!seatInfo) {
-      if (!table.userSeated && !table.isTourney) {
+      if (!gameState.state.userSeated && !gameState.state.isTourney) {
         store.PokerTables.setShowBuyIn({ isVisible: true, seatId: seatIdPressed })
       }
     } else {

@@ -17,6 +17,7 @@ import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { PokerModalBuyInComponentProps } from './poker-modal-buy-in.props'
+import { translate } from '../../i18n'
 
 const chips = require('./assets/chips.png')
 const checkboxIcon = require('./assets/checkbox-icon.png')
@@ -25,7 +26,7 @@ const items = [{ name: 'Auto Top-up', isActive: false, }, { name: 'Auto Re-buy',
 
 export const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
-    const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameTitle } = props
+    const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -225,7 +226,7 @@ export const PokerModalBuyInComponent = memo(
                 <Image source={chips} />
                 <Text style={styles.Title}>
                   {`${gameSmallBlind}/${gameBigBlind} `}
-                  ({gameTitle})
+                  ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
                 </Text>
               </View>
             </View>

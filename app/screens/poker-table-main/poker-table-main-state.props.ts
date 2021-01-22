@@ -1,0 +1,342 @@
+
+export interface PokerTableChatHistoryItemModel {
+  seatId: number,
+  avatarId: number,
+  username: string,
+  message: string,
+}
+
+export interface PokerTableHandHistoryPlayerDetails {
+  username: string,
+  winType: string,
+  userPosition: string,
+  userCards: string[],
+  holeCards: string[],
+  cardFlip: boolean,
+  winningAmount: number,
+}
+
+export interface PokerTableHandHistoryUserAction {
+  username: string,
+  userAction: string,
+  userPosition: string,
+  amount: number,
+  time: string
+}
+
+export interface PokerTableHandHistoryRoundDetails {
+  preFlop: PokerTableHandHistoryUserAction[],
+  flop: PokerTableHandHistoryUserAction[],
+  turn: PokerTableHandHistoryUserAction[],
+  river: PokerTableHandHistoryUserAction[]
+}
+
+export interface PokerTableHandHistoryItemModel {
+  handId: number,
+  numberOfPlayers: number,
+  hasRit: boolean,
+  numberOfHoleCards: number,
+  communityCards: string[],
+  communityCardsRIT: string[],
+  playerDetails: PokerTableHandHistoryPlayerDetails[],
+  roundDetails: PokerTableHandHistoryRoundDetails,
+  totalPot: number
+}
+
+export interface PokerTableUserNoteModel {
+  username: string,
+  color: number,
+  notes: string,
+}
+
+export interface PokerTableUserSeatModel {
+  seatId: number,
+  userId: number,
+  avatarId: number,
+  username: string,
+  stake: number, // balance
+  level: string,
+  state: string | null, // caption
+  cards: string[],
+}
+
+export interface PokerTableUserRaiseOption {
+  min: number,
+  max: number,
+}
+
+export interface PokerTableUserTurnOptions {
+  callAmount: number,
+  fold: boolean,
+  check: boolean,
+  raise: PokerTableUserRaiseOption,
+}
+
+export interface PokerTableUserAdvanceTurnOptions {
+  roundMaxBet: number,
+  advanceBet: number,
+}
+
+export interface PokerTableSitOutModel {
+  sitOutAll: boolean,
+  sitOutTourney: boolean,
+  sitOutNextHand: boolean,
+  sitOutNextBB: boolean,
+  sitOutCash: boolean,
+}
+
+export interface PokerTableWaitingListDetailsModel {
+  showCheckbox: boolean,
+  joined: boolean,
+  userPosition: number,
+  usersCount: number,
+}
+
+export interface PokerTableGameChipsDetailsModel {
+  seatId: number,
+  amount: number,
+}
+
+export interface PokerTableProfitLossModel {
+  username: string,
+  userId: number,
+  profit: number,
+  buyIn: number
+}
+
+export interface PokerTableStatsModel {
+  numberOfPlayedHands: number,
+  wonHands: number,
+  profit: number,
+  showDown: number,
+  noShowDown: number,
+  flopSeen: number,
+  flopSeenOnSB: number,
+  flopSeenOnBB: number,
+  flopSeenOther: number,
+  totalBuyin: number,
+}
+
+export interface PokerTablePlayerDetails {
+  rank: number,
+  walletAmount: number,
+  userName: string,
+  bountyAmount: number,
+  status: number,
+}
+
+export interface PokerTableDetails {
+  playerCount: number,
+  status: number,
+  maxStake: number,
+  minStake: number,
+  tourneyId: number,
+  tableId: number,
+  tableName: string,
+}
+
+export interface PokerTablePrizeDetails {
+  label: string,
+  visible: boolean,
+  value: string,
+}
+
+export interface PokerTableStakeDetails {
+  level: number,
+  levelPeriod: number,
+  smallBlind: number,
+  bigBlind: number,
+  ante: number,
+}
+
+export interface PokerTableWinnerDetails {
+  rank: number,
+  playerName: string,
+  winAmount: number,
+}
+
+export interface PokerTableTourneyDetails {
+  prizeAmount: number,
+  reEntries: number,
+  status: number,
+  averageStake: number,
+  smallestStake: number,
+  largestStake: number,
+  lateRegEndTime: number,
+  lateRegAvailable: boolean,
+  nextLevelIn: number,
+  nextLevel: number,
+  tourneyStatus: number,
+  tourneyName: string,
+  currentLevel: string,
+  paidPlayers: number,
+  entrants: number,
+  isBounty: boolean,
+  rank: string,
+  playersEliminated: number,
+  bountyCollected: number,
+}
+
+export interface PokerTableTourneyStakeModel {
+  level: number,
+  levelPeriod: number,
+  smallBlind: number,
+  bigBlind: number,
+  ante: number,
+}
+
+export interface PokerTableMiniTourneyModel {
+  tourneyDetails: PokerTableTourneyDetails,
+  prizeList: PokerTablePrizeDetails[],
+  stakeDetails: PokerTableStakeDetails[],
+  playerEntriesList: PokerTablePlayerDetails[] | null,
+  tableList: PokerTableDetails[] | null,
+  winnerList: PokerTableWinnerDetails[] | null,
+}
+
+export interface PokerTableMessagesModel {
+  id: number,
+  message: string,
+  headerLabel: string,
+  time: number | null, // In secs
+  hideMessage: boolean,
+  isAddOn: boolean | null
+}
+
+export interface PokerTableTourneyWinnerModel {
+  rank: number,
+  amount: number,
+  isBounty: boolean,
+}
+
+export interface PokerTableTourneyBreakModel {
+  isAddOn: boolean,
+  message: string,
+  time: number | null // In secs
+}
+
+export interface PokerTableReBuyDetails {
+  balance: number,
+  reBuyAmount: number,
+  doubleReBuyAmount: number | null,
+  reBuyChips: number | null,
+  isDoubleRebuy: boolean,
+  isAuto: boolean,
+  isReBuyAllowed: boolean,
+  time: number,
+  message: string
+}
+
+export interface PokerTableAddOnDetails {
+  balance: number,
+  addOnAmount: number,
+  isAddOnAllowed: boolean,
+  message: string,
+  addOnChips: number,
+}
+
+export interface PokerTableBountyDetails {
+  earnedBountyAmount: number,
+  eliminatedUsersCount: number,
+  isBounty: boolean,
+}
+
+export interface PokerTableState {
+
+  gameId: number,
+
+  userInGame: boolean,
+
+  userSeated: boolean,
+
+  userSeats: PokerTableUserSeatModel[],
+
+  userSeatId: number | null,
+
+  gameSmallBlind: number | null,
+
+  gameBigBlind: number | null,
+
+  userStake: number | null,
+
+  isSitOut: boolean,
+
+  isFolded: boolean,
+
+  flopState: string | null,
+
+  currentBetAmount: number,
+
+  userNotes: PokerTableUserNoteModel[],
+
+  gameTotalPotAmount: number | null,
+
+  gameNumberOfSeats: number,
+
+  isTourney: boolean,
+
+  isAutoSitout: boolean,
+
+  gameNumberOfCards: number | null,
+
+  gameLevel: number | null, // FIXME: Removed from initResponse in QA
+
+  isAddOnAvailable: null, // FIXME: Removed from TournamentInfoResponse in QA
+
+  gameAntiBankingTime: number | null,
+
+  openCards: string[],
+
+  // Check if we really need this state
+  turnSeatId: number | null,
+
+  sitOutNextHand: null,
+
+  gameReBuyAllowed: boolean,
+
+  gameAutoReBuyAllowed: boolean,
+
+  gameAutoDoubleReBuyAllowed: boolean,
+
+  gameAutoAddOnAllowed: boolean,
+
+  gameOptionAutoDoubleReBuyChecked: boolean,
+
+  gameOptionAutoReBuyChecked: boolean,
+
+  gameOptionAutoAddOnChecked: boolean,
+
+  gameOptionStraddleChecked: boolean,
+
+  gameOptionRitChecked: boolean,
+
+  gameRitAllowed: boolean,
+
+  gameStraddleAllowed: boolean,
+
+  gameTitle: string | null,
+
+  reserveSeatTimer: number | null,
+
+  reservedSeatId: number | null,
+
+  reserveSeatMessage: null,
+
+  isTopUpAllowed: boolean,
+
+  topUpAvailabilityMessage: null,
+
+  topUpMessageStatus: null,
+
+  tourneyId: number | null,
+
+  gameType: number | null,
+
+  gameMinBuyIn: number | null,
+
+  gameMaxBuyIn: number | null,
+
+  chatMessages: PokerTableChatHistoryItemModel[], // FIXME: Maybe need to make it reactive
+
+  gameTourneyStakeDetails: PokerTableStakeDetails[]
+}

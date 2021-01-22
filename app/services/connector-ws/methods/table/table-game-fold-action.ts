@@ -7,7 +7,6 @@ function getUserStatusInfo(this: TableConnector, response: any) {
   const result: any = {
     seatId: null,
     status: 'none',
-    timestamp: 0
   }
 
   result.seatId = this.parseInt(source.tableIndex)
@@ -33,8 +32,8 @@ function processUserFoldAction(this: TableConnector, response: any) {
 
   stopSpinner.timestamp = response.classObj.timestamp
 
-  // Data events
-  this.fireDataEvent('table-player-image-status', userStatus)
+  // Data event
+  this.fireDataEvent('table-player-fold-action', userStatus)
 
   // Animation events
   this.fireAnimationEvent('table-player-image-status', userStatus)

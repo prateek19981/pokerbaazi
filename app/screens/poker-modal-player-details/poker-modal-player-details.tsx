@@ -8,6 +8,7 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { NotesInput } from './poker-modal-player-notes'
 import { PlayerInfo } from './poker-modal-player-info'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 const colorLiterals = [
   colors.palette.yellowE3,
@@ -22,10 +23,13 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const store = useStores()
   const table = store.PokerTables.activeTable
 
+  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
+  const gameState = useGameState(tableIndex)
+
   const { seatId, isVisible } = store.PokerTables.showOpponentModal
-  const { userSeatId, userSeats } = table || { userSeatId: -1, userSeats: [] }
+  const { userSeatId, userSeats } = gameState.state || { userSeatId: -1, userSeats: [] }
   const userInfo = userSeats.find(user => user.seatId === seatId)
-  const { level, avatarId, username } = userInfo || {}
+  const { level, avatarId, username } = userInfo || { }
   const isOpponent = seatId !== userSeatId
 
   const playerInfoModalRef = useRef(null)
@@ -87,11 +91,15 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   const savePlayerNotes = useCallback(async () => {
     if (table) {
-      const data = await table.updatePlayerNotes(
+      const data = await table.c.updatePlayerNotes(
         currentUserName.current,
         playerNote.current,
-        colorLiterals[activeColorIndex.current],
-      )
+        colorLiterals[activeColorIndex.current])
+      // const data = await table.updatePlayerNotes(
+      //   currentUserName.current,
+      //   playerNote.current,
+      //   colorLiterals[activeColorIndex.current],
+      // )
     }
 
     initialPlayerNote.current = playerNote.current
@@ -99,7 +107,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   }, [table])
 
   const getPlayerNote = useCallback(() => {
-    const playerNotes = table && table.userNotes
+    const playerNotes = gameState.state.userNotes
     if (playerNotes && playerNotes.length && username) {
       const playerNote = playerNotes.find(playerNote => playerNote.username === username)
       const { message = '', color = colorLiterals[0] } = playerNote || {}

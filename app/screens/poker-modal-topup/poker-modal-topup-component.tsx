@@ -15,6 +15,7 @@ import React, { forwardRef, FunctionComponent as Component, memo, useImperativeH
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { translate } from '../../i18n'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips.png')
@@ -26,14 +27,14 @@ interface PokerModalTopUpProps {
   onPressTopUp: (arg) => void
   gameBigBlind: number
   gameSmallBlind: number
-  gameTitle: string
+  gameId: number
 }
 
 const activeOpacity = 0.6
 
 export const PokerModalTopupComponent = memo(
   forwardRef((props: PokerModalTopUpProps, ref) => {
-    const { overrideTopUp, onPressTopUp, gameBigBlind, gameSmallBlind, gameTitle } = props
+    const { overrideTopUp, onPressTopUp, gameBigBlind, gameSmallBlind, gameId } = props
 
     const store = useStores()
     const navigation = useNavigation()
@@ -201,7 +202,7 @@ export const PokerModalTopupComponent = memo(
                 <Image source={chips} />
                 <Text style={styles.Title}>
                   {gameSmallBlind}/{gameBigBlind}
-                  ({gameTitle})
+                  ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
                 </Text>
               </View>
             </View>

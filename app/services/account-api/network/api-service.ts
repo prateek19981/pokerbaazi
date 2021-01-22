@@ -74,7 +74,6 @@ class ApiService {
    */
   static getInstance = (firebaseIdToken = null) => {
     if (firebaseIdToken) {
-      console.log(firebaseIdToken)
       const authToken = `Bearer ${firebaseIdToken}`
       ApiService.instance = new ApiService(authToken)
     }

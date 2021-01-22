@@ -27,14 +27,28 @@ function processUserBackAction(this: TableConnector, response: any) {
     gameState.gamePostBlind = this.parseBool(source.autoPostBBButtonClicked)
   }
 
-  gameState.timestamp = response.classObj.timestamp
+  gameState.timestamp = null
 
   // Data event
-  this.fireDataEvent('table-state-update', gameState)
+  this.fireDataEvent('table-player-rejoin-state-update', gameState)
 
   // Animation event
   this.fireAnimationEvent('table-player-image-status', userState)
   this.fireAnimationEvent('table-player-badge-status', userState)
+
+  if (this.parseInt(source.userId) === session.USER_ID) {
+
+    if (!gameState.isSitOut) {
+      this.fireAnimationEvent('table-rejoin-hide', null)
+    }
+
+    // Show/Hide post blinds
+    if (gameState.showPostBlindCheckbox && !this.isTourney) {
+      this.fireAnimationEvent('table-post-blinds-show', gameState)
+    } else {
+      this.fireAnimationEvent('table-post-blinds-hide', gameState)
+    }
+  }
 
 }
 

@@ -54,6 +54,7 @@ export const initialPostFlops = [
 const PokerModalsModel = types.model({
   seatId: -1,
   isVisible: false,
+  autoOpen: false
 })
 
 const PokerTableSettingsModel = types.model({
@@ -332,11 +333,14 @@ const pokerTableModalActions = self => ({
 
   setShowBuyIn: (value) => {
     self.showBuyIn.isVisible = value.isVisible
+    self.showBuyIn.autoOpen = !!value.autoOpen
+
     if (value.isVisible) { self.showBuyIn.seatId = value.seatId }
-    if (self.activeTable) {
-      self.activeTable.reserveSeatMessage = ''
-      self.activeTable.reserveSeatTimer = 0
-    }
+
+    // if (self.activeTable) {
+    //   self.activeTable.reserveSeatMessage = ''
+    //   self.activeTable.reserveSeatTimer = 0
+    // }
   },
 
   setShowGameStats: (value) => { self.showGameStats.isVisible = !!value },

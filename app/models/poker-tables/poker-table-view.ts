@@ -3,9 +3,7 @@ import { TableConnector } from '@services'
 import { RootStore } from '@models'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { translate } from '../../i18n'
 import EventEmitter from "events"
-import { getEventExpiry } from '../../screens/poker-table-view/poker-table-view.config'
 import { EventQueueManager } from './event-queue-manager'
 
 const EVENT_EXEC_TIMEOUT = 5000
@@ -22,249 +20,6 @@ const PokerTableEventModel = types.model({
   event: types.string,
   params: types.frozen(),
   timestamp: types.integer,
-})
-
-const PokerTableChatHistoryItemModel = types.model({
-  seatId: types.integer,
-  avatarId: types.number,
-  username: types.string,
-  message: types.string,
-  timestamp: types.integer,
-})
-
-const PokerTableHandHistoryPlayerDetails = types.model({
-  username: types.string,
-  winningAmount: types.integer,
-  winType: types.string,
-  cardFlip: types.boolean,
-  userCards: types.array(types.string),
-  userPosition: types.string,
-  holeCards: types.array(types.string),
-})
-
-const PokerTableHandHistoryUserAction = types.model({
-  username: types.string,
-  userAction: types.string,
-  userPosition: types.string,
-  amount: types.integer,
-  time: types.string
-})
-
-const PokerTableHandHistoryRoundDetails = types.model({
-  preFlop: types.array(PokerTableHandHistoryUserAction),
-  flop: types.array(PokerTableHandHistoryUserAction),
-  turn: types.array(PokerTableHandHistoryUserAction),
-  river: types.array(PokerTableHandHistoryUserAction)
-})
-
-const PokerTableHandHistoryItemModel = types.model({
-  handId: types.integer,
-  numberOfPlayers: types.integer,
-  hasRit: types.boolean,
-  numberOfHoleCards: types.integer,
-  communityCards: types.array(types.string),
-  communityCardsRIT: types.array(types.string),
-  playerDetails: types.array(PokerTableHandHistoryPlayerDetails),
-  roundDetails: PokerTableHandHistoryRoundDetails,
-  totalPot: types.integer
-})
-
-const PokerTableUserNoteModel = types.model({
-  username: types.string,
-  color: types.integer,
-  notes: types.string,
-})
-
-const PokerTableUserSeatModel = types.model({
-  seatId: types.integer,
-  userId: types.number,
-  avatarId: types.number,
-  username: types.string,
-  stake: types.number, // balance
-  level: types.string,
-  state: types.maybeNull(types.string), // caption
-  cards: types.array(types.string),
-})
-
-const PokerTableUserRaiseOption = types.model({
-  min: types.number,
-  max: types.number,
-})
-
-const PokerTableUserTurnOptions = types.model({
-  callAmount: types.number,
-  fold: types.boolean,
-  check: types.boolean,
-  raise: PokerTableUserRaiseOption,
-})
-
-const PokerTableUserAdvanceTurnOptions = types.model({
-  roundMaxBet: types.number,
-  advanceBet: types.number,
-})
-
-const PokerTableSitOutModel = types.model({
-  sitOutAll: types.boolean,
-  sitOutTourney: types.boolean,
-  sitOutNextHand: types.boolean,
-  sitOutNextBB: types.boolean,
-  sitOutCash: types.boolean,
-})
-
-const PokerTableWaitingListDetailsModel = types.model({
-  showCheckbox: types.boolean,
-  joined: types.boolean,
-  userPosition: types.integer,
-  usersCount: types.integer,
-})
-
-const PokerTableGameChipsDetailsModel = types.model({
-  seatId: types.integer,
-  amount: types.integer,
-})
-
-const PokerTableProfitLossModel = types.model({
-  username: types.string,
-  userId: types.number,
-  profit: types.number,
-  buyIn: types.number
-})
-
-const PokerTableStatsModel = types.model({
-  numberOfPlayedHands: types.number,
-  wonHands: types.number,
-  profit: types.number,
-  showDown: types.number,
-  noShowDown: types.number,
-  flopSeen: types.number,
-  flopSeenOnSB: types.number,
-  flopSeenOnBB: types.number,
-  flopSeenOther: types.number,
-  totalBuyin: types.number,
-})
-
-const PokerTablePlayerDetails = types.model({
-  rank: types.number,
-  walletAmount: types.number,
-  userName: types.string,
-  bountyAmount: types.number,
-  status: types.number,
-})
-
-const PokerTableDetails = types.model({
-  playerCount: types.number,
-  status: types.number,
-  maxStake: types.number,
-  minStake: types.number,
-  tourneyId: types.number,
-  tableId: types.number,
-  tableName: types.string,
-})
-
-const PokerTablePrizeDetails = types.model({
-  label: types.string,
-  visible: types.boolean,
-  value: types.string,
-})
-
-const PokerTableStakeDetails = types.model({
-  level: types.number,
-  levelPeriod: types.number,
-  smallBlind: types.number,
-  bigBlind: types.number,
-  ante: types.number,
-})
-
-const PokerTableWinnerDetails = types.model({
-  rank: types.number,
-  playerName: types.string,
-  winAmount: types.number,
-})
-
-const PokerTableTourneyDetails = types.model({
-  prizeAmount: types.number,
-  reEntries: types.number,
-  status: types.number,
-  averageStake: types.number,
-  smallestStake: types.number,
-  largestStake: types.number,
-  lateRegEndTime: types.number,
-  lateRegAvailable: types.boolean,
-  nextLevelIn: types.number,
-  nextLevel: types.number,
-  tourneyStatus: types.number,
-  tourneyName: types.string,
-  currentLevel: types.string,
-  paidPlayers: types.number,
-  entrants: types.number,
-  isBounty: types.boolean,
-  rank: types.string,
-  playersEliminated: types.number,
-  bountyCollected: types.number,
-})
-
-const PokerTableTourneyStakeModel = types.model({
-  level: types.number,
-  levelPeriod: types.number,
-  smallBlind: types.number,
-  bigBlind: types.number,
-  ante: types.number,
-})
-
-const PokerTableMiniTourneyModel = types.model({
-  tourneyDetails: PokerTableTourneyDetails,
-  prizeList: types.array(PokerTablePrizeDetails),
-  stakeDetails: types.array(PokerTableStakeDetails),
-  playerEntriesList: types.maybeNull(types.array(PokerTablePlayerDetails)),
-  tableList: types.maybeNull(types.array(PokerTableDetails)),
-  winnerList: types.maybeNull(types.array(PokerTableWinnerDetails)),
-})
-
-const PokerTableMessagesModel = types.model({
-  id: types.number,
-  message: types.string,
-  headerLabel: types.string,
-  time: types.maybeNull(types.number), // In secs
-  hideMessage: types.boolean,
-  isAddOn: types.maybe(types.boolean)
-})
-
-const PokerTableTourneyWinnerModel = types.model({
-  rank: types.number,
-  amount: types.number,
-  isBounty: types.boolean,
-})
-
-const PokerTableTourneyBreakModel = types.model({
-  isAddOn: types.boolean,
-  message: types.string,
-  time: types.maybeNull(types.number) // In secs
-})
-
-const PokerTableReBuyDetails = types.model({
-  balance: types.number,
-  reBuyAmount: types.number,
-  doubleReBuyAmount: types.maybe(types.number),
-  reBuyChips: types.maybe(types.number),
-  isDoubleRebuy: types.boolean,
-  isAuto: types.boolean,
-  isReBuyAllowed: types.boolean,
-  time: types.number,
-  message: types.string
-})
-
-const PokerTableAddOnDetails = types.model({
-  balance: types.number,
-  addOnAmount: types.number,
-  isAddOnAllowed: types.boolean,
-  message: types.string,
-  addOnChips: types.number,
-})
-
-const PokerTableBountyDetails = types.model({
-  earnedBountyAmount: types.number,
-  eliminatedUsersCount: types.number,
-  isBounty: types.boolean,
 })
 
 const pokerTableProps = {
@@ -300,131 +55,17 @@ const pokerTableGameState = (self) => ({
   /** @param eventQueueManager: {EventQueueManager} */
   eventQueueManager: new EventQueueManager(self.roomId),
 
-  // Table state (constants)
-
-  /** @param gameMinBuyIn: {types.number} */
-  gameMinBuyIn: 0,
-
-  /** @param gameMaxBuyIn: {types.number} */
-  gameMaxBuyIn: 0,
-
-  /** @param gameAntiBankingTime: {types.number} */
-  gameAntiBankingTime: 0,
-
-  /** @param gameBigBlind: {types.number} */
-  gameBigBlind: 0,
-
-  /** @param gameSmallBlind: {types.number} */
-  gameSmallBlind: 0,
-
-  // Table options (constants)
-
-  /** @param gameOptionRitChecked: {types.boolean} */
-  gameOptionRitChecked: false,
-
-  /** @param gameOptionStraddleChecked: {types.boolean} */
-  gameOptionStraddleChecked: false,
-
-  /** @param gameOptionAutoReBuyChecked: {types.boolean} */
-  gameOptionAutoReBuyChecked: false,
-
-  /** @param gameOptionAutoDoubleReBuyChecked: {types.boolean} */
-  gameOptionAutoDoubleReBuyChecked: false,
-
-  /** @param gameOptionAutoAddOnChecked: {types.boolean} */
-  gameOptionAutoAddOnChecked: false,
-
-  // Table UI flags / info
-
-  /** @param gameRitAllowed: {types.boolean} */
-  gameRitAllowed: false,
-
-  /** @param gameStraddleAllowed: {types.boolean} */
-  gameStraddleAllowed: false,
-
-  /** @param gameReBuyAllowed: {types.boolean} */
-  gameReBuyAllowed: false,
-
-  /** @param gameAutoReBuyAllowed: {types.boolean} */
-  gameAutoReBuyAllowed: false,
-
-  /** @param gameAutoDoubleReBuyAllowed: {types.boolean} */
-  gameAutoDoubleReBuyAllowed: false,
-
-  /** @param gameAutoAddOnAllowed: {types.boolean} */
-  gameAutoAddOnAllowed: false,
-
-  /** @param sitOutOptions: {PokerTableSitOutModel} */
-  sitOutOptions: {},
-
-  /** @param chatHistory: {PokerTableChatHistoryItemModel[]} */
-  chatHistory: [],
-
-  /** @param handHistory: {PokerTableHandHistoryItemModel[]} */
-  handHistory: [],
-
-  /** @param userSeats: {PokerTableUserSeatModel[]} */
-  userSeats: [],
-
-  /** @param userProfitLossList: {PokerTableProfitLossModel} */
-  userProfitLossList: [],
-
-  /** @param gameStats: {PokerTableStatsModel} */
-  gameStats: {},
-
-  /** @param gameMiniTourney: {PokerTableMiniTourneyModel} */
-  gameMiniTourney: {},
-
-  /** @param gameTourneyStakeDetails: {PokerTableTourneyStakeModel} */
-  gameTourneyStakeDetails: [],
-
-  /** @param userInGame: {types.boolean} */
-  userInGame: null,
-
-  /** @param userSeated: {types.boolean} */
-  userSeated: false,
-
-  /** @param userSeatId: {types.integer} */
-  userSeatId: null,
-
-  /** @param turnSeatId: {types.integer} */
-  turnSeatId: null,
-
-  /** @param userStake: {types.number} */
-  userStake: 0,
-
-  /** @param reserveSeatMessage: {types.string} */
-  reserveSeatMessage: '',
-
-  /** @param reservedSeatId: {types.number} */
-  reservedSeatId: null,
-
-  /** @param reserveTimer: {types.number} */
-  reserveSeatTimer: 0,
-
-  /** @param topUpAvailabilityMessage: {types.string} */
-  topUpAvailabilityMessage: '',
-
-  /** @param isTopUpAllowed: {types.boolean} */
-  isTopUpAllowed: false,
-
-  /** @param isTopUpPending: {types.boolean} */
-  isTopUpPending: false,
-
-  /** @param isTopUpSuccess: {types.boolean} */
-  isTopUpSuccess: false,
-
-  /** @param isAddOnAvailable: {types.boolean} */
-  isAddOnAvailable: false, // FIXME: Remove this param once it is added to required response by BE
-
-  /** @param gameLevel: {types.number} */
-  gameLevel: null, // FIXME: Remove this param once it is added to required response by BE
-
   /** @param exitInProgress: {types.boolean} */
   exitInProgress: false,
 
   /** @param isReplacingTable: {types.boolean} */
-  isReplacingTable: false
+  isReplacingTable: false,
+  //
+  /** @param userCards: {types.string[]} */
+  userCards: [],
+
+  /** @param userTabTimer: {types.boolean} */
+  userTabTimer: false
 
 })
 
@@ -495,6 +136,7 @@ const pokerTableModelHooks = (self) => ({
     })
 
   }),
+
   connect: flow(function*() {
     try {
       yield self.connector.connect()
@@ -531,12 +173,12 @@ const pokerTableModelHooks = (self) => ({
 
     // Tell server player is leaving, but only
     // if player is sitting at the game table.
-    if (self.userSeated || self.userInGame) {
-      // Note that table quit request is returning a corrupt JSON,
-      // so we need to wrap this into a try/catch. Issue has been
-      // reported to the backend team.
-      try { yield self.c.quit() } catch (err) {}
-    }
+    // if (self.userSeated || self.userInGame) {
+    // Note that table quit request is returning a corrupt JSON,
+    // so we need to wrap this into a try/catch. Issue has been
+    // reported to the backend team.
+    try { yield self.c.quit() } catch (err) { }
+    // }
 
   }),
 
@@ -544,19 +186,6 @@ const pokerTableModelHooks = (self) => ({
     delete self.connector
     destroy(self)
   }),
-
-})
-
-const pokerTableEventQueue = (self) => ({
-
-  updateModel: (params) => {
-
-    if (params) {
-      Object.keys(params).forEach(key => {
-        self[key] = params[key]
-      })
-    }
-  }
 
 })
 
@@ -602,149 +231,12 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.isReplacingTable) self.isReplacingTable = value
   },
 
-  toggleRit: () => {
-    self.gameOptionRitChecked = !self.gameOptionRitChecked
-    self.c.setRit(self.gameOptionRitChecked)
+  getTableTabCards(cards: string[]) {
+    self.userCards = cards
   },
 
-  toggleStraddle: () => {
-    self.gameOptionStraddleChecked = !self.gameOptionStraddleChecked
-    self.c.setStraddle(self.gameOptionStraddleChecked)
-  },
-
-  setUserSeats: (seats: any[]) => {
-    self.userSeats = seats
-  },
-
-  addUserSeat: (seat) => {
-    self.userSeats.push(seat)
-  },
-
-  removeUserSeat: (seatId: number) => {
-    const userPosition = self.userSeats.findIndex(user => user.seatId === seatId)
-    userPosition >= 0 && self.userSeats.splice(userPosition, 1)
-  },
-
-  setUserChips: (userIndex: number, balance: number) => {
-    self.userSeats[userIndex].stake = balance
-  },
-
-  setChatHistory: (chatMessage) => {
-    self.chatHistory = [...self.chatHistory, chatMessage]
-  }
-
-})
-
-const pokerTableUpdateModal = (self) => ({
-
-  getUserTopUpAvailability: flow(function*(seatId: number, override: number) {
-    const data = yield self.c.getUserTopUpAvailability(seatId, override)
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-    return data
-  }),
-
-  getGameHandHistory: flow(function*() {
-    const data = yield self.c.getGameHandHistory()
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-    return data
-  }),
-
-  getProfitLossDetails: flow(function*() {
-    const data = yield self.c.getProfitLossDetails()
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-    return data
-  }),
-
-  updatePlayerNotes: flow(function*(username: string, note: string, color: string) {
-    const data = yield self.c.updatePlayerNotes(username, note, color)
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-    return data
-  }),
-
-  getUserStatistics: flow(function*() {
-    const data = yield self.c.getUserStatistics()
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-  }),
-
-  getMiniTourneyDetails: flow(function*() {
-    const data = yield self.c.getTourneyDetails(self.tourneyId, self.gameType)
-    Object.keys(data).forEach(key => { self[key] = data[key] })
-  }),
-
-  getUserAddOnAvailability: flow(function*() {
-    yield self.c.getUserAddOnAvailability(self.userSeatId)
-  }),
-
-  topUpUserChips: flow(function*(topUpAmount: number) {
-    self.isTopUpSuccess = false
-    self.isTopUpPending = true
-    yield self.c.topUpUserChips(topUpAmount)
-  }),
-
-  sendChatMessage: flow(function*(msg: string) {
-    yield self.c.sendChatMessage(msg)
-  }),
-
-  joinGame: flow(function*(seatId: number, buyInAmount: number, extraParam: any) {
-    yield self.c.joinGame(seatId, buyInAmount, extraParam)
-  }),
-
-  spectateTourneyTable: flow(function*(roomId: number, gameType: number) {
-    const data = yield self.c.spectateTourneyTable(roomId, gameType)
-    if (data && data.maxPlayers <= 8) {
-      return data
-    } else {
-      console.warn('Current app does not support 9-player tables!')
-    }
-  }),
-
-  // reJoinTable: flow(function*() {
-  //   if (self.isAutoSitout) {
-  //     yield self.c.showNoBalancePopUp(self.userSeatId)
-  //   } else {
-  //     yield self.c.userSitOut(false, 1)
-  //   }
-  // }),
-
-  postBlind: flow(function*(gamePostBlind: boolean) {
-    yield self.c.setWaitForBigBlindState(gamePostBlind, self.userSeatId)
-    yield self.c.setWaitForBigBlindTurn(gamePostBlind)
-  }),
-
-  reBuyChips: flow(function*() {
-    yield self.c.reBuyChips()
-  }),
-
-  autoReBuyChips: flow(function*(isDoubleReBuy: boolean, isFinalReBuy: boolean, isLeaveTourney: boolean) {
-    yield self.c.autoReBuyUserChips(isDoubleReBuy, isFinalReBuy, isLeaveTourney)
-  }),
-
-  addOnChips: flow(function*() {
-    yield self.c.addOnChips()
-  }),
-
-  setAutoReBuy: flow(function*(value: number, isDoubleReBuy: boolean) {
-    if (isDoubleReBuy) self.gameOptionAutoDoubleReBuyChecked = !self.gameOptionAutoDoubleReBuyChecked
-    else self.gameOptionAutoReBuyChecked = !self.gameOptionAutoReBuyChecked
-
-    yield self.c.setAutoRebuy(value, isDoubleReBuy)
-  }),
-
-  setAutoAddOn: flow(function*(value: number) {
-    self.gameOptionAutoAddOnChecked = !self.gameOptionAutoAddOnChecked
-    yield self.c.setAutoAddOn(value)
-  }),
-
-  setReserveSeatMessage: (value: string) => {
-    if (value !== self.reserveSeatMessage) self.reserveSeatMessage = value
-  },
-
-  setHandHistory: () => {
-    self.handHistory = []
-  },
-
-  setTopUpSucess: (value: boolean) => {
-    if (value !== self.isTopUpSuccess) self.isTopUpSuccess = value
+  getTableTabTimer(value: boolean) {
+    self.userTabTimer = value
   },
 
 })
@@ -807,26 +299,10 @@ const pokerTableViews = (self) => ({
       self.rootStore.PokerTables.isVibrationSelected // Should ONLY vibrate if vibration is selected in settings modal
   },
 
-  get tableTabCards() {
-    const userCards = self.userSeats.find(user => user.seatId === self.userSeatId)?.cards || []
-    return self.userInGame && userCards.length ? userCards : null
-  },
-
-  get tableTabTimer() {
-    return self.userInGame ? self.userSeatId === self.turnSeatId : null
-  },
-
-  get gameTitle() {
-    return self.gameId ? translate(`gameVariants.variant-${self.gameId}`).toUpperCase() : ''
-  },
-
-  get isTourney() {
-    return self.lobbyId !== 1
-  },
-
   get isEventQueueEnabled() {
     return self.rootStore.PokerTables.isEventQueueEnabled
-  }
+  },
+
 })
 
 export const PokerTableViewModel = types
@@ -838,9 +314,7 @@ export const PokerTableViewModel = types
   .volatile(pokerTableInitState)
   .volatile(pokerTableGameState)
   .actions(pokerTableModelHooks)
-  .actions(pokerTableEventQueue)
   .actions(pokerTableSetActions)
-  .actions(pokerTableUpdateModal)
   .views(pokerTableViews)
 
 export interface PokerTableView extends Instance<typeof PokerTableViewModel> {}

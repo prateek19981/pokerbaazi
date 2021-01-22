@@ -30,6 +30,7 @@ import { IconCard, Loader } from '@components'
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { between } from 'react-native-redash'
+import { translate } from '../../../../i18n'
 
 const tableTabsButtonNormal = require('./assets/table-switch-normal.png')
 const tableTabsButtonActive = require('./assets/table-switch-active.png')
@@ -393,8 +394,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
       {tabsInfo.map((tabInfo, index: number) => {
         const range = tabsInfo.map((_, i) => i)
         const table = index < openTables.length && openTables[index]
-        const gameTitle = table?.gameTitle || `Table-${index + 1}`
-
+        const gameTitle = table?.gameId ? translate(`gameVariants.variant-${table.gameId}`).toUpperCase() : `Table-${index + 1}`
         return (
           <Reanimated.View
             key={`tab-${index}`}

@@ -14,6 +14,7 @@ function chatMessageInfo(this: TableConnector, response: any) {
 
 function processChatMessages(this: TableConnector, response: any) {
   const result = { chatMessage: { }, timestamp: 0 }
+
   const chatMessage = chatMessageInfo.call(this, response)
 
   result.chatMessage = chatMessage
@@ -24,9 +25,11 @@ function processChatMessages(this: TableConnector, response: any) {
   if (this.parseBool(response.classObj.chatBubble)) {
     this.fireAnimationEvent('table-chat-bubble-show', result)
   }
+
+  return result
 }
 
-async function sendChatMessage(this: TableConnector, message) {
+async function sendChatMessage(this: TableConnector, message: string) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -41,6 +44,8 @@ async function sendChatMessage(this: TableConnector, message) {
       processMethod: processChatMessages
     }]
   )
+
+  return response.ChatMessageResponse
 }
 
 export default {
