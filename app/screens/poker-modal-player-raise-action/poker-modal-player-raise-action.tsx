@@ -143,7 +143,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
     console.log('raiseValue: ', raiseValue, gameState.state?.gameBigBlind, store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind))
 
-
     return (
       <SwipeModal
         ref={raiseActionRef}
