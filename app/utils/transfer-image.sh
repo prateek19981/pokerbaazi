@@ -1,4 +1,4 @@
-imagePaths=(
+sourceImagePaths=(
   '../components/lottie-view/stub.png'
   '../components/check-button-glow/assets/button-glow.png'
   '../components/check-button-glow/assets/button-no-glow.png'
@@ -440,44 +440,63 @@ imagePaths=(
   '../screens/poker-table-view/blocks/block-dealer/assets/dealer/dealer-button.png'
 )
 
-echo "Transfering images to android drawables"
-echo "Creating android drawable directories"
-androidDrawableDir=(
+echo "Transfering images to android and iOS resources"
+echo "Creating android and iOS resources directories"
+
+targetDirs=(
   '../../android/app/src/main/res/drawable'
   '../../android/app/src/main/res/drawable-xhdpi'
   '../../android/app/src/main/res/drawable-xxxhdpi'
+  '../../ios/NewPokerBase/Images.xcassets'
 )
 
-for androidPath in "${androidDrawableDir[@]}" ; do
-  [ ! -d "$androidPath" ] && mkdir "$androidPath"
+for targetDir in "${targetDirs[@]}" ; do
+  [ ! -d "$targetDir" ] && mkdir "$targetDir"
 done
-echo "Android drawable directories created"
+echo "Android and iOS drawable directories created"
 
-echo "Stating image transfer process."
-for path in "${imagePaths[@]}" ; do
+echo "Starting image transfer process."
+for path in "${sourceImagePaths[@]}" ; do
+
   if test -f "$path"; then
-    fileName=$(basename "$path")
-    directoryPath=$(dirname "$path")
-    IFS="." read -r -a fileNameArr <<< "$fileName"
 
+    directoryPath=$(dirname "$path")
+    fileName=$(basename "$path")
+
+    IFS="." read -r -a fileNameArr <<< "$fileName"
     name=${fileNameArr[0]}
     extension=${fileNameArr[1]}
 
-    lowercasename=image_$(tr "[:upper:]-" "[:lower:]_" <<< "$name")."$extension"
-    cp -R "$path" "${androidDrawableDir[0]}/$lowercasename"
+    lowerCaseName=image_$(tr "[:upper:]-" "[:lower:]_" <<< "$name")
+    iosImagePath="${targetDirs[3]}/${lowerCaseName}.imageset"
+
+    [ ! -d "${iosImagePath}" ] && mkdir "$iosImagePath"
+    iosContent='{"images":[{"filename":"'$lowerCaseName.$extension'","idiom":"universal","scale":"1x"}'
+    cp -R "$path" "${targetDirs[0]}/$lowerCaseName.$extension"
+    cp -R "$path" "${iosImagePath}/$lowerCaseName.$extension"
     echo "File Transfered - $name"
 
     file2x="$directoryPath/$name@2x.$extension"
     if test -f "$file2x"; then
-      cp -R "$file2x" "${androidDrawableDir[1]}/$lowercasename"
+      cp -R "$file2x" "${targetDirs[1]}/$lowerCaseName.$extension"
+      cp -R "$path" "${iosImagePath}/$lowerCaseName@2x.${extension}"
+
       echo "File Transfered - $name@2x"
+      iosContent=$iosContent',{"filename":"'$lowerCaseName'@2x.'$extension'","idiom":"universal","scale":"2x"}'
     fi
+
 
     file3x="$directoryPath/$name@3x.$extension"
     if test -f "$file3x"; then
-      cp -R "$file3x" "${androidDrawableDir[2]}/$lowercasename"
+      cp -R "$file3x" "${targetDirs[2]}/$lowerCaseName.$extension"
+      cp -R "$path" "${iosImagePath}/$lowerCaseName@3x.${extension}"
+
       echo "File Transfered - $name@3x"
+      iosContent=$iosContent',{"filename":"'$lowerCaseName'@3x.'$extension'","idiom":"universal","scale":"3x"}'
     fi
+
+    iosContent=$iosContent']}'
+    echo "$iosContent" > "$iosImagePath"/Contents.json
   fi
 done
 echo "Image transfer process completed."
