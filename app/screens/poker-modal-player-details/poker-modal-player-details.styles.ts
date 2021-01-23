@@ -1,5 +1,6 @@
 import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Wrapper: {
@@ -88,6 +89,23 @@ export const styles = StyleSheet.create({
   StatisticContainer: {
     height: 186,
   } as ViewStyle,
+
+  OverlapedProgressView: {
+    position: 'absolute',
+    top: 1
+  } as ViewStyle,
+
+  CenteredAligned: {
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  NoStasticsText: {
+    color: colors.palette.grey9A,
+    lineHeight: 16,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+  } as TextStyle,
 
   NotesHeader: {
     height: 30,
@@ -305,6 +323,15 @@ export const styles = StyleSheet.create({
     height: 40,
     justifyContent: 'space-between',
     flexDirection: 'row',
+  } as ViewStyle,
+
+  ShowDownProgressContainer: {
+    position: 'absolute',
+    top: 0,
+    width: Device.horizontalScale(270),
+    height: 40,
+    justifyContent: 'space-between',
+    flexDirection: 'row'
   } as ViewStyle,
 
   NotesInput: {

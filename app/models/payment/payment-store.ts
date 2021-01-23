@@ -258,8 +258,7 @@ const PaymentStore = types
         'amount': self.amount,
         'code': self.appliedDepositCode,
         'gateway_code': self.selectedPaymentMode,
-        'payment_method': self.selectedPaymentMethod,
-        'save_payment_details': true,
+        'payment_method': self.selectedPaymentMethod
       }
       switch (self.selectedPaymentMethod) {
         case 'card': {
@@ -270,6 +269,7 @@ const PaymentStore = types
             paymentMethodPayloads['expiry_month'] = expiryMonth
             paymentMethodPayloads['expiry_year'] = expiryYear
             paymentMethodPayloads['cvv'] = self.selectedCardCvv
+            paymentMethodPayloads['save_payment_details'] = true
           } else {
             paymentMethodPayloads['payment_option_id'] = self.selectedPaymentMethodId
             paymentMethodPayloads['cvv'] = self.selectedCardCvv

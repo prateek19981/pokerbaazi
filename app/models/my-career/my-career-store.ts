@@ -25,7 +25,8 @@ const myCareerStore = types
     dialogs: types.map(DialogModel)
   })
   .volatile(() => ({
-    isStatsLoading: {}
+    isStatsLoading: {},
+    noStatisticFound: false
   }))
   .actions((self) => {
 
@@ -54,9 +55,11 @@ const myCareerStore = types
         if (percentValue) {
           setValuesOfPercentage(gameType, msg.percentValue)
         }
+        self.noStatisticFound = false
         self.isStatsLoading = { ...self.isStatsLoading, [screenId]: false }
       } catch (error) {
         setValuesOfPercentage(gameType, defaultStatsPercentage)
+        self.noStatisticFound = [121, 103].includes(error.code)
         if (error.code === 121) {
           showDialog(screenId, DialogStateEnum.NONE, 'accountApi.noCareerStatisticsFoundHeader', 'accountApi.noCareerStatisticsFoundMessage')
         } else {
