@@ -18,9 +18,9 @@ import { config, activateConfig } from '@config'
 import {
   Device,
   Storage,
-  initImages,
   initSounds,
-  initVideo,
+  // initImages,
+  // initVideo,
   setRootNavigation,
   useBackButtonHandler,
   RootNavigation,
@@ -61,8 +61,8 @@ const App: React.FunctionComponent = observer(() => {
       initFonts(),
       initIcons(),
       initSounds(),
-      initImages(),
-      initVideo(),
+      // initImages(),
+      // initVideo(),
     ])
 
     rootTheme = rootThemeRef.current = await initTheme()
