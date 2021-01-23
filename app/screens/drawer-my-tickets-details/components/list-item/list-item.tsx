@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { memo, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Image, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
 import moment from 'moment'
 

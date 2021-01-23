@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useMemo, useState } from 'react'
 import {
-  Image, InteractionManager,
+  InteractionManager,
   Keyboard,
   ScrollView,
   Text,

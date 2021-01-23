@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Animated, Image, Text } from 'react-native'
+import { Animated, Text } from 'react-native'
 import * as SplashScreen from 'expo-splash-screen'
 import { timing } from '@theme'
 import isFunction from 'lodash/isFunction'

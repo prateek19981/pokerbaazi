@@ -1,7 +1,6 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import {
   ActivityIndicator,
-  Image,
   Keyboard,
   Text,
   TextInput,
@@ -18,7 +17,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { PokerModalBuyInComponentProps } from './poker-modal-buy-in.props'
 import { translate } from '../../i18n'
-import { CustomImage } from '../../components/custom-image/custom-image'
+import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
 const chips = require('./assets/chips.png')
 const checkboxIcon = require('./assets/checkbox-icon.png')
@@ -59,7 +58,7 @@ export const PokerModalBuyInComponent = memo(
     const maxBuyInText = useRef<TextInput>(null)
 
     const cardViewRef = useRef<Array<TouchableOpacity>>([]).current
-    const checkBoxRef = useRef<Array<Image>>([]).current
+    const checkBoxRef = useRef<Array<CustomImageRef>>([]).current
 
     const setCountDown = useRef(value => {
       countDownRef.current && countDownRef.current.setNativeProps({ text: `${value}` })

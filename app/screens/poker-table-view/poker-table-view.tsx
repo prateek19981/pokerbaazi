@@ -14,7 +14,7 @@ import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
-import { CustomImage } from '../../components/custom-image/custom-image'
+import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -32,8 +32,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const events = useGameEvents(table, points, blocks, modals, tableIndex)
   const tests = useGameTests(table, points, modals)
 
-  const deskRef = useRef<Image>(null)
-  const backgroundRef = useRef<Image>(null)
+  const deskRef = useRef<CustomImageRef>(null)
+  const backgroundRef = useRef<CustomImageRef>(null)
 
   const handleHandHistory = useCallback(() => {
     store.PokerTables.setShowHandHistory(true)

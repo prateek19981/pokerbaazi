@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { TouchableOpacity, View, Image, Text } from 'react-native'
+import { TouchableOpacity, View, Text } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'

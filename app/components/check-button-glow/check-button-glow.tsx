@@ -1,5 +1,5 @@
 import React, { memo, useRef } from 'react'
-import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
+import { ImageBackground, Text, TouchableOpacity, View } from 'react-native'
 import { CheckButtonGlowProps } from './check-button-glow.props'
 import { styles } from './check-button-glow.styles'
 import { colors, Icon } from '@theme'

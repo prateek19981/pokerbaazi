@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View, Text, Switch, Image } from 'react-native'
+import { View, Text, Switch } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { Icon, colors } from '@theme'

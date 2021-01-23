@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { FlatList, Image, Keyboard, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Keyboard, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './offer.styles'

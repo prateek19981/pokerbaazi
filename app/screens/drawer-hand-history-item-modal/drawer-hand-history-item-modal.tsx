@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import { Image, Text, TouchableOpacity, Vibration, View } from 'react-native'
+import { Text, TouchableOpacity, Vibration, View } from 'react-native'
 import { CardView, OverlapCardHolder, ScreenHeader, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'

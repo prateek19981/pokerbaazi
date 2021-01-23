@@ -4,7 +4,11 @@ import { Image, View, Text } from 'react-native'
 import { Device } from '@utils'
 import FastImage from 'react-native-fast-image'
 
-export const CustomImage = forwardRef(({ source, style, ...p }: any, ref: ForwardedRef<any>) => {
+export interface CustomImageRef {
+  setNativeProps?: Function
+}
+
+export const CustomImage = forwardRef(({ source, style, ...p }: any, ref: ForwardedRef<CustomImage>) => {
 
   const imageRef = useRef(null)
 

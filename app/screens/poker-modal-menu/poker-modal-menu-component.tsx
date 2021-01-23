@@ -11,7 +11,7 @@ import { IconAvatar } from '../../components'
 import { Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
-import { CustomImage } from '../../components/custom-image/custom-image'
+import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
@@ -30,9 +30,9 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
   const gameState = useGameState(tableIndex)
 
-  const sitOutImageRef = useRef<Image>(null)
-  const straddleImageRef = useRef<Image>(null)
-  const ritImageRef = useRef<Image>(null)
+  const sitOutImageRef = useRef<CustomImageRef>(null)
+  const straddleImageRef = useRef<CustomImageRef>(null)
+  const ritImageRef = useRef<CustomImageRef>(null)
 
   const tourneyOptionRef = useRef<Array<{view: TouchableOpacity, image: Image}>>([1, 2, 3].map(ele => ({
     view: null,
@@ -327,7 +327,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
                   <Text style={styles.MenuItemText}>{item.name}</Text>
                 </View>
                 <View style={styles.LeftRowContainer}>
-                  <Image
+                  <CustomImage
                     style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
                     source={checkboxIcon}
                   />

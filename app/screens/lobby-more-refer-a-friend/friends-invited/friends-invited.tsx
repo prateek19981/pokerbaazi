@@ -4,7 +4,6 @@ import {
   Animated,
   Easing,
   FlatList,
-  Image,
   ImageBackground,
   Share,
   Text,

@@ -5,7 +5,7 @@ import { IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { Device } from '@utils'
 import { Icon } from '@theme'
-import { CustomImage } from '../../components/custom-image/custom-image'
+import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
 const images = {
   classic: require('./assets/preview-1.jpg'),
@@ -50,7 +50,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
   const deskRefs = useRef([]).current
   const cardRefs = useRef([]).current
   const cardBackRefs = useRef([]).current
-  const currentDeskRef = useRef<Image>(null)
+  const currentDeskRef = useRef<CustomImageRef>(null)
   const currentCardTheme = useRef(null)
   const currentCardBackTheme = useRef(null)
 
@@ -64,7 +64,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
   const selectedCardIndex = useRef(-1)
   const selectedCardBackIndex = useRef(-1)
 
-  const setThemeImage = useRef((ref: MutableRefObject<Image|ImageBackground>, themelist, themeIndex: number) => {
+  const setThemeImage = useRef((ref: MutableRefObject<CustomImageRef|ImageBackground>, themelist, themeIndex: number) => {
     if (!ref.current) return
 
     const key = Device.isIOS ? 'source' : 'src'

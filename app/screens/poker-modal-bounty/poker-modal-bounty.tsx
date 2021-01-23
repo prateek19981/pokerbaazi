@@ -7,7 +7,7 @@ import { colors, Icon } from '@theme'
 import { SwipeModal } from '@components'
 import { SwipeModalProps } from '../../components/swipe-modal/swipe-modal.props'
 import { convertNumberToCommasKLC, Device } from '@utils'
-import { CustomImage } from '../../components/custom-image/custom-image'
+import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
 const getUserWinnerImage = (place) => {
   switch (place) {
@@ -42,7 +42,7 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
   const bountyAmountRef = useRef<TextInput>(null)
   const eliminatedPlayersRef = useRef<TextInput>(null)
 
-  const winnerImageRef = useRef<Image>(null)
+  const winnerImageRef = useRef<CustomImageRef>(null)
   const winnerCardImageRef = useRef<ImageBackground>(null)
 
   const setData = (data) => {
