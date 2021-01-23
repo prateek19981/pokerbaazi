@@ -17,7 +17,7 @@ import { convertNumberToCommasKLC } from '@utils'
 import { FlatList } from 'react-native-gesture-handler'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const stats = require('./assets/stats.png')
+const stats = { uri: 'image_stats' }
 
 const getPercent = (value, total) => {
   if (total && value && total > 0 && value > 0) {

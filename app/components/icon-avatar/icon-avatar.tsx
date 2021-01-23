@@ -8,32 +8,32 @@ import { Device } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
 const icons = {
-  'avatar-0': require('./assets/avatar-0.png'),
-  'avatar-1': require('./assets/avatar-1.png'),
-  'avatar-2': require('./assets/avatar-2.png'),
-  'avatar-3': require('./assets/avatar-3.png'),
-  'avatar-4': require('./assets/avatar-4.png'),
-  'avatar-5': require('./assets/avatar-5.png'),
-  'avatar-6': require('./assets/avatar-6.png'),
-  'avatar-7': require('./assets/avatar-7.png'),
-  'avatar-8': require('./assets/avatar-8.png'),
-  'avatar-9': require('./assets/avatar-9.png'),
-  'avatar-10': require('./assets/avatar-10.png'),
-  'avatar-11': require('./assets/avatar-11.png'),
-  'avatar-12': require('./assets/avatar-12.png'),
-  'avatar-13': require('./assets/avatar-13.png'),
-  'avatar-14': require('./assets/avatar-14.png'),
-  'avatar-15': require('./assets/avatar-15.png'),
-  'avatar-16': require('./assets/avatar-16.png'),
-  'avatar-17': require('./assets/avatar-17.png'),
-  'avatar-18': require('./assets/avatar-18.png'),
-  'avatar-19': require('./assets/avatar-19.png'),
-  'avatar-20': require('./assets/avatar-20.png'),
-  'avatar-21': require('./assets/avatar-21.png'),
-  'avatar-22': require('./assets/avatar-22.png'),
-  'avatar-23': require('./assets/avatar-23.png'),
-  'avatar-24': require('./assets/avatar-24.png'),
-  'avatar-25': require('./assets/avatar-25.png'),
+  'avatar-0': { uri: 'image_avatar_0' },
+  'avatar-1': { uri: 'image_avatar_1' },
+  'avatar-2': { uri: 'image_avatar_2' },
+  'avatar-3': { uri: 'image_avatar_3' },
+  'avatar-4': { uri: 'image_avatar_4' },
+  'avatar-5': { uri: 'image_avatar_5' },
+  'avatar-6': { uri: 'image_avatar_6' },
+  'avatar-7': { uri: 'image_avatar_7' },
+  'avatar-8': { uri: 'image_avatar_8' },
+  'avatar-9': { uri: 'image_avatar_9' },
+  'avatar-10': { uri: 'image_avatar_10' },
+  'avatar-11': { uri: 'image_avatar_11' },
+  'avatar-12': { uri: 'image_avatar_12' },
+  'avatar-13': { uri: 'image_avatar_13' },
+  'avatar-14': { uri: 'image_avatar_14' },
+  'avatar-15': { uri: 'image_avatar_15' },
+  'avatar-16': { uri: 'image_avatar_16' },
+  'avatar-17': { uri: 'image_avatar_17' },
+  'avatar-18': { uri: 'image_avatar_18' },
+  'avatar-19': { uri: 'image_avatar_19' },
+  'avatar-20': { uri: 'image_avatar_20' },
+  'avatar-21': { uri: 'image_avatar_21' },
+  'avatar-22': { uri: 'image_avatar_22' },
+  'avatar-23': { uri: 'image_avatar_23' },
+  'avatar-24': { uri: 'image_avatar_24' },
+  'avatar-25': { uri: 'image_avatar_25' },
 }
 
 export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {
@@ -45,7 +45,7 @@ export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {
   const setIcon = useCallback(icon => {
     if (imageRef.current) {
       const key = Device.isIOS ? 'source' : 'src'
-      const source = Image.resolveAssetSource(icons[icon])
+      const source = icons[icon]
       imageRef.current.setNativeProps({ [key]: [source] })
     }
   }, [imageRef.current])

@@ -7,7 +7,7 @@ import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const chips = require('./assets/chips.png')
+const chips = { uri: 'image_chips' }
 
 export const TableList: Component<TableListProps> = memo((props) => {
   const { tableList, onTablePress } = props

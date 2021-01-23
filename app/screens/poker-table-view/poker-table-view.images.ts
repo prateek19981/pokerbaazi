@@ -2,19 +2,19 @@ import StarIcon from './assets/star.svg'
 
 const Desk = {
 
-  classic: require('./assets/desk/desk-1.png'),
-  modern: require('./assets/desk/desk-2.png'),
-  futuristic: require('./assets/desk/desk-3.png'),
-  retro: require('./assets/desk/desk-4.png')
+  classic: { uri: 'image_desk_1' },
+  modern: { uri: 'image_desk_2' },
+  futuristic: { uri: 'image_desk_3' },
+  retro: { uri: 'image_desk_4' }
 
 }
 
 const Background = {
 
-  classic: require('./assets/background/background-1.jpg'),
-  modern: require('./assets/background/background-2.jpg'),
-  futuristic: require('./assets/background/background-3.jpg'),
-  retro: require('./assets/background/background-4.jpg')
+  classic: { uri: 'image_background_1' },
+  modern: { uri: 'image_background_2' },
+  futuristic: { uri: 'image_background_3' },
+  retro: { uri: 'image_background_4' }
 
 }
 

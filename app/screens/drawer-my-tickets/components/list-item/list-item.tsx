@@ -14,7 +14,7 @@ import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 import { useStores } from '@models'
 
-const buyInIcon = require('./assets/buy-in-icon.png')
+const buyInIcon = { uri: 'image_buy_in_icon' }
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, tabName } = props

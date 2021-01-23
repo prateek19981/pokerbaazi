@@ -1,5 +1,5 @@
 const assets = {
-  dealerMark: require('./dealer/dealer-button.png'),
+  dealerMark: { uri: 'image_dealer_button' },
 }
 
 export default assets

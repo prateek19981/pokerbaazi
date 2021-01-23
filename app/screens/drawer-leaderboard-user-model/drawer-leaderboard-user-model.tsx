@@ -34,7 +34,7 @@ import moment from 'moment'
 import { prop } from 'ramda'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const totalWinning = require('./assets/total-winnings/total-winnings.png')
+const totalWinning = { uri: 'image_total_winnings' }
 
 export interface DrawerLeaderboardUserProps {
   route: {

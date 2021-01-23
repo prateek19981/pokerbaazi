@@ -12,13 +12,13 @@ import { convertNumberToCommasKLC } from '@utils'
 import { CardView } from '../../../../components'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const gobletGold = require('../../assets/goblet-gold.png')
-const gobletSilver = require('../../assets/goblet-silver.png')
-const gobletBronze = require('../../assets/goblet-bronze.png')
-const moneyIcon = require('../../assets/money.png')
-const gobletIcon = require('../../assets/goblet.png')
-const starIcon = require('../../assets/star.png')
-const userIcon = require('../../assets/user.png')
+const gobletGold = { uri: 'image_goblet_gold' }
+const gobletSilver = { uri: 'image_goblet_silver' }
+const gobletBronze = { uri: 'image_goblet_bronze' }
+const moneyIcon = { uri: 'image_money' }
+const gobletIcon = { uri: 'image_goblet' }
+const starIcon = { uri: 'image_star' }
+const userIcon = { uri: 'image_user' }
 
 export interface PrizeScreenProps {
   tourneyInfo: any

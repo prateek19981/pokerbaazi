@@ -8,8 +8,8 @@ import { ScreenHeader } from '../../components'
 import { colors, Icon } from '@theme'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const logo = require('./assets/logo.png')
-const bgImage = require('./assets/bg.png')
+const logo = { uri: 'image_logo' }
+const bgImage = { uri: 'image_bg' }
 
 export interface SplashScreenProps {
 }

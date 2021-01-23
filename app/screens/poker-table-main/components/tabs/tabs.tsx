@@ -32,9 +32,8 @@ import { Device } from '@utils'
 import { between } from 'react-native-redash'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { translate } from '../../../../i18n'
-
-const tableTabsButtonNormal = require('./assets/table-switch-normal.png')
-const tableTabsButtonActive = require('./assets/table-switch-active.png')
+const tableTabsButtonNormal = { uri: 'image_table_switch_normal' }
+const tableTabsButtonActive = { uri: 'image_table_switch_active' }
 
 export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, ref) => {
   const {

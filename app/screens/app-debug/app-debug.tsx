@@ -13,13 +13,13 @@ import { AppDebugProps } from './app-debug.props'
 import { config, activateConfig } from '@config'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const modeProd = require('./assets/mode-prod.png')
-const modeTest = require('./assets/mode-test.png')
-const modeStage = require('./assets/mode-stage.png')
-const storybook = require('./assets/storybook.png')
-const door = require('./assets/door.png')
-const bug = require('./assets/bug.png')
-const ready = require('./assets/ready.png')
+const modeProd = { uri: 'image_mode_prod' }
+const modeTest = { uri: 'image_mode_test' }
+const modeStage = { uri: 'image_mode_stage' }
+const storybook = { uri: 'image_storybook' }
+const door = { uri: 'image_door' }
+const bug = { uri: 'image_bug' }
+const ready = { uri: 'image_ready' }
 
 const testID = 'StartScreen'
 

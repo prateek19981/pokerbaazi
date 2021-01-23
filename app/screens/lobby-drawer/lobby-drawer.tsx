@@ -20,8 +20,8 @@ import { useCallback } from 'react'
 import { URL } from '../static-screen-urls'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const userLevel = require('./assets/user-level.png')
-const bug = require('./assets/bug.png')
+const userLevel = { uri: 'image_user_level' }
+const bug = { uri: 'image_bug' }
 
 export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()

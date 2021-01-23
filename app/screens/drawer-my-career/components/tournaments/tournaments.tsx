@@ -14,7 +14,7 @@ import { convertNumberToCommasKLC } from '@utils'
 import { DialogStateEnum } from '../../../../models/constants'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const Cash = require('../../assets/cash/cash.png')
+const Cash = { uri: 'image_cash' }
 
 const ScreenId = 'MyCareer.Tournament'
 

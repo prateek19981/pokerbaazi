@@ -11,7 +11,7 @@ import WheelLottie from './assets/lottie.json'
 import SvgImage from './assets/svg-image.svg'
 import { CustomImage } from '../../../app/components/custom-image/custom-image'
 
-const cardImage = require('./assets/card.png')
+const cardImage = { uri: 'image_card' }
 
 declare const module
 

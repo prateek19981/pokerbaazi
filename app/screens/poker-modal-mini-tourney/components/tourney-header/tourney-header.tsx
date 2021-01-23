@@ -8,7 +8,7 @@ import Preset from './tourney-header.presets'
 import { BlurView } from 'expo-blur'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const cup = require('./assets/cup.png')
+const cup = { uri: 'image_cup' }
 
 export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((props) => {
 

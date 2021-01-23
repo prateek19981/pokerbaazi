@@ -6,7 +6,7 @@ import { styles } from './tiny-carousel.styles'
 import { LinearGradient } from 'expo-linear-gradient'
 import { CustomImage } from '../custom-image/custom-image'
 
-const banner = require('./assets/banner.png')
+const banner = { uri: 'image_banner' }
 
 export interface TinyCarouselProps {
   style?: ViewStyle | Array<ViewStyle>

@@ -19,8 +19,8 @@ import { PokerModalBuyInComponentProps } from './poker-modal-buy-in.props'
 import { translate } from '../../i18n'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
-const chips = require('./assets/chips.png')
-const checkboxIcon = require('./assets/checkbox-icon.png')
+const chips = { uri: 'image_chips' }
+const checkboxIcon = { uri: 'image_checkbox_icon' }
 
 const items = [{ name: 'Auto Top-up', isActive: false, }, { name: 'Auto Re-buy', isActive: false, }]
 

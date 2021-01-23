@@ -12,7 +12,7 @@ import { URL } from '../../../static-screen-urls'
 import { DialogStateEnum } from '../../../../models/constants'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const Care = require('../../assets/care/Care.png')
+const Care = { uri: 'image_care' }
 
 const ScreenID = 'ResponsibleGamingTabs'
 

@@ -6,8 +6,8 @@ import { colors, Icon } from '@theme'
 import { CheckBox } from 'react-native-elements'
 import { CustomImage } from '../custom-image/custom-image'
 
-const buttonGlowImage = require('./assets/button-glow.png')
-const buttonNoGlowImage = require('./assets/button-no-glow.png')
+const buttonGlowImage = { uri: 'image_button_glow' }
+const buttonNoGlowImage = { uri: 'image_button_no_glow' }
 
 const CheckButton: React.FunctionComponent<CheckButtonGlowProps> = (props) => {
   const { title = "Button", containerStyle, titleStyle, isChecked = true, onPress, } = props

@@ -473,5 +473,5 @@ export const initImages = async () => {
     require('../screens/lobby-home/components/main-card/assets/tournaments/tournaments.png'),
     require('../screens/poker-table-view/blocks/block-dealer/assets/dealer/dealer-button.png'),
   ]
-  await Promise.all(loadImages(images))
+  // await Promise.all(loadImages(images))
 }

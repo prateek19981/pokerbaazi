@@ -8,7 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const buyInSource = require('./assets/buy-in/buy-in.png')
+const buyInSource = { uri: 'image_buy_in' }
 
 export interface ModalScreenProps {
   route: {

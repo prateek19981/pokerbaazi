@@ -19,9 +19,9 @@ import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
-const info = require('./assets/info.png')
-const chip = require('./assets/chip.png')
+const cashGamesBuyInIcon = { uri: 'image_cash_games_buyin_icon' }
+const info = { uri: 'image_info' }
+const chip = { uri: 'image_chip' }
 
 export interface CashierMain {}
 

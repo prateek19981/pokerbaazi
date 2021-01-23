@@ -1,6 +1,6 @@
 const assets = {
-  progressGlow: require('./assets/progress-glow.png'),
-  progress: require('./assets/progress.png'),
+  progressGlow: { uri: 'image_progress_glow' },
+  progress: { uri: 'image_progress' },
 }
 
 export default assets

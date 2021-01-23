@@ -12,8 +12,8 @@ import { Button } from 'react-native-elements'
 import { config } from '@config'
 import { Carousel } from './components/carousel/carousel'
 
-const splash = require('./../../../assets/splash.png')
-const tourneyDetails = require('./assets/tourney-details.png')
+const splash = { uri: 'image_splash' }
+const tourneyDetails = { uri: 'image_tourney_details' }
 
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's used.

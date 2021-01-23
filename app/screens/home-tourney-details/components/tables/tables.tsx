@@ -10,8 +10,8 @@ import { CardView } from '../../../../components'
 import { convertNumberToCommasKLC } from '@utils'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const userIcon = require('../../assets/user.png')
-const gamesChipIcon = require('../../assets/games-chip.png')
+const userIcon = { uri: 'image_user' }
+const gamesChipIcon = { uri: 'image_games_chip' }
 
 export interface TablesScreenProps {
   tourneyInfo: any,

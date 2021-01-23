@@ -13,7 +13,7 @@ import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const Cash = require('../../assets/cash/cash.png')
+const Cash = { uri: 'image_cash' }
 const ScreenID = 'HandHistory.Tournament'
 
 interface TournamentHandHistoryProps {}

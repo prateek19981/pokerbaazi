@@ -31,7 +31,7 @@ import Twitter from './assets/twitter-icon.svg'
 import Friends from './assets/friends-icon.svg'
 import { CustomImage } from '../../../components/custom-image/custom-image'
 
-const Rakeback = require('../../drawer-leaderboard-user-model/assets/total-winnings/total-winnings.png')
+const Rakeback = { uri: 'image_total_winnings' }
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -211,7 +211,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
             </View>
             <View style={styles.ImageContainer}>
 
-              <ImageBackground source={require('./assets/RAF.png')}
+              <ImageBackground source={{ uri: 'image_raf' }}
                 style={styles.Flex}
                 imageStyle={{}}
                 resizeMode='contain'

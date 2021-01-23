@@ -77,7 +77,7 @@ const ListItemComponent: React.FunctionComponent<ListComponentProps> = (
         </View>
         <View style={styles.AnimatedDetailsBox}>
           { item.buyIn ? <View style={styles.BuyInContainer}>
-            <CustomImage source={require('./assets/buy-in-icon.png')}
+            <CustomImage source={{ uri: 'image_buy_in_icon' }}
               style={styles.BuyInIconMR} />
             <Text style={styles.TicketText}>{convertNumberToCommasKLC(buyIn, true, false, false)}</Text>
           </View> : <Text style={styles.TicketText}>-</Text>}

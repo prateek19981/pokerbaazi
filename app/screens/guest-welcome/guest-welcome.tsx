@@ -9,8 +9,8 @@ import { colors, Icon } from '@theme'
 import { config } from '@config'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const playerIcon = require('./assets/player-icon.png')
-const pokerBaaziLogo = require('./assets/pokerbaazi-logo.png')
+const playerIcon = { uri: 'image_player_icon' }
+const pokerBaaziLogo = { uri: 'image_pokerbaazi_logo' }
 
 export interface LoginWelcomeScreenProps {
 }

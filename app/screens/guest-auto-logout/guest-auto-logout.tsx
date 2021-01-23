@@ -5,7 +5,7 @@ import { useNavigation, useIsFocused } from '@react-navigation/native'
 import { StatusBar } from '@components'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const guestAutoLogout = require('./assets/guest-auto-logout.png')
+const guestAutoLogout = { uri: 'image_guest_auto_logout' }
 
 export interface GuestAutoLogoutProps { }
 

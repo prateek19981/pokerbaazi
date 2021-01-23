@@ -13,8 +13,8 @@ import { colors, Icon } from '@theme'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
-const userLevel = require('./assets/user-level.png')
-const checkboxIcon = require('./assets/checkbox.png')
+const userLevel = { uri: 'image_user_level' }
+const checkboxIcon = { uri: 'image_checkbox' }
 
 interface PokerModalMenuComponentProps {}
 

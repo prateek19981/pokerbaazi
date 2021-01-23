@@ -5,9 +5,9 @@ import Presets from './lobby-ofc-list-item.presets'
 import { CardView } from '../../../../components'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const blindsIcon = require('./assets/cash-games-blinds-icon.png')
-const playersIcon = require('./assets/cash-games-players-icon.png')
-const buyInIcon = require('./assets/cash-games-buy-in-icon.png')
+const blindsIcon = { uri: 'image_cash_games_blinds_icon' }
+const playersIcon = { uri: 'image_cash_games_players_icon' }
+const buyInIcon = { uri: 'image_cash_games_buy_in_icon' }
 
 export interface LobbyOfcListItemProps {
   item?: any

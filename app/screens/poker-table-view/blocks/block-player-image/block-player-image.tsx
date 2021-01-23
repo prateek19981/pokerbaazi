@@ -7,7 +7,7 @@ import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
 
-const sunFlare = require('./assets/sun-flare.png')
+const sunFlare = { uri: 'image_sun_flare' }
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 

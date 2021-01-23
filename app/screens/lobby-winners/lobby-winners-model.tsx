@@ -31,7 +31,7 @@ import moment from 'moment'
 import AsyncStorage from '@react-native-community/async-storage'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const totalWinning = require('./assets/total-winnings/total-winnings.png')
+const totalWinning = { uri: 'image_total_winnings' }
 
 export interface LobbyWinnersModalProps {
   route: {
@@ -165,7 +165,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
               <View>
                 <View style={styles.RecentActivityCardTop}>
                   <View style={styles.RecentActivityInnerView}>
-                    <CustomImage source={require('./assets/tourney-icon/tourney-icon.png')} style={styles.TorneyImage} />
+                    <CustomImage source={{ uri: 'image_tourney_icon' }} style={styles.TorneyImage} />
                     <Text style={styles.RecentActivityText}>
                       {item.tournamentName}
                     </Text>
@@ -186,7 +186,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                     <Text style={styles.RecentActivityText}>
                         Prize:
                     </Text>
-                    <CustomImage source={require('./assets/buy-in/buy-in.png')} style={styles.PrizeImage} />
+                    <CustomImage source={{ uri: 'image_buy_in' }} style={styles.PrizeImage} />
                     <Text style={styles.RecentActivityText}>
                       {'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}
                     </Text>

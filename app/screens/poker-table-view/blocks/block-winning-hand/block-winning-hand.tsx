@@ -31,7 +31,7 @@ export const BlockWinningHand: React.FunctionComponent<any> = memo(
       <View style={styles.Container}>
         <ImageBackground
           ref={winningHandContainerRef}
-          source={require('./assets/winning-hand-background.png')}
+          source={{ uri: 'image_winning_hand_background' }}
           style={styles.ImageBackground}
           resizeMode={'stretch'}
         >

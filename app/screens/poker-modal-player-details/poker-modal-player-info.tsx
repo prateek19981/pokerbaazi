@@ -16,8 +16,8 @@ import * as Progress from 'react-native-progress'
 import { Device } from '@utils'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const sunFlare = require('./assets/sun-flare.png')
-const colorTickGameTable = require('./assets/color-tick-game-table.png')
+const sunFlare = { uri: 'image_sun_flare' }
+const colorTickGameTable = { uri: 'image_color_tick_game_table' }
 
 interface PlayerInfoProps {
   hideModal: any

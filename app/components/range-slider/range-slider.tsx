@@ -9,7 +9,7 @@ import { colors } from '@theme'
 import { isNumber } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
-const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
+const sliderThumb = { uri: 'image_thumb_slilder_gameplay' }
 
 export const RangeSlider = React.memo(
   forwardRef((props: RangeSliderProps, ref) => {

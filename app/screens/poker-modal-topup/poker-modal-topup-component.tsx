@@ -18,8 +18,8 @@ import { useNavigation } from '@react-navigation/native'
 import { translate } from '../../i18n'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
-const chips = require('./assets/chips.png')
+const sliderThumb = { uri: 'image_thumb_slilder_gameplay' }
+const chips = { uri: 'image_chips' }
 
 Image.resolveAssetSource(sliderThumb)
 

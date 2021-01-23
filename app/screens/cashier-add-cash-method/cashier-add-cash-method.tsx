@@ -27,28 +27,28 @@ import { observer } from 'mobx-react-lite'
 import * as Haptics from 'expo-haptics'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const VISA = require('./assets/visa/visa.png')
-const MASTER = require('./assets/master/master.png')
-const AMAX = require('./assets/amax/amax.png')
+const VISA = { uri: 'image_visa' }
+const MASTER = { uri: 'image_master' }
+const AMAX = { uri: 'image_amax' }
 
-const AXIS = require('./assets/axis/Axis.png')
-const ICICI = require('./assets/icici/icici.png')
-const HDFC = require('./assets/hdfc/Hdfc.png')
-const SBI = require('./assets/sbi/Sbi.png')
-const YES = require('./assets/yes/yes.png')
+const AXIS = { uri: 'image_axis' }
+const ICICI = { uri: 'image_icici' }
+const HDFC = { uri: 'image_hdfc' }
+const SBI = { uri: 'image_sbi' }
+const YES = { uri: 'image_yes' }
 
-const UPI = require('./assets/upi_logo/upi_logo.png')
-const PAYTM = require('./assets/Paytm-big/paytm.png')
-const CASH_FREE = require('./assets/cashfree-big/logo-dark.png')
+const UPI = { uri: 'image_upi_logo' }
+const PAYTM = { uri: 'image_paytm' }
+const CASH_FREE = { uri: 'image_logo_dark' }
 
-const VISA_METHOD = require('./assets/visa-varified/visa.png')
-const MASTER_METHOD = require('./assets/mastercard/mastercard.png')
-const RUPAY_METHOD = require('./assets/Rupay-Logo/Rupay-Logo.png')
-const AMEX_METHOD = require('./assets/amex/amex.png')
-const PAYTM_METHOND = require('./assets/paytm/paytm.png')
-const GPAY_METHOD = require('./assets/gpay/gpay.png')
-const CASH_FREE_METHOD = require('./assets/cashfree-small/logo-dark.png')
-const PAY_U_METHOD = require('./assets/payu/payu.png')
+const VISA_METHOD = { uri: 'image_visa' }
+const MASTER_METHOD = { uri: 'image_mastercard' }
+const RUPAY_METHOD = { uri: 'image_rupay_logo' }
+const AMEX_METHOD = { uri: 'image_amex' }
+const PAYTM_METHOND = { uri: 'image_paytm' }
+const GPAY_METHOD = { uri: 'image_gpay' }
+const CASH_FREE_METHOD = { uri: 'image_logo_dark' }
+const PAY_U_METHOD = { uri: 'image_payu' }
 
 const AddCardTypes = [{ img: VISA }, { img: MASTER }, { img: AMAX }]
 const InternetBanking = [

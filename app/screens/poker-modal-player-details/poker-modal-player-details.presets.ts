@@ -16,26 +16,26 @@ import Fox14 from './assets/emoji-lotties/fox-14.json'
 import Fox15 from './assets/emoji-lotties/fox-15.json'
 import Fox16 from './assets/emoji-lotties/fox-16.json'
 
-const foxImage = require('./assets/gun-fox.png')
-const angry = require('./assets/emoji-images/angry.png')
-const cash = require('./assets/emoji-images/cash.png')
-const chillingShark = require('./assets/emoji-images/chilling-shark-in-tub.png')
-const crying = require('./assets/emoji-images/crying.png')
-const drinkingShark = require('./assets/emoji-images/drinking-shark.png')
-const gun = require('./assets/emoji-images/gun.png')
-const hehe = require('./assets/emoji-images/he-he.png')
-const iLoveYou = require('./assets/emoji-images/i-love-you.png')
-const laughing = require('./assets/emoji-images/laughing.png')
-const omg = require('./assets/emoji-images/omg.png')
-const prayingShark = require('./assets/emoji-images/praying-shark.png')
-const radio = require('./assets/emoji-images/radio.png')
-const relaxing = require('./assets/emoji-images/relaxing.png')
-const salute = require('./assets/emoji-images/salute.png')
-const sharkBeatingFish = require('./assets/emoji-images/shark-beating-fish.png')
-const sharkPhoneBreak = require('./assets/emoji-images/shark-phone-break.png')
-const sharkPuuch = require('./assets/emoji-images/shark-puuch.png')
-const thugLife = require('./assets/emoji-images/thug-life.png')
-const thumbsUp = require('./assets/emoji-images/thumbs-up.png')
+const foxImage = { uri: 'image_gun_fox' }
+const angry = { uri: 'image_angry' }
+const cash = { uri: 'image_cash' }
+const chillingShark = { uri: 'image_chilling_shark_in_tub' }
+const crying = { uri: 'image_crying' }
+const drinkingShark = { uri: 'image_drinking_shark' }
+const gun = { uri: 'image_gun' }
+const hehe = { uri: 'image_he_he' }
+const iLoveYou = { uri: 'image_i_love_you' }
+const laughing = { uri: 'image_laughing' }
+const omg = { uri: 'image_omg' }
+const prayingShark = { uri: 'image_praying_shark' }
+const radio = { uri: 'image_radio' }
+const relaxing = { uri: 'image_relaxing' }
+const salute = { uri: 'image_salute' }
+const sharkBeatingFish = { uri: 'image_shark_beating_fish' }
+const sharkPhoneBreak = { uri: 'image_shark_phone_break' }
+const sharkPuuch = { uri: 'image_shark_puuch' }
+const thugLife = { uri: 'image_thug_life' }
+const thumbsUp = { uri: 'image_thumbs_up' }
 
 export default {
   lottie: [

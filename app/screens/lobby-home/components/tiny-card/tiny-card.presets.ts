@@ -16,15 +16,15 @@ import RummyBaaziLottie from './assets/lottie/rummy-baazi-lottie.json'
 import BalleBaaziLottie from './assets/lottie/balle-baazi-lottie.json'
 import BMGLottie from './assets/lottie/bmg-lottie.json'
 
-const InviteImage = require('./assets/image/invite.png')
-const HowToPlayImage = require('./assets/image/how-to-play.png')
-const PromotionsImage = require('./assets/image/promotions.png')
-const LeaderboardsImage = require('./assets/image/leaderboards.png')
-const OffersImage = require('./assets/image/offers.png')
-const APTImage = require('./assets/image/apt.jpg')
-const RummyBaaziImage = require('./assets/image/rummy-baazi.png')
-const BalleBaaziImage = require('./assets/image/balle-baazi.png')
-const BMGImage = require('./assets/image/bmg.png')
+const InviteImage = { uri: 'image_invite' }
+const HowToPlayImage = { uri: 'image_how_to_play' }
+const PromotionsImage = { uri: 'image_promotions' }
+const LeaderboardsImage = { uri: 'image_leaderboards' }
+const OffersImage = { uri: 'image_offers' }
+const APTImage = { uri: 'image_apt' }
+const RummyBaaziImage = { uri: 'image_rummy_baazi' }
+const BalleBaaziImage = { uri: 'image_balle_baazi' }
+const BMGImage = { uri: 'image_bmg' }
 
 const flag = true
 

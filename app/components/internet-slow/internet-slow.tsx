@@ -5,7 +5,7 @@ import { styles } from './internet-slow.styles'
 import { Icon } from '@theme'
 import { CustomImage } from '../custom-image/custom-image'
 
-const slowConnection = require('./assets/slow-connection.png')
+const slowConnection = { uri: 'image_slow_connection' }
 
 export interface InternetConnectionModalProps {
   onClose

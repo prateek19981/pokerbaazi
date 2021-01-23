@@ -29,7 +29,7 @@ import Done from './assets/done-icon.svg'
 import Pending from './assets/pending-icon.svg'
 import { CustomImage } from '../../../components/custom-image/custom-image'
 
-const Rakeback = require('../../drawer-leaderboard-user-model/assets/total-winnings/total-winnings.png')
+const Rakeback = { uri: 'image_total_winnings' }
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -172,7 +172,7 @@ const RenderItem = ({ item }) => {
           </View>
           <View style={styles.MiddleContent}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <CustomImage source={require('./assets/money-earned/money-earned.png')}
+              <CustomImage source={{ uri: 'image_money_earned' }}
                 style={styles.MoneyEarned} />
               <Text style={styles.ContentValue}>
                 {item.totalMoneyEarned}

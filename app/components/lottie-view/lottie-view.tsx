@@ -4,7 +4,7 @@ import RealLottieView from 'lottie-react-native-3'
 import { Device } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
-const stub = require('./stub.png')
+const stub = { uri: 'image_stub' }
 export interface AnimationObject {
   v: string
   fr: number

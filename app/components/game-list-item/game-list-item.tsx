@@ -7,9 +7,9 @@ import { ListItemProps } from './game-list-item.props'
 import { convertNumberToCommasKLC } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
-const blindsIcon = require('./assets/cash-games-blinds-icon.png')
-const playersIcon = require('./assets/cash-games-players-icon.png')
-const buyInIcon = require('./assets/cash-games-buy-in-icon.png')
+const blindsIcon = { uri: 'image_cash_games_blinds_icon' }
+const playersIcon = { uri: 'image_cash_games_players_icon' }
+const buyInIcon = { uri: 'image_cash_games_buy_in_icon' }
 
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, onPress, isPlaceholder } = props

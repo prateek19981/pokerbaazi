@@ -8,10 +8,10 @@ import { Icon } from '@theme'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
 const images = {
-  classic: require('./assets/preview-1.jpg'),
-  modern: require('./assets/preview-2.jpg'),
-  futuristic: require('./assets/preview-3.jpg'),
-  retro: require('./assets/preview-4.jpg')
+  classic: { uri: 'image_preview_1' },
+  modern: { uri: 'image_preview_2' },
+  futuristic: { uri: 'image_preview_3' },
+  retro: { uri: 'image_preview_4' }
 }
 
 const tabItems = [
@@ -68,8 +68,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
     if (!ref.current) return
 
     const key = Device.isIOS ? 'source' : 'src'
-    const source = Image.resolveAssetSource(images[themelist[themeIndex].key])
-    ref.current.setNativeProps({ [key]: [source] })
+    ref.current.setNativeProps({ [key]: [images[themelist[themeIndex].key]] })
 
   }).current
 

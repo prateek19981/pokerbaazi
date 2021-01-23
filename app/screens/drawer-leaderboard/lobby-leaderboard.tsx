@@ -35,7 +35,7 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 
 const Tab = createMaterialTopTabNavigator()
 
-const prizeIcon = require('./assets/buyIn-icon.png')
+const prizeIcon = { uri: 'image_buyin_icon' }
 
 const MAX_SCROLL_ITEMS_OF_FLATLIST = 15
 

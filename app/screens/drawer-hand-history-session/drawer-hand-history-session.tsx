@@ -14,8 +14,8 @@ import moment from 'moment'
 import { GAME_TYPES } from '../drawer-hand-history/constants'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const Cash = require('./assets/cash/cash.png')
-const Coin = require('./assets/coin/coin.png')
+const Cash = { uri: 'image_cash' }
+const Coin = { uri: 'image_coin' }
 
 const ScreenID = 'HandHistory.HandHistorySession'
 

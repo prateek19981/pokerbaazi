@@ -14,8 +14,8 @@ import RibbonUpper from './assets/ribbon-upper.svg'
 import RibbonLower from './assets/ribbon-lower.svg'
 import { CustomImage } from '../custom-image/custom-image'
 
-const cashGamesPlayersIcon = require('./assets/cash-games-players-icon.png')
-const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
+const cashGamesPlayersIcon = { uri: 'image_cash_games_players_icon' }
+const cashGamesBuyInIcon = { uri: 'image_cash_games_buyin_icon' }
 
 const TourneyListItemComponent: Component<TourneyListItemProps> = (
   props,

@@ -12,10 +12,10 @@ import { styles } from './details.styles'
 import { colors, Icon } from '@theme'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const moneyIcon = require('../../assets/money.png')
-const gobletIcon = require('../../assets/goblet.png')
-const userIcon = require('../../assets/user.png')
-const alarmClockIcon = require('../../assets/alarm-clock.png')
+const moneyIcon = { uri: 'image_money' }
+const gobletIcon = { uri: 'image_goblet' }
+const userIcon = { uri: 'image_user' }
+const alarmClockIcon = { uri: 'image_alarm_clock' }
 
 const buttonActiveOpacity = 0.6
 

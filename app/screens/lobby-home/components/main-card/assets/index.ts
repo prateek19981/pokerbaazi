@@ -1,9 +1,9 @@
 const images = {
-  cashGames: require('./cash-games/cash-games.png'),
-  tournaments: require('./tournaments/tournaments.png'),
-  freerolls: require('./freerolls/freerolls.png'),
-  openFace: require('./open-face/open-face.png'),
-  sitAndGo: require('./sit-and-go/sit-and-go.png'),
+  cashGames: { uri: 'image_cash_games' },
+  tournaments: { uri: 'image_tournaments' },
+  freerolls: { uri: 'image_freerolls' },
+  openFace: { uri: 'image_open_face' },
+  sitAndGo: { uri: 'image_sit_and_go' },
 }
 
 export default images

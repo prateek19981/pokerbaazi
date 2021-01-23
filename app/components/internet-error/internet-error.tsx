@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { styles } from './internet-error.styles'
 import { CustomImage } from '../custom-image/custom-image'
 
-const noInternetConnection = require('./assets/no-internet-connection.png')
+const noInternetConnection = { uri: 'image_no_internet_connection' }
 
 export interface InternetConnectionErrorStateProps {
   connectionStatus?: any,

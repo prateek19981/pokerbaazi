@@ -6,7 +6,7 @@ import { styles } from './block-player-badge.styles'
 import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const divider = require('./assets/divider.png')
+const divider = { uri: 'image_divider' }
 
 const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)

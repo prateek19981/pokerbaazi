@@ -57,11 +57,11 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
     } else {
 
       if (Device.isIOS) {
-        winnerImageRef.current.setNativeProps({ source: [Image.resolveAssetSource(getUserWinnerImage(data.rank))] })
-        winnerCardImageRef.current.setNativeProps({ source: [Image.resolveAssetSource(getCardWinnerImage(data.rank))] })
+        winnerImageRef.current.setNativeProps({ source: [getUserWinnerImage(data.rank)] })
+        winnerCardImageRef.current.setNativeProps({ source: [getCardWinnerImage(data.rank)] })
       } else {
-        winnerImageRef.current.setNativeProps({ src: [Image.resolveAssetSource(getUserWinnerImage(data.rank))] })
-        winnerCardImageRef.current.setNativeProps({ src: [Image.resolveAssetSource(getCardWinnerImage(data.rank))] })
+        winnerImageRef.current.setNativeProps({ src: [getUserWinnerImage(data.rank)] })
+        winnerCardImageRef.current.setNativeProps({ src: [getCardWinnerImage(data.rank)] })
       }
 
       winningAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })

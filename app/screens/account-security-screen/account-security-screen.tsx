@@ -63,7 +63,7 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
           onPress={() => navigation.navigate('AccountChangePassword')}
         >
           <View style={styles.ContentsPassword}>
-            <CustomImage source={require('./assets/Password.png')} height={24} width={24}/>
+            <CustomImage source={{ uri: 'image_password' }} height={24} width={24}/>
             <Text style={styles.TextPassword}>Change Password</Text>
           </View>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
