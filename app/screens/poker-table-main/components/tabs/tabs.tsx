@@ -31,6 +31,7 @@ import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { between } from 'react-native-redash'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { translate } from '../../../../i18n'
 
 const tableTabsButtonNormal = require('./assets/table-switch-normal.png')
 const tableTabsButtonActive = require('./assets/table-switch-active.png')
