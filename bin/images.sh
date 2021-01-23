@@ -445,8 +445,9 @@ echo "Creating android and iOS resources directories"
 
 targetDirs=(
   '../../android/app/src/main/res/drawable'
+  '../../android/app/src/main/res/drawable-mdpi'
   '../../android/app/src/main/res/drawable-xhdpi'
-  '../../android/app/src/main/res/drawable-xxxhdpi'
+  '../../android/app/src/main/res/drawable-xxhdpi'
   '../../ios/NewPokerBase/Images.xcassets'
 )
 
@@ -468,17 +469,18 @@ for path in "${sourceImagePaths[@]}" ; do
     extension=${fileNameArr[1]}
 
     lowerCaseName=image_$(tr "[:upper:]-" "[:lower:]_" <<< "$name")
-    iosImagePath="${targetDirs[3]}/${lowerCaseName}.imageset"
+    iosImagePath="${targetDirs[4]}/${lowerCaseName}.imageset"
 
     [ ! -d "${iosImagePath}" ] && mkdir "$iosImagePath"
     iosContent='{"images":[{"filename":"'$lowerCaseName.$extension'","idiom":"universal","scale":"1x"}'
     cp -R "$path" "${targetDirs[0]}/$lowerCaseName.$extension"
+    cp -R "$path" "${targetDirs[1]}/$lowerCaseName.$extension"
     cp -R "$path" "${iosImagePath}/$lowerCaseName.$extension"
     echo "File Transfered - $name"
 
     file2x="$directoryPath/$name@2x.$extension"
     if test -f "$file2x"; then
-      cp -R "$file2x" "${targetDirs[1]}/$lowerCaseName.$extension"
+      cp -R "$file2x" "${targetDirs[2]}/$lowerCaseName.$extension"
       cp -R "$path" "${iosImagePath}/$lowerCaseName@2x.${extension}"
 
       echo "File Transfered - $name@2x"
@@ -488,7 +490,7 @@ for path in "${sourceImagePaths[@]}" ; do
 
     file3x="$directoryPath/$name@3x.$extension"
     if test -f "$file3x"; then
-      cp -R "$file3x" "${targetDirs[2]}/$lowerCaseName.$extension"
+      cp -R "$file3x" "${targetDirs[3]}/$lowerCaseName.$extension"
       cp -R "$path" "${iosImagePath}/$lowerCaseName@3x.${extension}"
 
       echo "File Transfered - $name@3x"
