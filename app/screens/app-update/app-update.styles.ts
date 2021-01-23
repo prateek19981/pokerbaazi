@@ -89,9 +89,4 @@ export const styles = StyleSheet.create({
     marginLeft: 5,
   } as ViewStyle,
 
-  Video: {
-    position: 'absolute',
-    width: Device.windowHeight * (1124 / 2436),
-    height: Device.windowHeight
-  }
 })

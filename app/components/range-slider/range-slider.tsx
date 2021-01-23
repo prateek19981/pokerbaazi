@@ -48,7 +48,7 @@ export const RangeSlider = React.memo(
 
     const _onValueChange = debounceDelay && !!onValueChange ? debounce(onValueChange, debounceDelay) : onValueChange
 
-    const _roundDigits = Math.floor(step) === step ? 0 : step.toString().split('.')[1].length
+    const _roundDigits = Math.floor(step) === step ? 0 : (step?.toString()?.split('.')[1]?.length || 1)
     if (sliderMin > sliderMax) {
       throw Error(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
     }

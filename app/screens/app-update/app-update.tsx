@@ -5,7 +5,7 @@ import { timing } from '@theme'
 import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
 import IntroScreenProps from './app-update.props'
-import { ProgressBar, Video } from '../../components'
+import { ProgressBar } from '../../components'
 import { Device } from '@utils'
 import { Updater } from '@services'
 import { Button } from 'react-native-elements'
@@ -36,7 +36,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
   const player = useRef(null)
 
   // FIXME: Only use ONE animated variable to control all animations:
-  //  - Intro video play and fade out
   //  - Splash screen logo fade out
   //  - App update animation
 
@@ -68,10 +67,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
       },
 
       FooterImage: {
-        opacity: isUpdateMovie,
-      },
-
-      Video: {
         opacity: isUpdateMovie,
       },
 
@@ -131,26 +126,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
       }
     }
   }, [])
-
-  const hideVideo = () => {
-    Animated.timing(timeline, {
-      toValue: 0,
-      duration: 150,
-      useNativeDriver: true,
-    }).start(() => {
-      isFunction(props.onFinished) && props.onFinished()
-      setRemove(true)
-    })
-  }
-
-  const playVideo = useCallback(async () => {
-    timeline.setValue(1)
-    if (player.current) {
-      Device.isExpo
-        ? player.current.playAsync()
-        : player.current.setNativeProps({ paused: false })
-    }
-  }, [props])
 
   const fadeLogo = useCallback(async () => {
     Animated.timing(timeline, {
@@ -213,7 +188,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
           }
         }
 
-        try { await SplashScreen.hideAsync() } catch (e) {}
+        try { await SplashScreen.hideAsync() } catch (e) { }
 
         isFunction(props.onSplashed) && props.onSplashed()
 
@@ -221,36 +196,15 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
           setUpdateInfo(updateInfo)
           startUpdateMovie()
         } else {
-          if (props.shouldPlayIntroVideo) {
-            playVideo()
-          } else {
-            fadeLogo()
-          }
+          fadeLogo()
         }
 
       }
     })()
-  }, [startUpdateMovie, playVideo, loaded])
-
-  const componentVideo = useMemo(() => props.shouldPlayIntroVideo && !isUpdates && (
-    <Animated.View style={[styles.Container, animation.Video]}>
-      <Video
-        onPlaybackStatusUpdate={status => status.didJustFinish && hideVideo()}
-        onEnd={() => hideVideo()}
-        playerRef={player}
-        resizeMode="cover"
-        shouldPlay={false}
-        paused={true}
-        isMuted={false}
-        style={styles.Video}
-        source={require('./assets/splash.mp4')}
-        onLoad={() => setLoaded(true)}
-      />
-    </Animated.View>
-  ), [props.shouldPlayIntroVideo, isUpdates])
+  }, [startUpdateMovie, loaded])
 
   const componentContainer = useMemo(() => {
-    return (!props.shouldPlayIntroVideo || isUpdates) && (
+    return !isUpdates && (
       <>
         <Animated.View style={[styles.Container, animation.Container]} />
         <Animated.Image
@@ -260,7 +214,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
         />
       </>
     )
-  }, [props.shouldPlayIntroVideo, isUpdates])
+  }, [isUpdates])
 
   const componentUpdates = useMemo(() => isUpdates && (
     <>
@@ -294,7 +248,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
           <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
         </Animated.View>
       )}
-      {componentVideo}
     </>
   )
 })

@@ -1,14 +1,12 @@
 import './i18n'
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
-import { NavigationContainer, NavigationContainerRef, CommonActions, useNavigation } from '@react-navigation/native'
+import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import * as ReactScreens from 'react-native-screens'
 import * as SplashScreen from 'expo-splash-screen'
-import * as SecureStore from 'expo-secure-store'
 import { observer } from 'mobx-react-lite'
-import { flow } from 'mobx-state-tree'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
 import { AppUpdate, PokerSetTables as SetTables } from '@screens'
@@ -17,10 +15,8 @@ import { config, activateConfig } from '@config'
 
 import {
   Device,
-  Storage,
-  initSounds,
   // initImages,
-  // initVideo,
+  initSounds,
   setRootNavigation,
   useBackButtonHandler,
   RootNavigation,
@@ -62,7 +58,6 @@ const App: React.FunctionComponent = observer(() => {
       initIcons(),
       initSounds(),
       // initImages(),
-      // initVideo(),
     ])
 
     rootTheme = rootThemeRef.current = await initTheme()
@@ -202,9 +197,6 @@ const App: React.FunctionComponent = observer(() => {
     // Get initial navigation state from AsyncStorage.
     let initialState = rootStore.initialNavState()
 
-    // Whether to play intro video.
-    const hasInitialState = !!initialState
-
     // We ignore initialState when player is sitting at at least one table.
     // Then we open tables player is sitting at, in app-navigator.tsx.
     // This requires rootStore.PokerTables.autoOpenTables to be resolved!
@@ -226,7 +218,6 @@ const App: React.FunctionComponent = observer(() => {
             )}
             <SetTables ref={autoOpenRef} />
             <AppUpdate
-              shouldPlayIntroVideo={!hasInitialState && !isLoggedIn}
               onFinished={showTorneyAlerts}
               onSplashed={showNavigation}
             />
