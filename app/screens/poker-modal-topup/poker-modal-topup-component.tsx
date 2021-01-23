@@ -16,6 +16,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { translate } from '../../i18n'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 const chips = require('./assets/chips.png')
@@ -202,7 +203,7 @@ export const PokerModalTopupComponent = memo(
             <View style={styles.Header}>
               <View style={styles.Nodge} />
               <View style={styles.TitleContainer}>
-                <Image source={chips} />
+                <CustomImage style={styles.Chips} source={chips} />
                 <Text style={styles.Title}>
                   {gameSmallBlind}/{gameBigBlind}
                   ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})

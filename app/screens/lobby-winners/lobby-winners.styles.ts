@@ -49,6 +49,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  TotalPrize: {
+    height: 14,
+    width: 14,
+  } as ImageStyle,
+
   TourneyName: {
     flex: 1,
     paddingRight: 8,

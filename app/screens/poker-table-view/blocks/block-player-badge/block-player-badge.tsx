@@ -1,9 +1,10 @@
 import React, { useEffect, forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Easing, Image, Text, TextInput, TouchableOpacity } from 'react-native'
+import { Animated, Easing, Text, TextInput, TouchableOpacity } from 'react-native'
 import { Device, isNumber } from '@utils'
 
 import { styles } from './block-player-badge.styles'
 import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const divider = require('./assets/divider.png')
 
@@ -187,7 +188,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
         anim.badge
       ]}>
         <TextInput ref={nameRef} numberOfLines={1} style={styles.BadgeTitle} editable={false} underlineColorAndroid={null}/>
-        <Image
+        <CustomImage
           source={divider}
           defaultSource={Device.isIOS ? divider : null}
           style={styles.Divider}

@@ -30,16 +30,21 @@ export const styles = StyleSheet.create({
   BlastRaysImage: {
     position: 'absolute',
     top: '0%',
+    height: 359,
+    width: 358,
   } as ImageStyle,
 
   VictoryImage: {
     position: 'absolute',
     height: '70%',
+    width: 290,
     top: '-30%',
   } as ImageStyle,
 
   CongratulationsImage: {
     marginTop: 20,
+    width: 303,
+    height: 79,
   } as ImageStyle,
 
   CrossIconContainer: {
@@ -81,6 +86,7 @@ export const styles = StyleSheet.create({
   CoinsImage: {
     position: 'absolute',
     height: '70%',
+    width: 316,
     top: '-50%',
   } as ImageStyle,
 
@@ -112,6 +118,8 @@ export const styles = StyleSheet.create({
 
   TotalKOImage: {
     marginTop: '2%',
+    width: 155,
+    height: 23,
     marginBottom: Device.isIphoneX ? '25%' : '20%',
   } as ImageStyle,
 

@@ -27,6 +27,7 @@ import { TableTabs } from './components/table-tabs/table-tabs'
 import { images } from '../poker-table-view/poker-table-view.images'
 import { useGameState } from './poker-table-main-state'
 import { ModalsEnabled } from '../poker-table-view/poker-table-view.config'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const Tab = createCustomTopTabNavigator()
 
@@ -173,7 +174,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const stub = useMemo(() => {
     return (
       <View style={styles.TabSceneContainerStyle}>
-        <Image
+        <CustomImage
           style={styles.TableBackground}
           source={images.Desk['classic']}
           fadeDuration={0}

@@ -11,6 +11,7 @@ import { IconAvatar } from '../../components'
 import { Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const userLevel = require('./assets/user-level.png')
 const checkboxIcon = require('./assets/checkbox.png')
@@ -218,7 +219,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
           <View style={styles.UserLevel}>
-            <Image style={styles.UserLevelIcon} source={userLevel} />
+            <CustomImage style={styles.UserLevelIcon} source={userLevel} />
             <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text>
           </View>
         </View>
@@ -269,7 +270,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
                 <Text style={styles.MenuItemText}>Sitout Next Hand</Text>
               </View>
               <View style={styles.LeftRowContainer}>
-                <Image
+                <CustomImage
                   ref={sitOutImageRef}
                   style={gameState.state?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
                   source={checkboxIcon}
@@ -304,7 +305,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
                 <Text style={styles.MenuItemText}>{item.name}</Text>
               </View>
               <View style={styles.LeftRowContainer}>
-                <Image
+                <CustomImage
                   ref={ref => { tourneyOptionRef[index].image = ref }}
                   style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
                   source={checkboxIcon}
@@ -342,7 +343,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
               <Text style={styles.MenuItemText}>Straddle</Text>
             </View>
             <View style={styles.LeftRowContainer}>
-              <Image
+              <CustomImage
                 ref={straddleImageRef}
                 style={gameState.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
                 source={checkboxIcon}
@@ -357,7 +358,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
               <Text style={styles.MenuItemText}>Run it Twice</Text>
             </View>
             <View style={styles.LeftRowContainer}>
-              <Image
+              <CustomImage
                 ref={ritImageRef}
                 style={gameState.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
                 source={checkboxIcon}

@@ -30,6 +30,7 @@ import Whatsapp from './assets/whatsapp-icon.svg'
 import Email from './assets/email-icon.svg'
 import Twitter from './assets/twitter-icon.svg'
 import Friends from './assets/friends-icon.svg'
+import { CustomImage } from '../../../components/custom-image/custom-image'
 
 const Rakeback = require('../../drawer-leaderboard-user-model/assets/total-winnings/total-winnings.png')
 
@@ -199,7 +200,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                 <CardView isTouchable={true}
                   style={styles.FriendInvitedCard}
                   onPress={() => navigation.navigate('Transactions')}>
-                  <Image source={Rakeback} height={30} width={30} />
+                  <CustomImage source={Rakeback} height={30} width={30} />
                   <Text style={styles.FriendInvitedText}>
                     {convertNumberToCommasKLC(referralCode.rackbackEarned, false, true)}
                   </Text>

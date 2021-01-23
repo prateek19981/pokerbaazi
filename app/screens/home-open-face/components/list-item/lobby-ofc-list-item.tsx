@@ -1,8 +1,9 @@
 import * as React from 'react'
-import { Image, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './lobby-ofc-list-item.styles'
 import Presets from './lobby-ofc-list-item.presets'
 import { CardView } from '../../../../components'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const blindsIcon = require('./assets/cash-games-blinds-icon.png')
 const playersIcon = require('./assets/cash-games-players-icon.png')
@@ -23,7 +24,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
         <CardView isTouchable={true} onPress={() => console.warn('on Ofc Tap')}>
           <View style={styles.ContentContainer}>
             <View style={styles.Content}>
-              <Image
+              <CustomImage
                 style={styles.ContentIcon}
                 source={blindsIcon}
               />
@@ -33,7 +34,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
               <Text style={styles.ContentText}>Points</Text>
             </View>
             <View style={styles.Content}>
-              <Image
+              <CustomImage
                 style={styles.ContentIcon}
                 source={playersIcon}
               />
@@ -43,7 +44,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
               <Text style={styles.ContentText}>Playing</Text>
             </View>
             <View style={styles.BottomContent}>
-              <Image
+              <CustomImage
                 style={styles.ContentIcon}
                 source={buyInIcon}
               />

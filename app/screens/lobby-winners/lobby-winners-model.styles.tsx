@@ -226,12 +226,16 @@ export const styles = StyleSheet.create({
 
   TorneyImage: {
     marginRight: 10,
-    marginLeft: 3
+    marginLeft: 3,
+    height: 20,
+    width: 20,
   } as ImageStyle,
 
   PrizeImage: {
     marginRight: 3,
-    marginLeft: 12
+    marginLeft: 12,
+    height: 16,
+    width: 16,
   } as ImageStyle,
 
   RankText: {

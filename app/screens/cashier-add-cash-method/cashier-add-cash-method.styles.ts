@@ -89,8 +89,18 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  CardLogo: {
+    height: 20,
+    width: 60,
+  } as ImageStyle,
+
   OptionWrapper: {
     minWidth: 52,
+  } as ViewStyle,
+
+  UpiLogo: {
+    height: 10,
+    width: 38
   } as ViewStyle,
 
   MoreOptionText: {
@@ -114,6 +124,11 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.grey8F
   } as TextStyle,
+
+  BankLogo: {
+    height: 36,
+    width: 36,
+  } as ImageStyle,
 
   AddAmountText: {
     fontSize: 14,
@@ -168,7 +183,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AddCardType: {
-    marginRight: 14
+    marginRight: 14,
+    height: 36,
+    width: 36,
+    flex: 1,
   } as ImageStyle,
 
   AddNewCardTittleText: {
@@ -229,6 +247,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 14
   } as ViewStyle,
+
+  MasterCardImage: {
+    height: 18,
+    width: 30,
+  } as ImageStyle,
 
   RadioButton: {
     height: 22,

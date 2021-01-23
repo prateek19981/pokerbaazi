@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -192,6 +192,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
+
+  StatusIcon: {
+    height: 30,
+    width: 30,
+  } as ImageStyle,
 
   InfoValueText: {
     fontSize: 16,

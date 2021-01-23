@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect } from 'react'
-import { FlatList, Image, Text, View } from 'react-native'
+import { FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './entries.styles'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
 import { CardView } from '../../../../components'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const gamesChipIcon = require('../../assets/games-chip.png')
 
@@ -42,7 +43,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
               <Text style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </Text>
             </View>
             <View style={styles.ThirdItemRowContent}>
-              <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
+              <CustomImage source={gamesChipIcon} style={styles.GamesChipIconStyle} />
               <Text style={styles.TextPrimaryBlack}>
                 {convertNumberToCommasKLC(item.walletAmount, false, false, true) || ' - '}
               </Text>
@@ -79,7 +80,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
           <Text style={styles.TextPrimary}>{selectedItem.userName || `${'User'} ${selectedItem.rank}`} </Text>
         </View>
         <View style={styles.ThirdItemRowContent}>
-          <Image source={gamesChipIcon} style={styles.GamesChipIconStyle} />
+          <CustomImage source={gamesChipIcon} style={styles.GamesChipIconStyle} />
           <Text style={styles.TextPrimaryBlack}>
             {convertNumberToCommasKLC(selectedItem.walletAmount, false, false, true)}
           </Text>

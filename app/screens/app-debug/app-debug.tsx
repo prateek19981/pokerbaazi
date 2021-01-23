@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useCallback, useMemo, useRef } from 'react'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
-import { Image, ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
+import { ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView, StatusBar } from '@components'
 import { getVersion } from '@utils'
@@ -11,6 +11,7 @@ import { observer } from 'mobx-react-lite'
 import AsyncStorage from '@react-native-community/async-storage'
 import { AppDebugProps } from './app-debug.props'
 import { config, activateConfig } from '@config'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const modeProd = require('./assets/mode-prod.png')
 const modeTest = require('./assets/mode-test.png')
@@ -139,7 +140,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
           <Text style={styles.LogoTextSuper}>TM</Text>
         </View>
         <View style={styles.Version}>
-          <Image style={styles.VersionBug} source={bug} />
+          <CustomImage style={styles.VersionBug} source={bug} />
           <Text style={styles.VersionLabel}>Debug Version</Text>
           <Text style={styles.VersionValue}>{version}</Text>
         </View>
@@ -147,7 +148,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
 
       {startLinks.map((item, index) => item.enabled && (
         <CardView key={index} isTouchable={true} style={styles.Card} onPress={item.onPress}>
-          <Image style={styles.CardImage} source={item.icon} />
+          <CustomImage style={styles.CardImage} source={item.icon} />
           <View style={styles.CardContent}>
             <Text style={styles.CardContentTitle}>{item.title}</Text>
             <Text style={styles.CardContentDescription}>{item.description}</Text>
@@ -167,7 +168,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
         </TouchableOpacity>
 
         <Animated.View style={[styles.ClearStoreAlert, alertStyle]} >
-          <Image style={styles.ClearStoreAlertIcon} source={ready} />
+          <CustomImage style={styles.ClearStoreAlertIcon} source={ready} />
           <Text style={styles.ClearStoreAlertText}>Ready!</Text>
         </Animated.View>
 

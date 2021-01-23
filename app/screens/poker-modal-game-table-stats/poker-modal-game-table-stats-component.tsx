@@ -7,7 +7,7 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { ActivityIndicator, Image, Text, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 import { styles } from './poker-modal-game-table-stats.styles'
 import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
@@ -15,6 +15,7 @@ import { useStores } from '@models'
 import { PieChart, SwipeModal } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { FlatList } from 'react-native-gesture-handler'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const stats = require('./assets/stats.png')
 
@@ -130,7 +131,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
         <View ref={contentRef} style={styles.StatsContainer}>
           <View style={styles.GameResultContainer}>
             <View style={styles.HeaderContainer}>
-              <Image style={styles.TopButtonIcon} source={stats} />
+              <CustomImage style={styles.TopButtonIcon} source={stats} />
               <Text style={styles.HeaderText}>Game Results</Text>
             </View>
             <View style={styles.AntiBankingTimeContainer}>

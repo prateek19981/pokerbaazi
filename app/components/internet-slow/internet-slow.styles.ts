@@ -15,6 +15,7 @@ export const styles = StyleSheet.create({
   SlowConnectionImage: {
     resizeMode: 'contain',
     width: 150,
+    height: 96,
   } as ImageStyle,
 
   SlowConnectionTitle: {

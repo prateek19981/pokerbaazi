@@ -340,7 +340,9 @@ export const styles = StyleSheet.create({
   },
 
   ColorTickImage: {
-    opacity: 0
+    opacity: 0,
+    height: 32,
+    width: 32,
   },
 
   StaticText: {
@@ -440,6 +442,11 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 2,
   } as ViewStyle,
+
+  SunFlareImage: {
+    height: 60,
+    width: 60,
+  } as ImageStyle,
 
   LottieIcon: {
     height: 72,

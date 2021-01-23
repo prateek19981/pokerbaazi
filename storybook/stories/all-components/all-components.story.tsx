@@ -9,6 +9,7 @@ import { AudioPlayer } from '@utils'
 
 import WheelLottie from './assets/lottie.json'
 import SvgImage from './assets/svg-image.svg'
+import { CustomImage } from '../../../app/components/custom-image/custom-image'
 
 const cardImage = require('./assets/card.png')
 
@@ -154,7 +155,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
     </UseCase>
     <UseCase text="Should render tapable CardView">
       <CardView isTouchable={true} shadowRatio={1.25} isShowAnimation={true} style={styles.CardView} onPress={() => {}}>
-        <Image source={cardImage} style={styles.CardViewImage} />
+        <CustomImage source={cardImage} style={styles.CardViewImage} />
       </CardView>
     </UseCase>
   </Story>

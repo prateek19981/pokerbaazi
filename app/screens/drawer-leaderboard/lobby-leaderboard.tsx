@@ -6,7 +6,6 @@ import {
   StatusBar,
   FlatList,
   Text,
-  Image,
   TextInput,
   TouchableOpacity,
   View,
@@ -32,6 +31,7 @@ import { split } from 'ramda'
 import { Touch } from 'react-powerplug'
 import { translate } from '../../i18n'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -125,7 +125,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                   <Text style={styles.LinearGradientText}>{convertNumberToCommasKLC(item.points, false, true)}</Text>
                 </View>
                 <View style={styles.FourthItemRowContent}>
-                  <Image source={prizeIcon} style={styles.PrizeIcon} />
+                  <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
                   {currentUser.prize === ''
                     ? (<Text style={styles.LinearGradientText}>{'\u20B9'} 0</Text>)
                     : <Text style={styles.LinearGradientText}>{'\u20B9'}{convertNumberToCommasKLC(currentUser.prize.split(' ')[0], true, false)}</Text>}
@@ -146,7 +146,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               <Text style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(item.points, false, true)}</Text>
             </View>
             <View style={styles.FourthItemRowContent}>
-              <Image source={prizeIcon} style={styles.PrizeIcon} />
+              <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
               {item.prize === ''
                 ? (<Text style={styles.TextPrimaryLevel}>{'\u20B9'} 0</Text>)
                 : <Text style={styles.TextPrimaryLevel}>{'\u20B9'}{convertNumberToCommasKLC(item.prize.split(' ')[0], true, false)}</Text>}
@@ -336,7 +336,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                       <Text style={styles.LinearGradientText}>{convertNumberToCommasKLC(currentUser.points, false, true)}</Text>
                     </View>
                     <View style={styles.FourthItemRowContent}>
-                      <Image source={prizeIcon} style={styles.PrizeIcon} />
+                      <CustomImage source={prizeIcon} style={styles.PrizeIcon} />
                       {currentUser.prize === ''
                         ? (<Text style={styles.LinearGradientText}>{'\u20B9'} 0</Text>)
                         : <Text style={styles.LinearGradientText}>{'\u20B9'}{convertNumberToCommasKLC(currentUser.prize.split(' ')[0], true, false)}</Text>}

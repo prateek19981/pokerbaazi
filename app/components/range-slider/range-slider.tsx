@@ -1,5 +1,5 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Image, View } from 'react-native'
+import { Animated, View } from 'react-native'
 import debounce from 'lodash/debounce'
 
 import { PanGestureHandler, State, TapGestureHandler } from 'react-native-gesture-handler'
@@ -7,6 +7,7 @@ import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
 import { colors } from '@theme'
 import { isNumber } from '@utils'
+import { CustomImage } from '../custom-image/custom-image'
 
 const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
 
@@ -563,7 +564,7 @@ export const RangeSlider = React.memo(
             }}
           >
             {handleType === 'image' ? (
-              <Image
+              <CustomImage
                 source={(horizontal ? handleImageRangeMax : handleImageRangeMin) || handleImage}
                 style={{ height: handleSize * 2, width: handleSize * 2 }}
               />
@@ -608,7 +609,7 @@ export const RangeSlider = React.memo(
               }}
             >
               {handleType === 'image' ? (
-                <Image
+                <CustomImage
                   source={(horizontal ? handleImageRangeMax : handleImageRangeMin) || handleImage}
                   style={{ height: handleSize * 2, width: handleSize * 2 }}
                 />

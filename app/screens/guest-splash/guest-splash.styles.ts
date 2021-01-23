@@ -122,6 +122,8 @@ export const styles = StyleSheet.create({
 
   Logo: {
     alignSelf: 'center',
+    height: 144,
+    width: 144,
   },
 
   LogoSuperscriptText: {

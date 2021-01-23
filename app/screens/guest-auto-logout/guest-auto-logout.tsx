@@ -1,8 +1,9 @@
 import * as React from 'react'
-import { Image, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './guest-auto-logout.styles'
 import { useNavigation, useIsFocused } from '@react-navigation/native'
 import { StatusBar } from '@components'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const guestAutoLogout = require('./assets/guest-auto-logout.png')
 
@@ -15,7 +16,7 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
   return (
     <View style={styles.Wrapper}>
       <StatusBar hidden={isFocused}/>
-      <Image
+      <CustomImage
         style={styles.GuestAutoLogoutImage}
         source={guestAutoLogout}
       />

@@ -4,7 +4,7 @@ import {
   ActivityIndicator,
   Alert,
   Animated, Easing,
-  FlatList, Image,
+  FlatList,
   InteractionManager, ScrollView,
   Text,
   TouchableOpacity,
@@ -29,6 +29,7 @@ import TournamentsWon from './assets/tournament-won-icon.svg'
 import Avatar from './assets/avatar-icon.svg'
 import moment from 'moment'
 import AsyncStorage from '@react-native-community/async-storage'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const totalWinning = require('./assets/total-winnings/total-winnings.png')
 
@@ -119,7 +120,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                 {/*  <Text style={styles.LeaderboardDescription}>Points</Text> */}
                 {/* </View> */}
                 <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
-                  <Image source={totalWinning} style={styles.TotalWinning} />
+                  <CustomImage source={totalWinning} style={styles.TotalWinning} />
                   <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC(userData.totalWinnings, true, false)}</Text>
                   <Text style={styles.LeaderboardDescription}>Total Winnings</Text>
                 </View>
@@ -164,7 +165,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
               <View>
                 <View style={styles.RecentActivityCardTop}>
                   <View style={styles.RecentActivityInnerView}>
-                    <Image source={require('./assets/tourney-icon/tourney-icon.png')} style={styles.TorneyImage} />
+                    <CustomImage source={require('./assets/tourney-icon/tourney-icon.png')} style={styles.TorneyImage} />
                     <Text style={styles.RecentActivityText}>
                       {item.tournamentName}
                     </Text>
@@ -185,7 +186,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                     <Text style={styles.RecentActivityText}>
                         Prize:
                     </Text>
-                    <Image source={require('./assets/buy-in/buy-in.png')} style={styles.PrizeImage} />
+                    <CustomImage source={require('./assets/buy-in/buy-in.png')} style={styles.PrizeImage} />
                     <Text style={styles.RecentActivityText}>
                       {'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}
                     </Text>

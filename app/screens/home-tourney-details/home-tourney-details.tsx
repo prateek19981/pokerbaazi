@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Image, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation } from '@react-navigation/native'
 import { Tooltip } from 'react-native-elements'
@@ -16,6 +16,7 @@ import { CardView, IconHeader, ScreenHeader } from '../../components'
 import { LoadProgress } from '../../components/load-progress/load-progress'
 
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const satellitesIcon = require('./assets/satellites.png')
 const gameCardsIcon = require('./assets/game-cards.png')
@@ -131,7 +132,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [item])
 
-  const renderIcon = (source) => <Image source={source} style={styles.LargeIcon} />
+  const renderIcon = (source) => <CustomImage source={source} style={styles.LargeIcon} />
 
   const renderFooter = () => {
     return (
@@ -145,7 +146,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
           >
             {MainTourneyDetails.satelliteTourneyCount > 0 && (
               <View style={styles.SatellitesContainer}>
-                <Image source={satellitesIcon} style={styles.SatellitesIconStyle} />
+                <CustomImage source={satellitesIcon} style={styles.SatellitesIconStyle} />
                 <Text style={styles.SatellitesText}>{MainTourneyDetails.satelliteTourneyCount} satellites</Text>
               </View>
             )}

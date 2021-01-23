@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Image, InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { CardView, LoadProgress } from '../../../../components'
@@ -10,6 +10,7 @@ import { getDateDiffInMiliseconds, getFormattedDate } from '../../../../utils/da
 
 import { styles } from './details.styles'
 import { colors, Icon } from '@theme'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const moneyIcon = require('../../assets/money.png')
 const gobletIcon = require('../../assets/goblet.png')
@@ -143,21 +144,21 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
             <CardView style={styles.FirstCardContainer}>
               <View style={styles.ContainerItemsFlexStart}>
                 <View style={styles.RowContainerCentered}>
-                  <Image source={moneyIcon} style={styles.IconStyle} />
+                  <CustomImage source={moneyIcon} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
                 </View>
                 <Text style={styles.TextMinion}>Buy in</Text>
               </View>
               <View style={styles.ContainerItemsCenter}>
                 <View style={styles.RowContainerCentered}>
-                  <Image source={gobletIcon} style={styles.IconStyle} />
+                  <CustomImage source={gobletIcon} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
                 </View>
                 <Text style={styles.TextMinion}>Prize</Text>
               </View>
               <View style={styles.ContainerItemsFlexEnd}>
                 <View style={styles.RowContainerCentered}>
-                  <Image source={userIcon} style={styles.IconStyle} />
+                  <CustomImage source={userIcon} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{entrants}</Text>
                 </View>
                 <Text style={styles.TextMinion}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A Re-buys` : `${(reEntries || '-')} Re-entries`}</Text>
@@ -189,7 +190,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               <View style={styles.BreakInContainer}>
                 <Text style={styles.TextMinion}>Break in</Text>
                 <View style={styles.RowContainerCentered}>
-                  <Image source={alarmClockIcon} style={styles.IconStyle} />
+                  <CustomImage source={alarmClockIcon} style={styles.IconStyle} />
                   <Text style={styles.TextParagraph}>{breakIn || ' - '} min</Text>
                 </View>
               </View>

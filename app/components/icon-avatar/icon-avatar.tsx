@@ -5,6 +5,7 @@ import { IconAvatarProps } from './icon-avatar.props'
 import { styles } from './icon-avatar.styles'
 import { forwardRef, useImperativeHandle, useCallback, useRef } from 'react'
 import { Device } from '@utils'
+import { CustomImage } from '../custom-image/custom-image'
 
 const icons = {
   'avatar-0': require('./assets/avatar-0.png'),
@@ -52,7 +53,7 @@ export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {
   useImperativeHandle(ref, () => ({ setIcon }))
   return (
     <Tag {...props} style={[styles.Container, style]}>
-      {Icon ? <Image ref={imageRef} style={styles.Avatar} source={Icon}/> : null}
+      {Icon ? <CustomImage ref={imageRef} style={styles.Avatar} source={Icon}/> : null}
     </Tag>
   )
 })

@@ -1,5 +1,5 @@
 import React, { memo } from 'react'
-import { Image, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
@@ -10,6 +10,7 @@ import ExpiredIcon from './assets/expired-icon.svg'
 import UsedIcon from './assets/used-icon.svg'
 import { convertNumberToCommasKLC } from '@utils'
 import { getDurationFromNow } from '../../../../utils/date'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 import { useStores } from '@models'
 
@@ -40,7 +41,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
         </View>
         <View style={styles.TicketWorthContainer}>
           <Text style={styles.TicketWorth}>Buy in:</Text>
-          <Image style={styles.TicketIcon}
+          <CustomImage style={styles.TicketIcon}
             source={buyInIcon}
           />
           <Text style={styles.TicketValue}>{convertNumberToCommasKLC(item.buyIn, true, false, false)}</Text>

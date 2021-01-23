@@ -18,6 +18,7 @@ export const styles = StyleSheet.create({
   NoConnectionImage: {
     resizeMode: 'contain',
     width: 375,
+    height: 136,
     justifyContent: 'center',
     alignItems: 'center',
   } as ImageStyle,

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useCallback, useState, useEffect } from 'react'
-import { Animated, Easing, Image, ScrollView, Text, TouchableOpacity, View, RefreshControl } from 'react-native'
+import { Animated, Easing, ScrollView, Text, TouchableOpacity, View, RefreshControl } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
@@ -17,6 +17,7 @@ import { Alert } from './component/alert/alert'
 import { convertNumberToCommasKLC } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
 const info = require('./assets/info.png')
@@ -203,9 +204,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
                 <TouchableOpacity style={styles.LeftColumn} onPress={openWithdrawableModal}>
-                  <Image style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
+                  <CustomImage style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
                   <Text style={styles.ContentText}>Withdrawable</Text>
-                  <Image style={styles.InfoIcon} source={info} />
+                  <CustomImage style={styles.InfoIcon} source={info} />
                 </TouchableOpacity>
                 {!!kycRemainingStep && (
                   <TouchableOpacity
@@ -225,12 +226,12 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           <View style={[styles.CardViewContentContainer, styles.SecondColumnCustom]}>
             <View style={styles.CardViewContent}>
               <TouchableOpacity onPress={openRealCashBonusModal} style={styles.LeftColumn}>
-                <Image
+                <CustomImage
                   style={styles.BuyInIcon}
                   source={cashGamesBuyInIcon}
                 />
                 <Text style={styles.ContentText}>Real Cash Bonus</Text>
-                <Image
+                <CustomImage
                   style={styles.InfoIcon}
                   source={info}
                 />
@@ -281,9 +282,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           <View style={[styles.CardViewContentContainer, styles.SecondColumnCustom]}>
             <View style={styles.CardViewContent}>
               <View style={styles.LeftColumn}>
-                <Image style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
+                <CustomImage style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
                 <Text style={styles.ContentText}>Withdrawable</Text>
-                <Image style={styles.InfoIcon} source={info} />
+                <CustomImage style={styles.InfoIcon} source={info} />
               </View>
               <View>
                 <Text style={styles.AmountText}>{'\u20B9'}14,000</Text>
@@ -312,9 +313,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       <View style={styles.BalnceFieldWrapper}>
         <View style={styles.LeftColumn}>
           <TouchableOpacity style={styles.LeftColumn} onPress={onInfoIconPress}>
-            {IconSvg ? <IconSvg style={styles.ChipIcon}/> : <Image style={styles.ChipIcon} source={chip} />}
+            {IconSvg ? <IconSvg style={styles.ChipIcon}/> : <CustomImage style={styles.ChipIcon} source={chip} />}
             <Text style={styles.ContentText}>{title}</Text>
-            <Image style={styles.InfoIcon} source={info} />
+            <CustomImage style={styles.InfoIcon} source={info} />
           </TouchableOpacity>
           <InfoButton style={isGreyedOutAction && styles.GreyedOutButton} onPress={onFieldAction} label={infoButtonText} />
         </View>

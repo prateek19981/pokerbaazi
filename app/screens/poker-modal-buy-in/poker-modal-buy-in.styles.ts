@@ -182,6 +182,11 @@ export const styles = StyleSheet.create({
     marginLeft: 4,
   },
 
+  Chips: {
+    height: 16,
+    width: 16,
+  },
+
   TitleContainer: {
     flexDirection: 'row',
     justifyContent: 'center',

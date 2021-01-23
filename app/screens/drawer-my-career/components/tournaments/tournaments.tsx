@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Image, ScrollView, Text, View, TouchableOpacity } from 'react-native'
+import { ScrollView, Text, View, TouchableOpacity } from 'react-native'
 import { styles } from './tournaments.styles'
 import { CardView, LoadProgress, useToaster } from '@components'
 import { CircleProgress, HorizontalPropgress, StackedProgress } from '../progress/progress'
@@ -12,6 +12,7 @@ import { observer } from 'mobx-react-lite'
 import { GAME_TYPES } from '../../../drawer-hand-history/constants'
 import { convertNumberToCommasKLC } from '@utils'
 import { DialogStateEnum } from '../../../../models/constants'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const Cash = require('../../assets/cash/cash.png')
 
@@ -230,7 +231,7 @@ export const Tournaments = observer(() => {
                     const Path = item.svg ? item.svg : item.img
                     return (
                       <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
-                        {item.svg ? <Path/> : <Image source={Path}/>}
+                        {item.svg ? <Path/> : <CustomImage style={styles.StatusIcon} source={Path}/>}
                         <Text style={styles.InfoValueText}>{item.isAmount ? '\u20B9' : ''}{convertNumberToCommasKLC(item.value, false, true)}</Text>
                         <Text style={styles.InfoTitleText}>{item.title}</Text>
                       </View>

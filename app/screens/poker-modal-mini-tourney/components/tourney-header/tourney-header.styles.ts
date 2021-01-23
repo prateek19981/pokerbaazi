@@ -90,6 +90,11 @@ export const styles = StyleSheet.create({
 
   PrizeAmtContainer: { alignItems: 'center', flex: 1.2, paddingTop: 5 },
 
+  CupImage: {
+    width: 29,
+    height: 34,
+  },
+
   Separator: {
     height: 1,
     backgroundColor: colors.palette.blackE6,

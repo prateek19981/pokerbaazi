@@ -1,10 +1,11 @@
 import React, { memo } from 'react'
-import { Image, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { CardView } from '@components'
 import { styles } from './game-list-item.styles'
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
 import { convertNumberToCommasKLC } from '@utils'
+import { CustomImage } from '../custom-image/custom-image'
 
 const blindsIcon = require('./assets/cash-games-blinds-icon.png')
 const playersIcon = require('./assets/cash-games-players-icon.png')
@@ -41,7 +42,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           {!isPlaceholder && (
             <>
               <View style={styles.TopContent}>
-                <Image
+                <CustomImage
                   style={styles.ContentIcon}
                   source={blindsIcon}
                 />
@@ -51,7 +52,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
                 <Text style={styles.ContentText}>Blinds</Text>
               </View>
               <View style={styles.MiddleContent}>
-                <Image
+                <CustomImage
                   style={styles.ContentIcon}
                   source={playersIcon}
                 />
@@ -62,7 +63,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
                 <Text style={styles.ContentText}>Playing</Text>
               </View>
               <View style={styles.BottomContent}>
-                <Image
+                <CustomImage
                   style={styles.ContentIcon}
                   source={buyInIcon}
                 />

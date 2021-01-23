@@ -25,12 +25,12 @@ import Reanimated, {
 } from 'react-native-reanimated'
 import uniq from 'lodash/uniq'
 
-import { Image, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { IconCard, Loader } from '@components'
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
 import { between } from 'react-native-redash'
-import { translate } from '../../../../i18n'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const tableTabsButtonNormal = require('./assets/table-switch-normal.png')
 const tableTabsButtonActive = require('./assets/table-switch-active.png')
@@ -415,7 +415,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
               onPress={() => onTabPress && onTabPress(index)}
               style={styles.Button}
             >
-              <Image
+              <CustomImage
                 style={styles.PokerTableTabsButtonImage}
                 source={tableTabsButtonNormal}
                 fadeDuration={0}
@@ -470,7 +470,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           activeOpacity={1}
           style={styles.Button}
           onPress={() => onJoinSimilarPress && onJoinSimilarPress()}>
-          <Image
+          <CustomImage
             style={styles.PokerTableTabsButtonImage}
             source={tableTabsButtonNormal}
             fadeDuration={0}
@@ -490,7 +490,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           </Reanimated.View>
           <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.49, 1], outputRange: [0, 0, 1] }) }]}>
             <View style={styles.Button}>
-              <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
+              <CustomImage resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
               <Loader blockStyle={styles.LoaderBlockStyle} borderStyle={styles.LoaderBorderStyle} count={5}/>
             </View>
           </Reanimated.View>

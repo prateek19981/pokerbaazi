@@ -1,11 +1,12 @@
 import React, { memo, useEffect, useRef } from 'react'
-import { Text, View, Image, TouchableOpacity, Linking } from 'react-native'
+import { Text, View, TouchableOpacity, Linking } from 'react-native'
 import { DrawerActions, TabActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
 
 import { LottieView } from '../../../../components'
 
 import { styles } from './tiny-card.styles'
 import presets from './tiny-card.presets'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 interface Props {
   preset: string
@@ -79,7 +80,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
                 {/*  source={lottie.source} */}
                 {/*  loop={false} */}
                 {/* /> */}
-                <Image style={styles.TinyCarouselImage} source={lottie.imageSource} />
+                <CustomImage style={styles.TinyCarouselImage} source={lottie.imageSource} />
                 <Text style={styles.LottieLabel}>{lottie.name}</Text>
               </View>
             </TouchableOpacity>

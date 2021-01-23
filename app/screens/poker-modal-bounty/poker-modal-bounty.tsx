@@ -7,6 +7,7 @@ import { colors, Icon } from '@theme'
 import { SwipeModal } from '@components'
 import { SwipeModalProps } from '../../components/swipe-modal/swipe-modal.props'
 import { convertNumberToCommasKLC, Device } from '@utils'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const getUserWinnerImage = (place) => {
   switch (place) {
@@ -116,12 +117,12 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
 
         <View ref={bountyContainerRef} style={styles.Container}>
           <View style={styles.BountyPopupContainer}>
-            <Image resizeMode="contain" style={styles.CoinsImage} source={assets.coinsIcon} />
+            <CustomImage resizeMode="contain" style={styles.CoinsImage} source={assets.coinsIcon} />
             <ImageBackground resizeMode="contain" style={styles.CardBounty} source={assets.cardBounty}>
               <TextInput ref={bountyAmountRef} style={styles.TextAmount} editable={false} underlineColorAndroid={null}/>
             </ImageBackground>
             <View style={styles.BountyDecorationLine} />
-            <Image resizeMode="contain" style={styles.TotalKOImage} source={assets.totalKO} />
+            <CustomImage resizeMode="contain" style={styles.TotalKOImage} source={assets.totalKO} />
           </View>
           <ImageBackground style={styles.KOBlankImage} source={assets.koBlank}>
             <TextInput ref={eliminatedPlayersRef} style={styles.KOBlankText} editable={false} underlineColorAndroid={null}/>
@@ -131,14 +132,14 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
         {/* Winner */}
 
         <View ref={winnerContainerRef} style={styles.Container}>
-          <Image style={styles.BlastRaysImage} source={assets.blastRaysImage} />
+          <CustomImage style={styles.BlastRaysImage} source={assets.blastRaysImage} />
           <View style={styles.PopupContainer}>
-            <Image ref={winnerImageRef} resizeMode="contain" style={styles.VictoryImage} source={getUserWinnerImage(1)} />
+            <CustomImage ref={winnerImageRef} resizeMode="contain" style={styles.VictoryImage} source={getUserWinnerImage(1)} />
             <ImageBackground ref={winnerCardImageRef} resizeMode="contain" style={styles.CardWinner} source={getCardWinnerImage(1)}>
               <TextInput ref={winningAmountRef} style={styles.TextAmount} editable={false} underlineColorAndroid={null}/>
             </ImageBackground>
           </View>
-          <Image style={styles.CongratulationsImage} source={assets.congratulationsImage} />
+          <CustomImage style={styles.CongratulationsImage} source={assets.congratulationsImage} />
         </View>
 
       </Svg>

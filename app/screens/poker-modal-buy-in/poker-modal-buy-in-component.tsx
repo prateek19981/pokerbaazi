@@ -18,6 +18,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { PokerModalBuyInComponentProps } from './poker-modal-buy-in.props'
 import { translate } from '../../i18n'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const chips = require('./assets/chips.png')
 const checkboxIcon = require('./assets/checkbox-icon.png')
@@ -226,7 +227,7 @@ export const PokerModalBuyInComponent = memo(
             <View style={styles.Header}>
               <View style={styles.Nodge} />
               <View style={styles.TitleContainer}>
-                <Image source={chips} />
+                <CustomImage style={styles.Chips} source={chips} />
                 <Text style={styles.Title}>
                   {`${gameSmallBlind}/${gameBigBlind} `}
                   ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
@@ -327,7 +328,7 @@ export const PokerModalBuyInComponent = memo(
                         item.isActive ? styles.BGActiveColor : styles.BGInActiveColor,
                       ]}
                     >
-                      <Image
+                      <CustomImage
                         ref={ref => {
                           checkBoxRef[index] = ref
                         }}

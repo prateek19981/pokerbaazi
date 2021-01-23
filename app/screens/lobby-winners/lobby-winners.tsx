@@ -5,7 +5,6 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  Image,
   RefreshControl,
   FlatList,
   ActivityIndicator,
@@ -22,6 +21,7 @@ import TotalPrize from './assets/prize/total-prize.svg'
 import moment from 'moment'
 import { convertNumberToCommasKLC } from '@utils'
 import AsyncStorage from '@react-native-community/async-storage'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 // import navigate = NavigationActions.navigate
 
@@ -116,7 +116,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
           <View style={styles.BreakLine} />
           <View style={styles.TourneyAmountContainer}>
-            <Image source={require('./assets/prize/total-prize.png')} />
+            <CustomImage style={styles.TotalPrize} source={require('./assets/prize/total-prize.png')} />
             <Text style={styles.TourneyAmount}>{convertNumberToCommasKLC(item.prize, true, false)}</Text>
           </View>
 
@@ -139,7 +139,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
                     <Text style={styles.UserName}>
                       {item.userName}
                     </Text>
-                    <Image
+                    <CustomImage
                       source={require('../../theme/icons/player-icon.svg')}
                       style={styles.Avatar} />
                   </View>

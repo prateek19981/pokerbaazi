@@ -1,0 +1,104 @@
+diff --git a/node_modules/react-native-fast-image/dist/index.cjs.js b/node_modules/react-native-fast-image/dist/index.cjs.js
+index 86ecc97..a892caa 100644
+--- a/node_modules/react-native-fast-image/dist/index.cjs.js
++++ b/node_modules/react-native-fast-image/dist/index.cjs.js
+@@ -49,11 +49,9 @@ function FastImageBase({
+     };
+     delete cleanedSource.cache;
+     const resolvedSource = reactNative.Image.resolveAssetSource(cleanedSource);
+-    return /*#__PURE__*/React__default.createElement(reactNative.View, {
++    return /*#__PURE__*/React__default.createElement(reactNative.Image, _extends({}, props, {
+       style: [styles.imageContainer, style],
+-      ref: forwardedRef
+-    }, /*#__PURE__*/React__default.createElement(reactNative.Image, _extends({}, props, {
+-      style: reactNative.StyleSheet.absoluteFill,
++      ref: forwardedRef,
+       source: resolvedSource,
+       onLoadStart: onLoadStart,
+       onProgress: onProgress,
+@@ -61,16 +59,14 @@ function FastImageBase({
+       onError: onError,
+       onLoadEnd: onLoadEnd,
+       resizeMode: resizeMode
+-    })), children);
++    }));
+   }
+ 
+   const resolvedSource = reactNative.Image.resolveAssetSource(source);
+-  return /*#__PURE__*/React__default.createElement(reactNative.View, {
+-    style: [styles.imageContainer, style],
+-    ref: forwardedRef
+-  }, /*#__PURE__*/React__default.createElement(FastImageView, _extends({}, props, {
++  return /*#__PURE__*/React__default.createElement(FastImageView, _extends({}, props, {
+     tintColor: tintColor,
+-    style: reactNative.StyleSheet.absoluteFill,
++    style: [styles.imageContainer, style],
++    ref: forwardedRef,
+     source: resolvedSource,
+     onFastImageLoadStart: onLoadStart,
+     onFastImageProgress: onProgress,
+@@ -78,7 +74,7 @@ function FastImageBase({
+     onFastImageError: onError,
+     onFastImageLoadEnd: onLoadEnd,
+     resizeMode: resizeMode
+-  })), children);
++  }));
+ }
+ 
+ const FastImageMemo = /*#__PURE__*/React.memo(FastImageBase);
+diff --git a/node_modules/react-native-fast-image/dist/index.js b/node_modules/react-native-fast-image/dist/index.js
+index acd3b64..bf97623 100644
+--- a/node_modules/react-native-fast-image/dist/index.js
++++ b/node_modules/react-native-fast-image/dist/index.js
+@@ -1,6 +1,6 @@
+ import _extends from '@babel/runtime/helpers/extends';
+ import React, { forwardRef, memo } from 'react';
+-import { NativeModules, StyleSheet, requireNativeComponent, Image, View } from 'react-native';
++import { NativeModules, StyleSheet, requireNativeComponent, Image } from 'react-native';
+ 
+ const FastImageViewNativeModule = NativeModules.FastImageView;
+ const resizeMode = {
+@@ -44,11 +44,9 @@ function FastImageBase({
+     };
+     delete cleanedSource.cache;
+     const resolvedSource = Image.resolveAssetSource(cleanedSource);
+-    return /*#__PURE__*/React.createElement(View, {
++    return /*#__PURE__*/React.createElement(Image, _extends({}, props, {
+       style: [styles.imageContainer, style],
+-      ref: forwardedRef
+-    }, /*#__PURE__*/React.createElement(Image, _extends({}, props, {
+-      style: StyleSheet.absoluteFill,
++      ref: forwardedRef,
+       source: resolvedSource,
+       onLoadStart: onLoadStart,
+       onProgress: onProgress,
+@@ -56,16 +54,14 @@ function FastImageBase({
+       onError: onError,
+       onLoadEnd: onLoadEnd,
+       resizeMode: resizeMode
+-    })), children);
++    }));
+   }
+ 
+   const resolvedSource = Image.resolveAssetSource(source);
+-  return /*#__PURE__*/React.createElement(View, {
+-    style: [styles.imageContainer, style],
+-    ref: forwardedRef
+-  }, /*#__PURE__*/React.createElement(FastImageView, _extends({}, props, {
++  return /*#__PURE__*/React.createElement(FastImageView, _extends({}, props, {
+     tintColor: tintColor,
+-    style: StyleSheet.absoluteFill,
++    style: [styles.imageContainer, style],
++    ref: forwardedRef,
+     source: resolvedSource,
+     onFastImageLoadStart: onLoadStart,
+     onFastImageProgress: onProgress,
+@@ -73,7 +69,7 @@ function FastImageBase({
+     onFastImageError: onError,
+     onFastImageLoadEnd: onLoadEnd,
+     resizeMode: resizeMode
+-  })), children);
++  }));
+ }
+ 
+ const FastImageMemo = /*#__PURE__*/memo(FastImageBase);

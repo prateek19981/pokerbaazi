@@ -9,6 +9,7 @@ import { styles } from './account-security-screen.styles'
 import TwoFAIcon from './assets/TwoFA.svg'
 
 import { useStores } from '@models'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 export interface AccountSecurityProps {
   route?: {
@@ -62,7 +63,7 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
           onPress={() => navigation.navigate('AccountChangePassword')}
         >
           <View style={styles.ContentsPassword}>
-            <Image source={require('./assets/Password.png')} />
+            <CustomImage source={require('./assets/Password.png')} height={24} width={24}/>
             <Text style={styles.TextPassword}>Change Password</Text>
           </View>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />

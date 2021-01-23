@@ -41,6 +41,8 @@ export const styles = StyleSheet.create({
   VersionBug: {
     marginTop: 24,
     marginBottom: 16,
+    height: 48,
+    width: 48,
   },
 
   VersionLabel: {

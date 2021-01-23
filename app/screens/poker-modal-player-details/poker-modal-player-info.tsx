@@ -1,11 +1,12 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { IconAvatar, LottieView, SwipeModal } from '@components'
-import { FlatList, Image, KeyboardAvoidingView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { FlatList, KeyboardAvoidingView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-player-details.styles'
 import { colors } from '@theme'
 import Preset from './poker-modal-player-details.presets'
 import Progress from 'react-native-progress'
 import { Device } from '@utils'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const sunFlare = require('./assets/sun-flare.png')
 const colorTickGameTable = require('./assets/color-tick-game-table.png')
@@ -179,7 +180,7 @@ export const PlayerInfo = memo(
               activeOpacity={1}
               style={[styles.ColorTag, { backgroundColor: colour }]}
             >
-              <Image ref={ref => { colorRefs[index] = ref }} source={colorTickGameTable} style={styles.ColorTickImage}/>
+              <CustomImage ref={ref => { colorRefs[index] = ref }} source={colorTickGameTable} style={styles.ColorTickImage}/>
             </TouchableOpacity>
           )
         })}
@@ -188,7 +189,7 @@ export const PlayerInfo = memo(
 
     const renderItem = ({ item, index }) => (
       <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => emojiHandler(item.id)}>
-        <Image ref={ref => { lottiesRef[index] = ref }} style={styles.LottieIcon} source={item.image} />
+        <CustomImage ref={ref => { lottiesRef[index] = ref }} style={styles.LottieIcon} source={item.image} />
       </TouchableOpacity>
     )
 
@@ -244,7 +245,7 @@ export const PlayerInfo = memo(
               <View style={styles.ImageContainer}>
                 <View style={styles.BlackImageContainer} />
                 <IconAvatar ref={avatarRef} icon={getAvatarIcon(0)} style={styles.PlayerIconStyle} />
-                <Image source={sunFlare} />
+                <CustomImage style={styles.SunFlareImage} source={sunFlare} />
               </View>
               <View style={styles.UserDetailView}>
                 <View style={styles.UserNameLevelContainer}>

@@ -4,7 +4,7 @@ import {
   ActivityIndicator,
   Alert,
   Animated, Easing,
-  FlatList, Image,
+  FlatList,
   InteractionManager,
   Text,
   TouchableOpacity,
@@ -32,6 +32,7 @@ import Avatar from './assets/avatar-icon.svg'
 import { LeaderBoardGameType } from '../../models/leaderboard/constant'
 import moment from 'moment'
 import { prop } from 'ramda'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const totalWinning = require('./assets/total-winnings/total-winnings.png')
 
@@ -130,7 +131,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
                 <Text style={styles.LeaderboardDescription}>Points</Text>
               </View>
               <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
-                <Image source={totalWinning} style={styles.TotalWinning} />
+                <CustomImage source={totalWinning} style={styles.TotalWinning} />
                 <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC([dataName.totalWinnings], true, false)}</Text>
                 <Text style={styles.LeaderboardDescription}>Total Winnings</Text>
               </View>

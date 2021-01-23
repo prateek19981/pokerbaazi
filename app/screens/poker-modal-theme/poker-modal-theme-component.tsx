@@ -5,6 +5,7 @@ import { IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { Device } from '@utils'
 import { Icon } from '@theme'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const images = {
   classic: require('./assets/preview-1.jpg'),
@@ -180,7 +181,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
           style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
           activeOpacity={1}
         >
-          <Image style={styles.SmallTableImg} source={images[item.key]} />
+          <CustomImage style={styles.SmallTableImg} source={images[item.key]} />
           <Text style={styles.ThemesLabel}>{item.name}</Text>
         </TouchableOpacity>
       )
@@ -290,7 +291,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
         </View>
         <View style={styles.ContentContainer}>
           <View style={styles.TableView}>
-            <Image style={styles.ThemeImage} ref={currentDeskRef} source={images[themeItemsList[0].key] } resizeMode={'contain'}/>
+            <CustomImage style={styles.ThemeImage} ref={currentDeskRef} source={images[themeItemsList[0].key] } resizeMode={'contain'}/>
             <View style={styles.CardView}>
               <IconCard ref={currentCardTheme} style={styles.CardPreviewImage}/>
               <IconCard ref={currentCardBackTheme} style={styles.CardBackPreviewImage}/>

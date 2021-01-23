@@ -1,9 +1,10 @@
 import * as React from 'react'
 import { memo, useCallback } from 'react'
-import { Dimensions, Image, View, ViewStyle } from 'react-native'
+import { Dimensions, View, ViewStyle } from 'react-native'
 import { CardView, Carousel, Pagination } from '@components'
 import { styles } from './tiny-carousel.styles'
 import { LinearGradient } from 'expo-linear-gradient'
+import { CustomImage } from '../custom-image/custom-image'
 
 const banner = require('./assets/banner.png')
 
@@ -24,7 +25,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
         {/*  colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.47)', 'rgba(0, 0, 0, 1)']} */}
         {/*  style={[styles.CardViewImage, styles.Gradient]} */}
         {/* /> */}
-        <Image source={banner} style={styles.CardViewImage} />
+        <CustomImage source={banner} style={styles.CardViewImage} />
       </CardView>
     </View>
   )

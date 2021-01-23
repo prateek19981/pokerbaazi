@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
-import { Alert, Image, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
 // import { TouchableOpacity } from 'react-native-gesture-handler'
 import { CardView } from '../../../../components'
@@ -13,6 +13,7 @@ import Presets from './main-card-data.json'
 
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
 import images from './assets'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const activeOpacityBtn = 0.6
 
@@ -128,7 +129,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
             styles.ImageContainer,
             (preset === 'freerolls' && styles.ImageContainerBackground),
           ]}>
-            <Image style={styles.ScreenMainImage} fadeDuration={0} source={getImageSource(customProps.imageSrc)} />
+            <CustomImage style={styles.ScreenMainImage} fadeDuration={0} source={getImageSource(customProps.imageSrc)} />
           </View>
         )}
 

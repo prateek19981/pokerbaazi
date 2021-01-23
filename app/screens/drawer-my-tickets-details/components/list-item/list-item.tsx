@@ -10,6 +10,7 @@ import { CardView } from '../../../../components'
 import { Icon } from '@theme'
 import { convertNumberToCommasKLC, getDate, getTime } from '../../../../utils/format'
 import { getDurationFromNow } from '../../../../utils/date'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const ListItemComponent: React.FunctionComponent<ListComponentProps> = (
   props,
@@ -76,7 +77,7 @@ const ListItemComponent: React.FunctionComponent<ListComponentProps> = (
         </View>
         <View style={styles.AnimatedDetailsBox}>
           { item.buyIn ? <View style={styles.BuyInContainer}>
-            <Image source={require('./assets/buy-in-icon.png')}
+            <CustomImage source={require('./assets/buy-in-icon.png')}
               height={16}
               width={16}
               style={styles.BuyInIconMR} />

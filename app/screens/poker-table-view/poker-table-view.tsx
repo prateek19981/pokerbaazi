@@ -14,6 +14,7 @@ import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -285,7 +286,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       style={styles.Container}
     >
       <View style={styles.TableContainer}>
-        <Image
+        <CustomImage
           ref={deskRef}
           source={images.Desk['classic']}
           style={styles.TableBackground}

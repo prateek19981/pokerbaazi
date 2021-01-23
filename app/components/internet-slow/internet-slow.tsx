@@ -1,8 +1,9 @@
 import * as React from 'react'
-import { Image, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 
 import { styles } from './internet-slow.styles'
 import { Icon } from '@theme'
+import { CustomImage } from '../custom-image/custom-image'
 
 const slowConnection = require('./assets/slow-connection.png')
 
@@ -18,7 +19,7 @@ export const InternetSlow: React.FunctionComponent<InternetConnectionModalProps>
   return (
     <View style={styles.Container}>
       <View style={styles.ContentContainer}>
-        <Image
+        <CustomImage
           style={styles.SlowConnectionImage}
           source={slowConnection}
         />

@@ -134,6 +134,7 @@ export const styles = StyleSheet.create({
   },
   ThemeImage: {
     height: '100%',
+    width: 180,
   },
   CardBackPreviewImage: {
     resizeMode: 'contain',
@@ -281,7 +282,7 @@ export const styles = StyleSheet.create({
 
   SmallTableImg: {
     height: 75,
-    width: '100%',
+    width: '70%',
     resizeMode: 'contain',
   },
 

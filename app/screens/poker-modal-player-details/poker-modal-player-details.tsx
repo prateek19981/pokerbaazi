@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FlatList, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import * as Progress from 'react-native-progress'
 import { CardView, IconAvatar, LottieView, SwipeModal } from '@components'
 import { styles } from './poker-modal-player-details.styles'

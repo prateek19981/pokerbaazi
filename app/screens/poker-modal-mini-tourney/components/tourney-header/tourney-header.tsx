@@ -1,11 +1,12 @@
 import React, { FunctionComponent as Component, memo } from 'react'
-import { Image, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './tourney-header.styles'
 import { colors, Icon } from '@theme'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { convertNumberToCommasKLC } from '@utils'
 import Preset from './tourney-header.presets'
 import { BlurView } from 'expo-blur'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const cup = require('./assets/cup.png')
 
@@ -94,7 +95,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
                 <Text style={styles.Contents}>{rank}</Text>
               </View>
               <View style={styles.PrizeAmtContainer}>
-                <Image source={cup} />
+                <CustomImage style={styles.CupImage} source={cup} />
                 <Text style={[styles.Contents, styles.ContentValue]}>{formatPrizeAmount}</Text>
               </View>
               <View style={styles.EntrantsContainer}>

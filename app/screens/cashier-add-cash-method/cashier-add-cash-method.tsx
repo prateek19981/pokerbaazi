@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  Image,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
@@ -9,7 +8,7 @@ import {
   TouchableOpacity,
   View,
   Animated,
-  TouchableHighlight, Easing, TextInput,
+  TouchableHighlight, Easing, TextInput, Vibration,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
@@ -26,6 +25,7 @@ import card from '../poker-table-view/blocks/block-open-cards/components/card'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import * as Haptics from 'expo-haptics'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const VISA = require('./assets/visa/visa.png')
 const MASTER = require('./assets/master/master.png')
@@ -258,7 +258,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                     <Text style={styles.AddNewCardDescriptionText}>Save and pay via cards</Text>
                     <View style={styles.AddCardMethodContainer}>
                       {AddCardTypes.map((card, index) => {
-                        return <Image style={styles.AddCardType} key={`card-${index}`} source={card.img} />
+                        return <CustomImage style={styles.AddCardType} key={`card-${index}`} source={card.img} resizeMode={'contain'}/>
                       })}
                     </View>
                   </View>
@@ -272,7 +272,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 {InternetBanking.map((bank, index) => {
                   return (
                     <TouchableOpacity onPress={() => { onQuickNetBankingIconPress(bank) }} key={`bank-${index}`} style={styles.BankImageConatiner}>
-                      <Image source={bank.img} />
+                      <CustomImage source={bank.img} style={styles.BankLogo}/>
                       <Text style={styles.BankNameText}>{bank.name}</Text>
                     </TouchableOpacity>
                   )
@@ -292,7 +292,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             <View style={styles.MoreOptionContainer}>
               <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi') }} style={styles.MoreOptionWraper}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                  <View style={styles.OptionWrapper}><Image source={UPI} /></View>
+                  <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={UPI} /></View>
                   <Text style={styles.MoreOptionText}>Pay via UPI</Text>
                 </View>
                 {arrow}
@@ -301,7 +301,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 return (
                   <TouchableOpacity key={`upi-${index}`} onPress={() => { onQuickUpiPress(upiInfo) }} style={styles.MoreOptionWraper}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                      <View style={styles.OptionWrapper}><Image source={UPI} /></View>
+                      <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={UPI} /></View>
                       <Text style={styles.MoreOptionText}>{upiInfo.id}</Text>
                     </View>
                     {arrow}
@@ -321,7 +321,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 return (
                   <View key={`method-${index}`} style={styles.MethodRowWrapper}>
                     {row.map((img, index) => {
-                      return <View key={`method-img-${index}`} style={styles.MethodImageWrapper}><Image source={img} /></View>
+                      return <View key={`method-img-${index}`} style={styles.MethodImageWrapper}><CustomImage style={styles.CardLogo} source={img} resizeMode={'contain'}/></View>
                     })}
                   </View>
                 )
@@ -350,7 +350,7 @@ const AddedCard = ({ cards, onPayPress }) => {
           >
             <View style={styles.AddedCardInfoContainer}>
               <View style={styles.CardNumberCntainer}>
-                <View style={styles.CardImageContainer}><Image source={MASTER} /></View>
+                <View style={styles.CardImageContainer}><CustomImage source={MASTER} style={styles.MasterCardImage}/></View>
                 <Text style={styles.CardNumberText}>{card.cardNo}</Text>
               </View>
               <View

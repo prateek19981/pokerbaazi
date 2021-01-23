@@ -28,6 +28,7 @@ import { Button } from 'react-native-elements'
 import { styles } from './friends-invited.styles'
 import Done from './assets/done-icon.svg'
 import Pending from './assets/pending-icon.svg'
+import { CustomImage } from '../../../components/custom-image/custom-image'
 
 const Rakeback = require('../../drawer-leaderboard-user-model/assets/total-winnings/total-winnings.png')
 
@@ -172,7 +173,7 @@ const RenderItem = ({ item }) => {
           </View>
           <View style={styles.MiddleContent}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Image source={require('./assets/money-earned/money-earned.png')}
+              <CustomImage source={require('./assets/money-earned/money-earned.png')}
                 height={16}
                 width={16}
                 style={{ marginRight: 5 }} />

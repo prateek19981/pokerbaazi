@@ -1,5 +1,5 @@
 import React, { useCallback, useRef } from 'react'
-import { FlatList, Image, Text, View } from 'react-native'
+import { FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './tables.styles'
@@ -8,6 +8,7 @@ import TableNumbericon from '../../assets/icon/table-number-icon.svg'
 import { useStores } from '@models'
 import { CardView } from '../../../../components'
 import { convertNumberToCommasKLC } from '@utils'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const userIcon = require('../../assets/user.png')
 const gamesChipIcon = require('../../assets/games-chip.png')
@@ -50,11 +51,11 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
             <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>
           </View>
           <View style={styles.SecondItemOfRow}>
-            <Image source={userIcon} style={styles.SecondItemOfRowIcon} />
+            <CustomImage source={userIcon} style={styles.SecondItemOfRowIcon} />
             <Text style={styles.TextPrimary}>{item.playerCount}</Text>
           </View>
           <View style={styles.ThirdItemOfRow}>
-            <Image source={gamesChipIcon} style={styles.ThirdItemOfRowIcon} />
+            <CustomImage source={gamesChipIcon} style={styles.ThirdItemOfRowIcon} />
             <Text style={styles.ThirdItemOfRowText}>
               {minStake}/{maxStake}
             </Text>

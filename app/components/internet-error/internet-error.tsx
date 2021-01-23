@@ -1,6 +1,7 @@
 import * as React from 'react'
-import { Image, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './internet-error.styles'
+import { CustomImage } from '../custom-image/custom-image'
 
 const noInternetConnection = require('./assets/no-internet-connection.png')
 
@@ -21,7 +22,7 @@ export const InternetError: React.FunctionComponent<InternetConnectionErrorState
 
   return (
     <View style={styles.Container}>
-      <Image
+      <CustomImage
         style={styles.NoConnectionImage}
         source={noInternetConnection}
       />

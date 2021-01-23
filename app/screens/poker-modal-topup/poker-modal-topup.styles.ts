@@ -106,6 +106,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 11,
   },
+  Chips: {
+    height: 15,
+    width: 15,
+  },
   TopUpButton: {
     height: 41,
     width: 176,

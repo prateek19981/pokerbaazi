@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -65,6 +65,11 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center'
   } as ViewStyle,
+
+  CareImage: {
+    height: 24,
+    width: 24,
+  } as ImageStyle,
 
   HaederText: {
     fontSize: 16,

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, TabActions, useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
@@ -18,6 +18,7 @@ import { IconAvatar } from '../../components'
 import { Icon } from '@theme'
 import { useCallback } from 'react'
 import { URL } from '../static-screen-urls'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
 const userLevel = require('./assets/user-level.png')
 const bug = require('./assets/bug.png')
@@ -48,7 +49,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
           <View style={styles.UserLevel}>
-            <Image style={styles.UserLevelIcon} source={userLevel}/>
+            <CustomImage style={styles.UserLevelIcon} source={userLevel}/>
             <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text>
           </View>
         </View>
@@ -98,7 +99,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       ) : (
         <TouchableOpacity style={styles.HelpContainer} onPress={() => navigation.navigate('AppDebug')}>
           <View style={styles.HelpIconText}>
-            <Image style={styles.BugIcon} source={bug} />
+            <CustomImage style={styles.BugIcon} source={bug} />
             <Text style={styles.HelpText}>Debug screen </Text>
             <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10}/>
           </View>

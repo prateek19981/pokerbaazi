@@ -6,6 +6,7 @@ import { styles } from './block-winner.styles'
 import { Device, hash } from '@utils'
 import AnimatedMath from 'react-native-animated-math'
 import images from './block-winner.images'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const DEFAULT_PARTICLE_COUNT = 10
 
@@ -242,7 +243,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           {/*  style={styles.WinnerImage} */}
           {/*  resizeMode={'contain'} */}
           {/* /> */}
-          <Image source={images.winnerTopGlow} style={styles.WinnerImage} resizeMode={'contain'} />
+          <CustomImage source={images.winnerTopGlow} style={styles.WinnerImage} resizeMode={'contain'} />
         </Animated.View>
         <Animated.Image
           source={images.streaksBottom}

@@ -1,9 +1,10 @@
 import * as React from 'react'
 import { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Animated, ActivityIndicator, Image, TextInput, View, } from 'react-native'
+import { Animated, ActivityIndicator, TextInput, View, } from 'react-native'
 import { styles } from './screen-blocker.styles'
 import { ScreenBlockerProps } from './screen-blocker.props'
 import { colors, Icon } from '@theme'
+import { CustomImage } from '../custom-image/custom-image'
 
 const logoIcon = require('./assets/pokerbaazi-logo.png')
 
@@ -99,7 +100,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
     >
 
       <View style={styles.RowContainer}>
-        <Image style={styles.PokerBaaziImage} source={logoIcon}/>
+        <CustomImage style={styles.PokerBaaziImage} source={logoIcon}/>
         <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
       </View>
 

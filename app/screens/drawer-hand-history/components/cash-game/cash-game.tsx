@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, Image, InteractionManager, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
 import { CardView, LoadProgress, useToaster } from '@components'
 import { styles } from './cash-game.styles'
@@ -13,6 +13,7 @@ import DownArrow from '../../assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const Cash = require('../../assets/cash/cash.png')
 const Coin = require('../../assets/coin/coin.png')
@@ -141,14 +142,14 @@ const CashGameItem = (props) => {
       <View style={styles.ItemBody}>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <Image source={Coin}/>
+            <CustomImage style={styles.CoinImage} source={Coin}/>
             <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{blinds}</Text>
           </View>
           <Text style={styles.CardInfoDescText}>Blinds</Text>
         </View>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <Image source={Cash}/>
+            <CustomImage style={styles.CashImage} source={Cash}/>
             <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
           </View>
           <Text style={styles.CardInfoDescText}>Total Buy-in</Text>

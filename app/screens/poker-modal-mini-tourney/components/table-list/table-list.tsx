@@ -1,10 +1,11 @@
 import React, { FunctionComponent as Component, memo } from 'react'
-import { FlatList, Image, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-list.styles'
 import { TableListProps } from './table-list.props'
 import { convertNumberToCommasKLC } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const chips = require('./assets/chips.png')
 
@@ -31,7 +32,7 @@ export const TableList: Component<TableListProps> = memo((props) => {
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              <Image source={chips} style={styles.MR5} />
+              <CustomImage source={chips} style={styles.MR5} />
               <Text style={styles.TableDetails}>
                 {convertNumberToCommasKLC(item.maxStake, true, false, true)}/{convertNumberToCommasKLC(item.minStake, true, false, true)}
               </Text>
