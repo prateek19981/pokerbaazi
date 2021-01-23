@@ -48,8 +48,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   BugIcon: {
-    width: 26,
-    height: 26,
+    width: 48,
+    height: 48,
     marginLeft: 2,
   } as ImageStyle,
 
@@ -91,6 +91,12 @@ export const styles = StyleSheet.create({
   HelpIconText: {
     flexDirection: 'row',
     alignItems: 'center',
+  } as ViewStyle,
+
+  HelpIconTextContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: 24,
   } as ViewStyle,
 
   HelpText: {

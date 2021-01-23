@@ -81,7 +81,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       ]
 
       const switchTo = (preset) => {
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':

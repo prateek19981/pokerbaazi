@@ -112,6 +112,7 @@ export const styles = StyleSheet.create({
 
   ScreenMainImage: {
     width: '100%',
+    // height: null,
     resizeMode: 'cover',
     aspectRatio: 264 / 248,
     borderTopLeftRadius: 20,

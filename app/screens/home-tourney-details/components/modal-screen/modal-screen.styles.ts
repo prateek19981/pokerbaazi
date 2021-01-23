@@ -118,7 +118,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TableRoundButton: {
-    height: 16, width: 16, marginTop: 1,
+    height: 16,
+    width: 16,
+    marginTop: 1,
   } as ImageStyle,
 
   AmountText: {

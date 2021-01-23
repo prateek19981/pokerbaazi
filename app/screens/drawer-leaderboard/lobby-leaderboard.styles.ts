@@ -130,8 +130,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PrizeIcon: {
-    width: 16,
-    height: 16,
+    width: 24,
+    height: 24,
     marginRight: 5,
   },
 

@@ -85,9 +85,9 @@ export const styles = StyleSheet.create({
 
   CoinsImage: {
     position: 'absolute',
-    height: '70%',
+    height: 239,
     width: 316,
-    top: '-50%',
+    top: '-32%',
   } as ImageStyle,
 
   TitleCardText: {
@@ -133,8 +133,10 @@ export const styles = StyleSheet.create({
 
   CardBounty: {
     position: 'absolute',
-    height: '100%',
-    width: '100%',
+    // height: '100%',
+    // width: '100%',
+    height: 242,
+    width: 403,
     top: '-5%',
     justifyContent: 'center',
     alignItems: 'center',

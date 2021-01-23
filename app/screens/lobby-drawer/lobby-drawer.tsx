@@ -98,7 +98,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         </View>
       ) : (
         <TouchableOpacity style={styles.HelpContainer} onPress={() => navigation.navigate('AppDebug')}>
-          <View style={styles.HelpIconText}>
+          <View style={styles.HelpIconTextContainer}>
             <CustomImage style={styles.BugIcon} source={bug} />
             <Text style={styles.HelpText}>Debug screen </Text>
             <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10}/>

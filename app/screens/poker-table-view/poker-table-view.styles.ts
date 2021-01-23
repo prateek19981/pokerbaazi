@@ -81,8 +81,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TableBackground: {
-    width: '100%',
-    height: '100%',
+    width: 375,
+    height: 553,
+    // width: '100%',
+    // height: '100%',
   } as ImageStyle,
 
   CenteredText: {

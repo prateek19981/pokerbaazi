@@ -199,7 +199,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                 <CardView isTouchable={true}
                   style={styles.FriendInvitedCard}
                   onPress={() => navigation.navigate('Transactions')}>
-                  <CustomImage source={Rakeback} height={30} width={30} />
+                  <CustomImage source={Rakeback} style={styles.Rakeback} />
                   <Text style={styles.FriendInvitedText}>
                     {convertNumberToCommasKLC(referralCode.rackbackEarned, false, true)}
                   </Text>

@@ -133,7 +133,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   ThemeImage: {
-    height: '100%',
+    height: 300,
     width: 180,
   },
   CardBackPreviewImage: {

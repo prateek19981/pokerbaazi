@@ -1,6 +1,6 @@
 import * as React from 'react'
-import { ForwardedRef, forwardRef, useImperativeHandle, useRef, useState } from 'react'
-import { Image, View, Text } from 'react-native'
+import { ForwardedRef, forwardRef, useImperativeHandle, useRef } from 'react'
+import { Image } from 'react-native'
 import { Device } from '@utils'
 import FastImage from 'react-native-fast-image'
 

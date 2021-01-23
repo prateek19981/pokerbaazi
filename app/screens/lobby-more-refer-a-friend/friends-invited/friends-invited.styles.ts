@@ -146,4 +146,11 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
   } as ViewStyle,
+
+  MoneyEarned: {
+    marginRight: 5,
+    height: 16,
+    width: 16,
+  } as ImageStyle,
+
 })

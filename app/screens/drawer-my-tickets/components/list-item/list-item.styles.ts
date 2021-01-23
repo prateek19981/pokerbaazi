@@ -63,8 +63,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TicketIcon: {
-    width: 16,
-    height: 16,
+    width: 24,
+    height: 24,
     marginHorizontal: 5
   } as ImageStyle,
 

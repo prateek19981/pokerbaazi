@@ -173,9 +173,7 @@ const RenderItem = ({ item }) => {
           <View style={styles.MiddleContent}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <CustomImage source={require('./assets/money-earned/money-earned.png')}
-                height={16}
-                width={16}
-                style={{ marginRight: 5 }} />
+                style={styles.MoneyEarned} />
               <Text style={styles.ContentValue}>
                 {item.totalMoneyEarned}
               </Text>

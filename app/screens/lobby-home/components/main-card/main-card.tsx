@@ -3,7 +3,7 @@ import { Alert, Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
 // import { TouchableOpacity } from 'react-native-gesture-handler'
 import { CardView } from '../../../../components'
-import { formatDecimal } from '@utils'
+import { Device, formatDecimal } from '@utils'
 import { colors, Icon } from '@theme'
 
 import { styles } from './main-card.styles'
@@ -129,7 +129,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
             styles.ImageContainer,
             (preset === 'freerolls' && styles.ImageContainerBackground),
           ]}>
-            <CustomImage style={styles.ScreenMainImage} fadeDuration={0} source={getImageSource(customProps.imageSrc)} />
+            <CustomImage style={[styles.ScreenMainImage, Device.isExpo && { height: null }]} fadeDuration={0} source={getImageSource(customProps.imageSrc)} />
           </View>
         )}
 

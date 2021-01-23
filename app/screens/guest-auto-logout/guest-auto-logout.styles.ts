@@ -18,8 +18,7 @@ export const styles = StyleSheet.create({
   GuestAutoLogoutImage: {
     resizeMode: 'contain',
     width: 375,
-    justifyContent: 'center',
-    alignItems: 'center',
+    // height: 375,
   } as ImageStyle,
 
   TryAgain: {

@@ -1,6 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '../../../../utils/device'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
+import * as React from 'react'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -84,6 +86,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BuyInIconMR: {
-    marginRight: 5
+    marginRight: 5,
+    height: 16,
+    width: 16,
   } as ImageStyle
 })

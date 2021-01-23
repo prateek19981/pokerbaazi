@@ -42,8 +42,8 @@ export const styles = StyleSheet.create({
 
   PokerTableTabsButtonImage: {
     position: 'absolute',
-    width: '100%',
-    height: '100%',
+    width: 86,
+    height: 46,
   },
 
   PokerTableTabsButtonTitle: {

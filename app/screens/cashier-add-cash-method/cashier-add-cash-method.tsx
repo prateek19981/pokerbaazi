@@ -321,8 +321,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 return (
                   <View key={`method-${index}`} style={styles.MethodRowWrapper}>
                     {row.map((img, index) => {
-                      return <View key={`method-img-${index}`} style={styles.MethodImageWrapper}><CustomImage style={styles.CardLogo} source={img} resizeMode={'contain'}/></View>
-                    })}
+                      return (
+                        <View key={`method-img-${index}`} style={styles.MethodImageWrapper}>
+                          <CustomImage style={styles.CardLogo} source={img} resizeMode={'contain'}/>
+                        </View>
+                      ) })}
                   </View>
                 )
               })}
