@@ -14,16 +14,10 @@ const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpaci
 const getAvatarIcon = (themeEngineObject?: any) => {
   let name = 'avatar-1'
   if (themeEngineObject) {
-    const imageNumber = themeEngineObject.avatarImage || themeEngineObject.avatarId
-    const indexAvatar = parseInt(imageNumber)
-    if (indexAvatar) {
-      if (indexAvatar >= 1 && indexAvatar <= 25) {
-        name = 'avatar-' + indexAvatar
-      } else {
-        name = 'avatar-1'
-      }
-    } else {
-      name = 'avatar-1'
+    let avatarId = themeEngineObject.avatarImage || themeEngineObject.avatarId
+    avatarId = parseInt(avatarId)
+    if (avatarId && avatarId > 0 && avatarId <= 25) {
+      name = 'avatar-' + avatarId
     }
   }
 

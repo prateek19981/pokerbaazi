@@ -19,8 +19,11 @@ const colorLiterals = [
   colors.palette.turquoiseBF,
 ]
 
+const screenId = 'PokerModal.PlayerDetails'
+
 export const PokerModalPlayerDetails: Component = observer(() => {
   const store = useStores()
+  const { getMyCareerStats, isStatsLoading, cashPercentage, tournamentPercentage, noStatisticFound } = store.MyCareerStore
   const table = store.PokerTables.activeTable
 
   const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
@@ -29,7 +32,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const { seatId, isVisible } = store.PokerTables.showOpponentModal
   const { userSeatId, userSeats } = gameState.state || { userSeatId: -1, userSeats: [] }
   const userInfo = userSeats.find(user => user.seatId === seatId)
-  const { level, avatarId, username } = userInfo || { }
+  const { level, avatarId, username, userId } = userInfo || {}
   const isOpponent = seatId !== userSeatId
 
   const playerInfoModalRef = useRef(null)
@@ -130,13 +133,27 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   useEffect(() => {
     if (isVisible) {
+      const gameType = gameState.state?.isTourney ? 'tournament' : 'cash'
       colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
+      playerInfoModalRef.current.setStasticsLoader(true)
       showPlayerInfo()
       getPlayerNote()
+      getMyCareerStats(screenId, gameType, userId)
     } else {
       editNotesEnabled.current = true
     }
   }, [isVisible])
+
+  useEffect(() => {
+    if (isVisible && !isStatsLoading[screenId]) {
+      if (noStatisticFound) {
+        playerInfoModalRef.current.setNoStasticsFoundView()
+      } else {
+        playerInfoModalRef.current.setStasticsData(gameState.state?.isTourney ? tournamentPercentage : cashPercentage)
+        playerInfoModalRef.current.setStasticsLoader(false)
+      }
+    }
+  }, [isStatsLoading[screenId]])
 
   useEffect(() => {
     currentUserName.current = username

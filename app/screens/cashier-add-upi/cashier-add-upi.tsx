@@ -81,7 +81,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
               onChangeText={handleUpiTextChange}
             />
             <TouchableOpacity style={styles.Button} onPress={onSubmit}>
-              <Text style={styles.ButtonText}>SAVE UPI & PROCEED</Text>
+              <Text style={styles.ButtonText}>PROCEED</Text>
             </TouchableOpacity>
           </CardView>
         </ScrollView>

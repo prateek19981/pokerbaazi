@@ -103,7 +103,6 @@ export const PokerModalChatComponent = memo(
         return 'avatar-1'
       }
     }
-
     const chatScrollToEnd = () => {
       chatList.current.scrollToEnd({ animated: true })
     }

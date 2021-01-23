@@ -1,10 +1,18 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { IconAvatar, LottieView, SwipeModal } from '@components'
-import { FlatList, KeyboardAvoidingView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import {
+  ActivityIndicator,
+  FlatList,
+  KeyboardAvoidingView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { styles } from './poker-modal-player-details.styles'
 import { colors } from '@theme'
 import Preset from './poker-modal-player-details.presets'
-import Progress from 'react-native-progress'
+import * as Progress from 'react-native-progress'
 import { Device } from '@utils'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
@@ -52,78 +60,6 @@ const tourneyProgress = () => (
   </View>
 )
 
-const cashGameProgress = () => (
-  <View style={styles.ProgressBarContainer}>
-    <Text style={styles.OrangeProgressBarText}>WATS</Text>
-    <Progress.Bar
-      progress={0.18}
-      color={colors.palette.yellow42}
-      borderColor={colors.palette.black}
-      unfilledColor={colors.palette.blueE3}
-      width={257}
-    />
-    <Text style={styles.BlueProgressBarText}>WSD</Text>
-    <View style={styles.PercentageContainer}>
-      <Text style={styles.OrangePercentageText}>18%</Text>
-      <Text style={styles.BluePercentageText}>72%</Text>
-    </View>
-  </View>
-)
-
-const firstStatisticsRow = () => (
-  <View style={styles.FirstRowStatView}>
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>74%</Text>
-      <Text style={styles.CategoryText}>VPIP</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>58%</Text>
-      <Text style={styles.CategoryText}>PFR</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>46%</Text>
-      <Text style={styles.CategoryText}>3-Bet</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>3%</Text>
-      <Text style={styles.CategoryText}>Fold to 3-Bet</Text>
-    </View>
-  </View>
-)
-
-const secondStatisticRow = () => (
-  <View style={styles.SecondRowStatView}>
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>74%</Text>
-      <Text style={styles.CategoryText}>C-Bet</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>58%</Text>
-      <Text style={styles.CategoryText}>Fold to C-Bet</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>46%</Text>
-      <Text style={styles.CategoryText}>Steal</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>3%</Text>
-      <Text style={styles.CategoryText}>Check/Raise</Text>
-    </View>
-  </View>
-)
-
 export const PlayerInfo = memo(
   forwardRef((props: PlayerInfoProps, ref) => {
     const {
@@ -143,6 +79,20 @@ export const PlayerInfo = memo(
     const opponentViewRef = useRef(null)
     const userNameRef = useRef(null)
     const userLevelRef = useRef(null)
+    const stasticsViewRef = useRef(null)
+    const stasticsLoaderRef = useRef(null)
+    const vpipStatRef = useRef(null)
+    const cBetStatRef = useRef(null)
+    const pfrStatRef = useRef(null)
+    const threeBetStatRef = useRef(null)
+    const foldToThreeBetStatRef = useRef(null)
+    const foldToCbetStatRef = useRef(null)
+    const stealStatRef = useRef(null)
+    const checkRaiseStatRef = useRef(null)
+    const wonShowDownStatRef = useRef(null)
+    const wentToShowDownStatRef = useRef(null)
+    const showDownProgressRef = useRef(null)
+    const noStasticsViewRef = useRef(null)
 
     const setAvatarId = useRef(avatarId => {
       avatarRef.current.setIcon(getAvatarIcon(avatarId))
@@ -161,6 +111,34 @@ export const PlayerInfo = memo(
       lottiesViewRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
     }).current
 
+    const setStasticsLoader = useRef(status => {
+      noStasticsViewRef.current.setNativeProps({ display: 'none' })
+      stasticsLoaderRef.current.setNativeProps({ display: status ? 'flex' : 'none' })
+      stasticsViewRef.current.setNativeProps({ display: status ? 'none' : 'flex' })
+    }).current
+
+    const setNoStasticsFoundView = useRef(() => {
+      stasticsLoaderRef.current.setNativeProps({ display: 'none' })
+      stasticsViewRef.current.setNativeProps({ display: 'none' })
+      noStasticsViewRef.current.setNativeProps({ display: 'flex' })
+    }).current
+
+    const setStasticsData = useRef((data) => {
+      vpipStatRef.current.setNativeProps({ text: `${data.vpip || 0}%` })
+      pfrStatRef.current.setNativeProps({ text: `${data.pfr || 0}%` })
+      threeBetStatRef.current.setNativeProps({ text: `${data.threeBet || 0}%` })
+      foldToThreeBetStatRef.current.setNativeProps({ text: `${data.foldToThreeBet || 0}%` })
+      cBetStatRef.current.setNativeProps({ text: `${data.cbet || 0}%` })
+      foldToCbetStatRef.current.setNativeProps({ text: `${data.foldToCbet || 0}%` })
+      stealStatRef.current.setNativeProps({ text: `${data.steal || 0}%` })
+      checkRaiseStatRef.current.setNativeProps({ text: `${data.checkRaise || 0}%` })
+      wentToShowDownStatRef.current.setNativeProps({ text: `${data.wtsd || 0}%` })
+      wonShowDownStatRef.current.setNativeProps({ text: `${data.wsd || 0}%` })
+      showDownProgressRef.current.updateShowDownProgress(data)
+    }).current
+
+    const routeName = 'CashGame'
+
     useImperativeHandle(ref, () => ({
       show: playerInfoModalRef.current.show,
       hide: playerInfoModalRef.current.hide,
@@ -168,6 +146,9 @@ export const PlayerInfo = memo(
       setIsOpponent,
       setUserLevel,
       setUserName,
+      setStasticsLoader,
+      setStasticsData,
+      setNoStasticsFoundView
     }))
 
     const colorTag = () => (
@@ -228,6 +209,72 @@ export const PlayerInfo = memo(
       />
     )).current
 
+    const firstStatisticsRow = useRef(() => (
+      <View style={styles.FirstRowStatView}>
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={vpipStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <Text style={styles.CategoryText}>VPIP</Text>
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={pfrStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <Text style={styles.CategoryText}>PFR</Text>
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={threeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <Text style={styles.CategoryText}>3-Bet</Text>
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={foldToThreeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <Text style={styles.CategoryText}>Fold to 3-Bet</Text>
+        </View>
+      </View>
+    )).current
+
+    const secondStatisticRow = useRef(() => (
+      <View style={styles.SecondRowStatView}>
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={cBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <Text style={styles.CategoryText}>C-Bet</Text>
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={foldToCbetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <Text style={styles.CategoryText}>Fold to C-Bet</Text>
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={stealStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <Text style={styles.CategoryText}>Steal</Text>
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={checkRaiseStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <Text style={styles.CategoryText}>Check/Raise</Text>
+        </View>
+      </View>
+    )).current
+
+    const showDownProgress = useRef(() => (
+      <View style={styles.ProgressBarContainer}>
+        <Text style={styles.OrangeProgressBarText}>WSD</Text>
+        <ProgressBar ref={showDownProgressRef}/>
+        <Text style={styles.BlueProgressBarText}>WTSD</Text>
+        <View style={styles.ShowDownProgressContainer}>
+          <TextInput ref={wonShowDownStatRef} style={styles.OrangePercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={wentToShowDownStatRef} style={styles.BluePercentageText} editable={false} underlineColorAndroid={null}/>
+        </View>
+      </View>
+    )).current
+
     return (
       <SwipeModal
         ref={playerInfoModalRef}
@@ -285,13 +332,19 @@ export const PlayerInfo = memo(
           {/*  </TouchableOpacity> */}
           {/* </View> */}
 
-          {/* <View style={styles.StatisticContainer}> */}
-          {/*  <View style={styles.SubStatContainer}> */}
-          {/*    {firstStatisticsRow()} */}
-          {/*    {secondStatisticRow()} */}
-          {/*  </View> */}
-          {/*  {routeName === 'CashGame' ? cashGameProgress() : tourneyProgress()} */}
-          {/* </View> */}
+          <View ref={stasticsViewRef} style={styles.StatisticContainer}>
+            <View style={styles.SubStatContainer}>
+              {firstStatisticsRow()}
+              {secondStatisticRow()}
+            </View>
+            {showDownProgress()}
+          </View>
+          <View ref={stasticsLoaderRef} style={[styles.StatisticContainer, styles.CenteredAligned]}>
+            <ActivityIndicator size={'large'}/>
+          </View>
+          <View ref={noStasticsViewRef} style={[styles.StatisticContainer, styles.CenteredAligned]}>
+            <Text style={styles.NoStasticsText}>No stastics available</Text>
+          </View>
 
           <View>
             {renderOpponent()}
@@ -302,3 +355,39 @@ export const PlayerInfo = memo(
     )
   }),
 )
+
+interface ProgressBarProps {}
+
+const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref) => {
+  const [progress, setProgress] = useState({ wentToShowDownProgress: 0, wonShowDownProgress: 0 })
+  const progressWidth = Device.horizontalScale(270)
+  const updateShowDownProgress = useRef((data) => {
+    setProgress({
+      wentToShowDownProgress: data.wtsd / 100,
+      wonShowDownProgress: data.wsd * progressWidth / 100
+    })
+  }).current
+
+  useImperativeHandle(ref, () => ({ updateShowDownProgress }))
+
+  return (
+    <View>
+      <Progress.Bar
+        progress={progress.wentToShowDownProgress}
+        color={colors.palette.blueE3}
+        borderColor={colors.palette.black}
+        unfilledColor={colors.palette.black}
+        width={progressWidth}
+        height={7}
+      />
+      <View style={styles.OverlapedProgressView}>
+        <Progress.Bar
+          progress={1}
+          color={colors.palette.yellow42}
+          width={progress.wonShowDownProgress}
+          height={5}
+        />
+      </View>
+    </View>
+  )
+}))
