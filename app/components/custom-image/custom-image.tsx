@@ -13,7 +13,7 @@ export const CustomImage = forwardRef(({ source, style, ...p }: any, ref: Forwar
   const imageRef = useRef(null)
 
   const setNativeProps = (nativeProps: any) => {
-    if (!Device.isExpo && nativeProps.src && !nativeProps.source) {
+    if (!Device.isExpo && Device.isAndroid && nativeProps.src && !nativeProps.source) {
       nativeProps.source = nativeProps.src[0]
       delete nativeProps.src
     }
@@ -22,7 +22,7 @@ export const CustomImage = forwardRef(({ source, style, ...p }: any, ref: Forwar
 
   useImperativeHandle(ref, () => ({ setNativeProps }))
 
-  if (!Device.isExpo) {
+  if (!Device.isExpo && Device.isAndroid) {
     return <FastImage source={source} ref={imageRef} style={style} {...p}/>
   } else {
     return <Image ref={imageRef} source={source} style={style} {...p}/>
