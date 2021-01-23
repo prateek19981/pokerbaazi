@@ -5,10 +5,10 @@ import { Device } from '@utils'
 import FastImage from 'react-native-fast-image'
 
 export interface CustomImageRef {
-  setNativeProps?: Function
+  setNativeProps?: (nativeProps: object) => void
 }
 
-export const CustomImage = forwardRef(({ source, style, ...p }: any, ref: ForwardedRef<CustomImage>) => {
+export const CustomImage = forwardRef(({ source, style, ...p }: any, ref: ForwardedRef<CustomImageRef>) => {
 
   const imageRef = useRef(null)
 
