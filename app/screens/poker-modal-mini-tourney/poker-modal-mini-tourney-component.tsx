@@ -41,9 +41,14 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
     }
   }).current
 
+  const hide = useRef(() => {
+    pokerMiniTourneyModalRef.current.hide()
+    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+  }).current
+
   useImperativeHandle(ref, () => ({
     show: pokerMiniTourneyModalRef.current.show,
-    hide: pokerMiniTourneyModalRef.current.hide,
+    hide,
     toggleLoader
   }))
 

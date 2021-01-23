@@ -98,11 +98,6 @@ export const PokerModalPlayerDetails: Component = observer(() => {
         currentUserName.current,
         playerNote.current,
         colorLiterals[activeColorIndex.current])
-      // const data = await table.updatePlayerNotes(
-      //   currentUserName.current,
-      //   playerNote.current,
-      //   colorLiterals[activeColorIndex.current],
-      // )
     }
 
     initialPlayerNote.current = playerNote.current
@@ -113,7 +108,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     const playerNotes = gameState.state.userNotes
     if (playerNotes && playerNotes.length && username) {
       const playerNote = playerNotes.find(playerNote => playerNote.username === username)
-      const { message = '', color = colorLiterals[0] } = playerNote || {}
+      const { message = '', color = colorLiterals[0] } = playerNote || { }
       initialPlayerNote.current = message || ''
       setPlayerNote(message)
       setColorActive(colorLiterals.findIndex(cl => color === cl))
@@ -141,6 +136,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
       getMyCareerStats(screenId, gameType, userId)
     } else {
       editNotesEnabled.current = true
+      playerInfoModalRef.current && playerInfoModalRef.current.hide()
     }
   }, [isVisible])
 

@@ -121,9 +121,14 @@ export const PokerModalBuyInComponent = memo(
       balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
     }).current
 
+    const hide = useRef(() => {
+      buyInRef.current.hide()
+      loaderRef.current.setNativeProps({ animating: false })
+    }).current
+
     useImperativeHandle(ref, () => ({
       show: buyInRef.current.show,
-      hide: buyInRef.current.hide,
+      hide,
       setCountDown,
       setBuyInInput,
       setSliderContent,

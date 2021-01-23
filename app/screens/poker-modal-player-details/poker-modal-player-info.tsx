@@ -80,7 +80,8 @@ export const PlayerInfo = memo(
     const userNameRef = useRef(null)
     const userLevelRef = useRef(null)
     const stasticsViewRef = useRef(null)
-    const stasticsLoaderRef = useRef(null)
+    const stasticsLoaderContainerRef = useRef<View>(null)
+    const stasticsLoaderRef = useRef<ActivityIndicator>(null)
     const vpipStatRef = useRef(null)
     const cBetStatRef = useRef(null)
     const pfrStatRef = useRef(null)
@@ -113,12 +114,14 @@ export const PlayerInfo = memo(
 
     const setStasticsLoader = useRef(status => {
       noStasticsViewRef.current.setNativeProps({ display: 'none' })
-      stasticsLoaderRef.current.setNativeProps({ display: status ? 'flex' : 'none' })
+      stasticsLoaderContainerRef.current.setNativeProps({ display: status ? 'flex' : 'none' })
+      stasticsLoaderRef.current.setNativeProps({ animating: !!status })
       stasticsViewRef.current.setNativeProps({ display: status ? 'none' : 'flex' })
     }).current
 
     const setNoStasticsFoundView = useRef(() => {
-      stasticsLoaderRef.current.setNativeProps({ display: 'none' })
+      stasticsLoaderContainerRef.current.setNativeProps({ display: 'none' })
+      stasticsLoaderRef.current.setNativeProps({ animating: false })
       stasticsViewRef.current.setNativeProps({ display: 'none' })
       noStasticsViewRef.current.setNativeProps({ display: 'flex' })
     }).current
@@ -139,9 +142,14 @@ export const PlayerInfo = memo(
 
     const routeName = 'CashGame'
 
+    const hide = useRef(() => {
+      playerInfoModalRef.current.hide()
+      stasticsLoaderRef.current.setNativeProps({ animating: false })
+    }).current
+
     useImperativeHandle(ref, () => ({
       show: playerInfoModalRef.current.show,
-      hide: playerInfoModalRef.current.hide,
+      hide,
       setAvatarId,
       setIsOpponent,
       setUserLevel,
@@ -339,8 +347,8 @@ export const PlayerInfo = memo(
             </View>
             {showDownProgress()}
           </View>
-          <View ref={stasticsLoaderRef} style={[styles.StatisticContainer, styles.CenteredAligned]}>
-            <ActivityIndicator size={'large'}/>
+          <View ref={stasticsLoaderContainerRef} style={[styles.StatisticContainer, styles.CenteredAligned]}>
+            <ActivityIndicator ref={stasticsLoaderRef} size={'large'}/>
           </View>
           <View ref={noStasticsViewRef} style={[styles.StatisticContainer, styles.CenteredAligned]}>
             <Text style={styles.NoStasticsText}>No stastics available</Text>
@@ -356,7 +364,7 @@ export const PlayerInfo = memo(
   }),
 )
 
-interface ProgressBarProps {}
+interface ProgressBarProps { }
 
 const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref) => {
   const [progress, setProgress] = useState({ wentToShowDownProgress: 0, wonShowDownProgress: 0 })

@@ -128,9 +128,14 @@ export const PokerModalTopupComponent = memo(
       }
     }).current
 
+    const hide = useRef(() => {
+      topUpRef.current.hide()
+      loaderRef.current.setNativeProps({ animating: false })
+    }).current
+
     useImperativeHandle(ref, () => ({
       show: topUpRef.current.show,
-      hide: topUpRef.current.hide,
+      hide,
       setTopUpInput,
       setSliderContent,
       setIsLoading,

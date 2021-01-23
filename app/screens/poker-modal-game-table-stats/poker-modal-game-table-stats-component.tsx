@@ -72,9 +72,14 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
     }
   }).current
 
+  const hide = useRef(() => {
+    gameStatsModalRef.current.hide()
+    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+  }).current
+
   useImperativeHandle(ref, () => ({
     show: gameStatsModalRef.current.show,
-    hide: gameStatsModalRef.current.hide,
+    hide,
     toggleLoader
   }))
 

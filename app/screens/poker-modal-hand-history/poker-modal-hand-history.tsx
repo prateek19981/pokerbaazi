@@ -18,7 +18,7 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
   const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
   const gameState = useGameState(tableIndex)
 
-  const { gameSmallBlind, gameBigBlind, handHistory, gameId } = gameState.state || { }
+  const { gameSmallBlind, gameBigBlind, gameId } = gameState.state || { }
 
   const [list, setList] = useState([])
 

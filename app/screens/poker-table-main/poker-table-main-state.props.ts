@@ -46,7 +46,7 @@ export interface PokerTableHandHistoryItemModel {
 export interface PokerTableUserNoteModel {
   username: string,
   color: number,
-  notes: string,
+  message: string,
 }
 
 export interface PokerTableUserSeatModel {

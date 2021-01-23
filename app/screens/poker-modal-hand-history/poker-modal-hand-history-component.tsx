@@ -80,26 +80,24 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
     activeTabIndex.current = index
   }
 
-  const show = () => {
+  const show = useRef(() => {
     currentHandIndex.current = 0
     loaderContainerRef.current.setNativeProps({ display: 'flex' })
     loaderRef.current.setNativeProps({ animating: true })
     mainContainerRef.current.setNativeProps({ display: 'none' })
     swipeModalRef.current.show()
-  }
+  }).current
 
-  const hide = () => {
+  const hide = useRef(() => {
     swipeModalRef.current.hide()
+
     loaderContainerRef.current.setNativeProps({ display: 'none' })
     loaderRef.current.setNativeProps({ animating: false })
+
     currentHandIndex.current = -1
-    tabsRef.forEach(tab => {
-      tab.updateHandIndex(currentHandIndex.current)
-    })
-
+    tabsRef.forEach(tab => { tab.updateHandIndex(currentHandIndex.current) })
     setHandHistory([])
-
-  }
+  }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 

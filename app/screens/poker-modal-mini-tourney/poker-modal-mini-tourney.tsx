@@ -59,6 +59,7 @@ export const PokerModalMiniTourney: Component = observer(() => {
 
       } else {
         miniTounreyRef.current.hide()
+        miniTounreyRef.current && miniTounreyRef.current.toggleLoader(false)
       }
 
     })()
