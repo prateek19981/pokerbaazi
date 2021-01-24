@@ -5,14 +5,13 @@ import { useObserver } from 'mobx-react-lite'
 import moment from 'moment'
 
 import { styles } from './list-item.styles'
-import { ListComponentProps } from './list-item.props'
-import { CardView } from '../../../../components'
+import { ListItemComponentProps } from './list-item.props'
+import { CardView } from '@components'
 import { Icon } from '@theme'
-import { convertNumberToCommasKLC, getDate, getTime } from '../../../../utils/format'
-import { getDurationFromNow } from '../../../../utils/date'
+import { convertNumberToCommasKLC, getDurationFromNow } from '@utils'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const ListItemComponent: React.FunctionComponent<ListComponentProps> = (
+const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (
   props,
 ) => {
   const {

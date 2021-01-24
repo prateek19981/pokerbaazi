@@ -5,7 +5,7 @@ import moment from 'moment'
 
 import { styles } from './my-ticket-details.styles'
 import { LoadProgress, ScreenHeader } from '@components'
-import { List } from '../drawer-my-tickets-details/components'
+import { List } from './components'
 import { useStores } from '@models'
 
 interface MyTicketsDetailsProps {

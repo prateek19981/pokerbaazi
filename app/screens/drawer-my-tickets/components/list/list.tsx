@@ -4,8 +4,7 @@ import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { LoadProgress } from '@components'
 import { colors } from '@theme'
 import { styles } from './list.styles'
-import { ListItem } from '../list-item/list-item'
-import { TicketListProps } from '../list-item/list-item.props'
+import { ListItem, TicketListProps } from '../'
 
 export interface ListComponentProps {
   ticketsData: Array<TicketListProps>

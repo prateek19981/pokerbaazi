@@ -1,6 +1,3 @@
-import React from 'react'
-import { GestureResponderEvent } from 'react-native'
-
 export interface ListItemProps {
   id: string,
   source: string,
@@ -10,7 +7,7 @@ export interface ListItemProps {
   ticketRewards: string
 }
 
-export interface ListComponentProps {
+export interface ListItemComponentProps {
   item: ListItemProps,
   tournamentDate: string,
   buyIn: string

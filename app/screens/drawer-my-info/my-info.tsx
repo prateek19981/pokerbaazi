@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useMemo, useState } from 'react'
+import React, { memo, useEffect } from 'react'
 import {
   InteractionManager,
   Keyboard,

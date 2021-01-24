@@ -3,9 +3,8 @@ import { observer } from 'mobx-react-lite'
 import { View, InteractionManager } from 'react-native'
 
 import { LoadProgress, useToaster } from '@components'
-import { styles } from '../tab-past-tickets/tab-past-tickets.styles'
-import { List } from '../list/list'
-import { FilterButtons } from '../filter-buttons/filter-buttons'
+import { styles } from './tab-past-tickets.styles'
+import { FilterButtons, List } from '../'
 
 import { useStores } from '@models'
 

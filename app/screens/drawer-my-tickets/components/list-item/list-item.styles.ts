@@ -1,6 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   CardContainer: {
@@ -63,8 +62,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TicketIcon: {
-    width: 24,
-    height: 24,
+    width: 16,
+    height: 16,
     marginHorizontal: 5
   } as ImageStyle,
 

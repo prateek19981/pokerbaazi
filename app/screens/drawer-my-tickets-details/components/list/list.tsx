@@ -3,8 +3,7 @@ import { useState } from 'react'
 import { FlatList, Text, View } from 'react-native'
 
 import { styles } from './list.styles'
-import { ListItemProps } from '../list-item/list-item.props'
-import { ListItem } from '../list-item/list-item'
+import { ListItem, ListItemProps } from '../'
 
 export interface ListComponentProps {
   ticketsData: Array<ListItemProps>

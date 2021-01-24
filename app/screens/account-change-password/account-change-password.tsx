@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useReducer } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -119,6 +119,28 @@ const PasswordValidationRules = [
   },
 ]
 
+const FORM_INPUT_UPDATE = 'INPUT_UPDATE'
+
+const formReducer = (state, action) => {
+  let updatedValues = { ...state.inputValues }
+  let updatedValidities = { ...state.inputValidities }
+
+  if (action.type === FORM_INPUT_UPDATE) {
+    updatedValues = {
+      ...state.inputValues,
+      [action.input]: action.value
+    }
+    updatedValidities = {
+      ...state.inputValidities,
+      [action.input]: action.errorMsg
+    }
+  }
+  return {
+    inputValues: updatedValues,
+    inputValidities: updatedValidities
+  }
+}
+
 const ScreenID = 'ChangePassword'
 
 export interface AccountChangePasswordProps {}
@@ -139,15 +161,21 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
   const { changePassword, isLoading, ispasswordUpdated, setIsPasswordUpdated } = rootStore.ChangePasswordStore
   const { userNickname } = rootStore.AuthDetails
 
+  const [formState, dispatch] = useReducer(formReducer, {
+    inputValues: {
+      currentPassword: '',
+      newPassword: '',
+      confirmPassword: ''
+    },
+    inputValidities: {
+      currentPassword: '',
+      newPassword: '',
+      confirmPassword: ''
+    }
+  })
+
   const [passwordState, setPasswordState] = useState(PasswordValidationRules)
   const [buttonState, setButtonState] = useState(false)
-  const [passwordStrength, setPasswordStrength] = useState(false)
-  const [currentPassword, setCurrentPassword] = useState('')
-  const [newPassword, setNewPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
-  const [errorMsgForCurrentPassword, setErrorMsgForCurrentPassword] = useState('')
-  const [errorMsgForNewPassword, setErrorMsgForNewPassword] = useState('')
-  const [errorMsgForConfirmPassword, setErrorMsgForConfirmPassword] = useState('')
 
   useEffect(() => {
     if (ispasswordUpdated) {
@@ -156,58 +184,47 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
     }
   }, [ispasswordUpdated])
 
-  const onSubmit = async () => {
-    Keyboard.dismiss()
-    let error = validate(passwordConstraints, { currentPassword, newPassword, confirmPassword })
-    if (error && (error.currentPassword || error.newPassword || error.confirmPassword)) {
-      error.currentPassword && setErrorMsgForCurrentPassword(error.currentPassword[0])
-      error.newPassword && setErrorMsgForNewPassword(error.newPassword[0])
-      error.confirmPassword && setErrorMsgForConfirmPassword(error.confirmPassword[0])
-      setPasswordStrength(false)
-    } else {
-      error = validate(passwordEqualityConstraints, { password: newPassword, confirmPassword: confirmPassword })
-      if (error && error.confirmPassword) {
-        error.confirmPassword && setErrorMsgForConfirmPassword(error.confirmPassword[0])
-        setPasswordStrength(false)
-      } else {
-        const payload = {
-          'password': newPassword,
-          'auth_token': currentPassword,
-          'uuid': userNickname,
-        }
-        await changePassword(ScreenID, payload)
-      }
-    }
-  }
-
-  const handleCurrentPasswordChange = text => {
-    setCurrentPassword(text)
-    setErrorMsgForCurrentPassword('')
-  }
-
-  const handleNewPasswordChange = text => {
-    setNewPassword(text)
-    setErrorMsgForNewPassword('')
-    setErrorMsgForConfirmPassword('')
-  }
-
-  const handleConfirmPasswordChange = text => {
-    setConfirmPassword(text)
-    setErrorMsgForConfirmPassword('')
-  }
-
   useEffect(() => {
     const buttonStatus = []
     const copyList = [...passwordState]
     for (let index = 0; index < copyList.length; index++) {
-      copyList[index].flag = !!newPassword.match(copyList[index].regexType)
+      copyList[index].flag = !!formState.inputValues.newPassword.match(copyList[index].regexType)
       if (copyList[index].flag) {
         buttonStatus.push(copyList[index].flag)
       }
     }
     setButtonState(buttonStatus.length >= 5)
     setPasswordState(copyList)
-  }, [newPassword])
+  }, [formState.inputValues.newPassword])
+
+  const onSubmit = async () => {
+    Keyboard.dismiss()
+    let errors = validate(passwordConstraints, { currentPassword: formState.inputValues.currentPassword, newPassword: formState.inputValues.newPassword, confirmPassword: formState.inputValues.confirmPassword })
+
+    if (errors && (errors.currentPassword || errors.newPassword || errors.confirmPassword)) {
+      for (const error in errors) {
+        dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues[error], errorMsg: errors[error][0], input: error })
+      }
+      return
+    }
+
+    errors = validate(passwordEqualityConstraints, { password: formState.inputValues.newPassword, confirmPassword: formState.inputValues.confirmPassword })
+    if (errors && errors.confirmPassword) {
+      dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues['confirmPassword'], errorMsg: errors.confirmPassword[0], input: 'confirmPassword' })
+      return
+    }
+
+    const payload = {
+      'password': formState.inputValues.newPassword,
+      'auth_token': formState.inputValues.currentPassword,
+      'uuid': userNickname,
+    }
+    await changePassword(ScreenID, payload)
+  }
+
+  const textChangeHandler = (inputIdentifier, text) => {
+    dispatch({ type: FORM_INPUT_UPDATE, value: text, input: inputIdentifier, errorMsg: '' })
+  }
 
   return (
     <>
@@ -221,13 +238,13 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
             <View style={styles.mv14}>
               <BetterInput
                 placeholder={'Current Password'}
-                value={currentPassword}
+                value={formState.inputValues.currentPassword}
                 maxLength={CODE_LENGTH.max}
                 returnKeyType={'next'}
                 secureTextEntry={true}
-                isError={errorMsgForCurrentPassword}
-                errorText={errorMsgForCurrentPassword}
-                onChangeText={handleCurrentPasswordChange}
+                isError={formState.inputValidities.currentPassword}
+                errorText={formState.inputValidities.currentPassword}
+                onChangeText={textChangeHandler.bind(null, 'currentPassword')}
                 onSubmitEditing={() => {}}
                 rightIcon={false}
                 editable={!isLoading}
@@ -235,30 +252,27 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
             </View>
             <BetterInput
               placeholder={'New Password'}
-              value={newPassword}
+              value={formState.inputValues.newPassword}
               maxLength={CODE_LENGTH.max}
               returnKeyType={'next'}
               secureTextEntry={true}
-              isError={errorMsgForNewPassword}
-              errorText={errorMsgForNewPassword}
-              onChangeText={handleNewPasswordChange}
+              isError={formState.inputValidities.newPassword}
+              errorText={formState.inputValidities.newPassword}
+              onChangeText={textChangeHandler.bind(null, 'newPassword')}
               onSubmitEditing={() => {}}
               rightIcon={false}
               editable={!isLoading}
             />
-            {passwordStrength ? (
-              <Text style={styles.PasswordStrength}>Password must quailfy the criteria specified.</Text>
-            ) : null}
             <View style={styles.mv14}>
               <BetterInput
                 placeholder={'Confirm New Password'}
-                value={confirmPassword}
+                value={formState.inputValues.confirmPassword}
                 maxLength={CODE_LENGTH.max}
                 returnKeyType={'done'}
                 secureTextEntry={true}
-                isError={errorMsgForConfirmPassword}
-                errorText={errorMsgForConfirmPassword}
-                onChangeText={handleConfirmPasswordChange}
+                isError={formState.inputValidities.confirmPassword}
+                errorText={formState.inputValidities.confirmPassword}
+                onChangeText={textChangeHandler.bind(null, 'confirmPassword')}
                 onSubmitEditing={() => {}}
                 rightIcon={false}
                 editable={!isLoading}

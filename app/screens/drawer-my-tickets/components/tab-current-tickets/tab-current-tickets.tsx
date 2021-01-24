@@ -3,8 +3,8 @@ import { observer } from 'mobx-react-lite'
 import { InteractionManager, View } from 'react-native'
 
 import { LoadProgress, useToaster } from '@components'
-import { styles } from '../tab-current-tickets/tab-current-tickets.styles'
-import { List } from '../list/list'
+import { styles } from './tab-current-tickets.styles'
+import { List } from '../'
 import { useStores } from '@models'
 
 const ScreenID = 'TabCurrentTickets'
