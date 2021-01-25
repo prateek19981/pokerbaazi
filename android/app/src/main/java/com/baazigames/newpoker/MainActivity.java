@@ -1,5 +1,6 @@
 package com.baazigames.newpoker;
 
+import android.os.Build;
 import android.os.Bundle;
 
 import com.facebook.react.ReactActivity;
@@ -13,6 +14,7 @@ import expo.modules.splashscreen.SplashScreenImageResizeMode;
 import io.branch.rnbranch.*;
 import android.content.Intent;
 import android.view.View;
+import android.view.WindowManager;
 
 public class MainActivity extends ReactActivity {
   @Override
@@ -22,6 +24,7 @@ public class MainActivity extends ReactActivity {
     // Below line is handled by '@expo/configure-splash-screen' command and it's discouraged to modify it manually
     SplashScreen.show(this, SplashScreenImageResizeMode.NATIVE, ReactRootView.class, false);
     hideNavigationBar();
+    enableNotch();
   }
 
     // Override onStart, onNewIntent:
@@ -74,5 +77,16 @@ public class MainActivity extends ReactActivity {
                     }
                 }
             });
+    }
+
+    private void enableNotch() {
+      // Enable cutout/notch mode
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        layoutParams.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        getWindow().setAttributes(layoutParams);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+      }
     }
 }
