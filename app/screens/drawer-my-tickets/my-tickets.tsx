@@ -7,7 +7,9 @@ import { ScreenHeader } from '@components'
 import { styles } from './my-tickets.styles'
 import { Device } from '@utils'
 import { useStores } from '@models'
-import { TabCurrentTickets, Tabs, TabPastTickets } from './components'
+import { TabCurrentTickets } from './components/tab-current-tickets/tab-current-tickets'
+import { TabPastTickets } from './components/tab-past-tickets/tab-past-tickets'
+import { Tabs } from './components/tabs/tabs'
 
 const Tab = createMaterialTopTabNavigator()
 

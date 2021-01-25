@@ -4,16 +4,8 @@ import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { LoadProgress } from '@components'
 import { colors } from '@theme'
 import { styles } from './list.styles'
-import { ListItem, TicketListProps } from '../'
-
-export interface ListComponentProps {
-  ticketsData: Array<TicketListProps>
-  fetchData?: Function
-  tabName?: string
-  totalRecords?: number
-  loadMore?: boolean
-  filterType?: string
-}
+import { ListComponentProps } from './list-component.props'
+import { ListItem } from '../list-item/list-item'
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const { ticketsData, fetchData, tabName, totalRecords, loadMore, filterType } = props

@@ -1,4 +1,4 @@
-export interface TicketListProps {
+interface TicketListProps {
   name?: string
   startDate?: string
   tournamentKey?: string,

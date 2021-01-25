@@ -63,4 +63,4 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   )
 }
 
-export const ListItem = memo(ListItemComponent)
+export const ListItem: React.FunctionComponent<ListItemProps> = memo(ListItemComponent)

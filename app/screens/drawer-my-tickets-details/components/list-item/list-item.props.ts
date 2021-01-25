@@ -1,4 +1,4 @@
-export interface ListItemProps {
+interface ListItemProps {
   id: string,
   source: string,
   expireOn: string,

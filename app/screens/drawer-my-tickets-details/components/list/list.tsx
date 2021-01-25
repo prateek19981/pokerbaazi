@@ -3,14 +3,8 @@ import { useState } from 'react'
 import { FlatList, Text, View } from 'react-native'
 
 import { styles } from './list.styles'
-import { ListItem, ListItemProps } from '../'
-
-export interface ListComponentProps {
-  ticketsData: Array<ListItemProps>
-  tournamentDate: string
-  buyIn: string
-  fetchData: () => {}
-}
+import { ListItem } from '../list-item/list-item'
+import { ListComponentProps } from './list-component.props'
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   // Pull in one of our MST stores
