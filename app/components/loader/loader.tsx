@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent, useEffect, useRef } from 'react'
+import { FunctionComponent, useEffect, useRef, useImperativeHandle, forwardRef } from 'react'
 import { Text, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { styles } from './loader.style'
 import Reanimated, {
@@ -14,7 +14,7 @@ import Reanimated, {
   cond, timing,
 } from 'react-native-reanimated'
 
-interface InfoButtonProps {
+interface LoaderProps {
   visible?: boolean
   active?: boolean
   color?: string
@@ -24,7 +24,7 @@ interface InfoButtonProps {
   borderStyle?: ViewStyle
 }
 
-export const Loader: FunctionComponent<InfoButtonProps> = (props) => {
+export const Loader: React.FunctionComponent<LoaderProps> = forwardRef((props: LoaderProps, ref: FunctionComponent<LoaderProps>) => {
   const {
     visible = true,
     active = true,
@@ -36,6 +36,16 @@ export const Loader: FunctionComponent<InfoButtonProps> = (props) => {
 
   const clock = useRef(new Clock()).current
   const activeAnimation = new Value(active && visible ? 1 : 0)
+
+  const start = useRef(() => {
+    activeAnimation.setValue(1)
+  }).current
+
+  const stop = useRef(() => {
+    activeAnimation.setValue(0)
+  }).current
+
+  useImperativeHandle(ref, () => ({ start, stop }))
 
   const state = {
     finished: new Value(0),
@@ -100,4 +110,4 @@ export const Loader: FunctionComponent<InfoButtonProps> = (props) => {
 
     </View>
   )
-}
+})

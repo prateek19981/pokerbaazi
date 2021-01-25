@@ -68,6 +68,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     translation: new Value<number>(0),
   }).current
 
+  const loaderRef = useRef(null)
   const loaderOpacity = useRef(new Value<number>(0)).current
 
   const showHighlight = useRef((index: number, duration = animationDuration) => {
@@ -192,6 +193,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const showJoinSimilarLoader = useRef((duration = animationDuration) => {
+    loaderRef.current.start()
     if (duration) {
       timing(
         loaderOpacity,
@@ -213,9 +215,12 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           toValue: 0,
           duration,
           easing: Easing.linear,
-        }).start()
+        }).start(() => {
+        loaderRef.current.stop()
+      })
     } else {
       loaderOpacity.setValue(0)
+      loaderRef.current.stop()
     }
   }).current
 
@@ -259,7 +264,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           easing: Easing.linear,
         }).start()
     } else {
-      loaderOpacity.setValue(1)
+      tabsInfo[index].turnIndicatorOpacity.setValue(1)
     }
   }).current
 
@@ -273,7 +278,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           easing: Easing.linear,
         }).start()
     } else {
-      loaderOpacity.setValue(0)
+      tabsInfo[index].turnIndicatorOpacity.setValue(0)
     }
   }).current
 
@@ -491,7 +496,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.49, 1], outputRange: [0, 0, 1] }) }]}>
             <View style={styles.Button}>
               <CustomImage resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
-              <Loader blockStyle={styles.LoaderBlockStyle} borderStyle={styles.LoaderBorderStyle} count={5}/>
+              <Loader ref={loaderRef} blockStyle={styles.LoaderBlockStyle} borderStyle={styles.LoaderBorderStyle} count={5}/>
             </View>
           </Reanimated.View>
         </TouchableOpacity>

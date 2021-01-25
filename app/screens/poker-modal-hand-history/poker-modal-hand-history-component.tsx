@@ -124,13 +124,13 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
             </View>
             <View style={styles.HeaderInfoContainer}>
               <View style={styles.StakeContainer} >
-                <TextInput editable={false} style={styles.StakeText}>Stakes </TextInput>
+                <Text editable={false} style={styles.StakeText}>Stakes </Text>
                 <TextInput editable={false} style={styles.IdText}>
                   ({smallBlind}/{bigBlind} {gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
                 </TextInput>
               </View>
               <View style={styles.IdContainer}>
-                <TextInput editable={false} style={styles.StakeText}>Hand ID </TextInput>
+                <Text editable={false} style={styles.StakeText}>Hand ID </Text>
                 <TextInput ref={headerHandIdTextRef} editable={false} style={styles.IdText} underlineColorAndroid={null}/>
               </View>
             </View>
