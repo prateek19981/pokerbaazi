@@ -111,10 +111,11 @@ export const styles = StyleSheet.create({
   ClearStore: {
     width: '100%',
     alignItems: 'center',
+    paddingTop: 16,
   },
 
   Button: {
-    marginTop: 32,
+    marginTop: 16,
     flexDirection: 'row',
   },
 

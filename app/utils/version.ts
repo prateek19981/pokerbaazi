@@ -5,5 +5,5 @@ import clean from 'semver/functions/clean'
 const VERSION = clean(config.VERSION)
 
 export const getVersion = (short = false) => {
-  return `${Platform.OS.toLowerCase()}-${short ? VERSION : (`${VERSION}-${config.MODE}`)}`
+  return `${Platform.OS.toLowerCase()}${global.HermesInternal ? '-hermes' : ''}-${short ? VERSION : (`${VERSION}-${config.MODE}`)}`
 }

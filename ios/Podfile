@@ -2,18 +2,49 @@ require_relative '../node_modules/react-native/scripts/react_native_pods'
 require_relative '../node_modules/react-native-unimodules/cocoapods.rb'
 require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
 
+def codegen_pre_install(installer, options={})
+  # Path to React Native
+  prefix = options[:path] ||= "../node_modules/react-native"
+
+  # Path to react-native-codegen
+  codegen_path = options[:codegen_path] ||= "#{prefix}/../react-native-codegen"
+
+  # Handle Core Modules
+  Dir.mktmpdir do |dir|
+    native_module_spec_name = "FBReactNativeSpec"
+    schema_file = dir + "/schema-#{native_module_spec_name}.json"
+    srcs_dir = "#{prefix}/Libraries"
+    schema_generated = system("node #{codegen_path}/lib/cli/combine/combine-js-to-schema-cli.js #{schema_file} #{srcs_dir}") or raise "Could not generate Native Module schema"
+    specs_generated = system("node #{prefix}/scripts/generate-native-modules-specs-cli.js ios #{schema_file} #{srcs_dir}/#{native_module_spec_name}/#{native_module_spec_name}") or raise "Could not generate code for #{native_module_spec_name}"
+  end
+end
+
 platform :ios, '10.0'
 
 target 'NewPokerBase' do
   use_unimodules!
   config = use_native_modules!
 
-  use_react_native!(:path => config["reactNativePath"])
+  use_react_native!(
+    :path => config[:reactNativePath],
+    # to enable hermes on iOS, change `false` to `true` and then install pods
+    :hermes_enabled => true
+  )
+
+  pre_install do |installer|
+    codegen_pre_install(installer)
+  end
 
   # Enables Flipper.
   #
   # Note that if you have use_frameworks! enabled, Flipper will not work and
-  # you should disable these next few lines.
+  # you should disable the next line.
+  # use_flipper!()
+
+  # post_install do |installer|
+  #   react_native_post_install(installer)
+  # end
+
   use_flipper!
   post_install do |installer|
     flipper_post_install(installer)

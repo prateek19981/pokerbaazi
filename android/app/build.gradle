@@ -78,7 +78,7 @@ import com.android.build.OutputFile
  */
 
 project.ext.react = [
-    enableHermes: false
+    enableHermes: true // project.hasProperty('enableHermes') ? project.property('enableHermes') as boolean : true
 ]
 
 apply from: '../../node_modules/react-native-unimodules/gradle.groovy'
@@ -209,7 +209,7 @@ android {
 }
 
 dependencies {
-    implementation project(':lottie-react-native-3')
+    implementation project(':lottie-react-native')
     implementation project(':react-native-branch')
     implementation project(':react-native-fs')
     implementation fileTree(dir: "libs", include: ["*.jar"])

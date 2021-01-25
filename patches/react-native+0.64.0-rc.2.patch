@@ -1,0 +1,11 @@
+diff --git a/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec b/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec
+index cacafb8..80f3b37 100644
+--- a/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec
++++ b/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec
+@@ -125,5 +125,5 @@ Pod::Spec.new do |spec|
+
+   # Folly has issues when compiled with iOS 10 set as deployment target
+   # See https://github.com/facebook/folly/issues/1470 for details
+-  spec.platforms = { :ios => "9.0", :tvos => "9.0" }
++  spec.platforms = { :ios => "10.0", :tvos => "10.0" }
+ end

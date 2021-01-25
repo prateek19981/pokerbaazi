@@ -1,6 +1,6 @@
 import React, { forwardRef, useImperativeHandle, useRef, useCallback } from 'react'
 import { Animated, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
-import RealLottieView from 'lottie-react-native-3'
+import RealLottieView from 'lottie-react-native'
 import { Device } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 

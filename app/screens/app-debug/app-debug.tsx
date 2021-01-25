@@ -164,7 +164,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.Button} onPress={resetAsyncStorage} activeOpacity={0.2}>
-          <Text style={styles.ButtonText}>Forcefully clear AsyncStorage</Text>
+          <Text style={styles.ButtonText}>Clear AsyncStorage</Text>
         </TouchableOpacity>
 
         <Animated.View style={[styles.ClearStoreAlert, alertStyle]} >

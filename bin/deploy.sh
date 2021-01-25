@@ -82,13 +82,15 @@ function Install()
 {
     cd $FASTLANE_ROOT_PATH
     npm install --no-progress --cache "/Users/${USER}/Bamboo/temp/npm-cache"
+    npm i react@17.0.1
+    npm i react-native@^0.64.0-rc.2
     npx jetify
     rm -rf ./ios/Pods
     rm -rf .ios/Podfile.lock
     chmod -R 774 ./*
     mkdir -p ./ios/Pods
     pod install --repo-update --project-directory="./ios"
-    # npm i expo-splash-screen@0.3.1
+
     cd $FASTLANE_TOOLS_PATH
     bundle install
     bundle --version

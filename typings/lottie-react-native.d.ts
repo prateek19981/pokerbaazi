@@ -1,4 +1,4 @@
-declare module 'lottie-react-native-3' {
+declare module 'lottie-react-native' {
   import { Animated, StyleProp, ViewStyle, LayoutChangeEvent } from 'react-native'
   /**
    * Serialized animation as generated from After Effects
