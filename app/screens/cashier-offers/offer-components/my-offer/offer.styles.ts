@@ -45,8 +45,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CouponCode: {
-    flex: 1,
-    marginLeft: 14,
+    // flex: 1,
+    // marginLeft: 14,
+    alignItems: 'center',
     flexDirection: 'row',
   } as ViewStyle,
 
@@ -127,6 +128,7 @@ export const styles = StyleSheet.create({
 
   DropDownContainer: {
     // alignSelf: 'flex-end',
+    marginLeft: 22,
     borderRadius: 4,
     backgroundColor: colors.palette.white,
     shadowColor: colors.palette.shadowColor,

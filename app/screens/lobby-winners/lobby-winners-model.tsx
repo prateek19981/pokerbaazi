@@ -64,7 +64,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{userName}</Text>
+      <Text style={styles.TitleText} ellipsizeMode={'tail'} numberOfLines={1}>{userName}</Text>
     </View>
   )
 

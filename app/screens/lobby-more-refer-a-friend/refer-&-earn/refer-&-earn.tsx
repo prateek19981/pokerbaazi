@@ -2,6 +2,7 @@ import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   FlatList,
+  Image,
   ImageBackground,
   Share,
   Text,
@@ -84,8 +85,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   }, [])
 
   const FacebookURL = `https://www.facebook.com/sharer/sharer.php?q=${encodeURI(messageToShare)}`
-  const TwitterURL = `twitter://post?message=${messageToShare}`
+  const TwitterApp = `twitter://post?message=${messageToShare}`
   const WhatsappURL = `whatsapp://send?text=${messageToShare}`
+  const FacebookApp = `fb://page/PAGE_ID`
+  const TwitterURL = `https://twitter.com/?lang=en`
   // const downLink =
 
   const HandlePress = async (link) => {
@@ -97,6 +100,9 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
       // by some browser in the mobile
       await Linking.openURL(link)
     } else {
+      if (link === TwitterApp) {
+        await Linking.openURL(TwitterURL)
+      }
 
       console.log(`Don't know how to open this URL: ${link}`)
     }
@@ -106,26 +112,40 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
     'https://www.pokerbaazi.com/',
   )
   const [postContent, setPostContent] = useState(
-    `${messageToShare}`,
+      `${messageToShare}`,
   )
 
-  const postOnFacebook = () => {
+  const postOnFacebook = async () => {
     const facebookParameters = []
     if (facebookShareURL)
       facebookParameters.push('u=' + encodeURI(facebookShareURL))
     if (postContent)
       facebookParameters.push('quote=' + encodeURI(postContent))
-    const url =
-        'https://www.facebook.com/sharer/sharer.php?' +
-        facebookParameters.join('&')
 
-    Linking.openURL(url)
-      .then((data) => {
-        console.log('Facebook Opened')
-      })
-      .catch(() => {
-        console.log('Something went wrong')
-      })
+    const supported = await Linking.canOpenURL(FacebookApp)
+    if (supported) {
+      const url = FacebookApp
+      Linking.openURL(url)
+        .then((data) => {
+          console.log('Facebook Opened')
+        })
+        .catch(() => {
+          console.log('Something went wrong')
+        })
+    } else {
+      const url =
+          'https://www.facebook.com/sharer/sharer.php?' +
+          facebookParameters.join('&')
+
+      Linking.openURL(url)
+        .then((data) => {
+          console.log('Facebook Opened')
+        })
+        .catch(() => {
+          console.log('Something went wrong')
+        })
+    }
+
   }
 
   // const HandleFacebook = () => {
@@ -171,13 +191,13 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                   Friends and Earn More</Text>
               <View style={styles.SocialIcon}>
                 <TouchableOpacity onPress={postOnFacebook}>
-                  <Facebook height={25} width={25}/>
+                  <Facebook height={25} width={25} />
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.MH10} onPress={HandlePress.bind(null, TwitterURL)}>
-                  <Twitter height={25} width={25}/>
+                  <Twitter height={25} width={25} />
                 </TouchableOpacity>
                 <TouchableOpacity onPress={HandlePress.bind(null, WhatsappURL)}>
-                  <Whatsapp height={25} width={25}/>
+                  <Whatsapp height={25} width={25} />
                 </TouchableOpacity>
               </View>
               <Button title={'INVITE YOUR FRIENDS AND EARN!'}

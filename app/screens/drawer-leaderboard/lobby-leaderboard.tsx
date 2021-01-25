@@ -63,7 +63,10 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     topUsers,
     isHeaderFetched,
     updateLoaderStatus,
+    updateLoaderUserStatus,
   } = rootStore.LeaderBoardStore
+
+  const [active, setActive] = useState(false)
 
   useEffect(() => {
     if (leaderboardHeader.length === 0) {
@@ -139,7 +142,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               <Text style={styles.TextParagraph}>{item.rank}</Text>
             </View>
             <View style={styles.SecondItemRowContent}>
-              <Text style={styles.TextPrimary}>{item.username} </Text>
+              <Text style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>{item.username} </Text>
             </View>
             <View style={styles.ThirdItemRowContent}>
 
@@ -164,11 +167,11 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
       if (i === MaxRoundOfScroll) {
         setTimeout(() => {
           flatListRef.current.scrollToIndex({ index })
-        }, i * 200)
+        }, 100)
       } else {
         setTimeout(() => {
           flatListRef.current.scrollToIndex({ index: i * MAX_SCROLL_ITEMS_OF_FLATLIST })
-        }, i * 200)
+        }, 100)
       }
     }
   }
@@ -223,7 +226,9 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
           {leaderboarduserlist.length ? <View style={styles.WinnerTopContainer}>
             <View style={styles.TopWinnerView}>
               <View style={styles.BadgeInnerView}>
-                <Text style={styles.WinnerName}>{topUsers['rank2'].username}</Text>
+                <Text style={styles.WinnerName}
+                  numberOfLines={1}
+                  ellipsizeMode={'tail'}>{topUsers['rank2'].username}</Text>
                 <TouchableOpacity style={styles.BadgeView} onPress={() => {
                   navigation.navigate('LeaderboardUserModal', { rankName: 'rank2' })
                 }}>
@@ -237,7 +242,9 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 </TouchableOpacity>
               </View>
               <View style={styles.BadgeTopWinner}>
-                <Text style={styles.WinnerName}>{topUsers['rank1'].username}</Text>
+                <Text style={styles.WinnerName}
+                  numberOfLines={1}
+                  ellipsizeMode={'tail'}>{topUsers['rank1'].username}</Text>
                 <TouchableOpacity style={styles.BadgeView} onPress={() => {
                   navigation.navigate('LeaderboardUserModal', { rankName: 'rank1' })
                 }}>
@@ -251,7 +258,9 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
 
               </View>
               <View style={styles.BadgeInnerView}>
-                <Text style={styles.WinnerName}>{topUsers['rank3'].username}</Text>
+                <Text style={styles.WinnerName}
+                  numberOfLines={1}
+                  ellipsizeMode={'tail'}>{topUsers['rank3'].username}</Text>
                 <TouchableOpacity style={styles.BadgeView} onPress={() => {
                   navigation.navigate('LeaderboardUserModal', { rankName: 'rank3' })
                 }}>
@@ -271,14 +280,14 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               <View style={styles.RankContainer}>
                 <Text style={styles.TextCaption}>Rank</Text>
               </View>
-              <View style={styles.RankContainer}>
+              <View style={[styles.RankContainer, { alignItems: 'flex-start', marginLeft: 15 }]}>
                 <Text style={styles.TextCaption}>Player</Text>
               </View>
-              <View style={styles.RankContainer}>
+              <View style={[styles.RankContainer, styles.ML20]}>
                 <Text style={styles.TextCaption}>Points</Text>
               </View>
               <View style={styles.RankContainer}>
-                <Text style={styles.TextCaption}>Prize</Text>
+                <Text style={[styles.TextCaption, styles.MR10]}>Prize</Text>
               </View>
             </View> : null}
             <FlatList
@@ -291,6 +300,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               refreshing={isLoadingUserList}
               onRefresh={async () => {
                 await fetchHeader('leaderboard', LeaderBoardGameType.Tournament)
+                await fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament)
                 setFloatView(true)
                 updateLoaderStatus(false)
               }
@@ -303,7 +313,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               }
             />
             {/* {console.log('abcdddd', currentUser)} */}
-            {floatView ? <TouchableOpacity onPress={
+            {floatView && currentUser.username ? <TouchableOpacity onPress={
               () => {
                 if (currentUser.rank) {
                   scrollToIndex(parseInt(currentUser.rank) - 5)
@@ -330,7 +340,9 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                       <Text style={styles.LinearGradientText}>{currentUser.rank}</Text>
                     </View>
                     <View style={styles.SecondItemRowContent}>
-                      <Text style={styles.LinearGradientText}>{currentUser.username} </Text>
+                      <Text style={styles.LinearGradientText}
+                        numberOfLines={1}
+                        ellipsizeMode={'tail'}>{currentUser.username} </Text>
                     </View>
                     <View style={styles.ThirdItemRowContent}>
                       <Text style={styles.LinearGradientText}>{convertNumberToCommasKLC(currentUser.points, false, true)}</Text>

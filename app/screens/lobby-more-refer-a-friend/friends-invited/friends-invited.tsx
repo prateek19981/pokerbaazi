@@ -7,8 +7,8 @@ import {
   ImageBackground,
   Share,
   Text,
-  TextInput,
-  TouchableOpacity,
+  TextInput, TouchableHighlight,
+  TouchableOpacity, TouchableWithoutFeedback,
   View,
 } from 'react-native'
 
@@ -50,7 +50,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   const [pullToRefresh, setPullToRefresh] = useState(false)
   const [cardOpen, setCardOpen] = useState(false)
   const navigation = useNavigation()
-  const { fetchReferralList, referralList, isLoading } = store.ReferralStore
+  const { fetchReferralList, referralList, isLoading, isreferralListLoad } = store.ReferralStore
   const referList = referralList.map((item) => item)
   const width = Device.screenWidth
 
@@ -70,12 +70,110 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
     }
   }
 
+  const RenderItem = ({ item }) => {
+    const [isExpended, setIsExpended] = useState(false)
+    const animatedValue = useRef(new Animated.Value(0)).current
+
+    const toggleArrow = () => {
+      setIsExpended(!isExpended)
+    }
+    const AnimatedBox = ({ shouldShow }) => {
+      useEffect(() => {
+        Animated.timing(animatedValue, {
+          toValue: shouldShow ? 1 : 0,
+          duration: 250,
+          easing: Easing.linear,
+          useNativeDriver: false,
+        }).start()
+      }, [shouldShow])
+
+      return (
+        <>
+          {(
+            <Animated.View style={[
+              styles.AnimationContainer,
+              { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 97] }) },
+              { opacity: animatedValue },
+            ]}>
+              <View style={styles.AnimatedDetailsBox}>
+                {item.kycStatus === 'done' ? <Done style={styles.MB10} /> : <Pending style={styles.MB10} />}
+                <Text style={styles.FTDInfoText}>KYC</Text>
+              </View>
+              <View style={styles.AnimatedDetailsBox}>
+                <Text style={styles.FTDText}>{'\u20B9'}{item.fTD}</Text>
+                <Text style={styles.FTDInfoText}>FTD</Text>
+              </View>
+              <View style={styles.AnimatedDetailsBox}>
+                <Text style={styles.FTDText}>{'\u20B9'}{item.fTD}</Text>
+                <Text style={styles.FTDInfoText}>Total Deposits</Text>
+              </View>
+            </Animated.View>
+          )
+          }</>
+      )
+    }
+    const AnimatedArrow = ({ shouldRotate }) => {
+      useEffect(() => {
+        Animated.timing(animatedValue, {
+          toValue: shouldRotate ? 1 : 0,
+          duration: 250,
+          easing: Easing.linear,
+          useNativeDriver: false,
+        }).start()
+      }, [shouldRotate])
+      return (
+        <Animated.View style={{
+          transform: [
+            {
+              rotate: animatedValue.interpolate({
+                inputRange: [0, 1],
+                outputRange: ['0deg', '180deg'],
+              }),
+            },
+          ],
+        }}>
+          <Icon name={'table-arrow-down'} size={10} />
+        </Animated.View>
+      )
+    }
+    return (
+
+      <CardView
+        // shadowRatio={0.1}
+        style={styles.CardView}
+      >
+        <TouchableOpacity style={styles.ContentContainer} onPress={toggleArrow}>
+          <>
+            <View style={styles.TopContent}>
+              <Text style={styles.ContentValue}>{item.referralName}</Text>
+              <Text style={styles.ContentText}>Username</Text>
+            </View>
+            <View style={styles.MiddleContent}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <CustomImage source={{ uri: 'image_money_earned' }}
+                  style={styles.MoneyEarned} />
+                <Text style={styles.ContentValue}>
+                  {item.totalMoneyEarned}
+                </Text>
+              </View>
+
+              <Text style={styles.ContentText}>Total Money Earned</Text>
+            </View>
+            <AnimatedArrow shouldRotate={isExpended} />
+          </>
+        </TouchableOpacity>
+        <AnimatedBox shouldShow={isExpended} />
+      </CardView>
+
+    )
+  }
+
   return (
 
     <View
       style={styles.Container}
     >
-      {isLoading && !refreshing ? <LoadProgress />
+      {!isreferralListLoad && !refreshing ? <LoadProgress />
         : <FlatList data={referList}
           onRefresh={onRefresh}
           refreshing={refreshing}
@@ -92,101 +190,3 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
     </View>
   )
 })
-
-const RenderItem = ({ item }) => {
-  const [isExpended, setIsExpended] = useState(false)
-  const animatedValue = useRef(new Animated.Value(0)).current
-
-  const toggleArrow = () => {
-    setIsExpended(!isExpended)
-  }
-  const AnimatedBox = ({ shouldShow }) => {
-    useEffect(() => {
-      Animated.timing(animatedValue, {
-        toValue: shouldShow ? 1 : 0,
-        duration: 250,
-        easing: Easing.linear,
-        useNativeDriver: false,
-      }).start()
-    }, [shouldShow])
-
-    return (
-      <>
-        {(
-          <Animated.View style={[
-            styles.AnimationContainer,
-            { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 97] }) },
-            { opacity: animatedValue },
-          ]}>
-            <View style={styles.AnimatedDetailsBox}>
-              {item.kycStatus === 'done' ? <Done style={styles.MB10}/> : <Pending style={styles.MB10}/>}
-              <Text style={styles.FTDInfoText}>KYC</Text>
-            </View>
-            <View style={styles.AnimatedDetailsBox}>
-              <Text style={styles.FTDText}>{'\u20B9'}{item.fTD}</Text>
-              <Text style={styles.FTDInfoText}>FTD</Text>
-            </View>
-            <View style={styles.AnimatedDetailsBox}>
-              <Text style={styles.FTDText}>{'\u20B9'}{item.fTD}</Text>
-              <Text style={styles.FTDInfoText}>Total Deposits</Text>
-            </View>
-          </Animated.View>
-        )
-        }</>
-    )
-  }
-  const AnimatedArrow = ({ shouldRotate }) => {
-    useEffect(() => {
-      Animated.timing(animatedValue, {
-        toValue: shouldRotate ? 1 : 0,
-        duration: 250,
-        easing: Easing.linear,
-        useNativeDriver: false,
-      }).start()
-    }, [shouldRotate])
-    return (
-      <Animated.View style={{
-        transform: [
-          {
-            rotate: animatedValue.interpolate({
-              inputRange: [0, 1],
-              outputRange: ['0deg', '180deg'],
-            }),
-          },
-        ],
-      }}>
-        <Icon name={'table-arrow-down'} size={10} />
-      </Animated.View>
-    )
-  }
-  return (
-    <CardView
-      // shadowRatio={0.1}
-      style={styles.CardView}
-    >
-      <View style={styles.ContentContainer}>
-        <>
-          <View style={styles.TopContent}>
-            <Text style={styles.ContentValue}>{item.referralName}</Text>
-            <Text style={styles.ContentText}>Username</Text>
-          </View>
-          <View style={styles.MiddleContent}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <CustomImage source={{ uri: 'image_money_earned' }}
-                style={styles.MoneyEarned} />
-              <Text style={styles.ContentValue}>
-                {item.totalMoneyEarned}
-              </Text>
-            </View>
-
-            <Text style={styles.ContentText}>Total Money Earned</Text>
-          </View>
-          <TouchableOpacity onPress={toggleArrow}>
-            <AnimatedArrow shouldRotate={isExpended} />
-          </TouchableOpacity>
-        </>
-      </View>
-      <AnimatedBox shouldShow={isExpended} />
-    </CardView>
-  )
-}

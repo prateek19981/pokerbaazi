@@ -27,6 +27,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TextCaption: {
+    marginRight: 10,
     fontSize: 12,
     lineHeight: 17,
     color: colors.palette.grey9D,
@@ -62,7 +63,6 @@ export const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     justifyContent: 'center',
-    paddingHorizontal: 16,
   } as ViewStyle,
 
   LinearGradientContentContainer: {
@@ -70,25 +70,35 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FistItemRowContent: {
-    width: 40,
+    flex: 0.4,
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   SecondItemRowContent: {
     flex: 1,
-    alignItems: 'flex-end',
-    // justifyContent: 'center'
+    alignItems: 'flex-start',
+    marginRight: 10,
+    marginLeft: 30,
+    // marginLeft: 10,
+    justifyContent: 'center'
   } as ViewStyle,
 
   ThirdItemRowContent: {
-    flex: 1,
-    flexDirection: 'row',
+    flex: 0.5,
+    marginRight: 20,
+    marginLeft: 10,
+    alignItems: 'flex-start',
     justifyContent: 'center',
   } as ViewStyle,
 
   FourthItemRowContent: {
+    flex: 0.6,
+    // marginRight: 12,
     alignItems: 'center',
-    alignContent: 'center',
-    // justifyContent: 'flex-end',
+    paddingEnd: 5,
+    // alignContent: 'center',
+    justifyContent: 'flex-start',
     flexDirection: 'row',
   },
 
@@ -99,7 +109,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MRB12: {
-    marginBottom: 12,
+    // marginBottom: 12,
   },
 
   TextParagraph: {
@@ -121,12 +131,14 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CardContainer: {
+    flex: 1,
+    height: 56,
     flexDirection: 'row',
     backgroundColor: colors.palette.white,
     borderRadius: 6,
     marginBottom: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 20,
+    // paddingHorizontal: 8,
+    // paddingVertical: 20,
   } as ViewStyle,
 
   PrizeIcon: {
@@ -243,8 +255,8 @@ export const styles = StyleSheet.create({
 
   floatView: {
     position: 'absolute',
-    bottom: 28,
-    marginHorizontal: 16,
+    bottom: 40,
+    // marginHorizontal: 16,
     alignSelf: 'center',
   } as ViewStyle,
 
@@ -253,4 +265,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
+
+  MR10: {
+    marginRight: 10
+  },
+
+  ML20: {
+    marginLeft: -20
+  }
 })

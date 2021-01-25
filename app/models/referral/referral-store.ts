@@ -38,10 +38,11 @@ const Referral = types
   })
   // .views((self) => ({}))
   .volatile(() => ({
-    isLoading: false,
+    isLoading: true,
+    isreferralListLoad: false,
+    isTransactionlistLoad: false,
   }))
   .actions((self) => {
-
     const updateReferralCodeData = (data) => {
       self.referralCode = data
       // console.log('referralcode', self.referralCode)
@@ -49,12 +50,19 @@ const Referral = types
 
     const updateReferralTransactionData = (data) => {
       self.referralTransacion = data
+      self.isTransactionlistLoad = true
       // console.log('referraltransaction', self.referralTransacion)
 
     }
 
+    const updateLoader = () => {
+      self.isreferralListLoad = false
+      self.isTransactionlistLoad = false
+    }
+
     const updateReferralListData = (data) => {
       self.referralList = data
+      self.isreferralListLoad = true
       // console.log('referrallist', self.referralList)
 
     }
@@ -100,7 +108,7 @@ const Referral = types
       }
     })
 
-    return { fetchReferralCode, fetchReferralTransaction, fetchReferralList }
+    return { fetchReferralCode, fetchReferralTransaction, fetchReferralList, updateLoader }
 
   })
 
