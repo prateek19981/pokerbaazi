@@ -142,7 +142,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
         // shadowRatio={0.1}
         style={styles.CardView}
       >
-        <TouchableOpacity style={styles.ContentContainer} onPress={toggleArrow}>
+        <TouchableOpacity style={styles.ContentContainer} onPress={toggleArrow} activeOpacity={0.6}>
           <>
             <View style={styles.TopContent}>
               <Text style={styles.ContentValue}>{item.referralName}</Text>

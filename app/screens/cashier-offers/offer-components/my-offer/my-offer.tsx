@@ -94,11 +94,10 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
                 </Text>
               </View>
             ) : null}
-            <View style={styles.CouponCode}>
+            <View style={styles.CouponCodeContainer}>
               <Tooltip
                 skipAndroidStatusBar={true}
                 pointerColor={colors.palette.white}
-                // withPointer={false}
                 containerStyle={styles.DropDownContainer}
                 backgroundColor={colors.palette.white}
                 overlayColor={colors.palette.transparent}
@@ -108,7 +107,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
                 toggleOnPress={!(item.isApplied || item.isExpired)}
 
               >
-                <View style={{ ...styles.CouponCode, marginLeft: 0, flex: 0 }}>
+                <View style={styles.CouponCode}>
                   <Text style={styles.TextMinion}>{item.code}</Text>
 
                   <Icon name={'info-icon-big'} size={14} style={{ marginLeft: 6 }} color={colors.palette.greyA2} />

@@ -37,6 +37,16 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const { updateAppliedDepositCode } = rootStore.PaymentStore
   const goBackRoute = route.params?.goBackRoute
 
+  useFocusEffect(
+    React.useCallback(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        // couponRef.current.focus()
+      })
+
+      return () => task.cancel()
+    }, []),
+  )
+
   useEffect(() => {
     return () => {
       // resetting applied deposit code on unmount
@@ -44,16 +54,6 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
         updateAppliedDepositCode(null)
     }
   }, [])
-
-  // useFocusEffect(
-  //   React.useCallback(() => {
-  //     const task = InteractionManager.runAfterInteractions(() => {
-  //       // couponRef.current.focus()
-  //     })
-  //
-  //     return () => task.cancel()
-  //   }, []),
-  // )
 
   const [coupanCode, updateCoupanCode] = useState('')
 

@@ -106,7 +106,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     return (
       <TouchableOpacity style={styles.ItemContainer} onPress={() => onPressSelected(index)}>
         {item.username === currentUser.username ? (
-          <View style={styles.MRB12}>
+          <CardView style={styles.CardContainer}>
             <Svg height={60} width={Device.screenWidth - 40}>
               <Defs>
                 <LinearGradient id='grad' x1='0' y1='0' x2='1' y2='0'>
@@ -135,7 +135,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 </View>
               </View>
             </View>
-          </View>
+          </CardView>
         ) : (
           <CardView style={styles.CardContainer}>
             <View style={styles.FistItemRowContent}>

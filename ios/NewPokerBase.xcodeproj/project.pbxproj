@@ -784,7 +784,7 @@
 				541C880425B2A18800D63A54 /* Testing */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Staging;
 		};
 		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "NewPokerBase" */ = {
 			isa = XCConfigurationList;
@@ -795,7 +795,7 @@
 				541C880325B2A18800D63A54 /* Testing */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Staging;
 		};
 /* End XCConfigurationList section */
 	};

@@ -213,4 +213,9 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'flex-end'
   } as ViewStyle,
+
+  CouponCodeContainer: {
+    alignItems: 'flex-start',
+    marginLeft: 14
+  } as ViewStyle
 })

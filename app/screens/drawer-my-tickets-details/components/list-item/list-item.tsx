@@ -94,21 +94,21 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (
     <CardView
       style={styles.CardView}
     >
-      <View style={styles.ContentContainer}>
-        <View style={styles.TopContent}>
-          <Text style={styles.ContentValue} numberOfLines={1} ellipsizeMode='tail'>{item.source}</Text>
-          <Text style={styles.ContentText}>Source</Text>
-        </View>
-        <View style={styles.MiddleContent}>
-          <Text style={styles.ExpireInValue}>
-            {getDurationFromNow(item.expireOn)}
-          </Text>
-          <Text style={styles.ContentText}>Expires In</Text>
-        </View>
-        <TouchableOpacity onPress={toggleArrow} hitSlop={{ top: 20, left: 40, right: 40, bottom: 20 }}>
+      <TouchableOpacity onPress={toggleArrow} activeOpacity={0.6}>
+        <View style={styles.ContentContainer}>
+          <View style={styles.TopContent}>
+            <Text style={styles.ContentValue} numberOfLines={1} ellipsizeMode='tail'>{item.source}</Text>
+            <Text style={styles.ContentText}>Source</Text>
+          </View>
+          <View style={styles.MiddleContent}>
+            <Text style={styles.ExpireInValue}>
+              {getDurationFromNow(item.expireOn)}
+            </Text>
+            <Text style={styles.ContentText}>Expires In</Text>
+          </View>
           <AnimatedArrow shouldRotate={isExpended} />
-        </TouchableOpacity>
-      </View>
+        </View>
+      </TouchableOpacity>
       <AnimatedBox shouldShow={isExpended} />
     </CardView>
   )
