@@ -4,8 +4,9 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './internet-slow.styles'
 import { Icon } from '@theme'
 import { CustomImage } from '../custom-image/custom-image'
+import { images } from '@utils'
 
-const slowConnection = { uri: 'image_slow_connection' }
+const slowConnection = images['image_slow_connection']
 
 export interface InternetConnectionModalProps {
   onClose

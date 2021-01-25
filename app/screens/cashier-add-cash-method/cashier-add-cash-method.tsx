@@ -16,7 +16,7 @@ import { useNavigation } from '@react-navigation/native'
 import CardLockIcon from '../assets/card-lock-icon.svg'
 import { styles } from './cashier-add-cash-method.styles'
 import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import AddCardIcon from './assets/add-card.svg'
 import Wallet from './assets/wallet.svg'
@@ -27,28 +27,28 @@ import { observer } from 'mobx-react-lite'
 import * as Haptics from 'expo-haptics'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const VISA = { uri: 'image_visa' }
-const MASTER = { uri: 'image_master' }
-const AMAX = { uri: 'image_amax' }
+const VISA = images['image_visa']
+const MASTER = images['image_master']
+const AMAX = images['image_amax']
 
-const AXIS = { uri: 'image_axis' }
-const ICICI = { uri: 'image_icici' }
-const HDFC = { uri: 'image_hdfc' }
-const SBI = { uri: 'image_sbi' }
-const YES = { uri: 'image_yes' }
+const AXIS = images['image_axis']
+const ICICI = images['image_icici']
+const HDFC = images['image_hdfc']
+const SBI = images['image_sbi']
+const YES = images['image_yes']
 
-const UPI = { uri: 'image_upi_logo' }
-const PAYTM = { uri: 'image_paytm' }
-const CASH_FREE = { uri: 'image_logo_dark' }
+const UPI = images['image_upi_logo']
+const PAYTM = images['image_paytm']
+const CASH_FREE = images['image_logo_dark']
 
-const VISA_METHOD = { uri: 'image_visa' }
-const MASTER_METHOD = { uri: 'image_mastercard' }
-const RUPAY_METHOD = { uri: 'image_rupay_logo' }
-const AMEX_METHOD = { uri: 'image_amex' }
-const PAYTM_METHOND = { uri: 'image_paytm' }
-const GPAY_METHOD = { uri: 'image_gpay' }
-const CASH_FREE_METHOD = { uri: 'image_logo_dark' }
-const PAY_U_METHOD = { uri: 'image_payu' }
+const VISA_METHOD = images['image_visa']
+const MASTER_METHOD = images['image_mastercard']
+const RUPAY_METHOD = images['image_rupay_logo']
+const AMEX_METHOD = images['image_amex']
+const PAYTM_METHOND = images['image_paytm']
+const GPAY_METHOD = images['image_gpay']
+const CASH_FREE_METHOD = images['image_logo_dark']
+const PAY_U_METHOD = images['image_payu']
 
 const AddCardTypes = [{ img: VISA }, { img: MASTER }, { img: AMAX }]
 const InternetBanking = [

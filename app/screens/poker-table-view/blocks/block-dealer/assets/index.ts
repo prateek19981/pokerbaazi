@@ -1,5 +1,7 @@
+import { images } from '@utils'
+
 const assets = {
-  dealerMark: { uri: 'image_dealer_button' },
+  dealerMark: images['image_dealer_button']
 }
 
 export default assets

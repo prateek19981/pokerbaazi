@@ -2,8 +2,9 @@ import * as React from 'react'
 import { Text, View } from 'react-native'
 import { styles } from './internet-error.styles'
 import { CustomImage } from '../custom-image/custom-image'
+import { images } from '@utils'
 
-const noInternetConnection = { uri: 'image_no_internet_connection' }
+const noInternetConnection = images['image_no_internet_connection']
 
 export interface InternetConnectionErrorStateProps {
   connectionStatus?: any,

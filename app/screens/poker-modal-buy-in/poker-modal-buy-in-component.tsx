@@ -10,7 +10,7 @@ import {
 import { Button } from 'react-native-elements'
 import { RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-buy-in.styles'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
@@ -19,8 +19,8 @@ import { PokerModalBuyInComponentProps } from './poker-modal-buy-in.props'
 import { translate } from '../../i18n'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
-const chips = { uri: 'image_chips' }
-const checkboxIcon = { uri: 'image_checkbox_icon' }
+const chips = images['image_chips']
+const checkboxIcon = images['image_checkbox_icon']
 
 const items = [{ name: 'Auto Top-up', isActive: false, }, { name: 'Auto Re-buy', isActive: false, }]
 

@@ -4,11 +4,11 @@ import { observer } from 'mobx-react-lite'
 
 import { styles } from './entries.styles'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { CardView } from '../../../../components'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const gamesChipIcon = { uri: 'image_games_chip' }
+const gamesChipIcon = images['image_games_chip']
 
 export interface EntriesScreenProps {
   tourneyInfo: any

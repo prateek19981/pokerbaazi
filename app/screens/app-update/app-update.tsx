@@ -6,14 +6,14 @@ import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
 import IntroScreenProps from './app-update.props'
 import { ProgressBar } from '../../components'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { Updater } from '@services'
 import { Button } from 'react-native-elements'
 import { config } from '@config'
 import { Carousel } from './components/carousel/carousel'
 
-const splash = { uri: 'image_splash' }
-const tourneyDetails = { uri: 'image_tourney_details' }
+const splash = images['image_splash']
+const tourneyDetails = images['image_tourney_details']
 
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's used.

@@ -2,12 +2,12 @@ import React, { FunctionComponent as Component, memo } from 'react'
 import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-list.styles'
 import { TableListProps } from './table-list.props'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const chips = { uri: 'image_chips' }
+const chips = images['image_chips']
 
 export const TableList: Component<TableListProps> = memo((props) => {
   const { tableList, onTablePress } = props

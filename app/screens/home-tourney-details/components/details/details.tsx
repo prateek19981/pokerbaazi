@@ -5,17 +5,17 @@ import { useNavigation } from '@react-navigation/native'
 import { CardView, LoadProgress } from '../../../../components'
 
 import { useStores } from '@models'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { getDateDiffInMiliseconds, getFormattedDate } from '../../../../utils/date'
 
 import { styles } from './details.styles'
 import { colors, Icon } from '@theme'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const moneyIcon = { uri: 'image_money' }
-const gobletIcon = { uri: 'image_goblet' }
-const userIcon = { uri: 'image_user' }
-const alarmClockIcon = { uri: 'image_alarm_clock' }
+const moneyIcon = images['image_money']
+const gobletIcon = images['image_goblet']
+const userIcon = images['image_user']
+const alarmClockIcon = images['image_alarm_clock']
 
 const buttonActiveOpacity = 0.6
 

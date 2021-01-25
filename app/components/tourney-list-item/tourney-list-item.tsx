@@ -7,15 +7,15 @@ import Presets from './tourney-list-item.presets'
 import TournamentCardIcon from './assets'
 import { CardView } from '@components'
 import { colors } from '@theme'
-import { convertNumberToCommasKLC, getDate, getTime } from '@utils'
+import { convertNumberToCommasKLC, getDate, getTime, images } from '@utils'
 
 import SmallCupIcon from './assets/small-cup-icon.svg'
 import RibbonUpper from './assets/ribbon-upper.svg'
 import RibbonLower from './assets/ribbon-lower.svg'
 import { CustomImage } from '../custom-image/custom-image'
 
-const cashGamesPlayersIcon = { uri: 'image_cash_games_players_icon' }
-const cashGamesBuyInIcon = { uri: 'image_cash_games_buyin_icon' }
+const cashGamesPlayersIcon = images['image_cash_games_players_icon']
+const cashGamesBuyInIcon = images['image_cash_games_buyin_icon']
 
 const TourneyListItemComponent: Component<TourneyListItemProps> = (
   props,

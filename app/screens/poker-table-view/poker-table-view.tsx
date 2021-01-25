@@ -33,7 +33,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const tests = useGameTests(table, points, modals)
 
   const deskRef = useRef<CustomImageRef>(null)
-  const backgroundRef = useRef<CustomImageRef>(null)
+  const backgroundRef = useRef<Image>(null)
 
   const handleHandHistory = useCallback(() => {
     store.PokerTables.setShowHandHistory(true)
@@ -49,8 +49,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     console.log(Date.now(), 'PokerTableView - MOUNT')
-
-    // gameState.initializeState(tableIndex)
 
     return async () => {
 
@@ -264,7 +262,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       deskRef.current.setNativeProps({ [key]: [deskSource] })
 
       // Updating Background image
-      const backgroundSource = images.Background[backgroundType]
+      const backgroundSource = Image.resolveAssetSource(images.Background[backgroundType])
       backgroundRef.current.setNativeProps({ [key]: [backgroundSource] })
 
       // Updating table and deal cards front and back

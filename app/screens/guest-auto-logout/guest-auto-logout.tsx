@@ -4,8 +4,9 @@ import { styles } from './guest-auto-logout.styles'
 import { useNavigation, useIsFocused } from '@react-navigation/native'
 import { StatusBar } from '@components'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import { images } from '@utils'
 
-const guestAutoLogout = { uri: 'image_guest_auto_logout' }
+const guestAutoLogout = images['image_guest_auto_logout']
 
 export interface GuestAutoLogoutProps { }
 

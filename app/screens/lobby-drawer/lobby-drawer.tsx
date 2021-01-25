@@ -4,7 +4,7 @@ import { DrawerActions, TabActions, useNavigation } from '@react-navigation/nati
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { Device, getVersion } from '@utils'
+import { Device, getVersion, images } from '@utils'
 import { Divider } from 'react-native-elements'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
@@ -20,8 +20,8 @@ import { useCallback } from 'react'
 import { URL } from '../static-screen-urls'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const userLevel = { uri: 'image_user_level' }
-const bug = { uri: 'image_bug' }
+const userLevel = images['image_user_level']
+const bug = images['image_bug']
 
 export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()

@@ -9,7 +9,7 @@ import {
   View,
 } from 'react-native'
 import { styles } from './poker-modal-topup.styles'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 import React, { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef } from 'react'
 import { observer } from 'mobx-react-lite'
@@ -18,10 +18,10 @@ import { useNavigation } from '@react-navigation/native'
 import { translate } from '../../i18n'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const sliderThumb = { uri: 'image_thumb_slilder_gameplay' }
-const chips = { uri: 'image_chips' }
+// const sliderThumb = images['image_thumb_slilder_gameplay']
+const chips = images['image_chips']
 
-Image.resolveAssetSource(sliderThumb)
+// Image.resolveAssetSource(sliderThumb)
 
 interface PokerModalTopUpProps {
   overrideTopUp: () => void

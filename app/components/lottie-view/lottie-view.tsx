@@ -1,10 +1,10 @@
 import React, { forwardRef, useImperativeHandle, useRef, useCallback } from 'react'
 import { Animated, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
 import RealLottieView from 'lottie-react-native'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
-const stub = { uri: 'image_stub' }
+const stub = images['image_stub']
 export interface AnimationObject {
   v: string
   fr: number

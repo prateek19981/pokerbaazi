@@ -18,7 +18,7 @@ import { CardView, LoadProgress, ScreenHeader } from '@components'
 // import { styles } from './refer-&-earn.styles'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import { useStores } from '@models'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
@@ -29,7 +29,7 @@ import Done from './assets/done-icon.svg'
 import Pending from './assets/pending-icon.svg'
 import { CustomImage } from '../../../components/custom-image/custom-image'
 
-const Rakeback = { uri: 'image_total_winnings' }
+const Rakeback = images['image_total_winnings']
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -150,7 +150,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
             </View>
             <View style={styles.MiddleContent}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <CustomImage source={{ uri: 'image_money_earned' }}
+                <CustomImage source={images['image_money_earned']}
                   style={styles.MoneyEarned} />
                 <Text style={styles.ContentValue}>
                   {item.totalMoneyEarned}

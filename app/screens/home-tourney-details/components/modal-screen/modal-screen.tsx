@@ -3,12 +3,12 @@ import { FunctionComponent, memo, useEffect, useState } from 'react'
 import { ActivityIndicator, Alert, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './modal-screen.styles'
 import { useStores } from '@models'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const buyInSource = { uri: 'image_buy_in' }
+const buyInSource = images['image_buy_in']
 
 export interface ModalScreenProps {
   route: {

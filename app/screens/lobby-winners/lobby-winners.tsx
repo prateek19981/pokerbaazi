@@ -19,7 +19,7 @@ import { NavigationActions } from 'react-navigation'
 import { URL } from '../static-screen-urls'
 import TotalPrize from './assets/prize/total-prize.svg'
 import moment from 'moment'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import AsyncStorage from '@react-native-community/async-storage'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
@@ -111,7 +111,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
           <View style={styles.BreakLine} />
           <View style={styles.TourneyAmountContainer}>
-            <CustomImage style={styles.TotalPrize} source={{ uri: 'image_total_prize' }} />
+            <CustomImage style={styles.TotalPrize} source={images['image_total_prize']} />
             <Text style={styles.TourneyAmount}>{convertNumberToCommasKLC(item.prize, true, false)}</Text>
           </View>
           <View style={styles.PH}>

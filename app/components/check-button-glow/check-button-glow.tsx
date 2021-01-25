@@ -5,9 +5,10 @@ import { styles } from './check-button-glow.styles'
 import { colors, Icon } from '@theme'
 import { CheckBox } from 'react-native-elements'
 import { CustomImage } from '../custom-image/custom-image'
+import { images } from '@utils'
 
-const buttonGlowImage = { uri: 'image_button_glow' }
-const buttonNoGlowImage = { uri: 'image_button_no_glow' }
+const buttonGlowImage = images['image_button_glow']
+const buttonNoGlowImage = images['image_button_no_glow']
 
 const CheckButton: React.FunctionComponent<CheckButtonGlowProps> = (props) => {
   const { title = "Button", containerStyle, titleStyle, isChecked = true, onPress, } = props

@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { CardView, IconCard, ScreenHeader, OverlapCardHolder, useToaster, LoadProgress } from '@components'
 import { styles } from './drawer-hand-history-session.styles'
 import { colors, Icon } from '@theme'
@@ -14,8 +14,8 @@ import moment from 'moment'
 import { GAME_TYPES } from '../drawer-hand-history/constants'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const Cash = { uri: 'image_cash' }
-const Coin = { uri: 'image_coin' }
+const Cash = images['image_cash']
+const Coin = images['image_coin']
 
 const ScreenID = 'HandHistory.HandHistorySession'
 

@@ -1,12 +1,12 @@
 import React, { useEffect, forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, Text, TextInput, TouchableOpacity } from 'react-native'
-import { Device, isNumber } from '@utils'
+import { Device, images, isNumber } from '@utils'
 
 import { styles } from './block-player-badge.styles'
 import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const divider = { uri: 'image_divider' }
+const divider = images['image_divider']
 
 const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)

@@ -1,9 +1,11 @@
+import { images as loadImages } from '@utils'
+
 const images = {
-  cashGames: { uri: 'image_cash_games' },
-  tournaments: { uri: 'image_tournaments' },
-  freerolls: { uri: 'image_freerolls' },
-  openFace: { uri: 'image_open_face' },
-  sitAndGo: { uri: 'image_sit_and_go' },
+  cashGames: loadImages['image_cash_games'],
+  tournaments: loadImages['image_tournaments'],
+  freerolls: loadImages['image_freerolls'],
+  openFace: loadImages['image_open_face'],
+  sitAndGo: loadImages['image_sit_and_go'],
 }
 
 export default images

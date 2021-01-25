@@ -4,10 +4,11 @@ import { styles } from './lobby-ofc-list-item.styles'
 import Presets from './lobby-ofc-list-item.presets'
 import { CardView } from '../../../../components'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { images } from '@utils'
 
-const blindsIcon = { uri: 'image_cash_games_blinds_icon' }
-const playersIcon = { uri: 'image_cash_games_players_icon' }
-const buyInIcon = { uri: 'image_cash_games_buy_in_icon' }
+const blindsIcon = images['image_cash_games_blinds_icon']
+const playersIcon = images['image_cash_games_players_icon']
+const buyInIcon = images['image_cash_games_buy_in_icon']
 
 export interface LobbyOfcListItemProps {
   item?: any

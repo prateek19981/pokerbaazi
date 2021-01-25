@@ -20,8 +20,9 @@ import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
 import { colors } from '@theme'
 import { CustomImage } from '../custom-image/custom-image'
+import { images } from '@utils'
 
-const sliderThumb = { uri: 'image_thumb_slilder_gameplay' }
+const sliderThumb = images['image_thumb_slilder_gameplay']
 
 export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = React.memo(props => {
   const {

@@ -3,7 +3,7 @@ import { TouchableOpacity, View, Text } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { useStores } from '@models'
 import { CardView, useToaster } from '../../../../components'
 import { colors, Icon } from '@theme'
@@ -12,7 +12,7 @@ import { URL } from '../../../static-screen-urls'
 import { DialogStateEnum } from '../../../../models/constants'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const Care = { uri: 'image_care' }
+const Care = images['image_care']
 
 const ScreenID = 'ResponsibleGamingTabs'
 

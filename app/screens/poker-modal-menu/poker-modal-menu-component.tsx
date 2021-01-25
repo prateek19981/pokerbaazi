@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 
 import { styles } from './poker-modal-menu.styles'
 import { IconAvatar } from '../../components'
@@ -13,8 +13,8 @@ import { colors, Icon } from '@theme'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
-const userLevel = { uri: 'image_user_level' }
-const checkboxIcon = { uri: 'image_checkbox' }
+const userLevel = images['image_user_level']
+const checkboxIcon = images['image_checkbox']
 
 interface PokerModalMenuComponentProps {}
 
@@ -34,7 +34,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   const straddleImageRef = useRef<CustomImageRef>(null)
   const ritImageRef = useRef<CustomImageRef>(null)
 
-  const tourneyOptionRef = useRef<Array<{view: TouchableOpacity, image: Image}>>([1, 2, 3].map(ele => ({
+  const tourneyOptionRef = useRef<Array<{view: TouchableOpacity, image: CustomImageRef}>>([1, 2, 3].map(ele => ({
     view: null,
     image: null,
   }))).current

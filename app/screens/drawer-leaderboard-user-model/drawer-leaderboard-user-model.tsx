@@ -18,7 +18,7 @@ import { CardView, SwipeModal, IconAvatar, LoadProgress } from '../../components
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { styles } from './drawer-leaderboard-user-model.styles'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 // import { HomeCashGamesItemInterface } from '../home-cash-games/components/list-item/list-item.props'
 import { MENU_ITEM_HEIGHT } from '../home-tourney-filter-modal/home-tourney-filter-modal.styles'
@@ -34,7 +34,7 @@ import moment from 'moment'
 import { prop } from 'ramda'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const totalWinning = { uri: 'image_total_winnings' }
+const totalWinning = images['image_total_winnings']
 
 export interface DrawerLeaderboardUserProps {
   route: {

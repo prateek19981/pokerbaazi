@@ -13,11 +13,11 @@ import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { PieChart, SwipeModal } from '@components'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { FlatList } from 'react-native-gesture-handler'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const stats = { uri: 'image_stats' }
+const stats = images['image_stats']
 
 const getPercent = (value, total) => {
   if (total && value && total > 0 && value > 0) {

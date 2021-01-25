@@ -28,12 +28,13 @@ import uniq from 'lodash/uniq'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { IconCard, Loader } from '@components'
 import { colors, Icon } from '@theme'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { between } from 'react-native-redash'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { translate } from '../../../../i18n'
-const tableTabsButtonNormal = { uri: 'image_table_switch_normal' }
-const tableTabsButtonActive = { uri: 'image_table_switch_active' }
+
+const tableTabsButtonNormal = images['image_table_switch_normal']
+const tableTabsButtonActive = images['image_table_switch_active']
 
 export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, ref) => {
   const {

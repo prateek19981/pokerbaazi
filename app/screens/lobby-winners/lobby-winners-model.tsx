@@ -18,7 +18,7 @@ import { CardView, SwipeModal, IconAvatar, LoadProgress } from '../../components
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { styles } from './lobby-winners-model.styles'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import { MENU_ITEM_HEIGHT } from '../home-tourney-filter-modal/home-tourney-filter-modal.styles'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -31,7 +31,7 @@ import moment from 'moment'
 import AsyncStorage from '@react-native-community/async-storage'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const totalWinning = { uri: 'image_total_winnings' }
+const totalWinning = images['image_total_winnings']
 
 export interface LobbyWinnersModalProps {
   route: {
@@ -48,7 +48,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
   const navigation = useNavigation()
   const winnerId = route.params.winnerId
   const userName = route.params.userName
-  console.log('UserData', userData)
+
   useEffect(() => {
 
     (async () => {
@@ -165,7 +165,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
               <View>
                 <View style={styles.RecentActivityCardTop}>
                   <View style={styles.RecentActivityInnerView}>
-                    <CustomImage source={{ uri: 'image_tourney_icon' }} style={styles.TorneyImage} />
+                    <CustomImage source={images['image_tourney_icon']} style={styles.TorneyImage} />
                     <Text style={styles.RecentActivityText}>
                       {item.tournamentName}
                     </Text>
@@ -186,7 +186,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                     <Text style={styles.RecentActivityText}>
                         Prize:
                     </Text>
-                    <CustomImage source={{ uri: 'image_buy_in' }} style={styles.PrizeImage} />
+                    <CustomImage source={images['image_buy_in']} style={styles.PrizeImage} />
                     <Text style={styles.RecentActivityText}>
                       {'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}
                     </Text>

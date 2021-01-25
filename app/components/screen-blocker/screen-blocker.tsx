@@ -5,8 +5,9 @@ import { styles } from './screen-blocker.styles'
 import { ScreenBlockerProps } from './screen-blocker.props'
 import { colors, Icon } from '@theme'
 import { CustomImage } from '../custom-image/custom-image'
+import { images } from '@utils'
 
-const logoIcon = { uri: 'image_pokerbaazi_logo' }
+const logoIcon = images['image_pokerbaazi_logo']
 
 export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 

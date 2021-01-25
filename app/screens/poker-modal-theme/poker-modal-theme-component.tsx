@@ -3,15 +3,15 @@ import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-nati
 import { styles } from './poker-modal-theme.styles'
 import { IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { Icon } from '@theme'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
-const images = {
-  classic: { uri: 'image_preview_1' },
-  modern: { uri: 'image_preview_2' },
-  futuristic: { uri: 'image_preview_3' },
-  retro: { uri: 'image_preview_4' }
+const tabImages = {
+  classic: images['image_preview_1'],
+  modern: images['image_preview_2'],
+  futuristic: images['image_preview_3'],
+  retro: images['image_preview_4']
 }
 
 const tabItems = [
@@ -68,7 +68,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
     if (!ref.current) return
 
     const key = Device.isIOS ? 'source' : 'src'
-    ref.current.setNativeProps({ [key]: [images[themelist[themeIndex].key]] })
+    ref.current.setNativeProps({ [key]: [tabImages[themelist[themeIndex].key]] })
 
   }).current
 
@@ -180,7 +180,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
           style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
           activeOpacity={1}
         >
-          <CustomImage style={styles.SmallTableImg} source={images[item.key]} />
+          <CustomImage style={styles.SmallTableImg} source={tabImages[item.key]} />
           <Text style={styles.ThemesLabel}>{item.name}</Text>
         </TouchableOpacity>
       )
@@ -290,7 +290,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
         </View>
         <View style={styles.ContentContainer}>
           <View style={styles.TableView}>
-            <CustomImage style={styles.ThemeImage} ref={currentDeskRef} source={images[themeItemsList[0].key] } resizeMode={'contain'}/>
+            <CustomImage style={styles.ThemeImage} ref={currentDeskRef} source={tabImages[themeItemsList[0].key] } resizeMode={'contain'}/>
             <View style={styles.CardView}>
               <IconCard ref={currentCardTheme} style={styles.CardPreviewImage}/>
               <IconCard ref={currentCardBackTheme} style={styles.CardBackPreviewImage}/>

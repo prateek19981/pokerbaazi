@@ -3,14 +3,14 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-welcome.styles'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { StatusBar, ScreenHeader } from '../../components'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const playerIcon = { uri: 'image_player_icon' }
-const pokerBaaziLogo = { uri: 'image_pokerbaazi_logo' }
+const playerIcon = images['image_player_icon']
+const pokerBaaziLogo = images['image_pokerbaazi_logo']
 
 export interface LoginWelcomeScreenProps {
 }

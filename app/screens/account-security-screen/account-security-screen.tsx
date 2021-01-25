@@ -6,10 +6,11 @@ import { useNavigation } from '@react-navigation/native'
 import { Icon, colors } from '@theme'
 import { ScreenHeader, CardView, OtpModal, LoadProgress } from '@components'
 import { styles } from './account-security-screen.styles'
-import TwoFAIcon from './assets/TwoFA.svg'
+import TwoFAIcon from './assets/two-fa.svg'
 
 import { useStores } from '@models'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import { images } from '@utils'
 
 export interface AccountSecurityProps {
   route?: {
@@ -63,7 +64,7 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
           onPress={() => navigation.navigate('AccountChangePassword')}
         >
           <View style={styles.ContentsPassword}>
-            <CustomImage source={{ uri: 'image_password' }} height={24} width={24}/>
+            <CustomImage source={images['image_password']} height={24} width={24}/>
             <Text style={styles.TextPassword}>Change Password</Text>
           </View>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />

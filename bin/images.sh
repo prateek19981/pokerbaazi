@@ -1,3 +1,8 @@
+# This script place all images listed inside sourceImagePaths to the android drawable folder and iOS Images.xcassets and this we can save
+# time and memory resources.
+# But because of unresolvable issues with iOS build we cannot use this script.
+# We can check all the benefits we get if we put our project images in JS budle on https://reactnative.dev/docs/next/images
+
 sourceImagePaths=(
   '../app/components/lottie-view/stub.png'
   '../app/components/check-button-glow/assets/button-glow.png'

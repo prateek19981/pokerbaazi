@@ -4,7 +4,7 @@ import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView, StatusBar } from '@components'
-import { getVersion } from '@utils'
+import { getVersion, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
@@ -13,13 +13,13 @@ import { AppDebugProps } from './app-debug.props'
 import { config, activateConfig } from '@config'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const modeProd = { uri: 'image_mode_prod' }
-const modeTest = { uri: 'image_mode_test' }
-const modeStage = { uri: 'image_mode_stage' }
-const storybook = { uri: 'image_storybook' }
-const door = { uri: 'image_door' }
-const bug = { uri: 'image_bug' }
-const ready = { uri: 'image_ready' }
+const modeProd = images['image_mode_prod']
+const modeTest = images['image_mode_test']
+const modeStage = images['image_mode_stage']
+const storybook = images['image_storybook']
+const door = images['image_door']
+const bug = images['image_bug']
+const ready = images['image_ready']
 
 const testID = 'StartScreen'
 

@@ -17,12 +17,13 @@ import { LoadProgress } from '../../components/load-progress/load-progress'
 
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import { images } from '@utils'
 
-const satellitesIcon = { uri: 'image_satellites' }
-const gameCardsIcon = { uri: 'image_game-cards' }
-const userIcon = { uri: 'image_user' }
-const gobletIcon = { uri: 'image_goblet' }
-const tablesIcon = { uri: 'image_tables' }
+const satellitesIcon = images['image_satellites']
+const gameCardsIcon = images['image_game-cards']
+const userIcon = images['image_user']
+const gobletIcon = images['image_goblet']
+const tablesIcon = images['image_tables']
 
 const Tab = createMaterialTopTabNavigator()
 

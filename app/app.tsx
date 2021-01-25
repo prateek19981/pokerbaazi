@@ -15,7 +15,7 @@ import { config, activateConfig } from '@config'
 
 import {
   Device,
-  // initImages,
+  initImages,
   initSounds,
   setRootNavigation,
   useBackButtonHandler,
@@ -58,7 +58,7 @@ const App: React.FunctionComponent = observer(() => {
       initFonts(),
       initIcons(),
       initSounds(),
-      // initImages(),
+      initImages(),
     ])
 
     rootTheme = rootThemeRef.current = await initTheme()

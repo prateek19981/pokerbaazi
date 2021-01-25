@@ -7,18 +7,18 @@ import last from 'lodash/last'
 import { ITEM_HEIGHT, ITEM_WIDTH, styles } from './prize.styles'
 import { colors, Icon } from '../../../../../app/theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 
 import { CardView } from '../../../../components'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const gobletGold = { uri: 'image_goblet_gold' }
-const gobletSilver = { uri: 'image_goblet_silver' }
-const gobletBronze = { uri: 'image_goblet_bronze' }
-const moneyIcon = { uri: 'image_money' }
-const gobletIcon = { uri: 'image_goblet' }
-const starIcon = { uri: 'image_star' }
-const userIcon = { uri: 'image_user' }
+const gobletGold = images['image_goblet_gold']
+const gobletSilver = images['image_goblet_silver']
+const gobletBronze = images['image_goblet_bronze']
+const moneyIcon = images['image_money']
+const gobletIcon = images['image_goblet']
+const starIcon = images['image_star']
+const userIcon = images['image_user']
 
 export interface PrizeScreenProps {
   tourneyInfo: any
