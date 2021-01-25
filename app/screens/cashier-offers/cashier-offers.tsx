@@ -45,15 +45,15 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
     }
   }, [])
 
-  useFocusEffect(
-    React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        // couponRef.current.focus()
-      })
-
-      return () => task.cancel()
-    }, []),
-  )
+  // useFocusEffect(
+  //   React.useCallback(() => {
+  //     const task = InteractionManager.runAfterInteractions(() => {
+  //       // couponRef.current.focus()
+  //     })
+  //
+  //     return () => task.cancel()
+  //   }, []),
+  // )
 
   const [coupanCode, updateCoupanCode] = useState('')
 

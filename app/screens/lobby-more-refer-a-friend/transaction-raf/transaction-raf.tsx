@@ -9,6 +9,7 @@ import ScissorIcon from './scissor.svg'
 import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
 import { validate } from '@utils'
+import moment from 'moment'
 // import { useErrors } from '../../../../response-handler/response-handle'
 
 const ANIMATION_DURATION = 250
@@ -126,7 +127,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
   const [active, setActive] = useState(false)
   // const { isOTPDialogOpen, requestOtp, toggleOTPDialog } = rootStore.CommonStore.WithDrawStore
   // const { getProfileDetails, personalInformation } = rootStore.CommonStore.UserStore
-  const { fetchReferralTransaction, referralTransacion, isLoading } = store.ReferralStore
+  const { fetchReferralTransaction, referralTransacion, isLoading, isTransactionlistLoad } = store.ReferralStore
   const selectedTransaction = useRef(null)
   const transData = referralTransacion
 
@@ -143,11 +144,9 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
   }, [isFocused])
 
   const onRefresh = async () => {
-    if (!isLoading) {
-      setRefreshing(true)
-      await fetchReferralTransaction('ReferralTransaction')
-      setRefreshing(false)
-    }
+    setRefreshing(true)
+    await fetchReferralTransaction('ReferralTransaction')
+    setRefreshing(false)
   }
 
   const renderItem = useCallback((item, index) => {
@@ -159,7 +158,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
         <View style={styles.CardContent}>
           <View style={{ flex: 1 }}>
             <Text style={styles.leftText}>{item.bonusType}</Text>
-            <Text style={styles.rightText}>{item.date}</Text>
+            <Text style={styles.rightText}>{moment(item.date).format('Do MMM, YYYY HH:mm:ss')}</Text>
           </View>
 
           <View style={styles.CashBalanceValue}>
@@ -178,7 +177,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
           filters={['Last 30 Days', 'Older Transactions']}
           fetchReferralTransaction={fetchReferralTransaction}
         />
-        {isLoading && !refreshing ? <LoadProgress />
+        {!isTransactionlistLoad && !refreshing ? <LoadProgress />
           : <FlatList
             onRefresh={onRefresh}
             refreshing={refreshing}

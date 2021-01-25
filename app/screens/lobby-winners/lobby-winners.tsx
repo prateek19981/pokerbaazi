@@ -30,9 +30,6 @@ export interface LobbyWinners {}
 const ScreenId = 'LobbyWinners'
 
 export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() => {
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
   const store = useStores()
   const [refreshing, setRefreshing] = useState(false)
   // const [initialLoader, setInitialLoader] = useState(false)
@@ -48,8 +45,6 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   } = store.WinnersStore
   const authDetails = store.AuthDetails
   // Pull in navigation via hook
-
-  const [innerItem, setItem] = useState([1, 2, 3, 4, 5])
 
   const navigation = useNavigation()
 
@@ -70,8 +65,8 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
   useFocusEffect(useCallback(() => {
     (async () => {
-      const t = await AsyncStorage.getItem('winnerScreen')
-      if (t === null) {
+      const tab = await AsyncStorage.getItem('winnerScreen')
+      if (tab === null) {
         // console.log('calling winner Api', isLoad)
         updateLoadingStatus(true)
         await fetch(ScreenId)
@@ -110,7 +105,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
       <CardView style={styles.Margin}>
         <View>
           <View style={styles.TourneyDetailContainer}>
-            <Text style={styles.TourneyName}>{item.tournamentName}</Text>
+            <Text style={styles.TourneyName} ellipsizeMode={'tail'} numberOfLines={1}>{item.tournamentName}</Text>
             <Text style={styles.TourneyDate}>{moment(item.date).format('Do, MMM')}</Text>
           </View>
 
@@ -119,42 +114,43 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
             <CustomImage style={styles.TotalPrize} source={{ uri: 'image_total_prize' }} />
             <Text style={styles.TourneyAmount}>{convertNumberToCommasKLC(item.prize, true, false)}</Text>
           </View>
+          <View style={styles.PH}>
+            <ScrollView horizontal={true}
+              style={styles.InnerCardContainer}
+              showsHorizontalScrollIndicator={false}>
+              {item.winners.map((item, i) => {
+                return (
+                  <CardView key={i}
+                    style={styles.InnerCard}
+                    isTouchable={true}
+                    onPress={() => navigation.navigate('LobbyWinnersModal', {
+                      winnerId: item.winnerId,
+                      userName: item.userName,
+                    })}>
+                    <View style={styles.PH}>
+                      <Text style={styles.Rank}>
+                          Rank #{item.rank}
+                      </Text>
+                      <Text style={styles.UserName} numberOfLines={1} ellipsizeMode={'tail'}>
+                        {item.userName}
+                      </Text>
+                      <View
+                        style={styles.Avatar} />
+                    </View>
 
-          <ScrollView horizontal={true}
-            style={styles.InnerCardContainer}
-            showsHorizontalScrollIndicator={false}>
-            {item.winners.map((item, i) => {
-              return (
-                <CardView key={i}
-                  style={styles.InnerCard}
-                  isTouchable={true}
-                  onPress={() => navigation.navigate('LobbyWinnersModal', {
-                    winnerId: item.winnerId,
-                    userName: item.userName,
-                  })}>
-                  <View style={styles.PH}>
-                    <Text style={styles.Rank}>
-                        Rank #{item.rank}
-                    </Text>
-                    <Text style={styles.UserName}>
-                      {item.userName}
-                    </Text>
-                    <CustomImage
-                      source={require('../../theme/icons/player-icon.svg')}
-                      style={styles.Avatar} />
-                  </View>
+                    <View style={styles.InnerCardBottom}>
+                      <Text style={styles.WinningAmount}>
+                          Won {'\u20B9'}{convertNumberToCommasKLC(item.amount, true, false)}
+                      </Text>
+                    </View>
 
-                  <View style={styles.InnerCardBottom}>
-                    <Text style={styles.WinningAmount}>
-                        Won {'\u20B9'}{convertNumberToCommasKLC(item.amount, true, false)}
-                    </Text>
-                  </View>
+                  </CardView>
+                )
+              },
+              )}
+            </ScrollView>
+          </View>
 
-                </CardView>
-              )
-            },
-            )}
-          </ScrollView>
         </View>
 
       </CardView>

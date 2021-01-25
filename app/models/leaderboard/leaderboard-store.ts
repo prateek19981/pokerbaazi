@@ -59,8 +59,16 @@ const LeaderBoardHeader = types
       self.isHeaderFetched = true
     }
 
+    const resetLeaderboard = () => {
+      self.leaderboardHeader = []
+    }
+
     const updateLoaderStatus = (status) => {
       self.isLoading = status
+    }
+
+    const updateLoaderUserStatus = (status) => {
+      self.isLoadingUserList = status
     }
 
     const updateHeaderOnClick = (currentIndex) => {
@@ -109,7 +117,6 @@ const LeaderBoardHeader = types
         { key: 'lb_id', value: id },
       ]
       try {
-        self.isLoadingUserList = true
         const { msg } = yield Api.getLeaderBoardUsers(params)
         const { userList, currentUserData, topUsers } = msg
         updateLeaderBoardUsers(userList)
@@ -128,6 +135,8 @@ const LeaderBoardHeader = types
       updateHeaderOnClick,
       setSelectedLeaderboardListIndex,
       updateLoaderStatus,
+      updateLoaderUserStatus,
+      resetLeaderboard
     }
 
   })
