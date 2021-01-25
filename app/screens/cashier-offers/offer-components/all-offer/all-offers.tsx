@@ -57,7 +57,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
     const [skip, tableNumber] = typeof item.id === 'string' ? item.id.split('#') : [0, 0]
     const isCodeApplied = item.isApplied === true || item.code === appliedDepositCode
     const renderPopover = () =>
-      item.isApplied === true || item.isExpired === true ? null : (
+      (item.isApplied === true || item.isExpired === true) ? null : (
         <View style={styles.DropDownContentContainer}>
           <View style={styles.DropDownItem1}>
             <Text style={styles.DropDownText1}>Min Deposit</Text>
@@ -93,7 +93,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
                 </Text>
               </View>
             ) : null}
-            <View style={{ alignItems: 'flex-start', marginLeft: 14 }}>
+            <View style={styles.CouponCodeContainer}>
               <Tooltip
                 skipAndroidStatusBar={true}
                 pointerColor={colors.palette.white}

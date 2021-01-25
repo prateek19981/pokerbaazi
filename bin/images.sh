@@ -469,6 +469,7 @@ sourceImagePaths=(
   '../app/screens/lobby-home/components/tiny-card/assets/image/balle-baazi.png'
   '../app/screens/lobby-home/components/tiny-card/assets/image/bmg.png'
   '../assets/splash.png'
+  '../app/screens/poker-table-view/blocks/block-winning-hand/assets/winning-hand-background.png'
 )
 
 echo "Transfering images to android and iOS resources"
