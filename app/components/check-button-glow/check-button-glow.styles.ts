@@ -11,9 +11,9 @@ export const styles = StyleSheet.create({
   },
   ImageBackground: {
     position: 'absolute',
-    width: '100%',
-    height: 67,
-    resizeMode: 'stretch'
+    width: 150,
+    height: 40,
+    resizeMode: 'stretch',
   },
   ButtonLabel: {
     color: colors.palette.white,

@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     bottom: Device.verticalScale(0),
     marginBottom: Device.insetBottom,
     zIndex: 5,
-    alignSelf: 'center'
+    alignSelf: 'center',
   },
 
   ButtonContainer: {
@@ -17,11 +17,12 @@ export const styles = StyleSheet.create({
 
   Button: {
     width: 170,
-    height: 40
+    height: 25
   },
 
   WaitingListText: {
     color: colors.palette.white,
     marginTop: 2,
+    height: 35
   }
 })

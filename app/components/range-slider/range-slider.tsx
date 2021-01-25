@@ -300,6 +300,7 @@ export const RangeSlider = React.memo(
       if (!newValue && newValue !== 0) console.error('Value is required')
 
       if (!isGestureActive.current) {
+        currentValue.current = newValue
         const updatedValue = normalizeValue(newValue)
         if (horizontal) {
           currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
@@ -407,7 +408,7 @@ export const RangeSlider = React.memo(
           setMaxSliderMinOffset(animationRangeMinValue)
         } else {
           setMinSliderMaxOffset(maxAnimationValue.current)
-          const updatedValue = normalizeValue(value)
+          const updatedValue = normalizeValue(currentValue.current)
           if (horizontal) {
             currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
             animatedRangeMinX.setOffset(currentOffsetMin.current)
