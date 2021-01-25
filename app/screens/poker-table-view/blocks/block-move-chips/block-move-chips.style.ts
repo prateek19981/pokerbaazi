@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
     // top: (Device.tableHeight / 2 - 122) * Device.tableScale,
     left: (Device.tableWidth / 4) * Device.tableScale,
     right: (Device.tableWidth / 4) * Device.tableScale,
-    top: (Device.tableHeight / 2) * Device.tableScale - (72 / cardAspectRatio * Device.tableScale),
+    top: (Device.tableHeight / 2) * Device.tableScale - (90 / cardAspectRatio * Device.tableScale),
   },
   Container: {
     position: 'absolute',
