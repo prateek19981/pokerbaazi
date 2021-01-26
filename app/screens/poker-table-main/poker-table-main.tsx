@@ -176,7 +176,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <View style={styles.TabSceneContainerStyle}>
         <CustomImage
           style={styles.TableBackground}
-          source={images.Desk['classic']}
+          source={assets.Desk['classic']}
           fadeDuration={0}
           resizeMode={'contain'}
         />

@@ -103,7 +103,7 @@ export const images = {
   // 'image_sun_flare': require('../screens/poker-modal-player-details/assets/sun-flare'.png ),
   // image_chips': require('../screens/poker-modal-topup/assets/chips'.png ),
   'image_thumb_slilder_gameplay': require('../screens/poker-modal-topup/assets/thumb-slilder-gameplay.png'),
-  // 'image_preview_1': require('../screens/poker-modal-theme/assets/preview-1.jpg'),
+  'image_preview_1': require('../screens/poker-modal-theme/assets/preview-1.jpg'),
   'image_preview_2': require('../screens/poker-modal-theme/assets/preview-2.jpg'),
   'image_preview_3': require('../screens/poker-modal-theme/assets/preview-3.jpg'),
   'image_preview_4': require('../screens/poker-modal-theme/assets/preview-4.jpg'),
