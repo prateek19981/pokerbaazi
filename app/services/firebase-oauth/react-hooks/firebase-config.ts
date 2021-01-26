@@ -33,7 +33,7 @@ export function initFirebase() {
     //   reject(error)
     // }
 
-    let auth = firebaseAuth()
+    const auth = firebaseAuth()
     // if (Device.isExpo) {
     //   auth = firebaseApp.auth()
     // } else {

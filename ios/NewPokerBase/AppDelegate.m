@@ -6,7 +6,8 @@
 
 #import <UMReactNativeAdapter/UMNativeModulesProxy.h>
 #import <UMReactNativeAdapter/UMModuleRegistryAdapter.h>
-#import <EXSplashScreen/EXSplashScreenService.h>
+
+#import "RNBootSplash.h"
 
 #import <UMCore/UMModuleRegistry.h>
 #import <UMCore/UMModuleRegistryProvider.h>
@@ -84,6 +85,7 @@ static void InitializeFlipper(UIApplication *application) {
   [RNBranch initSessionWithLaunchOptions:self.launchOptions isReferrable:YES];
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
+  [RNBootSplash initWithStoryboard:@"BootSplash" rootView:rootView];
   return YES;
 }
 

@@ -5,7 +5,7 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import * as ReactScreens from 'react-native-screens'
-import * as SplashScreen from 'expo-splash-screen'
+
 import { observer } from 'mobx-react-lite'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
@@ -26,7 +26,6 @@ import { Toaster } from '@components'
 import AsyncStorage from '@react-native-community/async-storage'
 
 ReactScreens.enableScreens()
-SplashScreen.preventAutoHideAsync().catch(() => {})
 
 const App: React.FunctionComponent = observer(() => {
 
