@@ -43,10 +43,7 @@ const App: React.FunctionComponent = observer(() => {
   let rootStore = rootStoreRef.current
   let rootTheme = rootThemeRef.current
 
-  let isLoggedIn =
-    !!(rootStore &&
-    rootStore.AuthDetails &&
-    rootStore.AuthDetails.isLoggedIn)
+  let isLoggedIn = !!rootStore?.AuthDetails?.isLoggedIn
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)

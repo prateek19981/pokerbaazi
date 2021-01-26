@@ -1,6 +1,6 @@
 import React, { useEffect, forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, Text, TextInput, TouchableOpacity } from 'react-native'
-import { Device, images, isNumber } from '@utils'
+import { Device, isNumber, images } from '@utils'
 
 import { styles } from './block-player-badge.styles'
 import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'

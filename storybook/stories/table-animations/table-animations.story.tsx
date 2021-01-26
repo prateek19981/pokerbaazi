@@ -17,7 +17,7 @@ import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-
 
 import { styles } from './table-animations.styles'
 import { UseCase } from '../../views'
-import { images } from '../../../app/screens/poker-table-view/poker-table-view.images'
+import { assets } from '../../../app/screens/poker-table-view/poker-table-view.assets'
 import { CustomImage } from '../../../app/components/custom-image/custom-image'
 
 const cardsArr = [
@@ -220,7 +220,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   return ready && (
     <View style={styles.Container}>
       <View style={styles.Content}>
-        <CustomImage style={styles.TableBackground} source={images.Desk} fadeDuration={0} resizeMode={'contain'} />
+        <CustomImage style={styles.TableBackground} source={assets.Desk} fadeDuration={0} resizeMode={'contain'} />
         <BlockDealCards
           points={points}
           ref={dealCardsRef}

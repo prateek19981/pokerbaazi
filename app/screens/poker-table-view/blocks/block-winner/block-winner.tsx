@@ -5,7 +5,7 @@ import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
 import { Device, hash } from '@utils'
 import AnimatedMath from 'react-native-animated-math'
-import images from './block-winner.images'
+import assets from './block-winner.assets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const DEFAULT_PARTICLE_COUNT = 10
@@ -127,7 +127,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
   const particles = useMemo(() => {
     const result = []
     for (let i = 0; i < particleCount; i++) {
-      const particleImage = images.stars[Math.floor(Math.random() * images.stars.length)]
+      const particleImage = assets.stars[Math.floor(Math.random() * assets.stars.length)]
       const particleDelay = Math.random() * duration.WINNER_PARTICLES * 0.75
       const particleInterval = random(duration.WINNER_PARTICLES * 0.25, duration.WINNER_PARTICLES)
       const particleAngle = (Math.PI * 2 * (i + 1)) / particleCount // + Math.random() * Math.PI / 16 - Math.PI / 8
@@ -234,19 +234,19 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           ]}
         >
           {/* <Image */}
-          {/*  source={images.winnerBottomGlow} */}
+          {/*  source={assets.winnerBottomGlow} */}
           {/*  style={styles.WinnerImage} */}
           {/*  resizeMode={'contain'} */}
           {/* /> */}
           {/* <Image */}
-          {/*  source={images.winnerMidGlow} */}
+          {/*  source={assets.winnerMidGlow} */}
           {/*  style={styles.WinnerImage} */}
           {/*  resizeMode={'contain'} */}
           {/* /> */}
-          <CustomImage source={images.winnerTopGlow} style={styles.WinnerImage} resizeMode={'contain'} />
+          <CustomImage source={assets.winnerTopGlow} style={styles.WinnerImage} resizeMode={'contain'} />
         </Animated.View>
         <Animated.Image
-          source={images.streaksBottom}
+          source={assets.streaksBottom}
           style={[
             styles.WinnerImageAnim,
             {
@@ -262,7 +262,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           resizeMode={'contain'}
         />
         <Animated.Image
-          source={images.streaksTop}
+          source={assets.streaksTop}
           style={[
             styles.WinnerImageAnim,
             {

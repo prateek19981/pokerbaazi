@@ -30,6 +30,8 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
 
   const version = getVersion(true)
 
+  const imageRef = useRef(null)
+
   const alertAnimation = useRef(new Animated.Value(0)).current
 
   const alertOpacity = alertAnimation.interpolate({
@@ -171,6 +173,28 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
           <CustomImage style={styles.ClearStoreAlertIcon} source={ready} />
           <Text style={styles.ClearStoreAlertText}>Ready!</Text>
         </Animated.View>
+
+        {/* Use following to debug FastImage.preload on Android (not working) */}
+
+        {/* <CardView */}
+        {/*   isTouchable={true} */}
+        {/*   onPress={() => { imageRef.current.setNativeProps({ source: images['image_desk_1'] }) }} */}
+        {/* > */}
+        {/*   <Text>Tap Me</Text> */}
+        {/* </CardView> */}
+
+        {/* <CustomImage */}
+        {/*   style={{ width: 350, height: 350 }} */}
+        {/*   source={images['image_desk_1']} */}
+        {/* /> */}
+
+        {/* <CustomImage */}
+        {/*   ref={imageRef} */}
+        {/*   style={{ width: '100%', height: '100%' }} */}
+        {/*   source={images['image_desk_2']} */}
+        {/*   onLoadStart={() => { global.timer = Date.now() }} */}
+        {/*   onLoadEnd={() => console.log('Imageloaded in: ', Date.now() - global.timer)} */}
+        {/* /> */}
 
       </View>
 

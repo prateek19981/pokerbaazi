@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Image, ImageBackground, TextInput, TouchableOpacity, View } from 'react-native'
 import { crossIconWidth, styles } from './poker-modal-bounty.styles'
-import assets from './assets/bounty.images'
+import assets from './poker-modal-bounty.assets'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 import { SwipeModal } from '@components'

@@ -1,16 +1,5 @@
-// import { Asset } from 'expo-asset'
-// import { Image } from 'react-dom'
 import FastImage from 'react-native-fast-image'
 import { Image } from 'react-native'
-
-// export const loadImage = image => {
-//   if (typeof image === 'string') {
-//     return FastImage.preload(image)
-//   }
-// else {
-//   return Asset.fromModule(image).downloadAsync()
-// }
-// }
 
 export const images = {
   'image_splash': require('../screens/app-update/assets/splash.png'),
@@ -114,7 +103,7 @@ export const images = {
   // 'image_sun_flare': require('../screens/poker-modal-player-details/assets/sun-flare'.png ),
   // image_chips': require('../screens/poker-modal-topup/assets/chips'.png ),
   'image_thumb_slilder_gameplay': require('../screens/poker-modal-topup/assets/thumb-slilder-gameplay.png'),
-  'image_preview_1': require('../screens/poker-modal-theme/assets/preview-1.jpg'),
+  // 'image_preview_1': require('../screens/poker-modal-theme/assets/preview-1.jpg'),
   'image_preview_2': require('../screens/poker-modal-theme/assets/preview-2.jpg'),
   'image_preview_3': require('../screens/poker-modal-theme/assets/preview-3.jpg'),
   'image_preview_4': require('../screens/poker-modal-theme/assets/preview-4.jpg'),
@@ -481,8 +470,25 @@ export const images = {
   'image_dealer_button': require('../screens/poker-table-view/blocks/block-dealer/assets/dealer/dealer-button.png'),
 }
 
-export const loadImages = Object.values(images).map(image => ({
-  uri: Image.resolveAssetSource(image).uri
-}))
+// export const initImages = () => Promise.resolve(true)
 
-export const initImages = () => FastImage.preload(loadImages)
+export const initImages = () => {
+
+  const time = Date.now()
+
+  const imageKeys = Object.entries(images)
+  const imageUris = []
+
+  imageKeys.forEach(entry => {
+    const [key, image] = entry
+    const asset = Image.resolveAssetSource(image)
+    imageUris.push(images[key] = { uri: asset.uri })
+  })
+
+  // IMPORTANT! Need to fix. Likely, a patch will work.
+  // 1. This doesn't work on Android (works on iOS)
+  // 2. This doesn't return a promise (and has no callback)
+  // See https://github.com/DylanVann/react-native-fast-image/issues/657
+  FastImage.preload(imageUris)
+
+}

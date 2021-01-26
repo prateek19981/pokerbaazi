@@ -24,7 +24,7 @@ import { StatusBar, ScreenBlocker } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { TableTabs } from './components/table-tabs/table-tabs'
 
-import { images } from '../poker-table-view/poker-table-view.images'
+import { assets } from '../poker-table-view/poker-table-view.assets'
 import { useGameState } from './poker-table-main-state'
 import { ModalsEnabled } from '../poker-table-view/poker-table-view.config'
 import { CustomImage } from '../../components/custom-image/custom-image'

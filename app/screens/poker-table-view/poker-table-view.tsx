@@ -5,7 +5,7 @@ import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
-import { images } from './poker-table-view.images'
+import { assets } from './poker-table-view.assets'
 import { styles } from './poker-table-view.styles'
 import { PokerTableViewProps } from './poker-table-view.props'
 import { useGamePoints } from './import/use-game-points'
@@ -48,6 +48,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, []))
 
   useEffect(() => {
+
     console.log(Date.now(), 'PokerTableView - MOUNT')
 
     return async () => {
