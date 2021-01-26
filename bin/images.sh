@@ -1,7 +1,10 @@
-# This script place all images listed inside sourceImagePaths to the android drawable folder and iOS Images.xcassets and this we can save
-# time and memory resources.
-# But because of unresolvable issues with iOS build we cannot use this script.
-# We can check all the benefits we get if we put our project images in JS budle on https://reactnative.dev/docs/next/images
+# This script sends all images assets to the Android drawable and
+# iOS Images.xcassets folders. This could allow us to potentially
+# eliminate preloading resources by sending them through the bridge.
+# Unfortunately, react-native-fast-images doesn't support assets
+# catalog. Also, not using `require('image.png')` would prevent us
+# from using multiple convenience features listed here:
+# https://reactnative.dev/docs/next/images
 
 sourceImagePaths=(
   '../app/components/lottie-view/stub.png'

@@ -1,15 +1,8 @@
 import { config } from '@config'
 import { Device } from '@utils'
 
-let firebaseApp
-let firebaseAuth
-if (Device.isExpo) {
-  firebaseApp = require('firebase')
-  firebaseAuth = require('firebase').auth
-} else {
-  firebaseApp = require('@react-native-firebase/app').default
-  firebaseAuth = require('@react-native-firebase/auth').default
-}
+const firebaseApp = require('@react-native-firebase/app').default
+const firebaseAuth = require('@react-native-firebase/auth').default
 
 /**
  * return custom claims user id from idTokenResult
@@ -20,32 +13,32 @@ export const getFirebaseCustomClaimsUserId = async (user) => {
   return idTokenResult?.claims?.['cst_uid']?.toString()
 }
 
-export const getFirebaseInstance = () => {
-  if (Device.isExpo) {
-    const alreadyIntializedInstance = firebaseApp?.apps.find(app => app.name === config.FIREBASE_CONFIG.apiKey)
-    if (alreadyIntializedInstance) {
-      return alreadyIntializedInstance
-    }
-    return firebaseApp.initializeApp(config.FIREBASE_CONFIG, config.FIREBASE_CONFIG.apiKey)
-  }
-  return firebaseApp
-}
+// export const getFirebaseInstance = () => {
+//   if (Device.isExpo) {
+//     const alreadyIntializedInstance = firebaseApp?.apps.find(app => app.name === config.FIREBASE_CONFIG.apiKey)
+//     if (alreadyIntializedInstance) {
+//       return alreadyIntializedInstance
+//     }
+//     return firebaseApp.initializeApp(config.FIREBASE_CONFIG, config.FIREBASE_CONFIG.apiKey)
+//   }
+//   return firebaseApp
+// }
 
 export function initFirebase() {
   return new Promise((resolve, reject) => {
-    let firebaseApp
-    try {
-      firebaseApp = getFirebaseInstance()
-    } catch (error) {
-      reject(error)
-    }
+    // let firebaseApp
+    // try {
+    //   // firebaseApp = getFirebaseInstance()
+    // } catch (error) {
+    //   reject(error)
+    // }
 
-    let auth
-    if (Device.isExpo) {
-      auth = firebaseApp.auth()
-    } else {
-      auth = firebaseAuth()
-    }
+    let auth = firebaseAuth()
+    // if (Device.isExpo) {
+    //   auth = firebaseApp.auth()
+    // } else {
+    //   auth = firebaseAuth()
+    // }
 
     auth.onAuthStateChanged(async (user) => {
       if (user && user.isAnonymous) {
