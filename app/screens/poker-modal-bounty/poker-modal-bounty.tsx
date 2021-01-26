@@ -56,9 +56,8 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
 
     } else {
 
-      const key = Device.isIOS ? 'source' : 'src'
-      winnerImageRef.current.setNativeProps({ [key]: [getUserWinnerImage(data.rank)] })
-      winnerCardImageRef.current.setNativeProps({ [key]: [getCardWinnerImage(data.rank)] })
+      winnerImageRef.current.setNativeProps({ source: getUserWinnerImage(data.rank) })
+      winnerCardImageRef.current.setNativeProps({ source: getCardWinnerImage(data.rank) })
 
       winningAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })
 

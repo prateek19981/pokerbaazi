@@ -485,4 +485,4 @@ export const loadImages = Object.values(images).map(image => ({
   uri: Image.resolveAssetSource(image).uri
 }))
 
-export const initImages = () => { FastImage.preload(loadImages) }
+export const initImages = () => FastImage.preload(loadImages)

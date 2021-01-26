@@ -44,9 +44,8 @@ export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {
   const Tag = animated ? Animated.View : View
   const setIcon = useCallback(icon => {
     if (imageRef.current) {
-      const key = Device.isIOS ? 'source' : 'src'
       const source = icons[icon]
-      imageRef.current.setNativeProps({ [key]: [source] })
+      imageRef.current.setNativeProps({ source: source })
     }
   }, [imageRef.current])
 

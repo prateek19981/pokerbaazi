@@ -67,8 +67,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
   const setThemeImage = useRef((ref: MutableRefObject<CustomImageRef|ImageBackground>, themelist, themeIndex: number) => {
     if (!ref.current) return
 
-    const key = Device.isIOS ? 'source' : 'src'
-    ref.current.setNativeProps({ [key]: [tabImages[themelist[themeIndex].key]] })
+    ref.current.setNativeProps({ source: tabImages[themelist[themeIndex].key] })
 
   }).current
 

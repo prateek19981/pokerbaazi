@@ -255,15 +255,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     if (currentTheme) {
       const { backgroundType, frontCardType, backCardType } = currentTheme
 
-      const key = Device.isIOS ? 'source' : 'src'
-
       // Updating Desk image
       const deskSource = images.Desk[backgroundType]
-      deskRef.current.setNativeProps({ [key]: [deskSource] })
+      deskRef.current.setNativeProps({ source: deskSource })
 
       // Updating Background image
       const backgroundSource = Image.resolveAssetSource(images.Background[backgroundType])
-      backgroundRef.current.setNativeProps({ [key]: [backgroundSource] })
+      backgroundRef.current.setNativeProps({ source: backgroundSource })
 
       // Updating table and deal cards front and back
       blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)
