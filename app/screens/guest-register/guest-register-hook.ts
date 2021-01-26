@@ -43,7 +43,7 @@ export const useRegisterHook = () => {
   useEffect(() => {
     if (apiError) {
       addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      console.log("Error in sign in credentials", JSON.stringify(apiError))
+      // console.log("Error in sign in credentials", JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])

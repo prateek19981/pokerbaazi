@@ -27,7 +27,7 @@ export function useSignInProvider() {
 
     signInProviders(creds).subscribe({
       error(err) {
-        console.log(err.errCode, err.errMessage, err)
+        // console.log(err.errCode, err.errMessage, err)
         setApiErr(err)
       },
       next(val) {

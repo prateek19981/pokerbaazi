@@ -104,7 +104,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         await Linking.openURL(TwitterURL)
       }
 
-      console.log(`Don't know how to open this URL: ${link}`)
+      // console.log(`Don't know how to open this URL: ${link}`)
     }
   }
 
@@ -127,10 +127,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
       const url = FacebookApp
       Linking.openURL(url)
         .then((data) => {
-          console.log('Facebook Opened')
+          // console.log('Facebook Opened')
         })
         .catch(() => {
-          console.log('Something went wrong')
+          // console.log('Something went wrong')
         })
     } else {
       const url =
@@ -139,10 +139,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
 
       Linking.openURL(url)
         .then((data) => {
-          console.log('Facebook Opened')
+          // console.log('Facebook Opened')
         })
         .catch(() => {
-          console.log('Something went wrong')
+          // console.log('Something went wrong')
         })
     }
 

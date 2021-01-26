@@ -105,7 +105,6 @@ const App: React.FunctionComponent = observer(() => {
     if (rootStore) {
 
       if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
-        console.log("App maximize")
         await rootStore.setAppMinimized(false)
 
         // We don't know for how long our app was minimized,
@@ -115,7 +114,6 @@ const App: React.FunctionComponent = observer(() => {
       }
 
       if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
-        console.log("App minimize")
         await rootStore.AuthDetails.reset()
         await rootStore.setAppMinimized(true)
 

@@ -9,6 +9,10 @@ export const getFirebaseCustomClaimsUserId = async (user) => {
   return idTokenResult?.claims?.['cst_uid']?.toString()
 }
 
+export function getFirebaseInstance() {
+  return firebaseApp
+}
+
 export function initFirebase() {
   return new Promise((resolve, reject) => {
     const auth = firebaseAuth()

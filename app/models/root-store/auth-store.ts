@@ -92,7 +92,7 @@ const authSessionActions = (self) => ({
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
               } else {
-                console.log('Game token not presents', JSON.stringify(gameTokenResponse))
+                // console.log('Game token not presents', JSON.stringify(gameTokenResponse))
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.getGameTokenNotPresent'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
               }
             }
@@ -136,7 +136,7 @@ const authSessionActions = (self) => ({
                 self.rootStore.PokerTables.reconnectTables()
 
               } catch (err) {
-                console.log('Failed to connect to lobby', err)
+                // console.log('Failed to connect to lobby', err)
                 lobbyConnector && lobbyConnector.disconnect()
 
                 yield self.reset(true, false)
@@ -154,7 +154,7 @@ const authSessionActions = (self) => ({
                 self.userBalance = userInfo.userBalance
                 self.rootStore.PokerTables.setData(userInfo)
               } catch (error) {
-                console.log('Failed to fetch user info request', error)
+                // console.log('Failed to fetch user info request', error)
                 yield self.reset(true, false)
                 yield self.clearUserSession()
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.getUserInfoFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
@@ -176,7 +176,7 @@ const authSessionActions = (self) => ({
             }
 
           } catch (error) {
-            console.log('Failed to fetch game token', error.code, error.message)
+            // console.log('Failed to fetch game token', error.code, error.message)
             // FIXME: Need to remove hardcoded false flag
             const isReleaseMode = config.MODE === 'release' || false
             if (!isReleaseMode && error.message) {

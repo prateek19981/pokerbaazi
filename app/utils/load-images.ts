@@ -13,6 +13,7 @@ import { Image } from 'react-native'
 // }
 
 export const images = {
+  'image_splash': require('../screens/app-update/assets/splash.png'),
   'image_stub': require('../components/lottie-view/stub.png'),
   'image_button_glow': require('../components/check-button-glow/assets/button-glow.png'),
   'image_button_no_glow': require('../components/check-button-glow/assets/button-no-glow.png'),

@@ -66,8 +66,8 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
       // buttons.push(advanceOptions.FOLD)
     }
     if (advanceBet) {
-      console.log('advanceBet: ', advanceBet)
-      console.log('gameState.state?.gameBigBlind: ', gameState.state?.gameBigBlind)
+      // console.log('advanceBet: ', advanceBet)
+      // console.log('gameState.state?.gameBigBlind: ', gameState.state?.gameBigBlind)
       advanceOptions.CALL.amount = advanceBet
       advanceOptions.CALL.displayAmount = store.PokerTables.getFormattedBalance(advanceBet, gameState.state?.gameBigBlind)
       buttons.push(advanceOptions.CALL)

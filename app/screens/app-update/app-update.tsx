@@ -1,6 +1,6 @@
 import React, { FunctionComponent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Animated, Text } from 'react-native'
-import RNBootSplash from "react-native-bootsplash"
+import RNBootSplash from 'react-native-bootsplash'
 import { timing } from '@theme'
 import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
@@ -187,6 +187,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
             console.error('Error updating the app:', err)
           }
         }
+
         RNBootSplash.hide()
 
         isFunction(props.onSplashed) && props.onSplashed()

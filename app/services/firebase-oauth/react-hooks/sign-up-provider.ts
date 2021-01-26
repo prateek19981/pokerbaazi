@@ -26,7 +26,7 @@ export function useSignUpProvider() {
 
     signUpProviders(creds).subscribe({
       error(err) {
-        console.log(err.errCode, err.errMessage)
+        // console.log(err.errCode, err.errMessage)
         setApiErr(err)
       },
       next(val) {
