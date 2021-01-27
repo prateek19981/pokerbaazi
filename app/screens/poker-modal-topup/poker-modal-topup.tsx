@@ -49,7 +49,8 @@ const PokerModalTopupInternal: Component = observer(() => {
   }, [])
 
   const overrideTopUp = useCallback(async () => {
-    await table.c.getUserTopUpAvailability(gameState.state.userSeatId, 1)
+    const data = await table.c.getUserTopUpAvailability(gameState.state.userSeatId, 1)
+    updateModalUI(data)
   }, [table])
 
   const onPressTopUp = useCallback(

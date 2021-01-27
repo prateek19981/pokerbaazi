@@ -75,7 +75,7 @@ export const useGameModals = function(table: PokerTableView, tableIndex: number)
       {ModalsEnabled.reBuyModal && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {ModalsEnabled.tourneyAddOnAction && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
       {ModalsEnabled.tourneyMessageModal && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
-      {ModalsEnabled.commonModal && <PokerModalCommon ref={modals.commonMessage}/>}
+      {ModalsEnabled.commonModal && <PokerModalCommon ref={modals.commonMessage} table={table} tableIndex={tableIndex}/>}
     </>
   ), [])
 
