@@ -414,7 +414,7 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
       {shouldShow && (
         <>
           <View style={styles.CVVTextContainer}>
-            <TextInput secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
+            <TextInput underlineColorAndroid={colors.palette.transparent} secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
           </View>
           <TouchableOpacity onPress={onPay} style={styles.PayButton}>
             <Text style={styles.PayButtonText}>PAY</Text>
