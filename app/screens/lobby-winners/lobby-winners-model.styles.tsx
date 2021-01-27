@@ -215,6 +215,7 @@ export const styles = StyleSheet.create({
 
   RecentActivityInnerView: {
     alignItems: 'center',
+    justifyContent: 'center',
     flexDirection: 'row'
   } as ViewStyle,
 

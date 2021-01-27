@@ -408,7 +408,7 @@ export const images = {
   // image_cash': getSource(require('../screens/drawer-my-career/assets/cash/cash'.png )),
   'image_total_winnings': getSource(require('../screens/drawer-leaderboard-user-model/assets/total-winnings/total-winnings.png')),
   'image_buy_in': getSource(require('../screens/home-tourney-details/assets/buy-in/buy-in.png')),
-  'image_RAF': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/RAF.png')),
+  'image_raf': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/raf.png')),
   'image_angry': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/angry.png')),
   // image_cash': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/cash'.png )),
   'image_chilling_shark_in_tub': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/chilling-shark-in-tub.png')),
@@ -470,6 +470,7 @@ export const images = {
   'image_sit_and_go': getSource(require('../screens/lobby-home/components/main-card/assets/sit-and-go/sit-and-go.png')),
   'image_tournaments': getSource(require('../screens/lobby-home/components/main-card/assets/tournaments/tournaments.png')),
   'image_dealer_button': getSource(require('../screens/poker-table-view/blocks/block-dealer/assets/dealer/dealer-button.png')),
+  'image_tourney_cup': getSource(require('../screens/lobby-winners/assets/tourney-icon/tourney-icon.png'))
 }
 
 // export const initImages = () => Promise.resolve(true)

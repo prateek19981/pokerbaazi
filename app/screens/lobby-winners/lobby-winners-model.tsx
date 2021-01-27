@@ -165,7 +165,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
               <View>
                 <View style={styles.RecentActivityCardTop}>
                   <View style={styles.RecentActivityInnerView}>
-                    <CustomImage source={images['image_tourney_icon']} style={styles.TorneyImage} />
+                    <CustomImage source={images['image_tourney_cup']} style={styles.TorneyImage} />
                     <Text style={styles.RecentActivityText}>
                       {item.tournamentName}
                     </Text>

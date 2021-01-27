@@ -111,7 +111,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
           <View style={styles.BreakLine} />
           <View style={styles.TourneyAmountContainer}>
-            <CustomImage style={styles.TotalPrize} source={images['image_total_prize']} />
+            <CustomImage style={styles.TotalPrize} source={images['image_tourney_cup']} />
             <Text style={styles.TourneyAmount}>{convertNumberToCommasKLC(item.prize, true, false)}</Text>
           </View>
           <View style={styles.PH}>
