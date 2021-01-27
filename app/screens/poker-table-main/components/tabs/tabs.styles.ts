@@ -78,6 +78,7 @@ export const styles = StyleSheet.create({
     fontSize: 13 * Device.tableScale,
     fontFamily: fonts.regular,
     padding: 1,
+    includeFontPadding: false
   } as TextStyle,
 
   UserTurnNotification: {
