@@ -13,11 +13,11 @@ import { styles } from './poker-modal-player-details.styles'
 import { colors } from '@theme'
 import Preset from './poker-modal-player-details.presets'
 import * as Progress from 'react-native-progress'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const sunFlare = { uri: 'image_sun_flare' }
-const colorTickGameTable = { uri: 'image_color_tick_game_table' }
+const sunFlare = images['image_sun_flare']
+const colorTickGameTable = images['image_color_tick_game_table']
 
 interface PlayerInfoProps {
   hideModal: any

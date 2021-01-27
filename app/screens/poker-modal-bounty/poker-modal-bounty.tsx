@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Image, ImageBackground, TextInput, TouchableOpacity, View } from 'react-native'
 import { crossIconWidth, styles } from './poker-modal-bounty.styles'
-import assets from './assets/bounty.images'
+import assets from './poker-modal-bounty.assets'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 import { SwipeModal } from '@components'
@@ -56,13 +56,8 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
 
     } else {
 
-      if (Device.isIOS) {
-        winnerImageRef.current.setNativeProps({ source: [getUserWinnerImage(data.rank)] })
-        winnerCardImageRef.current.setNativeProps({ source: [getCardWinnerImage(data.rank)] })
-      } else {
-        winnerImageRef.current.setNativeProps({ src: [getUserWinnerImage(data.rank)] })
-        winnerCardImageRef.current.setNativeProps({ src: [getCardWinnerImage(data.rank)] })
-      }
+      winnerImageRef.current.setNativeProps({ source: getUserWinnerImage(data.rank) })
+      winnerCardImageRef.current.setNativeProps({ source: getCardWinnerImage(data.rank) })
 
       winningAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })
 

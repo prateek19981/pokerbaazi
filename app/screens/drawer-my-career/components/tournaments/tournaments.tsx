@@ -10,11 +10,11 @@ import Medal from '../../assets/medal.svg'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { GAME_TYPES } from '../../../drawer-hand-history/constants'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { DialogStateEnum } from '../../../../models/constants'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const Cash = { uri: 'image_cash' }
+const Cash = images['image_cash']
 
 const ScreenId = 'MyCareer.Tournament'
 

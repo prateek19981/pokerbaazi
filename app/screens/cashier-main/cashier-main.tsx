@@ -14,14 +14,14 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
 import { Alert } from './component/alert/alert'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const cashGamesBuyInIcon = { uri: 'image_cash_games_buyin_icon' }
-const info = { uri: 'image_info' }
-const chip = { uri: 'image_chip' }
+const cashGamesBuyInIcon = images['image_cash_games_buy_in_icon']
+const info = images['image_info']
+const chip = images['image_chip']
 
 export interface CashierMain {}
 

@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, useCallback, useEffect, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
-import images from './assets'
+import assets from './block-dealer.assets'
 import { styles } from './block-dealer.styles'
 import { AnimationDealerProps, AnimationDealerRef } from './block-dealer.props'
 import { isNumber } from '@utils'
@@ -126,7 +126,7 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
             { translateY: point.y },
           ],
         }]}
-        source={images.dealerMark}
+        source={assets.dealerMark}
       />
     )
   })

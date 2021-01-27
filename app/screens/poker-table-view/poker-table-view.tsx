@@ -5,7 +5,7 @@ import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { Device } from '@utils'
-import { images } from './poker-table-view.images'
+import { assets } from './poker-table-view.assets'
 import { styles } from './poker-table-view.styles'
 import { PokerTableViewProps } from './poker-table-view.props'
 import { useGamePoints } from './import/use-game-points'
@@ -33,7 +33,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const tests = useGameTests(table, points, modals)
 
   const deskRef = useRef<CustomImageRef>(null)
-  const backgroundRef = useRef<CustomImageRef>(null)
+  const backgroundRef = useRef<Image>(null)
 
   const handleHandHistory = useCallback(() => {
     store.PokerTables.setShowHandHistory(true)
@@ -48,9 +48,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, []))
 
   useEffect(() => {
-    console.log(Date.now(), 'PokerTableView - MOUNT')
 
-    // gameState.initializeState(tableIndex)
+    console.log(Date.now(), 'PokerTableView - MOUNT')
 
     return async () => {
 
@@ -257,15 +256,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     if (currentTheme) {
       const { backgroundType, frontCardType, backCardType } = currentTheme
 
-      const key = Device.isIOS ? 'source' : 'src'
-
       // Updating Desk image
       const deskSource = images.Desk[backgroundType]
-      deskRef.current.setNativeProps({ [key]: [deskSource] })
+      deskRef.current.setNativeProps({ source: deskSource })
 
       // Updating Background image
-      const backgroundSource = images.Background[backgroundType]
-      backgroundRef.current.setNativeProps({ [key]: [backgroundSource] })
+      const backgroundSource = Image.resolveAssetSource(images.Background[backgroundType])
+      backgroundRef.current.setNativeProps({ source: backgroundSource })
 
       // Updating table and deal cards front and back
       blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)

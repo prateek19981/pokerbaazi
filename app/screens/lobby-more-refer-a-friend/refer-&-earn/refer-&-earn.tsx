@@ -19,7 +19,7 @@ import { CardView, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './refer-&-earn.styles'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import { useStores } from '@models'
 import { useNavigation, useIsFocused, Link } from '@react-navigation/native'
@@ -32,7 +32,7 @@ import Twitter from './assets/twitter-icon.svg'
 import Friends from './assets/friends-icon.svg'
 import { CustomImage } from '../../../components/custom-image/custom-image'
 
-const Rakeback = { uri: 'image_total_winnings' }
+const Rakeback = images['image_total_winnings']
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -104,7 +104,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         await Linking.openURL(TwitterURL)
       }
 
-      console.log(`Don't know how to open this URL: ${link}`)
+      // console.log(`Don't know how to open this URL: ${link}`)
     }
   }
 
@@ -127,10 +127,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
       const url = FacebookApp
       Linking.openURL(url)
         .then((data) => {
-          console.log('Facebook Opened')
+          // console.log('Facebook Opened')
         })
         .catch(() => {
-          console.log('Something went wrong')
+          // console.log('Something went wrong')
         })
     } else {
       const url =
@@ -139,10 +139,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
 
       Linking.openURL(url)
         .then((data) => {
-          console.log('Facebook Opened')
+          // console.log('Facebook Opened')
         })
         .catch(() => {
-          console.log('Something went wrong')
+          // console.log('Something went wrong')
         })
     }
 
@@ -231,7 +231,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
             </View>
             <View style={styles.ImageContainer}>
 
-              <ImageBackground source={{ uri: 'image_raf' }}
+              <ImageBackground source={images['image_raf']}
                 style={styles.Flex}
                 imageStyle={{}}
                 resizeMode='contain'

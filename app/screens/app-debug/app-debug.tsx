@@ -4,7 +4,7 @@ import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView, StatusBar } from '@components'
-import { getVersion } from '@utils'
+import { getVersion, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
@@ -13,13 +13,13 @@ import { AppDebugProps } from './app-debug.props'
 import { config, activateConfig } from '@config'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-const modeProd = { uri: 'image_mode_prod' }
-const modeTest = { uri: 'image_mode_test' }
-const modeStage = { uri: 'image_mode_stage' }
-const storybook = { uri: 'image_storybook' }
-const door = { uri: 'image_door' }
-const bug = { uri: 'image_bug' }
-const ready = { uri: 'image_ready' }
+const modeProd = images['image_mode_prod']
+const modeTest = images['image_mode_test']
+const modeStage = images['image_mode_stage']
+const storybook = images['image_storybook']
+const door = images['image_door']
+const bug = images['image_bug']
+const ready = images['image_ready']
 
 const testID = 'StartScreen'
 
@@ -29,6 +29,8 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
   const store = useStores()
 
   const version = getVersion(true)
+
+  const imageRef = useRef(null)
 
   const alertAnimation = useRef(new Animated.Value(0)).current
 
@@ -171,6 +173,28 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
           <CustomImage style={styles.ClearStoreAlertIcon} source={ready} />
           <Text style={styles.ClearStoreAlertText}>Ready!</Text>
         </Animated.View>
+
+        {/* Use following to debug FastImage.preload on Android (not working) */}
+
+        {/* <CardView */}
+        {/*   isTouchable={true} */}
+        {/*   onPress={() => { imageRef.current.setNativeProps({ source: images['image_desk_1'] }) }} */}
+        {/* > */}
+        {/*   <Text>Tap Me</Text> */}
+        {/* </CardView> */}
+
+        {/* <CustomImage */}
+        {/*   style={{ width: 350, height: 350 }} */}
+        {/*   source={images['image_desk_1']} */}
+        {/* /> */}
+
+        {/* <CustomImage */}
+        {/*   ref={imageRef} */}
+        {/*   style={{ width: '100%', height: '100%' }} */}
+        {/*   source={images['image_desk_2']} */}
+        {/*   onLoadStart={() => { global.timer = Date.now() }} */}
+        {/*   onLoadEnd={() => console.log('Imageloaded in: ', Date.now() - global.timer)} */}
+        {/* /> */}
 
       </View>
 

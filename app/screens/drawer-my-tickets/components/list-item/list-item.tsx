@@ -8,12 +8,12 @@ import { styles } from './list-item.styles'
 import { ListItemProps } from './list-item.props'
 import ExpiredIcon from './assets/expired-icon.svg'
 import UsedIcon from './assets/used-icon.svg'
-import { convertNumberToCommasKLC, getDurationFromNow } from '@utils'
+import { convertNumberToCommasKLC, getDurationFromNow, images } from '@utils'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 import { useStores } from '@models'
 
-const buyInIcon = { uri: 'image_buy_in_icon' }
+const buyInIcon = images['image_buy_in_icon']
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, tabName } = props

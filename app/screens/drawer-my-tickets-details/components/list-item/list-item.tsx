@@ -8,7 +8,7 @@ import { styles } from './list-item.styles'
 import { ListItemComponentProps } from './list-item.props'
 import { CardView } from '@components'
 import { Icon } from '@theme'
-import { convertNumberToCommasKLC, getDurationFromNow } from '@utils'
+import { convertNumberToCommasKLC, getDurationFromNow, images } from '@utils'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (
@@ -76,7 +76,7 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (
         </View>
         <View style={styles.AnimatedDetailsBox}>
           { item.buyIn ? <View style={styles.BuyInContainer}>
-            <CustomImage source={{ uri: 'image_buy_in_icon' }}
+            <CustomImage source={images['image_buy_in_icon']}
               style={styles.BuyInIconMR} />
             <Text style={styles.TicketText}>{convertNumberToCommasKLC(buyIn, true, false, false)}</Text>
           </View> : <Text style={styles.TicketText}>-</Text>}

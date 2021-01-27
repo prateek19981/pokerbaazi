@@ -5,8 +5,9 @@ import { CardView, Carousel, Pagination } from '@components'
 import { styles } from './tiny-carousel.styles'
 import { LinearGradient } from 'expo-linear-gradient'
 import { CustomImage } from '../custom-image/custom-image'
+import { images } from '@utils'
 
-const banner = { uri: 'image_banner' }
+const banner = images['image_banner']
 
 export interface TinyCarouselProps {
   style?: ViewStyle | Array<ViewStyle>

@@ -1,3 +1,11 @@
+# This script sends all images assets to the Android drawable and
+# iOS Images.xcassets folders. This could allow us to potentially
+# eliminate preloading resources by sending them through the bridge.
+# Unfortunately, react-native-fast-images doesn't support assets
+# catalog. Also, not using `require('image.png')` would prevent us
+# from using multiple convenience features listed here:
+# https://reactnative.dev/docs/next/images
+
 sourceImagePaths=(
   '../app/components/lottie-view/stub.png'
   '../app/components/check-button-glow/assets/button-glow.png'

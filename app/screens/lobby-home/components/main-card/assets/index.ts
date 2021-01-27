@@ -1,9 +1,11 @@
-const images = {
-  cashGames: { uri: 'image_cash_games' },
-  tournaments: { uri: 'image_tournaments' },
-  freerolls: { uri: 'image_freerolls' },
-  openFace: { uri: 'image_open_face' },
-  sitAndGo: { uri: 'image_sit_and_go' },
+import { images } from '@utils'
+
+const assets = {
+  cashGames: images['image_cash_games'],
+  tournaments: images['image_tournaments'],
+  freerolls: images['image_freerolls'],
+  openFace: images['image_open_face'],
+  sitAndGo: images['image_sit_and_go'],
 }
 
-export default images
+export default assets

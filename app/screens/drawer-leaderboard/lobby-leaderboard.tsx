@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import { styles } from './lobby-leaderboard.styles'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { NavigationContainer, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors, fonts } from '../../../app/theme'
@@ -35,7 +35,7 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 
 const Tab = createMaterialTopTabNavigator()
 
-const prizeIcon = { uri: 'image_buyin_icon' }
+const prizeIcon = images['image_buyin_icon']
 
 const MAX_SCROLL_ITEMS_OF_FLATLIST = 15
 

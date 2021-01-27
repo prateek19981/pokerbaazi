@@ -1,19 +1,19 @@
 import React, { FunctionComponent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Animated, Text } from 'react-native'
-import * as SplashScreen from 'expo-splash-screen'
+import RNBootSplash from 'react-native-bootsplash'
 import { timing } from '@theme'
 import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
 import IntroScreenProps from './app-update.props'
 import { ProgressBar } from '../../components'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { Updater } from '@services'
 import { Button } from 'react-native-elements'
 import { config } from '@config'
 import { Carousel } from './components/carousel/carousel'
 
-const splash = { uri: 'image_splash' }
-const tourneyDetails = { uri: 'image_tourney_details' }
+const splash = images['image_splash']
+const tourneyDetails = images['image_tourney_details']
 
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's used.
@@ -188,7 +188,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
           }
         }
 
-        try { await SplashScreen.hideAsync() } catch (e) { }
+        RNBootSplash.hide()
 
         isFunction(props.onSplashed) && props.onSplashed()
 

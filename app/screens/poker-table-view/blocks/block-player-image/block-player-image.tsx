@@ -2,12 +2,12 @@ import React, { forwardRef, memo, useEffect, Ref, useRef, useCallback, useImpera
 import { Animated, Easing, ImageStyle, Text, TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { Device, isNumber } from '@utils'
+import { Device, images, isNumber } from '@utils'
 import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
 
-const sunFlare = { uri: 'image_sun_flare' }
+const sunFlare = images['image_sun_flare']
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 

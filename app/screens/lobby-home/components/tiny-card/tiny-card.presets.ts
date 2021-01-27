@@ -15,16 +15,17 @@ import TicketsLottie from './assets/lottie/tickets-lottie.json'
 import RummyBaaziLottie from './assets/lottie/rummy-baazi-lottie.json'
 import BalleBaaziLottie from './assets/lottie/balle-baazi-lottie.json'
 import BMGLottie from './assets/lottie/bmg-lottie.json'
+import { images } from '@utils'
 
-const InviteImage = { uri: 'image_invite' }
-const HowToPlayImage = { uri: 'image_how_to_play' }
-const PromotionsImage = { uri: 'image_promotions' }
-const LeaderboardsImage = { uri: 'image_leaderboards' }
-const OffersImage = { uri: 'image_offers' }
-const APTImage = { uri: 'image_apt' }
-const RummyBaaziImage = { uri: 'image_rummy_baazi' }
-const BalleBaaziImage = { uri: 'image_balle_baazi' }
-const BMGImage = { uri: 'image_bmg' }
+const InviteImage = images['image_invite']
+const HowToPlayImage = images['image_how_to_play']
+const PromotionsImage = images['image_promotions']
+const LeaderboardsImage = images['image_leaderboards']
+const OffersImage = images['image_offers']
+const APTImage = images['image_apt']
+const RummyBaaziImage = images['image_rummy_baazi']
+const BalleBaaziImage = images['image_balle_baazi']
+const BMGImage = images['image_bmg']
 
 const flag = true
 

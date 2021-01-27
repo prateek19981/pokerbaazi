@@ -7,9 +7,10 @@ import { styles } from './guest-splash.styles'
 import { ScreenHeader } from '../../components'
 import { colors, Icon } from '@theme'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import { images } from '@utils'
 
-const logo = { uri: 'image_logo' }
-const bgImage = { uri: 'image_bg' }
+const logo = images['image_logo']
+const bgImage = images['image_bg']
 
 export interface SplashScreenProps {
 }

@@ -6,10 +6,10 @@ import { PanGestureHandler, State, TapGestureHandler } from 'react-native-gestur
 import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
 import { colors } from '@theme'
-import { isNumber } from '@utils'
+import { isNumber, images } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
-const sliderThumb = { uri: 'image_thumb_slilder_gameplay' }
+const sliderThumb = images['image_thumb_slilder_gameplay']
 
 export const RangeSlider = React.memo(
   forwardRef((props: RangeSliderProps, ref) => {

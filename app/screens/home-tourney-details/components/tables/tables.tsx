@@ -7,11 +7,11 @@ import { styles } from './tables.styles'
 import TableNumbericon from '../../assets/icon/table-number-icon.svg'
 import { useStores } from '@models'
 import { CardView } from '../../../../components'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const userIcon = { uri: 'image_user' }
-const gamesChipIcon = { uri: 'image_games_chip' }
+const userIcon = images['image_user']
+const gamesChipIcon = images['image_games_chip']
 
 export interface TablesScreenProps {
   tourneyInfo: any,

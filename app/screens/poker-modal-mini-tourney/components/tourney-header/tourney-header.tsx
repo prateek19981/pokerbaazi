@@ -3,12 +3,12 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './tourney-header.styles'
 import { colors, Icon } from '@theme'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import Preset from './tourney-header.presets'
 import { BlurView } from 'expo-blur'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const cup = { uri: 'image_cup' }
+const cup = images['image_cup']
 
 export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((props) => {
 

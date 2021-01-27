@@ -15,27 +15,28 @@ import Fox13 from './assets/emoji-lotties/fox-13.json'
 import Fox14 from './assets/emoji-lotties/fox-14.json'
 import Fox15 from './assets/emoji-lotties/fox-15.json'
 import Fox16 from './assets/emoji-lotties/fox-16.json'
+import { images } from '@utils'
 
-const foxImage = { uri: 'image_gun_fox' }
-const angry = { uri: 'image_angry' }
-const cash = { uri: 'image_cash' }
-const chillingShark = { uri: 'image_chilling_shark_in_tub' }
-const crying = { uri: 'image_crying' }
-const drinkingShark = { uri: 'image_drinking_shark' }
-const gun = { uri: 'image_gun' }
-const hehe = { uri: 'image_he_he' }
-const iLoveYou = { uri: 'image_i_love_you' }
-const laughing = { uri: 'image_laughing' }
-const omg = { uri: 'image_omg' }
-const prayingShark = { uri: 'image_praying_shark' }
-const radio = { uri: 'image_radio' }
-const relaxing = { uri: 'image_relaxing' }
-const salute = { uri: 'image_salute' }
-const sharkBeatingFish = { uri: 'image_shark_beating_fish' }
-const sharkPhoneBreak = { uri: 'image_shark_phone_break' }
-const sharkPuuch = { uri: 'image_shark_puuch' }
-const thugLife = { uri: 'image_thug_life' }
-const thumbsUp = { uri: 'image_thumbs_up' }
+const foxImage = images['image_gun_fox']
+const angry = images['image_angry']
+const cash = images['image_cash']
+const chillingShark = images['image_chilling_shark_in_tub']
+const crying = images['image_crying']
+const drinkingShark = images['image_drinking_shark']
+const gun = images['image_gun']
+const hehe = images['image_he_he']
+const iLoveYou = images['image_i_love_you']
+const laughing = images['image_laughing']
+const omg = images['image_omg']
+const prayingShark = images['image_praying_shark']
+const radio = images['image_radio']
+const relaxing = images['image_relaxing']
+const salute = images['image_salute']
+const sharkBeatingFish = images['image_shark_beating_fish']
+const sharkPhoneBreak = images['image_shark_phone_break']
+const sharkPuuch = images['image_shark_puuch']
+const thugLife = images['image_thug_life']
+const thumbsUp = images['image_thumbs_up']
 
 export default {
   lottie: [

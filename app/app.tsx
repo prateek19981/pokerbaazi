@@ -5,7 +5,7 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context'
 import { ThemeProvider } from 'react-native-elements'
 import * as ReactScreens from 'react-native-screens'
-import * as SplashScreen from 'expo-splash-screen'
+
 import { observer } from 'mobx-react-lite'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
@@ -15,7 +15,7 @@ import { config, activateConfig } from '@config'
 
 import {
   Device,
-  // initImages,
+  initImages,
   initSounds,
   setRootNavigation,
   useBackButtonHandler,
@@ -26,7 +26,6 @@ import { Toaster } from '@components'
 import AsyncStorage from '@react-native-community/async-storage'
 
 ReactScreens.enableScreens()
-SplashScreen.preventAutoHideAsync().catch(() => {})
 
 const App: React.FunctionComponent = observer(() => {
 
@@ -44,10 +43,7 @@ const App: React.FunctionComponent = observer(() => {
   let rootStore = rootStoreRef.current
   let rootTheme = rootThemeRef.current
 
-  let isLoggedIn =
-    !!(rootStore &&
-    rootStore.AuthDetails &&
-    rootStore.AuthDetails.isLoggedIn)
+  let isLoggedIn = !!rootStore?.AuthDetails?.isLoggedIn
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
@@ -58,7 +54,7 @@ const App: React.FunctionComponent = observer(() => {
       initFonts(),
       initIcons(),
       initSounds(),
-      // initImages(),
+      initImages(),
     ])
 
     rootTheme = rootThemeRef.current = await initTheme()
@@ -106,7 +102,6 @@ const App: React.FunctionComponent = observer(() => {
     if (rootStore) {
 
       if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
-        console.log("App maximize")
         await rootStore.setAppMinimized(false)
 
         // We don't know for how long our app was minimized,
@@ -116,7 +111,6 @@ const App: React.FunctionComponent = observer(() => {
       }
 
       if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
-        console.log("App minimize")
         await rootStore.AuthDetails.reset()
         await rootStore.setAppMinimized(true)
 

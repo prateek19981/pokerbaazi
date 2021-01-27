@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react
 import { ImageBackground, TextInput, View } from 'react-native'
 import { styles } from './block-winning-hand.styles'
 import { BlockWinningHandProps, BlockWinningHandRef } from './block-winning-hand.props'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 
 const topRITStyle = Device.tableHeight / 2 + 50 * Device.tableScale
 const topNonRITStyle = Device.tableHeight / 2 - 8 * Device.tableScale
@@ -31,7 +31,7 @@ export const BlockWinningHand: React.FunctionComponent<any> = memo(
       <View style={styles.Container}>
         <ImageBackground
           ref={winningHandContainerRef}
-          source={{ uri: 'image_winning_hand_background' }}
+          source={images['image_winning_hand_background'] }
           style={styles.ImageBackground}
           resizeMode={'stretch'}
         >

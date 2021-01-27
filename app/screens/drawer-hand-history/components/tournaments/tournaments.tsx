@@ -6,14 +6,14 @@ import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { GAME_TYPES } from '../../constants'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const Cash = { uri: 'image_cash' }
+const Cash = images['image_cash']
 const ScreenID = 'HandHistory.Tournament'
 
 interface TournamentHandHistoryProps {}

@@ -81,10 +81,8 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
         deckTypeRef.current = deckType
       }
 
-      const key = Device.isIOS ? 'source' : 'src'
       const source = getIcon(deck, deckTypeRef.current, icon)
-
-      imageRef.current.setNativeProps({ [key]: [source] })
+      imageRef.current.setNativeProps({ source: source })
     }
   }).current
 

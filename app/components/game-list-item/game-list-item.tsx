@@ -4,12 +4,12 @@ import { CardView } from '@components'
 import { styles } from './game-list-item.styles'
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
-const blindsIcon = { uri: 'image_cash_games_blinds_icon' }
-const playersIcon = { uri: 'image_cash_games_players_icon' }
-const buyInIcon = { uri: 'image_cash_games_buy_in_icon' }
+const blindsIcon = images['image_cash_games_blinds_icon']
+const playersIcon = images['image_cash_games_players_icon']
+const buyInIcon = images['image_cash_games_buy_in_icon']
 
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, onPress, isPlaceholder } = props
