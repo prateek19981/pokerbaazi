@@ -108,7 +108,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateSelectedCardCVV,
     isNewUpiAdded,
     selectedPaymentMode,
-    selectedWallet
+    selectedWallet,
+    updateAppliedDepositCode
   } = rootStore.PaymentStore
   const { cardStore, upiStore, netBankingStore } = paymentMethods
 
@@ -193,6 +194,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     const { surl = '', furl = '' } = paymentParameters
     if ([surl, furl].includes(removeHttp(currentWebViewUrl))) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+      updateAppliedDepositCode('')
       navigation.navigate('CahierPaymentStatus')
     }
   }

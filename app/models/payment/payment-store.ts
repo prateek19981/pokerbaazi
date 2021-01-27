@@ -3,6 +3,9 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { CardStore, NetBankingStore, UPIStore, card, Wallets } from './payment-method-store'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../constants'
+import { paymentStatusInfo as defaultPaymentStatusInfo } from './payment-store-data'
+import { boolean } from 'mobx-state-tree/dist/types/primitives'
+import { debounce } from 'rxjs/operators'
 
 const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   amount: types.string,
@@ -12,7 +15,7 @@ const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   txnid: types.string,
   updatedDate: types.string,
   tickets: types.array(types.string),
-  rcb: types.array(types.string)
+  rcb: types.maybeNull(types.string)
 })
 
 export enum PaymentModes {
@@ -70,9 +73,10 @@ const PaymentStore = types
     isNewCardAdded: false,
     selectedNetBankingOption: { value: '', label: '' },
     paymentParameters: { surl: '', furl: '', txnid: '' },
-    isGettingPaymentStatus: false,
+    isGettingPaymentStatus: true,
     isNewUpiAdded: false,
-    selectedWallet: ''
+    selectedWallet: '',
+    paymentStatusRetryCount: 0
   }))
   .actions((self) => {
 
@@ -326,13 +330,13 @@ const PaymentStore = types
       }
     })
 
-    const getPaymentStatus = flow(function* (screenId: string) {
+    const getPaymentStatus = flow(function* (screenId: string, retryCount = 1) {
       try {
+        self.paymentStatusRetryCount += 1
         self.isGettingPaymentStatus = true
         const payload = [{ key: 'txn_id', value: self.paymentParameters.txnid }]
         const result = yield Api.getPaymentStatus(payload)
         self.paymentStatusInfo = result.msg
-        self.isGettingPaymentStatus = false
       } catch (error) {
         self.isGettingPaymentStatus = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.fetchPaymentStatusFailed' })
@@ -353,6 +357,22 @@ const PaymentStore = types
 
     const updateMessage = (data) => {
       return data
+    }
+
+    const fetchPaymentStatus = flow(function* (screenId: string) {
+      self.paymentStatusInfo.paymentStatus = 'pending'
+      self.paymentStatusRetryCount = 0
+      self.isGettingPaymentStatus = true
+      yield getPaymentStatus(screenId)
+    })
+
+    const setPaymentStatusLoader = (status: boolean) => {
+      self.isGettingPaymentStatus = status
+    }
+
+    const preFetchPaymentStatus = () => {
+      self.paymentStatusInfo.paymentStatus = 'pending'
+      self.isGettingPaymentStatus = true
     }
 
     return {
@@ -384,7 +404,10 @@ const PaymentStore = types
       updateSelectedWallet,
       setError,
       updateMinDepositForApplyiedCode,
-      updateMessage
+      updateMessage,
+      fetchPaymentStatus,
+      setPaymentStatusLoader,
+      preFetchPaymentStatus
     }
   })
 

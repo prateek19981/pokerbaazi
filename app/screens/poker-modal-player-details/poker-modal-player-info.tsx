@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native'
 import { styles } from './poker-modal-player-details.styles'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import Preset from './poker-modal-player-details.presets'
 import * as Progress from 'react-native-progress'
 import { Device, images } from '@utils'
@@ -28,6 +28,7 @@ interface PlayerInfoProps {
   colorRefs: any
   lottiesRef: any
   emojiHandler: any
+  onInfoIconPress: any
 }
 
 const getAvatarIcon = avatarId => {
@@ -71,6 +72,7 @@ export const PlayerInfo = memo(
       editPlayerNotes,
       lottiesRef,
       emojiHandler,
+      onInfoIconPress
     } = props
 
     const playerInfoModalRef = useRef(null)
@@ -139,8 +141,6 @@ export const PlayerInfo = memo(
       wonShowDownStatRef.current.setNativeProps({ text: `${data.wsd || 0}%` })
       showDownProgressRef.current.updateShowDownProgress(data)
     }).current
-
-    const routeName = 'CashGame'
 
     const hide = useRef(() => {
       playerInfoModalRef.current.hide()
@@ -217,29 +217,36 @@ export const PlayerInfo = memo(
       />
     )).current
 
+    const infoField = useRef((fieldName) => (
+      <TouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress(fieldName) }}>
+        <Text style={styles.CategoryText}>{fieldName}</Text>
+        <Icon name={'info-icon-big'} color={colors.palette.grey9A} size={10} />
+      </TouchableOpacity>
+    )).current
+
     const firstStatisticsRow = useRef(() => (
       <View style={styles.FirstRowStatView}>
         <View style={styles.SeparateStatView}>
           <TextInput ref={vpipStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
-          <Text style={styles.CategoryText}>VPIP</Text>
+          {infoField('VPIP')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <TextInput ref={pfrStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
-          <Text style={styles.CategoryText}>PFR</Text>
+          {infoField('PFR')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <TextInput ref={threeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
-          <Text style={styles.CategoryText}>3-Bet</Text>
+          {infoField('3-Bet')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <TextInput ref={foldToThreeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
-          <Text style={styles.CategoryText}>Fold to 3-Bet</Text>
+          {infoField('Fold to 3-Bet')}
         </View>
       </View>
     )).current
@@ -248,34 +255,40 @@ export const PlayerInfo = memo(
       <View style={styles.SecondRowStatView}>
         <View style={styles.SeparateStatView}>
           <TextInput ref={cBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
-          <Text style={styles.CategoryText}>C-Bet</Text>
+          {infoField('C-Bet')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <TextInput ref={foldToCbetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
-          <Text style={styles.CategoryText}>Fold to C-Bet</Text>
+          {infoField('Fold to C-Bet')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <TextInput ref={stealStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
-          <Text style={styles.CategoryText}>Steal</Text>
+          {infoField('Steal')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
           <TextInput ref={checkRaiseStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
-          <Text style={styles.CategoryText}>Check/Raise</Text>
+          {infoField('Check/Raise')}
         </View>
       </View>
     )).current
 
     const showDownProgress = useRef(() => (
       <View style={styles.ProgressBarContainer}>
-        <Text style={styles.OrangeProgressBarText}>WSD</Text>
+        <TouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
+          <Icon name={'info-icon-big'} color={colors.palette.yellow42} size={10} />
+          <Text style={styles.OrangeProgressBarText}>WSD</Text>
+        </TouchableOpacity>
         <ProgressBar ref={showDownProgressRef}/>
-        <Text style={styles.BlueProgressBarText}>WTSD</Text>
+        <TouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
+          <Text style={styles.BlueProgressBarText}>WTSD</Text>
+          <Icon name={'info-icon-big'} color={colors.palette.blueE3} size={10} />
+        </TouchableOpacity>
         <View style={styles.ShowDownProgressContainer}>
           <TextInput ref={wonShowDownStatRef} style={styles.OrangePercentageText} editable={false} underlineColorAndroid={null}/>
           <TextInput ref={wentToShowDownStatRef} style={styles.BluePercentageText} editable={false} underlineColorAndroid={null}/>

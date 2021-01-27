@@ -12,10 +12,15 @@ import { useNavigation } from '@react-navigation/native'
 
 const ScreenID = 'Cashier.PaymentStatus'
 
+enum PAYEMTN_STATUS {
+  SUCESS = 'success',
+  FAILED = 'failed'
+}
+
 const getLottieSource = (status) => {
   switch (status) {
-    case 'success': return paymentSucces
-    case 'failed': return paymentFailed
+    case PAYEMTN_STATUS.SUCESS: return paymentSucces
+    case PAYEMTN_STATUS.FAILED: return paymentFailed
     default: return paymentPending
   }
 }
@@ -23,18 +28,18 @@ const getLottieSource = (status) => {
 export const CahierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { getPaymentStatus, isGettingPaymentStatus, paymentStatusInfo } = rootStore.PaymentStore
-  const { paymentStatus } = paymentStatusInfo
+  const { fetchPaymentStatus, isGettingPaymentStatus, paymentStatusInfo, paymentStatusRetryCount, preFetchPaymentStatus } = rootStore.PaymentStore
+  const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
 
   useEffect(() => {
-    getPaymentStatus(ScreenID)
-    const goBackInterval = setTimeout(() => {
-      navigation.navigate('Cashier')
-    }, 30000)
+    preFetchPaymentStatus()
+    const fetchInternal = setTimeout(() => {
+      fetchPaymentStatus(ScreenID)
+    }, 5000)
 
     return () => {
-      clearTimeout(goBackInterval)
+      clearInterval(fetchInternal)
     }
   }, [])
 
@@ -64,7 +69,7 @@ export const CahierPaymentStatus = observer(() => {
             <LottieView style={styles.LottieView} source={lottieSource} loop={false}/>
           </View>
           <View style={styles.ButtonWrapper}>
-            {paymentStatus === 'success' ? (
+            {paymentStatus === PAYEMTN_STATUS.SUCESS ? (
               <TouchableOpacity onPress={onStratPlaying} style={styles.StartPlayingButton}>
                 <Text style={styles.StartPlayingText}>START PLAYING</Text>
               </TouchableOpacity>

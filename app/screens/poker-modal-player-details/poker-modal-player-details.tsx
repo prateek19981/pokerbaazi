@@ -9,6 +9,8 @@ import { observer } from 'mobx-react-lite'
 import { NotesInput } from './poker-modal-player-notes'
 import { PlayerInfo } from './poker-modal-player-info'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
+import { translate } from '../../i18n'
 
 const colorLiterals = [
   colors.palette.yellowE3,
@@ -20,6 +22,49 @@ const colorLiterals = [
 ]
 
 const screenId = 'PokerModal.PlayerDetails'
+
+const modalContentKeys = {
+  'VPIP': {
+    header: 'accountApi.voluntarilyPutInPotHeader',
+    description: 'accountApi.voluntarilyPutInPotMessages'
+  },
+  'PFR': {
+    header: 'accountApi.preFlopRaiseHeader',
+    description: 'accountApi.preFlopRaiseMessage'
+  },
+  '3-BET': {
+    header: 'accountApi.threeBetHeader',
+    description: 'accountApi.threeBetMessage'
+  },
+  'FOLD TO 3-BET': {
+    header: 'accountApi.foldToThreeBetHeader',
+    description: 'accountApi.foldToThreeBetMessage'
+  },
+  'C-BET': {
+    header: 'accountApi.cBetHeader',
+    description: 'accountApi.cBetMessage'
+  },
+  'FOLD TO C-BET': {
+    header: 'accountApi.foldTocBetHeader',
+    description: 'accountApi.foldTocBetMessage'
+  },
+  'STEAL': {
+    header: 'accountApi.stealHeader',
+    description: 'accountApi.stealMessage'
+  },
+  'CHECK/RAISE': {
+    header: 'accountApi.checkRaiseHeader',
+    description: 'accountApi.checkRaiseMessage'
+  },
+  'WSD': {
+    header: 'accountApi.wonShowdownHeader',
+    description: 'accountApi.wonShowdownMessage'
+  },
+  'WTSD': {
+    header: 'accountApi.wentToShowdownHeader',
+    description: 'accountApi.wentToShowdownMessage'
+  }
+}
 
 export const PokerModalPlayerDetails: Component = observer(() => {
   const store = useStores()
@@ -46,6 +91,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const playerNoteTextRef = useRef(null)
   const editNotesEnabled = useRef(true)
   const lottiesRef = useRef([]).current
+  const commonModal = useRef(null)
 
   const setPlayerNote = useRef(note => {
     playerNote.current = note || ''
@@ -169,6 +215,23 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     playerInfoModalRef.current.setAvatarId(avatarId)
   }, [avatarId])
 
+  const onInfoIconPress = useRef(field => {
+    field = field.toUpperCase()
+    const { header = '', description = '' } = modalContentKeys[field] || {}
+    if (header && description) {
+      commonModal.current.show({
+        description: translate(description).replaceAll('**', ''),
+        header: translate(header),
+        buttons: [{
+          label: 'Okay',
+          handler: () => {
+            commonModal.current.hide()
+          }
+        }],
+      })
+    }
+  }).current
+
   return (
     <>
       <PlayerInfo
@@ -181,6 +244,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
         playerNoteTextRef={playerNoteTextRef}
         colorRefs={colorRefs}
         lottiesRef={lottiesRef}
+        onInfoIconPress={onInfoIconPress}
       />
 
       <NotesInput
@@ -190,6 +254,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
         playerNotesHandler={savePlayerNotes}
         playerNoteRef={playerNoteRef}
       />
+      <PokerModalCommon ref={commonModal} />
     </>
   )
 })
