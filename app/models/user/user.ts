@@ -144,13 +144,12 @@ const UserStore = types
     /**
      *  update user personal info along with other profile screen data
      */
-    const updateProfileDetails = flow(function* (screenId: string, gender: string) {
+    const updateProfileDetails = flow(function* (screenId: string, payload) {
       try {
         self.isUpdatingProfileDetails = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
-        const payload = { gender }
         const data = yield Api.postProfileDetails(payload)
-        self.personalInformation = { ...self.personalInformation, ...payload }
+        yield getProfileDetails(screenId, ['personal_info'])
         self.isUpdatingProfileDetails = false
         self.snackbars.put({
           id: screenId,

@@ -224,6 +224,11 @@ export const styles = StyleSheet.create({
     width: 0.5,
   } as ViewStyle,
 
+  RowAlignedText: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
   PercentageText: {
     color: colors.palette.white,
     lineHeight: 18,
@@ -236,6 +241,7 @@ export const styles = StyleSheet.create({
     lineHeight: 13,
     fontSize: 11,
     fontFamily: fonts.regular,
+    marginRight: 4
   } as TextStyle,
 
   TourneyProgressView: {
@@ -291,6 +297,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.regular,
     marginRight: 3,
+    marginLeft: 4
   } as TextStyle,
 
   BlueProgressBarText: {
@@ -299,6 +306,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.regular,
     marginLeft: 3,
+    marginRight: 4
   } as TextStyle,
 
   OrangePercentageText: {

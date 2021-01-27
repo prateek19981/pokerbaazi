@@ -94,7 +94,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
   }, [])
 
   const updateGender = (value) => {
-    updateProfileDetails(ScreenID, value)
+    updateProfileDetails(ScreenID, { gender: value })
   }
 
   return (

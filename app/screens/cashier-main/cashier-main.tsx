@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useCallback, useState, useEffect } from 'react'
+import { useCallback, useState, useEffect, useRef } from 'react'
 import { Animated, Easing, ScrollView, Text, TouchableOpacity, View, RefreshControl } from 'react-native'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
@@ -36,7 +36,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
   const navigation = useNavigation()
   const store = useStores()
-  const { getKycRemainingSteps, kycRemainingStep } = store.UserStore
+  const { getKycRemainingSteps, kycRemainingStep, isLoadingKYCDetails } = store.UserStore
   const {
     getCashierData,
     showDialog,
@@ -47,6 +47,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     isLoading
   } = store.CashierStore
   const authDetails = store.AuthDetails
+  const { personalInformation, getProfileDetails, isLoadingProfileDetails } = store.UserStore
+  const nextApiWait = useRef(null)
 
   useToaster(ScreenID, store.CashierStore)
   useToaster(ScreenID, store.UserStore)
@@ -54,13 +56,18 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   const initCashierInfo = async () => {
     await getCashierData(ScreenID)
     await getKycRemainingSteps(ScreenID)
+    await getProfileDetails(ScreenID, ['personal_info'])
   }
 
   useEffect(() => {
-    if (isPullToRefresh && !isLoading) {
-      setPullToRefreshBool(false)
+    if (isPullToRefresh && !(isLoading || isLoadingKYCDetails || isLoadingProfileDetails)) {
+      nextApiWait.current = setTimeout(() => {
+        setPullToRefreshBool(false)
+      }, 100)
+    } else if (nextApiWait.current) {
+      clearInterval(nextApiWait.current)
     }
-  }, [isLoading])
+  }, [isLoading, isLoadingProfileDetails, isLoadingKYCDetails])
 
   const openWithdrawableModal = () => {
     showDialog(
@@ -115,7 +122,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       await initCashierInfo()
     })()
     return () => {
-      setTimeout(() => { updateLoadingStatus(true) }, 250)
+      setTimeout(() => { updateLoadingStatus(true) }, 500)
     }
   }, []))
 
@@ -187,6 +194,14 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     }
   }
 
+  const onAddCash = () => {
+    if (personalInformation.firstName && personalInformation.lastName) {
+      navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })
+    } else {
+      navigation.navigate('CashierAddName')
+    }
+  }
+
   const cashBalanceCard = () => {
     const { CashierStore } = store
     return (
@@ -243,7 +258,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           </View>
           <View style={styles.TableTopButtons}>
             <TouchableOpacity
-              onPress={() => navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })}
+              onPress={onAddCash}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={[styles.Button, styles.LeftButton]}
             >
@@ -450,7 +465,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         rightComponent={renderRightHeaderComponent()}
         title={'Cashier'}
       />
-      {(isLoading && !isPullToRefresh) ? (
+      {((isLoading || isLoadingKYCDetails || isLoadingProfileDetails) && !isPullToRefresh) ? (
         <LoadProgress visible={true} />
       ) : (
         <ScrollView
