@@ -118,7 +118,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
               errorText={errorMsgForEmailUsername}
               onChangeText={handleEmailUsernameChange}
               onSubmitEditing={onSubmit}
-              autoFocus={true}
+              autoFocus={false}
               editable={!isLoading}
             />
             <View style={styles.PasswordWrapper}>

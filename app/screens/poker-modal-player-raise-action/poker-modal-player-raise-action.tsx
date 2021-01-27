@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { TouchableWithoutFeedback, TouchableOpacity, View, TextInput } from 'react-native'
 import { colors } from '@theme'
 import { RangeSlider, SwipeModal } from '@components'
@@ -8,6 +8,7 @@ import { Button, Input } from 'react-native-elements'
 import { AudioPlayer } from '@utils'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { useStores } from '@models'
+import { enableAudio } from '../poker-table-view/poker-table-view.config'
 
 const fixedMaxRaiseValue = 1000
 
@@ -27,6 +28,16 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const factor = (values.max - values.min) / 1000
     const step = Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1)) / factor)
+
+    const play = useCallback(async (sound: string) => {
+      try {
+        if (table.isAudible && !store.isAppMinimized && enableAudio) {
+          await AudioPlayer.playSound(sound)
+        }
+      } catch (err) {
+        console.error('Cannot play sound: ', sound, err)
+      }
+    }, [table, store.isAppMinimized])
 
     const raiseActionRef = useRef(null)
     const raiseSliderRef = useRef(null)
@@ -83,6 +94,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const setRaiseLabel = (value: number) => {
       setRaiseValue(value)
+      play('raiseBar').then(() => {})
       raiseInputRef.current.setNativeProps({ text: `${value}` })
     }
 
@@ -102,10 +114,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     }
 
-    const playSliderSound = () => {
-      AudioPlayer.playSound('raiseBar').catch()
-    }
-
     const getRaiseSliderValue = () => {
       const factor = fixedMaxRaiseValue / (values.max - values.min)
       return Math.ceil(factor * (raiseValue - values.min))
@@ -117,17 +125,14 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onSliderValueChange = (value: number) => {
-      playSliderSound()
       setRaiseLabel(getRaiseValueFromSliderValue(value))
     }
 
     const onSliderIncrease = () => {
-      playSliderSound()
       setRaiseLabel(validateRaiseValue(raiseValue + (0.2 * gameState.state?.gameBigBlind)))
     }
 
     const onSliderDecrease = () => {
-      playSliderSound()
       setRaiseLabel(validateRaiseValue(raiseValue - (0.2 * gameState.state?.gameBigBlind)))
     }
 

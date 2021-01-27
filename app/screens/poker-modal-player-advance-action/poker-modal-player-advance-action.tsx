@@ -59,18 +59,12 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const setData = useRef(actionData => {
     const { roundMaxBet, advanceBet, currentBetAmount } = actionData
     const buttons = [advanceOptions.FOLD_ANY]
-    if (roundMaxBet === currentBetAmount) {
-      // buttons.push(advanceOptions.CHECK_AND_FOLD)
-      buttons.push(advanceOptions.CHECK)
-    } else {
-      // buttons.push(advanceOptions.FOLD)
-    }
     if (advanceBet) {
-      // console.log('advanceBet: ', advanceBet)
-      // console.log('gameState.state?.gameBigBlind: ', gameState.state?.gameBigBlind)
       advanceOptions.CALL.amount = advanceBet
       advanceOptions.CALL.displayAmount = store.PokerTables.getFormattedBalance(advanceBet, gameState.state?.gameBigBlind)
       buttons.push(advanceOptions.CALL)
+    } else {
+      buttons.push(advanceOptions.CHECK)
     }
     buttons.push(advanceOptions.CALL_ANY)
     setButtonsData(buttons)

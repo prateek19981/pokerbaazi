@@ -119,6 +119,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-spinner-timing-show') {
       if (params.spinnerInfo.turnSeatId === gameState.state?.userSeatId) {
         vibrate()
+        play('playerTurn').then(() => {})
         timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 3) * 1000)
       }
       blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
@@ -196,7 +197,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-badge-status') {
-      ['call', 'fold', 'raise', 'check'].includes(params.status) && play(params.status)
+      ['fold', 'check'].includes(params.status) && play(params.status)
       if (params.status === 'waitingForBlinds') {
         // Here we have put check because we cannot limit this event at connector
         // and this event applies only to users which are in the game.
@@ -233,12 +234,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-move-chips-win-chips') {
-      play('win').then(() => {})
+      play('chipDistribution').then(() => {})
       blocks.moveChips.current.winChips(0, params.winnerInfo)
     }
 
     else if (event === 'table-move-chips-collect-chips') {
-      play('collectionChips').then(() => {})
+      play('chipCollection').then(() => {})
       blocks.moveChips.current.collectChips(time)
     }
 
@@ -281,6 +282,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-deal-cards-open-cards') {
+      play('cardsDeal').then(() => {})
       blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType, theme.backCardType)
     }
 
