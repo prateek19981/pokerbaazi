@@ -8,7 +8,7 @@ function processBurstPopup(this: TableConnector, response: any) {
     message: 'You need to add more chips to the table in order to continue.'
   }
 
-  gameState.showTableNoBalanceMessage = true
+  // gameState.showTableNoBalanceMessage = true
   gameState.timestamp = null
 
   // this.fireDataEvent('table-show-no-balance-popup', gameState)
