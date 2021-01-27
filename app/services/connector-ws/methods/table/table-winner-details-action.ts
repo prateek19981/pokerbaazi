@@ -385,6 +385,9 @@ function processWinnerDetails(this: TableConnector, response: any) {
   this.fireDataEvent('table-winner', null)
 
   // Animation events
+  this.fireAnimationEvent('table-player-action-hide', null)
+  this.fireAnimationEvent('table-player-advance-action-hide', null)
+
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
   this.fireAnimationEvent('table-player-badge-balance', winnerInfo)
@@ -401,9 +404,6 @@ function processWinnerDetails(this: TableConnector, response: any) {
   if (winnerHand.winningHand) {
     this.fireAnimationEvent('table-winning-hand-show', winnerHand)
   }
-
-  this.fireAnimationEvent('table-player-action-hide', null)
-  this.fireAnimationEvent('table-player-advance-action-hide', null)
 
 }
 

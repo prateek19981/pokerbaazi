@@ -98,6 +98,22 @@ function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
   return result
 }
 
+function getFoldedStatus(this: TableConnector, response: any) {
+  const source = response.classObj
+  if (source.details) {
+
+    const details = source.details
+    for (const user in details) {
+      if (this.parseInt(details[user].userId) === this.parseInt(source.loggedInUserId)) {
+        return details[user].isFolded === 'true'
+      }
+    }
+  }
+
+  return false
+
+}
+
 function processTimeRemainDetails(this: TableConnector, response: any) {
 
   const source = response.classObj
@@ -106,7 +122,8 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
   if (this.parseInt(source.totalTimerValue) === this.parseInt(source.timeCounter)) {
     const gameState: any = { }
     const isCurrentUserTurn = this.parseInt(source.userId) === this.parseInt(source.loggedInUserId)
-    const showAdvanceActions = !isCurrentUserTurn && this.parseBool(source.playing) && this.parseBool(source.playerInGame)
+    const isFolded = getFoldedStatus.call(this, response)
+    const showAdvanceActions = !isCurrentUserTurn && this.parseBool(source.playing) && this.parseBool(source.playerInGame) && !isFolded
 
     const gameSpinner = getSpinnerInfo.call(this, response)
     const userStatus = getUserStatusInfo.call(this, response)
@@ -114,13 +131,21 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     const userAdvanceTurnOptions = showAdvanceActions ? getAdvanceTurnInfo.call(this, response) : null
 
     if (userStatus.status === 'none' && this.parseBool(source.playing)) {
-      // gameState.userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
-      // gameState.userAdvanceTurnOptions = !isCurrentUserTurn ? getAdvanceTurnInfo.call(this, response) : null
       gameState.turnSeatId = this.parseInt(source.tableIndex)
       // gameState.timestamp = null
 
       // Data event
       this.fireDataEvent('table-user-turn-remaining-time', gameState)
+
+      // Animation events
+      // Show/Hide user actions
+      if (userTurnOptions) {
+        this.fireAnimationEvent('table-player-tab-indicator-show', null)
+        this.fireAnimationEvent('table-player-action-show', userTurnOptions)
+      } else {
+        this.fireAnimationEvent('table-player-tab-indicator-hide', null)
+        this.fireAnimationEvent('table-player-action-hide', userTurnOptions)
+      }
     }
 
     // Animation events
@@ -129,15 +154,6 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     if (userStatus.status !== 'none') {
       this.fireAnimationEvent('table-player-image-status', userStatus)
       this.fireAnimationEvent('table-player-badge-status', userStatus)
-    }
-
-    // Show/Hide user actions
-    if (userTurnOptions) {
-      this.fireAnimationEvent('table-player-tab-indicator-show', null)
-      this.fireAnimationEvent('table-player-action-show', userTurnOptions)
-    } else {
-      this.fireAnimationEvent('table-player-tab-indicator-hide', null)
-      this.fireAnimationEvent('table-player-action-hide', userTurnOptions)
     }
 
     // Show/Hide advance actions
