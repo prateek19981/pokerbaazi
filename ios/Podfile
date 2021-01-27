@@ -19,7 +19,7 @@ def codegen_pre_install(installer, options={})
   end
 end
 
-platform :ios, '10.0'
+platform :ios, '11.0'
 
 target 'NewPokerBase' do
   use_unimodules!(exclude: ['expo-splash-screen'])
