@@ -12,7 +12,7 @@ export class EventQueueManager {
     this.roomId = roomId
   }
 
-  emit = (type, event, params) => {
+  emit = (type: string, event: string, params: any) => {
     this.events.emit(type, event, params)
   }
 

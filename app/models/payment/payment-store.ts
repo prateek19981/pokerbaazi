@@ -336,6 +336,7 @@ const PaymentStore = types
         self.isGettingPaymentStatus = true
         const payload = [{ key: 'txn_id', value: self.paymentParameters.txnid }]
         const result = yield Api.getPaymentStatus(payload)
+        result.msg.rcb = result.msg.rcb + ""
         self.paymentStatusInfo = result.msg
       } catch (error) {
         self.isGettingPaymentStatus = false
@@ -360,7 +361,6 @@ const PaymentStore = types
     }
 
     const fetchPaymentStatus = flow(function* (screenId: string) {
-      self.paymentStatusInfo.paymentStatus = 'pending'
       self.paymentStatusRetryCount = 0
       self.isGettingPaymentStatus = true
       yield getPaymentStatus(screenId)
@@ -371,7 +371,7 @@ const PaymentStore = types
     }
 
     const preFetchPaymentStatus = () => {
-      self.paymentStatusInfo.paymentStatus = 'pending'
+      self.paymentStatusInfo.paymentStatus = ''
       self.isGettingPaymentStatus = true
     }
 

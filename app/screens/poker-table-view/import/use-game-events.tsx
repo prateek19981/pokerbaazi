@@ -452,7 +452,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-common-message-show') {
-      modals.commonMessage.current.show(params)
+      modals.commonMessage.current.show(params.gameTableMessagesDetails)
     }
 
     else if (event === 'table-block-user') {

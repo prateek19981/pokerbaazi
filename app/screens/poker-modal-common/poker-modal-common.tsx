@@ -9,9 +9,9 @@ import { useNavigation } from '@react-navigation/native'
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 
 interface PokerModalCommonComponentProps {
-  state: PokerTableState
-  tableIndex: nunmber
-  table: PokerTableView
+  state?: PokerTableState
+  tableIndex?: number
+  table?: PokerTableView
 }
 
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
@@ -51,21 +51,21 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   }).current
 
   const setData = useRef((data) => {
-    if (data.gameTableMessagesDetails.id === 299) {
+    if (data.id === 299) {
       data = {
         buttons: [
           { label: 'Top-up', handler: topUpAction },
           { label: 'Buy chips', handler: buyChips },
           { label: 'Leave seat', handler: leaveSeatAction }
         ],
-        description: data.gameTableMessagesDetails.message,
+        description: data.message,
         header: 'Rebuy',
         id: 299
       }
     } else {
       data = {
         buttons: [{ label: 'Ok', handler: hide }],
-        description: data.gameTableMessagesDetails.message,
+        description: data.message,
         header: 'Info',
       }
     }
