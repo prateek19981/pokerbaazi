@@ -273,7 +273,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       deskRef.current.setNativeProps({ source: tableDesks[backgroundType] })
 
       // Updating Background image
-      backgroundRef.current.setNativeProps({ source: tableBackgrounds[backgroundType] })
+      //
+      // IMPORTANT! I'm putting `tableBackgrounds[backgroundType]` into a square brackets,
+      // since background image is just a regular React Native's <Image>. We need to replace
+      // all <BackgroundImage> components with our custom component using FastImage. Dynamic
+      // change of a background should be same as we use with <CustomImage>.
+      backgroundRef.current.setNativeProps({ source: [tableBackgrounds[backgroundType]] })
 
       // Updating table and deal cards front and back
       blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)

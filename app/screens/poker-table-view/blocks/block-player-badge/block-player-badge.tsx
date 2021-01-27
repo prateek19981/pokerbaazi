@@ -189,8 +189,9 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       ]}>
         <TextInput ref={nameRef} numberOfLines={1} style={styles.BadgeTitle} editable={false} underlineColorAndroid={null}/>
         <CustomImage
+          // Following leads to a crash on iOS - commenting out!
+          // defaultSource={Device.isIOS ? divider : null}
           source={divider}
-          defaultSource={Device.isIOS ? divider : null}
           style={styles.Divider}
         />
         <TextInput ref={balanceRef} style={styles.BadgeMoney} editable={false} underlineColorAndroid={null}/>
