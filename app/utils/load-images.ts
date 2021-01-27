@@ -1,7 +1,7 @@
 import FastImage from 'react-native-fast-image'
 import { Image } from 'react-native'
 
-const getSource = (image) => ({uri: Image.resolveAssetSource(image).uri})
+const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
 
 export const images = {
   'image_splash': getSource(require('../screens/app-update/assets/splash.png')),

@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { assets } from './poker-table-view.assets'
 import { styles } from './poker-table-view.styles'
 import { PokerTableViewProps } from './poker-table-view.props'
@@ -17,6 +17,19 @@ import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
 const PERIMETER_POINTS_COUNT = 500
+
+const tableDesks = {
+  classic: images['image_desk_1'],
+  modern: images['image_desk_2'],
+  futuristic: images['image_desk_3'],
+  retro: images['image_desk_4'],
+}
+const tableBackgrounds = {
+  classic: images['image_background_1'],
+  modern: images['image_background_2'],
+  futuristic: images['image_background_3'],
+  retro: images['image_background_4'],
+}
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
@@ -257,12 +270,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       const { backgroundType, frontCardType, backCardType } = currentTheme
 
       // Updating Desk image
-      const deskSource = images.Desk[backgroundType]
-      deskRef.current.setNativeProps({ source: deskSource })
+      deskRef.current.setNativeProps({ source: tableDesks[backgroundType] })
 
       // Updating Background image
-      const backgroundSource = Image.resolveAssetSource(images.Background[backgroundType])
-      backgroundRef.current.setNativeProps({ source: backgroundSource })
+      backgroundRef.current.setNativeProps({ source: tableBackgrounds[backgroundType] })
 
       // Updating table and deal cards front and back
       blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)
@@ -279,13 +290,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   return (
     <ImageBackground
       imageRef={(ref) => { backgroundRef.current = ref }}
-      source={images.Background['classic']}
+      source={tableBackgrounds['classic']}
       style={styles.Container}
     >
       <View style={styles.TableContainer}>
         <CustomImage
           ref={deskRef}
-          source={images.Desk['classic']}
+          source={tableDesks['classic']}
           style={styles.TableBackground}
           fadeDuration={0}
           resizeMode={'contain'}
