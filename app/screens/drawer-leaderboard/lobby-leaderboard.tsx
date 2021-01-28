@@ -216,7 +216,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                   }}
                   key={i}
                   style={i === selectedIndex ? styles.ActiveTournamentFilterView : styles.TournamentFilterView}
-                  activeOpacity={0.6}>
+                  activeOpacity={0.9}>
                     <Text style={i === selectedIndex ? styles.ActiveTournamentFilterText : styles.TournamentFilterText}>{item.name}</Text>
                   </TouchableOpacity>
                 )
@@ -232,7 +232,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                   ellipsizeMode={'tail'}>{topUsers['rank2'].username}</Text>
                 <TouchableOpacity
                   style={styles.BadgeView}
-                  activeOpacity={0.6}
+                  activeOpacity={0.9}
                   onPress={() => {
                     navigation.navigate('LeaderboardUserModal', { rankName: 'rank2' })
                   }}>
@@ -249,7 +249,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 <Text style={styles.WinnerName}
                   numberOfLines={1}
                   ellipsizeMode={'tail'}>{topUsers['rank1'].username}</Text>
-                <TouchableOpacity style={styles.BadgeView} activeOpacity={0.6} onPress={() => {
+                <TouchableOpacity style={styles.BadgeView} activeOpacity={0.9} onPress={() => {
                   navigation.navigate('LeaderboardUserModal', { rankName: 'rank1' })
                 }}>
                   <LeaderBoardOne style={styles.Badge} />
@@ -265,7 +265,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 <Text style={styles.WinnerName}
                   numberOfLines={1}
                   ellipsizeMode={'tail'}>{topUsers['rank3'].username}</Text>
-                <TouchableOpacity style={styles.BadgeView} activeOpacity={0.6} onPress={() => {
+                <TouchableOpacity style={styles.BadgeView} activeOpacity={0.9} onPress={() => {
                   navigation.navigate('LeaderboardUserModal', { rankName: 'rank3' })
                 }}>
                   <LeaderBoardThree style={styles.Badge} />
@@ -328,7 +328,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               }
             }
             style={styles.floatView}
-            activeOpacity={0.6}>
+            activeOpacity={0.9}>
               <View style={styles.MRB12}>
                 <Svg height={56} width={Device.screenWidth - 40}>
                   <Defs>

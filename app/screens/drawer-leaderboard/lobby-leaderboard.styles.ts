@@ -94,10 +94,8 @@ export const styles = StyleSheet.create({
 
   FourthItemRowContent: {
     flex: 0.6,
-    // marginRight: 12,
     alignItems: 'center',
-    paddingEnd: 5,
-    // alignContent: 'center',
+    paddingEnd: 2,
     justifyContent: 'flex-start',
     flexDirection: 'row',
   },
@@ -137,8 +135,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderRadius: 6,
     marginBottom: 12,
-    // paddingHorizontal: 8,
-    // paddingVertical: 20,
   } as ViewStyle,
 
   PrizeIcon: {
@@ -148,21 +144,16 @@ export const styles = StyleSheet.create({
   },
 
   Points: {
-    // alignSelf: 'center',
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 16,
-    // textAlign: 'center',
     lineHeight: 23,
   } as TextStyle,
 
   PointsText: {
-    // alignSelf: 'center',
-
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 10,
-    // textAlign: 'center',
     lineHeight: 15,
   } as TextStyle,
 
@@ -177,10 +168,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TopWinnerView: {
-    // flex: 1,
     flexDirection: 'row',
     paddingBottom: 20,
-    // marginTop: 14,
     marginHorizontal: 5,
   } as ViewStyle,
 
@@ -192,19 +181,15 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   BadgeView: {
-    // flex: 1,
     marginTop: 6,
   } as ViewStyle,
 
   Badge: {
-    // position: 'absolute',
     alignSelf: 'center',
   } as ViewStyle,
 
   BadgeInnerView: {
     flex: 1,
-    // alignSelf: 'flex-start',
-    // alignItems: 'center',
     top: 40,
   } as ViewStyle,
 
@@ -248,15 +233,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   WinnerTopContainer: {
-    // flex: 0.7,
     justifyContent: 'center',
-    // marginBottom: 32
   } as ViewStyle,
 
   floatView: {
     position: 'absolute',
     bottom: 40,
-    // marginHorizontal: 16,
     alignSelf: 'center',
   } as ViewStyle,
 
