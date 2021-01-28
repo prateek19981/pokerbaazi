@@ -37,7 +37,7 @@ const Tab = createMaterialTopTabNavigator()
 
 const prizeIcon = images['image_buyIn_icon']
 
-const MAX_SCROLL_ITEMS_OF_FLATLIST = 15
+const MAX_SCROLL_ITEMS_OF_FLATLIST = 25
 
 export interface TournamentLeaderboardProps {
 }
@@ -104,7 +104,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
 
   const renderItem = useCallback((item, index) => {
     return (
-      <TouchableOpacity style={styles.ItemContainer} onPress={() => onPressSelected(index)}>
+      <TouchableOpacity style={styles.ItemContainer} onPress={() => onPressSelected(index)} activeOpacity={0.9}>
         {item.username === currentUser.username ? (
           <CardView style={styles.CardContainer}>
             <Svg height={60} width={Device.screenWidth - 40}>
@@ -167,11 +167,11 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
       if (i === MaxRoundOfScroll) {
         setTimeout(() => {
           flatListRef.current.scrollToIndex({ index })
-        }, 100)
+        }, i * 200)
       } else {
         setTimeout(() => {
           flatListRef.current.scrollToIndex({ index: i * MAX_SCROLL_ITEMS_OF_FLATLIST })
-        }, 100)
+        }, i * 200)
       }
     }
   }
@@ -215,7 +215,8 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                     flatListRef.current.scrollToIndex({ index: 0 })
                   }}
                   key={i}
-                  style={i === selectedIndex ? styles.ActiveTournamentFilterView : styles.TournamentFilterView}>
+                  style={i === selectedIndex ? styles.ActiveTournamentFilterView : styles.TournamentFilterView}
+                  activeOpacity={0.6}>
                     <Text style={i === selectedIndex ? styles.ActiveTournamentFilterText : styles.TournamentFilterText}>{item.name}</Text>
                   </TouchableOpacity>
                 )
@@ -229,9 +230,12 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 <Text style={styles.WinnerName}
                   numberOfLines={1}
                   ellipsizeMode={'tail'}>{topUsers['rank2'].username}</Text>
-                <TouchableOpacity style={styles.BadgeView} onPress={() => {
-                  navigation.navigate('LeaderboardUserModal', { rankName: 'rank2' })
-                }}>
+                <TouchableOpacity
+                  style={styles.BadgeView}
+                  activeOpacity={0.6}
+                  onPress={() => {
+                    navigation.navigate('LeaderboardUserModal', { rankName: 'rank2' })
+                  }}>
                   <LeaderBoardTwo style={styles.Badge} />
                   <Text style={styles.PrizeText}>{'\u20B9'}{convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}</Text>
                   <View style={{ position: 'absolute', top: 110, alignSelf: 'center', alignItems: 'center' }}>
@@ -245,7 +249,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 <Text style={styles.WinnerName}
                   numberOfLines={1}
                   ellipsizeMode={'tail'}>{topUsers['rank1'].username}</Text>
-                <TouchableOpacity style={styles.BadgeView} onPress={() => {
+                <TouchableOpacity style={styles.BadgeView} activeOpacity={0.6} onPress={() => {
                   navigation.navigate('LeaderboardUserModal', { rankName: 'rank1' })
                 }}>
                   <LeaderBoardOne style={styles.Badge} />
@@ -261,7 +265,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 <Text style={styles.WinnerName}
                   numberOfLines={1}
                   ellipsizeMode={'tail'}>{topUsers['rank3'].username}</Text>
-                <TouchableOpacity style={styles.BadgeView} onPress={() => {
+                <TouchableOpacity style={styles.BadgeView} activeOpacity={0.6} onPress={() => {
                   navigation.navigate('LeaderboardUserModal', { rankName: 'rank3' })
                 }}>
                   <LeaderBoardThree style={styles.Badge} />
@@ -323,7 +327,8 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 }
               }
             }
-            style={styles.floatView}>
+            style={styles.floatView}
+            activeOpacity={0.6}>
               <View style={styles.MRB12}>
                 <Svg height={56} width={Device.screenWidth - 40}>
                   <Defs>
