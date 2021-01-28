@@ -10,6 +10,10 @@ const formats = {
   day,
 }
 
+export const DATE_FORMAT = {
+  'MMM_DD_YYYY_HHmm': 'MMM DD, YYYY HH:mm'
+}
+
 const getInFormat = (value, format) => {
   const v = Math.floor(value / formats[format])
 
@@ -18,6 +22,10 @@ const getInFormat = (value, format) => {
 
 export const getDateDiffInMiliseconds = (firstDate, secondDate) => {
   return new Date(secondDate).valueOf() - new Date(firstDate).valueOf()
+}
+
+export const getMillis = (date: string, format: string) => {
+  return moment(date, format).valueOf()
 }
 
 export const checkUpcomingTorney = (item) => {

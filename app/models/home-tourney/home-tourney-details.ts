@@ -22,7 +22,7 @@ const initialState = {
   regButtonType: 0,
   satelliteTourneyCount: 0,
   isRegistered: false,
-  tourneyStartTime: Date.now(),
+  tourneyStartTime: null,
   isUserRegistered: false,
   lateRegEndLevel: 0,
   rebuyInCount: 0,

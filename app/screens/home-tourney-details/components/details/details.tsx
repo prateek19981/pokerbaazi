@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { CardView, LoadProgress } from '../../../../components'
 
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images } from '@utils'
 import { getDateDiffInMiliseconds, getFormattedDate } from '../../../../utils/date'
 
 import { styles } from './details.styles'
@@ -53,7 +53,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     parentTourneyDetails = [],
   } = store.HomeTourneysDetails
 
-  const timeDifference = getDateDiffInMiliseconds(Date.now(), tourneyStartTime)
+  const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT['MMM_DD_YYYY_HHmm']))
   const [remainsDays, remainsHours, remainsMins] = tourneyStartTime
     ? getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1))
     : []

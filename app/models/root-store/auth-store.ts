@@ -108,13 +108,14 @@ const authSessionActions = (self) => ({
               lobbyConnector.removeAllListeners('error')
               lobbyConnector.on('error', async data => {
                 await self.clearUserSession()
+                lobbyConnector && lobbyConnector.disconnect()
                 if (autoLogin && (includes(data, 'Invalid Session') || (typeof data === 'object' && data.type === 'TransportError'))) {
                   // Auto login on 'Invalid Session' error and 'Transport Error'
                   self.reset()
                   self.check()
                 } else {
-                  lobbyConnector && lobbyConnector.disconnect()
                   self.reset(true, false)
+                  await getFirebaseInstance().auth().signOut()
                 }
               })
 
@@ -140,6 +141,7 @@ const authSessionActions = (self) => ({
                 lobbyConnector && lobbyConnector.disconnect()
 
                 yield self.reset(true, false)
+                yield getFirebaseInstance().auth().signOut()
                 yield self.clearUserSession()
 
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.lobbyConnectionFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
@@ -156,6 +158,7 @@ const authSessionActions = (self) => ({
               } catch (error) {
                 // console.log('Failed to fetch user info request', error)
                 yield self.reset(true, false)
+                yield getFirebaseInstance().auth().signOut()
                 yield self.clearUserSession()
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.getUserInfoFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
                 return false
@@ -186,6 +189,7 @@ const authSessionActions = (self) => ({
             }
             yield self.clearUserSession()
             yield self.reset(true, false)
+            yield getFirebaseInstance().auth().signOut()
             return false
           }
         }
@@ -194,6 +198,10 @@ const authSessionActions = (self) => ({
       }
 
       yield self.reset(true, false)
+
+      if (self.user) {
+        yield getFirebaseInstance().auth().signOut()
+      }
 
     }
 
