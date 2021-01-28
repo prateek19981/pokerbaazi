@@ -473,26 +473,21 @@ export const images = {
   'image_tourney_cup': getSource(require('../screens/lobby-winners/assets/tourney-icon/tourney-icon.png'))
 }
 
-// export const initImages = () => Promise.resolve(true)
-
 export const initImages = () => {
-
-  // const imageKeys = Object.entries(images)
-  // const imageUris = []
-  //
-  // imageKeys.forEach(entry => {
-  //   const [key, image] = entry
-  //   const asset = Image.resolveAssetSource(image)
-  //   imageUris.push(images[key] = { uri: asset.uri })
-  //   // console.log('Image: ', key, images[key])
-  // })
 
   // IMPORTANT! Need to fix. Likely, a patch will work.
   // 1. This doesn't work on Android (works on iOS)
   // 2. This doesn't return a promise (and has no callback)
   // See https://github.com/DylanVann/react-native-fast-image/issues/657
-  FastImage.preload(Object.values(images))
+  return new Promise((resolve, reject) => {
+    FastImage.preload(Object.values(images),
+      (urls, loaded, total) => { }, // onProgress
+      (urls, loaded, skipped) => { // onComplete
+        if (skipped > 0) {
+          console.warn(`${skipped} images are not successfully preloaded.`)
+        }
+        resolve(true)
+      })
 
-  return Promise.resolve(true)
-
+  })
 }
