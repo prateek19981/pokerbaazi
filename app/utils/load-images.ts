@@ -39,7 +39,7 @@ export const images = {
   'image_promotions': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/promotions.png')),
   'image_leaderboards': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/leaderboards.png')),
   'image_offers': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/offers.png')),
-  'image_apt': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/apt.jpg')),
+  'image_apt': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/apt.png')),
   'image_rummy_baazi': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/rummy-baazi.png')),
   'image_balle_baazi': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/balle-baazi.png')),
   'image_bmg': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/bmg.png')),
