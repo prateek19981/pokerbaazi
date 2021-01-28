@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
 
   RowCenter: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   Form: {
@@ -29,38 +29,37 @@ export const styles = StyleSheet.create({
     marginTop: 7,
     marginHorizontal: 20,
     paddingHorizontal: 17,
-    paddingBottom: 23
+    paddingBottom: 23,
   } as ViewStyle,
 
   GenderButtonContainer: {
     flexDirection: 'row',
     marginTop: 4,
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   } as ViewStyle,
 
   GenderButton: {
     borderRadius: 6,
     height: 30,
-    // marginRight: 16,
-    width: Device.horizontalScale(92)
+    width: Device.horizontalScale(92),
   } as ViewStyle,
 
   Link: {
-    marginBottom: 12
+    marginBottom: 12,
   } as ViewStyle,
 
   GenderText: {
     fontSize: 14,
     lineHeight: 14,
     fontFamily: fonts.regular,
-    marginLeft: 4
+    marginLeft: 4,
   } as ViewStyle,
 
   AvatarWrapper: {
     flexDirection: 'row',
     height: 60,
     marginTop: 9,
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   ContactText: {
@@ -78,22 +77,12 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey9E,
     fontFamily: fonts.regular,
     marginHorizontal: Device.horizontalScale(50),
-    marginTop: 16
+    marginTop: 16,
   } as TextStyle,
-
-  AddressTextContainer: {
-    flex: 1,
-    height: 41,
-    marginTop: 5,
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    borderBottomWidth: 1,
-    borderColor: colors.palette.greyBF,
-  } as ViewStyle,
 
   AddressSpace: {
     marginTop: 10,
-    marginBottom: 5
+    marginBottom: 5,
   } as ViewStyle,
 
   PersonalInfoContainers: {
@@ -108,7 +97,7 @@ export const styles = StyleSheet.create({
   FieldActionContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   VarifyText: {
@@ -127,7 +116,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TopMargin: {
-    marginTop: 21
+    marginTop: 21,
   } as TextStyle,
 
   AccountSecurityText: {
@@ -137,7 +126,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     marginLeft: 5,
     marginRight: 2,
-    color: colors.palette.blackA64
+    color: colors.palette.blackA64,
   } as TextStyle,
 
   AvatarImage: {
@@ -151,7 +140,7 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     color: colors.palette.black161,
-    fontFamily: fonts.regular
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   InfoText: {
@@ -160,19 +149,25 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     paddingRight: 5,
     color: colors.palette.black00,
-    flex: 1
+    flex: 1,
   } as TextStyle,
 
-  KeyboardView: {
-    flex: 1,
-  } as ViewStyle,
-
   Loader: {
-    zIndex: 100,
-    ...StyleSheet.absoluteFillObject
+    zIndex: 1,
+    ...StyleSheet.absoluteFillObject,
   } as ViewStyle,
 
   VerifyKyc: {
-    marginBottom: 24
-  } as ViewStyle
+    marginBottom: 24,
+  } as ViewStyle,
+
+  ScreenHeader: {
+    zIndex: 2,
+  } as ViewStyle,
+
+  Note: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  } as ViewStyle ,
+
 })

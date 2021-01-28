@@ -6,15 +6,13 @@ import * as React from 'react'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
-    borderRadius: 8,
-  } as ViewStyle,
-
+    zIndex: 1
+  },
   CardView: {
     flex: 1,
     marginHorizontal: 16,
     marginVertical: 6,
-    paddingVertical: 4
+    paddingVertical: 4,
   } as ViewStyle,
 
   ContentContainer: {

@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { memo, useEffect, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
 import moment from 'moment'
@@ -25,76 +25,61 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (
     setIsExpended(prevState => !prevState)
   }
 
-  const AnimatedArrow = ({ shouldRotate }) => {
+  useEffect(() => {
+    Animated.timing(animatedValue, {
+      toValue: isExpended ? 1 : 0,
+      duration: 250,
+      easing: Easing.linear,
+      useNativeDriver: false,
+    }).start()
+  }, [isExpended])
 
-    useEffect(() => {
-      Animated.timing(animatedValue, {
-        toValue: shouldRotate ? 1 : 0,
-        duration: 250,
-        easing: Easing.linear,
-        useNativeDriver: false,
-      }).start()
-    }, [shouldRotate])
+  const AnimatedArrow = useCallback(() => (
+    <Animated.View style={{
+      transform: [
+        {
+          rotate: animatedValue.interpolate({
+            inputRange: [0, 1],
+            outputRange: ['0deg', '180deg'],
+          }),
+        },
+      ],
+    }}>
+      <Icon name={'table-arrow-down'} size={10} />
+    </Animated.View>
+  ), [animatedValue])
 
-    return (
-      <Animated.View style={{
-        transform: [
-          {
-            rotate: animatedValue.interpolate({
-              inputRange: [0, 1],
-              outputRange: ['0deg', '180deg'],
-            }),
-          },
-        ],
-      }}>
-        <Icon name={'table-arrow-down'} size={10} />
-      </Animated.View>
-    )
-  }
-
-  const AnimatedBox = ({ shouldShow }) => {
-
-    useEffect(() => {
-      Animated.timing(animatedValue, {
-        toValue: shouldShow ? 1 : 0,
-        duration: 250,
-        easing: Easing.linear,
-        useNativeDriver: false,
-      }).start()
-    }, [shouldShow])
-
-    return (
-      <Animated.View style={[
-        styles.AnimationContainer,
-        { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 97] }) },
-        { opacity: animatedValue },
-      ]}>
-        <View style={styles.AnimatedDetailsBox}>
-          <Text style={styles.TicketText}>{moment(tournamentDate).format('MMM D, YYYY')}</Text>
-          <Text style={styles.TicketText}>{moment(tournamentDate).format('h:mm A')}</Text>
-          <Text style={styles.ContentText}>Start Date | Time</Text>
-        </View>
-        <View style={styles.AnimatedDetailsBox}>
-          { item.buyIn ? <View style={styles.BuyInContainer}>
-            <CustomImage source={images['image_buy_in_icon']}
-              style={styles.BuyInIconMR} />
-            <Text style={styles.TicketText}>{convertNumberToCommasKLC(buyIn, true, false, false)}</Text>
-          </View> : <Text style={styles.TicketText}>-</Text>}
-          <Text style={styles.ContentText}>Buy In</Text>
-        </View>
-        <View style={styles.AnimatedDetailsBox}>
-          <Text style={styles.TicketText}>{item.ticketRewards ? item.ticketRewards : '-'}</Text>
-          <Text style={styles.ContentText}>Rewards</Text>
-        </View>
-      </Animated.View>
-    )
-  }
+  const AnimatedBox = useCallback(() => (
+    <Animated.View style={[
+      styles.AnimationContainer,
+      { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 97] }) },
+      { opacity: animatedValue },
+    ]}>
+      <View style={styles.AnimatedDetailsBox}>
+        <Text style={styles.TicketText}>{moment(tournamentDate).format('MMM D, YYYY')}</Text>
+        <Text style={styles.TicketText}>{moment(tournamentDate).format('h:mm A')}</Text>
+        <Text style={styles.ContentText}>Start Date | Time</Text>
+      </View>
+      <View style={styles.AnimatedDetailsBox}>
+        { item.buyIn ? <View style={styles.BuyInContainer}>
+          <CustomImage source={images['image_buy_in_icon']}
+            style={styles.BuyInIconMR} />
+          <Text style={styles.TicketText}>{convertNumberToCommasKLC(buyIn, true, false, false)}</Text>
+        </View> : <Text style={styles.TicketText}>-</Text>}
+        <Text style={styles.ContentText}>Buy In</Text>
+      </View>
+      <View style={styles.AnimatedDetailsBox}>
+        <Text style={styles.TicketText}>{item.ticketRewards ? item.ticketRewards : '-'}</Text>
+        <Text style={styles.ContentText}>Rewards</Text>
+      </View>
+    </Animated.View>
+  ), [item, tournamentDate, buyIn, animatedValue])
 
   return (
     <CardView
       style={styles.CardView}
     >
-      <TouchableOpacity onPress={toggleArrow} activeOpacity={0.6}>
+      <TouchableOpacity onPress={toggleArrow} activeOpacity={0.6} style={styles.Container}>
         <View style={styles.ContentContainer}>
           <View style={styles.TopContent}>
             <Text style={styles.ContentValue} numberOfLines={1} ellipsizeMode='tail'>{item.source}</Text>
@@ -106,10 +91,10 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (
             </Text>
             <Text style={styles.ContentText}>Expires In</Text>
           </View>
-          <AnimatedArrow shouldRotate={isExpended} />
+          <AnimatedArrow />
         </View>
       </TouchableOpacity>
-      <AnimatedBox shouldShow={isExpended} />
+      <AnimatedBox/>
     </CardView>
   )
 }

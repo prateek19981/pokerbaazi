@@ -38,7 +38,11 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Loader: {
-    zIndex: 100,
+    zIndex: 1,
     ...StyleSheet.absoluteFillObject
+  } as ViewStyle,
+
+  ScreenHeader: {
+    zIndex: 2
   } as ViewStyle
 })
