@@ -63,7 +63,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     if (isPullToRefresh && !(isLoading || isLoadingKYCDetails || isLoadingProfileDetails)) {
       nextApiWait.current = setTimeout(() => {
         setPullToRefreshBool(false)
-      }, 100)
+      }, 250)
     } else if (nextApiWait.current) {
       clearInterval(nextApiWait.current)
     }

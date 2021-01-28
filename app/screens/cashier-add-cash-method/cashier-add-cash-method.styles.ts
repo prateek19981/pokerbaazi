@@ -275,6 +275,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.black153,
+    height: 35,
     width: Device.horizontalScale(65)
   } as TextStyle,
 

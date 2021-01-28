@@ -170,7 +170,8 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   const backgroundImage = useMemo(
     () => (
       <Animated.Image
-        defaultSource={Device.isIOS ? sunFlare : null}
+        // Following leads to a crash on iOS - commenting out!
+        // defaultSource={Device.isIOS ? sunFlare : null}
         source={sunFlare}
         style={[styles.Container, styles.AvatarContainer, anim.background]}
       />

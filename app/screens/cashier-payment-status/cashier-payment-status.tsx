@@ -58,7 +58,7 @@ export const CahierPaymentStatus = observer(() => {
   return (
     <View style={styles.FullFlex}>
       <ScreenHeader
-        title={`Payment  ${paymentStatus || 'Status'}`}
+        title={paymentStatus ? `Payment  ${paymentStatus}` : 'Updating status'}
         leftComponent={<View/>}
       />
       {isGettingPaymentStatus ? (
@@ -66,7 +66,7 @@ export const CahierPaymentStatus = observer(() => {
       ) : (
         <View style={styles.FullFlex}>
           <View style={styles.CenterFlex}>
-            <LottieView style={styles.LottieView} source={lottieSource} loop={false}/>
+            <LottieView style={styles.LottieView} source={lottieSource} loop={true}/>
           </View>
           <View style={styles.ButtonWrapper}>
             {paymentStatus === PAYEMTN_STATUS.SUCESS ? (

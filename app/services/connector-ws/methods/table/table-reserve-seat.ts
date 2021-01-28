@@ -119,8 +119,6 @@ async function reserveSeat(this: TableConnector, seatId, reserve) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  console.log('Request')
-
   const response: any = await this.emitAsync(
     'ReservedRequest', {
       roomId: this.roomId,

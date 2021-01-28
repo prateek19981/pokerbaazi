@@ -17,10 +17,10 @@ PODS:
   - DoubleConversion (1.1.6)
   - EXBlur (8.2.0):
     - UMCore
-  - EXConstants (10.0.1):
+  - EXConstants (9.3.5):
     - UMConstantsInterface
     - UMCore
-  - EXDevice (3.1.1):
+  - EXDevice (2.3.0):
     - UMCore
   - EXErrorRecovery (1.3.0):
     - UMCore
@@ -454,8 +454,8 @@ PODS:
     - React
   - react-native-splash-screen (3.2.0):
     - React
-  - react-native-webview (11.2.1):
-    - React-Core
+  - react-native-webview (10.7.0):
+    - React
   - React-perflogger (0.64.0-rc.2)
   - React-RCTActionSheet (0.64.0-rc.2):
     - React-Core/RCTActionSheetHeaders (= 0.64.0-rc.2)
@@ -601,7 +601,7 @@ DEPENDENCIES:
   - CodePush (from `../node_modules/react-native-code-push`)
   - DoubleConversion (from `../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec`)
   - EXBlur (from `../node_modules/expo-blur/ios`)
-  - EXConstants (from `../node_modules/expo-constants/ios`)
+  - EXConstants (from `../node_modules/react-native-unimodules/node_modules/expo-constants/ios`)
   - EXDevice (from `../node_modules/expo-device/ios`)
   - EXErrorRecovery (from `../node_modules/expo-error-recovery/ios`)
   - EXFileSystem (from `../node_modules/react-native-unimodules/node_modules/expo-file-system/ios`)
@@ -757,7 +757,7 @@ EXTERNAL SOURCES:
   EXBlur:
     :path: "../node_modules/expo-blur/ios"
   EXConstants:
-    :path: "../node_modules/expo-constants/ios"
+    :path: "../node_modules/react-native-unimodules/node_modules/expo-constants/ios"
   EXDevice:
     :path: "../node_modules/expo-device/ios"
   EXErrorRecovery:
@@ -933,8 +933,8 @@ SPEC CHECKSUMS:
   CodePush: 5a26b230d14bc2c6a84514e3bad9321065247fb0
   DoubleConversion: cf9b38bf0b2d048436d9a82ad2abe1404f11e7de
   EXBlur: 5b173a287131ac8184b2f368307dfd23d6729caa
-  EXConstants: b9227b692f380c0b94cc483528dbe2974cd8e904
-  EXDevice: e412c29ec218032c967fa7f46dd340781ed37f3a
+  EXConstants: 5874c3bf65601ce96049412e6e5f43d198c1cdaf
+  EXDevice: d23d339d9e6df3740dc3354de6296992f2051215
   EXErrorRecovery: cfb65ec51567cf57a00b2720a2367ac009298319
   EXFileSystem: 7c4397042d9a3ae47e6c53c0ce0229d4b4204851
   EXFont: 91111ccdce7c739ff51c5fcb484f2dd9a9a4ce45
@@ -949,7 +949,7 @@ SPEC CHECKSUMS:
   EXSecureStore: a14319939c62681ec183834e3e6cf47d496f334c
   EXSQLite: 246074ef810a3b5e41c0cf8cde141adccc3b0f6b
   FBLazyVector: b21700af840f633338ac968a36da9aa3a8268887
-  FBReactNativeSpec: df04a0ed0f854e82bada5984efad8cab20bbcf01
+  FBReactNativeSpec: 6e291b3172d4158942c51927087f69b0b49b0ba6
   FBSDKCoreKit: 4afd6ff53d8133a433dbcda44451c9498f8c6ce4
   FBSDKLoginKit: 7181765f2524d7ebf82d9629066c8e6caafc99d0
   FBSDKShareKit: 0c0d51b3af47075a85ed9bea0e28b2fc70e3594b
@@ -975,7 +975,7 @@ SPEC CHECKSUMS:
   GTMSessionFetcher: b3503b20a988c4e20cc189aa798fd18220133f52
   hermes-engine: 7d97ba46a1e29bacf3e3c61ecb2804a5ddd02d4f
   JWT: 9b5c05abbcc1a0e69c3c91e1655b3387fc7e581d
-  libevent: b00601ac33d4bf2545a3ded65f5c05c6f5fdc0d4
+  libevent: 867cc03e654415675bcacf9726871a37c4b56b8a
   libwebp: 946cb3063cea9236285f7e9a8505d806d30e07f3
   lottie-ios: 3a3758ef5a008e762faec9c9d50a39842f26d124
   lottie-react-native: 1fb4ce21d6ad37dab8343eaff8719df76035bd93
@@ -998,7 +998,7 @@ SPEC CHECKSUMS:
   react-native-netinfo: 77d133105df525d4a11f10fcaa8d0b8883ea6429
   react-native-safe-area-context: 0ed9288ed4409beabb0817b54efc047286fc84da
   react-native-splash-screen: 200d11d188e2e78cea3ad319964f6142b6384865
-  react-native-webview: dbe6c1ad149740f0e2d84a963f1d3c3e77f2d99c
+  react-native-webview: 67b9024de02e7c0af9400283b0e3ca6eec55dc26
   React-perflogger: bca76d7279e5fb9863de266154026e0d5bd79f86
   React-RCTActionSheet: 685edbce7c0ea41c467539899a8c2eea4dc8fde9
   React-RCTAnimation: 325fad5fe7d13823c46753bb76db756737a4df8c

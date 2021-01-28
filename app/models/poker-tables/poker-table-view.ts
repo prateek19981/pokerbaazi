@@ -78,7 +78,6 @@ const pokerTableModelHooks = (self) => ({
 
     // console.log(Date.now(), 'PokerTableView::afterAttach, roomId: ', self.roomId)
 
-    self.events = new EventEmitter.EventEmitter()
     self.initializeConnector()
   }),
 
@@ -116,7 +115,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('disconnect', () => {
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
-        self.events.emit('model', 'table-disconnect', { timestamp: null })
+        self.eventQueueManager.emit('model', 'table-disconnect', { timestamp: null })
       }
     })
 

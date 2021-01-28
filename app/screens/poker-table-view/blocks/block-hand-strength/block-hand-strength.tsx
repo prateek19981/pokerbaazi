@@ -10,12 +10,12 @@ export const BlockHandStrength: React.FunctionComponent<any> = memo(
     const handStrengthInputRef = useRef<TextInput>(null)
 
     const hide = useRef(() => {
-      handStrengthContainerRef.current && handStrengthContainerRef.current.setNativeProps({ display: 'none' })
+      handStrengthContainerRef.current && handStrengthContainerRef.current.setNativeProps({ opacity: 0 })
     }).current
 
     const show = useRef((handStrength: string) => {
       handStrengthInputRef.current.setNativeProps({ text: `${handStrength}` })
-      handStrengthContainerRef.current.setNativeProps({ display: 'flex' })
+      handStrengthContainerRef.current.setNativeProps({ opacity: 1 })
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide }))
