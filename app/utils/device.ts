@@ -20,7 +20,7 @@ let windowHeight = Dimensions.get('window').height
 let windowWidth = Dimensions.get('window').width
 
 const baseTableWidth = 375
-const baseTableHeight = 560
+const baseTableHeight = 553
 const baseTableRatio = baseTableWidth / baseTableHeight
 const verticalScreenRatio = screenHeight / baseTableHeight
 const horizontalScreenRatio = screenWidth / baseTableWidth
