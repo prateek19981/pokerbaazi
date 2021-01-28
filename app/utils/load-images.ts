@@ -444,6 +444,7 @@ export const images = {
   'image_table_switch_normal': getSource(require('../screens/poker-table-main/components/tabs/assets/table-switch-normal.png')),
   'image_seat': getSource(require('../screens/poker-table-view/blocks/block-player-image/assets/seat.png')),
   'image_sun_flare': getSource(require('../screens/poker-table-view/blocks/block-player-image/assets/sun-flare.png')),
+  'image_sun_flare_default': require('../screens/poker-table-view/blocks/block-player-image/assets/sun-flare.png'),
   'image_progress_glow': getSource(require('../screens/poker-table-view/blocks/block-timing/assets/progress-glow.png')),
   'image_progress': getSource(require('../screens/poker-table-view/blocks/block-timing/assets/progress.png')),
   'image_divider': getSource(require('../screens/poker-table-view/blocks/block-player-badge/assets/divider.png')),

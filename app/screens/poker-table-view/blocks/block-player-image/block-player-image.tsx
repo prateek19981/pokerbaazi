@@ -8,6 +8,7 @@ import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
 
 const sunFlare = images['image_sun_flare']
+const sunFlareDefault = images['image_sun_flare_default']
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -170,8 +171,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   const backgroundImage = useMemo(
     () => (
       <Animated.Image
-        // Following leads to a crash on iOS - commenting out!
-        // defaultSource={Device.isIOS ? sunFlare : null}
+        defaultSource={Device.isIOS ? sunFlareDefault : null}
         source={sunFlare}
         style={[styles.Container, styles.AvatarContainer, anim.background]}
       />
