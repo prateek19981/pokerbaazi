@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, Platform } from 'react-native'
 import { colors, fonts, cardAspectRatio } from '@theme'
 import { Device } from '@utils'
 
@@ -11,6 +11,7 @@ export const imageSize = 16 * Device.tableScale
 export const chipWidth = 70 * Device.tableScale
 export const textWidth = chipWidth - imageSize
 const zIndex = 4.5
+
 export const styles = StyleSheet.create({
   TextTotalPot: {
     textAlign: 'center',
@@ -24,7 +25,9 @@ export const styles = StyleSheet.create({
     // top: (Device.tableHeight / 2 - 122) * Device.tableScale,
     left: (Device.tableWidth / 4) * Device.tableScale,
     right: (Device.tableWidth / 4) * Device.tableScale,
-    top: (Device.tableHeight / 2) * Device.tableScale - (90 / cardAspectRatio * Device.tableScale),
+    top: (Device.tableHeight / 2 - 107),
+    height: 24,
+    padding: 0,
   },
   Container: {
     position: 'absolute',
