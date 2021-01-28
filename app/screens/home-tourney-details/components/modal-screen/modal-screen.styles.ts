@@ -4,7 +4,7 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.modalBackdropColor,
     justifyContent: 'flex-end',
     margin: 0,
   } as ViewStyle,

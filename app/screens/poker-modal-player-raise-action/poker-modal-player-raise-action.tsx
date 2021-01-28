@@ -27,7 +27,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }).current
 
     const factor = (values.max - values.min) / 1000
-    const step = Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1)) / factor)
+    const step = values.max === values.min ? 1 : Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1)) / factor)
 
     const play = useCallback(async (sound: string) => {
       try {
@@ -115,6 +115,9 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const getRaiseSliderValue = () => {
+      if (values.max === values.min) {
+        return fixedMaxRaiseValue
+      }
       const factor = fixedMaxRaiseValue / (values.max - values.min)
       return Math.ceil(factor * (raiseValue - values.min))
     }
