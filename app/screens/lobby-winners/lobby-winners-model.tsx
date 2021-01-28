@@ -114,11 +114,6 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
 
             <View style={styles.CareerMainView}>
               <View style={styles.CareerOuterViewOne}>
-                {/* <View style={[styles.LeaderboardValuesContainer, styles.BB17]}> */}
-                {/*  <TotalPoints height={30} width={30} /> */}
-                {/*  <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(['455'], false, true)}</Text> */}
-                {/*  <Text style={styles.LeaderboardDescription}>Points</Text> */}
-                {/* </View> */}
                 <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
                   <CustomImage source={totalWinning} style={styles.TotalWinning} />
                   <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC(userData.totalWinnings, true, false)}</Text>
@@ -131,11 +126,6 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                 </View>
               </View>
               <View style={styles.CareerOuterViewTwo}>
-                {/* <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}> */}
-                {/*  <Prize height={30} width={30} /> */}
-                {/*  <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC(['57'], true, false)}</Text> */}
-                {/*  <Text style={styles.LeaderboardDescription}>Prize</Text> */}
-                {/* </View> */}
                 <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
                   <TournamentsWon height={30} width={30} />
 

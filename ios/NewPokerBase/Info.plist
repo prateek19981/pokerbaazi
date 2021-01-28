@@ -49,6 +49,7 @@
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
+		<string>whatsapp</string>
 		<string>fb</string>
 		<string>fbapi</string>
 		<string>fbapi20130214</string>
