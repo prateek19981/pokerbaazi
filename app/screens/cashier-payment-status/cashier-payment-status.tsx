@@ -66,7 +66,7 @@ export const CahierPaymentStatus = observer(() => {
       ) : (
         <View style={styles.FullFlex}>
           <View style={styles.CenterFlex}>
-            <LottieView style={styles.LottieView} source={lottieSource} loop={true}/>
+            <LottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true}/>
           </View>
           <View style={styles.ButtonWrapper}>
             {paymentStatus === PAYEMTN_STATUS.SUCESS ? (
