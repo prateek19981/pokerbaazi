@@ -18,21 +18,21 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (
     item, tournamentDate, buyIn
   } = props
 
-  const [isExpended, setIsExpended] = useState(false)
+  const [isExpanded, setIsExpanded] = useState(false)
   const animatedValue = useRef(new Animated.Value(0)).current
 
   const toggleArrow = () => {
-    setIsExpended(prevState => !prevState)
+    setIsExpanded(prevState => !prevState)
   }
 
   useEffect(() => {
     Animated.timing(animatedValue, {
-      toValue: isExpended ? 1 : 0,
+      toValue: isExpanded ? 1 : 0,
       duration: 250,
       easing: Easing.linear,
       useNativeDriver: false,
     }).start()
-  }, [isExpended])
+  }, [isExpanded])
 
   const AnimatedArrow = useCallback(() => (
     <Animated.View style={{

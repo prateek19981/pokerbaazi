@@ -7,7 +7,8 @@ import * as React from 'react'
 export const styles = StyleSheet.create({
   Container: {
     zIndex: 1
-  },
+  } as ViewStyle,
+
   CardView: {
     flex: 1,
     marginHorizontal: 16,
