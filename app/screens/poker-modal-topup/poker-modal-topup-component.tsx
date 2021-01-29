@@ -1,7 +1,6 @@
 import { RangeSlider, SwipeModal } from '@components'
 import {
   ActivityIndicator,
-  Image,
   Keyboard,
   Text,
   TextInput,

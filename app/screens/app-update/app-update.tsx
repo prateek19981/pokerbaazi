@@ -11,6 +11,7 @@ import { Updater } from '@services'
 import { Button } from 'react-native-elements'
 import { config } from '@config'
 import { Carousel } from './components/carousel/carousel'
+import FastImage from 'react-native-fast-image'
 
 const splash = images['image_splash']
 const tourneyDetails = images['image_tourney_details']
@@ -31,6 +32,8 @@ export const update = new Updater({
     enabled: false && !(config.MODE === 'testing' || config.MODE === 'dev'),
   },
 })
+
+const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
 export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
   const player = useRef(null)
@@ -207,8 +210,8 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
     return !isUpdates && (
       <>
         <Animated.View style={[styles.Container, animation.Container]} />
-        <Animated.Image
-          style={[styles.Logo, animation.LogoImage]}
+        <AnimatedCustomImage
+          style={[styles.Logo as unknown, animation.LogoImage]}
           source={splash}
           onLoad={() => setLoaded(true)}
         />
@@ -235,7 +238,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
           )
         }
       </Animated.View>
-      <Animated.Image style={[styles.FooterImage, animation.FooterImage]} source={tourneyDetails}/>
+      <AnimatedCustomImage style={[styles.FooterImage as unknown, animation.FooterImage]} source={tourneyDetails}/>
     </>
   ), [isUpdates, isDownload, isForce])
 

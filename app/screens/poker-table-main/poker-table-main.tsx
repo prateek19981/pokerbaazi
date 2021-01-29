@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, TouchableOpacity, View, Image, InteractionManager } from 'react-native'
+import { Alert, TouchableOpacity, View, InteractionManager } from 'react-native'
 import { createCustomTopTabNavigator } from '../../navigation/custom-top-tab-navigator'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'

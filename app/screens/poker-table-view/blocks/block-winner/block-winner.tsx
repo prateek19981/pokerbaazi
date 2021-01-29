@@ -1,12 +1,13 @@
 import * as React from 'react'
 import { forwardRef, memo, useEffect, useCallback, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Image, TextInput } from 'react-native'
+import { Animated, ImageStyle, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
 import { Device, hash } from '@utils'
 import AnimatedMath from 'react-native-animated-math'
 import assets from './block-winner.assets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import FastImage from 'react-native-fast-image'
 
 const DEFAULT_PARTICLE_COUNT = 10
 
@@ -35,6 +36,7 @@ function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentCl
 }
 
 const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
+const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
 const useRequestAnimationFrames = () => {
   const requests = useRef({}).current
@@ -189,7 +191,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           particleMaxRadius,
       )
 
-      result.push(<Animated.Image key={key} style={[styles.Particle, animatedStyles]} source={particleImage} />)
+      result.push(<AnimatedCustomImage key={key} style={[styles.Particle as unknown, animatedStyles]} source={particleImage} />)
     }
     return result
   }, [particleCount, timeline, point.x, point.y, fadeInParticles])
@@ -245,10 +247,10 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           {/* /> */}
           <CustomImage source={assets.winnerTopGlow} style={styles.WinnerImage} resizeMode={'contain'} />
         </Animated.View>
-        <Animated.Image
+        <AnimatedCustomImage
           source={assets.streaksBottom}
           style={[
-            styles.WinnerImageAnim,
+            styles.WinnerImageAnim as unknown,
             {
               opacity: fadeIn,
               transform: [
@@ -261,10 +263,10 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           ]}
           resizeMode={'contain'}
         />
-        <Animated.Image
+        <AnimatedCustomImage
           source={assets.streaksTop}
           style={[
-            styles.WinnerImageAnim,
+            styles.WinnerImageAnim as unknown,
             {
               opacity: fadeIn,
               transform: [

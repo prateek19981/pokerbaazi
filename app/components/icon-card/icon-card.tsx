@@ -1,5 +1,5 @@
 import React, { forwardRef, useMemo, useRef, useCallback, useImperativeHandle, useEffect } from 'react'
-import { Animated, Image, Easing, View } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 
 import { isNumber, Device } from '@utils'
 import { IconCardProps } from './icon-card.props'
