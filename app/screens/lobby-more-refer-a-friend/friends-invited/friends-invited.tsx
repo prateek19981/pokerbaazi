@@ -4,7 +4,6 @@ import {
   Animated,
   Easing,
   FlatList,
-  ImageBackground,
   Share,
   Text,
   TextInput, TouchableHighlight,

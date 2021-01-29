@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   FlatList,
   Image,
-  ImageBackground,
   Share,
   Text,
   TouchableOpacity,
@@ -14,7 +13,7 @@ import {
 } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
-import { CardView, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomImageBackground, LoadProgress, ScreenHeader } from '@components'
 
 import { styles } from './refer-&-earn.styles'
 
@@ -231,10 +230,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
             </View>
             <View style={styles.ImageContainer}>
 
-              <ImageBackground source={images['image_raf']}
+              <CustomImageBackground
+                source={images['image_raf']}
                 style={styles.Flex}
-                imageStyle={{}}
-                resizeMode='contain'
+                resizeMode={'contain'}
               >
                 <View style={styles.MoreToEarnView}>
                   <Text style={styles.MoreToEarnAmount}>{'\u20B9'}{convertNumberToCommasKLC(referralCode.moreToEarn, false, true)}</Text>
@@ -242,7 +241,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                       Earn</Text>
                 </View>
 
-              </ImageBackground>
+              </CustomImageBackground>
             </View>
 
           </View>
