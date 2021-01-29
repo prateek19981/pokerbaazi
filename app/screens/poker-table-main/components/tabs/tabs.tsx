@@ -32,9 +32,11 @@ import { Device, images } from '@utils'
 import { between } from 'react-native-redash'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { translate } from '../../../../i18n'
+import FastImage from 'react-native-fast-image'
 
 const tableTabsButtonNormal = images['image_table_switch_normal']
 const tableTabsButtonActive = images['image_table_switch_active']
+const AnimatedCustomImage = Reanimated.createAnimatedComponent(FastImage)
 
 export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, ref) => {
   const {
@@ -428,7 +430,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 resizeMode={'contain'}
               />
 
-              <Reanimated.Image
+              <AnimatedCustomImage
                 style={[styles.PokerTableTabsButtonImage,
                   { opacity: sub(tabInfo.highlightOpacity, joinSimilarInfo.highlightOpacity) }]}
                 source={tableTabsButtonActive}

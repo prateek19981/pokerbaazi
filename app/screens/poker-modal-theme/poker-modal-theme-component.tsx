@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef } from 'react'
-import { Image, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-theme.styles'
 import { IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'

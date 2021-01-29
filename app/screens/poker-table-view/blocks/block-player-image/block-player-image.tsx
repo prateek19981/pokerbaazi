@@ -6,11 +6,13 @@ import { Device, images, isNumber } from '@utils'
 import { IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
+import FastImage from 'react-native-fast-image'
 
 const sunFlare = images['image_sun_flare']
 const sunFlareDefault = images['image_sun_flare_default']
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
+const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
 const getAvatarIcon = (themeEngineObject?: any) => {
   let name = 'avatar-1'
@@ -171,8 +173,8 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   const backgroundImage = useMemo(
     () => (
       <Animated.Image
-        defaultSource={Device.isIOS ? sunFlareDefault : null}
-        source={sunFlare}
+        // defaultSource={Device.isIOS ? sunFlareDefault : null}
+        source={require('./assets/sun-flare.png')}
         style={[styles.Container, styles.AvatarContainer, anim.background]}
       />
     ),
