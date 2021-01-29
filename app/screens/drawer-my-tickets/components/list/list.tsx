@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 
 import { LoadProgress } from '@components'
@@ -6,6 +6,8 @@ import { colors } from '@theme'
 import { styles } from './list.styles'
 import { ListComponentProps } from './list-component.props'
 import { ListItem } from '../list-item/list-item'
+
+const ITEM_HEIGHT = 99
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const { ticketsData, fetchData, tabName, totalRecords, loadMore, filterType } = props
@@ -54,11 +56,16 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
     }
   }
 
+  const getItemLayout = useCallback((data, index) => ({
+    length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index,
+  }), [ITEM_HEIGHT])
+
   return (
     <View style={styles.Container}>
       <FlatList contentContainerStyle={styles.List}
         keyExtractor={(item) => (tabName === 'past' && String(item.ticketId)) || (tabName === 'upcoming' && String(item.tournamentKey))}
         data={ticketsData}
+        getItemLayout={getItemLayout}
         renderItem={renderItemListComponent}
         refreshing={isRefreshing}
         onRefresh={onRefresh}

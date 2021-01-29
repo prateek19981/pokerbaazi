@@ -11,7 +11,7 @@ import {
   TouchableHighlight, Easing, TextInput, Vibration,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-
+import cardType from 'credit-card-type'
 import { useNavigation } from '@react-navigation/native'
 import CardLockIcon from '../assets/card-lock-icon.svg'
 import { styles } from './cashier-add-cash-method.styles'
@@ -77,6 +77,15 @@ enum PaymentModes {
   PAYTM = 'paytm',
   JUSPAY = 'juspay',
   NONE = 'none',
+}
+
+const cardTypeImage = (type) => {
+  switch (type) {
+    case 'visa': return VISA
+    case 'mastercard': return MASTER
+    case 'american-express': return AMAX
+    default: return MASTER
+  }
 }
 
 const ScreenId = 'Cashier.AddCashMethod'
@@ -347,6 +356,7 @@ const AddedCard = ({ cards, onPayPress }) => {
   return (
     <>
       {(cards || []).map((card, index) => {
+        const { type: typeOfCard } = cardType((card.cardNo || '').substr(0, 4))[0] || {}
         return (
           <TouchableOpacity
             onPress={() => { toggleRadio(card.cardNo) }}
@@ -355,7 +365,7 @@ const AddedCard = ({ cards, onPayPress }) => {
           >
             <View style={styles.AddedCardInfoContainer}>
               <View style={styles.CardNumberCntainer}>
-                <View style={styles.CardImageContainer}><CustomImage source={MASTER} style={styles.MasterCardImage}/></View>
+                <View style={styles.CardImageContainer}><CustomImage resizeMode={'contain'} source={cardTypeImage(typeOfCard)} style={styles.MasterCardImage}/></View>
                 <Text style={styles.CardNumberText}>{card.cardNo}</Text>
               </View>
               <View

@@ -1,18 +1,16 @@
 import React, { forwardRef, memo, useEffect, Ref, useRef, useCallback, useImperativeHandle, useMemo } from 'react'
-import { Animated, Easing, ImageStyle, Text, TouchableOpacity } from 'react-native'
+import { Animated, Easing, ImageStyle, Text, TouchableOpacity, View } from 'react-native'
 
 import { colors, Icon } from '@theme'
 import { Device, images, isNumber } from '@utils'
-import { IconAvatar } from '@components'
+import { CustomImage, IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
-import FastImage from 'react-native-fast-image'
 
 const sunFlare = images['image_sun_flare']
 const sunFlareDefault = images['image_sun_flare_default']
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
-const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
 const getAvatarIcon = (themeEngineObject?: any) => {
   let name = 'avatar-1'
@@ -172,11 +170,12 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
 
   const backgroundImage = useMemo(
     () => (
-      <Animated.Image
-        // defaultSource={Device.isIOS ? sunFlareDefault : null}
-        source={require('./assets/sun-flare.png')}
-        style={[styles.Container, styles.AvatarContainer, anim.background]}
-      />
+      <Animated.View style={[styles.Container, styles.BackgroundImageContainer, anim.background]}>
+        <CustomImage
+          source={sunFlare}
+          style={styles.AvatarContainer}
+        />
+      </Animated.View>
     ),
     [anim.background],
   )

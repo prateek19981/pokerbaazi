@@ -220,14 +220,8 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     const { header = '', description = '' } = modalContentKeys[field] || {}
     if (header && description) {
       commonModal.current.show({
-        description: translate(description).replaceAll('**', ''),
-        header: translate(header),
-        buttons: [{
-          label: 'Okay',
-          handler: () => {
-            commonModal.current.hide()
-          }
-        }],
+        message: translate(description).replaceAll('**', ''),
+        header: translate(header)
       })
     }
   }).current

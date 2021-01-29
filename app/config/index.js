@@ -1,9 +1,11 @@
+const { NativeModules } = require('react-native')
 const modeConfig = {
   'prod': require('./env.prod.js'),
   'dev': require('./env.dev.js'),
 }
 
 const activeConfig = {}
+const isProd = NativeModules.BuildConfig.MODE === 'prod'
 
 const activateConfig = (type) => {
 
@@ -25,7 +27,7 @@ const activateConfig = (type) => {
 
 }
 
-activateConfig('dev')
+activateConfig(isProd ? 'prod' : 'dev')
 
 module.exports = {
   config: activeConfig,

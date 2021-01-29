@@ -251,6 +251,7 @@ export const styles = StyleSheet.create({
   MasterCardImage: {
     height: 18,
     width: 30,
+    resizeMode: 'contain'
   } as ImageStyle,
 
   RadioButton: {
