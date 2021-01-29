@@ -338,6 +338,7 @@ const PaymentStore = types
         const result = yield Api.getPaymentStatus(payload)
         result.msg.rcb = result.msg.rcb + ""
         self.paymentStatusInfo = result.msg
+        self.isGettingPaymentStatus = false
       } catch (error) {
         self.isGettingPaymentStatus = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.fetchPaymentStatusFailed' })
