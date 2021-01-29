@@ -132,7 +132,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
             {props => (<FreerollsTourneyList {...props}/>)}
           </Tab.Screen>
 
-          <Tab.Screen name={'TAB2'} initialParams={{ gameListType: GameListType.freeRolls }}>
+          <Tab.Screen name={'TAB2'} initialParams={{ gameListType: GameListType.practiceGame }}>
             {props => (<FreerollsGamesList {...props} />)}
           </Tab.Screen>
 

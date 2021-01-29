@@ -9,7 +9,7 @@ export const CashGameVariants = {
 
 export enum GameListType {
   cashGame = 'cashGame',
-  freeRolls = 'freeRolls',
+  practiceGame = 'practiceGame',
 }
 
 export enum LobbyType {

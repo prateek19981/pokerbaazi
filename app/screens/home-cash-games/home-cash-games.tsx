@@ -60,7 +60,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const store = useStores()
   const tooltipRef = useRef(null)
 
-  const { isLoading, list, filteredList, fetch, subscribe, clearList, isTimeout, filterDetails } = store.HomeCashGamesGroups
+  const { isLoading, filteredList, fetch, subscribe, clearList, isTimeout, filterDetails } = store.HomeCashGamesGroups
 
   const gameListType = props?.route?.params?.gameListType
   const isCashGames = gameListType === GameListType.cashGame
@@ -185,7 +185,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 isLoading={isLoading}
                 isRefreshing={isRefreshing}
                 isPlaceholderVisible={isPlaceholderVisible}
-                list={isCashGames ? filteredList : list}
+                list={filteredList}
                 onRefresh={onRefresh}
                 onItemPress={onPress}
               />
