@@ -66,9 +66,9 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       }
     } else {
       data = {
-        buttons: [{ label: 'Ok', handler: hide }],
+        buttons: data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
         description: data.message,
-        header: 'Info',
+        header: data.header || 'Info',
       }
     }
     headerInputRef.current.setNativeProps({ text: `${data.header || ''}` })

@@ -78,14 +78,14 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const [regFeedback, setRegFeedback] = useState({
     buttons: [{ label: 'Okay', handler: closeCommonModal }],
-    description: store.HomeTourneysDetails.regMessage,
+    message: store.HomeTourneysDetails.regMessage,
     header: 'Registration',
   })
 
   useEffect(() => {
     if (store.HomeTourneysDetails.regMessage) {
-      commonModal.current.show({ ...regFeedback, description: store.HomeTourneysDetails.regMessage })
-      setRegFeedback({ ...regFeedback, description: store.HomeTourneysDetails.regMessage })
+      commonModal.current.show({ ...regFeedback, message: store.HomeTourneysDetails.regMessage })
+      setRegFeedback({ ...regFeedback, message: store.HomeTourneysDetails.regMessage })
     }
   }, [store.HomeTourneysDetails.regMessage])
 
