@@ -70,7 +70,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
     updateProfileDetails,
     isUpdatingProfileDetails
   } = rootStore.UserStore
-  const { getPasswordStatus, resetData: changePasswordData, passwordStatus, isPasswordStatusLoading } = rootStore.ChangePasswordStore
+  const { getPasswordStatus, resetData: changePasswordData, passwordStatus } = rootStore.ChangePasswordStore
 
   /**
      * Will show messages for given key thrown by API call
@@ -80,10 +80,12 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
-      setIsLoadingProfileDetails(true)
-      getPasswordStatus(ScreenID)
-      getProfileDetails(ScreenID, ['personal_info', 'address_proof'])
-      setIsLoadingProfileDetails(false)
+      (async () => {
+        setIsLoadingProfileDetails(true)
+        await getPasswordStatus(ScreenID)
+        await getProfileDetails(ScreenID, ['personal_info', 'address_proof'])
+        setIsLoadingProfileDetails(false)
+      })()
     })
     return () => {
       task.cancel()
@@ -99,7 +101,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} />
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
-      {isLoadingProfileDetails || isPasswordStatusLoading ? (<LoadProgress visible={true} />)
+      {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.AccountSecurityView}>
             <TouchableOpacity style={styles.RowCenter} onPress={() => navigation.navigate('AccountSecurityScreen', { passwordStatus: passwordStatus })}>
