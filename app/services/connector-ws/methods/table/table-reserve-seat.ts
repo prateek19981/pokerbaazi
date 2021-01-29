@@ -25,6 +25,9 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { seatId: null, status: null, timestamp: 0 }
   const gameState: any = { }
+  const hideState: any = { }
+
+  hideState.timestamp = null
 
   result.seatId = this.parseInt(source.tableIndex)
   result.status = 'reserved'
@@ -51,7 +54,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
       gameState.reserveSeatTimer = pendingGameState.reserveSeatTimer
 
       this.fireDataEvent('table-reserve-seat', gameState)
-      this.fireAnimationEvent('table-buy-in-open', null)
+      this.fireAnimationEvent('table-buy-in-open', hideState)
       pendingGameState = null
 
     } else {
@@ -83,6 +86,9 @@ function processAutoUserReservedTimerAction(this: TableConnector, response: any)
 
   const source = response.classObj
   const gameState: any = { }
+  const hideState: any = { }
+
+  hideState.timestamp = null
 
   if (source.calledFromWaitList && this.parseInt(source.userId) === session.USER_ID) {
     gameState.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
@@ -101,7 +107,7 @@ function processAutoUserReservedTimerAction(this: TableConnector, response: any)
 
         this.fireDataEvent('table-wait-list-reserve-seat', gameState)
 
-        this.fireAnimationEvent('table-buy-in-open', null)
+        this.fireAnimationEvent('table-buy-in-open', hideState)
 
         pendingGameState = null
 
