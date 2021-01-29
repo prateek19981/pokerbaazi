@@ -4,7 +4,7 @@ import { InteractionManager, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { GameList } from '../../../components/game-list/game-list'
+import { GameList } from '../components/game-list/game-list'
 import { CashGamesGroupList } from '../../../models/home-cash-games/home-cash-games-list'
 
 interface FreerollGamesListProps {

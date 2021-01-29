@@ -20,7 +20,7 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 import { images } from '@utils'
 
 const satellitesIcon = images['image_satellites']
-const gameCardsIcon = images['image_game-cards']
+const gameCardsIcon = images['image_game_cards']
 const userIcon = images['image_user']
 const gobletIcon = images['image_goblet']
 const tablesIcon = images['image_tables']
