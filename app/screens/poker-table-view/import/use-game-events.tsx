@@ -105,14 +105,15 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-reset' || event === 'table-disconnect') {
-      blocks.dealCards.current.resetCards(time)
-      blocks.moveChips.current.reset()
-      blocks.openCards.current.reset(0)
-      blocks.playerImage.current.clean(time)
-      blocks.playerBadge.current.clean(time)
-      blocks.handStrength.current.hide()
-      blocks.winningHand.current.hide()
-      blocks.timing.current.hide()
+      // Double checking for nulls, will be removed once Transport error gets fixed at BE.
+      blocks.dealCards.current && blocks.dealCards.current.resetCards(time)
+      blocks.moveChips.current && blocks.moveChips.current.reset()
+      blocks.openCards.current && blocks.openCards.current.reset(0)
+      blocks.playerImage.current && blocks.playerImage.current.clean(time)
+      blocks.playerBadge.current && blocks.playerBadge.current.clean(time)
+      blocks.handStrength.current && blocks.handStrength.current.hide()
+      blocks.winningHand.current && blocks.winningHand.current.hide()
+      blocks.timing.current && blocks.timing.current.hide()
       clearTimeout(timerRef.current)
     }
 

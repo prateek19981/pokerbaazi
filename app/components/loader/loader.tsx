@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent, useEffect, useRef, useImperativeHandle, forwardRef } from 'react'
+import { useEffect, useRef, useImperativeHandle, forwardRef, ForwardedRef } from 'react'
 import { Text, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { styles } from './loader.style'
 import Reanimated, {
@@ -19,12 +19,17 @@ interface LoaderProps {
   active?: boolean
   color?: string
   count?: number
-  duration?: number,
+  duration?: number
   blockStyle?: ViewStyle
   borderStyle?: ViewStyle
 }
 
-export const Loader: React.FunctionComponent<LoaderProps> = forwardRef((props: LoaderProps, ref: FunctionComponent<LoaderProps>) => {
+interface LoaderRef {
+  start: () => void
+  stop: () => void
+}
+
+export const Loader = forwardRef((props: LoaderProps, ref: ForwardedRef<LoaderRef>) => {
   const {
     visible = true,
     active = true,

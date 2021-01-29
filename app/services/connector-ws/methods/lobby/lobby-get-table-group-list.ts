@@ -82,7 +82,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
   return result
 }
 
-function parseFreeRollGroupListData(this: LobbyConnector, response: any) {
+function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
   const result = []
 
@@ -97,7 +97,7 @@ function parseFreeRollGroupListData(this: LobbyConnector, response: any) {
           maxPlayers: this.parseInt(tourney.maxPlayers),
           playerCount: this.parseInt(tourney.tournamentPlayerCount),
           roomId: this.parseInt(tourney.id),
-          type: this.parseInt(tourney.subTabDetails[0]),
+          type: [this.parseInt(tourney.subTabDetails[0])],
           gameType: this.parseInt(tourney.gameType),
           buyIn: this.parseInt(tourney.buyIn),
           serverId: this.parseInt(tourney.serverId),
@@ -145,7 +145,7 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
 
   if (lobbyId === 1) return parseCashGameGroupListData.call(this, response)
   else if (lobbyId === 2) return parseTourneyGroupListData.call(this, response)
-  else if (lobbyId === 9) return parseFreeRollGroupListData.call(this, response)
+  else if (lobbyId === 9) return parseFreeRollTourneyGroupListData.call(this, response)
   // else if (lobbyId === 10) return processOfcGroupListData.call(this, response)
 
   return []

@@ -58,7 +58,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
-      <Icon name={'header-cross'} size={20} color={colors.palette.white} />
+      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
     </TouchableOpacity>
   )
 
@@ -204,6 +204,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
         centerComponent={getCenterComponent()}
         containerStyle={styles.HeaderContainer}
       />
+
       {isuserDetailLoading ? (
         <LoadProgress visible={true} />
       )

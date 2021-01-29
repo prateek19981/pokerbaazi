@@ -34,9 +34,6 @@ export const styles = StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.palette.blue04,
-    height: 60,
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
   } as ViewStyle,
 
   LeaderboardValues: {

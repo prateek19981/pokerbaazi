@@ -20,7 +20,6 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './drawer-leaderboard-user-model.styles'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { colors, fonts, Icon } from '@theme'
-// import { HomeCashGamesItemInterface } from '../home-cash-games/components/list-item/list-item.props'
 import { MENU_ITEM_HEIGHT } from '../home-tourney-filter-modal/home-tourney-filter-modal.styles'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import TotalPoints from './assets/points-icon.svg'
@@ -39,7 +38,6 @@ const totalWinning = images['image_total_winnings']
 export interface DrawerLeaderboardUserProps {
   route: {
     params: {
-      // item?: HomeCashGamesItemInterface
       gameType?: number,
       rankName?: string
     }
@@ -64,7 +62,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
   const navigation = useNavigation()
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
-      <Icon name={'header-cross'} size={20} color={colors.palette.white} />
+      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
     </TouchableOpacity>
   )
 
@@ -88,12 +86,6 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
               <Text style={styles.UserPhone}>Phone
                 Number: {dataName.mobile}</Text>
             </View>
-
-            {/* <View > */}
-            {/*  <Text style={styles.UserName}>{leaderboarduserlist[selectedLeaderboardListIndex].fullName}</Text> */}
-            {/*  <Text style={styles.UserPhone}>Phone */}
-            {/*      Number: {leaderboarduserlist[selectedLeaderboardListIndex].mobile}</Text> */}
-            {/* </View> */}
 
           </View>
           <View style={styles.BreakLine} />
@@ -171,7 +163,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
   const UserInfo = renderItem
 
   return (
-    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
+    <View style={styles.Container}>
       {isLoading ? <LoadProgress />
         : <View style={styles.ModalContainer}>
           <Header
@@ -183,7 +175,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
         </View>
       }
 
-    </SafeAreaView>
+    </View>
   )
 },
 )

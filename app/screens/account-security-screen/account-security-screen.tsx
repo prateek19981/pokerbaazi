@@ -55,8 +55,8 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Account Security'} />
-      {(isLoadingTwoFactorStatus) ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
+      <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} />
+      {isLoadingTwoFactorStatus ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       <View style={styles.CardContainer}>
         {passwordStatus ? <CardView
           isTouchable={true}

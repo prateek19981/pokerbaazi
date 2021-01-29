@@ -1,4 +1,4 @@
-import React, { memo, useEffect } from 'react'
+import React, { memo, useEffect, useState } from 'react'
 import {
   InteractionManager,
   Keyboard,
@@ -61,15 +61,14 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
 
   // Pull in navigation via hook
   const navigation = useNavigation()
+  const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
 
   const {
     personalInformation,
     addressProof,
     getProfileDetails,
-    isLoadingProfileDetails,
     updateProfileDetails,
-    isUpdatingProfileDetails,
-    resetData: userData
+    isUpdatingProfileDetails
   } = rootStore.UserStore
   const { getPasswordStatus, resetData: changePasswordData, passwordStatus, isPasswordStatusLoading } = rootStore.ChangePasswordStore
 
@@ -81,14 +80,13 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
-      // if (!personalInformation.mobile && personalInformation.email.length === 0) {
+      setIsLoadingProfileDetails(true)
       getPasswordStatus(ScreenID)
       getProfileDetails(ScreenID, ['personal_info', 'address_proof'])
-      // }
+      setIsLoadingProfileDetails(false)
     })
     return () => {
       task.cancel()
-      userData()
       changePasswordData()
     }
   }, [])
@@ -99,9 +97,9 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'My Info'} />
+      <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} />
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
-      {isLoadingProfileDetails || isPasswordStatusLoading ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+      {isLoadingProfileDetails || isPasswordStatusLoading ? (<LoadProgress visible={true} />)
         : <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.AccountSecurityView}>
             <TouchableOpacity style={styles.RowCenter} onPress={() => navigation.navigate('AccountSecurityScreen', { passwordStatus: passwordStatus })}>
@@ -134,7 +132,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
               actionText={personalInformation.emailVerified === 1 ? 'VERIFIED' : 'VERIFY'}
               onPress={() => { personalInformation.emailVerified === 0 && navigation.navigate('CashierVerifyAccount') }} />
             <Feild label={'DATE OF BIRTH'}
-              value={personalInformation.dateOfBirth !== '0000-00-00' && moment(personalInformation.dateOfBirth).format('ll')} />
+              value={personalInformation.dateOfBirth ? (personalInformation.dateOfBirth !== '0000-00-00' ? moment(personalInformation.dateOfBirth).format('ll') : '') : ''} />
             <Text style={styles.Label}>Gender</Text>
             <View style={styles.GenderButtonContainer}>
               {GENDERS.map(({ name, value, SVG, color }, index) => {
@@ -178,13 +176,10 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
           {(addressProof.address.addressFirst === '' || addressProof.address.addressFirst === 'none' || addressProof.address.addressFirst === null) &&
             <TouchableOpacity style={styles.VerifyKyc}
               onPress={() => { navigation.navigate('CashierVerifyAccount', { 'tab': 'AddressProof' }) }}>
-              <View style={{
-                flexDirection: 'row',
-                justifyContent: 'center',
-              }}><Text style={[styles.ContactText, { color: colors.palette.grey9E, fontFamily: fonts.regular }]}>Note: To
+              <View style={styles.Note}><Text style={[styles.ContactText, { color: colors.palette.grey9E, fontFamily: fonts.regular }]}>Note: To
                 fill your address
                 information, </Text>
-                <Text style={styles.ContactText}>verify your KYC</Text></View>
+              <Text style={styles.ContactText}>verify your KYC</Text></View>
             </TouchableOpacity>}
         </ScrollView>}
     </SafeAreaView>

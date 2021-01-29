@@ -8,7 +8,8 @@ export const styles = StyleSheet.create({
     bottom: Device.verticalScale(15),
     marginBottom: Device.insetBottom,
     zIndex: 10,
-    alignSelf: 'center'
+    alignSelf: 'center',
+    display: 'none'
   },
 
   ButtonContainer: {

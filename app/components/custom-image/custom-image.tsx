@@ -1,7 +1,5 @@
 import * as React from 'react'
 import { ForwardedRef, forwardRef, useImperativeHandle, useRef } from 'react'
-import { Image } from 'react-native'
-import { Device } from '@utils'
 import FastImage from 'react-native-fast-image'
 
 export interface CustomImageRef {

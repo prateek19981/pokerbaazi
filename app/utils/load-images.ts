@@ -39,7 +39,7 @@ export const images = {
   'image_promotions': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/promotions.png')),
   'image_leaderboards': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/leaderboards.png')),
   'image_offers': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/offers.png')),
-  'image_apt': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/apt.jpg')),
+  'image_apt': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/apt.png')),
   'image_rummy_baazi': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/rummy-baazi.png')),
   'image_balle_baazi': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/balle-baazi.png')),
   'image_bmg': getSource(require('../screens/lobby-home/components/tiny-card/assets/image/bmg.png')),
@@ -444,6 +444,7 @@ export const images = {
   'image_table_switch_normal': getSource(require('../screens/poker-table-main/components/tabs/assets/table-switch-normal.png')),
   'image_seat': getSource(require('../screens/poker-table-view/blocks/block-player-image/assets/seat.png')),
   'image_sun_flare': getSource(require('../screens/poker-table-view/blocks/block-player-image/assets/sun-flare.png')),
+  'image_sun_flare_default': require('../screens/poker-table-view/blocks/block-player-image/assets/sun-flare.png'),
   'image_progress_glow': getSource(require('../screens/poker-table-view/blocks/block-timing/assets/progress-glow.png')),
   'image_progress': getSource(require('../screens/poker-table-view/blocks/block-timing/assets/progress.png')),
   'image_divider': getSource(require('../screens/poker-table-view/blocks/block-player-badge/assets/divider.png')),
@@ -473,26 +474,21 @@ export const images = {
   'image_tourney_cup': getSource(require('../screens/lobby-winners/assets/tourney-icon/tourney-icon.png'))
 }
 
-// export const initImages = () => Promise.resolve(true)
-
 export const initImages = () => {
-
-  // const imageKeys = Object.entries(images)
-  // const imageUris = []
-  //
-  // imageKeys.forEach(entry => {
-  //   const [key, image] = entry
-  //   const asset = Image.resolveAssetSource(image)
-  //   imageUris.push(images[key] = { uri: asset.uri })
-  //   // console.log('Image: ', key, images[key])
-  // })
 
   // IMPORTANT! Need to fix. Likely, a patch will work.
   // 1. This doesn't work on Android (works on iOS)
   // 2. This doesn't return a promise (and has no callback)
   // See https://github.com/DylanVann/react-native-fast-image/issues/657
-  FastImage.preload(Object.values(images))
+  return new Promise((resolve, reject) => {
+    FastImage.preload(Object.values(images),
+      (urls, loaded, total) => { }, // onProgress
+      (urls, loaded, skipped) => { // onComplete
+        if (skipped > 0) {
+          console.warn(`${skipped} images are not successfully preloaded.`)
+        }
+        resolve(true)
+      })
 
-  return Promise.resolve(true)
-
+  })
 }

@@ -9,8 +9,7 @@ import {
   FlatList,
   ActivityIndicator,
 } from 'react-native'
-import { useNavigation, useFocusEffect } from '@react-navigation/native'
-// import { useStores } from "../../models"
+import { useNavigation, useFocusEffect, useScrollToTop } from '@react-navigation/native'
 import { colors, fonts, Icon } from '@theme'
 import { styles } from '../lobby-winners/lobby-winners.styles'
 import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
@@ -23,16 +22,14 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import AsyncStorage from '@react-native-community/async-storage'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
-// import navigate = NavigationActions.navigate
-
 export interface LobbyWinners {}
 
 const ScreenId = 'LobbyWinners'
 
 export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() => {
   const store = useStores()
+  const scrollViewRef = React.useRef(null)
   const [refreshing, setRefreshing] = useState(false)
-  // const [initialLoader, setInitialLoader] = useState(false)
   const [active, setActive] = useState(false)
   const ref = useRef({ offset: 0 }).current
   const {
@@ -44,8 +41,6 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
     isLoading,
   } = store.WinnersStore
   const authDetails = store.AuthDetails
-  // Pull in navigation via hook
-
   const navigation = useNavigation()
 
   useToaster(ScreenId, store.WinnersStore)
@@ -54,26 +49,19 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
     await fetchHeader(ScreenID, offset, limit)
   }
 
-  // useFocusEffect(React.useCallback(() => {
-  //   (async () => {
-  //     await fetch(ScreenId)
-  //   })()
-  //   return () => {
-  //     updateLoadingStatus(true)
-  //   }
-  // }, []))
-
   useFocusEffect(useCallback(() => {
     (async () => {
       const tab = await AsyncStorage.getItem('winnerScreen')
       if (tab === null) {
-        // console.log('calling winner Api', isLoad)
         updateLoadingStatus(true)
         await fetch(ScreenId)
         await AsyncStorage.setItem('winnerScreen', 'true')
         setActive(true)
       }
     })()
+    return () => {
+      scrollViewRef.current.scrollToIndex({ index: 0 })
+    }
   }, []))
 
   const onRefresh = async () => {
@@ -100,7 +88,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
     }
   }
 
-  const tourneyWinners = useCallback((item, index) => {
+  const tourneyWinners = useCallback(({ item, index }) => {
     return (
       <CardView style={styles.Margin}>
         <View>
@@ -155,13 +143,12 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
       </CardView>
     )
-  }, [winnersList])
+  }, [])
 
   return (
     <View style={styles.Container}>
       <ScreenHeader
         title={'Winners'}
-        // leftComponent={null}
         showUserAvatar={authDetails.isLoggedIn}
         avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
       />
@@ -173,7 +160,8 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
           : (
             <FlatList
               data={winnersList}
-              renderItem={({ item, index }) => tourneyWinners(item, index)}
+              ref={scrollViewRef}
+              renderItem={tourneyWinners}
               keyExtractor={(item, index) => String(index)}
               onRefresh={onRefresh}
               refreshing={refreshing}

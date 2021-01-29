@@ -1,13 +1,278 @@
+diff --git a/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImagePreloaderListener.java b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImagePreloaderListener.java
+new file mode 100644
+index 0000000..74657ec
+--- /dev/null
++++ b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImagePreloaderListener.java
+@@ -0,0 +1,75 @@
++package com.dylanvann.fastimage;
++
++import androidx.annotation.Nullable;
++import android.util.Log;
++
++import com.bumptech.glide.load.DataSource;
++import com.bumptech.glide.load.engine.GlideException;
++import com.bumptech.glide.request.RequestListener;
++import com.bumptech.glide.request.target.Target;
++import com.facebook.react.bridge.Arguments;
++import com.facebook.react.bridge.ReactApplicationContext;
++import com.facebook.react.bridge.WritableMap;
++import com.facebook.react.modules.core.DeviceEventManagerModule;
++
++import java.io.File;
++
++class FastImagePreloaderListener implements RequestListener<File> {
++    private static final String LOG = "[FFFastImage]";
++    private static final String EVENT_PROGRESS = "fffastimage-progress";
++    private static final String EVENT_COMPLETE = "fffastimage-complete";
++
++    private final ReactApplicationContext reactContext;
++    private final int id;
++    private final int total;
++    private int succeeded = 0;
++    private int failed = 0;
++
++    public FastImagePreloaderListener(ReactApplicationContext reactContext, int id, int totalImages) {
++        this.id = id;
++        this.reactContext = reactContext;
++        this.total = totalImages;
++    }
++
++    @Override
++    public boolean onLoadFailed(@Nullable GlideException e, Object o, Target<File> target, boolean b) {
++        // o is whatever was passed to .load() = GlideURL, String, etc.
++        Log.d(LOG, "Preload failed: " + o.toString());
++        this.failed++;
++        this.dispatchProgress(null);
++        return false;
++    }
++
++    @Override
++    public boolean onResourceReady(File file, Object o, Target<File> target, DataSource dataSource, boolean b) {
++        // o is whatever was passed to .load() = GlideURL, String, etc.
++        Log.d(LOG, "Preload succeeded: " + o.toString());
++        this.succeeded++;
++        this.dispatchProgress(o.toString());
++        return false;
++    }
++
++    private void maybeDispatchComplete() {
++        if (this.failed + this.succeeded >= this.total) {
++            WritableMap params = Arguments.createMap();
++            params.putInt("id", this.id);
++            params.putInt("finished", this.succeeded + this.failed);
++            params.putInt("skipped", this.failed);
++            reactContext
++                .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
++                .emit(EVENT_COMPLETE, params);
++        }
++    }
++
++    private void dispatchProgress(@Nullable String url) {
++        WritableMap params = Arguments.createMap();
++        params.putString("url", url);
++        params.putInt("id", this.id);
++        params.putInt("finished", this.succeeded + this.failed);
++        params.putInt("total", this.total);
++        reactContext
++                .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
++                .emit(EVENT_PROGRESS, params);
++        this.maybeDispatchComplete();
++    }
++}
+diff --git a/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImagePreloaderModule.java b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImagePreloaderModule.java
+new file mode 100644
+index 0000000..67fdd56
+--- /dev/null
++++ b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImagePreloaderModule.java
+@@ -0,0 +1,66 @@
++package com.dylanvann.fastimage;
++
++import android.app.Activity;
++
++import com.bumptech.glide.Glide;
++import com.bumptech.glide.load.model.GlideUrl;
++import com.facebook.react.bridge.Promise;
++import com.facebook.react.bridge.ReactApplicationContext;
++import com.facebook.react.bridge.ReactContextBaseJavaModule;
++import com.facebook.react.bridge.ReactMethod;
++import com.facebook.react.bridge.ReadableArray;
++import com.facebook.react.bridge.ReadableMap;
++import com.facebook.react.views.imagehelper.ImageSource;
++
++class FastImagePreloaderModule extends ReactContextBaseJavaModule {
++
++  private static final String REACT_CLASS = "FastImagePreloaderManager";
++  private int preloaders = 0;
++
++  FastImagePreloaderModule(ReactApplicationContext reactContext) {
++    super(reactContext);
++  }
++
++  @Override
++  public String getName() {
++    return REACT_CLASS;
++  }
++
++  @ReactMethod
++  public void createPreloader(Promise promise) {
++    promise.resolve(preloaders++);
++  }
++
++  @ReactMethod
++  public void preload(final int preloaderId, final ReadableArray sources) {
++    final Activity activity = getCurrentActivity();
++    if (activity == null) return;
++    activity.runOnUiThread(new Runnable() {
++      @Override
++      public void run() {
++        FastImagePreloaderListener preloader = new FastImagePreloaderListener(getReactApplicationContext(), preloaderId, sources.size());
++        for (int i = 0; i < sources.size(); i++) {
++          final ReadableMap source = sources.getMap(i);
++          final FastImageSource imageSource = FastImageViewConverter.getImageSource(activity, source);
++
++          Glide
++            .with(activity.getApplicationContext())
++            .downloadOnly()
++            // This will make this work for remote and local images. e.g.
++            //    - file:///
++            //    - content://
++            //    - res:/
++            //    - android.resource://
++            //    - data:image/png;base64
++            .load(
++              imageSource.isBase64Resource() ? imageSource.getSource() :
++                imageSource.isResource() ? imageSource.getUri() : imageSource.getGlideUrl()
++            )
++            .listener(preloader)
++            .apply(FastImageViewConverter.getOptions(activity, imageSource, source))
++            .preload();
++        }
++      }
++    });
++  }
++}
+diff --git a/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageViewModule.java b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageViewModule.java
+deleted file mode 100644
+index 5452c79..0000000
+--- a/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageViewModule.java
++++ /dev/null
+@@ -1,56 +0,0 @@
+-package com.dylanvann.fastimage;
+-
+-import android.app.Activity;
+-
+-import com.bumptech.glide.Glide;
+-import com.bumptech.glide.load.model.GlideUrl;
+-import com.facebook.react.bridge.ReactApplicationContext;
+-import com.facebook.react.bridge.ReactContextBaseJavaModule;
+-import com.facebook.react.bridge.ReactMethod;
+-import com.facebook.react.bridge.ReadableArray;
+-import com.facebook.react.bridge.ReadableMap;
+-import com.facebook.react.views.imagehelper.ImageSource;
+-
+-class FastImageViewModule extends ReactContextBaseJavaModule {
+-
+-    private static final String REACT_CLASS = "FastImageView";
+-
+-    FastImageViewModule(ReactApplicationContext reactContext) {
+-        super(reactContext);
+-    }
+-
+-    @Override
+-    public String getName() {
+-        return REACT_CLASS;
+-    }
+-
+-    @ReactMethod
+-    public void preload(final ReadableArray sources) {
+-        final Activity activity = getCurrentActivity();
+-        if (activity == null) return;
+-        activity.runOnUiThread(new Runnable() {
+-            @Override
+-            public void run() {
+-                for (int i = 0; i < sources.size(); i++) {
+-                    final ReadableMap source = sources.getMap(i);
+-                    final FastImageSource imageSource = FastImageViewConverter.getImageSource(activity, source);
+-
+-                    Glide
+-                            .with(activity.getApplicationContext())
+-                            // This will make this work for remote and local images. e.g.
+-                            //    - file:///
+-                            //    - content://
+-                            //    - res:/
+-                            //    - android.resource://
+-                            //    - data:image/png;base64
+-                            .load(
+-                                    imageSource.isBase64Resource() ? imageSource.getSource() :
+-                                    imageSource.isResource() ? imageSource.getUri() : imageSource.getGlideUrl()
+-                            )
+-                            .apply(FastImageViewConverter.getOptions(activity, imageSource, source))
+-                            .preload();
+-                }
+-            }
+-        });
+-    }
+-}
+diff --git a/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageViewPackage.java b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageViewPackage.java
+index 032f46c..48aa3b1 100644
+--- a/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageViewPackage.java
++++ b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageViewPackage.java
+@@ -11,7 +11,7 @@ import java.util.List;
+ public class FastImageViewPackage implements ReactPackage {
+     @Override
+     public List<NativeModule> createNativeModules(ReactApplicationContext reactContext) {
+-        return Collections.<NativeModule>singletonList(new FastImageViewModule(reactContext));
++        return Collections.<NativeModule>singletonList(new FastImagePreloaderModule(reactContext));
+     }
+
+     @Override
 diff --git a/node_modules/react-native-fast-image/dist/index.cjs.js b/node_modules/react-native-fast-image/dist/index.cjs.js
-index 86ecc97..a892caa 100644
+index 86ecc97..f2a96da 100644
 --- a/node_modules/react-native-fast-image/dist/index.cjs.js
 +++ b/node_modules/react-native-fast-image/dist/index.cjs.js
-@@ -49,11 +49,9 @@ function FastImageBase({
+@@ -1,13 +1,25 @@
+-'use strict';
++"use strict";
+
+-function _interopDefault (ex) { return (ex && (typeof ex === 'object') && 'default' in ex) ? ex['default'] : ex; }
++Object.defineProperty(exports, "__esModule", {
++  value: true
++});
++exports.default = void 0;
++
++var _extends2 = _interopRequireDefault(require("@babel/runtime/helpers/extends"));
++
++var _react = _interopRequireWildcard(require("react"));
++
++var _reactNative = require("react-native");
++
++var _preloaderManager = _interopRequireDefault(require("./preloaderManager"));
++
++function _getRequireWildcardCache() { if (typeof WeakMap !== "function") return null; var cache = new WeakMap(); _getRequireWildcardCache = function () { return cache; }; return cache; }
++
++function _interopRequireWildcard(obj) { if (obj && obj.__esModule) { return obj; } if (obj === null || typeof obj !== "object" && typeof obj !== "function") { return { default: obj }; } var cache = _getRequireWildcardCache(); if (cache && cache.has(obj)) { return cache.get(obj); } var newObj = {}; var hasPropertyDescriptor = Object.defineProperty && Object.getOwnPropertyDescriptor; for (var key in obj) { if (Object.prototype.hasOwnProperty.call(obj, key)) { var desc = hasPropertyDescriptor ? Object.getOwnPropertyDescriptor(obj, key) : null; if (desc && (desc.get || desc.set)) { Object.defineProperty(newObj, key, desc); } else { newObj[key] = obj[key]; } } } newObj.default = obj; if (cache) { cache.set(obj, newObj); } return newObj; }
+
+-var _extends = _interopDefault(require('@babel/runtime/helpers/extends'));
+-var React = require('react');
+-var React__default = _interopDefault(React);
+-var reactNative = require('react-native');
++function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
+
+-const FastImageViewNativeModule = reactNative.NativeModules.FastImageView;
++const FastImageViewNativeModule = _reactNative.NativeModules.FastImageView;
+ const resizeMode = {
+   contain: 'contain',
+   cover: 'cover',
+@@ -48,12 +60,12 @@ function FastImageBase({
+     const cleanedSource = { ...source
      };
      delete cleanedSource.cache;
-     const resolvedSource = reactNative.Image.resolveAssetSource(cleanedSource);
+-    const resolvedSource = reactNative.Image.resolveAssetSource(cleanedSource);
 -    return /*#__PURE__*/React__default.createElement(reactNative.View, {
-+    return /*#__PURE__*/React__default.createElement(reactNative.Image, _extends({}, props, {
++
++    const resolvedSource = _reactNative.Image.resolveAssetSource(cleanedSource);
++
++    return /*#__PURE__*/_react.default.createElement(_reactNative.Image, (0, _extends2.default)({}, props, {
        style: [styles.imageContainer, style],
 -      ref: forwardedRef
 -    }, /*#__PURE__*/React__default.createElement(reactNative.Image, _extends({}, props, {
@@ -16,20 +281,22 @@ index 86ecc97..a892caa 100644
        source: resolvedSource,
        onLoadStart: onLoadStart,
        onProgress: onProgress,
-@@ -61,16 +59,14 @@ function FastImageBase({
+@@ -61,16 +73,15 @@ function FastImageBase({
        onError: onError,
        onLoadEnd: onLoadEnd,
        resizeMode: resizeMode
 -    })), children);
 +    }));
    }
- 
-   const resolvedSource = reactNative.Image.resolveAssetSource(source);
+
+-  const resolvedSource = reactNative.Image.resolveAssetSource(source);
 -  return /*#__PURE__*/React__default.createElement(reactNative.View, {
 -    style: [styles.imageContainer, style],
 -    ref: forwardedRef
 -  }, /*#__PURE__*/React__default.createElement(FastImageView, _extends({}, props, {
-+  return /*#__PURE__*/React__default.createElement(FastImageView, _extends({}, props, {
++  const resolvedSource = _reactNative.Image.resolveAssetSource(source);
++
++  return /*#__PURE__*/_react.default.createElement(FastImageView, (0, _extends2.default)({}, props, {
      tintColor: tintColor,
 -    style: reactNative.StyleSheet.absoluteFill,
 +    style: [styles.imageContainer, style],
@@ -37,28 +304,89 @@ index 86ecc97..a892caa 100644
      source: resolvedSource,
      onFastImageLoadStart: onLoadStart,
      onFastImageProgress: onProgress,
-@@ -78,7 +74,7 @@ function FastImageBase({
+@@ -78,11 +89,11 @@ function FastImageBase({
      onFastImageError: onError,
      onFastImageLoadEnd: onLoadEnd,
      resizeMode: resizeMode
 -  })), children);
 +  }));
  }
- 
- const FastImageMemo = /*#__PURE__*/React.memo(FastImageBase);
+
+-const FastImageMemo = /*#__PURE__*/React.memo(FastImageBase);
+-const FastImageComponent = /*#__PURE__*/React.forwardRef((props, ref) => /*#__PURE__*/React__default.createElement(FastImageMemo, _extends({
++const FastImageMemo = /*#__PURE__*/(0, _react.memo)(FastImageBase);
++const FastImageComponent = /*#__PURE__*/(0, _react.forwardRef)((props, ref) => /*#__PURE__*/_react.default.createElement(FastImageMemo, (0, _extends2.default)({
+   forwardedRef: ref
+ }, props)));
+ FastImageComponent.displayName = 'FastImage';
+@@ -91,15 +102,16 @@ FastImage.resizeMode = resizeMode;
+ FastImage.cacheControl = cacheControl;
+ FastImage.priority = priority;
+
+-FastImage.preload = sources => FastImageViewNativeModule.preload(sources);
++FastImage.preload = (sources, onProgress, onComplete) =>  _preloaderManager.default.preload(sources, onProgress, onComplete);
+
+-const styles = reactNative.StyleSheet.create({
++const styles = _reactNative.StyleSheet.create({
+   imageContainer: {
+     overflow: 'hidden'
+   }
+ }); // Types of requireNativeComponent are not correct.
+
+-const FastImageView = reactNative.requireNativeComponent('FastImageView', FastImage, {
++
++const FastImageView = (0, _reactNative.requireNativeComponent)('FastImageView', FastImage, {
+   nativeOnly: {
+     onFastImageLoadStart: true,
+     onFastImageProgress: true,
+@@ -108,5 +120,5 @@ const FastImageView = reactNative.requireNativeComponent('FastImageView', FastIm
+     onFastImageLoadEnd: true
+   }
+ });
+-
+-module.exports = FastImage;
++var _default = FastImage;
++exports.default = _default;
+diff --git a/node_modules/react-native-fast-image/dist/index.d.ts b/node_modules/react-native-fast-image/dist/index.d.ts
+index 0b1afd5..2c459f1 100644
+--- a/node_modules/react-native-fast-image/dist/index.d.ts
++++ b/node_modules/react-native-fast-image/dist/index.d.ts
+@@ -39,6 +39,12 @@ export interface OnProgressEvent {
+         total: number;
+     };
+ }
++export interface PreloadProgressHandler {
++  (urls: string[], loaded: number, total: number): void
++}
++export interface PreloadCompletionHandler {
++  (urls: string[], loaded: number, skipped: number): void
++}
+ export interface ImageStyle extends FlexStyle, TransformsStyle, ShadowStyleIOS {
+     backfaceVisibility?: 'visible' | 'hidden';
+     borderBottomLeftRadius?: number;
+@@ -94,7 +100,7 @@ interface FastImageStaticProperties {
+     resizeMode: typeof resizeMode;
+     priority: typeof priority;
+     cacheControl: typeof cacheControl;
+-    preload: (sources: Source[]) => void;
++    preload: (sources: Source[], onProgress?: PreloadProgressHandler, onComplete?: PreloadCompletionHandler) => void;
+ }
+ declare const FastImage: React.ComponentType<FastImageProps> & FastImageStaticProperties;
+ export default FastImage;
 diff --git a/node_modules/react-native-fast-image/dist/index.js b/node_modules/react-native-fast-image/dist/index.js
-index acd3b64..bf97623 100644
+index acd3b64..6b35be7 100644
 --- a/node_modules/react-native-fast-image/dist/index.js
 +++ b/node_modules/react-native-fast-image/dist/index.js
-@@ -1,6 +1,6 @@
+@@ -1,6 +1,7 @@
  import _extends from '@babel/runtime/helpers/extends';
  import React, { forwardRef, memo } from 'react';
 -import { NativeModules, StyleSheet, requireNativeComponent, Image, View } from 'react-native';
 +import { NativeModules, StyleSheet, requireNativeComponent, Image } from 'react-native';
- 
++import preloaderManager from './preloaderManager';
+
  const FastImageViewNativeModule = NativeModules.FastImageView;
  const resizeMode = {
-@@ -44,11 +44,9 @@ function FastImageBase({
+@@ -44,11 +45,9 @@ function FastImageBase({
      };
      delete cleanedSource.cache;
      const resolvedSource = Image.resolveAssetSource(cleanedSource);
@@ -72,14 +400,14 @@ index acd3b64..bf97623 100644
        source: resolvedSource,
        onLoadStart: onLoadStart,
        onProgress: onProgress,
-@@ -56,16 +54,14 @@ function FastImageBase({
+@@ -56,16 +55,14 @@ function FastImageBase({
        onError: onError,
        onLoadEnd: onLoadEnd,
        resizeMode: resizeMode
 -    })), children);
 +    }));
    }
- 
+
    const resolvedSource = Image.resolveAssetSource(source);
 -  return /*#__PURE__*/React.createElement(View, {
 -    style: [styles.imageContainer, style],
@@ -93,12 +421,391 @@ index acd3b64..bf97623 100644
      source: resolvedSource,
      onFastImageLoadStart: onLoadStart,
      onFastImageProgress: onProgress,
-@@ -73,7 +69,7 @@ function FastImageBase({
+@@ -73,7 +70,7 @@ function FastImageBase({
      onFastImageError: onError,
      onFastImageLoadEnd: onLoadEnd,
      resizeMode: resizeMode
 -  })), children);
 +  }));
  }
- 
+
  const FastImageMemo = /*#__PURE__*/memo(FastImageBase);
+@@ -86,7 +83,7 @@ FastImage.resizeMode = resizeMode;
+ FastImage.cacheControl = cacheControl;
+ FastImage.priority = priority;
+
+-FastImage.preload = sources => FastImageViewNativeModule.preload(sources);
++FastImage.preload = (sources, onProgress, onComplete) => preloaderManager.preload(sources, onProgress, onComplete);
+
+ const styles = StyleSheet.create({
+   imageContainer: {
+diff --git a/node_modules/react-native-fast-image/dist/index.js.flow b/node_modules/react-native-fast-image/dist/index.js.flow
+index 71fac3a..15cab21 100644
+--- a/node_modules/react-native-fast-image/dist/index.js.flow
++++ b/node_modules/react-native-fast-image/dist/index.js.flow
+@@ -2,6 +2,7 @@
+
+ import type { ViewProps } from 'react-native/Libraries/Components/View/ViewPropTypes'
+ import type { SyntheticEvent } from 'react-native/Libraries/Types/CoreEventTypes'
++import { PreloadCompletionHandler, PreloadProgressHandler } from 'react-native-fast-image'
+
+ export type OnLoadEvent = SyntheticEvent<
+     $ReadOnly<{
+@@ -40,7 +41,13 @@ export type ResizeModes = $Values<ResizeMode>
+ export type Priorities = $Values<Priority>
+ export type CacheControls = $Values<CacheControl>
+
+-export type PreloadFn = (sources: Array<FastImageSource>) => void
++export type PreloadProgressHandler {
++  (urls: string[], loaded: number, total: number): void
++}
++export type PreloadCompletionHandler {
++  (urls: string[], loaded: number, skipped: number): void
++}
++export type PreloadFn = (sources: Array<FastImageSource>, onProgress?: PreloadProgressHandler, onComplete?: PreloadCompletionHandler) => void
+ export type FastImageSource = {
+     uri?: string,
+     headers?: Object,
+diff --git a/node_modules/react-native-fast-image/dist/preloaderManager.cjs.js b/node_modules/react-native-fast-image/dist/preloaderManager.cjs.js
+new file mode 100644
+index 0000000..ddd8cbe
+--- /dev/null
++++ b/node_modules/react-native-fast-image/dist/preloaderManager.cjs.js
+@@ -0,0 +1,86 @@
++"use strict";
++
++Object.defineProperty(exports, "__esModule", {
++  value: true
++});
++exports.default = void 0;
++
++var _reactNative = require("react-native");
++
++function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
++
++const nativeManager = _reactNative.NativeModules.FastImagePreloaderManager;
++const nativeEmitter = new _reactNative.NativeEventEmitter(nativeManager);
++
++class PreloaderManager {
++  constructor() {
++    _defineProperty(this, "_instances", new Map());
++
++    _defineProperty(this, "_subProgress", null);
++
++    _defineProperty(this, "_subComplete", null);
++
++    _defineProperty(this, "preload", (sources, onProgress, onComplete) => {
++      nativeManager.createPreloader().then(id => {
++        if (this._instances.size === 0) {
++          this._subProgress = nativeEmitter.addListener('fffastimage-progress', this.onProgress);
++          this._subComplete = nativeEmitter.addListener('fffastimage-complete', this.onComplete);
++        }
++
++        this._instances.set(id, {
++          onProgress,
++          onComplete,
++          urls: []
++        });
++
++        nativeManager.preload(id, sources);
++      });
++    });
++
++    _defineProperty(this, "onProgress", ({
++      id,
++      finished,
++      total,
++      url
++    }) => {
++      const instance = this._instances.get(id); // null is returned when url failed to load
++
++
++      if (url) {
++        instance.urls = [...instance.urls, url];
++      }
++
++      if (instance.onProgress) {
++        instance.onProgress(instance.urls, finished, total);
++      }
++    });
++
++    _defineProperty(this, "onComplete", ({
++      id,
++      finished,
++      skipped
++    }) => {
++      const {
++        onComplete,
++        urls
++      } = this._instances.get(id);
++
++      if (onComplete) {
++        onComplete(urls, finished, skipped);
++      }
++
++      this._instances.delete(id);
++
++      if (this._instances.size === 0) {
++        this._subProgress.remove();
++
++        this._subComplete.remove();
++      }
++    });
++  }
++
++}
++
++const preloaderManager = new PreloaderManager();
++var _default = preloaderManager;
++exports.default = _default;
+diff --git a/node_modules/react-native-fast-image/dist/preloaderManager.js b/node_modules/react-native-fast-image/dist/preloaderManager.js
+new file mode 100644
+index 0000000..dbf122b
+--- /dev/null
++++ b/node_modules/react-native-fast-image/dist/preloaderManager.js
+@@ -0,0 +1,52 @@
++import { NativeEventEmitter, NativeModules } from 'react-native'
++const nativeManager = NativeModules.FastImagePreloaderManager
++const nativeEmitter = new NativeEventEmitter(nativeManager)
++
++class PreloaderManager {
++  _instances = new Map()
++  _subProgress = null
++  _subComplete = null
++
++  preload = (sources, onProgress, onComplete) => {
++    nativeManager.createPreloader().then(id => {
++      if (this._instances.size === 0) {
++        this._subProgress = nativeEmitter.addListener(
++          'fffastimage-progress',
++          this.onProgress,
++        )
++        this._subComplete = nativeEmitter.addListener(
++          'fffastimage-complete',
++          this.onComplete,
++        )
++      }
++      this._instances.set(id, { onProgress, onComplete, urls: [] })
++      nativeManager.preload(id, sources)
++    })
++  }
++
++  onProgress = ({ id, finished, total, url }) => {
++    const instance = this._instances.get(id)
++    // null is returned when url failed to load
++    if (url) {
++      instance.urls = [...instance.urls, url]
++    }
++    if (instance.onProgress) {
++      instance.onProgress(instance.urls, finished, total)
++    }
++  }
++
++  onComplete = ({ id, finished, skipped }) => {
++    const { onComplete, urls } = this._instances.get(id)
++    if (onComplete) {
++      onComplete(urls, finished, skipped)
++    }
++    this._instances.delete(id)
++    if (this._instances.size === 0) {
++      this._subProgress.remove()
++      this._subComplete.remove()
++    }
++  }
++}
++
++const preloaderManager = new PreloaderManager()
++export default preloaderManager
+diff --git a/node_modules/react-native-fast-image/ios/FastImage.xcodeproj/project.xcworkspace/contents.xcworkspacedata b/node_modules/react-native-fast-image/ios/FastImage.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+new file mode 100644
+index 0000000..94b2795
+--- /dev/null
++++ b/node_modules/react-native-fast-image/ios/FastImage.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+@@ -0,0 +1,4 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<Workspace
++   version = "1.0">
++</Workspace>
+diff --git a/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloader.h b/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloader.h
+new file mode 100644
+index 0000000..57cda5e
+--- /dev/null
++++ b/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloader.h
+@@ -0,0 +1,10 @@
++
++#import "FFFastImageSource.h"
++#import <Foundation/Foundation.h>
++#import <SDWebImage/SDWebImagePrefetcher.h>
++
++@interface FFFastImagePreloader : SDWebImagePrefetcher
++
++@property (nonatomic, readonly) NSNumber* id;
++
++@end
+diff --git a/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloader.m b/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloader.m
+new file mode 100644
+index 0000000..085541b
+--- /dev/null
++++ b/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloader.m
+@@ -0,0 +1,16 @@
++#import "FFFastImagePreloader.h"
++#import "FFFastImageSource.h"
++
++static int instanceCounter = 0;
++
++@implementation FFFastImagePreloader
++
++-(instancetype) init {
++    if (self = [super init]) {
++        instanceCounter ++;
++        _id = [NSNumber numberWithInt:instanceCounter];
++    }
++    return self;
++}
++
++@end
+diff --git a/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloaderManager.h b/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloaderManager.h
+new file mode 100644
+index 0000000..e3fa40f
+--- /dev/null
++++ b/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloaderManager.h
+@@ -0,0 +1,10 @@
++#import <React/RCTBridgeModule.h>
++#import <React/RCTEventEmitter.h>
++#import <SDWebImage/SDWebImagePrefetcher.h>
++#import <SDWebImage/SDWebImageDownloader.h>
++#import <SDWebImage/SDWebImageManager.h>
++#import <SDWebImage/SDImageCache.h>
++
++@interface FFFastImagePreloaderManager : RCTEventEmitter <RCTBridgeModule, SDWebImagePrefetcherDelegate>
++
++@end
+diff --git a/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloaderManager.m b/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloaderManager.m
+new file mode 100644
+index 0000000..ba9d453
+--- /dev/null
++++ b/node_modules/react-native-fast-image/ios/FastImage/FFFastImagePreloaderManager.m
+@@ -0,0 +1,90 @@
++#import "FFFastImagePreloaderManager.h"
++#import "FFFastImagePreloader.h"
++#import "FFFastImageSource.h"
++
++@implementation FFFastImagePreloaderManager
++{
++    bool _hasListeners;
++    NSMutableDictionary* _preloaders;
++}
++
++RCT_EXPORT_MODULE(FastImagePreloaderManager);
++
++- (dispatch_queue_t)methodQueue
++{
++    return dispatch_queue_create("com.dylanvann.fastimage.FastImagePreloaderManager", DISPATCH_QUEUE_SERIAL);
++}
++
+++ (BOOL)requiresMainQueueSetup
++{
++    return YES;
++}
++
++-(instancetype) init {
++    if (self = [super init]) {
++        _preloaders = [[NSMutableDictionary alloc] init];
++    }
++    return self;
++}
++
++- (NSArray<NSString *> *)supportedEvents
++{
++    return @[@"fffastimage-progress", @"fffastimage-complete"];
++}
++
++- (void) imagePrefetcher:(nonnull SDWebImagePrefetcher *)imagePrefetcher
++ didFinishWithTotalCount:(NSUInteger)totalCount
++            skippedCount:(NSUInteger)skippedCount
++{
++    NSNumber* id = ((FFFastImagePreloader*) imagePrefetcher).id;
++    [_preloaders removeObjectForKey:id];
++    [self sendEventWithName:@"fffastimage-complete"
++                       body:@{ @"id": id, @"finished": [NSNumber numberWithLong:totalCount], @"skipped": [NSNumber numberWithLong:skippedCount]}
++    ];
++}
++
++- (void) imagePrefetcher:(nonnull SDWebImagePrefetcher *)imagePrefetcher
++          didPrefetchURL:(nullable NSURL *)imageURL
++           finishedCount:(NSUInteger)finishedCount
++              totalCount:(NSUInteger)totalCount
++{
++    NSNumber* id = ((FFFastImagePreloader*) imagePrefetcher).id;
++    BOOL isCached = [self isURLCached:imageURL];
++    [self sendEventWithName:@"fffastimage-progress"
++                       body:@{
++                              @"id": id,
++                              @"finished": [NSNumber numberWithLong:finishedCount],
++                              @"total": [NSNumber numberWithLong:totalCount],
++                              @"url": isCached ? imageURL.absoluteString : [NSNull null]
++                              }];
++}
++
++RCT_EXPORT_METHOD(createPreloader:(RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject) {
++    FFFastImagePreloader* preloader = [[FFFastImagePreloader alloc] init];
++    preloader.delegate = self;
++    _preloaders[preloader.id] = preloader;
++    resolve(preloader.id);
++}
++
++RCT_EXPORT_METHOD(preload:(nonnull NSNumber*)preloaderId sources:(nonnull NSArray<FFFastImageSource *> *)sources) {
++    NSMutableArray *urls = [NSMutableArray arrayWithCapacity:sources.count];
++
++    [sources enumerateObjectsUsingBlock:^(FFFastImageSource * _Nonnull source, NSUInteger idx, BOOL * _Nonnull stop) {
++        [source.headers enumerateKeysAndObjectsUsingBlock:^(NSString *key, NSString* header, BOOL *stop) {
++            [[SDWebImageDownloader sharedDownloader] setValue:header forHTTPHeaderField:key];
++        }];
++        [urls setObject:source.url atIndexedSubscript:idx];
++    }];
++
++    FFFastImagePreloader* preloader = _preloaders[preloaderId];
++    [preloader prefetchURLs:urls];
++}
++
++# pragma mark helpers
++
++- (BOOL) isURLCached:(NSURL *)url {
++    NSString *cacheKey = [[SDWebImageManager sharedManager] cacheKeyForURL:url];
++    return [[SDImageCache sharedImageCache] diskImageDataExistsWithKey:cacheKey];
++}
++
++@end
+diff --git a/node_modules/react-native-fast-image/ios/FastImage/FFFastImageViewManager.m b/node_modules/react-native-fast-image/ios/FastImage/FFFastImageViewManager.m
+index 4cb5220..caab34e 100644
+--- a/node_modules/react-native-fast-image/ios/FastImage/FFFastImageViewManager.m
++++ b/node_modules/react-native-fast-image/ios/FastImage/FFFastImageViewManager.m
+@@ -1,8 +1,6 @@
+ #import "FFFastImageViewManager.h"
+ #import "FFFastImageView.h"
+
+-#import <SDWebImage/SDWebImagePrefetcher.h>
+-
+ @implementation FFFastImageViewManager
+
+ RCT_EXPORT_MODULE(FastImageView)
+@@ -20,19 +18,4 @@ - (FFFastImageView*)view {
+ RCT_EXPORT_VIEW_PROPERTY(onFastImageLoadEnd, RCTDirectEventBlock)
+ RCT_REMAP_VIEW_PROPERTY(tintColor, imageColor, UIColor)
+
+-RCT_EXPORT_METHOD(preload:(nonnull NSArray<FFFastImageSource *> *)sources)
+-{
+-    NSMutableArray *urls = [NSMutableArray arrayWithCapacity:sources.count];
+-
+-    [sources enumerateObjectsUsingBlock:^(FFFastImageSource * _Nonnull source, NSUInteger idx, BOOL * _Nonnull stop) {
+-        [source.headers enumerateKeysAndObjectsUsingBlock:^(NSString *key, NSString* header, BOOL *stop) {
+-            [[SDWebImageDownloader sharedDownloader] setValue:header forHTTPHeaderField:key];
+-        }];
+-        [urls setObject:source.url atIndexedSubscript:idx];
+-    }];
+-
+-    [[SDWebImagePrefetcher sharedImagePrefetcher] prefetchURLs:urls];
+-}
+-
+ @end
+-

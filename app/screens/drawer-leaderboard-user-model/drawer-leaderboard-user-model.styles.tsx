@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     margin: 0,
     backgroundColor: colors.palette.greyF2,
-    // justifyContent: 'flex-end',
+    zIndex: 3,
   } as ViewStyle,
 
   TitleText: {
@@ -36,9 +36,9 @@ export const styles = StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.palette.blue04,
-    height: 60,
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
+    // height: 60,
+    // borderTopLeftRadius: 10,
+    // borderTopRightRadius: 10,
   } as ViewStyle,
 
   LeaderboardValues: {
