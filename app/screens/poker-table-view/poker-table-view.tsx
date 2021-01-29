@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useCallback, useRef } from 'react'
-import { Image, ImageBackground, TouchableOpacity, View } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { useStores } from '@models'
@@ -14,7 +14,7 @@ import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
-import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
+import { CustomImage, CustomImageRef, CustomImageBackground } from '@components'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -46,7 +46,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const tests = useGameTests(table, points, modals)
 
   const deskRef = useRef<CustomImageRef>(null)
-  const backgroundRef = useRef<Image>(null)
+  const backgroundRef = useRef(null)
 
   const handleHandHistory = useCallback(() => {
     store.PokerTables.setShowHandHistory(true)
@@ -273,8 +273,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       deskRef.current.setNativeProps({ source: tableDesks[backgroundType] })
 
       // Updating Background image
-      const key = Device.isIOS ? 'src' : 'source'
-      backgroundRef.current.setNativeProps({ [key]: tableBackgrounds[backgroundType] })
+      backgroundRef.current.setNativeProps({ source: tableBackgrounds[backgroundType] })
 
       // Updating table and deal cards front and back
       blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)
@@ -289,7 +288,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [store.PokerTables.isShowHandStrengthSelected])
 
   return (
-    <ImageBackground
+    <CustomImageBackground
       imageRef={(ref) => { backgroundRef.current = ref }}
       source={tableBackgrounds['classic']}
       style={styles.Container}
@@ -312,7 +311,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         {tests.renderButtons()}
       </View>
       {modals.renderModals()}
-    </ImageBackground>
+    </CustomImageBackground>
   )
 
 })

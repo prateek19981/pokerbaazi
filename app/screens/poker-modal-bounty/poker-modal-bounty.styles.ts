@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     height: 239,
     width: 316,
-    top: '-32%',
+    top: '-40%',
   } as ImageStyle,
 
   TitleCardText: {

@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef } from 'react'
-import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
+import { Image, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-theme.styles'
 import { IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
@@ -64,7 +64,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
   const selectedCardIndex = useRef(-1)
   const selectedCardBackIndex = useRef(-1)
 
-  const setThemeImage = useRef((ref: MutableRefObject<CustomImageRef|ImageBackground>, themelist, themeIndex: number) => {
+  const setThemeImage = useRef((ref: MutableRefObject<CustomImageRef>, themelist, themeIndex: number) => {
     if (!ref.current) return
 
     ref.current.setNativeProps({ source: tabImages[themelist[themeIndex].key] })
