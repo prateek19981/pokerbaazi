@@ -42,6 +42,10 @@ export function Snackbar(props: ToastProps) {
       showHeader={false}
       enableSwipe={true}
       onModalHide={() => props.remove}
+      onBackdropPress={() => {
+        removeRef.current()
+      }}
+      modalStyle={styles.ModalStyle}
       animationDuration={150}
     >
       <View style={[styles.Container, { backgroundColor: SnackbarStatusColor[props.status] }]}>
