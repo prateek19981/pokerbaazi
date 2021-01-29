@@ -114,5 +114,7 @@
 	<string>pokerneo.test-app.link</string>
 	<key>branch_key</key>
 	<string>key_test_ijV7eqsCPzueAq5pPgja3jmaBFo6Dmm2</string>
+  <key>MODE</key>
+  <string>$(MODE)</string>
 </dict>
 </plist>
