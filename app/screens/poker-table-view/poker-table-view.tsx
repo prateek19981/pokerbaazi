@@ -145,9 +145,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
 
       if (
-        !table.isReady ||
+        (!table.isReady ||
         (table.isEventQueueEnabled &&
-        (!table.isActive || !table.blocksVisible || store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress))
+        (!table.isActive || !table.blocksVisible || store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress) &&
+          params.timestamp))
       ) {
         // console.log(`RoomId: ${table.roomId} - ${event} - QUEUE`, table.isReady, table.isActive)
         table.eventQueueManager.addEventToQueue(event, params)

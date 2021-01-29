@@ -9,6 +9,7 @@ function processReBuyChips(this: TableConnector, response: any) {
   if (session.USER_ID === this.parseInt(source.userId)) {
     const gameState: any = {
       reBuyMessage: source.message,
+      timestamp: null
     }
 
     if (source.message) {
@@ -26,7 +27,7 @@ async function reBuyChips(this: TableConnector) {
     'RebuyRequest', {
       roomId: this.roomId,
       gameType: this.gameType,
-      sessionId: session.SESSION_ID,
+      sessionId: session.SESSION_ID
     },
   )
 

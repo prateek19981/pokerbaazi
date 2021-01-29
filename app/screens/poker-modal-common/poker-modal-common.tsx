@@ -14,6 +14,11 @@ interface PokerModalCommonComponentProps {
   table?: PokerTableView
 }
 
+enum MESSAGE_ID {
+  IP_BLOCK = 298,
+  NO_BALANCE = 299
+
+}
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
   const { state, table, tableIndex } = props
 
@@ -29,9 +34,6 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
 
   const hide = useRef(() => {
     commmonModalRef.current.hide()
-    // if (messageId.current === 299) {
-    //   state.setState({ showTableNoBalanceMessage: false })
-    // }
     messageId.current = null
   }).current
 
@@ -51,7 +53,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   }).current
 
   const setData = useRef((data) => {
-    if (data.id === 299) {
+    if (data.id === MESSAGE_ID.NO_BALANCE) {
       data = {
         buttons: [
           { label: 'Top-up', handler: topUpAction },
@@ -60,7 +62,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         ],
         description: data.message,
         header: 'Rebuy',
-        id: 299
+        id: MESSAGE_ID.NO_BALANCE
       }
     } else {
       data = {

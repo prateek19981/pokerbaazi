@@ -17,7 +17,7 @@ function processReBuyAvailability(this: TableConnector, response: any) {
   }
 
   // gameState.showRebuy = true
-  // gameState.timestamp = source.timestamp
+  gameState.timestamp = null
 
   // this.fireDataEvent('table-check-rebuy-availability', gameState)
 

@@ -161,6 +161,8 @@ function getTurnInfo(this: TableConnector, response: any) {
     } else {
       result.raise = null
     }
+
+    result.timestamp = null
     return result
 
   }
@@ -189,8 +191,9 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
     const fold = this.parseBool(timerResponse.showList.fold)
     const roundMaxBet = this.parseFloat(timerResponse.roundMaxBet)
     const advancedBetDetails = this.parseFloat(timerResponse.showList.advancedBetDetails[this.parseString(response.loggedInUserId)])
+    const timestamp = null
 
-    return { roundMaxBet, call, fold, advancedBetDetails, seatId }
+    return { roundMaxBet, call, fold, advancedBetDetails, seatId, timestamp }
   }
 
   return null
@@ -215,7 +218,7 @@ function getSpinnerInfo(this: TableConnector, response: any) {
 
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gamePostBlind: false, showPostBlindCheckbox: false }
+  const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: null }
 
   if (this.parseBool(source.autoPostBB) || this.parseInt(source.autoPostBB) === 0) {
     if (source.spectators && source.spectators.details) {
@@ -248,6 +251,7 @@ function getWaitingListInfo(this: TableConnector, response: any) {
     userPosition: null,
     showCheckbox: false,
     joined: false,
+    timestamp: null
   }
   if (source.waitingList) {
     result.usersCount = source.waitingListUserId.length
@@ -320,6 +324,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
   const gameTableMessagesDetails: any = { }
   const gameTourneyWinnerDetails: any = { }
+  const timestamp = null
 
   if (this.parseInt(source.messageId) > 0 && this.isTourney && this.parseInt(source.messageId) !== 301) {
 
@@ -449,7 +454,8 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
     showTourneyWinner,
     tourneyBreakTimer,
     gameTableMessagesDetails,
-    gameTourneyWinnerDetails
+    gameTourneyWinnerDetails,
+    timestamp
   }
 
 }
@@ -539,6 +545,8 @@ function processInitDetails(this: TableConnector, response: any) {
 
   const gameState: any = { }
   const dealerState: any = { }
+  const showUserCards: any = { }
+  const hideMessageState: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const gamePots = getSplitPotsInfo.call(this, response)
@@ -548,18 +556,12 @@ function processInitDetails(this: TableConnector, response: any) {
   const gameChips = getGameChipsInfo.call(this, response)
   const flopState = getFlopStateInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
-  // const sitOutOptions = getSitOutInfo.call(this, response)
   const waitingListDetails = getWaitingListInfo.call(this, response)
 
   const {
     isFolded,
     isSitOut
   } = getUserStateInfo.call(this, response)
-
-  // const {
-  //   gamePostBlind,
-  //   showPostBlindCheckbox
-  // } = getPostBlindInfo.call(this, response)
 
   const postBlinds = getPostBlindInfo.call(this, response)
 
@@ -609,6 +611,10 @@ function processInitDetails(this: TableConnector, response: any) {
   const tourneyMessage = getTourneyMessageInfo.call(this, response)
 
   const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
+  const reJoinState = {
+    isAutoSitout,
+    timestamp: null
+  }
 
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
@@ -647,10 +653,10 @@ function processInitDetails(this: TableConnector, response: any) {
   // gameState.userTurnOptions = userTurnOptions
   // gameState.userAdvanceTurnOptions = userAdvanceTurnOptions
 
-  gameState.showTableMessages = showTableMessages
+  // gameState.showTableMessages = showTableMessages
   // gameState.tourneyBreakTimer = tourneyBreakTimer
   // gameState.showTourneyBreak = showTourneyBreak
-  gameState.gameTableMessagesDetails = gameTableMessagesDetails
+  // gameState.gameTableMessagesDetails = gameTableMessagesDetails
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
   gameState.gameReBuyAllowed = gameReBuyAllowed
@@ -667,6 +673,11 @@ function processInitDetails(this: TableConnector, response: any) {
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
+
+  showUserCards.userCards = userCards
+  showUserCards.timestamp = null
+
+  hideMessageState.timestamp = null
 
   this.fireDataEvent('table-init', gameState)
 
@@ -687,14 +698,14 @@ function processInitDetails(this: TableConnector, response: any) {
   if (userTurnOptions) {
     this.fireAnimationEvent('table-player-action-show', userTurnOptions)
   } else {
-    this.fireAnimationEvent('table-player-action-hide', userTurnOptions)
+    this.fireAnimationEvent('table-player-action-hide', hideMessageState)
   }
 
   // Show/Hide advance action
   if (userInGame && !isFolded && !isSitOut && userAdvanceTurnOptions) {
     this.fireAnimationEvent('table-player-advance-action-show', userAdvanceTurnOptions)
   } else {
-    this.fireAnimationEvent('table-player-advance-action-hide', userAdvanceTurnOptions)
+    this.fireAnimationEvent('table-player-advance-action-hide', hideMessageState)
   }
 
   // Show/Hide tourney message
@@ -706,9 +717,9 @@ function processInitDetails(this: TableConnector, response: any) {
 
   // Show/Hide tourney timer
   if (tourneyMessage.showTourneyBreak) {
-    this.fireAnimationEvent('table-tourney-break-show', tourneyMessage.gameTableMessagesDetails)
+    this.fireAnimationEvent('table-tourney-break-show', tourneyMessage)
   } else {
-    this.fireAnimationEvent('table-tourney-break-hide', null)
+    this.fireAnimationEvent('table-tourney-break-hide', hideMessageState)
   }
 
   // Set tourney timer
@@ -720,54 +731,47 @@ function processInitDetails(this: TableConnector, response: any) {
   if (tourneyMessage.showTourneyWinner) {
     this.fireAnimationEvent('table-tourney-winner-show', tourneyMessage)
   }
-  // else {
-  //   this.fireAnimationEvent('table-tourney-winner-hide', tourneyMessage)
-  // }
-
-  // Show/Hide rebuy
-  // if (reBuy) this.fireAnimationEvent('table-rebuy-show', reBuy)
-  // else this.fireAnimationEvent('table-rebuy-hide', reBuy)
 
   // Show/Hide addOn button
   if (gameAddOn) {
-    this.fireAnimationEvent('table-add-on-action-show', gameAddOn)
+    this.fireAnimationEvent('table-add-on-action-show', hideMessageState)
   } else {
-    this.fireAnimationEvent('table-add-on-action-hide', gameAddOn)
+    this.fireAnimationEvent('table-add-on-action-hide', hideMessageState)
   }
 
   // Show/Hide rejoin
   const showReJoin = isSitOut && userSeated
 
   if (showReJoin) {
-    this.fireAnimationEvent('table-rejoin-show', isAutoSitout)
+    this.fireAnimationEvent('table-rejoin-show', reJoinState)
   } else {
-    this.fireAnimationEvent('table-rejoin-hide', null)
+    this.fireAnimationEvent('table-rejoin-hide', hideMessageState)
   }
 
   // Show/Hide post blinds
   if (userSeated && !userInGame && userSeats.seats.length > 2 && postBlinds.showPostBlindCheckbox && !this.isTourney) {
     this.fireAnimationEvent('table-post-blinds-show', postBlinds)
   } else {
-    this.fireAnimationEvent('table-post-blinds-hide', postBlinds)
+    this.fireAnimationEvent('table-post-blinds-hide', hideMessageState)
   }
 
   // Show/Hide waiting list
   if (!userSeated && waitingListDetails.showCheckbox && !this.isTourney) {
     this.fireAnimationEvent('table-waiting-list-show', waitingListDetails)
   } else {
-    this.fireAnimationEvent('table-waiting-list-hide', waitingListDetails)
+    this.fireAnimationEvent('table-waiting-list-hide', hideMessageState)
   }
 
   if (gameState.userInGame && gameState.userSeated && userCards?.length) {
-    this.fireAnimationEvent('table-player-tab-cards-show', userCards)
+    this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
   } else {
-    this.fireAnimationEvent('table-player-tab-cards-hide', null)
+    this.fireAnimationEvent('table-player-tab-cards-hide', hideMessageState)
   }
 
   if (userInGame && (turnSeatId === gameState.userSeatId)) {
-    this.fireAnimationEvent('table-player-tab-indicator-show', null)
+    this.fireAnimationEvent('table-player-tab-indicator-show', hideMessageState)
   } else {
-    this.fireAnimationEvent('table-player-tab-indicator-hide', null)
+    this.fireAnimationEvent('table-player-tab-indicator-hide', hideMessageState)
   }
 
 }

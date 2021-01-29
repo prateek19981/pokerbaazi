@@ -2,7 +2,7 @@ import { TableConnector } from '@services'
 
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gamePostBlind: false, showPostBlindCheckbox: false }
+  const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: null }
 
   if (this.parseBool(source.autoPostBB) && !this.parseBool(source.autoPostBBButtonClicked)) {
     result.gamePostBlind = false
@@ -33,16 +33,16 @@ function processUserSitAction(this: TableConnector, response: any) {
   // gameState.gamePostBlind = gamePostBlind
   // gameState.showPostBlindCheckbox = showPostBlindCheckbox
 
+  gameState.timestamp = null
+
   if (this.parseInt(source.userId) === session.USER_ID) {
     gameState.isSitOut = true
     gameState.userInGame = this.isTourney
     gameState.isAutoSitout = this.parseBool(source.autoBurstSitOut)
 
     // Show/Hide rejoin
-    this.fireAnimationEvent('table-rejoin-show', gameState.isAutoSitout)
+    this.fireAnimationEvent('table-rejoin-show', gameState)
   }
-
-  gameState.timestamp = null
 
   this.fireDataEvent('table-state-update', gameState)
 

@@ -4,6 +4,7 @@ function processAutoAddOn(this: TableConnector, response: any) {
   const source = response.classObj
 
   const gameState: any = { }
+  const addOnState: any = { }
 
   const gameAddOn = this.parseBool(source.addonButtonShow)
 
@@ -13,13 +14,15 @@ function processAutoAddOn(this: TableConnector, response: any) {
   gameState.gameAutoDoubleReBuyAllowed = false
   gameState.gameAutoAddOnAllowed = false
 
+  addOnState.timestamp = null
+
   this.fireDataEvent('table-show-add-on', gameState)
 
   // Show/Hide addOn button
   if (gameAddOn) {
-    this.fireAnimationEvent('table-add-on-action-show', null)
+    this.fireAnimationEvent('table-add-on-action-show', addOnState)
   } else {
-    this.fireAnimationEvent('table-add-on-action-hide', null)
+    this.fireAnimationEvent('table-add-on-action-hide', addOnState)
   }
 
 }

@@ -1,11 +1,5 @@
 import { TableConnector } from '../../connector'
 
-// function extractInfo (this: TableConnector, response: any) {
-//   const source = response.classObj
-//
-//   return { runItTwice: source.rit }
-// }
-
 async function setRunItTwice(this: TableConnector, runItTwice) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()

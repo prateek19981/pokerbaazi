@@ -5,6 +5,7 @@ const AUTO_HIDE_MESSAGE_TIME = 3000
 function processTourneyMessage(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
+  const hideMessageState: any = { }
 
   const message = this.parseString(source.message)
   const messageId = this.parseInt(source.messageId)
@@ -16,6 +17,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
   }
 
   gameState.timestamp = null
+  hideMessageState.timestamp = null
 
   if (messageId === 301) {
 
@@ -25,8 +27,8 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
     gameState.showTableMessages = false
     gameState.showTourneyBreak = true
-    gameState.gameTableMessagesDetails.hideMessage = false
     gameState.tourneyBreakTimer = (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null
+    gameState.gameTableMessagesDetails.hideMessage = false
     gameState.gameTableMessagesDetails.isAddOn = this.parseString(source.message).includes('add-on') // FIXME: Add required param here once its added at BE.
 
     // this.fireDataEvent('table-show-break', gameState)
@@ -150,19 +152,19 @@ function processTourneyMessage(this: TableConnector, response: any) {
   if (gameState.showTableMessages) {
     this.fireAnimationEvent('table-tourney-message-show', gameState)
   } else {
-    this.fireAnimationEvent('table-tourney-message-hide', null)
+    this.fireAnimationEvent('table-tourney-message-hide', hideMessageState)
   }
 
   // Show/Hide tourney timer
   if (gameState.showTourneyBreak) {
-    this.fireAnimationEvent('table-tourney-break-show', gameState.gameTableMessagesDetails)
+    this.fireAnimationEvent('table-tourney-break-show', gameState)
 
     // Set tourney timer
     if (gameState.tourneyBreakTimer) {
       this.fireAnimationEvent('table-tourney-break-timer-set', gameState)
     }
   } else {
-    this.fireAnimationEvent('table-tourney-break-hide', null)
+    this.fireAnimationEvent('table-tourney-break-hide', hideMessageState)
   }
 
   // Show tourney winner

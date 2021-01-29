@@ -10,9 +10,6 @@ function processTopUpDetails(this: TableConnector, response: any) {
     result.topUpMessage = 'Topup pending!'
     result.timestamp = null
 
-    // Data Event
-    // this.fireDataEvent('table-top-up-show-status', result)
-
     // Animation Event
     this.fireAnimationEvent('table-top-up-show-status', result)
   }
@@ -35,9 +32,6 @@ function processAutoTopUpDetails(this: TableConnector, response: any) {
     gameState.balance = this.parseFloat(source.currentTableAmount)
     gameState.isTopUpPending = false
     gameState.timestamp = null
-
-    // Data Event
-    // this.fireDataEvent('table-top-up', gameState)
 
     // Animation Events
     if (this.parseBool(source.topupLoad) && this.parseInt(source.tableIndex) >= 0) {
