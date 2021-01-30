@@ -9,6 +9,8 @@ import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const chips = images['image_chips']
 
+const ITEM_HEIGHT = 40
+
 export const TableList: Component<TableListProps> = memo((props) => {
   const { tableList, onTablePress } = props
 
@@ -61,6 +63,10 @@ export const TableList: Component<TableListProps> = memo((props) => {
     )
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <FlatList
       data={tableList}
@@ -71,6 +77,7 @@ export const TableList: Component<TableListProps> = memo((props) => {
       stickyHeaderIndices={[0]}
       initialNumToRender={8}
       style={styles.ListContainer}
+      getItemLayout={getItemLayout}
     />
   )
 }

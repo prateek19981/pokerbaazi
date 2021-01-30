@@ -23,6 +23,7 @@ import AsyncStorage from '@react-native-community/async-storage'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
 export interface LobbyWinners {}
+const ITEM_HEIGHT = 274
 
 const ScreenId = 'LobbyWinners'
 
@@ -145,6 +146,10 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
     )
   }, [])
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -161,6 +166,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
             <FlatList
               data={winnersList}
               ref={scrollViewRef}
+              getItemLayout={getItemLayout}
               renderItem={tourneyWinners}
               keyExtractor={(item, index) => String(index)}
               onRefresh={onRefresh}

@@ -34,7 +34,7 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
 
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gamePostBlind: false, showPostBlindCheckbox: true }
+  const result = { gamePostBlind: false, showPostBlindCheckbox: true, timestamp: null }
 
   // if (!source.playAllowed) {
   //   result.showPostBlindCheckbox = true
@@ -75,7 +75,7 @@ function processUserJoinGame(this: TableConnector, response: any) {
     if (postBlinds.showPostBlindCheckbox && !this.isTourney) {
       this.fireAnimationEvent('table-post-blinds-show', postBlinds)
     } else {
-      this.fireAnimationEvent('table-post-blinds-hide', null)
+      this.fireAnimationEvent('table-post-blinds-hide', postBlinds)
     }
 
   }

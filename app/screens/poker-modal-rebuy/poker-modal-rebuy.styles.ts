@@ -16,6 +16,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
     lineHeight: 21,
+    padding: 0,
   },
 
   BalanceView: {
@@ -58,6 +59,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
+    height: '100%',
     marginTop: 13,
   },
 
@@ -93,7 +95,8 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    lineHeight: 19,
+    height: 19,
+    padding: 0,
   },
 
   TopUpContainer: {

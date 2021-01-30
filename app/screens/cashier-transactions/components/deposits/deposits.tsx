@@ -15,6 +15,8 @@ import { GAME_TYPES } from '../../../drawer-hand-history/constants'
 
 const ScreenID = 'DepositsMyTransaction'
 
+const ITEM_HEIGHT = 103
+
 export interface DepositsScreenProps {}
 
 export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(props => {
@@ -100,6 +102,10 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
     }
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       {/* <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']} transactionTypeData={transactionTypeData}/> */}
@@ -116,6 +122,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
         renderItem={renderItem}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.7}
+        getItemLayout={getItemLayout}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
         ListEmptyComponent={!isWalletTransactionLoading ? (

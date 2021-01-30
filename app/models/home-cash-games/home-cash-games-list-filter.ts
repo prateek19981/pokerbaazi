@@ -1,4 +1,5 @@
 import { types } from 'mobx-state-tree'
+import { GameListType } from '../constants'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
 
@@ -102,7 +103,7 @@ export const HomeCashGamesListFilterModel = types
     filter: (list = []) => {
       return list.filter(item => {
         let isAllowed = self.getGameListTypeResult(item)
-        if (self.listType !== 'practiceGame') {
+        if (self.listType !== GameListType.practiceGame) {
           if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
           if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
         }

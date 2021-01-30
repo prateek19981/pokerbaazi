@@ -429,9 +429,9 @@ export const images = {
   'image_thug_life': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/thug-life.png')),
   'image_thumbs_up': getSource(require('../screens/poker-modal-player-details/assets/emoji-images/thumbs-up.png')),
   'image_buy_in_icon': getSource(require('../screens/drawer-my-tickets-details/components/list-item/assets/buy-in-icon.png')),
-  'image_cash_games_blinds_icon': getSource(require('../components/game-list-item/assets/cash-games-blinds-icon.png')),
+  'image_cash_games_blinds_icon': getSource(require('../screens/home-cash-games/components/game-list-item/assets/cash-games-blinds-icon.png')),
   // 'image_cash_games_buy_in_icon': getSource(require('../components/game-list-item/assets/cash-games-buy-in-icon'.png )),
-  'image_cash_games_players_icon': getSource(require('../components/game-list-item/assets/cash-games-players-icon.png')),
+  'image_cash_games_players_icon': getSource(require('../screens/home-cash-games/components//game-list-item/assets/cash-games-players-icon.png')),
   // image_cash_games_blinds_icon': getSource(require('../screens/home-open-face/components/list-item/assets/cash-games-blinds-icon'.png )),
   // image_cash-games_buy_in_icon': getSource(require('../screens/home-open-face/components/list-item/assets/cash-games-buy-in-icon'.png )),
   // image_cash_games_players_icon': getSource(require('../screens/home-open-face/components/list-item/assets/cash-games-players-icon'.png )),
@@ -476,10 +476,6 @@ export const images = {
 
 export const initImages = () => {
 
-  // IMPORTANT! Need to fix. Likely, a patch will work.
-  // 1. This doesn't work on Android (works on iOS)
-  // 2. This doesn't return a promise (and has no callback)
-  // See https://github.com/DylanVann/react-native-fast-image/issues/657
   return new Promise((resolve, reject) => {
     FastImage.preload(Object.values(images),
       (urls, loaded, total) => { }, // onProgress

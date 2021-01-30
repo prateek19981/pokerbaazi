@@ -20,7 +20,8 @@ function getTurnInfo(this: TableConnector, response: any) {
       callAmount: null,
       fold: false,
       check: false,
-      raise: { }
+      raise: { },
+      timestamp: null
     }
 
     const actionList = source.showList
@@ -33,8 +34,10 @@ function getTurnInfo(this: TableConnector, response: any) {
     } else {
       result.raise = null
     }
+
     return result
   }
+
   return null
 }
 
@@ -65,8 +68,9 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
     const seatId = this.parseInt(source.tableIndex)
     const roundMaxBet = this.parseFloat(source.roundMaxBet)
     const advanceBet = this.parseFloat(source.showList.advancedBetDetails[this.parseString(source.loggedInUserId)])
+    const timestamp = null
 
-    return { roundMaxBet, advanceBet, seatId }
+    return { roundMaxBet, advanceBet, seatId, timestamp }
   }
 
   return null
@@ -117,8 +121,10 @@ function getFoldedStatus(this: TableConnector, response: any) {
 function processTimeRemainDetails(this: TableConnector, response: any) {
 
   const source = response.classObj
+  const hideState = { timestamp: null }
 
-  // Exception: This is the exception where we have a condititon to limit number of responses from the server.
+  // Exception: This is the exception where we have a condition to limit number of TimeRemainResponse from the server.
+
   if (this.parseInt(source.totalTimerValue) === this.parseInt(source.timeCounter)) {
     const gameState: any = { }
     const isCurrentUserTurn = this.parseInt(source.userId) === this.parseInt(source.loggedInUserId)
@@ -132,7 +138,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
 
     if (userStatus.status === 'none' && this.parseBool(source.playing)) {
       gameState.turnSeatId = this.parseInt(source.tableIndex)
-      // gameState.timestamp = null
+      gameState.timestamp = null
 
       // Data event
       this.fireDataEvent('table-user-turn-remaining-time', gameState)
@@ -140,11 +146,11 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
       // Animation events
       // Show/Hide user actions
       if (userTurnOptions) {
-        this.fireAnimationEvent('table-player-tab-indicator-show', null)
         this.fireAnimationEvent('table-player-action-show', userTurnOptions)
+        this.fireAnimationEvent('table-player-tab-indicator-show', hideState)
       } else {
-        this.fireAnimationEvent('table-player-tab-indicator-hide', null)
-        this.fireAnimationEvent('table-player-action-hide', userTurnOptions)
+        this.fireAnimationEvent('table-player-action-hide', hideState)
+        this.fireAnimationEvent('table-player-tab-indicator-hide', hideState)
       }
     }
 
@@ -160,7 +166,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     if (userAdvanceTurnOptions) {
       this.fireAnimationEvent('table-player-advance-action-show', userAdvanceTurnOptions)
     } else {
-      this.fireAnimationEvent('table-player-advance-action-hide', userAdvanceTurnOptions)
+      this.fireAnimationEvent('table-player-advance-action-hide', hideState)
     }
 
   }

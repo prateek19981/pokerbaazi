@@ -11,6 +11,8 @@ import { useCallback, useEffect } from 'react'
 
 const ScreenID = 'Cashier.LockedAmount'
 
+const ITEM_HEIGHT = 221
+
 export interface LockedAmountDetailProps {}
 
 export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps> = observer(props => {
@@ -71,6 +73,10 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
     )
   }, [])
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <SafeAreaView style={styles.SafeAreaContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Locked Amount Details'} showBackButton={true} />
@@ -90,6 +96,7 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
                 data={data}
                 renderItem={renderItem}
                 onEndReached={() => {}}
+                getItemLayout={getItemLayout}
               />
             )}
           </>

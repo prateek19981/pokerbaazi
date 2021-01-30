@@ -5,7 +5,7 @@ import { Tooltip } from 'react-native-elements'
 import { translate } from '../../i18n/translate'
 import { observer } from 'mobx-react-lite'
 import { IconHeader, InternetError } from '@components'
-import { GameList } from '../../components/game-list/game-list'
+import { GameList } from './components/game-list/game-list'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -13,10 +13,13 @@ import { useNavigation } from '@react-navigation/native'
 import { FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
+import { GameListType } from '../../models/constants'
 
 const buttonActiveOpacity = 0.6
 
-export interface HomeCashGamesProps { }
+export interface HomeCashGamesProps {
+  route: any
+}
 
 const customProps = {
   title: 'Cash Games',
@@ -49,7 +52,7 @@ const dropDownData = [
     title: 'How to play tournaments',
     IconName: 'leader-boards',
     navigateTo: ''
-  },
+  }
 ]
 
 export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((props) => {
@@ -58,6 +61,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const tooltipRef = useRef(null)
 
   const { isLoading, filteredList, fetch, subscribe, clearList, isTimeout, filterDetails } = store.HomeCashGamesGroups
+
+  const gameListType = props?.route?.params?.gameListType
+  const isCashGames = gameListType === GameListType.cashGame
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)
@@ -83,7 +89,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const onRefresh = useRef(async () => {
     try {
       setRefreshing(true)
-      await fetch('cashGame')
+      await fetch(gameListType)
     } finally {
       setRefreshing(false)
     }
@@ -103,7 +109,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
-      self.unsubscribe = await subscribe('cashGame')
+      self.unsubscribe = await subscribe(gameListType)
 
       // fix: transition animation
       timer.current = setTimeout(() => {
@@ -160,12 +166,16 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        rightComponent={getRightComponent()}
-        title={customProps.title}
-        showTitleDropDown
-      />
-      <FilterButtons filterDetails={filterDetails}/>
+      {isCashGames
+        ? <>
+          <ScreenHeader
+            rightComponent={getRightComponent()}
+            title={customProps.title}
+            showTitleDropDown
+          />
+          <FilterButtons filterDetails={filterDetails} />
+        </>
+        : null}
       <View style={styles.ListContainer}>
         {
           isTimeout

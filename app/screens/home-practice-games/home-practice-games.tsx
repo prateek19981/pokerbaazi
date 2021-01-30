@@ -6,10 +6,12 @@ import { translate } from '../../i18n/translate'
 import { IconHeader, InternetError } from '../../components'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
-import { FreerollsGamesList, FreerollsTourneyList, Tabs } from './components'
+import { FreerollsTourneyList, Tabs } from './components'
 import { styles } from './home-practice-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { HomeCashGames as FreerollsGamesList } from '../home-cash-games/home-cash-games'
+import { GameListType } from '../../models/constants'
 
 const buttonActiveOpacity = 0.6
 
@@ -130,7 +132,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
             {props => (<FreerollsTourneyList {...props}/>)}
           </Tab.Screen>
 
-          <Tab.Screen name={'TAB2'}>
+          <Tab.Screen name={'TAB2'} initialParams={{ gameListType: GameListType.practiceGame }}>
             {props => (<FreerollsGamesList {...props} />)}
           </Tab.Screen>
 

@@ -5,22 +5,21 @@ function processWaitingList(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
-  // const gameState: any = { }
   const waitingListDetails: any = { }
 
   waitingListDetails.usersCount = source.waitingListUserId.length
   waitingListDetails.userPosition = source.waitingListUserId.findIndex(userId => session.USER_ID === this.parseInt(userId))
   waitingListDetails.showCheckbox = this.parseBool(source.waitingListButton)
   waitingListDetails.joined = waitingListDetails.userPosition >= 0
+  waitingListDetails.timestamp = null
 
-  // gameState.waitingListDetails = waitingListDetails
-  // gameState.timestamp = source.timestamp
-
-  // this.fireDataEvent('table-state-update', gameState)
-
+  // Animation event
   // Show/Hide waiting list
-  if (waitingListDetails.showCheckbox) this.fireAnimationEvent('table-waiting-list-show', waitingListDetails)
-  else this.fireAnimationEvent('table-waiting-list-hide', waitingListDetails)
+  if (waitingListDetails.showCheckbox) {
+    this.fireAnimationEvent('table-waiting-list-show', waitingListDetails)
+  } else {
+    this.fireAnimationEvent('table-waiting-list-hide', waitingListDetails)
+  }
 
 }
 

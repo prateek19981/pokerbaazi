@@ -10,6 +10,8 @@ import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const gamesChipIcon = images['image_games_chip']
 
+const ITEM_HEIGHT = 59
+
 export interface EntriesScreenProps {
   tourneyInfo: any
 }
@@ -89,10 +91,15 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
     </View>
   )
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       <FlatList
         data={playerEntriesList.slice()}
+        getItemLayout={getItemLayout}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}
         keyExtractor={(item, index) => String((item.userName || '') + index)}

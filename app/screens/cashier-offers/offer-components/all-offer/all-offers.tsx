@@ -20,6 +20,8 @@ const customProps = {
   dropDownWidth: 140,
 }
 
+const ITEM_HEIGHT = 124
+
 export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
@@ -143,6 +145,10 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
     )
   }, [appliedDepositCode])
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container} >
       {isPromoCodesLoading && !refreshing ? (
@@ -156,6 +162,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
           renderItem={({ item, index }) => renderItem(item, index)}
           keyExtractor={(item, index) => String(index)}
           contentContainerStyle={styles.FlatListContentContainer}
+          getItemLayout={getItemLayout}
           ListEmptyComponent={
             <View style={styles.EmptyList}>
               <Text style={styles.TextCaption}>There is no tables</Text>

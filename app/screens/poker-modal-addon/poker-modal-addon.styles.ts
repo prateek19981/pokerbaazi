@@ -58,7 +58,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   TopUpButtonContainer: {
-    marginBottom: 51,
     alignItems: 'center',
   },
   TopUpButtonText: {
@@ -71,12 +70,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     marginVertical: 7,
+    padding: 0,
   },
   TopUpContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginVertical: 50,
+    marginVertical: 45,
   },
   Container: {
     height: 333,

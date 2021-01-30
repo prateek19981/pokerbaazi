@@ -9,6 +9,7 @@ import { initialListSwitchItems, initialPostFlops, initialPreFlops } from '../..
 interface PokerModalSettingsProps {
   tableSettings
 }
+const ITEM_HEIGHT = 44
 
 export const PokerModalSettingsComponent = memo(
   forwardRef((props: PokerModalSettingsProps, ref) => {
@@ -149,6 +150,10 @@ export const PokerModalSettingsComponent = memo(
       )
     }
 
+    const getItemLayout = (data, index) => {
+      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+    }
+
     return (
       <SwipeModal
         ref={settingsRef}
@@ -176,6 +181,7 @@ export const PokerModalSettingsComponent = memo(
               data={settingOptions}
               scrollEnabled={false}
               renderItem={renderListItem}
+              getItemLayout={getItemLayout}
             />
 
             <Text style={styles.SepratorText}>Customised Raise Actions</Text>

@@ -1,11 +1,10 @@
 import React, { memo } from 'react'
 import { Text, View } from 'react-native'
-import { CardView } from '@components'
+import { CardView, CustomImage } from '@components'
 import { styles } from './game-list-item.styles'
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { CustomImage } from '../custom-image/custom-image'
 
 const blindsIcon = images['image_cash_games_blinds_icon']
 const playersIcon = images['image_cash_games_players_icon']

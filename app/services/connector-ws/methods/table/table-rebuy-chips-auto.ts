@@ -16,7 +16,7 @@ function processReBuyAutoResponse (this: TableConnector, response: any) {
   if (session.USER_ID === this.parseInt(source.userId)) {
     const gameState = {
       reBuyMessage: source.message,
-      timestamp: source.timestamp
+      timestamp: null
     }
 
     if (source.message) {

@@ -55,6 +55,10 @@ const CancelButton = (props) => {
   )
 }
 
+const CHAT_OPTION_ITEM_HEIGHT = 50
+
+const ITEM_HEIGHT = 64
+
 export const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatProps, ref) => {
     const { onModalHide, onSendPress, chatHistory } = props
@@ -175,6 +179,14 @@ export const PokerModalChatComponent = memo(
       inputText.current = text
     }
 
+    const getChatOptionItemLayout = (data, index) => {
+      return { length: CHAT_OPTION_ITEM_HEIGHT, offset: CHAT_OPTION_ITEM_HEIGHT * index, index }
+    }
+
+    const getItemLayout = (data, index) => {
+      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+    }
+
     const chatOptionsList = [
       { id: 1, label: 'Mute spectator chat', onPress: closeOptionSheet, },
       { id: 2, label: 'Hide chat bubbles', onPress: closeOptionSheet, },
@@ -231,6 +243,7 @@ export const PokerModalChatComponent = memo(
             style={styles.FlatList}
             data={chatHistory || []}
             renderItem={renderItem}
+            getItemLayout={getItemLayout}
             onContentSizeChange={chatScrollToEnd}
             onLayout={chatScrollToEnd}
             keyExtractor={(item, index) => item.username + index}
@@ -279,6 +292,7 @@ export const PokerModalChatComponent = memo(
               scrollEnabled={false}
               keyExtractor={item => item.label}
               renderItem={chatPhrasesItems}
+              getItemLayout={getChatOptionItemLayout}
               ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
               ListFooterComponent={() => <CancelButton onCancel={closeActionSheet} />}
               style={styles.ChatPhrasesFooter}
@@ -297,6 +311,7 @@ export const PokerModalChatComponent = memo(
               scrollEnabled={false}
               keyExtractor={item => item.label}
               renderItem={chatOptions}
+              getItemLayout={getChatOptionItemLayout}
               ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
               ListFooterComponent={() => <CancelButton onCancel={closeOptionSheet} />}
               style={styles.ChatPhrasesFooter}

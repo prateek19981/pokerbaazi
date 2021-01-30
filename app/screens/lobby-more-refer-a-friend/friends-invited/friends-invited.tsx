@@ -30,6 +30,8 @@ import { CustomImage } from '../../../components/custom-image/custom-image'
 
 const Rakeback = images['image_total_winnings']
 
+const ITEM_HEIGHT = 75
+
 const Tab = createMaterialTopTabNavigator()
 
 export interface FriendsInvitedProps {
@@ -167,6 +169,10 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
     )
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
 
     <View
@@ -175,6 +181,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
       {!isreferralListLoad && !refreshing ? <LoadProgress />
         : <FlatList data={referList}
           onRefresh={onRefresh}
+          getItemLayout={getItemLayout}
           refreshing={refreshing}
           renderItem={({ item, index }) => (<RenderItem item={item} />)}
           keyExtractor={(item, index) => String(index)}

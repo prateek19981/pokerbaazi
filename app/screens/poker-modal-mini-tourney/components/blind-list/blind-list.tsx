@@ -7,6 +7,8 @@ export interface GameTableBlindListProps {
   stakeDetails
 }
 
+const ITEM_HEIGHT = 40
+
 export const BlindList: Component<GameTableBlindListProps> = (props) => {
   const { stakeDetails } = props
 
@@ -35,6 +37,10 @@ export const BlindList: Component<GameTableBlindListProps> = (props) => {
     )
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <FlatList
       data={stakeDetails}
@@ -45,6 +51,7 @@ export const BlindList: Component<GameTableBlindListProps> = (props) => {
       stickyHeaderIndices={[0]}
       initialNumToRender={8}
       style={styles.ListContainer}
+      getItemLayout={getItemLayout}
     />
   )
 }

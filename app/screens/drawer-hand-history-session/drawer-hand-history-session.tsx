@@ -16,6 +16,7 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 
 const Cash = images['image_cash']
 const Coin = images['image_coin']
+const ITEM_HEIGHT = 127
 
 const ScreenID = 'HandHistory.HandHistorySession'
 
@@ -73,6 +74,10 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
       increaseOffset(OFFSET_KEY)
       getHandHistory(ScreenID)
     }
+  }
+
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
   return (
@@ -147,6 +152,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
             keyExtractor={(item, index) => `${index}`}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.2}
+            getItemLayout={getItemLayout}
             ListFooterComponent={
               isHandSessionHistoryAppending
                 ? (
