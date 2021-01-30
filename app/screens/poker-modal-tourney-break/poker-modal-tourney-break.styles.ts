@@ -39,6 +39,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     marginLeft: 5,
     marginTop: 5,
+    padding: 0,
+    height: 13
   } as TextStyle,
 
   TimerColon: {
@@ -66,6 +68,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.palette.black,
     height: 39,
+    padding: 0,
   } as TextStyle,
 
   TimerContainer: {

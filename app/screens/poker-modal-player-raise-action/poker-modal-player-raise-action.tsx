@@ -95,7 +95,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const setRaiseLabel = (value: number) => {
       setRaiseValue(value)
       play('raiseBar').then(() => {})
-      raiseInputRef.current.setNativeProps({ text: `${value}` })
+      // raiseInputRef.current.setNativeProps({ text: `${value}` })
     }
 
     const onChangeText = (value) => {
