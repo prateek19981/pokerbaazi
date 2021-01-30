@@ -14,6 +14,7 @@ import { useStores } from '@models'
 import CardsData from './components/main-card/main-card-data.json'
 import { config } from '@config'
 import * as Haptics from 'expo-haptics'
+import { GameListType } from '../../models/constants'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -85,7 +86,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':
-              navigation.navigate('HomeCashGames')
+              navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
               break
             case 'tournaments':
               navigation.navigate('HomeTourney')

@@ -9,11 +9,11 @@ function processBountyDetails(this: TableConnector, response: any) {
   const bountyDetails = {
     earnedBountyAmount: this.parseFloat(source.bountyAmount),
     eliminatedUsersCount: this.parseInt(source.playerCount),
-    isBounty: true
+    isBounty: true,
+    timestamp: null
   }
 
-  // this.fireDataEvent('table-bounty-earned-status', bountyDetails)
-
+  // Animation event
   // Bounty modal is hide manually
   this.fireAnimationEvent('table-tourney-bounty-show', bountyDetails)
 

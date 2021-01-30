@@ -20,6 +20,7 @@ function processUserBackAction(this: TableConnector, response: any) {
   const gameState: any = { }
 
   const userState = getUserStateInfo.call(this, response)
+  const reJoinHideState: any = { }
 
   if (this.parseInt(source.userId) === session.USER_ID) {
     gameState.isSitOut = false
@@ -28,25 +29,26 @@ function processUserBackAction(this: TableConnector, response: any) {
   }
 
   gameState.timestamp = null
+  reJoinHideState.timestamp = null
 
   // Data event
   this.fireDataEvent('table-player-rejoin-state-update', gameState)
 
-  // Animation event
+  // Animation events
   this.fireAnimationEvent('table-player-image-status', userState)
   this.fireAnimationEvent('table-player-badge-status', userState)
 
   if (this.parseInt(source.userId) === session.USER_ID) {
 
     if (!gameState.isSitOut) {
-      this.fireAnimationEvent('table-rejoin-hide', null)
+      this.fireAnimationEvent('table-rejoin-hide', reJoinHideState)
     }
 
     // Show/Hide post blinds
     if (gameState.showPostBlindCheckbox && !this.isTourney) {
       this.fireAnimationEvent('table-post-blinds-show', gameState)
     } else {
-      this.fireAnimationEvent('table-post-blinds-hide', gameState)
+      this.fireAnimationEvent('table-post-blinds-hide', reJoinHideState)
     }
   }
 

@@ -383,7 +383,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-tourney-break-show') {
-      modals.tourneyBreak.current.show(params)
+      modals.tourneyBreak.current.show(params.gameTableMessagesDetails)
     }
 
     else if (event === 'table-tourney-break-hide') {
@@ -419,7 +419,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-rejoin-show') {
-      modals.reJoin.current.show(params)
+      modals.reJoin.current.show(params.isAutoSitout)
     }
 
     else if (event === 'table-rejoin-hide') {
@@ -473,7 +473,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-tab-cards-show') {
-      table.getTableTabCards(params)
+      table.getTableTabCards(params.userCards)
     }
 
     else if (event === 'table-player-tab-cards-hide') {

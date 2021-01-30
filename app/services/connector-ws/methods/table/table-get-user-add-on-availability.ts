@@ -16,7 +16,7 @@ function processAddOnAvailability(this: TableConnector, response: any) {
   // gameState.gameAddOn = !this.parseBool(source.addonLoad)
   // gameState.showAddOn = true
 
-  // gameState.timestamp = source.timestamp
+  gameState.timestamp = null
 
   // this.fireDataEvent('table-add-on-availability', gameState)
 

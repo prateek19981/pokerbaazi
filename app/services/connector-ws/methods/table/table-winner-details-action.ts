@@ -366,6 +366,7 @@ function processWinnerDetails(this: TableConnector, response: any) {
   const collectChips: any = { }
   const gameState: any = { }
   const stopSpinner: any = { }
+  const hideState: any = { }
 
   const winnerInfo = _getWinnerInfo.call(this, response)
   const winnerHand = getWinType.call(this, response)
@@ -376,17 +377,18 @@ function processWinnerDetails(this: TableConnector, response: any) {
   gameState.currentBetAmount = 0
   gameState.timestamp = null
 
+  hideState.timestamp = null
+
   stopSpinner.timestamp = response.classObj.timestamp
 
   collectChips.timestamp = response.classObj.timestamp
 
-  // Data events
+  // Data event
   this.fireDataEvent('table-winner-state-update', gameState)
-  this.fireDataEvent('table-winner', null)
 
   // Animation events
-  this.fireAnimationEvent('table-player-action-hide', null)
-  this.fireAnimationEvent('table-player-advance-action-hide', null)
+  this.fireAnimationEvent('table-player-action-hide', hideState)
+  this.fireAnimationEvent('table-player-advance-action-hide', hideState)
 
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)

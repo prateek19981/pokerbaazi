@@ -7,7 +7,7 @@ import { GameListItem } from '../game-list-item/game-list-item'
 import { HomeCashGamesItemInterface } from '../game-list-item/game-list-item.props'
 
 import { Device } from '@utils'
-import { CashGamesGroupList } from '../../models/home-cash-games/home-cash-games-list'
+import { CashGamesGroupList } from '../../../../models/home-cash-games/home-cash-games-list'
 
 const width = Device.screenWidth
 const ITEM_HEIGHT = 108

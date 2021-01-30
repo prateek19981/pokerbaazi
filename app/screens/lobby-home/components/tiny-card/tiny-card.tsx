@@ -7,6 +7,7 @@ import { LottieView } from '../../../../components'
 import { styles } from './tiny-card.styles'
 import presets from './tiny-card.presets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { GameListType } from '../../../../models/constants'
 
 interface Props {
   preset: string
@@ -45,7 +46,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
       } else if (lottie.redirectionType && lottie.redirectionType === 'game-listing') {
         if (lottie.redirectionParams && lottie.redirectionParams.gameType) {
           if (lottie.redirectionParams.gameType === 'CASH') {
-            navigation.navigate('HomeCashGames')
+            navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
           } else if (lottie.redirectionParams.gameType === 'TOURNAMENT' && lottie.redirectionParams.subGameType) {
             navigation.navigate('HomeTourney', { 'tab': lottie.redirectionParams.subGameType })
           } else if (lottie.redirectionParams.gameType === 'FREEROLL' && lottie.redirectionParams.subGameType) {

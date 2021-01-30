@@ -2,7 +2,7 @@ import { TableConnector } from '@services'
 
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gamePostBlind: false, showPostBlindCheckbox: false }
+  const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: null }
 
   // FIXME: Confirm below logic
   //
@@ -269,13 +269,14 @@ function processStartGame(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
   const gameSplitPots: any = { }
+  const showUserCards: any = { }
+  const hideState: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
-  // const sitOutOptions = getSitOutInfo.call(this, response)
   const { isFolded, isSitOut } = getUserState.call(this, response)
 
   const postBlinds = getPostBlindInfo.call(this, response)
@@ -294,7 +295,6 @@ function processStartGame(this: TableConnector, response: any) {
   const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
 
   gameState.userSeatId = userSeatId
-  // gameState.dealSeatId = dealSeatId
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
   gameState.isFolded = isFolded
@@ -302,8 +302,6 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.flopState = flopState
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.userSeats = userSeats.seats
-  // gameState.gamePostBlind = gamePostBlind
-  // gameState.showPostBlindCheckbox = showPostBlindCheckbox
   gameState.sitOutNextHand = sitOutNextHand
   gameState.gameLevel = gameLevel
   gameState.handStrength = handStrength
@@ -315,17 +313,19 @@ function processStartGame(this: TableConnector, response: any) {
   gameSplitPots.gamePots = [response.classObj.totalAnteAmount]
   gameSplitPots.timestamp = response.classObj.timestamp
 
-  // Data events
+  showUserCards.userCards = userCards
+  showUserCards.timestamp = null
+  hideState.timestamp = null
 
+  // Data events
   this.fireDataEvent('table-bet-chips', betChips)
   this.fireDataEvent('table-start-game', gameState)
 
   // Animation events
-
   if (gameState.userInGame && gameState.userSeated && userCards?.length) {
-    this.fireAnimationEvent('table-player-tab-cards-show', userCards)
+    this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
   } else {
-    this.fireAnimationEvent('table-player-tab-cards-hide', null)
+    this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
   }
 
   if (this.isTourney) {
@@ -344,7 +344,7 @@ function processStartGame(this: TableConnector, response: any) {
   if (postBlinds.showPostBlindCheckbox && !this.isTourney) {
     this.fireAnimationEvent('table-post-blinds-show', postBlinds)
   } else {
-    this.fireAnimationEvent('table-post-blinds-hide', null)
+    this.fireAnimationEvent('table-post-blinds-hide', hideState)
   }
 
 }

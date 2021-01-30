@@ -20,7 +20,10 @@ function processAutoRebuy(this: TableConnector, response: any) {
   resetTableDetails.turnSeatId = null
   resetTableDetails.timestamp = null
 
+  // Data event
   this.fireDataEvent('table-reset', resetTableDetails)
+
+  // Animation events
   this.fireAnimationEvent('table-reset', resetTableDetails)
 
   seatIds.forEach(id => {
@@ -58,7 +61,7 @@ function processAutoRebuy(this: TableConnector, response: any) {
     }
 
     // gameState.showRebuy = true
-    // gameState.timestamp = source.timestamp
+    gameState.timestamp = null
 
     // this.fireDataEvent('table-auto-rebuy', gameState)
 

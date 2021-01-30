@@ -6,6 +6,7 @@ import { useNavigation } from '@react-navigation/native'
 import { styles } from './home-navigation-modal.styles'
 import { BlurView } from 'expo-blur'
 import { colors, Icon } from '@theme'
+import { GameListType } from '../../models/constants'
 
 export interface ModalProps {
   activeRoute?: string
@@ -24,7 +25,7 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
         </TouchableOpacity>
         <TouchableOpacity onPress={() => {
           navigation.goBack()
-          activeRoute === 'Cash Games' ? navigation.navigate('HomeCashGames') : navigation.replace('HomeCashGames')
+          activeRoute === 'Cash Games' ? navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame }) : navigation.replace('HomeCashGames', { gameListType: GameListType.cashGame })
         }}>
           <Text style={[styles.Text, activeRoute === 'Cash Games' && styles.ActiveText]}>Cash Games</Text>
         </TouchableOpacity>
