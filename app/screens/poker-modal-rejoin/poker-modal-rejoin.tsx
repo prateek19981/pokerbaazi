@@ -66,7 +66,7 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
     }
 
     return (
-      <View ref={containerRef} style={styles.Container}>
+      <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
         <Animated.View style={[styles.ButtonContainer, { opacity }]}>
           <CheckButtonGlow
             containerStyle={styles.Button}
