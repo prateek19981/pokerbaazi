@@ -14,6 +14,8 @@ import moment from 'moment'
 
 const ANIMATION_DURATION = 250
 
+const ITEM_HEIGHT = 125
+
 export interface TransactionsProps {
 }
 
@@ -169,6 +171,10 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
     )
   }, [])
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       <View style={styles.TransactionContainer}>
@@ -182,6 +188,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
             onRefresh={onRefresh}
             refreshing={refreshing}
             data={transData}
+            getItemLayout={getItemLayout}
             renderItem={({ item, index }) => renderItem(item, index)}
             keyExtractor={(item, index) => String(index)}
             contentContainerStyle={{ paddingHorizontal: 3 }}

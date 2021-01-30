@@ -17,6 +17,7 @@ import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const Cash = images['image_cash']
 const Coin = images['image_coin']
+const ITEM_HEIGHT = 113
 
 const ScreenID = 'HandHistory.CashGame'
 
@@ -83,6 +84,10 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
     getTableHistory(ScreenID, GAME_TYPES.CASH)
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.FullFlex}>
       {(isTableHistoryLoading[GAME_TYPES.CASH] && !isPullToRefresh) ? (
@@ -98,6 +103,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
             onRefresh={onPullToRefresh}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.1}
+            getItemLayout={getItemLayout}
             ListFooterComponent={
               isTableHistoryAppending[GAME_TYPES.CASH]
                 ? (

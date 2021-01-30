@@ -14,6 +14,8 @@ import { NotificationDataType } from '../../models/user-notifications/user-notif
 
 export interface UserNotificationsProps {}
 
+const ITEM_HEIGHT = 113
+
 const ScreenID = 'UserNotifications'
 export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
   const rootStore = useStores()
@@ -137,6 +139,10 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
     }
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader title={'Notifications'} showBackButton={true} rightComponent={getRightComponent()} />
@@ -150,6 +156,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
               renderItem={renderItem}
               onRefresh={onRefresh}
               refreshing={isRefreshing}
+              getItemLayout={getItemLayout}
               ListEmptyComponent={<View style={styles.NoNotificationContainer}><Text>No notifications available</Text></View>}
               ListFooterComponent={renderFooterListComponent}
               onEndReached={onEndReached}

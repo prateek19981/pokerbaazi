@@ -20,6 +20,8 @@ const gobletIcon = images['image_goblet']
 const starIcon = images['image_star']
 const userIcon = images['image_user']
 
+const ITEMS_HEIGHT = 59
+
 export interface PrizeScreenProps {
   tourneyInfo: any
 }
@@ -168,11 +170,16 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
     )
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEMS_HEIGHT, offset: ITEMS_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       <FlatList
         data={!isAllItemsVisible ? list.slice(0, list.length - 1) : list.slice()}
         ListHeaderComponent={renderHeader}
+        getItemLayout={getItemLayout}
         renderItem={({ item }) => renderItem(item)}
         keyExtractor={(item, index) => String(((isWinnerList ? item.rank : item.label) || '') + index)}
         contentContainerStyle={styles.FlatListContentContainer}

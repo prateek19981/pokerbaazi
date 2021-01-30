@@ -4,6 +4,8 @@ import { styles } from './prize-list.styles'
 import { GameTablePrizeListProps } from './prize-list.props'
 import { convertNumberToCommasKLC } from '@utils'
 
+const ITEM_HEIGHT = 40
+
 const getItemData = (item, isWinnerList) => {
   const position = isWinnerList ? item.rank : item.label
   const title = isWinnerList ? item.playerName : '-'
@@ -46,6 +48,10 @@ export const PrizeList: Component<GameTablePrizeListProps> = (props) => {
     )
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <FlatList
       data={list}
@@ -56,6 +62,7 @@ export const PrizeList: Component<GameTablePrizeListProps> = (props) => {
       stickyHeaderIndices={[0]}
       initialNumToRender={8}
       style={styles.ListContainer}
+      getItemLayout={getItemLayout}
     />
   )
 }

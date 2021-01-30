@@ -24,6 +24,8 @@ const customProps = {
   title: 'Satellites',
 }
 
+const ITEM_HEIGHT = 102
+
 export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteListingProps> = observer(props => {
   const unsubscribe = useRef(null)
   const store = useStores()
@@ -94,6 +96,10 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
   //   </>
   // )
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -104,6 +110,7 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatteliteLi
       <FlatList
         data={satelliteTourneyList}
         renderItem={_renderListItem}
+        getItemLayout={getItemLayout}
         keyExtractor={(item, index) => index.toString()}
       />
     </View>

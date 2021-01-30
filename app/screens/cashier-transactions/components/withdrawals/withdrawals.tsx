@@ -15,6 +15,8 @@ import moment from 'moment'
 
 const ScreenID = 'WithdrawalsMyTransaction'
 
+const ITEM_HEIGHT = 106
+
 export interface WithdrawalsScreenProps {
   onRevert: (arg) => void
 }
@@ -127,6 +129,10 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     }
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       {/* <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']} transactionTypeData={transactionTypeData}/> */}
@@ -146,6 +152,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         renderItem={renderItem}
         onEndReached={onEndReached}
         onEndReachedThreshold={0.7}
+        getItemLayout={getItemLayout}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
         ListEmptyComponent={!isWalletTransactionLoading ? (
