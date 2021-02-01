@@ -98,9 +98,9 @@ function setAccessibility() {
     accessibility.isScreenReaderEnabled = isScreenReaderEnabled
   })
 }
+const BuildConfig = NativeModules.BuildConfig
 
 export const Device = {
-
   orientations,
 
   isAndroid,
@@ -159,6 +159,20 @@ export const Device = {
 
   get isExpo() {
     return Constants.appOwnership === 'expo'
+  },
+
+  get buildType (): string {
+    return BuildConfig.BUILD_TYPE
+  },
+
+  get isDebug(): boolean {
+    return BuildConfig.BUILD_TYPE === 'debug'
+  },
+  get isStaging(): boolean {
+    return BuildConfig.BUILD_TYPE === 'staging'
+  },
+  get isRelease(): boolean {
+    return BuildConfig.BUILD_TYPE === 'release'
   },
 
 }

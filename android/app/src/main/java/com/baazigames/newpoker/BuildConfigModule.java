@@ -25,7 +25,7 @@ public class BuildConfigModule extends ReactContextBaseJavaModule {
   @Override
   public Map<String, Object> getConstants() {
     final Map<String, Object> constants = new HashMap<>();
-    constants.put("MODE", BuildConfig.MODE);
+    constants.put("BUILD_TYPE", BuildConfig.BUILD_TYPE);
     constants.put("VERSION_NAME", BuildConfig.VERSION_NAME);
     return constants;
   }

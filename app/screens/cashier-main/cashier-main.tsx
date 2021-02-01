@@ -195,7 +195,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const onAddCash = () => {
-    if (personalInformation.firstName && personalInformation.lastName) {
+    if (personalInformation.firstName) {
       navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })
     } else {
       navigation.navigate('CashierAddName')

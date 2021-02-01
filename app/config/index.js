@@ -5,7 +5,7 @@ const modeConfig = {
 }
 
 const activeConfig = {}
-const isProd = NativeModules.BuildConfig.MODE === 'prod'
+const isProd = NativeModules.BuildConfig.BUILD_TYPE !== 'debug'
 
 const activateConfig = (type) => {
 
