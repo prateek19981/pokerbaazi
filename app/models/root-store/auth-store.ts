@@ -114,6 +114,7 @@ const authSessionActions = (self) => ({
                     // Auto login on 'Invalid Session' error and 'Transport Error'
                     self.reset()
                     self.check()
+
                   } else {
                     self.reset(true, false)
                     await getFirebaseInstance().auth().signOut()
