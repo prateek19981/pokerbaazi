@@ -109,11 +109,11 @@ const authSessionActions = (self) => ({
               lobbyConnector.on('error', async data => {
                 await self.clearUserSession()
                 lobbyConnector && lobbyConnector.disconnect()
-                if (autoLogin && (includes(data, 'Invalid Session') || (typeof data === 'object' && data.type === 'TransportError'))) {
+                if (autoLogin && (includes(data, 'Invalid Session'))) {
                   // Auto login on 'Invalid Session' error and 'Transport Error'
                   self.reset()
                   self.check()
-                } else {
+                } else if (!(typeof data === 'object' && data.type === 'TransportError')) {
                   self.reset(true, false)
                   await getFirebaseInstance().auth().signOut()
                 }

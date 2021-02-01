@@ -150,7 +150,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         socket.on('connect_error', data => { this.emit('connect_error', data); reject(data) })
         socket.on('reconnect_attempt', data => this.emit('reconnect_attempt', data))
         socket.on('reconnect_failed', data => this.emit('reconnect_failed', data))
-        socket.on('disconnect', data => this.emit('disconnect', data))
+        socket.on('disconnect', data => { data.includes('transport') && this._socket.connect(); this.emit('disconnect', data) })
         socket.on('error', data => { this.emit('error', data) })
         socket.on('response', data => this.handleAutoResponse(data))
 
@@ -423,9 +423,18 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
     this._socket = null
   }
 
+  private log(...data: any) {
+    console.log(this.getTag(), Date.now(), ...data)
+  }
+
+  public abstract getTag(): string
+
 }
 
 export class LoginConnector extends BaseConnector {
+  public getTag(): string {
+    return 'LoginConnector'
+  }
 
   authenticate = loginAuthenticate.requestMethod
 
@@ -470,7 +479,7 @@ export class LobbyConnector extends BaseConnector {
       'OfcCashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
       'TournamentTableStartResponse': lobbyGetTourneyAllocatedTable,
       'LogoutResponse': lobbyLogout,
-      'ThemeEngineResponse': lobbySetTableSettings
+      'ThemeEngineResponse': lobbySetTableSettings,
     }
   }
 
@@ -484,6 +493,10 @@ export class LobbyConnector extends BaseConnector {
     const params = { ...config.LOBBY_SOCKET_CONFIG, query: { cookie: 'authToken=' + this._session.SESSION_ID } }
 
     return this.socketOpen(url, params)
+  }
+
+  getTag(): string {
+    return 'LobbyConnector'
   }
 
 }
@@ -616,9 +629,13 @@ export class TableConnector extends BaseConnector {
       (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tourneyId}T${this._roomId}`)
     const params = {
       ...this._config.TABLE_SOCKET_CONFIG,
-      query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID }
+      query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
     }
     return this.socketOpen(url, params)
+  }
+
+  getTag(): string {
+    return 'TableConnector'
   }
 
 }
@@ -659,6 +676,10 @@ export class TourneyConnector extends BaseConnector {
     const url = 'wss://' + this._serverUrl + '/ws/' + `${this._serverId}:${this._tourneyId}TD`
     const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID } }
     return this.socketOpen(url, params)
+  }
+
+  getTag(): string {
+    return 'TourneyConnector'
   }
 
 }
