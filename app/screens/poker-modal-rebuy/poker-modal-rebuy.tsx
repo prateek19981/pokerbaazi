@@ -1,6 +1,5 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import { useStores } from '@models'
-import { ActivityIndicator, Alert, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { AnimatedCircularProgress } from "react-native-circular-progress"
 import { SwipeModal } from '@components'
 import { styles } from './poker-modal-rebuy.styles'
@@ -14,13 +13,11 @@ interface PokerModalRebuyProps {
 export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref) => {
   const { table } = props
 
-  const store = useStores()
-
   const reBuyRef = useRef(null)
   const balanceInputRef = useRef<TextInput>(null)
   const reBuyAmountRef = useRef<TextInput>(null)
-  const loaderContainerRef = useRef<View>(null)
-  const loaderRef = useRef<ActivityIndicator>(null)
+  // const loaderContainerRef = useRef<View>(null)
+  // const loaderRef = useRef<ActivityIndicator>(null)
   const mainContentRef = useRef<View>(null)
   const countDownRef = useRef<TextInput>(null)
   const circularProgressRef = useRef<AnimatedCircularProgress>(null)
@@ -58,7 +55,6 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   const hide = () => {
     resetTimer()
     reBuyRef.current.hide()
-    // state.setState({ showRebuy: false })
   }
 
   const cancelRebuy = async () => {
@@ -70,17 +66,17 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   }
 
   const setData = (data) => {
-    loaderContainerRef.current.setNativeProps({ display: 'none' })
-    loaderRef.current.setNativeProps({ animating: false })
+    // loaderContainerRef.current.setNativeProps({ display: 'none' })
+    // loaderRef.current.setNativeProps({ animating: false })
     reBuyData.time = data.time
     let count = data.time
 
     if (count) {
       if (!timerRef.current) {
-        timerContainerRef.current.setNativeProps({ display: 'flex' })
         timerRef.current = setInterval(() => {
           if (count > 0) { setCountDown(count--) } else { hide() }
         }, 1000)
+        timerContainerRef.current.setNativeProps({ display: 'flex' })
       }
     } else {
       timerContainerRef.current.setNativeProps({ display: 'none' })
@@ -161,9 +157,9 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
       showHeader={false}
       containerStyle={styles.Modal}
     >
-      <View ref={loaderContainerRef} style={styles.LoaderContainer}>
-        <ActivityIndicator ref={loaderRef} size={'large'}/>
-      </View>
+      {/* <View ref={loaderContainerRef} style={styles.LoaderContainer}> */}
+      {/*  <ActivityIndicator ref={loaderRef} size={'large'} animating={false}/> */}
+      {/* </View> */}
 
       <View ref={mainContentRef} style={styles.Container}>
 
