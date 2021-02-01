@@ -141,11 +141,7 @@ const App: React.FunctionComponent = observer(() => {
     ;(async () => {
 
       // Restore config
-      if (config.MODE !== 'dev') {
-        activateConfig(config.MODE === 'release' ? 'prod' : 'dev')
-      } else {
-        activateConfig(await AsyncStorage.getItem('env') || 'dev')
-      }
+      activateConfig(await AsyncStorage.getItem('env') || 'prod')
 
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.

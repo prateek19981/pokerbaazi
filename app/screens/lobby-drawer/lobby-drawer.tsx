@@ -93,7 +93,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
             <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10}/>
           </View>
           <Text style={styles.AppVersionText}>
-            App Version: {getVersion(true)}
+            App Version: {getVersion()}
           </Text>
         </View>
       ) : (

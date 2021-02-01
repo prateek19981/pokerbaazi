@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { Storage } from '@utils'
+import { Device, Storage } from '@utils'
 import ApiService from '../../services/account-api/network/api-service'
 import {
   getFirebaseCustomClaimsUserId,
@@ -184,8 +184,7 @@ const authSessionActions = (self) => ({
           } catch (error) {
             // console.log('Failed to fetch game token', error.code, error.message)
             // FIXME: Need to remove hardcoded false flag
-            const isReleaseMode = config.MODE === 'release' || false
-            if (!isReleaseMode && error.message) {
+            if (!Device.isRelease && error.message) {
               self.rootStore.ToasterStore.addSnackbar(error.message, SnackbarStatus.ERROR, true, SnackbarDuration.LONG)
             } else {
               self.rootStore.ToasterStore.addSnackbar(translate('authApi.getGameTokenFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)

@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>BUILD_TYPE</key>
+	<string>$(BUILD_TYPE)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
@@ -114,7 +116,5 @@
 	<string>pokerneo.test-app.link</string>
 	<key>branch_key</key>
 	<string>key_test_ijV7eqsCPzueAq5pPgja3jmaBFo6Dmm2</string>
-  <key>BUILD_TYPE</key>
-  <string>$(BUILD_TYPE)</string>
 </dict>
 </plist>
