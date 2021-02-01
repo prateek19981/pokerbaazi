@@ -16,12 +16,6 @@ export enum CONNECT_STATUS {
   ERROR = 4,
 }
 
-const PokerTableEventModel = types.model({
-  event: types.string,
-  params: types.frozen(),
-  timestamp: types.integer,
-})
-
 const pokerTableProps = {
   id: types.identifier,
   gameType: types.integer,

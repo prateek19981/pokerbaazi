@@ -220,7 +220,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   return ready && (
     <View style={styles.Container}>
       <View style={styles.Content}>
-        <CustomImage style={styles.TableBackground} source={assets.Desk} fadeDuration={0} resizeMode={'contain'} />
+        <CustomImage style={styles.TableBackground} source={assets.Desk['classic']} fadeDuration={0} resizeMode={'contain'} />
         <BlockDealCards
           points={points}
           ref={dealCardsRef}

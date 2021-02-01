@@ -395,7 +395,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   // Allows to hook into socket events when game table screen mounts
   public attachEventHandler(eventHandler: (type: string, event: string, params: any) => void, eventFilter?: string) {
-    const listener = (type, event, params) => {
+    const listener = (type: string, event: string, params: any) => {
       if (eventFilter && eventFilter !== event) {
         return null
       }
