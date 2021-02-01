@@ -39,6 +39,8 @@ const prizeIcon = images['image_buyIn_icon']
 
 const MAX_SCROLL_ITEMS_OF_FLATLIST = 25
 
+const ITEM_HEIGHT = 68
+
 export interface TournamentLeaderboardProps {
 }
 
@@ -176,6 +178,10 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
     }
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   const onViewRef = React.useRef(({ viewableItems }) => {
     const currentIndex = viewableItems.findIndex((item) => {
       // console.log('abc', item)
@@ -300,6 +306,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               ref={flatListRef}
               data={leaderboarduserlist}
               renderItem={({ item, index }) => renderItem(item, index)}
+              getItemLayout={getItemLayout}
               keyExtractor={item => String(item.rank)}
               refreshing={isLoadingUserList}
               onRefresh={async () => {

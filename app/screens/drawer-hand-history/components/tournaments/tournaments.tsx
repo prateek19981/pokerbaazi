@@ -15,6 +15,7 @@ import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const Cash = images['image_cash']
 const ScreenID = 'HandHistory.Tournament'
+const ITEM_HEIGHT = 127
 
 interface TournamentHandHistoryProps {}
 
@@ -82,6 +83,10 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
     getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.FullFlex}>
       {(isTableHistoryLoading[GAME_TYPES.TOURNAMENT] && !isPullToRefresh) ? (
@@ -97,6 +102,7 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
             onRefresh={onPullToRefresh}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.1}
+            getItemLayout={getItemLayout}
             ListFooterComponent={
               isTableHistoryAppending[GAME_TYPES.TOURNAMENT]
                 ? (

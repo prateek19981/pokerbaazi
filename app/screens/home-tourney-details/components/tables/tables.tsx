@@ -12,6 +12,7 @@ import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const userIcon = images['image_user']
 const gamesChipIcon = images['image_games_chip']
+const ITEM_HEIGHT = 59
 
 export interface TablesScreenProps {
   tourneyInfo: any,
@@ -87,10 +88,15 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     )
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       <FlatList
         data={tableList.slice()}
+        getItemLayout={getItemLayout}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}
         keyExtractor={item => String(item.tableName)}

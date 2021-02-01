@@ -18,6 +18,7 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 
 const sunFlare = images['image_sun_flare']
 const colorTickGameTable = images['image_color_tick_game_table']
+const ITEM_HEIGHT = 72
 
 interface PlayerInfoProps {
   hideModal: any
@@ -205,6 +206,10 @@ export const PlayerInfo = memo(
       </View>
     )).current
 
+    const getItemLayout = (data, index) => {
+      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+    }
+
     const renderLotties = useRef(() => (
       <FlatList
         ref={lottiesViewRef}
@@ -214,6 +219,7 @@ export const PlayerInfo = memo(
         keyExtractor={item => item.id.toString()}
         maxToRenderPerBatch={8}
         style={styles.LottieContainer}
+        getItemLayout={getItemLayout}
       />
     )).current
 

@@ -21,6 +21,8 @@ const customProps = {
   dropDownWidth: 140,
 }
 
+const ITEM_HEIGHT = 121
+
 export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
@@ -143,6 +145,10 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
     )
   }, [appliedDepositCode])
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       {isPromoCodesLoading ? (
@@ -156,6 +162,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
           renderItem={({ item, index }) => renderItem(item, index)}
           keyExtractor={(item, index) => String(index)}
           contentContainerStyle={styles.FlatListContentContainer}
+          getItemLayout={getItemLayout}
           ListEmptyComponent={
             <View style={styles.EmptyList}>
               <Text style={styles.TextCaption}>No offers available in this section</Text>

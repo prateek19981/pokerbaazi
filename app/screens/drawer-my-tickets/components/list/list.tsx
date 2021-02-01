@@ -65,7 +65,6 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
       <FlatList contentContainerStyle={styles.List}
         keyExtractor={(item) => (tabName === 'past' && String(item.ticketId)) || (tabName === 'upcoming' && String(item.tournamentKey))}
         data={ticketsData}
-        getItemLayout={getItemLayout}
         renderItem={renderItemListComponent}
         refreshing={isRefreshing}
         onRefresh={onRefresh}
@@ -73,6 +72,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
         onEndReachedThreshold={0.7}
         ListEmptyComponent={renderEmptyListComponent}
         ListFooterComponent={renderFooterListComponent}
+        getItemLayout={getItemLayout}
       />
     </View>
   )

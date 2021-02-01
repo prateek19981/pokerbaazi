@@ -18,6 +18,7 @@ import { FlatList } from 'react-native-gesture-handler'
 import { CustomImage } from '../../components/custom-image/custom-image'
 
 const stats = images['image_stats']
+const ITEM_HEIGHT = 40
 
 const getPercent = (value, total) => {
   if (total && value && total > 0 && value > 0) {
@@ -82,6 +83,10 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
     hide,
     toggleLoader
   }))
+
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
 
   const renderListItem = ({ item }) => {
     return (
@@ -159,6 +164,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
                 data={profitLossData}
                 renderItem={renderListItem}
                 keyExtractor={item => item.username}
+                getItemLayout={getItemLayout}
                 ListEmptyComponent={() => (
                   <Text style={styles.EmptyGameResultLabel}> No statistics available</Text>
                 )}
