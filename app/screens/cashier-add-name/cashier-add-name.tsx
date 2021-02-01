@@ -32,10 +32,10 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer((p
   }
 
   useEffect(() => {
-    if (personalInformation.firstName && personalInformation.lastName) {
+    if (personalInformation.firstName) {
       navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })
     }
-  }, [personalInformation.firstName, personalInformation.lastName])
+  }, [personalInformation.firstName])
 
   const handleNameTextChange = (text) => {
     if (/^[a-zA-Z ]*$/.test(text)) {

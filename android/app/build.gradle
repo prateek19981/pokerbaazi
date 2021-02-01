@@ -170,6 +170,22 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
+            applicationIdSuffix ".debug"
+            resValue "string", "app_name", "PokerBaazi Debug"
+            buildConfigField 'String', 'BUILD_TYPE', '"debug"'
+        }
+        staging {
+            initWith release
+            ndk {
+              abiFilters 'armeabi-v7a', 'arm64-v8a'
+            }
+            signingConfig signingConfigs.release
+            minifyEnabled enableProguardInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            applicationIdSuffix ".staging"
+            resValue "string", "app_name", "PokerBaazi Staging"
+            buildConfigField 'String', 'BUILD_TYPE', '"staging"'
+            matchingFallbacks = ['release']
         }
         release {
             ndk {
@@ -178,20 +194,13 @@ android {
             signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            applicationIdSuffix ".release"
+            resValue "string", "app_name", "PokerBaazi Release"
+            buildConfigField 'String', 'BUILD_TYPE', '"release"'
         }
     }
     flavorDimensions "version"
     productFlavors {
-        staging {
-          applicationIdSuffix ".staging"
-          resValue "string", "app_name", "PokerBaazi Staging"
-          buildConfigField 'String', 'MODE', '"dev"'
-        }
-        prod {
-          applicationIdSuffix ".release"
-          resValue "string", "app_name", "PokerBaazi"
-          buildConfigField 'String', 'MODE', '"prod"'
-        }
     }
 
     // applicationVariants are e.g. debug, release
@@ -233,6 +242,7 @@ dependencies {
     if (enableHermes) {
         def hermesPath = "../../node_modules/hermes-engine/android/";
         debugImplementation files(hermesPath + "hermes-debug.aar")
+        stagingImplementation files(hermesPath + "hermes-release.aar")
         releaseImplementation files(hermesPath + "hermes-release.aar")
     } else {
         implementation jscFlavor

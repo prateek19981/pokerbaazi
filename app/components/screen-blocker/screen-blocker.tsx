@@ -62,6 +62,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
       !!onClose && onClose()
 
       if (!visibilityState.current) {
+        loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
         resolve()
       } else if (duration > 0) {
 
@@ -105,7 +106,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
       </View>
 
-      <ActivityIndicator ref={loaderRef} color={colors.palette.white} size={'large'} />
+      <ActivityIndicator ref={loaderRef} color={colors.palette.white} size={'large'} animating={false} />
 
       <TextInput
         style={styles.MessageText}
