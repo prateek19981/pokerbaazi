@@ -2,16 +2,13 @@ import React, { useRef, useCallback, useEffect } from 'react'
 import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-native-screens/native-stack'
 import { Storybook } from '../../storybook'
 import { useStores } from '@models'
-import { Device, RootNavigation } from '@utils'
-import { StyleProp, Text, ViewStyle } from 'react-native'
+import { Device } from '@utils'
+import { Text } from 'react-native'
 import { StatusBar, IconFooter, ScreenBlocker } from '@components'
-import { DrawerContentOptions } from '@react-navigation/drawer/src/types'
-import { BottomTabBarOptions } from '@react-navigation/bottom-tabs/src/types'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import * as styles from './app-navigator.styles'
-import { colors } from '@theme'
-import { config } from '@config'
+
 import {
   AppDebug,
   BrowserView,
@@ -84,14 +81,13 @@ import { LobbyMore } from '../screens/lobby-more/lobby-more'
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
-const DEBUG_MODE = Device.isExpo || __DEV__
 const MainStack = createNativeStackNavigator()
 const LobbyStack = createNativeStackNavigator()
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
 const SwitchTabs = createCustomTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
-const DebugStack = DEBUG_MODE ? createNativeStackNavigator() : null
+const DebugStack = Device.isRelease ? null : createNativeStackNavigator()
 
 const LobbyTabsNavigator = observer((props) => {
   const getTabOptions = useCallback((icon, label) => {
@@ -285,6 +281,6 @@ const DebugTabsNavigator = (props) => {
   )
 }
 
-export const RootNavigator = DEBUG_MODE
-  ? DebugTabsNavigator
-  : MainStackNavigator
+export const RootNavigator = Device.isRelease
+  ? MainStackNavigator
+  : DebugTabsNavigator

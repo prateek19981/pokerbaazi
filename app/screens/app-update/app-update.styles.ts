@@ -19,11 +19,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Logo: {
-    ...StyleSheet.absoluteFillObject,
-    width: '100%',
-    height: '100%',
-    resizeMode: 'contain',
+    width: 374,
+    height: 811,
+    alignSelf: 'center',
   } as ImageStyle,
+
+  bootsplash: {
+    ...StyleSheet.absoluteFillObject,
+    alignSelf: 'center',
+    justifyContent: 'center'
+  },
 
   LogoTextContainer: {
     height: 36,

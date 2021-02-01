@@ -210,11 +210,14 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
     return !isUpdates && (
       <>
         <Animated.View style={[styles.Container, animation.Container]} />
-        <AnimatedCustomImage
-          style={[styles.Logo as unknown, animation.LogoImage]}
-          source={splash}
-          onLoad={() => setLoaded(true)}
-        />
+        <Animated.View style={[styles.bootsplash, animation.LogoImage]}>
+          <FastImage
+            style={styles.Logo as unknown}
+            source={splash}
+            onLoad={() => setLoaded(true)}
+            resizeMode={'cover'}
+          />
+        </Animated.View>
       </>
     )
   }, [isUpdates])
