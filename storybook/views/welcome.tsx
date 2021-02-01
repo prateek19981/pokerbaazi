@@ -1,9 +1,8 @@
 import React from 'react'
-import { ScrollView, StyleSheet, Text, TextStyle, ViewStyle } from 'react-native'
+import { SafeAreaView, ScrollView, StyleSheet, Text, TextStyle, ViewStyle } from 'react-native'
 import { getStorybook } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
 import { useNavigation } from '@react-navigation/native'
-import { SafeAreaView } from 'react-navigation'
 
 const styles = StyleSheet.create({
   Container: {
