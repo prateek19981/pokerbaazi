@@ -10,6 +10,8 @@ import { convertNumberToCommasKLC } from '@utils'
 
 interface SummaryProps {}
 
+const ITEM_HEIGHT = 115
+
 export const Summary = observer((props: SummaryProps) => {
   const rootStore = useStores()
   const { handHistorySummaryList, isHandHistoryDetailLoading } = rootStore.GamingHistoryStore
@@ -17,6 +19,10 @@ export const Summary = observer((props: SummaryProps) => {
   const renderItem = useCallback(({ item, index }) => {
     return <HandRecord {...item}/>
   }, [])
+
+  const getItemLayout = useCallback((data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }, [ITEM_HEIGHT])
 
   return (
     <View style={styles.FullFlex}>
@@ -27,6 +33,7 @@ export const Summary = observer((props: SummaryProps) => {
           data={handHistorySummaryList}
           renderItem={renderItem}
           keyExtractor={(item, index) => `${index}`}
+          getItemLayout={getItemLayout}
         />
       )}
     </View>

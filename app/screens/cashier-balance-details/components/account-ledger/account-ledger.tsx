@@ -6,6 +6,8 @@ import { View, Text, FlatList } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 
+const ITEM_HEIGHT = 149
+
 export const AccountLedger: FunctionComponent = observer(() => {
   const rootStore = useStores()
   const { withdrawableDeposit } = rootStore.LockedAmountStore
@@ -13,6 +15,10 @@ export const AccountLedger: FunctionComponent = observer(() => {
   const renderItem = useCallback(({ item, index }) => {
     return <AccountLedgerItem {...item}/>
   }, [])
+
+  const getItemLayout = useCallback((data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }, [ITEM_HEIGHT])
 
   return (
     <View style={styles.ScreenContainer}>
@@ -24,6 +30,7 @@ export const AccountLedger: FunctionComponent = observer(() => {
         <FlatList
           data={withdrawableDeposit}
           renderItem={renderItem}
+          getItemLayout={getItemLayout}
           keyExtractor={(item, index) => `${index}`}
         />
       )}

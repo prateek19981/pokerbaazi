@@ -10,6 +10,7 @@ import { FlatList, ScrollView, Text, View, TouchableOpacity, TextInput } from 'r
 import { colors, Icon } from '@theme'
 
 const ScreenId = 'Cashier.NetBanking'
+const ITEM_HEIGHT = 56
 interface CashierNetBankingProps {}
 
 export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> = observer(() => {
@@ -40,6 +41,10 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     )
   }, [])
 
+  const getItemLayout = useCallback((data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }, [ITEM_HEIGHT])
+
   const onChangeText = (text) => {
     netBankingStore.searhBank(text)
   }
@@ -61,6 +66,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         data={netBankingStore.searchedBankList()}
         renderItem={renderItem}
         keyExtractor={(item, index) => `${index}`}
+        getItemLayout={getItemLayout}
       />
     </View>
   )

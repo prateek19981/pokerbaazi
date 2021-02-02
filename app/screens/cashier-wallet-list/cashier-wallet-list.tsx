@@ -10,6 +10,7 @@ import { FlatList, ScrollView, Text, View, TouchableOpacity, TextInput } from 'r
 import { colors, Icon } from '@theme'
 
 const ScreenId = 'Cashier.WalletsList'
+const ITEM_HEIGHT = 56
 interface CashierWalletsListProps {}
 
 export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps> = observer(() => {
@@ -43,6 +44,10 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
     walletStore.searchWallet(text)
   }
 
+  const getItemLayout = useCallback((data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }, [ITEM_HEIGHT])
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Wallets'} />
@@ -60,6 +65,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
         data={walletStore.searchedWalletList()}
         renderItem={renderItem}
         keyExtractor={(item, index) => `${index}`}
+        getItemLayout={getItemLayout}
       />
     </View>
   )
