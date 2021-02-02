@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useCallback } from 'react'
 import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { Header } from 'react-native-elements'
@@ -28,6 +28,8 @@ const arrFilters = [
   { title: 'Run it twice', key: 'runItTwice' },
   { title: 'Hide full tables', key: 'hideFullTables' }
 ]
+
+const ITEM_HEIGHT = 65
 
 enum lobbyId {
   cashGames = 1,
@@ -155,6 +157,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     </View>
   )
 
+  const getItemLayout = useCallback((data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }, [ITEM_HEIGHT])
+
   const _renderListItem = ({ item }) => {
     const averageStackValue = item.averageStack
     const currentPlayersCount = item.currentPlayersCount
@@ -228,7 +234,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View>
             <FlatList
               ref={scrollViewRef}
-              contentContainerStyle={styles.FlatListContentContainer}
+              contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
               style={styles.FlatListStyle}
               onScroll={handleOnScroll}
               data={itemTables}
@@ -241,6 +247,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               ListFooterComponent={() => <View style={styles.FooterContainter} />}
               keyExtractor={item => item.id.toString()}
               extraData={item}
+              getItemLayout={getItemLayout}
               ListEmptyComponent={
                 <View style={styles.EmptyList}>
                   <Text style={styles.TextCaption}>There are no tables</Text>

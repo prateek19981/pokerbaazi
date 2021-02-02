@@ -125,9 +125,10 @@ const pokerTableModelHooks = (self) => ({
       }
     })
 
-    self.connector.on('error', () => {
+    self.connector.on('error', (data) => {
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
+        data?.type === 'TransportError' && self.connector.connect()
       }
     })
 

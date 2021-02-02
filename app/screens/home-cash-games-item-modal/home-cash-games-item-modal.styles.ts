@@ -67,9 +67,14 @@ export const styles = StyleSheet.create({
     paddingBottom: 35
   } as ViewStyle,
 
+  FlatListContainerHeight: {
+    height: '100%'
+  } as ViewStyle,
+
   EmptyList: {
     flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
   TextCaption: {

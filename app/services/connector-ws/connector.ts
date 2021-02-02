@@ -150,8 +150,8 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         socket.on('connect_error', data => { this.emit('connect_error', data); reject(data) })
         socket.on('reconnect_attempt', data => this.emit('reconnect_attempt', data))
         socket.on('reconnect_failed', data => this.emit('reconnect_failed', data))
-        socket.on('disconnect', data => { data.includes('transport') && this._socket.connect(); this.emit('disconnect', data) })
-        socket.on('error', data => { this.emit('error', data) })
+        socket.on('disconnect', data => this.emit('disconnect', data))
+        socket.on('error', data => this.emit('error', data))
         socket.on('response', data => this.handleAutoResponse(data))
 
       } else if (!this._socket.connected) {

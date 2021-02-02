@@ -110,7 +110,7 @@ const App: React.FunctionComponent = observer(() => {
 
       }
 
-      if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
+      else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
         await rootStore.AuthDetails.reset()
         await rootStore.setAppMinimized(true)
 

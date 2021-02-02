@@ -180,7 +180,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 00 - If isReconnecting is false, do nothing
       if (table.isReconnecting) {
 
-        console.log(Date.now(), 'PokerTableView - 00 - isReconnecting is false - do nothing, roomId: ', table.roomId)
+        console.log(Date.now(), 'PokerTableView - 00 - isReconnecting - do nothing, roomId: ', table.roomId)
 
       }
 
