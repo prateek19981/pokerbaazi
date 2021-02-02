@@ -107,7 +107,9 @@ const authSessionActions = (self) => ({
 
               lobbyConnector.removeAllListeners('error')
               lobbyConnector.on('error', async data => {
-                if (!(typeof data === 'object' && data.type === 'TransportError')) {
+                if (data?.type === 'TransportError') {
+                  lobbyConnector.connect()
+                } else {
                   await self.clearUserSession()
                   lobbyConnector && lobbyConnector.disconnect()
                   if (autoLogin && (includes(data, 'Invalid Session'))) {

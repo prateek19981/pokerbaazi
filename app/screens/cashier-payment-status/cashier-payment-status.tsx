@@ -7,7 +7,6 @@ import { useStores } from '@models'
 import paymentFailed from './assets/payment-failed.json'
 import paymentSucces from './assets/payment-success.json'
 import paymentPending from './assets/payment-pending.json'
-import { NavigationActions } from 'react-navigation'
 import { useNavigation } from '@react-navigation/native'
 
 const ScreenID = 'Cashier.PaymentStatus'
