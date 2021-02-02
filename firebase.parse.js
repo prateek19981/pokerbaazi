@@ -36,7 +36,7 @@ const loadContent = opts => {
         }
       }
     } catch (e) {
-      throw new Error('Couldnt parse google-services.test.json')
+      console.warn('Couldn\'t parse google-services.test.json')
     }
   }
 
@@ -56,7 +56,7 @@ const loadContent = opts => {
         }
       }
     } catch (e) {
-      throw new Error('Couldnt parse GoogleService-Info.plist')
+      console.warn('Couldn\'t parse GoogleService-Info.plist')
     }
   }
 }

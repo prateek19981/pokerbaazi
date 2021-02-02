@@ -33,11 +33,11 @@ module.exports = api => {
     ['module-resolver', { alias: aliases }],
     ['./firebase.parse', {
       android: {
-        package: "com.baazigames.pokerbaazi.debug",
-        googleServicesFile: "./android/app/google-services.test.json",
+        package: 'com.baazigames.pokerbaazi.debug',
+        googleServicesFile: './android/app/google-services.test.json',
       },
       ios: {
-        bundleIdentifier: "com.baazigames.newpoker.debug",
+        bundleIdentifier: 'com.baazigames.newpoker.debug',
         googleServicesFile: './ios/FirebaseConfig/Test/GoogleService-Info.plist',
       }
     }],
