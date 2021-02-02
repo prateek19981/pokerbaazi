@@ -248,6 +248,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
           await blocks.showBlocks()
           table.setBlocksVisible(true)
+          table.eventQueueManager.executeEventQueue(false)
 
         }
 
@@ -257,12 +258,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.blocksReady, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
 
-  useEffect(() => {
-    if (table.isEventQueueEnabled && table.isReady && table.isActive) {
-      console.log(Date.now(), 'Executing event queue, table.roomId: ', table.roomId)
-      table.eventQueueManager.executeEventQueue(false)
-    }
-  }, [table.isReady, table.isActive])
+  // useEffect(() => {
+  //   if (table.isEventQueueEnabled && table.isReady && table.isActive) {
+  //     console.log(Date.now(), 'Executing event queue, table.roomId: ', table.roomId, table.connected, table.initialized, table.pointsReady, table.blocksReady)
+  //     table.eventQueueManager.executeEventQueue(false)
+  //   }
+  // }, [table.isReady, table.isActive])
 
   useEffect(() => {
     if (table.isReady) table.eventQueueManager.executeInitEvent()

@@ -327,10 +327,10 @@ function _getWinnerInfo(this: TableConnector, response: any) {
     const winnerAmount = _getWinnerAmountInfo.call(this, this.parseString(source.winAmountNoRake), this.parseString(source.winAmountNoRakeRit), index)
 
     const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCards))
-    const winCards = getFormattedCards.call(this, this.parseString(source.dealerCards))
+    const userWinCards = getFormattedCards.call(this, this.parseBool(source.runItTwice) ? this.parseString(source.userWinCardsRit) : this.parseString(source.userWinCards))
 
     result.betChipsInfo.push({ seatId, balance })
-    result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards })
+    result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, userWinCards })
   })
 
   const userCards = getUserCardsInfo.call(this, result.winnerInfo, response)
@@ -392,10 +392,10 @@ function processWinnerDetails(this: TableConnector, response: any) {
 
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
+  this.fireAnimationEvent('table-deal-cards-open-cards', winnerInfo)
   this.fireAnimationEvent('table-player-badge-balance', winnerInfo)
   this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
   this.fireAnimationEvent('table-winner-show', winnerInfo)
-  this.fireAnimationEvent('table-deal-cards-open-cards', winnerInfo)
   this.fireAnimationEvent('table-open-cards-highlight', winnerInfo)
   this.fireAnimationEvent('table-deal-cards-highlight', winnerInfo)
 

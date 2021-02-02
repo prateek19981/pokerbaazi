@@ -240,7 +240,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       const durationCards = duration.DEAL_CARDS_OPEN + (duration.DEAL_CARDS_OPEN - time)
       const openSeats = userSeats.reduce((total, info) => {
         const meta = seats[info.seatId]
-        const cards = info.cards.map((face, index) => {
+        const cards = info.cards.map((face: string, index: number) => {
           const cardId = info.seatId + index * points.numberOfSeats
           return {
             face,
@@ -261,12 +261,13 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           })
       }, [])
 
+      openSeats.reduce((total, { current, cards, meta }) => {
+        current && meta.isCurrentUser.setValue(1)
+        return total.concat(cards)
+      }, [])
+        .forEach(({ meta, face }) => { meta.setCard(face, frontDeckType) })
+
       const open = () => {
-        openSeats.reduce((total, { current, cards, meta }) => {
-          current && meta.isCurrentUser.setValue(1)
-          return total.concat(cards)
-        }, [])
-          .forEach(({ meta, face }) => { meta.setCard(face, frontDeckType) })
 
         if (isNumber(time) && time < durationCards) {
           const anims = openSeats.map(
@@ -312,11 +313,16 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         return null
       }
       const seatIDS = cards.map(card => card.seatId)
+      const winCards = { }
+      cards.forEach(user => { winCards[user.seatId] = user.userWinCards })
+
       animationRequests('highlightCards', () => {
         metadata
           .filter(meta => seatIDS.includes(meta.seatID) && meta.face.current)
           .forEach(meta => {
-            meta.cardRef.current && meta.cardRef.current.setHighlight(true, duration.DEAL_CARDS_DIM, time)
+            if (meta.cardRef.current && winCards[meta.seatID].includes(meta.face.current)) {
+              meta.cardRef.current.setHighlight(true, duration.DEAL_CARDS_DIM, time)
+            }
           })
       })
     }
