@@ -1,8 +1,6 @@
-const { NativeModules } = require('react-native')
-
 const modeConfig = {
+  'test': require('./env.test.js'),
   'prod': require('./env.prod.js'),
-  'dev': require('./env.dev.js'),
 }
 
 const activeConfig = {}
@@ -19,7 +17,6 @@ const activateConfig = (type) => {
 
   // Copy mainConfig -> activeConfig while maintaining a reference
   Object.keys(mainConfig).forEach(key => { activeConfig[key] = mainConfig[key] })
-
   // Return
   return type
 

@@ -4,6 +4,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { Device, Storage } from '@utils'
 import ApiService from '../../services/account-api/network/api-service'
 import {
+  deleteSecondaryFirebase,
   getFirebaseCustomClaimsUserId,
   getFirebaseInstance,
   initFirebase,
@@ -218,6 +219,7 @@ const authSessionActions = (self) => ({
     const result = yield Api.gameLogout()
     // Logout from firebase
     yield getFirebaseInstance().auth().signOut()
+    yield deleteSecondaryFirebase()
     yield self.env.lobbyConnector.logout()
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
     delete self.env.lobbyConnector
@@ -257,31 +259,31 @@ const authUserDataActions = (self) => ({
 
   saveCredentials: async (username: string, password: string) => {
     const userCredentials = { username, password }
-    const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)) || []
+    const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)) || []
     const credentialListToSave = [
       userCredentials,
       ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase()),
     ]
-    await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, true)
+    await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, Device.isRelease)
   },
 
   getLastUsername: async (): Promise<string> => {
-    const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
+    const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)
     return credentialListFromStorage && credentialListFromStorage[0] ? credentialListFromStorage[0].username : ''
   },
 
   getLastPassword: async (username: string): Promise<string> => {
-    const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
+    const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)
     const userCredentials = credentialList && credentialList.find(item => item.username.toLowerCase() === username.toLowerCase())
     return userCredentials ? userCredentials.password : ''
   },
 
   saveUserSession: async (userSessionData) => {
-    await Storage.save(SECURE_STORAGE_USER_SESSION_DATA, JSON.stringify(userSessionData), true)
+    await Storage.save(SECURE_STORAGE_USER_SESSION_DATA, JSON.stringify(userSessionData), Device.isRelease)
   },
 
   getUserSession: async () => {
-    const userSession = await Storage.load(SECURE_STORAGE_USER_SESSION_DATA, true)
+    const userSession = await Storage.load(SECURE_STORAGE_USER_SESSION_DATA, Device.isRelease)
     return userSession ? JSON.parse(userSession) : null
   },
 

@@ -60,16 +60,8 @@ module.exports = {
   NEW_DEBUG: false,
 
   // Firebase config
-  FIREBASE_CONFIG: {
-    apiKey: "AIzaSyDUfKNKiwgAmnj5VNe1TBiT64heClStJsc",
-    authDomain: "pokerbaazi-qa.firebaseapp.com",
-    databaseURL: "https://pokerbaazi-qa.firebaseio.com",
-    projectId: "pokerbaazi-qa",
-    storageBucket: "pokerbaazi-qa.appspot.com",
-    messagingSenderId: "88513268070",
-    appId: "1:88513268070:web:5b440f66f7858f5753a0a7",
-    measurementId: "G-GLXN097XM7"
-  },
+  FIREBASE_CONFIG_IOS: global.firebase.ios,
+  FIREBASE_CONFIG_ANDROID: global.firebase.android,
 
   // My career stastics api end point
   CAREER_STATS_API: 'https://alfred.alphabetabox.com/stats',
