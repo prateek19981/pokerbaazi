@@ -43,6 +43,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     cardNumber,
   } = props
 
+  const currentPlayerOffset = 12 * Device.tableScale
   const margins = 17 * Device.tableScale
   const center = (margins * numberOfCards) / 2 + 15
   const start = 0.5
@@ -92,8 +93,8 @@ const CardDeal: FunctionComponent<any> = memo(props => {
             extrapolate: 'clamp',
           }) : center
         ),
-        Animated.multiply(cardNumber, margins)
-      )),
+        Animated.add(Animated.multiply(cardNumber, margins), Animated.multiply(Animated.subtract(1, notCurrentUser), currentPlayerOffset))
+      ))
     )
 
     const opacity = Animated.multiply(
@@ -424,10 +425,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           }
         })
 
-      userSeats.forEach(user => {
-
-      })
-
       if (isNumber(time) && time < durationCards) {
         animationRequests('dealCards', () => {
           onDealAnimationStart && onDealAnimationStart()
@@ -484,7 +481,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
               visibleToggle={visibleToggle}
               visibleCount={visibleCount}
               dealing={dealing}
-              seatID={meta.seatID}
               numberOfSeats={points.numberOfSeats}
               numberOfCards={points.numberOfCards}
               cardNumber={meta.cardNumber}

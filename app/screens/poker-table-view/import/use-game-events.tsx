@@ -49,7 +49,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     const seatsArray = new Array(gameState.state?.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
     const theme = store.PokerTables.pokerTableSettings.currentTheme
 
-    const time = params?.timestamp ? Date.now() - params.timestamp : null
+    const time = params.timestamp ? Date.now() - params.timestamp : null
 
     // QUEUED EVENTS FROM THE MODEL:
     // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
