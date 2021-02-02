@@ -127,19 +127,19 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     [],
   )
 
-  const openTestTables = useCallback(async () => {
-    const tableGroups = await store.HomeCashGamesGroups.fetch('cashGame')
-    if (tableGroups?.length) {
-      tableGroups.sort()
-      const { gameId, gameType, coinType, bigBlind } = tableGroups[0]
-      const tables = await store.HomeCashGamesTables.getCashGameTableList(gameId, 1, coinType, bigBlind)
-      // tables.sort((t1, t2) => t2.currentPlayersCount - t1.currentPlayersCount)
-      InteractionManager.runAfterInteractions(() => {
-        const tablesToOpen = tables.slice(0, 3).map(table => ({ ...table, gameId, lobbyId: 1 }))
-        navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: tablesToOpen } })
-      })
-    }
-  }, [])
+  // const openTestTables = useCallback(async () => {
+  //   const tableGroups = await store.HomeCashGamesGroups.fetch('cashGame')
+  //   if (tableGroups?.length) {
+  //     tableGroups.sort()
+  //     const { gameId, gameType, coinType, bigBlind } = tableGroups[0]
+  //     const tables = await store.HomeCashGamesTables.getCashGameTableList(gameId, 1, coinType, bigBlind)
+  //     // tables.sort((t1, t2) => t2.currentPlayersCount - t1.currentPlayersCount)
+  //     InteractionManager.runAfterInteractions(() => {
+  //       const tablesToOpen = tables.slice(0, 3).map(table => ({ ...table, gameId, lobbyId: 1 }))
+  //       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: tablesToOpen } })
+  //     })
+  //   }
+  // }, [])
 
   const openGameTables = useCallback(() => {
     // console.log(Date.now(), 'Navigating to PokerTableMain')
@@ -148,16 +148,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
     })
   }, [])
-
-  const renderTestTables = () => {
-    const numberOfTables = store.PokerTables.openTables.length
-    return config.MODE === 'dev' ? (
-      <TouchableOpacity style={styles.OpenTable} onPress={openTestTables} activeOpacity={0.6}>
-        <Text style={styles.OpenTableText}>Open Test Tables</Text>
-        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={{ marginRight: 11 }}/>
-      </TouchableOpacity>
-    ) : null
-  }
 
   const renderGoToPoker = () => {
     const numberOfTables = store.PokerTables.openTables.length
@@ -226,7 +216,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
-      {renderTestTables()}
+      {/* {renderTestTables()} */}
       {renderGoToPoker()}
     </View>
   )

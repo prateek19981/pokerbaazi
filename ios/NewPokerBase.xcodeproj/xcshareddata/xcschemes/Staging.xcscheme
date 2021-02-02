@@ -28,26 +28,6 @@
       selectedLauncherIdentifier = "Xcode.IDEFoundation.Launcher.PosixSpawn"
       shouldUseLaunchSchemeArgsEnv = "YES">
       <Testables>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "A594B79D240F9FF60070E7C0"
-               BuildableName = "screenshots.xctest"
-               BlueprintName = "screenshots"
-               ReferencedContainer = "container:NewPokerBase.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference
-            skipped = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "A594B7BC240FADFD0070E7C0"
-               BuildableName = "screens.xctest"
-               BlueprintName = "screens"
-               ReferencedContainer = "container:NewPokerBase.xcodeproj">
-            </BuildableReference>
-         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction

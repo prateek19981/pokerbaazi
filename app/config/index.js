@@ -1,17 +1,15 @@
 const { NativeModules } = require('react-native')
+
 const modeConfig = {
   'prod': require('./env.prod.js'),
   'dev': require('./env.dev.js'),
 }
 
 const activeConfig = {}
-const isProd = NativeModules.BuildConfig.BUILD_TYPE !== 'debug'
 
 const activateConfig = (type) => {
 
   const mainConfig = {
-    VERSION: require('./../../package.json').version,
-    MODE: type,
     ...require('./deploy.json'),
     ...modeConfig[type] || {},
   }
@@ -27,7 +25,7 @@ const activateConfig = (type) => {
 
 }
 
-activateConfig(isProd ? 'prod' : 'dev')
+activateConfig(null)
 
 module.exports = {
   config: activeConfig,

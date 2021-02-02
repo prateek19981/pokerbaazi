@@ -21,15 +21,15 @@ const tourneyDetails = images['image_tourney_details']
 
 export const update = new Updater({
   apk: {
-    enabled: false && !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: !Device.isDebug,
     url: `${config.UPDATE_APK_URL}`,
   },
   ipa: {
-    enabled: false && !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: !Device.isDebug,
     url: `${config.UPDATE_IPA_URL}`,
   },
   app: {
-    enabled: false && !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: !Device.isDebug,
   },
 })
 

@@ -28,7 +28,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
   const navigation = useNavigation()
   const store = useStores()
 
-  const version = getVersion(true)
+  const version = getVersion()
 
   const imageRef = useRef(null)
 
@@ -98,19 +98,19 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
   }, [])
 
   const startLinks = [{
-    enabled: ['dev', 'release'].includes(config.MODE),
+    enabled: true,
     icon: modeProd,
     title: 'Main Application - PROD MODE',
     description: 'Use https://prodmain.pokerbaazi.com',
     onPress: useCallback(async () => await setEnvAndProceed('prod'), []),
   }, {
-    enabled: ['dev', 'staging', 'testing'].includes(config.MODE),
+    enabled: true,
     icon: modeTest,
     title: 'Main Application - TEST MODE',
     description: 'Use https://qamain.alphabetabox.com',
     onPress: useCallback(async () => await setEnvAndProceed('dev'), []),
   }, {
-    enabled: ['dev'].includes(config.MODE),
+    enabled: true,
     icon: storybook,
     title: 'Storybook prototypes',
     description: 'Components playground',

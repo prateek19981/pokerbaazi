@@ -3,6 +3,7 @@ import { Text, TouchableOpacity, ActivityIndicator, View } from 'react-native'
 import { Box } from '../components/box'
 import { styles } from '../check-services.styles'
 import { Updater } from '../../../../app/services/updater'
+import { Device } from '@utils'
 import config from '@config'
 
 export interface UpdaterServiceProps {
@@ -10,15 +11,15 @@ export interface UpdaterServiceProps {
 
 const update = new Updater({
   apk: {
-    enabled: !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: !Device.isDebug,
     url: `${config.UPDATE_APK_URL}?time=${new Date().getTime()}`,
   },
   ipa: {
-    enabled: !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: !Device.isDebug,
     url: `${config.UPDATE_IPA_URL}?time=${new Date().getTime()}`,
   },
   app: {
-    enabled: !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: !Device.isDebug,
   },
 })
 
