@@ -4,6 +4,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { Device, Storage } from '@utils'
 import ApiService from '../../services/account-api/network/api-service'
 import {
+  getFirebaseUser,
   deleteSecondaryFirebase,
   getFirebaseCustomClaimsUserId,
   getFirebaseInstance,
@@ -61,18 +62,18 @@ const authSessionActions = (self) => ({
   }),
 
   check: flow(function* (force = false, autoLogin = true) {
-
+    const user = yield getFirebaseUser()
     if (!self.isVerified || force) {
       self.isVerified = false
 
-      const gameUserId = yield getFirebaseCustomClaimsUserId(self.user)
+      const gameUserId = yield getFirebaseCustomClaimsUserId(user)
 
       if (gameUserId) {
 
         if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected) {
           // Firebase user is presents and user signed in using custom token
           self.rootStore.PokerTables.disconnectTables()
-          const firebaseIdToken = yield self.user.getIdToken(force)
+          const firebaseIdToken = yield user.getIdToken(force)
 
           ApiService.getInstance(firebaseIdToken) // Initialize ApiService
           try {
@@ -204,7 +205,7 @@ const authSessionActions = (self) => ({
 
       yield self.reset(true, false)
 
-      if (self.user) {
+      if (user) {
         yield getFirebaseInstance().auth().signOut()
       }
 
