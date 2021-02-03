@@ -7,6 +7,7 @@ import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
 import { DURATION_BLOCKS, enableAudio } from '../poker-table-view.config'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
+import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
 
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, tableIndex: number) => {
 
@@ -335,16 +336,15 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-top-up-show-status') {
-      Alert.alert('Top up', `${params.topUpMessage}`,
-        [{ text: 'OK', onPress: () => {} }])
+      store.ToasterStore.addSnackbar(`${params.topUpMessage}`, SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
     }
 
     else if (event === 'table-rebuy-status') {
-      Alert.alert('Re Buy', `${params.reBuyMessage}`)
+      store.ToasterStore.addSnackbar(`${params.reBuyMessage}`, SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
     }
 
     else if (event === 'table-add-on-status') {
-      Alert.alert('Add On', `${params.addOnMessage}`)
+      store.ToasterStore.addSnackbar(`${params.addOnMessage}`, SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
     }
 
     // -------------------------------------- Modals Events ------------------------------------- //

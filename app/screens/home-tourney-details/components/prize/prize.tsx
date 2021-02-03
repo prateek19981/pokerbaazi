@@ -7,7 +7,7 @@ import last from 'lodash/last'
 import { ITEM_HEIGHT, ITEM_WIDTH, styles } from './prize.styles'
 import { colors, Icon } from '../../../../../app/theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, images, fixedToDecimal } from '@utils'
 
 import { CardView } from '../../../../components'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
@@ -26,12 +26,13 @@ export interface PrizeScreenProps {
   tourneyInfo: any
 }
 
-const getItemData = (item, isWinnerList) => {
+const getItemData = (item, isWinnerList, prizeAmount) => {
   const position = isWinnerList ? item.rank : item.label
   const title = isWinnerList ? item.playerName : '-'
-  const value = isWinnerList ? item.winAmount : item.value
+  const value = isWinnerList ? `${item.winAmount}` : item.value
 
-  const [money, percents] = typeof value === 'string' ? value.split(' ') : [0, 0]
+  let [money, percents] = typeof value === 'string' ? value.split('.') : [0, 0]
+  percents = isWinnerList ? fixedToDecimal((Number(money) / Number(prizeAmount)) * 100, 2) : percents
   return { position, title, money, percents }
 }
 
@@ -64,7 +65,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
 
   const renderItem = useCallback(
     item => {
-      const { position, title, money, percents } = getItemData(item, isWinnerList)
+      const { position, title, money, percents } = getItemData(item, isWinnerList, prizeAmount)
 
       return (
         <View style={styles.ItemContainer}>
@@ -86,7 +87,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                 true,
                 false,
                 true,
-              )}  ${percents || ''}`}</Text>
+              )}  ${`(${percents}%)` || ''}`}</Text>
             </View>
           </CardView>
         </View>
@@ -143,7 +144,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
     if (!isElementFound || isAllItemsVisible) {
       return undefined
     }
-    const { position, title, money, percents } = getItemData(selectedItem, isWinnerList)
+    const { position, title, money, percents } = getItemData(selectedItem, isWinnerList, prizeAmount)
 
     return (
       <View style={styles.ListFooterContainer}>

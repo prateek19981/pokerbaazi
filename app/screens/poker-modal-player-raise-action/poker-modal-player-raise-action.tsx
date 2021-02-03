@@ -20,15 +20,14 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const gameState = useGameState(tableIndex)
     const [raiseValue, setRaiseValue] = useState(0)
-
     const values = useRef({
       min: 0,
       max: 1,
     }).current
+    let prevSliderValue = useRef(0).current
 
     const factor = (values.max - values.min) / 1000
-    const step = values.max === values.min ? 1 : Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1)) / factor)
-
+    const step = useRef(values.max === values.min ? 1 : Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1) / factor)))
     const play = useCallback(async (sound: string) => {
       try {
         if (table.isAudible && !store.isAppMinimized && enableAudio) {
@@ -46,6 +45,9 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const setData = useRef(({ min, max }: {min: number, max: number}) => {
       values.min = Math.ceil(min)
       values.max = Math.ceil(max)
+      prevSliderValue = 0
+      const factor = (values.max - values.min) / 1000
+      step.current = max === min ? 1 : Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1) / factor))
       setRaiseValue(Math.ceil(min))
     }).current
 
@@ -94,7 +96,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const setRaiseLabel = (value: number) => {
       setRaiseValue(value)
-      play('raiseBar').then(() => {})
       // raiseInputRef.current.setNativeProps({ text: `${value}` })
     }
 
@@ -128,15 +129,21 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onSliderValueChange = (value: number) => {
+      if (step.current && value !== prevSliderValue && value % step.current === 0) {
+        play('raiseBar').then(() => {})
+        prevSliderValue = value
+      }
       setRaiseLabel(getRaiseValueFromSliderValue(value))
     }
 
     const onSliderIncrease = () => {
       setRaiseLabel(validateRaiseValue(raiseValue + (0.2 * gameState.state?.gameBigBlind)))
+      play('raiseBar').then(() => {})
     }
 
     const onSliderDecrease = () => {
       setRaiseLabel(validateRaiseValue(raiseValue - (0.2 * gameState.state?.gameBigBlind)))
+      play('raiseBar').then(() => {})
     }
 
     const onRaisePresetPress = (index: number) => {
@@ -150,6 +157,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       setRaiseLabel(value)
     }
 
+    const user = gameState.state?.userSeats.filter(user => gameState.state.userSeatId === user.seatId)
+    const userBalance = user[0]?.stake
     return (
       <SwipeModal
         ref={raiseActionRef}
@@ -208,7 +217,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                     returnKeyType={'done'}
                     inputContainerStyle={styles.InputUnderline}
                     containerStyle={styles.InputContainer}
-                    value={`${raiseValue >= values.max
+                    value={`${raiseValue >= values.max && values.max >= userBalance
                       ? 'All In'
                       : store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind)}`}
                     inputStyle={styles.InputText}
@@ -225,7 +234,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       horizontal={false}
                       sliderMin={0}
                       sliderMax={1000}
-                      step={step}
+                      step={step.current}
                       handleSize={25}
                       barWidth={6}
                       snapping={true}

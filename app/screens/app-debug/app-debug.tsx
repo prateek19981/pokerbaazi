@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { useCallback, useMemo, useRef } from 'react'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
-import { ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
+import { ScrollView, Text, Platform, View, TouchableOpacity, Animated } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView, StatusBar } from '@components'
 import { getVersion, images } from '@utils'
@@ -12,6 +12,7 @@ import AsyncStorage from '@react-native-community/async-storage'
 import { AppDebugProps } from './app-debug.props'
 import { config, activateConfig } from '@config'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import { initializeSecondaryFirebase, deleteSecondaryFirebase } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
 const modeProd = images['image_mode_prod']
 const modeTest = images['image_mode_test']
@@ -92,6 +93,15 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
 
   const setEnvAndProceed = useCallback(async (env) => {
     await AsyncStorage.setItem('env', activateConfig(env))
+    const FIREBASE_CONFIG = Platform.select({
+      android: config.FIREBASE_CONFIG_ANDROID,
+      ios: config.FIREBASE_CONFIG_IOS,
+    })
+
+    if (config.AUTH_ENV === 'qa') {
+      await initializeSecondaryFirebase(FIREBASE_CONFIG)
+    }
+
     store.AuthDetails.isLoggedIn
       ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
       : navigation.navigate('MainStack', { screen: 'GuestLoginMobileNumber' })
@@ -108,7 +118,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
     icon: modeTest,
     title: 'Main Application - TEST MODE',
     description: 'Use https://qamain.alphabetabox.com',
-    onPress: useCallback(async () => await setEnvAndProceed('dev'), []),
+    onPress: useCallback(async () => await setEnvAndProceed('test'), []),
   }, {
     enabled: true,
     icon: storybook,

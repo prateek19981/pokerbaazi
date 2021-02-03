@@ -31,7 +31,16 @@ module.exports = api => {
     ['@babel/plugin-proposal-decorators', { legacy: true }],
     ['@babel/plugin-proposal-optional-catch-binding'],
     ['module-resolver', { alias: aliases }],
-    // ['transform-remove-console'],
+    ['./firebase.parse', {
+      android: {
+        package: 'com.baazigames.pokerbaazi.debug',
+        googleServicesFile: './android/app/google-services.test.json',
+      },
+      ios: {
+        bundleIdentifier: 'com.baazigames.newpoker.debug',
+        googleServicesFile: './ios/FirebaseConfig/Test/GoogleService-Info.plist',
+      }
+    }],
   ]
 
   return {

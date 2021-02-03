@@ -1,5 +1,3 @@
-import { config } from '@config'
-import { Device } from '@utils'
 import firebaseApp from '@react-native-firebase/app'
 import firebaseAuth from '@react-native-firebase/auth'
 
@@ -8,9 +6,18 @@ export const getFirebaseCustomClaimsUserId = async (user) => {
   const idTokenResult = await user.getIdTokenResult()
   return idTokenResult?.claims?.['cst_uid']?.toString()
 }
+const SECONDARY_NAME = "SECONDARY_APP"
+export const isSecondaryFirebase = () => firebaseApp.apps.length > 1
+
+export function initializeSecondaryFirebase(credentials) {
+  return !isSecondaryFirebase() && firebaseApp.initializeApp(credentials, { name: SECONDARY_NAME })
+}
+export async function deleteSecondaryFirebase() {
+  return isSecondaryFirebase() && firebaseApp.app(SECONDARY_NAME).delete()
+}
 
 export function getFirebaseInstance() {
-  return firebaseApp
+  return isSecondaryFirebase() ? firebaseApp.app(SECONDARY_NAME) : firebaseApp
 }
 
 export function initFirebase() {
