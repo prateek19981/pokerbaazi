@@ -161,7 +161,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     } else {
       setPlayerNote('')
     }
-  }, [username])
+  }, [username, gameState.state.userNotes])
 
   const emojiHandler = useCallback(async (emojiId) => {
     // Not able to access table.c inside for some reason, it shows table.c is undefined/null

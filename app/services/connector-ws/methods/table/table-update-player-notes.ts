@@ -49,6 +49,7 @@ async function updatePlayerNotes(this: TableConnector, userName, message, color)
       processMethod: processPlayerNotes
     }]
   )
+  this.fireDataEvent('table-user-update-player-notes', response.PlayerNotesResponse)
 
   return response.PlayerNotesResponse
 }
