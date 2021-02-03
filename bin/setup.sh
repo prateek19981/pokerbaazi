@@ -2,6 +2,14 @@
 #
 # Setup Script
 
+# Open AppStore with XCode page to install
+# open macappstore://itunes.apple.com/app/id497799835?mt=12
+
+# Set host name
+# sudo scutil --set ComputerName "bamboo"
+# sudo scutil --set LocalHostName "bamboo"
+# sudo scutil --set HostName "bamboo"
+
 # Check for macOS + (rewrite to command-style)
 if [[ ! "$OSTYPE" =~ ^darwin ]]; then
   echo "This script only works on macOS"
@@ -44,51 +52,46 @@ command -v sdkmanager --list >/dev/null 2>&1 && {
   brew install android-studio
 }
 
-# Installing XCode - REQUIRES RUBY SCRIPT
+# Installing XCode + (prompts Apple Developer username/password, admin password)
 [ -e "/Applications/XCode.app" ] && {
   echo "XCode is already installed"
 } || {
-  read -rp "Install Xcode App Store (y/n):  " APP_STORE
-  if [ "$APP_STORE" = "y" ]; then
-    open macappstore://itunes.apple.com/app/id497799835?mt=12
-  else
-    gem list -i xcode-install >/dev/null || sudo gem install xcode-install
+  gem list -i xcode-install >/dev/null || sudo gem install xcode-install
 
-    echo "Login Apple Developer "
-    read -rp 'E-Mail: ' XCODE_INSTALL_USER
-    read -rp 'Password: ' XCODE_INSTALL_PASSWORD
-    export XCODE_INSTALL_USER="$XCODE_INSTALL_USER"
-    export XCODE_INSTALL_PASSWORD="$XCODE_INSTALL_PASSWORD"
+  echo "You will be prompted to enter your Apple Developer account credentials."
+  echo "This is required to download XCode and perform automatic installation."
+  echo "Hit [Enter] to continue."
+  read
 
-    xcversion update
-    version=$(xcversion list | grep -v ".*beta" | tail -n1)
-    xcversion install "$version" || printf "⛔️ \033[91mcouldn't install xcode %s\033[0m\n" "$version" && xcversion select "$version"
-  if
+  xcversion update
+  xcversion install $(xcversion list | grep -v ".*beta" | tail -n1) || {
+    printf "⛔️ \033[91mCouldn't install XCode %s\033[0m\n"
+  }
 }
 
-# # Install Watchman
-# command -v watchman >/dev/null 2>&1 && {
-#   echo "Watchman is already installed"
-# } || {
-#   echo "Installing watchman with HomeBrew"
-#   brew install watchman
-# }
+# Install Watchman
+command -v watchman >/dev/null 2>&1 && {
+ echo "Watchman is already installed"
+} || {
+ echo "Installing watchman with HomeBrew"
+ brew install watchman
+}
 
-# # Install Node.js
-# command -v npm >/dev/null 2>&1 && {
-#   echo "NodeJS is already installed"
-# } || {
-#   echo "Installing node with HomeBrew"
-#   brew install node@14
-# }
+# Install Node.js
+command -v npm >/dev/null 2>&1 && {
+ echo "NodeJS is already installed"
+} || {
+ echo "Installing node with HomeBrew"
+ brew install node@14
+}
 
-# # Install CocoaPods
-# command -v pod >/dev/null 2>&1 && {
-#   echo "CocoaPods is already installed"
-# } || {
-#   echo "Installing CocoaPods with HomeBrew"
-#   brew install cocoapods
-# }
+# Install CocoaPods
+command -v pod >/dev/null 2>&1 && {
+ echo "CocoaPods is already installed"
+} || {
+ echo "Installing CocoaPods with HomeBrew"
+ brew install cocoapods
+}
 
 # Install react-native-cli
 command -v react-native >/dev/null 2>&1 && {
@@ -113,11 +116,3 @@ command -v ignite >/dev/null 2>&1 && {
   echo "Installing ignite-cli globally with npm"
   npm i -g ignite-cli
 }
-
-# Installing Slack
-#if [[ -e "/Applications/Slack.app" ]]; then
-#    echo "Slack is already installed"
-#else
-#    echo "Installing Slack Chat"
-#    brew cask install slack
-#fi
