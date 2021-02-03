@@ -35,7 +35,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
   useEffect(() => {
     if (!active && isFocused) {
       // afterCreate()
-      getPromoCodes('All Offers', 'other_offers')
+      getPromoCodes('All Offers', 'other_offers', true)
       setActive(true)
     }
   }, [isFocused])
@@ -165,7 +165,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
           getItemLayout={getItemLayout}
           ListEmptyComponent={
             <View style={styles.EmptyList}>
-              <Text style={styles.TextCaption}>There is no tables</Text>
+              <Text style={styles.TextCaption}>Currently no offer available</Text>
             </View>
           }
         />

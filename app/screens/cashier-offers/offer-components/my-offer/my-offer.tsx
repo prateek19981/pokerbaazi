@@ -29,25 +29,28 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   const isFocused = useIsFocused()
   const [refreshing, setRefreshing] = useState(false)
   const [active, setActive] = useState(false)
-  const { getPromoCodes, promoCards, isPromoCodesLoading } = rootStore.PromoCardStore
+  const { getPromoCodes, promoCards } = rootStore.PromoCardStore
   const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = rootStore.PaymentStore
   const promoData = promoCards.map((item) => item)
   const [isFetching, setIsFetching] = useState(false)
+  const [isPromoCodesLoading, setIsPromoCodesLoading] = useState(true)
 
   useEffect(() => {
     if (!active && isFocused) {
       // reset()
+      setIsPromoCodesLoading(true)
       getPromoCodes('My Offers', 'my_offers', true)
+      setIsPromoCodesLoading(false)
       setActive(true)
     }
   }, [isFocused])
 
   const onRefresh = async () => {
-    if (!isPromoCodesLoading) {
-      setRefreshing(true)
-      await getPromoCodes('My Offers', 'my_offers', true)
-      setRefreshing(false)
-    }
+    // if (!isPromoCodesLoading) {
+    setRefreshing(true)
+    await getPromoCodes('My Offers', 'my_offers', true)
+    setRefreshing(false)
+    // }
   }
 
   const applyForCoupan = (coupan) => {
@@ -59,7 +62,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   const renderItem = useCallback((item, index) => {
     const [skip, tableNumber] = typeof item.id === 'string' ? item.id.split('#') : [0, 0]
     const isCodeApplied = item.isApplied === true || item.code === appliedDepositCode
-    const renderPopover = () =>
+    const renderPopover = useCallback(() =>
       item.isApplied === true || item.isExpired === true ? null : (
         <View style={styles.DropDownContentContainer}>
           <View style={styles.DropDownItem1}>
@@ -73,7 +76,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
             <Text style={styles.DropDownText2}>{moment(item.expireOn).format('Do MMM, h A')}</Text>
           </View>
         </View>
-      )
+      ), [item])
 
     return (
       <View style={styles.ItemContainer}>
@@ -107,7 +110,6 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
                 height={customProps.dropDownHeight}
                 width={customProps.dropDownWidth}
                 toggleOnPress={!(item.isApplied || item.isExpired)}
-
               >
                 <View style={styles.CouponCode}>
                   <Text style={styles.TextMinion}>{item.code}</Text>
@@ -151,7 +153,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
 
   return (
     <View style={styles.Container}>
-      {isPromoCodesLoading ? (
+      {isPromoCodesLoading && !refreshing ? (
         <LoadProgress visible={true} />
       ) : (
         <FlatList
