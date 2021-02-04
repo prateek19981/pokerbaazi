@@ -162,7 +162,7 @@ function getTurnInfo(this: TableConnector, response: any) {
       result.raise = null
     }
 
-    result.timestamp = null
+    result.timestamp = source.timestamp
     return result
 
   }
@@ -191,7 +191,7 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
     const fold = this.parseBool(timerResponse.showList.fold)
     const roundMaxBet = this.parseFloat(timerResponse.roundMaxBet)
     const advancedBetDetails = this.parseFloat(timerResponse.showList.advancedBetDetails[this.parseString(response.loggedInUserId)])
-    const timestamp = null
+    const timestamp = source.timestamp
 
     return { roundMaxBet, call, fold, advancedBetDetails, seatId, timestamp }
   }
@@ -218,7 +218,7 @@ function getSpinnerInfo(this: TableConnector, response: any) {
 
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: null }
+  const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: source.timestamp }
 
   if (this.parseBool(source.autoPostBB) || this.parseInt(source.autoPostBB) === 0) {
     if (source.spectators && source.spectators.details) {
@@ -251,7 +251,7 @@ function getWaitingListInfo(this: TableConnector, response: any) {
     userPosition: null,
     showCheckbox: false,
     joined: false,
-    timestamp: null
+    timestamp: source.timestamp
   }
   if (source.waitingList) {
     result.usersCount = source.waitingListUserId.length
@@ -324,7 +324,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
   const gameTableMessagesDetails: any = { }
   const gameTourneyWinnerDetails: any = { }
-  const timestamp = null
+  const timestamp = response.classObj.timestamp
 
   if (this.parseInt(source.messageId) > 0 && this.isTourney && this.parseInt(source.messageId) !== 301) {
 
@@ -496,6 +496,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     showHandStrength: this.parseBool(source.handStrength) && this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards),
     sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
     isTourney: this.isTourney,
+    isInit: true,
     gameNumberOfCards,
     gameId,
     // showTableMessages,
@@ -599,7 +600,8 @@ function processInitDetails(this: TableConnector, response: any) {
     showHandStrength,
     sitOutNextHand,
     gameId,
-    isTourney
+    isTourney,
+    isInit
   } = getGameStateInfo.call(this, response)
 
   const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
@@ -613,7 +615,7 @@ function processInitDetails(this: TableConnector, response: any) {
   const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
   const reJoinState = {
     isAutoSitout,
-    timestamp: null
+    timestamp: response.classObj.timestamp
   }
 
   gameState.userSeatId = userSeatId
@@ -663,6 +665,7 @@ function processInitDetails(this: TableConnector, response: any) {
   // gameState.showTourneyWinner = showTourneyWinner
   // gameState.gameTourneyWinnerDetails = gameTourneyWinnerDetails
   gameState.handStrength = handStrength
+  gameState.isInit = isInit
 
   gameState.gameLevel = gameLevel
   gameState.gameAutoReBuyAllowed = gameAutoReBuyAllowed
@@ -675,9 +678,9 @@ function processInitDetails(this: TableConnector, response: any) {
   dealerState.timestamp = response.classObj.timestamp
 
   showUserCards.userCards = userCards
-  showUserCards.timestamp = null
+  showUserCards.timestamp = response.classObj.timestamp
 
-  hideMessageState.timestamp = null
+  hideMessageState.timestamp = response.classObj.timestamp
 
   this.fireDataEvent('table-init', gameState)
 

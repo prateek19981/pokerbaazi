@@ -52,6 +52,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     handStrength: null,
     gameLevel: this.parseInt(source.level),
     sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
+    isAutoSitout: this.parseBool(source.autoBurstSitOut),
   }
 
   if (source.details) {
@@ -289,8 +290,14 @@ function processStartGame(this: TableConnector, response: any) {
     gameTotalPotAmount,
     gameLevel,
     handStrength,
-    sitOutNextHand
+    sitOutNextHand,
+    isAutoSitout
   } = getGameStateInfo.call(this, response)
+
+  const reJoinState = {
+    isAutoSitout,
+    timestamp: null
+  }
 
   const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
 
@@ -339,6 +346,15 @@ function processStartGame(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
+
+  // Show/Hide rejoin
+  const showReJoin = isSitOut && userSeated && !userInGame
+
+  if (showReJoin) {
+    this.fireAnimationEvent('table-rejoin-show', reJoinState)
+  } else {
+    this.fireAnimationEvent('table-rejoin-hide', hideState)
+  }
 
   // Show/Hide post blinds
   if (postBlinds.showPostBlindCheckbox && !this.isTourney) {

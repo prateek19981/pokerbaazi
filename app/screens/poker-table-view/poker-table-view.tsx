@@ -124,7 +124,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       // Reset event queue upon receiving table-reset
       if (event === 'table-reset') {
-        table.eventQueueManager.clearEventQueue()
+        !params.isInit && table.eventQueueManager.clearEventQueue()
         table.eventQueueManager.emit('model', event, params)
         return
 
