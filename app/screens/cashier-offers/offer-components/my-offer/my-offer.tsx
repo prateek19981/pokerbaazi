@@ -62,8 +62,8 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
   const renderItem = useCallback((item, index) => {
     const [skip, tableNumber] = typeof item.id === 'string' ? item.id.split('#') : [0, 0]
     const isCodeApplied = item.isApplied === true || item.code === appliedDepositCode
-    const renderPopover = useCallback(() =>
-      item.isApplied === true || item.isExpired === true ? null : (
+    const renderPopover = () =>
+      (item.isApplied === true || item.isExpired === true) ? null : (
         <View style={styles.DropDownContentContainer}>
           <View style={styles.DropDownItem1}>
             <Text style={styles.DropDownText1}>Min Deposit</Text>
@@ -76,7 +76,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
             <Text style={styles.DropDownText2}>{moment(item.expireOn).format('Do MMM, h A')}</Text>
           </View>
         </View>
-      ), [item])
+      )
 
     return (
       <View style={styles.ItemContainer}>
