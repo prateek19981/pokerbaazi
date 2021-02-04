@@ -20,7 +20,7 @@ import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-h
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
 import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
-import { StatusBar, ScreenBlocker } from '@components'
+import { StatusBar, ScreenBlocker, CustomImageBackground } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { TableTabs } from './components/table-tabs/table-tabs'
 
@@ -175,14 +175,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const stub = useMemo(() => {
     return (
-      <View style={styles.TabSceneContainerStyle}>
+      <CustomImageBackground
+        source={assets.Background[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
+        style={styles.Container}
+      >
         <CustomImage
           style={styles.TableBackground}
-          source={assets.Desk['classic']}
+          source={assets.Desk[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
           fadeDuration={0}
           resizeMode={'contain'}
         />
-      </View>
+      </CustomImageBackground>
     )
   }, [])
 
