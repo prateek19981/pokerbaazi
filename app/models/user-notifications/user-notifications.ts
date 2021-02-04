@@ -2,11 +2,8 @@ import { types, flow, IMSTArray, IModelType } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
-import { setAuthToken } from '../../services/account-api/utils'
-import { useStores } from '@models'
 import { NotificationData, NotificationDataType } from './user-notifications-data-store'
 import { TransactionData } from '../wallet-transaction-old/wallet-transaction-data-store'
-import { get } from 'lodash'
 
 const UserNotificationsStore = types
   .model('UserNotificationsStore')
