@@ -412,7 +412,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.staging;
+				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
 				PRODUCT_NAME = PokerBaazi;
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -441,7 +441,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.staging;
+				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
 				PRODUCT_NAME = PokerBaazi;
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
@@ -529,7 +529,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.staging;
+				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
 				PRODUCT_NAME = PokerBaazi;
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
