@@ -7,39 +7,22 @@ const {
   multiply,
   divide,
   add,
+  modulo,
 } = Animated
 
-export const withFunction = (callback) => {
-  const inputRange = []; const outputRange = []; const steps = 16
-  for (let i = 0; i <= steps; ++i) {
-    const key = i / steps
-    inputRange.push(key)
-    outputRange.push(callback(key))
-  }
-  return { inputRange, outputRange }
+export const sin = (angle, H = 1) => {
+  const normalisedAngleFactor = modulo(angle, 2 * Math.PI)
+  const factor = subtract(1, multiply(2 / Math.PI, subtract(normalisedAngleFactor, modulo(normalisedAngleFactor, Math.PI))))
+
+  const normalisedAngleApproximation = modulo(angle, Math.PI)
+  const approximateValue = multiply(multiply(normalisedAngleApproximation, subtract(Math.PI, normalisedAngleApproximation)), (4 * H) / (Math.PI * Math.PI))
+  return multiply(approximateValue, factor)
 }
 
-const sinInterpolations = withFunction((value) => Math.sin(Math.PI * value))
-const cosInterpolations = withFunction((value) => Math.cos(Math.PI * value))
-
-export const sin = (animatedValue) => animatedValue.interpolate(sinInterpolations)
-export const cos = (animatedValue) => animatedValue.interpolate(cosInterpolations)
-
-export const getY = (H, value) => multiply(H, sin(value))
-export const getX = (H, value) => multiply(H, cos(value))
+export const cos = (angle, H = 1) => sin(add(angle, Math.PI / 2), H)
 
 export const translateZ = (perspective, H) => divide(perspective, subtract(perspective, H))
-export const getTransXValue = (H, value) => subtract(H, getX(H, value))
-
-const easeOutCubicInterpolations = withFunction((x) => 1 - Math.pow(1 - x, 3))
-const easeOutExpoInterpolations = withFunction((x) => x === 1 ? 1 : 1 - Math.pow(2, -10 * x))
-const easeOutBackInterpolations = withFunction((x, c = 1.7) => 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2))
-
-// {
-//   const c1 = 1.70158
-//   const c3 = c1 + 1
-//   return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2)
-// })
+export const getTransXValue = (H, value) => subtract(H, cos(value, H))
 
 export const interpolate = (animatedValue, {
   inputRange: [inputFirst, inputSecond],
@@ -57,22 +40,6 @@ export const interpolate = (animatedValue, {
     )
   )
 )
-
-export const easing = {
-  outQuad: (animatedValue) => subtract(
-    1,
-    multiply(
-      subtract(1, animatedValue),
-      subtract(1, animatedValue)
-    )
-  ),
-  outBack: (animatedValue) =>
-    animatedValue.interpolate(easeOutBackInterpolations),
-  outExpo: (animatedValue) =>
-    animatedValue.interpolate(easeOutExpoInterpolations),
-  outCubic: (animatedValue) =>
-    animatedValue.interpolate(easeOutCubicInterpolations)
-}
 
 const isUndefined = (val) => val === undefined
 const isNumber = (num) => typeof num === 'number'

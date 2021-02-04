@@ -1,7 +1,7 @@
 import React, { useMemo, useImperativeHandle, useRef, useCallback } from 'react'
 import { Animated, View } from 'react-native'
 
-import { getTransXValue, getY, translateZ } from '@utils'
+import { getTransXValue, sin, translateZ } from '@utils'
 
 import { IconCard } from '@components'
 import { CardProps } from './card.props'
@@ -82,39 +82,39 @@ function CardRiver({
     // calculation of scale for large size sides
     const scaleLarge = translateZ(
       perspective,
-      getY(
-        sideWidth.large / 2,
+      sin(
         _animatedValue.interpolate({
           inputRange: [steps.second, steps.finish],
-          outputRange: [0, 1],
+          outputRange: [0, Math.PI],
           extrapolate: 'clamp',
-        })
+        }),
+        sideWidth.large / 2
       )
     )
 
     // calculation of scale for second part of animation for small size sides
     const scaleSmall = translateZ(
       perspective,
-      getY(
-        sideWidth.large,
+      sin(
         _animatedValue.interpolate({
           inputRange: [steps.second, steps.finish],
-          outputRange: [0, 1],
+          outputRange: [0, Math.PI],
           extrapolate: 'clamp',
-        })
+        }),
+        sideWidth.large
       )
     )
 
     // calculation of scale for first part animation for small size sides
     const scaleSmallFirst = translateZ(
       perspective,
-      getY(
-        sideWidth.small / 2,
+      sin(
         _animatedValue.interpolate({
           inputRange: [steps.start, steps.second],
-          outputRange: [0, 1],
+          outputRange: [0, Math.PI],
           extrapolate: 'clamp',
-        })
+        }),
+        sideWidth.small / 2
       )
     )
 
@@ -138,7 +138,7 @@ function CardRiver({
       sideWidth.small / 2,
       _animatedValue.interpolate({
         inputRange: [steps.start, steps.second],
-        outputRange: [0, 1],
+        outputRange: [0, Math.PI],
         extrapolate: 'clamp',
       })
     )
@@ -150,7 +150,7 @@ function CardRiver({
       // investigate dependency between x and Y
       _animatedValue.interpolate({
         inputRange: [steps.second, 1.08, 1.5, 1.92, steps.finish],
-        outputRange: [0, 0.04, 0.5, 0.94, 1],
+        outputRange: [0, 0.04 * Math.PI, 0.5 * Math.PI, 0.94 * Math.PI, Math.PI],
         extrapolate: 'clamp',
       }),
     )

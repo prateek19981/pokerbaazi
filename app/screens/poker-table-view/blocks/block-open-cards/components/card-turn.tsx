@@ -2,7 +2,7 @@ import React, { useCallback, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
 import { CardProps } from './card.props'
 import { IconCard } from '@components'
-import { getY, sin, translateZ } from '@utils'
+import { sin, translateZ } from '@utils'
 import { styles } from './card-turn.styles'
 
 const {
@@ -40,9 +40,9 @@ function CardTurn({
 
     const scale = translateZ(
       perspective,
-      getY(
-        size.width / 2,
-        _animatedValue
+      sin(
+        Animated.multiply(_animatedValue, Math.PI),
+        size.width / 2
       )
     )
 
@@ -65,7 +65,7 @@ function CardTurn({
     return {
       faceTransform: [{ perspective }, { rotateY }, { scale: sumScale }],
       backTransform: [{ perspective }, { rotateY: '180deg' }, { rotateY }, { scale: sumScale }],
-      opacity: sin(_animatedValue),
+      opacity: sin(Animated.multiply(_animatedValue, Math.PI)),
     }
   }, [_animatedValue, perspective, size.width, translateZValue])
 
