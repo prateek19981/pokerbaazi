@@ -162,6 +162,7 @@ function getTurnInfo(this: TableConnector, response: any) {
       result.raise = null
     }
 
+    result.fromInit = true
     result.timestamp = source.timestamp
     return result
 
@@ -192,8 +193,9 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
     const roundMaxBet = this.parseFloat(timerResponse.roundMaxBet)
     const advancedBetDetails = this.parseFloat(timerResponse.showList.advancedBetDetails[this.parseString(response.loggedInUserId)])
     const timestamp = source.timestamp
+    const fromInit = true
 
-    return { roundMaxBet, call, fold, advancedBetDetails, seatId, timestamp }
+    return { roundMaxBet, call, fold, advancedBetDetails, seatId, fromInit, timestamp }
   }
 
   return null
@@ -251,6 +253,7 @@ function getWaitingListInfo(this: TableConnector, response: any) {
     userPosition: null,
     showCheckbox: false,
     joined: false,
+    fromInit: true,
     timestamp: source.timestamp
   }
   if (source.waitingList) {
@@ -324,6 +327,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
   const gameTableMessagesDetails: any = { }
   const gameTourneyWinnerDetails: any = { }
+  const fromInit = true
   const timestamp = response.classObj.timestamp
 
   if (this.parseInt(source.messageId) > 0 && this.isTourney && this.parseInt(source.messageId) !== 301) {
@@ -434,13 +438,6 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
         gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
 
       }
-      // else if (messageId === 313) {
-      //
-      //   gameTableMessagesDetails.hideMessage = true
-      //   gameTableMessagesDetails.message = 'Hand for Hand'
-      //   gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
-      //
-      // }
 
       showTableMessages = true
 
@@ -455,6 +452,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
     tourneyBreakTimer,
     gameTableMessagesDetails,
     gameTourneyWinnerDetails,
+    fromInit,
     timestamp
   }
 
@@ -499,12 +497,6 @@ function getGameStateInfo(this: TableConnector, response: any) {
     isInit: true,
     gameNumberOfCards,
     gameId,
-    // showTableMessages,
-    // showTourneyBreak,
-    // gameTableMessagesDetails,
-    // tourneyBreakTimer,
-    // showTourneyWinner,
-    // gameTourneyWinnerDetails
   }
 }
 
@@ -547,6 +539,7 @@ function processInitDetails(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
   const showUserCards: any = { }
+  const hideUserCards: any = { }
   const hideMessageState: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
@@ -615,6 +608,7 @@ function processInitDetails(this: TableConnector, response: any) {
   const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
   const reJoinState = {
     isAutoSitout,
+    fromInit: true,
     timestamp: response.classObj.timestamp
   }
 
@@ -646,24 +640,9 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.isAutoSitout = isAutoSitout
   gameState.gameId = gameId
   gameState.isTourney = isTourney
-
-  // gameState.gameAddOn = gameAddOn
-  // gameState.waitingListDetails = waitingListDetails
-  // gameState.gamePostBlind = gamePostBlind
-  // gameState.showPostBlindCheckbox = showPostBlindCheckbox
-
-  // gameState.userTurnOptions = userTurnOptions
-  // gameState.userAdvanceTurnOptions = userAdvanceTurnOptions
-
-  // gameState.showTableMessages = showTableMessages
-  // gameState.tourneyBreakTimer = tourneyBreakTimer
-  // gameState.showTourneyBreak = showTourneyBreak
-  // gameState.gameTableMessagesDetails = gameTableMessagesDetails
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
   gameState.gameReBuyAllowed = gameReBuyAllowed
-  // gameState.showTourneyWinner = showTourneyWinner
-  // gameState.gameTourneyWinnerDetails = gameTourneyWinnerDetails
   gameState.handStrength = handStrength
   gameState.isInit = isInit
 
@@ -680,7 +659,9 @@ function processInitDetails(this: TableConnector, response: any) {
   showUserCards.userCards = userCards
   showUserCards.timestamp = response.classObj.timestamp
 
+  hideMessageState.fromInit = true
   hideMessageState.timestamp = response.classObj.timestamp
+  hideUserCards.timestamp = response.classObj.timestamp
 
   this.fireDataEvent('table-init', gameState)
 
@@ -768,13 +749,13 @@ function processInitDetails(this: TableConnector, response: any) {
   if (gameState.userInGame && gameState.userSeated && userCards?.length) {
     this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
   } else {
-    this.fireAnimationEvent('table-player-tab-cards-hide', hideMessageState)
+    this.fireAnimationEvent('table-player-tab-cards-hide', hideUserCards)
   }
 
   if (userInGame && (turnSeatId === gameState.userSeatId)) {
-    this.fireAnimationEvent('table-player-tab-indicator-show', hideMessageState)
+    this.fireAnimationEvent('table-player-tab-indicator-show', hideUserCards)
   } else {
-    this.fireAnimationEvent('table-player-tab-indicator-hide', hideMessageState)
+    this.fireAnimationEvent('table-player-tab-indicator-hide', hideUserCards)
   }
 
 }
