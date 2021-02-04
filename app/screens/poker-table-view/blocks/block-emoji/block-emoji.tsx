@@ -20,6 +20,7 @@ const Emoji = memo(
     const [emojiSource, setEmojiSource] = useState({
       lottieSource: Preset.lottie[0].source,
       stubImage: Preset.lottie[0].image,
+      selfEmoji: false,
     })
     const opacity = useRef(new Animated.Value(0)).current
 
@@ -31,10 +32,11 @@ const Emoji = memo(
     }, [point])
 
     const setEmojiId = useCallback(
-      id => {
+      (id, selfEmoji) => {
         setEmojiSource({
           lottieSource: Preset.lottie[id].source,
           stubImage: Preset.lottie[id].image,
+          selfEmoji,
         })
       },
       [emojiSource],
@@ -74,13 +76,12 @@ const Emoji = memo(
     }).current
 
     useImperativeHandle(ref, () => ({ setEmojiId, hideEmoji, showEmoji }))
-
     return (
       <Animated.View
         ref={ref => {
           emojiAnimatedContainerRef[seatId] = ref
         }}
-        style={[styles.AnimatedContainer, { transform: anim.transform, opacity: opacity }]}
+        style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, { transform: anim.transform, opacity: opacity }]}
       >
         <View
           ref={ref => {
@@ -95,7 +96,7 @@ const Emoji = memo(
             }}
             source={emojiSource.lottieSource}
             stubImage={emojiSource.stubImage}
-            style={styles.LottieView}
+            style={[styles.LottieView, emojiSource.selfEmoji && styles.LottieSelfView]}
             // onAnimationFinish={hideEmoji}
           />
         </View>
@@ -114,8 +115,8 @@ export const BlockEmoji: React.FunctionComponent<any> = memo(
       emojiComponentRef[seatId] && emojiComponentRef[seatId].hideEmoji()
     }).current
 
-    const show = useRef((seatId: number, emojiId: number) => {
-      emojiComponentRef[seatId] && emojiComponentRef[seatId].setEmojiId(emojiId)
+    const show = useRef((seatId: number, emojiId: number, selfEmoji: boolean) => {
+      emojiComponentRef[seatId] && emojiComponentRef[seatId].setEmojiId(emojiId, selfEmoji)
       emojiComponentRef[seatId] && emojiComponentRef[seatId].showEmoji()
     }).current
 

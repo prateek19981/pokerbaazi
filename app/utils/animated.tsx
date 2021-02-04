@@ -10,7 +10,7 @@ const {
 } = Animated
 
 export const withFunction = (callback) => {
-  const inputRange = []; const outputRange = []; const steps = 360
+  const inputRange = []; const outputRange = []; const steps = 16
   for (let i = 0; i <= steps; ++i) {
     const key = i / steps
     inputRange.push(key)

@@ -12,7 +12,7 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './home-cash-games-item-modal.styles'
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import Presets from './home-cash-games-item-modal.presets'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, Device } from '@utils'
 
 import BlindsIcon from './assets/blinds-icon.svg'
 import PlayerLogo from './assets/player-logo-icon.svg'
@@ -176,8 +176,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             navigateToTableNavigator(item)
           } else {
             Alert.alert(
+              'Maximum Tables Opened',
               'You are only allowed to open 3 tables at a time',
-              null,
               [
                 { text: 'Go to my tables', onPress: () => { navigateToTableNavigator(item) } },
                 { text: 'Continue', onPress: () => { } }
@@ -341,6 +341,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         rightComponent={getRightComponent()}
         containerStyle={{
           backgroundColor: colors.palette.blue04,
+          paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+          height: Device.isAndroid ? (50 + Device.insetTop) : 60,
         }}
       />
       <View style={styles.ContentContainer}>

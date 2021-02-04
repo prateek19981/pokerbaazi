@@ -32,8 +32,8 @@ export const PokerModalMiniTourney: Component = observer(() => {
         navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
       } else {
         Alert.alert(
+          'Maximum Tables Opened',
           'You are only allowed to open 3 tables at a time',
-          null,
           [
             // { text: 'Go to my tables', onPress: () => { navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] }) } },
             { text: 'OK', onPress: () => { } }

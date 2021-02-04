@@ -106,6 +106,8 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   protected _responseQueue = { }
 
+  protected _responseTimers: any= {}
+
   protected constructor(config: ConnectorConfig) {
     super()
     this._config = config
@@ -146,12 +148,12 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
         this._socket = socket
 
-        socket.on('connect', data => { this.emit('connected', data); resolve(socket) })
+        socket.on('connect', data => { this.clearResponseTimers(); this.emit('connected', data); resolve(socket) })
         socket.on('connect_error', data => { this.emit('connect_error', data); reject(data) })
         socket.on('reconnect_attempt', data => this.emit('reconnect_attempt', data))
         socket.on('reconnect_failed', data => this.emit('reconnect_failed', data))
-        socket.on('disconnect', data => this.emit('disconnect', data))
-        socket.on('error', data => this.emit('error', data))
+        socket.on('disconnect', data => { this.clearResponseTimers(); this.emit('disconnect', data) })
+        socket.on('error', data => { this.clearResponseTimers(); this.emit('error', data) })
         socket.on('response', data => this.handleAutoResponse(data))
 
       } else if (!this._socket.connected) {
@@ -257,8 +259,6 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
         const waitForResponses = waitEvents && waitEvents.length
 
-        let responseTimer
-
         if (waitForResponses) {
 
           let responsesRemaining = waitEvents.reduce((count, event) => {
@@ -287,7 +287,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
             }
 
             if (!--responsesRemaining) {
-              clearTimeout(responseTimer)
+              clearTimeout(this._responseTimers[type])
               resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
             }
           }
@@ -305,7 +305,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
           })
 
-          responseTimer = setTimeout(() => {
+          this._responseTimers[type] = setTimeout(() => {
 
             // Taking out all events which were not supposed to fail and their response is not received.
             const failedEvents = waitEvents.filter(event => !event.canFail && this._pendingResponses[event.triggerAction])
@@ -325,14 +325,14 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
         } else {
 
-          responseTimer = setTimeout(() => {
+          this._responseTimers[type] = setTimeout(() => {
             reject(new Error(`Request ${type} timed out: ${timeout}`))
           }, timeout)
 
         }
 
         this._socket.emit('request', request, (err, data) => {
-          if (!waitForResponses) clearTimeout(responseTimer)
+          if (!waitForResponses) clearTimeout(this._responseTimers[type])
           if (err) {
             reject(err)
           } else if (!data) {
@@ -412,6 +412,10 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
     } else {
       this.removeAllListeners('connector')
     }
+  }
+
+  public clearResponseTimers() {
+    Object.values(this._responseTimers).forEach((timer: any) => clearTimeout(timer))
   }
 
   public disconnect() {

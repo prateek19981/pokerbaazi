@@ -242,6 +242,8 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
           rightComponent={getRightComponent()}
           containerStyle={{
             backgroundColor: colors.palette.blue04,
+            paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+            height: Device.isAndroid ? (50 + Device.insetTop) : 60,
           }}
         />
 

@@ -24,8 +24,15 @@ export const styles = StyleSheet.create({
     // elevation: 4.5,
   } as ViewStyle,
   DropDownContainer: {
-    position: 'absolute',
-    right: -10,
+    backgroundColor: colors.palette.white,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
   } as ViewStyle,
   Flex: {
     flex: 1,
@@ -211,4 +218,34 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
     textAlign: 'center',
   } as TextStyle,
+
+  TableRoundButton: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 32,
+    width: 24,
+  },
+
+  IconWallet: {
+    marginRight: 20,
+    marginLeft: 18,
+  },
+
+  IconMore: {
+    marginLeft: 0,
+    marginTop: -2
+  },
+
+  DropDownContentContainer: {
+    justifyContent: 'flex-start',
+    paddingVertical: 12,
+  } as ViewStyle,
+
+  DropDownItem: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+  } as ViewStyle,
 })

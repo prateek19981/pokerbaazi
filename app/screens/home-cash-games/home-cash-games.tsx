@@ -14,6 +14,7 @@ import { FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { GameListType } from '../../models/constants'
+import { URL } from '../static-screen-urls'
 
 const buttonActiveOpacity = 0.6
 
@@ -23,35 +24,22 @@ export interface HomeCashGamesProps {
 
 const customProps = {
   title: 'Cash Games',
-  dropDownHeight: 220,
-  dropDownWidth: 230,
+  dropDownHeight: 100,
+  dropDownWidth: 180,
 }
 
 const dropDownData = [
   {
-    title: 'My Tickets',
-    IconName: 'my-tickets',
-    navigateTo: 'MyTickets'
-  },
-  {
-    title: 'Registered Tourneys',
-    IconName: 'registered-tourneys',
-    navigateTo: ''
-  },
-  {
     title: 'Leaderboards',
     IconName: 'leader-boards',
-    navigateTo: ''
+    navigateTo: 'TournamentLeaderboard',
+    uri: URL.HOW_TO_PLAY_POKER,
   },
   {
-    title: 'Tutorial',
+    title: 'How to play poker',
     IconName: 'leader-boards',
-    navigateTo: ''
-  },
-  {
-    title: 'How to play tournaments',
-    IconName: 'leader-boards',
-    navigateTo: ''
+    navigateTo: 'BrowserView',
+    uri: URL.HOW_TO_PLAY_POKER,
   }
 ]
 
@@ -130,8 +118,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
-      {dropDownData.map(({ IconName, title, navigateTo }, index) => (
-        <TouchableOpacity key={`key-${index}`} activeOpacity={buttonActiveOpacity} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo); tooltipRef.current.toggleTooltip() } }>
+      {dropDownData.map(({ IconName, title, navigateTo, uri }, index) => (
+        <TouchableOpacity key={`key-${index}`} activeOpacity={buttonActiveOpacity} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo, { uri: uri, title: title }); tooltipRef.current.toggleTooltip() } }>
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
         </TouchableOpacity>

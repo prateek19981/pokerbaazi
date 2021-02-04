@@ -3,6 +3,7 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { PokerModalBuyInComponent } from './poker-modal-buy-in-component'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
+import * as Haptics from 'expo-haptics'
 
 const PokerModalBuyInInternal: Component = observer(() => {
   const store = useStores()
@@ -26,6 +27,16 @@ const PokerModalBuyInInternal: Component = observer(() => {
     timer.current && clearInterval(timer.current)
     store.PokerTables.setShowBuyIn({ isVisible: false })
   }).current
+
+  const vibrate = useCallback(() => {
+    try {
+      if (table.canVibrate && !store.isAppMinimized) {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+      }
+    } catch (err) {
+      console.error('Cannot vibrate: ', err)
+    }
+  }, [table, store.isAppMinimized])
 
   const unReserveSeat = async () => {
     if (!joinGameInPressed.current) {
@@ -78,6 +89,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
     const { reserveSeatTimer, reserveSeatMessage, reservedSeatId } = data
     if (reserveSeatTimer || reserveSeatMessage) {
       if (reservedSeatId >= 0) {
+        vibrate()
         buyInModalRef.current.show()
         joinGameInPressed.current = false
         updateModalUI(data)

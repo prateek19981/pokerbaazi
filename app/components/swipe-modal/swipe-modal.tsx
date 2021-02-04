@@ -124,7 +124,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
   const show = useCallback(() => {
     if (!_isVisible.current) {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
+      // Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
       _isVisible.current = true
       containerRef.current && containerRef.current.setNativeProps({ opacity: 1, pointerEvents: 'box-none' })
       onModalOpening && onModalOpening()

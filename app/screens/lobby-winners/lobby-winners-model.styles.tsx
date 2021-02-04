@@ -34,6 +34,8 @@ export const styles = StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.palette.blue04,
+    paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+    height: Device.isAndroid ? (50 + Device.insetTop) : 60,
   } as ViewStyle,
 
   LeaderboardValues: {

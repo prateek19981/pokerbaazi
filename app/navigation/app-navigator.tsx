@@ -172,7 +172,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name="HomeTourneyDetailsModal" component={HomeTourneyDetailsModal} options={styles.baseModalConfig} />
+        <LobbyStack.Screen name="HomeTourneyDetailsModal" component={HomeTourneyDetailsModal} options={styles.fadeModalConfig} />
         <LobbyStack.Screen name="HomeCashGames" component={HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeTourney" component={HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails} options={styles.mainScreenConfig}/>
