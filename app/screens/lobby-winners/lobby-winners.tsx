@@ -60,7 +60,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
       }
     })()
     return () => {
-      scrollViewRef.current.scrollToIndex({ index: 0 })
+      scrollViewRef?.current && scrollViewRef.current.scrollToIndex({ index: 0 })
     }
   }, []))
 

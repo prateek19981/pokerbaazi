@@ -2,9 +2,7 @@ import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
-import { setAuthToken } from '../../services/account-api/utils'
 import { ChangePasswordResponse, AuthType } from '../../services/account-api/network/api-types'
-import { useStores } from '@models'
 
 const ChangePasswordStore = types
   .model('ChangePasswordStore', {

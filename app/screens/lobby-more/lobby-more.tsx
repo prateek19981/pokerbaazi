@@ -12,7 +12,7 @@ import { useStores } from '@models'
 
 export interface LobbyMore {}
 
-export const LobbyMore: React.FunctionComponent<LobbyMore> = () => {
+export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
@@ -186,4 +186,4 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = () => {
       </CardView>
     </View>
   )
-}
+})

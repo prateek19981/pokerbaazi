@@ -15,6 +15,7 @@
     "withdrawMoneyFailed": "Withdraw request failed. Please try again",
     "updateProfileDetailsFailed": "Unable to update details",
     "updateProfileDetailsSuccess": "Details updated successfully",
+    "updateProfilePicSuccess": "Profile picture updated successfully",
     "getProfileDetailsFailed":  "Unable to fetch details",
     "getDespositLimitDataFailed": "Failed to fetch deposit limit",
     "increaseDepositeLimitHeader": "Increase Deposit Limits",

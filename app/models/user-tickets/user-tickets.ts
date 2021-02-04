@@ -2,9 +2,6 @@ import { types, flow, IMSTArray, IModelType } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
-import { setAuthToken } from '../../services/account-api/utils'
-import { useStores } from '@models'
-import { get } from 'lodash'
 import { UserTicketsModel, UserTicketsData, UserPastTicketsData } from './user-tickets-data'
 
 const UserTicketsStore = types
