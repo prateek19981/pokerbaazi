@@ -251,7 +251,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     const containerRef = { current: null }
 
     const setBorderColor = (name?: string) => {
-      const userWithBorder = gameState.userNotes.find(user => user.username === name)
+      const userWithBorder = gameState?.userNotes.find(user => user.username === name)
       if (userWithBorder) {
         containerRef.current && containerRef.current.setNativeProps({ borderColor: userWithBorder.color, borderWidth: 3 })
       }

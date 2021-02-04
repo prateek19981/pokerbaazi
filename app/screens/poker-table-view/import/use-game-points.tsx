@@ -1,9 +1,8 @@
 import React, { MutableRefObject, useRef } from 'react'
 import { Animated, Text, TextStyle, ViewStyle } from 'react-native'
-import { Device } from '@utils'
+import { Device, sin, cos } from '@utils'
 import { colors } from '@theme'
 import isNumber from 'lodash/isNumber'
-import AnimatedMath from 'react-native-animated-math'
 
 const getDistanceBetweenPoints = (x1: number, y1: number, x2: number, y2: number) => {
   return Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2))
@@ -291,8 +290,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
         inputRange: [0, 115, 360, 500, 640, 885, 1000, 1115, 1360, 1500, 1640, 1885, 2000].map(v => v * pointsFactor),
         outputRange: [0, 0, 0, 90, 180, 180, 270, 360, 360, 450, 540, 540, 540].map(v => v * PI / 180),
       })
-      const playerSeatsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerSeatsAngle), Animated.multiply(playerSeatsRadius, Device.tableScale)))
-      const playerSeatsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerSeatsAngle), Animated.multiply(playerSeatsRadius, Device.tableScale)))
+      const playerSeatsX = Animated.add(playerImageX, Animated.multiply(cos(playerSeatsAngle), Animated.multiply(playerSeatsRadius, Device.tableScale)))
+      const playerSeatsY = Animated.add(playerImageY, Animated.multiply(sin(playerSeatsAngle), Animated.multiply(playerSeatsRadius, Device.tableScale)))
 
       // Player cards
       //
@@ -305,8 +304,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       //   outputRange: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0].map(v => v * PI / 180),
       // })
       const playerCardsAngle = 0
-      const playerCardsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerCardsAngle), cardsDistanceFromImage))
-      const playerCardsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerCardsAngle), cardsDistanceFromImage))
+      const playerCardsX = Animated.add(playerImageX, Math.cos(playerCardsAngle) * cardsDistanceFromImage)
+      const playerCardsY = Animated.add(playerImageY, Math.sin(playerCardsAngle) * cardsDistanceFromImage)
 
       // Player chips - optimized interpolation
       //
@@ -330,8 +329,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
         outputRange: [1, 1, 0.9, 1.1, 1, 0.95, 0.70, 0.95, 1, 1.1, 0.9, 1, 1, 1, 0.9, 1.1, 1, 0.95, 0.70, 0.95, 1, 1.1, 0.9, 1, 1],
       })
 
-      const playerChipsX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerChipsAngle), Animated.multiply(playerChipsRadius, chipsDistanceFromImage)))
-      const playerChipsY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerChipsAngle), Animated.multiply(playerChipsRadius, -chipsDistanceFromImage)))
+      const playerChipsX = Animated.add(playerImageX, Animated.multiply(cos(playerChipsAngle), Animated.multiply(playerChipsRadius, chipsDistanceFromImage)))
+      const playerChipsY = Animated.add(playerImageY, Animated.multiply(sin(playerChipsAngle), Animated.multiply(playerChipsRadius, -chipsDistanceFromImage)))
 
       // Player chat bubbles
       //
@@ -345,8 +344,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
         outputRange: [0.89, 1.04, 1.04, 0.9, 0.88, 0.88, 0.89, 1.04, 1.04, 0.9, 0.88, 0.88, 0.89]
       })
 
-      const playerChatBubblesX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerChatBubblesAngle), Animated.multiply(playerChatBubblesRadius, chatBubbleDistanceFromImage)))
-      const playerChatBubblesY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerChatBubblesAngle), Animated.multiply(playerChatBubblesRadius, -chatBubbleDistanceFromImage)))
+      const playerChatBubblesX = Animated.add(playerImageX, Animated.multiply(cos(playerChatBubblesAngle), Animated.multiply(playerChatBubblesRadius, chatBubbleDistanceFromImage)))
+      const playerChatBubblesY = Animated.add(playerImageY, Animated.multiply(sin(playerChatBubblesAngle), Animated.multiply(playerChatBubblesRadius, -chatBubbleDistanceFromImage)))
 
       // Player chat bubbles down arrow
       //
@@ -360,8 +359,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
         outputRange: [1.28, 0.89, 0.89, 1.3, 1.26, 1.26, 1.28, 0.89, 0.89, 1.3, 1.26, 1.26, 1.28]
       })
 
-      const playerChatBubblesDownArrowX = Animated.add(playerImageX, Animated.multiply(AnimatedMath.cos(playerChatBubblesDownArrowAngle), Animated.multiply(playerChatBubblesDownArrowRadius, chatBubbleDownArrowDistanceFromImage)))
-      const playerChatBubblesDownArrowY = Animated.add(playerImageY, Animated.multiply(AnimatedMath.sin(playerChatBubblesDownArrowAngle), Animated.multiply(playerChatBubblesDownArrowRadius, -chatBubbleDownArrowDistanceFromImage)))
+      const playerChatBubblesDownArrowX = Animated.add(playerImageX, Animated.multiply(cos(playerChatBubblesDownArrowAngle), Animated.multiply(playerChatBubblesDownArrowRadius, chatBubbleDownArrowDistanceFromImage)))
+      const playerChatBubblesDownArrowY = Animated.add(playerImageY, Animated.multiply(sin(playerChatBubblesDownArrowAngle), Animated.multiply(playerChatBubblesDownArrowRadius, -chatBubbleDownArrowDistanceFromImage)))
 
       playerImages.push({ x: playerImageX, y: playerImageY })
       playerBadges.push({ x: playerBadgeX, y: playerBadgeY })
@@ -417,8 +416,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
           outputRange: [1.4, 1, 0.9, 1.4, 1.6, 1.5, 1, 1.5, 1.6, 1.4, 0.9, 1, 1.4, 1, 0.9, 1.4, 1.6, 1.5, 1, 1.5, 1.6, 1.4, 0.9, 1, 1.4],
         })
 
-        seatX = Animated.add(seatX, Animated.multiply(AnimatedMath.cos(playerDealerAngle), Animated.multiply(playerDealerRadius, dealerDistanceFromImage)))
-        seatY = Animated.add(seatY, Animated.multiply(AnimatedMath.sin(playerDealerAngle), Animated.multiply(playerDealerRadius, dealerDistanceFromImage)))
+        seatX = Animated.add(seatX, Animated.multiply(cos(playerDealerAngle), Animated.multiply(playerDealerRadius, dealerDistanceFromImage)))
+        seatY = Animated.add(seatY, Animated.multiply(sin(playerDealerAngle), Animated.multiply(playerDealerRadius, dealerDistanceFromImage)))
       }
 
       return {
