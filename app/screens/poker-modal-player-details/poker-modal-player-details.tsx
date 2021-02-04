@@ -143,12 +143,12 @@ export const PokerModalPlayerDetails: Component = observer(() => {
       const data = await table.c.updatePlayerNotes(
         currentUserName.current,
         playerNote.current,
-        colorLiterals[activeColorIndex.current])
+        colorLiterals[activeColorIndex.current], seatId)
     }
 
     initialPlayerNote.current = playerNote.current
     showPlayerInfo()
-  }, [table])
+  }, [table, seatId])
 
   const getPlayerNote = useCallback(() => {
     const playerNotes = gameState.state.userNotes
@@ -176,7 +176,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     if (isVisible) {
       const gameType = gameState.state?.isTourney ? 'tournament' : 'cash'
       colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
-      playerInfoModalRef.current.setStasticsLoader(true)
+      playerInfoModalRef.current.setStasticsLoader()
       showPlayerInfo()
       getPlayerNote()
       getMyCareerStats(screenId, gameType, userId)
@@ -192,7 +192,6 @@ export const PokerModalPlayerDetails: Component = observer(() => {
         playerInfoModalRef.current.setNoStasticsFoundView()
       } else {
         playerInfoModalRef.current.setStasticsData(gameState.state?.isTourney ? tournamentPercentage : cashPercentage)
-        playerInfoModalRef.current.setStasticsLoader(false)
       }
     }
   }, [isStatsLoading[screenId]])

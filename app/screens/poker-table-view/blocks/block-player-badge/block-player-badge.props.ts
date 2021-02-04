@@ -1,5 +1,6 @@
 import React, { Ref } from 'react'
 import { PlayerPoints } from '../../import/use-game-points'
+import { PokerTableState } from '../../../poker-table-main/poker-table-main-state.props'
 
 export interface UserInfo {
     seatId: number
@@ -35,5 +36,6 @@ export interface AnimationPlayerBadgeProps {
     onHideAnimationStart?: () => void
     onHideAnimationEnd?: () => void
     onShowAnimationStart?: () => void
-    onShowAnimationEnd?: () => void
+    onShowAnimationEnd?: () => void,
+    gameState: PokerTableState
 }

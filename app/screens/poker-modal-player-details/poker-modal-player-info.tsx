@@ -1,7 +1,6 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { IconAvatar, LottieView, SwipeModal } from '@components'
 import {
-  ActivityIndicator,
   FlatList,
   KeyboardAvoidingView,
   Text,
@@ -83,8 +82,6 @@ export const PlayerInfo = memo(
     const userNameRef = useRef(null)
     const userLevelRef = useRef(null)
     const stasticsViewRef = useRef(null)
-    const stasticsLoaderContainerRef = useRef<View>(null)
-    const stasticsLoaderRef = useRef<ActivityIndicator>(null)
     const vpipStatRef = useRef(null)
     const cBetStatRef = useRef(null)
     const pfrStatRef = useRef(null)
@@ -115,16 +112,12 @@ export const PlayerInfo = memo(
       lottiesViewRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
     }).current
 
-    const setStasticsLoader = useRef(status => {
+    const setStasticsLoader = useRef(() => {
       noStasticsViewRef.current.setNativeProps({ display: 'none' })
-      stasticsLoaderContainerRef.current.setNativeProps({ display: status ? 'flex' : 'none' })
-      stasticsLoaderRef.current.setNativeProps({ animating: !!status })
-      stasticsViewRef.current.setNativeProps({ display: status ? 'none' : 'flex' })
+      stasticsViewRef.current.setNativeProps({ display: 'flex' })
     }).current
 
     const setNoStasticsFoundView = useRef(() => {
-      stasticsLoaderContainerRef.current.setNativeProps({ display: 'none' })
-      stasticsLoaderRef.current.setNativeProps({ animating: false })
       stasticsViewRef.current.setNativeProps({ display: 'none' })
       noStasticsViewRef.current.setNativeProps({ display: 'flex' })
     }).current
@@ -145,7 +138,7 @@ export const PlayerInfo = memo(
 
     const hide = useRef(() => {
       playerInfoModalRef.current.hide()
-      stasticsLoaderRef.current.setNativeProps({ animating: false })
+      setStasticsData({})
     }).current
 
     useImperativeHandle(ref, () => ({
@@ -233,25 +226,25 @@ export const PlayerInfo = memo(
     const firstStatisticsRow = useRef(() => (
       <View style={styles.FirstRowStatView}>
         <View style={styles.SeparateStatView}>
-          <TextInput ref={vpipStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={vpipStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
           {infoField('VPIP')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={pfrStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={pfrStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
           {infoField('PFR')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={threeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={threeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
           {infoField('3-Bet')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={foldToThreeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={foldToThreeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
           {infoField('Fold to 3-Bet')}
         </View>
       </View>
@@ -260,25 +253,25 @@ export const PlayerInfo = memo(
     const secondStatisticRow = useRef(() => (
       <View style={styles.SecondRowStatView}>
         <View style={styles.SeparateStatView}>
-          <TextInput ref={cBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={cBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
           {infoField('C-Bet')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={foldToCbetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={foldToCbetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
           {infoField('Fold to C-Bet')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={stealStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={stealStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
           {infoField('Steal')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={checkRaiseStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={checkRaiseStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
           {infoField('Check/Raise')}
         </View>
       </View>
@@ -366,9 +359,6 @@ export const PlayerInfo = memo(
             </View>
             {showDownProgress()}
           </View>
-          <View ref={stasticsLoaderContainerRef} style={[styles.StatisticContainer, styles.CenteredAligned]}>
-            <ActivityIndicator ref={stasticsLoaderRef} size={'large'}/>
-          </View>
           <View ref={noStasticsViewRef} style={[styles.StatisticContainer, styles.CenteredAligned]}>
             <Text style={styles.NoStasticsText}>No stastics available</Text>
           </View>
@@ -389,9 +379,10 @@ const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref) => {
   const [progress, setProgress] = useState({ wentToShowDownProgress: 0, wonShowDownProgress: 0 })
   const progressWidth = Device.horizontalScale(270)
   const updateShowDownProgress = useRef((data) => {
+    const isData = Object.keys(data).length !== 0
     setProgress({
-      wentToShowDownProgress: data.wtsd / 100,
-      wonShowDownProgress: data.wsd * progressWidth / 100
+      wentToShowDownProgress: isData ? data.wtsd / 100 : 0,
+      wonShowDownProgress: isData ? data.wsd * progressWidth / 100 : 0
     })
   }).current
 
