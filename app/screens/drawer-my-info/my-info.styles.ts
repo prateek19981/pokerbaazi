@@ -29,7 +29,6 @@ export const styles = StyleSheet.create({
     marginTop: 7,
     marginHorizontal: 20,
     paddingHorizontal: 17,
-    paddingBottom: 23,
   } as ViewStyle,
 
   GenderButtonContainer: {
@@ -60,6 +59,12 @@ export const styles = StyleSheet.create({
     height: 60,
     marginTop: 9,
     alignItems: 'center',
+  } as ViewStyle,
+
+  AvatarIcon: {
+    position: 'absolute',
+    bottom: 0,
+    right: 15
   } as ViewStyle,
 
   ContactText: {
@@ -158,7 +163,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   VerifyKyc: {
-    marginBottom: 24,
+    flex: 1,
+    justifyContent: 'center'
   } as ViewStyle,
 
   ScreenHeader: {
@@ -167,6 +173,25 @@ export const styles = StyleSheet.create({
 
   Note: {
     flexDirection: 'row',
-    justifyContent: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
+
+  CompleteNow: {
+    color: colors.palette.blue04,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    textAlign: 'center'
+  } as ViewStyle,
+
+  CompleteNowContainer: {
+    position: 'absolute',
+    bottom: 24,
+    left: 0,
+    right: 0
+  } as ViewStyle,
+
+  AddressBlock: {
+    flex: 1,
+    paddingBottom: 20
+  } as ViewStyle
 })

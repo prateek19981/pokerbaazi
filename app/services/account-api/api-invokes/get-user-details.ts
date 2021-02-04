@@ -41,6 +41,7 @@ export class GetProfileDetails implements BaseApiHandler {
         fb_id: facebookId,
         g_id: googleId,
         document_updated_date: docUpdatedDate,
+        avatar_img: avatarImg
       } = personalInfo
       const personalInformation = {
         email,
@@ -53,6 +54,7 @@ export class GetProfileDetails implements BaseApiHandler {
         facebookId: facebookId || '',
         googleId: googleId || '',
         docUpdatedDate,
+        avatarImg: avatarImg === 'none' ? 'avatar-1' : 'avatar-' + avatarImg
       }
       resultantObject = { ...resultantObject, personalInformation }
     }

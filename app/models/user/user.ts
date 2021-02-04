@@ -30,6 +30,7 @@ const UserStore = types
       docUpdatedDate: '',
       facebookId: '',
       googleId: '',
+      avatarImg: 'avatar-1'
     },
     addressProof: {
       documents: {
@@ -113,6 +114,7 @@ const UserStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
         updateUserDetail(data.msg)
         self.isLoadingProfileDetails = false
+        return data.msg
       } catch (error) {
         self.isLoadingProfileDetails = false
         self.snackbars.put({
@@ -144,18 +146,27 @@ const UserStore = types
     /**
      *  update user personal info along with other profile screen data
      */
-    const updateProfileDetails = flow(function* (screenId: string, payload) {
+    const updateProfileDetails = flow(function* (screenId: string, payload, cb?: Function) {
       try {
         self.isUpdatingProfileDetails = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
         const data = yield Api.postProfileDetails(payload)
-        yield getProfileDetails(screenId, ['personal_info'])
+        const profileDetails = yield getProfileDetails(screenId, ['personal_info'])
         self.isUpdatingProfileDetails = false
-        self.snackbars.put({
-          id: screenId,
-          status: SnackbarStatusEnum.SUCCESS,
-          error: 'accountApi.updateProfileDetailsSuccess',
-        })
+        if (screenId === 'MyProfileModal') {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.SUCCESS,
+            error: 'accountApi.updateProfilePicSuccess',
+          })
+        } else {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.SUCCESS,
+            error: 'accountApi.updateProfileDetailsSuccess',
+          })
+        }
+        cb && cb(profileDetails)
       } catch (error) {
         self.isUpdatingProfileDetails = false
         self.snackbars.put({
