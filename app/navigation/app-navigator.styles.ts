@@ -14,7 +14,8 @@ export const fadeScreenConfig: NativeStackNavigationOptions = {
 }
 
 export const baseModalConfig: NativeStackNavigationOptions = {
-  stackPresentation: Device.isIOS ? 'modal' : 'transparentModal',
+  stackPresentation: Device.isIOS ? 'modal' : 'push',
+  stackAnimation: Device.isIOS ? 'default' : 'fade',
   contentStyle: { backgroundColor: 'transparent' },
 }
 
@@ -38,7 +39,7 @@ export const tabBarOptions: BottomTabBarOptions = {
   // action bar is still there, so we need to suppress notches on Android.
   // We can also use <SafeAreaView> wrapper around <LobbyTabs.Navigator>,
   // as recommended here:
-  safeAreaInsets: { bottom: Device.isIOS ? null : 0 },
+  safeAreaInsets: { bottom: Device.isIOS ? null : 10 },
   activeTintColor: colors.palette.blue04,
   inactiveTintColor: colors.palette.gray,
   allowFontScaling: false,

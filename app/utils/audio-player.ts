@@ -10,9 +10,10 @@ const files = {
   playerTurn: require('../screens/poker-table-view/assets/sounds/player-turn-act.mp3'),
   timeEnding: require('../screens/poker-table-view/assets/sounds/player-turn-extra-time.mp3'),
   cardsDeal: require('../screens/poker-table-view/assets/sounds/card-deal.mp3'),
-  flop: require('../screens/poker-table-view/assets/sounds/card-deal-flop.mp3'),
-  turn: require('../screens/poker-table-view/assets/sounds/card-deal-turn.mp3'),
-  river: require('../screens/poker-table-view/assets/sounds/card-deal-river.mp3'),
+  flipCard: require('../screens/poker-table-view/assets/sounds/card-deal-flip-card.mp3'),
+  flop: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'),
+  turn: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'),
+  river: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'),
   raiseBar: require('../screens/poker-table-view/assets/sounds/slider-scroll.mp3'),
 }
 

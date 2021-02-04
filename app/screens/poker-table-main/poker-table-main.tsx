@@ -28,6 +28,7 @@ import { assets } from '../poker-table-view/poker-table-view.assets'
 import { useGameState } from './poker-table-main-state'
 import { ModalsEnabled } from '../poker-table-view/poker-table-view.config'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import * as Haptics from 'expo-haptics'
 
 const Tab = createCustomTopTabNavigator()
 
@@ -61,6 +62,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleOpenMenu = useCallback(() => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     store.PokerTables.setShowPokerMenu(true)
   }, [])
 

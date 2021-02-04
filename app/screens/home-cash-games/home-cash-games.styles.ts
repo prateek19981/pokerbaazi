@@ -108,7 +108,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    paddingHorizontal: 25,
+    paddingHorizontal: 15,
     paddingVertical: 12,
   } as ViewStyle,
 

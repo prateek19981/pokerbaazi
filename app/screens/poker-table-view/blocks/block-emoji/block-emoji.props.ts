@@ -18,6 +18,6 @@ export interface EmojiRef {
 }
 
 export interface BlockEmojiRef {
-  show: (seatId: number, index: number) => void
+  show: (seatId: number, index: number, selfEmoji: boolean) => void
   hide: (index: number) => void
 }

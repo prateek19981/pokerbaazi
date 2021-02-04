@@ -8,7 +8,7 @@ const imageMarginLeft = 0
 
 export const chipHeight = 18 * Device.tableScale
 export const imageSize = 16 * Device.tableScale
-export const chipWidth = 70 * Device.tableScale
+export const chipWidth = 72 * Device.tableScale
 export const textWidth = chipWidth - imageSize
 const zIndex = 4.5
 
@@ -63,7 +63,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     paddingVertical: 0,
     color: colors.palette.white,
-    fontSize: 11 * Device.tableScale,
+    fontSize: 12 * Device.tableScale,
     width: textWidth,
   },
   Image: {

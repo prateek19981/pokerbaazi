@@ -262,10 +262,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-emoji-show') {
       if (params.showOnAllPlayers && gameState.state?.isTourney) {
         gameState.state && gameState.state.userSeats.forEach(user => {
-          blocks.emoji.current.show(user.seatId, params.emojiId)
+          blocks.emoji.current.show(user.seatId, params.emojiId, params.emojiSeatId === gameState.state.userSeatId)
         })
       } else {
-        blocks.emoji.current.show(params.emojiSeatId, params.emojiId)
+        blocks.emoji.current.show(params.emojiSeatId, params.emojiId, params.emojiSeatId === gameState.state.userSeatId)
       }
     }
 
@@ -284,7 +284,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-deal-cards-open-cards') {
-      play('cardsDeal').then(() => {})
+      play('flipCard').then(() => {})
       blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType, theme.backCardType)
     }
 
