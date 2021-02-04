@@ -29,7 +29,7 @@ function processPlayerNotes(this: TableConnector, response: any) {
   return result
 }
 
-async function updatePlayerNotes(this: TableConnector, userName, message, color) {
+async function updatePlayerNotes(this: TableConnector, userName, message, color, seatId) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -49,7 +49,9 @@ async function updatePlayerNotes(this: TableConnector, userName, message, color)
       processMethod: processPlayerNotes
     }]
   )
-  this.fireDataEvent('table-user-update-player-notes', response.PlayerNotesResponse)
+  this.fireDataEvent('table-user-update-player-notes', { ...response.PlayerNotesResponse })
+
+  this.fireAnimationEvent('table-user-update-player-notes', { userName, seatId })
 
   return response.PlayerNotesResponse
 }

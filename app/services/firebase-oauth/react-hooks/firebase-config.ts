@@ -1,11 +1,6 @@
 import firebaseApp from '@react-native-firebase/app'
 import firebaseAuth from '@react-native-firebase/auth'
 
-export const getFirebaseCustomClaimsUserId = async (user) => {
-  if (!user) return null
-  const idTokenResult = await user.getIdTokenResult()
-  return idTokenResult?.claims?.['cst_uid']?.toString()
-}
 const SECONDARY_NAME = "SECONDARY_APP"
 export const isSecondaryFirebase = () => firebaseApp.apps.length > 1
 
@@ -18,6 +13,21 @@ export async function deleteSecondaryFirebase() {
 
 export function getFirebaseInstance() {
   return isSecondaryFirebase() ? firebaseApp.app(SECONDARY_NAME) : firebaseApp
+}
+
+export const getFirebaseCustomClaimsUserId = async (user) => {
+  if (!user) return null
+  const idTokenResult = await user.getIdTokenResult()
+  return idTokenResult?.claims?.['cst_uid']?.toString()
+}
+
+export function getFirebaseUser () {
+  return new Promise((resolve, reject) => {
+    const unsubscribe = getFirebaseInstance().auth().onAuthStateChanged(() => {
+      unsubscribe()
+      resolve(getFirebaseInstance().auth().currentUser)
+    })
+  })
 }
 
 export function initFirebase() {

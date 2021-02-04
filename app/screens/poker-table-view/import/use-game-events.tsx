@@ -347,6 +347,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       store.ToasterStore.addSnackbar(`${params.addOnMessage}`, SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
     }
 
+    else if (event === 'table-user-update-player-notes') {
+      blocks.playerBadge.current.updateBadgeBorder(params)
+    }
+
     // -------------------------------------- Modals Events ------------------------------------- //
 
     else if (event === 'table-player-action-show') {

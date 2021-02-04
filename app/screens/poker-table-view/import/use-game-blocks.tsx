@@ -105,7 +105,7 @@ export const useGameBlocks = (table, gameState, points) => {
         {BlocksEnabled.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>}
         {BlocksEnabled.playerImage && <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>}
         {BlocksEnabled.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>}
-        {BlocksEnabled.playerBadge && <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>}
+        {BlocksEnabled.playerBadge && <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} gameState={gameState.state}/>}
         {BlocksEnabled.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS}/>}
         {BlocksEnabled.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>}
         {BlocksEnabled.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}

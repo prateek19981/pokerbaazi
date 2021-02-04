@@ -117,7 +117,8 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     visibleAll,
     visibleAction,
     nameRef,
-    balanceRef
+    balanceRef,
+    containerRef
   } = props
 
   const anim = useMemo(() => {
@@ -177,16 +178,17 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     )
 
   }), [anim.transform, status])
-
   return (
     <>
       <Animated.View style={[styles.Container, anim.container]}/>
-      <Animated.View style={[
-        styles.Container,
-        anim.container,
-        styles.BadgeContainer,
-        anim.badge
-      ]}>
+      <Animated.View
+        ref={containerRef}
+        style={[
+          styles.Container,
+          anim.container,
+          styles.BadgeContainer,
+          anim.badge,
+        ]}>
         <TextInput ref={nameRef} numberOfLines={1} style={styles.BadgeTitle} editable={false} underlineColorAndroid={null}/>
         <CustomImage
           // Following leads to a crash on iOS - commenting out!
@@ -219,6 +221,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     onHideAnimationEnd,
     onShowAnimationStart,
     onShowAnimationEnd,
+    gameState
   } = props
   const animationRequests = useRequestAnimationFrames()
   const visibleAll = useRef(new Animated.Value(0)).current
@@ -245,16 +248,24 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
     const nameRef = { current: null }
     const balanceRef = { current: null }
+    const containerRef = { current: null }
 
+    const setBorderColor = (name?: string) => {
+      const userWithBorder = gameState.userNotes.find(user => user.username === name)
+      if (userWithBorder) {
+        containerRef.current && containerRef.current.setNativeProps({ borderColor: userWithBorder.color, borderWidth: 3 })
+      }
+    }
     const setName = (name?: string) => {
       nameRef.current && nameRef.current.setNativeProps({ text: `${name || ''}` })
+      setBorderColor(name)
     }
 
     const setBalance = (balance?: string) => {
       balanceRef.current && balanceRef.current.setNativeProps({ text: `${balance || '0'}` })
     }
 
-    return { statusAnimated, point, visible, statusName: 'none', status, nameRef, balanceRef, setName, setBalance }
+    return { statusAnimated, point, visible, statusName: 'none', status, nameRef, balanceRef, containerRef, setName, setBalance, setBorderColor }
   }), [points])
 
   const turns = ['call', 'fold', 'raise', 'allin', 'check', 'straddle']
@@ -452,12 +463,16 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     })
   }
 
-  useImperativeHandle(ref, () => ({ hide, init, show, status, balance, clean }))
+  const updateBadgeBorder = ({ userName, seatId }) => {
+    const meta = metadata[seatId]
+    meta && meta.setBorderColor(userName)
+  }
+
+  useImperativeHandle(ref, () => ({ hide, init, show, status, balance, clean, updateBadgeBorder }))
 
   return (
     <>
       {metadata.map((meta, key) => {
-
         return (
           <PlayerBadge
             key={key}
@@ -470,6 +485,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
             balanceRef={meta.balanceRef}
             point={meta.point}
             onPress={onPress}
+            containerRef={meta.containerRef}
           />
         )
       })}

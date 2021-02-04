@@ -1,18 +1,17 @@
 import * as React from 'react'
-import { useCallback, useMemo, useRef } from 'react'
-import { useNavigation, useFocusEffect } from '@react-navigation/native'
-import { ScrollView, Text, Platform, View, TouchableOpacity, Animated } from 'react-native'
+import { useCallback, useRef } from 'react'
+import { useNavigation } from '@react-navigation/native'
+import { ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView, StatusBar } from '@components'
 import { getVersion, images } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import AsyncStorage from '@react-native-community/async-storage'
 import { AppDebugProps } from './app-debug.props'
-import { config, activateConfig } from '@config'
+import { activateConfig } from '@config'
 import { CustomImage } from '../../components/custom-image/custom-image'
-import { initializeSecondaryFirebase, deleteSecondaryFirebase } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
 const modeProd = images['image_mode_prod']
 const modeTest = images['image_mode_test']
@@ -92,15 +91,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
   }, [])
 
   const setEnvAndProceed = useCallback(async (env) => {
-    await AsyncStorage.setItem('env', activateConfig(env))
-    const FIREBASE_CONFIG = Platform.select({
-      android: config.FIREBASE_CONFIG_ANDROID,
-      ios: config.FIREBASE_CONFIG_IOS,
-    })
-
-    if (config.AUTH_ENV === 'qa') {
-      await initializeSecondaryFirebase(FIREBASE_CONFIG)
-    }
+    await AsyncStorage.setItem('env', await activateConfig(env))
 
     store.AuthDetails.isLoggedIn
       ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
