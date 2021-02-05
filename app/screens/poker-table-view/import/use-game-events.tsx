@@ -46,7 +46,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
   }, [store.PokerTables.isBBSelected, store.PokerTables.isShowRoundedChipStack, gameState.state?.gameBigBlind])
 
   const handleMain = useCallback((event: string, params: any) => {
-
     const seatsArray = new Array(gameState.state?.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
     const theme = store.PokerTables.pokerTableSettings.currentTheme
 
@@ -94,7 +93,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         })
       }
 
-      blocks.playerBadge.current.init(null, seats)
+      blocks.playerBadge.current.init(null, seats, gameState.state.userNotes)
       blocks.playerImage.current.init(null, seats)
       blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
       blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
@@ -189,13 +188,13 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         return { ...user, stake }
       })
 
-      blocks.playerBadge.current.init(null, seats)
+      blocks.playerBadge.current.init(null, seats, gameState.state.userNotes)
     }
 
     else if (event === 'table-player-badge-show') {
       const stake = store.PokerTables.getFormattedBalance(params.joinSeat.stake, gameState.state?.gameBigBlind)
       params.joinSeat.stake = stake
-      blocks.playerBadge.current.show(time, params.joinSeat)
+      blocks.playerBadge.current.show(time, params.joinSeat, gameState.state.userNotes)
     }
 
     else if (event === 'table-player-badge-status') {
@@ -348,7 +347,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-user-update-player-notes') {
-      blocks.playerBadge.current.updateBadgeBorder(params)
+      blocks.playerBadge.current.updateBorder(params)
     }
 
     else if (event === 'table-set-user-avatar') {

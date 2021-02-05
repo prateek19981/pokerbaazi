@@ -173,10 +173,6 @@ export function useGameState (tableIndex?: number) {
       }
     }
 
-    else if (event === 'table-user-update-player-notes') {
-      gameState[tableIndex].userNotes = [...params.userNotes]
-    }
-
     // else if (event === 'table-winner') {
     //   if (gameState[index].userSeated && gameState[index].showPostBlindCheckbox && !gameState[index].isTourney) {
     //     table.postBlind(gameState[index].gamePostBlind)
