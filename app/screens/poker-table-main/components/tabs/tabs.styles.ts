@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   TableTabs: {
     flexDirection: 'row',
     justifyContent: 'center',
-    paddingLeft: 30,
+    paddingLeft: 20 * Device.tableScale,
   },
   Button: {
     flex: 1,
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     width: 110 * Device.tableScale,
     height: 64 * Device.tableScale,
     justifyContent: 'center',
-    marginStart: -30 * Device.tableScale
+    marginStart: -20 * Device.tableScale
   },
 
   JoinSimilarTableTabButton: {
@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     right: 0,
-    elevation: 100
+    elevation: 100,
   },
   JoinSimilarSubContainer: {
     position: 'absolute',

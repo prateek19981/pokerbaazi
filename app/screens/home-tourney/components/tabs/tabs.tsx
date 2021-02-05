@@ -132,7 +132,9 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
         filterOfTourney={store.HomeTourneysList.filterDetails}
         filterDetails={store.HomeCashGamesGroups.filterDetails}
       />
-      <TinyCarousel/>
+      <TinyCarousel
+        urls = {['https://i.ibb.co/xX899jS/background-4-3x.png?v=23334444767767', 'https://i.pinimg.com/originals/af/8d/63/af8d63a477078732b79ff9d9fc60873f.jpg', 'https://i.pinimg.com/originals/af/8d/63/af8d63a477078732b79ff9d9fc60873f.jpg']}
+      />
     </View>
   )
 }

@@ -11,6 +11,7 @@ import { TableList } from './components/table-list/table-list'
 import { PrizeList } from './components/prize-list/prize-list'
 import { BlindList } from './components/blind-list/blind-list'
 import { CustomisedTabBar } from './components/tab/tab'
+import * as Haptics from 'expo-haptics'
 
 export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyProps, ref) => {
   const { data, stakeDetails, onTablePress, isAddOnAvailable, gameLevel } = props
@@ -46,6 +47,10 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
     loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
   }).current
 
+  const onTabPress = (index) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+  }
+
   useImperativeHandle(ref, () => ({
     show: pokerMiniTourneyModalRef.current.show,
     hide,
@@ -79,7 +84,7 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
 
         <View style={styles.BottomContainer}>
           <CustomisedTabBar
-            onTabPress={() => {}}
+            onTabPress={onTabPress}
             state={{
               routes: [
                 { name: 'Ranking' },

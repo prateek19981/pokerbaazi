@@ -6,17 +6,18 @@ import { IconCard } from '@components'
 import card from '../../../poker-table-view/blocks/block-open-cards/components/card'
 import { convertNumberToCommasKLC } from '@utils'
 import { ScrollView } from 'react-native-gesture-handler'
+import { useStores } from '@models'
 
 export interface HandSummaryProps {
   handHistoryRef?: any
 }
 
 export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
+  const store = useStores()
   const [handIndex, setHandIndex] = useState(-1)
   const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [] } = props.handHistoryRef.current[handIndex] || { }
   const noRecordAvailable = useRef(null)
   const updateHandIndex = useRef((index) => { setHandIndex(index) }).current
-
   const setNoRecordAvailable = (bool) => { noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' }) }
   useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
@@ -61,7 +62,11 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
                   <View style={styles.HandTypeContainer}>
                     <Text style={styles.PositionText}>{item.userPosition}</Text>
                   </View>
-                  <Text numberOfLines={1} style={styles.ItemText}>{item.username}</Text>
+                  {item.username === store.AuthDetails.userNickname ? (
+                    <Text numberOfLines={1} style={styles.ItemSelfText}>{item.username}</Text>
+                  ) : (
+                    <Text numberOfLines={1} style={styles.ItemText}>{item.username}</Text>
+                  )}
                 </View>
                 <HoleCards holeCards={item.holeCards}/>
               </View>

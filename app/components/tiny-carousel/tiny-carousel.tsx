@@ -12,21 +12,20 @@ const banner = images['image_banner']
 export interface TinyCarouselProps {
   style?: ViewStyle | Array<ViewStyle>
   text?: string
+  urls?: string[]
 }
-
-const ENTRIES = ['banner-1', 'banner-2', 'banner-3']
 
 const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props) => {
   const width = Dimensions.get('window').width
 
-  const renderTinyItem = () => (
+  const renderTinyItem = ({ item }) => (
     <View style={styles.CardViewContainer}>
       <CardView style={styles.CardView}>
-        {/* <LinearGradient */}
-        {/*  colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.47)', 'rgba(0, 0, 0, 1)']} */}
-        {/*  style={[styles.CardViewImage, styles.Gradient]} */}
-        {/* /> */}
-        <CustomImage source={banner} style={styles.CardViewImage} />
+         <LinearGradient
+          colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.47)', 'rgba(0, 0, 0, 1)']}
+          style={[styles.CardViewImage, styles.Gradient]}
+         />
+        <CustomImage source={{ uri: item || 'https://www.htmlcsscolor.com/preview/gallery/CDCDCD.png' }} style={styles.CardViewImage} />
       </CardView>
     </View>
   )
@@ -44,7 +43,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
     <Carousel
       width={width}
       itemWidth={width}
-      data={ENTRIES}
+      data={props.urls}
       renderItem={renderTinyItem}
       renderPagination={renderTinyPagination}
     />

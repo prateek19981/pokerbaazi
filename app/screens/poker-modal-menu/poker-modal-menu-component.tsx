@@ -12,6 +12,7 @@ import { Divider } from 'react-native-elements'
 import { colors, Icon } from '@theme'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
+import * as Haptics from 'expo-haptics'
 
 const userLevel = images['image_user_level']
 const checkboxIcon = images['image_checkbox']
@@ -58,6 +59,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     name: 'Auto Re-buy',
     isActive: gameState.state?.gameOptionAutoReBuyChecked,
     onPress: async () => {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
       const isActive = tourneyOptionsListRef[0].isActive
       tourneyOptionsListRef[0].isActive = !isActive
       tourneyOptionRef[0].image.setNativeProps({ style: !isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
@@ -67,6 +69,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     name: 'Auto 2x Re-buy',
     isActive: gameState.state?.gameOptionAutoDoubleReBuyChecked,
     onPress: async () => {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
       const isActive = tourneyOptionsListRef[1].isActive
       tourneyOptionsListRef[1].isActive = !tourneyOptionsListRef[1].isActive
       tourneyOptionRef[1].image.setNativeProps({ style: !isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
@@ -76,6 +79,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
     name: 'Auto Add-on',
     isActive: gameState.state?.gameOptionAutoAddOnChecked,
     onPress: async () => {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
       const isActive = tourneyOptionsListRef[2].isActive
       tourneyOptionsListRef[2].isActive = !tourneyOptionsListRef[2].isActive
       tourneyOptionRef[2].image.setNativeProps({ style: !isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
@@ -162,12 +166,14 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   }, [isOFC, gameState.state?.userSeated])
 
   const toggleRit = async () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     gameState.setState(tableIndex, { gameOptionRitChecked: !gameState.state?.gameOptionRitChecked })
     await table.c.setRit(gameState.state?.gameOptionRitChecked)
     ritImageRef.current.setNativeProps({ style: gameState.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
   }
 
   const toggleStraddle = async () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     gameState.setState(tableIndex, { gameOptionStraddleChecked: !gameState.state?.gameOptionStraddleChecked })
     await table.c.setStraddle(gameState.state?.gameOptionStraddleChecked)
     straddleImageRef.current.setNativeProps({ style: gameState.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
@@ -175,6 +181,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   }
 
   const updateStepAwayData = async (type: number, sitOut: boolean) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     await table.c.userSitOut(sitOut, type)
     sitOutImageRef.current.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
   }
