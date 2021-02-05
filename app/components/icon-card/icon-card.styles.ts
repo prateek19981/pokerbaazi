@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   Highlight: {
     position: 'absolute',
     borderWidth: 2 * Device.tableScale,
-    borderColor: colors.palette.blue01,
+    borderColor: colors.palette.yellow0A,
     backgroundColor: colors.transparent,
   },
 

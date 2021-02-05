@@ -402,6 +402,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
       {tabsInfo.map((tabInfo, index: number) => {
         const range = tabsInfo.map((_, i) => i)
         const table = index < openTables.length && openTables[index]
+        const gameId = table?.gameId ? table.gameId : 0
         const gameTitle = table?.gameId ? translate(`gameVariants.variant-${table.gameId}`).toUpperCase() : `Table-${index + 1}`
         return (
           <Reanimated.View
@@ -445,7 +446,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                     key={item + cardIndex}
                     card={item}
                     deck={'tab'}
-                    style={styles.TabCard} />
+                    style={gameId === 1 ? styles.TabCard : styles.TabCardPLO} />
                 ))}
               </Reanimated.View>
               <Reanimated.Text ref ={ref => { tabInfo.tabTitleRef = ref }} style={[styles.PokerTableTabsButtonTitle, { opacity: sub(1, tabInfo.cardsOpacity) }]}>{gameTitle}</Reanimated.Text>
