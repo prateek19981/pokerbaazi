@@ -179,12 +179,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         source={assets.Background[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
         style={styles.Container}
       >
-        <CustomImage
-          style={styles.TableBackground}
-          source={assets.Desk[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
-          fadeDuration={0}
-          resizeMode={'contain'}
-        />
+        {/* <CustomImage */}
+        {/*   style={styles.TableBackground} */}
+        {/*   source={assets.Desk[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']} */}
+        {/*   fadeDuration={0} */}
+        {/*   resizeMode={'contain'} */}
+        {/* /> */}
       </CustomImageBackground>
     )
   }, [])
