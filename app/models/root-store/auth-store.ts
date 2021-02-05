@@ -45,7 +45,7 @@ const authViews = (self) => ({
 const authSessionActions = (self) => ({
 
   init: flow(function* () {
-    yield initFirebase()
+    yield initFirebase(config)
   }),
 
   login: flow(function* () {
