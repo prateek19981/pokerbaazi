@@ -189,7 +189,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   useEffect(() => {
     if (isVisible && !isStatsLoading[screenId]) {
       if (noStatisticFound) {
-        playerInfoModalRef.current.setNoStasticsFoundView()
+        playerInfoModalRef.current.setStasticsData({})
       } else {
         playerInfoModalRef.current.setStasticsData(gameState.state?.isTourney ? tournamentPercentage : cashPercentage)
       }
