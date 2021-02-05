@@ -1,4 +1,6 @@
 export interface TableTabsProps {
+  state?: any
+  descriptors?: any
   navigation?: any
   position?: any
   maximumTabs?: number
