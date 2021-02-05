@@ -6,7 +6,11 @@
 	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>webcredentials:pokerbaazi.com</string>
+		<string>applinks:pokerbaazi.test-app.link</string>
+		<string>applinks:pokerbaazi-alternate.test-app.link</string>
+		<string>webcredentials:qa.alphabetabox.com</string>
+		<string>webcredentials:qaaccount.alphabetabox.com</string>
+		<string>webcredentials:qadashboard.alphabetabox.com</string>
 	</array>
 </dict>
 </plist>

@@ -27,8 +27,6 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = NewPokerBase/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = NewPokerBase/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = NewPokerBase/main.m; sourceTree = "<group>"; };
-		370ACEF825B8501E003C06A6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
-		370ACEFB25B8502D003C06A6 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		37E334852586364A00268BED /* NewPokerBase-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NewPokerBase-Bridging-Header.h"; sourceTree = "<group>"; };
 		37E334862586364A00268BED /* generate-bridging-header.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "generate-bridging-header.swift"; sourceTree = "<group>"; };
 		58EEBF8E8E6FB1BC6CAF49B5 /* libPods-NewPokerBase.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-NewPokerBase.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -37,6 +35,7 @@
 		8474A30125C01FE600F49131 /* BootSplash.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = BootSplash.storyboard; path = NewPokerBase/BootSplash.storyboard; sourceTree = "<group>"; };
 		84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = BuildConfig.m; path = NewPokerBase/BuildConfig.m; sourceTree = "<group>"; };
 		84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = BuildConfig.h; path = NewPokerBase/BuildConfig.h; sourceTree = "<group>"; };
+		A590E37825CDC0300015742C /* PokerBaaziRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziRelease.entitlements; path = NewPokerBase/PokerBaaziRelease.entitlements; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
 		D01ED953C768AEAAD32E331B /* Pods-NewPokerBase.testing.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.testing.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.testing.xcconfig"; sourceTree = "<group>"; };
 		E77AA7317246A4EDF96E6688 /* Pods-NewPokerBase.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.staging.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.staging.xcconfig"; sourceTree = "<group>"; };
@@ -59,8 +58,8 @@
 		13B07FAE1A68108700A75B9A /* NewPokerBase */ = {
 			isa = PBXGroup;
 			children = (
+				A590E37825CDC0300015742C /* PokerBaaziRelease.entitlements */,
 				8474A30125C01FE600F49131 /* BootSplash.storyboard */,
-				370ACEF525B84FCE003C06A6 /* Firebase */,
 				BB2F792B24A3F905000567C9 /* Supporting */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.m */,
@@ -82,31 +81,6 @@
 				58EEBF8E8E6FB1BC6CAF49B5 /* libPods-NewPokerBase.a */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		370ACEF525B84FCE003C06A6 /* Firebase */ = {
-			isa = PBXGroup;
-			children = (
-				370ACEF725B84FE1003C06A6 /* Release */,
-				370ACEF625B84FD7003C06A6 /* Debug */,
-			);
-			path = Firebase;
-			sourceTree = "<group>";
-		};
-		370ACEF625B84FD7003C06A6 /* Debug */ = {
-			isa = PBXGroup;
-			children = (
-				370ACEF825B8501E003C06A6 /* GoogleService-Info.plist */,
-			);
-			path = Debug;
-			sourceTree = "<group>";
-		};
-		370ACEF725B84FE1003C06A6 /* Release */ = {
-			isa = PBXGroup;
-			children = (
-				370ACEFB25B8502D003C06A6 /* GoogleService-Info.plist */,
-			);
-			path = Release;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -171,7 +145,7 @@
 				FD10A7F022414F080027D42C /* Start Packager */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
-				370ACF7725B850BA003C06A6 /* Setup Firebase Environment GoogleService-Info.plist */,
+				370ACF7725B850BA003C06A6 /* Setup Firebase Environment */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				7707DBB67C6D26CAA2EAF89D /* [CP-User] [RNFB] Core Configuration */,
@@ -270,7 +244,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		370ACF7725B850BA003C06A6 /* Setup Firebase Environment GoogleService-Info.plist */ = {
+		370ACF7725B850BA003C06A6 /* Setup Firebase Environment */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -279,7 +253,7 @@
 			);
 			inputPaths = (
 			);
-			name = "Setup Firebase Environment GoogleService-Info.plist";
+			name = "Setup Firebase Environment";
 			outputFileListPaths = (
 			);
 			outputPaths = (
@@ -391,7 +365,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 6C2E3173556A471DD304B334 /* Pods-NewPokerBase.debug.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug";
+				ASSETCATALOG_COMPILER_APPICON_NAME = App;
 				BUILD_TYPE = debug;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
@@ -425,10 +399,10 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 7A4D352CD337FB3A3BF06240 /* Pods-NewPokerBase.release.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-release";
+				ASSETCATALOG_COMPILER_APPICON_NAME = App;
 				BUILD_TYPE = release;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
+				CODE_SIGN_ENTITLEMENTS = NewPokerBase/PokerBaaziRelease.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "";
@@ -441,7 +415,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
+				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi;
 				PRODUCT_NAME = PokerBaazi;
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
@@ -513,7 +487,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = E77AA7317246A4EDF96E6688 /* Pods-NewPokerBase.staging.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-staging";
+				ASSETCATALOG_COMPILER_APPICON_NAME = App;
 				BUILD_TYPE = staging;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
