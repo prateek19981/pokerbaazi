@@ -44,6 +44,8 @@ const getAvatarIcon = avatarId => {
   }
 }
 
+const formatStatsData = data => key => data[key] !== undefined ? `${data[key] ?? 0}%` : '-'
+
 const tourneyProgress = () => (
   <View style={styles.TourneyProgressView}>
     <View style={styles.SeparateProgressView}>
@@ -122,17 +124,18 @@ export const PlayerInfo = memo(
       noStasticsViewRef.current.setNativeProps({ display: 'flex' })
     }).current
 
-    const setStasticsData = useRef((data) => {
-      vpipStatRef.current.setNativeProps({ text: `${data.vpip || 0}%` })
-      pfrStatRef.current.setNativeProps({ text: `${data.pfr || 0}%` })
-      threeBetStatRef.current.setNativeProps({ text: `${data.threeBet || 0}%` })
-      foldToThreeBetStatRef.current.setNativeProps({ text: `${data.foldToThreeBet || 0}%` })
-      cBetStatRef.current.setNativeProps({ text: `${data.cbet || 0}%` })
-      foldToCbetStatRef.current.setNativeProps({ text: `${data.foldToCbet || 0}%` })
-      stealStatRef.current.setNativeProps({ text: `${data.steal || 0}%` })
-      checkRaiseStatRef.current.setNativeProps({ text: `${data.checkRaise || 0}%` })
-      wentToShowDownStatRef.current.setNativeProps({ text: `${data.wtsd || 0}%` })
-      wonShowDownStatRef.current.setNativeProps({ text: `${data.wsd || 0}%` })
+    const setStasticsData = useRef(data => {
+      const _formatStatsData = formatStatsData(data)
+      vpipStatRef.current.setNativeProps({ text: _formatStatsData('vpip') })
+      pfrStatRef.current.setNativeProps({ text: _formatStatsData('pfr') })
+      threeBetStatRef.current.setNativeProps({ text: _formatStatsData('threeBet') })
+      foldToThreeBetStatRef.current.setNativeProps({ text: _formatStatsData('foldToThreeBet') })
+      cBetStatRef.current.setNativeProps({ text: _formatStatsData('cbet') })
+      foldToCbetStatRef.current.setNativeProps({ text: _formatStatsData('foldToCbet') })
+      stealStatRef.current.setNativeProps({ text: _formatStatsData('steal') })
+      checkRaiseStatRef.current.setNativeProps({ text: _formatStatsData('checkRaise') })
+      wentToShowDownStatRef.current.setNativeProps({ text: _formatStatsData('wtsd') })
+      wonShowDownStatRef.current.setNativeProps({ text: _formatStatsData('wsd') })
       showDownProgressRef.current.updateShowDownProgress(data)
     }).current
 
