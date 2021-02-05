@@ -4,11 +4,6 @@ function processTableSettings(this: LobbyConnector, response: any) {
   const source = response.classObj
 
   const gameState = {
-    // backCardType: this.parseInt(source.backCardType),
-    // backgroundType: this.parseInt(source.backGroundType),
-    // frontCardType: this.parseInt(source.frontCardType),
-    // showBBDetails: this.parseBool(source.showBBDetails),
-    // sound: this.parseBool(source.soundType),
     autoMuck: this.parseBool(source.themeEngineObject.autoMuck),
     showHandStrength: this.parseBool(source.themeEngineObject.showHandStrength),
     timestamp: source.timestamp
@@ -17,7 +12,7 @@ function processTableSettings(this: LobbyConnector, response: any) {
   this.fireDataEvent('lobby-table-settings', gameState)
 }
 
-async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHandStrength: boolean) {
+async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHandStrength: boolean, avatarId?: number) {
   const session = this.getSession()
 
   const response: any = await this.emitAsync(
@@ -27,7 +22,7 @@ async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHan
       gameType: 1,
       themeEngineObject: {
         seatPreferenceDetails: null,
-        avatarImage: 1,
+        avatarImage: avatarId || 1,
         showAutoTableSwitching: 1,
         tableType: 1,
         backCardType: 1,

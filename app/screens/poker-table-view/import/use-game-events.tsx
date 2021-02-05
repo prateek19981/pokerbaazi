@@ -351,6 +351,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.playerBadge.current.updateBadgeBorder(params)
     }
 
+    else if (event === 'table-set-user-avatar') {
+      if (gameState.state?.userSeated) {
+        blocks.playerImage.current.updateAvatar({ seatId: gameState.state?.userSeatId, avatarId: params })
+      }
+    }
+
     // -------------------------------------- Modals Events ------------------------------------- //
 
     else if (event === 'table-player-action-show') {
