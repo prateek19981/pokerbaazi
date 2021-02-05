@@ -30,9 +30,9 @@ const getItemData = (item, isWinnerList, prizeAmount) => {
   const position = isWinnerList ? item.rank : item.label
   const title = isWinnerList ? item.playerName : '-'
   const value = isWinnerList ? `${item.winAmount}` : item.value
-
-  let [money, percents] = typeof value === 'string' ? value.split('.') : [0, 0]
-  percents = isWinnerList ? fixedToDecimal((Number(money) / Number(prizeAmount)) * 100, 2) : percents
+  const splitType = isWinnerList ? '.' : ' '
+  let [money, percents] = typeof value === 'string' ? value.split(`${splitType}`) : [0, 0]
+  percents = isWinnerList ? `(${fixedToDecimal((Number(money) / Number(prizeAmount)) * 100, 2, false)}%)` : percents
   return { position, title, money, percents }
 }
 
@@ -87,7 +87,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                 true,
                 false,
                 true,
-              )}  ${`(${percents}%)` || ''}`}</Text>
+              )}  ${`${percents}` || ''}`}</Text>
             </View>
           </CardView>
         </View>

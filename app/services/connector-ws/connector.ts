@@ -150,11 +150,11 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
         socket.on('connect', data => { this.clearResponseTimers(); this.emit('connected', data); resolve(socket) })
         socket.on('connect_error', data => { this.emit('connect_error', data); reject(data) })
-        socket.on('reconnect_attempt', data => this.emit('reconnect_attempt', data))
-        socket.on('reconnect_failed', data => this.emit('reconnect_failed', data))
+        socket.on('reconnect_attempt', data => { this.emit('reconnect_attempt', data) })
+        socket.on('reconnect_failed', data => { this.emit('reconnect_failed', data) })
         socket.on('disconnect', data => { this.clearResponseTimers(); this.emit('disconnect', data) })
         socket.on('error', data => { this.clearResponseTimers(); this.emit('error', data) })
-        socket.on('response', data => this.handleAutoResponse(data))
+        socket.on('response', data => { this.handleAutoResponse(data) })
 
       } else if (!this._socket.connected) {
         this._socket.connect()
@@ -288,6 +288,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
             if (!--responsesRemaining) {
               clearTimeout(this._responseTimers[type])
+              delete this._responseTimers[type]
               resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
             }
           }
@@ -332,7 +333,10 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         }
 
         this._socket.emit('request', request, (err, data) => {
-          if (!waitForResponses) clearTimeout(this._responseTimers[type])
+          if (!waitForResponses) {
+            clearTimeout(this._responseTimers[type])
+            delete this._responseTimers[type]
+          }
           if (err) {
             reject(err)
           } else if (!data) {
@@ -416,6 +420,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   public clearResponseTimers() {
     Object.values(this._responseTimers).forEach((timer: any) => clearTimeout(timer))
+    this._responseTimers = {}
   }
 
   public disconnect() {
