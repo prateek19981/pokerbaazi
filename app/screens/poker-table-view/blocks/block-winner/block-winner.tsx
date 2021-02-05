@@ -3,8 +3,7 @@ import { forwardRef, memo, useEffect, useCallback, Ref, useImperativeHandle, use
 import { Animated, ImageStyle, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { Device, hash } from '@utils'
-import AnimatedMath from 'react-native-animated-math'
+import { Device, hash, sin } from '@utils'
 import assets from './block-winner.assets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import FastImage from 'react-native-fast-image'
@@ -204,7 +203,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
     //   extrapolate: 'clamp',
     // }))
 
-    const animatedValue = AnimatedMath.sin(
+    const animatedValue = sin(
       timeline.interpolate({
         inputRange: [duration.WINNER_START, duration.WINNER_SHOW],
         outputRange: [0, Math.PI / 2],

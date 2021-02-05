@@ -7,8 +7,8 @@ import { forwardRef, useImperativeHandle, useCallback, useRef } from 'react'
 import { Device, images } from '@utils'
 import { CustomImage } from '../custom-image/custom-image'
 
-const icons = {
-  'avatar-0': images['image_avatar_0'],
+export const icons = {
+  // 'avatar-0': images['image_avatar_0'],
   'avatar-1': images['image_avatar_1'],
   'avatar-2': images['image_avatar_2'],
   'avatar-3': images['image_avatar_3'],

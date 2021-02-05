@@ -288,6 +288,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
             if (!--responsesRemaining) {
               clearTimeout(this._responseTimers[type])
+              delete this._responseTimers[type]
               resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
             }
           }
@@ -332,7 +333,10 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         }
 
         this._socket.emit('request', request, (err, data) => {
-          if (!waitForResponses) clearTimeout(this._responseTimers[type])
+          if (!waitForResponses) {
+            clearTimeout(this._responseTimers[type])
+            delete this._responseTimers[type]
+          }
           if (err) {
             reject(err)
           } else if (!data) {
@@ -416,6 +420,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   public clearResponseTimers() {
     Object.values(this._responseTimers).forEach((timer: any) => clearTimeout(timer))
+    this._responseTimers = {}
   }
 
   public disconnect() {

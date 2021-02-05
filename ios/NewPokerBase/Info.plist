@@ -116,7 +116,5 @@
 	<string>pokerneo.test-app.link</string>
 	<key>branch_key</key>
 	<string>key_test_ijV7eqsCPzueAq5pPgja3jmaBFo6Dmm2</string>
-  <key>BUILD_TYPE</key>
-  <string>$(BUILD_TYPE)</string>
 </dict>
 </plist>

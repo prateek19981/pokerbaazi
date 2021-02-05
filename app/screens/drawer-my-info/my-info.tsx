@@ -24,6 +24,7 @@ import ActiveFemaleIcon from './assets/active-female-icon.svg'
 import InactiveMaleIcon from './assets/inactive-male-icon.svg'
 import InactiveFemaleIcon from './assets/inactive-female-icon.svg'
 import InactiveLgbtIcon from './assets/lgbt.svg'
+import EditAvataorIcon from './assets/edit-avatar-icon.svg'
 import { styles } from './my-info.styles'
 import { URL } from '../static-screen-urls'
 
@@ -58,17 +59,18 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
+  const authDetails = rootStore.AuthDetails
 
   // Pull in navigation via hook
   const navigation = useNavigation()
   const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
+  const [isUpdatingProfileDetails, setIsUpdatingProfileDetails] = useState(false)
 
   const {
     personalInformation,
     addressProof,
     getProfileDetails,
-    updateProfileDetails,
-    isUpdatingProfileDetails
+    updateProfileDetails
   } = rootStore.UserStore
   const { getPasswordStatus, resetData: changePasswordData, passwordStatus } = rootStore.ChangePasswordStore
 
@@ -93,8 +95,10 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
     }
   }, [])
 
-  const updateGender = (value) => {
-    updateProfileDetails(ScreenID, { gender: value })
+  const updateGender = async (value) => {
+    setIsUpdatingProfileDetails(true)
+    await updateProfileDetails(ScreenID, { gender: value })
+    setIsUpdatingProfileDetails(false)
   }
 
   return (
@@ -111,29 +115,32 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
             </TouchableOpacity>
           </View>
           <Text style={styles.HeadingText}>Personal Information</Text>
-          <CardView style={styles.Form}>
+          <CardView style={[styles.Form, { paddingBottom: 23 }]}>
             <View style={styles.AvatarWrapper}>
-              <IconAvatar style={styles.AvatarImage} icon={'avatar-0'} />
-              <Feild label={'Name'}
+              <TouchableOpacity onPress={() => navigation.navigate('MyInfoModal')}>
+                <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
+                <EditAvataorIcon style={styles.AvatarIcon}/>
+              </TouchableOpacity>
+              <Field label={'Name'}
                 value={personalInformation.firstName && `${personalInformation.firstName !== 'none' ? personalInformation.firstName : ''} ${personalInformation.lastName !== 'none' ? personalInformation.lastName : ''}`} />
             </View>
             {passwordStatus ? (
-              <Feild label={'Password'}
+              <Field label={'Password'}
                 value={'*********'}
                 actionText={'CHANGE'}
                 onPress={() => navigation.navigate('AccountChangePassword')} />
             ) : null}
-            <Feild label={'Phone Number'}
+            <Field label={'Phone Number'}
               value={personalInformation.mobile ? String(personalInformation.mobile) : ''}
               actionText={'VERIFIED'}
               actionCompleted={true}
               onPress={() => {}} />
-            <Feild label={'Email Address'}
+            <Field label={'Email Address'}
               value={personalInformation.email}
               actionCompleted={personalInformation.emailVerified === 1}
               actionText={personalInformation.emailVerified === 1 ? 'VERIFIED' : 'VERIFY'}
               onPress={() => { personalInformation.emailVerified === 0 && navigation.navigate('CashierVerifyAccount') }} />
-            <Feild label={'DATE OF BIRTH'}
+            <Field label={'DATE OF BIRTH'}
               value={personalInformation.dateOfBirth ? (personalInformation.dateOfBirth !== '0000-00-00' ? moment(personalInformation.dateOfBirth).format('ll') : '') : ''} />
             <Text style={styles.Label}>Gender</Text>
             <View style={styles.GenderButtonContainer}>
@@ -158,15 +165,22 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
             </View>
           </CardView>
           <Text style={[styles.HeadingText, styles.TopMargin]}>Address Information</Text>
-          <CardView style={styles.Form}>
-            <Feild lowSpace={true}
-              label={'Address'}
-              value={`${addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
-            <Feild lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
-            <Feild lowSpace={true}
-              label={'City'}
-              value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
-            <Feild lowSpace={true} label={'State'} value={addressProof.address.state} />
+          <CardView style={[styles.Form, { height: 231 }]}>
+            { (addressProof.address.addressFirst === '' || addressProof.address.addressFirst === 'none' || addressProof.address.addressFirst === null || !addressProof.address.addressFirst) ? (<><View style={styles.VerifyKyc}>
+              <View style={styles.Note}>
+                <Text style={[styles.ContactText, { color: colors.palette.grey9E, fontFamily: fonts.regular, fontSize: 12 }]}>To fill your address information, </Text>
+                <TouchableOpacity onPress={() => { navigation.navigate('CashierVerifyAccount', { 'tab': 'AddressProof' }) }}><Text style={[styles.ContactText, { fontSize: 12 }]}>complete your KYC</Text></TouchableOpacity></View>
+              <TouchableOpacity style={styles.CompleteNowContainer} onPress={() => { navigation.navigate('CashierVerifyAccount', { 'tab': 'AddressProof' }) }}><Text style={styles.CompleteNow}>COMPLETE KYC NOW</Text></TouchableOpacity>
+            </View></>)
+              : (<View style={styles.AddressBlock}><Field lowSpace={true}
+                label={'Address'}
+                value={`${addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
+              <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
+              <Field lowSpace={true}
+                label={'City'}
+                value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
+              <Field lowSpace={true} label={'State'} value={addressProof.address.state} /></View>)
+            }
           </CardView>
           <Text style={styles.NoteText}>
               Note: To change your phone number and email address, contact customer support at support@pokerbaazi.com or
@@ -175,21 +189,12 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
             onPress={() => { navigation.navigate('BrowserView', { uri: URL.NEED_HELP, title: 'Helpdesk' }) }}>
             <Text style={styles.ContactText}>click here to chat with a support representative</Text>
           </TouchableOpacity>
-          {(addressProof.address.addressFirst === '' || addressProof.address.addressFirst === 'none' || addressProof.address.addressFirst === null) &&
-            <TouchableOpacity style={styles.VerifyKyc}
-              onPress={() => { navigation.navigate('CashierVerifyAccount', { 'tab': 'AddressProof' }) }}>
-              <View style={styles.Note}><Text style={[styles.ContactText, { color: colors.palette.grey9E, fontFamily: fonts.regular }]}>Note: To
-                fill your address
-                information, </Text>
-              <Text style={styles.ContactText}>verify your KYC</Text></View>
-            </TouchableOpacity>}
         </ScrollView>}
     </SafeAreaView>
   )
-},
-)
+})
 
-interface FeildProps {
+interface FieldProps {
   label: string,
   value: string,
   onPress?: any,
@@ -198,7 +203,7 @@ interface FeildProps {
   lowSpace?: boolean
 }
 
-const Feild = memo((props: FeildProps) => {
+const Field = memo((props: FieldProps) => {
   const {
     label = '',
     value = '',

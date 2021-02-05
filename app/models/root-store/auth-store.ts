@@ -27,13 +27,14 @@ const authInstance = self => ({
   autoLogout: false,
   userNickname: '',
   userBalance: 0,
-  avatarId: 0,
+  avatarId: 1,
   userLevel: 'Bronze',
 })
 
 const authViews = (self) => ({
   get avatarImage() {
-    return 'avatar-' + (self.avatarId % 8)
+    // return 'avatar-' + (self.avatarId % 8)
+    return 'avatar-' + self.avatarId
   },
   get user() {
     return getFirebaseInstance()?.auth()?.currentUser
@@ -174,7 +175,7 @@ const authSessionActions = (self) => ({
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']
-              self.avatarId = userSessionData?.['user_settings']?.['avatar_id']
+              self.avatarId = userSessionData?.['user_settings']?.['avatar_id'] === 'none' || userSessionData?.['user_settings']?.['avatar_id'] === 0 ? 1 : userSessionData?.['user_settings']?.['avatar_id']
               self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true
@@ -290,6 +291,10 @@ const authUserDataActions = (self) => ({
 
   clearUserSession: async () => {
     await Storage.remove(SECURE_STORAGE_USER_SESSION_DATA, true)
+  },
+
+  setAvatarIcon: (avatarId) => {
+    self.avatarId = avatarId
   }
 
 })

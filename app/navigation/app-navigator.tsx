@@ -77,6 +77,7 @@ import {
 import { observer } from 'mobx-react-lite'
 import { createCustomTopTabNavigator } from './custom-top-tab-navigator'
 import { LobbyMore } from '../screens/lobby-more/lobby-more'
+import { MyInfoModal } from '../screens/drawer-my-info/components/my-info-modal/my-info-modal'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -195,6 +196,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="LeaderboardUserModal" component={LeaderboardUserModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="LobbyWinnersModal" component={LobbyWinnersModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="MyInfo" component={MyInfo} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="MyInfoModal" component={MyInfoModal} options={styles.baseModalConfig} />
         <LobbyStack.Screen name="MyTickets" component={MyTickets} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="MyTicketsDetails" component={MyTicketsDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="AccountSecurityScreen" component={AccountSecurityScreen} options={styles.mainScreenConfig}/>
