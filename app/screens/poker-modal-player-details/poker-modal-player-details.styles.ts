@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 3,
     width: 52,
-    height: 52
+    height: 52,
   },
   InfoIconStyles: {
     position: 'absolute',
@@ -92,12 +92,12 @@ export const styles = StyleSheet.create({
 
   OverlapedProgressView: {
     position: 'absolute',
-    top: 1
+    top: 1,
   } as ViewStyle,
 
   CenteredAligned: {
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   NoStasticsText: {
@@ -226,7 +226,7 @@ export const styles = StyleSheet.create({
 
   RowAlignedText: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   PercentageText: {
@@ -241,7 +241,7 @@ export const styles = StyleSheet.create({
     lineHeight: 13,
     fontSize: 11,
     fontFamily: fonts.regular,
-    marginRight: 4
+    marginRight: 4,
   } as TextStyle,
 
   TourneyProgressView: {
@@ -297,7 +297,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.regular,
     marginRight: 3,
-    marginLeft: 4
+    marginLeft: 4,
   } as TextStyle,
 
   BlueProgressBarText: {
@@ -306,7 +306,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.regular,
     marginLeft: 3,
-    marginRight: 4
+    marginRight: 4,
   } as TextStyle,
 
   OrangePercentageText: {
@@ -339,7 +339,7 @@ export const styles = StyleSheet.create({
     width: Device.horizontalScale(270),
     height: 40,
     justifyContent: 'space-between',
-    flexDirection: 'row'
+    flexDirection: 'row',
   } as ViewStyle,
 
   NotesInput: {
@@ -365,6 +365,11 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     flexDirection: 'row',
   } as ViewStyle,
+
+  NoColorImage: {
+    height: 32,
+    width: 32,
+  },
 
   ColorTag: {
     height: 32,

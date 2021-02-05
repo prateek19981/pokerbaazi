@@ -13,6 +13,7 @@ import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { translate } from '../../i18n'
 
 const colorLiterals = [
+  colors.palette.white,
   colors.palette.yellowE3,
   colors.palette.orange23,
   colors.palette.red45,
@@ -101,7 +102,8 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   const setColorActive = useRef(index => {
     if (index >= 0) {
-      colorRefs[index] && colorRefs[index].setNativeProps({ opacity: 1 })
+      if (index >= 1)
+        colorRefs[index] && colorRefs[index].setNativeProps({ opacity: 1 })
 
       if (index !== activeColorIndex.current)
         colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 0 })
@@ -140,10 +142,12 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   const savePlayerNotes = useCallback(async () => {
     if (table) {
+      const color = activeColorIndex.current === 0 ? 0 : colorLiterals[activeColorIndex.current]
       const data = await table.c.updatePlayerNotes(
         currentUserName.current,
         playerNote.current,
-        colorLiterals[activeColorIndex.current], seatId)
+        color, seatId)
+      gameState.setState(tableIndex, { userNotes: [...data.userNotes] })
     }
 
     initialPlayerNote.current = playerNote.current
@@ -157,7 +161,9 @@ export const PokerModalPlayerDetails: Component = observer(() => {
       const { message = '', color = colorLiterals[0] } = playerNote || { }
       initialPlayerNote.current = message || ''
       setPlayerNote(message)
-      setColorActive(colorLiterals.findIndex(cl => color === cl))
+      // default color come as 0 type string
+      // eslint-disable-next-line eqeqeq
+      setColorActive(color == 0 ? 0 : colorLiterals.findIndex(cl => color === cl))
     } else {
       setPlayerNote('')
     }
@@ -233,6 +239,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
         editPlayerNotes={editPlayerNotes}
         colorLiterals={colorLiterals}
         setColorActive={setColorActive}
+        playerNotesHandler={savePlayerNotes}
         emojiHandler={emojiHandler}
         playerNoteTextRef={playerNoteTextRef}
         colorRefs={colorRefs}
