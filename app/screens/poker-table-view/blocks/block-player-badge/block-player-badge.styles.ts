@@ -8,7 +8,6 @@ const containerHeight = 32 * Device.tableScale
 const containerWidth = 64 * Device.tableScale
 
 export const styles = StyleSheet.create({
-
   Touchable: {
     position: 'absolute',
     top: Device.tableHeight / 2,
@@ -32,6 +31,21 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.grey70,
     zIndex: 3,
   },
+
+  noteIndicatorBlock: {
+    display: 'none',
+    opacity: 0,
+    backgroundColor: colors.palette.lighterGrey,
+    position: 'absolute',
+    top: containerHeight / 2 - 6.5,
+    left: -5.5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 10,
+    width: 10,
+    borderRadius: 2.5
+  },
+  noteIndicatorText: { fontSize: 8, fontWeight: 'bold' },
 
   BadgeContainer: {
     alignItems: 'center',
@@ -79,7 +93,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 10 * Device.tableScale,
     paddingHorizontal: 4 * Device.tableScale,
-    lineHeight: (9 * Device.tableScale) * 1.4,
+    lineHeight: 9 * Device.tableScale * 1.4,
   },
 
   BadgeCenter: {},
@@ -87,7 +101,7 @@ export const styles = StyleSheet.create({
   BadgeBlack: {
     position: 'absolute',
     backgroundColor: colors.palette.black75,
-    top: Device.tableHeight / 2 - (13 * Device.tableScale),
+    top: Device.tableHeight / 2 - 13 * Device.tableScale,
     left: Device.tableWidth / 2 - containerWidth / 2,
     width: containerWidth,
     alignItems: 'center',
@@ -98,7 +112,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 7 * Device.tableScale,
-    lineHeight: (8 * Device.tableScale) * 1.4,
+    lineHeight: 8 * Device.tableScale * 1.4,
   },
 
   LastTurnBadge: {
@@ -114,7 +128,7 @@ export const styles = StyleSheet.create({
 
   Divider: {
     height: 2,
-    width: '80%'
+    width: '80%',
   },
 
   Allin: { backgroundColor: colors.palette.redA8 },
@@ -123,5 +137,4 @@ export const styles = StyleSheet.create({
   Call: { backgroundColor: colors.palette.green4C },
   Check: { backgroundColor: colors.palette.green4C },
   Straddle: { backgroundColor: colors.palette.blueC9 },
-
 })

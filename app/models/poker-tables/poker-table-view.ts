@@ -242,6 +242,10 @@ const pokerTableSetActions = (self) => ({
     self.chatMessages = [...self.chatMessages, value]
   },
 
+  setUserAvatar(avatarId: number) {
+    self.eventQueueManager.emit('model', 'table-set-user-avatar', avatarId)
+  }
+
 })
 
 const pokerTableViews = (self) => ({

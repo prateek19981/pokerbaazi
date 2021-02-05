@@ -49,9 +49,8 @@ async function updatePlayerNotes(this: TableConnector, userName, message, color,
       processMethod: processPlayerNotes
     }]
   )
-  this.fireDataEvent('table-user-update-player-notes', { ...response.PlayerNotesResponse })
 
-  this.fireAnimationEvent('table-user-update-player-notes', { userName, seatId })
+  this.fireAnimationEvent('table-user-update-player-notes', { userNotes: response.PlayerNotesResponse.userNotes, userName, seatId })
 
   return response.PlayerNotesResponse
 }

@@ -15,6 +15,7 @@ import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-li
 import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
 import lobbyGetUserInfo from './methods/lobby/lobby-get-user-info'
 import lobbySetTableSettings from './methods/lobby/lobby-set-table-settings'
+import lobbySetUserAvatar from './methods/lobby/lobby-set-user-avatar'
 
 import tableShowNoBalancePopUp from './methods/table/table-show-no-balance-pop-up'
 import tableDetailsForSpectators from './methods/table/table-details-for-spectator'
@@ -472,6 +473,7 @@ export class LobbyConnector extends BaseConnector {
   getSimilarTable = lobbyGetSimilarTable.requestMethod
   getUserInfo = lobbyGetUserInfo.requestMethod
   setTableSettings = lobbySetTableSettings.requestMethod
+  setUserAvatar = lobbySetUserAvatar.requestMethod
 
   private readonly _session: SessionData
 

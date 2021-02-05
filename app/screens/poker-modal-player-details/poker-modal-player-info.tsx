@@ -17,6 +17,7 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 
 const sunFlare = images['image_sun_flare']
 const colorTickGameTable = images['image_color_tick_game_table']
+const noColor = images['image_no_color']
 const ITEM_HEIGHT = 72
 
 interface PlayerInfoProps {
@@ -29,6 +30,7 @@ interface PlayerInfoProps {
   lottiesRef: any
   emojiHandler: any
   onInfoIconPress: any
+  playerNotesHandler: any
 }
 
 const getAvatarIcon = avatarId => {
@@ -69,6 +71,7 @@ export const PlayerInfo = memo(
       hideModal,
       colorLiterals,
       setColorActive,
+      playerNotesHandler,
       colorRefs,
       playerNoteTextRef,
       editPlayerNotes,
@@ -156,13 +159,29 @@ export const PlayerInfo = memo(
       setNoStasticsFoundView
     }))
 
+    const onPressColorTag = (index) => {
+      setColorActive(index)
+      playerNotesHandler()
+    }
+
     const colorTag = () => (
       <View style={styles.ColorContainer}>
         {colorLiterals.map((colour, index) => {
+          if (index === 0) {
+            return (
+              <TouchableOpacity
+                key={colour}
+                onPress={() => onPressColorTag(index)}
+                activeOpacity={1}
+              >
+                <CustomImage source={noColor} style={styles.NoColorImage}/>
+              </TouchableOpacity>
+            )
+          }
           return (
             <TouchableOpacity
               key={colour}
-              onPress={() => setColorActive(index)}
+              onPress={() => onPressColorTag(index)}
               activeOpacity={1}
               style={[styles.ColorTag, { backgroundColor: colour }]}
             >
@@ -179,7 +198,7 @@ export const PlayerInfo = memo(
       </TouchableOpacity>
     )
 
-    const renderOpponent = useRef(() => (
+    const renderOpponent = () => (
       <View ref={opponentViewRef}>
         <View style={styles.NotesHeader}>
           <Text style={styles.UserDetailText}>Player Notes</Text>
@@ -200,7 +219,7 @@ export const PlayerInfo = memo(
           <Text style={styles.StaticText}>You can color tag this player</Text>
         </View>
       </View>
-    )).current
+    )
 
     const getItemLayout = (data, index) => {
       return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
