@@ -34,6 +34,7 @@ export const styles = StyleSheet.create({
 
   noteIndicatorBlock: {
     display: 'none',
+    opacity: 0,
     backgroundColor: colors.palette.lighterGrey,
     position: 'absolute',
     top: containerHeight / 2 - 6.5,

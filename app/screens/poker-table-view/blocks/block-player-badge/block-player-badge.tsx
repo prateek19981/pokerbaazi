@@ -268,9 +268,9 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         }
 
         if (userNote.message) {
-          noteIndicatorRef.current && noteIndicatorRef.current.setNativeProps({ display: 'flex' })
+          noteIndicatorRef.current && noteIndicatorRef.current.setNativeProps({ display: 'flex', opacity: 1 })
         } else {
-          noteIndicatorRef.current && noteIndicatorRef.current.setNativeProps({ display: 'none' })
+          noteIndicatorRef.current && noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
         }
       }
     }
