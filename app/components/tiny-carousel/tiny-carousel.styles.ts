@@ -27,9 +27,16 @@ export const styles = StyleSheet.create({
     height: 70,
     borderRadius: 8,
     resizeMode: "center",
+    position: 'absolute',
+    flex: 1,
+    zIndex: 200,
   } as ImageStyle,
 
-  Gradient: {
+  CardViewGradient: {
+    width: 330,
+    height: 70,
+    borderRadius: 8,
+    resizeMode: "center",
     position: 'absolute',
     flex: 1,
     zIndex: 100,

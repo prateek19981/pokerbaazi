@@ -133,7 +133,51 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
         filterDetails={store.HomeCashGamesGroups.filterDetails}
       />
       <TinyCarousel
-        urls = {['https://i.ibb.co/xX899jS/background-4-3x.png?v=23334444767767', 'https://i.pinimg.com/originals/af/8d/63/af8d63a477078732b79ff9d9fc60873f.jpg', 'https://i.pinimg.com/originals/af/8d/63/af8d63a477078732b79ff9d9fc60873f.jpg']}
+        tournamentBanners = {[
+          {
+            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-1.jpg?V=1',
+            redirectionType: 'browser',
+            name: 'Blockbuster',
+            redirectionUrl: 'https://www.pokerbaazi.com/promotions/blockbuster',
+            redirectionParams: {
+              browserRedirection: 'internal'
+            }
+          },
+          {
+            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-2.jpg?V=1',
+            redirectionType: 'tournament-listing',
+            redirectionParams: {
+              tourneyId: 419618,
+              serverId: 1,
+              serverUrl: 'qatour1.alphabetabox.com:80',
+              name: 'Tournament',
+            }
+          },
+          {
+            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-3.jpg?V=1',
+            redirectionType: 'browser',
+            name: 'Blockbuster',
+            redirectionUrl: 'https://www.pokerbaazi.com/promotions/the-highroller',
+            redirectionParams: {
+              browserRedirection: 'internal'
+            }
+          },
+          {
+            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-4.jpg?V=1',
+            redirectionType: 'game-listing',
+            redirectionParams: {
+              gameType: 'CASH'
+            }
+          },
+          {
+            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-5.jpg?V=1',
+            redirectionType: 'game-listing',
+            redirectionParams: {
+              gameType: 'FREEROLL',
+              subGameType: 'TAB1',
+            }
+          },
+        ]}
       />
     </View>
   )
