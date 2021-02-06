@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent, useEffect, useRef, useState } from 'react'
+import { FunctionComponent, useEffect, useRef, useState, useCallback } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 import { translate } from '../../i18n/translate'
@@ -152,6 +152,23 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     </>
   )
 
+  const openGameTables = useCallback(() => {
+    // console.log(Date.now(), 'Navigating to PokerTableMain')
+    InteractionManager.runAfterInteractions(() => {
+      // console.log(Date.now(), 'Navigating to PokerTableMain - calling navigate')
+      navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
+    })
+  }, [])
+  const renderGoToPoker = () => {
+    const numberOfTables = store.PokerTables.openTables.length
+    return numberOfTables ? (
+      <TouchableOpacity style={styles.OpenTable} onPress={openGameTables} activeOpacity={0.6}>
+        <Text style={styles.OpenTableText}>{numberOfTables} Active Table{numberOfTables > 1 && 's'}</Text>
+        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={{ marginRight: 11 }}/>
+      </TouchableOpacity>
+    ) : null
+  }
+
   return (
     <View style={styles.Container}>
       {isCashGames
@@ -180,6 +197,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             )
         }
       </View>
+      {renderGoToPoker()}
     </View>
   )
 })
