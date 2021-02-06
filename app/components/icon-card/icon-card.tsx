@@ -1,7 +1,7 @@
-import React, { forwardRef, useMemo, useRef, useCallback, useImperativeHandle, useEffect } from 'react'
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated, Easing, View } from 'react-native'
 
-import { isNumber, Device } from '@utils'
+import { isNumber } from '@utils'
 import { IconCardProps } from './icon-card.props'
 import { styles } from './icon-card.styles'
 import { cardBack, cardDecks } from './assets/index'
@@ -109,12 +109,10 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
 
   return (
     <>
-      <Tag {...props} ref = {imageContainerRef} style={[styles.Container, style]}>
+      <Tag {...props} ref={imageContainerRef} style={[styles.Container, style]}>
         {Icon ? <CustomImage ref={imageRef} style={styles.Image} source={Icon} /> : null}
       </Tag>
-      {supportHighlight ? (
-        <Animated.View style={[styles.Container, style, styles.Highlight, metadata.highlight]} />
-      ) : null}
+      {supportHighlight ? (<Animated.View style={[styles.Container, style, styles.Highlight, metadata.highlight]} />) : null}
       {supportDim ? <Animated.View style={[styles.Container, style, styles.Dim, metadata.dim]} /> : null}
     </>
   )

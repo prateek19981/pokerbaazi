@@ -33,7 +33,6 @@ const authInstance = self => ({
 
 const authViews = (self) => ({
   get avatarImage() {
-    // return 'avatar-' + (self.avatarId % 8)
     return 'avatar-' + self.avatarId
   },
   get user() {
@@ -45,7 +44,7 @@ const authViews = (self) => ({
 const authSessionActions = (self) => ({
 
   init: flow(function* () {
-    yield initFirebase()
+    yield initFirebase(config)
   }),
 
   login: flow(function* () {
@@ -293,7 +292,7 @@ const authUserDataActions = (self) => ({
     await Storage.remove(SECURE_STORAGE_USER_SESSION_DATA, true)
   },
 
-  setAvatarIcon: (avatarId) => {
+  setAvatarIcon: (avatarId: number) => {
     self.avatarId = avatarId
   }
 

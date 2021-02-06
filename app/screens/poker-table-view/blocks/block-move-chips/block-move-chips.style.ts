@@ -1,5 +1,5 @@
 import { StyleSheet, Platform } from 'react-native'
-import { colors, fonts, cardAspectRatio } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 const totalPotTextWidth = 150

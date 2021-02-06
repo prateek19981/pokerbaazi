@@ -1,5 +1,6 @@
 import firebaseApp from '@react-native-firebase/app'
 import firebaseAuth from '@react-native-firebase/auth'
+import { Platform } from 'react-native'
 
 const SECONDARY_NAME = "SECONDARY_APP"
 export const isSecondaryFirebase = () => firebaseApp.apps.length > 1
@@ -30,7 +31,21 @@ export function getFirebaseUser () {
   })
 }
 
-export function initFirebase() {
+export async function initFirebase(config) {
+  const FIREBASE_CONFIG = Platform.select({
+    android: config.FIREBASE_CONFIG_ANDROID,
+    ios: config.FIREBASE_CONFIG_IOS,
+  })
+
+  if (config.AUTH_ENV === 'qa') {
+    try {
+      await initializeSecondaryFirebase(FIREBASE_CONFIG)
+    } catch (err) {
+      console.log('Initialize Secondary Firebase:', err)
+    }
+  } else {
+    await deleteSecondaryFirebase()
+  }
   return new Promise((resolve, reject) => {
     const auth = firebaseAuth()
 

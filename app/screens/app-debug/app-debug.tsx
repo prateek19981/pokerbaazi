@@ -91,7 +91,14 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
   }, [])
 
   const setEnvAndProceed = useCallback(async (env) => {
+    const OLD_ENV = await AsyncStorage.getItem('env')
     await AsyncStorage.setItem('env', await activateConfig(env))
+    if (env !== OLD_ENV) {
+      if (store.AuthDetails.isLoggedIn) {
+        await store.AuthDetails.logout()
+      }
+      await store.AuthDetails.init()
+    }
 
     store.AuthDetails.isLoggedIn
       ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })

@@ -1,0 +1,46 @@
+# Run this script from the project root: `source ./assets/resize.sh`
+
+# iPhone resolutions:
+#
+# - 428 x 926 @ 3x = 1284 x 2778 (12 Pro Max)
+# - 390 x 844 @ 3x = 1170 x 2532 (12 Pro)
+# - 414 x 896 @ 3x = 1242 x 2688 (11 Pro Max, XS Max)
+# - 375 x 812 @ 3x = 1125 x 2436 (11 Pro, X, XS)
+# - 414 x 896 @ 2x = 828 x 1792 (11, XR)
+# - 414 x 736 @ 3x = 1242 x 2208 / 1.15 = 1080 x 1920 (6+, 6s+, 7+, 8+)
+# - 375 x 667 @ 2x = 750 x 1334 (6, 6s, 7, 8)
+#
+
+# Android resolutions:
+#
+# - 375 @3x = 1125 x 2436
+# - 360 @3x = 1080 x 2400/2340/2160/1920
+# - 375 @2x = 750 x 1624/1334
+# - 360 @2x = 720 x 1600/1544/1520/1440/1280
+#
+# NOTE: Not counting other exotic screen resolutions
+#
+
+foreach i ( 1 2 3 4 )
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-table-view/assets/background/background-${i}.jpg -q 80 resize 428
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-table-view/assets/background/background-${i}@2x.jpg -q 80 resize 856
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-table-view/assets/background/background-${i}@3x.jpg -q 80 resize 1284
+end
+
+foreach i ( 1 2 3 4 )
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-preview-${i}.png -q 80 resize 180 300
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-preview-${i}@2x.png -q 80 resize 360 600
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-preview-${i}@3x.png -q 80 resize 540 900
+end
+
+foreach i ( 1 2 3 4 )
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-thumb-${i}.png -q 80 resize 45 75
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-thumb-${i}@2x.png -q 80 resize 90 150
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-thumb-${i}@3x.png -q 80 resize 135 225
+end
+
+foreach i ( 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 )
+  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}.png -q 80 resize 32 32
+  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}@2x.png -q 80 resize 64 64
+  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}@3x.png -q 80 resize 96 96
+end
