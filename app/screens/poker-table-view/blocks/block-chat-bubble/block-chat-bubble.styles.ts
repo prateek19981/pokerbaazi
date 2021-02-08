@@ -31,9 +31,10 @@ export const styles = StyleSheet.create({
     borderTopWidth: 5 * tableScale,
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
-    borderTopColor: colors.palette.black,
+    borderTopColor: colors.palette.black75,
     margin: 0,
     marginLeft: 12 * tableScale,
+    marginTop: -1,
     position: 'absolute',
     alignSelf: 'flex-start',
     zIndex: 100,
@@ -56,7 +57,7 @@ export const styles = StyleSheet.create({
 
   MessageTextInput: {
     color: colors.palette.whiteFF,
-    fontSize: isIOS ? 7.5 * Device.tableScale : 7.5 * Device.tableScale,
+    fontSize: isIOS ? 10 * Device.tableScale : 10 * Device.tableScale,
     marginHorizontal: isIOS ? 4 : 5.3,
     paddingHorizontal: 0,
     paddingTop: isIOS ? 8 : 0,

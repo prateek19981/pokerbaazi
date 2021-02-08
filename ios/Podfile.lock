@@ -7,6 +7,8 @@ PODS:
   - Base64 (1.1.2)
   - boost-for-react-native (1.63.0)
   - Branch (0.35.0)
+  - BVLinearGradient (2.5.6):
+    - React
   - CocoaAsyncSocket (7.6.5)
   - CocoaLibEvent (1.0.0)
   - CodePush (6.4.0):
@@ -750,6 +752,8 @@ SPEC REPOS:
     - YogaKit
 
 EXTERNAL SOURCES:
+  BVLinearGradient:
+    :path: "../node_modules/react-native-linear-gradient"
   CodePush:
     :path: "../node_modules/react-native-code-push"
   DoubleConversion:
@@ -928,6 +932,7 @@ SPEC CHECKSUMS:
   Base64: cecfb41a004124895a7bcee567a89bae5a89d49b
   boost-for-react-native: 39c7adb57c4e60d6c5479dd8623128eb5b3f0f2c
   Branch: 9a37f707974a128c37829033c49018b79c7e7a2d
+  BVLinearGradient: e3aad03778a456d77928f594a649e96995f1c872
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   CocoaLibEvent: 2fab71b8bd46dd33ddb959f7928ec5909f838e3f
   CodePush: 5a26b230d14bc2c6a84514e3bad9321065247fb0
@@ -949,7 +954,7 @@ SPEC CHECKSUMS:
   EXSecureStore: a14319939c62681ec183834e3e6cf47d496f334c
   EXSQLite: 246074ef810a3b5e41c0cf8cde141adccc3b0f6b
   FBLazyVector: b21700af840f633338ac968a36da9aa3a8268887
-  FBReactNativeSpec: 6e291b3172d4158942c51927087f69b0b49b0ba6
+  FBReactNativeSpec: 3f4a4ab26823b02cd223d816fadab5c1c4ae7caa
   FBSDKCoreKit: 4afd6ff53d8133a433dbcda44451c9498f8c6ce4
   FBSDKLoginKit: 7181765f2524d7ebf82d9629066c8e6caafc99d0
   FBSDKShareKit: 0c0d51b3af47075a85ed9bea0e28b2fc70e3594b

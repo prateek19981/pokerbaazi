@@ -1,32 +1,35 @@
 import * as React from 'react'
 import { memo, useCallback } from 'react'
-import { Dimensions, View, ViewStyle } from 'react-native'
+import { Dimensions, View, ViewStyle, TouchableOpacity } from 'react-native'
 import { CardView, Carousel, Pagination } from '@components'
 import { styles } from './tiny-carousel.styles'
-import { LinearGradient } from 'expo-linear-gradient'
+import LinearGradient from 'react-native-linear-gradient'
 import { CustomImage } from '../custom-image/custom-image'
-import { images } from '@utils'
+import { images, deeplinkNavigate } from '@utils'
+import { colors } from '@theme'
+import { useNavigation } from '@react-navigation/native'
 
 const banner = images['image_banner']
 
 export interface TinyCarouselProps {
   style?: ViewStyle | Array<ViewStyle>
   text?: string
+  tournamentBanners?: any
 }
-
-const ENTRIES = ['banner-1', 'banner-2', 'banner-3']
 
 const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props) => {
   const width = Dimensions.get('window').width
+  const navigation = useNavigation()
 
-  const renderTinyItem = () => (
+  const renderTinyItem = ({ item }) => (
     <View style={styles.CardViewContainer}>
       <CardView style={styles.CardView}>
-        {/* <LinearGradient */}
-        {/*  colors={['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.47)', 'rgba(0, 0, 0, 1)']} */}
-        {/*  style={[styles.CardViewImage, styles.Gradient]} */}
-        {/* /> */}
-        <CustomImage source={banner} style={styles.CardViewImage} />
+        <LinearGradient colors={[colors.palette.greyBB, colors.palette.grey9E]}
+          style={styles.CardViewGradient}
+        />
+        <TouchableOpacity onPress={() => deeplinkNavigate(navigation, item)} activeOpacity={0.6} style={styles.CardViewImage}>
+          <CustomImage source={{ uri: item.uri }} style={styles.CardViewImage}/>
+        </TouchableOpacity>
       </CardView>
     </View>
   )
@@ -44,7 +47,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
     <Carousel
       width={width}
       itemWidth={width}
-      data={ENTRIES}
+      data={props.tournamentBanners}
       renderItem={renderTinyItem}
       renderPagination={renderTinyPagination}
     />

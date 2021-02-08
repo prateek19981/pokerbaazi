@@ -9,7 +9,8 @@ export const styles = StyleSheet.create({
   TableTabs: {
     flexDirection: 'row',
     justifyContent: 'center',
-    paddingLeft: 8,
+    // paddingLeft: 0 * Device.tableScale,
+    top: 6,
   },
   Button: {
     flex: 1,
@@ -19,20 +20,20 @@ export const styles = StyleSheet.create({
     height: '100%',
   },
   PokerTableTabsButton: {
-    width: 86 * Device.tableScale,
-    height: 46 * Device.tableScale,
+    width: 80 * Device.tableScale,
+    height: 34 * Device.tableScale,
     justifyContent: 'center',
-    marginStart: -8 * Device.tableScale
+    marginStart: 3 * Device.tableScale,
   },
 
   JoinSimilarTableTabButton: {
     position: 'absolute',
-    width: 86 * Device.tableScale,
-    height: 46 * Device.tableScale,
+    width: 80 * Device.tableScale,
+    height: 34 * Device.tableScale,
     alignItems: 'center',
     justifyContent: 'center',
     right: 0,
-    elevation: 100
+    elevation: 100,
   },
   JoinSimilarSubContainer: {
     position: 'absolute',
@@ -42,8 +43,8 @@ export const styles = StyleSheet.create({
 
   PokerTableTabsButtonImage: {
     position: 'absolute',
-    width: 86,
-    height: 46,
+    width: 80,
+    height: 34,
   },
 
   PokerTableTabsButtonTitle: {
@@ -85,8 +86,8 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: 16 * Device.tableScale,
     height: 16 * Device.tableScale,
-    top: 5 * Device.tableScale,
-    right: 5 * Device.tableScale,
+    top: -5 * Device.tableScale,
+    right: -5 * Device.tableScale,
     backgroundColor: colors.palette.redCC0,
     borderRadius: 500,
     justifyContent: 'center',
@@ -96,7 +97,7 @@ export const styles = StyleSheet.create({
   TabCardsContainer: {
     position: 'absolute',
     flexDirection: 'row',
-    paddingEnd: 6 * Device.tableScale,
+    paddingEnd: 2 * Device.tableScale,
     width: '100%',
     height: '100%',
     justifyContent: 'center',
@@ -105,8 +106,12 @@ export const styles = StyleSheet.create({
 
   TabCard: {
     width: 15 * Device.tableScale,
-    borderRadius: 2 * Device.tableScale,
-    marginRight: -6 * Device.tableScale,
+    borderColor: colors.palette.greyDivider,
+  } as ViewStyle,
+
+  TabCardPLO: {
+    width: 15 * Device.tableScale,
+    marginRight: -3.5 * Device.tableScale,
     borderColor: colors.palette.greyDivider,
   } as ViewStyle,
 

@@ -14,6 +14,7 @@ import LeftArrowIcon from './assets/left-arrow.svg'
 import RightArrowIcon from './assets/right-arrow.svg'
 import { Device } from '@utils'
 import { translate } from '../../i18n'
+import * as Haptics from 'expo-haptics'
 
 export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
 
@@ -69,6 +70,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
   }
 
   const onTabPress = (index) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     if (activeTabIndex.current !== index && tabsRef[index].handIndex !== currentHandIndex.current) {
       if (handHistory.length === 0) {
         !!handHistory.length && tabsRef[index].setNoRecordAvailable(true)

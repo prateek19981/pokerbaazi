@@ -53,7 +53,7 @@ const Emoji = memo(
       Animated.timing(opacity, {
         toValue: 0,
         duration: DURATION_BLOCKS.EMOJI_HIDE,
-        delay: 5000,
+        delay: 3500,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(hideEmoji)

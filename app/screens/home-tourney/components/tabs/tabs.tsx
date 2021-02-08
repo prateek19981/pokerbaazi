@@ -132,7 +132,53 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
         filterOfTourney={store.HomeTourneysList.filterDetails}
         filterDetails={store.HomeCashGamesGroups.filterDetails}
       />
-      <TinyCarousel/>
+      <TinyCarousel
+        tournamentBanners = {[
+          {
+            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-1.jpg?V=1',
+            redirectionType: 'browser',
+            name: 'Blockbuster',
+            redirectionUrl: 'https://www.pokerbaazi.com/promotions/blockbuster',
+            redirectionParams: {
+              browserRedirection: 'internal'
+            }
+          },
+          {
+            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-2.jpg?V=1',
+            redirectionType: 'tournament-listing',
+            redirectionParams: {
+              tourneyId: 419618,
+              serverId: 1,
+              serverUrl: 'qatour1.alphabetabox.com:80',
+              name: 'Tournament',
+            }
+          },
+          {
+            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-3.jpg?V=1',
+            redirectionType: 'browser',
+            name: 'Blockbuster',
+            redirectionUrl: 'https://www.pokerbaazi.com/promotions/the-highroller',
+            redirectionParams: {
+              browserRedirection: 'internal'
+            }
+          },
+          {
+            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-4.jpg?V=1',
+            redirectionType: 'game-listing',
+            redirectionParams: {
+              gameType: 'CASH'
+            }
+          },
+          {
+            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-5.jpg?V=1',
+            redirectionType: 'game-listing',
+            redirectionParams: {
+              gameType: 'FREEROLL',
+              subGameType: 'TAB1',
+            }
+          },
+        ]}
+      />
     </View>
   )
 }
