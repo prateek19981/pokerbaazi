@@ -1,4 +1,4 @@
-require('./stories/check-services/check-services')
+require('./stories/check-services/check-services.story')
 require('./stories/check-session/check-session.story')
 require('./stories/card-icon-decks/card-icon-decks.story')
 require('./stories/table-events/table-events.story')
