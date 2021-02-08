@@ -139,7 +139,7 @@ android {
     }
 
     defaultConfig {
-        applicationId 'com.baazigames.pokerbaazi'
+        applicationId 'com.baazigames'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode getVersionCode()
@@ -170,7 +170,7 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
-            applicationIdSuffix "qa"
+            applicationIdSuffix "pokerbaaziqa"
             resValue "string", "app_name", "PokerBaazi Debug"
             buildConfigField 'String', 'BUILD_TYPE', '"debug"'
         }
@@ -182,7 +182,7 @@ android {
             signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-            applicationIdSuffix "qa"
+            applicationIdSuffix "pokerbaaziqa"
             resValue "string", "app_name", "PokerBaazi Staging"
             buildConfigField 'String', 'BUILD_TYPE', '"staging"'
             matchingFallbacks = ['release']
@@ -194,7 +194,7 @@ android {
             signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-            applicationIdSuffix ""
+            applicationIdSuffix "pokerbaazi"
             resValue "string", "app_name", "PokerBaazi Release"
             buildConfigField 'String', 'BUILD_TYPE', '"release"'
         }
