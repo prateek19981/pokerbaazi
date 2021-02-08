@@ -556,6 +556,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       />
     )
 
+    // FIXME: Isn't this excessive? I think we use highlight as a part of the card component itself.
+    //
     const preRenderHighlights = useMemo(
       () => (
         <>

@@ -1,4 +1,4 @@
-import StarIcon from './assets/star.svg'
+// import StarIcon from './assets/star.svg'
 import { images } from '@utils'
 
 const Desk = {
@@ -20,7 +20,7 @@ const Background = {
 }
 
 export const assets = {
-  StarIcon,
+  // StarIcon,
   Desk,
   Background
 }
