@@ -22,9 +22,15 @@
 #
 
 foreach i ( 1 2 3 4 )
-  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-table-view/assets/background/background-${i}.jpg -q 80 resize 428
-  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-table-view/assets/background/background-${i}@2x.jpg -q 80 resize 856
-  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-table-view/assets/background/background-${i}@3x.jpg -q 80 resize 1284
+  sharp -i ./assets/tables/table-background-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/background-${i}.jpg -q 80 resize 510
+  sharp -i ./assets/tables/table-background-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/background-${i}@2x.jpg -q 80 resize 1020
+  sharp -i ./assets/tables/table-background-${i}.png -o ./app/screens/poker-table-view/assets/backgrounds/background-${i}@3x.jpg -q 80 resize 1530
+end
+
+foreach i ( 1 2 3 4 )
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-table-view/assets/desks/desk-${i}.png resize 428
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-table-view/assets/desks/desk-${i}@2x.png resize 856
+  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-table-view/assets/desks/desk-${i}@3x.png resize 1284
 end
 
 foreach i ( 1 2 3 4 )
