@@ -369,10 +369,11 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
     }
 
-    const resetCards = time => {
+    const resetCards = (time: number | null) => {
       dealingStatus.current = 0
       onResetAnimationStart && onResetAnimationStart()
       cleanCards()
+      // if (isNumber(time) && time < duration.DEAL_CARDS_RESET) {
       animations.reset = Animated.timing(visibleToggle, {
         toValue: 0,
         duration: duration.DEAL_CARDS_RESET - time,
@@ -383,6 +384,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         animations.reset = null
         onResetAnimationEnd && onResetAnimationEnd()
       })
+      // } else {
+      //   visibleToggle.setValue(0)
+      // }
     }
 
     const dealCards = (time, userSeats = [], userCurrentSeatId, frontDeckType: string, backDecktype: string) => {
