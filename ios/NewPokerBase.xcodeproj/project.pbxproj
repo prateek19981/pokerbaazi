@@ -365,7 +365,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 6C2E3173556A471DD304B334 /* Pods-NewPokerBase.debug.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = App;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug";
 				BUILD_TYPE = debug;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
@@ -487,7 +487,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = E77AA7317246A4EDF96E6688 /* Pods-NewPokerBase.staging.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = App;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-staging";
 				BUILD_TYPE = staging;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;

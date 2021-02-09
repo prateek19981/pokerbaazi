@@ -6,7 +6,5 @@ import config from '@config'
 
 declare const module
 
-if (Device.isBare) {
-  storiesOf('Poker Story', module)
-    .add('Services', () => (<CheckServices/>))
-}
+storiesOf('Poker Story', module)
+  .add('Services', () => (<CheckServices/>))

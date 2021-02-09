@@ -74,7 +74,6 @@ export const LottieView: React.FunctionComponent<LottieProps> = forwardRef((prop
       <CustomImage style={{ width: '100%', height: '100%' }} source={stubImage || stub} />
     </View>
   ) : (
-    // @ts-ignore
     <RealLottieView {...props} ref={lottieRef} />
   )
 

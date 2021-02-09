@@ -43,8 +43,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
     const data = source.tournamentGroupingDetails
 
     for (const tourneyList of Object.values(data)) {
-      // @ts-ignore
-      tourneyList.forEach(tourney => {
+      tourneyList['forEach'](tourney => {
         result.push({
           id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
           maxPlayers: this.parseInt(tourney.tournamentMaxPlayers),
@@ -90,8 +89,7 @@ function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) 
     const data = source.freerollGroupingDetails
 
     for (const tourneyList of Object.values(data)) {
-      // @ts-ignore
-      tourneyList.forEach(tourney => {
+      tourneyList['forEach'](tourney => {
         result.push({
           id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
           maxPlayers: this.parseInt(tourney.maxPlayers),

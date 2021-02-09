@@ -46,7 +46,7 @@ const getAvatarIcon = avatarId => {
   }
 }
 
-const formatStatsData = data => key => data[key] !== undefined ? `${data[key] ?? 0}%` : '-'
+const formatStatsData = data => key => `${data[key] ?? 0}%`
 
 const tourneyProgress = () => (
   <View style={styles.TourneyProgressView}>
@@ -248,25 +248,25 @@ export const PlayerInfo = memo(
     const firstStatisticsRow = useRef(() => (
       <View style={styles.FirstRowStatView}>
         <View style={styles.SeparateStatView}>
-          <TextInput ref={vpipStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
+          <TextInput ref={vpipStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
           {infoField('VPIP')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={pfrStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
+          <TextInput ref={pfrStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
           {infoField('PFR')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={threeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
+          <TextInput ref={threeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
           {infoField('3-Bet')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={foldToThreeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
+          <TextInput ref={foldToThreeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
           {infoField('Fold to 3-Bet')}
         </View>
       </View>
@@ -275,25 +275,25 @@ export const PlayerInfo = memo(
     const secondStatisticRow = useRef(() => (
       <View style={styles.SecondRowStatView}>
         <View style={styles.SeparateStatView}>
-          <TextInput ref={cBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
+          <TextInput ref={cBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
           {infoField('C-Bet')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={foldToCbetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
+          <TextInput ref={foldToCbetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
           {infoField('Fold to C-Bet')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={stealStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
+          <TextInput ref={stealStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
           {infoField('Steal')}
         </View>
         <View style={styles.Separator} />
 
         <View style={styles.SeparateStatView}>
-          <TextInput ref={checkRaiseStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'-'}/>
+          <TextInput ref={checkRaiseStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
           {infoField('Check/Raise')}
         </View>
       </View>

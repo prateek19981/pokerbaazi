@@ -23,7 +23,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     leftIcon,
     rightIcon = null,
     placeholderY = 15,
-    setValue = '',
+    setValue = () => null,
     defaultValue,
     isAnimationRequired = true,
     allowSpacedValue = false,
@@ -74,7 +74,6 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
       animatedValue.setValue(0)
     }
     if (defaultValue) {
-      // @ts-ignore
       setValue(defaultValue)
     }
   }, [animatedValue, defaultValue, setValue])
