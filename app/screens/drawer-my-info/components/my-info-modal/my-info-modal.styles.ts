@@ -2,6 +2,8 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
+export const AVATAR_BASE_RADIUS = 70
+
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
@@ -19,18 +21,18 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Icon: {
-    width: 105,
-    height: 105,
+    width: AVATAR_BASE_RADIUS,
+    height: AVATAR_BASE_RADIUS,
     justifyContent: 'center',
     alignItems: 'center',
     margin: 8,
-    borderRadius: 105 / 2,
+    borderRadius: AVATAR_BASE_RADIUS / 2,
     overflow: 'hidden'
   } as ViewStyle,
 
   Footer: {
     backgroundColor: colors.palette.white,
-    height: 115,
+    height: 86,
     alignItems: 'center'
   } as ViewStyle,
 
@@ -53,20 +55,22 @@ export const styles = StyleSheet.create({
 
   Overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: colors.palette.grey8B,
+    borderColor: colors.palette.blueE7,
+    borderWidth: 4,
     zIndex: 1,
-    opacity: 0.85,
-    borderRadius: 105 / 2
+    opacity: 1,
+    borderRadius: AVATAR_BASE_RADIUS / 2
   } as ViewStyle,
 
   TickIcon: {
     position: 'absolute',
-    zIndex: 2
+    zIndex: 2,
+    color: colors.palette.blueE7,
   } as ImageStyle,
 
   AvatarImage: {
-    width: 105,
-    height: 105
+    width: AVATAR_BASE_RADIUS,
+    height: AVATAR_BASE_RADIUS
   } as ImageStyle,
 
   Loader: {

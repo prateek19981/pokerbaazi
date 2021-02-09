@@ -34,19 +34,19 @@ foreach i ( 1 2 3 4 )
 end
 
 foreach i ( 1 2 3 4 )
-  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-preview-${i}.png -q 80 resize 180 300
-  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-preview-${i}@2x.png -q 80 resize 360 600
-  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-preview-${i}@3x.png -q 80 resize 540 900
+  sharp -i ./assets/tables/table-preview-${i}.png -o ./app/screens/poker-modal-theme/assets/table-preview-${i}.png -q 80 resize 180 300
+  sharp -i ./assets/tables/table-preview-${i}.png -o ./app/screens/poker-modal-theme/assets/table-preview-${i}@2x.png -q 80 resize 360 600
+  sharp -i ./assets/tables/table-preview-${i}.png -o ./app/screens/poker-modal-theme/assets/table-preview-${i}@3x.png -q 80 resize 540 900
 end
 
 foreach i ( 1 2 3 4 )
-  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-thumb-${i}.png -q 80 resize 45 75
-  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-thumb-${i}@2x.png -q 80 resize 90 150
-  sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-modal-theme/assets/table-thumb-${i}@3x.png -q 80 resize 135 225
+  sharp -i ./assets/tables/table-preview-${i}.png -o ./app/screens/poker-modal-theme/assets/table-thumb-${i}.png -q 80 resize 60 100
+  sharp -i ./assets/tables/table-preview-${i}.png -o ./app/screens/poker-modal-theme/assets/table-thumb-${i}@2x.png -q 80 resize 120 200
+  sharp -i ./assets/tables/table-preview-${i}.png -o ./app/screens/poker-modal-theme/assets/table-thumb-${i}@3x.png -q 80 resize 180 300
 end
 
 foreach i ( 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 )
-  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}.png -q 80 resize 32 32
-  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}@2x.png -q 80 resize 64 64
-  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}@3x.png -q 80 resize 96 96
+  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}.png -q 80 resize 70 70
+  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}@2x.png -q 80 resize 140 140
+  sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}@3x.png -q 80 resize 210 210
 end
