@@ -119,7 +119,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     } else if (type === 'animation') {
 
       if (event === 'table-init') {
-        table.eventQueueManager.clearEventQueue()
+        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event queue multiple times
       }
 
       // Ignore any events before table-init is received.
@@ -261,14 +261,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     })()
 
   }, [store.isAppMinimized, table.connected, table.initialized, table.pointsReady, table.blocksReady, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
-
-  useEffect(() => {
-    console.log('table.connected', table.connected)
-  }, [table.connected])
-
-  useEffect(() => {
-    console.log('table.initialized', table.initialized)
-  }, [table.initialized])
 
   useEffect(() => {
     if (table.isReady) table.eventQueueManager.executeInitEvent()

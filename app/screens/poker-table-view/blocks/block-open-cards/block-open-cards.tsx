@@ -385,7 +385,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         if (!newCards.length) {
           return null
         }
-        // console.log('newCards', JSON.stringify(newCards))
+
         const { timeline } = metadata
 
         const getValue = cardsLength => {
@@ -423,7 +423,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         let durationOpen = toValue - fromValue
         const DURATION_END = newCards.length > 5 ? STEPS.END_RIT : STEPS.END
         cards.current = newCards
-        console.log('durationOpen', durationOpen, oldCardsLength, newCards.length)
+
         newCards.slice(oldCardsLength).forEach((card: string, index) => {
           const id = oldCardsLength + index
           const meta = metadata.items[id]
@@ -442,7 +442,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           !!onAnimationStart && onAnimationStart()
 
           if (!metadata.animations.open && fromValue > 0) {
-            console.log('timeline.setValue 1', fromValue)
             timeline.setValue(fromValue)
           }
 
@@ -464,7 +463,6 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
 
           metadata.animations.open ? metadata.animations.open.start(animation) : animation()
         } else {
-          console.log('toValue 2', toValue)
           timeline.setValue(toValue)
         }
       },
@@ -515,9 +513,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
 
     const reset = useCallback((time = 0) => {
       const { reset, timeline, highlight } = metadata
-      console.log('reset cards')
       const cleanup = () => {
-        console.log('timeline.setValue 3', STEPS.START)
         timeline.setValue(STEPS.START)
         reset.setValue(duration.OPEN_CARDS_RESET_START)
         highlight.forEach(enabled => enabled.setValue(0))
@@ -535,9 +531,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           toValue: duration.OPEN_CARDS_RESET_END,
           duration: duration.OPEN_CARDS_RESET_END - time,
           useNativeDriver: true,
-        }).start(() => { console.log('cleanup'); cleanup() })
+        }).start(cleanup)
       } else {
-        console.log('else cleanup')
         cleanup()
       }
     }, [])

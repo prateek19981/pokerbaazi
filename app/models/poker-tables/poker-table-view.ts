@@ -111,7 +111,6 @@ const pokerTableModelHooks = (self) => ({
 
     self.connector.on('disconnect', (data) => {
       if (isAlive(self)) {
-        console.log('disconnect')
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
         self.setInitialized(false)
       }
@@ -193,7 +192,6 @@ const pokerTableSetActions = (self) => ({
 
   setConnectStatus: (value: number) => {
     if (self.connectStatus !== value) self.connectStatus = value
-    console.log('setConnectStatus', value)
     self.setConnected(value === CONNECT_STATUS.CONNECTED)
   },
 
