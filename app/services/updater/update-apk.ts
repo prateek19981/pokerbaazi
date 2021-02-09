@@ -50,7 +50,7 @@ export class UpdaterApk {
 
     RNUpdateAPK.patchSSLProvider(false, false).catch(() => console.error('Possible SSL Problem'))
 
-    if (!remotePackage || satisfies(RNUpdateAPK.versionName, remotePackage.version)) {
+    if (!remotePackage || !satisfies(RNUpdateAPK.versionName, remotePackage.version)) {
       return null
     }
 

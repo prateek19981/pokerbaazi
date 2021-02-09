@@ -169,7 +169,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
 
         let updateInfo = null
 
-        if (!Device.isExpo) {
+        if (!Device.isDebug) {
           try {
             setCheckingUpdates(true)
             updateInfo = await update.checkForUpdate()

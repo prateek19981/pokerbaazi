@@ -82,11 +82,14 @@ project.ext.react = [
     bundleInDebug: false,
     bundleInStaging: true,
     bundleInRelease: true,
+    devDisabledInDebug: false,
+    devDisabledInStaging: true,
+    devDisabledInRelease: true,
 ]
 
 apply from: '../../node_modules/react-native-unimodules/gradle.groovy'
-apply from: "../../node_modules/react-native/react.gradle"
-// apply from: "../../node_modules/expo-updates/scripts/create-manifest-android.gradle"
+apply from: '../../node_modules/react-native/react.gradle'
+// apply from: '../../node_modules/expo-updates/scripts/create-manifest-android.gradle'
 
 /**
  * Set this to true to create two separate APKs instead of one:
