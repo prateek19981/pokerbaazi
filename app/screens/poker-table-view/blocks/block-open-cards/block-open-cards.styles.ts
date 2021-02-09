@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     borderRadius: 7,
     marginLeft: -2,
     marginTop: -2,
-    backgroundColor: colors.palette.blue01,
+    backgroundColor: colors.palette.yellow8D,
     height: size.height + 4,
     width: size.width + 4,
   },

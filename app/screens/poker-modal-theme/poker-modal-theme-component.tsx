@@ -29,16 +29,16 @@ const tabItems = [
 
 const themeTabItems = [
   { key: 'classic', name: 'Classic', isActive: false },
-  { key: 'modern', name: 'Modern', isActive: false },
-  { key: 'futuristic', name: 'Futuristic', isActive: false },
-  { key: 'retro', name: 'Retro', isActive: false },
+  { key: 'modern', name: 'Vegas', isActive: false },
+  { key: 'futuristic', name: 'Minimal', isActive: false },
+  { key: 'retro', name: 'Space', isActive: false },
 ]
 
 const cardsTabItems = [
-  { key: 'classic', name: 'Classic', isActive: false, card: 'KD' },
-  { key: 'fullColor', name: 'Full Color', isActive: false, card: 'KD' },
-  { key: 'fourColor', name: '4 Color', isActive: false, card: 'KD' },
-  { key: 'bigFoot', name: 'Big Foot', isActive: false, card: 'KD' },
+  { key: 'classic', name: 'Minimal', isActive: false, card: 'KD' },
+  { key: 'fullColor', name: 'Green', isActive: false, card: 'KD' },
+  { key: 'fourColor', name: 'Red', isActive: false, card: 'KD' },
+  { key: 'bigFoot', name: 'Black', isActive: false, card: 'KD' },
 ]
 
 const cardBackTabItems = [

@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     width: 58 * Device.tableScale,
     borderRadius: 5 * Device.tableScale,
-    borderWidth: 1 * Device.tableScale,
+    borderWidth: 0 * Device.tableScale,
     borderColor: colors.palette.white,
     aspectRatio: cardAspectRatio,
     backgroundColor: colors.palette.white,

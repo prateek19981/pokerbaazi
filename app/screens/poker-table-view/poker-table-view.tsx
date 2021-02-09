@@ -45,7 +45,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const events = useGameEvents(table, points, blocks, modals, tableIndex)
   const tests = useGameTests(table, points, modals)
 
-  // const deskRef = useRef<CustomImageRef>(null)
+  const deskRef = useRef<CustomImageRef>(null)
   const backgroundRef = useRef(null)
 
   const handleHandHistory = useCallback(() => {
@@ -271,6 +271,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     if (currentTheme) {
       const { backgroundType, frontCardType, backCardType } = currentTheme
 
+      // Updating Desk image
+      deskRef.current.setNativeProps({ source: tableDesks[backgroundType] })
+
       // Updating Background image
       backgroundRef.current.setNativeProps({ source: tableBackgrounds[backgroundType] })
 
@@ -293,6 +296,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       style={styles.Container}
     >
       <View style={styles.TableContainer}>
+        <CustomImage
+          ref={deskRef}
+          source={tableDesks['classic']}
+          style={styles.TableBackground}
+          fadeDuration={0}
+          resizeMode={'contain'}
+        />
         {blocks.renderBlocks()}
         <TouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />

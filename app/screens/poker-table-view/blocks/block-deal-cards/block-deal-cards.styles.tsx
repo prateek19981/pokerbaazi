@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     marginTop: -2 * Device.tableScale,
     height: cardHeight + 4 * Device.tableScale,
     width: cardWidth + 4 * Device.tableScale,
-    backgroundColor: colors.palette.blue01,
+    backgroundColor: colors.palette.yellow8D,
     borderRadius: 7 * Device.tableScale,
   },
 
@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     height: cardHeight,
     width: cardWidth,
     aspectRatio: cardWidth / cardHeight,
-    borderWidth: 1.5 * Device.tableScale,
+    borderWidth: 0 * Device.tableScale,
   } as ViewStyle,
 
   Shadow: {
