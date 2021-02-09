@@ -35,8 +35,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const store = useStores()
   const navigation = useNavigation()
-  const { table, tableIndex } = props
-
+  const { tableIndex } = props
+  const table = store.PokerTables.openTables[tableIndex]
   const gameState = useGameState(tableIndex)
 
   const points = useGamePoints(table)
@@ -256,14 +256,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     })()
 
-  }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.blocksReady, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
-
-  // useEffect(() => {
-  //   if (table.isEventQueueEnabled && table.isReady && table.isActive) {
-  //     console.log(Date.now(), 'Executing event queue, table.roomId: ', table.roomId, table.connected, table.initialized, table.pointsReady, table.blocksReady)
-  //     table.eventQueueManager.executeEventQueue(false)
-  //   }
-  // }, [table.isReady, table.isActive])
+  }, [store.isAppMinimized, table.connected, table.initialized, table.pointsReady, table.blocksReady, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
 
   useEffect(() => {
     if (table.isReady) table.eventQueueManager.executeInitEvent()
@@ -299,13 +292,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       style={styles.Container}
     >
       <View style={styles.TableContainer}>
-        {/* <CustomImage */}
-        {/*   ref={deskRef} */}
-        {/*   source={tableDesks['classic']} */}
-        {/*   style={styles.TableBackground} */}
-        {/*   fadeDuration={0} */}
-        {/*   resizeMode={'contain'} */}
-        {/* /> */}
         {blocks.renderBlocks()}
         <TouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
