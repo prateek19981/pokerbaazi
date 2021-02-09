@@ -24,34 +24,32 @@ export const styles = StyleSheet.create({
     height: 32,
     width: 24,
   },
+
   IconWallet: {
     marginRight: 20,
     marginLeft: 18,
   },
+
   IconMore: {
     marginLeft: 0,
     marginTop: -2
   },
 
-  // active table
   OpenTable: {
     position: 'absolute',
     flexDirection: 'row',
-    bottom: 25,
     height: 32,
     borderRadius: 20,
     alignSelf: 'center',
     alignItems: 'center',
     backgroundColor: colors.palette.black1F,
     shadowColor: colors.palette.black4D,
-    shadowOffset: {
-      width: 0,
-      height: 4,
-    },
+    shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 1,
     shadowRadius: 20,
     elevation: 4.5,
   } as ViewStyle,
+
   OpenTableText: {
     color: colors.palette.whiteFF,
     textAlign: 'center',

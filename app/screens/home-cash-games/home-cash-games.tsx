@@ -15,6 +15,7 @@ import { styles } from './home-cash-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { GameListType } from '../../models/constants'
 import { URL } from '../static-screen-urls'
+import { Device } from '@utils'
 
 const buttonActiveOpacity = 0.6
 
@@ -159,10 +160,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
     })
   }, [])
+
   const renderGoToPoker = () => {
     const numberOfTables = store.PokerTables.openTables.length
     return numberOfTables ? (
-      <TouchableOpacity style={styles.OpenTable} onPress={openGameTables} activeOpacity={0.6}>
+      <TouchableOpacity style={[styles.OpenTable, { bottom: 25 + (Device.insetBottom / 2) }]} onPress={openGameTables} activeOpacity={0.6}>
         <Text style={styles.OpenTableText}>{numberOfTables} Active Table{numberOfTables > 1 && 's'}</Text>
         <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={{ marginRight: 11 }}/>
       </TouchableOpacity>

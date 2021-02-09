@@ -96,8 +96,6 @@ const state: PokerTableState = {
 
   gameMaxBuyIn: null,
 
-  // chatMessages: [], // FIXME: Maybe need to make it reactive
-
   gameTourneyStakeDetails: [],
 
 }
@@ -172,14 +170,6 @@ export function useGameState (tableIndex?: number) {
         gameState[tableIndex].userSeats[userSeatIndex].cards = []
       }
     }
-
-    // else if (event === 'table-winner') {
-    //   if (gameState[index].userSeated && gameState[index].showPostBlindCheckbox && !gameState[index].isTourney) {
-    //     table.postBlind(gameState[index].gamePostBlind)
-    // self.c.setWaitForBigBlindState(self.gamePostBlind, self.userSeatId)
-    // yield self.c.setWaitForBigBlindTurn(self.gamePostBlind)
-    //   }
-    // }
 
   }
 

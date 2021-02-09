@@ -385,7 +385,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         if (!newCards.length) {
           return null
         }
-        // console.log('newCards', JSON.stringify(newCards))
+
         const { timeline } = metadata
 
         const getValue = cardsLength => {
@@ -424,7 +424,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         const DURATION_END = newCards.length > 5 ? STEPS.END_RIT : STEPS.END
         cards.current = newCards
 
-        newCards.slice(oldCardsLength).forEach((card, index) => {
+        newCards.slice(oldCardsLength).forEach((card: string, index) => {
           const id = oldCardsLength + index
           const meta = metadata.items[id]
           if (card && meta) {

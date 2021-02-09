@@ -1,5 +1,4 @@
 import { useCallback, useRef, useState, useEffect } from 'react'
-import { Alert } from 'react-native'
 import * as Haptics from 'expo-haptics'
 import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
@@ -104,14 +103,21 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     }
 
-    else if (event === 'table-reset' || event === 'table-disconnect') {
-      // Double checking for nulls, will be removed once Transport error gets fixed at BE.
+    else if (event === 'table-reset' || event === 'table-connect') {
+      let resetTime = time
       flipCardResp = []
-      blocks.dealCards.current && blocks.dealCards.current.resetCards(time)
+
+      if (event === 'table-connect') {
+        resetTime = null
+        blocks.openCards.current && blocks.openCards.current.reset(null)
+      } else {
+        blocks.openCards.current && blocks.openCards.current.reset(0)
+      }
+
+      blocks.dealCards.current && blocks.dealCards.current.resetCards(resetTime)
       blocks.moveChips.current && blocks.moveChips.current.reset()
-      blocks.openCards.current && blocks.openCards.current.reset(0)
-      blocks.playerImage.current && blocks.playerImage.current.clean(time)
-      blocks.playerBadge.current && blocks.playerBadge.current.clean(time)
+      blocks.playerImage.current && blocks.playerImage.current.clean(resetTime)
+      blocks.playerBadge.current && blocks.playerBadge.current.clean(resetTime)
       blocks.handStrength.current && blocks.handStrength.current.hide()
       blocks.winningHand.current && blocks.winningHand.current.hide()
       blocks.timing.current && blocks.timing.current.hide()

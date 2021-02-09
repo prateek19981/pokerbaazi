@@ -35,8 +35,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const store = useStores()
   const navigation = useNavigation()
-  const { table, tableIndex } = props
-
+  const { tableIndex } = props
+  const table = store.PokerTables.openTables[tableIndex]
   const gameState = useGameState(tableIndex)
 
   const points = useGamePoints(table)
@@ -117,6 +117,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         table.setInitialized(true)
 
     } else if (type === 'animation') {
+
+      if (event === 'table-init') {
+        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event queue multiple times
+      }
 
       // Ignore any events before table-init is received.
       if (event !== 'table-init' && !table.initialized)
@@ -256,14 +260,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     })()
 
-  }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.blocksReady, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
-
-  // useEffect(() => {
-  //   if (table.isEventQueueEnabled && table.isReady && table.isActive) {
-  //     console.log(Date.now(), 'Executing event queue, table.roomId: ', table.roomId, table.connected, table.initialized, table.pointsReady, table.blocksReady)
-  //     table.eventQueueManager.executeEventQueue(false)
-  //   }
-  // }, [table.isReady, table.isActive])
+  }, [store.isAppMinimized, table.connected, table.initialized, table.pointsReady, table.blocksReady, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
 
   useEffect(() => {
     if (table.isReady) table.eventQueueManager.executeInitEvent()

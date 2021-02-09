@@ -42,6 +42,8 @@ const pokerTableInitState = (self) => ({
   blocksReady: false,
   blocksVisible: false,
   hideBlocker: false,
+
+  connected: false,
 })
 
 const pokerTableGameState = (self) => ({
@@ -101,6 +103,7 @@ const pokerTableModelHooks = (self) => ({
 
     self.connector.on('connected', () => {
       if (isAlive(self)) {
+        self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
         self.setInitialized(false)
         self.setConnectStatus(CONNECT_STATUS.CONNECTED)
       }
@@ -109,10 +112,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('disconnect', (data) => {
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
-        self.eventQueueManager.emit('model', 'table-disconnect', { timestamp: null })
-      }
-      if (data === 'io server disconnect') {
-        self.connect()
+        self.setInitialized(false)
       }
     })
 
@@ -160,7 +160,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   reconnectTable: flow(function*() {
-    self.initialized = false
+    self.setInitialized(false)
     self.connectStatus = -1
     self.connector.destroy()
     self.initializeConnector()
@@ -192,6 +192,7 @@ const pokerTableSetActions = (self) => ({
 
   setConnectStatus: (value: number) => {
     if (self.connectStatus !== value) self.connectStatus = value
+    self.setConnected(value === CONNECT_STATUS.CONNECTED)
   },
 
   setInitialized: (value: boolean) => {
@@ -244,6 +245,10 @@ const pokerTableSetActions = (self) => ({
 
   setUserAvatar(avatarId: number) {
     self.eventQueueManager.emit('model', 'table-set-user-avatar', avatarId)
+  },
+
+  setConnected(value: boolean) {
+    if (value !== self.connected) self.connected = value
   }
 
 })
@@ -262,9 +267,9 @@ const pokerTableViews = (self) => ({
     return self.connectStatus === CONNECT_STATUS.CANNOT_CONNECT
   },
 
-  get connected() {
-    return self.connectStatus === CONNECT_STATUS.CONNECTED
-  },
+  // get connected() {
+  //   return self.connectStatus === CONNECT_STATUS.CONNECTED
+  // },
 
   get isReady() {
     return isAlive(self) &&
