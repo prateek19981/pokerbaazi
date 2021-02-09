@@ -104,7 +104,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     }
 
-    else if (event === 'table-reset') {
+    else if (event === 'table-reset' || event === 'table-disconnect') {
       // Double checking for nulls, will be removed once Transport error gets fixed at BE.
       flipCardResp = []
       blocks.dealCards.current && blocks.dealCards.current.resetCards(time)
