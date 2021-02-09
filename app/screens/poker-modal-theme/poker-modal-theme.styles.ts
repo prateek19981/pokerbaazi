@@ -167,7 +167,7 @@ export const styles = StyleSheet.create({
     marginTop: 8,
     marginHorizontal: 10,
     borderRadius: 2,
-    width: 49,
+    width: 60,
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden',
@@ -181,7 +181,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.black38,
   },
   ThemesContainer: {
-    height: 177,
+    height: 200,
     marginTop: 8,
     alignItems: 'center',
   },
@@ -202,7 +202,7 @@ export const styles = StyleSheet.create({
   },
   ThemesSmallImageContainer: {
     // backgroundColor: colors.palette.black38,
-    height: 75,
+    height: 100,
     justifyContent: 'center',
   },
   Title: {
@@ -257,13 +257,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   Container: {
-    // flex: 1,
     backgroundColor: colors.palette.black18,
-    // height: '100%',
-
-    // bottom: -2,
-    // backgroundColor: 'red',
-    // alignContent: 'center',
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
   },
@@ -287,8 +281,8 @@ export const styles = StyleSheet.create({
   },
 
   SmallTableImg: {
-    width: 45,
-    height: 75,
+    width: 60,
+    height: 100,
     resizeMode: 'contain',
   },
 
@@ -296,6 +290,8 @@ export const styles = StyleSheet.create({
     // width: 45,
     height: 50,
     resizeMode: 'contain',
+    borderWidth: 0,
+    borderRadius: 3,
   },
 
   TabComponentContainer: {

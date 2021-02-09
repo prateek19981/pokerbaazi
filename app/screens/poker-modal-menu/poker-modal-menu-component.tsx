@@ -217,11 +217,8 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
   }, [gameState.state?.userSeated, gameState.state?.isTourney, gameState.state?.gameAutoReBuyAllowed, gameState.state?.gameAutoDoubleReBuyAllowed, gameState.state?.gameAutoAddOnAllowed])
 
   return (
-    <SafeAreaView
-      style={styles.Container}
-      edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
-    >
-      <TouchableOpacity style={styles.UserInfoContainer} activeOpacity={0.6}>
+    <View style={styles.Container}>
+      <TouchableOpacity style={styles.UserInfoContainer} activeOpacity={0.6} onPress={() => onPressNavigateToScreen('MyInfo')}>
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
@@ -382,6 +379,6 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
         </TouchableOpacity>
 
       </ScrollView>
-    </SafeAreaView>
+    </View>
   )
 })
