@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { FlatList, Image, Keyboard, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Keyboard, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './offer.styles'
@@ -21,26 +21,41 @@ const customProps = {
   dropDownWidth: 140,
 }
 
+const ITEM_HEIGHT = 121
+
 export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observer(props => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const isFocused = useIsFocused()
+  const [refreshing, setRefreshing] = useState(false)
   const [active, setActive] = useState(false)
-  const { getPromoCodes, promoCards, isPromoCodesLoading } = rootStore.PromoCardStore
-  const { updateAppliedDepositCode, appliedDepositCode } = rootStore.PaymentStore
+  const { getPromoCodes, promoCards } = rootStore.PromoCardStore
+  const { updateAppliedDepositCode, appliedDepositCode, updateMinDepositForApplyiedCode } = rootStore.PaymentStore
   const promoData = promoCards.map((item) => item)
   const [isFetching, setIsFetching] = useState(false)
+  const [isPromoCodesLoading, setIsPromoCodesLoading] = useState(true)
 
   useEffect(() => {
     if (!active && isFocused) {
       // reset()
+      setIsPromoCodesLoading(true)
       getPromoCodes('My Offers', 'my_offers', true)
+      setIsPromoCodesLoading(false)
       setActive(true)
     }
   }, [isFocused])
 
+  const onRefresh = async () => {
+    // if (!isPromoCodesLoading) {
+    setRefreshing(true)
+    await getPromoCodes('My Offers', 'my_offers', true)
+    setRefreshing(false)
+    // }
+  }
+
   const applyForCoupan = (coupan) => {
-    updateAppliedDepositCode(coupan)
+    updateMinDepositForApplyiedCode(coupan.minDeposit)
+    updateAppliedDepositCode(coupan.code)
     navigation.navigate('CashierAddCash')
   }
 
@@ -48,7 +63,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
     const [skip, tableNumber] = typeof item.id === 'string' ? item.id.split('#') : [0, 0]
     const isCodeApplied = item.isApplied === true || item.code === appliedDepositCode
     const renderPopover = () =>
-      item.isApplied === true || item.isExpired === true ? null : (
+      (item.isApplied === true || item.isExpired === true) ? null : (
         <View style={styles.DropDownContentContainer}>
           <View style={styles.DropDownItem1}>
             <Text style={styles.DropDownText1}>Min Deposit</Text>
@@ -84,12 +99,10 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
                 </Text>
               </View>
             ) : null}
-            <View style={styles.CouponCode}>
-              <Text style={styles.TextMinion}>{item.code}</Text>
+            <View style={styles.CouponCodeContainer}>
               <Tooltip
-                skipAndroidStatusBar={true}
+                // skipAndroidStatusBar={true}
                 pointerColor={colors.palette.white}
-                // withPointer={false}
                 containerStyle={styles.DropDownContainer}
                 backgroundColor={colors.palette.white}
                 overlayColor={colors.palette.transparent}
@@ -98,7 +111,11 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
                 width={customProps.dropDownWidth}
                 toggleOnPress={!(item.isApplied || item.isExpired)}
               >
-                <Icon name={'info-icon-big'} size={14} style={{ marginLeft: 6 }} color={colors.palette.greyA2} />
+                <View style={styles.CouponCode}>
+                  <Text style={styles.TextMinion}>{item.code}</Text>
+
+                  <Icon name={'info-icon-big'} size={14} style={{ marginLeft: 6 }} color={colors.palette.greyA2} />
+                </View>
               </Tooltip>
             </View>
             <View style={styles.BonusDetail}>
@@ -120,7 +137,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
                     ...styles.ApplyButton,
                     borderColor: isCodeApplied ? colors.palette.green5F : colors.palette.black00,
                   }}
-                  onPress={() => applyForCoupan(item.code)}
+                  onPress={() => applyForCoupan(item)}
                 />
               </View>
             </View>
@@ -130,26 +147,32 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
     )
   }, [appliedDepositCode])
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
-      {isPromoCodesLoading ? (
+      {isPromoCodesLoading && !refreshing ? (
         <LoadProgress visible={true} />
-      ) : promoCards.length ? (
+      ) : (
         <FlatList
-          onRefresh={() => {
-            getPromoCodes('My Offers', 'my_offers', true)
-          }
-          }
-          refreshing={isPromoCodesLoading}
+          // data={tableList.slice()}
+          onRefresh={onRefresh}
+          refreshing={refreshing}
           data={promoData}
           renderItem={({ item, index }) => renderItem(item, index)}
           keyExtractor={(item, index) => String(index)}
           contentContainerStyle={styles.FlatListContentContainer}
+          getItemLayout={getItemLayout}
+          ListEmptyComponent={
+            <View style={styles.EmptyList}>
+              <Text style={styles.TextCaption}>No offers available in this section</Text>
+            </View>
+          }
         />
+
       )
-        : <View style={styles.NoDataText}>
-          <Text>No Data Available</Text>
-        </View>
       }
     </View>
   )

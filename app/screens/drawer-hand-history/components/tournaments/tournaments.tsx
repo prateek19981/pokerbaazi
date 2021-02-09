@@ -1,19 +1,21 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
+import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
 import { styles } from './tournaments.styles'
 import { CardView, LoadProgress, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { GAME_TYPES } from '../../constants'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const Cash = require('../../assets/cash/cash.png')
+const Cash = images['image_cash']
 const ScreenID = 'HandHistory.Tournament'
+const ITEM_HEIGHT = 127
 
 interface TournamentHandHistoryProps {}
 
@@ -38,9 +40,17 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
   } = rootStore.GamingHistoryStore
 
   useToaster(ScreenID, rootStore.GamingHistoryStore)
+
   useEffect(() => {
-    getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
-    return () => { resetOffset(GAME_TYPES.TOURNAMENT) }
+    const task = InteractionManager.runAfterInteractions(() => {
+      (async () => {
+        await getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
+      })()
+    })
+    return () => {
+      resetOffset(GAME_TYPES.TOURNAMENT)
+      task.cancel()
+    }
   }, [])
 
   useEffect(() => {
@@ -73,6 +83,10 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
     getTableHistory(ScreenID, GAME_TYPES.TOURNAMENT)
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.FullFlex}>
       {(isTableHistoryLoading[GAME_TYPES.TOURNAMENT] && !isPullToRefresh) ? (
@@ -88,6 +102,7 @@ export const TournamentHandHistory = observer((props: TournamentHandHistoryProps
             onRefresh={onPullToRefresh}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.1}
+            getItemLayout={getItemLayout}
             ListFooterComponent={
               isTableHistoryAppending[GAME_TYPES.TOURNAMENT]
                 ? (
@@ -132,7 +147,7 @@ const TournamentListItem = (props) => {
       <View style={styles.ItemBody}>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <Image source={Cash}/>
+            <CustomImage style={styles.CashImage} source={Cash}/>
             <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
           </View>
           <Text style={styles.CardInfoDescText}>Total Buy-in</Text>

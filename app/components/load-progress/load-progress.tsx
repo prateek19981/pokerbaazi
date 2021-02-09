@@ -13,7 +13,8 @@ export const LoadProgress: React.FunctionComponent<LoadProgressProps> = (props) 
       <CardView style={styles.AnimatedParentView}>
         <ActivityIndicator
           style={styles.ActivityIndicator}
-          hidesWhenStopped={visible}
+          animating={visible}
+          hidesWhenStopped={true}
           color={colors.palette.blue04}
           size="large"
         />

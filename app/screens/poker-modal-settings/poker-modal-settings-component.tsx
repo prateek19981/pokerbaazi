@@ -7,13 +7,14 @@ import { useStores } from '@models'
 import { initialListSwitchItems, initialPostFlops, initialPreFlops } from '../../models/poker-tables/poker-table-main'
 
 interface PokerModalSettingsProps {
-  tableSettings
 }
+const ITEM_HEIGHT = 44
 
 export const PokerModalSettingsComponent = memo(
   forwardRef((props: PokerModalSettingsProps, ref) => {
-    const { tableSettings } = props
     const store = useStores()
+
+    const tableSettingsRef = useRef(null)
 
     const settingOptions = useRef<Array<{title: string, isSelected: boolean}>>(initialListSwitchItems).current
 
@@ -86,15 +87,16 @@ export const PokerModalSettingsComponent = memo(
     }
 
     const handleTableSetting = useRef(() => {
-      if (tableSettings) {
-        if (tableSettings.settingOptions) {
-          tableSettings.settingOptions.forEach((ele, index) => {
+      tableSettingsRef.current = store.PokerTables.pokerTableSettings.currentSettings
+      if (tableSettingsRef.current) {
+        if (tableSettingsRef.current.settingOptions) {
+          tableSettingsRef.current.settingOptions.forEach((ele, index) => {
             settingOptions[index] = ele
             switchRefs[index].setValue(ele.isSelected, false)
           })
 
-          preFlopList.current = tableSettings.preFlop
-          postFlopList.current = tableSettings.postFlop
+          preFlopList.current = tableSettingsRef.current.preFlop
+          postFlopList.current = tableSettingsRef.current.postFlop
         }
 
         preFlopList.current.forEach((item, index) => {
@@ -149,6 +151,10 @@ export const PokerModalSettingsComponent = memo(
       )
     }
 
+    const getItemLayout = (data, index) => {
+      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+    }
+
     return (
       <SwipeModal
         ref={settingsRef}
@@ -176,6 +182,7 @@ export const PokerModalSettingsComponent = memo(
               data={settingOptions}
               scrollEnabled={false}
               renderItem={renderListItem}
+              getItemLayout={getItemLayout}
             />
 
             <Text style={styles.SepratorText}>Customised Raise Actions</Text>

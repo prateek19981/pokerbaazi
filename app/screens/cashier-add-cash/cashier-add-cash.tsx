@@ -33,6 +33,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     isValidateDepositAmountLoading,
     isDepositValid,
     updateIsDepositValid,
+    setError,
+    updateMinDepositForApplyiedCode,
+    minDepositForApplyiedCode
   } = store.PaymentStore
 
   const {
@@ -56,7 +59,11 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const onAddCash = () => {
     Keyboard.dismiss()
     updateDepositAmount(parseInt(value))
-    validateDepositAmount(ScreenId)
+    if (+value < minimumDeposit || +value < minDepositForApplyiedCode) {
+      setError(ScreenId, 'accountApi.addCashMinimumDepositValidation', { 'AMOUNT': Math.max(minDepositForApplyiedCode, minimumDeposit) })
+    } else {
+      validateDepositAmount(ScreenId)
+    }
   }
 
   useEffect(() => {

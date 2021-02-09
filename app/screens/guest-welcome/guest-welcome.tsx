@@ -1,15 +1,16 @@
 import * as React from 'react'
-import { Image, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-welcome.styles'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { StatusBar, ScreenHeader } from '../../components'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
-const playerIcon = require('./assets/player-icon.png')
-const pokerBaaziLogo = require('./assets/pokerbaazi-logo.png')
+const playerIcon = images['image_player_icon']
+const pokerBaaziLogo = images['image_pokerbaazi_logo']
 
 export interface LoginWelcomeScreenProps {
 }
@@ -28,19 +29,19 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
       style={styles.Container}
       edges={Device.isIOS ? ['bottom'] : []}
     >
-      <ScreenHeader title={'Register'} showBackButton={Device.isExpo} />
+      <ScreenHeader title={'Register'} showBackButton={!Device.isRelease} />
       {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <View style={styles.Container}>
         <View style={styles.UserInfoContainer}>
           <View style={styles.TopContainer}>
             <View style={styles.LogoContainer}>
-              <Image style={styles.PokerBaaziImage} source={pokerBaaziLogo}/>
+              <CustomImage style={styles.PokerBaaziImage} source={pokerBaaziLogo}/>
               <Icon name={'pokerbaazi-text'} size={18} color={colors.palette.grey47} />
             </View>
             <Text style={styles.IndiaKhelgaText}>"Ab India Khelega Poker"</Text>
           </View>
           <View style={styles.MiddleContainer}>
-            <Image style={styles.PlayerIcon} source={playerIcon}/>
+            <CustomImage style={styles.PlayerIcon} source={playerIcon}/>
           </View>
           <View style={styles.BottomContainer}>
             <TouchableOpacity

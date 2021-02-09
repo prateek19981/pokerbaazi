@@ -9,9 +9,12 @@ import ScissorIcon from './scissor.svg'
 import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
 import { validate } from '@utils'
+import moment from 'moment'
 // import { useErrors } from '../../../../response-handler/response-handle'
 
 const ANIMATION_DURATION = 250
+
+const ITEM_HEIGHT = 125
 
 export interface TransactionsProps {
 }
@@ -122,10 +125,11 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
 export const Transactions: React.FunctionComponent<TransactionsProps> = observer(props => {
   const store = useStores()
   const isFocused = useIsFocused()
+  const [refreshing, setRefreshing] = useState(false)
   const [active, setActive] = useState(false)
   // const { isOTPDialogOpen, requestOtp, toggleOTPDialog } = rootStore.CommonStore.WithDrawStore
   // const { getProfileDetails, personalInformation } = rootStore.CommonStore.UserStore
-  const { fetchReferralTransaction, referralTransacion, isLoading } = store.ReferralStore
+  const { fetchReferralTransaction, referralTransacion, isLoading, isTransactionlistLoad } = store.ReferralStore
   const selectedTransaction = useRef(null)
   const transData = referralTransacion
 
@@ -141,6 +145,12 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
     }
   }, [isFocused])
 
+  const onRefresh = async () => {
+    setRefreshing(true)
+    await fetchReferralTransaction('ReferralTransaction')
+    setRefreshing(false)
+  }
+
   const renderItem = useCallback((item, index) => {
     return (
       <CardView style={styles.CardContainer}>
@@ -150,7 +160,7 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
         <View style={styles.CardContent}>
           <View style={{ flex: 1 }}>
             <Text style={styles.leftText}>{item.bonusType}</Text>
-            <Text style={styles.rightText}>{item.date}</Text>
+            <Text style={styles.rightText}>{moment(item.date).format('Do MMM, YYYY HH:mm:ss')}</Text>
           </View>
 
           <View style={styles.CashBalanceValue}>
@@ -161,6 +171,10 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
     )
   }, [])
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       <View style={styles.TransactionContainer}>
@@ -169,14 +183,20 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
           filters={['Last 30 Days', 'Older Transactions']}
           fetchReferralTransaction={fetchReferralTransaction}
         />
-        {isLoading ? <LoadProgress />
+        {!isTransactionlistLoad && !refreshing ? <LoadProgress />
           : <FlatList
-            onRefresh={ () => { fetchReferralTransaction('ReferralTransaction') }}
-            refreshing={isLoading}
+            onRefresh={onRefresh}
+            refreshing={refreshing}
             data={transData}
+            getItemLayout={getItemLayout}
             renderItem={({ item, index }) => renderItem(item, index)}
             keyExtractor={(item, index) => String(index)}
             contentContainerStyle={{ paddingHorizontal: 3 }}
+            ListEmptyComponent={
+              <View style={styles.EmptyList}>
+                <Text style={styles.TextPrimaryBlack}>No Friend Invited Yet !?!</Text>
+              </View>
+            }
           />
         }
 

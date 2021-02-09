@@ -23,4 +23,9 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     alignItems: 'center'
   } as ViewStyle,
+
+  EmptyStateText: {
+    width: 200,
+    textAlign: 'center'
+  } as ViewStyle
 })

@@ -1,4 +1,4 @@
-import React, { memo, useMemo, FunctionComponent as Component } from 'react'
+import React, { memo, useMemo, FunctionComponent as Component, useRef } from 'react'
 import { SectionList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './tourney-list.styles'
@@ -19,6 +19,10 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
   const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible } = props
 
   const navigation = useNavigation()
+
+  const sectionlistRef = useRef(null)
+
+  const srcollRef = useRef(false)
 
   const data = useMemo(() => {
     const DATA = [
@@ -53,6 +57,12 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
     }
   }, [tourneyList])
 
+  const onScroll = useRef(() => {
+    if (!srcollRef.current) {
+      srcollRef.current = true
+    }
+  }).current
+
   const renderSectionTitle = (title) => {
     return (
       <View style={styles.Content}>
@@ -85,6 +95,9 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
         currentDate={item.startTime}
         preset={item.status}
         onPress={() => {
+          if (!srcollRef.current) {
+            sectionlistRef.current && sectionlistRef.current._wrapperListRef._listRef.scrollToOffset({ offset: 0.5 })
+          }
           navigation.navigate('HomeTourneyDetails', {
             item: {
               status: item.status,
@@ -104,7 +117,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
   const _renderEmptyListComponent = () => {
     return (
       <View style={styles.EmptyListComponent}>
-        <Text>No tables match your filter criteria.</Text>
+        <Text>No tournaments match your filter criteria.</Text>
       </View>
     )
   }
@@ -115,6 +128,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
         <LoadProgress visible={true} />
       ) : (
         <SectionList
+          ref={sectionlistRef}
           sections={data}
           bounces={true}
           overScrollMode={'always'}
@@ -123,6 +137,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
           keyExtractor={item => item.id}
           refreshing={isRefreshing}
           onRefresh={onRefresh}
+          onScroll={onScroll}
           ListEmptyComponent={_renderEmptyListComponent}
           stickySectionHeadersEnabled={false}
           renderSectionHeader={({ section: { title } }) => renderSectionTitle(title)}

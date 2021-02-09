@@ -1,18 +1,19 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '../../../../utils/device'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
+import * as React from 'react'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
-    borderRadius: 8,
+    zIndex: 1
   } as ViewStyle,
 
   CardView: {
     flex: 1,
     marginHorizontal: 16,
     marginVertical: 6,
-    paddingVertical: 4
+    paddingVertical: 4,
   } as ViewStyle,
 
   ContentContainer: {
@@ -26,6 +27,7 @@ export const styles = StyleSheet.create({
 
   TopContent: {
     flex: 1,
+    marginRight: 15
   } as ViewStyle,
 
   ContentValue: {
@@ -36,7 +38,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   MiddleContent: {
-    flex: 0.5,
+    flex: 1,
   } as ViewStyle,
 
   ExpireInValue: {
@@ -83,6 +85,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BuyInIconMR: {
-    marginRight: 5
+    marginRight: 5,
+    height: 16,
+    width: 16,
   } as ImageStyle
 })

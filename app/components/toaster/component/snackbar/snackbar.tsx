@@ -6,6 +6,7 @@ import { SwipeModal } from '../../../swipe-modal/swipe-modal'
 import { SnackbarStatus, SnackbarStatusColor } from '../../constants'
 import { prop } from 'ramda'
 import { styles } from './snackbar.style'
+import * as Haptics from 'expo-haptics'
 
 interface ToastProps {
   remove: Function,
@@ -14,11 +15,15 @@ interface ToastProps {
   autoHide: boolean,
   status: SnackbarStatus
 }
+
 export function Snackbar(props: ToastProps) {
   const removeRef = useRef(null)
   removeRef.current = props.remove
 
   useEffect(() => {
+    (async () => {
+      await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+    })()
     if (props.autoHide) {
       const id = setTimeout(() => removeRef.current(), props.duration)
       return () => clearTimeout(id)
@@ -37,6 +42,10 @@ export function Snackbar(props: ToastProps) {
       showHeader={false}
       enableSwipe={true}
       onModalHide={() => props.remove}
+      onBackdropPress={() => {
+        removeRef.current()
+      }}
+      modalStyle={styles.ModalStyle}
       animationDuration={150}
     >
       <View style={[styles.Container, { backgroundColor: SnackbarStatusColor[props.status] }]}>

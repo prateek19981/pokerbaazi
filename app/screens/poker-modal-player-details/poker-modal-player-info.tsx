@@ -1,14 +1,24 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { IconAvatar, LottieView, SwipeModal } from '@components'
-import { FlatList, Image, KeyboardAvoidingView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import {
+  FlatList,
+  KeyboardAvoidingView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { styles } from './poker-modal-player-details.styles'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import Preset from './poker-modal-player-details.presets'
-import Progress from 'react-native-progress'
-import { Device } from '@utils'
+import * as Progress from 'react-native-progress'
+import { Device, images } from '@utils'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
-const sunFlare = require('./assets/sun-flare.png')
-const colorTickGameTable = require('./assets/color-tick-game-table.png')
+const sunFlare = images['image_sun_flare']
+const colorTickGameTable = images['image_color_tick_game_table']
+const noColor = images['image_no_color']
+const ITEM_HEIGHT = 72
 
 interface PlayerInfoProps {
   hideModal: any
@@ -19,13 +29,24 @@ interface PlayerInfoProps {
   colorRefs: any
   lottiesRef: any
   emojiHandler: any
+  onInfoIconPress: any
+  playerNotesHandler: any
 }
 
 const getAvatarIcon = avatarId => {
+  avatarId = parseInt(avatarId)
   if (avatarId) {
-    return 'avatar-' + (avatarId % 8)
-  } else return 'avatar-0'
+    if (avatarId > 0 && avatarId <= 25) {
+      return 'avatar-' + avatarId
+    } else {
+      return 'avatar-1'
+    }
+  } else {
+    return 'avatar-1'
+  }
 }
+
+const formatStatsData = data => key => `${data[key] ?? 0}%`
 
 const tourneyProgress = () => (
   <View style={styles.TourneyProgressView}>
@@ -44,89 +65,19 @@ const tourneyProgress = () => (
   </View>
 )
 
-const cashGameProgress = () => (
-  <View style={styles.ProgressBarContainer}>
-    <Text style={styles.OrangeProgressBarText}>WATS</Text>
-    <Progress.Bar
-      progress={0.18}
-      color={colors.palette.yellow42}
-      borderColor={colors.palette.black}
-      unfilledColor={colors.palette.blueE3}
-      width={257}
-    />
-    <Text style={styles.BlueProgressBarText}>WSD</Text>
-    <View style={styles.PercentageContainer}>
-      <Text style={styles.OrangePercentageText}>18%</Text>
-      <Text style={styles.BluePercentageText}>72%</Text>
-    </View>
-  </View>
-)
-
-const firstStatisticsRow = () => (
-  <View style={styles.FirstRowStatView}>
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>74%</Text>
-      <Text style={styles.CategoryText}>VPIP</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>58%</Text>
-      <Text style={styles.CategoryText}>PFR</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>46%</Text>
-      <Text style={styles.CategoryText}>3-Bet</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>3%</Text>
-      <Text style={styles.CategoryText}>Fold to 3-Bet</Text>
-    </View>
-  </View>
-)
-
-const secondStatisticRow = () => (
-  <View style={styles.SecondRowStatView}>
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>74%</Text>
-      <Text style={styles.CategoryText}>C-Bet</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>58%</Text>
-      <Text style={styles.CategoryText}>Fold to C-Bet</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>46%</Text>
-      <Text style={styles.CategoryText}>Steal</Text>
-    </View>
-    <View style={styles.Separator} />
-
-    <View style={styles.SeparateStatView}>
-      <Text style={styles.PercentageText}>3%</Text>
-      <Text style={styles.CategoryText}>Check/Raise</Text>
-    </View>
-  </View>
-)
-
 export const PlayerInfo = memo(
   forwardRef((props: PlayerInfoProps, ref) => {
     const {
       hideModal,
       colorLiterals,
       setColorActive,
+      playerNotesHandler,
       colorRefs,
       playerNoteTextRef,
       editPlayerNotes,
       lottiesRef,
       emojiHandler,
+      onInfoIconPress
     } = props
 
     const playerInfoModalRef = useRef(null)
@@ -135,6 +86,19 @@ export const PlayerInfo = memo(
     const opponentViewRef = useRef(null)
     const userNameRef = useRef(null)
     const userLevelRef = useRef(null)
+    const stasticsViewRef = useRef(null)
+    const vpipStatRef = useRef(null)
+    const cBetStatRef = useRef(null)
+    const pfrStatRef = useRef(null)
+    const threeBetStatRef = useRef(null)
+    const foldToThreeBetStatRef = useRef(null)
+    const foldToCbetStatRef = useRef(null)
+    const stealStatRef = useRef(null)
+    const checkRaiseStatRef = useRef(null)
+    const wonShowDownStatRef = useRef(null)
+    const wentToShowDownStatRef = useRef(null)
+    const showDownProgressRef = useRef(null)
+    const noStasticsViewRef = useRef(null)
 
     const setAvatarId = useRef(avatarId => {
       avatarRef.current.setIcon(getAvatarIcon(avatarId))
@@ -153,26 +117,75 @@ export const PlayerInfo = memo(
       lottiesViewRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
     }).current
 
+    const setStasticsLoader = useRef(() => {
+      noStasticsViewRef.current.setNativeProps({ display: 'none' })
+      stasticsViewRef.current.setNativeProps({ display: 'flex' })
+    }).current
+
+    const setNoStasticsFoundView = useRef(() => {
+      stasticsViewRef.current.setNativeProps({ display: 'none' })
+      noStasticsViewRef.current.setNativeProps({ display: 'flex' })
+    }).current
+
+    const setStasticsData = useRef(data => {
+      const _formatStatsData = formatStatsData(data)
+      vpipStatRef.current.setNativeProps({ text: _formatStatsData('vpip') })
+      pfrStatRef.current.setNativeProps({ text: _formatStatsData('pfr') })
+      threeBetStatRef.current.setNativeProps({ text: _formatStatsData('threeBet') })
+      foldToThreeBetStatRef.current.setNativeProps({ text: _formatStatsData('foldToThreeBet') })
+      cBetStatRef.current.setNativeProps({ text: _formatStatsData('cbet') })
+      foldToCbetStatRef.current.setNativeProps({ text: _formatStatsData('foldToCbet') })
+      stealStatRef.current.setNativeProps({ text: _formatStatsData('steal') })
+      checkRaiseStatRef.current.setNativeProps({ text: _formatStatsData('checkRaise') })
+      wentToShowDownStatRef.current.setNativeProps({ text: _formatStatsData('wtsd') })
+      wonShowDownStatRef.current.setNativeProps({ text: _formatStatsData('wsd') })
+      showDownProgressRef.current.updateShowDownProgress(data)
+    }).current
+
+    const hide = useRef(() => {
+      playerInfoModalRef.current.hide()
+      setStasticsData({})
+    }).current
+
     useImperativeHandle(ref, () => ({
       show: playerInfoModalRef.current.show,
-      hide: playerInfoModalRef.current.hide,
+      hide,
       setAvatarId,
       setIsOpponent,
       setUserLevel,
       setUserName,
+      setStasticsLoader,
+      setStasticsData,
+      setNoStasticsFoundView
     }))
+
+    const onPressColorTag = (index) => {
+      setColorActive(index)
+      playerNotesHandler()
+    }
 
     const colorTag = () => (
       <View style={styles.ColorContainer}>
         {colorLiterals.map((colour, index) => {
+          if (index === 0) {
+            return (
+              <TouchableOpacity
+                key={colour}
+                onPress={() => onPressColorTag(index)}
+                activeOpacity={1}
+              >
+                <CustomImage source={noColor} style={styles.NoColorImage}/>
+              </TouchableOpacity>
+            )
+          }
           return (
             <TouchableOpacity
               key={colour}
-              onPress={() => setColorActive(index)}
+              onPress={() => onPressColorTag(index)}
               activeOpacity={1}
               style={[styles.ColorTag, { backgroundColor: colour }]}
             >
-              <Image ref={ref => { colorRefs[index] = ref }} source={colorTickGameTable} style={styles.ColorTickImage}/>
+              <CustomImage ref={ref => { colorRefs[index] = ref }} source={colorTickGameTable} style={styles.ColorTickImage}/>
             </TouchableOpacity>
           )
         })}
@@ -181,11 +194,11 @@ export const PlayerInfo = memo(
 
     const renderItem = ({ item, index }) => (
       <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => emojiHandler(item.id)}>
-        <Image ref={ref => { lottiesRef[index] = ref }} style={styles.LottieIcon} source={item.image} />
+        <CustomImage ref={ref => { lottiesRef[index] = ref }} style={styles.LottieIcon} source={item.image} />
       </TouchableOpacity>
     )
 
-    const renderOpponent = useRef(() => (
+    const renderOpponent = () => (
       <View ref={opponentViewRef}>
         <View style={styles.NotesHeader}>
           <Text style={styles.UserDetailText}>Player Notes</Text>
@@ -206,7 +219,11 @@ export const PlayerInfo = memo(
           <Text style={styles.StaticText}>You can color tag this player</Text>
         </View>
       </View>
-    )).current
+    )
+
+    const getItemLayout = (data, index) => {
+      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+    }
 
     const renderLotties = useRef(() => (
       <FlatList
@@ -217,7 +234,87 @@ export const PlayerInfo = memo(
         keyExtractor={item => item.id.toString()}
         maxToRenderPerBatch={8}
         style={styles.LottieContainer}
+        getItemLayout={getItemLayout}
       />
+    )).current
+
+    const infoField = useRef((fieldName) => (
+      <TouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress(fieldName) }}>
+        <Text style={styles.CategoryText}>{fieldName}</Text>
+        <Icon name={'info-icon-big'} color={colors.palette.grey9A} size={10} />
+      </TouchableOpacity>
+    )).current
+
+    const firstStatisticsRow = useRef(() => (
+      <View style={styles.FirstRowStatView}>
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={vpipStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
+          {infoField('VPIP')}
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={pfrStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
+          {infoField('PFR')}
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={threeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
+          {infoField('3-Bet')}
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={foldToThreeBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
+          {infoField('Fold to 3-Bet')}
+        </View>
+      </View>
+    )).current
+
+    const secondStatisticRow = useRef(() => (
+      <View style={styles.SecondRowStatView}>
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={cBetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
+          {infoField('C-Bet')}
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={foldToCbetStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
+          {infoField('Fold to C-Bet')}
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={stealStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
+          {infoField('Steal')}
+        </View>
+        <View style={styles.Separator} />
+
+        <View style={styles.SeparateStatView}>
+          <TextInput ref={checkRaiseStatRef} style={styles.PercentageText} editable={false} underlineColorAndroid={null} defaultValue={'0%'}/>
+          {infoField('Check/Raise')}
+        </View>
+      </View>
+    )).current
+
+    const showDownProgress = useRef(() => (
+      <View style={styles.ProgressBarContainer}>
+        <TouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
+          <Icon name={'info-icon-big'} color={colors.palette.yellow42} size={10} />
+          <Text style={styles.OrangeProgressBarText}>WSD</Text>
+        </TouchableOpacity>
+        <ProgressBar ref={showDownProgressRef}/>
+        <TouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
+          <Text style={styles.BlueProgressBarText}>WTSD</Text>
+          <Icon name={'info-icon-big'} color={colors.palette.blueE3} size={10} />
+        </TouchableOpacity>
+        <View style={styles.ShowDownProgressContainer}>
+          <TextInput ref={wonShowDownStatRef} style={styles.OrangePercentageText} editable={false} underlineColorAndroid={null}/>
+          <TextInput ref={wentToShowDownStatRef} style={styles.BluePercentageText} editable={false} underlineColorAndroid={null}/>
+        </View>
+      </View>
     )).current
 
     return (
@@ -237,7 +334,7 @@ export const PlayerInfo = memo(
               <View style={styles.ImageContainer}>
                 <View style={styles.BlackImageContainer} />
                 <IconAvatar ref={avatarRef} icon={getAvatarIcon(0)} style={styles.PlayerIconStyle} />
-                <Image source={sunFlare} />
+                <CustomImage style={styles.SunFlareImage} source={sunFlare} />
               </View>
               <View style={styles.UserDetailView}>
                 <View style={styles.UserNameLevelContainer}>
@@ -277,13 +374,16 @@ export const PlayerInfo = memo(
           {/*  </TouchableOpacity> */}
           {/* </View> */}
 
-          {/* <View style={styles.StatisticContainer}> */}
-          {/*  <View style={styles.SubStatContainer}> */}
-          {/*    {firstStatisticsRow()} */}
-          {/*    {secondStatisticRow()} */}
-          {/*  </View> */}
-          {/*  {routeName === 'CashGame' ? cashGameProgress() : tourneyProgress()} */}
-          {/* </View> */}
+          <View ref={stasticsViewRef} style={styles.StatisticContainer}>
+            <View style={styles.SubStatContainer}>
+              {firstStatisticsRow()}
+              {secondStatisticRow()}
+            </View>
+            {showDownProgress()}
+          </View>
+          <View ref={noStasticsViewRef} style={[styles.StatisticContainer, styles.CenteredAligned]}>
+            <Text style={styles.NoStasticsText}>No stastics available</Text>
+          </View>
 
           <View>
             {renderOpponent()}
@@ -294,3 +394,40 @@ export const PlayerInfo = memo(
     )
   }),
 )
+
+interface ProgressBarProps { }
+
+const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref) => {
+  const [progress, setProgress] = useState({ wentToShowDownProgress: 0, wonShowDownProgress: 0 })
+  const progressWidth = Device.horizontalScale(270)
+  const updateShowDownProgress = useRef((data) => {
+    const isData = Object.keys(data).length !== 0
+    setProgress({
+      wentToShowDownProgress: isData ? data.wtsd / 100 : 0,
+      wonShowDownProgress: isData ? data.wsd * progressWidth / 100 : 0
+    })
+  }).current
+
+  useImperativeHandle(ref, () => ({ updateShowDownProgress }))
+
+  return (
+    <View>
+      <Progress.Bar
+        progress={progress.wentToShowDownProgress}
+        color={colors.palette.blueE3}
+        borderColor={colors.palette.black}
+        unfilledColor={colors.palette.black}
+        width={progressWidth}
+        height={7}
+      />
+      <View style={styles.OverlapedProgressView}>
+        <Progress.Bar
+          progress={1}
+          color={colors.palette.yellow42}
+          width={progress.wonShowDownProgress}
+          height={5}
+        />
+      </View>
+    </View>
+  )
+}))

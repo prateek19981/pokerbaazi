@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, Platform } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -8,7 +8,7 @@ const imageMarginLeft = 0
 
 export const chipHeight = 18 * Device.tableScale
 export const imageSize = 16 * Device.tableScale
-export const chipWidth = 64 * Device.tableScale
+export const chipWidth = 72 * Device.tableScale
 export const textWidth = chipWidth - imageSize
 const zIndex = 4.5
 
@@ -25,7 +25,9 @@ export const styles = StyleSheet.create({
     // top: (Device.tableHeight / 2 - 122) * Device.tableScale,
     left: (Device.tableWidth / 4) * Device.tableScale,
     right: (Device.tableWidth / 4) * Device.tableScale,
-    top: (Device.tableHeight / 2) - (100 * Device.tableScale),
+    top: (Device.tableHeight / 2 - 107),
+    height: 24,
+    padding: 0,
   },
   Container: {
     position: 'absolute',
@@ -57,7 +59,7 @@ export const styles = StyleSheet.create({
     width: chipWidth + imageMarginLeft,
   },
   Text: {
-    paddingRight: chipHeight / 2,
+    paddingRight: chipHeight / 4,
     textAlign: 'center',
     paddingVertical: 0,
     color: colors.palette.white,

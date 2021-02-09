@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  Image,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
@@ -9,15 +8,15 @@ import {
   TouchableOpacity,
   View,
   Animated,
-  TouchableHighlight, Easing, TextInput,
+  TouchableHighlight, Easing, TextInput, Vibration,
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-
+import cardType from 'credit-card-type'
 import { useNavigation } from '@react-navigation/native'
 import CardLockIcon from '../assets/card-lock-icon.svg'
 import { styles } from './cashier-add-cash-method.styles'
 import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import AddCardIcon from './assets/add-card.svg'
 import Wallet from './assets/wallet.svg'
@@ -25,37 +24,39 @@ import RadioButtonCheck from './assets/radio-button-check.svg'
 import card from '../poker-table-view/blocks/block-open-cards/components/card'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import * as Haptics from 'expo-haptics'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
-const VISA = require('./assets/visa/visa.png')
-const MASTER = require('./assets/master/master.png')
-const AMAX = require('./assets/amax/amax.png')
+const VISA = images['image_visa']
+const MASTER = images['image_master']
+const AMAX = images['image_amax']
 
-const AXIS = require('./assets/axis/Axis.png')
-const ICICI = require('./assets/icici/icici.png')
-const HDFC = require('./assets/hdfc/Hdfc.png')
-const SBI = require('./assets/sbi/Sbi.png')
-const YES = require('./assets/yes/yes.png')
+const AXIS = images['image_axis']
+const ICICI = images['image_icici']
+const HDFC = images['image_hdfc']
+const SBI = images['image_sbi']
+const YES = images['image_yes']
 
-const UPI = require('./assets/upi_logo/upi_logo.png')
-const PAYTM = require('./assets/Paytm-big/paytm.png')
-const CASH_FREE = require('./assets/cashfree-big/logo-dark.png')
+const UPI = images['image_upi_logo']
+const PAYTM = images['image_paytm']
+const CASH_FREE = images['image_logo_dark']
 
-const VISA_METHOD = require('./assets/visa-varified/visa.png')
-const MASTER_METHOD = require('./assets/mastercard/mastercard.png')
-const RUPAY_METHOD = require('./assets/Rupay-Logo/Rupay-Logo.png')
-const AMEX_METHOD = require('./assets/amex/amex.png')
-const PAYTM_METHOND = require('./assets/paytm/paytm.png')
-const GPAY_METHOD = require('./assets/gpay/gpay.png')
-const CASH_FREE_METHOD = require('./assets/cashfree-small/logo-dark.png')
-const PAY_U_METHOD = require('./assets/payu/payu.png')
+const VISA_METHOD = images['image_visa']
+const MASTER_METHOD = images['image_mastercard']
+const RUPAY_METHOD = images['image_rupay_logo']
+const AMEX_METHOD = images['image_amex']
+const PAYTM_METHOND = images['image_paytm']
+const GPAY_METHOD = images['image_gpay']
+const CASH_FREE_METHOD = images['image_logo_dark']
+const PAY_U_METHOD = images['image_payu']
 
 const AddCardTypes = [{ img: VISA }, { img: MASTER }, { img: AMAX }]
 const InternetBanking = [
-  { img: AXIS, name: 'AXIS', code: 'AXIB' },
-  { img: ICICI, name: 'ICICI', code: 'ICIB' },
-  { img: HDFC, name: 'HDFC', code: 'HDFB' },
-  { img: SBI, name: 'SBI', code: 'SBIB' },
-  { img: YES, name: 'YES', code: 'YESB' },
+  { img: AXIS, name: 'AXIS', code: 'NB_AXIS' },
+  { img: ICICI, name: 'ICICI', code: 'NB_ICICI' },
+  { img: HDFC, name: 'HDFC', code: 'NB_HDFC' },
+  { img: SBI, name: 'SBI', code: 'NB_SBI' },
+  { img: YES, name: 'YES', code: 'NB_YESB' },
 ]
 const PayMethod = [
   [VISA_METHOD, MASTER_METHOD, RUPAY_METHOD, AMEX_METHOD],
@@ -78,7 +79,17 @@ enum PaymentModes {
   NONE = 'none',
 }
 
+const cardTypeImage = (type) => {
+  switch (type) {
+    case 'visa': return VISA
+    case 'mastercard': return MASTER
+    case 'american-express': return AMAX
+    default: return MASTER
+  }
+}
+
 const ScreenId = 'Cashier.AddCashMethod'
+const PAYMENT_VIBRATION_PATTERN = [800, 800]
 
 export interface CashierAddCashMethodProps {}
 
@@ -106,7 +117,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateSelectedCardCVV,
     isNewUpiAdded,
     selectedPaymentMode,
-    selectedWallet
+    selectedWallet,
+    updateAppliedDepositCode
   } = rootStore.PaymentStore
   const { cardStore, upiStore, netBankingStore } = paymentMethods
 
@@ -190,6 +202,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     const { url: currentWebViewUrl } = webViewState
     const { surl = '', furl = '' } = paymentParameters
     if ([surl, furl].includes(removeHttp(currentWebViewUrl))) {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+      updateAppliedDepositCode('')
       navigation.navigate('CahierPaymentStatus')
     }
   }
@@ -243,7 +257,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             <View style={styles.SaveCardSectionContainer}>
               <AddedCard onPayPress={onPayPress} cards={cardStore.cardList}/>
               <TouchableOpacity
-                onPress={() => { navigation.navigate('CashierAddCard', { paymentThroughCard }) }}
+                onPress={() => { navigation.navigate('CashierAddCard') }}
                 style={styles.AddNewCardContainer}
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -255,7 +269,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                     <Text style={styles.AddNewCardDescriptionText}>Save and pay via cards</Text>
                     <View style={styles.AddCardMethodContainer}>
                       {AddCardTypes.map((card, index) => {
-                        return <Image style={styles.AddCardType} key={`card-${index}`} source={card.img} />
+                        return <CustomImage style={styles.AddCardType} key={`card-${index}`} source={card.img} resizeMode={'contain'}/>
                       })}
                     </View>
                   </View>
@@ -269,7 +283,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 {InternetBanking.map((bank, index) => {
                   return (
                     <TouchableOpacity onPress={() => { onQuickNetBankingIconPress(bank) }} key={`bank-${index}`} style={styles.BankImageConatiner}>
-                      <Image source={bank.img} />
+                      <CustomImage source={bank.img} style={styles.BankLogo}/>
                       <Text style={styles.BankNameText}>{bank.name}</Text>
                     </TouchableOpacity>
                   )
@@ -287,9 +301,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             </View>
             <Text style={styles.SectionTitleText}>MORE OPTIONS</Text>
             <View style={styles.MoreOptionContainer}>
-              <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi', { paymentThroughUpi }) }} style={styles.MoreOptionWraper}>
+              <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi') }} style={styles.MoreOptionWraper}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                  <View style={styles.OptionWrapper}><Image source={UPI} /></View>
+                  <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={UPI} /></View>
                   <Text style={styles.MoreOptionText}>Pay via UPI</Text>
                 </View>
                 {arrow}
@@ -298,7 +312,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 return (
                   <TouchableOpacity key={`upi-${index}`} onPress={() => { onQuickUpiPress(upiInfo) }} style={styles.MoreOptionWraper}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                      <View style={styles.OptionWrapper}><Image source={UPI} /></View>
+                      <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={UPI} /></View>
                       <Text style={styles.MoreOptionText}>{upiInfo.id}</Text>
                     </View>
                     {arrow}
@@ -318,8 +332,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 return (
                   <View key={`method-${index}`} style={styles.MethodRowWrapper}>
                     {row.map((img, index) => {
-                      return <View key={`method-img-${index}`} style={styles.MethodImageWrapper}><Image source={img} /></View>
-                    })}
+                      return (
+                        <View key={`method-img-${index}`} style={styles.MethodImageWrapper}>
+                          <CustomImage style={styles.CardLogo} source={img} resizeMode={'contain'}/>
+                        </View>
+                      ) })}
                   </View>
                 )
               })}
@@ -339,15 +356,19 @@ const AddedCard = ({ cards, onPayPress }) => {
   return (
     <>
       {(cards || []).map((card, index) => {
+        const { type: typeOfCard } = cardType((card.cardNo || '').substr(0, 4))[0] || {}
         return (
-          <View key={`card-${index}`} style={styles.AddedCardContainer}>
+          <TouchableOpacity
+            onPress={() => { toggleRadio(card.cardNo) }}
+            key={`card-${index}`}
+            style={styles.AddedCardContainer}
+          >
             <View style={styles.AddedCardInfoContainer}>
               <View style={styles.CardNumberCntainer}>
-                <View style={styles.CardImageContainer}><Image source={MASTER} /></View>
+                <View style={styles.CardImageContainer}><CustomImage resizeMode={'contain'} source={cardTypeImage(typeOfCard)} style={styles.MasterCardImage}/></View>
                 <Text style={styles.CardNumberText}>{card.cardNo}</Text>
               </View>
-              <TouchableHighlight
-                onPress={() => { toggleRadio(card.cardNo) }}
+              <View
                 style={[
                   styles.RadioButton,
                   {
@@ -358,13 +379,13 @@ const AddedCard = ({ cards, onPayPress }) => {
               >
                 {card.cardNo === selectedCard ? <RadioButtonCheck/> : <View/>}
 
-              </TouchableHighlight>
+              </View>
             </View>
             <AnimatedCVVInputBox
               onPayPress={(cvv) => { onPayPress({ ...card, cvv }) }}
               shouldShow={card.cardNo === selectedCard}
             />
-          </View>
+          </TouchableOpacity>
         )
       })}
     </>
@@ -400,12 +421,16 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
       { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 50] }) },
       { opacity: animatedValue },
     ]}>
-      <View style={styles.CVVTextContainer}>
-        <TextInput secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
-      </View>
-      <TouchableOpacity onPress={onPay} style={styles.PayButton}>
-        <Text style={styles.PayButtonText}>PAY</Text>
-      </TouchableOpacity>
+      {shouldShow && (
+        <>
+          <View style={styles.CVVTextContainer}>
+            <TextInput underlineColorAndroid={colors.palette.transparent} secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
+          </View>
+          <TouchableOpacity onPress={onPay} style={styles.PayButton}>
+            <Text style={styles.PayButtonText}>PAY</Text>
+          </TouchableOpacity>
+        </>
+      )}
     </Animated.View>
   )
 }

@@ -6,11 +6,9 @@ import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 
 interface PokerModalTournamentBreakProps {
-  state: any
 }
 
 export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTournamentBreakProps, ref) => {
-  const { state } = props
 
   const timerInterval = useRef(null)
   const breakModalRef = useRef(null)
@@ -46,7 +44,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
     modalContainerRef.current.setNativeProps({ display: 'none' })
     breakModalRef.current && breakModalRef.current.hide()
     clearInterval(timerInterval.current)
-    state.setState({ showTourneyBreak: false })
+    // state.setState({ showTourneyBreak: false })
   }
 
   const changeTimerValue = () => {
@@ -82,7 +80,6 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
   }).current
 
   const setData = (data) => {
-
     if (data.isAddOn) {
       headerRef.current.setNativeProps({ text: 'ADD-ON BREAK' })
     } else {
@@ -92,8 +89,8 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
 
   const show = (data) => {
     modalContainerRef.current.setNativeProps({ display: 'flex' })
-    breakModalRef.current.show()
     setData(data)
+    breakModalRef.current.show()
   }
 
   const timeReset = () => {

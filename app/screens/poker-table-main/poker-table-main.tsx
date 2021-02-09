@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, TouchableOpacity, View, Text, Image, InteractionManager } from 'react-native'
+import { Alert, TouchableOpacity, View, InteractionManager } from 'react-native'
 import { createCustomTopTabNavigator } from '../../navigation/custom-top-tab-navigator'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -20,11 +20,15 @@ import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-h
 import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
 import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
 
-import { StatusBar, ScreenBlocker } from '@components'
+import { StatusBar, ScreenBlocker, CustomImageBackground } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { TableTabs } from './components/table-tabs/table-tabs'
 
-import { images } from '../poker-table-view/poker-table-view.images'
+import { assets } from '../poker-table-view/poker-table-view.assets'
+import { useGameState } from './poker-table-main-state'
+import { ModalsEnabled } from '../poker-table-view/poker-table-view.config'
+import { CustomImage } from '../../components/custom-image/custom-image'
+import * as Haptics from 'expo-haptics'
 
 const Tab = createCustomTopTabNavigator()
 
@@ -58,16 +62,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleOpenMenu = useCallback(() => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     store.PokerTables.setShowPokerMenu(true)
   }, [])
 
   const handleOpenStat = useCallback(() => {
-    if (store.PokerTables.activeTable.isTourney) {
+    const activeTableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === store.PokerTables.activeTable)
+    const gameState = useGameState(activeTableIndex)
+
+    if (gameState.state.isTourney) {
       store.PokerTables.setShowMiniTourneyLobby({ isVisible: true })
     } else {
       store.PokerTables.setShowGameStats({ isVisible: true })
     }
-  }, [])
+  }, [store.PokerTables.activeTable])
 
   const handleOpenTable = useCallback(async (table) => {
     requestAnimationFrame(() => {
@@ -167,30 +175,33 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const stub = useMemo(() => {
     return (
-      <View style={styles.TabSceneContainerStyle}>
-        <Image
-          style={styles.TableBackground}
-          source={images.Desk['classic']}
-          fadeDuration={0}
-          resizeMode={'contain'}
-        />
-      </View>
+      <CustomImageBackground
+        source={assets.Background[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
+        style={styles.Container}
+      >
+        {/* <CustomImage */}
+        {/*   style={styles.TableBackground} */}
+        {/*   source={assets.Desk[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']} */}
+        {/*   fadeDuration={0} */}
+        {/*   resizeMode={'contain'} */}
+        {/* /> */}
+      </CustomImageBackground>
     )
   }, [])
 
   const modals = useMemo(() => {
     return !canRenderModals ? null : (
       <>
-        <PokerModalMenu />
-        <PokerModalSettings />
-        <PokerModalTheme />
-        <PokerModalPlayerDetails />
-        <PokerModalGameTableStats />
-        <PokerModalMiniTourney />
-        <PokerModalHandHistory />
-        <PokerModalChat/>
-        <PokerModalBuyIn />
-        <PokerModalTopup />
+        {ModalsEnabled.pokerModalMenu && <PokerModalMenu />}
+        {ModalsEnabled.pokerModalSettings && <PokerModalSettings />}
+        {ModalsEnabled.pokerModalTheme && <PokerModalTheme />}
+        {ModalsEnabled.pokerModalPlayerDetails && <PokerModalPlayerDetails />}
+        {ModalsEnabled.pokerModalGameTableStats && <PokerModalGameTableStats />}
+        {ModalsEnabled.pokerModalMiniTourney && <PokerModalMiniTourney />}
+        {ModalsEnabled.pokerModalHandHistory && <PokerModalHandHistory />}
+        {ModalsEnabled.pokerModalCha && <PokerModalChat />}
+        {ModalsEnabled.pokerModalBuyIn && <PokerModalBuyIn />}
+        {ModalsEnabled.pokerModalTopup && <PokerModalTopup />}
       </>
     )
   }, [canRenderModals])
@@ -217,9 +228,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           />
         )}
       >
-        {store.PokerTables.openTables.map((table, index) => (
+        {store.PokerTables.openTables.map((table, tableIndex) => (
           <Tab.Screen key={table.id} name={table.id}>
-            {() => <PokerTableView table={table} index={index}/>}
+            {() => <PokerTableView table={table} tableIndex={tableIndex}/>}
           </Tab.Screen>
         ))}
       </Tab.Navigator>

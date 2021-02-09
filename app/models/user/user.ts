@@ -1,4 +1,4 @@
-import { types, flow } from 'mobx-state-tree'
+import { types, flow, clone, getParent } from 'mobx-state-tree'
 
 import ApiService from '../../services/account-api/network/api-service'
 import { Api } from '../../services/account-api/network/api'
@@ -11,21 +11,67 @@ import {
 } from './user-detail'
 import { UserStoreData } from './index'
 import { SnackbarModel, SnackbarStatusEnum } from '../constants'
+import { RootStore } from '../root-store/root-store'
+import { withEnvironment } from '../extensions/with-environment'
+import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 
 const SupportedDocumentsArray = types.array(SupportedDocuments)
 
 const UserStore = types
   .model('UserDetailsStore', {
-    personalInformation: types.maybeNull(PersonalInformation),
-    addressProof: types.maybeNull(AddressProof),
-    panCard: types.maybeNull(PanCard),
-    account: types.maybeNull(Account),
-    kycRemainingStep: types.number,
-    supportedDocuments: types.maybeNull(SupportedDocumentsArray),
     snackbars: types.map(SnackbarModel),
   })
+  .extend(withEnvironment)
   .volatile(() => ({
-    isLoadingProfileDetails: false,
+    personalInformation: {
+      email: '',
+      emailVerified: 0,
+      mobile: 0,
+      firstName: '',
+      lastName: '',
+      dateOfBirth: '',
+      gender: '',
+      docUpdatedDate: '',
+      facebookId: '',
+      googleId: '',
+      avatarImg: 'avatar-1'
+    },
+    addressProof: {
+      documents: {
+        documentType: '',
+        documentNumber: 0,
+        verificationStatus: 0,
+        docUpdatedDate: '',
+      },
+      address: {
+        addressFirst: '',
+        addressSecond: '',
+        city: '',
+        state: '',
+        country: '',
+        pinCode: '',
+        verificationStatus: 0,
+        docUpdatedDate: '',
+      },
+    },
+    panCard: {
+      panNumber: '',
+      verificationStatus: 0,
+      docUpdatedDate: '',
+    },
+    account: {
+      accountHolderName: '',
+      accountType: '',
+      accountNumber: '',
+      verificationStatus: '',
+      bankName: '',
+      branchName: '',
+      ifscCode: '',
+      docUpdatedDate: '',
+    },
+    kycRemainingStep: 0,
+    supportedDocuments: [],
+    isLoadingProfileDetails: true,
     isLoadingKYCDetails: false,
     isUpdatingProfileDetails: false,
   }))
@@ -33,7 +79,7 @@ const UserStore = types
 
     /**
      *
-     * updates the model based on the data received in account-api-invokes response
+     * Updates the model based on the data received in account-api-invokes response
      */
     const updateUserDetail = (data) => {
       const {
@@ -61,7 +107,7 @@ const UserStore = types
     }
 
     /**
-     *  fetches user personal info along with other profile screen data
+     *  Fetches user personal info along with other profile screen data
      */
     const getProfileDetails = flow(function* (screenId: string, details) {
       try {
@@ -72,6 +118,7 @@ const UserStore = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
         updateUserDetail(data.msg)
         self.isLoadingProfileDetails = false
+        return data.msg
       } catch (error) {
         self.isLoadingProfileDetails = false
         self.snackbars.put({
@@ -101,21 +148,42 @@ const UserStore = types
     })
 
     /**
-     *  update user personal info along with other profile screen data
+     *  Update user personal info along with other profile screen data
      */
-    const updateProfileDetails = flow(function* (screenId: string, gender: string) {
+    const updateProfileDetails = flow(function* (screenId: string, payload, setAvatar?: Function) {
       try {
         self.isUpdatingProfileDetails = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
-        const payload = { gender }
+
         const data = yield Api.postProfileDetails(payload)
-        self.personalInformation = { ...self.personalInformation, ...payload }
+        const profileDetails = yield getProfileDetails(screenId, ['personal_info'])
+
+        const avatarId = Number(self.personalInformation.avatarImg.split('-')[1])
+        const settings = getParent<RootStore>(self, 1).PokerTables.pokerTableSettings.currentSettings.settingOptions
+
+        yield self.env.lobbyConnector.setTableSettings(settings[SETTINGS_OPTIONS.muckHand].isSelected, settings[SETTINGS_OPTIONS.showHandStrength].isSelected, avatarId) // Need to send avatar as well as table setting request to set avatar at backend
+        yield self.env.lobbyConnector.setUserAvatar(avatarId)
+
         self.isUpdatingProfileDetails = false
-        self.snackbars.put({
-          id: screenId,
-          status: SnackbarStatusEnum.SUCCESS,
-          error: 'accountApi.updateProfileDetailsSuccess',
-        })
+        if (screenId === 'MyProfileModal') {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.SUCCESS,
+            error: 'accountApi.updateProfilePicSuccess',
+          })
+        } else {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.SUCCESS,
+            error: 'accountApi.updateProfileDetailsSuccess',
+          })
+        }
+
+        if (setAvatar) {
+          setAvatar(profileDetails)
+          getParent<RootStore>(self, 1).PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
+        }
+
       } catch (error) {
         self.isUpdatingProfileDetails = false
         self.snackbars.put({
@@ -125,6 +193,10 @@ const UserStore = types
         })
       }
     })
+
+    const resetData = () => {
+      self.isLoadingProfileDetails = true
+    }
 
     const clearRequests = () => {
       self.snackbars.clear()
@@ -140,6 +212,7 @@ const UserStore = types
       updateProfileDetails,
       clearRequests,
       removeRequest,
+      resetData
     }
   })
 

@@ -89,8 +89,8 @@ export const styles = StyleSheet.create({
   },
 
   BuyInIcon: {
-    width: 16,
-    height: 16,
+    width: 24,
+    height: 24,
     marginRight: 9,
   },
 

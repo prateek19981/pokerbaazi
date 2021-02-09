@@ -25,14 +25,18 @@ import Reanimated, {
 } from 'react-native-reanimated'
 import uniq from 'lodash/uniq'
 
-import { Image, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { IconCard, Loader } from '@components'
 import { colors, Icon } from '@theme'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { between } from 'react-native-redash'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { translate } from '../../../../i18n'
+import FastImage from 'react-native-fast-image'
 
-const tableTabsButtonNormal = require('./assets/table-switch-normal.png')
-const tableTabsButtonActive = require('./assets/table-switch-active.png')
+const tableTabsButtonNormal = images['image_table_switch_normal']
+const tableTabsButtonActive = images['image_table_switch_active']
+const AnimatedCustomImage = Reanimated.createAnimatedComponent(FastImage)
 
 export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, ref) => {
   const {
@@ -67,6 +71,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     translation: new Value<number>(0),
   }).current
 
+  const loaderRef = useRef(null)
   const loaderOpacity = useRef(new Value<number>(0)).current
 
   const showHighlight = useRef((index: number, duration = animationDuration) => {
@@ -191,6 +196,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const showJoinSimilarLoader = useRef((duration = animationDuration) => {
+    loaderRef.current.start()
     if (duration) {
       timing(
         loaderOpacity,
@@ -212,9 +218,12 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           toValue: 0,
           duration,
           easing: Easing.linear,
-        }).start()
+        }).start(() => {
+        loaderRef.current.stop()
+      })
     } else {
       loaderOpacity.setValue(0)
+      loaderRef.current.stop()
     }
   }).current
 
@@ -258,7 +267,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           easing: Easing.linear,
         }).start()
     } else {
-      loaderOpacity.setValue(1)
+      tabsInfo[index].turnIndicatorOpacity.setValue(1)
     }
   }).current
 
@@ -272,7 +281,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           easing: Easing.linear,
         }).start()
     } else {
-      loaderOpacity.setValue(0)
+      tabsInfo[index].turnIndicatorOpacity.setValue(0)
     }
   }).current
 
@@ -393,8 +402,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
       {tabsInfo.map((tabInfo, index: number) => {
         const range = tabsInfo.map((_, i) => i)
         const table = index < openTables.length && openTables[index]
-        const gameTitle = table?.gameTitle || `Table-${index + 1}`
-
+        const gameId = table?.gameId ? table.gameId : 0
+        const gameTitle = table?.gameId ? translate(`gameVariants.variant-${table.gameId}`).toUpperCase() : `Table-${index + 1}`
         return (
           <Reanimated.View
             key={`tab-${index}`}
@@ -415,14 +424,14 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
               onPress={() => onTabPress && onTabPress(index)}
               style={styles.Button}
             >
-              <Image
+              <CustomImage
                 style={styles.PokerTableTabsButtonImage}
                 source={tableTabsButtonNormal}
                 fadeDuration={0}
                 resizeMode={'contain'}
               />
 
-              <Reanimated.Image
+              <AnimatedCustomImage
                 style={[styles.PokerTableTabsButtonImage,
                   { opacity: sub(tabInfo.highlightOpacity, joinSimilarInfo.highlightOpacity) }]}
                 source={tableTabsButtonActive}
@@ -437,7 +446,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                     key={item + cardIndex}
                     card={item}
                     deck={'tab'}
-                    style={styles.TabCard} />
+                    style={gameId === 1 ? styles.TabCard : styles.TabCardPLO} />
                 ))}
               </Reanimated.View>
               <Reanimated.Text ref ={ref => { tabInfo.tabTitleRef = ref }} style={[styles.PokerTableTabsButtonTitle, { opacity: sub(1, tabInfo.cardsOpacity) }]}>{gameTitle}</Reanimated.Text>
@@ -470,7 +479,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           activeOpacity={1}
           style={styles.Button}
           onPress={() => onJoinSimilarPress && onJoinSimilarPress()}>
-          <Image
+          <CustomImage
             style={styles.PokerTableTabsButtonImage}
             source={tableTabsButtonNormal}
             fadeDuration={0}
@@ -490,8 +499,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           </Reanimated.View>
           <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.49, 1], outputRange: [0, 0, 1] }) }]}>
             <View style={styles.Button}>
-              <Image resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
-              <Loader blockStyle={styles.LoaderBlockStyle} borderStyle={styles.LoaderBorderStyle} count={5}/>
+              <CustomImage resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
+              <Loader ref={loaderRef} blockStyle={styles.LoaderBlockStyle} borderStyle={styles.LoaderBorderStyle} count={5}/>
             </View>
           </Reanimated.View>
         </TouchableOpacity>

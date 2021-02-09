@@ -1,5 +1,6 @@
 import React, { Ref } from 'react'
 import { PlayerPoints } from '../../import/use-game-points'
+import { PokerTableUserNoteModel } from '../../../poker-table-main/poker-table-main-state.props'
 
 export interface UserInfo {
     seatId: number
@@ -9,8 +10,8 @@ export interface UserInfo {
 }
 
 export interface AnimatedPlayerBadgeRef {
-    init: (time: number | null, userInfo: UserInfo[], isSelectedBB: boolean, bigBlind: number) => void
-    show: (time: number | null, userInfo: UserInfo, isSelectedBB: boolean, bigBlind: number) => void
+    init: (time: number | null, userInfo: UserInfo[], userNotes: PokerTableUserNoteModel[], isSelectedBB: boolean, bigBlind: number) => void
+    show: (time: number | null, userInfo: UserInfo, userNotes: PokerTableUserNoteModel[], isSelectedBB: boolean, bigBlind: number) => void
     hide: (time: number | null, seatId: number) => void
     clean: (time: number | null) => void
     status: (time: number | null, seatId: number, status: 'call' | 'fold' | 'raise' | 'allin' | 'sitOut' | 'extraTime' | 'disconnectedTime'| 'disconnected' | 'waitingForBlinds') => void
@@ -35,5 +36,5 @@ export interface AnimationPlayerBadgeProps {
     onHideAnimationStart?: () => void
     onHideAnimationEnd?: () => void
     onShowAnimationStart?: () => void
-    onShowAnimationEnd?: () => void
+    onShowAnimationEnd?: () => void,
 }

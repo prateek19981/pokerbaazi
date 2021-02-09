@@ -72,6 +72,18 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [errorMsgForWithdrawalAmount, setErrorMsgForWithdrawalAmount] = useState('')
   const navigation = useNavigation()
+  const [isLoading, setLoading] = useState(true)
+  const timer = useRef(null)
+
+  const onBlur = useCallback(() => {
+    timer.current = setTimeout(() => {
+      setLoading(true)
+    }, 500)
+  }, [])
+
+  const onUnmount = useCallback(() => {
+    timer.current && clearTimeout(timer.current)
+  }, [])
 
   useToaster(ScreenID, rootStore.WithDrawStore)
 
@@ -79,6 +91,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     getLockedAmountDetails(ScreenID)
     getWithDrawableBalance(ScreenID)
     getProfileDetails(ScreenID, ['personal_info', 'account_detail'])
+    return onBlur
   }, []))
 
   const onWithdraw = async () => {
@@ -94,12 +107,16 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     if (isOtpRequesting[ScreenID]) {
       otpRequest()
     }
+    return onUnmount
   }, [isOtpRequesting[ScreenID]])
 
   const onWithdrawDone = () => {
-    setWithdrawalAmount('')
-    navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
-    toggleWithdrawDoneStatus(false)
+    const task = InteractionManager.runAfterInteractions(() => {
+      setWithdrawalAmount('')
+      navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
+      toggleWithdrawDoneStatus(false)
+    })
+    return () => { task.cancel() }
   }
 
   useEffect(() => {
@@ -107,6 +124,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       onWithdrawDone()
     }
   }, [withdrawDone])
+
+  useEffect(() => {
+    if (!isLockedAmountDetailsLoading && !isWithdrawableBalanceLoading && !isLoadingProfileDetails) {
+      setLoading(false)
+    }
+  }, [isLockedAmountDetailsLoading, isWithdrawableBalanceLoading, isLoadingProfileDetails])
 
   const onOTPSubmit = (otp) => {
     otp && withdrawMoney(ScreenID, otp)
@@ -210,14 +233,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     return (
       <View style={styles.BalanceDetails}>
         <View style={styles.TotalCashTextContainer}>
-          <View style={styles.InfoContainer}>
+          <TouchableOpacity activeOpacity={onInfo ? 0.4 : 1} onPress={onInfo} style={styles.InfoContainer}>
             <Text style={styles.TotalCashText}>{title}</Text>
-            {onInfo && (
-              <TouchableOpacity onPress={onInfo}>
-                <Icon name={'info-icon-cashier'} color={colors.palette.greyA2} size={14} />
-              </TouchableOpacity>
-            )}
-          </View>
+            {onInfo && <Icon name={'info-icon-cashier'} color={colors.palette.greyA2} size={14} />}
+          </TouchableOpacity>
           {onDetail && <InfoButton onPress={onDetail} label={'Details'} />}
         </View>
         <Text style={styles.TotalCashBalanceText}>₹{convertNumberToCommasKLC(value, false, true)}</Text>
@@ -228,7 +247,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Withdraw'}/>
-      {(isLockedAmountDetailsLoading || isWithdrawableBalanceLoading || isLoadingProfileDetails) ? (
+      {isLoading ? (
         <LoadProgress visible={true}/>
       ) : (
         <>

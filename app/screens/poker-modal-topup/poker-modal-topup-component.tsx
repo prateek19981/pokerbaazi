@@ -1,7 +1,6 @@
 import { RangeSlider, SwipeModal } from '@components'
 import {
   ActivityIndicator,
-  Image,
   Keyboard,
   Text,
   TextInput,
@@ -9,31 +8,33 @@ import {
   View,
 } from 'react-native'
 import { styles } from './poker-modal-topup.styles'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 import React, { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { translate } from '../../i18n'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
-const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
-const chips = require('./assets/chips.png')
+// const sliderThumb = images['image_thumb_slilder_gameplay']
+const chips = images['image_chips']
 
-Image.resolveAssetSource(sliderThumb)
+// Image.resolveAssetSource(sliderThumb)
 
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
   onPressTopUp: (arg) => void
   gameBigBlind: number
   gameSmallBlind: number
-  gameTitle: string
+  gameId: number
 }
 
 const activeOpacity = 0.6
 
 export const PokerModalTopupComponent = memo(
   forwardRef((props: PokerModalTopUpProps, ref) => {
-    const { overrideTopUp, onPressTopUp, gameBigBlind, gameSmallBlind, gameTitle } = props
+    const { overrideTopUp, onPressTopUp, gameBigBlind, gameSmallBlind, gameId } = props
 
     const store = useStores()
     const navigation = useNavigation()
@@ -43,7 +44,8 @@ export const PokerModalTopupComponent = memo(
     const topUpMessageRef = useRef<TextInput>(null)
     const sliderRef = useRef(null)
 
-    const loadingTrueRef = useRef<View>(null)
+    const loaderContainerRef = useRef<View>(null)
+    const loaderRef = useRef<ActivityIndicator>(null)
     const errorTrueRef = useRef<View>(null)
     const errorFalseRef = useRef<View>(null)
     const errorStatusRef = useRef<View>(null)
@@ -103,12 +105,14 @@ export const PokerModalTopupComponent = memo(
 
     const setIsLoading = useRef(loading => {
       if (loading) {
-        loadingTrueRef.current.setNativeProps({ display: 'flex' })
+        loaderContainerRef.current.setNativeProps({ display: 'flex' })
+        loaderRef.current.setNativeProps({ animating: true })
         errorFalseRef.current.setNativeProps({ display: 'none' })
         errorTrueRef.current.setNativeProps({ display: 'none' })
         errorStatusRef.current.setNativeProps({ display: 'none' })
       } else {
-        loadingTrueRef.current.setNativeProps({ display: 'none' })
+        loaderContainerRef.current.setNativeProps({ display: 'none' })
+        loaderRef.current.setNativeProps({ animating: false })
         if (topUpData.isTopUpAllowed) {
           errorFalseRef.current.setNativeProps({ display: 'flex' })
           errorTrueRef.current.setNativeProps({ display: 'none' })
@@ -123,9 +127,14 @@ export const PokerModalTopupComponent = memo(
       }
     }).current
 
+    const hide = useRef(() => {
+      topUpRef.current.hide()
+      loaderRef.current.setNativeProps({ animating: false })
+    }).current
+
     useImperativeHandle(ref, () => ({
       show: topUpRef.current.show,
-      hide: topUpRef.current.hide,
+      hide,
       setTopUpInput,
       setSliderContent,
       setIsLoading,
@@ -198,10 +207,10 @@ export const PokerModalTopupComponent = memo(
             <View style={styles.Header}>
               <View style={styles.Nodge} />
               <View style={styles.TitleContainer}>
-                <Image source={chips} />
+                <CustomImage style={styles.Chips} source={chips} />
                 <Text style={styles.Title}>
                   {gameSmallBlind}/{gameBigBlind}
-                  ({gameTitle})
+                  ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
                 </Text>
               </View>
             </View>
@@ -307,8 +316,8 @@ export const PokerModalTopupComponent = memo(
               </TouchableOpacity>
             </View>
           </View>
-          <View ref={loadingTrueRef} style={styles.LoaderContainer}>
-            <ActivityIndicator size="large" />
+          <View ref={loaderContainerRef} style={styles.LoaderContainer}>
+            <ActivityIndicator ref={loaderRef} size="large" />
           </View>
         </TouchableOpacity>
       </SwipeModal>

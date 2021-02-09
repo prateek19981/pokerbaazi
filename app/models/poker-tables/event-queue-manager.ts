@@ -1,9 +1,14 @@
 import EventEmitter from 'events'
 import { getEventExpiry } from '../../screens/poker-table-view/poker-table-view.config'
 
+interface EventQueue {
+  type: string
+  params: any
+}
+
 export class EventQueueManager {
 
-  private readonly eventQueue = []
+  private readonly eventQueue: EventQueue[] = []
   private readonly events = new EventEmitter.EventEmitter()
 
   private readonly roomId: string
@@ -12,7 +17,7 @@ export class EventQueueManager {
     this.roomId = roomId
   }
 
-  emit = (type, event, params) => {
+  emit = (type: string, event: string, params: any) => {
     this.events.emit(type, event, params)
   }
 
@@ -27,8 +32,20 @@ export class EventQueueManager {
     this.eventQueue.push({ type, params })
   }
 
-  clearEventQueue = () => {
-    this.eventQueue.splice(0, this.eventQueue.length)
+  clearEventQueue = (clearAll = true) => {
+    if (clearAll) {
+
+      this.eventQueue.splice(0, this.eventQueue.length)
+
+    } else {
+
+      for (let i = this.eventQueue.length - 1; i >= 0; i--) {
+        if (!this.eventQueue[i].params?.fromInit) { // Clear only those events which are not from init response
+          this.eventQueue.splice(i, 1)
+        }
+      }
+
+    }
   }
 
   executeEventQueue = (drainMode = false) => {
@@ -36,11 +53,13 @@ export class EventQueueManager {
     let count = 0
     if (drainMode) {
       while (true) {
+
         const index = this.eventQueue.findIndex(e => (e.params.timestamp < (Date.now() - (getEventExpiry(e) || 0))))
         const event = index >= 0 ? this.eventQueue.splice(index, 1)[0] : null
 
         if (event) this.events.emit('model', event.type, { ...event.params, timestamp: null }); else break
         count++
+
       }
 
       if (count > 0) console.log(`Drained ${count} events, roomId: ${this.roomId}`)

@@ -19,11 +19,9 @@ export const styles = StyleSheet.create({
     zIndex: 3,
   },
   AvatarContainer: {
-    alignItems: 'center',
     backgroundColor: colors.palette.black1A,
-    borderRadius: seatAvatarRadius / 2,
+    // borderRadius: seatAvatarRadius / 2,
     height: seatAvatarRadius,
-    justifyContent: 'center',
     width: seatAvatarRadius,
     zIndex: 1,
   },
@@ -101,5 +99,13 @@ export const styles = StyleSheet.create({
     fontSize: 9,
     textAlign: 'center',
     color: colors.palette.whiteFF
-  }
+  },
+  BackgroundImageContainer: {
+    borderRadius: seatAvatarRadius / 2,
+    overflow: 'hidden',
+    height: seatAvatarRadius,
+    width: seatAvatarRadius,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
 })

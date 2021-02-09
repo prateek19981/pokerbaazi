@@ -2,8 +2,8 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-const height = 60
-const width = 60
+const height = 70
+const width = 70
 
 export const styles = StyleSheet.create({
   Container: {
@@ -49,7 +49,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AmountText: {
-    width: 60 * Device.tableScale,
+    width: 70 * Device.tableScale,
     marginTop: -16 * Device.tableScale,
     color: colors.palette.yellowE3,
     fontFamily: fonts.medium,

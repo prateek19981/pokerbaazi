@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Image, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation } from '@react-navigation/native'
 import { Tooltip } from 'react-native-elements'
@@ -16,12 +16,14 @@ import { CardView, IconHeader, ScreenHeader } from '../../components'
 import { LoadProgress } from '../../components/load-progress/load-progress'
 
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
+import { CustomImage } from '../../components/custom-image/custom-image'
+import { images } from '@utils'
 
-const satellitesIcon = require('./assets/satellites.png')
-const gameCardsIcon = require('./assets/game-cards.png')
-const userIcon = require('./assets/user.png')
-const gobletIcon = require('./assets/goblet.png')
-const tablesIcon = require('./assets/tables.png')
+const satellitesIcon = images['image_satellites']
+const gameCardsIcon = images['image_game_cards']
+const userIcon = images['image_user']
+const gobletIcon = images['image_goblet']
+const tablesIcon = images['image_tables']
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -76,14 +78,14 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const [regFeedback, setRegFeedback] = useState({
     buttons: [{ label: 'Okay', handler: closeCommonModal }],
-    description: store.HomeTourneysDetails.regMessage,
+    message: store.HomeTourneysDetails.regMessage,
     header: 'Registration',
   })
 
   useEffect(() => {
     if (store.HomeTourneysDetails.regMessage) {
-      commonModal.current.show({ ...regFeedback, description: store.HomeTourneysDetails.regMessage })
-      setRegFeedback({ ...regFeedback, description: store.HomeTourneysDetails.regMessage })
+      commonModal.current.show({ ...regFeedback, message: store.HomeTourneysDetails.regMessage })
+      setRegFeedback({ ...regFeedback, message: store.HomeTourneysDetails.regMessage })
     }
   }, [store.HomeTourneysDetails.regMessage])
 
@@ -131,7 +133,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [item])
 
-  const renderIcon = (source) => <Image source={source} style={styles.LargeIcon} />
+  const renderIcon = (source) => <CustomImage source={source} style={styles.LargeIcon} />
 
   const renderFooter = () => {
     return (
@@ -145,7 +147,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
           >
             {MainTourneyDetails.satelliteTourneyCount > 0 && (
               <View style={styles.SatellitesContainer}>
-                <Image source={satellitesIcon} style={styles.SatellitesIconStyle} />
+                <CustomImage source={satellitesIcon} style={styles.SatellitesIconStyle} />
                 <Text style={styles.SatellitesText}>{MainTourneyDetails.satelliteTourneyCount} satellites</Text>
               </View>
             )}

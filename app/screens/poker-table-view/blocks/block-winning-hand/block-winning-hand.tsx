@@ -1,8 +1,9 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { ImageBackground, TextInput, View } from 'react-native'
+import { TextInput, View } from 'react-native'
 import { styles } from './block-winning-hand.styles'
 import { BlockWinningHandProps, BlockWinningHandRef } from './block-winning-hand.props'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
+import { CustomImageBackground } from '@components'
 
 const topRITStyle = Device.tableHeight / 2 + 50 * Device.tableScale
 const topNonRITStyle = Device.tableHeight / 2 - 8 * Device.tableScale
@@ -10,7 +11,7 @@ const topNonRITStyle = Device.tableHeight / 2 - 8 * Device.tableScale
 export const BlockWinningHand: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockWinningHandProps, ref: Ref<BlockWinningHandRef>) => {
 
-    const winningHandContainerRef = useRef<ImageBackground>(null)
+    const winningHandContainerRef = useRef(null)
     const winningHandInputRef = useRef<TextInput>(null)
 
     const hide = useRef(() => {
@@ -29,9 +30,9 @@ export const BlockWinningHand: React.FunctionComponent<any> = memo(
 
     return (
       <View style={styles.Container}>
-        <ImageBackground
-          ref={winningHandContainerRef}
-          source={require('./assets/winning-hand-background.png')}
+        <CustomImageBackground
+          viewRef={winningHandContainerRef}
+          source={images['image_winning_hand_background'] }
           style={styles.ImageBackground}
           resizeMode={'stretch'}
         >
@@ -43,7 +44,7 @@ export const BlockWinningHand: React.FunctionComponent<any> = memo(
             underlineColorAndroid={null}
           />
 
-        </ImageBackground>
+        </CustomImageBackground>
       </View>
     )
   })

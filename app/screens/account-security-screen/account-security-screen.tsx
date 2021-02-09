@@ -1,26 +1,37 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View, Text, Switch, Image, TouchableOpacity } from 'react-native'
+import { View, Text, Switch } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-// import { useStores } from "../../models"
-import { styles } from './account-security-screen.styles'
+
 import { Icon, colors } from '@theme'
 import { ScreenHeader, CardView, OtpModal, LoadProgress } from '@components'
-import TwoFA from './assets/TwoFA.svg'
+import { styles } from './account-security-screen.styles'
+import TwoFAIcon from './assets/two-fa.svg'
 
-export interface AccountSecurityProps {}
+import { useStores } from '@models'
+import { CustomImage } from '../../components/custom-image/custom-image'
+import { images } from '@utils'
 
-export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps> = observer(() => {
+export interface AccountSecurityProps {
+  route?: {
+    params?: {
+      passwordStatus: number
+    }
+  }
+}
+
+export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps> = observer((props) => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
   // const rootStore = useStores()
-
   // Pull in navigation via hook
   const navigation = useNavigation()
+
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [isActive, setIsActive] = useState(false)
-  const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(false)
+  const [isLoadingTwoFactorStatus, setIsLoadingTwoFactorStatus] = useState(true)
+  const { passwordStatus } = props.route?.params
 
   const toggleSwitch = value => {
     setIsDialogOpen(true)
@@ -32,9 +43,9 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
   }
 
   useEffect(() => {
-    setIsLoadingProfileDetails(true)
+    setIsLoadingTwoFactorStatus(true)
     const timeoutValue = setTimeout(() => {
-      setIsLoadingProfileDetails(false)
+      setIsLoadingTwoFactorStatus(false)
     }, 1000)
 
     return () => {
@@ -44,26 +55,28 @@ export const AccountSecurityScreen: React.FunctionComponent<AccountSecurityProps
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Account Security'} />
-      {(isLoadingProfileDetails) && <View style={styles.Loader}><LoadProgress visible={true} /></View>}
-      <CardView
-        isTouchable={true}
-        style={[styles.PasswordCard, styles.CardContainer]}
-        onPress={() => navigation.navigate('AccountChangePassword')}
-      >
-        <View style={styles.ContentsPassword}>
-          <Image source={require('./assets/Password.png')} />
-          <Text style={styles.TextPassword}>Change Password</Text>
-        </View>
-        <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
-      </CardView>
-      <CardView style={[styles.TFACard, styles.CardContainer]} isTouchable={true}>
-        <View style={styles.ContentsPassword}>
-          <TwoFA />
-          <Text style={styles.TextPassword}>Two Factor Authentication</Text>
-        </View>
-        <Switch onValueChange={toggleSwitch} value={isActive} />
-      </CardView>
+      <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} />
+      {isLoadingTwoFactorStatus ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
+      <View style={styles.CardContainer}>
+        {passwordStatus ? <CardView
+          isTouchable={true}
+          style={[styles.PasswordCard, styles.Card]}
+          onPress={() => navigation.navigate('AccountChangePassword')}
+        >
+          <View style={styles.ContentsPassword}>
+            <CustomImage source={images['image_password']} height={24} width={24}/>
+            <Text style={styles.TextPassword}>Change Password</Text>
+          </View>
+          <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
+        </CardView> : null}
+        <CardView style={styles.Card} isTouchable={true}>
+          <View style={styles.ContentsPassword}>
+            <TwoFAIcon />
+            <Text style={styles.TextPassword}>Two Factor Authentication</Text>
+          </View>
+          <Switch onValueChange={toggleSwitch} value={isActive} />
+        </CardView>
+      </View>
       <OtpModal
         enabled={isDialogOpen}
         phoneNo={'99XXXXXX18'}

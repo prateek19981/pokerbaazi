@@ -41,16 +41,12 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    // zIndex: 100,
-    // flex: 1
   } as ViewStyle,
 
   NeedHelp: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center'
-    // zIndex: 100,
-    // flex: 1
   } as ViewStyle,
 
   LabelNeedHelp: {

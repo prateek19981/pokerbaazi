@@ -1,6 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   CardContainer: {
@@ -112,7 +111,6 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
     justifyContent: 'flex-end',
     paddingRight: 9,
-    // backgroundColor: 'blue',
     flex: 1
   } as ViewStyle,
 

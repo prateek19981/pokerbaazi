@@ -7,15 +7,19 @@ import { useStores } from '@models'
 import paymentFailed from './assets/payment-failed.json'
 import paymentSucces from './assets/payment-success.json'
 import paymentPending from './assets/payment-pending.json'
-import { NavigationActions } from 'react-navigation'
 import { useNavigation } from '@react-navigation/native'
 
 const ScreenID = 'Cashier.PaymentStatus'
 
+enum PAYEMTN_STATUS {
+  SUCESS = 'success',
+  FAILED = 'failed'
+}
+
 const getLottieSource = (status) => {
   switch (status) {
-    case 'success': return paymentSucces
-    case 'failed': return paymentFailed
+    case PAYEMTN_STATUS.SUCESS: return paymentSucces
+    case PAYEMTN_STATUS.FAILED: return paymentFailed
     default: return paymentPending
   }
 }
@@ -23,18 +27,18 @@ const getLottieSource = (status) => {
 export const CahierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
-  const { getPaymentStatus, isGettingPaymentStatus, paymentStatusInfo } = rootStore.PaymentStore
-  const { paymentStatus } = paymentStatusInfo
+  const { fetchPaymentStatus, isGettingPaymentStatus, paymentStatusInfo, paymentStatusRetryCount, preFetchPaymentStatus } = rootStore.PaymentStore
+  const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
 
   useEffect(() => {
-    getPaymentStatus(ScreenID)
-    const goBackInterval = setTimeout(() => {
-      navigation.navigate('Cashier')
-    }, 30000)
+    preFetchPaymentStatus()
+    const fetchInternal = setTimeout(() => {
+      fetchPaymentStatus(ScreenID)
+    }, 5000)
 
     return () => {
-      clearTimeout(goBackInterval)
+      clearInterval(fetchInternal)
     }
   }, [])
 
@@ -53,7 +57,7 @@ export const CahierPaymentStatus = observer(() => {
   return (
     <View style={styles.FullFlex}>
       <ScreenHeader
-        title={`Payment  ${paymentStatus || 'Status'}`}
+        title={paymentStatus ? `Payment  ${paymentStatus}` : 'Updating status'}
         leftComponent={<View/>}
       />
       {isGettingPaymentStatus ? (
@@ -61,10 +65,10 @@ export const CahierPaymentStatus = observer(() => {
       ) : (
         <View style={styles.FullFlex}>
           <View style={styles.CenterFlex}>
-            <LottieView style={styles.LottieView} source={lottieSource} loop={false}/>
+            <LottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true}/>
           </View>
           <View style={styles.ButtonWrapper}>
-            {paymentStatus === 'success' ? (
+            {paymentStatus === PAYEMTN_STATUS.SUCESS ? (
               <TouchableOpacity onPress={onStratPlaying} style={styles.StartPlayingButton}>
                 <Text style={styles.StartPlayingText}>START PLAYING</Text>
               </TouchableOpacity>

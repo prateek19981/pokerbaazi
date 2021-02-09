@@ -1,8 +1,10 @@
 import { TableConnector } from '../../connector'
 
 let peviousReserveSeatTimer = -1
+let pendingGameState = null
 
 function processUserAutoReserveCancellation(this: TableConnector, response: any) {
+
   const source = response.classObj
   const result = { seatId: null, status: null, timestamp: 0 }
 
@@ -12,15 +14,20 @@ function processUserAutoReserveCancellation(this: TableConnector, response: any)
 
   this.fireAnimationEvent('table-player-image-status', result)
   this.fireAnimationEvent('table-player-badge-status', result)
+
 }
 
 function processAutoReserveSeatAction(this: TableConnector, response: any) {
+
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
   const result = { seatId: null, status: null, timestamp: 0 }
   const gameState: any = { }
+  const hideState: any = { }
+
+  hideState.timestamp = null
 
   result.seatId = this.parseInt(source.tableIndex)
   result.status = 'reserved'
@@ -39,8 +46,20 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
 
     gameState.timestamp = source.timestamp
 
-    // Data Events
-    this.fireDataEvent('table-reserve-seat', gameState)
+    if (!source.calledFromWaitList) {
+      // Data Event
+      this.fireDataEvent('table-reserve-seat', gameState)
+    } else if (pendingGameState?.reserveSeatTimer) {
+
+      gameState.reserveSeatTimer = pendingGameState.reserveSeatTimer
+
+      this.fireDataEvent('table-reserve-seat', gameState)
+      this.fireAnimationEvent('table-buy-in-open', hideState)
+      pendingGameState = null
+
+    } else {
+      pendingGameState = gameState
+    }
 
     if (!source.message) {
       // Animation Events
@@ -48,20 +67,28 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
       this.fireAnimationEvent('table-player-badge-status', result)
     }
 
+    // this.fireAnimationEvent('table-buy-in-open', null)
+
   } else {
     // Animation Events
     this.fireAnimationEvent('table-player-image-status', result)
     this.fireAnimationEvent('table-player-badge-status', result)
   }
 
+  return gameState
+
 }
 
 function processAutoUserReservedTimerAction(this: TableConnector, response: any) {
+
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
   const gameState: any = { }
+  const hideState: any = { }
+
+  hideState.timestamp = null
 
   if (source.calledFromWaitList && this.parseInt(source.userId) === session.USER_ID) {
     gameState.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
@@ -69,9 +96,28 @@ function processAutoUserReservedTimerAction(this: TableConnector, response: any)
 
     if (gameState.reserveSeatTimer >= peviousReserveSeatTimer) {
       peviousReserveSeatTimer = gameState.reserveSeatTimer
-      this.fireDataEvent('table-wait-list-reserve-seat', gameState)
+
+      if (pendingGameState && (pendingGameState.reservedSeatId >= 0)) {
+
+        gameState.reserveSeatMessage = pendingGameState.reserveSeatMessage
+        gameState.userStake = pendingGameState.userStake
+        gameState.gameMinBuyIn = pendingGameState.gameMinBuyIn
+        gameState.gameMaxBuyIn = pendingGameState.gameMaxBuyIn
+        gameState.reservedSeatId = pendingGameState.reservedSeatId
+
+        this.fireDataEvent('table-wait-list-reserve-seat', gameState)
+
+        this.fireAnimationEvent('table-buy-in-open', hideState)
+
+        pendingGameState = null
+
+      } else {
+        pendingGameState = gameState
+      }
+
     }
   }
+
 }
 
 async function reserveSeat(this: TableConnector, seatId, reserve) {
@@ -86,8 +132,19 @@ async function reserveSeat(this: TableConnector, seatId, reserve) {
       tableIndex: seatId,
       reserve: reserve,
       sessionId: session.SESSION_ID,
-    }
+    }, [reserve ? {
+      triggerAction: 'UserSeatActionResponse:reservedaction',
+      processMethod: processAutoReserveSeatAction
+    } : {
+      triggerAction: 'UserSeatActionResponse:reservedcancelaction',
+      processMethod: processUserAutoReserveCancellation,
+      canFail: true // This can fail when our buy in modal sends this request while closing and in that time the buy in timer expires at backend
+    }]
   )
+
+  return reserve
+    ? response['UserSeatActionResponse:reservedaction']
+    : response['UserSeatActionResponse:reservedcancelaction']
 }
 
 export default {
@@ -98,8 +155,7 @@ export default {
   }, {
     triggerAction: 'UserSeatActionResponse:reservedcancelaction',
     processMethod: processUserAutoReserveCancellation
-  },
-  {
+  }, {
     triggerAction: 'UserSeatActionResponse:reservedtimeraction',
     processMethod: processAutoUserReservedTimerAction
   }]

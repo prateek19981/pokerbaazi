@@ -1,10 +1,10 @@
 import * as React from 'react'
-import { Image, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, TabActions, useNavigation } from '@react-navigation/native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { Device, getVersion } from '@utils'
+import { Device, getVersion, images } from '@utils'
 import { Divider } from 'react-native-elements'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
@@ -18,9 +18,10 @@ import { IconAvatar } from '../../components'
 import { Icon } from '@theme'
 import { useCallback } from 'react'
 import { URL } from '../static-screen-urls'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
-const userLevel = require('./assets/user-level.png')
-const bug = require('./assets/bug.png')
+const userLevel = images['image_user_level']
+const bug = images['image_bug']
 
 export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -48,7 +49,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
           <View style={styles.UserLevel}>
-            <Image style={styles.UserLevelIcon} source={userLevel}/>
+            <CustomImage style={styles.UserLevelIcon} source={userLevel}/>
             <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text>
           </View>
         </View>
@@ -64,7 +65,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => { navigation.dispatch(DrawerActions.closeDrawer()); navigation.dispatch(jumpToCashier) }} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
           style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen('BrowserView', { uri: URL.PROMOTIONS_OFFERS, title: 'Promotions & Offers' })} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen('CashierOffers')} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
           style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen('BrowserView', { uri: URL.REWARDS, title: 'Rewards' })} style={styles.Button}><Icon name={'lobby-drawer-rewards'} size={20}/><Text
           style={styles.MenuItemText}>Rewards</Text></TouchableOpacity>
@@ -84,7 +85,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
 
       <Divider style={styles.Divider}/>
 
-      {!Device.isExpo ? (
+      {Device.isRelease ? (
         <View style={styles.HelpContainer}>
           <View style={styles.HelpIconText}>
             <Icon name={'lobby-drawer-help-desk'} size={20}/>
@@ -92,13 +93,13 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
             <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10}/>
           </View>
           <Text style={styles.AppVersionText}>
-            App Version: {getVersion(true)}
+            App Version: {getVersion()}
           </Text>
         </View>
       ) : (
         <TouchableOpacity style={styles.HelpContainer} onPress={() => navigation.navigate('AppDebug')}>
-          <View style={styles.HelpIconText}>
-            <Image style={styles.BugIcon} source={bug} />
+          <View style={styles.HelpIconTextContainer}>
+            <CustomImage style={styles.BugIcon} source={bug} />
             <Text style={styles.HelpText}>Debug screen </Text>
             <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10}/>
           </View>

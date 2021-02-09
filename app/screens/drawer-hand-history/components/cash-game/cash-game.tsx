@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
-import { convertNumberToCommasKLC } from '@utils'
+import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { CardView, LoadProgress, useToaster } from '@components'
 import { styles } from './cash-game.styles'
 import { colors, Icon } from '@theme'
@@ -13,9 +13,11 @@ import DownArrow from '../../assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const Cash = require('../../assets/cash/cash.png')
-const Coin = require('../../assets/coin/coin.png')
+const Cash = images['image_cash']
+const Coin = images['image_coin']
+const ITEM_HEIGHT = 113
 
 const ScreenID = 'HandHistory.CashGame'
 
@@ -42,8 +44,15 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
 
   useToaster(ScreenID, rootStore.GamingHistoryStore)
   useEffect(() => {
-    getTableHistory(ScreenID, GAME_TYPES.CASH)
-    return () => { resetOffset(GAME_TYPES.CASH) }
+    const task = InteractionManager.runAfterInteractions(() => {
+      (async () => {
+        await getTableHistory(ScreenID, GAME_TYPES.CASH)
+      })()
+    })
+    return () => {
+      resetOffset(GAME_TYPES.CASH)
+      task.cancel()
+    }
   }, [])
 
   useEffect(() => {
@@ -75,6 +84,10 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
     getTableHistory(ScreenID, GAME_TYPES.CASH)
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.FullFlex}>
       {(isTableHistoryLoading[GAME_TYPES.CASH] && !isPullToRefresh) ? (
@@ -90,6 +103,7 @@ export const CashGameHandHistory = observer((props: CashGameHandHistoryProps) =>
             onRefresh={onPullToRefresh}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.1}
+            getItemLayout={getItemLayout}
             ListFooterComponent={
               isTableHistoryAppending[GAME_TYPES.CASH]
                 ? (
@@ -134,14 +148,14 @@ const CashGameItem = (props) => {
       <View style={styles.ItemBody}>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <Image source={Coin}/>
+            <CustomImage style={styles.CoinImage} source={Coin}/>
             <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{blinds}</Text>
           </View>
           <Text style={styles.CardInfoDescText}>Blinds</Text>
         </View>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <Image source={Cash}/>
+            <CustomImage style={styles.CashImage} source={Cash}/>
             <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
           </View>
           <Text style={styles.CardInfoDescText}>Total Buy-in</Text>

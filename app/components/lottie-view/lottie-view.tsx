@@ -1,9 +1,10 @@
 import React, { forwardRef, useImperativeHandle, useRef, useCallback } from 'react'
-import { Animated, Image, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
-import RealLottieView from 'lottie-react-native-3'
-import { Device } from '@utils'
+import { Animated, LayoutChangeEvent, StyleProp, View, ViewStyle } from 'react-native'
+import RealLottieView from 'lottie-react-native'
+import { Device, images } from '@utils'
+import { CustomImage } from '../custom-image/custom-image'
 
-const stub = require('./stub.png')
+const stub = images['image_stub']
 export interface AnimationObject {
   v: string
   fr: number
@@ -70,10 +71,9 @@ export const LottieView: React.FunctionComponent<LottieProps> = forwardRef((prop
 
   return Device.isExpo ? (
     <View style={props.style}>
-      <Image style={{ width: '100%', height: '100%' }} source={stubImage || stub} />
+      <CustomImage style={{ width: '100%', height: '100%' }} source={stubImage || stub} />
     </View>
   ) : (
-    // @ts-ignore
     <RealLottieView {...props} ref={lottieRef} />
   )
 

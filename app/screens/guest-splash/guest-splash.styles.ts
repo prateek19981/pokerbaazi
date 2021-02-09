@@ -55,8 +55,8 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     left: 30,
     top: '-10%',
-    width: '90%',
-    height: '90%',
+    width: 563,
+    height: 342,
   } as ImageStyle,
 
   CertifiedLogoChildContainer: {
@@ -122,6 +122,8 @@ export const styles = StyleSheet.create({
 
   Logo: {
     alignSelf: 'center',
+    height: 144,
+    width: 144,
   },
 
   LogoSuperscriptText: {

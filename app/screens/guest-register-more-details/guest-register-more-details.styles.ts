@@ -177,6 +177,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
+  Input: {
+    marginTop: 13
+  } as ViewStyle,
+
   RegistrationButton: {
     marginHorizontal: 10,
     marginTop: 25,

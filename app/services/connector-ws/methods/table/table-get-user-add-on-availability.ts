@@ -14,11 +14,15 @@ function processAddOnAvailability(this: TableConnector, response: any) {
   }
 
   // gameState.gameAddOn = !this.parseBool(source.addonLoad)
-  gameState.showAddOn = true
+  // gameState.showAddOn = true
 
-  gameState.timestamp = source.timestamp
+  gameState.timestamp = null
 
-  this.fireDataEvent('table-add-on-availability', gameState)
+  // this.fireDataEvent('table-add-on-availability', gameState)
+
+  // Show addOn modal -> addOn modal hide by manual action only
+  this.fireAnimationEvent('table-add-on-modal-show', gameState)
+
 }
 
 async function getUserAddOnAvailability(this: TableConnector, seatId: number) {

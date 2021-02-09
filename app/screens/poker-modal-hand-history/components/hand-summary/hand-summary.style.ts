@@ -102,6 +102,12 @@ export const styles = StyleSheet.create({
     lineHeight: 16,
     color: colors.palette.white
   } as TextStyle,
+  ItemSelfText: {
+    fontFamily: fonts.regular,
+    fontSize: 11,
+    lineHeight: 16,
+    color: colors.palette.yellow85
+  } as TextStyle,
 
   TotalPotText: {
     fontFamily: fonts.regular,

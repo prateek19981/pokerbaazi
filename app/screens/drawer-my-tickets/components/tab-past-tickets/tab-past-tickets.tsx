@@ -1,12 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { View, InteractionManager } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+
 import { LoadProgress, useToaster } from '@components'
-import { styles } from '../tab-past-tickets/tab-past-tickets.styles'
-import { Device } from '@utils'
-import { List } from '../list/list'
-import { FilterButtons } from '../filter-buttons/filter-buttons'
+import { styles } from './tab-past-tickets.styles'
+import { FilterButtons, List } from '../'
+
 import { useStores } from '@models'
 
 const ScreenID = 'TabPastTickets'
@@ -18,9 +17,9 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
-  const { getUserTickets, totalPastRecords, pastTickets, usedPastTickets, expiredPastTickets, filterFlag } = rootStore.UserTicketsStore
+  const { getUserTickets, totalPastRecords, pastTickets, usedPastTickets, expiredPastTickets, filterFlag, resetData, clearRequests } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(true)
-  const [ticketsdata, setTicketsData] = useState([])
+  const [ticketsData, setTicketsData] = useState([])
   const [filter, setFilter] = useState('pastTickets')
 
   /**
@@ -50,7 +49,7 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
         setIsLoading(false)
       })()
     })
-    return () => task.cancel()
+    return () => { task.cancel(); resetData(); clearRequests() }
   }, [])
 
   const showFilterData = (dataType) => {
@@ -59,12 +58,12 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
 
   return (
     <View style={styles.Container}>
-      <View style={styles.Filters}>
+      { pastTickets.length > 0 ? <View style={styles.Filters}>
         <FilterButtons
           filters={['Used', 'Expired']} toggleData={showFilterData}
         />
-      </View>
-      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={ticketsdata} tabName = 'past' fetchData={fetch} totalRecords={totalPastRecords} loadMore={filterFlag}/>}
+      </View> : null}
+      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={ticketsData} tabName = 'past' fetchData={fetch} totalRecords={totalPastRecords} loadMore={filterFlag} filterType={filter}/>}
     </View>
   )
 })

@@ -2,9 +2,7 @@ import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
-import { setAuthToken } from '../../services/account-api/utils'
 import { ChangePasswordResponse, AuthType } from '../../services/account-api/network/api-types'
-import { useStores } from '@models'
 
 const ChangePasswordStore = types
   .model('ChangePasswordStore', {
@@ -18,13 +16,13 @@ const ChangePasswordStore = types
     browserName: types.string,
     branchFingerprintId: types.string,
     screenSize: types.string, */
-    passwordStatus: types.number,
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
   })
   .volatile(() => ({
+    passwordStatus: 0,
     isLoading: false,
-    isStatusLoading: false,
+    isPasswordStatusLoading: true,
     ispasswordUpdated: false
   }))
   .actions((self) => {
@@ -40,18 +38,17 @@ const ChangePasswordStore = types
     }
     const getPasswordStatus = flow(function* (screenId: string) {
       try {
-        self.isStatusLoading = true
+        self.isPasswordStatusLoading = true
         const resData = yield Api.getChangePasswordStatus()
-        self.isStatusLoading = false
+        self.isPasswordStatusLoading = false
         self.passwordStatus = resData.msg.data.status
       } catch (error) {
-        self.isStatusLoading = false
+        self.isPasswordStatusLoading = false
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.changePasswordStatusFailed',
         })
-        // console.log('account-api-invokes.getCashierBalances.failed')
       }
     })
 
@@ -68,7 +65,7 @@ const ChangePasswordStore = types
         }
         const data = yield Api.changePassword(reqParams)
         self.isLoading = false
-        self.ispasswordUpdated = true
+        setIsPasswordUpdated(true)
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.SUCCESS,
@@ -105,9 +102,12 @@ const ChangePasswordStore = types
               error: 'accountApi.changePasswordFailed',
             })
         }
-        // console.log('account-api-invokes.getCashierBalances.failed')
       }
     })
+
+    const resetData = () => {
+      self.isPasswordStatusLoading = true
+    }
 
     const clearRequests = () => {
       self.snackbars.clear()
@@ -117,6 +117,6 @@ const ChangePasswordStore = types
       self.snackbars.delete(id)
     }
 
-    return { changePassword, getPasswordStatus, clearRequests, removeRequest, showDialog, hideDialog, setIsPasswordUpdated }
+    return { changePassword, getPasswordStatus, clearRequests, removeRequest, showDialog, hideDialog, setIsPasswordUpdated, resetData }
   })
 export default ChangePasswordStore

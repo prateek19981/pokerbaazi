@@ -1,14 +1,15 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Image, View } from 'react-native'
+import { Animated, View } from 'react-native'
 import debounce from 'lodash/debounce'
 
 import { PanGestureHandler, State, TapGestureHandler } from 'react-native-gesture-handler'
 import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
 import { colors } from '@theme'
-import { isNumber } from '@utils'
+import { isNumber, images } from '@utils'
+import { CustomImage } from '../custom-image/custom-image'
 
-const sliderThumb = require('./assets/thumb-slilder-gameplay.png')
+const sliderThumb = images['image_thumb_slilder_gameplay']
 
 export const RangeSlider = React.memo(
   forwardRef((props: RangeSliderProps, ref) => {
@@ -47,7 +48,7 @@ export const RangeSlider = React.memo(
 
     const _onValueChange = debounceDelay && !!onValueChange ? debounce(onValueChange, debounceDelay) : onValueChange
 
-    const _roundDigits = Math.floor(step) === step ? 0 : step.toString().split('.')[1].length
+    const _roundDigits = Math.floor(step) === step ? 0 : (step?.toString()?.split('.')[1]?.length || 1)
     if (sliderMin > sliderMax) {
       throw Error(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
     }
@@ -137,7 +138,7 @@ export const RangeSlider = React.memo(
                 getValueFromCoordinate(currentOffsetMin.current + (horizontal ? translationX : translationY)),
               )
             if (newValue !== currentValue.current) {
-              currentValue.current = _step.current * Math.round(newValue / _step.current)
+              currentValue.current = _step.current * (newValue / _step.current)
               _onValueChange &&
                 _onValueChange(
                   +(horizontal
@@ -299,6 +300,7 @@ export const RangeSlider = React.memo(
       if (!newValue && newValue !== 0) console.error('Value is required')
 
       if (!isGestureActive.current) {
+        currentValue.current = newValue
         const updatedValue = normalizeValue(newValue)
         if (horizontal) {
           currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
@@ -406,7 +408,7 @@ export const RangeSlider = React.memo(
           setMaxSliderMinOffset(animationRangeMinValue)
         } else {
           setMinSliderMaxOffset(maxAnimationValue.current)
-          const updatedValue = normalizeValue(value)
+          const updatedValue = normalizeValue(currentValue.current)
           if (horizontal) {
             currentOffsetMin.current = (updatedValue - _sliderMin.current) * pointToValueRatio.current
             animatedRangeMinX.setOffset(currentOffsetMin.current)
@@ -563,7 +565,7 @@ export const RangeSlider = React.memo(
             }}
           >
             {handleType === 'image' ? (
-              <Image
+              <CustomImage
                 source={(horizontal ? handleImageRangeMax : handleImageRangeMin) || handleImage}
                 style={{ height: handleSize * 2, width: handleSize * 2 }}
               />
@@ -608,7 +610,7 @@ export const RangeSlider = React.memo(
               }}
             >
               {handleType === 'image' ? (
-                <Image
+                <CustomImage
                   source={(horizontal ? handleImageRangeMax : handleImageRangeMin) || handleImage}
                   style={{ height: handleSize * 2, width: handleSize * 2 }}
                 />

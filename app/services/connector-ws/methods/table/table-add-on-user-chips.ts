@@ -6,19 +6,29 @@ function processAddOnChips(this: TableConnector, response: any) {
   const source = response.classObj
 
   if (session.USER_ID === this.parseInt(source.userId)) {
-    const addOnState: any = { }
+    const addOnShowState: any = { }
+    const addOnHideState: any = { }
 
     if (this.parseBool(source.addOn)) {
-      addOnState.addOnMessage = 'Add on successful!'
-      addOnState.gameAddOn = false
+      addOnShowState.addOnMessage = 'Add on successful!'
+      addOnShowState.gameAddOn = false
     } else {
-      addOnState.gameAddOn = true
-      addOnState.addOnMessage = 'Add on failed!'
+      addOnShowState.gameAddOn = true
+      addOnShowState.addOnMessage = 'Add on failed!'
     }
 
-    addOnState.timestamp = source.timestamp
+    addOnShowState.timestamp = null
+    addOnHideState.timestamp = null
 
-    this.fireAnimationEvent('table-add-on-status', addOnState)
+    this.fireAnimationEvent('table-add-on-status', addOnShowState)
+
+    // Show/Hide addOn button
+    if (addOnShowState.gameAddOn) {
+      this.fireAnimationEvent('table-add-on-action-show', addOnShowState)
+    } else {
+      this.fireAnimationEvent('table-add-on-action-hide', addOnHideState)
+    }
+
   }
 
   if (this.parseBool(source.addOn)) {
@@ -32,6 +42,7 @@ function processAddOnChips(this: TableConnector, response: any) {
 
     this.fireAnimationEvent('table-player-badge-balance', balanceDetails)
   }
+
 }
 
 async function addOnChips(this: TableConnector) {

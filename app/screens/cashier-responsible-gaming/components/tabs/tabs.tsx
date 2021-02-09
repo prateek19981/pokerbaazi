@@ -1,17 +1,18 @@
 import React, { useState } from 'react'
-import { TouchableOpacity, View, Image, Text } from 'react-native'
+import { TouchableOpacity, View, Text } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { useStores } from '@models'
 import { CardView, useToaster } from '../../../../components'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 import { URL } from '../../../static-screen-urls'
 import { DialogStateEnum } from '../../../../models/constants'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const Care = require('../../assets/care/Care.png')
+const Care = images['image_care']
 
 const ScreenID = 'ResponsibleGamingTabs'
 
@@ -127,14 +128,12 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
         })}
       </CardView>
       <View style={styles.UpperInnerContainer}>
-        <View style={styles.RowCenter}>
+        <TouchableOpacity onPress={() => openTabInfoModal(route)} style={styles.RowCenter}>
           <Text style={styles.HaederText}>{getTabContentTitle(route)}</Text>
-          <TouchableOpacity onPress={() => openTabInfoModal(route)}>
-            <Icon name={'info-icon-big'} size={14} color={colors.palette.grey90} />
-          </TouchableOpacity>
-        </View>
+          <Icon name={'info-icon-big'} size={14} color={colors.palette.grey90} />
+        </TouchableOpacity>
         <TouchableOpacity onPress={goToBaaziCare} style={styles.RowCenter}>
-          <Image source={Care} />
+          <CustomImage style={styles.CareImage} source={Care} />
           <Text style={[styles.HaederText, styles.BazeCareText]}>Baazi Care</Text>
           <Icon name={'ios-arrow-forward'} size={10} color={colors.palette.blue67} />
         </TouchableOpacity>

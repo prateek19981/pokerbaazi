@@ -1,11 +1,12 @@
 import * as React from 'react'
 import { forwardRef, memo, useEffect, useCallback, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Image, TextInput } from 'react-native'
+import { Animated, ImageStyle, TextInput } from 'react-native'
 import { BlockWinnerProps, BlockWinnerRef } from './block-winner.props'
 import { styles } from './block-winner.styles'
-import { Device, hash } from '@utils'
-import AnimatedMath from 'react-native-animated-math'
-import images from './block-winner.images'
+import { Device, hash, sin } from '@utils'
+import assets from './block-winner.assets'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
+import FastImage from 'react-native-fast-image'
 
 const DEFAULT_PARTICLE_COUNT = 10
 
@@ -34,6 +35,7 @@ function createAnimatedComponentFrowardingRef<P, S>(Component: React.ComponentCl
 }
 
 const AnimatedTextInput = createAnimatedComponentFrowardingRef(TextInput)
+const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
 const useRequestAnimationFrames = () => {
   const requests = useRef({}).current
@@ -126,7 +128,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
   const particles = useMemo(() => {
     const result = []
     for (let i = 0; i < particleCount; i++) {
-      const particleImage = images.stars[Math.floor(Math.random() * images.stars.length)]
+      const particleImage = assets.stars[Math.floor(Math.random() * assets.stars.length)]
       const particleDelay = Math.random() * duration.WINNER_PARTICLES * 0.75
       const particleInterval = random(duration.WINNER_PARTICLES * 0.25, duration.WINNER_PARTICLES)
       const particleAngle = (Math.PI * 2 * (i + 1)) / particleCount // + Math.random() * Math.PI / 16 - Math.PI / 8
@@ -188,7 +190,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           particleMaxRadius,
       )
 
-      result.push(<Animated.Image key={key} style={[styles.Particle, animatedStyles]} source={particleImage} />)
+      result.push(<AnimatedCustomImage key={key} style={[styles.Particle as unknown, animatedStyles]} source={particleImage} />)
     }
     return result
   }, [particleCount, timeline, point.x, point.y, fadeInParticles])
@@ -201,7 +203,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
     //   extrapolate: 'clamp',
     // }))
 
-    const animatedValue = AnimatedMath.sin(
+    const animatedValue = sin(
       timeline.interpolate({
         inputRange: [duration.WINNER_START, duration.WINNER_SHOW],
         outputRange: [0, Math.PI / 2],
@@ -233,21 +235,21 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           ]}
         >
           {/* <Image */}
-          {/*  source={images.winnerBottomGlow} */}
+          {/*  source={assets.winnerBottomGlow} */}
           {/*  style={styles.WinnerImage} */}
           {/*  resizeMode={'contain'} */}
           {/* /> */}
           {/* <Image */}
-          {/*  source={images.winnerMidGlow} */}
+          {/*  source={assets.winnerMidGlow} */}
           {/*  style={styles.WinnerImage} */}
           {/*  resizeMode={'contain'} */}
           {/* /> */}
-          <Image source={images.winnerTopGlow} style={styles.WinnerImage} resizeMode={'contain'} />
+          <CustomImage source={assets.winnerTopGlow} style={styles.WinnerImage} resizeMode={'contain'} />
         </Animated.View>
-        <Animated.Image
-          source={images.streaksBottom}
+        <AnimatedCustomImage
+          source={assets.streaksBottom}
           style={[
-            styles.WinnerImageAnim,
+            styles.WinnerImageAnim as unknown,
             {
               opacity: fadeIn,
               transform: [
@@ -260,10 +262,10 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           ]}
           resizeMode={'contain'}
         />
-        <Animated.Image
-          source={images.streaksTop}
+        <AnimatedCustomImage
+          source={assets.streaksTop}
           style={[
-            styles.WinnerImageAnim,
+            styles.WinnerImageAnim as unknown,
             {
               opacity: fadeIn,
               transform: [
@@ -290,7 +292,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
         underlineColorAndroid={null}
         style={[
           styles.Container,
-          styles.AmountText, // @ts-ignore
+          styles.AmountText,
           {
             opacity: fadeIn,
             transform: [
@@ -299,7 +301,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
               // { scale: scale },
               ...textAnimatedStyles,
             ],
-          },
+          } as unknown,
         ]}
       />
     </>

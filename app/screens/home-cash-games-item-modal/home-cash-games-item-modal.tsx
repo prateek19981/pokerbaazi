@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useCallback } from 'react'
 import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { Header } from 'react-native-elements'
@@ -12,7 +12,7 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './home-cash-games-item-modal.styles'
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import Presets from './home-cash-games-item-modal.presets'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, Device } from '@utils'
 
 import BlindsIcon from './assets/blinds-icon.svg'
 import PlayerLogo from './assets/player-logo-icon.svg'
@@ -21,12 +21,15 @@ import Rit from './assets/rit-icon.svg'
 import Straddle from './assets/straddle-icon.svg'
 
 import { colors, Icon } from '@theme'
+import { translate } from '../../i18n'
 
 const arrFilters = [
   { title: 'Heads Up', key: 'headsUp' },
   { title: 'Run it twice', key: 'runItTwice' },
   { title: 'Hide full tables', key: 'hideFullTables' }
 ]
+
+const ITEM_HEIGHT = 65
 
 enum lobbyId {
   cashGames = 1,
@@ -61,6 +64,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const handleOnScroll = (event) => {}
 
+  const gameTitle = gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''
+
   const navigateToTableNavigator = (item) => {
     // Go back to HomeCashGames to close model/popup.
     // Otherwise it's it will display over the game table!
@@ -80,7 +85,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             gameType: item.gameType,
             lobbyId: lobbyId.cashGames,
             serverUrl: item.serverUrl,
-            gameId
+            gameId,
+            gameTitle
           }],
 
           // Need to disable navigation animation so that
@@ -151,6 +157,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     </View>
   )
 
+  const getItemLayout = useCallback((data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }, [ITEM_HEIGHT])
+
   const _renderListItem = ({ item }) => {
     const averageStackValue = item.averageStack
     const currentPlayersCount = item.currentPlayersCount
@@ -166,8 +176,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             navigateToTableNavigator(item)
           } else {
             Alert.alert(
+              'Maximum Tables Opened',
               'You are only allowed to open 3 tables at a time',
-              null,
               [
                 { text: 'Go to my tables', onPress: () => { navigateToTableNavigator(item) } },
                 { text: 'Continue', onPress: () => { } }
@@ -224,7 +234,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View>
             <FlatList
               ref={scrollViewRef}
-              contentContainerStyle={styles.FlatListContentContainer}
+              contentContainerStyle={[styles.FlatListContentContainer, !itemTables.length && styles.FlatListContainerHeight]}
               style={styles.FlatListStyle}
               onScroll={handleOnScroll}
               data={itemTables}
@@ -237,6 +247,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               ListFooterComponent={() => <View style={styles.FooterContainter} />}
               keyExtractor={item => item.id.toString()}
               extraData={item}
+              getItemLayout={getItemLayout}
               ListEmptyComponent={
                 <View style={styles.EmptyList}>
                   <Text style={styles.TextCaption}>There are no tables</Text>
@@ -330,6 +341,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         rightComponent={getRightComponent()}
         containerStyle={{
           backgroundColor: colors.palette.blue04,
+          paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+          height: Device.isAndroid ? (50 + Device.insetTop) : 60,
         }}
       />
       <View style={styles.ContentContainer}>

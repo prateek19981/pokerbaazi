@@ -12,6 +12,9 @@ import { MainCard, TinyCard } from './components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import CardsData from './components/main-card/main-card-data.json'
+import { config } from '@config'
+import * as Haptics from 'expo-haptics'
+import { GameListType } from '../../models/constants'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -79,10 +82,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       ]
 
       const switchTo = (preset) => {
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':
-              navigation.navigate('HomeCashGames')
+              navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
               break
             case 'tournaments':
               navigation.navigate('HomeTourney')
@@ -122,6 +126,20 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     ({ data, animatedIndex }) => <Pagination animatedIndex={animatedIndex} total={data.length} />,
     [],
   )
+
+  // const openTestTables = useCallback(async () => {
+  //   const tableGroups = await store.HomeCashGamesGroups.fetch('cashGame')
+  //   if (tableGroups?.length) {
+  //     tableGroups.sort()
+  //     const { gameId, gameType, coinType, bigBlind } = tableGroups[0]
+  //     const tables = await store.HomeCashGamesTables.getCashGameTableList(gameId, 1, coinType, bigBlind)
+  //     // tables.sort((t1, t2) => t2.currentPlayersCount - t1.currentPlayersCount)
+  //     InteractionManager.runAfterInteractions(() => {
+  //       const tablesToOpen = tables.slice(0, 3).map(table => ({ ...table, gameId, lobbyId: 1 }))
+  //       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: tablesToOpen } })
+  //     })
+  //   }
+  // }, [])
 
   const openGameTables = useCallback(() => {
     // console.log(Date.now(), 'Navigating to PokerTableMain')
@@ -198,6 +216,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
+      {/* {renderTestTables()} */}
       {renderGoToPoker()}
     </View>
   )

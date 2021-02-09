@@ -1,12 +1,14 @@
 import * as React from 'react'
-import { Image, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './lobby-ofc-list-item.styles'
 import Presets from './lobby-ofc-list-item.presets'
 import { CardView } from '../../../../components'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { images } from '@utils'
 
-const blindsIcon = require('./assets/cash-games-blinds-icon.png')
-const playersIcon = require('./assets/cash-games-players-icon.png')
-const buyInIcon = require('./assets/cash-games-buy-in-icon.png')
+const blindsIcon = images['image_cash_games_blinds_icon']
+const playersIcon = images['image_cash_games_players_icon']
+const buyInIcon = images['image_cash_games_buy_in_icon']
 
 export interface LobbyOfcListItemProps {
   item?: any
@@ -23,7 +25,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
         <CardView isTouchable={true} onPress={() => console.warn('on Ofc Tap')}>
           <View style={styles.ContentContainer}>
             <View style={styles.Content}>
-              <Image
+              <CustomImage
                 style={styles.ContentIcon}
                 source={blindsIcon}
               />
@@ -33,7 +35,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
               <Text style={styles.ContentText}>Points</Text>
             </View>
             <View style={styles.Content}>
-              <Image
+              <CustomImage
                 style={styles.ContentIcon}
                 source={playersIcon}
               />
@@ -43,7 +45,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
               <Text style={styles.ContentText}>Playing</Text>
             </View>
             <View style={styles.BottomContent}>
-              <Image
+              <CustomImage
                 style={styles.ContentIcon}
                 source={buyInIcon}
               />

@@ -9,11 +9,12 @@
 // It's easier just to leave it here.
 import * as React from 'react'
 import App from './app/app'
-import { config } from '@config'
+import { Device } from '@utils'
+// import { config } from '@config'
 
 let RootComponent = App
 
-if (['staging', 'release'].includes(config.MODE)) {
+if (!Device.isDebug) {
   const codePush = require('react-native-code-push')
   RootComponent = codePush({
     checkFrequency: codePush.CheckFrequency.MANUAL,

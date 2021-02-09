@@ -1,10 +1,11 @@
-import React, { forwardRef, useMemo, useRef, useCallback, useImperativeHandle, useEffect } from 'react'
-import { Animated, Image, Easing, View } from 'react-native'
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
+import { Animated, Easing, View } from 'react-native'
 
-import { isNumber, Device } from '@utils'
+import { isNumber } from '@utils'
 import { IconCardProps } from './icon-card.props'
 import { styles } from './icon-card.styles'
 import { cardBack, cardDecks } from './assets/index'
+import { CustomImage } from '../custom-image/custom-image'
 
 const getIcon = (deck: string, type: string, card: string) => {
   const isTabDeck = deck === 'tab'
@@ -80,10 +81,8 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
         deckTypeRef.current = deckType
       }
 
-      const key = Device.isIOS ? 'source' : 'src'
-      const source = Image.resolveAssetSource(getIcon(deck, deckTypeRef.current, icon))
-
-      imageRef.current.setNativeProps({ [key]: [source] })
+      const source = getIcon(deck, deckTypeRef.current, icon)
+      imageRef.current.setNativeProps({ source: source })
     }
   }).current
 
@@ -110,12 +109,10 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
 
   return (
     <>
-      <Tag {...props} ref = {imageContainerRef} style={[styles.Container, style]}>
-        {Icon ? <Image ref={imageRef} style={styles.Image} source={Icon} /> : null}
+      <Tag {...props} ref={imageContainerRef} style={[styles.Container, style]}>
+        {Icon ? <CustomImage ref={imageRef} style={styles.Image} source={Icon} /> : null}
       </Tag>
-      {supportHighlight ? (
-        <Animated.View style={[styles.Container, style, styles.Highlight, metadata.highlight]} />
-      ) : null}
+      {supportHighlight ? (<Animated.View style={[styles.Container, style, styles.Highlight, metadata.highlight]} />) : null}
       {supportDim ? <Animated.View style={[styles.Container, style, styles.Dim, metadata.dim]} /> : null}
     </>
   )

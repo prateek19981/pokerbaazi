@@ -125,22 +125,23 @@ export const styles = StyleSheet.create({
     paddingVertical: 0,
   },
   TableView: {
-    height: 304,
     width: 180,
+    height: 300,
     marginBottom: 8,
     marginTop: 5,
     justifyContent: 'center',
     alignItems: 'center',
   },
   ThemeImage: {
-    height: '100%',
+    width: 180,
+    height: 300,
   },
-  CardBackPreviewImage: {
-    resizeMode: 'contain',
-    width: 45,
-    height: 56,
-    marginBottom: 3
-  },
+  // CardBackPreviewImage: {
+  //   resizeMode: 'contain',
+  //   width: 45,
+  //   height: 56,
+  //   // marginBottom: 3
+  // },
   CardPreviewImage: {
     resizeMode: 'cover',
     width: 45,
@@ -163,11 +164,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   },
   Themes: {
+    marginTop: 8,
     marginHorizontal: 10,
     borderRadius: 2,
-    width: 65,
+    width: 49,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    overflow: 'hidden',
   },
   ThemeBorderBlue: {
     borderWidth: 1.5,
@@ -182,16 +185,20 @@ export const styles = StyleSheet.create({
     marginTop: 8,
     alignItems: 'center',
   },
-  ThemesItems: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    // backgroundColor: colors.palette.black,
-    paddingHorizontal: 9,
-  },
+  // ThemesItems: {
+  //   alignItems: 'center',
+  //   justifyContent: 'center',
+  //   // backgroundColor: colors.palette.black,
+  //   paddingHorizontal: 9,
+  // },
   ThemesLabel: {
+    width: '100%',
     fontFamily: fonts.regular,
     fontSize: 10,
     color: colors.palette.white,
+    textAlign: 'center',
+    paddingVertical: 3,
+    backgroundColor: colors.palette.black,
   },
   ThemesSmallImageContainer: {
     // backgroundColor: colors.palette.black38,
@@ -280,18 +287,24 @@ export const styles = StyleSheet.create({
   },
 
   SmallTableImg: {
+    width: 45,
     height: 75,
-    width: '100%',
     resizeMode: 'contain',
   },
 
-  TabComponentContainer: { alignItems: 'center' },
+  SmallCardImg: {
+    // width: 45,
+    height: 50,
+    resizeMode: 'contain',
+  },
+
+  TabComponentContainer: {
+    alignItems: 'center'
+  },
+
   TabComponent: {
     flexDirection: 'row',
     display: 'none'
   },
 
-  H65: {
-    height: 65
-  }
 })

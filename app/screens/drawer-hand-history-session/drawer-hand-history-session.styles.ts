@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -135,6 +135,16 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center'
   } as ViewStyle,
+
+  Cash: {
+    height: 16,
+    width: 16
+  } as ImageStyle,
+
+  Coin: {
+    height: 16,
+    width: 16
+  } as ImageStyle,
 
   RightAlign: { alignSelf: 'flex-end' } as ViewStyle,
 

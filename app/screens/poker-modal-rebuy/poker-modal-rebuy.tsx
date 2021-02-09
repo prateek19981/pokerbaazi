@@ -1,6 +1,5 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import { useStores } from '@models'
-import { ActivityIndicator, Alert, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { AnimatedCircularProgress } from "react-native-circular-progress"
 import { SwipeModal } from '@components'
 import { styles } from './poker-modal-rebuy.styles'
@@ -9,18 +8,16 @@ import { convertNumberToCommasKLC } from '@utils'
 
 interface PokerModalRebuyProps {
   table: any
-  state: any
 }
 
 export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref) => {
-  const { table, state } = props
-
-  const store = useStores()
+  const { table } = props
 
   const reBuyRef = useRef(null)
   const balanceInputRef = useRef<TextInput>(null)
   const reBuyAmountRef = useRef<TextInput>(null)
-  const loadingRef = useRef<View>(null)
+  // const loaderContainerRef = useRef<View>(null)
+  // const loaderRef = useRef<ActivityIndicator>(null)
   const mainContentRef = useRef<View>(null)
   const countDownRef = useRef<TextInput>(null)
   const circularProgressRef = useRef<AnimatedCircularProgress>(null)
@@ -52,32 +49,35 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     setCountDown(0)
     countDownRef.current.setNativeProps({ text: '' })
     timerRef.current && clearInterval(timerRef.current)
+    timerRef.current = null
   }).current
 
   const hide = () => {
     resetTimer()
     reBuyRef.current.hide()
-    state.setState({ showRebuy: false })
   }
 
   const cancelRebuy = async () => {
     if (isAutoRebuy.current) {
       isAutoRebuy.current = false
-      await table.autoReBuyChips(false, false, true)
+      await table.c.autoReBuyUserChips(false, false, true)
     }
     hide()
   }
 
   const setData = (data) => {
-    loadingRef.current.setNativeProps({ display: 'none' })
+    // loaderContainerRef.current.setNativeProps({ display: 'none' })
+    // loaderRef.current.setNativeProps({ animating: false })
     reBuyData.time = data.time
     let count = data.time
 
     if (count) {
-      timerContainerRef.current.setNativeProps({ display: 'flex' })
-      timerRef.current = setInterval(() => {
-        if (count > 0) { setCountDown(count--) } else { hide() }
-      }, 1000)
+      if (!timerRef.current) {
+        timerRef.current = setInterval(() => {
+          if (count > 0) { setCountDown(count--) } else { hide() }
+        }, 1000)
+        timerContainerRef.current.setNativeProps({ display: 'flex' })
+      }
     } else {
       timerContainerRef.current.setNativeProps({ display: 'none' })
     }
@@ -112,7 +112,8 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   }
 
   const show = (data) => {
-    loadingRef.current.setNativeProps({ display: 'flex' })
+    // loaderContainerRef.current.setNativeProps({ display: 'flex' })
+    // loaderRef.current.setNativeProps({ animating: true })
 
     if (data.isReBuyAllowed) {
       setData(data)
@@ -127,13 +128,13 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     if (isAutoRebuy.current) {
 
       if (isDoubleReBuy) {
-        await table.autoReBuyChips(false, true, false)
+        await table.c.autoReBuyUserChips(false, true, false)
       } else {
-        await table.autoReBuyChips(true, false, false)
+        await table.c.autoReBuyUserChips(true, false, false)
       }
 
     } else {
-      await table.reBuyChips()
+      await table.c.reBuyChips()
     }
 
     isAutoRebuy.current = false
@@ -151,18 +152,14 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   return (
     <SwipeModal
       ref={reBuyRef}
-      onBackdropPress={async () => {
-        await cancelRebuy()
-      }}
-      onModalHide={async () => {
-        await cancelRebuy()
-      }}
+      onBackdropPress={async () => { await cancelRebuy() }}
+      onModalHide={async () => { await cancelRebuy() }}
       showHeader={false}
       containerStyle={styles.Modal}
     >
-      <View ref={loadingRef} style={styles.LoaderContainer}>
-        <ActivityIndicator size={'large'}/>
-      </View>
+      {/* <View ref={loaderContainerRef} style={styles.LoaderContainer}> */}
+      {/*  <ActivityIndicator ref={loaderRef} size={'large'} animating={false}/> */}
+      {/* </View> */}
 
       <View ref={mainContentRef} style={styles.Container}>
 

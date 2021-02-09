@@ -3,6 +3,9 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { CardStore, NetBankingStore, UPIStore, card, Wallets } from './payment-method-store'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../constants'
+import { paymentStatusInfo as defaultPaymentStatusInfo } from './payment-store-data'
+import { boolean } from 'mobx-state-tree/dist/types/primitives'
+import { debounce } from 'rxjs/operators'
 
 const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   amount: types.string,
@@ -12,7 +15,7 @@ const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   txnid: types.string,
   updatedDate: types.string,
   tickets: types.array(types.string),
-  rcb: types.array(types.string)
+  rcb: types.maybeNull(types.string)
 })
 
 export enum PaymentModes {
@@ -54,6 +57,7 @@ const PaymentStore = types
     selectedPaymentMethodId: types.string,
     amount: types.number,
     appliedDepositCode: types.maybeNull(types.string),
+    minDepositForApplyiedCode: types.number,
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
     newCard: card,
@@ -69,9 +73,10 @@ const PaymentStore = types
     isNewCardAdded: false,
     selectedNetBankingOption: { value: '', label: '' },
     paymentParameters: { surl: '', furl: '', txnid: '' },
-    isGettingPaymentStatus: false,
+    isGettingPaymentStatus: true,
     isNewUpiAdded: false,
-    selectedWallet: ''
+    selectedWallet: '',
+    paymentStatusRetryCount: 0
   }))
   .actions((self) => {
 
@@ -87,8 +92,15 @@ const PaymentStore = types
       self.amount = amount
     }
 
+    const updateMinDepositForApplyiedCode = (minDeposit) => {
+      self.minDepositForApplyiedCode = minDeposit
+    }
+
     const updateAppliedDepositCode = (DepositCode) => {
       self.appliedDepositCode = DepositCode
+      if (!DepositCode) {
+        updateMinDepositForApplyiedCode(0)
+      }
     }
 
     const updateSelectedPaymentMode = (selectedPaymentMode) => {
@@ -181,7 +193,6 @@ const PaymentStore = types
         case 422011: return 'accountApi.addCashWeeklyCountLimitExceeded'
         case 422012: return 'accountApi.addCashMonthlyTransactionLimitExceeded'
         case 422013: return 'accountApi.addCashMonthlyCountLimitExceeded'
-        case 422028: return 'accountApi.addCashMinimumDepositValidation'
         case 422029: return 'accountApi.addCashInvalidOfferCode'
         default: return 'accountApi.validateDepositAmountFailed'
       }
@@ -220,8 +231,21 @@ const PaymentStore = types
       } catch (error) {
         updateIsDepositValid(false)
         self.isValidateDepositAmountLoading = false
-        const errorMeesage = getErrorMessage(error.code)
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: errorMeesage })
+        if (error.code === 422028) {
+          const amount = error.message.split(':')[1]
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.addCashMinimumDepositValidation'
+          }).setDynamicValues({ 'AMOUNT': amount || 25 })
+        } else {
+          const errorMeesage = getErrorMessage(error.code)
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: errorMeesage
+          })
+        }
       }
     })
 
@@ -238,8 +262,7 @@ const PaymentStore = types
         'amount': self.amount,
         'code': self.appliedDepositCode,
         'gateway_code': self.selectedPaymentMode,
-        'payment_method': self.selectedPaymentMethod,
-        'save_payment_details': true,
+        'payment_method': self.selectedPaymentMethod
       }
       switch (self.selectedPaymentMethod) {
         case 'card': {
@@ -250,6 +273,7 @@ const PaymentStore = types
             paymentMethodPayloads['expiry_month'] = expiryMonth
             paymentMethodPayloads['expiry_year'] = expiryYear
             paymentMethodPayloads['cvv'] = self.selectedCardCvv
+            paymentMethodPayloads['save_payment_details'] = true
           } else {
             paymentMethodPayloads['payment_option_id'] = self.selectedPaymentMethodId
             paymentMethodPayloads['cvv'] = self.selectedCardCvv
@@ -298,17 +322,21 @@ const PaymentStore = types
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidCardDetails' })
         } else if (error.code === 422041) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidVPA' })
+        } else if (error.code === 422062) {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.failedToSavePaymentDetails' })
         } else {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.depositCashFailed' })
         }
       }
     })
 
-    const getPaymentStatus = flow(function* (screenId: string) {
+    const getPaymentStatus = flow(function* (screenId: string, retryCount = 1) {
       try {
+        self.paymentStatusRetryCount += 1
         self.isGettingPaymentStatus = true
         const payload = [{ key: 'txn_id', value: self.paymentParameters.txnid }]
         const result = yield Api.getPaymentStatus(payload)
+        result.msg.rcb = result.msg.rcb + ""
         self.paymentStatusInfo = result.msg
         self.isGettingPaymentStatus = false
       } catch (error) {
@@ -323,6 +351,29 @@ const PaymentStore = types
 
     const removeRequest = (id: string) => {
       self.snackbars.delete(id)
+    }
+
+    const setError = (screenId: string, error: string, dynamicValues = {}) => {
+      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error }).setDynamicValues(dynamicValues)
+    }
+
+    const updateMessage = (data) => {
+      return data
+    }
+
+    const fetchPaymentStatus = flow(function* (screenId: string) {
+      self.paymentStatusRetryCount = 0
+      self.isGettingPaymentStatus = true
+      yield getPaymentStatus(screenId)
+    })
+
+    const setPaymentStatusLoader = (status: boolean) => {
+      self.isGettingPaymentStatus = status
+    }
+
+    const preFetchPaymentStatus = () => {
+      self.paymentStatusInfo.paymentStatus = ''
+      self.isGettingPaymentStatus = true
     }
 
     return {
@@ -351,7 +402,13 @@ const PaymentStore = types
       addNewUpi,
       updateNewUpiStatus,
       showInvalidCvvSnackbar,
-      updateSelectedWallet
+      updateSelectedWallet,
+      setError,
+      updateMinDepositForApplyiedCode,
+      updateMessage,
+      fetchPaymentStatus,
+      setPaymentStatusLoader,
+      preFetchPaymentStatus
     }
   })
 

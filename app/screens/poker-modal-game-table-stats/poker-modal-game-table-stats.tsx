@@ -1,14 +1,20 @@
-import React, { FunctionComponent as Component, useEffect, useRef } from 'react'
+import React, { FunctionComponent as Component, useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { PokerModalGameTableStatsComponent } from './poker-modal-game-table-stats-component'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 export const PokerModalGameTableStats: Component = observer(() => {
   const store = useStores()
   const table = store.PokerTables.activeTable
   const isVisible = store.PokerTables.showGameStats.isVisible
-  const { userSeated, gameAntiBankingTime, gameStats, userProfitLossList } = table || {}
 
+  const [list, setList] = useState({ userProfitLossList: [], gameStats: {} })
+
+  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
+  const gameState = useGameState(tableIndex)
+
+  const { userSeated, gameAntiBankingTime } = gameState.state || { }
   const gameStatsModalRef = useRef(null)
 
   useEffect(() => {
@@ -16,10 +22,13 @@ export const PokerModalGameTableStats: Component = observer(() => {
       if (table && table.connected && isVisible) {
         gameStatsModalRef.current && gameStatsModalRef.current.show()
         gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader(true)
-        await table.getProfitLossDetails()
-        if (table.userSeated) {
-          await table.getUserStatistics()
+        const userProfitLossList = await table.c.getProfitLossDetails()
+        let gameStatsData = { gameStats: {} }
+        if (userSeated) {
+          gameStatsData = await table.c.getUserStatistics()
         }
+
+        setList({ userProfitLossList, gameStats: gameStatsData?.gameStats ?? {} })
 
         gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader(false)
       } else {
@@ -32,8 +41,8 @@ export const PokerModalGameTableStats: Component = observer(() => {
     <PokerModalGameTableStatsComponent
       ref={gameStatsModalRef}
       username={store.AuthDetails.userNickname}
-      userStats={gameStats}
-      profitLossData={userProfitLossList}
+      userStats={list.gameStats}
+      profitLossData={list.userProfitLossList}
       isSeated={userSeated}
       time={gameAntiBankingTime}
     />

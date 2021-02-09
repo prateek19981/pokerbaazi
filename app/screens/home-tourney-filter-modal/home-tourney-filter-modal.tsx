@@ -5,7 +5,6 @@ import { CheckBox, Header } from 'react-native-elements'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
-// import toLower from 'lodash/toLower'
 import { RangeSlider } from '../../components/range-slider/range-slider'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -328,6 +327,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
           rightComponent={getRightComponent()}
           containerStyle={{
             backgroundColor: colors.palette.blue04,
+            paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+            height: Device.isAndroid ? (50 + Device.insetTop) : 60,
           }}
         />
         <View style={styles.FilterCategory}>

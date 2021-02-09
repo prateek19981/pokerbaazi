@@ -23,12 +23,13 @@ import {
 } from 'react-native-reanimated'
 
 export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props => {
-  const { navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props
+  const { state, descriptors, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props
   const store = useStores()
 
   const tabsRef = useRef(null)
-  const tableTabTimers = store.PokerTables.openTables.map(table => table.tableTabTimer)
-  const tableTabCards = store.PokerTables.openTables.map(table => table.tableTabCards)
+
+  const tableTabTimers = store.PokerTables.openTables.map((table, index) => table.userTabTimer)
+  const tableTabCards = store.PokerTables.openTables.map((table, index) => table.userCards)
   const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
 
   const screensCount = useRef({ current: 0, prev: 0 }).current
@@ -75,7 +76,7 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props
 
   useEffect(() => {
     tableTabCards.forEach((cards, index) => {
-      if (cards) {
+      if (cards?.length) {
         tabsRef.current.showCards(index, cards, 75)
       } else {
         tabsRef.current.hideCards(index, 75)

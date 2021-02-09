@@ -3,49 +3,60 @@ import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { PokerModalTopupComponent } from './poker-modal-topup-component'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 const PokerModalTopupInternal: Component = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
 
   const table = store.PokerTables.activeTable
-  const { gameBigBlind, gameSmallBlind, gameTitle, isTopUpAllowed, topUpAvailabilityMessage } = table || { }
   const isVisible = store.PokerTables.showTopup.isVisible
+
+  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
+  const gameState = useGameState(tableIndex)
+  const { gameBigBlind, gameSmallBlind, gameId, userSeatId } = gameState.state || { }
 
   const topUpModalRef = useRef(null)
   const sliderContent = useRef<string>('0')
   const sliderRef = useRef(null)
 
   const updateModalUI = useCallback((data) => {
-    if (data) {
-      const { isTopUpAllowed, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, topUpMessageStatus } = data
-      const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
-      const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
-      if (userStake || userStake === 0) topUpModalRef.current.setBalance(userStake)
-      topUpModalRef.current.setTopUpAvailabilityMessage(topUpAvailabilityMessage)
-      topUpModalRef.current.setTopUpMessageStatus(topUpMessageStatus)
-      gameMinBuyIn && topUpModalRef.current.setMinBuyInRef(roundedMinBuyIn)
-      gameMaxBuyIn && topUpModalRef.current.setMaxBuyInRef(roundedMaxBuyIn)
-      gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
-      topUpModalRef.current.setTopUpLoad(isTopUpAllowed)
+    const { isTopUpAllowed, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, topUpMessageStatus } = data
 
-      if (isTopUpAllowed && gameMaxBuyIn) {
-        sliderContent.current = `${roundedMaxBuyIn}`
-        topUpModalRef.current.setTopUpInput(roundedMaxBuyIn)
-        topUpModalRef.current.setSliderContent(roundedMaxBuyIn)
-      }
+    const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
+    const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
 
-      topUpModalRef.current.setIsLoading(false)
+    if (userStake || userStake === 0) {
+      topUpModalRef.current.setBalance(userStake)
     }
+
+    topUpModalRef.current.setTopUpAvailabilityMessage(topUpAvailabilityMessage)
+    topUpModalRef.current.setTopUpMessageStatus(topUpMessageStatus)
+
+    gameMinBuyIn && topUpModalRef.current.setMinBuyInRef(roundedMinBuyIn)
+    gameMaxBuyIn && topUpModalRef.current.setMaxBuyInRef(roundedMaxBuyIn)
+    gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
+
+    topUpModalRef.current.setTopUpLoad(isTopUpAllowed)
+
+    if (isTopUpAllowed && gameMaxBuyIn) {
+      sliderContent.current = `${roundedMaxBuyIn}`
+      topUpModalRef.current.setTopUpInput(roundedMaxBuyIn)
+      topUpModalRef.current.setSliderContent(roundedMaxBuyIn)
+    }
+
+    topUpModalRef.current.setIsLoading(false)
   }, [])
 
   const overrideTopUp = useCallback(async () => {
-    await table.getUserTopUpAvailability(table.userSeatId, 1)
+    const data = await table.c.getUserTopUpAvailability(gameState.state.userSeatId, 1)
+    updateModalUI(data)
   }, [table])
 
   const onPressTopUp = useCallback(
     async topUpAmount => {
-      await table.topUpUserChips(topUpAmount)
+      gameState.setState(tableIndex, { isTopUpSuccess: false, isTopUpPending: true })
+      await table.c.topUpUserChips(topUpAmount)
       store.PokerTables.setShowTopup(false)
     },
     [table, isVisible],
@@ -56,16 +67,13 @@ const PokerModalTopupInternal: Component = observer(() => {
       if (isVisible && table) {
         topUpModalRef.current.show()
         topUpModalRef.current.setIsLoading(true)
-        await table.getUserTopUpAvailability(table.userSeatId, 0)
+        const data = await table.c.getUserTopUpAvailability(userSeatId, 0)
+        updateModalUI(data)
       } else {
         topUpModalRef.current.hide()
       }
     })()
   }, [table, isVisible])
-
-  useEffect(() => {
-    updateModalUI(table)
-  }, [isTopUpAllowed, topUpAvailabilityMessage])
 
   return (
     <PokerModalTopupComponent
@@ -74,7 +82,8 @@ const PokerModalTopupInternal: Component = observer(() => {
       onPressTopUp={onPressTopUp}
       gameBigBlind={gameBigBlind}
       gameSmallBlind={gameSmallBlind}
-      gameTitle={gameTitle} />
+      gameId={gameId}
+    />
   )
 })
 

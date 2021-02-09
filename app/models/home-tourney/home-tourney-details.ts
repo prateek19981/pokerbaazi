@@ -22,7 +22,7 @@ const initialState = {
   regButtonType: 0,
   satelliteTourneyCount: 0,
   isRegistered: false,
-  tourneyStartTime: Date.now(),
+  tourneyStartTime: null,
   isUserRegistered: false,
   lateRegEndLevel: 0,
   rebuyInCount: 0,
@@ -126,7 +126,9 @@ export const HomeTourneyDetailsModel = types
           const tableInfo = yield self.env.tourneyConnector.spectateTable(table.tableId, 2)
           const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
 
-          if (maxPlayers && maxPlayers <= 8) {
+          if (!maxPlayers) {
+            console.warn('Can not open empty table!')
+          } else if (maxPlayers <= 8) {
             return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
           } else {
             console.warn('Current app does not support 9-player tables!')

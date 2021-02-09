@@ -97,6 +97,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  CashImage: {
+    height: 16,
+    width: 16,
+  } as ViewStyle,
+
   IconTextLeftMargin: {
     marginLeft: 4
   } as ViewStyle,

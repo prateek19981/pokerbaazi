@@ -2,24 +2,22 @@ import React from 'react'
 import { observer } from 'mobx-react-lite'
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-// import { useStores } from "../../models"
+
 import { colors, Icon } from '@theme'
 import { styles } from '../lobby-more/lobby-more.styles'
 import { CardView, ScreenHeader } from '@components'
-import { useStores } from '@models'
-import { NavigationActions } from 'react-navigation'
 import { URL } from '../static-screen-urls'
 
-// import navigate = NavigationActions.navigate
+import { useStores } from '@models'
 
 export interface LobbyMore {}
 
-export const LobbyMore: React.FunctionComponent<LobbyMore> = () => {
+export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
-  const store = useStores()
-  const authDetails = store.AuthDetails
+  const rootStore = useStores()
+  const authDetails = rootStore.AuthDetails
   // Pull in navigation via hook
 
   const navigation = useNavigation()
@@ -188,4 +186,4 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = () => {
       </CardView>
     </View>
   )
-}
+})

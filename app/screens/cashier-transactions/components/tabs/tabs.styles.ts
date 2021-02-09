@@ -54,10 +54,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as TextStyle,
 
-  IconBack: {
-    height: 40,
-    width: 40
-  },
+  // IconBack: {
+  //   height: 40,
+  //   width: 40
+  // },
 
   UpperInnerContainer: {
     flexDirection: 'row',

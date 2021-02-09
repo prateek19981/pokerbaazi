@@ -113,7 +113,7 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
   useEffect(() => {
     if (apiError) {
       addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      console.log("Error in sign in credentials", JSON.stringify(apiError))
+      // console.log("Error in sign in credentials", JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])
@@ -146,27 +146,31 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
         style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.Form}>
-            <BetterInput
-              placeholder={'Mobile No.'}
-              keyboardType={'number-pad'}
-              leftIcon={countryCode}
-              maxLength={maxLengthMobNumber}
-              returnKeyType={'next'}
-              descriptiveText="You’ll receive an OTP for verification"
-              isError={errorMsgForMobile}
-              errorText={errorMsgForMobile}
-              value={mobile}
-              onChangeText={handleMobileTextChange}
-            />
-            <BetterInput
-              placeholder={'Username'}
-              value={username}
-              returnKeyType={'next'}
-              descriptiveText="Cannot be changed later. Choose wisely!"
-              isError={errorMsgForUsername}
-              errorText={errorMsgForUsername}
-              onChangeText={handleUsernameTextChanges}
-            />
+            <View style={styles.Input}>
+              <BetterInput
+                placeholder={'Mobile No.'}
+                keyboardType={'number-pad'}
+                leftIcon={countryCode}
+                maxLength={maxLengthMobNumber}
+                returnKeyType={'next'}
+                descriptiveText="You’ll receive an OTP for verification"
+                isError={errorMsgForMobile}
+                errorText={errorMsgForMobile}
+                value={mobile}
+                onChangeText={handleMobileTextChange}
+              />
+            </View>
+            <View style={styles.Input}>
+              <BetterInput
+                placeholder={'Username'}
+                value={username}
+                returnKeyType={'next'}
+                descriptiveText="Cannot be changed later. Choose wisely!"
+                isError={errorMsgForUsername}
+                errorText={errorMsgForUsername}
+                onChangeText={handleUsernameTextChanges}
+              />
+            </View>
             <View style={styles.RegistrationButton}>
               <Button
                 title="REGISTER"

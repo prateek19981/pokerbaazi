@@ -1,14 +1,16 @@
 import * as React from 'react'
 import { useEffect } from 'react'
-import { Image, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { styles } from './guest-splash.styles'
 import { ScreenHeader } from '../../components'
 import { colors, Icon } from '@theme'
+import { CustomImage } from '../../components/custom-image/custom-image'
+import { images } from '@utils'
 
-const logo = require('./assets/logo.png')
-const bgImage = require('./assets/bg.png')
+const logo = images['image_logo']
+const bgImage = images['image_bg']
 
 export interface SplashScreenProps {
 }
@@ -29,7 +31,7 @@ export const GuestSplash: React.FunctionComponent<SplashScreenProps> = () => {
       <ScreenHeader title={'Splash screen'}/>
       <View style={styles.LogoContainer}>
         <View>
-          <Image style={styles.Logo} source={logo}/>
+          <CustomImage style={styles.Logo} source={logo}/>
         </View>
         <View style={styles.LogoTextContainer}>
           <View style={styles.LogoTextChildContainer}>
@@ -46,7 +48,7 @@ export const GuestSplash: React.FunctionComponent<SplashScreenProps> = () => {
         </View>
       </View>
       <View style={styles.MiddleContainer}>
-        <Image style={styles.BgImage} source={bgImage}/>
+        <CustomImage style={styles.BgImage} source={bgImage}/>
       </View>
       <View style={styles.FooterContainer}>
         <View

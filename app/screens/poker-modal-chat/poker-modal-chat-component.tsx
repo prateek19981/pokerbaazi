@@ -55,6 +55,10 @@ const CancelButton = (props) => {
   )
 }
 
+const CHAT_OPTION_ITEM_HEIGHT = 50
+
+const ITEM_HEIGHT = 64
+
 export const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatProps, ref) => {
     const { onModalHide, onSendPress, chatHistory } = props
@@ -92,11 +96,17 @@ export const PokerModalChatComponent = memo(
     ]
 
     const getAvatarIcon = avatarId => {
+      avatarId = parseInt(avatarId)
       if (avatarId) {
-        return 'avatar-' + (avatarId % 8)
-      } else return 'avatar-0'
+        if (avatarId > 0 && avatarId <= 25) {
+          return 'avatar-' + avatarId
+        } else {
+          return 'avatar-1'
+        }
+      } else {
+        return 'avatar-1'
+      }
     }
-
     const chatScrollToEnd = () => {
       chatList.current.scrollToEnd({ animated: true })
     }
@@ -169,6 +179,14 @@ export const PokerModalChatComponent = memo(
       inputText.current = text
     }
 
+    const getChatOptionItemLayout = (data, index) => {
+      return { length: CHAT_OPTION_ITEM_HEIGHT, offset: CHAT_OPTION_ITEM_HEIGHT * index, index }
+    }
+
+    const getItemLayout = (data, index) => {
+      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+    }
+
     const chatOptionsList = [
       { id: 1, label: 'Mute spectator chat', onPress: closeOptionSheet, },
       { id: 2, label: 'Hide chat bubbles', onPress: closeOptionSheet, },
@@ -193,11 +211,13 @@ export const PokerModalChatComponent = memo(
         return (
           <View style={[styles.FlatListItemContainer, styles.OpponentChatContainer]}>
             <View style={styles.BalloonSelf}>
+              <Text style={{ color: colors.palette.grey3E3 }}>{item.username}</Text>
               <Text style={styles.ChatText}>{item.message}</Text>
               <View style={[styles.ArrowContainer, styles.ArrowLeftContainer]}>
                 <View style={styles.ArrowLeft} />
               </View>
             </View>
+            <IconAvatar icon={getAvatarIcon(item.avatarId)} style={styles.AvatarStyle} />
           </View>
         )
       }
@@ -221,8 +241,9 @@ export const PokerModalChatComponent = memo(
           <FlatList
             ref={chatList}
             style={styles.FlatList}
-            data={chatHistory}
+            data={chatHistory || []}
             renderItem={renderItem}
+            getItemLayout={getItemLayout}
             onContentSizeChange={chatScrollToEnd}
             onLayout={chatScrollToEnd}
             keyExtractor={(item, index) => item.username + index}
@@ -271,6 +292,7 @@ export const PokerModalChatComponent = memo(
               scrollEnabled={false}
               keyExtractor={item => item.label}
               renderItem={chatPhrasesItems}
+              getItemLayout={getChatOptionItemLayout}
               ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
               ListFooterComponent={() => <CancelButton onCancel={closeActionSheet} />}
               style={styles.ChatPhrasesFooter}
@@ -289,6 +311,7 @@ export const PokerModalChatComponent = memo(
               scrollEnabled={false}
               keyExtractor={item => item.label}
               renderItem={chatOptions}
+              getItemLayout={getChatOptionItemLayout}
               ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
               ListFooterComponent={() => <CancelButton onCancel={closeOptionSheet} />}
               style={styles.ChatPhrasesFooter}
@@ -298,5 +321,4 @@ export const PokerModalChatComponent = memo(
       </SwipeModal>
     )
   }),
-  (prv, next) => prv.chatHistory.length === next.chatHistory.length && prv.tableId === next.tableId
 )

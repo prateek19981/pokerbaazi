@@ -1,10 +1,11 @@
 import React, { forwardRef, useEffect, Fragment, useCallback, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Easing, Image, Text, View } from 'react-native'
-import images from './block-timing.images'
+import { Animated, Easing, Text, View } from 'react-native'
+import assets from './block-timing.assets'
 import { styles } from './block-timing.styles'
-import winnerImages from '../block-winner/block-winner.images'
+import winnerAssets from '../block-winner/block-winner.assets'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
 import { isNumber } from '@utils'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const wrap = -30
 
@@ -190,12 +191,12 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
             <Ten style={meta.s2} />
           </Animated.View>
           <Animated.View style={[styles.Progress, meta.progressContainer]}>
-            <Image style={styles.ProgressImage} resizeMode={'contain'} source={images.progress} />
+            <CustomImage style={styles.ProgressImage} resizeMode={'contain'} source={assets.progress} />
             {/* <Image style={styles.ProgressImage} resizeMode={'contain'} source={images.progressGlow} /> */}
           </Animated.View>
           <Animated.View style={[styles.GlowImageContainer, meta.glow]}>
-            <Image
-              source={winnerImages.winnerTopGlow}
+            <CustomImage
+              source={winnerAssets.winnerTopGlow}
               style={styles.GlowImage}
               resizeMode={'contain'}
             />

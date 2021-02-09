@@ -1,75 +1,67 @@
-import Fox00 from './assets/emoji-lotties/fox-00.json'
-import Fox01 from './assets/emoji-lotties/fox-01.json'
-import Fox02 from './assets/emoji-lotties/fox-02.json'
-import Fox03 from './assets/emoji-lotties/fox-03.json'
-import Fox04 from './assets/emoji-lotties/fox-04.json'
-import Fox05 from './assets/emoji-lotties/fox-05.json'
-import Fox06 from './assets/emoji-lotties/fox-06.json'
-import Fox07 from './assets/emoji-lotties/fox-07.json'
-import Fox08 from './assets/emoji-lotties/fox-08.json'
-import Fox09 from './assets/emoji-lotties/fox-09.json'
-import Fox10 from './assets/emoji-lotties/fox-10.json'
-import Fox11 from './assets/emoji-lotties/fox-11.json'
-import Fox12 from './assets/emoji-lotties/fox-12.json'
-import Fox13 from './assets/emoji-lotties/fox-13.json'
-import Fox14 from './assets/emoji-lotties/fox-14.json'
-import Fox15 from './assets/emoji-lotties/fox-15.json'
-import Fox16 from './assets/emoji-lotties/fox-16.json'
+import emojiLottie1 from './assets/emoji-lotties/1-emoji-lottie.json'
+import emojiLottie2 from './assets/emoji-lotties/2-emoji-lottie.json'
+import emojiLottie3 from './assets/emoji-lotties/3-emoji-lottie.json'
+import emojiLottie4 from './assets/emoji-lotties/4-emoji-lottie.json'
+import emojiLottie5 from './assets/emoji-lotties/5-emoji-lottie.json'
+import emojiLottie6 from './assets/emoji-lotties/6-emoji-lottie.json'
+import emojiLottie7 from './assets/emoji-lotties/7-emoji-lottie.json'
+import emojiLottie8 from './assets/emoji-lotties/8-emoji-lottie.json'
+import emojiLottie9 from './assets/emoji-lotties/9-emoji-lottie.json'
+import emojiLottie10 from './assets/emoji-lotties/10-emoji-lottie.json'
+import emojiLottie11 from './assets/emoji-lotties/11-emoji-lottie.json'
+import emojiLottie12 from './assets/emoji-lotties/12-emoji-lottie.json'
+import emojiLottie13 from './assets/emoji-lotties/13-emoji-lottie.json'
+import emojiLottie14 from './assets/emoji-lotties/14-emoji-lottie.json'
+import emojiLottie15 from './assets/emoji-lotties/15-emoji-lottie.json'
+import emojiLottie16 from './assets/emoji-lotties/16-emoji-lottie.json'
+import emojiLottie17 from './assets/emoji-lotties/17-emoji-lottie.json'
+import emojiLottie18 from './assets/emoji-lotties/18-emoji-lottie.json'
+import emojiLottie19 from './assets/emoji-lotties/19-emoji-lottie.json'
+import emojiLottie20 from './assets/emoji-lotties/20-emoji-lottie.json'
+import { images } from '@utils'
 
-const foxImage = require('./assets/gun-fox.png')
-const angry = require('./assets/emoji-images/angry.png')
-const cash = require('./assets/emoji-images/cash.png')
-const chillingShark = require('./assets/emoji-images/chilling-shark-in-tub.png')
-const crying = require('./assets/emoji-images/crying.png')
-const drinkingShark = require('./assets/emoji-images/drinking-shark.png')
-const gun = require('./assets/emoji-images/gun.png')
-const hehe = require('./assets/emoji-images/he-he.png')
-const iLoveYou = require('./assets/emoji-images/i-love-you.png')
-const laughing = require('./assets/emoji-images/laughing.png')
-const omg = require('./assets/emoji-images/omg.png')
-const prayingShark = require('./assets/emoji-images/praying-shark.png')
-const radio = require('./assets/emoji-images/radio.png')
-const relaxing = require('./assets/emoji-images/relaxing.png')
-const salute = require('./assets/emoji-images/salute.png')
-const sharkBeatingFish = require('./assets/emoji-images/shark-beating-fish.png')
-const sharkPhoneBreak = require('./assets/emoji-images/shark-phone-break.png')
-const sharkPuuch = require('./assets/emoji-images/shark-puuch.png')
-const thugLife = require('./assets/emoji-images/thug-life.png')
-const thumbsUp = require('./assets/emoji-images/thumbs-up.png')
+const emoji1 = images['1_emoji_image']
+const emoji2 = images['2_emoji_image']
+const emoji3 = images['3_emoji_image']
+const emoji4 = images['4_emoji_image']
+const emoji5 = images['5_emoji_image']
+const emoji6 = images['6_emoji_image']
+const emoji7 = images['7_emoji_image']
+const emoji8 = images['8_emoji_image']
+const emoji9 = images['9_emoji_image']
+const emoji10 = images['10_emoji_image']
+const emoji11 = images['11_emoji_image']
+const emoji12 = images['12_emoji_image']
+const emoji13 = images['13_emoji_image']
+const emoji14 = images['14_emoji_image']
+const emoji15 = images['15_emoji_image']
+const emoji16 = images['16_emoji_image']
+const emoji17 = images['17_emoji_image']
+const emoji18 = images['18_emoji_image']
+const emoji19 = images['19_emoji_image']
+const emoji20 = images['20_emoji_image']
 
 export default {
   lottie: [
-    { source: Fox00, image: angry, id: 0, },
-    { source: Fox01, image: sharkBeatingFish, id: 1, },
-    { source: Fox02, image: cash, id: 2, },
-    { source: Fox03, image: chillingShark, id: 3, },
-    { source: Fox04, image: crying, id: 4, },
-    { source: Fox05, image: drinkingShark, id: 5, },
-    { source: Fox06, image: gun, id: 6, },
-    { source: Fox07, image: hehe, id: 7, },
-    { source: Fox08, image: iLoveYou, id: 8, },
-    { source: Fox09, image: laughing, id: 9, },
-    { source: Fox10, image: omg, id: 10, },
-    { source: Fox11, image: prayingShark, id: 11, },
-    { source: Fox12, image: radio, id: 12, },
-    { source: Fox13, image: relaxing, id: 13, },
-    { source: Fox14, image: salute, id: 14, },
-    { source: Fox15, image: sharkBeatingFish, id: 15, },
-    { source: Fox16, image: sharkPhoneBreak, id: 16, },
-    { source: Fox01, image: sharkPuuch, id: 17, },
-    { source: Fox02, image: thugLife, id: 18, },
-    { source: Fox03, image: thumbsUp, id: 19, },
-    { source: Fox04, image: thumbsUp, id: 20, },
-    { source: Fox05, image: foxImage, id: 21, },
-    { source: Fox06, image: foxImage, id: 22, },
-    { source: Fox07, image: foxImage, id: 23, },
-    { source: Fox08, image: foxImage, id: 24, },
-    { source: Fox09, image: foxImage, id: 25, },
-    { source: Fox10, image: foxImage, id: 26, },
-    { source: Fox11, image: foxImage, id: 27, },
-    { source: Fox12, image: foxImage, id: 28, },
-    { source: Fox13, image: foxImage, id: 29, },
-    { source: Fox14, image: foxImage, id: 30, },
-    { source: Fox15, image: foxImage, id: 31, },
+    { source: emojiLottie1, image: emoji1, id: 0, },
+    { source: emojiLottie2, image: emoji2, id: 1, },
+    { source: emojiLottie3, image: emoji3, id: 2, },
+    { source: emojiLottie4, image: emoji4, id: 3, },
+    { source: emojiLottie5, image: emoji5, id: 4, },
+    { source: emojiLottie6, image: emoji6, id: 5, },
+    { source: emojiLottie7, image: emoji7, id: 6, },
+    { source: emojiLottie8, image: emoji8, id: 7, },
+    { source: emojiLottie9, image: emoji9, id: 8, },
+    { source: emojiLottie10, image: emoji10, id: 9, },
+    { source: emojiLottie11, image: emoji11, id: 10, },
+    { source: emojiLottie12, image: emoji12, id: 11, },
+    { source: emojiLottie13, image: emoji13, id: 12, },
+    { source: emojiLottie14, image: emoji14, id: 13, },
+    { source: emojiLottie15, image: emoji15, id: 14, },
+    { source: emojiLottie16, image: emoji16, id: 15, },
+    { source: emojiLottie17, image: emoji17, id: 16, },
+    { source: emojiLottie18, image: emoji18, id: 17, },
+    { source: emojiLottie19, image: emoji19, id: 18, },
+    { source: emojiLottie20, image: emoji20, id: 19, },
   ],
 }

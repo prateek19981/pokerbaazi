@@ -2,6 +2,16 @@ import { PaymentModes, PaymentMethods } from './index'
 import { types } from 'mobx-state-tree'
 
 const card = { cardNo: '', expiryDate: '', name: '', paymentOptionId: '', cvv: '' }
+export const paymentStatusInfo = {
+  amount: '',
+  createdDate: '',
+  depositCode: null,
+  paymentStatus: '',
+  txnid: '',
+  updatedDate: '',
+  tickets: [],
+  rcb: ''
+}
 
 export const PaymentStoreData = {
   paymentModes: [PaymentModes.JUSPAY],
@@ -25,19 +35,11 @@ export const PaymentStoreData = {
     }
   },
   selectedPaymentMethod: PaymentMethods.NONE,
-  paymentStatusInfo: {
-    amount: '',
-    createdDate: '',
-    depositCode: null,
-    paymentStatus: '',
-    txnid: '',
-    updatedDate: '',
-    tickets: [],
-    rcb: []
-  },
+  paymentStatusInfo: paymentStatusInfo,
   selectedPaymentMethodId: '',
   amount: 0,
   appliedDepositCode: '',
+  minDepositForApplyiedCode: 0,
   newCard: card,
   paymentUrl: '',
   selectedCardCvv: '',

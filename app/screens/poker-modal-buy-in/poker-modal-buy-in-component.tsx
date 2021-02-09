@@ -1,7 +1,6 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import {
   ActivityIndicator,
-  Image,
   Keyboard,
   Text,
   TextInput,
@@ -11,21 +10,23 @@ import {
 import { Button } from 'react-native-elements'
 import { RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-buy-in.styles'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { AnimatedCircularProgress } from 'react-native-circular-progress'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { PokerModalBuyInComponentProps } from './poker-modal-buy-in.props'
+import { translate } from '../../i18n'
+import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
-const chips = require('./assets/chips.png')
-const checkboxIcon = require('./assets/checkbox-icon.png')
+const chips = images['image_chips']
+const checkboxIcon = images['image_checkbox_icon']
 
 const items = [{ name: 'Auto Top-up', isActive: false, }, { name: 'Auto Re-buy', isActive: false, }]
 
 export const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
-    const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameTitle } = props
+    const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -38,7 +39,8 @@ export const PokerModalBuyInComponent = memo(
       itemsList: items,
     }).current
 
-    const loadingTrueRef = useRef<View>(null)
+    const loaderContainerRef = useRef<View>(null)
+    const loaderRef = useRef<View>(null)
     const circularProgressRef = useRef<AnimatedCircularProgress>(null)
     const errorTrueRef = useRef<View>(null)
     const errorFalseRef = useRef<View>(null)
@@ -56,7 +58,7 @@ export const PokerModalBuyInComponent = memo(
     const maxBuyInText = useRef<TextInput>(null)
 
     const cardViewRef = useRef<Array<TouchableOpacity>>([]).current
-    const checkBoxRef = useRef<Array<Image>>([]).current
+    const checkBoxRef = useRef<Array<CustomImageRef>>([]).current
 
     const setCountDown = useRef(value => {
       countDownRef.current && countDownRef.current.setNativeProps({ text: `${value}` })
@@ -82,11 +84,13 @@ export const PokerModalBuyInComponent = memo(
 
     const setIsLoading = useRef(loading => {
       if (loading) {
-        loadingTrueRef.current.setNativeProps({ display: 'flex' })
+        loaderContainerRef.current.setNativeProps({ display: 'flex' })
+        loaderRef.current.setNativeProps({ animating: true })
         errorFalseRef.current.setNativeProps({ display: 'none' })
         errorTrueRef.current.setNativeProps({ display: 'none' })
       } else {
-        loadingTrueRef.current.setNativeProps({ display: 'none' })
+        loaderContainerRef.current.setNativeProps({ display: 'none' })
+        loaderRef.current.setNativeProps({ animating: false })
         if (buyInData.reserveTimer) {
           errorFalseRef.current.setNativeProps({ display: 'flex' })
           errorTrueRef.current.setNativeProps({ display: 'none' })
@@ -117,9 +121,14 @@ export const PokerModalBuyInComponent = memo(
       balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
     }).current
 
+    const hide = useRef(() => {
+      buyInRef.current.hide()
+      loaderRef.current.setNativeProps({ animating: false })
+    }).current
+
     useImperativeHandle(ref, () => ({
       show: buyInRef.current.show,
-      hide: buyInRef.current.hide,
+      hide,
       setCountDown,
       setBuyInInput,
       setSliderContent,
@@ -215,17 +224,17 @@ export const PokerModalBuyInComponent = memo(
         keyboardVerticalOffset={-140}
       >
         <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => { Keyboard.dismiss() }}>
-          <View ref={loadingTrueRef} style={[styles.Container, styles.LoaderContainer]}>
-            <ActivityIndicator size="large" />
+          <View ref={loaderContainerRef} style={[styles.Container, styles.LoaderContainer]}>
+            <ActivityIndicator ref={loaderRef} size="large" />
           </View>
           <View ref={errorFalseRef}>
             <View style={styles.Header}>
               <View style={styles.Nodge} />
               <View style={styles.TitleContainer}>
-                <Image source={chips} />
+                <CustomImage style={styles.Chips} source={chips} />
                 <Text style={styles.Title}>
                   {`${gameSmallBlind}/${gameBigBlind} `}
-                  ({gameTitle})
+                  ({gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
                 </Text>
               </View>
             </View>
@@ -323,7 +332,7 @@ export const PokerModalBuyInComponent = memo(
                         item.isActive ? styles.BGActiveColor : styles.BGInActiveColor,
                       ]}
                     >
-                      <Image
+                      <CustomImage
                         ref={ref => {
                           checkBoxRef[index] = ref
                         }}

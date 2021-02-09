@@ -13,6 +13,8 @@ import { observer } from 'mobx-react-lite'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import moment from 'moment'
 
+const ITEM_HEIGHT = 89
+
 export interface BonusScreenProps {
 }
 
@@ -80,6 +82,10 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
     }
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       {isWalletTransactionLoading && !isRefreshing && !isRefreshingFromBottom && (
@@ -95,8 +101,10 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
         onEndReached={onEndReached}
         onEndReachedThreshold={0.7}
         onRefresh={onRefresh}
+        getItemLayout={getItemLayout}
         refreshing={isRefreshing}
-        ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+        ListEmptyComponent={!isWalletTransactionLoading ? (
+          <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>) : null}
         ListFooterComponent={
           isRefreshingFromBottom && !isWalletTransactionLoading
             ? (

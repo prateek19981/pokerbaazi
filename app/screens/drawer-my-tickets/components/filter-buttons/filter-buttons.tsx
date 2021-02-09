@@ -1,7 +1,5 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useRef, useState } from 'react'
 import { Animated, InteractionManager, ScrollView, TouchableOpacity, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
-// import toLower from 'lodash/toLower'
 import { observer, useObserver } from 'mobx-react-lite'
 
 import { styles } from './filter-buttons.styles'

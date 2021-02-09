@@ -3,22 +3,74 @@ import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-common.styles'
 import { SwipeModal } from '@components'
 import { useStores } from '@models'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { PokerTableState } from '../poker-table-main/poker-table-main-state.props'
+import { useNavigation } from '@react-navigation/native'
+import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 
 interface PokerModalCommonComponentProps {
-  state?: any
+  state?: PokerTableState
+  tableIndex?: number
+  table?: PokerTableView
 }
 
-export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
-  const { state } = props
+enum MESSAGE_ID {
+  IP_BLOCK = 298,
+  NO_BALANCE = 299
 
+}
+export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
+  const { state, table, tableIndex } = props
+
+  const store = useStores()
+  const navigation = useNavigation()
   const [buttons, setButtons] = useState([])
+  const gameState = useGameState(tableIndex)
 
   const commmonModalRef = useRef(null)
   const headerInputRef = useRef<TextInput>(null)
   const descriptionInputRef = useRef<TextInput>(null)
   const messageId = useRef<number>(null)
 
+  const hide = useRef(() => {
+    commmonModalRef.current.hide()
+    messageId.current = null
+  }).current
+
+  const topUpAction = useRef(() => {
+    hide()
+    store.PokerTables.setShowTopup(true)
+  }).current
+
+  const leaveSeatAction = useRef(() => {
+    hide()
+    table.c.leaveSeat(gameState.state?.userSeatId)
+  }).current
+
+  const buyChips = useRef(() => {
+    hide()
+    navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
+  }).current
+
   const setData = useRef((data) => {
+    if (data.id === MESSAGE_ID.NO_BALANCE) {
+      data = {
+        buttons: [
+          { label: 'Top-up', handler: topUpAction },
+          { label: 'Buy chips', handler: buyChips },
+          { label: 'Leave seat', handler: leaveSeatAction }
+        ],
+        description: data.message,
+        header: 'Rebuy',
+        id: MESSAGE_ID.NO_BALANCE
+      }
+    } else {
+      data = {
+        buttons: data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
+        description: data.message,
+        header: data.header || 'Info',
+      }
+    }
     headerInputRef.current.setNativeProps({ text: `${data.header || ''}` })
     descriptionInputRef.current.setNativeProps({ text: `${data.description || ''}` })
     messageId.current = data.id
@@ -28,14 +80,6 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const show = useRef((data) => {
     commmonModalRef.current.show()
     setData(data)
-  }).current
-
-  const hide = useRef(() => {
-    commmonModalRef.current.hide()
-    if (messageId.current === 299) {
-      state.setState({ showTableNoBalanceMessage: false })
-    }
-    messageId.current = null
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))

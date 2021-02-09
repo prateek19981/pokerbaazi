@@ -1,9 +1,9 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
-import { Alert, Image, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
 // import { TouchableOpacity } from 'react-native-gesture-handler'
 import { CardView } from '../../../../components'
-import { formatDecimal } from '@utils'
+import { Device, formatDecimal } from '@utils'
 import { colors, Icon } from '@theme'
 
 import { styles } from './main-card.styles'
@@ -12,7 +12,8 @@ import { MainCardProps } from './main-card.props'
 import Presets from './main-card-data.json'
 
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
-import images from './assets'
+import assets from './assets'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const activeOpacityBtn = 0.6
 
@@ -78,19 +79,19 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       let imageSrc
       switch (image) {
         case 'CashGames':
-          imageSrc = images.cashGames
+          imageSrc = assets.cashGames
           break
         case 'Tournaments':
-          imageSrc = images.tournaments
+          imageSrc = assets.tournaments
           break
         case 'Freerolls':
-          imageSrc = images.freerolls
+          imageSrc = assets.freerolls
           break
         case 'Open-face':
-          imageSrc = images.openFace
+          imageSrc = assets.openFace
           break
         case 'Sit-Go':
-          imageSrc = images.sitAndGo
+          imageSrc = assets.sitAndGo
           break
         default:
           break
@@ -108,7 +109,9 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         {info && enabled && (
           <CardView style={[styles.ToolTip, (!showImage && styles.ToolTipCorrection)]} onPress={setInfo} isTouchable={true}>
             <Text style={styles.ToolTipText}>{customProps.tooolTipText}</Text>
-            <View style={styles.Triangle} />
+            <View style={styles.TriangleWrapper} >
+              <View style={styles.Triangle} />
+            </View>
           </CardView>
         )}
         <TouchableOpacity
@@ -126,7 +129,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
             styles.ImageContainer,
             (preset === 'freerolls' && styles.ImageContainerBackground),
           ]}>
-            <Image style={styles.ScreenMainImage} fadeDuration={0} source={getImageSource(customProps.imageSrc)} />
+            <CustomImage style={[styles.ScreenMainImage, Device.isExpo && { height: null }]} fadeDuration={0} source={getImageSource(customProps.imageSrc)} />
           </View>
         )}
 

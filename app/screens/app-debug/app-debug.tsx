@@ -1,24 +1,25 @@
 import * as React from 'react'
-import { useCallback, useMemo, useRef } from 'react'
-import { useNavigation, useFocusEffect } from '@react-navigation/native'
-import { Image, ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
+import { useCallback, useRef } from 'react'
+import { useNavigation } from '@react-navigation/native'
+import { ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView, StatusBar } from '@components'
-import { getVersion } from '@utils'
+import { getVersion, images } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
 import AsyncStorage from '@react-native-community/async-storage'
 import { AppDebugProps } from './app-debug.props'
-import { config, activateConfig } from '@config'
+import { activateConfig } from '@config'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
-const modeProd = require('./assets/mode.prod.png')
-const modeTest = require('./assets/mode.test.png')
-const modeStage = require('./assets/mode.stage.png')
-const storybook = require('./assets/storybook.png')
-const door = require('./assets/door.png')
-const bug = require('./assets/bug.png')
-const ready = require('./assets/ready.png')
+const modeProd = images['image_mode_prod']
+const modeTest = images['image_mode_test']
+const modeStage = images['image_mode_stage']
+const storybook = images['image_storybook']
+const door = images['image_door']
+const bug = images['image_bug']
+const ready = images['image_ready']
 
 const testID = 'StartScreen'
 
@@ -27,7 +28,9 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
   const navigation = useNavigation()
   const store = useStores()
 
-  const version = getVersion(true)
+  const version = getVersion()
+
+  const imageRef = useRef(null)
 
   const alertAnimation = useRef(new Animated.Value(0)).current
 
@@ -88,26 +91,34 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
   }, [])
 
   const setEnvAndProceed = useCallback(async (env) => {
-    await AsyncStorage.setItem('env', activateConfig(env))
+    const OLD_ENV = await AsyncStorage.getItem('env')
+    await AsyncStorage.setItem('env', await activateConfig(env))
+    if (env !== OLD_ENV) {
+      if (store.AuthDetails.isLoggedIn) {
+        await store.AuthDetails.logout()
+      }
+      await store.AuthDetails.init()
+    }
+
     store.AuthDetails.isLoggedIn
       ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
       : navigation.navigate('MainStack', { screen: 'GuestLoginMobileNumber' })
   }, [])
 
   const startLinks = [{
-    enabled: ['dev', 'release'].includes(config.MODE),
+    enabled: true,
     icon: modeProd,
     title: 'Main Application - PROD MODE',
     description: 'Use https://prodmain.pokerbaazi.com',
     onPress: useCallback(async () => await setEnvAndProceed('prod'), []),
   }, {
-    enabled: ['dev', 'staging', 'testing'].includes(config.MODE),
+    enabled: true,
     icon: modeTest,
     title: 'Main Application - TEST MODE',
     description: 'Use https://qamain.alphabetabox.com',
-    onPress: useCallback(async () => await setEnvAndProceed('dev'), []),
+    onPress: useCallback(async () => await setEnvAndProceed('test'), []),
   }, {
-    enabled: ['dev'].includes(config.MODE),
+    enabled: true,
     icon: storybook,
     title: 'Storybook prototypes',
     description: 'Components playground',
@@ -139,7 +150,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
           <Text style={styles.LogoTextSuper}>TM</Text>
         </View>
         <View style={styles.Version}>
-          <Image style={styles.VersionBug} source={bug} />
+          <CustomImage style={styles.VersionBug} source={bug} />
           <Text style={styles.VersionLabel}>Debug Version</Text>
           <Text style={styles.VersionValue}>{version}</Text>
         </View>
@@ -147,7 +158,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
 
       {startLinks.map((item, index) => item.enabled && (
         <CardView key={index} isTouchable={true} style={styles.Card} onPress={item.onPress}>
-          <Image style={styles.CardImage} source={item.icon} />
+          <CustomImage style={styles.CardImage} source={item.icon} />
           <View style={styles.CardContent}>
             <Text style={styles.CardContentTitle}>{item.title}</Text>
             <Text style={styles.CardContentDescription}>{item.description}</Text>
@@ -163,13 +174,35 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.Button} onPress={resetAsyncStorage} activeOpacity={0.2}>
-          <Text style={styles.ButtonText}>Forcefully clear AsyncStorage</Text>
+          <Text style={styles.ButtonText}>Clear AsyncStorage</Text>
         </TouchableOpacity>
 
         <Animated.View style={[styles.ClearStoreAlert, alertStyle]} >
-          <Image style={styles.ClearStoreAlertIcon} source={ready} />
+          <CustomImage style={styles.ClearStoreAlertIcon} source={ready} />
           <Text style={styles.ClearStoreAlertText}>Ready!</Text>
         </Animated.View>
+
+        {/* Use following to debug FastImage.preload on Android (not working) */}
+
+        {/* <CardView */}
+        {/*   isTouchable={true} */}
+        {/*   onPress={() => { imageRef.current.setNativeProps({ source: images['image_desk_1'] }) }} */}
+        {/* > */}
+        {/*   <Text>Tap Me</Text> */}
+        {/* </CardView> */}
+
+        {/* <CustomImage */}
+        {/*   style={{ width: 350, height: 350 }} */}
+        {/*   source={images['image_desk_1']} */}
+        {/* /> */}
+
+        {/* <CustomImage */}
+        {/*   ref={imageRef} */}
+        {/*   style={{ width: '100%', height: '100%' }} */}
+        {/*   source={images['image_desk_2']} */}
+        {/*   onLoadStart={() => { global.timer = Date.now() }} */}
+        {/*   onLoadEnd={() => console.log('Imageloaded in: ', Date.now() - global.timer)} */}
+        {/* /> */}
 
       </View>
 

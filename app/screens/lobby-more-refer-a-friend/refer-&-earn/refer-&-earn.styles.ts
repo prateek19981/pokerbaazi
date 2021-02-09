@@ -142,5 +142,11 @@ export const styles = StyleSheet.create({
 
   MH10: {
     marginHorizontal: 10
-  }
+  },
+
+  Rakeback: {
+    height: 30,
+    width: 30
+  } as ImageStyle,
+
 })

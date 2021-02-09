@@ -13,12 +13,13 @@ import { HandDetail, HandSummary, CustomisedTabBar, HandDetailProps } from './co
 import LeftArrowIcon from './assets/left-arrow.svg'
 import RightArrowIcon from './assets/right-arrow.svg'
 import { Device } from '@utils'
+import { translate } from '../../i18n'
+import * as Haptics from 'expo-haptics'
 
 export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
 
   const store = useStores()
-  const table = store.PokerTables.activeTable
-  const { handHistory = [], smallBlind, bigBlind, gameTitle } = props
+  const { handHistory = [], setHandHistory, smallBlind, bigBlind, gameId } = props
   const handHistoryRef = useRef([])
   const tabsRef = useRef([]).current
   const activeTabIndex = useRef(0)
@@ -27,6 +28,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
   const headerHandIdTextRef = useRef(null)
   const footerRecordIndexRef = useRef(null)
   const swipeModalRef = useRef(null)
+  const loaderContainerRef = useRef(null)
   const loaderRef = useRef(null)
   const mainContainerRef = useRef(null)
 
@@ -38,7 +40,8 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
 
   useEffect(() => {
     mainContainerRef.current.setNativeProps({ display: 'flex' })
-    loaderRef.current.setNativeProps({ display: 'none' })
+    loaderContainerRef.current.setNativeProps({ display: 'none' })
+    loaderRef.current.setNativeProps({ animating: false })
     if (handHistory) {
       handHistoryRef.current = handHistory
       if (handHistory.length) {
@@ -67,6 +70,7 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
   }
 
   const onTabPress = (index) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     if (activeTabIndex.current !== index && tabsRef[index].handIndex !== currentHandIndex.current) {
       if (handHistory.length === 0) {
         !!handHistory.length && tabsRef[index].setNoRecordAvailable(true)
@@ -78,24 +82,24 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
     activeTabIndex.current = index
   }
 
-  const show = () => {
+  const show = useRef(() => {
     currentHandIndex.current = 0
-    loaderRef.current.setNativeProps({ display: 'flex' })
+    loaderContainerRef.current.setNativeProps({ display: 'flex' })
+    loaderRef.current.setNativeProps({ animating: true })
     mainContainerRef.current.setNativeProps({ display: 'none' })
     swipeModalRef.current.show()
-  }
+  }).current
 
-  const hide = () => {
+  const hide = useRef(() => {
     swipeModalRef.current.hide()
-    loaderRef.current.setNativeProps({ display: 'none' })
+
+    loaderContainerRef.current.setNativeProps({ display: 'none' })
+    loaderRef.current.setNativeProps({ animating: false })
+
     currentHandIndex.current = -1
-    tabsRef.forEach(tab => {
-      tab.updateHandIndex(currentHandIndex.current)
-    })
-
-    table && table.setHandHistory()
-
-  }
+    tabsRef.forEach(tab => { tab.updateHandIndex(currentHandIndex.current) })
+    setHandHistory([])
+  }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
@@ -122,19 +126,19 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
             </View>
             <View style={styles.HeaderInfoContainer}>
               <View style={styles.StakeContainer} >
-                <TextInput editable={false} style={styles.StakeText}>Stakes </TextInput>
+                <Text editable={false} style={styles.StakeText}>Stakes </Text>
                 <TextInput editable={false} style={styles.IdText}>
-                  ({smallBlind}/{bigBlind} {gameTitle})
+                  ({smallBlind}/{bigBlind} {gameId ? translate(`gameVariants.variant-${gameId}`).toUpperCase() : ''})
                 </TextInput>
               </View>
               <View style={styles.IdContainer}>
-                <TextInput editable={false} style={styles.StakeText}>Hand ID </TextInput>
+                <Text editable={false} style={styles.StakeText}>Hand ID </Text>
                 <TextInput ref={headerHandIdTextRef} editable={false} style={styles.IdText} underlineColorAndroid={null}/>
               </View>
             </View>
           </View>
-          <View ref={loaderRef} style={[styles.AbsoluteCenter, { display: 'none' }]}>
-            <ActivityIndicator size={'large'}/>
+          <View ref={loaderContainerRef} style={[styles.AbsoluteCenter, { display: 'none' }]}>
+            <ActivityIndicator ref={loaderRef} size={'large'}/>
           </View>
           <View ref={mainContainerRef} style={styles.TabContainer} >
             <CustomisedTabBar

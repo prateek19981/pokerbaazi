@@ -4,7 +4,7 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.modalBackdropColor,
     justifyContent: 'flex-end',
     margin: 0,
   } as ViewStyle,
@@ -118,7 +118,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TableRoundButton: {
-    height: 16, width: 16, marginTop: 1,
+    height: 16,
+    width: 16,
+    marginTop: 1,
   } as ImageStyle,
 
   AmountText: {

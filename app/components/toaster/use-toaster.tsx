@@ -32,11 +32,12 @@ export function useSnackbars(key: string, store: any, autoHide?: boolean) {
   const snackbarCB = onSnapshot(store, snapshot => {
     try {
       if (store.snackbars.has(key) && store.snackbars.get(key).error) {
-        const { error, status } = store.snackbars.get(key)
-        store.removeRequest(key)
+        const { error, status, updateDynamicValues } = store.snackbars.get(key)
         const errorMessage = translate(error) || error
-        setSnackbarInfo({ code: error, message: errorMessage })
-        addSnackbar(errorMessage, status, autoHide, SnackbarDuration.MEDIUM)
+        const updatedMessage = updateDynamicValues(errorMessage)
+        store.removeRequest(key)
+        setSnackbarInfo({ code: error, message: updatedMessage })
+        addSnackbar(updatedMessage, status, autoHide, SnackbarDuration.MEDIUM)
       }
     } catch (e) {
       console.error('Error in snackbar handling: ', e)

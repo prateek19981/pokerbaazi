@@ -134,7 +134,7 @@ export const HomeTourneyFilterModel = types
         (self.categoryUpcoming && checkUpcomingTorney(item)) ||
         (self.categoryStarted && item.status === TourneyStatus.started) ||
         (self.categoryFinished && item.status === TourneyStatus.finished) ||
-        (self.categoryHideSatellites && item.type === TourneyType.satellite)
+        (self.categoryHideSatellites && item.type.includes(TourneyType.satellite))
       )
     },
 
@@ -204,7 +204,7 @@ export const HomeTourneyFilterModel = types
         return isAllowed
       })
       self.sortList(filteredList)
-      return typeof type === 'undefined' ? filteredList : filteredList.filter(item => item.type === type)
+      return typeof type === 'undefined' ? filteredList : filteredList.filter(item => item.type.includes(type))
     }
   }))
   .actions(self => ({

@@ -96,8 +96,8 @@ export const styles = StyleSheet.create({
     top: 8,
     left: 0,
     opacity: 0.9,
-    width: 16,
-    height: 16,
+    width: 24,
+    height: 24,
   } as ImageStyle,
 
   ContentValue: {

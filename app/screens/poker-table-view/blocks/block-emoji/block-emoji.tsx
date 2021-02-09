@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, View } from 'react-native'
+import { Animated, Easing, View, TouchableOpacity } from 'react-native'
 import { LottieView } from '@components'
 // FIXME: Animation should not depend on modal preset
 import Preset from '../../../poker-modal-player-details/poker-modal-player-details.presets'
@@ -9,9 +9,11 @@ import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
 import { config } from '@config'
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
 
+const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity)
+
 const Emoji = memo(
   forwardRef((props: EmojiProps, ref: any) => {
-    const { point, seatId } = props
+    const { point, seatId, onPressEmoji } = props
 
     const emojiAnimatedContainerRef = useRef<Array<any>>([]).current
     const emojiContainerRef = useRef<Array<any>>([]).current
@@ -20,6 +22,7 @@ const Emoji = memo(
     const [emojiSource, setEmojiSource] = useState({
       lottieSource: Preset.lottie[0].source,
       stubImage: Preset.lottie[0].image,
+      selfEmoji: false,
     })
     const opacity = useRef(new Animated.Value(0)).current
 
@@ -31,10 +34,11 @@ const Emoji = memo(
     }, [point])
 
     const setEmojiId = useCallback(
-      id => {
+      (id, selfEmoji) => {
         setEmojiSource({
           lottieSource: Preset.lottie[id].source,
           stubImage: Preset.lottie[id].image,
+          selfEmoji,
         })
       },
       [emojiSource],
@@ -51,7 +55,7 @@ const Emoji = memo(
       Animated.timing(opacity, {
         toValue: 0,
         duration: DURATION_BLOCKS.EMOJI_HIDE,
-        delay: 5000,
+        delay: 3500,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(hideEmoji)
@@ -73,14 +77,19 @@ const Emoji = memo(
       lottieRef[seatId] && lottieRef[seatId].play()
     }).current
 
-    useImperativeHandle(ref, () => ({ setEmojiId, hideEmoji, showEmoji }))
+    const _onPressEmoji = () => {
+      hideEmoji()
+      onPressEmoji(seatId)
+    }
 
+    useImperativeHandle(ref, () => ({ setEmojiId, hideEmoji, showEmoji }))
     return (
-      <Animated.View
+      <AnimatedTouchable
+        onPress={_onPressEmoji}
         ref={ref => {
           emojiAnimatedContainerRef[seatId] = ref
         }}
-        style={[styles.AnimatedContainer, { transform: anim.transform, opacity: opacity }]}
+        style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, { transform: anim.transform, opacity: opacity }]}
       >
         <View
           ref={ref => {
@@ -95,18 +104,18 @@ const Emoji = memo(
             }}
             source={emojiSource.lottieSource}
             stubImage={emojiSource.stubImage}
-            style={styles.LottieView}
+            style={[styles.LottieView, emojiSource.selfEmoji && styles.LottieSelfView]}
             // onAnimationFinish={hideEmoji}
           />
         </View>
-      </Animated.View>
+      </AnimatedTouchable>
     )
   }),
 )
 
 export const BlockEmoji: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockEmojiProps, ref: Ref<BlockEmojiRef>) => {
-    const { points } = props
+    const { points, onPress } = props
 
     const emojiComponentRef = useRef<any>([]).current
 
@@ -114,8 +123,8 @@ export const BlockEmoji: React.FunctionComponent<any> = memo(
       emojiComponentRef[seatId] && emojiComponentRef[seatId].hideEmoji()
     }).current
 
-    const show = useRef((seatId: number, emojiId: number) => {
-      emojiComponentRef[seatId] && emojiComponentRef[seatId].setEmojiId(emojiId)
+    const show = useRef((seatId: number, emojiId: number, selfEmoji: boolean) => {
+      emojiComponentRef[seatId] && emojiComponentRef[seatId].setEmojiId(emojiId, selfEmoji)
       emojiComponentRef[seatId] && emojiComponentRef[seatId].showEmoji()
     }).current
 
@@ -131,6 +140,7 @@ export const BlockEmoji: React.FunctionComponent<any> = memo(
             key={`player-emoji-${key}`}
             point={point}
             seatId={key}
+            onPressEmoji={onPress}
           />
         ))}
       </>

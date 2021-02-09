@@ -20,7 +20,7 @@ let windowHeight = Dimensions.get('window').height
 let windowWidth = Dimensions.get('window').width
 
 const baseTableWidth = 375
-const baseTableHeight = 560
+const baseTableHeight = 553
 const baseTableRatio = baseTableWidth / baseTableHeight
 const verticalScreenRatio = screenHeight / baseTableHeight
 const horizontalScreenRatio = screenWidth / baseTableWidth
@@ -50,8 +50,7 @@ function getAspectRatio() {
 }
 
 function isIphoneX() {
-  // @ts-ignore
-  return isIOS && !Platform.isPad && !Platform.isTVOS && (screenHeight >= 812 || screenWidth >= 812)
+  return isIOS && !Platform['isPad'] && !Platform['isTVOS'] && (screenHeight >= 812 || screenWidth >= 812)
 }
 
 function getOrientation(height: number, width: number) {
@@ -63,8 +62,8 @@ function initializeTable() {
   const tableFooterHeight = 60
   const iphoneX = isIphoneX()
 
-  insetTop = iphoneX ? initialWindowMetrics.insets.top : 0
-  insetBottom = isAndroid ? 0 : initialWindowMetrics.insets.bottom
+  insetTop = initialWindowMetrics.insets.top
+  insetBottom = initialWindowMetrics.insets.bottom
 
   const availableHeight = screenHeight - insetTop - insetBottom - tableHeaderHeight - tableFooterHeight
 
@@ -84,8 +83,7 @@ export function updateConstants(dimensions: any) {
   setStatusBarHeight()
 }
 
-// @ts-ignore
-isTablet = Platform.isPad || (getAspectRatio() < 1.6 && Math.max(screenWidth, screenHeight) >= 900)
+isTablet = Platform['isPad'] || (getAspectRatio() < 1.6 && Math.max(screenWidth, screenHeight) >= 900)
 
 const accessibility = { isScreenReaderEnabled: false }
 
@@ -98,9 +96,9 @@ function setAccessibility() {
     accessibility.isScreenReaderEnabled = isScreenReaderEnabled
   })
 }
+const BuildConfig = NativeModules.BuildConfig
 
 export const Device = {
-
   orientations,
 
   isAndroid,
@@ -159,6 +157,20 @@ export const Device = {
 
   get isExpo() {
     return Constants.appOwnership === 'expo'
+  },
+
+  get buildType (): string {
+    return BuildConfig.BUILD_TYPE
+  },
+
+  get isDebug(): boolean {
+    return BuildConfig.BUILD_TYPE === 'debug'
+  },
+  get isStaging(): boolean {
+    return BuildConfig.BUILD_TYPE === 'staging'
+  },
+  get isRelease(): boolean {
+    return BuildConfig.BUILD_TYPE === 'release'
   },
 
 }

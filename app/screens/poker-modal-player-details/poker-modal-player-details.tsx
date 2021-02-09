@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FlatList, Image, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import * as Progress from 'react-native-progress'
 import { CardView, IconAvatar, LottieView, SwipeModal } from '@components'
 import { styles } from './poker-modal-player-details.styles'
@@ -8,8 +8,12 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { NotesInput } from './poker-modal-player-notes'
 import { PlayerInfo } from './poker-modal-player-info'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
+import { translate } from '../../i18n'
 
 const colorLiterals = [
+  colors.palette.white,
   colors.palette.yellowE3,
   colors.palette.orange23,
   colors.palette.red45,
@@ -18,14 +22,63 @@ const colorLiterals = [
   colors.palette.turquoiseBF,
 ]
 
+const screenId = 'PokerModal.PlayerDetails'
+
+const modalContentKeys = {
+  'VPIP': {
+    header: 'accountApi.voluntarilyPutInPotHeader',
+    description: 'accountApi.voluntarilyPutInPotMessages'
+  },
+  'PFR': {
+    header: 'accountApi.preFlopRaiseHeader',
+    description: 'accountApi.preFlopRaiseMessage'
+  },
+  '3-BET': {
+    header: 'accountApi.threeBetHeader',
+    description: 'accountApi.threeBetMessage'
+  },
+  'FOLD TO 3-BET': {
+    header: 'accountApi.foldToThreeBetHeader',
+    description: 'accountApi.foldToThreeBetMessage'
+  },
+  'C-BET': {
+    header: 'accountApi.cBetHeader',
+    description: 'accountApi.cBetMessage'
+  },
+  'FOLD TO C-BET': {
+    header: 'accountApi.foldTocBetHeader',
+    description: 'accountApi.foldTocBetMessage'
+  },
+  'STEAL': {
+    header: 'accountApi.stealHeader',
+    description: 'accountApi.stealMessage'
+  },
+  'CHECK/RAISE': {
+    header: 'accountApi.checkRaiseHeader',
+    description: 'accountApi.checkRaiseMessage'
+  },
+  'WSD': {
+    header: 'accountApi.wonShowdownHeader',
+    description: 'accountApi.wonShowdownMessage'
+  },
+  'WTSD': {
+    header: 'accountApi.wentToShowdownHeader',
+    description: 'accountApi.wentToShowdownMessage'
+  }
+}
+
 export const PokerModalPlayerDetails: Component = observer(() => {
   const store = useStores()
+  const { getMyCareerStats, isStatsLoading, cashPercentage, tournamentPercentage, noStatisticFound } = store.MyCareerStore
   const table = store.PokerTables.activeTable
 
+  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
+  const gameState = useGameState(tableIndex)
+
   const { seatId, isVisible } = store.PokerTables.showOpponentModal
-  const { userSeatId, userSeats } = table || { userSeatId: -1, userSeats: [] }
+  const { userSeatId, userSeats } = gameState.state || { userSeatId: -1, userSeats: [] }
   const userInfo = userSeats.find(user => user.seatId === seatId)
-  const { level, avatarId, username } = userInfo || {}
+  const { level, avatarId, username, userId } = userInfo || {}
   const isOpponent = seatId !== userSeatId
 
   const playerInfoModalRef = useRef(null)
@@ -39,6 +92,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const playerNoteTextRef = useRef(null)
   const editNotesEnabled = useRef(true)
   const lottiesRef = useRef([]).current
+  const commonModal = useRef(null)
 
   const setPlayerNote = useRef(note => {
     playerNote.current = note || ''
@@ -48,7 +102,8 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   const setColorActive = useRef(index => {
     if (index >= 0) {
-      colorRefs[index] && colorRefs[index].setNativeProps({ opacity: 1 })
+      if (index >= 1)
+        colorRefs[index] && colorRefs[index].setNativeProps({ opacity: 1 })
 
       if (index !== activeColorIndex.current)
         colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 0 })
@@ -87,29 +142,32 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   const savePlayerNotes = useCallback(async () => {
     if (table) {
-      const data = await table.updatePlayerNotes(
+      const color = activeColorIndex.current === 0 ? 0 : colorLiterals[activeColorIndex.current]
+      const data = await table.c.updatePlayerNotes(
         currentUserName.current,
         playerNote.current,
-        colorLiterals[activeColorIndex.current],
-      )
+        color, seatId)
+      gameState.setState(tableIndex, { userNotes: [...data.userNotes] })
     }
 
     initialPlayerNote.current = playerNote.current
     showPlayerInfo()
-  }, [table])
+  }, [table, seatId])
 
   const getPlayerNote = useCallback(() => {
-    const playerNotes = table && table.userNotes
+    const playerNotes = gameState.state.userNotes
     if (playerNotes && playerNotes.length && username) {
       const playerNote = playerNotes.find(playerNote => playerNote.username === username)
-      const { message = '', color = colorLiterals[0] } = playerNote || {}
+      const { message = '', color = colorLiterals[0] } = playerNote || { }
       initialPlayerNote.current = message || ''
       setPlayerNote(message)
-      setColorActive(colorLiterals.findIndex(cl => color === cl))
+      // default color come as 0 type string
+      // eslint-disable-next-line eqeqeq
+      setColorActive(color == 0 ? 0 : colorLiterals.findIndex(cl => color === cl))
     } else {
       setPlayerNote('')
     }
-  }, [username])
+  }, [username, gameState.state.userNotes])
 
   const emojiHandler = useCallback(async (emojiId) => {
     // Not able to access table.c inside for some reason, it shows table.c is undefined/null
@@ -122,13 +180,27 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   useEffect(() => {
     if (isVisible) {
+      const gameType = gameState.state?.isTourney ? 'tournament' : 'cash'
       colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
+      playerInfoModalRef.current.setStasticsLoader()
       showPlayerInfo()
       getPlayerNote()
+      getMyCareerStats(screenId, gameType, userId)
     } else {
       editNotesEnabled.current = true
+      playerInfoModalRef.current && playerInfoModalRef.current.hide()
     }
   }, [isVisible])
+
+  useEffect(() => {
+    if (isVisible && !isStatsLoading[screenId]) {
+      if (noStatisticFound) {
+        playerInfoModalRef.current.setStasticsData({})
+      } else {
+        playerInfoModalRef.current.setStasticsData(gameState.state?.isTourney ? tournamentPercentage : cashPercentage)
+      }
+    }
+  }, [isStatsLoading[screenId]])
 
   useEffect(() => {
     currentUserName.current = username
@@ -148,6 +220,17 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     playerInfoModalRef.current.setAvatarId(avatarId)
   }, [avatarId])
 
+  const onInfoIconPress = useRef(field => {
+    field = field.toUpperCase()
+    const { header = '', description = '' } = modalContentKeys[field] || {}
+    if (header && description) {
+      commonModal.current.show({
+        message: translate(description).replaceAll('**', ''),
+        header: translate(header)
+      })
+    }
+  }).current
+
   return (
     <>
       <PlayerInfo
@@ -156,10 +239,12 @@ export const PokerModalPlayerDetails: Component = observer(() => {
         editPlayerNotes={editPlayerNotes}
         colorLiterals={colorLiterals}
         setColorActive={setColorActive}
+        playerNotesHandler={savePlayerNotes}
         emojiHandler={emojiHandler}
         playerNoteTextRef={playerNoteTextRef}
         colorRefs={colorRefs}
         lottiesRef={lottiesRef}
+        onInfoIconPress={onInfoIconPress}
       />
 
       <NotesInput
@@ -169,6 +254,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
         playerNotesHandler={savePlayerNotes}
         playerNoteRef={playerNoteRef}
       />
+      <PokerModalCommon ref={commonModal} />
     </>
   )
 })

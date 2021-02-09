@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useCallback, useRef } from 'react'
-import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { images } from './poker-table-view.images'
+import { Device, images } from '@utils'
+import { assets } from './poker-table-view.assets'
 import { styles } from './poker-table-view.styles'
 import { PokerTableViewProps } from './poker-table-view.props'
 import { useGamePoints } from './import/use-game-points'
@@ -12,27 +13,40 @@ import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
-import { useGameState } from './import/use-game-state'
-import { isAlive } from 'mobx-state-tree'
-import { Device } from '@utils'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { CustomImage, CustomImageRef, CustomImageBackground } from '@components'
 
 const PERIMETER_POINTS_COUNT = 500
 
+const tableDesks = {
+  classic: images['image_desk_1'],
+  modern: images['image_desk_2'],
+  futuristic: images['image_desk_3'],
+  retro: images['image_desk_4'],
+}
+const tableBackgrounds = {
+  classic: images['image_background_1'],
+  modern: images['image_background_2'],
+  futuristic: images['image_background_3'],
+  retro: images['image_background_4'],
+}
+
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
-  const navigation = useNavigation()
   const store = useStores()
-  const { table, index } = props
+  const navigation = useNavigation()
+  const { table, tableIndex } = props
+
+  const gameState = useGameState(tableIndex)
 
   const points = useGamePoints(table)
-  const state = useGameState(table, index)
-  const modals = useGameModals(table, state)
-  const blocks = useGameBlocks(table, points)
-  const events = useGameEvents(table, state, points, blocks)
+  const modals = useGameModals(table, tableIndex)
+  const blocks = useGameBlocks(table, gameState, points)
+  const events = useGameEvents(table, points, blocks, modals, tableIndex)
   const tests = useGameTests(table, points, modals)
 
-  const deskRef = useRef<Image>(null)
-  const backgroundRef = useRef<Image>(null)
+  // const deskRef = useRef<CustomImageRef>(null)
+  const backgroundRef = useRef(null)
 
   const handleHandHistory = useCallback(() => {
     store.PokerTables.setShowHandHistory(true)
@@ -46,79 +60,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     store.PokerTables.setActiveTable(table)
   }, []))
 
-  const handleEvent = useRef((type, event, params) => {
-
-    // REALTIME EVENTS FROM THE CONNECTOR
-    // const time = Date.now() - params.timestamp
-    // console.log(`Event [${table.id}/${time}/${type}]: `, JSON.stringify(params))
-
-    // Update table model immediately, queue is for animations only.
-    if (type === 'data') {
-
-      // table.updateModel(event, params)
-      state.updateGameState(event, params)
-
-      // After handling tale-init, we're initialized.
-      // Note that table-init is still in the queue
-      // and will only execute in the end of table
-      // initialization.
-      if (event === 'table-init' && !table.initialized)
-        table.setInitialized(true)
-
-    } else if (type === 'animation') {
-
-      // Ignore any events before table-init is received.
-      if (event !== 'table-init' && !table.initialized)
-        return
-
-      // Reset event queue upon receiving table-reset
-      if (event === 'table-reset') {
-        table.eventQueueManager.clearEventQueue()
-        table.eventQueueManager.emit('model', event, params)
-        return
-
-      } else if (event === 'table-shift-players') {
-        table.eventQueueManager.clearEventQueue()
-        table.replaceTable(params.roomId)
-        return
-      }
-
-      if (
-        table.isEventQueueEnabled &&
-        table.isReady &&
-        !table.isActive &&
-        !store.PokerTables.isTableExitInProgress &&
-        !store.PokerTables.isJoinSimilarInProgress
-      ) {
-        table.eventQueueManager.executeEventQueue(true)
-      }
-
-      if (
-        !table.isReady ||
-        (table.isEventQueueEnabled &&
-        (!table.isActive || !table.blocksVisible || store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress))
-      ) {
-        // console.log(`RoomId: ${table.roomId} - ${event} - QUEUE`, table.isReady, table.isActive)
-        table.eventQueueManager.addEventToQueue(event, params)
-      } else {
-        // console.log(`RoomId: ${table.roomId} - ${event} - PROCESS`, table.isReady, table.isActive)
-        table.eventQueueManager.emit('model', event, params)
-      }
-    }
-  }).current
-
   useEffect(() => {
 
-    // Pass events from connector to event queue
-    table.c.attachEventHandler(handleEvent)
-
-    // Update game table and start animation
-    table.eventQueueManager.attachQueueHandler(events.handleMain)
-
-  }, [table.c])
-
-  useEffect(() => {
     console.log(Date.now(), 'PokerTableView - MOUNT')
+
     return async () => {
 
       console.log(Date.now(), 'PokerTableView - UNMOUNT')
@@ -146,11 +91,83 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // table.c.disconnect()
 
       // Resetting state from custom state management
-      state.reset()
+      gameState.resetGameState(tableIndex)
 
     }
 
   }, [])
+
+  const handleEvent = useRef((type: string, event: string, params: any) => {
+
+    // REALTIME EVENTS FROM THE CONNECTOR
+    // const time = Date.now() - params.timestamp
+    // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
+
+    // Update table model immediately, queue is for animations only.
+    if (type === 'data') {
+
+      // table.updateModel(event, params)
+      gameState.updateGameState(tableIndex, event, params)
+
+      // After handling tale-init, we're initialized.
+      // Note that table-init is still in the queue
+      // and will only execute in the end of table
+      // initialization.
+      if (event === 'table-init' && !table.initialized)
+        table.setInitialized(true)
+
+    } else if (type === 'animation') {
+
+      // Ignore any events before table-init is received.
+      if (event !== 'table-init' && !table.initialized)
+        return
+
+      // Reset event queue upon receiving table-reset
+      if (event === 'table-reset') {
+        table.eventQueueManager.clearEventQueue(false)
+        table.eventQueueManager.emit('model', event, params)
+        return
+
+      } else if (event === 'table-shift-players') {
+        table.eventQueueManager.clearEventQueue()
+        table.replaceTable(params.roomId)
+        return
+      }
+
+      if (
+        table.isEventQueueEnabled &&
+        table.isReady &&
+        !table.isActive &&
+        !store.PokerTables.isTableExitInProgress &&
+        !store.PokerTables.isJoinSimilarInProgress
+      ) {
+        table.eventQueueManager.executeEventQueue(true)
+      }
+
+      if (
+        (!table.isReady ||
+        (table.isEventQueueEnabled &&
+        (!table.isActive || !table.blocksVisible || store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress) &&
+          params.timestamp))
+      ) {
+        // console.log(`RoomId: ${table.roomId} - ${event} - QUEUE`, table.isReady, table.isActive)
+        table.eventQueueManager.addEventToQueue(event, params)
+      } else {
+        // console.log(`RoomId: ${table.roomId} - ${event} - PROCESS`, table.isReady, table.isActive)
+        table.eventQueueManager.emit('model', event, params)
+      }
+    }
+  }).current
+
+  useEffect(() => {
+
+    // Pass events from connector to event queue
+    table.c.attachEventHandler(handleEvent)
+
+    // Update game table and start animation
+    table.eventQueueManager.attachQueueHandler(events.handleMain)
+
+  }, [table.c])
 
   useEffect(() => {
 
@@ -163,7 +180,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 00 - If isReconnecting is false, do nothing
       if (table.isReconnecting) {
 
-        console.log(Date.now(), 'PokerTableView - 00 - isReconnecting is false - do nothing, roomId: ', table.roomId)
+        console.log(Date.now(), 'PokerTableView - 00 - isReconnecting - do nothing, roomId: ', table.roomId)
 
       }
 
@@ -191,7 +208,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         console.log(Date.now(), 'PokerTableView - 03 - Initializing game points, roomId: ', table.roomId)
 
         // Initialize points and blocks.
-        points.initialize(state.staticGameState.gameNumberOfSeats, state.staticGameState.gameNumberOfCards, PERIMETER_POINTS_COUNT)
+        points.initialize(gameState.state.gameNumberOfSeats, gameState.state.gameNumberOfCards, PERIMETER_POINTS_COUNT)
 
         // Set player seat rotation.
         // const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0
@@ -231,10 +248,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
           await blocks.showBlocks()
           table.setBlocksVisible(true)
-          if (table.isEventQueueEnabled && table.isReady && table.isActive) {
-            console.log(Date.now(), 'Executing event queue, table.roomId: ', table.roomId)
-            table.eventQueueManager.executeEventQueue(false)
-          }
+          table.eventQueueManager.executeEventQueue(false)
 
         }
 
@@ -242,7 +256,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     })()
 
-  }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.blocksReady, table.isReady, table.isActive, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
+  }, [store.isAppMinimized, table.isReconnecting, table.connected, table.initialized, table.pointsReady, table.blocksReady, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
+
+  // useEffect(() => {
+  //   if (table.isEventQueueEnabled && table.isReady && table.isActive) {
+  //     console.log(Date.now(), 'Executing event queue, table.roomId: ', table.roomId, table.connected, table.initialized, table.pointsReady, table.blocksReady)
+  //     table.eventQueueManager.executeEventQueue(false)
+  //   }
+  // }, [table.isReady, table.isActive])
 
   useEffect(() => {
     if (table.isReady) table.eventQueueManager.executeInitEvent()
@@ -253,15 +274,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     if (currentTheme) {
       const { backgroundType, frontCardType, backCardType } = currentTheme
 
-      const key = Device.isIOS ? 'source' : 'src'
-
       // Updating Desk image
-      const deskSource = Image.resolveAssetSource(images.Desk[backgroundType])
-      deskRef.current.setNativeProps({ [key]: [deskSource] })
+      // deskRef.current.setNativeProps({ source: tableDesks[backgroundType] })
 
       // Updating Background image
-      const backgroundSource = Image.resolveAssetSource(images.Background[backgroundType])
-      backgroundRef.current.setNativeProps({ [key]: [backgroundSource] })
+      backgroundRef.current.setNativeProps({ source: tableBackgrounds[backgroundType] })
 
       // Updating table and deal cards front and back
       blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)
@@ -276,19 +293,19 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [store.PokerTables.isShowHandStrengthSelected])
 
   return (
-    <ImageBackground
+    <CustomImageBackground
       imageRef={(ref) => { backgroundRef.current = ref }}
-      source={images.Background['classic']}
+      source={tableBackgrounds['classic']}
       style={styles.Container}
     >
       <View style={styles.TableContainer}>
-        <Image
-          ref={deskRef}
-          source={images.Desk['classic']}
-          style={styles.TableBackground}
-          fadeDuration={0}
-          resizeMode={'contain'}
-        />
+        {/* <CustomImage */}
+        {/*   ref={deskRef} */}
+        {/*   source={tableDesks['classic']} */}
+        {/*   style={styles.TableBackground} */}
+        {/*   fadeDuration={0} */}
+        {/*   resizeMode={'contain'} */}
+        {/* /> */}
         {blocks.renderBlocks()}
         <TouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
           <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
@@ -299,7 +316,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         {tests.renderButtons()}
       </View>
       {modals.renderModals()}
-    </ImageBackground>
+    </CustomImageBackground>
   )
 
 })

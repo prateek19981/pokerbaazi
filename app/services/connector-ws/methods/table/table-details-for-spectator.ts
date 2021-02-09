@@ -219,6 +219,8 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
   const gameSplitPots: any = { }
+  const showUserCards: any = { }
+  const hideUserCards: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
@@ -238,8 +240,9 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     gameLevel
   } = getGameStateInfo.call(this, response)
 
+  const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
+
   gameState.userSeatId = userSeatId
-  gameState.dealSeatId = dealSeatId
   gameState.userInGame = userInGame
   gameState.flopState = flopState
   gameState.gameTotalPotAmount = gameTotalPotAmount
@@ -247,9 +250,6 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.isFolded = isFolded
   gameState.isSitOut = isSitOut
   gameState.gameLevel = gameLevel
-  // gameState.gameOptionAutoReBuyChecked = gameOptionAutoReBuyChecked
-  // gameState.gameOptionAutoDoubleReBuyChecked = gameOptionAutoDoubleReBuyChecked
-  // gameState.gameOptionAutoAddOnChecked = gameOptionAutoAddOnChecked
 
   gameState.timestamp = response.classObj.timestamp
 
@@ -259,11 +259,21 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameSplitPots.gamePots = [response.classObj.totalAnteAmount]
   gameSplitPots.timestamp = response.classObj.timestamp
 
+  showUserCards.userCards = userCards
+  showUserCards.timestamp = null
+  hideUserCards.timestamp = null
+
   // Data events
-  this.fireDataEvent('table-state-update', gameState)
+  this.fireDataEvent('table-spectator-state-update', gameState)
   this.fireDataEvent('table-bet-chips', betChips)
 
   // Animation events
+  if (gameState.userInGame && gameState.userSeated && userCards?.length) {
+    this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
+  } else {
+    this.fireAnimationEvent('table-player-tab-cards-hide', hideUserCards)
+  }
+
   if (this.isTourney) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }

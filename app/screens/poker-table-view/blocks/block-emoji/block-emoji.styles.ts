@@ -1,7 +1,8 @@
 import { Device } from '@utils'
 import { ViewStyle } from 'react-native'
 
-const seatEmojiRadius = 125 * Device.tableScale
+const seatEmojiRadius = 90 * Device.tableScale
+const selfEmojiRadius = 150 * Device.tableScale
 
 export const styles = {
   AnimatedContainer: {
@@ -14,6 +15,21 @@ export const styles = {
     display: 'none',
   } as ViewStyle,
 
+  AnimatedSelfContainer: {
+    top: Device.tableHeight / 2 - selfEmojiRadius / 2,
+    left: Device.tableWidth / 2 - selfEmojiRadius / 2,
+    height: selfEmojiRadius,
+    width: selfEmojiRadius,
+  } as ViewStyle,
+
+  AnimatedLeftSeatContainer: {
+    left: (Device.tableWidth / 2 - selfEmojiRadius / 2) + 10,
+  } as ViewStyle,
+
+  AnimatedRightSeatContainer: {
+    left: (Device.tableWidth / 2 - selfEmojiRadius / 2) - 10,
+  } as ViewStyle,
+
   Container: {
     display: 'none',
   } as ViewStyle,
@@ -21,5 +37,10 @@ export const styles = {
   LottieView: {
     height: seatEmojiRadius,
     width: seatEmojiRadius,
+  } as ViewStyle,
+
+  LottieSelfView: {
+    height: selfEmojiRadius,
+    width: selfEmojiRadius,
   } as ViewStyle,
 }

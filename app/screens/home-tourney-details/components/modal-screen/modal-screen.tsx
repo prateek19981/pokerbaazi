@@ -1,13 +1,14 @@
 import * as React from 'react'
 import { FunctionComponent, memo, useEffect, useState } from 'react'
-import { ActivityIndicator, Alert, Image, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { ActivityIndicator, Alert, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './modal-screen.styles'
 import { useStores } from '@models'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const buyInSource = require('./assets/buy-in/buy-in.png')
+const buyInSource = images['image_buy_in']
 
 export interface ModalScreenProps {
   route: {
@@ -55,8 +56,8 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo
     setLoading(false)
 
     // FIXME: Remove alert after the 8 table implementation at BE
-    Alert.alert('Information', "Unfortunately, current app doesn't support 9-player tables. If you get assigned a 9-player table, it won't be open.",
-      [{ text: "Ok", onPress: close }])
+    // Alert.alert('Information', "Unfortunately, current app doesn't support 9-player tables. If you get assigned a 9-player table, it won't be open.",
+    //   [{ text: "Ok", onPress: close }])
   }
 
   return (
@@ -77,7 +78,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo
           <View style={styles.BalanceView}>
             <View style={styles.BuyInContainer}>
               <View style={styles.BuyInRow}>
-                <Image style={styles.TableRoundButton} source={buyInSource}/>
+                <CustomImage style={styles.TableRoundButton} source={buyInSource}/>
                 <Text style={styles.AmountText}>{buyIn}</Text>
               </View>
               <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy in</Text>
@@ -85,7 +86,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo
 
             <View style={styles.BalanceContainer}>
               <View style={styles.BalanceRow}>
-                <Image style={styles.TableRoundButton} source={buyInSource}/>
+                <CustomImage style={styles.TableRoundButton} source={buyInSource}/>
                 <Text style={styles.AmountText}>{balance}</Text>
               </View>
               <Text style={[styles.StaticText, { marginRight: 11 }]}>Balance</Text>

@@ -1,17 +1,26 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { FlatList, Image, ImageBackground, Share, Text, TouchableOpacity, View, Clipboard } from 'react-native'
+import {
+  FlatList,
+  Share,
+  Text,
+  TouchableOpacity,
+  View,
+  Clipboard,
+  Linking,
+  Alert,
+} from 'react-native'
 
 import { observer } from 'mobx-react-lite'
-import { CardView, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomImageBackground, LoadProgress, ScreenHeader } from '@components'
 
 import { styles } from './refer-&-earn.styles'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import { useStores } from '@models'
-import { useNavigation, useIsFocused } from '@react-navigation/native'
+import { useNavigation, useIsFocused, Link } from '@react-navigation/native'
 import { colors, fonts } from '@theme'
 import { Button } from 'react-native-elements'
 import Facebook from './assets/facebook-icon.svg'
@@ -19,8 +28,9 @@ import Whatsapp from './assets/whatsapp-icon.svg'
 import Email from './assets/email-icon.svg'
 import Twitter from './assets/twitter-icon.svg'
 import Friends from './assets/friends-icon.svg'
+import { CustomImage } from '../../../components/custom-image/custom-image'
 
-const Rakeback = require('../../drawer-leaderboard-user-model/assets/total-winnings/total-winnings.png')
+const Rakeback = images['image_total_winnings']
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -43,11 +53,12 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   const [isCopy, setIsCopy] = useState(false)
   const width = Device.screenWidth
   const Code = referralCode.referalCode
+  const messageToShare = `I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code ${referralCode.referalCode} at: I'll see you at the felts!`
   const onShare = async () => {
     try {
       const result = await Share.share({
         message:
-            `I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code ${referralCode.referalCode} at: I'll see you at the felts!`,
+            `${messageToShare}`,
       })
       if (result.action === Share.sharedAction) {
         if (result.activityType) {
@@ -70,6 +81,81 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
     }
 
   }, [])
+
+  const FacebookURL = `https://www.facebook.com/sharer/sharer.php?q=${encodeURI(messageToShare)}`
+  const TwitterApp = `twitter://post?message=${messageToShare}`
+  const WhatsappURL = `whatsapp://send?text=${messageToShare}`
+  const FacebookApp = `fb://page/PAGE_ID`
+  const TwitterURL = `https://twitter.com/?lang=en`
+  // const downLink =
+
+  const HandlePress = async (link) => {
+    // Checking if the link is supported for links with custom URL scheme.
+    const supported = await Linking.canOpenURL(link)
+
+    if (supported) {
+      // Opening the link with some app, if the URL scheme is "http" the web link should be opened
+      // by some browser in the mobile
+      await Linking.openURL(link)
+    } else {
+      if (link === TwitterApp) {
+        await Linking.openURL(TwitterURL)
+      }
+
+      // console.log(`Don't know how to open this URL: ${link}`)
+    }
+  }
+
+  const [facebookShareURL, setFacebookShareURL] = useState(
+    'https://www.pokerbaazi.com/',
+  )
+  const [postContent, setPostContent] = useState(
+      `${messageToShare}`,
+  )
+
+  const postOnFacebook = async () => {
+    const facebookParameters = []
+    if (facebookShareURL)
+      facebookParameters.push('u=' + encodeURI(facebookShareURL))
+    if (postContent)
+      facebookParameters.push('quote=' + encodeURI(postContent))
+
+    const supported = await Linking.canOpenURL(FacebookApp)
+    if (supported) {
+      const url = FacebookApp
+      Linking.openURL(url)
+        .then((data) => {
+          // console.log('Facebook Opened')
+        })
+        .catch(() => {
+          // console.log('Something went wrong')
+        })
+    } else {
+      const url =
+          'https://www.facebook.com/sharer/sharer.php?' +
+          facebookParameters.join('&')
+
+      Linking.openURL(url)
+        .then((data) => {
+          // console.log('Facebook Opened')
+        })
+        .catch(() => {
+          // console.log('Something went wrong')
+        })
+    }
+
+  }
+
+  // const HandleFacebook = () => {
+  //   Linking.canOpenURL('fb-messenger://').then(supported => {
+  //     if (!supported) {
+  //       console.log('Can\'t handle url: ' + "fb-messenger://user-thread/" + "facebook id")
+  //     } else {
+  //       Linking.openURL("fb-messenger://user-thread/" + "facebook id")
+  //     }
+  //   }).catch(err => console.log(err))
+  //
+  // }
 
   return (
     <>
@@ -102,10 +188,15 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                   With Your
                   Friends and Earn More</Text>
               <View style={styles.SocialIcon}>
-                <Facebook />
-                <Twitter style={styles.MH10} />
-                <Whatsapp />
-                <Email style={styles.MH10} />
+                <TouchableOpacity onPress={postOnFacebook}>
+                  <Facebook height={25} width={25} />
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.MH10} onPress={HandlePress.bind(null, TwitterURL)}>
+                  <Twitter height={25} width={25} />
+                </TouchableOpacity>
+                <TouchableOpacity onPress={HandlePress.bind(null, WhatsappURL)}>
+                  <Whatsapp height={25} width={25} />
+                </TouchableOpacity>
               </View>
               <Button title={'INVITE YOUR FRIENDS AND EARN!'}
                 onPress={onShare}
@@ -126,7 +217,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                 <CardView isTouchable={true}
                   style={styles.FriendInvitedCard}
                   onPress={() => navigation.navigate('Transactions')}>
-                  <Image source={Rakeback} height={30} width={30} />
+                  <CustomImage source={Rakeback} style={styles.Rakeback} />
                   <Text style={styles.FriendInvitedText}>
                     {convertNumberToCommasKLC(referralCode.rackbackEarned, false, true)}
                   </Text>
@@ -138,10 +229,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
             </View>
             <View style={styles.ImageContainer}>
 
-              <ImageBackground source={require('./assets/RAF.png')}
+              <CustomImageBackground
+                source={images['image_raf']}
                 style={styles.Flex}
-                imageStyle={{}}
-                resizeMode='contain'
+                resizeMode={'contain'}
               >
                 <View style={styles.MoreToEarnView}>
                   <Text style={styles.MoreToEarnAmount}>{'\u20B9'}{convertNumberToCommasKLC(referralCode.moreToEarn, false, true)}</Text>
@@ -149,7 +240,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                       Earn</Text>
                 </View>
 
-              </ImageBackground>
+              </CustomImageBackground>
             </View>
 
           </View>

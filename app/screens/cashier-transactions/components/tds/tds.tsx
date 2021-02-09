@@ -12,6 +12,8 @@ import { convertNumberToCommasKLC } from '@utils'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import moment from 'moment'
 
+const ITEM_HEIGHT = 103
+
 export interface TdsScreenProps {
 }
 
@@ -81,6 +83,10 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
     }
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       {isWalletTransactionLoading && !isRefreshing && !isRefreshingFromBottom && (
@@ -96,8 +102,10 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
         onEndReached={onEndReached}
         onEndReachedThreshold={0.7}
         onRefresh={onRefresh}
+        getItemLayout={getItemLayout}
         refreshing={isRefreshing}
-        ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+        ListEmptyComponent={!isWalletTransactionLoading ? (
+          <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>) : null}
         ListFooterComponent={
           isRefreshingFromBottom && !isWalletTransactionLoading
             ? (

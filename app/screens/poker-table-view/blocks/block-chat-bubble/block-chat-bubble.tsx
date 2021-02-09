@@ -22,7 +22,7 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
 
         if (e.nativeEvent.lines.length > 2) {
           message += lines[0].text
-          message += lines[1].text.substring(0, lines[1].text.length - 10).replace(/\s*$/, '') + '... :('
+          message += lines[1].text.substring(0, lines[1].text.length - 10).replace(/\s*$/, '') + '...'
         } else message = text
 
         messageRef[index] && messageRef[index].setNativeProps({ text: message })

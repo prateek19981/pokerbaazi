@@ -5,15 +5,18 @@ import { PokerModalRejoinProps } from './poker-modal-rejoin.props'
 import { useStores } from '@models'
 import { CheckButtonGlow } from '@components'
 import { toPosition } from '../../utils/number'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = memo(
   forwardRef((props, ref) => {
-    const { table, state } = props
+    const { table, tableIndex } = props
     const store = useStores()
 
     const [isAutoSitout, setAutoSitOut] = useState(false)
     const opacity = useRef(new Animated.Value(0)).current
     const containerRef = useRef(null)
+
+    const gameState = useGameState(tableIndex)
 
     const setVisible = useRef((visible: boolean) => {
       if (containerRef.current) {
@@ -43,24 +46,27 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
       [opacity],
     )
 
-    const show = useRef(() => start(true)).current
+    const setData = useRef((isAutoSitout: boolean) => setAutoSitOut(isAutoSitout)).current
+
+    const show = useRef((data) => {
+      start(true)
+      setData(data)
+    }).current
 
     const hide = useRef(() => start(false)).current
-
-    const setData = useRef((isAutoSitout) => setAutoSitOut(isAutoSitout)).current
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const onReJoinPress = async () => {
-      if (state.gameState.isAutoSitout) {
-        await table.c.showNoBalancePopUp(table.userSeatId)
+      if (gameState.state.isAutoSitout) {
+        await table.c.showNoBalancePopUp(gameState.state.userSeatId)
       } else {
         await table.c.userSitOut(false, 1)
       }
     }
 
     return (
-      <View ref={containerRef} style={styles.Container}>
+      <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
         <Animated.View style={[styles.ButtonContainer, { opacity }]}>
           <CheckButtonGlow
             containerStyle={styles.Button}

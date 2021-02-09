@@ -2,20 +2,18 @@ import { types, flow, IMSTArray, IModelType } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
-import { setAuthToken } from '../../services/account-api/utils'
-import { useStores } from '@models'
-import { get } from 'lodash'
 import { UserTicketsModel, UserTicketsData, UserPastTicketsData } from './user-tickets-data'
 
 const UserTicketsStore = types
   .model('UserTicketsStore')
   .props({
-    tournaments: types.map(UserTicketsModel),
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
   })
   .volatile(() => ({
-    isLoading: false,
+    isLoading: true,
+    /** @param tournaments: {UserTicketsModel} */
+    tournaments: {},
     /** @param pastTickets: {UserPastTicketsData[]} */
     pastTickets: [],
     /** @param usedPastTickets: {UserPastTicketsData[]} */
@@ -39,9 +37,9 @@ const UserTicketsStore = types
     const updateTickets = (result: any, reset: boolean) => {
       const { tournamentList, totalRecords } = result
       self.totalUpcomingRecords = totalRecords
-      if (reset) self.tournaments.clear()
+      if (reset) self.tournaments = {}
       for (const id in tournamentList) {
-        self.tournaments.set((id), tournamentList[id])
+        self.tournaments[id] = { ...tournamentList[id] }
       }
     }
     const updatePastTickets = (result: any, reset: boolean) => {
@@ -69,7 +67,7 @@ const UserTicketsStore = types
       // console.log(self.expiredPastTickets) */
     }
     const getTicketDataById = (id: string) => {
-      return self.tournaments.get(id)
+      return self.tournaments[id]
     }
     const getUserTickets = flow(function* (screenId: string, type = 'upcoming', offset = 0, limit = 10) {
       try {
@@ -105,6 +103,12 @@ const UserTicketsStore = types
       }
     })
 
+    const resetData = () => {
+      self.tournaments = {}
+      self.pastTickets = []
+      self.usedPastTickets = []
+      self.expiredPastTickets = []
+    }
     const clearRequests = () => {
       self.snackbars.clear()
     }
@@ -120,6 +124,7 @@ const UserTicketsStore = types
       removeRequest,
       showDialog,
       hideDialog,
+      resetData
     }
   })
 export default UserTicketsStore

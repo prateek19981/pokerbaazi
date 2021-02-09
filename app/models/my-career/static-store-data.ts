@@ -1,4 +1,4 @@
-const statsPercentage = {
+export const statsPercentage = {
   cbet: 0,
   checkRaise: 0,
   foldToCbet: 0,

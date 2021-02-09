@@ -6,14 +6,22 @@ import { translate } from '../../i18n/translate'
 import { IconHeader, InternetError } from '../../components'
 import { colors, Icon } from '@theme'
 import { useNavigation } from '@react-navigation/native'
-import { FreerollsGamesList, FreerollsTourneyList, Tabs } from './components'
+import { FreerollsTourneyList, Tabs } from './components'
 import { styles } from './home-practice-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { HomeCashGames as FreerollsGamesList } from '../home-cash-games/home-cash-games'
+import { GameListType } from '../../models/constants'
 
 const buttonActiveOpacity = 0.6
 
-export interface HomePracticeGamesProps { }
+export interface HomePracticeGamesProps {
+  route: {
+    params: {
+      tab?: string
+    }
+  }
+}
 
 const customProps = {
   title: 'Freerolls & Practice',
@@ -54,6 +62,7 @@ const Tab = createMaterialTopTabNavigator()
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
   const navigation = useNavigation()
   const tooltipRef = useRef(null)
+  const { tab } = props.route?.params || { tab: 'TAB1' }
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -117,12 +126,13 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
             pressColor: colors.palette.transparent,
           }}
           tabBar={ props => <Tabs {...props} />}
+          initialRouteName={tab}
         >
-          <Tab.Screen name={'FREE ENTRY TOURNAMENTS'}>
+          <Tab.Screen name={'TAB1'}>
             {props => (<FreerollsTourneyList {...props}/>)}
           </Tab.Screen>
 
-          <Tab.Screen name={'PRACTICE GAMES'}>
+          <Tab.Screen name={'TAB2'} initialParams={{ gameListType: GameListType.practiceGame }}>
             {props => (<FreerollsGamesList {...props} />)}
           </Tab.Screen>
 

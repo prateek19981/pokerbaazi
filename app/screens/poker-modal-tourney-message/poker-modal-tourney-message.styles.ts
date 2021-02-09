@@ -29,6 +29,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     marginLeft: 9,
+    padding: 0
   } as TextStyle,
 
   Message: {

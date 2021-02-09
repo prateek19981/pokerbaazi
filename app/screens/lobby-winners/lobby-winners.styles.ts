@@ -25,13 +25,14 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InnerCardContainer: {
-    flexDirection: 'row',
+    // backgroundColor: 'red',
+    // flexDirection: 'row',
     marginVertical: 12,
-    padding: 5
   } as ViewStyle,
 
   InnerCard: {
-    marginHorizontal: 5,
+    width: 90,
+    margin: 6,
     backgroundColor: colors.palette.greyF5
   } as ViewStyle,
 
@@ -48,6 +49,11 @@ export const styles = StyleSheet.create({
     marginLeft: 10,
     alignItems: 'center'
   } as ViewStyle,
+
+  TotalPrize: {
+    height: 14,
+    width: 14,
+  } as ImageStyle,
 
   TourneyName: {
     flex: 1,
@@ -87,7 +93,7 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.grey68
+    color: colors.palette.grey68,
   } as TextStyle,
 
   Avatar: {

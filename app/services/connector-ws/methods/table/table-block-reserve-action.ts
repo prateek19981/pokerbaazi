@@ -3,9 +3,11 @@ import { TableConnector } from '@services'
 function processBlockUserDetails(this: TableConnector, response: any) {
   const blockUser: any = { }
 
-  blockUser.timestamp = response.classObj.timestamp
+  blockUser.id = 298
+  blockUser.message = 'Please join another table as some one has already joined this table with the same IP address'
+  blockUser.timestamp = null
 
-  this.fireDataEvent('table-block-user', blockUser)
+  this.fireAnimationEvent('table-block-user', blockUser)
 }
 
 export default {

@@ -45,10 +45,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CouponCode: {
-    flex: 1,
-    marginLeft: 14,
+    // flex: 1,
+    // marginLeft: 14,
+    alignItems: 'center',
     flexDirection: 'row',
-    justifyContent: 'flex-start',
   } as ViewStyle,
 
   BonusDetail: {
@@ -127,6 +127,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   DropDownContainer: {
+    // alignSelf: 'flex-end',
+    marginLeft: 22,
     borderRadius: 4,
     backgroundColor: colors.palette.white,
     shadowColor: colors.palette.shadowColor,
@@ -137,7 +139,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 4.5,
-    zIndex: 1,
+    zIndex: 3,
   } as ViewStyle,
 
   DropDownContentContainer: {
@@ -211,4 +213,9 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'flex-end'
   } as ViewStyle,
+
+  CouponCodeContainer: {
+    alignItems: 'flex-start',
+    marginLeft: 14
+  } as ViewStyle
 })

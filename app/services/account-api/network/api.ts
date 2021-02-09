@@ -493,8 +493,8 @@ export class Api {
   /**
    * Get My Career stats
    */
-  static async getMyCareerStats() {
-    return new MyCareerStats().invoke()
+  static async getMyCareerStats(payload) {
+    return new MyCareerStats().invoke(payload)
   }
 
   /**

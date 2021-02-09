@@ -82,6 +82,8 @@ export const styles = StyleSheet.create({
 
   MR5: {
     marginRight: 5,
+    height: 12,
+    width: 12,
   } as ImageStyle,
 
   Flex01: {

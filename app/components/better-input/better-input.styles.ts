@@ -34,7 +34,6 @@ export const styles = StyleSheet.create({
 
   PhoneCode: {
     fontSize: 14,
-    height: 19,
     paddingHorizontal: 0,
     color: colors.palette.grey36,
   } as TextStyle,

@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, Vibration, View } from 'react-native'
+import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { ScreenHeader } from '@components'
+import { IconHeader, ScreenHeader } from '@components'
 import { TourneyList } from '../../components/tourney-list/tourney-list'
 import { styles } from './home-tourney.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -10,11 +10,21 @@ import { Device } from '@utils'
 import { useStores } from '@models'
 import { Tabs } from './components'
 import { LobbyType } from '../../models/constants'
+import * as Haptics from 'expo-haptics'
+import { colors, Icon } from '@theme'
+import { Tooltip } from 'react-native-elements'
+import { useNavigation } from '@react-navigation/native'
+import { URL } from '../static-screen-urls'
 
 const Tab = createMaterialTopTabNavigator()
 
 export interface MainTourneyProps {
   navigation: any
+  route: {
+    params: {
+      tab?: string
+    }
+  }
 }
 
 const customProps = {
@@ -33,15 +43,46 @@ const customProps = {
   dropDownText3: 'Leaderboards',
   dropDownText4: 'Tutorial',
   dropDownText5: 'How to play tournaments',
-  dropDownHeight: 209,
-  dropDownWidth: 213,
+  dropDownHeight: 180,
+  dropDownWidth: 180,
 }
+
+const dropDownData = [
+  {
+    title: 'My Tickets',
+    IconName: 'my-tickets',
+    navigateTo: 'MyTickets',
+    uri: '',
+  },
+  {
+    title: 'Registered Tourneys',
+    IconName: 'registered-tourneys',
+    navigateTo: '',
+    uri: '',
+  },
+  {
+    title: 'Leaderboards',
+    IconName: 'leader-boards',
+    navigateTo: 'TournamentLeaderboard',
+    uri: '',
+  },
+  {
+    title: 'How to play poker',
+    IconName: 'leader-boards',
+    navigateTo: 'BrowserView',
+    uri: URL.HOW_TO_PLAY_POKER,
+  }
+]
+
+const buttonActiveOpacity = 0.6
 
 const width = Device.screenWidth
 
 export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(props => {
+  const navigation = useNavigation()
   const store = useStores()
-
+  const tooltipRef = useRef(null)
+  const { tab } = props.route?.params || { tab: 'TAB1' }
   const {
     isLoading,
     filteredList,
@@ -90,7 +131,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
       }, 200)
 
       const unsubscribeVibration = props.navigation.addListener('tabPress', e => {
-        Vibration.vibrate(200)
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
       })
       return unsubscribeVibration
     })
@@ -107,23 +148,60 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   const isPlaceholderVisible = !isMount || isLoading
 
   const tabs = useCallback(() => [{
-    name: 'All',
+    name: 'TAB1',
     list: filteredList
   }, {
-    name: 'Satellites',
+    name: 'TAB2',
     list: satelliteList
   }, {
-    name: 'Nps',
+    name: 'TAB3',
     list: nlpList
   }, {
-    name: 'Ppl',
+    name: 'TAB4',
     list: plsList
   }],
   [filteredList, satelliteList, nlpList, plsList])
 
+  const renderPopover = () => (
+    <View style={styles.DropDownContentContainer}>
+      {dropDownData.map(({ IconName, title, navigateTo, uri }, index) => (
+        <TouchableOpacity key={`key-${index}`} activeOpacity={buttonActiveOpacity} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo, { uri: uri, title: title }); tooltipRef.current.toggleTooltip() } }>
+          <Icon name={IconName} size={16} />
+          <Text style={styles.DropDownText}>{title}</Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  )
+
+  const getRightComponent = () => (
+    <>
+      <IconHeader icon="header-wallet"
+        color={colors.palette.white}
+        onPress={() => navigation.navigate('Cashier')}
+        size={24}
+        style={[styles.TableRoundButton, styles.IconWallet]}/>
+      <Tooltip
+        // skipAndroidStatusBar={true}
+        ref={tooltipRef}
+        containerStyle={styles.DropDownContainer}
+        backgroundColor={colors.palette.white}
+        overlayColor={colors.palette.transparent}
+        popover={renderPopover()}
+        height={customProps.dropDownHeight}
+        width={customProps.dropDownWidth}
+      >
+        <IconHeader icon="header-more"
+          color={colors.palette.white}
+          size={24}
+          style={[styles.TableRoundButton, styles.IconMore]}/>
+      </Tooltip>
+    </>
+  )
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
+        rightComponent={getRightComponent()}
         title={customProps.title}
         showTitleDropDown
       />
@@ -131,6 +209,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
         lazy={true}
         initialLayout={{ width: width, height: 100 }}
         tabBar={props => <Tabs {...props} />}
+        initialRouteName={tab}
       >
         {tabs().map(tab => (
           <Tab.Screen name={tab.name} key={tab.name}>

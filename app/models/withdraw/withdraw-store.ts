@@ -132,36 +132,56 @@ const WithDrawStore = types
         'type': 'cash',
         'txn_type': 'withdraw',
       }
-      try {
-        self.isPostWithdrawAmoutLoading = true
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
-        const result = yield Api.postWithdrawAmount(payload)
-        const { msg } = result
-        const { tdsRequired = false } = msg
-        if (tdsRequired) {
-          toggleTDSDialog(true)
-        } else {
-          otpRequestStatus(screenId, true)
-          // toggleOTPDialog(screenId, true)
-        }
-        self.tdsStore.updateTdsDetails(msg)
-        self.amount = ''
-        // remove loader
-        self.isPostWithdrawAmoutLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
-      } catch (error) {
-        // remove loader
-        self.isPostWithdrawAmoutLoading = false
-        // Show error dialog
-        // showDialog(screenId, DIALOG_STATE.FAILURE, 'Header', 'Here is some temporary message.')
-        if (error.code === 422046) {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountInsufficientFailed' })
-        } else if (error.code === 422050) {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountAtleastFailed' })
-        } else if (error.code === 422047) {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawKycIncomplete' })
-        } else {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountFailed' })
+      if (self.intAmount < 100) {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.postWithdrawAmountAtleastFailed' })
+      } else {
+        try {
+          self.isPostWithdrawAmoutLoading = true
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+          const result = yield Api.postWithdrawAmount(payload)
+          const { msg } = result
+          const { tdsRequired = false } = msg
+          if (tdsRequired) {
+            toggleTDSDialog(true)
+          } else {
+            otpRequestStatus(screenId, true)
+            // toggleOTPDialog(screenId, true)
+          }
+          self.tdsStore.updateTdsDetails(msg)
+          self.amount = ''
+          // remove loader
+          self.isPostWithdrawAmoutLoading = false
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        } catch (error) {
+          // remove loader
+          self.isPostWithdrawAmoutLoading = false
+          // Show error dialog
+          // showDialog(screenId, DIALOG_STATE.FAILURE, 'Header', 'Here is some temporary message.')
+          if (error.code === 422046) {
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.postWithdrawAmountAtleastFailed'
+            })
+          } else if (error.code === 422050) {
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.postWithdrawAmountInsufficientFailed'
+            })
+          } else if (error.code === 422047) {
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.postWithdrawKycIncomplete'
+            })
+          } else {
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.postWithdrawAmountFailed'
+            })
+          }
         }
       }
     })

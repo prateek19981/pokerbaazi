@@ -1,11 +1,13 @@
 import * as React from 'react'
 import { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Animated, ActivityIndicator, Image, TextInput, View, } from 'react-native'
+import { Animated, ActivityIndicator, TextInput, View, } from 'react-native'
 import { styles } from './screen-blocker.styles'
 import { ScreenBlockerProps } from './screen-blocker.props'
 import { colors, Icon } from '@theme'
+import { CustomImage } from '../custom-image/custom-image'
+import { images } from '@utils'
 
-const logoIcon = require('./assets/pokerbaazi-logo.png')
+const logoIcon = images['image_pokerbaazi_logo']
 
 export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
@@ -14,6 +16,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   const { defaultVisible = true, onOpen, onClose, message } = props
 
   const blockerContainerRef = useRef<View>(null)
+  const loaderRef = useRef<View>(null)
   const blockerMessageRef = useRef<TextInput>(null)
   const visibilityState = useRef<boolean>(defaultVisible)
   const blockerFadeOpacity = useRef<Animated.Value>(new Animated.Value(defaultVisible ? 1 : 0)).current
@@ -23,8 +26,8 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
     return new Promise((resolve, reject) => {
       !!onOpen && onOpen()
       blockerMessageRef.current.setNativeProps({ text: message })
-      blockerContainerRef.current.setNativeProps({ style: { position: 'absolute' } })
-      blockerContainerRef.current.setNativeProps({ display: 'flex' })
+      blockerContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+      loaderRef.current.setNativeProps({ animating: true })
 
       if (visibilityState.current) {
 
@@ -59,6 +62,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
       !!onClose && onClose()
 
       if (!visibilityState.current) {
+        loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
         resolve()
       } else if (duration > 0) {
 
@@ -69,8 +73,8 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         }).start(() => {
 
           visibilityState.current = false
-          blockerContainerRef.current.setNativeProps({ display: 'none' })
-          blockerContainerRef.current.setNativeProps({ style: { position: 'relative' } })
+          blockerContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+          loaderRef.current.setNativeProps({ animating: false })
           resolve()
 
         })
@@ -79,8 +83,8 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
         blockerFadeOpacity.setValue(0)
         visibilityState.current = false
-        blockerContainerRef.current.setNativeProps({ display: 'none' })
-        blockerContainerRef.current.setNativeProps({ style: { position: 'relative' } })
+        blockerContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+        loaderRef.current.setNativeProps({ animating: false })
         resolve()
 
       }
@@ -98,14 +102,11 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
     >
 
       <View style={styles.RowContainer}>
-        <Image style={styles.PokerBaaziImage} source={logoIcon}/>
+        <CustomImage style={styles.PokerBaaziImage} source={logoIcon}/>
         <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
       </View>
 
-      <ActivityIndicator
-        color={colors.palette.white}
-        size={'large'}
-      />
+      <ActivityIndicator ref={loaderRef} color={colors.palette.white} size={'large'} animating={false} />
 
       <TextInput
         style={styles.MessageText}

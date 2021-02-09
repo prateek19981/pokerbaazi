@@ -74,7 +74,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo) => {
       } else {
         // Show error message and redirect back user to parent screen
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-        console.log("Error in sign in credentials", JSON.stringify(apiError))
+        // console.log("Error in sign in credentials", JSON.stringify(apiError))
         navigation.goBack()
       }
     }

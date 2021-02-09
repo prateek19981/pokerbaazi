@@ -19,7 +19,7 @@ const PromoCardStore = types
   })
   .volatile(() => ({
     isPromoCodesLoading: true,
-    isAllPromoCodesLoading: true,
+    // isAllPromoCodesLoading: true,
   }))
   .actions((self) => {
 

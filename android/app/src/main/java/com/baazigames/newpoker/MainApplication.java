@@ -47,6 +47,7 @@ public class MainApplication extends Application implements ReactApplication {
       List<ReactPackage> packages = new PackageList(this).getPackages();
 
       packages.add(new LottiePackage());
+      packages.add(new BuildConfigPackage());
       // packages.add(new ModuleRegistryAdapter(mModuleRegistryProvider));
       // Add unimodules
       List<ReactPackage> unimodules = Arrays.<ReactPackage>asList(
@@ -61,7 +62,7 @@ public class MainApplication extends Application implements ReactApplication {
     protected String getJSMainModuleName() {
       return "index";
     }
-  
+
     @Override
     protected @Nullable String getJSBundleFile() {
       return CodePush.getJSBundleFile();

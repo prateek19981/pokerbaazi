@@ -1,21 +1,16 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, Image, InteractionManager, Text, View } from 'react-native'
+import React, { useCallback, useRef, useState } from 'react'
+import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 
-import { styles } from './list.styles'
-import { ListItem } from '../list-item/list-item'
-import { TicketListProps } from '../list-item/list-item.props'
 import { LoadProgress } from '@components'
+import { colors } from '@theme'
+import { styles } from './list.styles'
+import { ListComponentProps } from './list-component.props'
+import { ListItem } from '../list-item/list-item'
 
-export interface ListComponentProps {
-  ticketsData: Array<TicketListProps>
-  fetchData?: Function
-  tabName?: string
-  totalRecords?: number
-  loadMore?: boolean
-}
+const ITEM_HEIGHT = 99
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
-  const { ticketsData, fetchData, tabName, totalRecords, loadMore } = props
+  const { ticketsData, fetchData, tabName, totalRecords, loadMore, filterType } = props
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const ref = useRef({ offset: 0 }).current
@@ -33,7 +28,8 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const renderEmptyListComponent = () => {
     return (
       <View style={styles.EmptyListComponent}>
-        <Text>No tables match your filter criteria.</Text>
+        {tabName === 'upcoming' ? (<><Text>You don’t have any tickets yet.</Text>
+          <Text>Please check again later.</Text></>) : (<Text style={styles.EmptyStateText}>{filterType === 'usedPastTickets' ? 'Your used tickets will appear here.' : filterType === 'expiredPastTickets' ? 'Your expired tickets will appear here.' : 'Your used or expired tickets will appear here.'}</Text>)}
       </View>
     )
   }
@@ -45,7 +41,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const renderFooterListComponent = () => {
     return (
       isLoading ? <View style={styles.FooterLoader}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={colors.palette.blue04} />
       </View> : null
     )
   }
@@ -60,6 +56,10 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
     }
   }
 
+  const getItemLayout = useCallback((data, index) => ({
+    length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index,
+  }), [ITEM_HEIGHT])
+
   return (
     <View style={styles.Container}>
       <FlatList contentContainerStyle={styles.List}
@@ -72,6 +72,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
         onEndReachedThreshold={0.7}
         ListEmptyComponent={renderEmptyListComponent}
         ListFooterComponent={renderFooterListComponent}
+        getItemLayout={getItemLayout}
       />
     </View>
   )

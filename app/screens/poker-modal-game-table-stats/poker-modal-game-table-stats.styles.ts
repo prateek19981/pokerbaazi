@@ -27,11 +27,11 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     marginVertical: 10,
     justifyContent: 'center',
-    alignItems: 'flex-start',
+    alignItems: 'center',
   },
   TopButtonIcon: {
-    height: 20,
-    width: 20,
+    height: 40,
+    width: 40,
     marginRight: 5,
   },
   HeaderText: {

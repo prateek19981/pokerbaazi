@@ -1,12 +1,12 @@
 import React from 'react'
 import { TouchableOpacity, View } from 'react-native'
 import Animated from 'react-native-reanimated'
+
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import { Device } from '@utils'
-
 import { useStores } from '@models'
-import { CardView } from '../../../../components'
+import { CardView } from '@components'
 import { fonts } from '@theme'
 
 const windowWidth = Device.screenWidth
@@ -23,7 +23,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
   setTables,
 }) => {
   const TAB_WITH = windowWidth / state.routes.length
-  const store = useStores()
+  // Pull in one of our MST stores
+  // const { someStore, anotherStore } = useStores()
+  // OR
+  // const rootStore = useStores()
 
   return (
     <View>

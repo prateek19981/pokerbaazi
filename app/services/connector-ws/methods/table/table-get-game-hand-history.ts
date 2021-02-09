@@ -112,7 +112,7 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
     }
   }
 
-  return result
+  return result.handHistory
 }
 
 async function getGameHandHistory(this: TableConnector) {

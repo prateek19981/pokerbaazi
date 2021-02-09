@@ -11,12 +11,14 @@ import { TableList } from './components/table-list/table-list'
 import { PrizeList } from './components/prize-list/prize-list'
 import { BlindList } from './components/blind-list/blind-list'
 import { CustomisedTabBar } from './components/tab/tab'
+import * as Haptics from 'expo-haptics'
 
 export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyProps, ref) => {
   const { data, stakeDetails, onTablePress, isAddOnAvailable, gameLevel } = props
   const store = useStores()
   const unsubscribe = useRef(null)
   const pokerMiniTourneyModalRef = useRef(null)
+  const loaderContainerRef = useRef<View>(null)
   const loaderRef = useRef<View>(null)
   const contentRef = useRef<View>(null)
 
@@ -30,17 +32,28 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
 
   const toggleLoader = useRef((show: boolean) => {
     if (show) {
-      loaderRef.current && loaderRef.current.setNativeProps({ display: 'flex' })
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex' })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
       contentRef.current && contentRef.current.setNativeProps({ display: 'none' })
     } else {
       contentRef.current && contentRef.current.setNativeProps({ display: 'flex' })
-      loaderRef.current && loaderRef.current.setNativeProps({ display: 'none' })
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none' })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
     }
   }).current
 
+  const hide = useRef(() => {
+    pokerMiniTourneyModalRef.current.hide()
+    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+  }).current
+
+  const onTabPress = (index) => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+  }
+
   useImperativeHandle(ref, () => ({
     show: pokerMiniTourneyModalRef.current.show,
-    hide: pokerMiniTourneyModalRef.current.hide,
+    hide,
     toggleLoader
   }))
 
@@ -59,7 +72,9 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
       contentContainerStyle={styles.ModalContainer}
     >
 
-      <View ref={loaderRef} style={styles.LoaderContainer}><ActivityIndicator size={'large'}/></View>
+      <View ref={loaderContainerRef} style={styles.LoaderContainer}>
+        <ActivityIndicator ref={loaderRef} size={'large'}/>
+      </View>
 
       <View ref={contentRef} style={styles.Container}>
 
@@ -69,7 +84,7 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
 
         <View style={styles.BottomContainer}>
           <CustomisedTabBar
-            onTabPress={() => {}}
+            onTabPress={onTabPress}
             state={{
               routes: [
                 { name: 'Ranking' },

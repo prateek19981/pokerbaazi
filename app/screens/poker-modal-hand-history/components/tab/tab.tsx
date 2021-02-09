@@ -15,7 +15,7 @@ export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress
       <View style={styles.FullFex}>
         {tabs.map(({ Tab, props }, index) => {
           return (
-            <View key={`tab${index}`} ref={ref => { tabRefs[index] = ref }} style={{ height: '100%' }} >
+            <View key={`tab${index}`} ref={ref => { tabRefs[index] = ref }} >
               <Tab {...props} />
             </View>
           )
@@ -27,7 +27,7 @@ export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress
           const onPress = (tabIndex) => {
             tabRefs[activeTabIndex.current].setNativeProps({ display: 'none' })
             activeTabIndicatorRef[activeTabIndex.current].setNativeProps({ backgroundColor: colors.palette.black1C })
-            tabRefs[tabIndex].setNativeProps({ display: 'flex' })
+            tabRefs[tabIndex].setNativeProps({ display: 'flex', height: '100%' })
             activeTabIndicatorRef[tabIndex].setNativeProps({ backgroundColor: colors.palette.blueE7 })
             activeTabIndex.current = tabIndex
             onTabPress(tabIndex)

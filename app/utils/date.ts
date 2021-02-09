@@ -10,6 +10,10 @@ const formats = {
   day,
 }
 
+export const DATE_FORMAT = {
+  'MMM_DD_YYYY_HHmm': 'MMM DD, YYYY HH:mm'
+}
+
 const getInFormat = (value, format) => {
   const v = Math.floor(value / formats[format])
 
@@ -18,6 +22,10 @@ const getInFormat = (value, format) => {
 
 export const getDateDiffInMiliseconds = (firstDate, secondDate) => {
   return new Date(secondDate).valueOf() - new Date(firstDate).valueOf()
+}
+
+export const getMillis = (date: string, format: string) => {
+  return moment(date, format).valueOf()
 }
 
 export const checkUpcomingTorney = (item) => {
@@ -42,7 +50,15 @@ export const getFormattedDate = (timeInMilis) => {
 export const getDurationFromNow = (date) => {
   const dateValue = moment(date, 'YYYYMMDD hh:mm:ss')
   const duration = moment.duration(dateValue.diff(moment.now()))
-  const durationInDays = duration.days() > 0 ? `${duration.days()}d ` : ''
+  const durationInDays = dateValue.diff(moment.now(), 'days') > 0 ? `${dateValue.diff(moment.now(), 'days')}d ` : ''
   const durationInHours = duration.hours() > 0 ? `${duration.hours()}hrs ` : ''
-  return `${durationInDays}${durationInHours}`
+  const durationInMinutes = duration.minutes() > 0 ? `${duration.minutes()}m ` : ''
+  const durationInSeconds = duration.seconds() > 0 ? `${duration.seconds()}s ` : ''
+  if (!durationInDays && !durationInHours && !durationInMinutes) {
+    return `${durationInSeconds}`
+  } else if (!durationInDays && !durationInHours) {
+    return `${durationInMinutes}`
+  } else {
+    return `${durationInDays}${durationInHours}`
+  }
 }

@@ -43,14 +43,13 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
     const data = source.tournamentGroupingDetails
 
     for (const tourneyList of Object.values(data)) {
-      // @ts-ignore
-      tourneyList.forEach(tourney => {
+      tourneyList['forEach'](tourney => {
         result.push({
           id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
           maxPlayers: this.parseInt(tourney.tournamentMaxPlayers),
           playerCount: this.parseInt(tourney.tournamentPlayerCount),
           roomId: this.parseInt(tourney.id),
-          type: this.parseInt(tourney.subTabDetails),
+          type: tourney.subTabDetails.map(ele => parseInt(ele)), // Array containing to which tab what item to be displayed
           gameType: this.parseInt(tourney.gameType),
           buyIn: this.parseInt(tourney.buyIn),
           serverId: this.parseInt(tourney.serverId),
@@ -82,7 +81,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
   return result
 }
 
-function parseFreeRollGroupListData(this: LobbyConnector, response: any) {
+function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
   const result = []
 
@@ -90,14 +89,13 @@ function parseFreeRollGroupListData(this: LobbyConnector, response: any) {
     const data = source.freerollGroupingDetails
 
     for (const tourneyList of Object.values(data)) {
-      // @ts-ignore
-      tourneyList.forEach(tourney => {
+      tourneyList['forEach'](tourney => {
         result.push({
           id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
           maxPlayers: this.parseInt(tourney.maxPlayers),
           playerCount: this.parseInt(tourney.tournamentPlayerCount),
           roomId: this.parseInt(tourney.id),
-          type: this.parseInt(tourney.subTabDetails[0]),
+          type: [this.parseInt(tourney.subTabDetails[0])],
           gameType: this.parseInt(tourney.gameType),
           buyIn: this.parseInt(tourney.buyIn),
           serverId: this.parseInt(tourney.serverId),
@@ -145,7 +143,7 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
 
   if (lobbyId === 1) return parseCashGameGroupListData.call(this, response)
   else if (lobbyId === 2) return parseTourneyGroupListData.call(this, response)
-  else if (lobbyId === 9) return parseFreeRollGroupListData.call(this, response)
+  else if (lobbyId === 9) return parseFreeRollTourneyGroupListData.call(this, response)
   // else if (lobbyId === 10) return processOfcGroupListData.call(this, response)
 
   return []

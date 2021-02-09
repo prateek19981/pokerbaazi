@@ -1,5 +1,5 @@
 import React, { FunctionComponent as Component, memo } from 'react'
-import { Image, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './tourney-list-item.styles'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { TourneyListItemProps } from './tourney-list-item.props'
@@ -7,14 +7,15 @@ import Presets from './tourney-list-item.presets'
 import TournamentCardIcon from './assets'
 import { CardView } from '@components'
 import { colors } from '@theme'
-import { convertNumberToCommasKLC, getDate, getTime } from '@utils'
+import { convertNumberToCommasKLC, getDate, getTime, images } from '@utils'
 
 import SmallCupIcon from './assets/small-cup-icon.svg'
 import RibbonUpper from './assets/ribbon-upper.svg'
 import RibbonLower from './assets/ribbon-lower.svg'
+import { CustomImage } from '../custom-image/custom-image'
 
-const cashGamesPlayersIcon = require('./assets/cash-games-players-icon.png')
-const cashGamesBuyInIcon = require('./assets/cash-games-buyIn-icon.png')
+const cashGamesPlayersIcon = images['image_cash_games_players_icon']
+const cashGamesBuyInIcon = images['image_cash_games_buyin_icon']
 
 const TourneyListItemComponent: Component<TourneyListItemProps> = (
   props,
@@ -64,7 +65,7 @@ const TourneyListItemComponent: Component<TourneyListItemProps> = (
                   <Text style={styles.ContentValue}>{convertNumberToCommasKLC(totalValue, true, false, true)}</Text>
                 </View>
                 <View>
-                  <Image
+                  <CustomImage
                     style={styles.ContentIcon}
                     source={cashGamesPlayersIcon}
                   />
@@ -77,7 +78,7 @@ const TourneyListItemComponent: Component<TourneyListItemProps> = (
                   <Text style={[styles.ContentText, styles.ContentLineHeight]}>Buy-in:</Text>
                 </View>
                 <View style={styles.BuyInWrapper}>
-                  <Image
+                  <CustomImage
                     style={[styles.ContentIcon, styles.ContentIconPosition]}
                     source={cashGamesBuyInIcon}
                   />

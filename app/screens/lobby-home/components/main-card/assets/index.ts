@@ -1,9 +1,11 @@
-const images = {
-  cashGames: require('./cash-games/cash-games.png'),
-  tournaments: require('./tournaments/tournaments.png'),
-  freerolls: require('./freerolls/freerolls.png'),
-  openFace: require('./open-face/open-face.png'),
-  sitAndGo: require('./sit-and-go/sit-and-go.png'),
+import { images } from '@utils'
+
+const assets = {
+  cashGames: images['image_cash_games'],
+  tournaments: images['image_tournaments'],
+  freerolls: images['image_freerolls'],
+  openFace: images['image_open_face'],
+  sitAndGo: images['image_sit_and_go'],
 }
 
-export default images
+export default assets

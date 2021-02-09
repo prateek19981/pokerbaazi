@@ -4,7 +4,7 @@ import {
   ActivityIndicator,
   Alert,
   Animated, Easing,
-  FlatList, Image,
+  FlatList,
   InteractionManager, ScrollView,
   Text,
   TouchableOpacity,
@@ -18,7 +18,7 @@ import { CardView, SwipeModal, IconAvatar, LoadProgress } from '../../components
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { styles } from './lobby-winners-model.styles'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import { MENU_ITEM_HEIGHT } from '../home-tourney-filter-modal/home-tourney-filter-modal.styles'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -28,36 +28,43 @@ import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
 import Avatar from './assets/avatar-icon.svg'
 import moment from 'moment'
+import AsyncStorage from '@react-native-community/async-storage'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
-const totalWinning = require('./assets/total-winnings/total-winnings.png')
+const totalWinning = images['image_total_winnings']
 
 export interface LobbyWinnersModalProps {
   route: {
     params: {
-      winnerId: number
+      winnerId: number,
+      userName: string
     }
   }
 }
 
 export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> = observer(({ route }) => {
   const store = useStores()
-  const { userData, fetchUserDetails, isLoading } = store.WinnersStore
+  const { userData, fetchUserDetails, isuserDetailLoading } = store.WinnersStore
   const navigation = useNavigation()
   const winnerId = route.params.winnerId
-  console.log('UserData', userData)
+  const userName = route.params.userName
+
   useEffect(() => {
-    fetchUserDetails('LobbyWinnersModal', winnerId)
+
+    (async () => {
+      fetchUserDetails('LobbyWinnersModal', winnerId)
+    })()
   }, [])
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
-      <Icon name={'header-cross'} size={20} color={colors.palette.white} />
+      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
     </TouchableOpacity>
   )
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{userData.userName}</Text>
+      <Text style={styles.TitleText} ellipsizeMode={'tail'} numberOfLines={1}>{userName}</Text>
     </View>
   )
 
@@ -71,7 +78,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
               <Avatar style={styles.Avatar} />
 
               <View>
-                {userData.fullName === "" ? <Text style={styles.UserName}>- -</Text>
+                {userData.fullName === '' ? <Text style={styles.UserName}>- -</Text>
                   : <Text style={styles.UserName}>{userData.fullName}</Text>}
                 <Text style={styles.UserPhone}>Phone
                     Number: {userData.mobile}</Text>
@@ -82,7 +89,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
             <View style={styles.UserOtherInfoMain}>
               <View style={styles.UserHistoryView}>
                 <Icon size={14} name={'location-icon'} color={colors.palette.greyA2} />
-                {userData.location === "" || null ? <Text style={styles.UserHistoryInfo}>N/A</Text>
+                {userData.location === '' || null ? <Text style={styles.UserHistoryInfo}>N/A</Text>
                   : <Text style={styles.UserHistoryInfo}>{userData.location}</Text>}
 
               </View>
@@ -107,13 +114,8 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
 
             <View style={styles.CareerMainView}>
               <View style={styles.CareerOuterViewOne}>
-                {/* <View style={[styles.LeaderboardValuesContainer, styles.BB17]}> */}
-                {/*  <TotalPoints height={30} width={30} /> */}
-                {/*  <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(['455'], false, true)}</Text> */}
-                {/*  <Text style={styles.LeaderboardDescription}>Points</Text> */}
-                {/* </View> */}
                 <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
-                  <Image source={totalWinning} style={styles.TotalWinning} />
+                  <CustomImage source={totalWinning} style={styles.TotalWinning} />
                   <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC(userData.totalWinnings, true, false)}</Text>
                   <Text style={styles.LeaderboardDescription}>Total Winnings</Text>
                 </View>
@@ -124,11 +126,6 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                 </View>
               </View>
               <View style={styles.CareerOuterViewTwo}>
-                {/* <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}> */}
-                {/*  <Prize height={30} width={30} /> */}
-                {/*  <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC(['57'], true, false)}</Text> */}
-                {/*  <Text style={styles.LeaderboardDescription}>Prize</Text> */}
-                {/* </View> */}
                 <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
                   <TournamentsWon height={30} width={30} />
 
@@ -158,7 +155,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
               <View>
                 <View style={styles.RecentActivityCardTop}>
                   <View style={styles.RecentActivityInnerView}>
-                    <Image source={require('./assets/tourney-icon/tourney-icon.png')} style={styles.TorneyImage} />
+                    <CustomImage source={images['image_tourney_cup']} style={styles.TorneyImage} />
                     <Text style={styles.RecentActivityText}>
                       {item.tournamentName}
                     </Text>
@@ -179,7 +176,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                     <Text style={styles.RecentActivityText}>
                         Prize:
                     </Text>
-                    <Image source={require('./assets/buy-in/buy-in.png')} style={styles.PrizeImage} />
+                    <CustomImage source={images['image_buy_in']} style={styles.PrizeImage} />
                     <Text style={styles.RecentActivityText}>
                       {'\u20B9'}{convertNumberToCommasKLC(item.prize, true, false)}
                     </Text>
@@ -201,18 +198,18 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
 
   return (
     <View style={styles.ModalContainer}>
-      {isLoading ? (
+
+      <Header
+        leftComponent={getLeftComponent()}
+        centerComponent={getCenterComponent()}
+        containerStyle={styles.HeaderContainer}
+      />
+
+      {isuserDetailLoading ? (
         <LoadProgress visible={true} />
       )
         : (
-          <>
-            <Header
-              leftComponent={getLeftComponent()}
-              centerComponent={getCenterComponent()}
-              containerStyle={styles.HeaderContainer}
-            />
-            <UserInfo />
-          </>
+          <UserInfo />
 
         )}
 

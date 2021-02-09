@@ -41,6 +41,8 @@ export const styles = StyleSheet.create({
   VersionBug: {
     marginTop: 24,
     marginBottom: 16,
+    height: 48,
+    width: 48,
   },
 
   VersionLabel: {
@@ -109,10 +111,11 @@ export const styles = StyleSheet.create({
   ClearStore: {
     width: '100%',
     alignItems: 'center',
+    paddingTop: 16,
   },
 
   Button: {
-    marginTop: 32,
+    marginTop: 16,
     flexDirection: 'row',
   },
 

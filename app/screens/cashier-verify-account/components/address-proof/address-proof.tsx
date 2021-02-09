@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { useRef, useState } from 'react'
-import { Alert, Animated, Image, InteractionManager, Keyboard, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Animated, InteractionManager, Keyboard, Text, TouchableOpacity, View } from 'react-native'
 
 import { useFocusEffect } from '@react-navigation/native'
 import * as ImagePicker from 'expo-image-picker'
@@ -12,6 +12,7 @@ import Id from './assets/id-card.svg'
 import { BetterInput, CardView } from '../../../../components'
 import { FilterButtons } from '../../../cashier-transactions/components'
 import { colors, Icon } from '@theme'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 // import { LoginInput } from '../../../../components'
 
@@ -104,7 +105,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = (p
           activeOpacity={0.75}
         >
           {frontImageSource ? (
-            <Image source={{ uri: frontImageSource }} style={styles.UploadDocumentUploadedImage} />
+            <CustomImage source={{ uri: frontImageSource }} style={styles.UploadDocumentUploadedImage} />
           ) : (
             <>
               <Icon name={'addition-rounded'} size={24} color={colors.palette.blue04}/>
@@ -122,7 +123,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = (p
           activeOpacity={0.75}
         >
           {backImageSource ? (
-            <Image source={{ uri: backImageSource }} style={styles.UploadDocumentUploadedImage} />
+            <CustomImage source={{ uri: backImageSource }} style={styles.UploadDocumentUploadedImage} />
           ) : (
             <>
               <Icon name={'addition-rounded'} size={24} color={colors.palette.blue04}/>

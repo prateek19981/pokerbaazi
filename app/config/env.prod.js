@@ -41,15 +41,10 @@ module.exports = {
   NEW_DEBUG: false,
 
   // Firebase config
-  FIREBASE_CONFIG: {
-    apiKey: "AIzaSyD8y-MWVdLsK7HOCfKETa4GFLQ0fBjt7g4",
-    authDomain: "pokerbaazi-29f6b.firebaseapp.com",
-    projectId: "pokerbaazi-29f6b",
-    storageBucket: "pokerbaazi-29f6b.appspot.com",
-    messagingSenderId: "845609414838",
-    appId: "1:845609414838:web:c62dcbb67c5d4fc809b617",
-    measurementId: "G-7QSH2CQGHG"
-  },
+  FIREBASE_CONFIG_IOS: null,
+  FIREBASE_CONFIG_ANDROID: null,
+  // My career stastics api end point
+  CAREER_STATS_API: 'https://alfred.alphabetabox.com/stats',
 
   // New firebase authentication end point
   AUTH_URL: 'https://nextgenpreprodapi.alphabetabox.com',

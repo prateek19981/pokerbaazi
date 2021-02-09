@@ -4,6 +4,8 @@ import { styles } from './ranking-list.styles'
 import { RankingListProps } from './ranking-list.props'
 import { convertNumberToCommasKLC } from '@utils'
 
+const ITEM_HEIGHT = 40
+
 export const RankingList: Component<RankingListProps> = memo((props) => {
   const { isBounty, playerEntriesList } = props
 
@@ -31,6 +33,10 @@ export const RankingList: Component<RankingListProps> = memo((props) => {
     )
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <FlatList
       data={playerEntriesList}
@@ -41,6 +47,7 @@ export const RankingList: Component<RankingListProps> = memo((props) => {
       stickyHeaderIndices={[0]}
       initialNumToRender={8}
       style={styles.ListContainer}
+      getItemLayout={getItemLayout}
     />
   )
 }

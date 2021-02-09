@@ -1,35 +1,31 @@
 import * as React from 'react'
-import { useEffect, useMemo, useState } from 'react'
-import { FlatList, SectionList, Text, View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useState } from 'react'
+import { FlatList, Text, View } from 'react-native'
 
 import { styles } from './list.styles'
-
-import { observer } from 'mobx-react-lite'
-import { colors, fonts, Icon } from '@theme'
-import { ListItemProps } from '../list-item/list-item.props'
 import { ListItem } from '../list-item/list-item'
-
-export interface ListComponentProps {
-  ticketsData: Array<ListItemProps>
-  tournamentDate: string
-  buyIn: string
-  fetchData: () => {}
-}
+import { ListComponentProps } from './list-component.props'
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
-  const [refresh, setRefresh] = useState(false)
-  const navigation = useNavigation()
+  // Pull in one of our MST stores
+  // const { someStore, anotherStore } = useStores()
+  // OR
+  // const rootStore = useStores()
+
+  // Pull in navigation via hook
+  // const navigation = useNavigation()
+
+  const [isRefreshing, setRefreshing] = useState(false)
   const [loading, setLoading] = useState(true)
   const { ticketsData, tournamentDate, buyIn, fetchData } = props
 
   const onRefresh = async () => {
-    setRefresh(true)
+    setRefreshing(true)
     await fetchData()
-    setRefresh(false)
+    setRefreshing(false)
   }
 
-  const renderListItem = ({ item, index }) => {
+  const renderItemListComponent = ({ item, index }) => {
     return (
       <ListItem item={item} tournamentDate={tournamentDate} buyIn={buyIn}/>
     )
@@ -56,8 +52,8 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
       <FlatList
         keyExtractor={(item, index) => String(item.ticketId)}
         data={ticketsData}
-        renderItem={renderListItem}
-        refreshing={refresh}
+        renderItem={renderItemListComponent}
+        refreshing={isRefreshing}
         onRefresh={onRefresh}
         ListEmptyComponent={renderEmptyListComponent}
         ListHeaderComponent={ticketsData.length ? renderHeaderListComponent : null}

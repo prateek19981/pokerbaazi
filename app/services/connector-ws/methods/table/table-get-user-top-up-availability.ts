@@ -10,7 +10,7 @@ function processTopUpAvailability(this: TableConnector, response: any) {
   result.gameMinBuyIn = this.parseFloat(source.minimumBuyIn)
   result.gameMaxBuyIn = this.parseFloat(source.maximumBuyIn)
   result.topUpMessageStatus = this.parseInt(source.header)
-  result.timestamp = source.timestamp
+  result.timestamp = null
 
   return result
 }

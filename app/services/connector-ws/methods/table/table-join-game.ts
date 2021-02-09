@@ -34,7 +34,7 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
 
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gamePostBlind: false, showPostBlindCheckbox: true }
+  const result = { gamePostBlind: false, showPostBlindCheckbox: true, timestamp: null }
 
   // if (!source.playAllowed) {
   //   result.showPostBlindCheckbox = true
@@ -50,28 +50,33 @@ function processUserJoinGame(this: TableConnector, response: any) {
 
   if (source.tableIndex !== undefined && source.tableIndex !== null && source.tempBetBalance && source.userName && source.userId) {
 
-    const joinSeatDetails = getJoinSeatInfo.call(this, response)
+    const joinSeat = getJoinSeatInfo.call(this, response)
     const { userSeatId, userSeated } = getGameStateInfo.call(this, response)
-    const { gamePostBlind, showPostBlindCheckbox } = getPostBlindInfo.call(this, response)
+    const postBlinds = getPostBlindInfo.call(this, response)
 
-    joinSeatDetails.userSeated = userSeated
+    joinSeat.userSeated = userSeated
 
     gameState.userSeatId = userSeatId
     gameState.userSeated = userSeated
-    gameState.gamePostBlind = gamePostBlind
-    gameState.showPostBlindCheckbox = showPostBlindCheckbox
-    gameState.timestamp = response.classObj.timestamp
+    // gameState.showPostBlindCheckbox = showPostBlindCheckbox
+    // gameState.gamePostBlind = gamePostBlind
 
     shiftSeats.timestamp = response.classObj.timestamp
 
     this.fireDataEvent('table-state-update', gameState)
-    this.fireDataEvent('table-join-seat', joinSeatDetails)
+    this.fireDataEvent('table-join-seat', joinSeat)
 
     // Animation events
-
     this.fireAnimationEvent('table-shift-seats', shiftSeats)
-    this.fireAnimationEvent('table-player-image-show', joinSeatDetails)
-    this.fireAnimationEvent('table-player-badge-show', joinSeatDetails)
+    this.fireAnimationEvent('table-player-image-show', joinSeat)
+    this.fireAnimationEvent('table-player-badge-show', joinSeat)
+
+    // Show/Hide post blinds
+    if (postBlinds.showPostBlindCheckbox && !this.isTourney) {
+      this.fireAnimationEvent('table-post-blinds-show', postBlinds)
+    } else {
+      this.fireAnimationEvent('table-post-blinds-hide', postBlinds)
+    }
 
   }
 

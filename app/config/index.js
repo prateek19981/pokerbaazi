@@ -1,15 +1,13 @@
 const modeConfig = {
+  'test': require('./env.test.js'),
   'prod': require('./env.prod.js'),
-  'dev': require('./env.dev.js'),
 }
 
 const activeConfig = {}
 
-const activateConfig = (type) => {
+const activateConfig = async (type) => {
 
   const mainConfig = {
-    VERSION: require('./../../package.json').version,
-    MODE: type,
     ...require('./deploy.json'),
     ...modeConfig[type] || {},
   }
@@ -25,7 +23,7 @@ const activateConfig = (type) => {
 
 }
 
-activateConfig('dev')
+activateConfig(null)
 
 module.exports = {
   config: activeConfig,

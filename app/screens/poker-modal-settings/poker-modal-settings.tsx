@@ -6,7 +6,6 @@ import { PokerModalSettingsComponent } from './poker-modal-settings-component'
 const PokerModalSettingsInternal: React.FunctionComponent = observer(() => {
   const store = useStores()
   const isVisible = store.PokerTables.showTableSettings.isVisible
-  const tableSettings = store.PokerTables.pokerTableSettings.currentSettings
   const settingsModalRef = useRef(null)
 
   useEffect(() => {
@@ -16,7 +15,6 @@ const PokerModalSettingsInternal: React.FunctionComponent = observer(() => {
   return (
     <PokerModalSettingsComponent
       ref={settingsModalRef}
-      tableSettings={tableSettings}
     />
   )
 })

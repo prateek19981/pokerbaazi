@@ -144,6 +144,7 @@ export const styles = StyleSheet.create({
     top: 0,
     right: 0,
     bottom: 0,
+    padding: 0
   },
 
   Ranges: {
@@ -180,6 +181,11 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
     marginLeft: 4,
+  },
+
+  Chips: {
+    height: 15,
+    width: 15,
   },
 
   TitleContainer: {

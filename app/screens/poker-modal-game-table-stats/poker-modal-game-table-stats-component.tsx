@@ -7,16 +7,18 @@ import React, {
   useRef,
   useState,
 } from 'react'
-import { ActivityIndicator, Image, Text, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 import { styles } from './poker-modal-game-table-stats.styles'
 import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { PieChart, SwipeModal } from '@components'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { FlatList } from 'react-native-gesture-handler'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
-const stats = require('./assets/stats.png')
+const stats = images['image_stats']
+const ITEM_HEIGHT = 40
 
 const getPercent = (value, total) => {
   if (total && value && total > 0 && value > 0) {
@@ -51,29 +53,40 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
     numberOfPlayedHands = 0,
     profit = 0,
     showDown = 0,
-    totalBuyin = null,
     wonHands = 0,
-  } = userStats || {}
+  } = userStats || { }
 
   const gameStatsModalRef = useRef(null)
+  const loaderContainerRef = useRef<View>(null)
   const loaderRef = useRef<View>(null)
   const contentRef = useRef<View>(null)
 
   const toggleLoader = useRef((show: boolean) => {
     if (show) {
-      loaderRef.current && loaderRef.current.setNativeProps({ display: 'flex' })
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex' })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
       contentRef.current && contentRef.current.setNativeProps({ display: 'none' })
     } else {
       contentRef.current && contentRef.current.setNativeProps({ display: 'flex' })
-      loaderRef.current && loaderRef.current.setNativeProps({ display: 'none' })
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none' })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
     }
+  }).current
+
+  const hide = useRef(() => {
+    gameStatsModalRef.current.hide()
+    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
   }).current
 
   useImperativeHandle(ref, () => ({
     show: gameStatsModalRef.current.show,
-    hide: gameStatsModalRef.current.hide,
+    hide,
     toggleLoader
   }))
+
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
 
   const renderListItem = ({ item }) => {
     return (
@@ -122,13 +135,13 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
       animatedContainerStyle={styles.Container}
     >
       <View style={styles.BgContainer}>
-        <View ref = {loaderRef} style={[styles.Container, styles.LoaderContainer]}>
-          <ActivityIndicator size="large"/>
+        <View ref={loaderContainerRef} style={[styles.Container, styles.LoaderContainer]}>
+          <ActivityIndicator ref={loaderRef} size="large"/>
         </View>
-        <View ref = {contentRef} style = {styles.StatsContainer}>
+        <View ref={contentRef} style={styles.StatsContainer}>
           <View style={styles.GameResultContainer}>
             <View style={styles.HeaderContainer}>
-              <Image style={styles.TopButtonIcon} source={stats} />
+              <CustomImage style={styles.TopButtonIcon} source={stats} />
               <Text style={styles.HeaderText}>Game Results</Text>
             </View>
             <View style={styles.AntiBankingTimeContainer}>
@@ -151,6 +164,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
                 data={profitLossData}
                 renderItem={renderListItem}
                 keyExtractor={item => item.username}
+                getItemLayout={getItemLayout}
                 ListEmptyComponent={() => (
                   <Text style={styles.EmptyGameResultLabel}> No statistics available</Text>
                 )}

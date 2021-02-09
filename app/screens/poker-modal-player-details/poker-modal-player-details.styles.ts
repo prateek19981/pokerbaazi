@@ -1,5 +1,6 @@
 import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Wrapper: {
@@ -39,7 +40,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 3,
     width: 52,
-    height: 52
+    height: 52,
   },
   InfoIconStyles: {
     position: 'absolute',
@@ -88,6 +89,23 @@ export const styles = StyleSheet.create({
   StatisticContainer: {
     height: 186,
   } as ViewStyle,
+
+  OverlapedProgressView: {
+    position: 'absolute',
+    top: 1,
+  } as ViewStyle,
+
+  CenteredAligned: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  NoStasticsText: {
+    color: colors.palette.grey9A,
+    lineHeight: 16,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+  } as TextStyle,
 
   NotesHeader: {
     height: 30,
@@ -206,6 +224,11 @@ export const styles = StyleSheet.create({
     width: 0.5,
   } as ViewStyle,
 
+  RowAlignedText: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
   PercentageText: {
     color: colors.palette.white,
     lineHeight: 18,
@@ -218,6 +241,7 @@ export const styles = StyleSheet.create({
     lineHeight: 13,
     fontSize: 11,
     fontFamily: fonts.regular,
+    marginRight: 4,
   } as TextStyle,
 
   TourneyProgressView: {
@@ -273,6 +297,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.regular,
     marginRight: 3,
+    marginLeft: 4,
   } as TextStyle,
 
   BlueProgressBarText: {
@@ -281,6 +306,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fonts.regular,
     marginLeft: 3,
+    marginRight: 4,
   } as TextStyle,
 
   OrangePercentageText: {
@@ -302,6 +328,15 @@ export const styles = StyleSheet.create({
   PercentageContainer: {
     position: 'absolute',
     width: 257,
+    height: 40,
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  ShowDownProgressContainer: {
+    position: 'absolute',
+    top: 0,
+    width: Device.horizontalScale(270),
     height: 40,
     justifyContent: 'space-between',
     flexDirection: 'row',
@@ -331,6 +366,11 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
+  NoColorImage: {
+    height: 32,
+    width: 32,
+  },
+
   ColorTag: {
     height: 32,
     width: 32,
@@ -340,7 +380,9 @@ export const styles = StyleSheet.create({
   },
 
   ColorTickImage: {
-    opacity: 0
+    opacity: 0,
+    height: 32,
+    width: 32,
   },
 
   StaticText: {
@@ -440,6 +482,11 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 2,
   } as ViewStyle,
+
+  SunFlareImage: {
+    height: 60,
+    width: 60,
+  } as ImageStyle,
 
   LottieIcon: {
     height: 72,

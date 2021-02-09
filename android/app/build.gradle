@@ -78,7 +78,7 @@ import com.android.build.OutputFile
  */
 
 project.ext.react = [
-    enableHermes: false
+    enableHermes: true // project.hasProperty('enableHermes') ? project.property('enableHermes') as boolean : true
 ]
 
 apply from: '../../node_modules/react-native-unimodules/gradle.groovy'
@@ -139,7 +139,7 @@ android {
     }
 
     defaultConfig {
-        applicationId 'com.baazigames.newpoker'
+        applicationId 'com.baazigames'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode getVersionCode()
@@ -171,23 +171,37 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
+            applicationIdSuffix "pokerbaaziqa"
+            resValue "string", "app_name", "PokerBaazi Debug"
+            buildConfigField 'String', 'BUILD_TYPE', '"debug"'
         }
-        release {
+        staging {
+            initWith release
+            ndk {
+              abiFilters 'armeabi-v7a', 'arm64-v8a'
+            }
             signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            applicationIdSuffix "pokerbaaziqa"
+            resValue "string", "app_name", "PokerBaazi Staging"
+            buildConfigField 'String', 'BUILD_TYPE', '"staging"'
+            matchingFallbacks = ['release']
+        }
+        release {
+            ndk {
+              abiFilters 'armeabi-v7a', 'arm64-v8a'
+            }
+            signingConfig signingConfigs.release
+            minifyEnabled enableProguardInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            applicationIdSuffix "pokerbaazi"
+            resValue "string", "app_name", "PokerBaazi Release"
+            buildConfigField 'String', 'BUILD_TYPE', '"release"'
         }
     }
     flavorDimensions "version"
     productFlavors {
-        staging {
-          applicationIdSuffix ".staging"
-          resValue "string", "app_name", "PokerBaazi Staging"
-        }
-        prod {
-          applicationIdSuffix ".release"
-          resValue "string", "app_name", "PokerBaazi"
-        }
     }
 
     // applicationVariants are e.g. debug, release
@@ -207,11 +221,10 @@ android {
 }
 
 dependencies {
-    implementation project(':lottie-react-native-3')
+    implementation project(':lottie-react-native')
     implementation project(':react-native-branch')
     implementation project(':react-native-fs')
     implementation fileTree(dir: "libs", include: ["*.jar"])
-    //noinspection GradleDynamicVersion
     implementation "io.branch.sdk.android:library:3.0.4"
     implementation "com.facebook.react:react-native:+"  // From node_modules
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0"
@@ -230,6 +243,7 @@ dependencies {
     if (enableHermes) {
         def hermesPath = "../../node_modules/hermes-engine/android/";
         debugImplementation files(hermesPath + "hermes-debug.aar")
+        stagingImplementation files(hermesPath + "hermes-release.aar")
         releaseImplementation files(hermesPath + "hermes-release.aar")
     } else {
         implementation jscFlavor

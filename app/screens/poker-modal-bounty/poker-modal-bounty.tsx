@@ -1,12 +1,13 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Image, ImageBackground, TextInput, TouchableOpacity, View } from 'react-native'
+import { TextInput, TouchableOpacity, View } from 'react-native'
 import { crossIconWidth, styles } from './poker-modal-bounty.styles'
-import assets from './assets/bounty.images'
+import assets from './poker-modal-bounty.assets'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors, Icon } from '@theme'
-import { SwipeModal } from '@components'
+import { CustomImageBackground, SwipeModal } from '@components'
 import { SwipeModalProps } from '../../components/swipe-modal/swipe-modal.props'
 import { convertNumberToCommasKLC, Device } from '@utils'
+import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
 const getUserWinnerImage = (place) => {
   switch (place) {
@@ -28,11 +29,9 @@ const getCardWinnerImage = (place) => {
 }
 
 interface PokerModalBountyProps {
-  state: any
 }
 
 export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, ref) => {
-  const { state } = props
 
   const bountyModalRef = useRef(null)
 
@@ -43,8 +42,8 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
   const bountyAmountRef = useRef<TextInput>(null)
   const eliminatedPlayersRef = useRef<TextInput>(null)
 
-  const winnerImageRef = useRef<Image>(null)
-  const winnerCardImageRef = useRef<ImageBackground>(null)
+  const winnerImageRef = useRef<CustomImageRef>(null)
+  const winnerCardImageRef = useRef(null)
 
   const setData = (data) => {
     if (data.isBounty) {
@@ -57,13 +56,8 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
 
     } else {
 
-      if (Device.isIOS) {
-        winnerImageRef.current.setNativeProps({ source: [Image.resolveAssetSource(getUserWinnerImage(data.rank))] })
-        winnerCardImageRef.current.setNativeProps({ source: [Image.resolveAssetSource(getCardWinnerImage(data.rank))] })
-      } else {
-        winnerImageRef.current.setNativeProps({ src: [Image.resolveAssetSource(getUserWinnerImage(data.rank))] })
-        winnerCardImageRef.current.setNativeProps({ src: [Image.resolveAssetSource(getCardWinnerImage(data.rank))] })
-      }
+      winnerImageRef.current.setNativeProps({ source: getUserWinnerImage(data.rank) })
+      winnerCardImageRef.current.setNativeProps({ source: getCardWinnerImage(data.rank) })
 
       winningAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })
 
@@ -80,8 +74,8 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
 
   const hide = useRef(() => {
     bountyModalRef.current && bountyModalRef.current.hide()
-    state.setState({ showBounty: false })
-    state.setState({ showTourneyWinner: false })
+    // state.setState({ showBounty: false })
+    // state.setState({ showTourneyWinner: false })
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -118,29 +112,29 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
 
         <View ref={bountyContainerRef} style={styles.Container}>
           <View style={styles.BountyPopupContainer}>
-            <Image resizeMode="contain" style={styles.CoinsImage} source={assets.coinsIcon} />
-            <ImageBackground resizeMode="contain" style={styles.CardBounty} source={assets.cardBounty}>
+            <CustomImage resizeMode={'contain'} style={styles.CoinsImage} source={assets.coinsIcon} />
+            <CustomImageBackground resizeMode={'contain'} style={styles.CardBounty} source={assets.cardBounty}>
               <TextInput ref={bountyAmountRef} style={styles.TextAmount} editable={false} underlineColorAndroid={null}/>
-            </ImageBackground>
+            </CustomImageBackground>
             <View style={styles.BountyDecorationLine} />
-            <Image resizeMode="contain" style={styles.TotalKOImage} source={assets.totalKO} />
+            <CustomImage resizeMode={'contain'} style={styles.TotalKOImage} source={assets.totalKO} />
           </View>
-          <ImageBackground style={styles.KOBlankImage} source={assets.koBlank}>
+          <CustomImageBackground style={styles.KOBlankImage} source={assets.koBlank}>
             <TextInput ref={eliminatedPlayersRef} style={styles.KOBlankText} editable={false} underlineColorAndroid={null}/>
-          </ImageBackground>
+          </CustomImageBackground>
         </View>
 
         {/* Winner */}
 
         <View ref={winnerContainerRef} style={styles.Container}>
-          <Image style={styles.BlastRaysImage} source={assets.blastRaysImage} />
+          <CustomImage style={styles.BlastRaysImage} source={assets.blastRaysImage} />
           <View style={styles.PopupContainer}>
-            <Image ref={winnerImageRef} resizeMode="contain" style={styles.VictoryImage} source={getUserWinnerImage(1)} />
-            <ImageBackground ref={winnerCardImageRef} resizeMode="contain" style={styles.CardWinner} source={getCardWinnerImage(1)}>
+            <CustomImage ref={winnerImageRef} resizeMode={'contain'} style={styles.VictoryImage} source={getUserWinnerImage(1)} />
+            <CustomImageBackground imageRef={winnerCardImageRef} resizeMode={'contain'} style={styles.CardWinner} source={getCardWinnerImage(1)}>
               <TextInput ref={winningAmountRef} style={styles.TextAmount} editable={false} underlineColorAndroid={null}/>
-            </ImageBackground>
+            </CustomImageBackground>
           </View>
-          <Image style={styles.CongratulationsImage} source={assets.congratulationsImage} />
+          <CustomImage style={styles.CongratulationsImage} source={assets.congratulationsImage} />
         </View>
 
       </Svg>

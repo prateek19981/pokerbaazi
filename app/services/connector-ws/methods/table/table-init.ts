@@ -161,6 +161,9 @@ function getTurnInfo(this: TableConnector, response: any) {
     } else {
       result.raise = null
     }
+
+    result.fromInit = true
+    result.timestamp = source.timestamp
     return result
 
   }
@@ -189,8 +192,10 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
     const fold = this.parseBool(timerResponse.showList.fold)
     const roundMaxBet = this.parseFloat(timerResponse.roundMaxBet)
     const advancedBetDetails = this.parseFloat(timerResponse.showList.advancedBetDetails[this.parseString(response.loggedInUserId)])
+    const timestamp = source.timestamp
+    const fromInit = true
 
-    return { roundMaxBet, call, fold, advancedBetDetails, seatId }
+    return { roundMaxBet, call, fold, advancedBetDetails, seatId, fromInit, timestamp }
   }
 
   return null
@@ -215,7 +220,7 @@ function getSpinnerInfo(this: TableConnector, response: any) {
 
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gamePostBlind: false, showPostBlindCheckbox: false }
+  const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: source.timestamp }
 
   if (this.parseBool(source.autoPostBB) || this.parseInt(source.autoPostBB) === 0) {
     if (source.spectators && source.spectators.details) {
@@ -243,11 +248,13 @@ function getPostBlindInfo(this: TableConnector, response: any) {
 
 function getWaitingListInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = {
+  const result = {
     usersCount: null,
     userPosition: null,
     showCheckbox: false,
     joined: false,
+    fromInit: true,
+    timestamp: source.timestamp
   }
   if (source.waitingList) {
     result.usersCount = source.waitingListUserId.length
@@ -310,14 +317,8 @@ function getGameChipsInfo(this: TableConnector, response: any) {
   return result
 }
 
-function getGameStateInfo(this: TableConnector, response: any) {
+function getTourneyMessageInfo(this: TableConnector, response: any) {
   const source = response.classObj
-
-  const gameId = this.parseInt(source.gameId)
-
-  let gameNumberOfCards = 2
-  if (gameId === 2) gameNumberOfCards = 4
-  if (gameId === 17) gameNumberOfCards = 5
 
   let showTableMessages = false
   let showTourneyBreak = false
@@ -326,6 +327,8 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
   const gameTableMessagesDetails: any = { }
   const gameTourneyWinnerDetails: any = { }
+  const fromInit = true
+  const timestamp = response.classObj.timestamp
 
   if (this.parseInt(source.messageId) > 0 && this.isTourney && this.parseInt(source.messageId) !== 301) {
 
@@ -435,19 +438,34 @@ function getGameStateInfo(this: TableConnector, response: any) {
         gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
 
       }
-      // else if (messageId === 313) {
-      //
-      //   gameTableMessagesDetails.hideMessage = true
-      //   gameTableMessagesDetails.message = 'Hand for Hand'
-      //   gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
-      //
-      // }
 
       showTableMessages = true
 
     }
 
   }
+
+  return {
+    showTableMessages,
+    showTourneyBreak,
+    showTourneyWinner,
+    tourneyBreakTimer,
+    gameTableMessagesDetails,
+    gameTourneyWinnerDetails,
+    fromInit,
+    timestamp
+  }
+
+}
+
+function getGameStateInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  const gameId = this.parseInt(source.gameId)
+
+  let gameNumberOfCards = 2
+  if (gameId === 2) gameNumberOfCards = 4
+  if (gameId === 17) gameNumberOfCards = 5
 
   return {
     userSeated: this.parseInt(source.tableIndex) >= 0,
@@ -474,13 +492,11 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameReBuyAllowed: this.parseBool(source.rebuyIn),
     gameLevel: this.parseInt(source.level),
     showHandStrength: this.parseBool(source.handStrength) && this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards),
+    sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
+    isTourney: this.isTourney,
+    isInit: true,
     gameNumberOfCards,
-    showTableMessages,
-    showTourneyBreak,
-    gameTableMessagesDetails,
-    tourneyBreakTimer,
-    showTourneyWinner,
-    gameTourneyWinnerDetails
+    gameId,
   }
 }
 
@@ -522,6 +538,9 @@ function processInitDetails(this: TableConnector, response: any) {
 
   const gameState: any = { }
   const dealerState: any = { }
+  const showUserCards: any = { }
+  const hideUserCards: any = { }
+  const hideMessageState: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const gamePots = getSplitPotsInfo.call(this, response)
@@ -531,21 +550,14 @@ function processInitDetails(this: TableConnector, response: any) {
   const gameChips = getGameChipsInfo.call(this, response)
   const flopState = getFlopStateInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
-  const sitOutOptions = getSitOutInfo.call(this, response)
   const waitingListDetails = getWaitingListInfo.call(this, response)
-  const userTurnOptions = getTurnInfo.call(this, response)
-  const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
-  const handStrength = getHandStrengthInfo.call(this, response)
 
   const {
     isFolded,
     isSitOut
   } = getUserStateInfo.call(this, response)
 
-  const {
-    gamePostBlind,
-    showPostBlindCheckbox
-  } = getPostBlindInfo.call(this, response)
+  const postBlinds = getPostBlindInfo.call(this, response)
 
   const {
     userSeated,
@@ -579,9 +591,26 @@ function processInitDetails(this: TableConnector, response: any) {
     showTourneyWinner,
     gameTourneyWinnerDetails,
     showHandStrength,
+    sitOutNextHand,
+    gameId,
+    isTourney,
+    isInit
   } = getGameStateInfo.call(this, response)
 
+  const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
+
+  const handStrength = getHandStrengthInfo.call(this, response)
+
+  const userTurnOptions = getTurnInfo.call(this, response)
+  const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
+  const tourneyMessage = getTourneyMessageInfo.call(this, response)
+
   const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
+  const reJoinState = {
+    isAutoSitout,
+    fromInit: true,
+    timestamp: response.classObj.timestamp
+  }
 
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
@@ -605,47 +634,128 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.gameOptionAutoReBuyChecked = gameOptionAutoReBuyChecked
   gameState.gameOptionAutoDoubleReBuyChecked = gameOptionAutoDoubleReBuyChecked
   gameState.gameOptionAutoAddOnChecked = gameOptionAutoAddOnChecked
-  gameState.gameAddOn = gameAddOn
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.gamePots = gamePots
-  gameState.waitingListDetails = waitingListDetails
-  gameState.sitOutOptions = sitOutOptions
+  gameState.sitOutNextHand = sitOutNextHand
   gameState.isAutoSitout = isAutoSitout
-  gameState.gamePostBlind = gamePostBlind
-  gameState.showPostBlindCheckbox = showPostBlindCheckbox
-  gameState.userTurnOptions = userTurnOptions
-  gameState.userAdvanceTurnOptions = userAdvanceTurnOptions
-  gameState.gameBigBlind = gameBigBlind
-  gameState.gameSmallBlind = gameSmallBlind
-  gameState.gameAntiBankingTime = gameAntiBankingTime
-  gameState.showTableMessages = showTableMessages
-  gameState.tourneyBreakTimer = tourneyBreakTimer
-  gameState.showTourneyBreak = showTourneyBreak
-  gameState.gameTableMessagesDetails = gameTableMessagesDetails
-  gameState.gameAutoReBuyAllowed = gameAutoReBuyAllowed
+  gameState.gameId = gameId
+  gameState.isTourney = isTourney
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
   gameState.gameReBuyAllowed = gameReBuyAllowed
-  gameState.gameLevel = gameLevel
-  gameState.showTourneyWinner = showTourneyWinner
-  gameState.gameTourneyWinnerDetails = gameTourneyWinnerDetails
   gameState.handStrength = handStrength
+  gameState.isInit = isInit
+
+  gameState.gameLevel = gameLevel
+  gameState.gameAutoReBuyAllowed = gameAutoReBuyAllowed
+  gameState.gameBigBlind = gameBigBlind
+  gameState.gameSmallBlind = gameSmallBlind
+  gameState.gameAntiBankingTime = gameAntiBankingTime
   gameState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
+
+  showUserCards.userCards = userCards
+  showUserCards.timestamp = response.classObj.timestamp
+
+  hideMessageState.fromInit = true
+  hideMessageState.timestamp = response.classObj.timestamp
+  hideUserCards.timestamp = response.classObj.timestamp
 
   this.fireDataEvent('table-init', gameState)
 
   // Animation events
   this.fireAnimationEvent('table-init', gameState)
 
+  // Show spinner
   if (gameSpinner.spinnerInfo) {
     this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
   }
 
+  // Show hand strength
   if (showHandStrength) {
     this.fireAnimationEvent('table-player-hand-strength-show', handStrength)
+  }
+
+  // Show/Hide user action
+  if (userTurnOptions) {
+    this.fireAnimationEvent('table-player-action-show', userTurnOptions)
+  } else {
+    this.fireAnimationEvent('table-player-action-hide', hideMessageState)
+  }
+
+  // Show/Hide advance action
+  if (userInGame && !isFolded && !isSitOut && userAdvanceTurnOptions) {
+    this.fireAnimationEvent('table-player-advance-action-show', userAdvanceTurnOptions)
+  } else {
+    this.fireAnimationEvent('table-player-advance-action-hide', hideMessageState)
+  }
+
+  // Show/Hide tourney message
+  if (tourneyMessage.showTableMessages) {
+    this.fireAnimationEvent('table-tourney-message-show', tourneyMessage)
+  } else {
+    this.fireAnimationEvent('table-tourney-message-hide', tourneyMessage)
+  }
+
+  // Show/Hide tourney timer
+  if (tourneyMessage.showTourneyBreak) {
+    this.fireAnimationEvent('table-tourney-break-show', tourneyMessage)
+  } else {
+    this.fireAnimationEvent('table-tourney-break-hide', hideMessageState)
+  }
+
+  // Set tourney timer
+  if (tourneyMessage.showTourneyBreak && tourneyMessage.tourneyBreakTimer) {
+    this.fireAnimationEvent('table-tourney-break-timer-set', tourneyMessage)
+  }
+
+  // Show/Hide tourney winner
+  if (tourneyMessage.showTourneyWinner) {
+    this.fireAnimationEvent('table-tourney-winner-show', tourneyMessage)
+  }
+
+  // Show/Hide addOn button
+  if (gameAddOn) {
+    this.fireAnimationEvent('table-add-on-action-show', hideMessageState)
+  } else {
+    this.fireAnimationEvent('table-add-on-action-hide', hideMessageState)
+  }
+
+  // Show/Hide rejoin
+  const showReJoin = isSitOut && userSeated
+
+  if (showReJoin) {
+    this.fireAnimationEvent('table-rejoin-show', reJoinState)
+  } else {
+    this.fireAnimationEvent('table-rejoin-hide', hideMessageState)
+  }
+
+  // Show/Hide post blinds
+  if (userSeated && !userInGame && userSeats.seats.length > 2 && postBlinds.showPostBlindCheckbox && !this.isTourney) {
+    this.fireAnimationEvent('table-post-blinds-show', postBlinds)
+  } else {
+    this.fireAnimationEvent('table-post-blinds-hide', hideMessageState)
+  }
+
+  // Show/Hide waiting list
+  if (!userSeated && waitingListDetails.showCheckbox && !this.isTourney) {
+    this.fireAnimationEvent('table-waiting-list-show', waitingListDetails)
+  } else {
+    this.fireAnimationEvent('table-waiting-list-hide', hideMessageState)
+  }
+
+  if (gameState.userInGame && gameState.userSeated && userCards?.length) {
+    this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
+  } else {
+    this.fireAnimationEvent('table-player-tab-cards-hide', hideUserCards)
+  }
+
+  if (userInGame && (turnSeatId === gameState.userSeatId)) {
+    this.fireAnimationEvent('table-player-tab-indicator-show', hideUserCards)
+  } else {
+    this.fireAnimationEvent('table-player-tab-indicator-hide', hideUserCards)
   }
 
 }

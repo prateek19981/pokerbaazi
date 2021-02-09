@@ -12,15 +12,6 @@ const center = {
   x: Device.tableWidth / 2,
 }
 
-const and = (...args) =>
-  args
-    .reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null)
-    .interpolate({
-      inputRange: [0, 1],
-      outputRange: [0, 1],
-      extrapolate: 'clamp',
-    })
-
 export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
   forwardRef((props: OpenCardsProps, ref: Ref<OpenCardsRef>) => {
     const {
@@ -83,10 +74,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     const metadata = useMemo(() => {
       const reset = new Animated.Value(0)
       const timeline = new Animated.Value(STEPS.START)
-      const highlight = {
-        main: new Animated.Value(0),
-        enabled: cardsTemplate.map(() => new Animated.Value(0)),
-      }
+      const highlight = cardsTemplate.map(() => new Animated.Value(0))
 
       const getValue = (id: number, rit = false) => {
         switch (id) {
@@ -247,9 +235,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         switch (id) {
           case 4:
             return timeline.interpolate({
-              inputRange: rit
-                ? [STEPS.RIVER_POSITION_RIT, STEPS.RIVER_END_RIT]
-                : [STEPS.RIVER_POSITION, STEPS.RIVER_END],
+              inputRange: rit ? [STEPS.RIVER_POSITION_RIT, STEPS.RIVER_END_RIT] : [STEPS.RIVER_POSITION, STEPS.RIVER_END],
               outputRange: [0, 1],
               extrapolate: 'clamp',
             })
@@ -298,11 +284,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         outputRange: [1, 0],
         extrapolate: 'clamp',
       })
-      const notReset = reset.interpolate({
-        inputRange: [duration.OPEN_CARDS_RESET_START, duration.OPEN_CARDS_RESET_END],
-        outputRange: [0, 1],
-        extrapolate: 'clamp',
-      })
+
+      const notReset = Animated.subtract(1, isReset)
 
       const items = cardsTemplate.map((template, index) => {
         const id = index % 5
@@ -338,20 +321,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             extrapolate: 'clamp',
           }),
         )
-        const isHighlight = and(
-          highlight.main,
-          highlight.enabled[index],
-          isOpen.interpolate({
-            inputRange: [0, 0.9, 1],
-            outputRange: [0, 0, 1],
-            extrapolate: 'clamp',
-          }),
-          notReset.interpolate({
-            inputRange: [0, 0.2],
-            outputRange: [1, 0],
-            extrapolate: 'clamp',
-          }),
-        )
+        const isHighlight = Animated.multiply(highlight[index], Animated.multiply(isOpen, isReset))
 
         const offsetY = rit ? 60 : 0
         const offsetX = id >= 4 ? Animated.add(rit ? marginX : 0, Animated.multiply(width / 4, notReset)) : 0
@@ -510,7 +480,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
 
     const highlight = useCallback(
       (time, bestHandCards) => {
-        const { main, enabled } = metadata.highlight
+        const { highlight } = metadata
         const indexes = bestHandCards
           .map(bestHandCard => cards.current.findIndex(card => card === bestHandCard))
           .filter(index => index !== -1)
@@ -518,23 +488,24 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         if (!indexes.length) {
           return null
         }
-        indexes.forEach(index => enabled[index].setValue(1))
 
         if (isNumber(time) && time < duration.OPEN_CARDS_HIGHLIGHT) {
-          time > 0 && main.setValue(time / duration.OPEN_CARDS_HIGHLIGHT)
+          indexes.forEach(index => highlight[index].setValue(time / duration.OPEN_CARDS_HIGHLIGHT))
           requestAnimationFrame(() => {
             !!onHighlightAnimationStart && onHighlightAnimationStart()
-            Animated.timing(main, {
-              toValue: 1,
-              duration: duration.OPEN_CARDS_HIGHLIGHT - time,
-              useNativeDriver: true,
-              easing: Easing.linear,
-            }).start(() => {
+            Animated.parallel(
+              indexes.map(index => Animated.timing(highlight[index], {
+                toValue: 1,
+                duration: duration.OPEN_CARDS_HIGHLIGHT - time,
+                useNativeDriver: true,
+                easing: Easing.linear,
+              }))
+            ).start(() => {
               !!onHighlightAnimationEnd && onHighlightAnimationEnd()
             })
           })
         } else {
-          main.setValue(1)
+          indexes.forEach(index => highlight[index].setValue(1))
         }
       },
       [cards],
@@ -545,8 +516,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       const cleanup = () => {
         timeline.setValue(STEPS.START)
         reset.setValue(duration.OPEN_CARDS_RESET_START)
-        highlight.main.setValue(0)
-        highlight.enabled.forEach(enabled => enabled.setValue(0))
+        highlight.forEach(enabled => enabled.setValue(0))
         metadata.items.forEach(meta => {
           meta.enabled.setValue(0)
           meta.setCard('CB')
@@ -586,6 +556,8 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       />
     )
 
+    // FIXME: Isn't this excessive? I think we use highlight as a part of the card component itself.
+    //
     const preRenderHighlights = useMemo(
       () => (
         <>

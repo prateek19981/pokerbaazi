@@ -8,7 +8,7 @@ const containerWidth = 64 * Device.tableScale
 export const styles = StyleSheet.create({
 
   Container: {
-    display: 'none',
+    opacity: 0,
     position: 'absolute',
     bottom: 11,
     left: Device.tableWidth / 2 + 38 * Device.tableScale,

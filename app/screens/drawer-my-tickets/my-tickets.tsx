@@ -1,17 +1,15 @@
 import * as React from 'react'
-import { useEffect, useRef } from 'react'
-import { InteractionManager, View } from 'react-native'
-
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { ScreenHeader } from '../../components'
-
-import { styles } from './my-tickets.styles'
-
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { Device } from '@utils'
 
+import { ScreenHeader } from '@components'
+import { styles } from './my-tickets.styles'
+import { Device } from '@utils'
 import { useStores } from '@models'
-import { TabCurrentTickets, Tabs, TabPastTickets } from './components'
+import { TabCurrentTickets } from './components/tab-current-tickets/tab-current-tickets'
+import { TabPastTickets } from './components/tab-past-tickets/tab-past-tickets'
+import { Tabs } from './components/tabs/tabs'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -19,9 +17,6 @@ export interface MyTicketsProps {
 }
 
 export const MyTickets: React.FunctionComponent<MyTicketsProps> = props => {
-  // NOTE: These values are consistent with YouTube
-  // header/footer, this is approved by Avneet. Do
-  // not change.
   const width = Device.screenWidth
 
   return (

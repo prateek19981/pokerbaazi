@@ -17,7 +17,7 @@ export interface GuestRegisterInviteProps {
 const BUTTON_ACTIVE_OPACITY = 0.6
 const CODE_LENGTH = { min: 8, max: 16 }
 const PHONE_LENGTH = { min: 10, max: 10 }
-const INVITE_CODE_LENGTH = { min: 3, max: 10 }
+const INVITE_CODE_LENGTH = { min: 12, max: 14 }
 
 const registrationConstraints = {
   mobile: {

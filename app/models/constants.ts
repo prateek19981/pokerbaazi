@@ -7,6 +7,11 @@ export const CashGameVariants = {
   '18': 'Texas 6+',
 }
 
+export enum GameListType {
+  cashGame = 'cashGame',
+  practiceGame = 'practiceGame',
+}
+
 export enum LobbyType {
   cashGame = 1,
   tourney = 2,
@@ -81,7 +86,22 @@ export const SnackbarModel = types.model('Snackbar', {
   id: types.identifier,
   status: SnackbarStatusType,
   error: types.string,
-})
+}).volatile(() => ({
+  dynamicValues: {}
+})).actions(self => ({
+  setDynamicValues: (values) => {
+    self.dynamicValues = values
+  },
+  updateDynamicValues: (error) => {
+    const values = Object.keys(self.dynamicValues)
+    if (values.length > 0) {
+      const regex = new RegExp(values.join("|"), "g")
+      return error.replace(regex, (matched) => (self.dynamicValues[matched]))
+    } else {
+      return error
+    }
+  }
+}))
 
 export type typeOfSnackbarStatus = typeof SnackbarStatusType.Type
 export type typeOfDialogStatus = typeof DialogStatusType.Type

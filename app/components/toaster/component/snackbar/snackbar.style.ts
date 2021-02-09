@@ -4,9 +4,14 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   ModalContainerStyle: {
-    flex: 0.2,
     alignSelf: 'flex-start',
     alignItems: 'center',
+    height: 100
+  } as ViewStyle,
+
+  ModalStyle: {
+    marginTop: Device.verticalScale(20),
+    height: 100
   } as ViewStyle,
 
   Container: {

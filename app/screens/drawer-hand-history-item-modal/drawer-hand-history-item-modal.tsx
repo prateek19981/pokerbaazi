@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import { Image, Text, TouchableOpacity, Vibration, View } from 'react-native'
+import { Text, TouchableOpacity, Vibration, View } from 'react-native'
 import { CardView, OverlapCardHolder, ScreenHeader, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
@@ -32,7 +32,7 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
     winLoss,
     tableRit,
   } = handsHistory.hands[selectedHandIndex]
-  const SVG = winLoss > 0 ? UpArrow : DownArrow
+  const SVG = +winLoss > 0 ? UpArrow : DownArrow
 
   useToaster(ScreenId, rootStore.GamingHistoryStore)
   useEffect(() => { getHandHistoryDetail(ScreenId) }, [])

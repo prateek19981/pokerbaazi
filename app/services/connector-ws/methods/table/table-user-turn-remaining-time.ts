@@ -20,7 +20,8 @@ function getTurnInfo(this: TableConnector, response: any) {
       callAmount: null,
       fold: false,
       check: false,
-      raise: { }
+      raise: { },
+      timestamp: null
     }
 
     const actionList = source.showList
@@ -33,8 +34,10 @@ function getTurnInfo(this: TableConnector, response: any) {
     } else {
       result.raise = null
     }
+
     return result
   }
+
   return null
 }
 
@@ -65,8 +68,9 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
     const seatId = this.parseInt(source.tableIndex)
     const roundMaxBet = this.parseFloat(source.roundMaxBet)
     const advanceBet = this.parseFloat(source.showList.advancedBetDetails[this.parseString(source.loggedInUserId)])
+    const timestamp = null
 
-    return { roundMaxBet, advanceBet, seatId }
+    return { roundMaxBet, advanceBet, seatId, timestamp }
   }
 
   return null
@@ -98,33 +102,73 @@ function getUserStatusInfo(this: TableConnector, response: any, gameSpinner) {
   return result
 }
 
+function getFoldedStatus(this: TableConnector, response: any) {
+  const source = response.classObj
+  if (source.details) {
+
+    const details = source.details
+    for (const user in details) {
+      if (this.parseInt(details[user].userId) === this.parseInt(source.loggedInUserId)) {
+        return details[user].isFolded === 'true'
+      }
+    }
+  }
+
+  return false
+
+}
+
 function processTimeRemainDetails(this: TableConnector, response: any) {
 
   const source = response.classObj
+  const hideState = { timestamp: null }
 
-  // Exception: This is the exception where we have a condititon to limit number of responses from the server.
+  // Exception: This is the exception where we have a condition to limit number of TimeRemainResponse from the server.
+
   if (this.parseInt(source.totalTimerValue) === this.parseInt(source.timeCounter)) {
     const gameState: any = { }
     const isCurrentUserTurn = this.parseInt(source.userId) === this.parseInt(source.loggedInUserId)
+    const isFolded = getFoldedStatus.call(this, response)
+    const showAdvanceActions = !isCurrentUserTurn && this.parseBool(source.playing) && this.parseBool(source.playerInGame) && !isFolded
 
     const gameSpinner = getSpinnerInfo.call(this, response)
     const userStatus = getUserStatusInfo.call(this, response)
+    const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
+    const userAdvanceTurnOptions = showAdvanceActions ? getAdvanceTurnInfo.call(this, response) : null
 
     if (userStatus.status === 'none' && this.parseBool(source.playing)) {
-      gameState.userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
-      gameState.userAdvanceTurnOptions = !isCurrentUserTurn ? getAdvanceTurnInfo.call(this, response) : null
       gameState.turnSeatId = this.parseInt(source.tableIndex)
-      gameState.timestamp = source.timestamp
+      gameState.timestamp = null
 
+      // Data event
       this.fireDataEvent('table-user-turn-remaining-time', gameState)
+
+      // Animation events
+      // Show/Hide user actions
+      if (userTurnOptions) {
+        this.fireAnimationEvent('table-player-action-show', userTurnOptions)
+        this.fireAnimationEvent('table-player-tab-indicator-show', hideState)
+      } else {
+        this.fireAnimationEvent('table-player-action-hide', hideState)
+        this.fireAnimationEvent('table-player-tab-indicator-hide', hideState)
+      }
     }
 
     // Animation events
     this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
+
     if (userStatus.status !== 'none') {
       this.fireAnimationEvent('table-player-image-status', userStatus)
       this.fireAnimationEvent('table-player-badge-status', userStatus)
     }
+
+    // Show/Hide advance actions
+    if (userAdvanceTurnOptions) {
+      this.fireAnimationEvent('table-player-advance-action-show', userAdvanceTurnOptions)
+    } else {
+      this.fireAnimationEvent('table-player-advance-action-hide', hideState)
+    }
+
   }
 }
 

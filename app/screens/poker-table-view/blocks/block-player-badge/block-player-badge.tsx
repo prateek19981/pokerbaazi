@@ -1,11 +1,13 @@
 import React, { useEffect, forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Easing, Image, Text, TextInput, TouchableOpacity } from 'react-native'
-import { Device, isNumber } from '@utils'
+import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Device, isNumber, images } from '@utils'
 
 import { styles } from './block-player-badge.styles'
 import { AnimatedPlayerBadgeRef, AnimationPlayerBadgeProps } from './block-player-badge.props'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { colors } from '@theme'
 
-const divider = require('./assets/divider.png')
+const divider = images['image_divider']
 
 const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
@@ -116,7 +118,9 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     visibleAll,
     visibleAction,
     nameRef,
-    balanceRef
+    balanceRef,
+    containerRef,
+    noteIndicatorRef
   } = props
 
   const anim = useMemo(() => {
@@ -176,20 +180,25 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     )
 
   }), [anim.transform, status])
-
   return (
     <>
       <Animated.View style={[styles.Container, anim.container]}/>
-      <Animated.View style={[
-        styles.Container,
-        anim.container,
-        styles.BadgeContainer,
-        anim.badge
-      ]}>
+      <Animated.View
+        ref={containerRef}
+        style={[
+          styles.Container,
+          anim.container,
+          styles.BadgeContainer,
+          anim.badge,
+        ]}>
+        <View ref={noteIndicatorRef} style={styles.noteIndicatorBlock}>
+          <Text style={styles.noteIndicatorText}>N</Text>
+        </View>
         <TextInput ref={nameRef} numberOfLines={1} style={styles.BadgeTitle} editable={false} underlineColorAndroid={null}/>
-        <Image
+        <CustomImage
+          // Following leads to a crash on iOS - commenting out!
+          // defaultSource={Device.isIOS ? divider : null}
           source={divider}
-          defaultSource={Device.isIOS ? divider : null}
           style={styles.Divider}
         />
         <TextInput ref={balanceRef} style={styles.BadgeMoney} editable={false} underlineColorAndroid={null}/>
@@ -243,6 +252,28 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
     const nameRef = { current: null }
     const balanceRef = { current: null }
+    const containerRef = { current: null }
+    const noteIndicatorRef = { current: null }
+    const setBorderColor = (name?: string, userNotes = []) => {
+      const colorRegex = /^#([0-9A-F]{3}){1,2}$/i
+      const userNote = userNotes.find(user => user.username === name)
+      if (userNote) {
+        if (userNote.color && colorRegex.test(userNote.color)) {
+          containerRef.current && containerRef.current.setNativeProps({ borderColor: userNote.color, borderWidth: 1.5 })
+        } else if (userNote?.color === "0") {
+          containerRef.current && containerRef.current.setNativeProps({
+            borderColor: colors.palette.grey70,
+            borderWidth: 0.5 * Device.tableScale
+          })
+        }
+
+        if (userNote.message) {
+          noteIndicatorRef.current && noteIndicatorRef.current.setNativeProps({ display: 'flex', opacity: 1 })
+        } else {
+          noteIndicatorRef.current && noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
+        }
+      }
+    }
 
     const setName = (name?: string) => {
       nameRef.current && nameRef.current.setNativeProps({ text: `${name || ''}` })
@@ -252,7 +283,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       balanceRef.current && balanceRef.current.setNativeProps({ text: `${balance || '0'}` })
     }
 
-    return { statusAnimated, point, visible, statusName: 'none', status, nameRef, balanceRef, setName, setBalance }
+    return { statusAnimated, point, visible, statusName: 'none', status, nameRef, balanceRef, containerRef, setName, setBalance, setBorderColor, noteIndicatorRef }
   }), [points])
 
   const turns = ['call', 'fold', 'raise', 'allin', 'check', 'straddle']
@@ -386,12 +417,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const show = (time = 0, user) => {
+  const show = (time = 0, user, userNotes) => {
     const meta = metadata[user.seatId]
     if (meta) {
       status(time, user.seatId, user.state)
       meta.setName(user.username)
       meta.setBalance(user.stake)
+      meta.setBorderColor(user.username, userNotes)
 
       if (isNumber(time) && time < duration.PLAYER_BADGE_SHOW) {
         onShowAnimationStart && onShowAnimationStart()
@@ -413,12 +445,13 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const init = (time = 0, userList = []) => {
+  const init = (time = 0, userList = [], userNotes = []) => {
     userList.forEach(user => {
       const meta = metadata[user.seatId]
       if (meta) {
         meta.setName(user.username)
         meta.setBalance(user.stake)
+        meta.setBorderColor(user.username, userNotes)
         status(null, user.seatId, user.state)
         meta.visible.setValue(1)
       }
@@ -450,12 +483,16 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     })
   }
 
-  useImperativeHandle(ref, () => ({ hide, init, show, status, balance, clean }))
+  const updateBorder = ({ userNotes, userName, seatId }) => {
+    const meta = metadata[seatId]
+    meta && meta.setBorderColor(userName, userNotes)
+  }
+
+  useImperativeHandle(ref, () => ({ hide, init, show, status, balance, clean, updateBorder }))
 
   return (
     <>
       {metadata.map((meta, key) => {
-
         return (
           <PlayerBadge
             key={key}
@@ -468,6 +505,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
             balanceRef={meta.balanceRef}
             point={meta.point}
             onPress={onPress}
+            containerRef={meta.containerRef}
+            noteIndicatorRef={meta.noteIndicatorRef}
           />
         )
       })}

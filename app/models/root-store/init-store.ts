@@ -2,7 +2,6 @@ import { onSnapshot } from 'mobx-state-tree'
 import { RootStore, RootStoreModel } from './root-store'
 import { Environment } from '../environment'
 import { Device, Storage } from '@utils'
-import { config } from '@config'
 
 /**
  * The key we'll be saving our state as within async storage.
@@ -28,23 +27,19 @@ export async function initStore() {
   if (!rootStore) {
     let dataFromStorage
     const env = await createEnvironment()
-    if (config.MODE === 'dev') {
-      try {
-        dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
-        rootStore = RootStoreModel.create(dataFromStorage, env)
-      } catch (e) {
-        rootStore = RootStoreModel.create({}, env)
-        Device.isExpo && console.tron.error(e.message, null)
-      }
-      if (Device.isExpo) {
-        env.reactotron.setRootStore(rootStore, dataFromStorage)
-      }
-      onSnapshot(rootStore, snapshot => {
-        Storage.save(ROOT_STATE_STORAGE_KEY, snapshot, false)
-      })
-    } else {
+
+    try {
+      dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
+      rootStore = RootStoreModel.create(dataFromStorage, env)
+    } catch (e) {
       rootStore = RootStoreModel.create({}, env)
     }
+    onSnapshot(rootStore, snapshot => {
+      const save: any = Device.isDebug ? snapshot : {
+        PokerTables: snapshot.PokerTables
+      }
+      Storage.save(ROOT_STATE_STORAGE_KEY, save, false)
+    })
   }
   return rootStore
 }

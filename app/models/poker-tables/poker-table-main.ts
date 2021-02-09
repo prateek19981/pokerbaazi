@@ -3,6 +3,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { convertNumberToCommasKLC } from '@utils'
+import { enableQueue } from '../../screens/poker-table-view/poker-table-view.config'
 
 export const MAX_OPEN_TABLES = 3
 
@@ -53,6 +54,7 @@ export const initialPostFlops = [
 const PokerModalsModel = types.model({
   seatId: -1,
   isVisible: false,
+  autoOpen: false
 })
 
 const PokerTableSettingsModel = types.model({
@@ -261,9 +263,9 @@ const pokerTableMainViews = (self) => ({
       if (self.isBBSelected) {
 
         return convertNumberToCommasKLC(
-          Math.round(balance / bigBlind),
+          (balance / bigBlind),
           false,
-          self.isShowRoundedChipStack,
+          true,
           false
         ) + 'BB'
 
@@ -276,7 +278,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   getFormattedAmount(amount: number) {
-    return convertNumberToCommasKLC(amount)
+    return convertNumberToCommasKLC(amount, false, self.isShowRoundedChipStack, false)
   }
 
 })
@@ -287,7 +289,7 @@ const pokerTableMainProps = {
   // activeTable: types.safeReference(PokerTableViewModel),
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
-  isEventQueueEnabled: true,
+  isEventQueueEnabled: enableQueue,
 }
 
 const pokerTableMainInstances = self => ({
@@ -331,11 +333,8 @@ const pokerTableModalActions = self => ({
 
   setShowBuyIn: (value) => {
     self.showBuyIn.isVisible = value.isVisible
+    self.showBuyIn.autoOpen = !!value.autoOpen
     if (value.isVisible) { self.showBuyIn.seatId = value.seatId }
-    if (self.activeTable) {
-      self.activeTable.reserveSeatMessage = ''
-      self.activeTable.reserveSeatTimer = 0
-    }
   },
 
   setShowGameStats: (value) => { self.showGameStats.isVisible = !!value },
@@ -405,6 +404,12 @@ const pokerTableSettingsActions = self => ({
       self.pokerTableSettings.currentSettings = { ...oldSettings, settingOptions: [...settingOptions] }
     }
   },
+
+  setUserAvatar: (avatarId: number) => {
+    self.openTables.forEach(table => {
+      table.setUserAvatar(avatarId)
+    })
+  }
 
 })
 

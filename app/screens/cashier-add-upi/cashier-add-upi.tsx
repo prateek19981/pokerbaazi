@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
-import { BetterInput, CardView, ScreenHeader } from '@components'
+import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import Lock from './assets/lock.svg'
@@ -12,25 +12,34 @@ import { observer } from 'mobx-react-lite'
 import { types } from 'mobx-state-tree'
 import { styles } from '../cashier-add-card/cashier-add-card.styles'
 
-export interface AddUpiProps {
-  route: {
-    params: {
-      paymentThroughUpi: Function
-    }
-  }
-}
+export interface AddUpiProps {}
+
+const ScreenId = 'Cashier.AddUpi'
 
 export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((props) => {
   const rootStore = useStores()
   const navigation = useNavigation()
   const [vpa, setVpa] = useState('')
   const [errorMsgForVPA, setErrorMsgForVPA] = useState('')
-  const { amount, addNewUpi, updateNewUpiStatus } = rootStore.PaymentStore
-  const { paymentThroughUpi } = props.route?.params || {}
+  useToaster(ScreenId, rootStore.PaymentStore)
+  const {
+    amount,
+    addNewUpi,
+    updateNewUpiStatus,
+    updateSelectedPaymentMethod,
+    depositCash,
+    isDepositingCash
+  } = rootStore.PaymentStore
+
+  const paymentThroughUpi = () => {
+    updateNewUpiStatus(true)
+    updateSelectedPaymentMethod('upi')
+    depositCash(ScreenId)
+  }
 
   const onSubmit = async () => {
     Keyboard.dismiss()
-    if (/^\w+@\w+$/.test(vpa)) {
+    if (/^[\w.-]+@[\w.-]+$/.test(vpa)) {
       addNewUpi(vpa)
       // updateNewUpiStatus(true)
       // navigation.goBack()
@@ -48,6 +57,11 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add UPI'} />
+      {isDepositingCash && (
+        <View style={styles.AbsoluteCenter}>
+          <LoadProgress visible={true}/>
+        </View>
+      )}
       <View style={styles.AddAmountContainer}>
         <Text style={styles.AddAmountText}>Amount to be added</Text>
         <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</Text>
@@ -67,7 +81,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
               onChangeText={handleUpiTextChange}
             />
             <TouchableOpacity style={styles.Button} onPress={onSubmit}>
-              <Text style={styles.ButtonText}>SAVE UPI & PROCEED</Text>
+              <Text style={styles.ButtonText}>PROCEED</Text>
             </TouchableOpacity>
           </CardView>
         </ScrollView>

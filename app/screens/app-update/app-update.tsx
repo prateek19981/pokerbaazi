@@ -1,43 +1,45 @@
 import React, { FunctionComponent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, Animated, Image, Text, TouchableOpacity, View } from 'react-native'
-import * as SplashScreen from 'expo-splash-screen'
+import { ActivityIndicator, Animated, Text, TouchableOpacity, View } from 'react-native'
+import RNBootSplash from 'react-native-bootsplash'
 import { colors, timing } from '@theme'
 import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
 import IntroScreenProps from './app-update.props'
-import { ProgressBar, SwipeModal, Video } from '../../components'
-import { Device } from '@utils'
+import { ProgressBar, SwipeModal } from '../../components'
+import { Device, images } from '@utils'
 import { Updater } from '@services'
 import { Button, Card } from 'react-native-elements'
 import { config } from '@config'
 import { FlatList } from 'react-native-gesture-handler'
 import { convertFileSize } from '../../services/updater/utils'
+import FastImage from 'react-native-fast-image'
 
-const splash = require('./../../../assets/splash.png')
-const tourneyDetails = require('./assets/tourney-details.png')
+const splash = images['image_splash']
+const tourneyDetails = images['image_tourney_details']
 
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's used.
 
 export const update = new Updater({
   apk: {
-    enabled: false && !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: !Device.isDebug,
     url: `${config.UPDATE_APK_URL}`,
   },
   ipa: {
-    enabled: false && !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: !Device.isDebug,
     url: `${config.UPDATE_IPA_URL}`,
   },
   app: {
-    enabled: false && !(config.MODE === 'testing' || config.MODE === 'dev'),
+    enabled: !Device.isDebug,
   },
 })
+
+const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
 export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
   const player = useRef(null)
 
   // FIXME: Only use ONE animated variable to control all animations:
-  //  - Intro video play and fade out
   //  - Splash screen logo fade out
   //  - App update animation
 
@@ -77,10 +79,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
         opacity: isUpdateMovie,
       },
 
-      Video: {
-        opacity: isUpdateMovie,
-      },
-
       Progress: {
         opacity: Animated.multiply(
           isUpdateMovie,
@@ -115,26 +113,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
       }
     }
   }, [])
-
-  const hideVideo = () => {
-    Animated.timing(timeline, {
-      toValue: 0,
-      duration: 150,
-      useNativeDriver: true,
-    }).start(() => {
-      isFunction(props.onFinished) && props.onFinished()
-      setRemove(true)
-    })
-  }
-
-  const playVideo = useCallback(async () => {
-    timeline.setValue(1)
-    if (player.current) {
-      Device.isExpo
-        ? player.current.playAsync()
-        : player.current.setNativeProps({ paused: false })
-    }
-  }, [props])
 
   const fadeLogo = useCallback(async () => {
     Animated.timing(timeline, {
@@ -201,7 +179,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
           setCheckingUpdates(false)
         }
 
-        try { await SplashScreen.hideAsync() } catch (e) {}
+        RNBootSplash.hide()
 
         isFunction(props.onSplashed) && props.onSplashed()
 
@@ -209,46 +187,28 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
           setUpdateInfo(updateInfo)
           startUpdateMovie()
         } else {
-          if (props.shouldPlayIntroVideo) {
-            playVideo()
-          } else {
-            fadeLogo()
-          }
+          fadeLogo()
         }
 
       }
     })()
-  }, [startUpdateMovie, playVideo, loaded])
-
-  const componentVideo = useMemo(() => props.shouldPlayIntroVideo && !isUpdates && (
-    <Animated.View style={[styles.Container, animation.Video]}>
-      <Video
-        onPlaybackStatusUpdate={status => status.didJustFinish && hideVideo()}
-        onEnd={() => hideVideo()}
-        playerRef={player}
-        resizeMode="cover"
-        shouldPlay={false}
-        paused={true}
-        isMuted={false}
-        style={styles.Video}
-        source={require('./assets/splash.mp4')}
-        onLoad={() => setLoaded(true)}
-      />
-    </Animated.View>
-  ), [props.shouldPlayIntroVideo, isUpdates])
+  }, [startUpdateMovie, loaded])
 
   const componentContainer = useMemo(() => {
-    return (!props.shouldPlayIntroVideo || isUpdates) && (
+    return !isUpdates && (
       <>
         <Animated.View style={[styles.Container, animation.Container]} />
-        <Animated.Image
-          style={[styles.Logo, animation.LogoImage]}
-          source={splash}
-          onLoad={() => setLoaded(true)}
-        />
+        <Animated.View style={[styles.bootsplash, animation.LogoImage]}>
+          <FastImage
+            style={styles.Logo as unknown}
+            source={splash}
+            onLoad={() => setLoaded(true)}
+            resizeMode={'cover'}
+          />
+        </Animated.View>
       </>
     )
-  }, [props.shouldPlayIntroVideo, isUpdates])
+  }, [isUpdates])
 
   const renderChangeLogItem = useRef(({ item, index = 0 }) => {
     return (
@@ -332,7 +292,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
               <Text style={styles.DownloadProgress}>{convertFileSize(info.size * progress * 0.01)} / {convertFileSize(info.size)} ({progress}%)</Text>
             </Animated.View>
           ) : null}
-      {componentVideo}
     </>
   )
 })

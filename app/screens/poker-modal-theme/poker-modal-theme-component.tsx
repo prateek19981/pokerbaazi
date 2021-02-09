@@ -1,16 +1,24 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef } from 'react'
-import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-theme.styles'
 import { IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { Icon } from '@theme'
+import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
-const images = {
-  classic: require('./assets/preview-1.jpg'),
-  modern: require('./assets/preview-2.jpg'),
-  futuristic: require('./assets/preview-3.jpg'),
-  retro: require('./assets/preview-4.jpg')
+const tabPreviews = {
+  classic: images['image_table_preview_1'],
+  modern: images['image_table_preview_2'],
+  futuristic: images['image_table_preview_3'],
+  retro: images['image_table_preview_4'],
+}
+
+const tabThumbs = {
+  classic: images['image_table_thumb_1'],
+  modern: images['image_table_thumb_2'],
+  futuristic: images['image_table_thumb_3'],
+  retro: images['image_table_thumb_4'],
 }
 
 const tabItems = [
@@ -49,7 +57,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
   const deskRefs = useRef([]).current
   const cardRefs = useRef([]).current
   const cardBackRefs = useRef([]).current
-  const currentDeskRef = useRef<Image>(null)
+  const currentDeskRef = useRef<CustomImageRef>(null)
   const currentCardTheme = useRef(null)
   const currentCardBackTheme = useRef(null)
 
@@ -63,12 +71,10 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
   const selectedCardIndex = useRef(-1)
   const selectedCardBackIndex = useRef(-1)
 
-  const setThemeImage = useRef((ref: MutableRefObject<Image|ImageBackground>, themelist, themeIndex: number) => {
+  const setThemeImage = useRef((ref: MutableRefObject<CustomImageRef>, themelist, themeIndex: number) => {
     if (!ref.current) return
 
-    const key = Device.isIOS ? 'source' : 'src'
-    const source = Image.resolveAssetSource(images[themelist[themeIndex].key])
-    ref.current.setNativeProps({ [key]: [source] })
+    ref.current.setNativeProps({ source: tabPreviews[themelist[themeIndex].key] })
 
   }).current
 
@@ -180,7 +186,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
           style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
           activeOpacity={1}
         >
-          <Image style={styles.SmallTableImg} source={images[item.key]} />
+          <CustomImage style={styles.SmallTableImg} source={tabThumbs[item.key]} />
           <Text style={styles.ThemesLabel}>{item.name}</Text>
         </TouchableOpacity>
       )
@@ -198,11 +204,9 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <IconCard card={item.card} deckType={item.key} style={[styles.SmallTableImg, styles.H65]}/>
+            <IconCard card={item.card} deckType={item.key} style={styles.SmallCardImg}/>
           </View>
-          <View style={styles.ThemesItems}>
-            <Text style={styles.ThemesLabel}>{item.name}</Text>
-          </View>
+          <Text style={styles.ThemesLabel}>{item.name}</Text>
         </TouchableOpacity>
       )
     })
@@ -219,11 +223,9 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
           activeOpacity={1}
         >
           <View style={styles.ThemesSmallImageContainer}>
-            <IconCard deckType={item.key} style={[styles.SmallTableImg, styles.H65]}/>
+            <IconCard deckType={item.key} style={styles.SmallCardImg}/>
           </View>
-          <View style={styles.ThemesItems}>
-            <Text style={styles.ThemesLabel}>{item.name}</Text>
-          </View>
+          <Text style={styles.ThemesLabel}>{item.name}</Text>
         </TouchableOpacity>
       )
     })
@@ -290,10 +292,10 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
         </View>
         <View style={styles.ContentContainer}>
           <View style={styles.TableView}>
-            <Image style={styles.ThemeImage} ref={currentDeskRef} source={images[themeItemsList[0].key] } resizeMode={'contain'}/>
+            <CustomImage style={styles.ThemeImage} ref={currentDeskRef} source={tabPreviews[themeItemsList[0].key] } resizeMode={'contain'}/>
             <View style={styles.CardView}>
               <IconCard ref={currentCardTheme} style={styles.CardPreviewImage}/>
-              <IconCard ref={currentCardBackTheme} style={styles.CardBackPreviewImage}/>
+              <IconCard ref={currentCardBackTheme} style={styles.CardPreviewImage}/>
             </View>
           </View>
           <View style={styles.TabContainer}>

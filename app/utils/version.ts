@@ -1,9 +1,8 @@
 import { Platform } from 'react-native'
-import { config } from '@config'
 import clean from 'semver/functions/clean'
 
-const VERSION = clean(config.VERSION)
+const VERSION = clean(require('./../../package.json').version)
 
-export const getVersion = (short = false) => {
-  return `${Platform.OS.toLowerCase()}-${short ? VERSION : (`${VERSION}-${config.MODE}`)}`
+export const getVersion = () => {
+  return `${Platform.OS.toLowerCase()}${global['HermesInternal'] ? '-hermes' : ''}-${VERSION}`
 }

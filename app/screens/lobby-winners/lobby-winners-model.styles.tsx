@@ -34,9 +34,8 @@ export const styles = StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.palette.blue04,
-    height: 60,
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
+    paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+    height: Device.isAndroid ? (50 + Device.insetTop) : 60,
   } as ViewStyle,
 
   LeaderboardValues: {
@@ -215,6 +214,7 @@ export const styles = StyleSheet.create({
 
   RecentActivityInnerView: {
     alignItems: 'center',
+    justifyContent: 'center',
     flexDirection: 'row'
   } as ViewStyle,
 
@@ -226,12 +226,16 @@ export const styles = StyleSheet.create({
 
   TorneyImage: {
     marginRight: 10,
-    marginLeft: 3
+    marginLeft: 3,
+    height: 20,
+    width: 20,
   } as ImageStyle,
 
   PrizeImage: {
     marginRight: 3,
-    marginLeft: 12
+    marginLeft: 12,
+    height: 16,
+    width: 16,
   } as ImageStyle,
 
   RankText: {

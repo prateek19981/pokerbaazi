@@ -1,9 +1,11 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { Storage } from '@utils'
+import { Device, Storage } from '@utils'
 import ApiService from '../../services/account-api/network/api-service'
 import {
+  getFirebaseUser,
+  deleteSecondaryFirebase,
   getFirebaseCustomClaimsUserId,
   getFirebaseInstance,
   initFirebase,
@@ -25,13 +27,13 @@ const authInstance = self => ({
   autoLogout: false,
   userNickname: '',
   userBalance: 0,
-  avatarId: 0,
+  avatarId: 1,
   userLevel: 'Bronze',
 })
 
 const authViews = (self) => ({
   get avatarImage() {
-    return 'avatar-' + (self.avatarId % 8)
+    return 'avatar-' + self.avatarId
   },
   get user() {
     return getFirebaseInstance()?.auth()?.currentUser
@@ -42,7 +44,7 @@ const authViews = (self) => ({
 const authSessionActions = (self) => ({
 
   init: flow(function* () {
-    yield initFirebase()
+    yield initFirebase(config)
   }),
 
   login: flow(function* () {
@@ -60,18 +62,18 @@ const authSessionActions = (self) => ({
   }),
 
   check: flow(function* (force = false, autoLogin = true) {
-
+    const user = yield getFirebaseUser()
     if (!self.isVerified || force) {
       self.isVerified = false
 
-      const gameUserId = yield getFirebaseCustomClaimsUserId(self.user)
+      const gameUserId = yield getFirebaseCustomClaimsUserId(user)
 
       if (gameUserId) {
 
         if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected) {
           // Firebase user is presents and user signed in using custom token
           self.rootStore.PokerTables.disconnectTables()
-          const firebaseIdToken = yield self.user.getIdToken(force)
+          const firebaseIdToken = yield user.getIdToken(force)
 
           ApiService.getInstance(firebaseIdToken) // Initialize ApiService
           try {
@@ -92,7 +94,7 @@ const authSessionActions = (self) => ({
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
               } else {
-                console.log('Game token not presents', JSON.stringify(gameTokenResponse))
+                // console.log('Game token not presents', JSON.stringify(gameTokenResponse))
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.getGameTokenNotPresent'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
               }
             }
@@ -107,14 +109,20 @@ const authSessionActions = (self) => ({
 
               lobbyConnector.removeAllListeners('error')
               lobbyConnector.on('error', async data => {
-                await self.clearUserSession()
-                if (autoLogin && (includes(data, 'Invalid Session') || (typeof data === 'object' && data.type === 'TransportError'))) {
-                  // Auto login on 'Invalid Session' error and 'Transport Error'
-                  self.reset()
-                  self.check()
+                if (data?.type === 'TransportError') {
+                  lobbyConnector.connect()
                 } else {
+                  await self.clearUserSession()
                   lobbyConnector && lobbyConnector.disconnect()
-                  self.reset(true, false)
+                  if (autoLogin && (includes(data, 'Invalid Session'))) {
+                    // Auto login on 'Invalid Session' error and 'Transport Error'
+                    self.reset()
+                    self.check()
+
+                  } else {
+                    self.reset(true, false)
+                    await getFirebaseInstance().auth().signOut()
+                  }
                 }
               })
 
@@ -136,10 +144,11 @@ const authSessionActions = (self) => ({
                 self.rootStore.PokerTables.reconnectTables()
 
               } catch (err) {
-                console.log('Failed to connect to lobby', err)
+                // console.log('Failed to connect to lobby', err)
                 lobbyConnector && lobbyConnector.disconnect()
 
                 yield self.reset(true, false)
+                yield getFirebaseInstance().auth().signOut()
                 yield self.clearUserSession()
 
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.lobbyConnectionFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
@@ -154,8 +163,9 @@ const authSessionActions = (self) => ({
                 self.userBalance = userInfo.userBalance
                 self.rootStore.PokerTables.setData(userInfo)
               } catch (error) {
-                console.log('Failed to fetch user info request', error)
+                // console.log('Failed to fetch user info request', error)
                 yield self.reset(true, false)
+                yield getFirebaseInstance().auth().signOut()
                 yield self.clearUserSession()
                 self.rootStore.ToasterStore.addSnackbar(translate('authApi.getUserInfoFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
                 return false
@@ -164,7 +174,7 @@ const authSessionActions = (self) => ({
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']
-              self.avatarId = userSessionData?.['user_settings']?.['avatar_id']
+              self.avatarId = userSessionData?.['user_settings']?.['avatar_id'] === 'none' || userSessionData?.['user_settings']?.['avatar_id'] === 0 ? 1 : userSessionData?.['user_settings']?.['avatar_id']
               self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true
@@ -176,16 +186,16 @@ const authSessionActions = (self) => ({
             }
 
           } catch (error) {
-            console.log('Failed to fetch game token', error.code, error.message)
+            // console.log('Failed to fetch game token', error.code, error.message)
             // FIXME: Need to remove hardcoded false flag
-            const isReleaseMode = config.MODE === 'release' || false
-            if (!isReleaseMode && error.message) {
+            if (!Device.isRelease && error.message) {
               self.rootStore.ToasterStore.addSnackbar(error.message, SnackbarStatus.ERROR, true, SnackbarDuration.LONG)
             } else {
               self.rootStore.ToasterStore.addSnackbar(translate('authApi.getGameTokenFailed'), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
             }
             yield self.clearUserSession()
             yield self.reset(true, false)
+            yield getFirebaseInstance().auth().signOut()
             return false
           }
         }
@@ -194,6 +204,10 @@ const authSessionActions = (self) => ({
       }
 
       yield self.reset(true, false)
+
+      if (user) {
+        yield getFirebaseInstance().auth().signOut()
+      }
 
     }
 
@@ -206,6 +220,7 @@ const authSessionActions = (self) => ({
     const result = yield Api.gameLogout()
     // Logout from firebase
     yield getFirebaseInstance().auth().signOut()
+    yield deleteSecondaryFirebase()
     yield self.env.lobbyConnector.logout()
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
     delete self.env.lobbyConnector
@@ -245,36 +260,40 @@ const authUserDataActions = (self) => ({
 
   saveCredentials: async (username: string, password: string) => {
     const userCredentials = { username, password }
-    const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)) || []
+    const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)) || []
     const credentialListToSave = [
       userCredentials,
       ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase()),
     ]
-    await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, true)
+    await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, Device.isRelease)
   },
 
   getLastUsername: async (): Promise<string> => {
-    const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
+    const credentialListFromStorage = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)
     return credentialListFromStorage && credentialListFromStorage[0] ? credentialListFromStorage[0].username : ''
   },
 
   getLastPassword: async (username: string): Promise<string> => {
-    const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, true)
+    const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)
     const userCredentials = credentialList && credentialList.find(item => item.username.toLowerCase() === username.toLowerCase())
     return userCredentials ? userCredentials.password : ''
   },
 
   saveUserSession: async (userSessionData) => {
-    await Storage.save(SECURE_STORAGE_USER_SESSION_DATA, JSON.stringify(userSessionData), true)
+    await Storage.save(SECURE_STORAGE_USER_SESSION_DATA, JSON.stringify(userSessionData), Device.isRelease)
   },
 
   getUserSession: async () => {
-    const userSession = await Storage.load(SECURE_STORAGE_USER_SESSION_DATA, true)
+    const userSession = await Storage.load(SECURE_STORAGE_USER_SESSION_DATA, Device.isRelease)
     return userSession ? JSON.parse(userSession) : null
   },
 
   clearUserSession: async () => {
     await Storage.remove(SECURE_STORAGE_USER_SESSION_DATA, true)
+  },
+
+  setAvatarIcon: (avatarId: number) => {
+    self.avatarId = avatarId
   }
 
 })

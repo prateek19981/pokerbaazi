@@ -27,8 +27,15 @@ export interface ReferralProps {
   }
 }
 
-export const Referral: React.FunctionComponent<ReferralProps> = (props) => {
+export const Referral: React.FunctionComponent<ReferralProps> = observer((props) => {
   const { tab } = props.route?.params || {}
+  const store = useStores()
+  const { updateLoader } = store.ReferralStore
+  useEffect(() => {
+    return () => {
+      updateLoader()
+    }
+  }, [])
   return (
     <View style={{ flex: 1 }}>
       <ScreenHeader
@@ -50,4 +57,4 @@ export const Referral: React.FunctionComponent<ReferralProps> = (props) => {
 
     </View>
   )
-}
+})

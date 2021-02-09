@@ -49,6 +49,14 @@ export const addKLCToNumber = (value, afterDot = 0) => {
   return res
 }
 
+/**
+ * isToDecimal should be true if wants decimal only if necessary
+ * */
+export const fixedToDecimal = (number, decimalPlaces, isToDecimal) => {
+  number = Number(number)
+  return isToDecimal ? (Math.floor(number) === number ? number.toFixed(0) : number.toFixed(decimalPlaces)) : number.toFixed(decimalPlaces)
+}
+
 export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = false, forceRound = false) => {
   try {
     let negativeFlag = false

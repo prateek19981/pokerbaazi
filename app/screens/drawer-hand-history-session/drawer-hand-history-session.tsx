@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect } from 'react'
-import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
-import { convertNumberToCommasKLC } from '@utils'
+import { ActivityIndicator, FlatList, Text, View } from 'react-native'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { CardView, IconCard, ScreenHeader, OverlapCardHolder, useToaster, LoadProgress } from '@components'
 import { styles } from './drawer-hand-history-session.styles'
 import { colors, Icon } from '@theme'
@@ -12,9 +12,11 @@ import DownArrow from './assets/down-arrow.svg'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { GAME_TYPES } from '../drawer-hand-history/constants'
+import { CustomImage } from '../../components/custom-image/custom-image'
 
-const Cash = require('./assets/cash/cash.png')
-const Coin = require('./assets/coin/coin.png')
+const Cash = images['image_cash']
+const Coin = images['image_coin']
+const ITEM_HEIGHT = 127
 
 const ScreenID = 'HandHistory.HandHistorySession'
 
@@ -74,6 +76,10 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
     }
   }
 
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Hand History Session'}/>
@@ -94,7 +100,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
               <View style={styles.ItemBody}>
                 <View style={styles.TextInfoWrapper}>
                   <View style={styles.RowCenter}>
-                    <Image source={Cash}/>
+                    <CustomImage style={styles.Cash} source={Cash}/>
                     <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
                   </View>
                   <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
@@ -117,14 +123,14 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
               <View style={styles.ItemBody}>
                 <View style={styles.TextInfoWrapper}>
                   <View style={styles.RowCenter}>
-                    <Image source={Coin}/>
+                    <CustomImage style={styles.Coin} source={Coin}/>
                     <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{blinds}</Text>
                   </View>
                   <Text style={styles.CardInfoDescText}>Blinds</Text>
                 </View>
                 <View style={styles.TextInfoWrapper}>
                   <View style={styles.RowCenter}>
-                    <Image source={Cash}/>
+                    <CustomImage style={styles.Cash} source={Cash}/>
                     <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
                   </View>
                   <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
@@ -139,11 +145,6 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
               </View>
             )}
           </View>
-          {isHandSessionHistoryAppending && (
-            <View style={styles.AbsoluteCenter}>
-              <LoadProgress visible={true}/>
-            </View>
-          )}
           <FlatList
             contentContainerStyle={styles.FlatListConatiner}
             data={hands}
@@ -151,6 +152,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
             keyExtractor={(item, index) => `${index}`}
             onEndReached={onEndReached}
             onEndReachedThreshold={0.2}
+            getItemLayout={getItemLayout}
             ListFooterComponent={
               isHandSessionHistoryAppending
                 ? (

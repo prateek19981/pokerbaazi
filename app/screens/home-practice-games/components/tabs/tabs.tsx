@@ -13,6 +13,17 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 const { multiply, Extrapolate } = Animated
 
+const getPracticeTabLabel = (index) => {
+  switch (index) {
+    case 0:
+      return "Free Entry Tournaments"
+    case 1:
+      return "Practice Games"
+    default:
+      return "Free Entry Tournaments"
+  }
+}
+
 export const Tabs: React.FunctionComponent<TabsProps> = ({
   state,
   descriptors,
@@ -84,7 +95,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
               onPress={onPress}
               style={styles.ButtonContainer}
             >
-              <Animated.Text style={[styles.LabelStyle, { opacity }]}>{label}</Animated.Text>
+              <Animated.Text style={[styles.LabelStyle, { opacity }]}>{getPracticeTabLabel(index)}</Animated.Text>
               <Animated.View
                 style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]}
               />
@@ -94,7 +105,53 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
       </CardView>
 
       <View style={styles.CarouselContainer}>
-        <TinyCarousel/>
+        <TinyCarousel
+          tournamentBanners = {[
+            {
+              uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-1.jpg?V=1',
+              redirectionType: 'browser',
+              name: 'Blockbuster',
+              redirectionUrl: 'https://www.pokerbaazi.com/promotions/blockbuster',
+              redirectionParams: {
+                browserRedirection: 'internal'
+              }
+            },
+            {
+              uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-2.jpg?V=1',
+              redirectionType: 'tournament-listing',
+              redirectionParams: {
+                tourneyId: 419618,
+                serverId: 1,
+                serverUrl: 'qatour1.alphabetabox.com:80',
+                name: 'Tournament',
+              }
+            },
+            {
+              uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-3.jpg?V=1',
+              redirectionType: 'browser',
+              name: 'Blockbuster',
+              redirectionUrl: 'https://www.pokerbaazi.com/promotions/the-highroller',
+              redirectionParams: {
+                browserRedirection: 'internal'
+              }
+            },
+            {
+              uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-4.jpg?V=1',
+              redirectionType: 'game-listing',
+              redirectionParams: {
+                gameType: 'CASH'
+              }
+            },
+            {
+              uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-5.jpg?V=1',
+              redirectionType: 'game-listing',
+              redirectionParams: {
+                gameType: 'FREEROLL',
+                subGameType: 'TAB1',
+              }
+            },
+          ]}
+        />
       </View>
 
     </View>

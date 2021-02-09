@@ -1,9 +1,10 @@
 import React, { forwardRef, memo, useCallback, useEffect, Ref, useImperativeHandle, useMemo, useRef } from 'react'
 import { Animated } from 'react-native'
-import images from './assets'
+import assets from './block-dealer.assets'
 import { styles } from './block-dealer.styles'
 import { AnimationDealerProps, AnimationDealerRef } from './block-dealer.props'
 import { isNumber } from '@utils'
+import FastImage from 'react-native-fast-image'
 
 const useRequestAnimationFrames = () => {
   const requests = useRef({}).current
@@ -37,6 +38,8 @@ const useRequestAnimationFrames = () => {
     create,
   }
 }
+
+const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
 export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props: AnimationDealerProps, ref: Ref<AnimationDealerRef>) => {
   const {
@@ -117,16 +120,16 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
   const dealerIcons = points.dealer.map((point, key) => {
     const opacity = opacitys[key]
     return (
-      <Animated.Image
+      <AnimatedCustomImage
         key={key}
-        style={[styles.Dealer, {
+        style={[styles.Dealer as unknown, {
           opacity,
           transform: [
             { translateX: point.x },
             { translateY: point.y },
           ],
         }]}
-        source={images.dealerMark}
+        source={assets.dealerMark}
       />
     )
   })

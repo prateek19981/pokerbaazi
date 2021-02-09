@@ -1,20 +1,21 @@
 import React, { useEffect, useState } from 'react'
-import { Image, InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { CardView, LoadProgress } from '../../../../components'
 
 import { useStores } from '@models'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images } from '@utils'
 import { getDateDiffInMiliseconds, getFormattedDate } from '../../../../utils/date'
 
 import { styles } from './details.styles'
 import { colors, Icon } from '@theme'
+import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-const moneyIcon = require('../../assets/money.png')
-const gobletIcon = require('../../assets/goblet.png')
-const userIcon = require('../../assets/user.png')
-const alarmClockIcon = require('../../assets/alarm-clock.png')
+const moneyIcon = images['image_money']
+const gobletIcon = images['image_goblet']
+const userIcon = images['image_user']
+const alarmClockIcon = images['image_alarm_clock']
 
 const buttonActiveOpacity = 0.6
 
@@ -52,7 +53,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     parentTourneyDetails = [],
   } = store.HomeTourneysDetails
 
-  const timeDifference = getDateDiffInMiliseconds(Date.now(), tourneyStartTime)
+  const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT['MMM_DD_YYYY_HHmm']))
   const [remainsDays, remainsHours, remainsMins] = tourneyStartTime
     ? getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1))
     : []
@@ -143,21 +144,21 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
             <CardView style={styles.FirstCardContainer}>
               <View style={styles.ContainerItemsFlexStart}>
                 <View style={styles.RowContainerCentered}>
-                  <Image source={moneyIcon} style={styles.IconStyle} />
+                  <CustomImage source={moneyIcon} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
                 </View>
                 <Text style={styles.TextMinion}>Buy in</Text>
               </View>
               <View style={styles.ContainerItemsCenter}>
                 <View style={styles.RowContainerCentered}>
-                  <Image source={gobletIcon} style={styles.IconStyle} />
+                  <CustomImage source={gobletIcon} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</Text>
                 </View>
                 <Text style={styles.TextMinion}>Prize</Text>
               </View>
               <View style={styles.ContainerItemsFlexEnd}>
                 <View style={styles.RowContainerCentered}>
-                  <Image source={userIcon} style={styles.IconStyle} />
+                  <CustomImage source={userIcon} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{entrants}</Text>
                 </View>
                 <Text style={styles.TextMinion}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A Re-buys` : `${(reEntries || '-')} Re-entries`}</Text>
@@ -189,7 +190,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
               <View style={styles.BreakInContainer}>
                 <Text style={styles.TextMinion}>Break in</Text>
                 <View style={styles.RowContainerCentered}>
-                  <Image source={alarmClockIcon} style={styles.IconStyle} />
+                  <CustomImage source={alarmClockIcon} style={styles.IconStyle} />
                   <Text style={styles.TextParagraph}>{breakIn || ' - '} min</Text>
                 </View>
               </View>

@@ -58,7 +58,7 @@ export function useBackButtonHandler(
       }
 
       // grab the current route
-      const routeName = getActiveRouteName(navigation.getRootState())
+      const routeName = getActiveRouteName(navigation?.getRootState())
 
       // are we allowed to exit?
       if (canExitRef.current(routeName)) {

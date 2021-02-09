@@ -11,10 +11,10 @@ export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActi
   const addOnButtonRef = useRef<TouchableOpacity>(null)
 
   const getUserAddOnAvailability = async () => {
-    await table.getUserAddOnAvailability()
+    await table.c.getUserAddOnAvailability()
   }
 
-  const show = useRef((data) => {
+  const show = useRef(() => {
     addOnButtonRef.current && addOnButtonRef.current.setNativeProps({ display: 'flex' })
   }).current
 

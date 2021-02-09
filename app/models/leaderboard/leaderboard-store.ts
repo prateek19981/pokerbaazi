@@ -14,26 +14,26 @@ const LeaderBoardHeaderTypes = types
 
 const LeaderBoardUserListTypes = types
   .model('LeaderBoardHeaderTypes', {
-    rank: types.optional(types.string, "",),
+    rank: types.optional(types.string, ''),
     fullName: types.maybeNull(types.string),
-    img: types.optional(types.string, ""),
-    mobile: types.optional(types.string, ""),
+    img: types.optional(types.string, ''),
+    mobile: types.optional(types.string, ''),
     location: types.maybeNull(types.string),
-    regDate: types.optional(types.string, ""),
-    gameName: types.optional(types.string, ""),
+    regDate: types.optional(types.string, ''),
+    gameName: types.optional(types.string, ''),
     totalWinnings: types.maybeNull(types.number),
     tournamentsWon: types.maybeNull(types.number),
     tournamentsCashed: types.optional(types.number, 0),
     tournamentsPlayed: types.optional(types.number, 0),
-    username: types.optional(types.string, ""),
+    username: types.optional(types.string, ''),
     points: types.optional(types.number, 0),
-    prize: types.optional(types.string, ""),
+    prize: types.optional(types.string, ''),
   })
 
 const LeaderBoardTopsUserTypes = types.model('LeaderBoardTopsUserTypes', {
-  rank1: LeaderBoardUserListTypes,
-  rank2: LeaderBoardUserListTypes,
-  rank3: LeaderBoardUserListTypes,
+  rank1: types.optional(LeaderBoardUserListTypes, {}),
+  rank2: types.optional(LeaderBoardUserListTypes, {}),
+  rank3: types.optional(LeaderBoardUserListTypes, {}),
 })
 
 const LeaderBoardHeader = types
@@ -43,7 +43,7 @@ const LeaderBoardHeader = types
     leaderboarduserlist: types.array(LeaderBoardUserListTypes),
     currentUser: types.optional(LeaderBoardUserListTypes, {}),
     selectedLeaderboardListIndex: types.number,
-    topUsers: LeaderBoardTopsUserTypes,
+    topUsers: types.optional(LeaderBoardTopsUserTypes, {}),
   })
   .views((self) => ({}))
   .volatile(() => ({
@@ -59,17 +59,30 @@ const LeaderBoardHeader = types
       self.isHeaderFetched = true
     }
 
+    const resetLeaderboard = () => {
+      self.leaderboardHeader = []
+    }
+
+    const updateLoaderStatus = (status) => {
+      self.isLoading = status
+    }
+
+    const updateLoaderUserStatus = (status) => {
+      self.isLoadingUserList = status
+    }
+
     const updateHeaderOnClick = (currentIndex) => {
       self.selectedIndex = currentIndex
     }
 
     const updateLeaderBoardUsers = (data) => {
-      self.leaderboarduserlist = data
+      self.leaderboarduserlist = data.filter(tournament =>
+        tournament.rank !== '1' && tournament.rank !== '2' && tournament.rank !== '3',
+      )
     }
 
     const updateLeaderBoardTopUsers = (data) => {
       self.topUsers = data
-
     }
 
     const updateLeaderBoardCurrentUser = (data) => {
@@ -87,7 +100,6 @@ const LeaderBoardHeader = types
       try {
         self.isLoading = true
         const { msg } = yield Api.getLeaderBoard(params)
-        self.isLoading = false
         const { response } = msg
         const { data } = response
         const { leaderboards } = data
@@ -105,20 +117,27 @@ const LeaderBoardHeader = types
         { key: 'lb_id', value: id },
       ]
       try {
-        self.isLoadingUserList = true
         const { msg } = yield Api.getLeaderBoardUsers(params)
-        self.isLoadingUserList = false
         const { userList, currentUserData, topUsers } = msg
         updateLeaderBoardUsers(userList)
         updateLeaderBoardCurrentUser(currentUserData)
         updateLeaderBoardTopUsers(topUsers)
+        self.isLoadingUserList = false
       } catch (e) {
         self.isLoadingUserList = false
         console.error(e)
       }
     })
 
-    return { fetchHeader, fetchLeaderBoardUserLists, updateHeaderOnClick, setSelectedLeaderboardListIndex }
+    return {
+      fetchHeader,
+      fetchLeaderBoardUserLists,
+      updateHeaderOnClick,
+      setSelectedLeaderboardListIndex,
+      updateLoaderStatus,
+      updateLoaderUserStatus,
+      resetLeaderboard
+    }
 
   })
 

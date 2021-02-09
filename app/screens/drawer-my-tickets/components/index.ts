@@ -1,6 +1,4 @@
 export * from './list/list'
 export * from './list-item/list-item'
+export * from './list-item/list-item.props'
 export * from './filter-buttons/filter-buttons'
-export * from './tab-current-tickets/tab-current-tickets'
-export * from './tab-past-tickets/tab-past-tickets'
-export * from './tabs/tabs'

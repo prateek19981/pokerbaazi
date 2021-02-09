@@ -1,23 +1,21 @@
 import React, { forwardRef, memo, useEffect, Ref, useRef, useCallback, useImperativeHandle, useMemo } from 'react'
-import { Animated, Easing, ImageStyle, Text, TouchableOpacity } from 'react-native'
+import { Animated, Easing, ImageStyle, Text, TouchableOpacity, View } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { Device, isNumber } from '@utils'
-import { IconAvatar } from '@components'
+import { Device, images, isNumber } from '@utils'
+import { CustomImage, IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
 
-const sunFlare = require('./assets/sun-flare.png')
+const sunFlare = images['image_sun_flare']
+const sunFlareDefault = images['image_sun_flare_default']
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
-const getAvatarIcon = (themeEngineObject?: any) => {
+const getAvatarIcon = (avatarId?: number) => {
   let name = 'avatar-1'
-
-  if (themeEngineObject) {
-    const imageNumber = themeEngineObject.avatarImage || themeEngineObject.avatarId
-    const indexAvatar = imageNumber % 9
-    name = `avatar-${indexAvatar || 1}`
+  if (avatarId && avatarId > 0 && avatarId <= 25) {
+    name = 'avatar-' + avatarId
   }
 
   return name
@@ -168,11 +166,12 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
 
   const backgroundImage = useMemo(
     () => (
-      <Animated.Image
-        defaultSource={Device.isIOS ? sunFlare : null}
-        source={sunFlare}
-        style={[styles.Container, styles.AvatarContainer, anim.background]}
-      />
+      <Animated.View style={[styles.Container, styles.BackgroundImageContainer, anim.background]}>
+        <CustomImage
+          source={sunFlare}
+          style={styles.AvatarContainer}
+        />
+      </Animated.View>
     ),
     [anim.background],
   )
@@ -249,7 +248,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
 
     const metadata = useMemo(() => points.playerImages.map((point, index) => {
       const avatarRef = { current: null }
-      const setAvatar = (avatar?: any) => avatarRef.current && avatarRef.current.setIcon(getAvatarIcon(avatar))
+      const setAvatar = (avatarId?: number) => avatarRef.current && avatarRef.current.setIcon(getAvatarIcon(avatarId))
       const visible = new Animated.Value(0)
       const status = {
         sitOut: new Animated.Value(0),
@@ -350,7 +349,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         if (meta) {
           status(time, user.seatId, user.state)
           meta.visible.setValue(1)
-          meta.setAvatar(user)
+          meta.setAvatar(user.avatarId)
         }
       })
 
@@ -378,7 +377,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       if (meta) {
         onShowAnimationStart && onShowAnimationStart()
         status(time, user.seatId, user.state)
-        meta.setAvatar(user)
+        meta.setAvatar(user.avatarId)
         if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
           animationRequests.create('show', () => {
             time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
@@ -424,7 +423,14 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    useImperativeHandle(ref, () => ({ init, show, hide, status, clean }))
+    const updateAvatar = useRef((user) => {
+      const meta = metadata[user.seatId]
+      if (meta) {
+        meta.setAvatar(user.avatarId)
+      }
+    }).current
+
+    useImperativeHandle(ref, () => ({ init, show, hide, status, clean, updateAvatar }))
 
     return (
       <>
