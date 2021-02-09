@@ -373,20 +373,21 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       dealingStatus.current = 0
       onResetAnimationStart && onResetAnimationStart()
       cleanCards()
-      // if (isNumber(time) && time < duration.DEAL_CARDS_RESET) {
-      animations.reset = Animated.timing(visibleToggle, {
-        toValue: 0,
-        duration: duration.DEAL_CARDS_RESET - time,
-        useNativeDriver: true,
-        easing: Easing.linear,
-      })
-      animations.reset.start(() => {
-        animations.reset = null
-        onResetAnimationEnd && onResetAnimationEnd()
-      })
-      // } else {
-      //   visibleToggle.setValue(0)
-      // }
+
+      if (isNumber(time) && time < duration.DEAL_CARDS_RESET) {
+        animations.reset = Animated.timing(visibleToggle, {
+          toValue: 0,
+          duration: duration.DEAL_CARDS_RESET - time,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        })
+        animations.reset.start(() => {
+          animations.reset = null
+          onResetAnimationEnd && onResetAnimationEnd()
+        })
+      } else {
+        visibleToggle.setValue(0)
+      }
     }
 
     const dealCards = (time, userSeats = [], userCurrentSeatId, frontDeckType: string, backDecktype: string) => {

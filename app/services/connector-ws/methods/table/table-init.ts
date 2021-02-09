@@ -673,11 +673,6 @@ function processInitDetails(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
   }
 
-  // Show hand strength
-  if (showHandStrength) {
-    this.fireAnimationEvent('table-player-hand-strength-show', handStrength)
-  }
-
   // Show/Hide user action
   if (userTurnOptions) {
     this.fireAnimationEvent('table-player-action-show', userTurnOptions)
@@ -690,6 +685,11 @@ function processInitDetails(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-player-advance-action-show', userAdvanceTurnOptions)
   } else {
     this.fireAnimationEvent('table-player-advance-action-hide', hideMessageState)
+  }
+
+  // Show hand strength
+  if (showHandStrength) {
+    this.fireAnimationEvent('table-player-hand-strength-show', handStrength)
   }
 
   // Show/Hide tourney message
@@ -746,12 +746,14 @@ function processInitDetails(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-waiting-list-hide', hideMessageState)
   }
 
+  // Show hide user tab cards
   if (gameState.userInGame && gameState.userSeated && userCards?.length) {
     this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
   } else {
     this.fireAnimationEvent('table-player-tab-cards-hide', hideUserCards)
   }
 
+  // Show hide user tab indicator
   if (userInGame && (turnSeatId === gameState.userSeatId)) {
     this.fireAnimationEvent('table-player-tab-indicator-show', hideUserCards)
   } else {

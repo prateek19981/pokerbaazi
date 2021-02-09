@@ -101,6 +101,7 @@ const pokerTableModelHooks = (self) => ({
 
     self.connector.on('connected', () => {
       if (isAlive(self)) {
+        self.eventQueueManager.emit('model', 'table-reset', { timestamp: null })
         self.setInitialized(false)
         self.setConnectStatus(CONNECT_STATUS.CONNECTED)
       }
@@ -109,7 +110,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('disconnect', (data) => {
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
-        self.eventQueueManager.emit('model', 'table-disconnect', { timestamp: null })
+        // self.eventQueueManager.emit('model', 'table-disconnect', { timestamp: null })
       }
       if (data === 'io server disconnect') {
         self.connect()

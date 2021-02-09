@@ -1,5 +1,4 @@
 import { useCallback, useRef, useState, useEffect } from 'react'
-import { Alert } from 'react-native'
 import * as Haptics from 'expo-haptics'
 import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
@@ -104,7 +103,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     }
 
-    else if (event === 'table-reset' || event === 'table-disconnect') {
+    else if (event === 'table-reset') {
       // Double checking for nulls, will be removed once Transport error gets fixed at BE.
       blocks.dealCards.current && blocks.dealCards.current.resetCards(time)
       blocks.moveChips.current && blocks.moveChips.current.reset()
@@ -114,6 +113,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.handStrength.current && blocks.handStrength.current.hide()
       blocks.winningHand.current && blocks.winningHand.current.hide()
       blocks.timing.current && blocks.timing.current.hide()
+      modals.playerAction.current && modals.playerAction.current.hide()
+      modals.raiseAction.current && modals.raiseAction.current.hide()
       clearTimeout(timerRef.current)
     }
 
