@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import cardType from 'credit-card-type'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, StackActions } from '@react-navigation/native'
 import CardLockIcon from '../assets/card-lock-icon.svg'
 import { styles } from './cashier-add-cash-method.styles'
 import { BetterInput, CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
@@ -88,6 +88,7 @@ const cardTypeImage = (type) => {
   }
 }
 
+const paymentResponseUrlPath = '/pay/response/pokerbaazi/'
 const ScreenId = 'Cashier.AddCashMethod'
 const PAYMENT_VIBRATION_PATTERN = [800, 800]
 
@@ -201,10 +202,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onWebViewStateChange = (webViewState) => {
     const { url: currentWebViewUrl } = webViewState
     const { surl = '', furl = '' } = paymentParameters
-    if ([surl, furl].includes(removeHttp(currentWebViewUrl))) {
+    if (currentWebViewUrl.includes(paymentResponseUrlPath)) {
+      const popAction = StackActions.pop(1)
+      navigation.dispatch(popAction)
+      navigation.navigate('CahierPaymentStatus')
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
       updateAppliedDepositCode('')
-      navigation.navigate('CahierPaymentStatus')
     }
   }
 
