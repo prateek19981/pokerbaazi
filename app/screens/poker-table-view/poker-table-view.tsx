@@ -118,6 +118,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
     } else if (type === 'animation') {
 
+      if (event === 'table-init') {
+        table.eventQueueManager.clearEventQueue()
+      }
+
       // Ignore any events before table-init is received.
       if (event !== 'table-init' && !table.initialized)
         return
@@ -259,6 +263,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [store.isAppMinimized, table.connected, table.initialized, table.pointsReady, table.blocksReady, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
 
   useEffect(() => {
+    console.log('table.connected', table.connected)
+  }, [table.connected])
+
+  useEffect(() => {
+    console.log('table.initialized', table.initialized)
+  }, [table.initialized])
+
+  useEffect(() => {
     if (table.isReady) table.eventQueueManager.executeInitEvent()
   }, [table.isReady])
 
@@ -266,9 +278,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
     if (currentTheme) {
       const { backgroundType, frontCardType, backCardType } = currentTheme
-
-      // Updating Desk image
-      // deskRef.current.setNativeProps({ source: tableDesks[backgroundType] })
 
       // Updating Background image
       backgroundRef.current.setNativeProps({ source: tableBackgrounds[backgroundType] })

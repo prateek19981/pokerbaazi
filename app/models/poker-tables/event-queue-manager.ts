@@ -65,6 +65,7 @@ export class EventQueueManager {
       if (count > 0) console.log(`Drained ${count} events, roomId: ${this.roomId}`)
 
     } else {
+      console.log('this.eventQueue', JSON.stringify(this.eventQueue))
       while (this.eventQueue.length > 0) {
         const event = this.eventQueue.splice(0, 1)[0] // shift() - LIFO STACK
         this.events.emit('model', event.type, { ...event.params })

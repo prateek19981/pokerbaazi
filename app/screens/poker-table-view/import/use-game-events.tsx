@@ -92,6 +92,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         })
       }
 
+      console.log('params.openCards', JSON.stringify(params.openCards))
       blocks.playerBadge.current.init(null, seats, gameState.state.userNotes)
       blocks.playerImage.current.init(null, seats)
       blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
@@ -103,19 +104,22 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     }
 
-    else if (event === 'table-reset') {
-      // Double checking for nulls, will be removed once Transport error gets fixed at BE.
+    else if (event === 'table-reset' || event === 'table-connect') {
+      console.log('event------->', event)
       flipCardResp = []
+
+      if (event === 'table-connect') blocks.openCards.current && blocks.openCards.current.reset(null)
+      else blocks.openCards.current && blocks.openCards.current.reset(0)
+
       blocks.dealCards.current && blocks.dealCards.current.resetCards(time)
-      blocks.openCards.current && blocks.openCards.current.reset(0)
       blocks.moveChips.current && blocks.moveChips.current.reset()
       blocks.playerImage.current && blocks.playerImage.current.clean(time)
       blocks.playerBadge.current && blocks.playerBadge.current.clean(time)
       blocks.handStrength.current && blocks.handStrength.current.hide()
       blocks.winningHand.current && blocks.winningHand.current.hide()
-      blocks.timing.current && blocks.timing.current.hide()
       modals.playerAction.current && modals.playerAction.current.hide()
       modals.raiseAction.current && modals.raiseAction.current.hide()
+      blocks.timing.current && blocks.timing.current.hide()
       clearTimeout(timerRef.current)
     }
 

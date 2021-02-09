@@ -763,6 +763,7 @@ function processInitDetails(this: TableConnector, response: any) {
 }
 
 async function init(this: TableConnector) {
+  console.log('Sending Init request')
 
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
