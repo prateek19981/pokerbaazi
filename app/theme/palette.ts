@@ -74,6 +74,8 @@ export const palette = {
   black1F: '#0C151F',
   black4D: '#0000004D',
   blackFF: '#1F1F1F',
+  black40: '#404040',
+  black5C: '#5C5C5C',
 
   white: '#ffffff',
   whiteO1: 'rgba(255, 255, 255, 0.1)',

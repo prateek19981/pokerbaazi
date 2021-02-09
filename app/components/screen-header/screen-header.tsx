@@ -66,7 +66,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   return (
     <Header
       barStyle={'light-content'}
-      containerStyle={[styles.Container, Device.isAndroid && { paddingTop: 0 + Device.insetTop, height: 50 + Device.insetTop }, containerStyle]}
+      containerStyle={[styles.Container, Device.isAndroid && { paddingTop: Device.insetTop, height: 50 + Device.insetTop }, containerStyle]}
       leftComponent={ leftComponent || (showUserAvatar && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent()) }
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent()}
