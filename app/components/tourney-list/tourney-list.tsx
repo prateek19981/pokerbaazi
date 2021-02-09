@@ -122,6 +122,11 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
     )
   }
 
+  const handleRefresh = () => {
+    onRefresh()
+    srcollRef.current = false
+  }
+
   return (
     <View style={styles.Container}>
       {isPlaceholderVisible ? (
@@ -136,7 +141,7 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
           maxToRenderPerBatch={10}
           keyExtractor={item => item.id}
           refreshing={isRefreshing}
-          onRefresh={onRefresh}
+          onRefresh={handleRefresh}
           onScroll={onScroll}
           ListEmptyComponent={_renderEmptyListComponent}
           stickySectionHeadersEnabled={false}
