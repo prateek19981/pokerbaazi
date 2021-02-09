@@ -50,8 +50,7 @@ function getAspectRatio() {
 }
 
 function isIphoneX() {
-  // @ts-ignore
-  return isIOS && !Platform.isPad && !Platform.isTVOS && (screenHeight >= 812 || screenWidth >= 812)
+  return isIOS && !Platform['isPad'] && !Platform['isTVOS'] && (screenHeight >= 812 || screenWidth >= 812)
 }
 
 function getOrientation(height: number, width: number) {
@@ -84,8 +83,7 @@ export function updateConstants(dimensions: any) {
   setStatusBarHeight()
 }
 
-// @ts-ignore
-isTablet = Platform.isPad || (getAspectRatio() < 1.6 && Math.max(screenWidth, screenHeight) >= 900)
+isTablet = Platform['isPad'] || (getAspectRatio() < 1.6 && Math.max(screenWidth, screenHeight) >= 900)
 
 const accessibility = { isScreenReaderEnabled: false }
 

@@ -245,8 +245,8 @@ export const RangeSliderReanimated: React.FunctionComponent<RangeSliderProps> = 
           setMinSliderMaxOffset(newMaxValue)
         }
       }
-      // @ts-ignore
-      if (type === 'range') {
+
+      if (type.includes('range')) {
         if (
           (newMinValue !== currentMinValue.current && newMinValue < currentMaxValue.current) ||
           (newMaxValue !== currentMaxValue.current && newMaxValue > currentMinValue.current)
