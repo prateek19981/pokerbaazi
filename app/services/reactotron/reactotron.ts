@@ -101,8 +101,6 @@ export class Reactotron {
           console.tron.display({ name, value: snapshot, preview: 'New State' })
         })
       }
-
-      // @ts-ignore
       console.tron.trackMstNode(rootStore)
     }
   }
@@ -144,8 +142,8 @@ export class Reactotron {
       // Prevent registering custom commands twice and therefore
       // getting console warnings from Reactotron.
       //
-      // @ts-ignore
-      if (!Tron.customCommands.length) {
+
+      if (!Tron['customCommands'].length) {
         Tron.onCustomCommand({
           title: 'Reset Root Store',
           description: 'Resets the MST store',

@@ -4,12 +4,12 @@ import { BaseApiHandler, APIResult } from '../network/api-types'
 import { API_PATH } from '../network/api-constants'
 import { config } from '@config'
 
-const percentValueUptoTwoDecimal = (value) => {
-  const percentage = +(value * 100).toFixed(2)
+const percentValue = (value) => {
+  const percentage = +(value * 100).toFixed(0)
   return percentage
 }
 const cache = new Map()
-const CACHE_AGE = 30
+const CACHE_AGE = 30 * 60
 
 export class MyCareerStats implements BaseApiHandler {
   /**
@@ -49,16 +49,16 @@ export class MyCareerStats implements BaseApiHandler {
     } else {
       const { ratios } = response?.data || {}
       const result = {
-        vpip: percentValueUptoTwoDecimal(ratios.vpip),
-        pfr: percentValueUptoTwoDecimal(ratios.pfr),
-        wtsd: percentValueUptoTwoDecimal(ratios.wtsd),
-        wsd: percentValueUptoTwoDecimal(ratios.wsd),
-        steal: percentValueUptoTwoDecimal(ratios.steal),
-        checkRaise: percentValueUptoTwoDecimal(ratios.check_raise),
-        threeBet: percentValueUptoTwoDecimal(ratios['3bet']),
-        foldToThreeBet: percentValueUptoTwoDecimal(ratios.fold_to_3bet),
-        cbet: percentValueUptoTwoDecimal(ratios.cbet),
-        foldToCbet: percentValueUptoTwoDecimal(ratios.fold_to_cbet)
+        vpip: percentValue(ratios.vpip),
+        pfr: percentValue(ratios.pfr),
+        wtsd: percentValue(ratios.wtsd),
+        wsd: percentValue(ratios.wsd),
+        steal: percentValue(ratios.steal),
+        checkRaise: percentValue(ratios.check_raise),
+        threeBet: percentValue(ratios['3bet']),
+        foldToThreeBet: percentValue(ratios.fold_to_3bet),
+        cbet: percentValue(ratios.cbet),
+        foldToCbet: percentValue(ratios.fold_to_cbet)
       }
       return { percentValue: result }
     }

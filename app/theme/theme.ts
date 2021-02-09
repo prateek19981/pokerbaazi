@@ -19,29 +19,22 @@ const theme = {
 }
 
 export const initTheme = async (callback = null) => {
-  // @ts-ignore
-  Image.defaultProps = Image.defaultProps || {}
 
-  // @ts-ignore
-  Image.defaultProps.fadeDuration = 0
+  Image['defaultProps'] = Image['defaultProps'] || {}
 
-  // @ts-ignore
-  Text.defaultProps = Text.defaultProps || {}
+  Image['defaultProps'].fadeDuration = 0
 
-  // @ts-ignore
-  Text.defaultProps.allowFontScaling = false
+  Text['defaultProps'] = Text['defaultProps'] || {}
 
-  // @ts-ignore
-  TextInput.defaultProps = Text.defaultProps || {}
+  Text['defaultProps'].allowFontScaling = false
 
-  // @ts-ignore
-  TextInput.defaultProps.allowFontScaling = false
+  TextInput['defaultProps'] = Text['defaultProps'] || {}
 
-  // @ts-ignore
-  const originalTextRender = Text.render
+  TextInput['defaultProps'].allowFontScaling = false
 
-  // @ts-ignore
-  Text.render = function (...args) {
+  const originalTextRender = Text['render']
+
+  Text['render'] = function (...args) {
     const origin = originalTextRender.call(this, ...args)
     return React.cloneElement(origin, { style: [defaultTextStyle, origin.props.style] })
   }
