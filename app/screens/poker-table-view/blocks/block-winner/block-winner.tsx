@@ -292,7 +292,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
         underlineColorAndroid={null}
         style={[
           styles.Container,
-          styles.AmountText, // @ts-ignore
+          styles.AmountText,
           {
             opacity: fadeIn,
             transform: [
@@ -301,7 +301,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
               // { scale: scale },
               ...textAnimatedStyles,
             ],
-          },
+          } as unknown,
         ]}
       />
     </>

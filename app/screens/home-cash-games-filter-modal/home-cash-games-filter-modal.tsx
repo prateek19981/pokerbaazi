@@ -72,7 +72,6 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   }
 
   const updateValue = useCallback((filterName, value, key = null) => {
-    // @ts-ignore
     setForm(prevForm => {
       let newForm = {}
 

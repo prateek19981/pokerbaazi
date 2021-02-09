@@ -85,7 +85,6 @@ const ifLoop = proc((isLoop, index, dataLength) => {
   )
 })
 
-// @ts-ignore
 const getPointersEvent = proc(({ animatedIndex, itemIndex }) => {
   return cond(
     eq(round(animatedIndex), itemIndex),
@@ -286,7 +285,6 @@ export const Carousel = memo((props: CarouselProps) => {
     }
   }, [autoplay, self])
 
-  // @ts-ignore
   return useMemo(() => (
     <View style={[{ width, overflow: 'hidden' }, style]}>
       <PanGestureHandler
