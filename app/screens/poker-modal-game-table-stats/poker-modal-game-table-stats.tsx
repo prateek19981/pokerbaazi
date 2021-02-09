@@ -9,7 +9,7 @@ export const PokerModalGameTableStats: Component = observer(() => {
   const table = store.PokerTables.activeTable
   const isVisible = store.PokerTables.showGameStats.isVisible
 
-  const [list, setList] = useState({ userProfitLossList: [], gameStats: [] })
+  const [list, setList] = useState({ userProfitLossList: [], gameStats: {} })
 
   const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
   const gameState = useGameState(tableIndex)
@@ -23,12 +23,12 @@ export const PokerModalGameTableStats: Component = observer(() => {
         gameStatsModalRef.current && gameStatsModalRef.current.show()
         gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader(true)
         const userProfitLossList = await table.c.getProfitLossDetails()
-        let gameStats = []
+        let gameStatsData = { gameStats: {} }
         if (userSeated) {
-          gameStats = await table.c.getUserStatistics()
+          gameStatsData = await table.c.getUserStatistics()
         }
 
-        setList({ userProfitLossList, gameStats: null })
+        setList({ userProfitLossList, gameStats: gameStatsData?.gameStats ?? {} })
 
         gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader(false)
       } else {
