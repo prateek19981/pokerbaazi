@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, View } from 'react-native'
+import { Animated, Easing, View, TouchableOpacity } from 'react-native'
 import { LottieView } from '@components'
 // FIXME: Animation should not depend on modal preset
 import Preset from '../../../poker-modal-player-details/poker-modal-player-details.presets'
@@ -9,9 +9,11 @@ import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
 import { config } from '@config'
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
 
+const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity)
+
 const Emoji = memo(
   forwardRef((props: EmojiProps, ref: any) => {
-    const { point, seatId } = props
+    const { point, seatId, onPressEmoji } = props
 
     const emojiAnimatedContainerRef = useRef<Array<any>>([]).current
     const emojiContainerRef = useRef<Array<any>>([]).current
@@ -75,9 +77,15 @@ const Emoji = memo(
       lottieRef[seatId] && lottieRef[seatId].play()
     }).current
 
+    const _onPressEmoji = () => {
+      hideEmoji()
+      onPressEmoji(seatId)
+    }
+
     useImperativeHandle(ref, () => ({ setEmojiId, hideEmoji, showEmoji }))
     return (
-      <Animated.View
+      <AnimatedTouchable
+        onPress={_onPressEmoji}
         ref={ref => {
           emojiAnimatedContainerRef[seatId] = ref
         }}
@@ -100,14 +108,14 @@ const Emoji = memo(
             // onAnimationFinish={hideEmoji}
           />
         </View>
-      </Animated.View>
+      </AnimatedTouchable>
     )
   }),
 )
 
 export const BlockEmoji: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockEmojiProps, ref: Ref<BlockEmojiRef>) => {
-    const { points } = props
+    const { points, onPress } = props
 
     const emojiComponentRef = useRef<any>([]).current
 
@@ -132,6 +140,7 @@ export const BlockEmoji: React.FunctionComponent<any> = memo(
             key={`player-emoji-${key}`}
             point={point}
             seatId={key}
+            onPressEmoji={onPress}
           />
         ))}
       </>
