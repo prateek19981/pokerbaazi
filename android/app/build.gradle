@@ -78,7 +78,10 @@ import com.android.build.OutputFile
  */
 
 project.ext.react = [
-    enableHermes: true // project.hasProperty('enableHermes') ? project.property('enableHermes') as boolean : true
+    enableHermes: true, // project.hasProperty('enableHermes') ? project.property('enableHermes') as boolean : true
+    bundleInDebug: false,
+    bundleInStaging: true,
+    bundleInRelease: true,
 ]
 
 apply from: '../../node_modules/react-native-unimodules/gradle.groovy'
@@ -169,6 +172,7 @@ android {
     }
     buildTypes {
         debug {
+            debuggable true
             signingConfig signingConfigs.debug
             applicationIdSuffix "pokerbaaziqa"
             resValue "string", "app_name", "PokerBaazi Debug"
@@ -176,21 +180,23 @@ android {
         }
         staging {
             initWith release
+            matchingFallbacks = ['release']
             ndk {
               abiFilters 'armeabi-v7a', 'arm64-v8a'
             }
+            debuggable false
             signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
             applicationIdSuffix "pokerbaaziqa"
             resValue "string", "app_name", "PokerBaazi Staging"
             buildConfigField 'String', 'BUILD_TYPE', '"staging"'
-            matchingFallbacks = ['release']
         }
         release {
             ndk {
               abiFilters 'armeabi-v7a', 'arm64-v8a'
             }
+            debuggable false
             signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
