@@ -43,7 +43,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     blocks.playerBadge.current && blocks.playerBadge.current.balance(usersBalance)
   }, [store.PokerTables.isBBSelected, store.PokerTables.isShowRoundedChipStack, gameState.state?.gameBigBlind])
-
+  let flipCardResp = []
   const handleMain = useCallback((event: string, params: any) => {
     const seatsArray = new Array(gameState.state?.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
     const theme = store.PokerTables.pokerTableSettings.currentTheme
@@ -105,6 +105,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-reset') {
       // Double checking for nulls, will be removed once Transport error gets fixed at BE.
+      flipCardResp = []
       blocks.dealCards.current && blocks.dealCards.current.resetCards(time)
       blocks.openCards.current && blocks.openCards.current.reset(0)
       blocks.moveChips.current && blocks.moveChips.current.reset()
@@ -284,8 +285,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-deal-cards-open-cards') {
-      play('flipCard').then(() => {})
-      blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType, theme.backCardType)
+      if (flipCardResp.length !== params.userCards.length) {
+        flipCardResp = [...params.userCards]
+        play('flipCard').then(() => {})
+        blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType, theme.backCardType)
+      }
     }
 
     else if (event === 'table-deal-cards-deal-cards') {

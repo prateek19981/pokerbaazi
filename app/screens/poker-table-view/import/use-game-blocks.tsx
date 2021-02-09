@@ -109,7 +109,7 @@ export const useGameBlocks = (table, gameState, points) => {
         {BlocksEnabled.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS}/>}
         {BlocksEnabled.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>}
         {BlocksEnabled.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}
-        {BlocksEnabled.emoji && <BlockEmoji ref={blocks.emoji} points={points} />}
+        {BlocksEnabled.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} />}
         {BlocksEnabled.handStrength && <BlockHandStrength ref={blocks.handStrength} />}
         {BlocksEnabled.winningHand && <BlockWinningHand ref={blocks.winningHand} />}
       </Animated.View>
