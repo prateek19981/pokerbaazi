@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Device } from '@utils'
 
 const WINNING_SHOW_DURATION = 5000
 const WINNING_HIDE_DURATION = 50
@@ -124,7 +125,7 @@ export const getEventExpiry = (event) => {
 
 }
 
-export const enableQueue = true
+export const enableQueue = false
 export const enableAudio = true
 const enableBlocks = true
 const enableMainModals = true
