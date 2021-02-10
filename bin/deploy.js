@@ -1,20 +1,25 @@
+const { exec } = require('child_process');
 const fs = require('fs');
 const path = require('path');
-const colors = require('colors');
+const chalk = require('chalk');
 const inquirer = require('inquirer');
 const semver = require('semver');
 
 const packageFile = path.resolve(__dirname, '../package.json')
 const packageLock = path.resolve(__dirname, '../package-lock.json')
-const changesFile = path.resolve(__dirname, '../.changelog')
+const historyFile = path.resolve(__dirname, '../app/config/history.json')
 
-// Can be major, minor, patch
 const VERSION_BUMP = 'patch'
-
 const VERSION_REGEX = /^\d+\.\d+\.\d+\+(testing|staging|release)\.(soft|hard)(\.force)?$/
+const COMMIT_MSG = 'Deploying $VERSION$'
+
+process.env['VISUAL'] = 'nano'
+process.env['EDITOR'] = 'nano'
+
+let config = null;
 
 function welcomeUser() {
-  console.log('DEPLOY POKER BAAZI MOBILE APP'.green);
+  console.log(chalk.green('DEPLOY POKER BAAZI MOBILE APP'));
   console.log('');
 }
 
@@ -26,7 +31,6 @@ async function explainUser() {
   console.log('  2) Save release info (./app-version.json and ./app-changes.json)');
   console.log('  3) Commit and push release info to an application repository');
   console.log('  4) Build pipeline will be triggered automatically by this commit');
-  console.log('');
   console.log('');
 }
 
@@ -43,7 +47,7 @@ async function ensureFiles(files) {
                   console.error(`Could not create ${fileName} file!`);
                   reject(err)
                 } else {
-                  // console.log(`Checking ${path.basename(fileName).underline} file write access -`, 'CREATED'.bold.green);
+                  // console.log(`Checking ${path.basename(fileName).underline} file write access -`, chalk.bold.green('CREATED'));
                   resolve(true)
                 }
               });
@@ -64,23 +68,26 @@ async function ensureFiles(files) {
 async function enquireUser() {
 
   const packageJson = JSON.parse(fs.readFileSync(packageFile));
-  const versionJson = JSON.parse(fs.readFileSync(packageFile));
-  const changesJson = JSON.parse(fs.readFileSync(packageFile));
+  const historyJson = JSON.parse(fs.readFileSync(historyFile));
 
-  const nextVersion = semver.inc(packageJson.version, VERSION_BUMP)
+  const changesList = []
 
-  const result = await inquirer.prompt([{
+  config = await inquirer.prompt([{
     type: 'input',
     name: 'version',
     message: 'What will be the deployed app version?',
-    default: nextVersion,
+    default: () => semver.inc(packageJson.version, VERSION_BUMP),
+    validate: (value) => {
+      const versionExists = historyJson.findIndex(item => item.version.replace(/\+.+$/, '') === value) >= 0
+      return versionExists ? `Version ${value} has alredy been deployed!` : true
+    }
   }, {
     type: 'list',
     name: 'type',
     message: 'Who is this deployment intended for?',
     choices: [
       { value: 'staging', name: 'Staging - Goes to internal testers, debug screen is enabled', short: 'Staging' },
-      { value: 'release', name: 'Release - Goes to end users, production-ready build', short: 'Release'.red },
+      { value: 'release', name: 'Release - Goes to end users, production-ready build', short: chalk.red('Release') },
     ],
   }, {
     type: 'list',
@@ -98,38 +105,110 @@ async function enquireUser() {
       { value: true, name: 'Yes - Users will be forced to install this update', short: 'Yes' },
       { value: false, name: 'No - Users will have an option to ignore this update', short: 'No' },
     ],
+  }, {
+    type: 'editor',
+    name: 'changes',
+    message: 'What are the changes introduced by this update?\n\n',
+    default: () => console.log(''), // Adds a line break
+    filter: (text) => {
+      const list = text.split('\n').map(line => line.trim()).filter(line => line.length)
+      changesList.push(...list)
+      return list
+    },
+    suffix:
+      '  Now, please enter the list of changes/features introduced by this update.\n' +
+      '  You can paste multiline text from the clipboard - it\'ll format correctly.\n' +
+      '  To finish editing press CTRL+X, SHIFT+Y and then ENTER.\n\n ',
+  }, {
+    type: 'confirm',
+    name: 'confirm',
+    default: () => {
+      console.log('')
+      changesList.forEach(line => console.log(chalk.green('  #'), line))
+      console.log('')
+      return false
+    },
+    message: chalk.red.bold('ATTENTION!') + ' Everything is ready to start deployment! Confirm?',
   }]);
 
-  console.log('')
-  console.log('Now, please enter the list of changes/features introduced by this update.')
-  console.log('You can paste multiline text from the clipboard - it\'ll format correctly.')
-  console.log('Alternatively, you can enter features one-by-one.')
-  console.log('Hit [Enter] when finished.')
-  console.log('')
+  console.log('');
 
-  const changes = []
+}
 
-  const inputChange = async () => {
-    const input = await inquirer.prompt([{
-      type: 'input',
-      name: 'line',
-      message: '?',
-      filter: (v) => {console.log('filter: ', JSON.stringify(v)); return v;},
-      // transformer: () => console.log('transformer: ', JSON.stringify(arguments)),
-    }])
-    const line = input.line.trim()
-    if (line.length > 0) {
-      changes.push(line)
-      return true
-    } else {
-      return false
-    }
+async function saveChanges() {
+
+  const refreshFile = function(file, json) {
+    return new Promise((resolve, reject) => {
+      fs.writeFile(file, JSON.stringify(json, null, '  '), err => {
+        if (err) {
+          console.error(`Could not save ${file} file!`);
+          reject(err)
+        } else {
+          // console.log(`Checking ${path.basename(fileName).underline} file write access -`, chalk.bold.green('CREATED'));
+          resolve(true)
+        }
+      });
+    });
   }
 
-  while (await inputChange()) {}
+  const execCommand = function(command) {
+    return new Promise((resolve, reject) => {
+      exec(command, (err, stdout, stderr) => {
+        if (err) {
+          console.error(`Error executing command: ${err.message}`);
+          reject(err);
+          return;
+        }
+        if (stderr) {
+          // console.error(`stderr: ${stderr}`);
+          // reject(stderr);
+          resolve(true);
+          return;
+        }
+        // console.log(`stdout: ${stdout}`);
+        resolve(true);
+      });
+    });
+  }
 
-  console.log(result)
-  console.log(changes)
+  if (config.confirm) {
+
+    const packageFileJson = JSON.parse(fs.readFileSync(packageFile));
+    const packageLockJson = JSON.parse(fs.readFileSync(packageLock));
+    const historyFileJson = JSON.parse(fs.readFileSync(historyFile));
+
+    const deployedVersion =
+      (config.version + '+') +
+      (config.type + '.') +
+      (config.mode) +
+      (config.force ? '.force' : '');
+
+    packageFileJson.version = deployedVersion;
+    packageLockJson.version = deployedVersion;
+
+    historyFileJson.unshift({
+      version: deployedVersion,
+      changes: config.changes,
+    });
+
+    await refreshFile(historyFile, historyFileJson);
+    await refreshFile(packageLock, packageLockJson);
+    await refreshFile(packageFile, packageFileJson);
+
+    const progressFeedback = setInterval(() => process.stdout.write('.'), 1000);
+
+    process.stdout.write(chalk.bold('  Working, please wait '));
+    await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}"`);
+    await execCommand(`git commit --no-verify -m "${COMMIT_MSG.replace('$VERSION$', deployedVersion)}"`);
+    await execCommand(`git push --no-verify`);
+    process.stdout.write(' ' + chalk.bold.green('Done!'));
+    process.stdout.write('\n\n');
+
+    clearInterval(progressFeedback)
+
+  }
+
+  return true;
 
 }
 
@@ -137,11 +216,12 @@ welcomeUser();
 ensureFiles({
   [packageFile]: null,
   [packageLock]: null,
-  [changesFile]: '{}',
+  [historyFile]: '[]',
 }).then(async () => {
   await explainUser();
   await enquireUser();
+  await saveChanges();
+  process.exit(0)
 }).catch((err) => {
   process.exit(0)
 });
-
