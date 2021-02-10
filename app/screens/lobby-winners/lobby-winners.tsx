@@ -12,7 +12,7 @@ import {
 import { useNavigation, useFocusEffect, useScrollToTop } from '@react-navigation/native'
 import { colors, fonts, Icon } from '@theme'
 import { styles } from '../lobby-winners/lobby-winners.styles'
-import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { CardView, IconAvatar, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { useStores } from '@models'
 import { URL } from '../static-screen-urls'
 import TotalPrize from './assets/prize/total-prize.svg'
@@ -32,6 +32,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   const [refreshing, setRefreshing] = useState(false)
   const [active, setActive] = useState(false)
   const ref = useRef({ offset: 0 }).current
+
   const {
     fetchHeader,
     winnersList,
@@ -122,8 +123,9 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
                       <Text style={styles.UserName} numberOfLines={1} ellipsizeMode={'tail'}>
                         {item.userName}
                       </Text>
-                      <View
-                        style={styles.Avatar} />
+                      <View>
+                        <IconAvatar icon={'avatar-' + item.image} style={styles.Avatar}/>
+                      </View>
                     </View>
 
                     <View style={styles.InnerCardBottom}>

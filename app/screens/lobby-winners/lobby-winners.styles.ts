@@ -100,8 +100,8 @@ export const styles = StyleSheet.create({
     height: 60,
     width: 60,
     borderRadius: 150 / 2,
-    overflow: 'hidden',
-    backgroundColor: colors.palette.grey99,
+    // overflow: 'hidden',
+    // backgroundColor: colors.palette.grey99,
     margin: 10,
   } as ImageStyle,
 
