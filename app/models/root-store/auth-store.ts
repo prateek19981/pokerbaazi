@@ -289,7 +289,7 @@ const authUserDataActions = (self) => ({
   },
 
   clearUserSession: async () => {
-    await Storage.remove(SECURE_STORAGE_USER_SESSION_DATA, true)
+    await Storage.remove(SECURE_STORAGE_USER_SESSION_DATA, Device.isRelease)
   },
 
   setAvatarIcon: (avatarId: number) => {
