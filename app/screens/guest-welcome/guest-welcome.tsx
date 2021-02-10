@@ -39,7 +39,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
               <CustomImage style={styles.PokerBaaziImage} source={pokerBaaziLogo}/>
               <Icon name={'pokerbaazi-text'} size={18} color={colors.palette.grey47} />
             </View>
-            <Text style={styles.IndiaKhelgaText}>#AbIndiaKhelegaPoker</Text>
+            <Text style={styles.IndiaKhelgaText}>#RaiseYourGame</Text>
           </View>
           <View style={styles.MiddleContainer}>
             <CustomImage resizeMode={FastImage.resizeMode.contain} style={styles.PlayerIcon} source={{ uri: 'https://mobile.alphabetabox.com/config/assets/pre-login/welcome-banner.png' }}/>
