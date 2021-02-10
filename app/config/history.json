@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.0.119+release.hard.force",
+    "changes": [
+      "one",
+      "two",
+      "three"
+    ]
+  },
+  {
     "version": "2.0.118+staging.soft.force",
     "changes": [
       "1",
