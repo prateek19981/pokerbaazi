@@ -124,15 +124,17 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   }
   let placeholderJSX
   if (isAnimationRequired) {
-    placeholderJSX = <><Animated.Text style={[styles.InActiveTitleStyle, {
-      opacity: titleOpacity,
-      color,
-    }, placeholderStyle]}>
-      {placeholder}
-    </Animated.Text>
-    <Animated.Text style={[styles.ActiveTitleStyle, { opacity: animatedValue, color }, placeholderStyle]}>
-      {placeholder}
-    </Animated.Text></>
+    placeholderJSX = <>
+      <Animated.Text style={[styles.InActiveTitleStyle, {
+        opacity: titleOpacity,
+        color,
+      }, placeholderStyle]}>
+        {placeholder}
+      </Animated.Text>
+      <Animated.Text style={[styles.ActiveTitleStyle, { opacity: animatedValue, color }, placeholderStyle]}>
+        {placeholder}
+      </Animated.Text>
+    </>
   } else {
     placeholderJSX = <><Animated.Text style={[styles.ActiveTitleStyle, {
       opacity: (isFocused || isValue) ? 0 : 1,

@@ -1,20 +1,22 @@
 import { Ref } from 'react'
-import { Animated } from 'react-native'
+import { Animated, TextInput } from 'react-native'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
+import { DURATION_TYPE } from '../../poker-table-view.config'
 
 export interface DealCardProps {
-  id: Animated.Value,
-  visibles: Animated.Value,
-  position: AnimatedPoint,
-  open: Animated.Value,
-  face: string,
-  dealing: Animated.Value,
-  visible: Animated.Value,
-  highlight: Animated.Value,
-  seatID: number,
+  showPercentage: boolean,
   cardNumber: number,
+  numberOfCards: number,
+  face: { current: string | null },
+  cardRef: { current: string | null }
+  percentageRef: { current: TextInput | null }
+  position: AnimatedPoint,
+  id: Animated.Value,
+  dealing: Animated.Value,
+  visibleToggle: Animated.Value
+  visibleCount: Animated.Value
+  seat: { open: Animated.Value, visible: Animated.Value, percentVisible: Animated.Value, isCurrentUser: Animated.Value }
 }
-
 interface Duration {
   [key: string]: number,
 }
@@ -26,7 +28,7 @@ export interface DealCardsProps {
     resetCards: any,
     highlightCards: any,
   }>
-  duration: Duration
+  duration: DURATION_TYPE
   points: PlayerPoints
   onOpenAnimationStart?: () => void
   onOpenAnimationEnd?: () => void

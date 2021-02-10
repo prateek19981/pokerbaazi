@@ -32,7 +32,7 @@ export interface ChipProps {
 
 interface Seat {
   seatId: number
-  amount: number
+  winAmount: number
 }
 
 export interface MoveChipsProps {

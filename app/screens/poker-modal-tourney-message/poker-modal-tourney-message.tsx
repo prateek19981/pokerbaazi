@@ -21,16 +21,16 @@ export const PokerModalTourneyMessage = memo(
     const headerLabelRef = useRef<TextInput>(null)
     const messageRef = useRef<TextInput>(null)
     const hideTimerRef = useRef(null)
-    const intervalRef = useRef(null)
+    // const intervalRef = useRef(null)
 
     const hide = useRef(() => {
       modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'none' })
       tourneyMessageModalRef.current && tourneyMessageModalRef.current.hide()
 
       clearInterval(hideTimerRef.current)
-      clearInterval(intervalRef.current)
+      // clearInterval(intervalRef.current)
 
-      // state && state.setState({ showTableMessages: false, gameTableMessagesDetails: { } })
+      hideTimerRef.current = null
     }).current
 
     const show = useRef((data) => {
@@ -43,9 +43,11 @@ export const PokerModalTourneyMessage = memo(
 
       if (data.hideMessage) {
         crossIconContainerRef.current && crossIconContainerRef.current.setNativeProps({ display: 'flex' })
-        hideTimerRef.current = setTimeout(() => {
-          hide()
-        }, data.time)
+        if (!hideTimerRef.current && data.time) {
+          hideTimerRef.current = setTimeout(() => {
+            hide()
+          }, data.time)
+        }
 
       } else {
         crossIconContainerRef.current && crossIconContainerRef.current.setNativeProps({ display: 'none' })
@@ -54,23 +56,23 @@ export const PokerModalTourneyMessage = memo(
       headerLabelRef.current && headerLabelRef.current.setNativeProps({ text: `${data.headerLabel}` })
       messageRef.current && messageRef.current.setNativeProps({ text: `${data.message}` })
 
-      if (data.id === MESSAGE_ID.HAND_START) {
+      // if (data.id === MESSAGE_ID.HAND_START) {
 
-        let time = data.time * 1000
-        const index = data.message.search('seconds')
-        const withoutTimeMesage = data.message.replace(/[0-9]/g, '')
+      // let time = data.time * 1000
+      // const index = data.message.search('seconds')
+      // const withoutTimeMesage = data.message.replace(/[0-9]/g, '')
 
-        intervalRef.current = setInterval(() => {
-          if (time <= 0) {
-            clearInterval(intervalRef.current)
-          } else {
-            const message = withoutTimeMesage.substring(0, index - 3) + time / 1000 + data.message.substring(index - 1, withoutTimeMesage.length)
-            messageRef.current && messageRef.current.setNativeProps({ text: `${message}` })
-          }
-
-          time -= 1000
-        }, 1000)
-      }
+      // intervalRef.current = setInterval(() => {
+      //   if (time <= 0) {
+      //     clearInterval(intervalRef.current)
+      //   } else {
+      //     const message = withoutTimeMesage.substring(0, index - 3) + time / 1000 + data.message.substring(index - 1, withoutTimeMesage.length)
+      //     messageRef.current && messageRef.current.setNativeProps({ text: `${message}` })
+      //   }
+      //
+      //   time -= 1000
+      // }, 1000)
+      // }
 
       modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'flex' })
       tourneyMessageModalRef.current && tourneyMessageModalRef.current.show()

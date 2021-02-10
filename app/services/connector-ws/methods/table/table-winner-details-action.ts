@@ -1,5 +1,4 @@
 import { TableConnector } from '@services'
-import { union } from 'lodash'
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -44,7 +43,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
   return result
 }
 
-function getWinType(this: TableConnector, response: any) {
+function getWinningHandInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
   const result: any = { }
@@ -55,7 +54,7 @@ function getWinType(this: TableConnector, response: any) {
 
   if (winningHandData) {
     result.winningHand = winningHandData.charAt(0).toUpperCase() + winningHandData.slice(1)
-    result.isRITCardsOpen = this.parseString(source.dealerCardsRit)?.length > 0
+    // result.isRITCardsOpen = this.parseString(source.dealerCardsRit)?.length > 0
   }
 
   result.timestamp = source.timestamp
@@ -72,27 +71,9 @@ function getWinnerProfitInfo(this: TableConnector, profit: string, nonRitProfit:
 
 }
 
-function _getWinnerProfitInfo(this: TableConnector, profit: string, nonRitProfit: string, index: number) {
-  const nonRitResult = profit ? profit.split('|') : []
-  const ritResult = nonRitProfit ? nonRitProfit.split('|') : []
-  const resultsUnion = union(nonRitResult, ritResult)
-  const result = resultsUnion[index] ? Math.abs(this.parseFloat(resultsUnion[index])) : Math.abs(this.parseFloat(resultsUnion[0]))
-
-  return result
-}
-
 function getWinnerAmountInfo(this: TableConnector, amount: string, ritAmount: string, index: number) {
   const winnerAmount = this.parseString(amount)?.split('|') || []
   const result = winnerAmount[index] ? this.parseFloat(winnerAmount[index]) : this.parseFloat(winnerAmount[0])
-
-  return result
-}
-
-function _getWinnerAmountInfo(this: TableConnector, amount: string, ritAmount: string, index: number) {
-  const nonRitResult = amount ? amount.split('|') : []
-  const ritResult = ritAmount ? ritAmount.split('|') : []
-  const resultsUnion = union(nonRitResult, ritResult)
-  const result = resultsUnion[index] ? this.parseFloat(resultsUnion[index]) : this.parseFloat(resultsUnion[0])
 
   return result
 }
@@ -115,26 +96,6 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
         userCards: getFormattedCards.call(this, this.parseString(user.playersCards))
       }
     }
-  }
-
-  return { }
-}
-
-function _getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
-  if (winnerInfo.otherDetails || winnerInfo.otherDetailsRit) {
-    const userInfo: any = [...Object.values(winnerInfo.otherDetails) || [], ...Object.values(winnerInfo.otherDetailsRit) || []]
-
-    for (const user of userInfo) {
-      if (playerId === this.parseInt(user.userId)) {
-        return {
-          seatId: this.parseInt(user.tableIndex),
-          balance: this.parseFloat(user.tempBetBalance),
-          userCards: getFormattedCards.call(this, this.parseString(user.playersCards))
-        }
-      }
-    }
-
-    return { }
   }
 
   return { }
@@ -169,33 +130,6 @@ function getAutoMuckCards(this: TableConnector, response: any) {
   return result
 }
 
-function _getWinningUserIds(this: TableConnector, userId: string, userIdRit: string) {
-  const nonRitUserId = userId ? userId.split('|') : []
-  const ritUserId = userIdRit ? userIdRit.split('|') : []
-  const result = union(nonRitUserId, ritUserId)
-
-  return result
-}
-
-function _getAutoMuckCards(this: TableConnector, response: any) {
-  const source = response.classObj
-  const result = []
-
-  const winningUserIds = _getWinningUserIds.call(this, this.parseString(source.userId), this.parseString(source.userIdRit))
-  const userInfo: any = union(Object.values(source.otherDetails) || [], Object.values(source.otherDetailsRit) || [])
-
-  for (const user of userInfo) {
-    if (this.parseInt(user.autoMuck) === 0 && winningUserIds.indexOf(this.parseString(user.userId)) === -1) {
-      result.push({
-        seatId: this.parseInt(user.tableIndex),
-        cards: getFormattedCards.call(this, this.parseString(user.playersCards))
-      })
-    }
-  }
-
-  return result
-}
-
 function getSeatId(this: TableConnector, userId: number, response: any) {
   const source = response.classObj
 
@@ -212,31 +146,13 @@ function getSeatId(this: TableConnector, userId: number, response: any) {
   return null
 }
 
-function _getSeatId(this: TableConnector, userId: number, response: any) {
-  const source = response.classObj
-
-  if (source.otherDetails || source.otherDetailsRit) {
-    const userInfo: any = union(Object.values(source.otherDetails) || [], Object.values(source.otherDetailsRit) || [])
-
-    for (const user of userInfo) {
-      if (userId === this.parseInt(user.userId)) {
-        return { seatId: this.parseInt(user.tableIndex) }
-      }
-    }
-
-    return -1
-  }
-
-  return -1
-}
-
 function getUserShowCards(this: TableConnector, response: any) {
   const source = response.classObj
   const result = []
 
   if (source.showCardDetails) {
     return Object.entries(source.showCardDetails).map(user => ({
-      seatId: _getSeatId.call(this, this.parseInt(user[0]), response),
+      seatId: getSeatId.call(this, this.parseInt(user[0]), response),
       cards: getFormattedCards.call(this, this.parseString(user[1]))
     }))
   }
@@ -248,7 +164,7 @@ function getUserCardsInfo(this: TableConnector, winnerInfo: any[], response: any
   const source = response.classObj
   const result = []
 
-  const autoMuckCards = _getAutoMuckCards.call(this, response)
+  const autoMuckCards = getAutoMuckCards.call(this, response)
   const showCards = getUserShowCards.call(this, response)
 
   winnerInfo.forEach(winner => {
@@ -276,16 +192,16 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
     winningUserIds.forEach((userId, index) => {
       const { seatId, balance, userCards } = getUserInfo.call(this, this.parseInt(userId), source)
-      const winnerHand = getWinType.call(this, response)
+      const winnerHand = getWinningHandInfo.call(this, response)
 
       const winnerProfit = getWinnerProfitInfo.call(this, this.parseString(source.gameProfitRit), index)
       const winnerAmount = getWinnerAmountInfo.call(this, this.parseString(source.winAmountNoRakeRit), index)
 
       const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCardsRit))
-      const winCards = getFormattedCards.call(this, this.parseString(source.dealerCardsRit))
+      const userWinCards = getFormattedCards.call(this, this.parseString(source.userWinCardsRit))
 
       result.betChipsInfo.push({ seatId, balance })
-      result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards, winnerHand })
+      result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, userWinCards, winnerHand })
     })
 
   } else {
@@ -294,47 +210,21 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
     winningUserIds.forEach((userId, index) => {
       const { seatId, balance, userCards } = getUserInfo.call(this, this.parseInt(userId), source)
-      const winnerHand = getWinType.call(this, response)
+      const winnerHand = getWinningHandInfo.call(this, response)
       const winnerProfit = getWinnerProfitInfo.call(this, this.parseString(source.gameProfit), index)
       const winnerAmount = getWinnerAmountInfo.call(this, this.parseString(source.winAmountNoRake), index)
 
       const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCards))
-      const winCards = getFormattedCards.call(this, this.parseString(source.dealerCards))
+      const userWinCards = getFormattedCards.call(this, this.parseString(source.userWinCards))
 
       result.betChipsInfo.push({ seatId, balance })
-      result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, winCards, winnerHand })
+      result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, userWinCards, winnerHand })
     })
   }
 
   const userCards = getUserCardsInfo.call(this, result.winnerInfo, response)
 
   result.isRITWinner = isRITWinner
-  result.userCards = userCards
-  result.timestamp = source.timestamp
-
-  return result
-}
-
-function _getWinnerInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-  const result = { winnerInfo: [], userCards: [], timestamp: 0, betChipsInfo: [] }
-
-  const winningUserIds = _getWinningUserIds.call(this, this.parseString(source.userId), this.parseString(source.userIdRit))
-
-  winningUserIds.forEach((userId, index) => {
-    const { seatId, balance, userCards } = _getUserInfo.call(this, this.parseInt(userId), source)
-    const winnerProfit = _getWinnerProfitInfo.call(this, this.parseString(source.gameProfit), this.parseString(source.gameProfitRit), index)
-    const winnerAmount = _getWinnerAmountInfo.call(this, this.parseString(source.winAmountNoRake), this.parseString(source.winAmountNoRakeRit), index)
-
-    const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCards))
-    const userWinCards = getFormattedCards.call(this, this.parseBool(source.runItTwice) ? this.parseString(source.userWinCardsRit) : this.parseString(source.userWinCards))
-
-    result.betChipsInfo.push({ seatId, balance })
-    result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, userWinCards })
-  })
-
-  const userCards = getUserCardsInfo.call(this, result.winnerInfo, response)
-
   result.userCards = userCards
   result.timestamp = source.timestamp
 
@@ -363,35 +253,41 @@ function getMuckInfo(this: TableConnector, response: any) {
 }
 
 function processWinnerDetails(this: TableConnector, response: any) {
-  const collectChips: any = { }
   const gameState: any = { }
+  const collectChips: any = { }
   const stopSpinner: any = { }
+  const hideWinningHand: any = { }
   const hideState: any = { }
 
-  const winnerInfo = _getWinnerInfo.call(this, response)
-  const winnerHand = getWinType.call(this, response)
+  const isRITWinner = this.parseBool(response.classObj.runItTwice)
+
+  const winnerInfo = getWinnerInfo.call(this, response)
+  const winnerHand = getWinningHandInfo.call(this, response)
   const muckInfo = getMuckInfo.call(this, response)
 
-  // gameState.userTurnOptions = null
-  // gameState.userAdvanceTurnOptions = null
   gameState.currentBetAmount = 0
   gameState.timestamp = null
 
   hideState.timestamp = null
 
-  stopSpinner.timestamp = response.classObj.timestamp
-
   collectChips.timestamp = response.classObj.timestamp
+  stopSpinner.timestamp = response.classObj.timestamp
+  hideWinningHand.timestamp = response.classObj.timestamp
 
   // Data event
   this.fireDataEvent('table-winner-state-update', gameState)
 
   // Animation events
+  if (isRITWinner) {
+    this.fireAnimationEvent('table-winning-hand-hide', hideWinningHand)
+  }
+
   this.fireAnimationEvent('table-player-action-hide', hideState)
   this.fireAnimationEvent('table-player-advance-action-hide', hideState)
 
+  // this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
+  this.fireAnimationEvent('table-spinner-timing-hide', collectChips)
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
-  this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
   this.fireAnimationEvent('table-deal-cards-open-cards', winnerInfo)
   this.fireAnimationEvent('table-player-badge-balance', winnerInfo)
   this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)

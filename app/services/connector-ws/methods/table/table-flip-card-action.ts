@@ -60,7 +60,9 @@ function processFlipCardsDetails(this: TableConnector, response: any) {
   const showCards = getShowCardsInfo.call(this, response)
 
   // Animation event
-  this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
+  if (showCards.userCards?.length) {
+    this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
+  }
 }
 
 export default {

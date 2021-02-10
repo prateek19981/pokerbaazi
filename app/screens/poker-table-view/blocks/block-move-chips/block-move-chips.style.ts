@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     left: (Device.tableWidth / 4) * Device.tableScale,
     right: (Device.tableWidth / 4) * Device.tableScale,
     top: (Device.tableHeight / 2 - 107),
-    height: 24,
+    height: 24 * Device.tableScale,
     padding: 0,
   },
   Container: {

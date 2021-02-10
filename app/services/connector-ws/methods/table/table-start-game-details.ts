@@ -4,8 +4,6 @@ function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: null }
 
-  // FIXME: Confirm below logic
-  //
   // if (this.parseBool(source.autoPostBB) && this.parseBool(source.autoPostBBButtonClicked)) {
   //   result.gamePostBlind = true
   //   result.showPostBlindCheckbox = true
@@ -317,7 +315,7 @@ function processStartGame(this: TableConnector, response: any) {
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
 
-  gameSplitPots.gamePots = [response.classObj.totalAnteAmount]
+  gameSplitPots.gamePots = [this.parseFloat(response.classObj.totalAnteAmount)]
   gameSplitPots.timestamp = response.classObj.timestamp
 
   showUserCards.userCards = userCards
@@ -335,7 +333,7 @@ function processStartGame(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
   }
 
-  if (this.isTourney) {
+  if (this.isTourney && gameSplitPots?.gamePots[0]) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }
 

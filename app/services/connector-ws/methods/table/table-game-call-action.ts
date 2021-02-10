@@ -44,7 +44,6 @@ function processUserCallAction(this: TableConnector, response: any) {
 
   const userStatus = getUserStatusInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
-  const gameTotalPotAmount = this.parseFloat(response.classObj.potAmount)
   const totalPot = getTotalPotInfo.call(this, response)
 
   stopSpinner.timestamp = response.classObj.timestamp

@@ -1,6 +1,7 @@
 import { TableConnector } from '@services'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
+const AUTO_HIDE_WINNER_MESSAGE_TIME = 8000
 
 function processTourneyMessage(this: TableConnector, response: any) {
   const source = response.classObj
@@ -29,9 +30,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
     gameState.showTourneyBreak = true
     gameState.tourneyBreakTimer = (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null
     gameState.gameTableMessagesDetails.hideMessage = false
-    gameState.gameTableMessagesDetails.isAddOn = this.parseString(source.message).includes('add-on') // FIXME: Add required param here once its added at BE.
-
-    // this.fireDataEvent('table-show-break', gameState)
+    gameState.gameTableMessagesDetails.isAddOn = this.parseInt(source.breakType) === 2
 
   } else if (messageId === 308) {
 
@@ -46,19 +45,12 @@ function processTourneyMessage(this: TableConnector, response: any) {
         isBounty: false
       }
 
-      // winnerDetails.showTourneyWinner = true
-      // winnerDetails.timestamp = null
-
-      // this.fireDataEvent('table-show-tourney-winner', winnerDetails)
-
     } else {
 
       gameState.gameTableMessagesDetails.message = message
       gameState.gameTableMessagesDetails.hideMessage = true
-      gameState.gameTableMessagesDetails.time = 8000
+      gameState.gameTableMessagesDetails.time = AUTO_HIDE_WINNER_MESSAGE_TIME
       gameState.showTableMessages = true
-
-      // this.fireDataEvent('table-show-message', gameState)
 
     }
 
@@ -99,8 +91,9 @@ function processTourneyMessage(this: TableConnector, response: any) {
     } else if (messageId === 309) {
 
       gameState.gameTableMessagesDetails.hideMessage = true
-      gameState.gameTableMessagesDetails.message = 'Hand will start in ' + source.remainingSeconds + ' seconds'
-      gameState.gameTableMessagesDetails.time = (this.parseInt(source.remainingMinutes) * 60) + this.parseInt(source.remainingSeconds)
+      gameState.gameTableMessagesDetails.message = message
+      // gameState.gameTableMessagesDetails.time = (this.parseInt(source.remainingMinutes) * 60) + this.parseInt(source.remainingSeconds)
+      gameState.gameTableMessagesDetails.time = Number(message.match(/\d+/)[0] || 0) * 1000
 
     } else if (messageId === 310) {
 
@@ -144,8 +137,6 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
     gameState.showTableMessages = true
 
-    // this.fireDataEvent('table-show-message', gameState)
-
   }
 
   // Show/Hide tourney message
@@ -158,6 +149,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
   // Show/Hide tourney timer
   if (gameState.showTourneyBreak) {
     this.fireAnimationEvent('table-tourney-break-show', gameState)
+    this.fireAnimationEvent('table-tourney-message-hide', hideMessageState) // Hiding message with id 305
 
     // Set tourney timer
     if (gameState.tourneyBreakTimer) {

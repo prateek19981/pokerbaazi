@@ -17,6 +17,7 @@ import { convertNumberToCommasKLC, Device } from '@utils'
 import BlindsIcon from './assets/blinds-icon.svg'
 import PlayerLogo from './assets/player-logo-icon.svg'
 import StakesIcon from './assets/stakes-icon.svg'
+import Anonymous from './assets/anonymous-available-icon.svg'
 import Rit from './assets/rit-icon.svg'
 import Straddle from './assets/straddle-icon.svg'
 
@@ -167,6 +168,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     const maxPlayersCount = item.maxPlayersCount
     const isRIT = item.runItTwice
     const isStraddle = item.straddle
+    const isAnonymous = item.isAnonymous
 
     return (
       <CardView
@@ -203,6 +205,12 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               {isRIT && (<Rit />)}
             </View>
             <Text style={styles.TableDetailsValuesRit}>{isRIT ? 'Run it Twice' : '' }</Text>
+          </View>
+          <View style={styles.TableDetailsContainer}>
+            <View style={styles.TableContentIcon}>
+              {isAnonymous && (<Anonymous height={17} width={16}/>)}
+            </View>
+            <Text style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</Text>
           </View>
           <View style={styles.TableDetailsContainer}>
             <Text style={styles.TableDetails}>
