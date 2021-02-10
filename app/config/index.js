@@ -8,8 +8,8 @@ const activeConfig = {}
 const activateConfig = async (type) => {
 
   const mainConfig = {
-    ...require('./deploy.json'),
     ...modeConfig[type] || {},
+    ...require('./deploy.json'),
   }
 
   // Delete all existing keys of a previous config

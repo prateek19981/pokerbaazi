@@ -169,7 +169,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
 
         let updateInfo = null
 
-        if (!Device.isExpo) {
+        if (!Device.isDebug) {
           try {
             setCheckingUpdates(true)
             updateInfo = await update.checkForUpdate()
@@ -197,7 +197,6 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
   const componentContainer = useMemo(() => {
     return !isUpdates && (
       <>
-        <Animated.View style={[styles.Container, animation.Container]} />
         <Animated.View style={[styles.bootsplash, animation.LogoImage]}>
           <FastImage
             style={styles.Logo as unknown}
@@ -272,6 +271,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
 
   return remove ? null : (
     <>
+      <Animated.View style={[styles.Container, animation.Container]} />
       <Animated.View style={[styles.LogoTextContainer, animation.LogoText]}>
         <Text style={styles.LogoText}>PokerBaazi.com</Text>
         <Text style={styles.LogoTextSuper}>TM</Text>
