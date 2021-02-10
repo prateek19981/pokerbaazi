@@ -1,5 +1,4 @@
 import { TableConnector } from '@services'
-import { union } from 'lodash'
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -256,7 +255,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
 
-  gameSplitPots.gamePots = [response.classObj.totalAnteAmount]
+  gameSplitPots.gamePots = [this.parseFloat(response.classObj.totalAnteAmount)]
   gameSplitPots.timestamp = response.classObj.timestamp
 
   showUserCards.userCards = userCards
@@ -274,7 +273,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-player-tab-cards-hide', hideUserCards)
   }
 
-  if (this.isTourney) {
+  if (this.isTourney && gameSplitPots?.gamePots[0]) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }
 

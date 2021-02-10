@@ -71,6 +71,8 @@ import tableUserTurnRemainingTime from './methods/table/table-user-turn-remainin
 import tableWinnerDetailsAction from './methods/table/table-winner-details-action'
 import tableGetBountyDetails from './methods/table/table-get-bounty-details'
 import tableShiftPlayers from './methods/table/table-shift-players-init'
+import tableCollectChips from './methods/table/table-collect-chips'
+import tableGetWinningPercentage from './methods/table/table-get-winning-percentage'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
 import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
@@ -621,7 +623,9 @@ export class TableConnector extends BaseConnector {
       'AddonAutoButtonShowHideResponse': tableGetAddOnDetails,
       'ResetRebuyAutoButtonResponse': tableResetOnReBuy,
       'TournamentTableWindowRefreshResponse': tableShiftPlayers,
+      'ChipsCollectResponse': tableCollectChips,
       'BountyEliminatedResponse': tableGetBountyDetails,
+      'WinPercentageResponse': tableGetWinningPercentage,
       'UserButtonActionResponse:Call': tableGameCallAction,
       'UserButtonActionResponse:Check': tableGameCheckAction,
       'UserButtonActionResponse:Fold': tableGameFoldAction,

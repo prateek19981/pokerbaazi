@@ -1,35 +1,5 @@
 import { TableConnector } from '@services'
 
-/**
- * @param type = Type of tournament
- * observe = 0, register = 1, unRegister = 2, noChips = 3, joinNow = 4, noTickets = 5, lateReg = 6,
- * @param coinType = Type of coin
- * @param isLateReg = Late registration available or not
- * @param status = Status of tournament
- */
-
-// function getTourneyStatus(this: TableConnector, type, coinType, isLateReg, status, joinNow) {
-//   if (status === 5 || status === 6) return 0
-//
-//   if (type === 1 && status === 8) {
-//     return 8
-//   } else if (type === 1) {
-//     return type
-//   } else if (type === 3) {
-//     if (coinType === 8) return 5
-//     else return 6
-//   } else if (type === 4) {
-//     if (joinNow) {
-//       if (isLateReg === 1) return 11
-//       return type
-//     }
-//     return 0
-//   } else if (type === 0) {
-//     return 9
-//   } else if (type === 2) return type
-//   else return 0
-// }
-
 function processMainTourneyDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const data = {
@@ -37,7 +7,9 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
     prizeList: [],
     playerEntriesList: [],
     tableList: [],
-    winnerList: []
+    winnerList: [],
+    isAddOnAvailable: false,
+    gameLevel: 0
   }
 
   if (source.tournamentPriceList) {
@@ -68,15 +40,6 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
   const mainTourneyDetails: any = source.details
 
   if (mainTourneyDetails) {
-
-    // const tourneyStatus = getTourneyStatus.call(
-    //   this,
-    //   source.registerType,
-    //   mainTourneyDetails.tournmentCoinType,
-    //   source.lateRegAvailable,
-    //   mainTourneyDetails.tournmentStatus,
-    //   source.joinNow
-    // )
 
     const tourneyStatus = this.parseInt(mainTourneyDetails.tournmentStatus)
 
@@ -134,10 +97,13 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
     data.winnerList = null
   }
 
+  data.isAddOnAvailable = this.parseBool(mainTourneyDetails.addonAvailable)
+  data.gameLevel = this.parseInt(mainTourneyDetails.level)
+
   return data
 }
 
-async function getTourneyDetails(this: TableConnector, tourneyId, gameType) {
+async function getTourneyDetails(this: TableConnector, tourneyId: number, gameType: number) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -155,8 +121,4 @@ async function getTourneyDetails(this: TableConnector, tourneyId, gameType) {
 
 export default {
   requestMethod: getTourneyDetails,
-  // responseHandlers: [{
-  //   triggerAction: 'TournamentDetailsResponse',
-  //   processMethod: processMainTourneyDetails
-  // }]
 }

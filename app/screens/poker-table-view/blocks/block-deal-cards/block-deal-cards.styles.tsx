@@ -1,16 +1,17 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors, cardAspectRatio } from '@theme'
+import { colors, fonts, cardAspectRatio } from '@theme'
 
 export const cardWidth = 34 * Device.tableScale
 export const cardHeight = (34 / cardAspectRatio) * Device.tableScale
+export const percentageWidth = 38 * Device.tableScale
 
 export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
-    left: Device.tableWidth / 2 - cardWidth / 2 - 2,
-    top: Device.tableHeight / 2 - cardHeight / 2 - 2,
+    left: Device.tableWidth / 2 - cardWidth / 2,
+    top: Device.tableHeight / 2 - cardHeight / 2,
     zIndex: 5,
   } as ViewStyle,
 
@@ -52,5 +53,23 @@ export const styles = StyleSheet.create({
     shadowRadius: 9.51,
     elevation: 15,
   } as ViewStyle,
+
+  Input: {
+    position: 'absolute',
+    zIndex: 4,
+    left: Device.tableWidth / 2 - cardWidth / 2 - percentageWidth / 2,
+    top: Device.tableHeight / 2 + 6 * Device.tableScale,
+    borderRadius: 2 * Device.tableScale,
+    textAlign: 'center',
+    fontSize: 10 * Device.tableScale,
+    fontFamily: fonts.medium,
+    color: colors.palette.whiteFF,
+    backgroundColor: colors.palette.red121,
+    height: 14 * Device.tableScale,
+    width: percentageWidth,
+    paddingTop: 0,
+    paddingBottom: 0,
+    includeFontPadding: false
+  } as TextStyle
 
 })

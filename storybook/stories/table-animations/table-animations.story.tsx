@@ -19,6 +19,7 @@ import { styles } from './table-animations.styles'
 import { UseCase } from '../../views'
 import { assets } from '../../../app/screens/poker-table-view/poker-table-view.assets'
 import { CustomImage } from '../../../app/components/custom-image/custom-image'
+import { CustomImageBackground } from '@components'
 
 const cardsArr = [
   '3S', '4S', 'QH', 'AH', '8H',
@@ -72,7 +73,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }).current
 
   const [ready, setReady] = useState(false)
-  const points = useGamePoints(ready, true)
+  const points = useGamePoints(ready)
 
   useEffect(() => {
     if (!ready) {
@@ -219,7 +220,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   return ready && (
     <View style={styles.Container}>
-      <View style={styles.Content}>
+      <CustomImageBackground source={assets.Background['classic']} style={styles.Content}>
         <CustomImage style={styles.TableBackground} source={assets.Desk['classic']} fadeDuration={0} resizeMode={'contain'} />
         <BlockDealCards
           points={points}
@@ -263,7 +264,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           duration={DURATION_BLOCKS}
         />
         {/* {points && points.renderTestPoints()} */}
-      </View>
+      </CustomImageBackground>
       <View style={styles.Buttons}>
         <ScrollView>
           <UseCase text="Should spin seats">
@@ -464,6 +465,39 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               containerStyle={styles.ButtonContainer}
             />
           </UseCase>
+          <UseCase text="Should display winning percentage">
+            <View style={styles.Column}>
+              <Button
+                title={'Show'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => { dealCardsRef.current.showPercentage({ 0: '0', 1: '60', 2: '50', 3: '60', 4: '50', 5: '60', 6: '50', 7: '60', }, 0) }}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+
+              <Button
+                title={'50%'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.showPercentage({ 0: '50', 1: '60', 2: '50', 3: '60', 4: '50', 5: '60', 6: '50', 7: '60' }, 37) }
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title={'null'}
+                titleStyle={styles.TableButtonTitle}
+                onPress={() => dealCardsRef.current.showPercentage({ 0: '0', 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7' }, null)}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <Button
+              title={'Reset'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={() => dealCardsRef.current.resetPrecentage()}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+          </UseCase>
           <UseCase text={'Should play chips bet animation'}>
             <View style={styles.Column}>
               <Button
@@ -493,21 +527,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Chips Collect"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => chipRef.current.collectChips(0, [2000, 1100])}
+                onPress={() => chipRef.current.collectChips(0)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => chipRef.current.collectChips(325, [2000, 1100])}
+                onPress={() => chipRef.current.collectChips(325)}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => chipRef.current.collectChips(null, [2000, 1100])}
+                onPress={() => chipRef.current.collectChips(null)}
                 containerStyle={styles.ButtonContainer}
               />
             </View>

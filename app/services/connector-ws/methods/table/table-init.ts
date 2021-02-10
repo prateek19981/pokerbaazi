@@ -162,7 +162,6 @@ function getTurnInfo(this: TableConnector, response: any) {
       result.raise = null
     }
 
-    result.fromInit = true
     result.timestamp = source.timestamp
     return result
 
@@ -193,9 +192,8 @@ function getAdvanceTurnInfo(this: TableConnector, response: any) {
     const roundMaxBet = this.parseFloat(timerResponse.roundMaxBet)
     const advancedBetDetails = this.parseFloat(timerResponse.showList.advancedBetDetails[this.parseString(response.loggedInUserId)])
     const timestamp = source.timestamp
-    const fromInit = true
 
-    return { roundMaxBet, call, fold, advancedBetDetails, seatId, fromInit, timestamp }
+    return { roundMaxBet, call, fold, advancedBetDetails, seatId, timestamp }
   }
 
   return null
@@ -220,7 +218,7 @@ function getSpinnerInfo(this: TableConnector, response: any) {
 
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: source.timestamp }
+  const result = { gamePostBlind: false, showPostBlindCheckbox: false, fromInit: true, timestamp: source.timestamp }
 
   if (this.parseBool(source.autoPostBB) || this.parseInt(source.autoPostBB) === 0) {
     if (source.spectators && source.spectators.details) {
@@ -328,7 +326,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
   const gameTableMessagesDetails: any = { }
   const gameTourneyWinnerDetails: any = { }
   const fromInit = true
-  const timestamp = response.classObj.timestamp
+  const timestamp = source.timestamp
 
   if (this.parseInt(source.messageId) > 0 && this.isTourney && this.parseInt(source.messageId) !== 301) {
 
@@ -349,7 +347,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
       showTourneyBreak = true
       gameTableMessagesDetails.hideMessage = false
       tourneyBreakTimer = (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null
-      gameTableMessagesDetails.isAddOn = this.parseString(source.message).includes('add-on') // FIXME: Add required param here once its added at BE.
+      gameTableMessagesDetails.isAddOn = this.parseInt(source.breakType) === 2
 
     } else if (messageId === 308) {
 
@@ -407,8 +405,9 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
       } else if (messageId === 309) {
 
         gameTableMessagesDetails.hideMessage = true
-        gameTableMessagesDetails.message = 'Hand will start in ' + source.remainingSeconds + ' seconds'
-        gameTableMessagesDetails.time = (this.parseInt(source.remainingMinutes) * 60) + this.parseInt(source.remainingSeconds)
+        gameTableMessagesDetails.message = message
+        // gameTableMessagesDetails.time = (this.parseInt(source.remainingMinutes) * 60) + this.parseInt(source.remainingSeconds)
+        gameTableMessagesDetails.time = Number(message.match(/\d+/)[0] || 0) * 1000
 
       } else if (messageId === 310) {
 
@@ -490,7 +489,6 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameAutoDoubleReBuyAllowed: this.parseBool(source.doubleRebuyIn),
     gameAutoAddOnAllowed: this.parseBool(source.addon),
     gameReBuyAllowed: this.parseBool(source.rebuyIn),
-    gameLevel: this.parseInt(source.level),
     showHandStrength: this.parseBool(source.handStrength) && this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards),
     sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
     isTourney: this.isTourney,
@@ -541,6 +539,7 @@ function processInitDetails(this: TableConnector, response: any) {
   const showUserCards: any = { }
   const hideUserCards: any = { }
   const hideMessageState: any = { }
+  const hideActions: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const gamePots = getSplitPotsInfo.call(this, response)
@@ -640,6 +639,7 @@ function processInitDetails(this: TableConnector, response: any) {
   gameState.isAutoSitout = isAutoSitout
   gameState.gameId = gameId
   gameState.isTourney = isTourney
+
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
   gameState.gameReBuyAllowed = gameReBuyAllowed
@@ -661,6 +661,7 @@ function processInitDetails(this: TableConnector, response: any) {
 
   hideMessageState.fromInit = true
   hideMessageState.timestamp = response.classObj.timestamp
+  hideActions.timestamp = response.classObj.timestamp
   hideUserCards.timestamp = response.classObj.timestamp
 
   this.fireDataEvent('table-init', gameState)
@@ -677,14 +678,14 @@ function processInitDetails(this: TableConnector, response: any) {
   if (userTurnOptions) {
     this.fireAnimationEvent('table-player-action-show', userTurnOptions)
   } else {
-    this.fireAnimationEvent('table-player-action-hide', hideMessageState)
+    this.fireAnimationEvent('table-player-action-hide', hideActions)
   }
 
   // Show/Hide advance action
   if (userInGame && !isFolded && !isSitOut && userAdvanceTurnOptions) {
     this.fireAnimationEvent('table-player-advance-action-show', userAdvanceTurnOptions)
   } else {
-    this.fireAnimationEvent('table-player-advance-action-hide', hideMessageState)
+    this.fireAnimationEvent('table-player-advance-action-hide', hideActions)
   }
 
   // Show hand strength

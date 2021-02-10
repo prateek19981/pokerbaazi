@@ -41,10 +41,6 @@ const state: PokerTableState = {
 
   gameNumberOfCards: null,
 
-  gameLevel: null, // FIXME: Removed from initResponse in QA
-
-  isAddOnAvailable: null, // FIXME: Removed from TournamentInfoResponse in QA
-
   gameAntiBankingTime: null,
 
   openCards: [],

@@ -1,23 +1,26 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { AnimatedCircularProgress } from "react-native-circular-progress"
 import { SwipeModal } from '@components'
 import { styles } from './poker-modal-rebuy.styles'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
+import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { useStores } from '@models'
+import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 
 interface PokerModalRebuyProps {
-  table: any
+  table: PokerTableView
 }
 
 export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref) => {
   const { table } = props
 
+  const store = useStores()
+
   const reBuyRef = useRef(null)
   const balanceInputRef = useRef<TextInput>(null)
   const reBuyAmountRef = useRef<TextInput>(null)
-  // const loaderContainerRef = useRef<View>(null)
-  // const loaderRef = useRef<ActivityIndicator>(null)
   const mainContentRef = useRef<View>(null)
   const countDownRef = useRef<TextInput>(null)
   const circularProgressRef = useRef<AnimatedCircularProgress>(null)
@@ -25,9 +28,6 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   const doubleRebuyRef = useRef<View>(null)
   const doubleRebuyAmountRef = useRef<TextInput>(null)
   const doubleRebuyButtonRef = useRef<View>(null)
-
-  // const errorContainerRef = useRef<View>(null)
-  // const erroMsgRef = useRef<TextInput>(null)
 
   const timerContainerRef = useRef<View>(null)
   const timerRef = useRef(null)
@@ -66,8 +66,6 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   }
 
   const setData = (data) => {
-    // loaderContainerRef.current.setNativeProps({ display: 'none' })
-    // loaderRef.current.setNativeProps({ animating: false })
     reBuyData.time = data.time
     let count = data.time
 
@@ -83,7 +81,6 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     }
 
     mainContentRef.current.setNativeProps({ display: 'flex' })
-    // errorContainerRef.current.setNativeProps({ display: 'none' })
     balanceInputRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.balance)}` })
     reBuyAmountRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.reBuyAmount)}  (${convertNumberToCommasKLC(data.reBuyChips)} Chips)` })
 
@@ -98,29 +95,15 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
     isAutoRebuy.current = data.isAuto
 
-    // }
-    // else {
-    //
-    //   hide()
-    //
-    //   Alert.alert('Re Buy', data.message)
-    //   // mainContentRef.current.setNativeProps({ display: 'none' })
-    //   // errorContainerRef.current.setNativeProps({ display: 'flex' })
-    //   // erroMsgRef.current.setNativeProps({ text: `${data.message}` })
-    // }
-
   }
 
   const show = (data) => {
-    // loaderContainerRef.current.setNativeProps({ display: 'flex' })
-    // loaderRef.current.setNativeProps({ animating: true })
-
     if (data.isReBuyAllowed) {
       setData(data)
       reBuyRef.current.show()
     } else {
       hide()
-      Alert.alert('Re Buy', data.message)
+      store.ToasterStore.addSnackbar(`${data.message}`, SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
     }
   }
 
@@ -152,14 +135,11 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   return (
     <SwipeModal
       ref={reBuyRef}
-      onBackdropPress={async () => { await cancelRebuy() }}
-      onModalHide={async () => { await cancelRebuy() }}
+      onBackdropPress={cancelRebuy}
+      onModalHide={cancelRebuy}
       showHeader={false}
       containerStyle={styles.Modal}
     >
-      {/* <View ref={loaderContainerRef} style={styles.LoaderContainer}> */}
-      {/*  <ActivityIndicator ref={loaderRef} size={'large'} animating={false}/> */}
-      {/* </View> */}
 
       <View ref={mainContentRef} style={styles.Container}>
 
@@ -241,15 +221,6 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
         </View>
 
       </View>
-
-      {/* <View ref={errorContainerRef} style={styles.ErrorMsgContainer}> */}
-      {/*  <TextInput */}
-      {/*    ref={erroMsgRef} */}
-      {/*    style={styles.ErrorText} */}
-      {/*    multiline={true} */}
-      {/*    editable={false} */}
-      {/*    underlineColorAndroid={null}/> */}
-      {/* </View> */}
 
     </SwipeModal>
   )

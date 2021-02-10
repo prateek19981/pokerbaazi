@@ -41,7 +41,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       return { seatId: user.seatId, balance }
     })
 
-    blocks.playerBadge.current && blocks.playerBadge.current && blocks.playerBadge.current && blocks.playerBadge.current.balance(usersBalance)
+    blocks.playerBadge.current && blocks.playerBadge.current.balance(usersBalance)
   }, [store.PokerTables.isBBSelected, store.PokerTables.isShowRoundedChipStack, gameState.state?.gameBigBlind])
   let flipCardResp = []
   const handleMain = useCallback((event: string, params: any) => {
@@ -118,6 +118,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.moveChips.current && blocks.moveChips.current.reset()
       blocks.playerImage.current && blocks.playerImage.current.clean(resetTime)
       blocks.playerBadge.current && blocks.playerBadge.current.clean(resetTime)
+      blocks.dealCards.current && blocks.dealCards.current.resetPrecentage()
       blocks.handStrength.current && blocks.handStrength.current.hide()
       blocks.winningHand.current && blocks.winningHand.current.hide()
       blocks.timing.current && blocks.timing.current.hide()
@@ -166,7 +167,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         // Here we have put check because we cannot limit this event at connector
         // and this event applies only to users which are in the game.
         const user = gameState.state?.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
-        !user && blocks.playerImage.current && !user && blocks.playerImage.current.status(time, params.seatId, params.status)
+        !user && blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, params.status)
       } else if (params.status === 'none' && gameState.state?.userSeated) {
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'empty')
       } else {
@@ -210,7 +211,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         // Here we have put check because we cannot limit this event at connector
         // and this event applies only to users which are in the game.
         const user = gameState.state?.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
-        !user && blocks.playerBadge.current && !user && blocks.playerBadge.current.status(time, params.seatId, params.status)
+        !user && blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, params.status)
       } else {
         blocks.playerBadge.current && blocks.playerBadge.current.status(time, params.seatId, params.status)
       }
@@ -243,7 +244,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-move-chips-win-chips') {
       play('chipDistribution').then(() => {})
-      blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo)
+      blocks.moveChips.current && blocks.moveChips.current.winChips(0, params.winnerInfo, params.isRITWinner)
     }
 
     else if (event === 'table-move-chips-collect-chips') {
@@ -341,7 +342,21 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-winning-hand-show') {
-      blocks.winningHand.current && blocks.winningHand.current.show(params.winningHand, params.isRITCardsOpen)
+      const isRITCardsOpen = (gameState.state.openCards)?.length > 5
+      blocks.winningHand.current && blocks.winningHand.current && blocks.winningHand.current.show(params.winningHand, isRITCardsOpen)
+    }
+
+    else if (event === 'table-winning-hand-hide') {
+      blocks.winningHand.current && blocks.winningHand.current.hide()
+    }
+
+    else if (event === 'table-win-percentage') {
+      const winPercentagesInfo = { }
+      for (const user in params.winPercentages) {
+        const userInfo = gameState.state.userSeats.find(seat => seat.userId === Number(user))
+        if (userInfo) winPercentagesInfo[userInfo.seatId] = String(params.winPercentages[user])
+      }
+      blocks.dealCards.current && blocks.dealCards.current.showPercentage(winPercentagesInfo, time)
     }
 
     else if (event === 'table-top-up-show-status') {
