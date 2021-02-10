@@ -103,12 +103,15 @@ function setState (tableIndex: number, params: any) {
   if (params) {
     Object.keys(params).forEach(key => {
 
-      if (key in gameState[tableIndex]) {
-        gameState[tableIndex][key] = params[key]
+      if (gameState[tableIndex]) {
+        if (key in gameState[tableIndex]) {
+          gameState[tableIndex][key] = params[key]
+        } else {
+          // console.warn('Field not in the game state', key)
+        }
       } else {
-        // console.warn('Field not in the game state', key)
+        console.warn(`Game state at ${index} is undefined`)
       }
-
     })
   }
 }
