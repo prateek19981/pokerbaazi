@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
     resizeMode: 'contain',
     height: '66%',
     width: '100%',
-    marginLeft: 10,
+    marginLeft: 0,
   } as ImageStyle,
 
   BottomContainer: {
