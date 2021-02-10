@@ -14,7 +14,7 @@ import { types } from 'mobx-state-tree'
 import { DialogStateEnum } from '../../models/constants'
 
 const ACTIVE_BUTTON_OPACITY = 0.6
-const MAX_CARD_NUMBER_LENGTH = 19
+const MAX_CARD_NUMBER_LENGTH = 23
 
 const ScreenId = 'Cashier.AddCard'
 
@@ -56,6 +56,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
 
   const onSubmit = async () => {
     Keyboard.dismiss()
+    const cardNo = cardNumber.replace(/\W/gi, '')
     let hasError = false
     if (!REGEX.EXPITY_DATE.test(expiry)) {
       const [expiryMonth, expiryYear] = expiry.split('/')
@@ -70,13 +71,13 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
       hasError = true
       setErrorMsgForCVV('Invalid CVV')
     }
-    if (cardNumber.length < 13) {
+    if (cardNo.length < 13) {
       hasError = true
       setErrorMsgForCardNumber('Invalid card number')
     }
     if (!hasError) {
       const card = {
-        cardNo: String(cardNumber),
+        cardNo: String(cardNo),
         expiryDate: expiry,
         paymentOptionId: '6535',
         name: 'temp',
@@ -104,9 +105,15 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     }
   }
 
+  const getFormatedCardNo = (cardNo) => {
+    cardNo = String(cardNo)
+    cardNo = cardNo.replace(/\W/gi, '')
+    return cardNo.replace(/(.{4})/g, '$1 ').trim()
+  }
+
   const handleCardNumberTextChange = (text) => {
-    if (/^\d*$/.test(text)) {
-      setCardNumber(text)
+    if (/^[\d ]*$/.test(text)) {
+      setCardNumber(getFormatedCardNo(text))
     }
     setErrorMsgForCardNumber('')
   }
