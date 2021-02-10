@@ -143,7 +143,9 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
         toValue: 5,
         duration: timing.quick,
         useNativeDriver: true,
-      }).start()
+      }).start(() => {
+        fadeLogo()
+      })
     })
   }, [timeline])
 
