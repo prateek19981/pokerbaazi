@@ -5,7 +5,7 @@ export interface MainCardProps {
   ref?: Ref<{ enable: any, disable: any }>
   children?: React.ReactNode
   preset: string
-  totalPlayersCount?: number
+  totalPlayersStats?: object
   onSeatTapped?: (e: GestureResponderEvent) => void
   onViewTapped?: (cardId: string) => void
   showEyeButton?: boolean

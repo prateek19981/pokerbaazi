@@ -66,7 +66,6 @@ function getUserSeatInfo(this: TableConnector, response: any) {
 
   if (source.spectators && source.spectators.details) {
     const userInfo: any[] = Object.values(source.spectators.details)
-
     for (const user of userInfo) {
       const seatId = this.parseInt(user.tableIndex)
 
@@ -87,6 +86,9 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         username: this.parseString(user.userName),
         stake: this.parseFloat(user.tempBetBalance),
         level: this.parseString(user.tierLevelName),
+        city: this.parseString(user.city),
+        stateName: this.parseString(user.state),
+        device: this.parseString(user.deviceType),
         state,
         cards
       })

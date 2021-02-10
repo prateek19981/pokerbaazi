@@ -99,12 +99,17 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
           }
         })
       }
+      const totalPlayersStats = {
+        'cash-games': { count: authDetails.totalPlayers, label: 'Now Playing' },
+        'tournaments': { count: authDetails.totalTournaments, label: 'Tournaments Running' },
+        'freerolls': { count: authDetails.totalTournaments, label: 'Tournaments Running' },
+      }
 
       return (
         <Animated.View style={{ transform }}>
           <MainCard
             preset={item}
-            totalPlayersCount={3}
+            totalPlayersStats={totalPlayersStats}
             onViewTapped={switchTo}
             // onViewTapped={() => {}}
             onSeatTapped={() => {}}

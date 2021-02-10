@@ -9,6 +9,8 @@ function processUserInfo(this: LobbyConnector, response: any) {
       userBalance: this.parseFloat(source.realTotalBalance),
       autoMuck: this.parseBool(source.themeEngineObject.autoMuck),
       showHandStrength: this.parseBool(source.themeEngineObject.showHandStrength),
+      totalPlayers: this.parseInt(source.totalPlayers),
+      totalTournaments: this.parseInt(source.totalTournaments)
     }
 
   } else {
@@ -27,8 +29,7 @@ async function getUserInfo(this: LobbyConnector, appType, authToken, deviceType,
       gameType: gameType,
       sessionId: sessionId,
       mobileRequest: mobileRequest
-    }
-  )
+    })
 
   return processUserInfo.call(this, response)
 
