@@ -110,8 +110,9 @@ function setState (tableIndex: number, params: any) {
           // console.warn('Field not in the game state', key)
         }
       } else {
-        console.warn(`Game state at ${index} is undefined`)
+        // console.warn(`Game state at ${tableIndex} is undefined`)
       }
+
     })
   }
 }
