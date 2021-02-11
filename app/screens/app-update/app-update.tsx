@@ -30,7 +30,7 @@ export const update = new Updater({
     url: `${config.UPDATE_IPA_URL}`,
   },
   app: {
-    enabled: false, // !Device.isDebug,
+    enabled: !Device.isDebug,
   },
 })
 

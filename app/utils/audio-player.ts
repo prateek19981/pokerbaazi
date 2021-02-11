@@ -1,6 +1,6 @@
 import RNSound from 'react-native-sound'
 import { enableAudio } from '../screens/poker-table-view/poker-table-view.config'
-
+import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
 const files = {
   check: require('../screens/poker-table-view/assets/sounds/player-action-check.mp3'),
   fold: require('../screens/poker-table-view/assets/sounds/player-action-fold.mp3'),
@@ -21,9 +21,13 @@ class Sound {
   adapter: RNSound
   playing: boolean
 
-  load(asset) {
+  load(source) {
     return new Promise((resolve, reject) => {
-      this.adapter = new RNSound(asset, error => (error ? reject(error) : resolve(this.adapter)))
+      // Fix CodePush
+      const asset = resolveAssetSource(source)
+      const filepath = asset ? asset.uri.replace('file://', '') : source
+
+      this.adapter = new RNSound(filepath, null, error => (error ? reject(error) : resolve(this.adapter)))
     })
   }
 

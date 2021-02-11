@@ -81,13 +81,14 @@ index 0000000..74657ec
 +}
 diff --git a/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImagePreloaderModule.java b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImagePreloaderModule.java
 new file mode 100644
-index 0000000..67fdd56
+index 0000000..e14dc84
 --- /dev/null
 +++ b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImagePreloaderModule.java
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,67 @@
 +package com.dylanvann.fastimage;
 +
 +import android.app.Activity;
++import android.util.Log;
 +
 +import com.bumptech.glide.Glide;
 +import com.bumptech.glide.load.model.GlideUrl;
@@ -98,6 +99,7 @@ index 0000000..67fdd56
 +import com.facebook.react.bridge.ReadableArray;
 +import com.facebook.react.bridge.ReadableMap;
 +import com.facebook.react.views.imagehelper.ImageSource;
++import android.util.Log;
 +
 +class FastImagePreloaderModule extends ReactContextBaseJavaModule {
 +
@@ -129,19 +131,18 @@ index 0000000..67fdd56
 +        for (int i = 0; i < sources.size(); i++) {
 +          final ReadableMap source = sources.getMap(i);
 +          final FastImageSource imageSource = FastImageViewConverter.getImageSource(activity, source);
-+
++          Log.d("[Test] -- ", "" + imageSource.isResource());
 +          Glide
 +            .with(activity.getApplicationContext())
 +            .downloadOnly()
 +            // This will make this work for remote and local images. e.g.
-+            //    - file:///
++            //    + file:///
 +            //    - content://
-+            //    - res:/
-+            //    - android.resource://
-+            //    - data:image/png;base64
++            //    + res:/
++            //    + android.resource://
++            //    + data:image/png;base64
 +            .load(
-+              imageSource.isBase64Resource() ? imageSource.getSource() :
-+                imageSource.isResource() ? imageSource.getUri() : imageSource.getGlideUrl()
++              imageSource.getSourceForPreload()
 +            )
 +            .listener(preloader)
 +            .apply(FastImageViewConverter.getOptions(activity, imageSource, source))
@@ -151,6 +152,60 @@ index 0000000..67fdd56
 +    });
 +  }
 +}
+diff --git a/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageSource.java b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageSource.java
+index 888b38e..8eb37f3 100644
+--- a/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageSource.java
++++ b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageSource.java
+@@ -9,6 +9,8 @@ import com.bumptech.glide.load.model.GlideUrl;
+ import com.bumptech.glide.load.model.Headers;
+ import com.facebook.react.views.imagehelper.ImageSource;
+
++import java.io.File;
++
+ import javax.annotation.Nullable;
+
+ public class FastImageSource extends ImageSource {
+@@ -65,6 +67,8 @@ public class FastImageSource extends ImageSource {
+     }
+
+
++    public boolean isLocalResource() { return mUri != null && FastImageSource.isLocalResourceUri(mUri); }
++
+     public boolean isBase64Resource() {
+         return mUri != null && FastImageSource.isBase64Uri(mUri);
+     }
+@@ -81,6 +85,22 @@ public class FastImageSource extends ImageSource {
+         return mUri != null && FastImageSource.isContentUri(mUri);
+     }
+
++    public Object getSourceForPreload() {
++      if (isContentUri()) {
++        return getSource();
++      }
++      if (isBase64Resource()) {
++        return getSource();
++      }
++      if (isResource()) {
++        return new File(getUri().toString());
++      }
++      if (isLocalFile()) {
++        return new File(getUri().toString());
++      }
++      return getGlideUrl();
++    }
++
+     public Object getSourceForLoad() {
+         if (isContentUri()) {
+             return getSource();
+@@ -89,7 +109,7 @@ public class FastImageSource extends ImageSource {
+             return getSource();
+         }
+         if (isResource()) {
+-            return getUri();
++            return getUri().toString();
+         }
+         if (isLocalFile()) {
+             return getUri().toString();
 diff --git a/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageViewModule.java b/node_modules/react-native-fast-image/android/src/main/java/com/dylanvann/fastimage/FastImageViewModule.java
 deleted file mode 100644
 index 5452c79..0000000

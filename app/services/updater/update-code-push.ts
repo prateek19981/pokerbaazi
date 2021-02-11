@@ -24,18 +24,18 @@ export class UpdaterCodePush {
     if (!remotePackage || !remotePackage.downloadUrl) {
       return null
     }
-    let promo = []
-    if (remotePackage.description) {
-      try {
-        promo = JSON.parse(remotePackage.description)
-      } catch (error) {
-        promo = []
-        console.error(error)
-      }
-    }
+    // let promo = []
+    // if (remotePackage.description) {
+    //   try {
+    //     promo = JSON.parse(remotePackage.description)
+    //   } catch (error) {
+    //     promo = []
+    //     console.error(error)
+    //   }
+    // }
     this.info = Object.assign(this.info, {
       force: remotePackage.isMandatory,
-      promo: promo,
+      promo: [],
       version: remotePackage.label,
       size: remotePackage.packageSize
     })
