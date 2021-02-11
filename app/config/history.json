@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.0.155+release.hard.force",
+    "changes": [
+      "Feature #1",
+      "Feature #2",
+      "Feature #3"
+    ]
+  },
+  {
     "version": "2.0.121+staging.hard.force",
     "changes": [
       "Feature 1",
