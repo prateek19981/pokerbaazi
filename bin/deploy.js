@@ -28,7 +28,7 @@ async function explainUser() {
   console.log('This utility will: ');
   console.log('');
   console.log('  1) Collect information about a new release (version and changes)');
-  console.log('  2) Save release info (./app-version.json and ./app-changes.json)');
+  console.log('  2) Save release info: package.json, package-lock.json, history.json');
   console.log('  3) Commit and push release info to an application repository');
   console.log('  4) Build pipeline will be triggered automatically by this commit');
   console.log('');
