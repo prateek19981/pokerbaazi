@@ -78,7 +78,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const { seatId, isVisible } = store.PokerTables.showOpponentModal
   const { userSeatId, userSeats } = gameState.state || { userSeatId: -1, userSeats: [] }
   const userInfo = userSeats.find(user => user.seatId === seatId)
-  const { level, avatarId, username, userId } = userInfo || {}
+  const { level, avatarId, username, userId, city, stateName, device } = userInfo || {}
   const isOpponent = seatId !== userSeatId
 
   const playerInfoModalRef = useRef(null)
@@ -215,6 +215,18 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   useEffect(() => {
     playerInfoModalRef.current.setUserLevel(level)
   }, [level])
+
+  useEffect(() => {
+    playerInfoModalRef.current.setUserCity(city)
+  }, [city])
+
+  useEffect(() => {
+    playerInfoModalRef.current.setUserState(stateName)
+  }, [stateName])
+
+  useEffect(() => {
+    playerInfoModalRef.current.setUserDevice(device)
+  }, [device])
 
   useEffect(() => {
     playerInfoModalRef.current.setAvatarId(avatarId)

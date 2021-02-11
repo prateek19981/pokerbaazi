@@ -30,7 +30,7 @@ export const update = new Updater({
     url: `${config.UPDATE_IPA_URL}`,
   },
   app: {
-    enabled: !Device.isDebug,
+    enabled: false, // !Device.isDebug,
   },
 })
 
@@ -143,7 +143,9 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
         toValue: 5,
         duration: timing.quick,
         useNativeDriver: true,
-      }).start()
+      }).start(() => {
+        fadeLogo()
+      })
     })
   }, [timeline])
 

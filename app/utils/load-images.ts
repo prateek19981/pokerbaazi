@@ -1,5 +1,6 @@
 import FastImage from 'react-native-fast-image'
 import { Image } from 'react-native'
+import Device from './device'
 
 const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
 
@@ -481,6 +482,11 @@ export const images = {
 }
 
 export const initImages = () => {
+
+  // Temporarily disable image preload in Android
+  //
+  if (Device.isAndroid)
+    return Promise.resolve(true)
 
   return new Promise((resolve, reject) => {
     FastImage.preload(Object.values(images),

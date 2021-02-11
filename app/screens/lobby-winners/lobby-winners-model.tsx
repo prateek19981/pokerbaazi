@@ -75,7 +75,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
           <CardView style={styles.UserInfoCard}>
             <View style={styles.UserInfoMainView}>
 
-              <Avatar style={styles.Avatar} />
+              <IconAvatar icon={'avatar-' + userData.image} style={styles.Avatar}/>
 
               <View>
                 {userData.fullName === '' ? <Text style={styles.UserName}>- -</Text>

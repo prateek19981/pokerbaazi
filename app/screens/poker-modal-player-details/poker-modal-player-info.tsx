@@ -14,6 +14,7 @@ import Preset from './poker-modal-player-details.presets'
 import * as Progress from 'react-native-progress'
 import { Device, images } from '@utils'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import user from '../../models/user/user'
 
 const sunFlare = images['image_sun_flare']
 const colorTickGameTable = images['image_color_tick_game_table']
@@ -85,6 +86,9 @@ export const PlayerInfo = memo(
     const lottiesViewRef = useRef<FlatList>(null)
     const opponentViewRef = useRef(null)
     const userNameRef = useRef(null)
+    const userCityRef = useRef(null)
+    const userStateRef = useRef(null)
+    const userDeviceRef = useRef(null)
     const userLevelRef = useRef(null)
     const stasticsViewRef = useRef(null)
     const vpipStatRef = useRef(null)
@@ -110,6 +114,24 @@ export const PlayerInfo = memo(
 
     const setUserName = useRef(setUserName => {
       userNameRef.current.setNativeProps({ text: setUserName })
+    }).current
+
+    const setUserCity = useRef(setUserCity => {
+      if (setUserCity) {
+        userCityRef.current.setNativeProps({ text: `${setUserCity}, ` })
+      }
+    }).current
+
+    const setUserState = useRef(setUserState => {
+      if (setUserState) {
+        userStateRef.current.setNativeProps({ text: setUserState })
+      }
+    }).current
+
+    const setUserDevice = useRef(setUserDevice => {
+      if (setUserDevice) {
+        userDeviceRef.current.setNativeProps({ text: `Device: ${setUserDevice}` })
+      }
     }).current
 
     const setIsOpponent = useRef(isOpponent => {
@@ -154,6 +176,9 @@ export const PlayerInfo = memo(
       setIsOpponent,
       setUserLevel,
       setUserName,
+      setUserCity,
+      setUserState,
+      setUserDevice,
       setStasticsLoader,
       setStasticsData,
       setNoStasticsFoundView
@@ -342,8 +367,11 @@ export const PlayerInfo = memo(
                   <TextInput ref={userLevelRef} style={styles.UserGroupText} editable={false} underlineColorAndroid={null}/>
                 </View>
                 <View style={styles.DeviceDetailContainer}>
-                  <Text style={styles.UserDetailText}>New Delhi</Text>
-                  <Text style={styles.DeviceText}>Device: Mobile</Text>
+                  <View style={styles.PlaceInfoContainer}>
+                    <TextInput ref={userCityRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
+                    <TextInput ref={userStateRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
+                  </View>
+                  <TextInput ref={userDeviceRef} style={styles.DeviceText} editable={false} underlineColorAndroid={null}/>
                 </View>
               </View>
             </View>

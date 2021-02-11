@@ -175,8 +175,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Avatar: {
-    width: 80,
     height: 80,
+    width: 80,
+    borderRadius: 150 / 2,
     marginRight: 20,
   } as ImageStyle,
 

@@ -29,6 +29,8 @@ const authInstance = self => ({
   userBalance: 0,
   avatarId: 1,
   userLevel: 'Bronze',
+  totalPlayers: 0,
+  totalTournaments: 0
 })
 
 const authViews = (self) => ({
@@ -161,6 +163,8 @@ const authSessionActions = (self) => ({
               try {
                 const userInfo = yield lobbyConnector.getUserInfo(4, gameAuthToken, 2, 1, gameAuthToken, 1)
                 self.userBalance = userInfo.userBalance
+                self.totalPlayers = userInfo.totalPlayers
+                self.totalTournaments = userInfo.totalTournaments
                 self.rootStore.PokerTables.setData(userInfo)
               } catch (error) {
                 // console.log('Failed to fetch user info request', error)

@@ -1,0 +1,86 @@
+[
+  {
+    "version": "2.0.155+release.hard.force",
+    "changes": [
+      "Feature #1",
+      "Feature #2",
+      "Feature #3"
+    ]
+  },
+  {
+    "version": "2.0.121+staging.hard.force",
+    "changes": [
+      "Feature 1",
+      "Feature 2",
+      "Feature 3"
+    ]
+  },
+  {
+    "version": "2.0.120+staging.hard.force",
+    "changes": []
+  },
+  {
+    "version": "2.0.119+release.hard.force",
+    "changes": [
+      "one",
+      "two",
+      "three"
+    ]
+  },
+  {
+    "version": "2.0.118+staging.soft.force",
+    "changes": [
+      "1",
+      "2",
+      "3",
+      "7",
+      "8",
+      "9"
+    ]
+  },
+  {
+    "version": "2.0.117+staging.soft.force",
+    "changes": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  {
+    "version": "2.0.116+staging.soft.force",
+    "changes": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "version": "2.0.115+staging.soft.force",
+    "changes": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ]
+  },
+  {
+    "version": "2.0.114+release.soft.force",
+    "changes": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ]
+  },
+  {
+    "version": "2.0.113+release.hard",
+    "changes": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
+  }
+]

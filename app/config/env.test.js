@@ -75,5 +75,8 @@ module.exports = {
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 
   UPDATE_APK_URL: 'https://mobile.alphabetabox.com/sources/staging-version-apk.json',
-  UPDATE_IPA_URL: 'https://mobile.alphabetabox.com/sources/staging-version-ipa.json'
+  UPDATE_IPA_URL: 'https://mobile.alphabetabox.com/sources/staging-version-ipa.json',
+
+  // Add cash api
+  WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com'
 }

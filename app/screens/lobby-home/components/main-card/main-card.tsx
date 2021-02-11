@@ -21,7 +21,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
   (props, ref: Ref<{ enable: any; disable: any }>) => {
     const {
       preset = 'cash-games',
-      totalPlayersCount = 0,
+      totalPlayersStats = { },
       onSeatTapped,
       onViewTapped,
       showImage,
@@ -158,7 +158,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                   size={14} />
               )}
               <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
-                Now Playing
+                {totalPlayersStats[preset]?.label ?? 'Now Playing'}
               </Text>
               <Text
                 style={[
@@ -166,7 +166,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                   (!showImage && styles.ContentValueCorrection),
                   { color: customProps.contentTextColor },
                 ]}>
-                {formatDecimal(totalPlayersCount)}
+                {formatDecimal(totalPlayersStats[preset]?.count || 3)}
               </Text>
             </View>
           )}

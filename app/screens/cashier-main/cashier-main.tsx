@@ -14,10 +14,11 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import SummaryIcon from '../cashier-withdraw-funds/assets/summary-icon.svg'
 import { Alert } from './component/alert/alert'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, images, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import { config } from '@config'
 
 const cashGamesBuyInIcon = images['image_cash_games_buy_in_icon']
 const info = images['image_info']
@@ -46,7 +47,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     updateLoadingStatus,
     isLoading
   } = store.CashierStore
-  const authDetails = store.AuthDetails
+  const { isLoggedIn, avatarImage, sessionId } = store.AuthDetails
   const { personalInformation, getProfileDetails, isLoadingProfileDetails } = store.UserStore
   const nextApiWait = useRef(null)
 
@@ -195,10 +196,15 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const onAddCash = () => {
-    if (personalInformation.firstName) {
-      navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })
+    if (Device.isDebug) {
+      if (personalInformation.firstName) {
+        navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })
+      } else {
+        navigation.navigate('CashierAddName')
+      }
     } else {
-      navigation.navigate('CashierAddName')
+      const uri = `${config.WEB_ACCOUNT_URI}/pbuser/buychips?token=${sessionId}&type=app`
+      navigation.navigate('BrowserView', { uri, title: 'Add Cash' })
     }
   }
 
@@ -460,8 +466,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   return (
     <View style={styles.Container}>
       <ScreenHeader
-        showUserAvatar={authDetails.isLoggedIn}
-        avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
+        showUserAvatar={isLoggedIn}
+        avatarImage={avatarImage}
         rightComponent={renderRightHeaderComponent()}
         title={'Cashier'}
       />
