@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
     marginTop: -2 * Device.tableScale,
     height: cardHeight + 4 * Device.tableScale,
     width: cardWidth + 4 * Device.tableScale,
-    backgroundColor: colors.palette.yellow8D,
+    backgroundColor: colors.palette.orange20,
     borderRadius: 7 * Device.tableScale,
   },
 

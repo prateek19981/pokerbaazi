@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HandStrengthInput: {
-    color: colors.palette.yellow8D,
+    color: colors.palette.orange20,
     fontSize: 20 * Device.tableScale,
     textAlign: 'center',
     paddingVertical: 0,
