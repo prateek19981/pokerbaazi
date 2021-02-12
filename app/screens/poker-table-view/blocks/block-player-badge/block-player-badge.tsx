@@ -89,6 +89,12 @@ const labels = [{
   title: 'Muck',
   value: 'muck',
   black: true
+}, {
+  title: 'SB',
+  value: 'SB',
+}, {
+  title: 'BB',
+  value: 'BB',
 }]
 
 const or = (...args) => args.reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null).interpolate({
@@ -242,6 +248,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       raise: new Animated.Value(0),
       allin: new Animated.Value(0),
       check: new Animated.Value(0),
+      SB: new Animated.Value(0),
+      BB: new Animated.Value(0),
       extraTime: new Animated.Value(0),
       disconnectedTime: new Animated.Value(0),
       waitingForBlinds: new Animated.Value(0),
@@ -286,15 +294,15 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     return { statusAnimated, point, visible, statusName: 'none', status, nameRef, balanceRef, containerRef, setName, setBalance, setBorderColor, noteIndicatorRef }
   }), [points])
 
-  const turns = ['call', 'fold', 'raise', 'allin', 'check', 'straddle']
+  const turns = ['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'SB', 'BB']
   const status = (time = 0, seatId, statusName, previous = true) => {
     visibleAction.setValue(1)
 
-    previous && turns.includes(statusName) && metadata.forEach((meta, id) => {
-      if (['call', 'raise', 'check', 'straddle'].includes(meta.statusName)) {
-        status(time, id, 'none', false)
-      }
-    })
+    // previous && turns.includes(statusName) && metadata.forEach((meta, id) => {
+    //   if (['call', 'raise', 'check', 'straddle'].includes(meta.statusName)) {
+    //     status(time, id, 'none', false)
+    //   }
+    // })
 
     const meta = metadata[seatId]
     if (!meta || meta.statusName === statusName) {
@@ -348,21 +356,24 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const cleanStatus = () => {
-    metadata.forEach((meta) => {
+  const cleanStatus = (roundResp) => {
+    for (let i = 0; i < metadata.length; i++) {
+      if (roundResp && (metadata[i].statusName === 'fold' || metadata[i].statusName === 'allin')) {
+        continue
+      }
       turns.forEach(value => {
-        const status = meta.status[value]
+        const status = metadata[i].status[value]
         status && status.setValue(0)
       })
 
-      if (turns.includes(meta.statusName)) {
-        meta.statusName = 'none'
+      if (turns.includes(metadata[i].statusName)) {
+        metadata[i].statusName = 'none'
       }
 
-    })
+    }
   }
 
-  const clean = (time = 0) => {
+  const clean = (time = 0, roundResp = false) => {
 
     if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {
       animationRequests.create('hide', () => {
@@ -375,14 +386,14 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
           easing: Easing.linear,
         })
         cleanAnimated.current.start(() => {
-          cleanStatus()
+          cleanStatus(roundResp)
           cleanAnimated.current = null
           animationRequests.clear('clean')
           onHideAnimationEnd && onHideAnimationEnd()
         })
       })
     } else {
-      cleanStatus()
+      cleanStatus(roundResp)
     }
   }
 

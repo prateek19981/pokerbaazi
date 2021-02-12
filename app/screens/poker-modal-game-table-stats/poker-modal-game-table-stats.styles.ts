@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     width: Device.screenWidth * 0.8,
-    alignSelf: 'flex-end'
+    alignSelf: 'flex-end',
   },
 
   BgContainer: {
@@ -232,13 +232,9 @@ export const styles = StyleSheet.create({
     marginLeft: 40,
   },
   LoaderContainer: {
+    flex: 1,
     justifyContent: 'center',
-    position: 'absolute',
     alignItems: 'center',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
   },
   PlayerStatsContainer: {
     height: 310,

@@ -3,12 +3,12 @@ import { observer } from 'mobx-react-lite'
 import { View } from 'react-native'
 import moment from 'moment'
 
-import { styles } from './my-ticket-details.styles'
+import { styles } from './drawer-my-ticket-details.styles'
 import { LoadProgress, ScreenHeader } from '@components'
 import { List } from './components/list/list'
 import { useStores } from '@models'
 
-interface MyTicketsDetailsProps {
+interface DrawerMyTicketsDetailsProps {
   route?: {
     params?: {
       tournamentName: string,
@@ -19,9 +19,9 @@ interface MyTicketsDetailsProps {
   }
 }
 
-const ScreenID = 'MyTicketsDetails'
+const ScreenID = 'DrawerMyTicketsDetails'
 
-export const MyTicketsDetails: React.FunctionComponent<MyTicketsDetailsProps> = observer((props) => {
+export const DrawerMyTicketsDetails: React.FunctionComponent<DrawerMyTicketsDetailsProps> = observer((props) => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR

@@ -1,0 +1,106 @@
+import * as React from "react"
+import { memo, useEffect, useCallback, useState } from 'react'
+import { View, Text, TouchableOpacity, InteractionManager, ScrollView } from 'react-native'
+import { observer } from "mobx-react-lite"
+import { useNavigation } from '@react-navigation/native'
+
+import { LoadProgress, ScreenHeader, useToaster } from '@components'
+import { styles } from './drawer-kyc-details-modal.styles'
+
+import { useStores } from '@models'
+import { colors, Icon } from '@theme'
+
+const ScreenID = 'KYCDetailsModal'
+
+export interface DrawerKycDetailsModalProps {
+}
+
+/**
+ * Describe your component here
+ */
+export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModalProps> = observer((props) => {
+  // Pull in one of our MST stores
+  // const { someStore, anotherStore } = useStores()
+  // OR
+  const rootStore = useStores()
+  // Pull in navigation via hook
+  const navigation = useNavigation()
+
+  const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
+
+  const {
+    personalInformation,
+    panCard,
+    account,
+    addressProof,
+    getProfileDetails,
+  } = rootStore.UserStore
+  /**
+   * Will show messages for given key thrown by API call
+   * */
+  useToaster(ScreenID, rootStore.UserStore)
+
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      (async () => {
+        setIsLoadingProfileDetails(true)
+        await getProfileDetails(ScreenID, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
+        setIsLoadingProfileDetails(false)
+      })()
+    })
+    return () => {
+      task.cancel()
+    }
+  }, [])
+
+  const getLeftComponent = useCallback(() => (
+    <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.goBack()}>
+      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
+    </TouchableOpacity>
+  ), [])
+
+  return (
+    <View style={styles.Container}>
+      <ScreenHeader title={'Your KYC Details'} leftComponent={getLeftComponent()} />
+      {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+        : <ScrollView contentContainerStyle={styles.Fields}>
+          <Field label={'Full Name'}
+            value={personalInformation.firstName && `${personalInformation.firstName !== 'none' ? personalInformation.firstName : ''} ${personalInformation.lastName !== 'none' ? personalInformation.lastName : ''}`} />
+          <Field label={'Address'}
+            value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
+          <Field label={'Pin Code'}
+            value={addressProof.address.pinCode} />
+          <Field label={'City'}
+            value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
+          <Field label={'State'}
+            value={addressProof.address.state} />
+          <Field label={'PAN Card'}
+            value={panCard.panNumber} />
+          <Field label={'Account Number'}
+            value={account.accountNumber} />
+          <Field label={'IFSC'}
+            value={account.ifscCode} />
+          <Field label={'Bank Name'}
+            value={account.bankName} />
+        </ScrollView>}
+    </View>
+  )
+})
+
+interface FieldProps {
+  label: string,
+  value: string,
+}
+
+const Field = memo((props: FieldProps) => {
+  const {
+    label = '',
+    value = ''
+  } = props
+  return (
+    <View style={styles.PersonalInfoContainers}>
+      <Text style={styles.Label}>{label}</Text>
+      <Text numberOfLines={1} style={styles.InfoText}>{value}</Text>
+    </View>
+  )
+})

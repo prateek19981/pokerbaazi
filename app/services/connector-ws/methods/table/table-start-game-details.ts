@@ -322,6 +322,29 @@ function processStartGame(this: TableConnector, response: any) {
   showUserCards.timestamp = null
   hideState.timestamp = null
 
+  if (gameState.userSeats.length === 2) {
+    const time = Date.now()
+    const sb = dealSeatId
+    const findBB = gameState.userSeats.find(user => user.seatId !== sb)
+    const bb = findBB.seatId
+    this.fireAnimationEvent('table-player-badge-status', { seatId: sb, status: 'SB', timestamp: time })
+    this.fireAnimationEvent('table-player-badge-status', { seatId: bb, status: 'BB', timestamp: time })
+  } else if (gameState.userSeats.length > 2) {
+    const time = Date.now()
+    const seatArr = gameState.userSeats.map(user => user.seatId).sort()
+    const dealerSeatIndex = seatArr.findIndex(i => i === dealSeatId)
+    let index = dealerSeatIndex
+    const nextSeat = () => {
+      index = index < seatArr.length - 1 ? index + 1 : 0
+      return seatArr[index]
+    }
+    const sb = nextSeat()
+    const bb = nextSeat()
+    this.fireAnimationEvent('table-player-badge-status', { seatId: sb, status: 'SB', timestamp: time })
+    this.fireAnimationEvent('table-player-badge-status', { seatId: bb, status: 'BB', timestamp: time })
+
+  }
+
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
   this.fireDataEvent('table-start-game', gameState)

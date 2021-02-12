@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import { ScreenHeader } from '@components'
-import { styles } from './my-tickets.styles'
+import { styles } from './drawer-my-tickets.styles'
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { TabCurrentTickets } from './components/tab-current-tickets/tab-current-tickets'
@@ -13,10 +13,10 @@ import { Tabs } from './components/tabs/tabs'
 
 const Tab = createMaterialTopTabNavigator()
 
-export interface MyTicketsProps {
+export interface DrawerMyTicketsProps {
 }
 
-export const MyTickets: React.FunctionComponent<MyTicketsProps> = props => {
+export const DrawerMyTickets: React.FunctionComponent<DrawerMyTicketsProps> = props => {
   const width = Device.screenWidth
 
   return (

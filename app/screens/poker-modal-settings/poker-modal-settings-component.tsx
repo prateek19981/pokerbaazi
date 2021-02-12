@@ -155,17 +155,16 @@ export const PokerModalSettingsComponent = memo(
       return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
     }
 
+    const onModalHide = useRef(async () => {
+      await saveModalSettings()
+      store.PokerTables.setShowTableSettings(false)
+    }).current
+
     return (
       <SwipeModal
         ref={settingsRef}
-        onBackdropPress={async () => {
-          await saveModalSettings()
-          store.PokerTables.setShowTableSettings(false)
-        }}
-        onModalHide={async () => {
-          await saveModalSettings()
-          store.PokerTables.setShowTableSettings(false)
-        }}
+        onBackdropPress={onModalHide}
+        onModalHide={onModalHide}
         showHeader={false}
         onModalOpening={handleTableSetting}
         animationOffset={-300}

@@ -103,12 +103,16 @@ export const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModal
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
+  const onModalHide = useRef(() => {
+    store.PokerTables.setShowHandHistory(false)
+  }).current
+
   return (
     <SwipeModal
       ref={swipeModalRef}
-      onBackdropPress={() => store.PokerTables.setShowHandHistory(false)}
+      onBackdropPress={onModalHide}
       horizontal={true}
-      onModalHide={() => store.PokerTables.setShowHandHistory(false)}
+      onModalHide={onModalHide}
       animationOffset={-100}
       slideDirection={'left'}
       showHeader={false}
