@@ -137,4 +137,6 @@ export const styles = StyleSheet.create({
   Call: { backgroundColor: colors.palette.green4C },
   Check: { backgroundColor: colors.palette.green4C },
   Straddle: { backgroundColor: colors.palette.blueC9 },
+  SB: { backgroundColor: colors.palette.blue },
+  BB: { backgroundColor: colors.palette.blue }
 })
