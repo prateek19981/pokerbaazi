@@ -254,4 +254,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  CenteredRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  InfoIcon: {
+    marginLeft: 6,
+  } as ViewStyle,
+
 })

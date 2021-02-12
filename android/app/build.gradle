@@ -83,7 +83,7 @@ project.ext.react = [
     bundleInStaging: true,
     bundleInRelease: true,
     devDisabledInDebug: false,
-    devDisabledInStaging: true,
+    devDisabledInStaging: false,
     devDisabledInRelease: true,
 ]
 
@@ -180,7 +180,7 @@ android {
             debuggable true
             signingConfig signingConfigs.debug
             applicationIdSuffix "pokerbaaziqa"
-            resValue "string", "app_name", "PokerBaazi Debug"
+            resValue "string", "app_name", "PokerBaazi"
             buildConfigField 'String', 'BUILD_TYPE', '"debug"'
         }
         staging {
@@ -194,7 +194,7 @@ android {
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
             applicationIdSuffix "pokerbaaziqa"
-            resValue "string", "app_name", "PokerBaazi Staging"
+            resValue "string", "app_name", "PokerBaazi"
             buildConfigField 'String', 'BUILD_TYPE', '"staging"'
         }
         release {
@@ -206,7 +206,7 @@ android {
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
             applicationIdSuffix "pokerbaazi"
-            resValue "string", "app_name", "PokerBaazi Release"
+            resValue "string", "app_name", "PokerBaazi"
             buildConfigField 'String', 'BUILD_TYPE', '"release"'
         }
     }
