@@ -1,3 +1,35 @@
+diff --git a/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js b/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js
+index b9d757e..82191aa 100644
+--- a/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js
++++ b/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js
+@@ -86,11 +86,22 @@ class AnimatedValue extends AnimatedWithChildren {
+   }
+
+   __detach() {
+-    if (this.__isNative) {
+-      NativeAnimatedAPI.getValue(this.__getNativeTag(), value => {
+-        this._value = value;
+-      });
+-    }
++
++    // IMPORTANT!
++    // This code was introduced in ReactNative 0.64-rc? and is trying
++    // to keep Animated.Value in-sync with the native part value after
++    // detaching. This operation is asynchronous and takes at least
++    // 170ms, which is a problem given single game table has over
++    // 1200 animated values. Commenting this out, ASSUMING OTHER LIBS
++    // WILL NOT BREAK. Breaking is only possible when Animated.Value
++    // will be reattached and it's value is expected to persist.
++
++    // if (this.__isNative) {
++    //   NativeAnimatedAPI.getValue(this.__getNativeTag(), value => {
++    //     this._value = value;
++    //   });
++    // }
++
+     this.stopAnimation();
+     super.__detach();
+   }
 diff --git a/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec b/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec
 index cacafb8..80f3b37 100644
 --- a/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec
