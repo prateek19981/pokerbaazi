@@ -33,7 +33,7 @@ const dropDownData = [
   {
     title: 'My Tickets',
     IconName: 'my-tickets',
-    navigateTo: 'MyTickets'
+    navigateTo: 'DrawerMyTickets'
   },
   {
     title: 'Registered Tourneys',
