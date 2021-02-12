@@ -9,21 +9,19 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+import isEmpty from 'lodash/isEmpty'
 
 import { styles } from './cashier-verify-account.styles'
 import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, useToaster } from '@components'
 import { colors, Icon } from '@theme'
-
-import MobileLogo from './components/account/assets/mobile-logo.svg'
-import Envelope from './components/account/assets/envelope-logo.svg'
-import Facebook from './components/account/assets/facebook-logo.svg'
-import Google from './components/account/assets/google-logo.svg'
-
-import { observer } from 'mobx-react-lite'
 import { validate } from '@utils'
-import isEmpty from 'lodash/isEmpty'
+
+import MobileLogo from './assets/mobile-logo.svg'
+import Envelope from './assets/envelope-logo.svg'
+
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
 
 const emailConstraints = {
   email: {
@@ -90,7 +88,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
 
   }, [])
 
-  const onChangeText = (text) => {
+  const onChangeTextHandler = (text) => {
     setEmail(text)
     setErrorMsgForEmail('')
   }
@@ -112,11 +110,11 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
     }
   }
 
-  const navigationHandler = () => {
+  const onNavigationHandler = () => {
     navigation.navigate('DrawerKyc')
   }
 
-  const onOTPSubmit = async (otp) => {
+  const onOtpSubmitHandler = async (otp) => {
     // API Call
     setIsLoading(true)
     otp && await postKycVerifyEmailOtp(ScreenID, otp)
@@ -154,33 +152,6 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
               </View>
               <Text style={styles.VerifyEmailVerificationText}>Verify your email address</Text>
             </View>
-            {/* <View style={styles.LoginButtonContainer}> */}
-            {/*  <CardView disabled style={styles.FBCardViewContainer}> */}
-            {/*    <TouchableOpacity */}
-            {/*      activeOpacity={0.6} */}
-            {/*      style={styles.GoogleButtonContainer} */}
-            {/*      onPress={() => { */}
-            {/*      }} */}
-            {/*    > */}
-            {/*      <Facebook/> */}
-            {/*      <Text style={styles.FacebookText}>Facebook</Text> */}
-            {/*    </TouchableOpacity> */}
-            {/*  </CardView> */}
-            {/*  <CardView disabled style={styles.GoogleCardViewContainer}> */}
-            {/*    <TouchableOpacity */}
-            {/*      activeOpacity={0.6} */}
-            {/*      style={styles.GoogleButtonContainer} */}
-            {/*      onPress={() => { */}
-            {/*      }} */}
-            {/*    > */}
-            {/*      <Google/> */}
-            {/*      <Text style={styles.GoogleText}>Google</Text> */}
-            {/*    </TouchableOpacity> */}
-            {/*  </CardView> */}
-            {/* </View> */}
-            {/* <View> */}
-            {/*  <Text style={styles.OptionDivider}>or</Text> */}
-            {/* </View> */}
             <View style={styles.EmailInputWrapper}>
               <View style={styles.EmailInputInputWrapper}>
                 <BetterInput
@@ -191,7 +162,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                   descriptiveText="No spam, we promise!"
                   isError={errorMsgForEmail}
                   errorText={errorMsgForEmail}
-                  onChangeText={onChangeText}
+                  onChangeText={onChangeTextHandler}
                   autoFocus
                   onSubmitEditing={() => Keyboard.dismiss()}
                 />
@@ -223,7 +194,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
               raised={true}
               buttonStyle={styles.ChangeButton}
               titleStyle={styles.ChangeButtonText}
-              onPress={navigationHandler}
+              onPress={onNavigationHandler}
               containerStyle={styles.ButtonRadius}
             />
             <Text style={styles.NoteContainer}><Text style={styles.NoteText}>Note: </Text>To change your email address details, kindly contact us at support@pokerbaazi.com</Text>
@@ -233,7 +204,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
           enabled={isDialogOpen}
           phoneNo={String(personalInformation.mobile)}
           email={email}
-          onOTPSubmit={(value) => onOTPSubmit(value)}
+          onOTPSubmit={onOtpSubmitHandler}
           onResend={onResendHandler}
           onClose={() => setIsDialogOpen(false)}
           isIncorrectOtp={otpError}

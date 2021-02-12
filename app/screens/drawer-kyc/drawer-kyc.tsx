@@ -4,25 +4,23 @@ import { observer } from "mobx-react-lite"
 import { useNavigation } from '@react-navigation/native'
 import { useCallback, useEffect, useState } from 'react'
 import { Button } from 'react-native-elements'
-import { WebView } from 'react-native-webview';
 
 import { LoadProgress, ScreenHeader, useToaster } from '@components'
 import { styles } from './drawer-kyc.styles'
+import { colors } from '@theme'
 
 import PendingNextStep from './assets/pending-next-step.svg'
 import Pending from './assets/pending.svg'
 import DoneWhiteCheck from './assets/done-white-check.svg'
 
 import { useStores } from '@models'
-import { URL } from '../static-screen-urls'
-import { colors } from '@theme'
 
 const ScreenID = 'KYC'
 
 const StatusIcon = [
-  <PendingNextStep key={1}/>,
-  <Pending key={2}/>,
-  <DoneWhiteCheck key={3}/>
+  <PendingNextStep key={'PendingNextStep'}/>,
+  <Pending key={'Pending'}/>,
+  <DoneWhiteCheck key={'DoneWhiteCheck'}/>
 ]
 
 const StatusIconColor = [
@@ -35,7 +33,7 @@ const StatusIconSubText = [
   '(verified)'
 ]
 
-const KycStatusList = [{
+const InitialKycStatusList = [{
   StatusIcon: StatusIcon[0],
   StatusIconColor: false,
   StatusText: 'Address',
@@ -68,11 +66,11 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
   // Pull in navigation via hook
   const navigation = useNavigation()
 
-  const { getKycUrl, getKycRemainingSteps, kycRemainingStep = 4, kycStatus, kycUrl, removeOldUrl } = rootStore.UserStore
+  const { getKycUrl, getKycRemainingSteps, kycRemainingStep, kycStatus, kycUrl, resetUrl } = rootStore.UserStore
 
   const [isInitiatingKyc, SetIsInitiatingKyc] = useState(false)
   const [isLoadingKycDetails, setIsLoadingKycDetails] = useState(true)
-  const [kycList, setKycList] = useState(KycStatusList)
+  const [kycStatusList, setKycStatusList] = useState(InitialKycStatusList)
 
   /**
    * Will show messages for given key thrown by API call
@@ -92,7 +90,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     }
   }, [])
 
-  const onNavigationHandler = (newNavState) => {
+  const onNavigationStateChangeHandler = (newNavState) => {
     if (newNavState.url.includes('/user/kyc/return')) {
       navigation.goBack()
       getKycRemainingSteps(ScreenID)
@@ -113,60 +111,57 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
       navigation.navigate('BrowserView', {
         uri: kycUrl,
         title: 'Your KYC',
-        onNavigationStateChange: onNavigationHandler,
+        onNavigationStateChange: onNavigationStateChangeHandler,
         // injectedJavaScript: runFirst
       })
     }
     return () => {
-      removeOldUrl()
+      resetUrl()
     }
   }, [kycUrl])
 
-  const iconHandler = (iconList, iconType1, iconType2, iconType3, iconSubTextColor1, iconSubTextColor2, iconSubTextColor3) => {
-    for (let item = 0; item < iconList.length; item++) {
+  const iconStatusHandler = ({ copyList, icon1, icon2, icon3, subTextColorIcon1, subTextColorIcon2, subTextColorIcon3 }) => {
+    for (let item = 0; item < copyList.length; item++) {
       if (item === 0) {
-        iconList[item].StatusIcon = StatusIcon[iconType1]
-        iconList[item].StatusIconColor = iconSubTextColor1
-        iconList[item].StatusSubText = iconSubTextColor1
+        copyList[item].StatusIcon = StatusIcon[icon1]
+        copyList[item].StatusIconColor = subTextColorIcon1
+        copyList[item].StatusSubText = subTextColorIcon1
       } else if (item === 1) {
-        iconList[item].StatusIcon = StatusIcon[iconType2]
-        iconList[item].StatusIconColor = iconSubTextColor2
-        iconList[item].StatusSubText = iconSubTextColor2
+        copyList[item].StatusIcon = StatusIcon[icon2]
+        copyList[item].StatusIconColor = subTextColorIcon2
+        copyList[item].StatusSubText = subTextColorIcon2
       } else {
-        iconList[item].StatusIcon = StatusIcon[iconType3]
-        iconList[item].StatusIconColor = iconSubTextColor3
-        iconList[item].StatusSubText = iconSubTextColor3
+        copyList[item].StatusIcon = StatusIcon[icon3]
+        copyList[item].StatusIconColor = subTextColorIcon3
+        copyList[item].StatusSubText = subTextColorIcon3
       }
     }
-    return iconList
+    return copyList
   }
 
   useEffect(() => {
-    if (kycStatus) {
-      const copyList = [...kycList]
-      let newList
+    if (kycStatus && kycRemainingStep >= 0 && kycRemainingStep < 3) {
+      const copyList = [...kycStatusList]
+      let updatedList
       switch (kycRemainingStep) {
-        case 3:
-          newList = iconHandler(copyList, 0, 1, 1, false, false, false)
-          break
         case 2:
-          newList = iconHandler(copyList, 2, 0, 1, true, false, false)
+          updatedList = iconStatusHandler({ copyList, icon1: 2, icon2: 0, icon3: 1, subTextColorIcon1: true, subTextColorIcon2: false, subTextColorIcon3: false })
           break
         case 1:
-          newList = iconHandler(copyList, 2, 2, 0, true, true, false)
+          updatedList = iconStatusHandler({ copyList, icon1: 2, icon2: 2, icon3: 0, subTextColorIcon1: true, subTextColorIcon2: true, subTextColorIcon3: false })
           break
         case 0:
-          newList = iconHandler(copyList, 2, 2, 2, true, true, true)
+          updatedList = iconStatusHandler({ copyList, icon1: 2, icon2: 2, icon3: 2, subTextColorIcon1: true, subTextColorIcon2: true, subTextColorIcon3: true })
           break
         default:
-          newList = iconHandler(copyList, 0, 1, 1, false, false, false)
+          updatedList = iconStatusHandler({ copyList, icon1: 0, icon2: 1, icon3: 1, subTextColorIcon1: false, subTextColorIcon2: false, subTextColorIcon3: false })
       }
-      setKycList(newList)
+      setKycStatusList(updatedList)
     }
   }, [kycRemainingStep])
 
-  const navigationHandler = async () => {
-    if (kycRemainingStep !== 0) {
+  const onNavigationHandler = async () => {
+    if (kycRemainingStep) {
       SetIsInitiatingKyc(true)
       await getKycUrl(ScreenID)
       SetIsInitiatingKyc(false)
@@ -185,7 +180,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         <Text style={styles.KycStatusText}>YOUR CURRENT KYC STATUS !</Text>
         <View style={styles.TopIconContainer}>
           {
-            kycList.map((item, index) => <React.Fragment key={item.StatusText}><View style={styles.IconContainer}>
+            kycStatusList.map((item, index) => <React.Fragment key={item.StatusText}><View style={styles.IconContainer}>
               <View style={[styles.Icon, { borderColor: item.StatusIconColor ? colors.palette.green65 : colors.palette.white }]}>{item.StatusIcon}</View>
               <Text style={styles.IconText}>{item.StatusText}</Text>
               <Text style={styles.IconSubText}>{item.StatusSubText ? '(verified)' : '(pending)'}</Text>
@@ -195,13 +190,13 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         </View>
         <View style={styles.ChangeButtonContainer}>
           <Button
-            title= {kycRemainingStep !== 0 ? "START YOUR KYC NOW" : 'VIEW YOUR KYC DETAILS'}
+            title= {kycRemainingStep ? "START YOUR KYC NOW" : 'VIEW YOUR KYC DETAILS'}
             type="solid"
             raised={true}
             disabled={isInitiatingKyc}
-            buttonStyle={[styles.ChangeButton, { backgroundColor: kycRemainingStep !== 0 ? colors.palette.green22 : colors.palette.blue04 }]}
+            buttonStyle={[styles.ChangeButton, { backgroundColor: kycRemainingStep ? colors.palette.green22 : colors.palette.blue04 }]}
             titleStyle={styles.ChangeButtonText}
-            onPress={navigationHandler}
+            onPress={onNavigationHandler}
             containerStyle={styles.ButtonRadius}
             loading={isInitiatingKyc}
           />

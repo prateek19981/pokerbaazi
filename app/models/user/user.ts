@@ -172,7 +172,7 @@ const UserStore = types
       }
     })
 
-    const removeOldUrl = () => {
+    const resetUrl = () => {
       self.kycUrl = ''
     }
 
@@ -277,7 +277,7 @@ const UserStore = types
       removeRequest,
       resetData,
       setOtpError,
-      removeOldUrl
+      resetUrl
     }
   })
 
