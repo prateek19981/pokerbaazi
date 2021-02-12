@@ -15,7 +15,9 @@
       <stop offset="1" stop-color="#fff6e1"/>
     </radialGradient>
     <radialGradient id="c" cx="-1.909" cy="0.723" r="2.922" gradientTransform="matrix(1, 0, 0, 1, 0, 0)"
-                    xlink:href="#b"/>
+                    xlink:href="#b">
+      <stop offset="0" stop-color="#f4e9c3"/>
+    </radialGradient>
     <linearGradient id="d" x1="0.5" y1="-0.008" x2="0.5" y2="1.123">
       <stop offset="0" stop-color="#76818b"/>
       <stop offset="1" stop-color="#7f8a96"/>
@@ -37,8 +39,12 @@
       <stop offset="0.848" stop-color="#f2fdff"/>
       <stop offset="1" stop-color="#f4feff"/>
     </linearGradient>
-    <linearGradient id="h" y1="0.588" y2="1.588" xlink:href="#g"/>
-    <linearGradient id="i" y1="-21" y2="-20" xlink:href="#g"/>
+    <linearGradient id="h" y1="0.588" y2="1.588" xlink:href="#g">
+      <stop offset="0" stop-color="#ecf9fd"/>
+    </linearGradient>
+    <linearGradient id="i" y1="-21" y2="-20" xlink:href="#g">
+      <stop offset="0" stop-color="#ecf9fd"/>
+    </linearGradient>
   </defs>
   <g class="b" transform="translate(-32 -203)">
     <g transform="translate(32 202.809)">

@@ -44,7 +44,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       style={styles.Container}
       edges={Device.isIOS ? ['top', 'right', 'bottom', 'left'] : ['top', 'right', 'left']}
     >
-      <TouchableOpacity style={styles.UserInfoContainer} onPress={() => onPressNavigateToScreen('MyInfo')}>
+      <TouchableOpacity style={styles.UserInfoContainer} onPress={() => onPressNavigateToScreen('DrawerMyInfo')}>
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage}/>
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
@@ -61,7 +61,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       <Divider style={styles.Divider}/>
 
       <ScrollView {...props}>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen('MyInfo')} style={styles.Button}><Icon name={'lobby-drawer-my-profile'} size={20}/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen('DrawerMyInfo')} style={styles.Button}><Icon name={'lobby-drawer-my-profile'} size={20}/><Text
           style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => { navigation.dispatch(DrawerActions.closeDrawer()); navigation.dispatch(jumpToCashier) }} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
           style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
@@ -73,7 +73,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           style={styles.MenuItemText}>My Career</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen('CashierTransactions')} style={styles.Button}><Icon name={'lobby-drawer-my-transactions'} size={20}/><Text
           style={styles.MenuItemText}>My Transactions</Text></TouchableOpacity>
-        <TouchableOpacity onPress={() => onPressNavigateToScreen('MyTickets')} style={styles.Button}><Icon name={'lobby-drawer-my-tickets'} size={20}/><Text
+        <TouchableOpacity onPress={() => onPressNavigateToScreen('DrawerMyTickets')} style={styles.Button}><Icon name={'lobby-drawer-my-tickets'} size={20}/><Text
           style={styles.MenuItemText}>My Tickets</Text></TouchableOpacity>
         <TouchableOpacity onPress={() => onPressNavigateToScreen('TournamentLeaderboard')} style={styles.Button}><Icon name={'lobby-drawer-leaderboard'} size={20}/><Text
           style={styles.MenuItemText}>Leaderboards</Text></TouchableOpacity>

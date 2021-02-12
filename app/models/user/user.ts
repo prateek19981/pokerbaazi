@@ -69,11 +69,14 @@ const UserStore = types
       ifscCode: '',
       docUpdatedDate: '',
     },
+    kycUrl: '',
+    kycStatus: true,
     kycRemainingStep: 0,
     supportedDocuments: [],
     isLoadingProfileDetails: true,
     isLoadingKYCDetails: false,
     isUpdatingProfileDetails: false,
+    otpError: false,
   }))
   .actions((self) => {
 
@@ -139,11 +142,69 @@ const UserStore = types
         self.kycRemainingStep = data.msg
       } catch (error) {
         self.isLoadingKYCDetails = false
+        self.kycStatus = false
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
           error: 'accountApi.getKycRemainingStepsFailed',
         })
+      }
+    })
+
+    /**
+     *  fetches user personal info along with other profile screen data
+     */
+    const getKycUrl = flow(function* (screenId: string) {
+      try {
+        self.isLoadingProfileDetails = true
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        const data = yield Api.getKycUrl()
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
+        self.isLoadingProfileDetails = false
+        self.kycUrl = data.msg.response.data[0].url
+      } catch (error) {
+        self.isLoadingProfileDetails = false
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.getKycUrlFailed',
+        })
+      }
+    })
+
+    const removeOldUrl = () => {
+      self.kycUrl = ''
+    }
+
+    // to set otp error state
+    const setOtpError = (status = false): void => {
+      self.otpError = status
+    }
+
+    /** account-api-invokes call for withdraw money */
+    const postKycVerifyEmailOtp = flow(function* (screenId: string, otp) {
+      const payload = {
+        'otp': otp,
+      }
+      setOtpError(false)
+      try {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        const result = yield Api.postKycVerifyEmailOtp(payload)
+        yield getProfileDetails(screenId, ['personal_info'])
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        const { msg } = result
+        const { response } = msg
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successEmailVerified' })
+      } catch (err) {
+        if (err.code === 422006) {
+          setOtpError(true)
+        } else {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.emailVerificationFailed'
+          })
+        }
       }
     })
 
@@ -209,10 +270,14 @@ const UserStore = types
     return {
       getProfileDetails,
       getKycRemainingSteps,
+      getKycUrl,
       updateProfileDetails,
+      postKycVerifyEmailOtp,
       clearRequests,
       removeRequest,
-      resetData
+      resetData,
+      setOtpError,
+      removeOldUrl
     }
   })
 

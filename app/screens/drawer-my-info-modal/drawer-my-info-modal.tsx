@@ -4,7 +4,7 @@ import { View, Text, TouchableOpacity, ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { styles } from './my-info-modal.styles'
+import { styles } from './drawer-my-info-modal.styles'
 import { CardView, IconAvatar, icons, LoadProgress, ScreenHeader, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 
@@ -12,7 +12,7 @@ import { useStores } from '@models'
 
 const ScreenID = 'MyProfileModal'
 
-export interface MyInfoModalProps {
+export interface DrawerMyInfoModalProps {
   /**
    * Component prps
    */
@@ -21,7 +21,7 @@ export interface MyInfoModalProps {
 /**
  * Describe your component here
  */
-export const MyInfoModal: React.FunctionComponent<MyInfoModalProps> = observer(() => {
+export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR

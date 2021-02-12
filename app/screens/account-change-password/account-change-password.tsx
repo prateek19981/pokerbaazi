@@ -179,7 +179,7 @@ export const AccountChangePassword: React.FunctionComponent<AccountChangePasswor
 
   useEffect(() => {
     if (ispasswordUpdated) {
-      ispasswordUpdated && navigation.navigate('MyInfo')
+      ispasswordUpdated && navigation.navigate('DrawerMyInfo')
       setIsPasswordUpdated(false)
     }
   }, [ispasswordUpdated])

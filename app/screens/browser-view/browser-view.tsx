@@ -18,7 +18,8 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     body,
     title,
     showHeader = true,
-    onNavigationStateChange = () => {}
+    onNavigationStateChange = () => {},
+    injectedJavaScript = ''
   } = route.params || {}
 
   return uri ? (
@@ -35,6 +36,8 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         domStorageEnabled={true}
         startInLoadingState={true}
         onNavigationStateChange={onNavigationStateChange}
+        injectedJavaScript={injectedJavaScript}
+        onMessage={(event) => {}}
       />
     </View>
   ) : null

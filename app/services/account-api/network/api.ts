@@ -61,6 +61,8 @@ import { GetWinnersUser } from '../api-invokes/get-winner-user'
 import { MyCareerStats } from '../api-invokes/get-my-career-stats'
 import { GameLogin } from '../api-invokes/game-login'
 import { GameLogout } from '../api-invokes/game-logout'
+import { GetKycUrl } from '../api-invokes/get-kyc-url'
+import { PostKycVerifyEmailOtp } from '../api-invokes/post-kyc-verfiy-email-otp'
 
 /**
  * Manages all requests to the API.
@@ -224,10 +226,24 @@ export class Api {
   }
 
   /**
+   * Get kyc url using axios
+   */
+  static async getKycUrl() {
+    return new GetKycUrl().invoke()
+  }
+
+  /**
    * Post user details using axios
    */
   static async postProfileDetails(payload) {
     return new PostProfileDetails().invoke(payload)
+  }
+
+  /**
+   * Post user details using axios
+   */
+  static async postKycVerifyEmailOtp(payload) {
+    return new PostKycVerifyEmailOtp().invoke(payload)
   }
 
   /**
