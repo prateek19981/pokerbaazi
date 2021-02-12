@@ -1,5 +1,4 @@
 import React, { useRef, useCallback, useEffect } from 'react'
-import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-native-screens/native-stack'
 import { Storybook } from '../../storybook'
 import { useStores } from '@models'
 import { Device } from '@utils'
@@ -7,6 +6,8 @@ import { Text } from 'react-native'
 import { StatusBar, IconFooter, ScreenBlocker } from '@components'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
+import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+// import { createStackNavigator as createNativeStackNavigator } from '@react-navigation/stack'
 import * as styles from './app-navigator.styles'
 
 import {
