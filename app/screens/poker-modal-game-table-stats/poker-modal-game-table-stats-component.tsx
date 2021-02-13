@@ -222,7 +222,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
                                 getPercent(flopSeenOnBB, flopSeen),
                                 getPercent(flopSeenOther, flopSeen),
                               ]}
-                              gaugeText={flopSeen || '-'}
+                              gaugeText={flopSeen ?? '-'}
                               segmentColors={[colors.palette.green8B, colors.palette.orange43, colors.palette.red4E]}
                               gaugeTextStyle={styles.GaugeText}
                             />
@@ -232,7 +232,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
                               radius={35}
                               strokeWidth={5}
                               segmentPercents={[getPercent(showDown, totalDown), getPercent(noShowDown, totalDown)]}
-                              gaugeText={totalDown || '-'}
+                              gaugeText={totalDown ?? '-'}
                               segmentColors={[colors.palette.green8B, colors.palette.orange43]}
                               gaugeTextStyle={styles.GaugeText}
                             />
@@ -243,30 +243,30 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
                           <View style={styles.FlopSeenInfoContainer}>
                             <View style={styles.SB}>
                               <View style={styles.ContentSB}/>
-                              <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnSB || '-'}</Text>
+                              <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnSB ?? '-'}</Text>
                             </View>
                             <View style={styles.SB}>
                               <View style={styles.ContentBB}/>
-                              <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnBB || '-'}</Text>
+                              <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnBB ?? '-'}</Text>
                             </View>
                             <View style={styles.SB}>
                               <View style={styles.ContentOthers}/>
-                              <Text style={styles.PieChartDiscriptionText}>Others : {flopSeenOther || '-'}</Text>
+                              <Text style={styles.PieChartDiscriptionText}>Others : {flopSeenOther ?? '-'}</Text>
                             </View>
                           </View>
                           <View style={styles.HandsWonInfoContainer}>
                             <View style={styles.SB}>
                               <View style={styles.ContentSB}/>
-                              <Text style={styles.PieChartDiscriptionText}>Showdown : {showDown || '-'}</Text>
+                              <Text style={styles.PieChartDiscriptionText}>Showdown : {showDown ?? '-'}</Text>
                             </View>
                             <View style={styles.SB}>
                               <View style={styles.ContentBB}/>
-                              <Text style={styles.PieChartDiscriptionText}>No Showdown : {noShowDown || '-'}</Text>
+                              <Text style={styles.PieChartDiscriptionText}>No Showdown : {noShowDown ?? '-'}</Text>
                             </View>
                           </View>
                         </View>
                         <View style={styles.HandsPlayed}>
-                          <Text style={styles.HandsPlayedText}>Hands Played : {numberOfPlayedHands || '-'}</Text>
+                          <Text style={styles.HandsPlayedText}>Hands Played : {numberOfPlayedHands ?? '-'}</Text>
                         </View>
                       </View></>) : <Text style={styles.NoDataText}>No session data available...</Text>
               }

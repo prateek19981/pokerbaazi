@@ -280,6 +280,14 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         } else {
           noteIndicatorRef.current && noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
         }
+      } else {
+        // Clearing out left-over border due to disconnection
+        containerRef.current && containerRef.current.setNativeProps({
+          borderColor: colors.palette.grey70,
+          borderWidth: 0.5 * Device.tableScale
+        })
+        noteIndicatorRef.current && noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
+
       }
     }
 
@@ -403,6 +411,11 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       const update = () => {
         meta.nameRef.current && meta.nameRef.current.setNativeProps('')
         meta.balanceRef.current && meta.balanceRef.current.setNativeProps('0')
+        meta.containerRef.current && meta.containerRef.current.setNativeProps({
+          borderColor: colors.palette.grey70,
+          borderWidth: 0.5 * Device.tableScale
+        })
+        meta.noteIndicatorRef.current && meta.noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
       }
       if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
         onHideAnimationStart && onHideAnimationStart()
@@ -456,7 +469,19 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const init = (time = 0, userList = [], userNotes = []) => {
+  const init = (time = 0, userList = [], userNotes = [], clear = false) => {
+    if (clear) {
+      const prevSeatArr = metadata.map((m, i) => ({
+        visible: Number.parseFloat(JSON.stringify(m.visible)),
+        seatId: i,
+      })).filter(m => m.visible !== 0)
+      const currentSeatArr = userList.map(user => user.seatId)
+      const difference = prevSeatArr.filter(x => !currentSeatArr.includes(x.seatId))
+      difference.forEach(user => {
+        hide(time, user.seatId)
+      })
+    }
+
     userList.forEach(user => {
       const meta = metadata[user.seatId]
       if (meta) {
