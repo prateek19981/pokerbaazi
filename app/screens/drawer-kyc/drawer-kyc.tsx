@@ -107,9 +107,9 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
   // })`
 
   useEffect(() => {
-    if (kycUrl) {
+    if (kycUrl.url) {
       navigation.navigate('BrowserView', {
-        uri: kycUrl,
+        uri: kycUrl.url,
         title: 'Your KYC',
         onNavigationStateChange: onNavigationStateChangeHandler,
         // injectedJavaScript: runFirst
@@ -118,7 +118,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     return () => {
       resetUrl()
     }
-  }, [kycUrl])
+  }, [kycUrl.url])
 
   const iconStatusHandler = ({ copyList, icon1, icon2, icon3, subTextColorIcon1, subTextColorIcon2, subTextColorIcon3 }) => {
     for (let item = 0; item < copyList.length; item++) {
@@ -140,7 +140,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
   }
 
   useEffect(() => {
-    if (kycStatus && kycRemainingStep >= 0 && kycRemainingStep < 3) {
+    if (kycStatus) {
       const copyList = [...kycStatusList]
       let updatedList
       switch (kycRemainingStep) {
