@@ -292,6 +292,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
 
     const setName = (name?: string) => {
+      name = (name && name.length > 11) ? `${name.split('').splice(0, 8).join('')}...` : name
       nameRef.current && nameRef.current.setNativeProps({ text: `${name || ''}` })
     }
 
