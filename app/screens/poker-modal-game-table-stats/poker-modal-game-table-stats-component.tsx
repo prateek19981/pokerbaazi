@@ -57,11 +57,17 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
   } = userStats || { }
 
   const gameStatsModalRef = useRef(null)
-  const loaderContainerRef = useRef<View>(null)
-  const loaderRef = useRef<View>(null)
-  const contentRef = useRef<View>(null)
+  const gameloaderContainerRef = useRef<View>(null)
+  const gameloaderRef = useRef<View>(null)
+  const gameContentRef = useRef<View>(null)
+  const sessionloaderContainerRef = useRef<View>(null)
+  const sessionloaderRef = useRef<View>(null)
+  const sessionContentRef = useRef<View>(null)
 
-  const toggleLoader = useRef((show: boolean) => {
+  const toggleLoader = useRef((loaderType: string, show: boolean) => {
+    const loaderContainerRef = loaderType === 'game' ? gameloaderContainerRef : sessionloaderContainerRef
+    const loaderRef = loaderType === 'game' ? gameloaderRef : sessionloaderRef
+    const contentRef = loaderType === 'game' ? gameContentRef : sessionContentRef
     if (show) {
       loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex' })
       loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
@@ -75,7 +81,8 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
 
   const hide = useRef(() => {
     gameStatsModalRef.current.hide()
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+    gameloaderRef.current && gameloaderRef.current.setNativeProps({ animating: false })
+    sessionloaderRef.current && sessionloaderRef.current.setNativeProps({ animating: false })
   }).current
 
   useImperativeHandle(ref, () => ({
@@ -120,12 +127,17 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
     )
   }
   const totalDown = showDown + noShowDown
+
+  const onModalHide = useRef(() => {
+    store.PokerTables.setShowGameStats(false)
+  }).current
+
   return (
     <SwipeModal
       ref={gameStatsModalRef}
       tag={'PokerModalGameTableStats'}
-      onBackdropPress={() => { store.PokerTables.setShowGameStats(false) }}
-      onModalHide={() => { store.PokerTables.setShowGameStats(false) }}
+      onBackdropPress={onModalHide}
+      onModalHide={onModalHide}
       showHeader={false}
       horizontal={true}
       slideDirection={'right'}
@@ -135,10 +147,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
       animatedContainerStyle={styles.Container}
     >
       <View style={styles.BgContainer}>
-        <View ref={loaderContainerRef} style={[styles.Container, styles.LoaderContainer]}>
-          <ActivityIndicator ref={loaderRef} size="large"/>
-        </View>
-        <View ref={contentRef} style={styles.StatsContainer}>
+        <View style={styles.StatsContainer}>
           <View style={styles.GameResultContainer}>
             <View style={styles.HeaderContainer}>
               <CustomImage style={styles.TopButtonIcon} source={stats} />
@@ -159,19 +168,24 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
                   <Text style={styles.ListHeaderTextRight}>Winnings</Text>
                 </View>
               </View>
-              <FlatList
-                style={styles.FlatList}
-                data={profitLossData}
-                renderItem={renderListItem}
-                keyExtractor={item => item.username}
-                getItemLayout={getItemLayout}
-                ListEmptyComponent={() => (
-                  <Text style={styles.EmptyGameResultLabel}> No statistics available</Text>
-                )}
-                ItemSeparatorComponent={() => {
-                  return <View style={styles.FlatListSeparator} />
-                }}
-              />
+              <View ref={gameloaderContainerRef} style={styles.LoaderContainer}>
+                <ActivityIndicator ref={gameloaderRef} size="large"/>
+              </View>
+              <View ref={gameContentRef} style={styles.StatsContainer}>
+                <FlatList
+                  style={styles.FlatList}
+                  data={profitLossData}
+                  renderItem={renderListItem}
+                  keyExtractor={item => item.username}
+                  getItemLayout={getItemLayout}
+                  ListEmptyComponent={() => (
+                    <Text style={styles.EmptyGameResultLabel}> No statistics available</Text>
+                  )}
+                  ItemSeparatorComponent={() => {
+                    return <View style={styles.FlatListSeparator} />
+                  }}
+                />
+              </View>
             </View>
           </View>
           <View>
@@ -188,67 +202,73 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
                 </View>
               </View>
             </View>
+
             <View style={styles.PlayerStatsContainer}>
               {
                 isSeated
-                  ? (<>
-                    <View style={styles.Session}>
-                      <View style={styles.SVG}>
-                        <PieChart
-                          radius={35}
-                          strokeWidth={5}
-                          segmentPercents={[
-                            getPercent(flopSeenOnSB, flopSeen),
-                            getPercent(flopSeenOnBB, flopSeen),
-                            getPercent(flopSeenOther, flopSeen),
-                          ]}
-                          gaugeText={flopSeen || '-'}
-                          segmentColors={[colors.palette.green8B, colors.palette.orange43, colors.palette.red4E]}
-                          gaugeTextStyle={styles.GaugeText}
-                        />
+                  ? (
+                    <>
+                      <View ref={sessionloaderContainerRef} style={styles.LoaderContainer}>
+                        <ActivityIndicator ref={sessionloaderRef} size="large"/>
                       </View>
-                      <View style={styles.SVG}>
-                        <PieChart
-                          radius={35}
-                          strokeWidth={5}
-                          segmentPercents={[getPercent(showDown, totalDown), getPercent(noShowDown, totalDown)]}
-                          gaugeText={totalDown || '-'}
-                          segmentColors={[colors.palette.green8B, colors.palette.orange43]}
-                          gaugeTextStyle={styles.GaugeText}
-                        />
-                      </View>
-                    </View>
+                      <View ref={sessionContentRef}>
+                        <View style={styles.Session}>
+                          <View style={styles.SVG}>
+                            <PieChart
+                              radius={35}
+                              strokeWidth={5}
+                              segmentPercents={[
+                                getPercent(flopSeenOnSB, flopSeen),
+                                getPercent(flopSeenOnBB, flopSeen),
+                                getPercent(flopSeenOther, flopSeen),
+                              ]}
+                              gaugeText={flopSeen ?? '-'}
+                              segmentColors={[colors.palette.green8B, colors.palette.orange43, colors.palette.red4E]}
+                              gaugeTextStyle={styles.GaugeText}
+                            />
+                          </View>
+                          <View style={styles.SVG}>
+                            <PieChart
+                              radius={35}
+                              strokeWidth={5}
+                              segmentPercents={[getPercent(showDown, totalDown), getPercent(noShowDown, totalDown)]}
+                              gaugeText={totalDown ?? '-'}
+                              segmentColors={[colors.palette.green8B, colors.palette.orange43]}
+                              gaugeTextStyle={styles.GaugeText}
+                            />
+                          </View>
+                        </View>
 
-                    <View style={styles.CheckBox}>
-                      <View style={styles.FlopSeenInfoContainer}>
-                        <View style={styles.SB}>
-                          <View style={styles.ContentSB}/>
-                          <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnSB || '-'}</Text>
+                        <View style={styles.CheckBox}>
+                          <View style={styles.FlopSeenInfoContainer}>
+                            <View style={styles.SB}>
+                              <View style={styles.ContentSB}/>
+                              <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnSB ?? '-'}</Text>
+                            </View>
+                            <View style={styles.SB}>
+                              <View style={styles.ContentBB}/>
+                              <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnBB ?? '-'}</Text>
+                            </View>
+                            <View style={styles.SB}>
+                              <View style={styles.ContentOthers}/>
+                              <Text style={styles.PieChartDiscriptionText}>Others : {flopSeenOther ?? '-'}</Text>
+                            </View>
+                          </View>
+                          <View style={styles.HandsWonInfoContainer}>
+                            <View style={styles.SB}>
+                              <View style={styles.ContentSB}/>
+                              <Text style={styles.PieChartDiscriptionText}>Showdown : {showDown ?? '-'}</Text>
+                            </View>
+                            <View style={styles.SB}>
+                              <View style={styles.ContentBB}/>
+                              <Text style={styles.PieChartDiscriptionText}>No Showdown : {noShowDown ?? '-'}</Text>
+                            </View>
+                          </View>
                         </View>
-                        <View style={styles.SB}>
-                          <View style={styles.ContentBB}/>
-                          <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnBB || '-'}</Text>
+                        <View style={styles.HandsPlayed}>
+                          <Text style={styles.HandsPlayedText}>Hands Played : {numberOfPlayedHands ?? '-'}</Text>
                         </View>
-                        <View style={styles.SB}>
-                          <View style={styles.ContentOthers}/>
-                          <Text style={styles.PieChartDiscriptionText}>Others : {flopSeenOther || '-'}</Text>
-                        </View>
-                      </View>
-                      <View style={styles.HandsWonInfoContainer}>
-                        <View style={styles.SB}>
-                          <View style={styles.ContentSB}/>
-                          <Text style={styles.PieChartDiscriptionText}>Showdown : {showDown || '-'}</Text>
-                        </View>
-                        <View style={styles.SB}>
-                          <View style={styles.ContentBB}/>
-                          <Text style={styles.PieChartDiscriptionText}>No Showdown : {noShowDown || '-'}</Text>
-                        </View>
-                      </View>
-                    </View>
-                    <View style={styles.HandsPlayed}>
-                      <Text style={styles.HandsPlayedText}>Hands Played : {numberOfPlayedHands || '-'}</Text>
-                    </View>
-                  </>) : <Text style={styles.NoDataText}>No session data available...</Text>
+                      </View></>) : <Text style={styles.NoDataText}>No session data available...</Text>
               }
             </View>
           </View>

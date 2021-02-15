@@ -343,35 +343,6 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    const init = (time, userList = []) => {
-      userList.forEach(user => {
-        const meta = metadata[user.seatId]
-        if (meta) {
-          status(time, user.seatId, user.state)
-          meta.visible.setValue(1)
-          meta.setAvatar(user.avatarId)
-        }
-      })
-
-      if (isNumber(time) && time < duration.PLAYER_IMAGE_INIT) {
-        onInitAnimationStart && onInitAnimationStart()
-        time > 0 && visibleAll.setValue(time / duration.PLAYER_IMAGE_INIT)
-        animationRequests.create('init', () => {
-          Animated.timing(visibleAll, {
-            toValue: 1,
-            duration: duration.PLAYER_IMAGE_INIT - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(() => {
-            animationRequests.clear('init')
-            onInitAnimationEnd && onInitAnimationEnd()
-          })
-        })
-      } else {
-        visibleAll.setValue(1)
-      }
-    }
-
     const show = (time, user) => {
       const meta = metadata[user.seatId]
       if (meta) {
@@ -420,6 +391,47 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         } else {
           meta.visible.setValue(0)
         }
+      }
+    }
+
+    const init = (time, userList = [], clear = false) => {
+      if (clear) {
+        const prevSeatArr = metadata.map((m, i) => ({
+          visible: Number.parseFloat(JSON.stringify(m.visible)),
+          seatId: i,
+        })).filter(m => m.visible !== 0)
+        const currentSeatArr = userList.map(user => user.seatId)
+        const difference = prevSeatArr.filter(x => !currentSeatArr.includes(x.seatId))
+        difference.forEach(user => {
+          hide(time, user.seatId)
+        })
+      }
+
+      userList.forEach(user => {
+        const meta = metadata[user.seatId]
+        if (meta) {
+          status(time, user.seatId, user.state)
+          meta.visible.setValue(1)
+          meta.setAvatar(user.avatarId)
+        }
+      })
+
+      if (isNumber(time) && time < duration.PLAYER_IMAGE_INIT) {
+        onInitAnimationStart && onInitAnimationStart()
+        time > 0 && visibleAll.setValue(time / duration.PLAYER_IMAGE_INIT)
+        animationRequests.create('init', () => {
+          Animated.timing(visibleAll, {
+            toValue: 1,
+            duration: duration.PLAYER_IMAGE_INIT - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(() => {
+            animationRequests.clear('init')
+            onInitAnimationEnd && onInitAnimationEnd()
+          })
+        })
+      } else {
+        visibleAll.setValue(1)
       }
     }
 

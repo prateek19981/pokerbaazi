@@ -25,7 +25,7 @@ import InactiveMaleIcon from './assets/inactive-male-icon.svg'
 import InactiveFemaleIcon from './assets/inactive-female-icon.svg'
 import InactiveLgbtIcon from './assets/lgbt.svg'
 import EditAvataorIcon from './assets/edit-avatar-icon.svg'
-import { styles } from './my-info.styles'
+import { styles } from './drawer-my-info.styles'
 import { URL } from '../static-screen-urls'
 
 const GENDERS = [
@@ -52,9 +52,9 @@ const GENDERS = [
 const ScreenID = 'MyProfile'
 const arrow = <Icon size={16} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
-export interface MyInfoProps {}
+export interface DrawerMyInfoProps {}
 
-export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
+export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
@@ -70,7 +70,11 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
     personalInformation,
     addressProof,
     getProfileDetails,
-    updateProfileDetails
+    updateProfileDetails,
+    getKycRemainingSteps,
+    kycRemainingStep,
+    isLoadingKYCDetails,
+    kycStatus
   } = rootStore.UserStore
   const { getPasswordStatus, resetData: changePasswordData, passwordStatus } = rootStore.ChangePasswordStore
 
@@ -86,6 +90,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
         setIsLoadingProfileDetails(true)
         await getPasswordStatus(ScreenID)
         await getProfileDetails(ScreenID, ['personal_info', 'address_proof'])
+        await getKycRemainingSteps(ScreenID)
         setIsLoadingProfileDetails(false)
       })()
     })
@@ -99,6 +104,14 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
     setIsUpdatingProfileDetails(true)
     await updateProfileDetails(ScreenID, { gender: value })
     setIsUpdatingProfileDetails(false)
+  }
+
+  const navigationHandler = () => {
+    if (personalInformation.emailVerified !== 1) {
+      navigation.navigate('CashierVerifyAccount')
+    } else {
+      navigation.navigate('DrawerKyc')
+    }
   }
 
   return (
@@ -117,7 +130,7 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
           <Text style={styles.HeadingText}>Personal Information</Text>
           <CardView style={[styles.Form, { paddingBottom: 23 }]}>
             <View style={styles.AvatarWrapper}>
-              <TouchableOpacity onPress={() => navigation.navigate('MyInfoModal')}>
+              <TouchableOpacity onPress={() => navigation.navigate('DrawerMyInfoModal')}>
                 <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
                 <EditAvataorIcon style={styles.AvatarIcon}/>
               </TouchableOpacity>
@@ -166,20 +179,20 @@ export const MyInfo: React.FunctionComponent<MyInfoProps> = observer(() => {
           </CardView>
           <Text style={[styles.HeadingText, styles.TopMargin]}>Address Information</Text>
           <CardView style={[styles.Form, { height: 231 }]}>
-            { (addressProof.address.addressFirst === '' || addressProof.address.addressFirst === 'none' || addressProof.address.addressFirst === null || !addressProof.address.addressFirst) ? (<><View style={styles.VerifyKyc}>
-              <View style={styles.Note}>
-                <Text style={[styles.ContactText, { color: colors.palette.grey9E, fontFamily: fonts.regular, fontSize: 12 }]}>To fill your address information, </Text>
-                <TouchableOpacity onPress={() => { navigation.navigate('CashierVerifyAccount', { 'tab': 'AddressProof' }) }}><Text style={[styles.ContactText, { fontSize: 12 }]}>complete your KYC</Text></TouchableOpacity></View>
-              <TouchableOpacity style={styles.CompleteNowContainer} onPress={() => { navigation.navigate('CashierVerifyAccount', { 'tab': 'AddressProof' }) }}><Text style={styles.CompleteNow}>COMPLETE KYC NOW</Text></TouchableOpacity>
-            </View></>)
-              : (<View style={styles.AddressBlock}><Field lowSpace={true}
-                label={'Address'}
-                value={`${addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
-              <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
-              <Field lowSpace={true}
-                label={'City'}
-                value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
-              <Field lowSpace={true} label={'State'} value={addressProof.address.state} /></View>)
+            { kycRemainingStep === 0 ? (<View style={styles.AddressBlock}><Field lowSpace={true}
+              label={'Address'}
+              value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
+            <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
+            <Field lowSpace={true}
+              label={'City'}
+              value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
+            <Field lowSpace={true} label={'State'} value={addressProof.address.state} /></View>)
+              : (<><View style={styles.VerifyKyc}>
+                <View style={styles.Note}>
+                  <Text style={[styles.ContactText, { color: colors.palette.grey9E, fontFamily: fonts.regular, fontSize: 12 }]}>To fill your address information, </Text>
+                  <TouchableOpacity onPress={navigationHandler}><Text style={[styles.ContactText, { fontSize: 12 }]}>complete your KYC</Text></TouchableOpacity></View>
+                <TouchableOpacity style={styles.CompleteNowContainer} onPress={navigationHandler}><Text style={styles.CompleteNow}>COMPLETE KYC NOW</Text></TouchableOpacity>
+              </View></>)
             }
           </CardView>
           <Text style={styles.NoteText}>

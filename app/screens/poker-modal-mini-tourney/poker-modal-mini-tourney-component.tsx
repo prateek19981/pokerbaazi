@@ -59,12 +59,16 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
     toggleLoader
   }))
 
+  const onModalHide = useRef(() => {
+    store.PokerTables.setShowMiniTourneyLobby(false)
+  }).current
+
   return (
     <SwipeModal
       ref = {pokerMiniTourneyModalRef}
       tag={'PokerTourneyLobby'}
-      onBackdropPress={() => store.PokerTables.setShowMiniTourneyLobby(false)}
-      onModalHide={() => store.PokerTables.setShowMiniTourneyLobby(false)}
+      onBackdropPress={onModalHide}
+      onModalHide={onModalHide}
       showHeader={false}
       horizontal={true}
       slideDirection={'right'}

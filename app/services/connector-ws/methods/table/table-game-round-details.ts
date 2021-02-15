@@ -115,6 +115,7 @@ function processRoundDetails(this: TableConnector, response: any) {
   this.fireDataEvent('table-reveal-cards', gameState)
 
   // Animation events
+  this.fireAnimationEvent('table-round-response', true)
   this.fireAnimationEvent('table-open-cards-open', openCardsInfo)
 
   if (showHandStrength) {

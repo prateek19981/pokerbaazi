@@ -23,7 +23,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   const { getNotifications, notifications, isLoading, showDialog, clearNotifications, markNotificationRead, totalRecords } = rootStore.UserNotificationsStore
   const [isMarked, setIsMarked] = useState(false)
   const [isRefreshing, setIsRefreshing] = useState(false)
-  const [initalLoader, setInitalLoader] = useState(false)
+  const [initalLoader, setInitalLoader] = useState(true)
   const ref = useRef({ offset: 0 }).current
   const [isScrollLoading, setIsScrollLoading] = useState(false)
 

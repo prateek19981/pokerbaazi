@@ -43,12 +43,13 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     avoidKeyboard,
     tag,
     visibleInitially = false,
-    keyboardVerticalOffset = 0
+    keyboardVerticalOffset = 0,
   } = props
   const horizontal = slideDirection === 'left' || slideDirection === 'right'
   const isReversed = slideDirection === 'left' || slideDirection === 'top'
   const isSlide = inOutAnimation === 'slide'
   const isSpring = inOutAnimation === 'spring'
+  const isSameReference = onModalHide === onBackdropPress
 
   const SubContainer = avoidKeyboard ? KeyboardAvoidingView : View
 
@@ -56,6 +57,7 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
   const maxGestureAnimationValue = maxGestureValue < 0 ? 0 : isReversed ? -maxGestureValue : maxGestureValue
 
   const _isVisible = useRef<boolean>(false)
+  const backdropPressed = useRef<boolean>(false)
   const containerRef = useRef<View>(null)
   const gestureX = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const gestureY = useRef(new Animated.Value(maxGestureAnimationValue)).current
@@ -178,7 +180,10 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
       requestAnimationFrame(() => {
         if (inOutAnimation === 'none') {
           animatedValue.setValue(0)
-          onModalHide && onModalHide()
+          if (!isSameReference) {
+            onModalHide && onModalHide()
+          }
+          backdropPressed.current = false
           containerRef.current && containerRef.current.setNativeProps({ opacity: 0, pointerEvents: 'none' })
         } else {
           let toValue
@@ -200,7 +205,10 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
             useNativeDriver: true,
           }).start(() => {
             // animatedValue.setValue(0)
-            onModalHide && onModalHide()
+            if (!isSameReference || !backdropPressed.current) {
+              onModalHide && onModalHide()
+            }
+            backdropPressed.current = false
             containerRef.current && containerRef.current.setNativeProps({ opacity: 0, pointerEvents: 'none' })
           })
         }
@@ -257,9 +265,14 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
 
+  const handleOnBackdropPress = useRef(() => {
+    backdropPressed.current = true
+    onBackdropPress()
+  }).current
+
   return (
     <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && { opacity: 1 }]} pointerEvents={'none'}>
-      <TouchableWithoutFeedback onPress={onBackdropPress || null}>
+      <TouchableWithoutFeedback onPress={(onBackdropPress && handleOnBackdropPress) || null}>
         <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>
 

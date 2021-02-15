@@ -49,7 +49,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     const theme = store.PokerTables.pokerTableSettings.currentTheme
 
     const time = params.timestamp ? Date.now() - params.timestamp : null
-
     // QUEUED EVENTS FROM THE MODEL:
     // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
 
@@ -92,8 +91,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         })
       }
 
-      blocks.playerBadge.current && blocks.playerBadge.current.init(null, seats, gameState.state.userNotes)
-      blocks.playerImage.current && blocks.playerImage.current.init(null, seats)
+      blocks.playerBadge.current && blocks.playerBadge.current.init(null, seats, gameState.state.userNotes, true)
+      blocks.playerImage.current && blocks.playerImage.current.init(null, seats, true)
       blocks.openCards.current && blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
       blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
       blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(totalPotAmount)
@@ -292,6 +291,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-deal-cards-open-cards') {
       if (flipCardResp.length !== params.userCards.length) {
+        blocks.playerBadge.current.clean(time)
         flipCardResp = [...params.userCards]
         play('flipCard').then(() => {})
         blocks.dealCards.current && blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType, theme.backCardType)
@@ -309,6 +309,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-deal-cards-dim-cards') {
       blocks.dealCards.current && blocks.dealCards.current.dimCards(time, params.seatId)
+    }
+
+    else if (event === 'table-round-response') {
+      blocks.playerBadge.current.clean(time, params)
+
     }
 
     else if (event === 'table-open-cards-open') {

@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 

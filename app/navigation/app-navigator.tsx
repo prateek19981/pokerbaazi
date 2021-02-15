@@ -1,5 +1,4 @@
 import React, { useRef, useCallback, useEffect } from 'react'
-import { createNativeStackNavigator, NativeStackNavigationOptions } from 'react-native-screens/native-stack'
 import { Storybook } from '../../storybook'
 import { useStores } from '@models'
 import { Device } from '@utils'
@@ -7,6 +6,8 @@ import { Text } from 'react-native'
 import { StatusBar, IconFooter, ScreenBlocker } from '@components'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
+import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+// import { createStackNavigator as createNativeStackNavigator } from '@react-navigation/stack'
 import * as styles from './app-navigator.styles'
 
 import {
@@ -20,6 +21,10 @@ import {
   CashierTransactions,
   CashierTransferFunds,
   CashierVerifyAccount,
+  DrawerKyc,
+  DrawerKycDetailsModal,
+  DrawerMyInfo,
+  DrawerMyInfoModal,
   CashierWithdrawFunds,
   CashierBalanceDetails,
   CahierPaymentStatus,
@@ -58,26 +63,24 @@ import {
   LobbyDrawer,
   LobbyRewardsStub,
   LobbyWinners,
+  LobbyMore,
   LobbyMoreStub,
   LockedAmountDetail,
   ResponsibleGaming,
-  MyInfo,
   TournamentLeaderboard,
   AccountChangePassword,
   AccountSecurityScreen,
-  MyTickets,
-  MyTicketsDetails,
+  DrawerMyTickets,
+  DrawerMyTicketsDetails,
   HomeNotifications,
   DrawerHandHistory,
   DrawerHandHistorySession,
   DrawerHandHistoryItemModal,
-  DrawerMyCareer
+  DrawerMyCareer,
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
 import { createCustomTopTabNavigator } from './custom-top-tab-navigator'
-import { LobbyMore } from '../screens/lobby-more/lobby-more'
-import { MyInfoModal } from '../screens/drawer-my-info/components/my-info-modal/my-info-modal'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -188,6 +191,8 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierTransactions" component={CashierTransactions} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierTransferFunds" component={CashierTransferFunds} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierVerifyAccount" component={CashierVerifyAccount} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerKyc" component={DrawerKyc} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerKycDetailsModal" component={DrawerKycDetailsModal} options={styles.baseModalConfig} />
         <LobbyStack.Screen name="CashierWithdrawFunds" component={CashierWithdrawFunds} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierAddCard" component={CashierAddCard} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierAddCashMethod" component={CashierAddCashMethod} options={styles.mainScreenConfig}/>
@@ -195,10 +200,10 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="TournamentLeaderboard" component={TournamentLeaderboard}/>
         <LobbyStack.Screen name="LeaderboardUserModal" component={LeaderboardUserModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="LobbyWinnersModal" component={LobbyWinnersModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name="MyInfo" component={MyInfo} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name="MyInfoModal" component={MyInfoModal} options={styles.baseModalConfig} />
-        <LobbyStack.Screen name="MyTickets" component={MyTickets} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name="MyTicketsDetails" component={MyTicketsDetails} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerMyInfo" component={DrawerMyInfo} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerMyInfoModal" component={DrawerMyInfoModal} options={styles.baseModalConfig} />
+        <LobbyStack.Screen name="DrawerMyTickets" component={DrawerMyTickets} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerMyTicketsDetails" component={DrawerMyTicketsDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="AccountSecurityScreen" component={AccountSecurityScreen} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="AccountChangePassword" component={AccountChangePassword} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="LockedAmountDetail" component={LockedAmountDetail} options={styles.mainScreenConfig}/>

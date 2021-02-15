@@ -11,7 +11,7 @@ PODS:
     - React
   - CocoaAsyncSocket (7.6.5)
   - CocoaLibEvent (1.0.0)
-  - CodePush (6.4.0):
+  - CodePush (7.0.0):
     - Base64 (~> 1.1)
     - JWT (~> 3.0.0-beta.12)
     - React-Core
@@ -936,7 +936,7 @@ SPEC CHECKSUMS:
   BVLinearGradient: e3aad03778a456d77928f594a649e96995f1c872
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   CocoaLibEvent: 2fab71b8bd46dd33ddb959f7928ec5909f838e3f
-  CodePush: 5a26b230d14bc2c6a84514e3bad9321065247fb0
+  CodePush: cc2e048ced009c11ca79983c4c38781bf7a2da2c
   DoubleConversion: cf9b38bf0b2d048436d9a82ad2abe1404f11e7de
   EXBlur: 5b173a287131ac8184b2f368307dfd23d6729caa
   EXConstants: 5874c3bf65601ce96049412e6e5f43d198c1cdaf
