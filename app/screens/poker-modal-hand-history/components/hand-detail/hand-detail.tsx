@@ -57,7 +57,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
   let { roundDetails = {}, communityCards = [] } = props.handHistoryRef.current?.[handIndex] || { }
 
   roundDetails = Object.entries(roundDetails)
-  const noRecordAvailable = useRef(null)
+  const noRecordAvailable = useRef<Text>(null)
   const updateHandIndex = useRef((index) => { setHandIndex(index) }).current
 
   const setNoRecordAvailable = (bool) => { noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' }) }
@@ -65,57 +65,49 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
   useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
   return (
-    <ScrollView style={styles.ScrollView}>
-      <View style={styles.Container}>
-        <View ref={noRecordAvailable} style={[styles.Center, { display: 'none' }]}>
-          <Text style={styles.NoHandText}>
+    <ScrollView style={styles.ScrollView} contentContainerStyle={{ justifyContent: 'center' }}>
+      <View ref={noRecordAvailable} style={styles.Center}>
+        <Text style={styles.NoHandText}>
             No details available
-          </Text>
-        </View>
-        {roundDetails.map(([roundName, roundInfo], index) => {
-          if (!roundInfo || roundInfo.length === 0) return null
-          return (
-            <View key={roundName} style={styles.ItemContainer}>
-              <View style={styles.ItemHeader}>
-                <View style={styles.HeaderItemEventContainer}>
-                  <Text style={styles.ItemHeaderText} >{RoundNameText[roundName]}</Text>
-                </View>
-                <View style={styles.ItemHeaderCardContainer}>
-                  {communityCards.map((card, index) => {
-                    card = FrontCardCount[roundName] > index ? card : 'CB'
-                    return <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
-                  })}
-                </View>
-              </View>
-              <View style={styles.ItemInfoContainer}>
-                {roundInfo.map((infoRow, indexRow) => {
-                  const { backgroundColor } = getActionColorTheme(infoRow.userAction)
-                  return (
-                    <View key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
-                      <View style={styles.InfoRowLeftBox}>
-                        <View style={styles.EventTextContainer}>
-                          <Text style={styles.EventText}>{infoRow.userPosition}</Text>
-                        </View>
-                      </View>
-                      <View style={styles.InfoRowRightBox}>
-                        <View style={styles.PlayerEventInfo} >
-                          <View style={styles.PlayerNameConatiner}>
-                            <Text numberOfLines={1} style={styles.ItemText} >{infoRow.username}</Text>
-                          </View>
-                          <View style={[styles.ActionTextContainer, { backgroundColor }]}>
-                            <Text style={styles.EventText}>{playerActionText(infoRow.userAction)}</Text>
-                          </View>
-                        </View>
-                        <Text style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`}</Text>
-                      </View>
-                    </View>
-                  )
+        </Text>
+      </View>
+      {roundDetails.map(([roundName, roundInfo], index) => {
+        if (!roundInfo || roundInfo.length === 0) return null
+        return (
+          <View key={roundName}>
+            <View style={styles.ItemHeader}>
+              <Text style={styles.ItemHeaderText} >{RoundNameText[roundName]}</Text>
+
+              <View style={styles.ItemHeaderCardContainer}>
+                {communityCards.map((card, index) => {
+                  card = FrontCardCount[roundName] > index ? card : 'CB'
+                  return <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, [3, 4].includes(index) && styles.LastCardsMargin]}/>
                 })}
               </View>
             </View>
-          )
-        })}
-      </View>
+            {roundInfo.map((infoRow, indexRow) => {
+              const { backgroundColor } = getActionColorTheme(infoRow.userAction)
+              return (
+                <View key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
+                  <Text style={styles.EventText}>{infoRow.userPosition}</Text>
+
+                  <View style={styles.InfoRowRightBox}>
+                    <View style={styles.PlayerEventInfo} >
+                      <Text numberOfLines={1} style={styles.ItemText} >{infoRow.username}</Text>
+
+                      <Text style={[styles.EventText, { backgroundColor }]}>{playerActionText(infoRow.userAction)}</Text>
+
+                    </View>
+                    <Text style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`}</Text>
+                  </View>
+                </View>
+              )
+            })}
+
+          </View>
+        )
+      })}
+
     </ScrollView>
   )
 }))

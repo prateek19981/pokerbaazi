@@ -76,6 +76,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       outputRange: [start, 1],
       extrapolate: 'clamp',
     })
+
     const moveEnd = move.interpolate({
       inputRange: [0, 0.9, 1],
       outputRange: [0, 0, 1],
@@ -85,7 +86,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
     const isVisible = Animated.multiply(seat.visible, visibleToggle)
     const notCurrentUser = Animated.subtract(1, seat.isCurrentUser)
 
-    const translateY = Animated.add(Animated.multiply(move, position.y), 0) // Why to add 0 here ??
+    const translateY = Animated.multiply(move, position.y)
     const scale = Animated.subtract(
       isOpen.interpolate({
         inputRange: [0, 0.5, 1],

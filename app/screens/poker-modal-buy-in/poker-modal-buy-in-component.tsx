@@ -7,7 +7,6 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import { Button } from 'react-native-elements'
 import { RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-buy-in.styles'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -22,7 +21,7 @@ import { CustomImage, CustomImageRef } from '../../components/custom-image/custo
 const chips = images['image_chips']
 const checkboxIcon = images['image_checkbox_icon']
 
-const items = [{ name: 'Auto Top-up', isActive: false, }, { name: 'Auto Re-buy', isActive: false, }]
+const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', isActive: false }]
 
 export const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
@@ -39,7 +38,7 @@ export const PokerModalBuyInComponent = memo(
       itemsList: items,
     }).current
 
-    const loaderContainerRef = useRef<View>(null)
+    // const loaderContainerRef = useRef<View>(null)
     const loaderRef = useRef<View>(null)
     const circularProgressRef = useRef<AnimatedCircularProgress>(null)
     const errorTrueRef = useRef<View>(null)
@@ -79,17 +78,17 @@ export const PokerModalBuyInComponent = memo(
 
     const setReserveSeatMessage = useRef(msg => {
       buyInData.reserveSeatActionMessage = `${msg}`
-      reserveSeatMsgRef.current.setNativeProps({ text: `Message: ${msg}` })
+      reserveSeatMsgRef.current.setNativeProps({ text: `${msg}` })
     }).current
 
     const setIsLoading = useRef(loading => {
       if (loading) {
-        loaderContainerRef.current.setNativeProps({ display: 'flex' })
+        // loaderRef.current.setNativeProps({ display: 'flex' })
         loaderRef.current.setNativeProps({ animating: true })
         errorFalseRef.current.setNativeProps({ display: 'none' })
         errorTrueRef.current.setNativeProps({ display: 'none' })
       } else {
-        loaderContainerRef.current.setNativeProps({ display: 'none' })
+        // loaderRef.current.setNativeProps({ display: 'none' })
         loaderRef.current.setNativeProps({ animating: false })
         if (buyInData.reserveTimer) {
           errorFalseRef.current.setNativeProps({ display: 'flex' })
@@ -219,14 +218,13 @@ export const PokerModalBuyInComponent = memo(
         onModalHide={closeModal}
         showHeader={false}
         animationOffset={-500}
-        containerStyle={{ justifyContent: 'flex-end' }}
+        containerStyle={styles.Modal}
         avoidKeyboard={true}
         keyboardVerticalOffset={-140}
       >
         <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => { Keyboard.dismiss() }}>
-          <View ref={loaderContainerRef} style={[styles.Container, styles.LoaderContainer]}>
-            <ActivityIndicator ref={loaderRef} size="large" />
-          </View>
+          <ActivityIndicator ref={loaderRef} style={styles.LoaderContainer} color={colors.palette.grey99} size={'large'} animating={false} />
+
           <View ref={errorFalseRef}>
             <View style={styles.Header}>
               <View style={styles.Nodge} />
@@ -245,28 +243,27 @@ export const PokerModalBuyInComponent = memo(
                     <Text style={styles.Balance}>Balance : </Text>
                     <TextInput
                       ref={balanceTextRef}
-                      style={[styles.Balance, styles.fs17]}
+                      style={[styles.Balance, styles.FS17]}
                       editable={false}
                       pointerEvents={'none'}
                       underlineColorAndroid={null}
                     />
                   </View>
-                  <View style={styles.AddCashContainer}>
-                    <TouchableOpacity
-                      activeOpacity={0.3}
-                      style={styles.AddCashButton}
-                      onPress={() => {
-                        resetTimer()
-                        navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
-                      }}
-                    >
-                      <Text style={styles.SmallText}>ADD CASH</Text>
-                    </TouchableOpacity>
-                  </View>
+                  <TouchableOpacity
+                    activeOpacity={0.6}
+                    style={styles.AddCashButton}
+                    onPress={() => {
+                      resetTimer()
+                      navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
+                    }}
+                  >
+                    <Text style={styles.SmallText}>ADD CASH</Text>
+                  </TouchableOpacity>
+
                 </View>
                 <View style={{ height: 40 }}>
                   <AnimatedCircularProgress
-                    ref = {circularProgressRef}
+                    ref={circularProgressRef}
                     rotation={0}
                     size={40}
                     width={2}
@@ -278,78 +275,72 @@ export const PokerModalBuyInComponent = memo(
                   <TextInput
                     ref={countDownRef}
                     style={styles.ProgressNumber}
-                    pointerEvents={'none'}
+                    textAlignVertical={'center'}
                     editable={false}
                     underlineColorAndroid={null}
                   />
                 </View>
               </View>
-              <View style={styles.TopUpContainer}>
-                <Text style={styles.TopUpText}>Buy-in</Text>
-                <TextInput
-                  ref={inputRef}
-                  style={styles.TopUpInput}
-                  onChangeText={text => changeText(text)}
-                  onBlur={validateBuyInAmount}
-                  keyboardType={'number-pad'}
-                  maxLength={5}
-                  returnKeyType={'done'}
-                  underlineColorAndroid={null}
-                />
+              <Text style={styles.BuyInText}>Buy-in</Text>
+              <TextInput
+                ref={inputRef}
+                style={styles.BuyInInput}
+                onChangeText={text => changeText(text)}
+                onBlur={validateBuyInAmount}
+                keyboardType={'number-pad'}
+                maxLength={5}
+                returnKeyType={'done'}
+                underlineColorAndroid={null}
+              />
+
+              <RangeSlider
+                ref={sliderRef}
+                horizontal={true}
+                type={'value'}
+                step={gameBigBlind || 1}
+                handleSize={20}
+                barWidth={10}
+                snapping={true}
+                activeColor={colors.palette.black27}
+                inActiveColor={colors.palette.yellow42}
+                value={+buyInData.sliderContent}
+                onValueChange={setSliderValue}
+                debounceDelay={0}
+                containerStyle={styles.Slider}
+              />
+              <View style={styles.BuyInLabelContainer}>
+                <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null}/>
+                <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null}/>
               </View>
-              <View style={styles.SliderContainer}>
-                <RangeSlider
-                  ref={sliderRef}
-                  horizontal={true}
-                  type={'value'}
-                  step={gameBigBlind || 1}
-                  handleSize={20}
-                  barWidth={10}
-                  snapping={true}
-                  activeColor={colors.palette.black27}
-                  inActiveColor={colors.palette.yellow42}
-                  value={+buyInData.sliderContent}
-                  onValueChange={setSliderValue}
-                  debounceDelay={0}
-                />
-                <View style={styles.BuyInLabelContainer}>
-                  <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} underlineColorAndroid={null}/>
-                  <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} pointerEvents={'none'} underlineColorAndroid={null}/>
-                </View>
-              </View>
+
               <View style={styles.AutoButtonContainer}>
                 {buyInData.itemsList.map((item, index) => {
                   return (
                     <TouchableOpacity
-                      ref={ref => {
-                        cardViewRef[index] = ref
-                      }}
+                      ref={ref => { cardViewRef[index] = ref }}
                       onPress={() => updateActiveItems(index)}
                       key={`item-${index}`}
                       style={[
                         styles.AutoButton,
                         item.isActive ? styles.BorderColorActive : styles.BorderColorInActive,
-                        item.isActive ? styles.BGActiveColor : styles.BGInActiveColor,
+                        item.isActive ? styles.BGActiveColor : styles.BGInActiveColor
                       ]}
                     >
                       <CustomImage
-                        ref={ref => {
-                          checkBoxRef[index] = ref
-                        }}
+                        ref={ref => { checkBoxRef[index] = ref }}
                         style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
                         source={checkboxIcon}
                       />
                       <Text style={styles.AutoButtonLabel}>{item.name}</Text>
-                      <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon} />
+                      <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon}/>
                     </TouchableOpacity>
                   )
                 })}
               </View>
-              <View style={styles.TopUpButtonContainer}>
-                <TouchableOpacity activeOpacity={0.3} style={styles.TopUpButton} onPress={onPressBuyIn}>
-                  <Text style={styles.TopUpButtonText}>Buy-in</Text>
-                </TouchableOpacity>
-              </View>
+              <TouchableOpacity activeOpacity={0.6} style={styles.BuyInButton} onPress={onPressBuyIn}>
+                <Text style={styles.BuyInButtonText}>Buy-in</Text>
+              </TouchableOpacity>
+
             </View>
           </View>
           <View ref={errorTrueRef} style={styles.ErrorMessageContainer}>
@@ -357,13 +348,16 @@ export const PokerModalBuyInComponent = memo(
               ref={reserveSeatMsgRef}
               style={styles.Message}
               editable={false}
-              pointerEvents={'none'}
               multiline={true}
-              underlineColorAndroid={null}/>
-            <Button
-              title={'OK'}
-              onPress={() => store.PokerTables.setShowBuyIn({ isVisible: false }) }
+              underlineColorAndroid={null}
             />
+            <TouchableOpacity
+              activeOpacity={0.6}
+              style={styles.ErrorButton}
+              onPress={() => { store.PokerTables.setShowBuyIn({ isVisible: false }) } }
+            >
+              <Text style={styles.BuyInButtonText}>OK</Text>
+            </TouchableOpacity>
           </View>
         </TouchableOpacity>
       </SwipeModal>

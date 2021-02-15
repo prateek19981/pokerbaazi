@@ -165,7 +165,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   }, [onPress, seatId])
   const labelsComponents = useMemo(() => labels.map(({ title, value, black }) => {
     const animatedValue = and(black ? anim.isVisible : anim.isVisibleAction, status[value])
-      .interpolate({
+      .interpolate({ // FIXME: Check without interpolation
         inputRange: [0, 1],
         outputRange: [0, 1],
       })

@@ -26,6 +26,13 @@ export const styles = StyleSheet.create({
     width: 85 * Device.tableScale,
     paddingVertical: 0,
     includeFontPadding: false,
+
+    opacity: 0,
+    position: 'absolute',
+    bottom: 11,
+    left: Device.tableWidth / 2 + 38 * Device.tableScale,
+    // width: containerWidth,
+    marginLeft: 4 * Device.tableScale,
   } as TextStyle
 
 })

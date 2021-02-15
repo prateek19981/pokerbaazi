@@ -13,12 +13,7 @@ function processAddOnAvailability(this: TableConnector, response: any) {
     addOnChips: this.parseFloat(source.chipsToBeAdded),
   }
 
-  // gameState.gameAddOn = !this.parseBool(source.addonLoad)
-  // gameState.showAddOn = true
-
   gameState.timestamp = null
-
-  // this.fireDataEvent('table-add-on-availability', gameState)
 
   // Show addOn modal -> addOn modal hide by manual action only
   this.fireAnimationEvent('table-add-on-modal-show', gameState)

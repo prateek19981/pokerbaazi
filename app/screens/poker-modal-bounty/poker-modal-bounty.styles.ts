@@ -12,6 +12,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
+    display: 'none',
+    marginTop: Device.insetTop,
     justifyContent: 'center',
     alignItems: 'center',
     height: '100%',
@@ -49,8 +51,8 @@ export const styles = StyleSheet.create({
 
   CrossIconContainer: {
     position: 'absolute',
-    bottom: '10%',
-    left: (Device.windowWidth / 2) - (crossIconWidth / 2),
+    bottom: '3%',
+    alignSelf: 'center',
     zIndex: 10000,
   } as ViewStyle,
 
@@ -87,7 +89,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     height: 239,
     width: 316,
-    top: '-40%',
+    top: -120,
   } as ImageStyle,
 
   TitleCardText: {
@@ -117,28 +119,29 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TotalKOImage: {
-    marginTop: '2%',
+    marginTop: 40,
     width: 155,
     height: 23,
-    marginBottom: Device.isIphoneX ? '25%' : '20%',
   } as ImageStyle,
 
   KOBlankImage: {
-    height: Device.windowHeight / 4.5,
-    width: Device.isIphoneX ? Device.windowWidth / 1.7 : Device.windowWidth / 2,
-    marginTop: '-20%',
+    height: 192,
+    width: 257,
     justifyContent: 'flex-start',
     alignItems: 'center',
   } as ImageStyle,
 
   CardBounty: {
     position: 'absolute',
-    // height: '100%',
-    // width: '100%',
     height: 242,
     width: 403,
-    top: '-5%',
+    top: 80,
     justifyContent: 'center',
     alignItems: 'center',
   } as ImageStyle,
+
+  MR20: {
+    marginTop: Device.insetTop + 20
+  } as ViewStyle
+
 })

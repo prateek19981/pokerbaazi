@@ -1,38 +1,36 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { TextInput, View } from 'react-native'
+import { TextInput } from 'react-native'
 import { styles } from './block-hand-strength.styles'
 import { BlockHandStrengthProps, BlockHandStrengthRef } from './block-hand-strength.props'
 
 export const BlockHandStrength: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockHandStrengthProps, ref: Ref<BlockHandStrengthRef>) => {
 
-    const handStrengthContainerRef = useRef<View>(null)
     const handStrengthInputRef = useRef<TextInput>(null)
 
     const hide = useRef(() => {
-      handStrengthContainerRef.current && handStrengthContainerRef.current.setNativeProps({ opacity: 0 })
+      handStrengthInputRef.current && handStrengthInputRef.current.setNativeProps({ opacity: 0 })
     }).current
 
     const show = useRef((handStrength: string) => {
-      handStrengthInputRef.current.setNativeProps({ text: `${handStrength}` })
-      handStrengthContainerRef.current.setNativeProps({ opacity: 1 })
+      handStrengthInputRef.current.setNativeProps({ text: `${handStrength}`, opacity: 1 })
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide }))
 
     return (
-      <View
-        ref={handStrengthContainerRef}
-        style={styles.Container}>
+    // <View
+    //   ref={handStrengthContainerRef}
+    //   style={styles.Container}>
 
-        <TextInput
-          ref={handStrengthInputRef}
-          style={styles.HandStrengthInput}
-          editable={false}
-          underlineColorAndroid={null}
-        />
+      <TextInput
+        ref={handStrengthInputRef}
+        style={styles.HandStrengthInput}
+        editable={false}
+        underlineColorAndroid={null}
+      />
 
-      </View>
+    // </View>
     )
   })
 )

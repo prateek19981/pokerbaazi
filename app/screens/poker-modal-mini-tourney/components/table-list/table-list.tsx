@@ -19,46 +19,44 @@ export const TableList: Component<TableListProps> = memo((props) => {
     const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
 
     return (
-      <TouchableOpacity disabled={disableTableOpening} activeOpacity={0.6} style={[styles.CardWrapper, { opacity: disableTableOpening ? 0.5 : 1 }]} onPress={() => onTablePress({ tableId: item.tableId, gameType: 2 })}>
-        <View style={styles.CardContainer}>
-          <View style={styles.TableDetailsContainer}>
-            <View style={styles.TableCircle}>
-              <Text style={styles.TableDetails}>{tableNumber}</Text>
-            </View>
-          </View>
-          <View style={styles.TableDetailsContainer}>
-            <View style={styles.TableContentIcon}>
-              <Icon name={'player-icon'} color={colors.palette.white} size={10} style={styles.MR5}/>
-              <Text style={styles.TableDetails}>{item.playerCount}</Text>
-            </View>
-          </View>
-          <View style={styles.TableDetailsContainer}>
-            <View style={styles.TableContentIcon}>
-              <CustomImage source={chips} style={styles.MR5} />
-              <Text style={styles.TableDetails}>
-                {convertNumberToCommasKLC(item.maxStake, true, false, true)}/{convertNumberToCommasKLC(item.minStake, true, false, true)}
-              </Text>
-            </View>
-          </View>
-          <View style={[styles.TableDetailsContainer, styles.Flex01]}>
-            <View style={styles.Arrow} />
+      <TouchableOpacity
+        disabled={disableTableOpening}
+        activeOpacity={0.6}
+        style={[styles.CardWrapper, { opacity: disableTableOpening ? 0.5 : 1 }]}
+        onPress={() => { onTablePress({ tableId: item.tableId, gameType: 2 }) }}
+      >
+        <View style={styles.TableDetailsContainer}>
+          <View style={styles.TableCircle}>
+            <Text style={styles.TableDetails}>{tableNumber}</Text>
           </View>
         </View>
+        <View style={styles.TableDetailsContainer}>
+          <View style={styles.TableContentIcon}>
+            <Icon name={'player-icon'} color={colors.palette.white} size={10} style={styles.MR5}/>
+            <Text style={styles.TableDetails}>{item.playerCount}</Text>
+          </View>
+        </View>
+        <View style={styles.TableDetailsContainer}>
+          <View style={styles.TableContentIcon}>
+            <CustomImage source={chips} style={styles.MR5} />
+            <Text style={styles.TableDetails}>
+              {convertNumberToCommasKLC(item.maxStake, true, false, true)}/{convertNumberToCommasKLC(item.minStake, true, false, true)}
+            </Text>
+          </View>
+        </View>
+        <View style={[styles.TableDetailsContainer, styles.Flex01]}>
+          <View style={styles.Arrow} />
+        </View>
+
       </TouchableOpacity>
     )
   }
   const ListHeader = () => {
     return (
       <View style={[styles.HeaderContainer, styles.H30]}>
-        <View style={styles.TableDetailsContainer}>
-          <Text style={styles.TableDetails}>Table</Text>
-        </View>
-        <View style={styles.TableDetailsContainer}>
-          <Text style={styles.TableDetails}>Players</Text>
-        </View>
-        <View style={styles.TableDetailsContainer}>
-          <Text style={styles.TableDetails}>Min/Max</Text>
-        </View>
+        <Text style={[styles.TableDetails, styles.TableHeaderText]}>Table</Text>
+        <Text style={[styles.TableDetails, styles.TableHeaderText]}>Players</Text>
+        <Text style={[styles.TableDetails, styles.TableHeaderText]}>Min/Max</Text>
       </View>
     )
   }

@@ -5,6 +5,10 @@ export const styles = StyleSheet.create({
   CardWrapper: {
     borderBottomWidth: 0.5,
     borderColor: colors.palette.black45,
+    flexDirection: 'row',
+    height: 40,
+    backgroundColor: colors.palette.black2D,
+
   } as ViewStyle,
 
   CardContainer: {
@@ -17,6 +21,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: 40,
     backgroundColor: colors.palette.black46,
+    justifyContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   ContentContainer: {
@@ -43,6 +49,7 @@ export const styles = StyleSheet.create({
   TableContentIcon: {
     flexDirection: 'row',
     alignItems: 'center',
+    flex: 0.3
   } as ViewStyle,
 
   TableDetailsContainer: {
@@ -55,6 +62,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
+    lineHeight: 13
   } as TextStyle,
 
   TableDetailsValues: {
@@ -105,4 +113,11 @@ export const styles = StyleSheet.create({
   ListContainer: {
     backgroundColor: colors.palette.black2F,
   } as ViewStyle,
+
+  TableHeaderText: {
+    flex: 0.3,
+    alignSelf: 'center',
+    marginLeft: 18
+  } as TextStyle
+
 })

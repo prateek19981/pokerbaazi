@@ -3,6 +3,7 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
+
   MainContainer: {
     width: Device.screenWidth * 0.8,
     backgroundColor: colors.palette.blue112,
@@ -10,19 +11,12 @@ export const styles = StyleSheet.create({
     paddingTop: 20,
   } as ViewStyle,
 
-  BottomView: {
-    width: '100%',
-    height: 90,
-    paddingTop: 18,
-    paddingLeft: Device.horizontalScale(10),
-    backgroundColor: colors.palette.black1C,
-    position: 'absolute',
-    bottom: 0,
-  } as ViewStyle,
-
   ChatActionContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: colors.palette.black1C,
+    paddingLeft: Device.horizontalScale(10),
+    height: 85,
   } as ViewStyle,
 
   ChatActionIcon: {
@@ -35,30 +29,16 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   } as ViewStyle,
 
-  FlatList: {
-    marginBottom: 100,
-  } as ViewStyle,
-
   FlatListItemContainer: {
     flexDirection: 'row',
-    marginLeft: 10,
-    marginRight: 10,
-    marginTop: 20,
-    marginBottom: 20,
-  } as ViewStyle,
-
-  OpponentChatContainer: {
-    justifyContent: 'flex-end',
+    marginHorizontal: 10,
+    marginVertical: 20,
   } as ViewStyle,
 
   ChatText: {
     paddingTop: 5,
     color: colors.palette.white,
   } as TextStyle,
-
-  ChatPhrasesModal: {
-    marginBottom: -120
-  } as ViewStyle,
 
   CloseOptionModal: {
     justifyContent: 'flex-end',
@@ -83,18 +63,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as TextStyle,
 
-  BalloonSelf: {
-    width: 240,
-    paddingHorizontal: 15,
-    paddingTop: 10,
-    paddingBottom: 15,
-    marginRight: 10,
-    borderBottomLeftRadius: 20,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    backgroundColor: colors.palette.blue,
-  },
-
   BalloonOpponent: {
     width: 240,
     paddingHorizontal: 15,
@@ -105,7 +73,7 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     backgroundColor: colors.palette.gray39,
-  },
+  } as ViewStyle,
 
   AvatarStyle: {
     justifyContent: 'center',
@@ -114,41 +82,18 @@ export const styles = StyleSheet.create({
     height: 30,
     marginTop: 30,
     borderRadius: 30,
-  },
-
-  ArrowContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    zIndex: -1,
-  },
-
-  ArrowLeftContainer: {
-    justifyContent: 'center',
-    alignItems: 'flex-start',
-  },
-
-  ArrowLeft: {
-    left: -20,
-  },
+  } as ViewStyle,
 
   ChatPhrasesSeparator: {
     borderBottomColor: colors.palette.white60,
     borderBottomWidth: 1,
-  },
+  } as ViewStyle,
 
   ChatPhrasesFooter: {
-    borderRadius: 13,
+    borderRadius: 15,
     marginHorizontal: 25,
     marginBottom: 80,
-  },
-
-  ChatPhrasesFlatList: {
-    borderRadius: 13,
-    marginHorizontal: 25,
-  },
+  } as ViewStyle,
 
   ChatPhrasesContainer: {
     flex: 1,
@@ -156,7 +101,7 @@ export const styles = StyleSheet.create({
     height: 50,
     alignItems: 'center',
     backgroundColor: colors.palette.black46,
-  },
+  } as ViewStyle,
 
   ChatPhrasesText: {
     marginLeft: 20,
@@ -166,12 +111,13 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     fontFamily: fonts.regular,
     textAlign: 'center',
-  },
+    includeFontPadding: false
+  } as TextStyle,
 
   SendChatLogo: {
     flex: 0.5,
     marginRight: 31,
-  },
+  } as ViewStyle,
 
   ChatPhrasesFooterContainer: {
     backgroundColor: colors.palette.black46,
@@ -179,26 +125,32 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 13,
-  },
+  } as ViewStyle,
 
   ChatPhrasesFooterText: {
     fontSize: 14,
     color: colors.palette.white,
     lineHeight: 20,
     fontFamily: fonts.regular,
-  },
+  } as TextStyle,
 
   ChatPhrasesFooterWrapper: {
     height: 63,
     justifyContent: 'flex-end',
-  },
+  } as ViewStyle,
 
-  ChatOptionsRadius: {
+  ChatOptionsBottomRadius: {
     borderBottomLeftRadius: 13,
     borderBottomRightRadius: 13,
-  },
+  } as ViewStyle,
+
+  ChatOptionsTopRadius: {
+    borderTopLeftRadius: 13,
+    borderTopRightRadius: 13,
+  } as ViewStyle,
 
   TextAlign: {
     textAlign: 'left',
-  },
+  } as TextStyle,
+
 })

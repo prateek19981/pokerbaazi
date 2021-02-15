@@ -1,8 +1,11 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   ScrollView: {
+    height: '100%',
+    borderTopWidth: 1,
     backgroundColor: colors.palette.black18,
   } as ViewStyle,
 
@@ -11,9 +14,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Center: {
-    flex: 1,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    height: Device.windowHeight / 2 + 80,
+    display: 'none'
   } as ViewStyle,
 
   Container: {
@@ -85,7 +89,7 @@ export const styles = StyleSheet.create({
 
   PlayerNameContainer: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   NoHandText: {
@@ -93,7 +97,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     color: colors.palette.white,
-    textAlign: 'center'
+    textAlign: 'center',
   } as TextStyle,
 
   ItemText: {
@@ -127,7 +131,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 15,
-    color: colors.palette.white
+    color: colors.palette.white,
+    marginRight: 13,
+    width: 33,
+    height: 15,
+    borderRadius: 2,
+    backgroundColor: colors.palette.black46,
+    textAlign: 'center'
   } as TextStyle,
 
   RedText: {
@@ -170,7 +180,7 @@ export const styles = StyleSheet.create({
 
   HoleCardsContainer: {
     flexDirection: 'row',
-    marginTop: 7
+    marginTop: 7,
   } as ViewStyle,
 
   HandTypeContainer: {

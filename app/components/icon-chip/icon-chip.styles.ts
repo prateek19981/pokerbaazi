@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
 
@@ -8,6 +8,13 @@ export const styles = StyleSheet.create({
     width: chipSize,
     height: chipSize,
     borderRadius: chipSize / 2,
-    backgroundColor: colors.transparent
+    backgroundColor: colors.transparent,
+    justifyContent: 'center'
   } as ViewStyle,
+
+  Chip: {
+    height: 16,
+    width: 16,
+  } as ImageStyle,
+
 })

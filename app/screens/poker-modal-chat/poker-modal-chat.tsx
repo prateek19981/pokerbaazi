@@ -31,7 +31,6 @@ export const PokerModalChat: Component = observer(() => {
       ref={chatModalRef}
       onModalHide={onModalHide}
       chatHistory={table?.chatMessages || []}
-      tableId={id}
       onSendPress={onSendPress}
     />
   )
