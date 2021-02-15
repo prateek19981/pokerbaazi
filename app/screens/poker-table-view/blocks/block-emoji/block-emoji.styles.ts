@@ -1,7 +1,7 @@
 import { Device } from '@utils'
 import { ViewStyle } from 'react-native'
 
-const seatEmojiRadius = 90 * Device.tableScale
+const seatEmojiRadius = 100 * Device.tableScale
 const selfEmojiRadius = 150 * Device.tableScale
 
 export const styles = {

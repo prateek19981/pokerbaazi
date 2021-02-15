@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
   },
   PotContainer: {
     borderRadius: chipHeight / 2,
-    backgroundColor: colors.palette.green922,
+    backgroundColor: colors.palette.black25,
     height: chipHeight,
     width: chipWidth
   },
