@@ -228,10 +228,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LoaderContainer: {
-    justifyContent: 'center',
     position: 'absolute',
-    alignItems: 'center',
-    top: 0,
+    alignSelf: 'center',
+    top: 40,
     bottom: 0,
     left: 0,
     right: 0,

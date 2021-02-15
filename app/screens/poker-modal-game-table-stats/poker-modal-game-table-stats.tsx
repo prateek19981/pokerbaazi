@@ -20,7 +20,6 @@ export const PokerModalGameTableStats: Component = observer(() => {
   useEffect(() => {
     (async () => {
       if (table && table.connected && isVisible) {
-        console.log('1')
         gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader('game', true)
         gameStatsModalRef.current && gameStatsModalRef.current.show()
         const userProfitLossList = await table.c.getProfitLossDetails()

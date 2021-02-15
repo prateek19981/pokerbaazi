@@ -58,6 +58,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
   const toggleLoader = useRef((loaderType: string, show: boolean) => {
     const loaderRef = loaderType === 'game' ? gameloaderRef : sessionloaderRef
     const contentRef = loaderType === 'game' ? gameContentRef : sessionContentRef
+
     if (show) {
       loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
       contentRef.current && contentRef.current.setNativeProps({ display: 'none' })
@@ -115,7 +116,7 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
       contentContainerStyle={styles.Container}
       animatedContainerStyle={styles.Container}
     >
-      <View ref={contentRef} style={styles.StatsContainer}>
+      <View style={styles.StatsContainer}>
         <View style={styles.GameResultContainer}>
           <View style={styles.HeaderContainer}>
             <CustomImage style={styles.StatsIcon} source={stats} />
@@ -152,52 +153,54 @@ export const PokerModalGameTableStatsComponent = memo(forwardRef((props: PokerMo
               ? (
                 <>
                   <ActivityIndicator ref={sessionloaderRef} style={styles.LoaderContainer} color={colors.palette.grey99} size={'large'} animating={false}/>
-                  <View ref={sessionContentRef} style={styles.Session}>
-                    <PieChart
-                      radius={35}
-                      strokeWidth={5}
-                      segmentPercents={[
-                        getPercent(flopSeenOnSB, flopSeen),
-                        getPercent(flopSeenOnBB, flopSeen),
-                        getPercent(flopSeenOther, flopSeen),
-                      ]}
-                      gaugeText={flopSeen ?? '-'}
-                      segmentColors={[colors.palette.green8B, colors.palette.orange43, colors.palette.red4E]}
-                      gaugeTextStyle={styles.GaugeText}
-                    />
-                    <PieChart
-                      radius={35}
-                      strokeWidth={5}
-                      segmentPercents={[getPercent(showDown, totalDown), getPercent(noShowDown, totalDown)]}
-                      gaugeText={totalDown ?? '-'}
-                      segmentColors={[colors.palette.green8B, colors.palette.orange43]}
-                      gaugeTextStyle={styles.GaugeText}
-                    />
-                  </View>
+                  <View ref={sessionContentRef} style={{ display: 'none' }}>
+                    <View style={styles.Session}>
+                      <PieChart
+                        radius={35}
+                        strokeWidth={5}
+                        segmentPercents={[
+                          getPercent(flopSeenOnSB, flopSeen),
+                          getPercent(flopSeenOnBB, flopSeen),
+                          getPercent(flopSeenOther, flopSeen),
+                        ]}
+                        gaugeText={flopSeen ?? '-'}
+                        segmentColors={[colors.palette.green8B, colors.palette.orange43, colors.palette.red4E]}
+                        gaugeTextStyle={styles.GaugeText}
+                      />
+                      <PieChart
+                        radius={35}
+                        strokeWidth={5}
+                        segmentPercents={[getPercent(showDown, totalDown), getPercent(noShowDown, totalDown)]}
+                        gaugeText={totalDown ?? '-'}
+                        segmentColors={[colors.palette.green8B, colors.palette.orange43]}
+                        gaugeTextStyle={styles.GaugeText}
+                      />
+                    </View>
 
-                  <View style={styles.CheckBox}>
-                    <View style={styles.SB}>
-                      <View style={styles.ContentSB}/>
-                      <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnSB ?? '-'}</Text>
+                    <View style={styles.CheckBox}>
+                      <View style={styles.SB}>
+                        <View style={styles.ContentSB}/>
+                        <Text style={styles.PieChartDiscriptionText}>On SB : {flopSeenOnSB ?? '-'}</Text>
+                      </View>
+                      <View style={styles.SB}>
+                        <View style={styles.ContentSB}/>
+                        <Text style={styles.PieChartDiscriptionText}>Showdown : {showDown ?? '-'}</Text>
+                      </View>
+                      <View style={styles.SB}>
+                        <View style={styles.ContentBB}/>
+                        <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnBB ?? '-'}</Text>
+                      </View>
+                      <View style={styles.SB}>
+                        <View style={styles.ContentBB}/>
+                        <Text style={styles.PieChartDiscriptionText}>No Showdown : {noShowDown ?? '-'}</Text>
+                      </View>
+                      <View style={styles.SB}>
+                        <View style={styles.ContentOthers}/>
+                        <Text style={styles.PieChartDiscriptionText}>Others : {flopSeenOther ?? '-'}</Text>
+                      </View>
                     </View>
-                    <View style={styles.SB}>
-                      <View style={styles.ContentSB}/>
-                      <Text style={styles.PieChartDiscriptionText}>Showdown : {showDown ?? '-'}</Text>
-                    </View>
-                    <View style={styles.SB}>
-                      <View style={styles.ContentBB}/>
-                      <Text style={styles.PieChartDiscriptionText}>On BB : {flopSeenOnBB ?? '-'}</Text>
-                    </View>
-                    <View style={styles.SB}>
-                      <View style={styles.ContentBB}/>
-                      <Text style={styles.PieChartDiscriptionText}>No Showdown : {noShowDown ?? '-'}</Text>
-                    </View>
-                    <View style={styles.SB}>
-                      <View style={styles.ContentOthers}/>
-                      <Text style={styles.PieChartDiscriptionText}>Others : {flopSeenOther ?? '-'}</Text>
-                    </View>
+                    <Text style={styles.HandsPlayedText}>Hands Played : {numberOfPlayedHands ?? '-'}</Text>
                   </View>
-                  <Text style={styles.HandsPlayedText}>Hands Played : {numberOfPlayedHands ?? '-'}</Text>
                 </>
               )
               : <View style={styles.NoDataTextContainer}>
