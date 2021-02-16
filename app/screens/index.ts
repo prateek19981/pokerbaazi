@@ -28,9 +28,8 @@ export * from './drawer-my-tickets-details/drawer-my-tickets-details'
 export * from './drawer-my-career/drawer-my-career'
 export * from './drawer-kyc/drawer-kyc'
 export * from './drawer-kyc-details-modal/drawer-kyc-details-modal'
-
-export * from './account-security-screen/account-security-screen'
-export * from './account-change-password/account-change-password'
+export * from './drawer-account-security/drawer-account-security'
+export * from './drawer-change-password/drawer-change-password'
 
 export * from './lobby-drawer/lobby-drawer'
 export * from './lobby-home/lobby-home'

@@ -55,7 +55,7 @@ export const images = {
   'image_mode_test': getSource(require('../screens/app-debug/assets/mode-test.png')),
   'image_ready': getSource(require('../screens/app-debug/assets/ready.png')),
   'image_storybook': getSource(require('../screens/app-debug/assets/storybook.png')),
-  'image_password': getSource(require('../screens/account-security-screen/assets/password.png')),
+  'image_password': getSource(require('../screens/drawer-account-security/assets/password.png')),
   'image_tourney_details': getSource(require('../screens/app-update/assets/tourney-details.png')),
   'image_cash_games_buyIn_icon': getSource(require('../screens/cashier-main/assets/cash-games-buyIn-icon.png')),
   'image_chip': getSource(require('../screens/cashier-main/assets/chip.png')),

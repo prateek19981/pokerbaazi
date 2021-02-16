@@ -168,11 +168,21 @@ const UserStore = types
         self.kycUrl = data.msg
       } catch (error) {
         self.isLoadingProfileDetails = false
-        self.snackbars.put({
-          id: screenId,
-          status: SnackbarStatusEnum.ERROR,
-          error: 'accountApi.getKycUrlFailed',
-        })
+        switch (error.code) {
+          case 422073 :
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.getKycUrlMaximumLimitExceeded',
+            })
+            break
+          default :
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.getKycUrlFailed',
+            })
+        }
       }
     })
 
