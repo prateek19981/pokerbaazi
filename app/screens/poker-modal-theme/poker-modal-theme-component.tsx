@@ -30,7 +30,7 @@ const tabItems = [
 const themeTabItems = [
   { key: 'classic', name: 'Classic', isActive: false },
   { key: 'modern', name: 'Vegas', isActive: false },
-  { key: 'futuristic', name: 'Minimal', isActive: false },
+  { key: 'futuristic', name: 'Night Mode', isActive: false },
   { key: 'retro', name: 'Space', isActive: false },
 ]
 

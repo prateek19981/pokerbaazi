@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   ScrollView: {
@@ -7,23 +8,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black18,
   } as ViewStyle,
 
-  ScrollContentContainer: {
-    // flex: 1
-  } as ViewStyle,
-
-  Container: {
-    flex: 1,
-    backgroundColor: colors.palette.black18,
-  } as ViewStyle,
-
-  ItemContainer: {
-    //
-  } as ViewStyle,
-
   Center: {
-    flex: 1,
+    height: Device.windowHeight / 2 + 80,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    display: 'none'
   } as ViewStyle,
 
   NoHandText: {
@@ -31,7 +20,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     color: colors.palette.white,
-    textAlign: 'center'
+    textAlign: 'center',
   } as TextStyle,
 
   ItemHeader: {
@@ -41,14 +30,6 @@ export const styles = StyleSheet.create({
     paddingLeft: 8,
     alignItems: 'center',
     flexDirection: 'row'
-  } as ViewStyle,
-
-  HeaderItemEventContainer: {
-    width: 60,
-  } as ViewStyle,
-
-  ItemInfoContainer: {
-    marginBottom: 7,
   } as ViewStyle,
 
   cardIcon: {
@@ -70,24 +51,21 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 11,
     lineHeight: 16,
-    color: colors.palette.white
+    color: colors.palette.white,
+    width: 60
   } as TextStyle,
 
   ItemText: {
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 17,
-    color: colors.palette.white
+    color: colors.palette.white,
+    width: 90,
+    paddingRight: 15,
   } as TextStyle,
-
-  InfoRowLeftBox: {
-    width: 55
-  } as ViewStyle,
 
   InfoRowRightBox: {
     flexDirection: 'row',
-    // flex: 1,
-    // justifyContent: 'space-between'
   } as ViewStyle,
 
   PlayerEventInfo: {
@@ -100,31 +78,17 @@ export const styles = StyleSheet.create({
     paddingRight: 15,
   } as ViewStyle,
 
-  EventTextContainer: {
+  EventText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.white,
     width: 33,
     height: 15,
     marginVertical: 2,
     backgroundColor: colors.palette.black46,
-    alignItems: 'center',
-    justifyContent: 'center'
-  } as ViewStyle,
-
-  ActionTextContainer: {
-    width: 33,
-    height: 15,
-    backgroundColor: colors.palette.black46,
-    alignItems: 'center',
-    justifyContent: 'center'
-  } as ViewStyle,
-
-  PlayerEventSpace: {
-  } as ViewStyle,
-
-  EventText: {
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    lineHeight: 13,
-    color: colors.palette.white
+    textAlign: 'center',
+    marginRight: 22,
   } as TextStyle,
 
   ItemHeaderCardContainer: {

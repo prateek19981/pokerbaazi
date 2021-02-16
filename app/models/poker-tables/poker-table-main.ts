@@ -32,7 +32,7 @@ export enum SETTINGS_OPTIONS {
 export const initialListSwitchItems = [
   { title: 'Show Hand Strength', isSelected: false },
   { title: 'Show Stack in BB', isSelected: false },
-  { title: 'Show Rounded Chip Stack', isSelected: false },
+  { title: 'Show Complete Chip Stack', isSelected: false },
   { title: 'Auto Table Switching (Coming soon)', isSelected: false, isDisabled: true },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: false },

@@ -3,7 +3,6 @@ import { Animated, Easing, View, TouchableOpacity } from 'react-native'
 import { LottieView } from '@components'
 // FIXME: Animation should not depend on modal preset
 import Preset from '../../../poker-modal-player-details/poker-modal-player-details.presets'
-// import { PlayerPoints } from '../../import/use-game-points'
 import { styles } from './block-emoji.styles'
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
 import { config } from '@config'
@@ -16,7 +15,6 @@ const Emoji = memo(
     const { point, seatId, onPressEmoji } = props
 
     const emojiAnimatedContainerRef = useRef<Array<any>>([]).current
-    const emojiContainerRef = useRef<Array<any>>([]).current
     const lottieRef = useRef([]).current
 
     const [emojiSource, setEmojiSource] = useState({
@@ -47,8 +45,7 @@ const Emoji = memo(
     const hideEmoji = useRef(() => {
       lottieRef[seatId] && lottieRef[seatId].pause()
       lottieRef[seatId] && lottieRef[seatId].reset()
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'none' })
-      emojiContainerRef[seatId] && emojiContainerRef[seatId].setNativeProps({ display: 'none' })
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'none', style: { position: 'relative' } })
     }).current
 
     const fadeOutEmoji = () => {
@@ -71,14 +68,13 @@ const Emoji = memo(
     }
 
     const showEmoji = useRef(() => {
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'flex' })
-      emojiContainerRef[seatId] && emojiContainerRef[seatId].setNativeProps({ display: 'flex' })
+      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       fadeInEmoji()
       lottieRef[seatId] && lottieRef[seatId].play()
     }).current
 
     const _onPressEmoji = () => {
-      hideEmoji()
+      // hideEmoji()
       onPressEmoji(seatId)
     }
 
@@ -90,24 +86,19 @@ const Emoji = memo(
           emojiAnimatedContainerRef[seatId] = ref
         }}
         style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, { transform: anim.transform, opacity: opacity }]}
+        activeOpacity={1}
       >
-        <View
+        <LottieView
+          loop={true}
           ref={ref => {
-            emojiContainerRef[seatId] = ref
+            lottieRef[seatId] = ref
           }}
-          style={styles.Container}
-        >
-          <LottieView
-            loop={true}
-            ref={ref => {
-              lottieRef[seatId] = ref
-            }}
-            source={emojiSource.lottieSource}
-            stubImage={emojiSource.stubImage}
-            style={[styles.LottieView, emojiSource.selfEmoji && styles.LottieSelfView]}
-            // onAnimationFinish={hideEmoji}
-          />
-        </View>
+          source={emojiSource.lottieSource}
+          stubImage={emojiSource.stubImage}
+          style={[styles.LottieView, emojiSource.selfEmoji && styles.LottieSelfView]}
+          // onAnimationFinish={hideEmoji}
+        />
+
       </AnimatedTouchable>
     )
   }),

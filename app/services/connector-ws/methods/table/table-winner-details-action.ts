@@ -139,7 +139,7 @@ function getSeatId(this: TableConnector, userId: number, response: any) {
 
   for (const user of userInfo) {
     if (userId === this.parseInt(user.userId)) {
-      return { seatId: this.parseInt(user.tableIndex) }
+      return this.parseInt(user.tableIndex)
     }
   }
 
@@ -216,7 +216,6 @@ function getWinnerInfo(this: TableConnector, response: any) {
 
       const bestHandCards = getFormattedCards.call(this, this.parseString(source.dealerWinCards))
       const userWinCards = getFormattedCards.call(this, this.parseString(source.userWinCards))
-
       result.betChipsInfo.push({ seatId, balance })
       result.winnerInfo.push({ seatId, winnerProfit, winnerAmount, balance, userCards, bestHandCards, userWinCards, winnerHand })
     })

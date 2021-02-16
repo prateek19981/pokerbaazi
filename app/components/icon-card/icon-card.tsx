@@ -110,7 +110,7 @@ export const IconCard = forwardRef((props: IconCardProps, ref) => {
   return (
     <>
       <Tag {...props} ref={imageContainerRef} style={[styles.Container, style]}>
-        {Icon ? <CustomImage ref={imageRef} style={styles.Image} source={Icon} /> : null}
+        {Icon ? <CustomImage resizeMode={'contain'} ref={imageRef} style={styles.Image} source={Icon} /> : null}
       </Tag>
       {supportHighlight ? (<Animated.View style={[styles.Container, style, styles.Highlight, metadata.highlight]} />) : null}
       {supportDim ? <Animated.View style={[styles.Container, style, styles.Dim, metadata.dim]} /> : null}

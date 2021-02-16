@@ -99,18 +99,18 @@ const Pot: React.FunctionComponent<any> = memo(
 
     const animatedStyles = useMemo(
       () => {
-        const opacity = Animated.multiply(
-          isMove.interpolate({
-            inputRange: [0.95, 1],
-            outputRange: [1, 0],
-            extrapolate: 'clamp',
-          }),
-          animatedValue.interpolate({
-            inputRange: [duration.MOVE_CHIPS_POTS_HIDDEN, duration.MOVE_CHIPS_POTS_ACTIVE],
-            outputRange: [0, 1],
-            extrapolate: 'clamp',
-          }),
-        )
+        // const opacity = Animated.multiply(
+        //   isMove.interpolate({
+        //     inputRange: [0.95, 1],
+        //     outputRange: [1, 0],
+        //     extrapolate: 'clamp',
+        //   }),
+        //   animatedValue.interpolate({
+        //     inputRange: [duration.MOVE_CHIPS_POTS_HIDDEN, duration.MOVE_CHIPS_POTS_ACTIVE],
+        //     outputRange: [0, 1],
+        //     extrapolate: 'clamp',
+        //   }),
+        // )
 
         const scale = animatedValue.interpolate({
           inputRange: [duration.MOVE_CHIPS_POTS_HIDDEN, duration.MOVE_CHIPS_POTS_ACTIVE, duration.MOVE_CHIPS_POTS_BUMP],
@@ -119,27 +119,27 @@ const Pot: React.FunctionComponent<any> = memo(
         })
 
         return {
-          chip: {
-            opacity,
-            transform: [
-              {
-                translateX: Animated.subtract(point.x, Animated.multiply(notMove, textWidth / 2)),
-              },
-              { translateY: point.y },
-              { scale },
-            ],
-          },
-          container: {
-            opacity: Animated.multiply(
-              opacity,
-              isMove.interpolate({
-                inputRange: [0, 0.5],
-                outputRange: [1, 0],
-                extrapolate: 'clamp',
-              }),
-            ),
-            transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
-          },
+          // chip: {
+          //   opacity,
+          //   transform: [
+          //     {
+          //       translateX: Animated.subtract(point.x, Animated.multiply(notMove, textWidth / 2)),
+          //     },
+          //     { translateY: point.y },
+          //     { scale },
+          //   ],
+          // },
+          // container: {
+          //   opacity: Animated.multiply(
+          //     opacity,
+          //     isMove.interpolate({
+          //       inputRange: [0, 0.5],
+          //       outputRange: [1, 0],
+          //       extrapolate: 'clamp',
+          //     }),
+          //   ),
+          //   transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
+          // },
           background: {
             opacity: isMove.interpolate({
               inputRange: [0, 0.5],
@@ -154,17 +154,22 @@ const Pot: React.FunctionComponent<any> = memo(
       [],
     )
     return (
-      <>
-        <Animated.View style={[styles.Container, styles.PotContainer, animatedStyles.background]} />
-        <Animated.View style={[styles.Container, styles.TextContainer, animatedStyles.container]}>
-          <AnimatedTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null} />
-        </Animated.View>
-        <IconChip
-          animated={true}
-          type={getChipType(potsCount < 2 ? 1 : index)}
-          style={[styles.WinContainer, animatedStyles.chip, styles.Image]}
-        />
-      </>
+    // <>
+    //   {/* <Animated.View style={[styles.Container, styles.PotContainer, animatedStyles.background]} /> */}
+    //   {/* /!* <Animated.View style={[styles.Container, styles.TextContainer, animatedStyles.container]}> *!/ */}
+    //   {/* <AnimatedTextInput ref={amountRef} style={[styles.Text, styles.Container, styles.PotContainer, animatedStyles.background]} editable={false} underlineColorAndroid={null} /> */}
+    //   {/* /!* </Animated.View> *!/ */}
+    //   {/* <IconChip */}
+    //   {/*  animated={true} */}
+    //   {/*  type={getChipType(potsCount < 2 ? 1 : index)} */}
+    //   {/*  style={[styles.WinContainer, animatedStyles.chip, styles.Image]} */}
+    //   {/* /> */}
+
+      <Animated.View style={[styles.Container, styles.PotContainer, animatedStyles.background]} >
+        <IconChip type={getChipType(potsCount < 2 ? 1 : index)} style={styles.Image} />
+        <TextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null} />
+      </Animated.View>
+      // </>
     )
   },
   (prevProps, nextProps) => nextProps.amount === prevProps.amount,
@@ -335,7 +340,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     const animationRequests = useRequestAnimationFrames()
 
-    const totalPotAmountRef = useRef(null)
+    const totalPotAmountRef = useRef<TextInput>(null)
     const totalChipsAmounts = useRef(initialChips.map(() => []))
     const potsAmounts = useRef([])
 
@@ -954,7 +959,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     return (
       <>
-        <AnimatedTextInput
+        <TextInput
           ref={totalPotAmountRef}
           style={styles.TextTotalPot}
           editable={false}

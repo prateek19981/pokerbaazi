@@ -20,16 +20,16 @@ export const PokerModalGameTableStats: Component = observer(() => {
   useEffect(() => {
     (async () => {
       if (table && table.connected && isVisible) {
+        gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader('game', true)
         gameStatsModalRef.current && gameStatsModalRef.current.show()
-        gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader('session', true)
         const userProfitLossList = await table.c.getProfitLossDetails()
         let gameStatsData = { gameStats: {} }
         if (userSeated) {
-          gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader('game', true)
+          gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader('session', true)
           gameStatsData = await table.c.getUserStatistics()
         }
 
-        setList({ userProfitLossList, gameStats: gameStatsData?.gameStats ?? {} })
+        setList({ userProfitLossList, gameStats: gameStatsData?.gameStats ?? { } })
 
         gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader('session', false)
         gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader('game', false)

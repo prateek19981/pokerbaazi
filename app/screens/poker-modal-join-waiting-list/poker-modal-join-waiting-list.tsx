@@ -20,7 +20,8 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
     const setVisible = useRef((visible: boolean) => {
       containerRef.current && containerRef.current.setNativeProps({
         display: visible ? 'flex' : 'none',
-        pointerEvents: visible ? 'auto' : 'none'
+        pointerEvents: visible ? 'auto' : 'none',
+        style: { position: visible ? 'absolute' : 'relative' }
       })
     }).current
 
@@ -28,20 +29,23 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
       (show: boolean) => {
         if (show) {
           setVisible(true)
+        } else {
+          setVisible(false)
+          setChecked(false)
         }
-        Animated.timing(opacity, {
-          toValue: show ? 1 : 0,
-          duration: 50,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start(() => {
-          if (!show) {
-            setVisible(false)
-            setChecked(false)
-          }
-        })
+        // Animated.timing(opacity, {
+        //   toValue: show ? 1 : 0,
+        //   duration: 50,
+        //   easing: Easing.inOut(Easing.ease),
+        //   useNativeDriver: true,
+        // }).start(() => {
+        //   if (!show) {
+        //     setVisible(false)
+        //     setChecked(false)
+        //   }
+        // })
       },
-      [opacity],
+      [],
     )
 
     const setData = useRef(waitingListDetails => {
@@ -73,16 +77,17 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
 
     return (
       <View ref={containerRef} style={styles.Container}>
-        <Animated.View style={[styles.ButtonContainer, { opacity }]}>
-          <CheckButtonGlow
-            containerStyle={styles.Button}
-            isChecked={isChecked}
-            title={'Join Wait List'}
-            onPress={onJoinWaitListPress}
-          />
-          <TextInput ref={waitingListMsgRef} editable={false} style={styles.WaitingListText} underlineColorAndroid={null}/>
-        </Animated.View>
+        {/* <Animated.View ref={containerRef} style={[styles.ButtonContainer, { opacity: 1 }]}> */}
+        <CheckButtonGlow
+          containerStyle={styles.Button}
+          isChecked={isChecked}
+          title={'Join Wait List'}
+          onPress={onJoinWaitListPress}
+        />
+        <TextInput ref={waitingListMsgRef} editable={false} style={styles.WaitingListText} underlineColorAndroid={null}/>
+        {/* </Animated.View> */}
       </View>
     )
   }),
-  () => true)
+  () => true
+)

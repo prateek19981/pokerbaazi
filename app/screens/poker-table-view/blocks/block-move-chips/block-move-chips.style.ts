@@ -1,4 +1,4 @@
-import { StyleSheet, Platform } from 'react-native'
+import { StyleSheet, Platform, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -20,15 +20,13 @@ export const styles = StyleSheet.create({
     lineHeight: 19 * Device.tableScale,
     color: colors.palette.white,
     position: 'absolute',
-    // left: (Device.tableWidth / 4) * Device.tableScale,
-    // right: (Device.tableWidth / 4) * Device.tableScale,
-    // top: (Device.tableHeight / 2 - 122) * Device.tableScale,
     left: (Device.tableWidth / 4) * Device.tableScale,
     right: (Device.tableWidth / 4) * Device.tableScale,
-    top: (Device.tableHeight / 2 - 107),
+    top: (Device.tableHeight / 2 - 107 * Device.tableScale),
     height: 24 * Device.tableScale,
     padding: 0,
-  },
+  } as TextStyle,
+
   Container: {
     position: 'absolute',
     left: Device.tableWidth / 2 - chipWidth / 2,
@@ -39,7 +37,8 @@ export const styles = StyleSheet.create({
     height: chipHeight,
     alignItems: 'center',
     zIndex,
-  },
+  } as ViewStyle,
+
   ChipContainer: {
     borderRadius: chipHeight / 2,
     backgroundColor: colors.palette.black25,
@@ -50,7 +49,7 @@ export const styles = StyleSheet.create({
   },
   PotContainer: {
     borderRadius: chipHeight / 2,
-    backgroundColor: colors.palette.green922,
+    backgroundColor: colors.palette.black25,
     height: chipHeight,
     width: chipWidth
   },

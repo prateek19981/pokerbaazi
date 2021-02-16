@@ -79,71 +79,13 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  VerifyEmailVerificationText: {
-    color: colors.palette.grey61,
-    ...FontSizeAndFamily,
-  } as TextStyle,
-
   VerifyEmailEnvelopeLogoContainer: {
     paddingRight: 11,
   } as ImageStyle,
 
-  LoginButtonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginVertical: 22,
-    alignItems: 'center'
-  } as ViewStyle,
-
-  FBCardViewContainer: {
-    flex: 1,
-    height: 35,
-    borderColor: colors.palette.greyE2,
-    borderWidth: 0.5,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 4,
-    marginRight: 15
-  } as ViewStyle,
-
-  GoogleCardViewContainer: {
-    flex: 1,
-    height: 35,
-    borderColor: colors.palette.greyE2,
-    borderWidth: 0.5,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 4,
-  } as ViewStyle,
-
-  GoogleButtonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    flex: 1,
-    width: '100%',
-    height: '100%',
-  } as ViewStyle,
-
-  FacebookText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.black,
-    marginHorizontal: 7,
-  } as TextStyle,
-
-  GoogleText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.black,
-    marginHorizontal: 7,
-  } as TextStyle,
-
-  OptionDivider: {
-    color: colors.palette.grey71,
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    textAlign: 'center',
+  VerifyEmailVerificationText: {
+    color: colors.palette.grey61,
+    ...FontSizeAndFamily,
   } as TextStyle,
 
   EmailInputWrapper: {

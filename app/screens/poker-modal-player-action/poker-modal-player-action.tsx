@@ -1,8 +1,7 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, View } from 'react-native'
+import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
-import { Button } from 'react-native-elements'
 import { SwipeModal } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -14,22 +13,33 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const store = useStores()
     const gameState = useGameState(tableIndex)
     const opacity = useRef(new Animated.Value(0)).current
-    const [actionData, setActionData] = useState<any>(null)
-    const actionsRef = useRef(null)
-    const actionsContainerRef = useRef(null)
-    const actionButtonRefs = useRef<Array<View>>([]).current
+    const [actionData, setActionData] = useState<any>({ fold: true, callAmount: 500 })
+    // const actionsRef = useRef(null)
+    const actionsContainerRef = useRef<View>(null)
 
     const setData = useRef(userActions => setActionData(userActions)).current
 
     const hide = useRef(() => {
-      actionsRef.current && actionsRef.current.hide()
-      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
+      // actionsRef.current && actionsRef.current.hide()
+      Animated.timing(opacity, {
+        toValue: 0,
+        duration: 50,
+        useNativeDriver: true
+      }).start()
+      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
     }).current
 
     const show = useRef((data) => {
       data && setData(data)
-      actionsRef.current && actionsRef.current.show()
-      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
+      // actionsRef.current && actionsRef.current.show()
+      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
+
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: 50,
+        useNativeDriver: true
+      }).start()
+
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
@@ -50,59 +60,37 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     return (
-      <View ref={actionsContainerRef} style={styles.Container} pointerEvents={'none'}>
-        <SwipeModal
-          ref={actionsRef}
-          enableSwipe={false}
-          showHeader={false}
-          inOutAnimation={'fade'}
-          animationDuration={50}
-          backdropColor={colors.transparent}
-        >
-          {
-            actionData ? <View style={styles.ButtonContainer}>
-              <View style={styles.ButtonSubContainer}>
-                {actionData.fold ? (
-                  <Button
-                    title="Fold"
-                    containerStyle={styles.ButtonCommon}
-                    buttonStyle={styles.ButtonFold}
-                    titleStyle={styles.TableButtonTitle}
-                    onPress={onFoldPress}
-                  />
-                ) : null}
-                {actionData.callAmount ? (
-                  <Button
-                    title={`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState.state?.gameBigBlind)}`}
-                    containerStyle={styles.ButtonCommon}
-                    buttonStyle={styles.ButtonCall}
-                    titleStyle={styles.TableButtonTitle}
-                    onPress={onCallPress}
-                  />
-                ) : null}
-                {actionData.check ? (
-                  <Button
-                    title={`Check`}
-                    containerStyle={styles.ButtonCommon}
-                    buttonStyle={styles.ButtonCall}
-                    titleStyle={styles.TableButtonTitle}
-                    onPress={onCheckPress}
-                  />
-                ) : null}
-              </View>
-              {actionData.raise ? (
-                <Button
-                  title="Raise"
-                  containerStyle={styles.ButtonCommon}
-                  buttonStyle={styles.ButtonRaise}
-                  titleStyle={styles.TableButtonTitle}
-                  onPress={onRaisePress}
-                />
-              ) : null}
-            </View> : null
-          }
-        </SwipeModal>
-      </View>
+      <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
+        {actionData?.fold ? (
+          <TouchableOpacity style={styles.ButtonFold} onPress={onFoldPress} activeOpacity={0.6}>
+            <Text style={styles.TableButtonTitle}>
+                    Fold
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+        {actionData?.callAmount ? (
+          <TouchableOpacity style={styles.ButtonCall} onPress={onCallPress} activeOpacity={0.6}>
+            <Text style={styles.TableButtonTitle}>
+              {`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState.state?.gameBigBlind)}`}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+        {actionData?.check ? (
+          <TouchableOpacity style={styles.ButtonCall} onPress={onCheckPress} activeOpacity={0.6}>
+            <Text style={styles.TableButtonTitle}>
+                    Check
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+
+        {actionData?.raise ? (
+          <TouchableOpacity style={styles.ButtonRaise} onPress={onRaisePress} activeOpacity={0.6}>
+            <Text style={styles.TableButtonTitle}>
+                  Raise
+            </Text>
+          </TouchableOpacity>
+        ) : null}
+      </Animated.View>
     )
   }),
   () => true)

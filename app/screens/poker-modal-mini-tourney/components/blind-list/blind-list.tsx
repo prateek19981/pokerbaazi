@@ -2,9 +2,10 @@ import React, { FunctionComponent as Component } from 'react'
 import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './blind-list.styles'
 import { convertNumberToCommasKLC } from '@utils'
+import { PokerTableStakeDetails } from '../../../poker-table-main/poker-table-main-state.props'
 
 export interface GameTableBlindListProps {
-  stakeDetails
+  stakeDetails: PokerTableStakeDetails[]
 }
 
 const ITEM_HEIGHT = 40
@@ -23,7 +24,7 @@ export const BlindList: Component<GameTableBlindListProps> = (props) => {
     )
   }
 
-  const renderItems = ({ item }) => {
+  const renderItems = ({ item }: {item: PokerTableStakeDetails}) => {
     return (
       <TouchableOpacity activeOpacity={1} style={styles.SubContainer}>
         <Text style={[styles.LevelLabel, styles.TACenter]}>{item.level}</Text>
