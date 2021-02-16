@@ -202,7 +202,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
         <Animated.View style={[styles.bootsplash, animation.LogoImage]}>
           <FastImage
             style={styles.Logo as unknown}
-            source={{ uri: 'https://mobile.alphabetabox.com/config/assets/splash-screen/splash-screen-app.jpg' }}
+            source={splash}
             onLoad={() => setLoaded(true)}
             resizeMode={'cover'}
           />
