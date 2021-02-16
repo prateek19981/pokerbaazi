@@ -150,7 +150,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
               tourneyId: 419618,
               serverId: 1,
               serverUrl: 'qatour1.alphabetabox.com:80',
-              name: 'Tournament',
+              tournamentName: 'Tournament',
             }
           },
           {
