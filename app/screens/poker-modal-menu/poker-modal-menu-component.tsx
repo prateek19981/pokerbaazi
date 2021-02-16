@@ -350,7 +350,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
           </TouchableOpacity>
         )}
 
-        {gameState.state?.userSeated && !gameState.state?.gameRitAllowed && (
+        {!gameState.state?.isTourney && gameState.state?.userSeated && !gameState.state?.gameRitAllowed && (
           <TouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer} activeOpacity={0.6}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />

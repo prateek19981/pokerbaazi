@@ -1,6 +1,7 @@
 import React, { FunctionComponent as Component, memo } from 'react'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './table-list.styles'
+import { FlatList } from 'react-native-gesture-handler'
 import { TableListProps } from './table-list.props'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors, Icon } from '@theme'

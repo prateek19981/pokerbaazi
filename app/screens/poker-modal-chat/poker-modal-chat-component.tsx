@@ -184,6 +184,7 @@ export const PokerModalChatComponent = memo(
           ref={chatList}
           data={chatHistory || []}
           renderItem={renderItem}
+          contentContainerStyle={styles.FlatListContainerStyle}
           // getItemLayout={getItemLayout}
           onContentSizeChange={chatScrollToEnd}
           onLayout={chatScrollToEnd}
