@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, TextInput, View } from 'react-native'
+import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-rejoin.styles'
 import { PokerModalRejoinProps } from './poker-modal-rejoin.props'
 import { useStores } from '@models'
@@ -67,14 +67,9 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
 
     return (
       <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
-        <Animated.View style={[styles.ButtonContainer, { opacity }]}>
-          <CheckButtonGlow
-            containerStyle={styles.Button}
-            isChecked={true}
-            title={isAutoSitout ? 'Join Back' : 'Join Now'}
-            onPress={onReJoinPress}
-          />
-        </Animated.View>
+        <TouchableOpacity activeOpacity={0.6} style={styles.AddOnButton} onPress={onReJoinPress}>
+          <Text style={styles.AddOnButtonText}>{isAutoSitout ? 'Join Back' : 'Join Now'}</Text>
+        </TouchableOpacity>
       </View>
     )
   }),
