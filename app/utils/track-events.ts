@@ -3,11 +3,11 @@ import { Device, getVersion } from '@utils'
 import { deeplinkNavigate } from './deeplink-navigate'
 
 // TODO: Remove console logs from this file
-const handleBranchDeepLink = (appNavRef, params) => {
+const handleBranchDeeplink = (appNavRef, params) => {
   console.log('branch params', params)
 
-  if (params["redirection_type"]) {
-    console.log('redirection_type', params["redirection_type"])
+  if (params.redirection_type) {
+    console.log('redirection_type', params.redirection_type)
     const branchDeepLinkItem = {
       redirectionType: '',
       name: 'PokerBaazi',
@@ -22,27 +22,27 @@ const handleBranchDeepLink = (appNavRef, params) => {
         subGameType: ''
       }
     }
-    branchDeepLinkItem.redirectionType = params["redirection_type"]
-    branchDeepLinkItem.redirectionUrl = params["redirection_url"] ? params["redirection_url"] : ''
-    branchDeepLinkItem.name = params["name"] ? params["name"] : 'PokerBaazi'
-    branchDeepLinkItem.redirectionParams.tournamentName = params["tournament_name"] ? params["tournament_name"] : 'Tournament'
-    if (params["redirection_type"] === "TOURNAMENT" && params["tournament_id"] && params["server_id"] && params["server_url"]) {
-      branchDeepLinkItem.redirectionParams.tourneyId = params["tournament_name"]
-      branchDeepLinkItem.redirectionParams.serverId = params["server_id"]
-      branchDeepLinkItem.redirectionParams.serverUrl = params["server_url"]
+    branchDeepLinkItem.redirectionType = params.redirection_type
+    branchDeepLinkItem.redirectionUrl = params.redirection_url ? params.redirection_url : ''
+    branchDeepLinkItem.name = params.name ? params.name : 'PokerBaazi'
+    branchDeepLinkItem.redirectionParams.tournamentName = params.tournament_name ? params.tournament_name : 'Tournament'
+    if (params.redirection_type === "TOURNAMENT" && params.tournament_id && params.server_id && params.server_url) {
+      branchDeepLinkItem.redirectionParams.tourneyId = params.tournament_name
+      branchDeepLinkItem.redirectionParams.serverId = params.server_id
+      branchDeepLinkItem.redirectionParams.serverUrl = params.server_url
       deeplinkNavigate(appNavRef, branchDeepLinkItem)
-    } else if (params["redirection_type"] === "WEBLINK") {
-      if (params["external_url"] && params["external_url"] === '0') {
+    } else if (params.redirection_type === "WEBLINK") {
+      if (params.external_url && params.external_url === '0') {
         branchDeepLinkItem.redirectionParams.browserRedirection = 'internal'
       } else {
         branchDeepLinkItem.redirectionParams.browserRedirection = 'external'
       }
       deeplinkNavigate(appNavRef, branchDeepLinkItem)
-    } else if (params["redirection_type"] === "GAMELISTING" && params["game_type"]) {
-      branchDeepLinkItem.redirectionParams.gameType = params["game_type"]
-      branchDeepLinkItem.redirectionParams.subGameType = params["sub_game_type"] ? params["sub_game_type"] : '1'
+    } else if (params.redirection_type === "GAMELISTING" && params.game_type) {
+      branchDeepLinkItem.redirectionParams.gameType = params.game_type
+      branchDeepLinkItem.redirectionParams.subGameType = params.sub_game_type ? params.sub_game_type : '1'
       deeplinkNavigate(appNavRef, branchDeepLinkItem)
-    } else if (params["redirection_type"] === "SCREEN") {
+    } else if (params.redirection_type === "SCREEN") {
       deeplinkNavigate(appNavRef, branchDeepLinkItem)
     } else {
       // Do nothing as this kind of redirection, our app does not support
@@ -74,6 +74,41 @@ const trackEventBranchRegistration = (userId, username, signUpCode = '') => {
 export const trackEventRegistration = (userId, username, signUpCode = '') => {
   // Branch registration tracking
   trackEventBranchRegistration(userId, username, signUpCode)
+}
+
+export const createBranchUniversalObject = async (title, description, customMetadata) => {
+  const branchUniversalObject = await branch.createBranchUniversalObject('canonicalIdentifier', {
+    locallyIndex: true,
+    title: title,
+    contentDescription: description,
+    contentMetadata: {
+      customMetadata: customMetadata,
+    },
+  })
+  return branchUniversalObject
+}
+
+export const createBranchDeeplink = async (branchUniversalObject) => {
+  const linkProperties = {
+    feature: 'share',
+    channel: 'facebook'
+  }
+
+  const controlParams = {
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    $desktop_url: 'http://desktop-url.com/monster/12345'
+  }
+
+  const { url } = await branchUniversalObject.generateShortUrl(linkProperties, controlParams)
+  return url
+}
+export const shareBranchDeeplink = async (branchUniversalObject, url) => {
+  const shareOptions = { messageHeader: 'Check this out', messageBody: 'No really, check this out! ' + url }
+  const linkProperties = { feature: 'share', channel: 'RNApp' }
+  // eslint-disable-next-line @typescript-eslint/camelcase
+  const controlParams = { $desktop_url: 'http://example.com/home', $ios_url: 'http://example.com/ios' }
+  const { channel, completed, error } = await branchUniversalObject.showShareSheet(shareOptions, linkProperties, controlParams)
+  return completed
 }
 
 export const initBranch = async (appNavRef) => {
@@ -108,6 +143,6 @@ export const initBranch = async (appNavRef) => {
 
     // Now push the view for this URL
     console.log('clicked_branch_link')
-    handleBranchDeepLink(appNavRef, params)
+    handleBranchDeeplink(appNavRef, params)
   })
 }

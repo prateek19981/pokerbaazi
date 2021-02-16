@@ -23,27 +23,27 @@ export default {
   'lottie-1':
     [
       {
-        source: flag ? InviteLottie : SpinningWheel,
+        // source: flag ? InviteLottie : SpinningWheel,
         name: 'Invite Friends',
         imageSource: images['image_invite'],
-        redirectionType: 'screen',
+        redirectionType: 'SCREEN',
         redirectionUrl: 'Referral'
       },
       {
-        source: flag ? HowToPlayLottie : SpinningWheel,
+        // source: flag ? HowToPlayLottie : SpinningWheel,
         name: 'How To Play Poker',
         imageSource: images['image_how_to_play'],
-        redirectionType: 'browser',
+        redirectionType: 'WEBLINK',
         redirectionUrl: 'https://www.pokerbaazi.com/gameplay-tutorial',
         redirectionParams: {
           browserRedirection: 'internal'
         }
       },
       {
-        source: flag ? PromotionsLottie : SpinningWheel,
+        // source: flag ? PromotionsLottie : SpinningWheel,
         name: 'APT',
         imageSource: images['image_apt'],
-        redirectionType: 'game-listing',
+        redirectionType: 'GAMELISTING',
         redirectionParams: {
           gameType: 'TOURNAMENT',
           subGameType: 'TAB3',
@@ -53,27 +53,27 @@ export default {
   'lottie-2':
     [
       {
-        source: flag ? LeaderboardsLottie : SpinningWheel,
+        // source: flag ? LeaderboardsLottie : SpinningWheel,
         name: 'Super FreeRolls',
         imageSource: images['image_leaderboards'],
-        redirectionType: 'game-listing',
+        redirectionType: 'GAMELISTING',
         redirectionParams: {
           gameType: 'FREEROLL',
           subGameType: 'TAB1',
         }
       },
       {
-        source: flag ? OffersLottie : SpinningWheel,
+        // source: flag ? OffersLottie : SpinningWheel,
         name: 'Coupon Codes',
         imageSource: images['image_offers'],
-        redirectionType: 'screen',
+        redirectionType: 'SCREEN',
         redirectionUrl: 'CashierOffers'
       },
       {
-        source: flag ? PromotionsLottie : SpinningWheel,
+        // source: flag ? PromotionsLottie : SpinningWheel,
         name: 'Promotions',
         imageSource: images['image_promotions'],
-        redirectionType: 'browser',
+        redirectionType: 'WEBLINK',
         redirectionUrl: 'https://www.pokerbaazi.com/promotions',
         redirectionParams: {
           browserRedirection: 'internal'
@@ -83,30 +83,30 @@ export default {
   'lottie-3':
     [
       {
-        source: flag ? RummyBaaziLottie : SpinningWheel,
+        // source: flag ? RummyBaaziLottie : SpinningWheel,
         name: 'RummyBaazi',
         imageSource: images['image_rummy_baazi'],
-        redirectionType: 'browser',
+        redirectionType: 'WEBLINK',
         redirectionUrl: 'https://rummybaazi.app.link/poker-mobile-app',
         redirectionParams: {
           browserRedirection: 'external'
         }
       },
       {
-        source: flag ? BalleBaaziLottie : SpinningWheel,
+        // source: flag ? BalleBaaziLottie : SpinningWheel,
         name: 'BalleBaazi',
         imageSource: images['image_balle_baazi'],
-        redirectionType: 'browser',
+        redirectionType: 'WEBLINK',
         redirectionUrl: 'https://ballebaazi.app.link/iLTsPandlQ?~campaign=Download01',
         redirectionParams: {
           browserRedirection: 'external'
         }
       },
       {
-        source: flag ? BMGLottie : SpinningWheel,
+        // source: flag ? BMGLottie : SpinningWheel,
         name: 'Baazi Mobile Gaming',
         imageSource: images['image_bmg'],
-        redirectionType: 'game-listing',
+        redirectionType: 'GAMELISTING',
         redirectionParams: {
           gameType: 'CASH'
         }

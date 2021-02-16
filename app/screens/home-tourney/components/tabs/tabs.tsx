@@ -136,7 +136,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
         tournamentBanners = {[
           {
             uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-1.jpg?V=1',
-            redirectionType: 'browser',
+            redirectionType: 'WEBLINK',
             name: 'Blockbuster',
             redirectionUrl: 'https://www.pokerbaazi.com/promotions/blockbuster',
             redirectionParams: {
@@ -145,7 +145,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
           },
           {
             uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-2.jpg?V=1',
-            redirectionType: 'tournament-listing',
+            redirectionType: 'TOURNAMENT',
             redirectionParams: {
               tourneyId: 419618,
               serverId: 1,
@@ -155,7 +155,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
           },
           {
             uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-3.jpg?V=1',
-            redirectionType: 'browser',
+            redirectionType: 'WEBLINK',
             name: 'Blockbuster',
             redirectionUrl: 'https://www.pokerbaazi.com/promotions/the-highroller',
             redirectionParams: {
@@ -164,14 +164,14 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
           },
           {
             uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-4.jpg?V=1',
-            redirectionType: 'game-listing',
+            redirectionType: 'GAMELISTING',
             redirectionParams: {
               gameType: 'CASH'
             }
           },
           {
             uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-5.jpg?V=1',
-            redirectionType: 'game-listing',
+            redirectionType: 'GAMELISTING',
             redirectionParams: {
               gameType: 'FREEROLL',
               subGameType: 'TAB1',

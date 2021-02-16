@@ -17,7 +17,14 @@ import { CardView, CustomImageBackground, LoadProgress, ScreenHeader } from '@co
 import { styles } from './refer-&-earn.styles'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  createBranchDeeplink,
+  createBranchUniversalObject,
+  Device,
+  images,
+  shareBranchDeeplink,
+} from '@utils'
 
 import { useStores } from '@models'
 import { useNavigation, useIsFocused, Link } from '@react-navigation/native'
@@ -56,19 +63,33 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   const messageToShare = `I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code ${referralCode.referalCode} at: I'll see you at the felts!`
   const onShare = async () => {
     try {
-      const result = await Share.share({
-        message:
-            `${messageToShare}`,
-      })
-      if (result.action === Share.sharedAction) {
-        if (result.activityType) {
-          // shared with activity type of result.activityType
-        } else {
-          // shared
-        }
-      } else if (result.action === Share.dismissedAction) {
-        // dismissed
+      const customMetadata = {
+        // eslint-disable-next-line @typescript-eslint/camelcase
+        redirection_type: 'SCREEN',
+        // eslint-disable-next-line @typescript-eslint/camelcase
+        redirection_url: 'GuestRegisterInvite',
+        signUpCode: referralCode.referalCode,
       }
+      createBranchUniversalObject('Refer Friends on PokerBaazi', messageToShare, customMetadata).then((branchUniversalObject) => {
+        createBranchDeeplink(branchUniversalObject).then((url) => {
+          shareBranchDeeplink(branchUniversalObject, url).then((completed) => {
+            console.log(completed)
+          })
+        })
+      })
+      // const result = await Share.share({
+      //   message:
+      //       `${messageToShare}`,
+      // })
+      // if (result.action === Share.sharedAction) {
+      //   if (result.activityType) {
+      //     // shared with activity type of result.activityType
+      //   } else {
+      //     // shared
+      //   }
+      // } else if (result.action === Share.dismissedAction) {
+      //   // dismissed
+      // }
     } catch (error) {
       console.error(error.message)
     }
