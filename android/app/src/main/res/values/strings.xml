@@ -1,6 +1,6 @@
 <resources>
-    <string moduleConfig="true" name="CodePushDeploymentKey">CodePushDeploymentKey</string>
-    <string name="BranchKey">key_test_ijV7eqsCPzueAq5pPgja3jmaBFo6Dmm2</string>
-    <string name="BranchDomain">pokerneo.test-app.link</string>
+  <string moduleConfig="true" name="CodePushDeploymentKey">CodePushDeploymentKey</string>
+  <string name="BranchKey">key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp</string>
+  <string name="BranchDomain">pokerbaazi.test-app.link</string>
   <string name="facebook_app_id">378086333414385</string>
 </resources>
