@@ -4,10 +4,12 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   ModalContainer: {
+    flex: 1,
     width: Device.screenWidth * 0.8,
   } as ViewStyle,
 
   SafeAreaContainer: {
+    height: '100%',
     backgroundColor: colors.palette.black1C,
   } as ViewStyle,
 
@@ -17,14 +19,7 @@ export const styles = StyleSheet.create({
     bottom: 40,
     right: 0,
     left: 0,
-    justifyContent: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
-
-  Container: {
-    height: '100%',
-    backgroundColor: colors.palette.black18,
-    justifyContent: 'space-between',
+    alignSelf: 'center'
   } as ViewStyle,
 
   HeaderTextContainer: {
@@ -86,10 +81,11 @@ export const styles = StyleSheet.create({
 
   FooterContainer: {
     height: 60 + Device.insetBottom / 2,
-    paddingLeft: Device.horizontalScale(77),
-    paddingRight: Device.horizontalScale(18),
-    justifyContent: 'center',
+    paddingHorizontal: 32,
     backgroundColor: colors.palette.black1C,
+    justifyContent: 'space-around',
+    flexDirection: 'row',
+    alignItems: 'center',
   } as ViewStyle,
 
   RecordText: {
@@ -99,39 +95,10 @@ export const styles = StyleSheet.create({
     lineHeight: 19
   } as TextStyle,
 
-  SliderText: {
-    marginTop: 5,
-    color: colors.palette.grey82,
-    fontSize: 9,
-    fontFamily: fonts.regular,
-    lineHeight: 13
-  } as TextStyle,
-
   FooterActionContainer: {
     justifyContent: 'space-between',
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
-
-  ArrowButtonContainer: {
-    flex: 1,
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginRight: 34,
-  } as ViewStyle,
-
-  RangeSliderCotainer: {
-    position: 'absolute',
-    bottom: 80,
-    left: 0,
-    width: '100%',
-    backgroundColor: colors.palette.black1C,
-    height: 38
-  } as ViewStyle,
-
-  SlideContainer: {
-    alignItems: 'center'
-  } as ViewStyle
 
 })

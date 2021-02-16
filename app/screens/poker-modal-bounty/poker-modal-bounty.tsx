@@ -6,7 +6,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 import { CustomImageBackground, SwipeModal } from '@components'
 import { SwipeModalProps } from '../../components/swipe-modal/swipe-modal.props'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 
 const getUserWinnerImage = (place) => {
@@ -74,8 +74,6 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
 
   const hide = useRef(() => {
     bountyModalRef.current && bountyModalRef.current.hide()
-    // state.setState({ showBounty: false })
-    // state.setState({ showTourneyWinner: false })
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -89,23 +87,23 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
       containerStyle={styles.ModalStyle}
       animationOffset={-500}
     >
-      <Svg width="100%" height="100%">
+      <Svg width={'100%'} height={'100%'}>
         <Defs>
-          <LinearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={colors.palette.grey56} stopOpacity="0.9"/>
-            <Stop offset="1" stopColor={colors.palette.black22} stopOpacity="1"/>
+          <LinearGradient id={'grad'} x1={'0'} y1={'0'} x2={'0'} y2={'1'}>
+            <Stop offset={'0'} stopColor={colors.palette.grey56} stopOpacity={'0.9'}/>
+            <Stop offset={'1'} stopColor={colors.palette.black22} stopOpacity={'1'}/>
           </LinearGradient>
         </Defs>
         <Rect
           rx={'4'}
           ry={'4'}
-          x="0"
-          y="0"
-          width="100%"
-          height="100%"
-          strokeWidth="0"
+          x={'0'}
+          y={'0'}
+          width={'100%'}
+          height={'100%'}
+          strokeWidth={'0'}
           stroke={colors.palette.black}
-          fill="url(#grad)"
+          fill={'url(#grad)'}
         />
 
         {/* Bounty */}
@@ -138,7 +136,7 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
         </View>
 
       </Svg>
-      <TouchableOpacity onPress={hide} style={styles.CrossIconContainer} >
+      <TouchableOpacity onPress={hide} style={styles.CrossIconContainer} activeOpacity={0.6}>
         <Icon name={'header-cross-filled-sharp'} size={crossIconWidth} color={colors.palette.white} />
       </TouchableOpacity>
     </SwipeModal>

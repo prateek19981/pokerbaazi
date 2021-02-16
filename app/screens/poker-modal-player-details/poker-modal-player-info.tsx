@@ -354,25 +354,23 @@ export const PlayerInfo = memo(
         tag={'PokerModalPlayerDetails PlayerInfo'}
       >
         <View style={styles.Container}>
-          <View style={styles.UserDetailContainer}>
-            <View style={styles.SubUserDetailContainer}>
-              <View style={styles.ImageContainer}>
-                <View style={styles.BlackImageContainer} />
-                <IconAvatar ref={avatarRef} icon={getAvatarIcon(0)} style={styles.PlayerIconStyle} />
-                <CustomImage style={styles.SunFlareImage} source={sunFlare} />
+          <View style={styles.SubUserDetailContainer}>
+            <View style={styles.ImageContainer}>
+              <View style={styles.BlackImageContainer} />
+              <IconAvatar ref={avatarRef} icon={getAvatarIcon(0)} style={styles.PlayerIconStyle} />
+              <CustomImage style={styles.SunFlareImage} source={sunFlare} />
+            </View>
+            <View style={styles.UserDetailView}>
+              <View style={styles.UserNameLevelContainer}>
+                <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
+                <TextInput ref={userLevelRef} style={styles.UserGroupText} editable={false} underlineColorAndroid={null}/>
               </View>
-              <View style={styles.UserDetailView}>
-                <View style={styles.UserNameLevelContainer}>
-                  <TextInput ref={userNameRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
-                  <TextInput ref={userLevelRef} style={styles.UserGroupText} editable={false} underlineColorAndroid={null}/>
+              <View style={styles.DeviceDetailContainer}>
+                <View style={styles.PlaceInfoContainer}>
+                  <TextInput ref={userCityRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
+                  <TextInput ref={userStateRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
                 </View>
-                <View style={styles.DeviceDetailContainer}>
-                  <View style={styles.PlaceInfoContainer}>
-                    <TextInput ref={userCityRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
-                    <TextInput ref={userStateRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
-                  </View>
-                  <TextInput ref={userDeviceRef} style={styles.DeviceText} editable={false} underlineColorAndroid={null}/>
-                </View>
+                <TextInput ref={userDeviceRef} style={styles.DeviceText} editable={false} underlineColorAndroid={null}/>
               </View>
             </View>
           </View>
@@ -400,7 +398,6 @@ export const PlayerInfo = memo(
           {/*    <Text style={styles.UserDetailText}>Achievements</Text> */}
           {/*    {headerActive !== 'stats' ? <View style={styles.BlueBarView}/> : null} */}
           {/*  </TouchableOpacity> */}
-          {/* </View> */}
 
           <View ref={stasticsViewRef} style={styles.StatisticContainer}>
             <View style={styles.SubStatContainer}>

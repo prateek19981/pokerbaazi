@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FullFex: {
-    flex: 1
+    flex: 1,
   } as ViewStyle,
 
   RowDirectionBox: {

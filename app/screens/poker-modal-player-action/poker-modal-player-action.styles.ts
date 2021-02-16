@@ -1,15 +1,19 @@
 import { colors, fonts } from '@theme'
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
+    display: 'none',
     width: Device.screenWidth,
-    position: 'absolute',
-    bottom: Device.verticalScale(12),
+    position: 'relative',
+    bottom: Device.verticalScale(14),
     marginBottom: Device.insetBottom,
     height: 40,
     zIndex: 6,
+    alignItems: 'center',
+    flexDirection: 'row',
+    paddingHorizontal: 20
   },
 
   ButtonContainer: {
@@ -29,14 +33,32 @@ export const styles = StyleSheet.create({
 
   ButtonFold: {
     backgroundColor: colors.palette.redAE3,
-  },
+    flex: 1,
+    marginHorizontal: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 35,
+    borderRadius: 4
+  } as ViewStyle,
 
   ButtonCall: {
     backgroundColor: colors.palette.green4E,
-  },
+    flex: 1,
+    marginHorizontal: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 35,
+    borderRadius: 4
+  } as ViewStyle,
 
   ButtonRaise: {
     backgroundColor: colors.palette.orange15,
+    flex: 1,
+    marginHorizontal: 5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 35,
+    borderRadius: 4
   },
 
   ButtonRaiseCommon: {
@@ -47,5 +69,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 14,
+    textAlign: 'center'
   }
 })
