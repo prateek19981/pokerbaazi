@@ -23,7 +23,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
     <CardView isTouchable={tabName !== 'past'}
       style={styles.CardContainer}
       onPress={() => {
-        navigation.navigate('MyTicketsDetails', {
+        navigation.navigate('DrawerMyTicketsDetails', {
           tournamentName: item.name,
           tournamentStartDate: item.startDate,
           tournamentKey: item.tournamentKey,

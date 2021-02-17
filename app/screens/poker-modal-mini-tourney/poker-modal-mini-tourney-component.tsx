@@ -14,7 +14,7 @@ import { CustomisedTabBar } from './components/tab/tab'
 import * as Haptics from 'expo-haptics'
 
 export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyProps, ref) => {
-  const { data, stakeDetails, onTablePress, isAddOnAvailable, gameLevel } = props
+  const { data, stakeDetails, onTablePress } = props
   const store = useStores()
   const unsubscribe = useRef(null)
   const pokerMiniTourneyModalRef = useRef(null)
@@ -27,7 +27,9 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
     playerEntriesList,
     tableList,
     prizeList,
-    winnerList
+    winnerList,
+    isAddOnAvailable,
+    gameLevel
   } = data || { }
 
   const toggleLoader = useRef((show: boolean) => {
@@ -57,12 +59,16 @@ export const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModal
     toggleLoader
   }))
 
+  const onModalHide = useRef(() => {
+    store.PokerTables.setShowMiniTourneyLobby(false)
+  }).current
+
   return (
     <SwipeModal
       ref = {pokerMiniTourneyModalRef}
       tag={'PokerTourneyLobby'}
-      onBackdropPress={() => store.PokerTables.setShowMiniTourneyLobby(false)}
-      onModalHide={() => store.PokerTables.setShowMiniTourneyLobby(false)}
+      onBackdropPress={onModalHide}
+      onModalHide={onModalHide}
       showHeader={false}
       horizontal={true}
       slideDirection={'right'}

@@ -18,7 +18,7 @@ export const PokerModalMiniTourney: Component = observer(() => {
 
   const { tourneyId, gameType } = table || { }
 
-  const { gameTourneyStakeDetails, isAddOnAvailable, gameLevel } = gameState.state || { }
+  const { gameTourneyStakeDetails } = gameState.state || { }
   const pokerTableModalRef = useRef(null)
   const miniTounreyRef = useRef(null)
   const [list, setList] = useState([])
@@ -71,8 +71,6 @@ export const PokerModalMiniTourney: Component = observer(() => {
       data={list}
       stakeDetails={gameTourneyStakeDetails}
       onTablePress={onTablePress}
-      isAddOnAvailable={isAddOnAvailable}
-      gameLevel={gameLevel}
     />
   )
 })

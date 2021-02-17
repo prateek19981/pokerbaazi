@@ -109,7 +109,6 @@ export type TwoStepVerificationStatusResponse = {
 };
 
 export type TwoStepVerificationStatusRequest = {
-  auth_token: string;
   status: boolean;
-  firebase_id: string;
+  otp: number
 };

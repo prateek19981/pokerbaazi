@@ -42,7 +42,7 @@
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>CodePushDeploymentKey</key>
-	<string>K3gXTAe3ic4fVIUTuAIYC1P_94pduOxKyP3Hd</string>
+	<string>ll-nlIqLQLamo58aN7dQVyocLtJl4eYmh8eiK</string>
 	<key>FacebookAppID</key>
 	<string>378086333414385</string>
 	<key>FacebookDisplayName</key>
@@ -113,8 +113,8 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 	<key>branch_app_domain</key>
-	<string>pokerneo.test-app.link</string>
+	<string>pokerbaazi.app.link</string>
 	<key>branch_key</key>
-	<string>key_test_ijV7eqsCPzueAq5pPgja3jmaBFo6Dmm2</string>
+	<string>key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5</string>
 </dict>
 </plist>

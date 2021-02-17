@@ -51,7 +51,7 @@ const dropDownData = [
   {
     title: 'My Tickets',
     IconName: 'my-tickets',
-    navigateTo: 'MyTickets',
+    navigateTo: 'DrawerMyTickets',
     uri: '',
   },
   {
@@ -198,6 +198,24 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
     </>
   )
 
+  const openGameTables = useCallback(() => {
+    // console.log(Date.now(), 'Navigating to PokerTableMain')
+    InteractionManager.runAfterInteractions(() => {
+      // console.log(Date.now(), 'Navigating to PokerTableMain - calling navigate')
+      navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
+    })
+  }, [])
+
+  const renderGoToPoker = () => {
+    const numberOfTables = store.PokerTables.openTables.length
+    return numberOfTables ? (
+      <TouchableOpacity style={[styles.OpenTable, { bottom: 25 + (Device.insetBottom / 2) }]} onPress={openGameTables} activeOpacity={0.6}>
+        <Text style={styles.OpenTableText}>{numberOfTables} Active Table{numberOfTables > 1 && 's'}</Text>
+        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={{ marginRight: 11 }}/>
+      </TouchableOpacity>
+    ) : null
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -224,6 +242,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
           </Tab.Screen>
         ))}
       </Tab.Navigator>
+      {renderGoToPoker()}
     </View>
   )
 })

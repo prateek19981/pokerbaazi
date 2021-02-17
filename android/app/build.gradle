@@ -83,12 +83,13 @@ project.ext.react = [
     bundleInStaging: true,
     bundleInRelease: true,
     devDisabledInDebug: false,
-    devDisabledInStaging: true,
+    devDisabledInStaging: false,
     devDisabledInRelease: true,
 ]
 
 apply from: '../../node_modules/react-native-unimodules/gradle.groovy'
 apply from: '../../node_modules/react-native/react.gradle'
+apply from: "../../node_modules/react-native-code-push/android/codepush.gradle"
 // apply from: '../../node_modules/expo-updates/scripts/create-manifest-android.gradle'
 
 /**
@@ -179,7 +180,7 @@ android {
             debuggable true
             signingConfig signingConfigs.debug
             applicationIdSuffix "pokerbaaziqa"
-            resValue "string", "app_name", "PokerBaazi Debug"
+            resValue "string", "app_name", "PokerBaazi"
             buildConfigField 'String', 'BUILD_TYPE', '"debug"'
         }
         staging {
@@ -193,8 +194,9 @@ android {
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
             applicationIdSuffix "pokerbaaziqa"
-            resValue "string", "app_name", "PokerBaazi Staging"
+            resValue "string", "app_name", "PokerBaazi"
             buildConfigField 'String', 'BUILD_TYPE', '"staging"'
+
         }
         release {
             ndk {
@@ -205,7 +207,7 @@ android {
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
             applicationIdSuffix "pokerbaazi"
-            resValue "string", "app_name", "PokerBaazi Release"
+            resValue "string", "app_name", "PokerBaazi"
             buildConfigField 'String', 'BUILD_TYPE', '"release"'
         }
     }

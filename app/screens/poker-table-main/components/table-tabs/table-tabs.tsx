@@ -6,21 +6,6 @@ import { styles } from './table-tabs.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Tabs } from '../tabs/tabs'
-import {
-  abs,
-  add,
-  call,
-  cond, debug,
-  divide, Easing,
-  floor,
-  lessThan,
-  neq,
-  round,
-  set,
-  sub, timing,
-  useCode,
-  Value,
-} from 'react-native-reanimated'
 
 export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props => {
   const { state, descriptors, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props

@@ -72,7 +72,7 @@ export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = f
       const digitCount = roundedValue.toString().length
       if (digitCount <= 2) finalValue = (value % 1 === 0) ? value : Number(value).toFixed(2)
       else if (digitCount === 3) finalValue = roundedValue
-      else if (digitCount === 4) finalValue = forceKLC ? addKLCToNumber(roundedValue) : addCommasToNumber(roundedValue)
+      // else if (digitCount === 4) finalValue = forceKLC ? addKLCToNumber(roundedValue) : addCommasToNumber(roundedValue)
       else finalValue = forceComma ? addCommasToNumber(roundedValue) : addKLCToNumber(roundedValue)
     }
     if (negativeFlag) return "-" + finalValue

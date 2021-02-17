@@ -9,7 +9,10 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   Content: {
+    width: '100%',
+    height: '100%',
     flex: 1,
+    overflow: 'scroll'
   },
   Column: {
     flexDirection: 'row',

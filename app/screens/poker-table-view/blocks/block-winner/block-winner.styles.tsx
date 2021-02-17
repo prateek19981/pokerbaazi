@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
     top: (-height / 2) * Device.tableScale + Device.tableHeight / 2,
     width: width * Device.tableScale,
     height: height * Device.tableScale,
+    justifyContent: 'center',
   } as ViewStyle,
   CloudBlob: {
     ...StyleSheet.absoluteFillObject,
@@ -26,16 +27,16 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
   WinnerImage: {
     height: 120 * Device.tableScale,
-    left: -30 * Device.tableScale,
+    left: -25 * Device.tableScale,
     position: 'absolute',
-    top: -30 * Device.tableScale,
+    top: -27 * Device.tableScale,
     width: 120 * Device.tableScale,
     zIndex: 1,
   } as ImageStyle,
   WinnerImageAnim: {
     position: 'absolute',
-    left: (-30 - width / 2) * Device.tableScale + Device.tableWidth / 2,
-    top: (-30 - height / 2) * Device.tableScale + Device.tableHeight / 2,
+    left: (-25 - width / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-25 - height / 2) * Device.tableScale + Device.tableHeight / 2,
     height: 120 * Device.tableScale,
     width: 120 * Device.tableScale,
     zIndex: 1,

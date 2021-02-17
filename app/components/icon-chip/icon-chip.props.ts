@@ -3,12 +3,12 @@ import { Animated, StyleProp, ViewStyle } from 'react-native'
 import { SvgProps } from 'react-native-svg'
 
 export enum IconChipTypes {
-    Default = "default",
-    Blue = "blue",
-    Maroon = "maroon",
-    Pink = "pink",
-    Purple = "purple",
-    Yellow = "yellow"
+    Default = "image_chip_default",
+    Blue = "image_chip_blue",
+    Maroon = "image_chip_maroon",
+    Pink = "image_chip_pink",
+    Purple = "image_chip_purple",
+    Yellow = "image_chip_yellow"
 }
 
 export type IconChipMap = {

@@ -8,6 +8,7 @@ import { StatusBar, ScreenHeader } from '../../components'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import FastImage from 'react-native-fast-image'
 
 const playerIcon = images['image_player_icon']
 const pokerBaaziLogo = images['image_pokerbaazi_logo']
@@ -29,7 +30,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
       style={styles.Container}
       edges={Device.isIOS ? ['bottom'] : []}
     >
-      <ScreenHeader title={'Register'} showBackButton={!Device.isRelease} />
+      {!Device.isRelease && <ScreenHeader title={'Register'} showBackButton={true} />}
       {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <View style={styles.Container}>
         <View style={styles.UserInfoContainer}>
@@ -38,10 +39,10 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
               <CustomImage style={styles.PokerBaaziImage} source={pokerBaaziLogo}/>
               <Icon name={'pokerbaazi-text'} size={18} color={colors.palette.grey47} />
             </View>
-            <Text style={styles.IndiaKhelgaText}>"Ab India Khelega Poker"</Text>
+            <Text style={styles.IndiaKhelgaText}>#RaiseYourGame</Text>
           </View>
           <View style={styles.MiddleContainer}>
-            <CustomImage style={styles.PlayerIcon} source={playerIcon}/>
+            <CustomImage resizeMode={FastImage.resizeMode.contain} style={styles.PlayerIcon} source={{ uri: 'https://mobile.alphabetabox.com/config/assets/pre-login/welcome-banner.png' }}/>
           </View>
           <View style={styles.BottomContainer}>
             <TouchableOpacity

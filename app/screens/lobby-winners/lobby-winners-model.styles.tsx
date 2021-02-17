@@ -175,8 +175,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Avatar: {
-    width: 80,
     height: 80,
+    width: 80,
+    borderRadius: 150 / 2,
     marginRight: 20,
   } as ImageStyle,
 
@@ -251,6 +252,15 @@ export const styles = StyleSheet.create({
   NoActivity: {
     justifyContent: 'center',
     alignItems: 'center',
+  } as ViewStyle,
+
+  CenteredRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  InfoIcon: {
+    marginLeft: 6,
   } as ViewStyle,
 
 })

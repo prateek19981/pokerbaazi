@@ -1,4 +1,4 @@
-import { types, flow, clone, getParent } from 'mobx-state-tree'
+import { types, flow, getParent } from 'mobx-state-tree'
 
 import ApiService from '../../services/account-api/network/api-service'
 import { Api } from '../../services/account-api/network/api'
@@ -69,11 +69,18 @@ const UserStore = types
       ifscCode: '',
       docUpdatedDate: '',
     },
+    kycUrl: {
+      url: '',
+      expiredOn: '',
+      message: ''
+    },
+    kycStatus: true,
     kycRemainingStep: 0,
     supportedDocuments: [],
     isLoadingProfileDetails: true,
     isLoadingKYCDetails: false,
     isUpdatingProfileDetails: false,
+    otpError: false,
   }))
   .actions((self) => {
 
@@ -109,7 +116,7 @@ const UserStore = types
     /**
      *  Fetches user personal info along with other profile screen data
      */
-    const getProfileDetails = flow(function* (screenId: string, details) {
+    const getProfileDetails = flow(function* (screenId: string, details: Array<string>) {
       try {
         self.isLoadingProfileDetails = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
@@ -139,6 +146,7 @@ const UserStore = types
         self.kycRemainingStep = data.msg
       } catch (error) {
         self.isLoadingKYCDetails = false
+        self.kycStatus = false
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
@@ -148,9 +156,74 @@ const UserStore = types
     })
 
     /**
+     *  fetches user personal info along with other profile screen data
+     */
+    const getKycUrl = flow(function* (screenId: string) {
+      try {
+        self.isLoadingProfileDetails = true
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        const data = yield Api.getKycUrl()
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
+        self.isLoadingProfileDetails = false
+        self.kycUrl = data.msg
+      } catch (error) {
+        self.isLoadingProfileDetails = false
+        switch (error.code) {
+          case 422073 :
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.getKycUrlMaximumLimitExceeded',
+            })
+            break
+          default :
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.getKycUrlFailed',
+            })
+        }
+      }
+    })
+
+    /**
+     *  Update otp error state
+     */
+    const setOtpError = (status = false): void => {
+      self.otpError = status
+    }
+
+    /** account-api-invokes call for withdraw money */
+    const postKycVerifyEmailOtp = flow(function* (screenId: string, otp: number) {
+      const payload = {
+        'otp': otp,
+      }
+      setOtpError(false)
+      try {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        const result = yield Api.postKycVerifyEmailOtp(payload)
+        yield getProfileDetails(screenId, ['personal_info'])
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
+        const { msg } = result
+        const { response } = msg
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: 'accountApi.successEmailVerified' })
+      } catch (err) {
+        if (err.code === 422006) {
+          setOtpError(true)
+        } else {
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.ERROR,
+            error: 'accountApi.emailVerificationFailed'
+          })
+        }
+      }
+    })
+
+    /**
      *  Update user personal info along with other profile screen data
      */
-    const updateProfileDetails = flow(function* (screenId: string, payload, setAvatar?: Function) {
+    const updateProfileDetails = flow(function* (screenId: string, payload: object, setAvatar?: Function) {
       try {
         self.isUpdatingProfileDetails = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
@@ -194,6 +267,17 @@ const UserStore = types
       }
     })
 
+    /**
+     * remove url before each fetch request
+     * **/
+    const resetUrl = () => {
+      self.kycUrl = {
+        url: '',
+        expiredOn: '',
+        message: ''
+      }
+    }
+
     const resetData = () => {
       self.isLoadingProfileDetails = true
     }
@@ -209,10 +293,14 @@ const UserStore = types
     return {
       getProfileDetails,
       getKycRemainingSteps,
+      getKycUrl,
       updateProfileDetails,
+      postKycVerifyEmailOtp,
       clearRequests,
       removeRequest,
-      resetData
+      resetData,
+      setOtpError,
+      resetUrl
     }
   })
 

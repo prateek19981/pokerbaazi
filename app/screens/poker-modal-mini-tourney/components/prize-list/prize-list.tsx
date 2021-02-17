@@ -1,6 +1,7 @@
 import React, { FunctionComponent as Component } from 'react'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './prize-list.styles'
+import { FlatList } from 'react-native-gesture-handler'
 import { GameTablePrizeListProps } from './prize-list.props'
 import { convertNumberToCommasKLC } from '@utils'
 

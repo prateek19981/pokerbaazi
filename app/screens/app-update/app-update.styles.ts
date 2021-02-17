@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
 
   Logo: {
     width: 374,
-    height: 811,
+    height: 810,
     alignSelf: 'center',
   } as ImageStyle,
 

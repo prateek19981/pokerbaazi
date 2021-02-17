@@ -19,6 +19,7 @@ enum MESSAGE_ID {
   NO_BALANCE = 299
 
 }
+
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
   const { state, table, tableIndex } = props
 
@@ -93,37 +94,36 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       showHeader={false}
       inOutAnimation={'fade'}
       animationDuration={75}
+      contentContainerStyle={styles.Container}
     >
-      <View style={styles.Container}>
 
-        <TextInput
-          ref={headerInputRef}
-          style={styles.HeaderText}
-          editable={false}
-          underlineColorAndroid={null}
-          multiline={true}
-        />
-        <TextInput
-          ref={descriptionInputRef}
-          style={styles.ContentText}
-          editable={false}
-          underlineColorAndroid={null}
-          multiline={true}
-        />
+      <TextInput
+        ref={headerInputRef}
+        style={styles.HeaderText}
+        editable={false}
+        underlineColorAndroid={null}
+        multiline={true}
+      />
+      <TextInput
+        ref={descriptionInputRef}
+        style={styles.ContentText}
+        editable={false}
+        underlineColorAndroid={null}
+        multiline={true}
+      />
 
-        <View style={styles.ContentContainer}>
-          {buttons.length ? buttons.map((item, index) => (
-            <TouchableOpacity
-              key={index}
-              activeOpacity={0.6}
-              style={styles.buttonContainer}
-              onPress={item.handler}>
-              <Text style={styles.ButtonText}>{item.label}</Text>
-            </TouchableOpacity>
-          )) : null}
-        </View>
-
+      <View style={styles.ContentContainer}>
+        {buttons.length ? buttons.map((item, index) => (
+          <TouchableOpacity
+            key={index}
+            activeOpacity={0.6}
+            style={styles.ButtonContainer}
+            onPress={item.handler}>
+            <Text style={styles.ButtonText}>{item.label}</Text>
+          </TouchableOpacity>
+        )) : null}
       </View>
+
     </SwipeModal>
   )
 }),

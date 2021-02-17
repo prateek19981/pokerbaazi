@@ -241,13 +241,17 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             })
           case 3:
             return timeline.interpolate({
-              inputRange: rit ? [STEPS.TURN_POSITION_RIT, STEPS.TURN_END_RIT] : [STEPS.TURN_POSITION, STEPS.TURN_END],
+              inputRange: rit
+                ? [STEPS.TURN_POSITION_RIT, STEPS.TURN_END_RIT]
+                : [STEPS.TURN_POSITION, STEPS.TURN_END],
               outputRange: [0, 1],
               extrapolate: 'clamp',
             })
           default:
             return timeline.interpolate({
-              inputRange: rit ? [STEPS.FLOP_POSITION_RIT, STEPS.FLOP_END_RIT] : [STEPS.FLOP_POSITION, STEPS.FLOP_END],
+              inputRange: rit
+                ? [STEPS.FLOP_POSITION_RIT, STEPS.FLOP_END_RIT]
+                : [STEPS.FLOP_POSITION, STEPS.FLOP_END],
               outputRange: [0, 1],
               extrapolate: 'clamp',
             })
@@ -381,20 +385,19 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     /* Api
     ------------------------------ */
     const open = useCallback(
-      (time: number|null, newCards: string[], frontDeckType: string, backDeckType: string) => {
+      (time: number|null, newCards: string[], isRITRound: boolean, roundName: string, frontDeckType: string, backDeckType: string) => {
         if (!newCards.length) {
           return null
         }
 
         const { timeline } = metadata
 
-        const getValue = cardsLength => {
+        const getValue = (cardsLength: number) => {
           let value = 0
+
           if (cardsLength > 0 && cardsLength <= 3) {
             value = STEPS.FLOP_END
-          }
-
-          if (cardsLength === 4) {
+          } if (cardsLength === 4) {
             value = STEPS.TURN_END
           }
 
@@ -421,11 +424,14 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         let fromValue = getValue(oldCardsLength) + time
 
         let durationOpen = toValue - fromValue
-        const DURATION_END = newCards.length > 5 ? STEPS.END_RIT : STEPS.END
+
+        const DURATION_END = isRITRound ? STEPS.END_RIT : STEPS.END
+
         cards.current = newCards
 
         newCards.slice(oldCardsLength).forEach((card: string, index) => {
           const id = oldCardsLength + index
+
           const meta = metadata.items[id]
           if (card && meta) {
             meta.enabled.setValue(1)
@@ -479,10 +485,10 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     }, [cards.current])
 
     const highlight = useCallback(
-      (time, bestHandCards) => {
+      (time, bestHandCards, secondTime) => {
         const { highlight } = metadata
         const indexes = bestHandCards
-          .map(bestHandCard => cards.current.findIndex(card => card === bestHandCard))
+          .map(bestHandCard => secondTime ? cards.current.lastIndexOf(bestHandCard) : cards.current.findIndex(card => card === bestHandCard))
           .filter(index => index !== -1)
 
         if (!indexes.length) {
@@ -510,6 +516,10 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       },
       [cards],
     )
+    const removehighlight = () => {
+      const { highlight } = metadata
+      highlight.forEach(enabled => enabled.setValue(0))
+    }
 
     const reset = useCallback((time = 0) => {
       const { reset, timeline, highlight } = metadata
@@ -537,7 +547,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       }
     }, [])
 
-    useImperativeHandle(ref, () => ({ open, updateCards, highlight, reset }))
+    useImperativeHandle(ref, () => ({ open, updateCards, highlight, reset, removehighlight }))
 
     /* Render
     ------------------------------ */

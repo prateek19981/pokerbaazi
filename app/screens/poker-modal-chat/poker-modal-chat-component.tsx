@@ -1,14 +1,11 @@
 import * as React from 'react'
-import { forwardRef, FunctionComponent as Component, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, } from 'react'
+import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, useRef } from 'react'
 import {
-  Keyboard,
   Text,
   TextInput,
   View,
-  Animated,
-  Easing,
   TouchableOpacity,
-  KeyboardEvent,
+  KeyboardAvoidingView, Keyboard,
 } from 'react-native'
 import { FlatList } from 'react-native-gesture-handler'
 import { SwipeModal, IconAvatar } from '@components'
@@ -20,12 +17,14 @@ import { PokerModalChatProps } from './poker-modal-chat.props'
 import { useStores } from '@models'
 import SendButton from './assets/send-button.svg'
 import PaperPlane from './assets/send.svg'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 
 const chatOptions = ({ item, index }) => {
   return (
     <TouchableOpacity
-      style={[styles.ChatPhrasesContainer, index === 2 && styles.ChatOptionsRadius]}
+      activeOpacity={0.6}
+      style={[styles.ChatPhrasesContainer,
+        index === 2 && styles.ChatOptionsBottomRadius,
+        (index === 0) && styles.ChatOptionsTopRadius]}
       onPress={item.onPress}
     >
       <Text style={[styles.ChatPhrasesText, { marginLeft: 0 }]}> {item.label} </Text>
@@ -36,7 +35,10 @@ const chatOptions = ({ item, index }) => {
 const chatPhrasesItems = ({ item, index }) => {
   return (
     <TouchableOpacity
-      style={[styles.ChatPhrasesContainer, index === 5 && styles.ChatOptionsRadius]}
+      activeOpacity={0.6}
+      style={[styles.ChatPhrasesContainer,
+        (index === 5) && styles.ChatOptionsBottomRadius,
+        (index === 0) && styles.ChatOptionsTopRadius]}
       onPress={item.onPress}
     >
       <Text style={[styles.ChatPhrasesText, styles.TextAlign]}> {item.label} </Text>
@@ -48,7 +50,11 @@ const chatPhrasesItems = ({ item, index }) => {
 const CancelButton = (props) => {
   return (
     <View style={styles.ChatPhrasesFooterWrapper}>
-      <TouchableOpacity onPress={props.onCancel} style={styles.ChatPhrasesFooterContainer}>
+      <TouchableOpacity
+        activeOpacity={0.6}
+        onPress={props.onCancel}
+        style={styles.ChatPhrasesFooterContainer}
+      >
         <Text style={styles.ChatPhrasesFooterText}>Cancel</Text>
       </TouchableOpacity>
     </View>
@@ -65,16 +71,12 @@ export const PokerModalChatComponent = memo(
     const optionSheetRef = useRef(null)
     const actionSheetRef = useRef(null)
     const inputText = useRef('')
-    const chatInputRef = useRef(null)
-    const chatList = useRef(null)
+    const chatInputRef = useRef<TextInput>(null)
+    const chatList = useRef<FlatList<any>>(null)
     const gameModalRef = useRef(null)
 
     const store = useStores()
-    const auth = store.AuthDetails
-    const userId = auth.userId
-    const username = auth.userNickname
-
-    const translateY = new Animated.Value(0)
+    const username = store.AuthDetails?.userNickname
 
     const closeActionSheet = () => {
       actionSheetRef.current.hide()
@@ -117,50 +119,6 @@ export const PokerModalChatComponent = memo(
       inputText.current = ''
     }
 
-    const keyboardTranslate = useCallback((event: KeyboardEvent, isOpening: boolean) => {
-      const config = { toValue: 0, duration: 0 }
-
-      if (isOpening) {
-        config.toValue = (Device.isIOS ? -1 : -1.1) * event.endCoordinates.height
-        config.duration = 2 * event.duration
-      } else {
-        config.toValue = 0
-        config.duration = event.duration
-      }
-
-      Animated.timing(translateY, {
-        ...config,
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      }).start()
-    }, [translateY])
-
-    useEffect(() => {
-      // FIXME: Implement below funtionality, with a better approach - Discuss
-
-      if (Device.isIOS) {
-        // For iOS
-        Keyboard.addListener('keyboardWillShow', (event) => { keyboardTranslate(event, true) })
-        Keyboard.addListener('keyboardWillHide', (event) => { keyboardTranslate(event, false) })
-      } else {
-        // For android
-        Keyboard.addListener('keyboardDidShow', (event) => keyboardTranslate(event, true))
-        Keyboard.addListener('keyboardDidHide', (event) => keyboardTranslate(event, false))
-      }
-
-      return () => {
-        if (Device.isIOS) {
-          // For iOS
-          Keyboard.removeListener('keyboardWillShow', () => { })
-          Keyboard.removeListener('keyboardWillHide', () => { })
-        } else {
-          // For android
-          Keyboard.removeListener('keyboardDidShow', () => { })
-          Keyboard.removeListener('keyboardDidHide', () => { })
-        }
-      }
-    })
-
     const closeOptionSheet = () => {
       optionSheetRef.current.hide()
     }
@@ -194,33 +152,17 @@ export const PokerModalChatComponent = memo(
     ]
 
     const renderItem = ({ item }) => {
-      if (item.username !== username) {
-        return (
-          <View style={styles.FlatListItemContainer}>
-            <IconAvatar icon={getAvatarIcon(item.avatarId)} style={styles.AvatarStyle} />
-            <View style={styles.BalloonOpponent}>
-              <Text style={{ color: colors.palette.greyCC }}>{item.username}</Text>
-              <Text style={styles.ChatText}>{item.message}</Text>
-              <View style={[styles.ArrowContainer, styles.ArrowLeftContainer]}>
-                <View style={styles.ArrowLeft} />
-              </View>
-            </View>
+      const isSelf = item.username === username
+
+      return (
+        <View style={[styles.FlatListItemContainer, isSelf && { flexDirection: 'row-reverse' }]}>
+          <IconAvatar icon={getAvatarIcon(item.avatarId)} style={styles.AvatarStyle} />
+          <View style={[styles.BalloonOpponent, isSelf && { backgroundColor: colors.palette.blue, borderBottomLeftRadius: 20, borderBottomRightRadius: 0 }]}>
+            <Text style={{ color: colors.palette.greyCC }}>{item.username}</Text>
+            <Text style={styles.ChatText}>{item.message}</Text>
           </View>
-        )
-      } else {
-        return (
-          <View style={[styles.FlatListItemContainer, styles.OpponentChatContainer]}>
-            <View style={styles.BalloonSelf}>
-              <Text style={{ color: colors.palette.grey3E3 }}>{item.username}</Text>
-              <Text style={styles.ChatText}>{item.message}</Text>
-              <View style={[styles.ArrowContainer, styles.ArrowLeftContainer]}>
-                <View style={styles.ArrowLeft} />
-              </View>
-            </View>
-            <IconAvatar icon={getAvatarIcon(item.avatarId)} style={styles.AvatarStyle} />
-          </View>
-        )
-      }
+        </View>
+      )
     }
 
     return (
@@ -236,88 +178,95 @@ export const PokerModalChatComponent = memo(
         slideDirection={'right'}
         showHeader={false}
         containerStyle={styles.ModalContainer}
+        contentContainerStyle={styles.MainContainer}
       >
-        <View style={styles.MainContainer}>
-          <FlatList
-            ref={chatList}
-            style={styles.FlatList}
-            data={chatHistory || []}
-            renderItem={renderItem}
-            getItemLayout={getItemLayout}
-            onContentSizeChange={chatScrollToEnd}
-            onLayout={chatScrollToEnd}
-            keyExtractor={(item, index) => item.username + index}
+        <FlatList
+          ref={chatList}
+          data={chatHistory || []}
+          renderItem={renderItem}
+          contentContainerStyle={styles.FlatListContainerStyle}
+          // getItemLayout={getItemLayout}
+          onContentSizeChange={chatScrollToEnd}
+          onLayout={chatScrollToEnd}
+          keyExtractor={(item, index) => item.username + index}
+        />
+        <KeyboardAvoidingView
+          style={styles.ChatActionContainer}
+          behavior={'padding'}
+          keyboardVerticalOffset={25}
+        >
+          <View style={styles.InputContainer}>
+            <TextInput
+              ref={chatInputRef}
+              placeholder={'Type your message'}
+              placeholderTextColor={colors.palette.greyCC}
+              style={styles.InputStyle}
+              autoCorrect={false}
+              onChangeText={onChangeText}
+              underlineColorAndroid={null}
+            />
+            <SendButton
+              onPress={submitText}
+              height={28}
+              width={28}
+            />
+          </View>
+          <Icon
+            onPress={openedActionSheet}
+            style={styles.ChatActionIcon}
+            name={'table-chat'}
+            key={'table-chat'}
+            size={Device.horizontalScale(24)}
+            color={colors.palette.grey}
           />
-          <Animated.View style={[styles.BottomView, { transform: [{ translateY }] }]}>
-            <View style={styles.ChatActionContainer}>
-              <View style={styles.InputContainer}>
-                <TextInput
-                  ref={chatInputRef}
-                  underlineColorAndroid={colors.palette.transparent}
-                  placeholderTextColor={colors.palette.greyCC}
-                  style={styles.InputStyle}
-                  autoCorrect={false}
-                  onChangeText={onChangeText}
-                  placeholder="Type your message"
-                />
-                <SendButton onPress={() => submitText()} height={28} width={28} />
-              </View>
-              <Icon
-                onPress={openedActionSheet}
-                style={styles.ChatActionIcon}
-                name="table-chat"
-                key="table-chat"
-                size={Device.horizontalScale(24)}
-                color={colors.palette.grey}
-              />
-              <Entypo
-                onPress={openOptionSheet}
-                style={styles.ChatActionIcon}
-                name="dots-three-horizontal"
-                size={Device.horizontalScale(24)}
-                color={colors.palette.grey}
-              />
-            </View>
-          </Animated.View>
-          <SwipeModal
-            ref={actionSheetRef}
-            animationOffset={-500}
-            onBackdropPress={closeActionSheet}
-            showHeader={false}
-            backdropColor={colors.palette.transparent}
-            containerStyle={styles.CloseOptionModal}
-          >
-            <FlatList
-              data={chatPhrases}
-              scrollEnabled={false}
-              keyExtractor={item => item.label}
-              renderItem={chatPhrasesItems}
-              getItemLayout={getChatOptionItemLayout}
-              ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
-              ListFooterComponent={() => <CancelButton onCancel={closeActionSheet} />}
-              style={styles.ChatPhrasesFooter}
-            />
-          </SwipeModal>
-          <SwipeModal
-            ref={optionSheetRef}
-            animationOffset={-500}
-            onBackdropPress={closeOptionSheet}
-            backdropColor={colors.palette.transparent}
-            showHeader={false}
-            containerStyle={styles.CloseOptionModal}
-          >
-            <FlatList
-              data={chatOptionsList}
-              scrollEnabled={false}
-              keyExtractor={item => item.label}
-              renderItem={chatOptions}
-              getItemLayout={getChatOptionItemLayout}
-              ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
-              ListFooterComponent={() => <CancelButton onCancel={closeOptionSheet} />}
-              style={styles.ChatPhrasesFooter}
-            />
-          </SwipeModal>
-        </View>
+          <Entypo
+            onPress={openOptionSheet}
+            style={styles.ChatActionIcon}
+            name={'dots-three-horizontal'}
+            size={Device.horizontalScale(24)}
+            color={colors.palette.grey}
+          />
+        </KeyboardAvoidingView>
+        {/* </Animated.View> */}
+        <SwipeModal
+          ref={actionSheetRef}
+          animationOffset={-500}
+          onBackdropPress={closeActionSheet}
+          showHeader={false}
+          backdropColor={colors.palette.transparent}
+          containerStyle={styles.CloseOptionModal}
+        >
+          <FlatList
+            data={chatPhrases}
+            scrollEnabled={false}
+            keyExtractor={item => item.label}
+            renderItem={chatPhrasesItems}
+            getItemLayout={getChatOptionItemLayout}
+            ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
+            ListFooterComponent={() => <CancelButton onCancel={closeActionSheet} />}
+            style={styles.ChatPhrasesFooter}
+          />
+        </SwipeModal>
+        <SwipeModal
+          ref={optionSheetRef}
+          animationOffset={-500}
+          onBackdropPress={closeOptionSheet}
+          backdropColor={colors.palette.transparent}
+          showHeader={false}
+          containerStyle={styles.CloseOptionModal}
+        >
+          <FlatList
+            data={chatOptionsList}
+            scrollEnabled={false}
+            keyExtractor={item => item.label}
+            renderItem={chatOptions}
+            getItemLayout={getChatOptionItemLayout}
+            ItemSeparatorComponent={() => <View style={styles.ChatPhrasesSeparator} />}
+            ListFooterComponent={() => <CancelButton onCancel={closeOptionSheet} />}
+            style={styles.ChatPhrasesFooter}
+          />
+        </SwipeModal>
+
       </SwipeModal>
     )
   }),

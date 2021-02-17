@@ -66,7 +66,7 @@ export const useRegisterHook = () => {
       email: email,
       name: '',
       username: username,
-      pass: getRandomUUID(),
+      pass: `NONE-${getRandomUUID()}`,
       phno: getPhoneNumberWithCountryCode(phoneNumber),
       extras: { ...signUpParams },
     })

@@ -41,10 +41,6 @@ const state: PokerTableState = {
 
   gameNumberOfCards: null,
 
-  gameLevel: null, // FIXME: Removed from initResponse in QA
-
-  isAddOnAvailable: null, // FIXME: Removed from TournamentInfoResponse in QA
-
   gameAntiBankingTime: null,
 
   openCards: [],
@@ -107,10 +103,14 @@ function setState (tableIndex: number, params: any) {
   if (params) {
     Object.keys(params).forEach(key => {
 
-      if (key in gameState[tableIndex]) {
-        gameState[tableIndex][key] = params[key]
+      if (gameState[tableIndex]) {
+        if (key in gameState[tableIndex]) {
+          gameState[tableIndex][key] = params[key]
+        } else {
+          // console.warn('Field not in the game state', key)
+        }
       } else {
-        // console.warn('Field not in the game state', key)
+        // console.warn(`Game state at ${tableIndex} is undefined`)
       }
 
     })

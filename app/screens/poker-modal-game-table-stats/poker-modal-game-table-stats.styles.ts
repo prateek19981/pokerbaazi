@@ -1,4 +1,4 @@
-import { Dimensions, StyleSheet } from 'react-native'
+import { Dimensions, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -8,118 +8,124 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     width: Device.screenWidth * 0.8,
-    alignSelf: 'flex-end'
-  },
-
-  BgContainer: {
-    flex: 1,
-    paddingTop: Device.insetTop,
-    backgroundColor: colors.palette.blue112,
+    paddingTop: Device.insetTop / 2,
+    paddingBottom: Device.insetBottom / 3,
+    alignSelf: 'flex-end',
     borderColor: colors.palette.black13,
+    backgroundColor: colors.palette.blue112,
     justifyContent: 'space-between',
-  },
+  } as ViewStyle,
 
-  StatsContainer: { flex: 1 },
+  StatsContainer: {
+    flex: 1
+  } as ViewStyle,
 
-  GameResultContainer: { flex: 1 },
+  GameResultContainer: {
+    flex: 1,
+  } as ViewStyle,
 
   HeaderContainer: {
     flexDirection: 'row',
     marginVertical: 10,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  TopButtonIcon: {
+  } as ViewStyle,
+
+  StatsIcon: {
     height: 40,
     width: 40,
     marginRight: 5,
-  },
+  } as ViewStyle,
+
   HeaderText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 18,
     textAlign: 'center',
-  },
-  AntiBankingTimeContainer: {
-    marginVertical: 8,
-    marginLeft: 10,
-  },
+  } as TextStyle,
+
   AntiBankingTimeText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 11,
     lineHeight: 12,
-  },
+    marginVertical: 8,
+    marginLeft: 10,
+  } as TextStyle,
+
   ListHeaderContainer: {
     backgroundColor: colors.palette.black46,
     flexDirection: 'row',
     paddingHorizontal: 10,
-    justifyContent: 'flex-start',
-  },
+    justifyContent: 'space-around',
+    alignItems: 'center',
+  } as ViewStyle,
+
   ListHeaderTextLeft: {
+    width: '50%',
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 13,
     textAlign: 'left',
     marginLeft: 0,
-  },
+    // marginVertical: 8,
+  } as TextStyle,
+
   ListHeaderTextRight: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 13,
     textAlign: 'right',
-    marginLeft: 5,
-  },
+    width: '20%',
+  } as TextStyle,
+
   ListHeaderTextCenter: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 13,
     textAlign: 'center',
     marginLeft: 0,
-  },
+    marginVertical: 8
+  } as TextStyle,
+
   EmptyGameResultLabel: {
     textAlign: 'center',
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 14,
     marginVertical: 20,
-  },
+  } as TextStyle,
+
   ContentListItem: {
     flexDirection: 'row',
     marginHorizontal: 10,
-    justifyContent: 'space-between',
-  },
-  ContentItem: {
-    flex: 1,
-    marginVertical: 10,
-    width: '50%',
-    height: 20,
-    lineHeight: 20,
-  },
-  ContentBuyin: {
-    flex: 1,
-    marginVertical: 10,
-    height: 20,
-    lineHeight: 20,
-  },
+    // justifyContent: 'flex-start',
+    alignItems: 'center'
+  } as ViewStyle,
+
   ContentListItemText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 13,
     lineHeight: 20,
     textAlign: 'left',
-    width: 130,
-  },
+    marginVertical: 10,
+    width: '50%'
+  } as TextStyle,
+
   ContentTextForMe: {
     color: colors.palette.yellow85,
-  },
+  } as ViewStyle,
+
   ContentListCenterItemText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 13,
     lineHeight: 20,
     textAlign: 'right',
-  },
+    width: '17%'
+  } as TextStyle,
+
   ContentListRightItemText: {
     color: colors.palette.green11B,
     fontFamily: fonts.regular,
@@ -127,127 +133,131 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     textAlign: 'right',
     marginRight: 10,
-  },
+    width: '28%',
+  } as TextStyle,
+
   ContentListRightItemTextRed: {
     color: colors.palette.redE85,
-  },
+  } as ViewStyle,
+
   PieChartDiscriptionText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 11,
-  },
+  } as TextStyle,
+
   HandsPlayedText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 14,
-  },
+    marginVertical: 20,
+    marginLeft: 40,
+  } as TextStyle,
+
   Gauge: {
     position: 'absolute',
     width: 68 * 2,
     height: 68 * 2,
     alignItems: 'center',
     justifyContent: 'center',
-  },
+  } as ViewStyle,
+
   GaugeText: {
     textAlign: 'center',
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 19,
-  },
-  ContentPlayer: {
-    flex: 1,
-    marginVertical: 8,
-    width: '50%',
-    justifyContent: 'flex-start',
-  },
-  PlayerBuyin: {
-    flex: 1,
-    marginVertical: 8,
-    width: '20%',
-  },
+  } as TextStyle,
+
   FlatList: {
     marginVertical: 0,
     flex: 1,
-  },
-  FlatListContainer: {
-    flex: 1,
-  },
+  } as ViewStyle,
+
   FlatListSeparator: {
     width: '100%',
     height: 0.5,
     backgroundColor: colors.palette.black45,
-  },
-  ListHeader: {
-    flex: 1,
-    marginVertical: 8,
-  },
+  } as ViewStyle,
+
   Session: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-around',
     marginHorizontal: 10,
-    marginVertical: 5,
-  },
-  SVG: {
-    height: 120,
-    width: 140,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
+    marginVertical: 25,
+  } as ViewStyle,
+
   CheckBox: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginHorizontal: 40,
-  },
-  FlopSeenInfoContainer: {
-    marginLeft: 10,
-  },
+    flexWrap: 'wrap',
+    // backgroundColor: 'red',
+  } as ViewStyle,
+
   SB: {
     flexDirection: 'row',
     marginVertical: 7,
-  },
+    alignItems: 'center',
+    width: 100,
+  } as ViewStyle,
+
   ContentSB: {
     width: 11,
     height: 11,
     backgroundColor: colors.palette.green8B,
     marginRight: 5,
-  },
+  } as ViewStyle,
+
   ContentBB: {
     width: 11,
     height: 11,
     backgroundColor: colors.palette.orange43,
     marginRight: 5,
-  },
+  } as ViewStyle,
+
   ContentOthers: {
     width: 11,
     height: 11,
     backgroundColor: colors.palette.red4E,
     marginRight: 5,
-  },
+  } as ViewStyle,
+
   HandsWonInfoContainer: {
     marginRight: -10,
-  },
-  HandsPlayed: {
-    marginBottom: 20,
-    marginTop: 20,
-    marginLeft: 40,
-  },
+  } as ViewStyle,
+
   LoaderContainer: {
-    justifyContent: 'center',
     position: 'absolute',
-    alignItems: 'center',
-    top: 0,
+    alignSelf: 'center',
+    top: 40,
     bottom: 0,
     left: 0,
     right: 0,
-  },
-  PlayerStatsContainer: {
-    height: 310,
-    justifyContent: 'center',
-  },
+  } as ViewStyle,
+
   NoDataText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
-  },
+  } as TextStyle,
+
+  NoDataTextContainer: {
+    flex: 1,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  MR30: {
+    marginLeft: 30
+  } as ViewStyle,
+
+  PV8: {
+    paddingVertical: 8
+  } as ViewStyle,
+
+  MV10: {
+    marginVertical: 10,
+  } as ViewStyle,
+
 })

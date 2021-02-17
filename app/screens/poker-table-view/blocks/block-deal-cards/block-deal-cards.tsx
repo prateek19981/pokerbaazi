@@ -9,10 +9,10 @@ import {
   useEffect,
   useRef,
 } from 'react'
-import { Animated, Easing, InteractionManager, View } from 'react-native'
+import { Animated, Easing, InteractionManager, TextInput, View } from 'react-native'
 import { IconCard } from '@components'
-import { DealCardsProps } from './block-deal-cards.props'
-import { styles } from './block-deal-cards.styles'
+import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
+import { percentageWidth, styles } from './block-deal-cards.styles'
 import { Device, isNumber } from '@utils'
 
 const trunc = v => Animated.subtract(v, Animated.modulo(v, 1))
@@ -29,7 +29,9 @@ const useRequestAnimationFrames = () => {
   }, [])
 }
 
-const CardDeal: FunctionComponent<any> = memo(props => {
+const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
+
+const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
   const {
     id,
     seat,
@@ -41,12 +43,20 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     dealing,
     numberOfCards,
     cardNumber,
+    percentageRef,
+    showPercentage
   } = props
 
+  const start = 0.5
   const currentPlayerOffset = 12 * Device.tableScale
   const margins = 17 * Device.tableScale
-  const center = (margins * numberOfCards) / 2 + 15
-  const start = 0.5
+  const percentageWidth = 38 * Device.tableScale
+  const percentageCenterOffset = 16 * Device.tableScale
+  const centerOffset = 2 * Device.tableScale
+
+  const center = (margins * numberOfCards) / 2 + margins
+  const marginOffset = (margins * numberOfCards) + 2
+  const currentUserPercentageCenterOffset = marginOffset + margins + percentageWidth - percentageCenterOffset / 2
 
   const anim = useMemo(() => {
     const numberOfSeats = Animated.divide(visibleCount, numberOfCards)
@@ -66,6 +76,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       outputRange: [start, 1],
       extrapolate: 'clamp',
     })
+
     const moveEnd = move.interpolate({
       inputRange: [0, 0.9, 1],
       outputRange: [0, 0, 1],
@@ -75,7 +86,7 @@ const CardDeal: FunctionComponent<any> = memo(props => {
     const isVisible = Animated.multiply(seat.visible, visibleToggle)
     const notCurrentUser = Animated.subtract(1, seat.isCurrentUser)
 
-    const translateY = Animated.add(Animated.multiply(move, position.y), 0)
+    const translateY = Animated.multiply(move, position.y)
     const scale = Animated.subtract(
       isOpen.interpolate({
         inputRange: [0, 0.5, 1],
@@ -83,19 +94,40 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       }),
       Animated.multiply(Animated.multiply(notCurrentUser, isOpen), 1 - 0.85),
     )
-    const translateX = Animated.subtract(
+
+    const cardTranslateX = Animated.subtract(
       Animated.multiply(move, position.x),
       Animated.multiply(isOpen, Animated.subtract(
-        Animated.multiply(notCurrentUser, numberOfCards >= 5
-          ? position.x.interpolate({
-            inputRange: [-10, 0, 35],
-            outputRange: [margins * 2, 0, center + margins],
-            extrapolate: 'clamp',
-          }) : center
+        Animated.multiply(notCurrentUser,
+          numberOfCards >= 4
+            ? position.x.interpolate({
+              inputRange: [-10, 0, 35],
+              outputRange: [2 * margins, 0, center + (numberOfCards === 4 ? 10 * Device.tableScale : margins)],
+              extrapolate: 'clamp',
+            })
+            : center
         ),
-        Animated.add(Animated.multiply(cardNumber, margins), Animated.multiply(Animated.subtract(1, notCurrentUser), currentPlayerOffset))
+        Animated.add(cardNumber * margins, Animated.multiply(Animated.subtract(1, notCurrentUser), currentPlayerOffset))
       ))
     )
+
+    const percentageTranslateY = Animated.add(position.y, Animated.multiply(seat.isCurrentUser, 3))
+    const percentageTranslateX = Animated.subtract(
+      position.x,
+      Animated.subtract(
+        Animated.multiply(notCurrentUser, numberOfCards >= 4
+          ? position.x.interpolate({
+            inputRange: [-10, 0, 35],
+            outputRange: [-marginOffset, -3.38 * marginOffset - 2 * percentageWidth - percentageCenterOffset, marginOffset + percentageCenterOffset / 2],
+            extrapolate: 'clamp',
+          }) : position.x.interpolate({
+            inputRange: [-10, 0, 35],
+            outputRange: [-marginOffset, -3.6 * marginOffset - 2 * percentageWidth + centerOffset, marginOffset + percentageCenterOffset],
+            extrapolate: 'clamp',
+          })
+        ),
+        Animated.multiply(Animated.subtract(1, notCurrentUser), currentUserPercentageCenterOffset)
+      ))
 
     const opacity = Animated.multiply(
       Animated.multiply(
@@ -121,18 +153,31 @@ const CardDeal: FunctionComponent<any> = memo(props => {
       outputRange: ['0deg', `${deg}deg`],
     })
 
-    const transform = [{ translateX }, { translateY }, { translateY: +10 }, { rotate }, { translateY: -10 }, { scale }]
+    const cardTransform = [{ translateX: cardTranslateX }, { translateY }, { translateY: +10 }, { rotate }, { translateY: -10 }, { scale }]
+    const percentageTransform = [{ translateX: percentageTranslateX }, { translateY: percentageTranslateY }]
 
     return {
       card: {
-        transform,
-        opacity,
+        transform: cardTransform,
+        opacity
       },
+      percentage: {
+        transform: percentageTransform,
+        opacity: seat.percentVisible
+      }
     }
   }, [id, visibleCount, dealing, seat, position, center, cardNumber])
 
   return (
     <>
+      {showPercentage
+        ? <AnimatedTextInput
+          ref={percentageRef}
+          style={[styles.Input, anim.percentage]}
+          editable={false}
+          underlineColorAndroid={null}
+        />
+        : null}
       <Animated.View style={[styles.Container, anim.card]}>
         <View style={styles.Shadow}>
           <IconCard ref={cardRef} card={face.current || 'CB'} supportDim supportHighlight style={styles.Card} />
@@ -167,6 +212,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const animations = useRef({
       reset: null,
       deal: null,
+      percentage: null,
     }).current
 
     const seats = useMemo(
@@ -176,6 +222,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           .map(() => ({
             open: new Animated.Value(0),
             visible: new Animated.Value(0),
+            percentVisible: new Animated.Value(0),
             isCurrentUser: new Animated.Value(0),
           })),
       [points.numberOfSeats],
@@ -187,7 +234,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         .map((_, id) => {
 
           const seatID = id % points.numberOfSeats
+          const cardNumber = Math.floor(id / points.numberOfSeats)
           const cardRef = { current: null }
+          const percentageRef: {current: TextInput} = { current: null }
           const face = { current: null }
 
           const setCard = (icon?: string, cardType?: string) => {
@@ -206,15 +255,18 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           return {
             seatID,
             cardRef,
+            percentageRef,
             setCard,
             updateDeckType,
             face,
+            cardNumber,
+            showPercentage: cardNumber === 0,
             seat: seats[seatID],
             id: new Animated.Value(0),
-            cardNumber: Math.floor(id / points.numberOfSeats),
             position: points.playerCards[seatID],
           }
         })
+
     }, [points.numberOfCards, points.numberOfSeats, points.playerCards, seats])
 
     const cleanCards = () => {
@@ -478,32 +530,73 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         })
     }
 
-    useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, dimCards, resetCards, highlightCards, updateCards }))
+    const showPercentage = useRef((winPercentage: unknown[], time: number | null) => {
+      animationRequests('showPercentage', () => {
+        animations.percentage = Animated.parallel(metadata
+          .filter(meta => {
+            if (meta.showPercentage && winPercentage[meta.seatID] && meta.percentageRef.current) {
+              meta.percentageRef.current.setNativeProps({ text: `${winPercentage[meta.seatID]}%` })
+              return true
+            }
+            return false
+          })
+          .map(meta => {
+            const animationDuration = (isNumber(time) && time < duration.PERCENTAGE_SHOW) ? (duration.PERCENTAGE_SHOW - time) : 0
+            return (
+              Animated.timing(meta.seat.percentVisible, {
+                toValue: 1,
+                duration: animationDuration,
+                useNativeDriver: true,
+                easing: Easing.linear,
+              })
+            )
+          }))
 
-    const components = useMemo(
+        animations.percentage.start(() => {
+          animations.percentage = null
+        })
+
+      })
+
+    }).current
+
+    const resetPrecentage = useRef(() => {
+      metadata.forEach(meta => {
+        if (meta.showPercentage && meta.percentageRef.current) {
+          meta.seat.percentVisible.setValue(0)
+        }
+      })
+    }).current
+
+    useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, dimCards, resetCards, highlightCards, updateCards, showPercentage, resetPrecentage }))
+
+    const component = useMemo(
       () =>
         metadata.map((meta, key) => {
           return (
             <CardDeal
+              key={`CardDeal-${key}`}
               id={meta.id}
               face={meta.face}
               cardRef={meta.cardRef}
+              percentageRef={meta.percentageRef}
               seat={meta.seat}
               visibleToggle={visibleToggle}
               visibleCount={visibleCount}
               dealing={dealing}
-              numberOfSeats={points.numberOfSeats}
               numberOfCards={points.numberOfCards}
               cardNumber={meta.cardNumber}
               position={meta.position}
-              key={`CardDeal-${key}`}
+              showPercentage={meta.showPercentage}
             />
           )
         }),
-      [points.numberOfCards, points.numberOfSeats],
+      [points.numberOfCards, points.numberOfSeats]
     )
 
-    return <>{components}</>
+    return <>
+      {component}
+    </>
   }),
   () => true,
 )

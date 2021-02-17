@@ -1,16 +1,13 @@
 import { TableConnector } from '@services'
 
 function processTableShiftPlayers(this: TableConnector, response: any) {
-  const result: any = { }
   const resetState: any = { }
 
   // resetState.turnSeatId = null
   // resetState.handStrength = null
-  resetState.timestamp = response.classObj.timestamp
 
-  result.roomId = this.parseInt(response.classObj.newTableId)
-
-  this.fireDataEvent('table-shift-players', resetState)
+  resetState.roomId = this.parseInt(response.classObj.newTableId)
+  resetState.timestamp = null
 
   this.fireAnimationEvent('table-reset', resetState)
   this.fireAnimationEvent('table-shift-players', resetState)

@@ -1,5 +1,4 @@
 import { TableConnector } from '@services'
-import { union } from 'lodash'
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -255,13 +254,35 @@ function processSpectatorDetails(this: TableConnector, response: any) {
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
-
-  gameSplitPots.gamePots = [response.classObj.totalAnteAmount]
+  gameSplitPots.gamePots = [this.parseFloat(response.classObj.totalAnteAmount)]
   gameSplitPots.timestamp = response.classObj.timestamp
 
   showUserCards.userCards = userCards
   showUserCards.timestamp = null
   hideUserCards.timestamp = null
+
+  const userInGameArr = gameState.userSeats.filter(user => user.state === 'none')
+  if (userInGameArr.length === 2) {
+    const time = Date.now()
+    const sb = dealSeatId
+    const findBB = userInGameArr.find(user => user.seatId !== sb)
+    const bb = findBB.seatId
+    this.fireAnimationEvent('table-player-badge-status', { seatId: sb, status: 'SB', timestamp: time })
+    this.fireAnimationEvent('table-player-badge-status', { seatId: bb, status: 'BB', timestamp: time })
+  } else if (userInGameArr.length > 2) {
+    const time = Date.now()
+    const seatArr = userInGameArr.map(user => user.seatId).sort()
+    const dealerSeatIndex = seatArr.findIndex(i => i === dealSeatId)
+    let index = dealerSeatIndex
+    const nextSeat = () => {
+      index = index < seatArr.length - 1 ? index + 1 : 0
+      return seatArr[index]
+    }
+    const sb = nextSeat()
+    const bb = nextSeat()
+    this.fireAnimationEvent('table-player-badge-status', { seatId: sb, status: 'SB', timestamp: time })
+    this.fireAnimationEvent('table-player-badge-status', { seatId: bb, status: 'BB', timestamp: time })
+  }
 
   // Data events
   this.fireDataEvent('table-spectator-state-update', gameState)
@@ -274,7 +295,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-player-tab-cards-hide', hideUserCards)
   }
 
-  if (this.isTourney) {
+  if (this.isTourney && gameSplitPots?.gamePots[0]) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }
 

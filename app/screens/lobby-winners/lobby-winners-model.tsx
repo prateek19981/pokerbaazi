@@ -75,7 +75,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
           <CardView style={styles.UserInfoCard}>
             <View style={styles.UserInfoMainView}>
 
-              <Avatar style={styles.Avatar} />
+              <IconAvatar icon={'avatar-' + userData.image} style={styles.Avatar}/>
 
               <View>
                 {userData.fullName === '' ? <Text style={styles.UserName}>- -</Text>
@@ -117,7 +117,10 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                 <View style={{ ...styles.LeaderboardValuesContainer, ...styles.BB17 }}>
                   <CustomImage source={totalWinning} style={styles.TotalWinning} />
                   <Text style={styles.LeaderboardValues}>{'\u20B9'}{convertNumberToCommasKLC(userData.totalWinnings, true, false)}</Text>
-                  <Text style={styles.LeaderboardDescription}>Total Winnings</Text>
+                  <TouchableOpacity style={styles.CenteredRow}>
+                    <Text style={styles.LeaderboardDescription}>Total Cashes</Text>
+                    {/* <Icon style={styles.InfoIcon} name={'info-icon-big'} color={colors.palette.black00} size={10} /> */}
+                  </TouchableOpacity>
                 </View>
                 <View style={styles.LeaderboardValuesContainer}>
                   <TournamentCashedAmount height={30} width={30} />

@@ -39,7 +39,7 @@ const prizeIcon = images['image_buyIn_icon']
 
 const MAX_SCROLL_ITEMS_OF_FLATLIST = 25
 
-const ITEM_HEIGHT = 68
+const ITEM_HEIGHT = 50
 
 export interface TournamentLeaderboardProps {
 }
@@ -82,10 +82,11 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
   }, [])
 
   useEffect(() => {
-    if (isHeaderFetched) {
+    if (!active && isHeaderFetched) {
       (async () => {
         await fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament)
         updateLoaderStatus(false)
+        setActive(true)
       }
       )()
     }
@@ -218,7 +219,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                     fetchLeaderBoardUserLists('leaderboard', LeaderBoardGameType.Tournament)
                     setFloatView(true)
                     // scrollToIndex(0)
-                    flatListRef.current.scrollToIndex({ index: 0 })
+                    leaderboarduserlist.length && flatListRef.current.scrollToIndex({ index: 0 })
                   }}
                   key={i}
                   style={i === selectedIndex ? styles.ActiveTournamentFilterView : styles.TournamentFilterView}
@@ -230,7 +231,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
               }) : null}
             </ScrollView>
           </View>
-          {leaderboarduserlist.length ? <View style={styles.WinnerTopContainer}>
+          {active && leaderboarduserlist.length ? <View style={styles.WinnerTopContainer}>
             <View style={styles.TopWinnerView}>
               <View style={styles.BadgeInnerView}>
                 <Text style={styles.WinnerName}
@@ -286,7 +287,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
           </View> : null}
 
           <View style={{ flex: 1 }}>
-            {leaderboarduserlist.length ? <View style={styles.HeaderContentContainer}>
+            {active && leaderboarduserlist.length ? <View style={styles.HeaderContentContainer}>
               <View style={styles.RankContainer}>
                 <Text style={styles.TextCaption}>Rank</Text>
               </View>
@@ -300,6 +301,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                 <Text style={[styles.TextCaption, styles.MR10]}>Prize</Text>
               </View>
             </View> : null}
+            {active &&
             <FlatList
               viewabilityConfig={viewConfigRef.current}
               onViewableItemsChanged={onViewRef.current}
@@ -322,9 +324,9 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
                   <Text style={styles.TextPrimaryBlack}>There is no entries</Text>
                 </View>
               }
-            />
+            />}
             {/* {console.log('abcdddd', currentUser)} */}
-            {floatView && currentUser.username ? <TouchableOpacity onPress={
+            {active && floatView && currentUser.username ? <TouchableOpacity onPress={
               () => {
                 if (currentUser.rank) {
                   scrollToIndex(parseInt(currentUser.rank) - 5)

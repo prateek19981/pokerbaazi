@@ -217,7 +217,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                     returnKeyType={'done'}
                     inputContainerStyle={styles.InputUnderline}
                     containerStyle={styles.InputContainer}
-                    value={`${raiseValue >= values.max && values.max >= userBalance
+                    value={`${raiseValue >= values.max && values.max >= Math.floor(userBalance)
                       ? 'All In'
                       : store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind)}`}
                     inputStyle={styles.InputText}

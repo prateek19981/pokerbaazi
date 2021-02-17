@@ -279,10 +279,6 @@ export interface PokerTableState {
 
   gameNumberOfCards: number | null,
 
-  gameLevel: number | null, // FIXME: Removed from initResponse in QA
-
-  isAddOnAvailable: null, // FIXME: Removed from TournamentInfoResponse in QA
-
   gameAntiBankingTime: number | null,
 
   openCards: string[],

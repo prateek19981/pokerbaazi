@@ -5,7 +5,7 @@ import { colors, Icon } from '@theme'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { convertNumberToCommasKLC, images } from '@utils'
 import Preset from './tourney-header.presets'
-import { BlurView } from 'expo-blur'
+import { BlurView } from "@react-native-community/blur"
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
 const cup = images['image_cup']
@@ -63,7 +63,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
   const tourneyBadge = Preset[tourneyStatus] || Preset[1]
 
   return (
-    <BlurView style={styles.Container} tint={'dark'} intensity={1}>
+    <BlurView style={styles.Container} blurType={'dark'} blurAmount={1}>
       <View style={{ backgroundColor: colors.palette.black11 }}>
         <Text style={styles.TitleLabel}>{tourneyName}</Text>
       </View>

@@ -1,14 +1,12 @@
-import { types, flow, IMSTArray, IModelType } from 'mobx-state-tree'
+import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
-import { UserTicketsModel, UserTicketsData, UserPastTicketsData } from './user-tickets-data'
 
 const UserTicketsStore = types
   .model('UserTicketsStore')
   .props({
-    snackbars: types.map(SnackbarModel),
-    dialogs: types.map(DialogModel),
+    snackbars: types.map(SnackbarModel)
   })
   .volatile(() => ({
     isLoading: true,
@@ -28,12 +26,7 @@ const UserTicketsStore = types
     filterFlag: true
   }))
   .actions((self) => {
-    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
-      self.dialogs.put({ id: screenId, status, header, message, note }).addDialogButtons(buttons || [])
-    }
-    const hideDialog = (screenId: string) => {
-      self.dialogs.delete(screenId)
-    }
+
     const updateTickets = (result: any, reset: boolean) => {
       const { tournamentList, totalRecords } = result
       self.totalUpcomingRecords = totalRecords
@@ -55,12 +48,11 @@ const UserTicketsStore = types
       self.usedPastTickets = []
       self.expiredPastTickets = []
       self.pastTickets.forEach((item) => {
-        if (item.used)
+        if (item.used) {
           self.usedPastTickets.push(item)
-      })
-      self.pastTickets.forEach((item) => {
-        if (!item.used)
+        } else {
           self.expiredPastTickets.push(item)
+        }
       })
       // console.log("self.pastTickets: ", JSON.stringify(self.pastTickets))
       // console.log(self.usedPastTickets)
@@ -109,6 +101,7 @@ const UserTicketsStore = types
       self.usedPastTickets = []
       self.expiredPastTickets = []
     }
+
     const clearRequests = () => {
       self.snackbars.clear()
     }
@@ -122,8 +115,6 @@ const UserTicketsStore = types
       getTicketDataById,
       clearRequests,
       removeRequest,
-      showDialog,
-      hideDialog,
       resetData
     }
   })

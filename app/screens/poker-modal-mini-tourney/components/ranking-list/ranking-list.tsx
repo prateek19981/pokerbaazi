@@ -1,6 +1,7 @@
 import React, { FunctionComponent as Component, memo } from 'react'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './ranking-list.styles'
+import { FlatList } from 'react-native-gesture-handler'
 import { RankingListProps } from './ranking-list.props'
 import { convertNumberToCommasKLC } from '@utils'
 

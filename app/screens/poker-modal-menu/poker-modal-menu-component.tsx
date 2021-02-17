@@ -17,7 +17,7 @@ import * as Haptics from 'expo-haptics'
 const userLevel = images['image_user_level']
 const checkboxIcon = images['image_checkbox']
 
-interface PokerModalMenuComponentProps {}
+interface PokerModalMenuComponentProps { }
 
 const isOFC = false
 
@@ -182,8 +182,8 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
   const updateStepAwayData = async (type: number, sitOut: boolean) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
-    await table.c.userSitOut(sitOut, type)
     sitOutImageRef.current.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+    await table.c.userSitOut(sitOut, type)
   }
   useEffect(() => {
     if (gameState.state?.userSeated && gameState.state?.isTourney) {
@@ -273,13 +273,11 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
                 <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
                 <Text style={styles.MenuItemText}>Sitout Next Hand</Text>
               </View>
-              <View style={styles.LeftRowContainer}>
-                <CustomImage
-                  ref={sitOutImageRef}
-                  style={gameState.state?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                  source={checkboxIcon}
-                />
-              </View>
+              <CustomImage
+                ref={sitOutImageRef}
+                style={gameState.state?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                source={checkboxIcon}
+              />
             </TouchableOpacity>
           </>
         ) : null}
@@ -308,13 +306,12 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
                 <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
                 <Text style={styles.MenuItemText}>{item.name}</Text>
               </View>
-              <View style={styles.LeftRowContainer}>
-                <CustomImage
-                  ref={ref => { tourneyOptionRef[index].image = ref }}
-                  style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                  source={checkboxIcon}
-                />
-              </View>
+              <CustomImage
+                ref={ref => { tourneyOptionRef[index].image = ref }}
+                style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                source={checkboxIcon}
+              />
+
             </TouchableOpacity>
           ))) }
 
@@ -330,12 +327,11 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
                   <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
                   <Text style={styles.MenuItemText}>{item.name}</Text>
                 </View>
-                <View style={styles.LeftRowContainer}>
-                  <CustomImage
-                    style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                    source={checkboxIcon}
-                  />
-                </View>
+                <CustomImage
+                  style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                  source={checkboxIcon}
+                />
+
               </TouchableOpacity>
             )
           })}
@@ -346,28 +342,26 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
               <Text style={styles.MenuItemText}>Straddle</Text>
             </View>
-            <View style={styles.LeftRowContainer}>
-              <CustomImage
-                ref={straddleImageRef}
-                style={gameState.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                source={checkboxIcon}
-              />
-            </View>
+            <CustomImage
+              ref={straddleImageRef}
+              style={gameState.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+              source={checkboxIcon}
+            />
           </TouchableOpacity>
         )}
-        {gameState.state?.userSeated && !gameState.state?.gameRitAllowed && (
+
+        {!gameState.state?.isTourney && gameState.state?.userSeated && !gameState.state?.gameRitAllowed && (
           <TouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer} activeOpacity={0.6}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
               <Text style={styles.MenuItemText}>Run it Twice</Text>
             </View>
-            <View style={styles.LeftRowContainer}>
-              <CustomImage
-                ref={ritImageRef}
-                style={gameState.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                source={checkboxIcon}
-              />
-            </View>
+            <CustomImage
+              ref={ritImageRef}
+              style={gameState.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+              source={checkboxIcon}
+            />
+
           </TouchableOpacity>
         )}
 

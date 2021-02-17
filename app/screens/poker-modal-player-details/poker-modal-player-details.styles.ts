@@ -133,7 +133,15 @@ export const styles = StyleSheet.create({
   DeviceDetailContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center',
     marginTop: 2,
+  } as ViewStyle,
+
+  PlaceInfoContainer: {
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   DeviceText: {

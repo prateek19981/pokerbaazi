@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { Device } from '@utils'
 
 const WINNING_SHOW_DURATION = 5000
 const WINNING_HIDE_DURATION = 50
@@ -44,11 +45,11 @@ export const DURATION_BLOCKS = {
   OPEN_CARDS_TURN_MOVE_1: 500,
   OPEN_CARDS_TURN_OPEN_1: 750,
   OPEN_CARDS_RIVER_MOVE_1: 500,
-  OPEN_CARDS_RIVER_OPEN_1: 750,
+  OPEN_CARDS_RIVER_OPEN_1: 1000,
 
   OPEN_CARDS_FLOP_OPEN_2: 750,
   OPEN_CARDS_TURN_OPEN_2: 750,
-  OPEN_CARDS_RIVER_OPEN_2: 750,
+  OPEN_CARDS_RIVER_OPEN_2: 1000,
 
   MOVE_CHIPS_CHIP_START: 0,
   MOVE_CHIPS_CHIP_BET: 150,
@@ -71,7 +72,12 @@ export const DURATION_BLOCKS = {
 
   EMOJI_SHOW: 100,
   EMOJI_HIDE: 100,
+
+  PERCENTAGE_SHOW: 75,
+  PERCENTAGE_HIDE: 75
 }
+
+export type DURATION_TYPE = typeof DURATION_BLOCKS
 
 const EVENTS_EXPIRY = {
 
@@ -119,7 +125,7 @@ export const getEventExpiry = (event) => {
 
 }
 
-export const enableQueue = true
+export const enableQueue = false
 export const enableAudio = true
 const enableBlocks = true
 const enableMainModals = true
