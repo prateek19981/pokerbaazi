@@ -8,7 +8,6 @@ import IntroScreenProps from './app-update.props'
 import { ProgressBar, SwipeModal } from '../../components'
 import { Device, images } from '@utils'
 import { Updater } from '@services'
-import { Button, Card } from 'react-native-elements'
 import { config } from '@config'
 import { FlatList } from 'react-native-gesture-handler'
 import { convertFileSize } from '../../services/updater/utils'
@@ -20,23 +19,23 @@ const tourneyDetails = images['image_tourney_details']
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's used.
 
-export const update = new Updater({
-  apk: {
-    enabled: !Device.isDebug,
-    url: `${config.UPDATE_APK_URL}`,
-  },
-  ipa: {
-    enabled: !Device.isDebug,
-    url: `${config.UPDATE_IPA_URL}`,
-  },
-  app: {
-    enabled: !Device.isDebug,
-  },
-})
-
 const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
 export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
+  const update = useMemo(() => new Updater({
+    version: config.VERSION_ROW,
+    url: config.UPDATE_VERSION_URL,
+    history: config.UPDATE_HISTORY_URL,
+    apk: config.UPDATE_APK_URL,
+    ipa: config.UPDATE_IPA_URL,
+    provider: config.UPDATE_APK_PROVIDER,
+    enabled: {
+      apk: Device.isAndroid && !Device.isDebug,
+      ipa: Device.isIOS && !Device.isDebug,
+      app: !Device.isDebug,
+    }
+  }), [config])
+
   const player = useRef(null)
 
   // FIXME: Only use ONE animated variable to control all animations:
@@ -53,11 +52,11 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
   const [remove, setRemove] = useState(false)
   const [info, setUpdateInfo] = useState<any>(null)
 
-  const [progress, setProgress] = useState<number>(0)
+  const [progress, setProgress] = useState<{progress: number, receivedBytes: number, totalBytes: number}>({ progress: 0, receivedBytes: 0, totalBytes: 0 })
   const [downloadSize, setDownloadSize] = useState<number>(0)
 
   const isUpdates = !!info
-  const isDownload = isUpdates && (progress <= 1 && info.type !== 'app-store')
+  const isDownload = isUpdates && (progress.progress <= 1 && info.type !== 'app-store')
   const isForce = isUpdates && update.force
 
   const timeline = useRef(new Animated.Value(1)).current
@@ -133,7 +132,11 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
       useNativeDriver: true,
     }).start(async () => {
 
-      await update.download(progress => setProgress(Math.round(progress * 100)))
+      await update.download(info => setProgress({
+        receivedBytes: info.receivedBytes,
+        totalBytes: info.totalBytes,
+        progress: Math.round(info.progress * 100)
+      }))
 
       setInstalllingUpdates(true)
       await update.install()
@@ -290,8 +293,8 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
           : isUpdates ? (
             <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
               <Text style={styles.UpdateStatus}>Downloading new update</Text>
-              <ProgressBar progress={progress} width={Device.windowWidth * 0.6}/>
-              <Text style={styles.DownloadProgress}>{convertFileSize(info.size * progress * 0.01)} / {convertFileSize(info.size)} ({progress}%)</Text>
+              <ProgressBar progress={progress.progress} width={Device.windowWidth * 0.6}/>
+              <Text style={styles.DownloadProgress}>{convertFileSize(progress.receivedBytes)} / {convertFileSize(progress.totalBytes)} ({progress.progress}%)</Text>
             </Animated.View>
           ) : null}
     </>

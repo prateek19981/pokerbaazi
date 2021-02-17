@@ -9,7 +9,7 @@ import { CardView, LoadProgress } from '../../components'
 import { LobbyOfcList } from './components'
 
 import { useNavigation } from '@react-navigation/native'
-import { BlurView } from '@react-native-community/blur'
+import { BlurView } from 'expo-blur'
 
 import { styles } from './home-open-face.styles'
 import { colors, Icon } from '@theme'

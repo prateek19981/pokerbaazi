@@ -196,6 +196,7 @@ android {
             applicationIdSuffix "pokerbaaziqa"
             resValue "string", "app_name", "PokerBaazi"
             buildConfigField 'String', 'BUILD_TYPE', '"staging"'
+
         }
         release {
             ndk {

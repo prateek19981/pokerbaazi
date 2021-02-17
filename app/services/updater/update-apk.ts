@@ -1,9 +1,6 @@
 import { NativeModules } from 'react-native'
 import * as RNFS from 'react-native-fs'
-import satisfies from 'semver/functions/satisfies'
-import { isTrueString } from './utils'
-
-import { UpdateInfo } from './types'
+import { UpdateInfo, Options, Version } from './types'
 
 const RNUpdateAPK = NativeModules.RNUpdateAPK
 
@@ -19,79 +16,53 @@ export interface UpdateAPKVersion {
 }
 
 export class UpdaterApk {
-  public info: UpdateInfo
-  private remotePackage: UpdateAPKVersion
+  public type: string
+  public info: Version
+  private options: Options
   private localPackage: {
     path: string | undefined
   }
 
-  constructor() {
-    this.info = {
-      force: true,
-      type: 'server-apk',
-      version: undefined,
-      promo: [],
-    }
-
-    this.remotePackage = undefined
+  constructor(options: Options, info: Version) {
+    this.type = 'server-apk'
+    this.info = info
+    this.options = options
     this.localPackage = {
       path: undefined
     }
+
   }
 
-  checkForUpdate = async (url): Promise<null|UpdateInfo> => {
-    if (!url) {
-      return null
-    }
+  async checkForUpdate () {
+    return true
+  }
 
-    const response = await fetch(url)
-
-    const remotePackage: UpdateAPKVersion = await response.json()
+  download = async (onProgress: (progress: {progress: number, receivedBytes: number, totalBytes: number}) => void) => {
+    const fromUrl = this.options.apk.replace(/{\s*(\w+?)\s*}/g, (_, token) => this.info[token] || '')
+    const toFile = `${RNFS.CachesDirectoryPath}/NewApp.apk`
+    const progress = (p) => onProgress && onProgress({
+      progress: p.bytesWritten / p.contentLength,
+      receivedBytes: p.bytesWritten,
+      totalBytes: p.contentLength
+    })
 
     RNUpdateAPK.patchSSLProvider(false, false).catch(() => console.error('Possible SSL Problem'))
 
-    if (!remotePackage || satisfies(RNUpdateAPK.versionName, remotePackage.version)) {
-      return null
-    }
-
-    this.info = Object.assign(this.info, {
-      force: isTrueString(remotePackage.force),
-      promo: remotePackage.promo,
-      version: remotePackage.version,
-      size: remotePackage.size
-    })
-
-    this.remotePackage = remotePackage
-
-    return this.info
-  }
-
-  download = async (onProgress: (progress: number) => void) => {
-    const progress = (p) => onProgress && onProgress(p.bytesWritten / p.contentLength)
-
-    const downloadDestPath = `${RNFS.CachesDirectoryPath}/NewApp.apk`
-
-    await RNFS.downloadFile({
-      fromUrl: this.remotePackage.bundle,
-      toFile: downloadDestPath,
+    const remotePackage = await RNFS.downloadFile({
+      fromUrl,
+      toFile,
       progress,
       background: true,
       progressDivider: 1,
     }).promise
+    onProgress && onProgress({
+      progress: 1,
+      receivedBytes: remotePackage.bytesWritten,
+      totalBytes: remotePackage.bytesWritten,
+    })
+    this.localPackage.path = toFile
 
-    onProgress && onProgress(1)
-
-    const hash = await RNFS.hash(downloadDestPath, 'md5')
-
-    if (this.remotePackage.hash && this.remotePackage.hash !== hash) {
-      console.error(
-        'The signature hash seem unequal. Download will fail',
-      )
-    }
-
-    this.localPackage.path = downloadDestPath
-
-    return downloadDestPath
+    return toFile
   }
 
   install = async () => {
@@ -105,7 +76,7 @@ export class UpdaterApk {
 
     return RNUpdateAPK.installApk(
       this.localPackage.path,
-      this.remotePackage.provider
+      this.options.provider
     )
   }
 }

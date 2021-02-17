@@ -10,7 +10,6 @@
 import * as React from 'react'
 import App from './app/app'
 import { Device } from '@utils'
-// import { config } from '@config'
 
 let RootComponent = App
 

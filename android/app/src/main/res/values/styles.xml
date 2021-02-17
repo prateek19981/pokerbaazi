@@ -7,6 +7,5 @@
     <item name="android:editTextBackground">@android:color/transparent</item>
   </style>
   <style name="BootTheme" parent="AppTheme">
-    <item name="android:background">@drawable/bootsplash</item>
   </style>
 </resources>
