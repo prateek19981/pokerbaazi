@@ -23,6 +23,9 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
         containerRef.current.setNativeProps({
           display: visible ? 'flex' : 'none',
           pointerEvents: visible ? 'auto' : 'none',
+          style: {
+            position: visible ? 'absolute' : 'relative'
+          }
         })
       }
     }).current
@@ -66,11 +69,9 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
     }
 
     return (
-      <View ref={containerRef} style={styles.Container} pointerEvents={'none'}>
-        <TouchableOpacity activeOpacity={0.6} style={styles.AddOnButton} onPress={onReJoinPress}>
-          <Text style={styles.AddOnButtonText}>{isAutoSitout ? 'Join Back' : 'Join Now'}</Text>
-        </TouchableOpacity>
-      </View>
+      <TouchableOpacity ref={containerRef} activeOpacity={0.6} style={styles.Container} onPress={onReJoinPress}>
+        <Text style={styles.ReJoinButtonText}>{isAutoSitout ? 'Join Back' : 'Join Now'}</Text>
+      </TouchableOpacity>
     )
   }),
 )
