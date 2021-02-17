@@ -217,7 +217,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         // Set player seat rotation.
         // const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0
         // points.shiftSeats(shiftSeatId, 0, 0)
-        points.shiftSeats(0, 0, 0)
+        points.shiftSeats(0, 0)
 
         // Pre-animate every varibale with zero duration.
         // This helps to avoid delay before first animation.

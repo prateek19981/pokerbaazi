@@ -7,7 +7,7 @@ import { DURATION_BLOCKS } from '../../poker-table-view.config'
 
 export const ChatBubble: React.FunctionComponent<any> = memo(
   forwardRef((props, ref: Ref<any>) => {
-    const { messageRef, bubblePoint, downArrayPoint, hide, index } = props
+    const { messageRef, bubblePoint, hide, index } = props
 
     const [text, setText] = useState<string>('')
 
@@ -61,27 +61,29 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
     }).current
 
     useImperativeHandle(ref, () => ({ showBubble, hideBubble }))
-
     const anim = useMemo(() => {
-      const bubbleTransform = [{ translateX: bubblePoint.x, translateY: bubblePoint.y }]
-      const arrowTransform = [{ translateX: downArrayPoint.x, translateY: downArrayPoint.y }]
-
       return {
-        bubbleTransform,
-        arrowTransform,
+        bubbleTransform: [{
+          translateX: Animated.add(bubblePoint.x,
+            Animated.add(
+              Animated.diffClamp(bubblePoint.x, -28 * Device.tableScale, 0),
+              Animated.multiply(Animated.diffClamp(bubblePoint.x, 0, 1), -65 * Device.tableScale)
+            )),
+          translateY: bubblePoint.y
+        }],
+        arrowTransform: [{
+          translateX: bubblePoint.x,
+          translateY: bubblePoint.y
+        }]
       }
-    }, [bubblePoint, downArrayPoint])
+    }, [bubblePoint])
 
     return (
       <>
-        <Animated.View
-          style={[styles.Container, { transform: anim.bubbleTransform, opacity: opacity }]}
-        >
+        <Animated.View style={[styles.Container, { transform: anim.bubbleTransform, opacity: opacity }]}>
           <View ref={bubbleContainerRef} style={styles.MessageInputTextContainer}>
             <TextInput
-              ref={ref => {
-                messageRef[index] = ref
-              }}
+              ref={ref => { messageRef[index] = ref }}
               style={styles.MessageTextInput}
               pointerEvents={'none'}
               editable={false}
@@ -93,15 +95,10 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
             />
           </View>
           <View style={styles.MessageTextContainer}>
-            <Text style={styles.MessageText} onTextLayout={onTextLayout}>
-              {text}
-            </Text>
+            <Text style={styles.MessageText} onTextLayout={onTextLayout}>{text}</Text>
           </View>
         </Animated.View>
-        <Animated.View
-          ref={arrowContainerRef}
-          style={[styles.DownArrow, { transform: anim.arrowTransform, opacity: opacity }]}
-        />
+        <Animated.View ref={arrowContainerRef} style={[styles.DownArrow, { transform: anim.arrowTransform, opacity: opacity }]} />
       </>
     )
   }),
@@ -109,8 +106,7 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
 
 export const BlockChatBubble: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockChatBubbleProps, ref: Ref<any>) => {
-    const { points } = props
-    const { playerChatBubbles, playerChatBubblesDownArrow } = points
+    const { playerChatBubbles } = props.points
     const chatBubbleRef = useRef<any>([]).current
     const messageRef = useRef<Array<TextInput>>([]).current
 
@@ -131,13 +127,10 @@ export const BlockChatBubble: React.FunctionComponent<any> = memo(
       <>
         {playerChatBubbles && playerChatBubbles.map((point, key) => (
           <ChatBubble
-            ref={ref => {
-              chatBubbleRef[key] = ref
-            }}
+            ref={ref => { chatBubbleRef[key] = ref }}
             key={`player-chat-bubble-${key}`}
             messageRef={messageRef}
             bubblePoint={point}
-            downArrayPoint={playerChatBubblesDownArrow[key]}
             hide={hide}
             index={key}
           />

@@ -1,9 +1,9 @@
 import React, { forwardRef, memo, useEffect, Ref, useRef, useCallback, useImperativeHandle, useMemo } from 'react'
-import { Animated, Easing, ImageStyle, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
 
 import { colors, Icon } from '@theme'
 import { Device, images, isNumber } from '@utils'
-import { CustomImage, IconAvatar } from '@components'
+import { CustomImageBackground, IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player-image.styles'
 import { BlockPlayerImageProps, BlockPlayerImageRef } from './block-player-image.props'
 
@@ -79,50 +79,36 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     seatId,
     onPress,
     point,
-    seatPoint,
     status,
     visible,
     visibleAll,
+    blockOpacity,
     visibleAction,
   } = props
 
   const anim = useMemo(() => {
 
-    const isVisible = Animated.multiply(visibleAll, visible)
-    const opacity = isVisible.interpolate({
-      inputRange: [0, 0.01, 1],
-      outputRange: [0, 0.05, 1],
-    })
+    const opacity = Animated.multiply(visibleAll, visible)
+    const seatTransform = [
+      { translateX: Animated.multiply(6 * Device.tableScale, Animated.diffClamp(point.x, -1, 1)) },
+      {
+        translateY: Animated.multiply(45 * Device.tableScale,
+          Animated.diffClamp(Animated.subtract(point.y, (Device.tableHeight - 150) / 2), 0, 1)
+        )
+      }
+    ]
 
-    const isVisibleTurn = Animated.multiply(isVisible, visibleAction)
-
-    const transparency = 0.75
-    const transform = [{ translateX: point.x }, { translateY: point.y }]
-    const seatTransform = [{ translateX: seatPoint.x }, { translateY: seatPoint.y }]
     return {
-      visible: isVisible,
-      isVisibleTurn,
-      transform: {
-        transform,
-      },
-      avatar: ({
-        transform,
-        opacity,
-      } as unknown) as ImageStyle,
-      background: {
-        opacity: opacity.interpolate({
-          inputRange: [0, 0.01, 1],
-          outputRange: [0, transparency, 1],
-        }),
+      container: {
+        opacity: blockOpacity,
         transform: [
-          ...transform,
-          {
-            scale: opacity.interpolate({
-              inputRange: [0, 1],
-              outputRange: [scaleAvatar, 1],
-            }),
-          },
-        ],
+          { translateX: point.x },
+          { translateY: point.y },
+          { scale: Animated.add(scaleAvatar, Animated.multiply(opacity, 1 - scaleAvatar)) },
+        ]
+      },
+      avatar: {
+        opacity
       },
       cross: {
         opacity: Animated.subtract(invert(opacity), Animated.add(status.reserved, status.empty)),
@@ -137,8 +123,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         transform: seatTransform,
       },
       blackout: {
-        transform,
-        opacity: and(opacity, isVisible, or(status.sitOut, status.disconnected, status.waitingForBlinds, status.fold))
+        opacity: and(opacity, or(status.sitOut, status.disconnected, status.waitingForBlinds, status.fold))
       },
     }
   }, [point, status, visible, visibleAll])
@@ -147,82 +132,52 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     onPress && onPress(seatId)
   }, [onPress, seatId])
 
-  const crossImage = useMemo(
+  const seatStatus = useMemo(
     () => (
-      <>
-        <Animated.View style={[styles.Cross, anim.reserved]}>
+      <View style={styles.SeatStatusContainer}>
+        <Animated.View style={[styles.SeatStatus, anim.reserved]}>
           <Icon name={'hourglass'} size={18} color={colors.palette.whiteFF} />
         </Animated.View>
-        <Animated.View style={[styles.Cross, anim.empty]}>
+        <Animated.View style={[styles.SeatStatus, anim.empty]}>
           <Text style={styles.EmptyText}>Empty</Text>
         </Animated.View>
-        <AnimatedTouchableOpacity style={[styles.Cross, anim.cross]} activeOpacity={1} onPress={onPressHandler}>
+        <Animated.View style={[styles.SeatStatus, anim.cross]} >
           <Icon name={'addition'} size={18} color={colors.palette.whiteFF} />
-        </AnimatedTouchableOpacity>
-      </>
+        </Animated.View>
+      </View>
     ),
     [anim.cross],
   )
 
-  const backgroundImage = useMemo(
-    () => (
-      <Animated.View style={[styles.Container, styles.BackgroundImageContainer, anim.background]}>
-        <CustomImage
-          source={sunFlare}
-          style={styles.AvatarContainer}
-        />
-      </Animated.View>
-    ),
-    [anim.background],
-  )
-
-  const blackout = useMemo(() => <Animated.View style={[
-    styles.AvatarInner,
-    styles.Blackout, anim.blackout
-  ]} />, [anim.blackout])
-
-  const statuses = useMemo(
-    () => (
-      <>
-        <Animated.View
-          style={[
-            styles.Container,
-            styles.StatusContainer,
-            anim.transform,
-            { opacity: Animated.multiply(anim.visible, status.sitOut) },
-          ]}
-        >
-          <Icon name={'table-sit-out-state'} size={22} color={colors.palette.white} style={styles.UserSitOut} />
-          <Text style={styles.Caption}>Sitting Out</Text>
-        </Animated.View>
-        <Animated.View style={[
-          styles.Container,
-          styles.StatusContainer,
-          anim.transform,
-          { opacity: Animated.multiply(anim.visible, status.disconnected) }
-        ]}>
-          <Icon name={'table-disconnected-state'} size={22} color={colors.palette.white} style={styles.UserSitOut}/>
-          <Text style={styles.Caption}>Disconnect</Text>
-        </Animated.View>
-      </>
-    ),
-    [anim, status],
-  )
-  return (
+  const userStatus = useMemo(() => (
     <>
-      {crossImage}
-      {backgroundImage}
+      <Animated.View style={[styles.StatusContainer, { opacity: status.sitOut }]}>
+        <Icon name={'table-sit-out-state'} size={22} color={colors.palette.white} style={styles.UserStatusIcon} />
+        <Text style={styles.Caption}>Sitting Out</Text>
+      </Animated.View>
 
-      <IconAvatar ref={avatarRef} animated={true} icon={getAvatarIcon()} style={[styles.AvatarInner, anim.avatar]} />
-      {blackout}
-
-      {statuses}
-      <AnimatedTouchableOpacity
-        activeOpacity={1}
-        style={[styles.Container, styles.Touchable, anim.transform]}
-        onPress={onPressHandler}
-      />
+      <Animated.View style={[styles.StatusContainer, { opacity: status.disconnected }]}>
+        <Icon name={'table-disconnected-state'} size={22} color={colors.palette.white} style={styles.UserStatusIcon}/>
+        <Text style={styles.Caption}>Disconnect</Text>
+      </Animated.View>
     </>
+  ),
+  [anim, status],
+  )
+
+  return (
+    <AnimatedTouchableOpacity style={[styles.Container, anim.container]} onPress={onPressHandler} activeOpacity={1}>
+      {seatStatus}
+
+      <Animated.View style={anim.avatar}>
+        <CustomImageBackground source={sunFlare} style={styles.AvatarContainer}>
+          <IconAvatar ref={avatarRef} animated={true} icon={getAvatarIcon()} style={styles.AvatarInner} />
+          <Animated.View style={[styles.AvatarInner, styles.Blackout, anim.blackout]} />
+          {userStatus}
+        </CustomImageBackground>
+      </Animated.View>
+
+    </AnimatedTouchableOpacity>
   )
 })
 
@@ -259,9 +214,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         empty: new Animated.Value(0),
       }
 
-      const seatPoint = points.playerSeats[index]
-
-      return { avatarRef, setAvatar, point, seatPoint, visible, status, statusName: 'none' }
+      return { avatarRef, setAvatar, point, visible, status, statusName: 'none' }
     }), [points])
 
     const status = (time, seatId, statusName) => {
@@ -459,10 +412,10 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
             visible={meta.visible}
             key={`player-image-${key}`}
             point={meta.point}
-            seatPoint={meta.seatPoint}
             avatarRef={meta.avatarRef}
             status={meta.status}
             onPress={onPress}
+            blockOpacity={points.seatOpacity}
           />
         ))}
       </>

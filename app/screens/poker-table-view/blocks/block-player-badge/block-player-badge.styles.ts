@@ -10,7 +10,7 @@ const containerWidth = 64 * Device.tableScale
 export const styles = StyleSheet.create({
   Touchable: {
     position: 'absolute',
-    top: Device.tableHeight / 2,
+    top: (Device.tableHeight / 2) + (25 * Device.tableScale),
     left: Device.tableWidth / 2 - containerWidth / 2,
     height: containerHeight,
     width: containerWidth,
@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
-    top: Device.tableHeight / 2,
+    top: (Device.tableHeight / 2) + (25 * Device.tableScale),
     left: Device.tableWidth / 2 - containerWidth / 2,
     backgroundColor: colors.palette.black1,
     height: containerHeight,
@@ -101,7 +101,7 @@ export const styles = StyleSheet.create({
   BadgeBlack: {
     position: 'absolute',
     backgroundColor: colors.palette.black75,
-    top: Device.tableHeight / 2 - 13 * Device.tableScale,
+    top: Device.tableHeight / 2 + (12 * Device.tableScale),
     left: Device.tableWidth / 2 - containerWidth / 2,
     width: containerWidth,
     alignItems: 'center',
@@ -121,7 +121,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.red45,
     borderRadius: 2 * Device.tableScale,
     paddingHorizontal: 0,
-    top: Device.tableHeight / 2 - 14 * Device.tableScale,
+    top: Device.tableHeight / 2 + (11 * Device.tableScale),
     left: Device.tableWidth / 2 - containerWidth / 2,
     zIndex: 6,
   },

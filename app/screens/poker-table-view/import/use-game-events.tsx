@@ -57,7 +57,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
       // Set player seat rotation.
       const shiftSeatId = ((gameState.state?.userSeatId || gameState.state?.userSeatId === 0) && gameState.state?.userSeatId > -1) ? gameState.state?.userSeatId : 0
-      points.shiftSeats(shiftSeatId, 0, 0)
+      points.shiftSeats(shiftSeatId, 0)
 
       // Formatting users balances
       const seats = params.userSeats.map(user => {
@@ -343,7 +343,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-shift-seats') {
-      points.shiftSeats(gameState.state?.userSeatId, 0, DURATION_BLOCKS.SHIFT_SEATS)
+      points.shiftSeats(gameState.state?.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
     }
 
     else if (event === 'table-player-hand-strength-show') {
