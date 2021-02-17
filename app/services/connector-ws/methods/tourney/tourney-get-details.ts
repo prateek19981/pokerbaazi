@@ -84,7 +84,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.prizeAmount = this.parseFloat(mainTourneyDetails.tournmentPrize)
   data.reEntries = this.parseInt(mainTourneyDetails.tournmentRebuyInCount)
   data.status = this.parseInt(mainTourneyDetails.tournmentStatus)
-  data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn)
+  data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
   data.startingStake = this.parseInt(mainTourneyDetails.startingStake)
   data.averageStake = this.parseInt(mainTourneyDetails.averageStake)
   data.breakIn = this.parseInt(mainTourneyDetails.nextBreak)

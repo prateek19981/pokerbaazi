@@ -56,7 +56,7 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
       setActive(false)
       setSubscription('No permission')
     }
-  }, [active, fcm, notify])
+  }, [active])
 
   const writeToClipboard = async () => {
     if (subscription) {
@@ -68,19 +68,19 @@ export const FCMService: React.FunctionComponent<FCMServiceProps> = () => {
 
   useEffect(() => {
     (async () => await toggle())()
-  }, [toggle])
+  }, [])
 
   useEffect(() => {
     if (active) {
       return fcm.onOpened(data => display(data))
     }
-  }, [active, display, fcm])
+  }, [active])
 
   useEffect(() => {
     if (active) {
       return fcm.onMessage(data => display(data))
     }
-  }, [active, display, fcm])
+  }, [active])
 
   return (
     <Box title={'Push Notifications'} headerRight={<Switch value={active} onValueChange={toggle} />}>

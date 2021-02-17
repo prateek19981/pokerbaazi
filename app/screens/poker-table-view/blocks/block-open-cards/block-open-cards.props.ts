@@ -5,7 +5,7 @@ interface Point{
 }
 export interface OpenCardsRef{
     open: (time: number|null, cards: string[], isRITRound: boolean, roundName: string, frontDeckType: string, backDeckType: string) => void
-    highlight: (time: number|null, cards: string[]) => void
+    highlight: (time: number|null, cards: string[], secondTime: boolean) => void
     reset: (time?: number|null) => void
 }
 

@@ -44,6 +44,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     blocks.playerBadge.current && blocks.playerBadge.current.balance(usersBalance)
   }, [store.PokerTables.isBBSelected, store.PokerTables.isShowRoundedChipStack, gameState.state?.gameBigBlind])
   let flipCardResp = []
+  let ritWinningHand = []
   const handleMain = useCallback((event: string, params: any) => {
     const seatsArray = new Array(gameState.state?.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
     const theme = store.PokerTables.pokerTableSettings.currentTheme
@@ -105,6 +106,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-reset' || event === 'table-connect') {
       let resetTime = time
       flipCardResp = []
+      ritWinningHand = []
 
       if (event === 'table-connect') {
         resetTime = null
@@ -112,7 +114,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else {
         blocks.openCards.current && blocks.openCards.current.reset(0)
       }
-
       blocks.dealCards.current && blocks.dealCards.current.resetCards(resetTime)
       blocks.moveChips.current && blocks.moveChips.current.reset()
       blocks.playerImage.current && blocks.playerImage.current.clean(resetTime)
@@ -329,9 +330,16 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-open-cards-highlight') {
+      let secondTime = false
       const bestHandCards = params.winnerInfo.reduce((prev, winner) =>
         prev.concat(winner.bestHandCards.filter(card => !prev.includes(card))), [])
-      blocks.openCards.current && blocks.openCards.current.highlight(0, bestHandCards)
+      if (ritWinningHand.length > 0) {
+        blocks.openCards.current && blocks.openCards.current.removehighlight()
+        secondTime = true
+      } else {
+        ritWinningHand = [...bestHandCards]
+      }
+      blocks.openCards.current && blocks.openCards.current.highlight(0, bestHandCards, secondTime)
     }
 
     else if (event === 'table-shift-seats') {

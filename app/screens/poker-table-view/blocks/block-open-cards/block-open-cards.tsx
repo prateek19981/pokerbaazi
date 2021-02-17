@@ -485,10 +485,10 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     }, [cards.current])
 
     const highlight = useCallback(
-      (time, bestHandCards) => {
+      (time, bestHandCards, secondTime) => {
         const { highlight } = metadata
         const indexes = bestHandCards
-          .map(bestHandCard => cards.current.findIndex(card => card === bestHandCard))
+          .map(bestHandCard => secondTime ? cards.current.lastIndexOf(bestHandCard) : cards.current.findIndex(card => card === bestHandCard))
           .filter(index => index !== -1)
 
         if (!indexes.length) {
@@ -516,6 +516,10 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       },
       [cards],
     )
+    const removehighlight = () => {
+      const { highlight } = metadata
+      highlight.forEach(enabled => enabled.setValue(0))
+    }
 
     const reset = useCallback((time = 0) => {
       const { reset, timeline, highlight } = metadata
@@ -543,7 +547,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       }
     }, [])
 
-    useImperativeHandle(ref, () => ({ open, updateCards, highlight, reset }))
+    useImperativeHandle(ref, () => ({ open, updateCards, highlight, reset, removehighlight }))
 
     /* Render
     ------------------------------ */
