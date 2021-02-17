@@ -1,29 +1,28 @@
-import React, { memo, useState } from "react"
-import { Text, TouchableOpacity, ActivityIndicator, View } from 'react-native'
+import React, { memo, useMemo, useState } from "react"
+import { Alert, Text, TouchableOpacity, ActivityIndicator, View } from 'react-native'
 import { Box } from '../components/box'
 import { styles } from '../check-services.styles'
 import { Updater } from '../../../../app/services/updater'
 import { Device } from '@utils'
-import config from '@config'
+import { config } from '@config'
 
 export interface UpdaterServiceProps {
 }
 
-const update = new Updater({
-  apk: {
-    enabled: !Device.isDebug,
-    url: `${config.UPDATE_APK_URL}?time=${new Date().getTime()}`,
-  },
-  ipa: {
-    enabled: !Device.isDebug,
-    url: `${config.UPDATE_IPA_URL}?time=${new Date().getTime()}`,
-  },
-  app: {
-    enabled: !Device.isDebug,
-  },
-})
-
 export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo(() => {
+  const update = useMemo(() => new Updater({
+    version: config.VERSION_ROW,
+    url: config.UPDATE_VERSION_URL,
+    history: config.UPDATE_HISTORY_URL,
+    apk: config.UPDATE_APK_URL,
+    ipa: config.UPDATE_IPA_URL,
+    provider: config.UPDATE_APK_PROVIDER,
+    enabled: {
+      apk: Device.isAndroid && !Device.isDebug,
+      ipa: Device.isIOS && !Device.isDebug,
+      app: !Device.isDebug,
+    }
+  }), [config])
   const [isLoading, setLoading] = useState<boolean>(false)
   const [info, setInfo] = useState<any>(null)
   const [progress, setProgress] = useState<number>(0)
@@ -32,7 +31,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
   const isDownload = isUpdates && (progress >= 1 || info.type === 'app-store')
 
   const onDownload = async () => {
-    await update.download((progress) => {
+    await update.download(({ progress }) => {
       setProgress(progress)
     })
   }
@@ -47,19 +46,25 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
   }
 
   const onCheck = async () => {
-    setLoading(true)
-    try {
-      const info = await update.checkForUpdate()
+    if (!Device.isDebug) {
+      setLoading(true)
+      try {
+        const info = await update.checkForUpdate()
 
-      if (info) {
-        setInfo(info)
+        if (info) {
+          setInfo(info)
+        } else {
+          Alert.alert('No new updates')
+        }
+      } catch (err) {
+        // skip this screen if err ?
+        console.log('err', err)
       }
-    } catch (err) {
-      // skip this screen if err ?
-      console.log('err', err)
-    }
 
-    setLoading(false)
+      setLoading(false)
+    } else {
+      Alert.alert('Does not work in Debug mode')
+    }
   }
 
   return (

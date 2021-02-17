@@ -1,55 +1,36 @@
+import { number } from 'mobx-state-tree/dist/internal'
 import codePush, { RemotePackage, LocalPackage } from 'react-native-code-push'
-
-import { UpdateInfo } from './types'
+import { UpdateInfo, Version, Options } from './types'
 
 export class UpdaterCodePush {
-  public info: UpdateInfo
+  public type: string
+  public info: Version
   private remotePackage: RemotePackage
   private localPackage: LocalPackage
 
-  constructor() {
-    this.info = {
-      force: true,
-      type: 'code-push',
-      version: undefined,
-      promo: []
-    }
-    this.remotePackage = null
-    this.localPackage = null
+  constructor(options: Options, info: Version) {
+    this.type = 'code-push'
+    this.info = info
   }
 
   checkForUpdate = async () => {
-    const remotePackage = await codePush.checkForUpdate()
-
-    if (!remotePackage || !remotePackage.downloadUrl) {
-      return null
-    }
-    // let promo = []
-    // if (remotePackage.description) {
-    //   try {
-    //     promo = JSON.parse(remotePackage.description)
-    //   } catch (error) {
-    //     promo = []
-    //     console.error(error)
-    //   }
-    // }
-    this.info = Object.assign(this.info, {
-      force: remotePackage.isMandatory,
-      promo: [],
-      version: remotePackage.label,
-      size: remotePackage.packageSize
-    })
-
-    this.remotePackage = remotePackage
-
-    return this.info
+    this.remotePackage = await codePush.checkForUpdate()
+    return this.remotePackage && this.remotePackage.downloadUrl && this.remotePackage.description === this.info.raw
   }
 
-  download = async (onProgress: (progress: number) => void) => {
-    const cb = (p) => onProgress && onProgress(p.receivedBytes / p.totalBytes)
+  download = async (onProgress: (progress: {progress: number, receivedBytes: number, totalBytes: number}) => void) => {
+    const cb = (p) => onProgress && onProgress({
+      progress: p.receivedBytes / p.totalBytes,
+      receivedBytes: p.receivedBytes,
+      totalBytes: p.totalBytes
+    })
 
     this.localPackage = await this.remotePackage.download(cb)
-    onProgress && onProgress(1)
+    onProgress && onProgress({
+      progress: 1,
+      receivedBytes: this.remotePackage.packageSize,
+      totalBytes: this.remotePackage.packageSize
+    })
 
     return this.localPackage
   }
