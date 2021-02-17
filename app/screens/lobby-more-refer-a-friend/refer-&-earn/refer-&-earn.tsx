@@ -10,22 +10,19 @@ import {
   Linking,
   Alert,
 } from 'react-native'
-
 import { observer } from 'mobx-react-lite'
 import { CardView, CustomImageBackground, LoadProgress, ScreenHeader } from '@components'
-
 import { styles } from './refer-&-earn.styles'
-
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import {
   convertNumberToCommasKLC,
   createBranchDeeplink,
   createBranchUniversalObject,
+  generateBranchObjectLink,
+  shareBranch,
   Device,
   images,
-  shareBranchDeeplink,
 } from '@utils'
-
 import { useStores } from '@models'
 import { useNavigation, useIsFocused, Link } from '@react-navigation/native'
 import { colors, fonts } from '@theme'
@@ -36,6 +33,7 @@ import Email from './assets/email-icon.svg'
 import Twitter from './assets/twitter-icon.svg'
 import Friends from './assets/friends-icon.svg'
 import { CustomImage } from '../../../components/custom-image/custom-image'
+import { translate } from '../../../i18n'
 
 const Rakeback = images['image_total_winnings']
 
@@ -59,37 +57,39 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   const { fetchReferralCode, referralCode, isLoading } = store.ReferralStore
   const [isCopy, setIsCopy] = useState(false)
   const width = Device.screenWidth
-  const Code = referralCode.referalCode
-  const messageToShare = `I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code ${referralCode.referalCode} at: I'll see you at the felts!`
+  const referShareTitle = translate(`accountApi.referShareTitle`)
+  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRALCODE__', referralCode.referalCode)
+  const referLinkTitle = translate(`accountApi.referLinkTitle`)
+  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRALCODE__', referralCode.referalCode)
+  const referShareCustomMetadata = {
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    redirection_type: 'SCREEN',
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    redirection_url: 'GuestRegisterInvite',
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    sign_up_code: referralCode.referalCode,
+  }
   const onShare = async () => {
     try {
-      const customMetadata = {
-        // eslint-disable-next-line @typescript-eslint/camelcase
-        redirection_type: 'SCREEN',
-        // eslint-disable-next-line @typescript-eslint/camelcase
-        redirection_url: 'GuestRegisterInvite',
-        signUpCode: referralCode.referalCode,
-      }
-      createBranchUniversalObject('Refer Friends on PokerBaazi', messageToShare, customMetadata).then((branchUniversalObject) => {
-        createBranchDeeplink(branchUniversalObject).then((url) => {
-          shareBranchDeeplink(branchUniversalObject, url).then((completed) => {
-            console.log(completed)
-          })
-        })
+      const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDeskptopUrl`))
+      // const result = await shareBranch(branchObjectLink.branchUniversalObject, referShareTitle, referShareMessage.replace('__LINK__', branchObjectLink.url))
+      // console.log(result.channel, result.completed, result.error)
+      const result = await Share.share({
+        message:
+            `${referShareMessage.replace('__LINK__', branchObjectLink.url)}`,
       })
-      // const result = await Share.share({
-      //   message:
-      //       `${messageToShare}`,
-      // })
-      // if (result.action === Share.sharedAction) {
-      //   if (result.activityType) {
-      //     // shared with activity type of result.activityType
-      //   } else {
-      //     // shared
-      //   }
-      // } else if (result.action === Share.dismissedAction) {
-      //   // dismissed
-      // }
+      const result1 = await Share.share({
+
+      })
+      if (result.action === Share.sharedAction) {
+        if (result.activityType) {
+          // shared with activity type of result.activityType
+        } else {
+          // shared
+        }
+      } else if (result.action === Share.dismissedAction) {
+        // dismissed
+      }
     } catch (error) {
       console.error(error.message)
     }
@@ -103,9 +103,9 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
 
   }, [])
 
-  const FacebookURL = `https://www.facebook.com/sharer/sharer.php?q=${encodeURI(messageToShare)}`
-  const TwitterApp = `twitter://post?message=${messageToShare}`
-  const WhatsappURL = `whatsapp://send?text=${messageToShare}`
+  const FacebookURL = `https://www.facebook.com/sharer/sharer.php?q=${encodeURI(referShareMessage)}`
+  const TwitterApp = `twitter://post?message=${referShareMessage}`
+  const WhatsappURL = `whatsapp://send?text=${referShareMessage}`
   const FacebookApp = `fb://page/PAGE_ID`
   const TwitterURL = `https://twitter.com/?lang=en`
   // const downLink =
@@ -131,7 +131,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
     'https://www.pokerbaazi.com/',
   )
   const [postContent, setPostContent] = useState(
-      `${messageToShare}`,
+      `${referShareMessage}`,
   )
 
   const postOnFacebook = async () => {

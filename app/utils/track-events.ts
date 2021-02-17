@@ -1,6 +1,7 @@
 import branch, { BranchEvent } from 'react-native-branch'
 import { Device, getVersion } from '@utils'
 import { deeplinkNavigate } from './deeplink-navigate'
+import { translate } from '../i18n'
 
 // TODO: Remove console logs from this file
 const handleBranchDeeplink = (appNavRef, params) => {
@@ -76,39 +77,36 @@ export const trackEventRegistration = (userId, username, signUpCode = '') => {
   trackEventBranchRegistration(userId, username, signUpCode)
 }
 
-export const createBranchUniversalObject = async (title, description, customMetadata) => {
+export const shareBranch = async (branchUniversalObject, messageHeader, messageBody) => {
+  const shareOptions = { messageHeader: messageHeader, messageBody: messageBody }
+  // const linkProperties = { feature: 'share', channel: 'RNApp' }
+  // // eslint-disable-next-line @typescript-eslint/camelcase
+  // const controlParams = { $desktop_url: 'http://example.com/home', $ios_url: 'http://example.com/ios' }
+  // const { channel, completed, error } = await branchUniversalObject.showShareSheet(shareOptions, linkProperties, controlParams)
+  const { channel, completed, error } = await branchUniversalObject.showShareSheet(shareOptions)
+  return { channel, completed, error }
+}
+
+export const generateBranchObjectLink = async (title, contentDescription, customMetadata, feature, channel, campaign, desktopUrl) => {
   const branchUniversalObject = await branch.createBranchUniversalObject('canonicalIdentifier', {
     locallyIndex: true,
     title: title,
-    contentDescription: description,
+    contentDescription: contentDescription,
     contentMetadata: {
       customMetadata: customMetadata,
     },
   })
-  return branchUniversalObject
-}
-
-export const createBranchDeeplink = async (branchUniversalObject) => {
   const linkProperties = {
-    feature: 'share',
-    channel: 'facebook'
+    feature: feature,
+    channel: channel,
+    campaign: campaign,
   }
-
   const controlParams = {
     // eslint-disable-next-line @typescript-eslint/camelcase
-    $desktop_url: 'http://desktop-url.com/monster/12345'
+    $desktop_url: desktopUrl
   }
-
   const { url } = await branchUniversalObject.generateShortUrl(linkProperties, controlParams)
-  return url
-}
-export const shareBranchDeeplink = async (branchUniversalObject, url) => {
-  const shareOptions = { messageHeader: 'Check this out', messageBody: 'No really, check this out! ' + url }
-  const linkProperties = { feature: 'share', channel: 'RNApp' }
-  // eslint-disable-next-line @typescript-eslint/camelcase
-  const controlParams = { $desktop_url: 'http://example.com/home', $ios_url: 'http://example.com/ios' }
-  const { channel, completed, error } = await branchUniversalObject.showShareSheet(shareOptions, linkProperties, controlParams)
-  return completed
+  return { branchUniversalObject, url }
 }
 
 export const initBranch = async (appNavRef) => {

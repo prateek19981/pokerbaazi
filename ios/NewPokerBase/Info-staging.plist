@@ -38,6 +38,16 @@
 				<string>com.googleusercontent.apps.88513268070-8j5hrr7kleo5iu9lpsm86pvplk7p6ses</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>branch-uri-scheme</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>pokerbaaziqa</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
