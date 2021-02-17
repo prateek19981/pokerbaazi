@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { TouchableOpacity, Text } from 'react-native'
+import { Alert, TouchableOpacity, Text } from 'react-native'
 import Branch, { BranchEvent } from 'react-native-branch'
 import { Box } from '../components/box'
 
@@ -16,6 +16,7 @@ export const BranchService: React.FunctionComponent<BranchServiceProps> = () => 
       locallyIndex: true,
     })
     branchUniversalObject.logEvent(BranchEvent.ViewItem)
+    Alert.alert('Branch. Send Content Event(View Item)')
   }
   return (
     <Box
