@@ -17,8 +17,7 @@ export class UpdateTwoStepVerificationStatus implements BaseApiHandler {
     console.info('Update Two Verification Request ', JSON.stringify(payload))
     const result = await ApiService.getInstance().put(API_PATH.CHANGE_TWO_STEP_VERIFICATION,
       {
-        'firebase_id': 'u4034030llfldj98797',
-        'auth_token': 'jjeerjourlfmdfmd79879879',
+        otp: payload.otp,
         status: payload.status,
       }
     )

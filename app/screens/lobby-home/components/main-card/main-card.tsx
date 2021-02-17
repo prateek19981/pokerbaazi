@@ -158,7 +158,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                   size={14} />
               )}
               <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
-                {totalPlayersStats[preset]?.label ?? 'Now Playing'}
+                {totalPlayersStats[preset]?.label ?? 'Coming Soon'}
               </Text>
               <Text
                 style={[
@@ -166,7 +166,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                   (!showImage && styles.ContentValueCorrection),
                   { color: customProps.contentTextColor },
                 ]}>
-                {formatDecimal(totalPlayersStats[preset]?.count || 3)}
+                {formatDecimal(totalPlayersStats[preset]?.count || '')}
               </Text>
             </View>
           )}

@@ -4,7 +4,7 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './home-navigation-modal.styles'
-import { BlurView } from 'expo-blur'
+import { BlurView } from '@react-native-community/blur'
 import { colors, Icon } from '@theme'
 import { GameListType } from '../../models/constants'
 
@@ -18,7 +18,7 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
   const { activeRoute = 'GuestLoginCredentials' } = props.route?.params
 
   return (
-    <BlurView tint={'dark'} intensity={80} style={styles.Container}>
+    <BlurView blurType={'dark'} blurAmount={80} style={styles.Container}>
       <View style={styles.ContentContainer}>
         <TouchableOpacity onPress={() => navigation.navigate('LobbyNavigator')}>
           <Text style={styles.Text}>Home</Text>

@@ -23,6 +23,11 @@ export const styles = StyleSheet.create({
     marginLeft: Device.horizontalScale(15),
   } as ViewStyle,
 
+  FlatListContainerStyle: {
+    justifyContent: 'flex-end',
+    flexGrow: 1
+  } as ViewStyle,
+
   ModalContainer: {
     height: Device.screenHeight,
     width: Device.screenWidth * 0.8,

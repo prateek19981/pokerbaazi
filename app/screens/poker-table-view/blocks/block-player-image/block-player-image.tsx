@@ -405,6 +405,11 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         difference.forEach(user => {
           hide(time, user.seatId)
         })
+        // Clearing out waitingForBlind if current status is none
+        metadata.forEach((meta) => {
+          const waitingForBlinds = meta.status['waitingForBlinds']
+          meta.statusName === 'none' && waitingForBlinds && waitingForBlinds.setValue(0)
+        })
       }
 
       userList.forEach(user => {

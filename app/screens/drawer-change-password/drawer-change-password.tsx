@@ -7,7 +7,7 @@ import { Button } from 'react-native-elements'
 import { BetterInput, CardView, ScreenHeader, useToaster } from '@components'
 import { colors } from '@theme'
 import { validate } from '@utils'
-import { styles } from './account-change-password.styles'
+import { styles } from './drawer-change-password.styles'
 
 import { useStores } from '@models'
 
@@ -143,9 +143,9 @@ const formReducer = (state, action) => {
 
 const ScreenID = 'ChangePassword'
 
-export interface AccountChangePasswordProps {}
+export interface DrawerChangePasswordProps {}
 
-export const AccountChangePassword: React.FunctionComponent<AccountChangePasswordProps> = observer(() => {
+export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordProps> = observer(() => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR

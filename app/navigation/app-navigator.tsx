@@ -68,8 +68,8 @@ import {
   LockedAmountDetail,
   ResponsibleGaming,
   TournamentLeaderboard,
-  AccountChangePassword,
-  AccountSecurityScreen,
+  DrawerChangePassword,
+  DrawerAccountSecurity,
   DrawerMyTickets,
   DrawerMyTicketsDetails,
   HomeNotifications,
@@ -204,8 +204,8 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="DrawerMyInfoModal" component={DrawerMyInfoModal} options={styles.baseModalConfig} />
         <LobbyStack.Screen name="DrawerMyTickets" component={DrawerMyTickets} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="DrawerMyTicketsDetails" component={DrawerMyTicketsDetails} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name="AccountSecurityScreen" component={AccountSecurityScreen} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name="AccountChangePassword" component={AccountChangePassword} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerAccountSecurity" component={DrawerAccountSecurity} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerChangePassword" component={DrawerChangePassword} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="LockedAmountDetail" component={LockedAmountDetail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="ResponsibleGaming" component={ResponsibleGaming} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="UserNotifications" component={HomeNotifications}/>

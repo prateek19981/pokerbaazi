@@ -121,7 +121,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.AccountSecurityView}>
-            <TouchableOpacity style={styles.RowCenter} onPress={() => navigation.navigate('AccountSecurityScreen', { passwordStatus: passwordStatus })}>
+            <TouchableOpacity style={styles.RowCenter} onPress={() => navigation.navigate('DrawerAccountSecurity', { passwordStatus: passwordStatus })}>
               <CardLockIcon height={18} width={18} />
               <Text style={styles.AccountSecurityText}>ACCOUNT SECURITY</Text>
               {arrow}
@@ -141,7 +141,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               <Field label={'Password'}
                 value={'*********'}
                 actionText={'CHANGE'}
-                onPress={() => navigation.navigate('AccountChangePassword')} />
+                onPress={() => navigation.navigate('DrawerChangePassword')} />
             ) : null}
             <Field label={'Phone Number'}
               value={personalInformation.mobile ? String(personalInformation.mobile) : ''}

@@ -3,7 +3,7 @@ import { FunctionComponent, memo, useEffect, useState } from 'react'
 import { ActivityIndicator, Alert, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './modal-screen.styles'
 import { useStores } from '@models'
-import { Device, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
@@ -79,7 +79,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo
             <View style={styles.BuyInContainer}>
               <View style={styles.BuyInRow}>
                 <CustomImage style={styles.TableRoundButton} source={buyInSource}/>
-                <Text style={styles.AmountText}>{buyIn}</Text>
+                <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
               </View>
               <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy in</Text>
             </View>
@@ -87,7 +87,7 @@ export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo
             <View style={styles.BalanceContainer}>
               <View style={styles.BalanceRow}>
                 <CustomImage style={styles.TableRoundButton} source={buyInSource}/>
-                <Text style={styles.AmountText}>{balance}</Text>
+                <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(balance), true, false, true)}</Text>
               </View>
               <Text style={[styles.StaticText, { marginRight: 11 }]}>Balance</Text>
             </View>

@@ -289,10 +289,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
   }, [store.PokerTables.isShowHandStrengthSelected])
 
+  const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+  const { backgroundType } = currentTheme
+
   return (
     <CustomImageBackground
       imageRef={(ref) => { backgroundRef.current = ref }}
-      source={tableBackgrounds['classic']}
+      source={tableBackgrounds[backgroundType || 'classic']}
       style={styles.Container}
     >
       <View style={styles.TableContainer}>

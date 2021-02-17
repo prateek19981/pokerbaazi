@@ -51,7 +51,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
           roomId: this.parseInt(tourney.id),
           type: tourney.subTabDetails.map(ele => parseInt(ele)), // Array containing to which tab what item to be displayed
           gameType: this.parseInt(tourney.gameType),
-          buyIn: this.parseInt(tourney.buyIn),
+          buyIn: this.parseInt(tourney.buyIn) + this.parseInt(tourney.entryFee) + this.parseInt(tourney.bountyAmount) + this.parseInt(tourney.bountyEntryFee),
           serverId: this.parseInt(tourney.serverId),
           lobbyId: this.parseInt(tourney.lobbyId),
           gameId: this.parseInt(tourney.gameId),
