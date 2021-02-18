@@ -1,6 +1,5 @@
 import branch, { BranchEvent } from 'react-native-branch'
-import { Device, getVersion } from '@utils'
-import { deeplinkNavigate } from './deeplink-navigate'
+import { Device, getVersion, deeplinkNavigate } from '@utils'
 import { translate } from '../i18n'
 
 // TODO: Remove console logs from this file
