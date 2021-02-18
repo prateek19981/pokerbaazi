@@ -424,12 +424,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               onPress={() => dealCardsRef.current.highlightCards(0, [{
                 seatId: 3,
                 userCards: ['3S', '4S'],
-                winCards: ['3S', '4S'],
+                userWinCards: ['3S', '4S'],
               },
               {
                 seatId: 1,
                 userCards: ['3S', '4S'],
-                winCards: ['3S', '4S'],
+                userWinCards: ['3S', '4S'],
               }])}
               containerStyle={styles.ButtonContainer}
             />

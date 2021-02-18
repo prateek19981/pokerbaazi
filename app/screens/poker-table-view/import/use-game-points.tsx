@@ -121,15 +121,41 @@ const getEllipsePoints = (a1: number, b1: number, a2: number, b2: number, distan
     ...topLeftCorner,
   )
 
+  const pointsFactor = numberOfPoints / 1000
+  return { points, pointsFactor }
+}
+
+const getLayout = (type: 'seats'|'dealer'|'chips', { points, pointsFactor }) => {
+  let layout
   const l = points.length
   const halfPoint = Math.round(l / 2)
-  const pointsFactor = numberOfPoints / 1000
 
-  // IMPORTANT: These values were precisely picked according to https://moonshinetechnology.atlassian.net/browse/PB-1097
-  // Do not change unless ageed with Avneet.
-  return {
-    points: points,
-    layout: {
+  if (type === 'dealer') {
+    layout = {
+      2: [halfPoint + (50 * pointsFactor), Math.ceil(l - 50 * pointsFactor)],
+      3: [halfPoint + (50 * pointsFactor), Math.ceil(l - 120 * pointsFactor), Math.floor(120 * pointsFactor)],
+      4: [halfPoint + (50 * pointsFactor), Math.ceil(l - 120 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(120 * pointsFactor)],
+      5: [halfPoint + (50 * pointsFactor), Math.ceil(l - 350 * pointsFactor), Math.ceil(l - 60 * pointsFactor), Math.floor(60 * pointsFactor), Math.floor(350 * pointsFactor)],
+      6: [halfPoint + (50 * pointsFactor), Math.ceil(l - 350 * pointsFactor), Math.ceil(l - 120 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(120 * pointsFactor), Math.floor(350 * pointsFactor)],
+      7: [halfPoint + (50 * pointsFactor), Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 308 * pointsFactor), Math.ceil(l - 60 * pointsFactor), Math.floor(60 * pointsFactor), Math.floor(308 * pointsFactor), Math.floor(400 * pointsFactor)],
+      8: [halfPoint + (50 * pointsFactor), Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 308 * pointsFactor), Math.ceil(l - 115 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(115 * pointsFactor), Math.floor(308 * pointsFactor), Math.floor(400 * pointsFactor)],
+    }
+  }
+  else if (type === 'chips') {
+    layout = {
+      2: [halfPoint, 0],
+      3: [halfPoint, Math.ceil(l - 155 * pointsFactor), Math.floor(155 * pointsFactor)],
+      4: [halfPoint, Math.ceil(l - 155 * pointsFactor), 0, Math.floor(155 * pointsFactor)],
+      5: [halfPoint, Math.ceil(l - 300 * pointsFactor), Math.ceil(l - 115 * pointsFactor), Math.floor(115 * pointsFactor), Math.floor(300 * pointsFactor)],
+      6: [halfPoint, Math.ceil(l - 300 * pointsFactor), Math.ceil(l - 155 * pointsFactor), 0, Math.floor(155 * pointsFactor), Math.floor(300 * pointsFactor)],
+      7: [halfPoint, Math.ceil(l - 390 * pointsFactor), Math.ceil(l - 270 * pointsFactor), Math.ceil(l - 115 * pointsFactor), Math.floor(115 * pointsFactor), Math.floor(270 * pointsFactor), Math.floor(390 * pointsFactor)],
+      8: [halfPoint, Math.ceil(l - 390 * pointsFactor), Math.ceil(l - 325 * pointsFactor), Math.ceil(l - 75 * pointsFactor), 0, Math.floor(75 * pointsFactor), Math.floor(325 * pointsFactor), Math.floor(390 * pointsFactor)],
+    }
+  }
+  else {
+    // IMPORTANT: These values were precisely picked according to https://moonshinetechnology.atlassian.net/browse/PB-1097
+    // Do not change unless ageed with Avneet.
+    layout = {
       2: [halfPoint, 0],
       3: [halfPoint, Math.ceil(l - 155 * pointsFactor), Math.floor(155 * pointsFactor)],
       4: [halfPoint, Math.ceil(l - 155 * pointsFactor), 0, Math.floor(155 * pointsFactor)],
@@ -137,8 +163,10 @@ const getEllipsePoints = (a1: number, b1: number, a2: number, b2: number, distan
       6: [halfPoint, Math.ceil(l - 300 * pointsFactor), Math.ceil(l - 155 * pointsFactor), 0, Math.floor(155 * pointsFactor), Math.floor(300 * pointsFactor)],
       7: [halfPoint, Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 270 * pointsFactor), Math.ceil(l - 115 * pointsFactor), Math.floor(115 * pointsFactor), Math.floor(270 * pointsFactor), Math.floor(360 * pointsFactor)],
       8: [halfPoint, Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 270 * pointsFactor), Math.ceil(l - 155 * pointsFactor), 0, Math.floor(155 * pointsFactor), Math.floor(270 * pointsFactor), Math.floor(360 * pointsFactor)],
-    },
+    }
   }
+
+  return { points, layout }
 }
 
 export interface AnimatedPoint {
@@ -182,22 +210,14 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     x: new Animated.Value(0),
     y: new Animated.Value(-136 * Device.tableScale),
   }
-  const { points, layout } = getEllipsePoints(145, 140, 150, 110, 210, Device.tableScale, numberOfPoints)
+  const { points, layout } = getLayout('seats', getEllipsePoints(145, 140, 150, 110, 210, Device.tableScale, numberOfPoints))
+  const { points: chipsPoints, layout: chipsLayout } = getLayout('chips', getEllipsePoints(100, 90, 70, 80, 170, Device.tableScale, numberOfPoints))
+  const { points: dealerPoints, layout: dealerLayout } = getLayout('dealer', getEllipsePoints(100, 110, 130, 120, 220, Device.tableScale, numberOfPoints))
+
   const pointsFactor = numberOfPoints / 1000
 
   const playerPoints = layout[numberOfSeats]
   const midPoint = Math.floor(numberOfSeats / 2)
-  const playerIndexInputRange = new Array(numberOfSeats * 2).fill(0).map((v, i) => i - midPoint)
-  const playerValueInputRange = new Array(points.length * 2).fill(0).map((v, i) => i).filter((item, i) => i % 10 === 0)
-  const playerPointOutputRangeX = playerValueInputRange.map(v => points[(points.length + v) % points.length].x)
-  const playerPointOutputRangeY = playerValueInputRange.map(v => points[(points.length + v) % points.length].y)
-
-  const badgeDistanceFromImage = 22 * Device.tableScale
-  const cardsDistanceFromImage = 22 * Device.tableScale
-  const chipsDistanceFromImage = 75 * Device.tableScale
-  const dealerDistanceFromImage = 50 * Device.tableScale
-  const chatBubbleDistanceFromImage = 100 * Device.tableScale
-  const chatBubbleDownArrowDistanceFromImage = 38 * Device.tableScale
 
   const playerIndexOutputRange = []
   for (let i = 0; i < playerPoints.length * 2; i++) {
@@ -214,7 +234,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   const createSeatBoundPositions = () => {
     const seats = []
     const playerImages = []
-    const playerChatBubbles = []
+    const chips = []
+    const playerChips = []
 
     const shiftSeats = function(seatId, animationDuration = 500, viaCenter = true) {
       if (seatShift !== (playerPoints.length - seatId)) {
@@ -232,8 +253,14 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
               const seatValue = playerPoints[seatIndex]
               seat.x.setValue(points[seatValue].x)
               seat.y.setValue(points[seatValue].y)
+
+              const chip = chips[index]
+              chip.x.setValue(chipsPoints[chipsLayout[numberOfSeats][seatIndex]].x)
+              chip.y.setValue(chipsPoints[chipsLayout[numberOfSeats][seatIndex]].y)
             })
+
             seatOffset.setValue(seatShift)
+
             Animated.timing(seatRadius, {
               toValue: 1,
               duration: animationDuration / 2,
@@ -247,19 +274,17 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
           seats.forEach((seat, index) => {
             const seatIndex = (seatShift + index) % playerPoints.length
             const seatValue = playerPoints[seatIndex]
+            const chip = chips[index]
+            const animationConfig = {
+              duration: animationDuration,
+              useNativeDriver: true,
+              easing: Easing.inOut(Easing.sin)
+            }
             animations.push(
-              Animated.timing(seat.x, {
-                toValue: points[seatValue].x,
-                duration: animationDuration,
-                useNativeDriver: true,
-                easing: Easing.inOut(Easing.sin)
-              }),
-              Animated.timing(seat.y, {
-                toValue: points[seatValue].y,
-                duration: animationDuration,
-                useNativeDriver: true,
-                easing: Easing.inOut(Easing.sin)
-              }))
+              Animated.timing(seat.x, { ...animationConfig, toValue: points[seatValue].x }),
+              Animated.timing(seat.y, { ...animationConfig, toValue: points[seatValue].y }),
+              Animated.timing(chip.x, { ...animationConfig, toValue: chipsPoints[chipsLayout[numberOfSeats][seatIndex]].x }),
+              Animated.timing(chip.y, { ...animationConfig, toValue: chipsPoints[chipsLayout[numberOfSeats][seatIndex]].y }))
           })
           Animated.parallel(animations).start()
         }
@@ -282,13 +307,25 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
       const playerImageX = Animated.multiply(seatX, seatRadius)
       const playerImageY = Animated.multiply(seatY, seatRadius)
 
+      // Move chips
+      //
+      const chipX = new Animated.Value(chipsPoints[chipsLayout[numberOfSeats][seatIndex]].x)
+      const chipY = new Animated.Value(chipsPoints[chipsLayout[numberOfSeats][seatIndex]].y)
+
+      const moveChipX = Animated.multiply(chipX, seatRadius)
+      const moveChipY = Animated.multiply(chipY, seatRadius)
+
       seats.push({ x: seatX, y: seatY })
       playerImages.push({ x: playerImageX, y: playerImageY })
+
+      chips.push({ x: chipX, y: chipY })
+      playerChips.push({ x: moveChipX, y: moveChipY })
     }
 
     return {
       shiftSeats,
       playerImages,
+      playerChips,
     }
   }
 
@@ -296,45 +333,16 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
 
     const createFloatingPosition = (dealer = false) => {
       const seatIndex = new Animated.Value(0)
-
-      const seatValue = Animated.add(seatShift, seatIndex).interpolate({
-        inputRange: playerIndexInputRange,
-        outputRange: playerIndexOutputRange,
-      })
-
-      let seatX = seatValue.interpolate({
-        inputRange: playerValueInputRange,
-        outputRange: playerPointOutputRangeX,
-      })
-
-      let seatY = seatValue.interpolate({
-        inputRange: playerValueInputRange,
-        outputRange: playerPointOutputRangeY,
-      })
-
-      if (dealer) {
-        const playerDealerAngle = seatValue.interpolate({
-          inputRange: [0, 115, 155, 270, 300, 360, 500, 640, 700, 730, 845, 885, 1000, 1115, 1155, 1270, 1300, 1360, 1500, 1640, 1700, 1730, 1845, 1885, 2000].map(v => v * pointsFactor),
-          outputRange: [-225, -160, -145, -245, -235, -230, -170, 50, 55, 65, -40, -20, 135, 200, 215, 115, 125, 130, 190, 410, 415, 425, 320, 340, 495].map(v => v * PI / 180),
-        })
-
-        const playerDealerRadius = seatValue.interpolate({
-          inputRange: [0, 115, 155, 270, 300, 360, 500, 640, 700, 730, 845, 885, 1000, 1115, 1155, 1270, 1300, 1360, 1500, 1640, 1700, 1730, 1845, 1885, 2000].map(v => v * pointsFactor),
-          outputRange: [1.4, 1, 0.9, 1.4, 1.6, 1.5, 1, 1.5, 1.6, 1.4, 0.9, 1, 1.4, 1, 0.9, 1.4, 1.6, 1.5, 1, 1.5, 1.6, 1.4, 0.9, 1, 1.4],
-        })
-
-        seatX = Animated.add(seatX, Animated.multiply(cos(playerDealerAngle), Animated.multiply(playerDealerRadius, dealerDistanceFromImage)))
-        seatY = Animated.add(seatY, Animated.multiply(sin(playerDealerAngle), Animated.multiply(playerDealerRadius, dealerDistanceFromImage)))
-      }
+      const seatX = new Animated.Value(dealer ? dealerPoints[0].x : points[0].x)
+      const seatY = new Animated.Value(dealer ? dealerPoints[0].y : points[0].y)
 
       return {
-        index: seatIndex,
-        value: seatValue,
+        dealer,
         point: { x: seatX, y: seatY },
       }
     }
 
-    const points = [
+    const floatingPoints = [
       createFloatingPosition(false), // timing1
       createFloatingPosition(false), // winner1
       createFloatingPosition(false), // winner2
@@ -348,16 +356,28 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     )
 
     const shiftPoint = function(seatId, point) {
-      const item = points.find(el => el.point === point)
-      item && item.index && item.index.setValue(seatId)
+      const item = floatingPoints.find(el => el.point === point)
+      if (item) {
+        const seatIndex = (seatShift + seatId) % playerPoints.length
+        if (item.dealer) {
+          const seatValue = dealerLayout[numberOfSeats][seatIndex]
+          point.x.setValue(dealerPoints[seatValue].x)
+          point.y.setValue(dealerPoints[seatValue].y)
+        } else {
+          const seatValue = playerPoints[seatIndex]
+
+          point.x.setValue(points[seatValue].x)
+          point.y.setValue(points[seatValue].y)
+        }
+      }
     }
 
     return {
       shiftPoint,
-      timing: points.slice(0, 2).map(item => item.point),
-      winner: points.slice(1, 4).map(item => item.point),
-      dealer: points.slice(4, 6).map(item => item.point),
-      pots: points.slice(6, 20).map(item => item.point),
+      timing: floatingPoints.slice(0, 2).map(item => item.point),
+      winner: floatingPoints.slice(1, 4).map(item => item.point),
+      dealer: floatingPoints.slice(4, 6).map(item => item.point),
+      pots: floatingPoints.slice(6, 20).map(item => item.point),
     }
 
   }
@@ -433,7 +453,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
   ref.current.playerBadges = seatBoundPositions.playerImages
   ref.current.playerSeats = seatBoundPositions.playerImages
   ref.current.playerCards = seatBoundPositions.playerImages
-  ref.current.playerChips = seatBoundPositions.playerImages
+  ref.current.playerChips = seatBoundPositions.playerChips
   ref.current.playerChatBubbles = seatBoundPositions.playerImages
 
   ref.current.shiftPoint = floatingPositions.shiftPoint

@@ -10,32 +10,16 @@ export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
-    left: Device.tableWidth / 2 - cardWidth / 2,
+    left: Device.tableWidth / 2 - cardWidth / 2 + (20 * Device.tableScale),
     top: Device.tableHeight / 2 - cardHeight / 2,
     zIndex: 5,
-  } as ViewStyle,
-
-  Highlight: {
-    marginLeft: -2 * Device.tableScale,
-    marginTop: -2 * Device.tableScale,
-    height: cardHeight + 4 * Device.tableScale,
-    width: cardWidth + 4 * Device.tableScale,
-    backgroundColor: colors.palette.orange20,
-    borderRadius: 7 * Device.tableScale,
-  },
-
-  Dim: {
-    height: cardHeight,
-    width: cardWidth,
-    borderRadius: 5 * Device.tableScale,
-    backgroundColor: colors.palette.black00,
   } as ViewStyle,
 
   Card: {
     height: cardHeight,
     width: cardWidth,
     aspectRatio: cardWidth / cardHeight,
-    borderWidth: 0 * Device.tableScale,
+    borderWidth: 0,
   } as ViewStyle,
 
   Shadow: {
@@ -57,7 +41,7 @@ export const styles = StyleSheet.create({
   Input: {
     position: 'absolute',
     zIndex: 4,
-    left: Device.tableWidth / 2 - cardWidth / 2 - percentageWidth / 2,
+    left: (Device.tableWidth - cardWidth - percentageWidth) / 2 + (20 * Device.tableScale),
     top: Device.tableHeight / 2 + 6 * Device.tableScale,
     borderRadius: 2 * Device.tableScale,
     textAlign: 'center',
