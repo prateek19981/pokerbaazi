@@ -18,6 +18,7 @@ import { LoadProgress } from '../../components/load-progress/load-progress'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { images } from '@utils'
+import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 
 const satellitesIcon = images['image_satellites']
 const gameCardsIcon = images['image_game_cards']
@@ -62,10 +63,11 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const store = useStores()
   const unsubscribe = useRef(null)
   const commonModal = useRef(null)
+  const tourneyDetailsModalRef = useRef(null)
 
   const MainTourneyDetails = store.HomeTourneysDetails
   const status = MainTourneyDetails.tourneyStatus
-  const { buyIn, isRegistered, setTourneyRegistration } = MainTourneyDetails
+  const { buyIn, isUserRegistered, setTourneyRegistration } = MainTourneyDetails
 
   const buttonDisabled = status === 5
 
@@ -94,7 +96,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       case 1:
       case 2:
       case 8: {
-        navigation.navigate('HomeTourneyDetailsModal', { item })
+        tourneyDetailsModalRef.current.show()
         break
       }
       case 4:
@@ -104,7 +106,10 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         break
       }
       case 6: {
-        navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'HomeTourneyDetails' } })
+        navigation.navigate('HomeNavigator', {
+          screen: 'CashierAddCash',
+          params: { goBackRoute: 'HomeTourneyDetails' },
+        })
         break
       }
       case 9: {
@@ -133,7 +138,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [item])
 
-  const renderIcon = (source) => <CustomImage source={source} style={styles.LargeIcon} />
+  const renderIcon = source => <CustomImage source={source} style={styles.LargeIcon} />
 
   const renderFooter = () => {
     return (
@@ -221,37 +226,47 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   )
 
   return (
-    <View style={styles.Container}>
-      <ScreenHeader title={item.name} rightComponent={getRightComponent()} />
-      {!MainTourneyDetails.isLoading ? (
-        <>
-          <View style={styles.NavigatorContainer}>
-
-            <Tab.Navigator
-              initialLayout={styles.InitialLayout}
-              lazy={false}
-              tabBarOptions={{
-                style: styles.TabBarStyle,
-                indicatorStyle: styles.IndicatorStyle,
-                showIcon: true,
-                activeTintColor: colors.palette.blue04,
-                inactiveTintColor: colors.palette.grey71,
-                labelStyle: styles.LabelStyle,
-                iconStyle: styles.NavigatorIconStyle,
-                pressColor: colors.palette.transparent,
-              }}
-            >
-              {tabs.map(({ icon, name, Screen }) => (
-                <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
-                  {props => <Screen {...props} tourneyInfo={item} />}
-                </Tab.Screen>
-              ))}
-            </Tab.Navigator>
-
-          </View>
-          {renderFooter()}
-        </>) : <LoadProgress/>}
-      <PokerModalCommon ref={commonModal} />
-    </View>
+    <>
+      <HomeTourneyDetailsModal
+        ref={tourneyDetailsModalRef}
+        item={item}
+        buyIn={buyIn}
+        isUserRegistered={isUserRegistered}
+        setTourneyRegistration={setTourneyRegistration}
+      />
+      <View style={styles.Container}>
+        <ScreenHeader title={item.name} rightComponent={getRightComponent()} />
+        {!MainTourneyDetails.isLoading ? (
+          <>
+            <View style={styles.NavigatorContainer}>
+              <Tab.Navigator
+                initialLayout={styles.InitialLayout}
+                lazy={false}
+                tabBarOptions={{
+                  style: styles.TabBarStyle,
+                  indicatorStyle: styles.IndicatorStyle,
+                  showIcon: true,
+                  activeTintColor: colors.palette.blue04,
+                  inactiveTintColor: colors.palette.grey71,
+                  labelStyle: styles.LabelStyle,
+                  iconStyle: styles.NavigatorIconStyle,
+                  pressColor: colors.palette.transparent,
+                }}
+              >
+                {tabs.map(({ icon, name, Screen }) => (
+                  <Tab.Screen key={name} name={name} options={{ tabBarIcon: () => renderIcon(icon) }}>
+                    {props => <Screen {...props} tourneyInfo={item} />}
+                  </Tab.Screen>
+                ))}
+              </Tab.Navigator>
+            </View>
+            {renderFooter()}
+          </>
+        ) : (
+          <LoadProgress />
+        )}
+        <PokerModalCommon ref={commonModal} />
+      </View>
+    </>
   )
 })

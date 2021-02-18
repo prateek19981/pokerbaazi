@@ -3,10 +3,14 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
-    backgroundColor: colors.palette.modalBackdropColor,
+    backgroundColor: colors.palette.white,
+    borderTopLeftRadius: 50,
+    borderTopRightRadius: 50,
+    height: 500,
+  } as ViewStyle,
+
+  Modal: {
     justifyContent: 'flex-end',
-    margin: 0,
   } as ViewStyle,
 
   ModalContainer: {
@@ -19,7 +23,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BackDropContainer: {
-    flex: 5,
+    // flex: 5,
   } as ViewStyle,
 
   CloseButtonContainer: {
@@ -80,7 +84,7 @@ export const styles = StyleSheet.create({
     height: 50,
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: 30
+    marginHorizontal: 30,
   } as ViewStyle,
 
   BalanceView: {
