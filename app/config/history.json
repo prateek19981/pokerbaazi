@@ -1,5 +1,11 @@
 [
   {
+    "version": "2.0.175+release.soft.force",
+    "changes": [
+      "Testing CodePush deployments"
+    ]
+  },
+  {
     "version": "2.0.174+release.hard.force",
     "changes": [
       "Testing forced app update"
