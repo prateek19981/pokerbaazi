@@ -155,7 +155,9 @@
     "branchShareReferTwitterChannel": "twitter",
     "branchShareReferWhatsappChannel": "whatsapp",
     "branchShareReferCampaign": "refer-a-friend-share-invite-code-app",
-    "branchShareReferDeskptopUrl": "https://www.pokerbaazi.com/promotions"
+    "branchShareReferDeskptopUrl": "https://www.pokerbaazi.com/promotions",
+    "whatsAppShareUrl": "whatsapp://send?text=",
+    "twitterShareUrl": "https://twitter.com/intent/tweet?"
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",

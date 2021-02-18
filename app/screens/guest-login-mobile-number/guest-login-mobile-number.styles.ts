@@ -219,6 +219,10 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
   } as ViewStyle,
 
+  MarginV15: {
+    marginVertical: 15,
+  } as ViewStyle,
+
   Container: {
     backgroundColor: colors.palette.greyFA,
     flex: 1,
