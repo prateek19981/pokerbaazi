@@ -1,5 +1,11 @@
 [
   {
+    "version": "2.0.174+release.hard.force",
+    "changes": [
+      "Testing forced app update"
+    ]
+  },
+  {
     "version": "2.0.173+release.hard.force",
     "changes": [
       "Some fixes from Bhupendra",
