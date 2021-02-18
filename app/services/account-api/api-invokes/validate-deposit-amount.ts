@@ -8,8 +8,15 @@ export class ValidateDepositAmount implements BaseApiHandler {
    * Function to invoke GET API to check the deposit amount
    */
   async invoke(payload): Promise<DefaultResult> {
-    const result = await ApiService.getInstance().post(API_PATH.VALIDATE_DEPOSIT_AMOUNT, payload)
+    const result = await ApiService.getInstance().post(API_PATH.VALIDATE_DEPOSIT_AMOUNT, payload, {
+      transformResponse: this.transformResponse
+    })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
+  }
+
+  transformResponse = ({ response }) => {
+    const { data } = response || {}
+    return { juspayCustomerId: data.juspay_cust_id }
   }
 }

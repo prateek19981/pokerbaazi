@@ -200,6 +200,12 @@ PODS:
   - GTMSessionFetcher/Full (1.5.0):
     - GTMSessionFetcher/Core (= 1.5.0)
   - hermes-engine (0.7.2)
+  - hyper-sdk-react (2.0.9):
+    - HyperSDK (= 2.0.21)
+    - React
+  - HyperSDK (2.0.21):
+    - JuspaySafeBrowser (= 0.1.65)
+  - JuspaySafeBrowser (0.1.65)
   - JWT (3.0.0-beta.12):
     - Base64 (~> 1.1.2)
   - libevent (2.1.11)
@@ -642,6 +648,7 @@ DEPENDENCIES:
   - FlipperKit/SKIOSNetworkPlugin (~> 0.54.0)
   - glog (from `../node_modules/react-native/third-party-podspecs/glog.podspec`)
   - hermes-engine (~> 0.7.2)
+  - hyper-sdk-react (from `../node_modules/hyper-sdk-react`)
   - libevent (from `../node_modules/react-native/third-party-podspecs/libevent.podspec`)
   - lottie-ios (from `../node_modules/lottie-ios`)
   - lottie-react-native (from `../node_modules/lottie-react-native`)
@@ -742,6 +749,8 @@ SPEC REPOS:
     - GTMAppAuth
     - GTMSessionFetcher
     - hermes-engine
+    - HyperSDK
+    - JuspaySafeBrowser
     - JWT
     - libwebp
     - nanopb
@@ -797,6 +806,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/Libraries/FBReactNativeSpec"
   glog:
     :podspec: "../node_modules/react-native/third-party-podspecs/glog.podspec"
+  hyper-sdk-react:
+    :path: "../node_modules/hyper-sdk-react"
   libevent:
     :podspec: "../node_modules/react-native/third-party-podspecs/libevent.podspec"
   lottie-ios:
@@ -980,6 +991,9 @@ SPEC CHECKSUMS:
   GTMAppAuth: 197a8dabfea5d665224aa00d17f164fc2248dab9
   GTMSessionFetcher: b3503b20a988c4e20cc189aa798fd18220133f52
   hermes-engine: 7d97ba46a1e29bacf3e3c61ecb2804a5ddd02d4f
+  hyper-sdk-react: 9961dd2005853a7c02639f9978720135e0dd8985
+  HyperSDK: 9881e9c2205e3579fe51dc7fa34045864c4a2e93
+  JuspaySafeBrowser: b23aa291e2dfa9bbe3c48b2a2cad13d47450171d
   JWT: 9b5c05abbcc1a0e69c3c91e1655b3387fc7e581d
   libevent: 867cc03e654415675bcacf9726871a37c4b56b8a
   libwebp: 946cb3063cea9236285f7e9a8505d806d30e07f3
