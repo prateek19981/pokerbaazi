@@ -54,6 +54,10 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   } as ImageStyle,
+  Switch: {
+    paddingHorizontal: 0,
+    alignItems: 'center',
+  }
 })
 
 storiesOf('Poker Story', module).add('All Components', () => (
@@ -66,10 +70,7 @@ storiesOf('Poker Story', module).add('All Components', () => (
         <Button title="Win" onPress={() => AudioPlayer.playSound('win')} containerStyle={styles.AudioButton} />
       </View>
     </UseCase>
-    <UseCase text="Switch" style={{
-      paddingHorizontal: 0,
-      alignItems: 'center',
-    }}>
+    <UseCase text="Switch" style={styles.Switch}>
       <Switch/>
     </UseCase>
     <UseCase text="Should support horizontal sliders" style={styles.HorizontalSliders}>
