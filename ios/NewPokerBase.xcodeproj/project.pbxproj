@@ -374,6 +374,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug";
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
+				BRANCH_URI_SCHEME = pokerbaaziqa;
 				BUILD_TYPE = debug;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_PUSH_DEPLOYMENT_KEY = "";
@@ -412,6 +413,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = App;
 				BRANCH_DOMAIN = pokerbaazi.app.link;
 				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
+				BRANCH_URI_SCHEME = pokerbaazimobile;
 				BUILD_TYPE = release;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_PUSH_DEPLOYMENT_KEY = "ll-nlIqLQLamo58aN7dQVyocLtJl4eYmh8eiK";
@@ -504,6 +506,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-staging";
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
+				BRANCH_URI_SCHEME = pokerbaaziqa;
 				BUILD_TYPE = staging;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_PUSH_DEPLOYMENT_KEY = "t68cQ-BaVWyz2N8NYBHKeLemujMmuFJg4C1uy";
