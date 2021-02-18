@@ -218,7 +218,7 @@ export const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComp
 
   return (
     <View style={styles.Container}>
-      <TouchableOpacity style={styles.UserInfoContainer} activeOpacity={0.6} onPress={() => onPressNavigateToScreen('MyInfo')}>
+      <TouchableOpacity style={styles.UserInfoContainer} activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerMyInfo')}>
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
