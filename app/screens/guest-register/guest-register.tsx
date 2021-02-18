@@ -110,8 +110,12 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           <CardView
             style={styles.Form}
           >
-            <GuestRegisterProvider />
-            <Text style={styles.OptionDivider}>or</Text>
+            {(!Device.isRelease || !Device.isIOS) &&
+              <View>
+                <GuestRegisterProvider />
+                <Text style={styles.OptionDivider}>or</Text>
+              </View>
+            }
             <View style={styles.Input}>
               <BetterInput
                 placeholder={'Mobile No.'}

@@ -91,11 +91,13 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.CardWrapper}>
-            <GuestLoginProvider/>
+            {(!Device.isRelease || !Device.isIOS) &&
             <View>
+              <GuestLoginProvider />
               <Text style={styles.OptionDivider}>or</Text>
             </View>
-            <View style={styles.MarginH10}>
+            }
+            <View style={[styles.MarginH10, styles.MarginV15]}>
               <BetterInput
                 placeholder={'Mobile No.'}
                 leftIcon={countryCode}

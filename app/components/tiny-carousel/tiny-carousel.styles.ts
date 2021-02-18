@@ -27,6 +27,7 @@ export const styles = StyleSheet.create({
     height: 70,
     borderRadius: 8,
     resizeMode: "center",
+    overflow: 'hidden',
     position: 'absolute',
     flex: 1,
     zIndex: 200,
