@@ -1,5 +1,4 @@
 import { PaymentModes, PaymentMethods } from './index'
-import { types } from 'mobx-state-tree'
 
 const card = { cardNo: '', expiryDate: '', name: '', paymentOptionId: '', cvv: '' }
 export const paymentStatusInfo = {
@@ -11,6 +10,13 @@ export const paymentStatusInfo = {
   updatedDate: '',
   tickets: [],
   rcb: ''
+}
+
+export const juspayOrderInfo = {
+  id: '',
+  orderId: '',
+  clientAuthToken: '',
+  clientTokenExpiry: 0
 }
 
 export const PaymentStoreData = {
@@ -44,5 +50,7 @@ export const PaymentStoreData = {
   paymentUrl: '',
   selectedCardCvv: '',
   selectedNetBankingCode: '',
-  newUPI: ''
+  newUPI: '',
+  juspayCustomerId: '',
+  juspayOrderInfo
 }

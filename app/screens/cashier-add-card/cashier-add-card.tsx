@@ -20,7 +20,7 @@ const ScreenId = 'Cashier.AddCard'
 
 const REGEX = {
   CVV: /^[0-9]{3,4}$/,
-  EXPITY_DATE: /^(0[1-9]|1[0-2])\/?([0-9]{4})$/,
+  EXPITY_DATE: /^(0[1-9]|1[0-2])\/?([0-9]{2})$/,
   CARD_NUMBER: /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/
 }
 
@@ -176,11 +176,11 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
                   keyboardType={'numbers-and-punctuation'}
                   value={expiry}
                   returnKeyType={'next'}
-                  descriptiveText="MM/YYYY"
+                  descriptiveText="MM/YY"
                   isError={errorMsgForExpiry}
                   errorText={errorMsgForExpiry}
                   autoFocus={false}
-                  maxLength={7}
+                  maxLength={5}
                   onChangeText={handleExpiryTextChanges}
                 />
               </View>

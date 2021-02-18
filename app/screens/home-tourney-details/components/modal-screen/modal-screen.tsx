@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent, memo, useEffect, useState } from 'react'
+import { FunctionComponent, memo, useEffect, useState, forwardRef, useRef, useImperativeHandle } from 'react'
 import { ActivityIndicator, Alert, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
 import { styles } from './modal-screen.styles'
 import { useStores } from '@models'
@@ -7,100 +7,122 @@ import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { SwipeModal } from '@components'
 
 const buyInSource = images['image_buy_in']
 
 export interface ModalScreenProps {
-  route: {
-    params: {
-      item: {
-        status: number
-        tourneyId: number
-        serverId: string
-        gameType: number
-        serverUrl: string
-        name: string
-      }
-    }
+  item: {
+    status: number
+    tourneyId: number
+    serverId: string
+    gameType: number
+    serverUrl: string
+    name: string
   }
+  buyIn: number
+  isUserRegistered: boolean
+  setTourneyRegistration: (arg1, arg2, arg3, arg4, arg5) => Promise<void>
 }
 
-export const HomeTourneyDetailsModal: FunctionComponent<ModalScreenProps> = memo(({ route }) => {
-  const { item } = route.params
-  const store = useStores()
-  const navigation = useNavigation()
+export const HomeTourneyDetailsModal = memo(
+  forwardRef((props: ModalScreenProps, ref) => {
+    const { item, buyIn, isUserRegistered, setTourneyRegistration } = props
+    const store = useStores()
+    const navigation = useNavigation()
+    const modalRef = useRef(null)
 
-  const authDetails = store.AuthDetails
-  const balance = authDetails.userBalance
-  const { buyIn, isUserRegistered, setTourneyRegistration } = store.HomeTourneysDetails
+    const authDetails = store.AuthDetails
+    const balance = authDetails.userBalance
 
-  const [isModalVisible, setModalVisible] = useState<boolean>(true)
-  const [isLoading, setLoading] = useState<boolean>(false)
+    const [isModalVisible, setModalVisible] = useState<boolean>(true)
+    const [isLoading, setLoading] = useState<boolean>(false)
 
-  const isBalance = balance >= buyIn
+    const isBalance = balance >= buyIn
+    const close = () => {
+      modalRef.current.hide()
+    }
 
-  const close = () => {
-    navigation.goBack()
-  }
+    const getServerId = serverId => {
+      const [first] = serverId.split('.')
 
-  const getServerId = serverId => {
-    const [first] = serverId.split('.')
+      return +first[first.length - 1]
+    }
 
-    return +first[first.length - 1]
-  }
+    const register = async () => {
+      const action = isUserRegistered ? 'UNREGISTER' : 'REGISTER'
+      setLoading(true)
+      await setTourneyRegistration(action, item.tourneyId, item.serverId, item.gameType, item.serverUrl)
+      setLoading(false)
+      modalRef.current.hide()
+      // FIXME: Remove alert after the 8 table implementation at BE
+      // Alert.alert('Information', "Unfortunately, current app doesn't support 9-player tables. If you get assigned a 9-player table, it won't be open.",
+      //   [{ text: "Ok", onPress: close }])
+    }
 
-  const register = async () => {
-    const action = isUserRegistered ? 'UNREGISTER' : 'REGISTER'
-    setLoading(true)
-    await setTourneyRegistration(action, item.tourneyId, item.serverId, item.gameType, item.serverUrl)
-    setLoading(false)
+    useImperativeHandle(ref, () => ({
+      show: modalRef.current.show,
+      hide: modalRef.current.hide,
+    }))
 
-    // FIXME: Remove alert after the 8 table implementation at BE
-    // Alert.alert('Information', "Unfortunately, current app doesn't support 9-player tables. If you get assigned a 9-player table, it won't be open.",
-    //   [{ text: "Ok", onPress: close }])
-  }
-
-  return (
-    <View style={styles.Container}>
-      <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
-        <View style={{ flex: 1 }} />
-      </TouchableWithoutFeedback>
-      <View style={styles.CloseButtonContainer}>
-        <View style={styles.CloseHandleContainer} />
-      </View>
-      <View style={styles.ModalContainer}>
-        <View style={styles.TitleContainer}>
-          <Text style={styles.TitleText}>
-            {isBalance ? isUserRegistered ? 'Are you sure you want to Unregister?' : 'Are you sure you want to register?' : 'Insufficient balance'}
-          </Text>
-        </View>
-        <View style={styles.ContentContainer}>
-          <View style={styles.BalanceView}>
-            <View style={styles.BuyInContainer}>
-              <View style={styles.BuyInRow}>
-                <CustomImage style={styles.TableRoundButton} source={buyInSource}/>
-                <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
-              </View>
-              <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy in</Text>
-            </View>
-
-            <View style={styles.BalanceContainer}>
-              <View style={styles.BalanceRow}>
-                <CustomImage style={styles.TableRoundButton} source={buyInSource}/>
-                <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(balance), true, false, true)}</Text>
-              </View>
-              <Text style={[styles.StaticText, { marginRight: 11 }]}>Balance</Text>
-            </View>
+    return (
+      <SwipeModal
+        ref={modalRef}
+        onBackdropPress={close}
+        onModalHide={close}
+        showHeader={false}
+        animationOffset={-500}
+        containerStyle={styles.Modal}
+      >
+        <View style={styles.Container}>
+          <View style={styles.CloseButtonContainer}>
+            <View style={styles.CloseHandleContainer} />
           </View>
-          <TouchableOpacity onPress={isBalance ? register : close} disabled={isLoading} style={styles.Button}>
-            { !isLoading
-              ? <Text style={styles.ButtonText}> {isBalance ? isUserRegistered ? 'UNREGISTER' : 'REGISTER' : 'ADD CASH'} </Text>
-              : <ActivityIndicator />
-            }
-          </TouchableOpacity>
+          <View style={styles.ModalContainer}>
+            <View style={styles.TitleContainer}>
+              <Text style={styles.TitleText}>
+                {isBalance
+                  ? isUserRegistered
+                    ? 'Are you sure you want to Unregister?'
+                    : 'Are you sure you want to register?'
+                  : 'Insufficient balance'}
+              </Text>
+            </View>
+            <View style={styles.ContentContainer}>
+              <View style={styles.BalanceView}>
+                <View style={styles.BuyInContainer}>
+                  <View style={styles.BuyInRow}>
+                    <CustomImage style={styles.TableRoundButton} source={buyInSource} />
+                    <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
+                  </View>
+                  <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy in</Text>
+                </View>
+
+                <View style={styles.BalanceContainer}>
+                  <View style={styles.BalanceRow}>
+                    <CustomImage style={styles.TableRoundButton} source={buyInSource} />
+                    <Text style={styles.AmountText}>
+                      {convertNumberToCommasKLC(Number(balance), true, false, true)}
+                    </Text>
+                  </View>
+                  <Text style={[styles.StaticText, { marginRight: 11 }]}>Balance</Text>
+                </View>
+              </View>
+              <TouchableOpacity onPress={isBalance ? register : close} disabled={isLoading} style={styles.Button}>
+                {!isLoading ? (
+                  <Text style={styles.ButtonText}>
+                    {' '}
+                    {isBalance ? (isUserRegistered ? 'UNREGISTER' : 'REGISTER') : 'ADD CASH'}{' '}
+                  </Text>
+                ) : (
+                  <ActivityIndicator color={'white'} />
+                )}
+              </TouchableOpacity>
+            </View>
+            <SafeAreaView edges={Device.isIOS ? ['bottom'] : []} />
+          </View>
         </View>
-        <SafeAreaView edges={Device.isIOS ? ['bottom'] : []}/>
-      </View>
-    </View>
-  )
-})
+      </SwipeModal>
+    )
+  }),
+)
