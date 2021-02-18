@@ -1,5 +1,12 @@
 [
   {
+    "version": "2.0.173+release.hard.force",
+    "changes": [
+      "Some fixes from Bhupendra",
+      "Changed APK bundle file name"
+    ]
+  },
+  {
     "version": "2.0.172+release.hard.force",
     "changes": [
       "Fixed hard-update APKs"
