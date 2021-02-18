@@ -31,22 +31,18 @@ export class Updater {
       const remote: any = await response.json()
       const currentVersion = semverParse(this.options.version)
       const remoteVersion = semverParse(Device.isIOS ? remote.ipa_version : remote.apk_version)
-
       const isOutdatedMajor = remoteVersion.major > currentVersion.major
       const isSoft = !isOutdatedMajor && remoteVersion.build.includes('soft')
-
-      if (isOutdatedMajor) {
-        remoteVersion.version = `${remoteVersion.major}.0.0`
-      }
-
       if (
-        satisfies(currentVersion.version, remoteVersion.version) ||
+        satisfies(currentVersion.version, `>= ${remoteVersion.version}`) ||
         isSkippedVersion(this.skippedVersions, remoteVersion.version)
       ) {
         this.info = null
         return null
       }
-
+      if (isOutdatedMajor) {
+        remoteVersion.version = `${remoteVersion.major}.0.0`
+      }
       if (isSoft && enabled.app) {
         this.driver = new UpdaterCodePush(this.options, remoteVersion)
       } else if (enabled.apk) {
