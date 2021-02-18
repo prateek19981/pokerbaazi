@@ -182,6 +182,10 @@ android {
             applicationIdSuffix "pokerbaaziqa"
             resValue "string", "app_name", "PokerBaazi"
             buildConfigField 'String', 'BUILD_TYPE', '"debug"'
+            resValue "string", "CodePushDeploymentKey", '""'
+            resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
+            resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
+            resValue "string", "facebook_app_id", '"378086333414385"'
         }
         staging {
             initWith release
@@ -196,7 +200,10 @@ android {
             applicationIdSuffix "pokerbaaziqa"
             resValue "string", "app_name", "PokerBaazi"
             buildConfigField 'String', 'BUILD_TYPE', '"staging"'
-
+            resValue "string", "CodePushDeploymentKey", '"us3a0nRUbDG1dhX28jdY_sNZqaz5XJbNaKE6t"'
+            resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
+            resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
+            resValue "string", "facebook_app_id", '"378086333414385"'
         }
         release {
             ndk {
@@ -209,6 +216,10 @@ android {
             applicationIdSuffix "pokerbaazi"
             resValue "string", "app_name", "PokerBaazi"
             buildConfigField 'String', 'BUILD_TYPE', '"release"'
+            resValue "string", "CodePushDeploymentKey", '"sqiCqIqiGyc2dFg2nh-wNQzRAApYXLQIPucrm"'
+            resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
+            resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
+            resValue "string", "facebook_app_id", '"378086333414385"'
         }
     }
     flavorDimensions "version"
