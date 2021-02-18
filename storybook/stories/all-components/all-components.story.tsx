@@ -3,12 +3,13 @@ import { StyleSheet, View, ViewStyle, ImageStyle } from 'react-native'
 import { Button } from 'react-native-elements'
 import { storiesOf } from '@storybook/react-native'
 import { Story, UseCase } from '../../views'
-import { colors } from '@theme'
-import { CardView, LottieView, PieChart, Video, RangeSlider } from '@components'
+import { Icon, colors } from '@theme'
+import { Switch, CardView, LottieView, PieChart, RangeSlider } from '@components'
 import { AudioPlayer } from '@utils'
 
 import WheelLottie from './assets/lottie.json'
 import SvgImage from './assets/svg-image.svg'
+import IconObject from '../../../app/theme/fonts/IcoMoon-Config.json'
 import { CustomImage } from '../../../app/components/custom-image/custom-image'
 
 const cardImage = { uri: 'image_card' }
@@ -53,6 +54,10 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   } as ImageStyle,
+  Switch: {
+    paddingHorizontal: 0,
+    alignItems: 'center',
+  }
 })
 
 storiesOf('Poker Story', module).add('All Components', () => (
@@ -65,19 +70,9 @@ storiesOf('Poker Story', module).add('All Components', () => (
         <Button title="Win" onPress={() => AudioPlayer.playSound('win')} containerStyle={styles.AudioButton} />
       </View>
     </UseCase>
-    <UseCase text="Video play">
-      <Video
-        rate={1.0}
-        volume={1.0}
-        isMuted={false}
-        resizeMode="cover"
-        shouldPlay
-        isLooping
-        style={{ width: 300, height: 300 }}
-        source={{ uri: 'http://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4' }}
-      />
+    <UseCase text="Switch" style={styles.Switch}>
+      <Switch/>
     </UseCase>
-
     <UseCase text="Should support horizontal sliders" style={styles.HorizontalSliders}>
       <RangeSlider
         activeColor={colors.palette.blue}
@@ -157,6 +152,15 @@ storiesOf('Poker Story', module).add('All Components', () => (
       <CardView isTouchable={true} shadowRatio={1.25} isShowAnimation={true} style={styles.CardView} onPress={() => {}}>
         <CustomImage source={cardImage} style={styles.CardViewImage} />
       </CardView>
+    </UseCase>
+    <UseCase text="Should render custom icon font">
+      <View style={{
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+      }}>
+        {IconObject.icons.map(icon => <Icon name={icon.icon.tags[0]} key={icon.icon.tags[0]} size={20} style={{ margin: 10 }} color={colors.palette.black}/>)}
+      </View>
     </UseCase>
   </Story>
 ))
