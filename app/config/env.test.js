@@ -81,5 +81,12 @@ module.exports = {
   UPDATE_IPA_URL: 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910',
 
   // Add cash api
-  WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com'
+  WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com',
+
+  // Juspay configuration
+  JUSPAY_CONFIG: {
+    service: 'in.juspay.ec',
+    apiKey: 'A1A234A3E0C4C60A369DF9BB239333',
+    merchantId: 'pokerbaazi'
+  }
 }

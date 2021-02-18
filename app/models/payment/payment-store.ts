@@ -3,7 +3,7 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { CardStore, NetBankingStore, UPIStore, card, Wallets } from './payment-method-store'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel } from '../constants'
-import { paymentStatusInfo as defaultPaymentStatusInfo } from './payment-store-data'
+import { juspayOrderInfo as defaultJuspayOrderInfo, paymentStatusInfo as defaultPaymentStatusInfo } from './payment-store-data'
 import { boolean } from 'mobx-state-tree/dist/types/primitives'
 import { debounce } from 'rxjs/operators'
 
@@ -16,6 +16,13 @@ const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   updatedDate: types.string,
   tickets: types.array(types.string),
   rcb: types.maybeNull(types.string)
+})
+
+const JuspayOrderInfo = types.model('', {
+  id: types.string,
+  orderId: types.string,
+  clientAuthToken: types.string,
+  clientTokenExpiry: types.number
 })
 
 export enum PaymentModes {
@@ -63,7 +70,9 @@ const PaymentStore = types
     newCard: card,
     selectedCardCvv: types.string,
     paymentUrl: types.string,
-    newUPI: types.string
+    newUPI: types.string,
+    juspayCustomerId: types.string,
+    juspayOrderInfo: JuspayOrderInfo
   })
   .volatile(() => ({
     isPaymentGatewayLoading: false,
@@ -76,7 +85,8 @@ const PaymentStore = types
     isGettingPaymentStatus: true,
     isNewUpiAdded: false,
     selectedWallet: '',
-    paymentStatusRetryCount: 0
+    paymentStatusRetryCount: 0,
+    selectedCardDetail: {}
   }))
   .actions((self) => {
 
@@ -184,6 +194,18 @@ const PaymentStore = types
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidCvv' })
     }
 
+    const updateJuspayOrderInfo = (info) => {
+      self.juspayOrderInfo = info
+    }
+
+    const updateSelectedCardDetail = (card) => {
+      self.selectedCardDetail = card
+    }
+
+    const updateTransactionId = (txnid) => {
+      self.paymentParameters = { txnid, surl: '', furl: '' }
+    }
+
     const getErrorMessage = (errorCode) => {
       switch (errorCode) {
         case 422007: return 'accountApi.addCashTransactionAmountLimitExceeded'
@@ -224,7 +246,8 @@ const PaymentStore = types
       self.isValidateDepositAmountLoading = true
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
-        yield Api.validateDepositAmount(payload)
+        const { msg } = yield Api.validateDepositAmount(payload)
+        self.juspayCustomerId = msg.juspayCustomerId
         updateIsDepositValid(true)
         self.isValidateDepositAmountLoading = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
@@ -255,6 +278,7 @@ const PaymentStore = types
       self.isNewUpiAdded = false
       self.isNewCardAdded = false
       self.selectedWallet = ''
+      self.juspayOrderInfo.clientTokenExpiry = 0
     }
 
     const getAddCashPayloads = () => {
@@ -302,14 +326,25 @@ const PaymentStore = types
 
     const depositCash = flow(function* (screenId: string) {
       try {
-        const payload = getAddCashPayloads()
+        let payload = {}
+        if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
+          payload = getAddCashPayloads()
+        } else {
+          payload = {
+            'amount': self.amount,
+            'code': self.appliedDepositCode,
+            'gateway_code': self.selectedPaymentMode,
+          }
+        }
         self.isDepositingCash = true
-        const result = yield Api.postAddCash(payload)
-        const { kind, msg } = result
-        self.paymentParameters = { ...msg.paymentParams, ccvv: self.selectedCardCvv }
-        updatePaymentUrl(msg.paymentUrl)
+        const { msg } = yield Api.postAddCash(payload)
+        if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
+          self.paymentParameters = { ...msg.paymentParams, ccvv: self.selectedCardCvv }
+          updatePaymentUrl(msg.paymentUrl)
+        } else {
+          updateJuspayOrderInfo(msg)
+        }
         self.isDepositingCash = false
-        yield getPaymentStoreData(screenId)
       } catch (error) {
         self.isDepositingCash = false
         if (error.code === 422099) {
@@ -408,7 +443,9 @@ const PaymentStore = types
       updateMessage,
       fetchPaymentStatus,
       setPaymentStatusLoader,
-      preFetchPaymentStatus
+      preFetchPaymentStatus,
+      updateSelectedCardDetail,
+      updateTransactionId
     }
   })
 
