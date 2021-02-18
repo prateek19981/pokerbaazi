@@ -26,6 +26,7 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import * as Haptics from 'expo-haptics'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import { useJsupaySdk } from '../../services/juspay-payment'
 
 const VISA = images['image_visa']
 const MASTER = images['image_master']
@@ -119,12 +120,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     isNewUpiAdded,
     selectedPaymentMode,
     selectedWallet,
-    updateAppliedDepositCode
+    updateAppliedDepositCode,
+    updateSelectedCardDetail
   } = rootStore.PaymentStore
   const { cardStore, upiStore, netBankingStore } = paymentMethods
+  const { personalInformation } = rootStore.UserStore
 
+  useJsupaySdk(rootStore.PaymentStore)
   useToaster(ScreenId, rootStore.PaymentStore)
-
   useEffect(() => { getPaymentStoreData(ScreenId) }, [])
 
   const paymentThroughCard = () => {
@@ -147,14 +150,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     depositCash(ScreenId)
   }
 
-  // useEffect(() => {
-  //   if (isNewCardAdded) paymentThroughCard()
-  // }, [isNewCardAdded])
-
-  // useEffect(() => {
-  //   if (isNewUpiAdded) paymentThroughUpi()
-  // }, [isNewUpiAdded])
-
   useEffect(() => {
     if (selectedWallet) paymentThroughWallet()
   }, [selectedWallet])
@@ -164,9 +159,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }, [selectedNetBankingOption.value])
 
   const onPayPress = (card) => {
+    Keyboard.dismiss()
     updateNewCardStatus(false)
     updateSelectedPaymentMethodId(card.paymentOptionId)
     updateSelectedCardCVV(card.cvv)
+    updateSelectedCardDetail(card)
     paymentThroughCard()
   }
 

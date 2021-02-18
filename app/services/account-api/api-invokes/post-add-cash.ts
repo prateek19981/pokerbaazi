@@ -18,60 +18,73 @@ export class PostAddCash implements BaseApiHandler {
    */
   async invoke(payload): Promise<APIResult> {
     const result = await ApiService.getInstance().post(API_PATH.DEPOSIT_PAYMENT, payload, {
-      transformResponse: this.transformResponse
+      transformResponse: this.transformResponse(payload)
     })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }
 
-  transformResponse = ({ response }) => {
-    const { data } = response
-    const {
-      hash,
-      key,
-      txnid,
-      amount,
-      productinfo,
-      email,
-      ccname,
-      surl,
-      furl,
-      udf1,
-      udf2,
-      first_name: firstname,
-      last_name: lastname,
-      mobile: phone,
-      payment_method: pg,
-      bank_code: bankcode,
-      card_number: ccnum,
-      expiry_month: ccexpmon,
-      expiry_year: ccexpyr
-    } = data
+  transformResponse = (payload) => {
+    return ({ response }) => {
+      const { data } = response
+      if (payload.gateway_code === 'juspay') {
+        const {
+          id,
+          order_id: orderId,
+          client_auth_token: clientAuthToken,
+          client_token_expiry: clientTokenExpiry
+        } = data
 
-    const paymentParams = {
-      hash,
-      key,
-      txnid,
-      amount,
-      productinfo,
-      email,
-      surl: removeHttp(surl),
-      furl: removeHttp(furl),
-      udf1,
-      udf2,
-      firstname,
-      lastname,
-      phone,
-      pg,
-      bankcode,
-      ccname,
-      ccnum,
-      ccexpmon,
-      ccexpyr,
-      'service_provider': data.gateway_code,
-      // Below data still need to fetch from server
-      'deposit_code': "",
+        return { id, orderId, clientAuthToken, clientTokenExpiry: +new Date(clientTokenExpiry) }
+      } else {
+        const {
+          hash,
+          key,
+          txnid,
+          amount,
+          productinfo,
+          email,
+          ccname,
+          surl,
+          furl,
+          udf1,
+          udf2,
+          first_name: firstname,
+          last_name: lastname,
+          mobile: phone,
+          payment_method: pg,
+          bank_code: bankcode,
+          card_number: ccnum,
+          expiry_month: ccexpmon,
+          expiry_year: ccexpyr
+        } = data
+
+        const paymentParams = {
+          hash,
+          key,
+          txnid,
+          amount,
+          productinfo,
+          email,
+          surl: removeHttp(surl),
+          furl: removeHttp(furl),
+          udf1,
+          udf2,
+          firstname,
+          lastname,
+          phone,
+          pg,
+          bankcode,
+          ccname,
+          ccnum,
+          ccexpmon,
+          ccexpyr,
+          'service_provider': data.gateway_code,
+          // Below data still need to fetch from server
+          'deposit_code': "",
+        }
+        return { paymentParams, paymentUrl: data.redirect_url, gatewayCode: data.gateway_code }
+      }
     }
-    return { paymentParams, paymentUrl: data.redirect_url, gatewayCode: data.gateway_code }
   }
 }

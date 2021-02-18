@@ -1,0 +1,140 @@
+import { useEffect, useRef } from 'react'
+import { useNavigation } from '@react-navigation/native'
+import { NativeEventEmitter, NativeModules, Platform, BackHandler } from 'react-native'
+import cardType from 'credit-card-type'
+import HyperSdkReact from 'hyper-sdk-react'
+import { config } from '@config'
+
+export const useJsupaySdk = (store) => {
+  const {
+    juspayCustomerId,
+    juspayOrderInfo,
+    selectedCardCvv,
+    selectedPaymentMethodId,
+    selectedPaymentMethod,
+    isNewCardAdded,
+    newCard,
+    selectedNetBankingOption,
+    newUPI,
+    selectedWallet,
+    selectedCardDetail,
+    updateTransactionId,
+    clearPaymentState
+  } = store
+
+  const hyperEventListner = useRef(null)
+  const navigation = useNavigation()
+  const { service, apiKey, merchantId } = config.JUSPAY_CONFIG
+  const clientId = `${merchantId}_${Platform.OS}`
+
+  const uuidv4 = () => {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+      const r = (Math.random() * 16) | 0
+      const v = c === 'x' ? r : (r & 0x3) | 0x8
+      return v.toString(16)
+    })
+  }
+
+  const generateInitiatePayload = (customerId: string) => {
+    return {
+      requestId: uuidv4(),
+      service,
+      betaAssets: false,
+      payload: {
+        action: 'initiate',
+        merchantId,
+        clientId,
+        customerId,
+        environment: 'sandbox'
+      }
+    }
+  }
+
+  const getCardType = (cardNo = '') => {
+    const { type } = cardType((cardNo || '').substr(0, 4))[0] || {}
+    return type.toUpperCase()
+  }
+
+  const getPaymentPayLoad = () => {
+    const payload = {
+      "orderId": juspayOrderInfo.orderId,
+      "clientAuthToken": juspayOrderInfo.clientAuthToken,
+      "endUrls": ["https://newqaapi.alphabetabox.com/v2.0.0/user/payment/response"]
+    }
+
+    switch (selectedPaymentMethod) {
+      case 'card': {
+        const [expiryMonth, expiryYear] = newCard.expiryDate.split('/')
+        payload["action"] = "cardTxn"
+        payload["cardSecurityCode"] = selectedCardCvv
+        if (isNewCardAdded) {
+          payload["paymentMethod"] = getCardType(newCard.cardNo)
+          payload["cardNumber"] = newCard.cardNo
+          payload["cardExpMonth"] = expiryMonth
+          payload["cardExpYear"] = expiryYear
+          payload["saveToLocker"] = true
+        } else {
+          payload["paymentMethod"] = getCardType(selectedCardDetail.cardNo)
+          payload["cardToken"] = selectedPaymentMethodId
+        }
+        break
+      }
+      case 'netbanking': {
+        payload["action"] = "nbTxn"
+        payload["paymentMethod"] = selectedNetBankingOption.value
+        break
+      }
+      case 'upi': {
+        payload["action"] = "upiTxn"
+        payload["custVpa"] = newUPI
+        payload["upiSdkPresent"] = false
+        payload["displayNote"] = "UPI Collect"
+        break
+      }
+      case 'wallet': {
+        payload["action"] = "walletTxn"
+        payload["paymentMethod"] = selectedWallet
+        break
+      }
+    }
+    return JSON.stringify({ "requestId": uuidv4(), "service": service, payload })
+  }
+
+  const juspaySdkLitner = (resp) => {
+    const { orderId, action } = JSON.parse(resp).payload?.payload || {}
+    if (orderId && action) {
+      navigation.navigate('CahierPaymentStatus')
+      updateTransactionId(orderId)
+      clearPaymentState()
+    }
+  }
+
+  useEffect(() => {
+    const eventEmitter = new NativeEventEmitter(NativeModules.HyperSdkReact)
+    hyperEventListner.current = eventEmitter.addListener('HyperEvent', juspaySdkLitner)
+    BackHandler.addEventListener('hardwareBackPress', () => {
+      return !HyperSdkReact.isNull() && HyperSdkReact.onBackPressed()
+    })
+    HyperSdkReact.preFetch(JSON.stringify({ service, betaAssets: false, payload: { clientId } }))
+    HyperSdkReact.createHyperServices()
+    return () => {
+      HyperSdkReact.terminate()
+      if (hyperEventListner.current) {
+        hyperEventListner.current.remove()
+      }
+      BackHandler.removeEventListener('hardwareBackPress', () => null)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (juspayCustomerId) {
+      HyperSdkReact.initiate(JSON.stringify(generateInitiatePayload(juspayCustomerId)))
+    }
+  }, [juspayCustomerId])
+
+  useEffect(() => {
+    if (juspayOrderInfo.clientTokenExpiry > +new Date()) {
+      HyperSdkReact.process(getPaymentPayLoad())
+    }
+  }, [juspayOrderInfo.clientTokenExpiry])
+}

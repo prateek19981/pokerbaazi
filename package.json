@@ -60,6 +60,7 @@
     "expo-keep-awake": "~8.3.0",
     "expo-localization": "~9.0.0",
     "expo-secure-store": "~9.2.0",
+    "hyper-sdk-react": "^2.0.9",
     "i18n-js": "^3.0.11",
     "lint-staged": "^10.5.4",
     "lodash": "^4.17.19",
