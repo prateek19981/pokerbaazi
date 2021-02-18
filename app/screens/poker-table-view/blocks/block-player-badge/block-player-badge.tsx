@@ -123,6 +123,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     visible,
     visibleAll,
     visibleAction,
+    blockOpacity,
     nameRef,
     balanceRef,
     containerRef,
@@ -138,10 +139,11 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       { translateY: point.y },
     ]
     const container = {
-      transform: transform.concat([{ scale: isVisible }])
+      transform: transform.concat([{ scale: isVisible }]),
+      opacity: blockOpacity
     }
     const touchable = {
-      opacity: isVisible,
+      opacity: Animated.multiply(blockOpacity, isVisible),
       transform
     }
     return {
@@ -151,11 +153,11 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
       transform,
       container,
       badge: {
-        opacity: and(isVisible, or(status.sitOut, status.waitingForBlinds, status.fold)).interpolate({
+        opacity: Animated.multiply(blockOpacity, and(isVisible, or(status.sitOut, status.waitingForBlinds, status.fold)).interpolate({
           inputRange: [0, 1],
           outputRange: [1, 0.5],
           extrapolate: 'clamp',
-        })
+        }))
       },
     }
   }, [point.x, point.y, visibleAll, visible])
@@ -172,7 +174,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
           black ? styles.BadgeBlack : styles.LastTurnBadge,
           !black && getBadgeStyle(value),
           {
-            opacity: animatedValue,
+            opacity: Animated.multiply(blockOpacity, animatedValue),
             transform: anim.transform.concat([{ scale: animatedValue }])
           }
         ]}
@@ -540,6 +542,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
             onPress={onPress}
             containerRef={meta.containerRef}
             noteIndicatorRef={meta.noteIndicatorRef}
+            blockOpacity={points.seatOpacity}
           />
         )
       })}
