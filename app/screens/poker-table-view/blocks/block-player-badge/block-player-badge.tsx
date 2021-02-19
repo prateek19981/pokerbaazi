@@ -270,7 +270,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       balanceRef.current && balanceRef.current.setNativeProps({ text: `${balance || '0'}` })
     }
 
-    const setStatus = (userStatus: string, value: string, seatId?) => {
+    const setStatus = (userStatus: string, value: string) => {
       if (!status[userStatus]) return
 
       const isBlack = [...otherActions, ...actions].find(val => val.value === value)?.black // Finding badges with black background

@@ -78,8 +78,19 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
-    const getRaisePresetLabels = () => {
+    const isPotOpen = (callAmount) => {
       if (callAmount) {
+        return true
+      } else {
+        if (gameState.state?.flopState === 'preFlop') {
+          return true
+        } else {
+          return false
+        }
+      }
+    }
+    const getRaisePresetLabels = () => {
+      if (isPotOpen(callAmount)) {
         return store.PokerTables.pokerTableSettings.preFlopLabels.map(ele => ele + 'X')
       } else {
         return store.PokerTables.pokerTableSettings.postFlopLabels.map(ele => ele + '%')
@@ -163,8 +174,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const onRaisePresetPress = (index: number) => {
       let value
       const { preFlopLabels, postFlopLabels } = store.PokerTables.pokerTableSettings
-      if (callAmount) {
-        value = validateRaiseValue(preFlopLabels[index] * callAmount)
+      if (isPotOpen(callAmount)) {
+        value = validateRaiseValue(preFlopLabels[index] * ((callAmount || 0) + (gameState.state?.currentBetAmount || (gameState.state?.gameBigBlind || 0))))
       } else {
         value = validateRaiseValue((postFlopLabels[index] / 100) * gameState.state?.gameTotalPotAmount)
       }
