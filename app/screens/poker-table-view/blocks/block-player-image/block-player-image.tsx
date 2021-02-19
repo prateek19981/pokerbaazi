@@ -43,7 +43,7 @@ const useRequestAnimationFrames = () => {
   const clear = useCallback(name => {
     if (requests[name]) {
       cancelAnimationFrame(requests[name])
-      requests[name] = null
+      delete requests[name]
     }
 
   }, [])
@@ -68,7 +68,6 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     visible,
     visibleAll,
     blockOpacity,
-    visibleAction,
   } = props
 
   const anim = useMemo(() => {
@@ -184,7 +183,6 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
 
     const animationRequests = useRequestAnimationFrames()
     const visibleAll = useRef(new Animated.Value(0)).current
-    const visibleAction = useRef(new Animated.Value(0)).current
 
     const metadata = useMemo(() => points.playerImages.map((point, index) => {
       const avatarRef = { current: null }
@@ -202,15 +200,19 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       return { avatarRef, setAvatar, point, visible, status, statusName: 'none' }
     }), [points])
 
-    const status = (time, seatId, statusName) => {
+    const status = (time: number, seatId: number, statusName: string) => {
       const meta = metadata[seatId]
-
       if (meta) {
+        if (statusName === 'none') { // If status is none then reset the fade opacity of player image
+          // meta.status.fold.setValue(0)
+          meta.status.waitingForBlinds.setValue(0)
+          meta.status.sitOut.setValue(0)
+        }
+
         if (meta.statusName === statusName) {
           return
         }
 
-        visibleAction.setValue(1)
         onStatusAnimationStart && onStatusAnimationStart()
         const current = meta.status[statusName]
         const prev = meta.status[meta.statusName]
@@ -238,9 +240,9 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
             }),
           ]
 
-          animationRequests.create('status', () => {
+          animationRequests.create(`status-${seatId}`, () => {
             Animated.parallel(toggle).start(() => {
-              animationRequests.clear('status')
+              animationRequests.clear(`status-${seatId}`)
               onStatusAnimationEnd && onStatusAnimationEnd()
             })
           })
@@ -251,7 +253,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    const resetAction = () => {
+    const clean = () => {
       metadata.forEach((meta) => {
         meta.status['fold'].setValue(0)
         if (meta.statusName === 'fold') {
@@ -260,35 +262,14 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       })
     }
 
-    const clean = (time) => {
-      if (isNumber(time) && time < duration.PLAYER_IMAGE_CLEAN) {
-        animationRequests.create('hide', () => {
-          const start = 1 - (time / duration.PLAYER_IMAGE_CLEAN)
-          time > 0 && visibleAction.setValue(start)
-          Animated.timing(visibleAction, {
-            toValue: 0,
-            duration: duration.PLAYER_IMAGE_CLEAN - time,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(() => {
-            resetAction()
-            animationRequests.clear('clean')
-            onHideAnimationEnd && onHideAnimationEnd()
-          })
-        })
-      } else {
-        resetAction()
-      }
-    }
-
-    const show = (time, user) => {
+    const show = (time: number, user) => {
       const meta = metadata[user.seatId]
       if (meta) {
         onShowAnimationStart && onShowAnimationStart()
         status(time, user.seatId, user.state)
         meta.setAvatar(user.avatarId)
         if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
-          animationRequests.create('show', () => {
+          animationRequests.create(`show-${user.seatId}`, () => {
             time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
             Animated.timing(meta.visible, {
               toValue: 1,
@@ -296,7 +277,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
               useNativeDriver: true,
               easing: Easing.linear,
             }).start(() => {
-              animationRequests.clear('show')
+              animationRequests.clear(`show-${user.seatId}`)
               onShowAnimationEnd && onShowAnimationEnd()
             })
           })
@@ -306,7 +287,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       }
     }
 
-    const hide = (time, seatId) => {
+    const hide = (time: number, seatId: number) => {
 
       const meta = metadata[seatId]
       if (meta) {
@@ -314,7 +295,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
           const start = 1 - (time / duration.PLAYER_IMAGE_HIDE)
           time > 0 && meta.visible.setValue(start)
           onHideAnimationStart && onHideAnimationStart()
-          animationRequests.create('hide', () => {
+          animationRequests.create(`hide-${seatId}`, () => {
             Animated.timing(meta.visible, {
               toValue: 0,
               duration: duration.PLAYER_IMAGE_HIDE - time,
@@ -322,7 +303,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
               easing: Easing.linear,
             }).start(() => {
               meta.setAvatar()
-              animationRequests.clear('hide')
+              animationRequests.clear(`hide-${seatId}`)
               onHideAnimationEnd && onHideAnimationEnd()
             })
           })
@@ -393,7 +374,6 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
           <PlayerImage
             seatId={key}
             visibleAll={visibleAll}
-            visibleAction={visibleAction}
             visible={meta.visible}
             key={`player-image-${key}`}
             point={meta.point}

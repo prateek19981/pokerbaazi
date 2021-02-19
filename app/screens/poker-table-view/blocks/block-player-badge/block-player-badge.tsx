@@ -36,7 +36,7 @@ const useRequestAnimationFrames = () => {
   const clear = useCallback(name => {
     if (requests[name]) {
       cancelAnimationFrame(requests[name])
-      requests[name] = null
+      delete requests[name]
     }
 
   }, [])
@@ -289,11 +289,9 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     return { statusAnimated, point, visible, statusName, status, nameRef, balanceRef, containerRef, setStatus, setName, setBalance, setBorderColor, noteIndicatorRef }
   }), [points])
 
-  const turns = ['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb']
+  const turns = ['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForRebuy']
   const status = (time = 0, seatId: number, statusName: string, previous = true) => {
     visibleAction.setValue(1)
-
-    const userStatus = actions.find(val => val.value === statusName) ? 'action' : 'otherAction'
 
     const meta = metadata[seatId]
     if (!meta || meta.statusName.label === statusName) {
@@ -304,54 +302,75 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       meta.status['otherAction'].value.setValue(0) // Removing extra time and disconnected badge when we recieve any turn badge
     }
 
-    const current = meta.status[userStatus].value
-    // const prev = meta.status[meta.statusName.type].value
-    if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
-      onStatusAnimationStart && onStatusAnimationStart()
-      animationRequests.create('status', () => {
-        if (meta.statusAnimated) {
-          meta.statusAnimated.stop()
-        }
-        if (cleanAnimated.current) {
-          cleanAnimated.current.stop()
-        }
-        meta.statusName.label = statusName
-        meta.statusName.type = userStatus
-        meta.statusName.value.setValue(fadedActions.includes(statusName) ? 1 : 0) // Condition to whether fade the badge or not
-        if (time > 0) {
-          current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
-          // prev && prev.setValue(1 - (time / duration.PLAYER_BADGE_SHOW))
-        }
+    let userStatus = null
 
-        meta.statusAnimated = Animated.timing(current, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
-          toValue: 0,
-          duration: (duration.PLAYER_BADGE_HIDE - time) / 2,
-          easing: Easing.linear,
-          useNativeDriver: true
-        }).start(({ finished }) => {
-          if (finished) {
-            meta.setStatus(userStatus, statusName)
+    if (actions.find(val => val.value === statusName)) {
+      userStatus = 'action'
+    } else if (otherActions.find(val => val.value === statusName)) {
+      userStatus = 'otherAction'
+    }
+
+    // If user gets status of none i.e. active in the game and user was previously in waitingForBlinds then hide waitingForBlinds badge
+    // Maybe manage this exception in more better way
+    if (statusName === 'none' && meta.statusName.label === 'waitingForBlinds') {
+      meta.status['action'].value.setValue(0)
+    }
+
+    // Below is to store the current status/action of the user and also condition to whether fade the badge or not
+    meta.statusName.label = statusName
+    meta.statusName.type = userStatus
+    meta.statusName.value.setValue(fadedActions.includes(statusName) ? 1 : 0) // Condition to whether fade the badge or not
+
+    // Below block is just for animation and setting the status/badge
+    if (userStatus) {
+      const current = meta.status[userStatus].value
+      // const prev = meta.status[meta.statusName.type].value
+
+      if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
+        onStatusAnimationStart && onStatusAnimationStart()
+        animationRequests.create(`status-${seatId}`, () => {
+          if (meta.statusAnimated) {
+            meta.statusAnimated.stop()
           }
-          meta.statusAnimated = null
-          animationRequests.clear('status')
-          onStatusAnimationEnd && onStatusAnimationEnd()
+          if (cleanAnimated.current) {
+            cleanAnimated.current.stop()
+          }
 
-          Animated.timing(current, {
-            toValue: 1,
-            duration: (duration.PLAYER_BADGE_SHOW - time) / 2,
+          if (time > 0) {
+            current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
+            // prev && prev.setValue(1 - (time / duration.PLAYER_BADGE_SHOW))
+          }
+
+          meta.statusAnimated = Animated.timing(current, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
+            toValue: 0,
+            duration: (duration.PLAYER_BADGE_HIDE - time) / 2,
             easing: Easing.linear,
             useNativeDriver: true
-          }).start()
-        })
+          }).start(({ finished }) => {
+            if (finished) {
+              meta.setStatus(userStatus, statusName)
+            }
+            meta.statusAnimated = null
+            animationRequests.clear(`status-${seatId}`)
+            onStatusAnimationEnd && onStatusAnimationEnd()
 
-      })
+            Animated.timing(current, {
+              toValue: 1,
+              duration: (duration.PLAYER_BADGE_SHOW - time) / 2,
+              easing: Easing.linear,
+              useNativeDriver: true
+            }).start()
+          })
+
+        })
+      } else {
+        meta.setStatus(userStatus, statusName, seatId)
+        current && current.setValue(1)
+        // prev && prev.setValue(0)
+      }
     } else {
-      meta.setStatus(userStatus, statusName)
-      current && current.setValue(1)
-      // prev && prev.setValue(0)
-      meta.statusName.label = statusName
-      meta.statusName.type = userStatus
-      meta.statusName.value.setValue(fadedActions.includes(statusName) ? 1 : 0)
+      // Uncommnet this to debug, if some status is missing
+      // console.warn('User status not found', statusName)
     }
   }
 
@@ -367,11 +386,12 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       if (turns.includes(metadata[i].statusName.label)) {
         const status = metadata[i].status['action']
         status && status.value.setValue(0)
-        metadata[i].statusName.label !== 'fold' && metadata[i].statusName.value.setValue(0)
-        metadata[i].statusName.label = 'none'
-        metadata[i].statusName.type = 'action'
+        if (metadata[i].statusName.label !== 'fold') {
+          metadata[i].statusName.value.setValue(0)
+          metadata[i].statusName.label = 'none'
+          metadata[i].statusName.type = 'action'
+        }
       }
-
     }
   }
 
@@ -389,7 +409,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         cleanAnimated.current.start(() => {
           cleanStatus(roundResp)
           cleanAnimated.current = null
-          animationRequests.clear('clean')
+          animationRequests.clear('hide')
           onHideAnimationEnd && onHideAnimationEnd()
         })
       })
@@ -412,7 +432,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       }
       if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
         onHideAnimationStart && onHideAnimationStart()
-        animationRequests.create('hide', () => {
+        animationRequests.create(`hide-${seatId}`, () => {
           const start = 1 - (time / duration.PLAYER_BADGE_HIDE)
           time > 0 && meta.visible.setValue(start)
           Animated.timing(meta.visible, {
@@ -422,7 +442,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
             easing: Easing.linear,
           }).start(() => {
             update()
-            animationRequests.clear('hide')
+            animationRequests.clear(`hide-${seatId}`)
             onHideAnimationEnd && onHideAnimationEnd()
           })
         })

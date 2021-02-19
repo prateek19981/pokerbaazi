@@ -24,7 +24,7 @@ const useRequestAnimationFrames = () => {
     tasks[name] = requestAnimationFrame(() => {
       task()
       cancelAnimationFrame(tasks[name])
-      tasks[name] = null
+      delete tasks[name]
     })
   }, [])
 }

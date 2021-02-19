@@ -67,7 +67,7 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
     ]
   }, [dealer])
 
-  const show = (time, seatId) => {
+  const show = (time: number, seatId: number) => {
     toggleRef.current = (toggleRef.current && 3 - toggleRef.current) || 1
     points.shiftPoint(seatId, points.dealer[toggleRef.current - 1])
     onShowAnimationStart && onShowAnimationStart()
@@ -79,7 +79,7 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
           duration: duration.DEALER_SHOW - time,
           useNativeDriver: true,
         }).start(() => {
-          animationRequests.clear('status')
+          animationRequests.clear('show')
           onShowAnimationEnd && onShowAnimationEnd()
         })
       })
@@ -104,7 +104,7 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
             duration: duration.DEALER_HIDE - time,
             useNativeDriver: true,
           }).start(() => {
-            animationRequests.clear('status')
+            animationRequests.clear('hide')
             onHideAnimationEnd && onHideAnimationEnd()
           })
         })
