@@ -13,7 +13,7 @@ function processUserAutoReserveCancellation(this: TableConnector, response: any)
   result.timestamp = source.timestamp
 
   this.fireAnimationEvent('table-player-image-status', result)
-  this.fireAnimationEvent('table-player-badge-status', result)
+  // this.fireAnimationEvent('table-player-badge-status', result)
 
 }
 
@@ -64,7 +64,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
     if (!source.message) {
       // Animation Events
       this.fireAnimationEvent('table-player-image-status', result)
-      this.fireAnimationEvent('table-player-badge-status', result)
+      // this.fireAnimationEvent('table-player-badge-status', result)
     }
 
     // this.fireAnimationEvent('table-buy-in-open', null)
@@ -72,7 +72,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
   } else {
     // Animation Events
     this.fireAnimationEvent('table-player-image-status', result)
-    this.fireAnimationEvent('table-player-badge-status', result)
+    // this.fireAnimationEvent('table-player-badge-status', result)
   }
 
   return gameState

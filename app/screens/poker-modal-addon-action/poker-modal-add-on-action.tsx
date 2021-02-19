@@ -31,11 +31,9 @@ export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActi
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    // <View style={styles.AddOnButtonContainer} pointerEvents={'box-none'}>
     <TouchableOpacity ref={addOnButtonRef} activeOpacity={0.6} style={styles.AddOnButton} onPress={getUserAddOnAvailability}>
       <Text style={styles.AddOnButtonText}>Add on</Text>
     </TouchableOpacity>
-    // </View>
   )
 }),
 () => true

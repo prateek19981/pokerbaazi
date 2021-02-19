@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   ModalContainer: {
     flex: 1,
     width: Device.screenWidth * 0.8,
+    backgroundColor: colors.palette.black1C,
   } as ViewStyle,
 
   SafeAreaContainer: {
@@ -19,7 +20,7 @@ export const styles = StyleSheet.create({
     bottom: 40,
     right: 0,
     left: 0,
-    alignSelf: 'center'
+    alignSelf: 'center',
   } as ViewStyle,
 
   HeaderTextContainer: {

@@ -127,6 +127,7 @@ export const getEventExpiry = (event) => {
 
 export const enableQueue = false
 export const enableAudio = true
+export const enableLazyModals = true
 const enableBlocks = true
 const enableMainModals = true
 const enableViewModals = true

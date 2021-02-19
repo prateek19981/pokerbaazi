@@ -6,13 +6,20 @@ import React, {
   useImperativeHandle,
   useRef,
 } from 'react'
-import { Animated, Easing, Text, KeyboardAvoidingView, TouchableWithoutFeedback, View } from 'react-native'
+import {
+  Animated,
+  Easing,
+  Text,
+  KeyboardAvoidingView,
+  TouchableWithoutFeedback,
+  View,
+  ActivityIndicator,
+} from 'react-native'
 import { PanGestureHandler, State } from 'react-native-gesture-handler'
 import { styles } from './swipe-modal.styles'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { SwipeModalProps } from './swipe-modal.props'
-import * as Haptics from 'expo-haptics'
 
 const SWIPE_DISTANCE_MINIMUM = 5
 
@@ -35,6 +42,8 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     containerStyle,
     animatedContainerStyle,
     contentContainerStyle,
+    loaderContainerStyle,
+    loaderStyle,
     onModalOpening,
     onModalClosing,
     onModalShow,
@@ -43,7 +52,12 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     avoidKeyboard,
     tag,
     visibleInitially = false,
+    lazy = true,
     keyboardVerticalOffset = 0,
+    loaderContainerRef,
+    loaderRef,
+    loaderSize = 'large',
+    loaderColor = colors.palette.grey99
   } = props
   const horizontal = slideDirection === 'left' || slideDirection === 'right'
   const isReversed = slideDirection === 'left' || slideDirection === 'top'
@@ -126,7 +140,6 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
 
   const show = useCallback(() => {
     if (!_isVisible.current) {
-      // Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)
       _isVisible.current = true
       containerRef.current && containerRef.current.setNativeProps({ opacity: 1, pointerEvents: 'box-none' })
       onModalOpening && onModalOpening()
@@ -309,7 +322,11 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
                   </View>
                 </TouchableWithoutFeedback>
               ) : null}
-              {children}
+              {lazy ? children
+                : <View ref={loaderContainerRef} style={[styles.LoaderContainer, loaderContainerStyle]}>
+                  <ActivityIndicator ref={loaderRef} style={loaderStyle} size={loaderSize} color={loaderColor}/>
+                </View>
+              }
             </Animated.View>
           </Animated.View>
         </PanGestureHandler>

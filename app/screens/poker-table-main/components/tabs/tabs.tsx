@@ -26,13 +26,14 @@ import Reanimated, {
 import uniq from 'lodash/uniq'
 
 import { Text, TouchableOpacity, View } from 'react-native'
-import { IconCard, Loader } from '@components'
+import { IconCard, Loader, LottieView } from '@components'
 import { colors, Icon } from '@theme'
 import { Device, images } from '@utils'
 import { between } from 'react-native-redash'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { translate } from '../../../../i18n'
 import FastImage from 'react-native-fast-image'
+import loader from './assets/table-tab-loader.json'
 
 const tableTabsButtonNormal = images['image_table_switch_normal']
 const tableTabsButtonActive = images['image_table_switch_active']
@@ -196,7 +197,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   }).current
 
   const showJoinSimilarLoader = useRef((duration = animationDuration) => {
-    loaderRef.current.start()
+    loaderRef.current.play()
     if (duration) {
       timing(
         loaderOpacity,
@@ -219,11 +220,11 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           duration,
           easing: Easing.linear,
         }).start(() => {
-        loaderRef.current.stop()
+        loaderRef.current.reset()
       })
     } else {
       loaderOpacity.setValue(0)
-      loaderRef.current.stop()
+      loaderRef.current.reset()
     }
   }).current
 
@@ -500,7 +501,9 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.49, 1], outputRange: [0, 0, 1] }) }]}>
             <View style={styles.Button}>
               <CustomImage resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
-              <Loader ref={loaderRef} blockStyle={styles.LoaderBlockStyle} borderStyle={styles.LoaderBorderStyle} count={5}/>
+              {/* <Loader ref={loaderRef} blockStyle={styles.LoaderBlockStyle} borderStyle={styles.LoaderBorderStyle} count={5}/> */}
+              {/* <CustomImage resizeMode={'contain'} source={{ uri: Image.resolveAssetSource(require('./assets/table-tab-loader.gif')).uri } } style={{ height: 120, width: 150 }}/> */}
+              <LottieView ref={loaderRef} source={loader} loop={true} style={styles.LoaderBlockStyle}/>
             </View>
           </Reanimated.View>
         </TouchableOpacity>

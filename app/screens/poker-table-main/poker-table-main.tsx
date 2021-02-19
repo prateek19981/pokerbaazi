@@ -12,7 +12,7 @@ import { colors, Icon } from '@theme'
 import { PokerModalMenu } from '../poker-modal-menu/poker-modal-menu'
 import { PokerModalSettings } from '../poker-modal-settings/poker-modal-settings'
 import { PokerModalTheme } from '../poker-modal-theme/poker-modal-theme'
-import { PokerModalGameTableStats } from '../poker-modal-game-table-stats/poker-modal-game-table-stats'
+import { PokerModalStats } from '../poker-modal-stats/poker-modal-stats'
 import { PokerModalChat } from '../poker-modal-chat/poker-modal-chat'
 import { PokerModalBuyIn } from '../poker-modal-buy-in/poker-modal-buy-in'
 import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
@@ -26,7 +26,7 @@ import { TableTabs } from './components/table-tabs/table-tabs'
 
 import { assets } from '../poker-table-view/poker-table-view.assets'
 import { useGameState } from './poker-table-main-state'
-import { ModalsEnabled } from '../poker-table-view/poker-table-view.config'
+import { enableLazyModals, ModalsEnabled } from '../poker-table-view/poker-table-view.config'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import * as Haptics from 'expo-haptics'
 
@@ -196,9 +196,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         {ModalsEnabled.pokerModalSettings && <PokerModalSettings />}
         {ModalsEnabled.pokerModalTheme && <PokerModalTheme />}
         {ModalsEnabled.pokerModalPlayerDetails && <PokerModalPlayerDetails />}
-        {ModalsEnabled.pokerModalGameTableStats && <PokerModalGameTableStats />}
-        {ModalsEnabled.pokerModalMiniTourney && <PokerModalMiniTourney />}
-        {ModalsEnabled.pokerModalHandHistory && <PokerModalHandHistory />}
+        {ModalsEnabled.pokerModalGameTableStats && <PokerModalStats lazy={enableLazyModals}/>}
+        {ModalsEnabled.pokerModalMiniTourney && <PokerModalMiniTourney lazy={enableLazyModals}/>}
+        {ModalsEnabled.pokerModalHandHistory && <PokerModalHandHistory lazy={enableLazyModals}/>}
         {ModalsEnabled.pokerModalCha && <PokerModalChat />}
         {ModalsEnabled.pokerModalBuyIn && <PokerModalBuyIn />}
         {ModalsEnabled.pokerModalTopup && <PokerModalTopup />}

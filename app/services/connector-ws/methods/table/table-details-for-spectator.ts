@@ -267,8 +267,8 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     const sb = dealSeatId
     const findBB = userInGameArr.find(user => user.seatId !== sb)
     const bb = findBB.seatId
-    this.fireAnimationEvent('table-player-badge-status', { seatId: sb, status: 'SB', timestamp: time })
-    this.fireAnimationEvent('table-player-badge-status', { seatId: bb, status: 'BB', timestamp: time })
+    this.fireAnimationEvent('table-player-badge-status', { seatId: sb, status: 'sb', timestamp: time })
+    this.fireAnimationEvent('table-player-badge-status', { seatId: bb, status: 'bb', timestamp: time })
   } else if (userInGameArr.length > 2) {
     const time = Date.now()
     const seatArr = userInGameArr.map(user => user.seatId).sort()
@@ -280,8 +280,8 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     }
     const sb = nextSeat()
     const bb = nextSeat()
-    this.fireAnimationEvent('table-player-badge-status', { seatId: sb, status: 'SB', timestamp: time })
-    this.fireAnimationEvent('table-player-badge-status', { seatId: bb, status: 'BB', timestamp: time })
+    this.fireAnimationEvent('table-player-badge-status', { seatId: sb, status: 'sb', timestamp: time })
+    this.fireAnimationEvent('table-player-badge-status', { seatId: bb, status: 'bb', timestamp: time })
   }
 
   // Data events

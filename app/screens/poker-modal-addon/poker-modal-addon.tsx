@@ -41,7 +41,6 @@ export const PokerModalAddon = memo(
       } else {
         hide()
         store.ToasterStore.addSnackbar(`${data.message}`, SnackbarStatus.REQUESTED, true, SnackbarDuration.MEDIUM)
-        // Alert.alert('Add On', data.message)
       }
     }
 

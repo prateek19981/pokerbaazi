@@ -1,5 +1,6 @@
-import { ViewStyle } from 'react-native'
-import { ReactNode, ReactNodeArray } from 'react'
+import { ActivityIndicator, Animated, View, ViewStyle } from 'react-native'
+import { MutableRefObject, ReactNode, ReactNodeArray } from 'react'
+import { colors } from '@theme'
 
 export interface SwipeModalProps {
   /**
@@ -23,7 +24,7 @@ export interface SwipeModalProps {
   title?: string
 
   /**
-   * Set modal visibility
+   * Set modal visibility.
    */
   isVisible?: boolean
 
@@ -33,27 +34,27 @@ export interface SwipeModalProps {
   horizontal?: boolean
 
   /**
-   * Set modal header visibility
+   * Set modal header visibility.
    */
   showHeader?: boolean
 
   /**
-   * Set modal visibility animation offset
+   * Set modal visibility animation offset.
    */
   animationOffset?: number
 
   /**
-   * Set open/close animation duration
+   * Set open/close animation duration.
    */
   animationDuration?: number
 
   /**
-   * Set open animation duration
+   * Set open animation duration.
    */
   animationInDuration?: number
 
   /**
-   * Set close animation duration
+   * Set close animation duration.
    */
   animationOutDuration?: number
 
@@ -88,6 +89,16 @@ export interface SwipeModalProps {
   contentContainerStyle?: ViewStyle
 
   /**
+   * Set loader container style.
+   */
+  loaderContainerStyle?: ViewStyle
+
+  /**
+   * Set loader style.
+   */
+  loaderStyle?: ViewStyle
+
+  /**
    * Callback on backdrop press.
    */
   onBackdropPress?: () => void
@@ -113,17 +124,17 @@ export interface SwipeModalProps {
   onModalShow?: () => void
 
   /**
-   * Swipe modal children
+   * Swipe modal children.
    */
   children?: ReactNodeArray | ReactNode
 
   /**
-   * Swipe modal tag
+   * Swipe modal tag.
    */
   tag?: string
 
   /**
-   * Move the modal up if the keyboard is open. Default: false
+   * Move the modal up if the keyboard is open.
    */
   avoidKeyboard?: boolean,
 
@@ -136,4 +147,29 @@ export interface SwipeModalProps {
    * To set keyboardVerticalOffset if using KeyboardAvoidingView.
    */
   keyboardVerticalOffset?: number
+
+  /**
+   * To set whether to pre render the children or not.
+   */
+  lazy?: boolean
+
+  /**
+   * To set loader size.
+   */
+  loaderSize?: 'small' | 'large',
+
+  /**
+   * To set loader color.
+   */
+  loaderColor?: string
+
+  /**
+   * Loader container ref.
+   */
+  loaderContainerRef?: MutableRefObject<View>
+
+  /**
+   * Loader ref.
+   */
+  loaderRef?: MutableRefObject<ActivityIndicator>
 }
