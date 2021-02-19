@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+import { Button } from 'react-native-elements'
 
 import { styles } from './drawer-my-info-modal.styles'
 import { CardView, IconAvatar, icons, LoadProgress, ScreenHeader, useToaster } from '@components'
@@ -62,13 +63,23 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   const renderFooter = useCallback(() => {
     return (
       <CardView style={styles.Footer}>
-        <TouchableOpacity
-          activeOpacity={0.6}
-          style={styles.ButtonContainer}
+        <Button
+          title= {'APPLY'}
+          type="solid"
+          disabled={currentSelectedIcon === personalInformation.avatarImg}
+          buttonStyle={styles.ButtonContainer}
+          titleStyle={styles.ButtonText}
           onPress={updateIcon.bind(null, currentSelectedIcon)}
-        >
-          <Text style={styles.ButtonText}>APPLY</Text>
-        </TouchableOpacity>
+          containerStyle={styles.ButtonRadius}
+        />
+        {/* <TouchableOpacity */}
+        {/*  disabled={currentSelectedIcon === personalInformation.avatarImg} */}
+        {/*  activeOpacity={0.6} */}
+        {/*  style={styles.ButtonContainer} */}
+        {/*  onPress={updateIcon.bind(null, currentSelectedIcon)} */}
+        {/* > */}
+        {/*  <Text style={styles.ButtonText}>APPLY</Text> */}
+        {/* </TouchableOpacity> */}
       </CardView>
     )
   }, [currentSelectedIcon])

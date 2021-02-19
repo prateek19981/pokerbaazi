@@ -90,10 +90,12 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     }
   }, [])
 
-  const onNavigationStateChangeHandler = (newNavState) => {
+  const onNavigationStateChangeHandler = async (newNavState) => {
     if (newNavState.url.includes('/user/kyc/return')) {
       navigation.goBack()
-      getKycRemainingSteps(ScreenID)
+      setIsLoadingKycDetails(true)
+      await getKycRemainingSteps(ScreenID)
+      setIsLoadingKycDetails(false)
     }
   }
 

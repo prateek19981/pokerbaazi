@@ -66,11 +66,10 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   IconDivider: {
-    // position: 'absolute',
     bottom: 20,
     borderColor: colors.palette.grey,
     borderWidth: 1,
-    flexGrow: 1,
+    flex: 1,
     borderStyle: 'dashed',
   } as ViewStyle,
 
