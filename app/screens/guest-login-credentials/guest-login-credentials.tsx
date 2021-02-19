@@ -58,7 +58,6 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
   const { isLoading, submitDetails } = useLoginCredentials()
-  const [isLoadingOldAuthentication, setIsLoadingOldAuthentication] = useState<boolean>(false)
 
   useEffect(() => {
     (async () => {
@@ -92,13 +91,6 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   const handlePasswordChange = (text) => {
     setPassword(text)
     errorMsgForPassword.length && setErrorMsgForPassword('')
-  }
-
-  const goToContactUs = () => {
-    navigation.navigate('BrowserView', {
-      uri: 'https://www.pokerbaazi.com/support',
-      title: 'Contact Us',
-    })
   }
 
   return (
@@ -142,11 +134,11 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
                 title="SUBMIT"
                 type="solid"
                 raised={true}
-                disabled={!emailUsername || !password || isLoading || isLoadingOldAuthentication}
+                disabled={!emailUsername || !password || isLoading}
                 buttonStyle={styles.NextButtonContainer}
                 titleStyle={styles.NextText}
                 onPress={onSubmit}
-                loading={isLoading || isLoadingOldAuthentication}
+                loading={isLoading}
               />
             </View>
           </CardView>
@@ -160,10 +152,10 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
           <TouchableOpacity
             activeOpacity={BUTTON_ACTIVE_OPACITY}
             style={styles.ContactTextContainer}
-            onPress={goToContactUs}
+            onPress={() => navigation.navigate('GuestForgotPassword')}
           >
-            <Text style={styles.ContactTextOne}>Need Help?</Text>
-            <Text style={styles.ContactTextTwo}>Contact Us</Text>
+            <Text style={styles.ContactTextOne}>Forgot Password?</Text>
+            <Text style={styles.ContactTextTwo}>Reset</Text>
           </TouchableOpacity>
           <View style={styles.RegisterContainer}>
             <TouchableOpacity

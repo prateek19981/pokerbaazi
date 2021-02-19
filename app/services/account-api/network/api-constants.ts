@@ -35,6 +35,7 @@ export const API_PATH = {
   CHANGE_WITHDRAW_CHECK: '/user/payment/withdraw-check',
   LOGIN: '/user/login',
   RETRIEVE_CHANGE_PASSWORD: '/user/change-password',
+  FORGOT_PASSWORD: '/user/forgot-password',
   RETRIEVE_DEPOSIT_CODE: '/offer/deposit-code',
   RETRIEVE_DEPOSIT_LIMIT: '/user/responsible-gaming/deposit-limit',
   RETRIEVE_KYC_STATUS: '/user/kyc/status',

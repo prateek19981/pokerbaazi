@@ -63,6 +63,7 @@ import { GameLogin } from '../api-invokes/game-login'
 import { GameLogout } from '../api-invokes/game-logout'
 import { GetKycUrl } from '../api-invokes/get-kyc-url'
 import { PostKycVerifyEmailOtp } from '../api-invokes/post-kyc-verfiy-email-otp'
+import { ForgotPassword } from '../api-invokes/forgot-password'
 
 /**
  * Manages all requests to the API.
@@ -362,6 +363,13 @@ export class Api {
    */
   static async changePassword(payload: Types.ChangePasswordRequest) {
     return new ChangePassword().invoke(payload)
+  }
+
+  /**
+   * Reset the password
+   */
+  static async forgotPassword(payload) {
+    return new ForgotPassword().invoke(payload)
   }
 
   /**

@@ -11,7 +11,7 @@ import { useStores } from '@models'
 import { useFocusEffect } from '@react-navigation/native'
 
 export const Otp = props => {
-  const { isFocused = false, username = '', password = '', onOTPFilled, message = '', resetOTP } = props
+  const { isFocused = false, username = '', password = '', onOTPFilled, message = '', resetOTP, autoFocussed = true } = props
   const rootStore = useStores()
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
@@ -71,6 +71,7 @@ export const Otp = props => {
   useEffect(
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
+        if (!autoFocussed) return
         if (isFocused) {
           autoFocus.current.focus()
         } else {
@@ -123,7 +124,7 @@ export const Otp = props => {
         <View style={styles.TextOutput}>
           {[1, 2, 3, 4, 5, 6].map((elem, index) => {
             return (
-              <View key={index} style={[styles.OutputView, isFocus(index)]}>
+              <View key={index} style={[(autoFocussed ? styles.OutputView : styles.BoxView), isFocus(index)]}>
                 <Text style={styles.OutputText}>{input[index]}</Text>
               </View>
             )

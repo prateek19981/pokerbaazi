@@ -55,6 +55,8 @@ import { WinnersModel } from '../winners'
 import { MyCareerModel, MyCareerData } from '../my-career'
 import { WinnersData } from '../winners/winners-data'
 import TwoFactorStore from '../two-factor/two-factor'
+import { ForgotPasswordStore } from '../forgot-password'
+import { ForgotPasswordData } from '../forgot-password/forgot-password-data'
 
 const rootStoreProps = {
   BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
@@ -90,7 +92,8 @@ const rootStoreProps = {
   UserTicketsStore: types.optional(UserTicketsStore, TicketsData),
   WinnersStore: types.optional(WinnersModel, WinnersData),
   MyCareerStore: types.optional(MyCareerModel, MyCareerData),
-  TwoStepStatusStore: types.optional(TwoFactorStore, {})
+  TwoStepStatusStore: types.optional(TwoFactorStore, {}),
+  ForgotPasswordStore: types.optional(ForgotPasswordStore, ForgotPasswordData)
 }
 
 const rootStoreVolatileProps = (self) => ({
