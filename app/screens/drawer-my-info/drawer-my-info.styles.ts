@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
   AccountSecurityView: {
     marginHorizontal: 20,
     marginTop: 20,
-    marginBottom: 14,
     alignItems: 'flex-end',
   } as ViewStyle,
 
@@ -113,6 +112,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   HeadingText: {
+    marginTop: 14,
     marginLeft: 20,
     fontSize: 14,
     color: colors.palette.black131,
@@ -164,6 +164,7 @@ export const styles = StyleSheet.create({
 
   VerifyKyc: {
     flex: 1,
+    height: 231,
     justifyContent: 'center'
   } as ViewStyle,
 
@@ -192,6 +193,6 @@ export const styles = StyleSheet.create({
 
   AddressBlock: {
     flex: 1,
-    paddingBottom: 20
+    paddingBottom: 10
   } as ViewStyle
 })

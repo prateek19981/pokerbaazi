@@ -31,7 +31,7 @@ const TwoFactorStore = types.model('TwoFactorModel', {
     self.otpError = status
   }
 
-  const updateTwoStepVerificationStatus = flow(function* (screenId: string, payload) {
+  const updateTwoStepVerificationStatus = flow(function* (screenId: string, payload, callback: Function) {
     try {
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       const reqParams = {
@@ -39,6 +39,7 @@ const TwoFactorStore = types.model('TwoFactorModel', {
       }
       setOtpError(false)
       const data = yield Api.updateTwoStepVerificationStatus(reqParams)
+      callback && callback()
       self.twoStepStatus = data.status === 'enabled' ? 2 : 0
       self.snackbars.put({
         id: screenId,
@@ -49,6 +50,7 @@ const TwoFactorStore = types.model('TwoFactorModel', {
       if (error.code === 422006) {
         setOtpError(true)
       } else {
+        callback && callback()
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
