@@ -204,15 +204,15 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const onAddCash = () => {
-    if (Device.isDebug) {
+    if (Device.isRelease) {
+      const uri = `${config.WEB_ACCOUNT_URI}/pbuser/buychips?token=${sessionId}&type=app`
+      navigation.navigate('BrowserView', { uri, title: 'Add Cash' })
+    } else {
       if (personalInformation.firstName) {
         navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })
       } else {
         navigation.navigate('CashierAddName')
       }
-    } else {
-      const uri = `${config.WEB_ACCOUNT_URI}/pbuser/buychips?token=${sessionId}&type=app`
-      navigation.navigate('BrowserView', { uri, title: 'Add Cash' })
     }
   }
 
