@@ -367,10 +367,9 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       if (turns.includes(metadata[i].statusName.label)) {
         const status = metadata[i].status['action']
         status && status.value.setValue(0)
-
+        metadata[i].statusName.label !== 'fold' && metadata[i].statusName.value.setValue(0)
         metadata[i].statusName.label = 'none'
         metadata[i].statusName.type = 'action'
-        metadata[i].statusName.value.setValue(0)
       }
 
     }

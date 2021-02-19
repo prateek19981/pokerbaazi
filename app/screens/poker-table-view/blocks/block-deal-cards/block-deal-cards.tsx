@@ -134,8 +134,8 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
         isVisible,
         move.interpolate({
           inputRange: [start, 1],
-          extrapolate: 'clamp',
           outputRange: [0, 1],
+          extrapolate: 'clamp',
         }),
       ),
       isOpen.interpolate({
@@ -212,7 +212,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const animations = useRef({
       reset: null,
       deal: null,
-      percentage: null,
+      percentage: null
     }).current
 
     const seats = useMemo(
@@ -389,7 +389,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       })
     }, [metadata])
 
-    const removeCards = (time, seatId) => {
+    const removeCards = (time: number, seatId: number) => {
       const seat = seats[seatId]
       if (dealingStatus.current < 2) {
         return null
@@ -399,7 +399,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
       if (isNumber(time) && time < duration.DEAL_CARDS_REMOVE) {
         onRemoveAnimationStart && onRemoveAnimationStart()
-        animationRequests('removeCards', () => {
+        animationRequests(`removeCards-${seatId}`, () => {
           const start = 1 - time / duration.DEAL_CARDS_REMOVE
           time > 0 && seat.visible.setValue(start)
 
