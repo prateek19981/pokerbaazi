@@ -257,10 +257,15 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         }
 
       }
-
     })()
 
   }, [store.isAppMinimized, table.connected, table.initialized, table.pointsReady, table.blocksReady, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
+
+  useEffect(() => {
+    if (table.isReady && table.isActive) {
+      table.eventQueueManager.executeEventQueue(false)
+    }
+  }, [table.isReady, table.isActive])
 
   useEffect(() => {
     if (table.isReady) table.eventQueueManager.executeInitEvent()
