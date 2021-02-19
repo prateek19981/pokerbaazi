@@ -5,7 +5,7 @@ import { Device } from '@utils'
 export const AVATAR_BASE_RADIUS = 62
 
 const seatAvatarRadius = AVATAR_BASE_RADIUS * Device.tableScale
-export const scaleAvatar = 40 * Device.tableScale / seatAvatarRadius
+export const scaleAvatar = 50 * Device.tableScale / seatAvatarRadius
 
 export const styles = StyleSheet.create({
   Container: {
@@ -96,12 +96,4 @@ export const styles = StyleSheet.create({
     color: colors.palette.whiteFF
   },
 
-  BackgroundImageContainer: {
-    borderRadius: seatAvatarRadius / 2,
-    overflow: 'hidden',
-    height: seatAvatarRadius,
-    width: seatAvatarRadius,
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
 })

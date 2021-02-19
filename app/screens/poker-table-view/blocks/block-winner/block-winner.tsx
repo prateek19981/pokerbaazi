@@ -71,8 +71,9 @@ const useRequestAnimationFrames = () => {
 }
 
 const Winner: React.FunctionComponent<any> = memo(props => {
-  const { duration, particleCount = DEFAULT_PARTICLE_COUNT, abort, visible, amount, progress, point } = props
-  const opacity = Animated.subtract(1, abort)
+  const { duration, particleCount = DEFAULT_PARTICLE_COUNT, abort, visible, amount, progress, point, blockOpacity } = props
+  const opacity = Animated.multiply(Animated.subtract(1, abort), blockOpacity)
+  const animatedPoint = { x: Animated.multiply(point.x, blockOpacity), y: Animated.multiply(point.y, blockOpacity) }
   const timeline = useMemo(
     () =>
       Animated.multiply(
@@ -168,8 +169,8 @@ const Winner: React.FunctionComponent<any> = memo(props => {
 
       const animatedStyles = {
         transform: [
-          { translateX: Animated.add(point.x, particlePositionX) },
-          { translateY: Animated.add(point.y, particlePositionY) },
+          { translateX: Animated.add(animatedPoint.x, particlePositionX) },
+          { translateY: Animated.add(animatedPoint.y, particlePositionY) },
           // { translateX:  },
           // { translateY:  },
           { rotate: rotate },
@@ -193,7 +194,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
       result.push(<AnimatedCustomImage key={key} style={[styles.Particle as unknown, animatedStyles]} source={particleImage} />)
     }
     return result
-  }, [particleCount, timeline, point.x, point.y, fadeInParticles])
+  }, [particleCount, timeline, animatedPoint.x, animatedPoint.y, fadeInParticles])
 
   const textAnimatedStyles = useMemo(() => {
     // Initial version with linear movement and a delay
@@ -230,7 +231,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
             {
               zIndex: 1,
               opacity: fadeIn,
-              transform: [{ translateX: point.x }, { translateY: point.y }, { scale: scale }],
+              transform: [{ translateX: animatedPoint.x }, { translateY: animatedPoint.y }, { scale: scale }],
             },
           ]}
         >
@@ -253,8 +254,8 @@ const Winner: React.FunctionComponent<any> = memo(props => {
             {
               opacity: fadeIn,
               transform: [
-                { translateX: point.x },
-                { translateY: point.y },
+                { translateX: animatedPoint.x },
+                { translateY: animatedPoint.y },
                 { rotate: streaksBottomRotate },
                 { scale: streaksBottomScale },
               ],
@@ -269,8 +270,8 @@ const Winner: React.FunctionComponent<any> = memo(props => {
             {
               opacity: fadeIn,
               transform: [
-                { translateX: point.x },
-                { translateY: point.y },
+                { translateX: animatedPoint.x },
+                { translateY: animatedPoint.y },
                 { rotate: streaksTopRotate },
                 { scale: streaksTopScale },
               ],
@@ -280,7 +281,7 @@ const Winner: React.FunctionComponent<any> = memo(props => {
         />
       </>
     )
-  }, [fadeIn, point.x, point.y, scale, streaksBottomRotate, streaksBottomScale, streaksTopScale])
+  }, [fadeIn, animatedPoint.x, animatedPoint.y, scale, streaksBottomRotate, streaksBottomScale, streaksTopScale])
 
   return (
     <>
@@ -296,8 +297,8 @@ const Winner: React.FunctionComponent<any> = memo(props => {
           {
             opacity: fadeIn,
             transform: [
-              { translateX: point.x },
-              { translateY: point.y },
+              { translateX: animatedPoint.x },
+              { translateY: animatedPoint.y },
               // { scale: scale },
               ...textAnimatedStyles,
             ],
@@ -414,6 +415,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
         progress={progress}
         visible={meta.visible}
         amount={meta.amount}
+        blockOpacity={points.seatOpacity}
       />
     ))
 

@@ -77,10 +77,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           extrapolate: 'clamp',
         })
 
-        const opacity = Animated.multiply(Animated.multiply(start, end), Animated.subtract(1, abort)).interpolate({
-          inputRange: [0, 1],
-          outputRange: [0, 1],
-        })
+        const opacity = Animated.multiply(Animated.diffClamp(Animated.multiply(Animated.multiply(start, end), Animated.subtract(1, abort)), 0, 1), points.seatOpacity)
 
         const scale = end.interpolate({
           inputRange: [0, 1],
@@ -88,11 +85,14 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           extrapolate: 'clamp',
         })
 
-        const glow = Animated.multiply(Animated.multiply(end, timeline.interpolate({
+        const glow = Animated.multiply(Animated.multiply(Animated.multiply(end, timeline.interpolate({
           inputRange: [0, 500],
           outputRange: [0, 1],
           extrapolate: 'clamp',
-        })), Animated.subtract(1, abort))
+        })), Animated.subtract(1, abort)), points.seatOpacity)
+
+        const translateX = Animated.multiply(point.x, points.seatOpacity)
+        const translateY = Animated.multiply(point.y, points.seatOpacity)
 
         return {
           ms,
@@ -108,15 +108,15 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           },
           container: {
             opacity,
-            transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
+            transform: [{ translateX }, { translateY }, { scale }],
           },
           progressContainer: {
             opacity,
-            transform: [{ translateX: point.x }, { translateY: point.y }, { rotate }, { scale }],
+            transform: [{ translateX }, { translateY }, { rotate }, { scale }],
           },
           glow: {
             opacity: glow,
-            transform: [{ translateX: point.x }, { translateY: point.y }],
+            transform: [{ translateX }, { translateY }],
           },
         }
       })

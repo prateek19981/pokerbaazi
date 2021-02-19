@@ -21,24 +21,9 @@ const getAvatarIcon = (avatarId?: number) => {
   return name
 }
 
-const invert = animatedValue =>
-  animatedValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [1, 0],
-    extrapolate: 'clamp',
-  })
+const or = (...args) => args.reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null)
 
-const or = (...args) => args.reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null).interpolate({
-  inputRange: [0, 1],
-  outputRange: [0, 1],
-  extrapolate: 'clamp',
-})
-
-const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null).interpolate({
-  inputRange: [0, 1],
-  outputRange: [0, 1],
-  extrapolate: 'clamp',
-})
+const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null)
 
 const useRequestAnimationFrames = () => {
   const requests = useRef({}).current
@@ -111,7 +96,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         opacity
       },
       cross: {
-        opacity: Animated.subtract(invert(opacity), Animated.add(status.reserved, status.empty)),
+        opacity: Animated.subtract(Animated.subtract(1, opacity), Animated.add(status.reserved, status.empty)),
         transform: seatTransform,
       },
       empty: {
@@ -146,7 +131,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         </Animated.View>
       </View>
     ),
-    [anim.cross],
+    [anim],
   )
 
   const userStatus = useMemo(() => (
@@ -162,7 +147,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
       </Animated.View>
     </>
   ),
-  [anim, status],
+  [status],
   )
 
   return (
