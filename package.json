@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.0.169+release.hard.force",
+  "version": "2.0.176+release.hard.force",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "react-native start",
@@ -60,6 +60,7 @@
     "expo-keep-awake": "~8.3.0",
     "expo-localization": "~9.0.0",
     "expo-secure-store": "~9.2.0",
+    "hyper-sdk-react": "^2.0.9",
     "i18n-js": "^3.0.11",
     "lint-staged": "^10.5.4",
     "lodash": "^4.17.19",
@@ -115,7 +116,8 @@
     "simple-plist": "^1.1.1",
     "socket.io-client": "^2.3.0",
     "validate.js": "0.13.1",
-    "webdriverio": "^6.10.5"
+    "webdriverio": "^6.10.5",
+    "zxcvbn": "^4.4.2"
   },
   "devDependencies": {
     "@babel/core": "^7.8.6",

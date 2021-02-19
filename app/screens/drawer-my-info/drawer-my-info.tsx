@@ -69,6 +69,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const {
     personalInformation,
     addressProof,
+    panCard,
+    account,
     getProfileDetails,
     updateProfileDetails,
     getKycRemainingSteps,
@@ -89,7 +91,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
       (async () => {
         setIsLoadingProfileDetails(true)
         await getPasswordStatus(ScreenID)
-        await getProfileDetails(ScreenID, ['personal_info', 'address_proof'])
+        await getProfileDetails(ScreenID, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
         await getKycRemainingSteps(ScreenID)
         setIsLoadingProfileDetails(false)
       })()
@@ -120,13 +122,13 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-          <View style={styles.AccountSecurityView}>
+          { passwordStatus ? <View style={styles.AccountSecurityView}>
             <TouchableOpacity style={styles.RowCenter} onPress={() => navigation.navigate('DrawerAccountSecurity', { passwordStatus: passwordStatus })}>
               <CardLockIcon height={18} width={18} />
               <Text style={styles.AccountSecurityText}>ACCOUNT SECURITY</Text>
               {arrow}
             </TouchableOpacity>
-          </View>
+          </View> : null}
           <Text style={styles.HeadingText}>Personal Information</Text>
           <CardView style={[styles.Form, { paddingBottom: 23 }]}>
             <View style={styles.AvatarWrapper}>
@@ -177,8 +179,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               })}
             </View>
           </CardView>
-          <Text style={[styles.HeadingText, styles.TopMargin]}>Address Information</Text>
-          <CardView style={[styles.Form, { height: 231 }]}>
+          <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Details</Text>
+          <CardView style={styles.Form}>
             { kycRemainingStep === 0 ? (<View style={styles.AddressBlock}><Field lowSpace={true}
               label={'Address'}
               value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
@@ -186,7 +188,16 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             <Field lowSpace={true}
               label={'City'}
               value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
-            <Field lowSpace={true} label={'State'} value={addressProof.address.state} /></View>)
+            <Field lowSpace={true} label={'State'} value={addressProof.address.state} />
+            <Field label={'PAN Card'}
+              value={panCard.panNumber} />
+            <Field label={'Account Number'}
+              value={account.accountNumber} />
+            <Field label={'IFSC'}
+              value={account.ifscCode} />
+            { account.bankName ? <Field label={'Bank Name'}
+              value={account.bankName} /> : null}
+            </View>)
               : (<><View style={styles.VerifyKyc}>
                 <View style={styles.Note}>
                   <Text style={[styles.ContactText, { color: colors.palette.grey9E, fontFamily: fonts.regular, fontSize: 12 }]}>To fill your address information, </Text>

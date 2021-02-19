@@ -6,6 +6,7 @@ import { SwipeModal } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
@@ -16,6 +17,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const [actionData, setActionData] = useState<any>({ fold: true, callAmount: 500 })
     // const actionsRef = useRef(null)
     const actionsContainerRef = useRef<View>(null)
+    const commonModalRef = useRef(null)
 
     const setData = useRef(userActions => setActionData(userActions)).current
 
@@ -44,9 +46,21 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
-    const onFoldPress = async () => {
+    const fold = async () => {
+      commonModalRef.current.hide()
       hide()
       await table.c.gameFoldAction()
+    }
+
+    const onFoldPress = async () => {
+      if (actionData?.check) {
+        commonModalRef.current.show({
+          message: 'You have an option to check. Are you sure you want to fold?',
+          buttons: [{ label: 'Okay', handler: fold }, { label: 'Cancel', handler: commonModalRef.current.hide }]
+        })
+        return
+      }
+      fold()
     }
 
     const onCallPress = async () => {
@@ -60,37 +74,40 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     return (
-      <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
-        {actionData?.fold ? (
-          <TouchableOpacity style={styles.ButtonFold} onPress={onFoldPress} activeOpacity={0.6}>
-            <Text style={styles.TableButtonTitle}>
+      <>
+        <PokerModalCommon ref={commonModalRef}/>
+        <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
+          {actionData?.fold ? (
+            <TouchableOpacity style={styles.ButtonFold} onPress={onFoldPress} activeOpacity={0.6}>
+              <Text style={styles.TableButtonTitle}>
                     Fold
-            </Text>
-          </TouchableOpacity>
-        ) : null}
-        {actionData?.callAmount ? (
-          <TouchableOpacity style={styles.ButtonCall} onPress={onCallPress} activeOpacity={0.6}>
-            <Text style={styles.TableButtonTitle}>
-              {`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState.state?.gameBigBlind)}`}
-            </Text>
-          </TouchableOpacity>
-        ) : null}
-        {actionData?.check ? (
-          <TouchableOpacity style={styles.ButtonCall} onPress={onCheckPress} activeOpacity={0.6}>
-            <Text style={styles.TableButtonTitle}>
+              </Text>
+            </TouchableOpacity>
+          ) : null}
+          {actionData?.callAmount ? (
+            <TouchableOpacity style={styles.ButtonCall} onPress={onCallPress} activeOpacity={0.6}>
+              <Text style={styles.TableButtonTitle}>
+                {`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState.state?.gameBigBlind)}`}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
+          {actionData?.check ? (
+            <TouchableOpacity style={styles.ButtonCall} onPress={onCheckPress} activeOpacity={0.6}>
+              <Text style={styles.TableButtonTitle}>
                     Check
-            </Text>
-          </TouchableOpacity>
-        ) : null}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
 
-        {actionData?.raise ? (
-          <TouchableOpacity style={styles.ButtonRaise} onPress={onRaisePress} activeOpacity={0.6}>
-            <Text style={styles.TableButtonTitle}>
+          {actionData?.raise ? (
+            <TouchableOpacity style={styles.ButtonRaise} onPress={onRaisePress} activeOpacity={0.6}>
+              <Text style={styles.TableButtonTitle}>
                   Raise
-            </Text>
-          </TouchableOpacity>
-        ) : null}
-      </Animated.View>
+              </Text>
+            </TouchableOpacity>
+          ) : null}
+        </Animated.View>
+      </>
     )
   }),
   () => true)

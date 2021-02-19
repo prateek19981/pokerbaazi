@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
     height: 30,
     marginTop: 30,
     borderRadius: 30,
-  } as ViewStyle,
+  } as ImageStyle,
 
   ChatPhrasesSeparator: {
     borderBottomColor: colors.palette.white60,

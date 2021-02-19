@@ -271,12 +271,14 @@
 				"${PODS_ROOT}/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase-resources.sh",
 				"${PODS_ROOT}/FBSDKCoreKit/FacebookSDKStrings.bundle",
 				"${PODS_ROOT}/GoogleSignIn/Resources/GoogleSignIn.bundle",
+				"${PODS_ROOT}/JuspaySafeBrowser/JuspaySafeBrowser.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/AccessibilityResources.bundle",
 			);
 			name = "[CP] Copy Pods Resources";
 			outputPaths = (
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FacebookSDKStrings.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleSignIn.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/JuspaySafeBrowser.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AccessibilityResources.bundle",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -301,10 +303,14 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase-frameworks.sh",
+				"${PODS_ROOT}/HyperSDK/HyperSDK.framework",
+				"${PODS_ROOT}/HyperSDK/SimplFingerPrint.framework",
 				"${PODS_ROOT}/hermes-engine/destroot/Library/Frameworks/iphoneos/hermes.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/HyperSDK.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/SimplFingerPrint.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -366,19 +372,24 @@
 			baseConfigurationReference = 6C2E3173556A471DD304B334 /* Pods-NewPokerBase.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug";
+				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
+				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
+				BRANCH_URI_SCHEME = pokerbaaziqa;
 				BUILD_TYPE = debug;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_PUSH_DEPLOYMENT_KEY = "";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				FACEBOOK_APP_ID = 378086333414385;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
 				);
-				INFOPLIST_FILE = "NewPokerBase/Info-debug.plist";
+				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				OTHER_LDFLAGS = (
@@ -400,13 +411,18 @@
 			baseConfigurationReference = 7A4D352CD337FB3A3BF06240 /* Pods-NewPokerBase.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = App;
+				BRANCH_DOMAIN = pokerbaazi.app.link;
+				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
+				BRANCH_URI_SCHEME = pokerbaazimobile;
 				BUILD_TYPE = release;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_PUSH_DEPLOYMENT_KEY = "ll-nlIqLQLamo58aN7dQVyocLtJl4eYmh8eiK";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/PokerBaaziRelease.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				FACEBOOK_APP_ID = 378086333414385;
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -488,14 +504,19 @@
 			baseConfigurationReference = E77AA7317246A4EDF96E6688 /* Pods-NewPokerBase.staging.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-staging";
+				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
+				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
+				BRANCH_URI_SCHEME = pokerbaaziqa;
 				BUILD_TYPE = staging;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_PUSH_DEPLOYMENT_KEY = "t68cQ-BaVWyz2N8NYBHKeLemujMmuFJg4C1uy";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
-				INFOPLIST_FILE = "NewPokerBase/Info-staging.plist";
+				FACEBOOK_APP_ID = 378086333414385;
+				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				OTHER_LDFLAGS = (

@@ -38,13 +38,23 @@
 				<string>com.googleusercontent.apps.88513268070-8j5hrr7kleo5iu9lpsm86pvplk7p6ses</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>branch-uri-scheme</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(BRANCH_URI_SCHEME)</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>CodePushDeploymentKey</key>
-	<string>ll-nlIqLQLamo58aN7dQVyocLtJl4eYmh8eiK</string>
+	<string>$(CODE_PUSH_DEPLOYMENT_KEY)</string>
 	<key>FacebookAppID</key>
-	<string>378086333414385</string>
+	<string>$(FACEBOOK_APP_ID)</string>
 	<key>FacebookDisplayName</key>
 	<string>PokerBaazi</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
@@ -113,8 +123,8 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 	<key>branch_app_domain</key>
-	<string>pokerbaazi.app.link</string>
+	<string>$(BRANCH_KEY)</string>
 	<key>branch_key</key>
-	<string>key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5</string>
+	<string>$(BRANCH_DOMAIN)</string>
 </dict>
 </plist>

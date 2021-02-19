@@ -49,6 +49,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  AbsolutePosition: {
+    position: 'absolute',
+    alignSelf: 'center',
+    top: 40,
+    bottom: 0,
+    left: 0,
+    right: 0,
+  } as ViewStyle,
+
   Container: {
     flex: 1,
     marginTop: Device.insetTop

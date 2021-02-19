@@ -1,5 +1,50 @@
 [
   {
+    "version": "2.0.176+release.hard.force",
+    "changes": [
+      "Final deployment"
+    ]
+  },
+  {
+    "version": "2.0.175+release.soft.force",
+    "changes": [
+      "Testing CodePush deployments"
+    ]
+  },
+  {
+    "version": "2.0.174+release.hard.force",
+    "changes": [
+      "Testing forced app update"
+    ]
+  },
+  {
+    "version": "2.0.173+release.hard.force",
+    "changes": [
+      "Some fixes from Bhupendra",
+      "Changed APK bundle file name"
+    ]
+  },
+  {
+    "version": "2.0.172+release.hard.force",
+    "changes": [
+      "Fixed hard-update APKs"
+    ]
+  },
+  {
+    "version": "2.0.171+release.hard.force",
+    "changes": [
+      "Fixed automatic APK updates"
+    ]
+  },
+  {
+    "version": "2.0.170+release.hard.force",
+    "changes": [
+      "Fixed flickering in screen navigation",
+      "Fixed disappearing join now button",
+      "Fixed distorted main lobby layout"
+    ]
+  },
+  {
     "version": "2.0.169+release.hard.force",
     "changes": [
       "Feature #1",

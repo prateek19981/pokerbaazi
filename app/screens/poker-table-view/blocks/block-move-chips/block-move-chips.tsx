@@ -177,7 +177,7 @@ const Pot: React.FunctionComponent<any> = memo(
 
 const Chip: React.FunctionComponent<ChipProps> = memo(
   (props: ChipProps) => {
-    const { point, duration, pointPot, amountRef, animatedBump, animatedValue } = props
+    const { point, duration, pointPot, amountRef, animatedBump, animatedValue, blockOpacity } = props
 
     const animatedCollectionStyles = useMemo(() => {
       const _animatedValue = animatedValue.interpolate({
@@ -196,10 +196,10 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
       })
 
       return {
-        opacity: _animatedValue.interpolate({
+        opacity: Animated.multiply(blockOpacity, _animatedValue.interpolate({
           inputRange: [0, 0.7, 1.2, 2],
           outputRange: [1, 0, 0, 1],
-        }),
+        })),
         transform: [
           {
             translateX: interpolate(animatedChipMoving, {
@@ -951,6 +951,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
               animatedBump={meta.bump}
               amount={meta.amount.current}
               amountRef={meta.amountRef}
+              blockOpacity={points.seatOpacity}
             />
           )
         }),

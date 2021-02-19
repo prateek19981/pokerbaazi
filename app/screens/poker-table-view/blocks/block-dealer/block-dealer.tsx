@@ -116,19 +116,16 @@ export const BlockDealer: React.FunctionComponent<any> = memo(forwardRef((props:
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))
-
   const dealerIcons = points.dealer.map((point, key) => {
-    const opacity = opacitys[key]
+    const opacity = Animated.multiply(opacitys[key], points.seatOpacity)
+    const transform = [
+      { translateX: Animated.multiply(point.x, points.seatOpacity) },
+      { translateY: Animated.multiply(point.y, points.seatOpacity) },
+    ]
     return (
       <AnimatedCustomImage
         key={key}
-        style={[styles.Dealer as unknown, {
-          opacity,
-          transform: [
-            { translateX: point.x },
-            { translateY: point.y },
-          ],
-        }]}
+        style={[styles.Dealer, { opacity, transform }]}
         source={assets.dealerMark}
       />
     )

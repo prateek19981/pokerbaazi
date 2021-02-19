@@ -3,6 +3,7 @@ import { Animated, ScrollView, View } from 'react-native'
 import { storiesOf } from '@storybook/react-native'
 import { Button } from 'react-native-elements'
 import {
+  BlockChatBubble,
   BlockDealCards,
   BlockDealer,
   BlockMoveChips,
@@ -66,6 +67,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const cardsBetRef = useRef(null)
   const dealerRef = useRef(null)
   const dealCardsRef = useRef(null)
+  const chatBubbleRef = useRef(null)
 
   const self = useRef({
     status: 'none',
@@ -79,7 +81,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     if (!ready) {
 
       points.initialize(numberOfSeats, numberOfCards, 500)
-      points.shiftSeats(0, 0, 0)
+      points.shiftSeats(0, 0)
       points.shiftPoint(0, points.timing[0])
       points.shiftPoint(1, points.winner[0])
       points.shiftPoint(6, points.winner[1])
@@ -148,17 +150,17 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }
 
   const userHide = (time) => {
-    playerBadgeRef.current.hide(time, seatIds[0])
-    playerImageRef.current.hide(time, seatIds[0])
+    playerBadgeRef.current && playerBadgeRef.current.hide(time, seatIds[0])
+    playerImageRef.current && playerImageRef.current.hide(time, seatIds[0])
   }
   const userShow = (time) => {
-    playerImageRef.current.show(time, users[0])
-    playerBadgeRef.current.show(time, users[0])
+    playerImageRef.current && playerImageRef.current.show(time, users[0])
+    playerBadgeRef.current && playerBadgeRef.current.show(time, users[0])
   }
 
   const userInit = (time) => {
-    playerImageRef.current.init(time, users)
-    playerBadgeRef.current.init(time, users)
+    playerImageRef.current && playerImageRef.current.init(time, users)
+    playerBadgeRef.current && playerBadgeRef.current.init(time, users)
   }
 
   const onChangeStatus = (time) => {
@@ -169,19 +171,19 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     if (index !== -1) {
       const nextIndex = index + 1 >= statuses.length ? 0 : index + 1
       const status = statuses[nextIndex]
-      playerImageRef.current.status(time, seatId, status)
-      playerBadgeRef.current.status(time, seatId, status)
+      playerImageRef.current && playerImageRef.current.status(time, seatId, status)
+      playerBadgeRef.current && playerBadgeRef.current.status(time, seatId, status)
       self.status = status
     }
   }
 
   const cleanStatus = (time) => {
-    playerImageRef.current.clean(time)
-    playerBadgeRef.current.clean(time)
+    playerImageRef.current && playerImageRef.current.clean(time)
+    playerBadgeRef.current && playerBadgeRef.current.clean(time)
   }
 
   const chipsBet = (time) => {
-    chipRef.current.betChips(time, [{
+    chipRef.current && chipRef.current.betChips(time, [{
       seatId: 0,
       amount: 100,
     }, {
@@ -263,6 +265,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           points={points}
           duration={DURATION_BLOCKS}
         />
+        <BlockChatBubble
+          ref={chatBubbleRef}
+          points={points}
+        />
         {/* {points && points.renderTestPoints()} */}
       </CustomImageBackground>
       <View style={styles.Buttons}>
@@ -276,7 +282,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                     title={`${i + 1}`}
                     titleStyle={styles.TableButtonTitle}
                     buttonStyle={styles.SpinButton}
-                    onPress={() => points.shiftSeats(i + 1, 0, 10000)}
+                    onPress={() => points.shiftSeats(i + 1, 500)}
                     containerStyle={styles.ButtonContainer}
                   />
                 )
@@ -305,7 +311,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               title="Reset Seats Spin"
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
-              onPress={() => points.shiftSeats(0, 0, 0)}
+              onPress={() => points.shiftSeats(0, 0)}
               containerStyle={styles.ButtonContainer}
             />
           </UseCase>
@@ -418,12 +424,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               onPress={() => dealCardsRef.current.highlightCards(0, [{
                 seatId: 3,
                 userCards: ['3S', '4S'],
-                winCards: ['3S', '4S'],
+                userWinCards: ['3S', '4S'],
               },
               {
                 seatId: 1,
                 userCards: ['3S', '4S'],
-                winCards: ['3S', '4S'],
+                userWinCards: ['3S', '4S'],
               }])}
               containerStyle={styles.ButtonContainer}
             />
@@ -946,6 +952,22 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               buttonStyle={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
+          </UseCase>
+          <UseCase text="Should show chat bubble">
+            <View style={styles.Column}>
+              {
+                new Array(numberOfSeats).fill(0).map((v, i) =>
+                  <Button
+                    key={`shift-${i}`}
+                    title={`${i}`}
+                    titleStyle={styles.TableButtonTitle}
+                    buttonStyle={styles.SpinButton}
+                    onPress={() => chatBubbleRef.current.show(i, 'Hello')}
+                    containerStyle={styles.ButtonContainer}
+                  />
+                )
+              }
+            </View>
           </UseCase>
         </ScrollView>
       </View>

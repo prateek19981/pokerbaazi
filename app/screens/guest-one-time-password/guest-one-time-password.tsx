@@ -33,7 +33,7 @@ export interface LoginOneTimePasswordScreenProps {
 }
 
 export const Otp = (props) => {
-  const { shouldAutoFocus = true, } = props
+  const { shouldAutoFocus = true, labelStyle = {}, label = '' } = props
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
   const [hasFocus, setHasFocus] = useState(false)
@@ -55,8 +55,9 @@ export const Otp = (props) => {
     if (/^\d*$/.test(value)) {
       setValue(value)
       setInput(value.split(''))
+      props.onChange && props.onChange(value)
       if (value.length === 6) {
-        props.onSubmit(value)
+        props.onSubmit && props.onSubmit(value)
       }
     }
     setErrorMsg('')
@@ -127,8 +128,8 @@ export const Otp = (props) => {
           <View style={styles.ContextText}/>
         </TouchableOpacity>
       )}
-      <View style={styles.EnterTextView}>
-        <Text style={styles.EnterText}>Enter the OTP you received</Text>
+      <View style={[styles.EnterTextView, labelStyle]}>
+        <Text style={styles.EnterText}>{label || 'Enter the OTP you received'}</Text>
       </View>
       <View style={styles.ContainerView}>
         <View style={styles.TextOutput}>

@@ -187,15 +187,17 @@ const WithDrawStore = types
     })
 
     /**
-     * to request otp on mobile
+     * to request otp on mobile & email
      */
 
-    const requestOtp = flow(function* (screenId: string) {
+    const OTP_PAYLOAD = { 'send_to': 'both' }
+
+    const requestOtp = flow(function* (screenId: string, payload = OTP_PAYLOAD) {
       try {
         self.sendingOTP = true
         otpRequestStatus(screenId, false)
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
-        const response = yield Api.sendOtp({ 'send_to': 'both' })
+        const response = yield Api.sendOtp(payload)
         toggleOTPDialog(screenId, true)
         self.sendingOTP = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })

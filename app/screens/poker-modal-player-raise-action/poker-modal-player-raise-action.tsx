@@ -15,11 +15,20 @@ const fixedMaxRaiseValue = 1000
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
     const { table, tableIndex, onCloseModal } = props
-
     const store = useStores()
-
+    const getStatusText = () => {
+      switch (table.gameType) {
+        case 1:
+          return 'All in'
+        case 2:
+          return 'Max'
+        default:
+          return 'All in'
+      }
+    }
     const gameState = useGameState(tableIndex)
     const [raiseValue, setRaiseValue] = useState(0)
+    const [callAmount, setCallAmount] = useState(0)
     const values = useRef({
       min: 0,
       max: 1,
@@ -42,13 +51,18 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const raiseSliderRef = useRef(null)
     const raiseInputRef = useRef(null)
 
-    const setData = useRef(({ min, max }: {min: number, max: number}) => {
-      values.min = Math.ceil(min)
-      values.max = Math.ceil(max)
-      prevSliderValue = 0
-      const factor = (values.max - values.min) / 1000
-      step.current = max === min ? 1 : Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1) / factor))
-      setRaiseValue(Math.ceil(min))
+    const setData = useRef((data) => {
+      const { raise, callAmount } = data
+      if (raise) {
+        const { min, max } = raise
+        values.min = Math.ceil(min)
+        values.max = Math.ceil(max)
+        prevSliderValue = 0
+        const factor = (values.max - values.min) / 1000
+        step.current = max === min ? 1 : Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1) / factor))
+        setRaiseValue(Math.ceil(min))
+      }
+      setCallAmount(callAmount)
     }).current
 
     const start = useRef((show: boolean) => {
@@ -65,8 +79,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const getRaisePresetLabels = () => {
-      if (gameState.state?.flopState === 'preFlop') {
-        return store.PokerTables.pokerTableSettings.preFlopLabels.map(ele => ele + 'BB')
+      if (callAmount) {
+        return store.PokerTables.pokerTableSettings.preFlopLabels.map(ele => ele + 'X')
       } else {
         return store.PokerTables.pokerTableSettings.postFlopLabels.map(ele => ele + '%')
       }
@@ -149,8 +163,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const onRaisePresetPress = (index: number) => {
       let value
       const { preFlopLabels, postFlopLabels } = store.PokerTables.pokerTableSettings
-      if (gameState.state?.flopState === 'preFlop') {
-        value = validateRaiseValue(preFlopLabels[index] * gameState.state?.gameBigBlind)
+      if (callAmount) {
+        value = validateRaiseValue(preFlopLabels[index] * callAmount)
       } else {
         value = validateRaiseValue((postFlopLabels[index] / 100) * gameState.state?.gameTotalPotAmount)
       }
@@ -218,7 +232,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                     inputContainerStyle={styles.InputUnderline}
                     containerStyle={styles.InputContainer}
                     value={`${raiseValue >= values.max && values.max >= Math.floor(userBalance)
-                      ? 'All In'
+                      ? getStatusText()
                       : store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind)}`}
                     inputStyle={styles.InputText}
                     onChangeText={onChangeText}
@@ -237,7 +251,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       step={step.current}
                       handleSize={25}
                       barWidth={6}
-                      snapping={true}
+                      snapping={false}
                       value={getRaiseSliderValue()}
                       containerStyle={styles.Slider}
                       onValueChange={onSliderValueChange}

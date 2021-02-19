@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     transform: [{ translateY: 0 }]
-  },
+  } as ViewStyle,
 
   ModalBackground: {
     position: 'absolute',
@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
     left: 0,
     height: '100%',
     width: '100%',
-  },
+  } as ViewStyle,
 
   CloseButtonContainer: {
     backgroundColor: colors.palette.grey9D,
@@ -49,4 +49,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.black24,
     fontFamily: fonts.medium,
   } as TextStyle,
+
+  LoaderContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.black2F,
+    width: Device.screenWidth * 0.8,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
 })

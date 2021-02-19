@@ -46,7 +46,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.black00,
     alignSelf: 'center',
     marginTop: 3,
-    textAlign: 'center'
+    textAlign: 'center',
+    paddingHorizontal: 10
   },
   OTPTextContainer: {
     marginTop: 19,
@@ -110,7 +111,7 @@ export const styles = StyleSheet.create({
     left: 0,
     bottom: 0,
     right: 0,
-    top: '51%',
+    top: 0,
     width: '100%',
     height: 32,
     color: colors.palette.green00,
@@ -183,6 +184,15 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderBottomColor: colors.palette.greyBF,
     borderBottomWidth: 1,
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  BoxView: {
+    height: 32,
+    width: 36,
+    backgroundColor: colors.palette.white,
+    borderColor: colors.palette.greyBF,
+    borderWidth: 1,
     justifyContent: 'center',
   } as ViewStyle,
 

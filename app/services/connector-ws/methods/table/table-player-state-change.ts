@@ -21,7 +21,7 @@ function processPlayerStateChange(this: TableConnector, response: any) {
 
     // Animation events
     this.fireAnimationEvent('table-player-image-status', result)
-    this.fireAnimationEvent('table-player-badge-status', result)
+    // this.fireAnimationEvent('table-player-badge-status', result)
 
   } else {
     if (this.parseInt(source.status) === 3) {

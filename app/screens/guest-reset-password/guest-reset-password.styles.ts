@@ -2,99 +2,154 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  BlueText: {
-    fontSize: 14,
-    fontFamily: fonts.regular,
-    color: colors.palette.blue01,
-    paddingLeft: 2,
+
+  KeyboardView: {
+    flex: 1
+  } as ViewStyle,
+
+  ContentContainer: {
+    flexGrow: 1
+  } as ViewStyle,
+
+  Form: {
+    paddingHorizontal: 10,
+    paddingTop: 20,
+    marginHorizontal: 20,
+    marginTop: 24
+  } as ViewStyle,
+
+  PasswordStrength: {
+    fontSize: 10,
+    color: colors.palette.redFF,
+    marginLeft: 10
   } as TextStyle,
 
-  BottomContactContainer: {
+  MT16: {
+    marginTop: 16,
+  } as ViewStyle,
+
+  PasswordStrengthMeter: {
+    marginTop: 16,
+    paddingHorizontal: 10,
+    marginBottom: 5,
+    display: 'flex',
     flex: 1,
-    justifyContent: 'flex-end',
-  } as ViewStyle,
-
-  BottomContactView: {
-    position: 'absolute',
-    right: 7,
-    left: 8,
-    height: 69,
-    backgroundColor: colors.palette.white,
-    borderRadius: 4,
-    borderColor: colors.palette.greyEC,
-    borderWidth: 1,
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingRight: 8,
+    alignItems: 'center'
   } as ViewStyle,
 
-  EmailText: {
-    lineHeight: 19,
-    fontSize: 16,
-    color: colors.palette.black3C,
-    fontFamily: fonts.medium,
-    alignSelf: 'center',
-    marginTop: 7,
-  } as TextStyle,
-
-  GreyText: {
-    fontSize: 14,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey8B,
-  } as TextStyle,
-
-  GreyTextFirst: {
-    fontSize: 14,
-    color: colors.palette.grey8B,
-    marginTop: 38,
-    alignSelf: 'center',
-  } as TextStyle,
-
-  GreyTextSecond: {
-    marginLeft: 14,
-    fontSize: 14,
-    color: colors.palette.grey8B,
-  } as TextStyle,
-
-  MailIcon: {
-    marginLeft: 16,
+  PasswordStrengthProgress: {
+    display: 'flex',
+    flex: 8,
+    height: 2,
   },
 
-  ResendBlueText: {
-    lineHeight: 17,
-    fontSize: 14,
-    fontFamily: fonts.regular,
-    color: colors.palette.blue01,
-    alignSelf: 'center',
-    marginTop: 7,
+  PasswordStrengthStatus: {
+    display: 'flex',
+    fontSize: 10,
+    color: colors.palette.redD5,
+    textTransform: 'capitalize',
+    flex: 2,
   } as TextStyle,
 
-  ResendLinkText: {
+  ContainerPasswordStrengh: {
+    flexDirection: 'row',
+    marginHorizontal: 10,
+    marginTop: 10,
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  ContentPasswordHeader: {
+    alignSelf: 'center',
+    fontSize: 18,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  ContentPasswordSymbol: {
+    alignSelf: 'center',
+    fontSize: 10,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  ChangeButtonContainer: {
+    marginVertical: 18,
+    paddingLeft: 10,
+    paddingRight: 6
+  } as ViewStyle,
+
+  ChangeButton: {
+    paddingTop: 9,
+    paddingBottom: 8,
+    backgroundColor: colors.palette.blue04,
+    borderRadius: 5
+  } as ViewStyle,
+
+  ButtonRadius: {
+    borderRadius: 5
+  } as ViewStyle,
+
+  ChangeButtonText: {
+    fontSize: 16,
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+    lineHeight: 23
+  } as TextStyle,
+
+  PasswordFailureText: {
+    fontSize: 12,
+    color: colors.palette.grey9E,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+    lineHeight: 17,
+    marginTop: 25,
+    marginHorizontal: 19
+  } as TextStyle,
+
+  MiddleContainer: {
+    marginTop: 21,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  EnterText: {
+    color: colors.palette.grey9B,
+    fontSize: 12,
     lineHeight: 14,
+    marginBottom: 15,
+    paddingLeft: 12,
+    display: 'none'
+  } as TextStyle,
+
+  OtpContainer: {
+    marginTop: 16,
+  },
+
+  labelStyle: {
+    alignSelf: 'flex-start',
+    paddingLeft: 15,
+  },
+
+  NoOtpText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey9B,
-    alignSelf: 'center',
-    marginTop: 29,
+    color: colors.palette.grey8B,
   } as TextStyle,
 
-  ResendMailIcon: {
-    marginTop: 40,
-    alignSelf: 'center',
-  },
+  TimerText: {
+    color: colors.palette.redC2,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+  } as TextStyle,
 
-  ResendMailTouchable: {
-    width: 86,
-    alignSelf: 'center',
-  } as ViewStyle,
-
-  Container: {
-    flex: 1,
-    backgroundColor: colors.palette.greyF5,
-  } as ViewStyle,
-
-  ContactUsContainer: {
+  TimerView: {
+    width: 70,
     flexDirection: 'row',
-    marginLeft: 14,
   } as ViewStyle,
+
+  ResendOtpText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.blue01,
+  } as TextStyle,
 })

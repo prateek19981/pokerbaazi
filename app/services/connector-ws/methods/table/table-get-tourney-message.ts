@@ -34,14 +34,14 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
   } else if (messageId === 308) {
 
-    const rank = this.parseInt(this.parseString(source.message).replace(/[^0-9]/g, ''))
+    const rank = source.rank
 
-    if (rank && (rank === 1 || rank === 2 || rank === 3)) {
+    if (rank && [1, 2, 3].includes(rank)) {
       const winnerDetails: any = { }
 
       winnerDetails.gameTourneyWinnerDetails = {
         rank,
-        amount: 1000, // FIXME: Add required param here once its added at BE.
+        amount: rank.prize, // FIXME: Add required param here once its added at BE.
         isBounty: false
       }
 

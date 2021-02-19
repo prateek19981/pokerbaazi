@@ -30,6 +30,18 @@ index b9d757e..82191aa 100644
      this.stopAnimation();
      super.__detach();
    }
+diff --git a/node_modules/react-native/scripts/react-native-xcode.sh b/node_modules/react-native/scripts/react-native-xcode.sh
+index 9b059a6..8dcae5c 100755
+--- a/node_modules/react-native/scripts/react-native-xcode.sh
++++ b/node_modules/react-native/scripts/react-native-xcode.sh
+@@ -187,6 +187,7 @@ else
+   if [[ $EMIT_SOURCEMAP == true ]]; then
+     EXTRA_COMPILER_ARGS="$EXTRA_COMPILER_ARGS -output-source-map"
+   fi
++  EXTRA_COMPILER_ARGS="$EXTRA_COMPILER_ARGS -Wundefined-variable"
+   "$HERMES_CLI_PATH" -emit-binary $EXTRA_COMPILER_ARGS -out "$DEST/main.jsbundle" "$BUNDLE_FILE"
+   if [[ $EMIT_SOURCEMAP == true ]]; then
+     HBC_SOURCEMAP_FILE="$BUNDLE_FILE.map"
 diff --git a/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec b/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec
 index cacafb8..80f3b37 100644
 --- a/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec

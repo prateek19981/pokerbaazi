@@ -32,16 +32,15 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
 
   const {
     personalInformation,
-    getProfileDetails,
-    otpError
+    getProfileDetails
   } = rootStore.UserStore
 
   const {
-    requestOtp
+    requestOtp, toggleOTPDialog, isOTPDialogOpen
   } = rootStore.WithDrawStore
 
   const {
-    getTwoStepVerificationStatus, updateTwoStepVerificationStatus, twoStepStatus
+    getTwoStepVerificationStatus, updateTwoStepVerificationStatus, twoStepStatus, otpError
   } = rootStore.TwoStepStatusStore
 
   const [isDialogOpen, setIsDialogOpen] = useState(false)
@@ -56,37 +55,47 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   useToaster(ScreenID, rootStore.TwoStepStatusStore)
   useToaster(ScreenID, rootStore.WithDrawStore)
 
-  const toggleSwitch = async (value) => {
-    setIsLoading(true)
-    await requestOtp(ScreenID)
-    setIsLoading(false)
-    setIsDialogOpen(true)
-  }
+  useEffect(() => {
+    if (isOTPDialogOpen[ScreenID]) {
+      setIsDialogOpen(isOTPDialogOpen[ScreenID])
+    }
+  }, [isOTPDialogOpen[ScreenID]])
 
   useEffect(() => {
     (async () => {
       setIsLoadingTwoStepStatus(true)
-      getProfileDetails(ScreenID, ['personal_info'])
+      await getProfileDetails(ScreenID, ['personal_info'])
       await getTwoStepVerificationStatus(ScreenID)
       setIsLoadingTwoStepStatus(false)
     })()
   }, [])
 
-  const onOtpSubmitHandler = async (otp) => {
-    // API Call
+  const onToggleSwitchHandler = async (value) => {
     setIsLoading(true)
+    await requestOtp(ScreenID)
+    setIsLoading(false)
+  }
 
+  const onOtpSubmitHandler = async (otp) => {
+    setIsLoading(true)
     const payload = {
       'otp': otp,
       'status': twoStepStatus !== 2
     }
-    otp && await updateTwoStepVerificationStatus(ScreenID, payload)
-    setIsDialogOpen(false)
+    otp && await updateTwoStepVerificationStatus(ScreenID, payload, () => {
+      toggleOTPDialog(ScreenID, false)
+      setIsDialogOpen(false)
+    })
     setIsLoading(false)
   }
 
-  const onResendHandler = async () => {
-    await requestOtp(ScreenID)
+  const onResendHandler = () => {
+    requestOtp(ScreenID)
+  }
+
+  const onCloseHandler = () => {
+    toggleOTPDialog(ScreenID, false)
+    setIsDialogOpen(false)
   }
 
   return (
@@ -111,7 +120,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
               <TwoFAIcon />
               <Text style={styles.TextPassword}>Two Factor Authentication</Text>
             </View>
-            <Switch onValueChange={toggleSwitch} value={twoStepStatus === 2} />
+            <Switch onValueChange={onToggleSwitchHandler} value={twoStepStatus === 2} />
           </CardView>
         </View>)}
       <OtpModal
@@ -120,7 +129,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
         email={personalInformation.email}
         onOTPSubmit={onOtpSubmitHandler}
         onResend={onResendHandler}
-        onClose={() => setIsDialogOpen(false)}
+        onClose={onCloseHandler}
         isIncorrectOtp={otpError}
       />
     </View>

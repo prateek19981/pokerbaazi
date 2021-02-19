@@ -40,9 +40,11 @@ import {
   GuestRegisterMoreDetails,
   GuestRegisterInvite,
   GuestResetPassword,
+  GuestResetPasswordSuccess,
   GuestSplash,
   GuestVerifyMobile,
   GuestWelcome,
+  GuestForgotPassword,
   HomeCashGames,
   HomeCashGamesFilterModal,
   HomeCashGamesItemModal,
@@ -50,7 +52,6 @@ import {
   HomeOpenFace,
   HomeTourneyBlindsModal,
   HomeTourneyDetails,
-  HomeTourneyDetailsModal,
   HomeTourneyFilterModal,
   HomeTourney,
   HomePracticeGames,
@@ -176,7 +177,6 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name="HomeTourneyDetailsModal" component={HomeTourneyDetailsModal} options={styles.fadeModalConfig} />
         <LobbyStack.Screen name="HomeCashGames" component={HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeTourney" component={HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails} options={styles.mainScreenConfig}/>
@@ -258,9 +258,11 @@ const GuestStackNavigator = observer((props) => {
       <GuestStack.Screen name="GuestRegisterMoreDetails" component={GuestRegisterMoreDetails} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestRegisterInvite" component={GuestRegisterInvite} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestResetPassword" component={GuestResetPassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestResetPasswordSuccess" component={GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestSplash" component={GuestSplash} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestForgotPassword" component={GuestForgotPassword} options={styles.mainScreenConfig}/>
     </GuestStack.Navigator>
   )
 })

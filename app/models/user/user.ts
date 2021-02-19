@@ -194,7 +194,7 @@ const UserStore = types
     }
 
     /** account-api-invokes call for withdraw money */
-    const postKycVerifyEmailOtp = flow(function* (screenId: string, otp: number) {
+    const postKycVerifyEmailOtp = flow(function* (screenId: string, otp: number, callback: Function) {
       const payload = {
         'otp': otp,
       }
@@ -202,6 +202,7 @@ const UserStore = types
       try {
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const result = yield Api.postKycVerifyEmailOtp(payload)
+        callback && callback()
         yield getProfileDetails(screenId, ['personal_info'])
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         const { msg } = result
@@ -211,6 +212,7 @@ const UserStore = types
         if (err.code === 422006) {
           setOtpError(true)
         } else {
+          callback && callback()
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,

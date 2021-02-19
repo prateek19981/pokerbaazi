@@ -51,68 +51,37 @@ const useRequestAnimationFrames = () => {
   }
 }
 
-const labels = [{
-  title: 'Call',
-  value: 'call',
-}, {
-  title: 'Fold',
-  value: 'fold',
-}, {
-  title: 'Raise',
-  value: 'raise',
-}, {
-  title: 'Check',
-  value: 'check',
-}, {
-  title: 'All in',
-  value: 'allin',
-}, {
-  title: 'Straddle',
-  value: 'straddle',
-}, {
-  title: 'Waiting for Blinds',
-  value: 'waitingForBlinds',
-  black: true
-}, {
-  title: 'Extra Timer',
-  value: 'extraTime',
-  black: true
-}, {
-  title: 'Disconnect Time',
-  value: 'disconnectedTime',
-  black: true
-}, {
-  title: 'Waiting For Rebuy',
-  value: 'waitingForRebuy',
-  black: true
-}, {
-  title: 'Muck',
-  value: 'muck',
-  black: true
-}, {
-  title: 'SB',
-  value: 'SB',
-}, {
-  title: 'BB',
-  value: 'BB',
-}]
+const actions = [
+  { value: 'call', title: 'Call', black: false },
+  // { value: 'none', title: '', black: false },
+  { value: 'fold', title: 'Fold', black: false },
+  { value: 'raise', title: 'Raise', black: false },
+  { value: 'check', title: 'Check', black: false },
+  { value: 'allin', title: 'All in', black: false },
+  { value: 'straddle', title: 'Straddle', black: false },
+  { value: 'muck', title: 'Muck', black: true },
+  { value: 'sb', title: 'SB', black: false },
+  { value: 'bb', title: 'BB', black: false },
+  { value: 'waitingForBlinds', title: 'Waiting for Blinds', black: true },
+  { value: 'waitingForRebuy', title: 'Waiting For Rebuy', black: true }
+]
 
-const or = (...args) => args.reduce((prev, c) => (prev ? Animated.add(prev, c) : c), null).interpolate({
-  inputRange: [0, 1],
-  outputRange: [0, 1],
-  extrapolate: 'clamp',
-})
+const otherActions = [
+  { value: 'extraTime', title: 'Extra Time', black: true },
+  { value: 'disconnectedTime', title: 'Disconnect Time', black: true }
+]
+
+const labels = [
+  { value: 'action', }, { value: 'otherAction' }
+]
+
+const fadedActions = ['sitOut', 'waitingForBlinds', 'fold']
+
 const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null).interpolate({
   inputRange: [0, 1],
   outputRange: [0, 1],
   extrapolate: 'clamp',
-})
-const invert = animatedValue =>
-  animatedValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [1, 0],
-    extrapolate: 'clamp',
-  })
+}) // FIXME: Do we need these interpolation
 
 const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   const {
@@ -123,39 +92,46 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     visible,
     visibleAll,
     visibleAction,
+    blockOpacity,
+    statusName,
     nameRef,
     balanceRef,
+    actionRef,
+    otherActionRef,
     containerRef,
     noteIndicatorRef
   } = props
 
   const anim = useMemo(() => {
-    const isVisible = and(visibleAll, visible, invert(status.reserved))
-    const isVisibleAction = and(isVisible, visibleAction)
+    const isVisible = and(visibleAll, visible)
+    // const isVisibleAction = and(isVisible, visibleAction)
 
     const transform: any = [
       { translateX: point.x },
       { translateY: point.y },
     ]
     const container = {
-      transform: transform.concat([{ scale: isVisible }])
+      transform: transform.concat([{ scale: isVisible }]),
+      opacity: blockOpacity
     }
     const touchable = {
-      opacity: isVisible,
+      opacity: Animated.multiply(blockOpacity, isVisible),
       transform
     }
+
     return {
       isVisible,
-      isVisibleAction,
+      // isVisibleAction,
       touchable,
       transform,
       container,
       badge: {
-        opacity: and(isVisible, or(status.sitOut, status.waitingForBlinds, status.fold)).interpolate({
+        opacity:
+        Animated.multiply(blockOpacity, and(isVisible, statusName.value).interpolate({
           inputRange: [0, 1],
           outputRange: [1, 0.5],
           extrapolate: 'clamp',
-        })
+        }))
       },
     }
   }, [point.x, point.y, visibleAll, visible])
@@ -163,29 +139,32 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
   const onPressHandler = useCallback(() => {
     onPress && onPress(seatId)
   }, [onPress, seatId])
-  const labelsComponents = useMemo(() => labels.map(({ title, value, black }) => {
-    const animatedValue = and(black ? anim.isVisible : anim.isVisibleAction, status[value])
-      .interpolate({ // FIXME: Check without interpolation
-        inputRange: [0, 1],
-        outputRange: [0, 1],
-      })
+
+  const labelsComponents = useMemo(() => labels.map(({ value }) => {
+    const userStatus = status[value]
+    // const animatedValue = and(black ? anim.isVisible : anim.isVisibleAction, userStatus.value)
+    const animatedValue = and(anim.isVisible, userStatus.value)
     return (
       <Animated.View
         key={value}
-        style={[
-          black ? styles.BadgeBlack : styles.LastTurnBadge,
-          !black && getBadgeStyle(value),
-          {
-            opacity: animatedValue,
-            transform: anim.transform.concat([{ scale: animatedValue }])
-          }
-        ]}
+        ref={userStatus.viewRef}
+        style={{
+          opacity: Animated.multiply(blockOpacity, animatedValue),
+          transform: anim.transform.concat([{ scale: animatedValue }]),
+        }}
       >
-        <Text style={black ? styles.BadgeBlackText : styles.LastTurnBadgeText}>{title}</Text>
+        <TextInput
+          ref={userStatus.inputRef}
+          style={styles.BadgeBlackText}
+          underlineColorAndroid={null}
+          textAlignVertical={'center'}
+          editable={false}
+        />
       </Animated.View>
     )
 
   }), [anim.transform, status])
+
   return (
     <>
       <Animated.View style={[styles.Container, anim.container]}/>
@@ -202,8 +181,6 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
         </View>
         <TextInput ref={nameRef} numberOfLines={1} style={styles.BadgeTitle} editable={false} underlineColorAndroid={null}/>
         <CustomImage
-          // Following leads to a crash on iOS - commenting out!
-          // defaultSource={Device.isIOS ? divider : null}
           source={divider}
           style={styles.Divider}
         />
@@ -234,34 +211,27 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     onShowAnimationEnd,
   } = props
   const animationRequests = useRequestAnimationFrames()
-  const visibleAll = useRef(new Animated.Value(0)).current
+  const visibleAll = useRef(new Animated.Value(0)).current // Responsible for hiding the whole badge (including username/balance/notes/action)
   const visibleAction = useRef(new Animated.Value(0)).current
-  const cleanAnimated = useRef(null)
+  const cleanAnimated = useRef(null) // Keeps reference of the animation running to clean badge
 
   const metadata = useMemo(() => points.playerBadges.map(point => {
-    const visible = new Animated.Value(0)
-    const statusAnimated = null
+    const visible = new Animated.Value(0) // Whether badge is visible or not
+    const statusAnimated = null // Keeps reference of the animation running to show or hide badge
+
     const status = {
-      sitOut: new Animated.Value(0),
-      call: new Animated.Value(0),
-      fold: new Animated.Value(0),
-      raise: new Animated.Value(0),
-      allin: new Animated.Value(0),
-      check: new Animated.Value(0),
-      SB: new Animated.Value(0),
-      BB: new Animated.Value(0),
-      extraTime: new Animated.Value(0),
-      disconnectedTime: new Animated.Value(0),
-      waitingForBlinds: new Animated.Value(0),
-      reserved: new Animated.Value(0),
-      waitingForRebuy: new Animated.Value(0),
-      muck: new Animated.Value(0),
-      straddle: new Animated.Value(0),
+      action: { value: new Animated.Value(0), viewRef: { current: null }, inputRef: { current: null } },
+      otherAction: { value: new Animated.Value(0), viewRef: { current: null }, inputRef: { current: null } },
     }
-    const nameRef = { current: null }
-    const balanceRef = { current: null }
-    const containerRef = { current: null }
-    const noteIndicatorRef = { current: null }
+
+    // This will track the current action/status of user, the value param here will decide whether the badge will fade or not
+    const statusName = { label: 'none', type: 'action', value: new Animated.Value(0) }
+
+    const nameRef = { current: null } // User name in badge
+    const balanceRef = { current: null } // User's balance in badge
+    const containerRef = { current: null } // Badge container
+    const noteIndicatorRef = { current: null } // User badge notes indicator
+
     const setBorderColor = (name?: string, userNotes = []) => {
       const colorRegex = /^#([0-9A-F]{3}){1,2}$/i
       const userNote = userNotes.find(user => user.username === name)
@@ -300,27 +270,42 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       balanceRef.current && balanceRef.current.setNativeProps({ text: `${balance || '0'}` })
     }
 
-    return { statusAnimated, point, visible, statusName: 'none', status, nameRef, balanceRef, containerRef, setName, setBalance, setBorderColor, noteIndicatorRef }
+    const setStatus = (userStatus: string, value: string) => {
+      if (!status[userStatus]) return
+
+      const isBlack = [...otherActions, ...actions].find(val => val.value === value)?.black // Finding badges with black background
+      const viewStyle = isBlack ? styles.BadgeBlack : { ...styles.LastTurnBadge, ...getBadgeStyle(value) }
+      const inputStyle = isBlack ? styles.BadgeBlackText : styles.LastTurnBadgeText
+      const statusValue = [...otherActions, ...actions].find(val => val.value === value)?.title || ''
+
+      if (status[userStatus] && statusValue) {
+        status[userStatus].viewRef.current && status[userStatus].viewRef.current.setNativeProps({ style: viewStyle })
+        status[userStatus].inputRef.current && status[userStatus].inputRef.current.setNativeProps({ style: inputStyle })
+        status[userStatus].inputRef.current && status[userStatus].inputRef.current.setNativeProps({ text: `${statusValue}` })
+      }
+
+    }
+
+    return { statusAnimated, point, visible, statusName, status, nameRef, balanceRef, containerRef, setStatus, setName, setBalance, setBorderColor, noteIndicatorRef }
   }), [points])
 
-  const turns = ['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'SB', 'BB']
-  const status = (time = 0, seatId, statusName, previous = true) => {
+  const turns = ['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb']
+  const status = (time = 0, seatId: number, statusName: string, previous = true) => {
     visibleAction.setValue(1)
 
-    // previous && turns.includes(statusName) && metadata.forEach((meta, id) => {
-    //   if (['call', 'raise', 'check', 'straddle'].includes(meta.statusName)) {
-    //     status(time, id, 'none', false)
-    //   }
-    // })
+    const userStatus = actions.find(val => val.value === statusName) ? 'action' : 'otherAction'
 
     const meta = metadata[seatId]
-    if (!meta || meta.statusName === statusName) {
+    if (!meta || meta.statusName.label === statusName) {
       return
     }
 
-    const current = meta.status[statusName]
-    const prev = meta.status[meta.statusName]
+    if (turns.includes(statusName)) {
+      meta.status['otherAction'].value.setValue(0) // Removing extra time and disconnected badge when we recieve any turn badge
+    }
 
+    const current = meta.status[userStatus].value
+    // const prev = meta.status[meta.statusName.type].value
     if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
       onStatusAnimationStart && onStatusAnimationStart()
       animationRequests.create('status', () => {
@@ -330,60 +315,68 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         if (cleanAnimated.current) {
           cleanAnimated.current.stop()
         }
-        meta.statusName = statusName
+        meta.statusName.label = statusName
+        meta.statusName.type = userStatus
+        meta.statusName.value.setValue(fadedActions.includes(statusName) ? 1 : 0) // Condition to whether fade the badge or not
         if (time > 0) {
           current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
-          prev && prev.setValue(1 - (time / duration.PLAYER_BADGE_SHOW))
+          // prev && prev.setValue(1 - (time / duration.PLAYER_BADGE_SHOW))
         }
 
-        const toggle = [
-          current && Animated.timing(current, {
-            toValue: 1,
-            duration: duration.PLAYER_BADGE_HIDE - time,
-            easing: Easing.linear,
-            useNativeDriver: true
-          }),
-          prev && Animated.timing(prev, {
-            toValue: 0,
-            duration: duration.PLAYER_BADGE_SHOW - time,
-            useNativeDriver: true,
-            easing: Easing.linear
-          }),
-        ]
-
-        meta.statusAnimated = Animated.parallel(toggle)
-        meta.statusAnimated.start(() => {
+        meta.statusAnimated = Animated.timing(current, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
+          toValue: 0,
+          duration: (duration.PLAYER_BADGE_HIDE - time) / 2,
+          easing: Easing.linear,
+          useNativeDriver: true
+        }).start(({ finished }) => {
+          if (finished) {
+            meta.setStatus(userStatus, statusName)
+          }
           meta.statusAnimated = null
           animationRequests.clear('status')
           onStatusAnimationEnd && onStatusAnimationEnd()
+
+          Animated.timing(current, {
+            toValue: 1,
+            duration: (duration.PLAYER_BADGE_SHOW - time) / 2,
+            easing: Easing.linear,
+            useNativeDriver: true
+          }).start()
         })
+
       })
     } else {
+      meta.setStatus(userStatus, statusName)
       current && current.setValue(1)
-      prev && prev.setValue(0)
-      meta.statusName = statusName
+      // prev && prev.setValue(0)
+      meta.statusName.label = statusName
+      meta.statusName.type = userStatus
+      meta.statusName.value.setValue(fadedActions.includes(statusName) ? 1 : 0)
     }
   }
 
   const cleanStatus = (roundResp) => {
     for (let i = 0; i < metadata.length; i++) {
-      if (roundResp && (metadata[i].statusName === 'fold' || metadata[i].statusName === 'allin')) {
+      if (roundResp && (metadata[i].statusName.label === 'fold' || metadata[i].statusName.label === 'allin')) {
         continue
       }
-      turns.forEach(value => {
-        const status = metadata[i].status[value]
-        status && status.setValue(0)
-      })
 
-      if (turns.includes(metadata[i].statusName)) {
-        metadata[i].statusName = 'none'
+      const otherstatus = metadata[i].status['otherAction']
+      otherstatus && otherstatus.value.setValue(0)
+
+      if (turns.includes(metadata[i].statusName.label)) {
+        const status = metadata[i].status['action']
+        status && status.value.setValue(0)
+
+        metadata[i].statusName.label = 'none'
+        metadata[i].statusName.type = 'action'
+        metadata[i].statusName.value.setValue(0)
       }
 
     }
   }
 
   const clean = (time = 0, roundResp = false) => {
-
     if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {
       animationRequests.create('hide', () => {
         const start = 1 - (time / duration.PLAYER_BADGE_CLEAN)
@@ -406,7 +399,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const hide = (time = 0, seatId) => {
+  const hide = (time = 0, seatId: number) => {
     const meta = metadata[seatId]
     if (meta) {
       const update = () => {
@@ -538,16 +531,19 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
             visible={meta.visible}
             visibleAll={visibleAll}
             visibleAction={visibleAction}
+            statusName={meta.statusName}
             nameRef={meta.nameRef}
             balanceRef={meta.balanceRef}
             point={meta.point}
             onPress={onPress}
             containerRef={meta.containerRef}
             noteIndicatorRef={meta.noteIndicatorRef}
+            blockOpacity={points.seatOpacity}
           />
         )
       })}
     </>
   )
 
-}), () => true)
+}), () => true
+)

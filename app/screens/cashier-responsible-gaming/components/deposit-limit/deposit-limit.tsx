@@ -179,6 +179,14 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     }
   }
 
+  const onNavigation = () => {
+    if (kycRemainingStep === 4) {
+      navigation.navigate('CashierVerifyAccount')
+    } else {
+      navigation.navigate('DrawerKyc')
+    }
+  }
+
   const showKycPendingModal = () => {
     showDialog(
       ScreenID,
@@ -189,7 +197,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       [
         {
           actionText: 'PROCEED',
-          action: () => { navigation.navigate('CashierVerifyAccount') },
+          action: onNavigation,
         },
         {
           actionText: 'CANCEL',

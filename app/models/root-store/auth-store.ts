@@ -47,6 +47,7 @@ const authSessionActions = (self) => ({
 
   init: flow(function* () {
     yield initFirebase(config)
+    ApiService.init() // Initialize ApiService
   }),
 
   login: flow(function* () {

@@ -101,7 +101,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
         Animated.multiply(notCurrentUser,
           numberOfCards >= 4
             ? position.x.interpolate({
-              inputRange: [-10, 0, 35],
+              inputRange: [-1, 0, 1],
               outputRange: [2 * margins, 0, center + (numberOfCards === 4 ? 10 * Device.tableScale : margins)],
               extrapolate: 'clamp',
             })
@@ -117,11 +117,11 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       Animated.subtract(
         Animated.multiply(notCurrentUser, numberOfCards >= 4
           ? position.x.interpolate({
-            inputRange: [-10, 0, 35],
+            inputRange: [-1, 0, 1],
             outputRange: [-marginOffset, -3.38 * marginOffset - 2 * percentageWidth - percentageCenterOffset, marginOffset + percentageCenterOffset / 2],
             extrapolate: 'clamp',
           }) : position.x.interpolate({
-            inputRange: [-10, 0, 35],
+            inputRange: [-1, 0, 0],
             outputRange: [-marginOffset, -3.6 * marginOffset - 2 * percentageWidth + centerOffset, marginOffset + percentageCenterOffset],
             extrapolate: 'clamp',
           })

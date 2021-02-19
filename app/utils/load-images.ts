@@ -98,7 +98,7 @@ export const images = {
   'image_checkbox_icon': getSource(require('../screens/poker-modal-buy-in/assets/checkbox-icon.png')),
   'image_chips': getSource(require('../screens/poker-modal-buy-in/assets/chips.png')),
   // image_thumb-slilder-gameplay': getSource(require('../screens/poker-modal-buy-in/assets/thumb-slilder-gameplay'.png )),
-  'image_stats': getSource(require('../screens/poker-modal-game-table-stats/assets/stats.png')),
+  'image_stats': getSource(require('../screens/poker-modal-stats/assets/stats.png')),
   'image_checkbox': getSource(require('../screens/poker-modal-menu/assets/checkbox.png')),
   'image_user_level': getSource(require('../screens/poker-modal-menu/assets/user-level.png')),
   'image_color_tick_game_table': getSource(require('../screens/poker-modal-player-details/assets/color-tick-game-table.png')),

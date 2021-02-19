@@ -57,7 +57,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
       // Set player seat rotation.
       const shiftSeatId = ((gameState.state?.userSeatId || gameState.state?.userSeatId === 0) && gameState.state?.userSeatId > -1) ? gameState.state?.userSeatId : 0
-      points.shiftSeats(shiftSeatId, 0, 0)
+      points.shiftSeats(shiftSeatId, 0)
 
       // Formatting users balances
       const seats = params.userSeats.map(user => {
@@ -292,7 +292,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-deal-cards-open-cards') {
       if (flipCardResp.length !== params.userCards.length) {
-        blocks.playerBadge.current.clean(time)
+        blocks.playerBadge.current && blocks.playerBadge.current.clean(time)
         flipCardResp = [...params.userCards]
         play('flipCard').then(() => {})
         blocks.dealCards.current && blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType, theme.backCardType)
@@ -313,8 +313,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-round-response') {
-      blocks.playerBadge.current.clean(time, params)
-
+      blocks.playerBadge.current && blocks.playerBadge.current.clean(time, params)
     }
 
     else if (event === 'table-open-cards-open') {
@@ -343,7 +342,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-shift-seats') {
-      points.shiftSeats(gameState.state?.userSeatId, 0, DURATION_BLOCKS.SHIFT_SEATS)
+      points.shiftSeats(gameState.state?.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
     }
 
     else if (event === 'table-player-hand-strength-show') {
@@ -400,10 +399,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       // console.log('params', JSON.stringify(params))
       modals.raiseAction.current && modals.raiseAction.current.hide()
       modals.playerAction.current && modals.playerAction.current.show(params)
-
-      if (params.raise) {
-        modals.raiseAction.current && modals.raiseAction.current.setData(params.raise)
-      }
+      modals.raiseAction.current && modals.raiseAction.current.setData(params)
     }
 
     else if (event === 'table-player-action-hide') {

@@ -59,11 +59,15 @@ class ApiService {
   /**
    *
    */
-  constructor(authToken) {
-    ApiConstants.API_CONFIG.headers.common['Authorization'] = authToken
+  constructor(authToken = '') {
+    if (authToken) ApiConstants.API_CONFIG.headers.common['Authorization'] = authToken
     this.axiosClient = axios.create({ ...ApiConstants.API_CONFIG, baseURL: config.ACCOUNT_API })
     this.unauthApiCount = {}
     this.configureInterceptors()
+  }
+
+  static init = () => {
+    ApiService.instance = new ApiService()
   }
 
   /**
