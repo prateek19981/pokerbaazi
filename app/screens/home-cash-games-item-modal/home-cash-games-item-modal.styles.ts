@@ -280,6 +280,7 @@ export const styles = StyleSheet.create({
   TableDetailsContainer: {
     justifyContent: 'space-between',
     alignItems: 'center',
+    width: '19%'
   } as ViewStyle,
 
   BottomTableDetailsContainer: {

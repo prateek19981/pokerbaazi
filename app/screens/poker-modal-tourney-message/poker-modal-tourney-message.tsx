@@ -17,7 +17,7 @@ export const PokerModalTourneyMessage = memo(
   forwardRef((props: PokerModalTourneyMessageProps, ref) => {
     const tourneyMessageModalRef = useRef(null)
     const modalContainerRef = useRef<View>(null)
-    const crossIconContainerRef = useRef<TouchableOpacity>(null)
+    // const crossIconContainerRef = useRef<TouchableOpacity>(null)
     const headerLabelRef = useRef<TextInput>(null)
     const messageRef = useRef<TextInput>(null)
     const hideTimerRef = useRef(null)
@@ -42,7 +42,7 @@ export const PokerModalTourneyMessage = memo(
       }
 
       if (data.hideMessage) {
-        crossIconContainerRef.current && crossIconContainerRef.current.setNativeProps({ display: 'flex' })
+        // crossIconContainerRef.current && crossIconContainerRef.current.setNativeProps({ display: 'flex' })
         if (!hideTimerRef.current && data.time) {
           hideTimerRef.current = setTimeout(() => {
             hide()
@@ -50,7 +50,7 @@ export const PokerModalTourneyMessage = memo(
         }
 
       } else {
-        crossIconContainerRef.current && crossIconContainerRef.current.setNativeProps({ display: 'none' })
+        // crossIconContainerRef.current && crossIconContainerRef.current.setNativeProps({ display: 'none' })
       }
 
       headerLabelRef.current && headerLabelRef.current.setNativeProps({ text: `${data.headerLabel}` })
@@ -125,9 +125,9 @@ export const PokerModalTourneyMessage = memo(
                 />
               </View>
 
-              <TouchableOpacity ref={crossIconContainerRef} style={styles.CrossIconContainer} onPress={hide}>
-                <Icon name={'header-cross'} size={16} color={colors.palette.white} />
-              </TouchableOpacity>
+              {/* <TouchableOpacity ref={crossIconContainerRef} style={styles.CrossIconContainer} onPress={hide}> */}
+              {/*  <Icon name={'header-cross'} size={16} color={colors.palette.white} /> */}
+              {/* </TouchableOpacity> */}
 
             </View>
           </View>

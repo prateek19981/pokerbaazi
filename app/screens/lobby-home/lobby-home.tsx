@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { Animated, InteractionManager, TouchableOpacity, View, Text } from 'react-native'
+import { Animated, InteractionManager, TouchableOpacity, View, Text, Alert } from 'react-native'
 import Svg, { Circle, Ellipse } from 'react-native-svg'
 import { DrawerActions, TabActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
 
@@ -93,6 +93,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
               break
             case 'freerolls':
               navigation.navigate('HomePracticeGames')
+              break
+            case 'open-face':
+              Alert.alert('Coming Soon')
               break
             default:
               break
