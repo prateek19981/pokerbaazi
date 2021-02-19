@@ -1,6 +1,7 @@
 import * as React from 'react'
 import RealWebView from 'react-native-webview'
-import { View } from 'react-native'
+import { View, LogBox } from 'react-native'
+import { useEffect } from 'react'
 
 import { StatusBar, ScreenHeader } from '../../components'
 import { colors } from '@theme'
@@ -21,6 +22,12 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     onNavigationStateChange = () => {},
     injectedJavaScript = ''
   } = route.params || {}
+
+  useEffect(() => {
+    LogBox.ignoreLogs([
+      'Non-serializable values were found in the navigation state'
+    ])
+  }, [])
 
   return uri ? (
     <View style={styles.Container}>

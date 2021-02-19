@@ -53,6 +53,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.white
   } as TextStyle,
 
+  ButtonRadius: {
+    borderRadius: 5
+  } as ViewStyle,
+
   Overlay: {
     ...StyleSheet.absoluteFillObject,
     borderColor: colors.palette.blueE7,
