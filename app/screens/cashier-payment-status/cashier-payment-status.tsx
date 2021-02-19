@@ -43,7 +43,7 @@ export const CahierPaymentStatus = observer(() => {
   }, [])
 
   const onStratPlaying = () => {
-    navigation.navigate('Cashier')
+    navigation.navigate('Home')
   }
 
   const onTryAgain = () => {
@@ -51,7 +51,7 @@ export const CahierPaymentStatus = observer(() => {
   }
 
   const onGotoLobby = () => {
-    navigation.navigate('Cashier')
+    navigation.navigate('Home')
   }
 
   return (

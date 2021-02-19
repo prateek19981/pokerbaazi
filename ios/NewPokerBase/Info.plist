@@ -45,7 +45,7 @@
 			<string>branch-uri-scheme</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>pokerbaazimobile</string>
+				<string>$(BRANCH_URI_SCHEME)</string>
 			</array>
 		</dict>
 	</array>

@@ -35,6 +35,7 @@ const emailConstraints = {
 }
 
 const ScreenID = 'VerifyAccount'
+const OTP_PAYLOAD = { 'send_to': 'email' }
 
 export interface CashierVerifyAccountScreenProps {
 }
@@ -55,7 +56,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
   } = rootStore.UserStore
 
   const {
-    requestOtp
+    requestOtp, toggleOTPDialog, isOTPDialogOpen
   } = rootStore.WithDrawStore
 
   const [email, setEmail] = useState(personalInformation.email)
@@ -88,6 +89,12 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
 
   }, [])
 
+  useEffect(() => {
+    if (isOTPDialogOpen[ScreenID]) {
+      setIsDialogOpen(isOTPDialogOpen[ScreenID])
+    }
+  }, [isOTPDialogOpen[ScreenID]])
+
   const onChangeTextHandler = (text) => {
     setEmail(text)
     setErrorMsgForEmail('')
@@ -104,9 +111,8 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
     } else {
       // API Call
       setIsLoading(true)
-      await requestOtp(ScreenID)
+      await requestOtp(ScreenID, OTP_PAYLOAD)
       setIsLoading(false)
-      setIsDialogOpen(true)
     }
   }
 
@@ -117,14 +123,20 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
   const onOtpSubmitHandler = async (otp) => {
     // API Call
     setIsLoading(true)
-    otp && await postKycVerifyEmailOtp(ScreenID, otp)
-    setIsDialogOpen(false)
+    otp && await postKycVerifyEmailOtp(ScreenID, otp, () => {
+      toggleOTPDialog(ScreenID, false)
+      setIsDialogOpen(false)
+    })
     setIsLoading(false)
   }
 
-  const onResendHandler = async () => {
-    setIsDialogOpen(true)
-    await requestOtp(ScreenID)
+  const onResendHandler = () => {
+    requestOtp(ScreenID, OTP_PAYLOAD)
+  }
+
+  const onCloseHandler = () => {
+    toggleOTPDialog(ScreenID, false)
+    setIsDialogOpen(false)
   }
 
   return (
@@ -165,6 +177,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                   onChangeText={onChangeTextHandler}
                   autoFocus
                   onSubmitEditing={() => Keyboard.dismiss()}
+                  editable={false}
                 />
               </View>
               <TouchableOpacity
@@ -197,16 +210,16 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
               onPress={onNavigationHandler}
               containerStyle={styles.ButtonRadius}
             />
-            <Text style={styles.NoteContainer}><Text style={styles.NoteText}>Note: </Text>To change your email address details, kindly contact us at support@pokerbaazi.com</Text>
           </View></>)}
+          <Text style={styles.NoteContainer}><Text style={styles.NoteText}>Note: </Text>To change your email address details, kindly contact us at support@pokerbaazi.com</Text>
         </ScrollView>
         <OtpModal
           enabled={isDialogOpen}
-          phoneNo={String(personalInformation.mobile)}
+          phoneNo={''}
           email={email}
           onOTPSubmit={onOtpSubmitHandler}
           onResend={onResendHandler}
-          onClose={() => setIsDialogOpen(false)}
+          onClose={onCloseHandler}
           isIncorrectOtp={otpError}
         /></>)}
     </View>

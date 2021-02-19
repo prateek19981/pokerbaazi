@@ -80,8 +80,8 @@ export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModa
             value={account.accountNumber} />
           <Field label={'IFSC'}
             value={account.ifscCode} />
-          <Field label={'Bank Name'}
-            value={account.bankName} />
+          { account.bankName ? <Field label={'Bank Name'}
+            value={account.bankName} /> : null}
         </ScrollView>}
     </View>
   )

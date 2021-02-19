@@ -213,7 +213,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
         <View style={styles.AlertInfoContainer}>
           <Text style={styles.OTPText}>Enter OTP</Text>
           <Text style={styles.EmailMobileText}>
-            Sent on {secureMobileNo(phoneNo)}{email && (' & ' + secureMail(email))}
+            Sent on {secureMobileNo(phoneNo)}{phoneNo && email && ' & '}{email && (secureMail(email))}
           </Text>
           <Otp isFocused={visible} onOTPFilled = {otpReceived} message={message} resetOTP={resetOTP}/>
           <View style={styles.OTPTextContainer}>

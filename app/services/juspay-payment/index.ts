@@ -59,7 +59,7 @@ export const useJsupaySdk = (store) => {
     const payload = {
       "orderId": juspayOrderInfo.orderId,
       "clientAuthToken": juspayOrderInfo.clientAuthToken,
-      "endUrls": ["https://newqaapi.alphabetabox.com/v2.0.0/user/payment/response"]
+      "endUrls": ["https://www.pokerbaazi.com/deposits-and-withdrawals"]
     }
 
     switch (selectedPaymentMethod) {

@@ -132,6 +132,14 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     await initCashierInfo()
   }, [])
 
+  const onNavigation = () => {
+    if (kycRemainingStep === 4) {
+      navigation.navigate('CashierVerifyAccount')
+    } else {
+      navigation.navigate('DrawerKyc')
+    }
+  }
+
   const onWithdraw = () => {
     if (!kycRemainingStep) {
       navigation.navigate('CashierWithdrawFunds')
@@ -144,7 +152,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
         [
           {
             actionText: 'PROCEED',
-            action: () => { navigation.navigate('CashierVerifyAccount') },
+            action: onNavigation,
           },
           {
             actionText: 'CANCEL',
@@ -231,7 +239,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                 </TouchableOpacity>
                 {!!kycRemainingStep && (
                   <TouchableOpacity
-                    onPress={() => navigation.navigate('CashierVerifyAccount')}
+                    onPress={onNavigation}
                     activeOpacity={BUTTON_ACTIVE_OPACITY}
                     style={styles.VerifyButton}
                   >

@@ -304,7 +304,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 </View>
               </CardView>
               {withdrawalCardView()}
-              {accountCardView()}
               {tdsCardView()}
               {balanceMechanicsCardView()}
             </View>

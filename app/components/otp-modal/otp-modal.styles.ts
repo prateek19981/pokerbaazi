@@ -46,7 +46,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.black00,
     alignSelf: 'center',
     marginTop: 3,
-    textAlign: 'center'
+    textAlign: 'center',
+    paddingHorizontal: 10
   },
   OTPTextContainer: {
     marginTop: 19,
