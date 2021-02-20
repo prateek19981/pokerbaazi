@@ -11,7 +11,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ContentContainer: {
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    flexDirection: 'column',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ContentWrapper: {
     height: '50%',
+    width: '100%',
     justifyContent: 'space-between'
   } as ViewStyle,
 

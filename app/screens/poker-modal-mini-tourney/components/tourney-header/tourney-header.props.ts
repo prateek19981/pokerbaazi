@@ -20,6 +20,7 @@ export interface GameTableTournamentHeaderProps {
   addOnCount: number,
   paidPlayers: number,
   rank: string,
+  isTournyOnBreak: boolean
 }
   isAddOnAvailable: boolean,
   gameLevel: number

@@ -15,6 +15,7 @@ export const HomeTourneyListModel = types
     filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues),
     isLoading: false,
     isTimeout: false,
+    listCleared: false
   })
   .views(self => ({
     get filteredList() {
@@ -52,6 +53,7 @@ export const HomeTourneyListModel = types
     },
 
     clearList: () => {
+      self.listCleared = true
       self.list.clear()
     },
 
@@ -62,6 +64,7 @@ export const HomeTourneyListModel = types
       const data = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
       self.isLoading = false
       self.isTimeout = false
+      self.listCleared = false
       self.setList(data)
     }),
   }))

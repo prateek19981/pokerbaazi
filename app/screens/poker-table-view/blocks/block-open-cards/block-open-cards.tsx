@@ -385,7 +385,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     /* Api
     ------------------------------ */
     const open = useCallback(
-      (time: number|null, newCards: string[], isRITRound: boolean, roundName: string, frontDeckType: string, backDeckType: string) => {
+      (time: number|null, newCards: string[], frontDeckType: string, backDeckType: string, isRITRound: boolean, roundName: string) => {
         if (!newCards.length) {
           return null
         }
