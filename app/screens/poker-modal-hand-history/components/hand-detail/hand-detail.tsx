@@ -7,6 +7,7 @@ import { colors } from '@theme'
 import { HandSummaryProps } from '..'
 import { convertNumberToCommasKLC } from '@utils'
 import { ScrollView } from 'react-native-gesture-handler'
+import { useStores } from '@models'
 
 const getActionColorTheme = (action) => {
   switch (action) {
@@ -53,8 +54,9 @@ export interface HandDetailProps {
 }
 
 export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
+  const store = useStores()
   const [handIndex, setHandIndex] = useState(-1)
-  let { roundDetails = {}, communityCards = [] } = props.handHistoryRef.current?.[handIndex] || { }
+  let { roundDetails = {}, communityCards = [], playerDetails = [] } = props.handHistoryRef.current?.[handIndex] || { }
 
   roundDetails = Object.entries(roundDetails)
   const noRecordAvailable = useRef<Text>(null)
@@ -87,13 +89,14 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
             </View>
             {roundInfo.map((infoRow, indexRow) => {
               const { backgroundColor } = getActionColorTheme(infoRow.userAction)
+              const isSelf = infoRow.username === store.AuthDetails.userNickname
               return (
                 <View key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
                   <Text style={styles.EventText}>{infoRow.userPosition}</Text>
 
                   <View style={styles.InfoRowRightBox}>
                     <View style={styles.PlayerEventInfo} >
-                      <Text numberOfLines={1} style={styles.ItemText} >{infoRow.username}</Text>
+                      <Text numberOfLines={1} style={isSelf ? styles.ItemSelfRoundText : styles.ItemText} >{infoRow.username}</Text>
 
                       <Text style={[styles.EventText, { backgroundColor }]}>{playerActionText(infoRow.userAction)}</Text>
 
@@ -107,7 +110,44 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
           </View>
         )
       })}
-
+      <View style={styles.ItemShowdownHeader}>
+        <View style={styles.ItemHeader}>
+          <Text style={styles.ItemHeaderText} >Summary</Text>
+        </View>
+        {playerDetails.map((item, index) => {
+          const isSelf = item.username === store.AuthDetails.userNickname
+          return (
+            <View key={item.username} style={styles.ItemContainer}>
+              <View style={styles.ItemLeftBox} >
+                <View style={styles.PlayerNameContainer}>
+                  <Text style={styles.PositionText}>{item.userPosition}</Text>
+                  <Text numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</Text>
+                </View>
+                <HoleCards holeCards={item.holeCards}/>
+              </View>
+              <View style={styles.ItemRightBox}>
+                <Text style={[styles.PointText, item.winningAmount <= 0 ? styles.RedText : styles.GreenText]}>
+                  {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, true)}
+                </Text>
+                <Text style={styles.WinTypeText}>{item.winType}</Text>
+              </View>
+            </View>
+          )
+        })}
+      </View>
     </ScrollView>
   )
 }))
+
+const HoleCards = (props) => {
+  const { holeCards } = props
+  const cards = []
+  for (let i = 0; i < holeCards.length; i++) {
+    cards.push(<IconCard key={`key${i}`} card={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15, }]} />)
+  }
+  return (
+    <View style={styles.HoleCardsContainer} >
+      {cards}
+    </View>
+  )
+}

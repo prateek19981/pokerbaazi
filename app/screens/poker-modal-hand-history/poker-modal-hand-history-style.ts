@@ -93,7 +93,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 13,
     fontFamily: fonts.regular,
-    lineHeight: 19
+    lineHeight: 19,
+    textAlign: 'center',
   } as TextStyle,
 
   FooterActionContainer: {
