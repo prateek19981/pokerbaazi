@@ -42,8 +42,10 @@ export const styles = StyleSheet.create({
     paddingBottom: 11,
     paddingTop: 8,
     backgroundColor: colors.palette.black11,
-    borderTopLeftRadius: 100,
-    borderTopRightRadius: 100,
+    // borderTopLeftRadius: 100,
+    // borderTopRightRadius: 100,
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0,
   },
 
   Nodge: {
@@ -52,6 +54,7 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     height: 2,
     width: 24,
+    marginTop: 8,
   },
 
   Title: {
@@ -108,8 +111,10 @@ export const styles = StyleSheet.create({
   Container: {
     height: 333,
     backgroundColor: colors.palette.black18,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
+    // borderTopLeftRadius: 50,
+    // borderTopRightRadius: 50,
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0,
     borderWidth: 1,
     borderColor: colors.palette.black1A,
   },
@@ -117,8 +122,10 @@ export const styles = StyleSheet.create({
   ErrorMsgContainer: {
     height: 333,
     backgroundColor: colors.palette.black18,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
+    // borderTopLeftRadius: 50,
+    // borderTopRightRadius: 50,
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0,
     borderWidth: 1,
     borderColor: colors.palette.black1A,
     justifyContent: 'center',

@@ -131,8 +131,10 @@ export const styles = StyleSheet.create({
     paddingBottom: 11,
     paddingTop: 8,
     backgroundColor: colors.palette.black11,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
+    // borderTopLeftRadius: 50,
+    // borderTopRightRadius: 50,
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0,
   } as ViewStyle,
 
   Nodge: {
@@ -265,8 +267,10 @@ export const styles = StyleSheet.create({
 
   Container: {
     backgroundColor: colors.palette.black18,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
+    // borderTopLeftRadius: 50,
+    // borderTopRightRadius: 50,
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0,
     height: 500,
   } as ViewStyle,
 

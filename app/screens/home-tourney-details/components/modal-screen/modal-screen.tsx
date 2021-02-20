@@ -55,9 +55,6 @@ export const HomeTourneyDetailsModal = memo(
       await setTourneyRegistration(action, item.tourneyId, item.serverId, item.gameType, item.serverUrl)
       setLoading(false)
       modalRef.current.hide()
-      // FIXME: Remove alert after the 8 table implementation at BE
-      // Alert.alert('Information', "Unfortunately, current app doesn't support 9-player tables. If you get assigned a 9-player table, it won't be open.",
-      //   [{ text: "Ok", onPress: close }])
     }
 
     useImperativeHandle(ref, () => ({
@@ -83,7 +80,7 @@ export const HomeTourneyDetailsModal = memo(
               <Text style={styles.TitleText}>
                 {isBalance
                   ? isUserRegistered
-                    ? 'Are you sure you want to Unregister?'
+                    ? 'Are you sure you want to un-register?'
                     : 'Are you sure you want to register?'
                   : 'Insufficient balance'}
               </Text>
@@ -95,7 +92,7 @@ export const HomeTourneyDetailsModal = memo(
                     <CustomImage style={styles.TableRoundButton} source={buyInSource} />
                     <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
                   </View>
-                  <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy in</Text>
+                  <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy-in</Text>
                 </View>
 
                 <View style={styles.BalanceContainer}>
@@ -105,7 +102,7 @@ export const HomeTourneyDetailsModal = memo(
                       {convertNumberToCommasKLC(Number(balance), true, false, true)}
                     </Text>
                   </View>
-                  <Text style={[styles.StaticText, { marginRight: 11 }]}>Balance</Text>
+                  <Text style={[styles.StaticText, { marginRight: 11 }]}>My Balance</Text>
                 </View>
               </View>
               <TouchableOpacity onPress={isBalance ? register : close} disabled={isLoading} style={styles.Button}>
@@ -119,7 +116,6 @@ export const HomeTourneyDetailsModal = memo(
                 )}
               </TouchableOpacity>
             </View>
-            <SafeAreaView edges={Device.isIOS ? ['bottom'] : []} />
           </View>
         </View>
       </SwipeModal>

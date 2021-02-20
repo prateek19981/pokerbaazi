@@ -39,6 +39,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
 
   const headerHandIdTextRef = useRef(null)
   const footerRecordIndexRef = useRef(null)
+  const footerRecordHelperIndexRef = useRef(null)
   const swipeModalRef = useRef(null)
   const loaderRef = useRef<ActivityIndicator>(null)
   const mainContainerRef = useRef<View>(null)
@@ -47,7 +48,8 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   const updateNewRecord = (newIndex: number) => {
     tabsRef[activeTabIndex.current] && tabsRef[activeTabIndex.current].updateHandIndex(newIndex)
     headerHandIdTextRef.current && headerHandIdTextRef.current.setNativeProps({ text: `${handHistory[newIndex]?.handId || ''}` })
-    footerRecordIndexRef.current && footerRecordIndexRef.current.setNativeProps({ text: `${handHistory.length - newIndex} / ${handHistory.length} \n Showing last 20 hands` })
+    footerRecordIndexRef.current && footerRecordIndexRef.current.setNativeProps({ text: `${handHistory.length - newIndex} / ${handHistory.length}` })
+    footerRecordHelperIndexRef.current && footerRecordHelperIndexRef.current.setNativeProps({ text: `Showing last ${handHistory.length} hands` })
   }
 
   useEffect(() => {
@@ -173,6 +175,9 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
             <LeftArrowIcon height={30} width={30}/>
           </TouchableOpacity>
           <TextInput ref={footerRecordIndexRef} style={styles.RecordText} editable={false} underlineColorAndroid={null} multiline={true}/>
+          <View style={styles.RecordHelper}>
+            <TextInput ref={footerRecordHelperIndexRef} style={styles.RecordHelperText} editable={false} underlineColorAndroid={null} multiline={true}/>
+          </View>
           <TouchableOpacity onPress={goToNextHand} activeOpacity={0.6}>
             <RightArrowIcon height={30} width={30}/>
           </TouchableOpacity>

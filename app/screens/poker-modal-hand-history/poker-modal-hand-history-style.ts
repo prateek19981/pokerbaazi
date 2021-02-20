@@ -93,7 +93,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 13,
     fontFamily: fonts.regular,
-    lineHeight: 19,
+    lineHeight: 8,
     textAlign: 'center',
   } as TextStyle,
 
@@ -102,5 +102,24 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
+
+  RecordHelper: {
+    display: 'flex',
+    position: 'absolute',
+    width: 300,
+    top: 40,
+    left: 100,
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  RecordHelperText: {
+    color: colors.palette.grey9E,
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    lineHeight: 14,
+    textAlign: 'center',
+  } as TextStyle,
 
 })
