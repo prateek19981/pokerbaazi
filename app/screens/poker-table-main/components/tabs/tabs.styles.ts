@@ -10,7 +10,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     // paddingLeft: 0 * Device.tableScale,
-    top: 6,
+    // top: 6,
+    top: -4,
   },
   Button: {
     flex: 1,
