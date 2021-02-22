@@ -55,7 +55,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
   const centerOffset = 2 * Device.tableScale
 
   const center = (margins * numberOfCards) / 2 + margins
-  const marginOffset = (margins * numberOfCards) + 2
+  const marginOffset = (margins * numberOfCards)
   const currentUserPercentageCenterOffset = marginOffset + margins + percentageWidth - percentageCenterOffset / 2
 
   const anim = useMemo(() => {
@@ -112,21 +112,13 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
     )
 
     const percentageTranslateY = Animated.add(position.y, Animated.multiply(seat.isCurrentUser, 3))
-    const percentageTranslateX = Animated.subtract(
-      position.x,
-      Animated.subtract(
-        Animated.multiply(notCurrentUser, numberOfCards >= 4
-          ? position.x.interpolate({
-            inputRange: [-1, 0, 1],
-            outputRange: [-marginOffset, -3.38 * marginOffset - 2 * percentageWidth - percentageCenterOffset, marginOffset + percentageCenterOffset / 2],
-            extrapolate: 'clamp',
-          }) : position.x.interpolate({
-            inputRange: [-1, 0, 0],
-            outputRange: [-marginOffset, -3.6 * marginOffset - 2 * percentageWidth + centerOffset, marginOffset + percentageCenterOffset],
-            extrapolate: 'clamp',
-          })
-        ),
-        Animated.multiply(Animated.subtract(1, notCurrentUser), currentUserPercentageCenterOffset)
+    const percentageTranslateX = Animated.add(
+      cardTranslateX, position.x.interpolate(
+        {
+          inputRange: [0, 1],
+          outputRange: [(numberOfCards * margins) + percentageWidth - (4 * Device.tableScale), -((percentageWidth / 2) - Device.tableScale)],
+          extrapolate: 'clamp',
+        }
       ))
 
     const opacity = Animated.multiply(
