@@ -21,7 +21,8 @@ export const useJsupaySdk = (screenId, store) => {
     selectedCardDetail,
     updateTransactionId,
     clearPaymentState,
-    setError
+    setError,
+    updateDepositingLoader
   } = store
 
   const hyperEventListner = useRef(null)
@@ -47,7 +48,8 @@ export const useJsupaySdk = (screenId, store) => {
         merchantId,
         clientId,
         customerId,
-        environment: 'sandbox'
+        environment: 'sandbox',
+        merchantLoader: true
       }
     }
   }
@@ -103,6 +105,16 @@ export const useJsupaySdk = (screenId, store) => {
   }
 
   const juspaySdkLitner = (resp) => {
+    switch (JSON.parse(resp).event) {
+      case 'show_loader': {
+        updateDepositingLoader(true)
+        break
+      }
+      case 'hide_loader': {
+        updateDepositingLoader(false)
+        break
+      }
+    }
     const { errorCode, payload, error, errorMessage } = JSON.parse(resp).payload
     const { orderId, action, status } = payload || {}
     if (errorCode && error) {

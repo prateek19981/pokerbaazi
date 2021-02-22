@@ -90,6 +90,10 @@ const PaymentStore = types
   }))
   .actions((self) => {
 
+    const updateDepositingLoader = (status: boolean) => {
+      self.isDepositingCash = status
+    }
+
     const updateIsDepositValid = (value) => {
       self.isDepositValid = value
     }
@@ -351,7 +355,7 @@ const PaymentStore = types
         } else {
           updateJuspayOrderInfo(msg)
         }
-        self.isDepositingCash = false
+        self.isDepositingCash = self.selectedPaymentMode === PaymentModes.JUSPAY
       } catch (error) {
         self.isDepositingCash = false
         if (error.code === 422099) {
@@ -452,7 +456,8 @@ const PaymentStore = types
       setPaymentStatusLoader,
       preFetchPaymentStatus,
       updateSelectedCardDetail,
-      updateTransactionId
+      updateTransactionId,
+      updateDepositingLoader
     }
   })
 
