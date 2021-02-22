@@ -3,8 +3,10 @@ import { translate } from '../i18n'
 import { deeplinkNavigate } from './deeplink-navigate'
 import { getVersion } from './version'
 import { Device } from './device'
+import analytics from '@react-native-firebase/analytics'
 
 // TODO: Remove console logs from this file
+
 const handleBranchDeeplink = (appNavRef, params) => {
   console.log('branch params', params)
 
@@ -144,4 +146,17 @@ export const initBranch = async (appNavRef) => {
     console.log('clicked_branch_link')
     handleBranchDeeplink(appNavRef, params)
   })
+}
+
+const trackCustomEventFirebase = async (userId = 0, username = "", eventName = "customEvent", eventData) => {
+  await analytics().logEvent(eventName, {
+    userId: userId,
+    username: username,
+    eventData: eventData,
+  })
+}
+
+export const trackCustomEvent = async (userId, username, eventName, eventData) => {
+  console.log('trackCustomEvent', eventName, eventData)
+  trackCustomEventFirebase(userId.toString(), username.toString(), eventName.toString(), eventData)
 }
