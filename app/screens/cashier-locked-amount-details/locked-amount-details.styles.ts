@@ -93,6 +93,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  NoDataBox: {
+    alignItems: 'center',
+    paddingTop: 10
+  } as ViewStyle,
+
   FullFlex: {
     flex: 1
   } as ViewStyle,
@@ -106,8 +111,8 @@ export const styles = StyleSheet.create({
 
   NoDataText: {
     color: colors.palette.grey2B,
-    fontSize: 12,
-    lineHeight: 15,
+    fontSize: 14,
+    lineHeight: 20,
     fontFamily: fonts.regular
   } as ViewStyle,
 

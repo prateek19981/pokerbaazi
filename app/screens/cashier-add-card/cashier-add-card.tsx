@@ -167,6 +167,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
               value={cardNumber}
               autoFocus={true}
               onChangeText={handleCardNumberTextChange}
+              contextMenuHidden={true}
             />
             <View style={styles.CVVContainer}>
               <View style={styles.ExpiryInputContainer}>
@@ -182,6 +183,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
                   autoFocus={false}
                   maxLength={5}
                   onChangeText={handleExpiryTextChanges}
+                  contextMenuHidden={true}
                 />
               </View>
               <View style={styles.CVVInputContainer}>
@@ -202,6 +204,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
                   onChangeText={handleCVVChanges}
                   autoFocus={false}
                   maxLength={4}
+                  contextMenuHidden={true}
                 />
               </View>
             </View>

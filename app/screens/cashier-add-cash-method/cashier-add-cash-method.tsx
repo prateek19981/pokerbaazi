@@ -126,7 +126,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const { cardStore, upiStore, netBankingStore } = paymentMethods
   const { personalInformation } = rootStore.UserStore
 
-  useJsupaySdk(rootStore.PaymentStore)
+  useJsupaySdk(ScreenId, rootStore.PaymentStore)
   useToaster(ScreenId, rootStore.PaymentStore)
   useEffect(() => { getPaymentStoreData(ScreenId) }, [])
 

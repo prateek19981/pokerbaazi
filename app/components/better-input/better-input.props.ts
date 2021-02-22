@@ -29,5 +29,6 @@ export interface BetterInputProps {
   defaultValue?: string,
   editable?: boolean,
   isAnimationRequired?: boolean,
-  allowSpacedValue?: boolean
+  allowSpacedValue?: boolean,
+  contextMenuHidden?: boolean
 }
