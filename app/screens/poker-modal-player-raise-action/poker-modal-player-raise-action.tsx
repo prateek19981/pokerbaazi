@@ -181,7 +181,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       let value
       const { preFlopLabels, postFlopLabels } = store.PokerTables.pokerTableSettings
       if (isPotOpen(callAmount)) {
-        value = validateRaiseValue(preFlopLabels[index] * ((callAmount || 0) + (gameState.state?.currentBetAmount || (gameState.state?.gameBigBlind || 0))))
+        value = validateRaiseValue(preFlopLabels[index] * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0)))
       } else {
         value = validateRaiseValue((postFlopLabels[index] / 100) * gameState.state?.gameTotalPotAmount)
       }

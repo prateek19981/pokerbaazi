@@ -1,5 +1,24 @@
 [
   {
+    "version": "2.0.180+staging.hard.force",
+    "changes": [
+      "Removed dummy images"
+    ]
+  },
+  {
+    "version": "2.0.179+staging.soft.force",
+    "changes": [
+      "Testing image cache"
+    ]
+  },
+  {
+    "version": "2.0.178+staging.hard.force",
+    "changes": [
+      "Table bug fixes",
+      "Tourney bug fixes"
+    ]
+  },
+  {
     "version": "2.0.177+staging.hard.force",
     "changes": [
       "Game animations updated",
