@@ -32,7 +32,8 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
     enabled: {
       apk: Device.isAndroid && !Device.isDebug,
       ipa: Device.isIOS && !Device.isDebug,
-      app: !Device.isDebug,
+      // FIXME: Temporarily disabling CodePush updates, so that we could figure out where messed-up cards are coming from.
+      app: false, // !Device.isDebug,
     }
   }), [config])
 

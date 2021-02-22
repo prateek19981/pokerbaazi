@@ -125,6 +125,8 @@ export const getEventExpiry = (event) => {
 
 }
 
+// FIXME: Temporarily disabling event queue so we could safely deploy to test users.
+//        Will re-enable after making sure it's working consistently.
 export const enableQueue = true
 export const enableAudio = true
 export const enableLazyModals = true
