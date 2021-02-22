@@ -1,5 +1,11 @@
 [
   {
+    "version": "2.0.180+staging.hard.force",
+    "changes": [
+      "Removed dummy images"
+    ]
+  },
+  {
     "version": "2.0.179+staging.soft.force",
     "changes": [
       "Testing image cache"
