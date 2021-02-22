@@ -76,7 +76,7 @@ export const PokerModalAddon = memo(
           </View>
 
           <View style={styles.AddOnContainer}>
-            <Text style={styles.AddOnText}>Add-on Cost:</Text>
+            <Text style={styles.AddOnText}>Add-on Cost: </Text>
             <TextInput
               ref={addOnInputRef}
               style={[styles.AddOnText, styles.BalanceChips]}

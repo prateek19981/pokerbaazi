@@ -48,16 +48,15 @@ function processAutoRebuy(this: TableConnector, response: any) {
       time: this.parseInt(source.timeCounter),
 
       reBuyChips: Math.floor(this.parseInt(source.chipsToBeAdded)),
-      reBuyAmount: Math.floor(this.parseInt(source.rebuyBuyInAmount)) +
-        Math.floor(this.parseInt(source.rebuyEntryAmount)) +
-        Math.floor(this.parseInt(source.chipsToBeAdded)),
+      reBuyAmount:
+        Math.floor(this.parseInt(source.rebuyBuyInAmount)) +
+        Math.floor(this.parseInt(source.rebuyEntryAmount)),
     }
 
     if (isDoubleRebuy) {
       gameState.gameReBuyDetails.doubleReBuyAmount =
         Math.floor(this.parseInt(source.doubleRebuyBuyInAmount)) +
-        Math.floor(this.parseInt(source.doubleRebuyEntryAmount)) +
-        Math.floor(this.parseInt(source.doubleRebuyChipsToBeAdded))
+        Math.floor(this.parseInt(source.doubleRebuyEntryAmount))
     }
 
     // gameState.showRebuy = true

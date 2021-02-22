@@ -79,15 +79,14 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     } else {
       timerContainerRef.current.setNativeProps({ display: 'none' })
     }
-
     mainContentRef.current.setNativeProps({ display: 'flex' })
     balanceInputRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.balance)}` })
-    reBuyAmountRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.reBuyAmount)}  (${convertNumberToCommasKLC(data.reBuyChips)} Chips)` })
+    reBuyAmountRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.reBuyAmount)} (${convertNumberToCommasKLC(data.reBuyChips)} Chips)` })
 
     if (data.isDoubleRebuy) {
       doubleRebuyRef.current.setNativeProps({ display: 'flex' })
       doubleRebuyButtonRef.current.setNativeProps({ display: 'flex' })
-      doubleRebuyAmountRef.current.setNativeProps({ text: `${data.doubleReBuyAmount}` })
+      doubleRebuyAmountRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.doubleReBuyAmount)} (${convertNumberToCommasKLC(data.reBuyChips * 2)} Chips)` })
     } else {
       doubleRebuyRef.current.setNativeProps({ display: 'none' })
       doubleRebuyButtonRef.current.setNativeProps({ display: 'none' })
@@ -150,7 +149,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
         <View style={styles.BalanceContainer}>
           <View style={styles.BalanceView}>
-            <Text style={styles.Balance}>Balance : </Text>
+            <Text style={styles.Balance}>Balance: </Text>
             <TextInput
               ref={balanceInputRef}
               editable={false}
@@ -182,7 +181,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
         <View style={styles.ReBuyAmountContainer}>
           <View style={styles.TopUpContainer}>
-            <Text style={styles.TopUpTitleText}>Re-buy Cost:   </Text>
+            <Text style={styles.TopUpTitleText}>Re-buy cost: </Text>
             <TextInput
               ref={reBuyAmountRef}
               editable={false}
@@ -191,7 +190,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
             />
           </View>
           <View ref={doubleRebuyRef} style={styles.TopUpContainer}>
-            <Text style={styles.TopUpTitleText}>Double Re-buy Cost:   </Text>
+            <Text style={styles.TopUpTitleText}>Double Re-buy cost: </Text>
             <TextInput
               ref={doubleRebuyAmountRef}
               style={[styles.TopUpText, styles.TopUpAmt]}

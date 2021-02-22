@@ -60,6 +60,7 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
       isBounty: this.parseInt(mainTourneyDetails.bountyTournament) > 0,
       lateRegAvailable: this.parseBool(source.lateRegAvailable),
       addOnCount: this.parseInt(mainTourneyDetails.tournmentAddOnCount),
+      isTournyOnBreak: this.parseInt(mainTourneyDetails.isBreak) > 0,
       paidPlayers: this.parseInt(source.tournamentPriceList?.length || 0),
       rank: rankRatio,
       playersEliminated,

@@ -6,11 +6,12 @@ function processTourneyRegStatus(this: TourneyConnector, response: any) {
   const result = { regMessage: null, isUserRegistered: false, lateRegAvailable: false, tourneyStatus: null }
 
   if (source.action === 'TournamentRegResponse') {
+    console.log('source', source)
 
     if (this.parseInt(source.errorCode) === 1) {
-      result.regMessage = 'Your balance is insufficient. Please buy chips.'
+      result.regMessage = 'You have insufficient balance. Kindly go the cashier to add more funds'
     } else if (this.parseInt(source.errorCode) === 2) {
-      result.regMessage = 'Registration Failed'
+      result.regMessage = 'There seems to be something wrong. Kindly try again or contact PokerBaazi support'
     } else {
       result.regMessage = this.parseString(source.message)
     }
@@ -20,7 +21,7 @@ function processTourneyRegStatus(this: TourneyConnector, response: any) {
   } else {
 
     if (this.parseInt(source.errorCode) === 1) {
-      result.regMessage = 'UnRegistration Failed.'
+      result.regMessage = 'There seems to be something wrong. Kindly try again or contact PokerBaazi support'
     } else {
       result.regMessage = this.parseString(source.message)
     }

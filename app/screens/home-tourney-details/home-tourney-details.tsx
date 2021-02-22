@@ -17,7 +17,7 @@ import { LoadProgress } from '../../components/load-progress/load-progress'
 
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { CustomImage } from '../../components/custom-image/custom-image'
-import { images } from '@utils'
+import { DATE_FORMAT, getDateDiffInMiliseconds, getMillis, images } from '@utils'
 import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 
 const satellitesIcon = images['image_satellites']
@@ -67,9 +67,10 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const MainTourneyDetails = store.HomeTourneysDetails
   const status = MainTourneyDetails.tourneyStatus
-  const { buyIn, isUserRegistered, setTourneyRegistration } = MainTourneyDetails
-
+  const { buyIn, isUserRegistered, setTourneyRegistration, tourneyStartTime } = MainTourneyDetails
+  const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT['MMM_DD_YYYY_HHmm']))
   const buttonDisabled = status === 5
+  const isRegisteredAndStarted = !(status === 2 && timeDifference < 0)
 
   const buttonDetails = Presets[status]
 
@@ -81,7 +82,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const [regFeedback, setRegFeedback] = useState({
     buttons: [{ label: 'Okay', handler: closeCommonModal }],
     message: store.HomeTourneysDetails.regMessage,
-    header: 'Registration',
+    header: 'Info',
   })
 
   useEffect(() => {
@@ -157,7 +158,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
               </View>
             )}
           </TouchableOpacity>
-          {buttonDetails && (
+          {(buttonDetails && isRegisteredAndStarted) && (
             <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>
               <TouchableOpacity
                 disabled={buttonDisabled}

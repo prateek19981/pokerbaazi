@@ -13,7 +13,7 @@ import { LobbyType } from '../../models/constants'
 import * as Haptics from 'expo-haptics'
 import { colors, Icon } from '@theme'
 import { Tooltip } from 'react-native-elements'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { URL } from '../static-screen-urls'
 
 const Tab = createMaterialTopTabNavigator()
@@ -92,6 +92,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
     fetch,
     subscribe,
     clearList,
+    listCleared
   } = store.HomeTourneysList
 
   const [isRefreshing, setRefreshing] = useState(false)
@@ -107,14 +108,24 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   self.isLoading = isLoading
   self.isRefreshing = isRefreshing
 
-  const onRefresh = useRef(async () => {
+  const getTourneyList = async() => {
     try {
       setRefreshing(true)
       await fetch(LobbyType.tourney)
     } finally {
       setRefreshing(false)
     }
+  }
+
+  const onRefresh = useRef(async () => {
+    getTourneyList()
   }).current
+
+  useFocusEffect(
+    useCallback(() => {
+      listCleared && getTourneyList()
+    }, [listCleared])
+  )
 
   useEffect(() => {
     return () => {

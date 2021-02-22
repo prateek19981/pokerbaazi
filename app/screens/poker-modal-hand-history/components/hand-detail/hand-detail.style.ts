@@ -100,5 +100,94 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 8,
-  } as ViewStyle
+  } as ViewStyle,
+
+  ItemContainer: {
+    marginTop: 6,
+    height: 65,
+    paddingLeft: 20,
+    borderBottomWidth: 1,
+    borderColor: colors.palette.grey34,
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  ItemLeftBox: {
+    width: 122
+  } as ViewStyle,
+
+  PlayerNameContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  PositionText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.white,
+    marginRight: 13,
+    width: 33,
+    height: 15,
+    borderRadius: 2,
+    backgroundColor: colors.palette.black46,
+    textAlign: 'center'
+  } as TextStyle,
+
+  ItemSelfText: {
+    fontFamily: fonts.regular,
+    fontSize: 11,
+    lineHeight: 16,
+    color: colors.palette.yellow85
+  } as TextStyle,
+
+  ItemRightBox: {
+    flex: 1,
+    marginRight: 30,
+    alignItems: 'flex-end',
+  } as ViewStyle,
+
+  PointText: {
+    marginTop: 18,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.palette.green78
+  } as TextStyle,
+
+  RedText: {
+    color: colors.palette.redE85
+  } as TextStyle,
+
+  GreenText: {
+    color: colors.palette.green8B
+  } as TextStyle,
+
+  WinTypeText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.yellow0A
+  } as TextStyle,
+
+  HoleCardsContainer: {
+    flexDirection: 'row',
+    marginTop: 7,
+  } as ViewStyle,
+
+  AbsolutePosition: {
+    position: 'absolute',
+  } as ViewStyle,
+
+  ItemShowdownHeader: {
+    marginTop: 8,
+  } as ViewStyle,
+
+  ItemSelfRoundText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.yellow85,
+    width: 90,
+    paddingRight: 15,
+  } as TextStyle,
 })

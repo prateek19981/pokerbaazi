@@ -45,7 +45,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
         toValue: value ? 1 : 0,
         ...animatedConfig,
       }).start(() => {
-        setFocused(value)
+        // setFocused(value)
       })
     } else {
       setFocused(value)
