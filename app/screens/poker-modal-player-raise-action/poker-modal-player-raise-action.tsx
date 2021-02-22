@@ -10,7 +10,7 @@ import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { useStores } from '@models'
 import { enableAudio } from '../poker-table-view/poker-table-view.config'
 
-const fixedMaxRaiseValue = 1000
+// const fixedMaxRaiseValue = 1000
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
@@ -35,8 +35,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }).current
     let prevSliderValue = useRef(0).current
 
-    const factor = (values.max - values.min) / 1000
-    const step = useRef(values.max === values.min ? 1 : Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1) / factor)))
+    // const factor = (values.max - values.min) / 1000
+    const step = useRef(Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1))))
     const play = useCallback(async (sound: string) => {
       try {
         if (table.isAudible && !store.isAppMinimized && enableAudio) {
@@ -58,8 +58,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         values.min = Math.ceil(min)
         values.max = Math.ceil(max)
         prevSliderValue = 0
-        const factor = (values.max - values.min) / 1000
-        step.current = max === min ? 1 : Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1) / factor))
+        // const factor = (values.max - values.min) / 1000
+        step.current = Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1)))
         setRaiseValue(Math.ceil(min))
       }
       setCallAmount(callAmount)
@@ -140,25 +140,31 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     }
 
-    const getRaiseSliderValue = () => {
-      if (values.max === values.min) {
-        return fixedMaxRaiseValue
-      }
-      const factor = fixedMaxRaiseValue / (values.max - values.min)
-      return Math.ceil(factor * (raiseValue - values.min))
-    }
+    // const getRaiseSliderValue = () => {
+    //   // if (values.max === values.min) {
+    //   //   return fixedMaxRaiseValue
+    //   // }
+    //   // const factor = fixedMaxRaiseValue / (values.max - values.min)
+    //   // return Math.ceil(factor * (raiseValue - values.min))
+    //   // return raiseValue
+    // }
 
-    const getRaiseValueFromSliderValue = (value: number) => {
-      const factor = (values.max - values.min) / fixedMaxRaiseValue
-      return Math.ceil(factor * value + values.min)
+    // const getRaiseValueFromSliderValue = (value: number) => {
+    //   const factor = (values.max - values.min) / fixedMaxRaiseValue
+    //   return Math.ceil(factor * value + values.min)
+    // }
+
+    const isStepValue = (value) => {
+      const n = ((value - values.min) / step.current) + 1
+      return Number.isInteger(n)
     }
 
     const onSliderValueChange = (value: number) => {
-      if (step.current && value !== prevSliderValue && value % step.current === 0) {
+      if (step.current && value !== prevSliderValue && isStepValue(value)) {
         play('raiseBar').then(() => {})
         prevSliderValue = value
       }
-      setRaiseLabel(getRaiseValueFromSliderValue(value))
+      setRaiseLabel(value)
     }
 
     const onSliderIncrease = () => {
@@ -184,6 +190,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const user = gameState.state?.userSeats.filter(user => gameState.state.userSeatId === user.seatId)
     const userBalance = user[0]?.stake
+
     return (
       <SwipeModal
         ref={raiseActionRef}
@@ -257,13 +264,13 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       activeColor={colors.palette.blue}
                       inActiveColor={colors.palette.grey36}
                       horizontal={false}
-                      sliderMin={0}
-                      sliderMax={1000}
+                      sliderMin={values.min}
+                      sliderMax={values.max}
                       step={step.current}
                       handleSize={25}
                       barWidth={6}
-                      snapping={false}
-                      value={getRaiseSliderValue()}
+                      snapping={true}
+                      value={raiseValue}
                       containerStyle={styles.Slider}
                       onValueChange={onSliderValueChange}
                       debounceDelay={0}
