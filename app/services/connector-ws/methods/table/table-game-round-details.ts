@@ -99,6 +99,7 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
 function processRoundDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
+  const playerBadge: any = { }
 
   const handStrengthInfo = getHandStrengthInfo.call(this, response)
   const openCardsInfo = getOpenCardsInfo.call(this, response)
@@ -111,11 +112,14 @@ function processRoundDetails(this: TableConnector, response: any) {
   gameState.currentBetAmount = 0
   gameState.timestamp = null
 
+  playerBadge.isNextRound = true
+  playerBadge.timestamp = response.classObj.timestamp
+
   // Data event
   this.fireDataEvent('table-reveal-cards', gameState)
 
   // Animation events
-  this.fireAnimationEvent('table-round-response', true)
+  this.fireAnimationEvent('table-player-badge-clean', playerBadge)
   this.fireAnimationEvent('table-open-cards-open', openCardsInfo)
 
   if (showHandStrength) {

@@ -364,7 +364,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
 
         })
       } else {
-        meta.setStatus(userStatus, statusName, seatId)
+        meta.setStatus(userStatus, statusName)
         current && current.setValue(1)
         // prev && prev.setValue(0)
       }

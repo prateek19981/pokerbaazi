@@ -312,8 +312,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.dealCards.current && blocks.dealCards.current.dimCards(time, params.seatId)
     }
 
-    else if (event === 'table-round-response') {
-      blocks.playerBadge.current && blocks.playerBadge.current.clean(time, params)
+    else if (event === 'table-player-badge-clean') {
+      blocks.playerBadge.current && blocks.playerBadge.current.clean(time, params.isNextRound)
     }
 
     else if (event === 'table-open-cards-open') {
