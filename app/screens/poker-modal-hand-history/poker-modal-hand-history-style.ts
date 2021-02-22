@@ -93,8 +93,9 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 13,
     fontFamily: fonts.regular,
-    lineHeight: 8,
+    lineHeight: 13,
     textAlign: 'center',
+    bottom: 2,
   } as TextStyle,
 
   FooterActionContainer: {
@@ -106,15 +107,18 @@ export const styles = StyleSheet.create({
   RecordHelper: {
     display: 'flex',
     position: 'absolute',
-    width: 300,
-    top: 40,
-    left: 100,
+    width: Device.screenWidth * 0.8,
+    top: 38,
+    left: 0,
     justifyContent: 'space-between',
     flexDirection: 'row',
     alignItems: 'center',
+    textAlign: 'center',
+    alignContent: 'center',
   } as ViewStyle,
 
   RecordHelperText: {
+    flex: 1,
     color: colors.palette.grey9E,
     fontSize: 11,
     fontFamily: fonts.regular,
