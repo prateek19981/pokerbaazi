@@ -1,17 +1,21 @@
 import { TableConnector } from '@services'
 
+// @ts-ignore
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
   else if (rank === '12') return 'Q'
   else if (rank === '13') return 'K'
-  else return 'A'
+  else if (rank === '14') return 'A'
+  else { console.warn('Not found rank in RoundResponse', rank) }
 }
 
+// @ts-ignore
 function getCardSuit(this: TableConnector, suit: string) {
   if (suit === 'heart') return 'H'
   else if (suit === 'spade') return 'S'
   else if (suit === 'club') return 'C'
-  else return 'D'
+  else if (suit === 'diamond') return 'D'
+  else { console.warn('Not found suit in RoundResponse', suit) }
 }
 
 function getFormattedCards(this: TableConnector, cards: any) {
