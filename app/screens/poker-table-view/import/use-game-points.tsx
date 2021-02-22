@@ -178,7 +178,7 @@ export interface AnimatedPoint {
 export interface PlayerPoints {
   initialize: (numberOfSeats: number, numberOfCards: number, numberOfPoints: number) => void,
 
-  shiftSeats?: (seatId: number, animationDuration: number) => void,
+  shiftSeats?: (seatId: number, animationDuration?: number, viaCenter?: boolean) => void,
   shiftPoint?: (seatId: number, point: AnimatedPoint) => void,
 
   renderTestPoints?: () => JSX.Element,

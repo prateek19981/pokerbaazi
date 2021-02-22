@@ -311,7 +311,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               title="Reset Seats Spin"
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
-              onPress={() => points.shiftSeats(0, 0)}
+              onPress={() => points.shiftSeats(0, 500)}
               containerStyle={styles.ButtonContainer}
             />
           </UseCase>
