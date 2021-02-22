@@ -308,6 +308,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       style={styles.Container}
     >
       <View style={styles.TableContainer}>
+        <CustomImage source={images['temp_back_1']} style={{ width: 58, height: 86 }} fadeDuration={0} resizeMode={'contain'} />
+        <CustomImage source={images['temp_back_2']} style={{ width: 58, height: 86 }} fadeDuration={0} resizeMode={'contain'} />
+        <CustomImage source={images['temp_back_3']} style={{ width: 58, height: 86 }} fadeDuration={0} resizeMode={'contain'} />
+        <CustomImage source={images['temp_back_4']} style={{ width: 58, height: 86 }} fadeDuration={0} resizeMode={'contain'} />
+
         <CustomImage
           ref={deskRef}
           source={tableDesks['classic']}
