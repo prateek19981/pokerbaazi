@@ -1,5 +1,11 @@
 [
   {
+    "version": "2.0.179+staging.soft.force",
+    "changes": [
+      "Testing image cache"
+    ]
+  },
+  {
     "version": "2.0.178+staging.hard.force",
     "changes": [
       "Table bug fixes",
