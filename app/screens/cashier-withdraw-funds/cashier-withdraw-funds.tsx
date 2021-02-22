@@ -266,7 +266,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 <BetterInput
                   placeholder={'Amount'}
                   descriptiveText={' '}
-                  maxLength={5}
+                  maxLength={Math.max(withdrawableBalance.length, 6)}
                   returnKeyType={'done'}
                   keyboardType={'number-pad'}
                   style={styles.WithdrawInput}

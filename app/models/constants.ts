@@ -71,7 +71,8 @@ export enum SnackbarStatusEnum {
   DONE = 'done',
   REQUESTED = 'requested',
   ERROR = 'error',
-  SUCCESS = 'success'
+  SUCCESS = 'success',
+  FAILURE = 'failure',
 }
 
 export const SnackbarStatusType = types.enumeration('SnackbarStatus', [
@@ -79,7 +80,8 @@ export const SnackbarStatusType = types.enumeration('SnackbarStatus', [
   SnackbarStatusEnum.DONE,
   SnackbarStatusEnum.ERROR,
   SnackbarStatusEnum.REQUESTED,
-  SnackbarStatusEnum.SUCCESS
+  SnackbarStatusEnum.SUCCESS,
+  SnackbarStatusEnum.FAILURE
 ])
 
 export const SnackbarModel = types.model('Snackbar', {

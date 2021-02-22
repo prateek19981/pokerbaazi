@@ -57,6 +57,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     const animatedButton = buttons[index]
     const { key, value } = filterValues[index]
+    const gameTexas = filterValues[0]
+    const gamePlo = filterValues[1]
 
     const newValue = !value
 
@@ -82,7 +84,13 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     timing.current = Animated.parallel(timing.current).start(() => {
       InteractionManager.runAfterInteractions(() => {
-        filterDetails.applyFilter({ [key]: newValue })
+        if (key === 'gameTypePlo' && gameTexas.value) {
+          filterDetails.applyFilter({ gameTypeTexas: false, [key]: newValue })
+        } else if (key === 'gameTypeTexas' && gamePlo.value) {
+          filterDetails.applyFilter({ gameTypePlo: false, [key]: newValue })
+        } else {
+          filterDetails.applyFilter({ [key]: newValue })
+        }
       })
     })
   }

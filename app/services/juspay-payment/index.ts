@@ -3,9 +3,10 @@ import { useNavigation } from '@react-navigation/native'
 import { NativeEventEmitter, NativeModules, Platform, BackHandler } from 'react-native'
 import cardType from 'credit-card-type'
 import HyperSdkReact from 'hyper-sdk-react'
+import { capitalize } from 'lodash'
 import { config } from '@config'
 
-export const useJsupaySdk = (store) => {
+export const useJsupaySdk = (screenId, store) => {
   const {
     juspayCustomerId,
     juspayOrderInfo,
@@ -19,7 +20,9 @@ export const useJsupaySdk = (store) => {
     selectedWallet,
     selectedCardDetail,
     updateTransactionId,
-    clearPaymentState
+    clearPaymentState,
+    setError,
+    updateDepositingLoader
   } = store
 
   const hyperEventListner = useRef(null)
@@ -45,7 +48,8 @@ export const useJsupaySdk = (store) => {
         merchantId,
         clientId,
         customerId,
-        environment: 'sandbox'
+        environment: 'sandbox',
+        merchantLoader: true
       }
     }
   }
@@ -101,8 +105,22 @@ export const useJsupaySdk = (store) => {
   }
 
   const juspaySdkLitner = (resp) => {
-    const { orderId, action } = JSON.parse(resp).payload?.payload || {}
-    if (orderId && action) {
+    switch (JSON.parse(resp).event) {
+      case 'show_loader': {
+        updateDepositingLoader(true)
+        break
+      }
+      case 'hide_loader': {
+        updateDepositingLoader(false)
+        break
+      }
+    }
+    const { errorCode, payload, error, errorMessage } = JSON.parse(resp).payload
+    const { orderId, action, status } = payload || {}
+    if (errorCode && error) {
+      const juspayError = capitalize(errorMessage.split("_").join(" "))
+      setError(screenId, 'accountApi.juspayError', { juspayError })
+    } else if (orderId && action) {
       navigation.navigate('CahierPaymentStatus')
       updateTransactionId(orderId)
       clearPaymentState()
