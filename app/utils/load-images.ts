@@ -5,10 +5,6 @@ import Device from './device'
 const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
 
 export const images = {
-  // 'temp_back_1': getSource(require('../components/icon-card/assets/temp/back-1.png')),
-  // 'temp_back_2': getSource(require('../components/icon-card/assets/temp/back-2.png')),
-  'temp_back_3': getSource(require('../components/icon-card/assets/temp/back-3.png')),
-  'temp_back_4': getSource(require('../components/icon-card/assets/temp/back-4.png')),
   'image_splash': getSource(require('../screens/app-update/assets/splash.png')),
   'image_stub': getSource(require('../components/lottie-view/stub.png')),
   'image_button_glow': getSource(require('../components/check-button-glow/assets/button-glow.png')),
