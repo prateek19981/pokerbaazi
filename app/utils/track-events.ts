@@ -157,6 +157,6 @@ const trackCustomEventFirebase = async (userId = 0, username = "", eventName = "
 }
 
 export const trackCustomEvent = async (userId, username, eventName, eventData) => {
-  console.log('trackCustomEvent', eventName, eventData)
+  console.log('trackCustomEvent', userId, username, eventName, eventData)
   trackCustomEventFirebase(userId.toString(), username.toString(), eventName.toString(), eventData)
 }
