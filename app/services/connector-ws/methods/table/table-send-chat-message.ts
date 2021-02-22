@@ -2,12 +2,13 @@ import { TableConnector } from '../../connector'
 
 function chatMessageInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { username: null, message: null, avatarId: null, seatId: null }
+  const result = { username: null, message: null, avatarId: null, seatId: null, userId: null }
 
   result.username = this.parseString(source.userName)
   result.message = this.parseString(source.message)
   result.avatarId = this.parseInt(source.avatarNumber)
   result.seatId = this.parseInt(source.tableIndex)
+  result.userId = this.parseInt(source.userId)
 
   return result
 }
@@ -16,7 +17,6 @@ function processChatMessages(this: TableConnector, response: any) {
   const result = { chatMessage: { }, timestamp: 0 }
 
   const chatMessage = chatMessageInfo.call(this, response)
-
   result.chatMessage = chatMessage
   result.timestamp = null
 

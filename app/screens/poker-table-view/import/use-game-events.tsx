@@ -262,7 +262,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState.state?.gameBigBlind))
     }
 
-    else if (event === 'table-chat-bubble-show') {
+    else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
       blocks.chatBubble.current && blocks.chatBubble.current.show(params.chatMessage.seatId, params.chatMessage.message)
     }
 
@@ -524,7 +524,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-chat-message') {
-      table.setChatMessages(params.chatMessage)
+      const { userId } = store.AuthDetails
+      if (userId === params.chatMessage.userId) {
+        table.setChatMessages(params.chatMessage)
+      } else if (!store.PokerTables.isChatMuteAll && !(params.chatMessage.seatId === -1 && store.PokerTables.isSpectatorChatMuted)) {
+        table.setChatMessages(params.chatMessage)
+      }
     }
 
   }, [table.isReady])

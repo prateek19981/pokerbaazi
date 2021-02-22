@@ -158,4 +158,18 @@ export const styles = StyleSheet.create({
     textAlign: 'left',
   } as TextStyle,
 
+  CheckBoxImage: {
+    tintColor: colors.palette.grey57,
+    height: 20,
+    width: 20,
+    marginRight: 24
+  } as ImageStyle,
+
+  CheckBoxActiveImage: {
+    tintColor: colors.palette.blue01,
+    height: 20,
+    width: 20,
+    marginRight: 24
+  } as ImageStyle,
+
 })
