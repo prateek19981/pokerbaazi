@@ -1,5 +1,12 @@
 [
   {
+    "version": "2.0.178+staging.hard.force",
+    "changes": [
+      "Table bug fixes",
+      "Tourney bug fixes"
+    ]
+  },
+  {
     "version": "2.0.177+staging.hard.force",
     "changes": [
       "Game animations updated",
