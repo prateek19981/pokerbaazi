@@ -170,6 +170,10 @@ export function useGameState (tableIndex?: number) {
         gameState[tableIndex].userSeats[userSeatIndex].cards = []
       }
     }
+    else if (event === 'table-update-tourney-blinds') {
+      gameState[tableIndex].gameSmallBlind = params.smallBlind
+      gameState[tableIndex].gameBigBlind = params.bigBlind
+    }
 
   }
 

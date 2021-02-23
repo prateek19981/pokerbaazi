@@ -280,7 +280,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const winners = [...params.winnerInfo]
       params.winnerInfo = winners.map(winner => {
         const winnerProfit = store.PokerTables.getFormattedBalance(winner.winnerProfit, gameState.state?.gameBigBlind)
-        winner.winnerProfit = winnerProfit
+        winner.formattedWinnerProfit = winnerProfit
         return winner
       })
       blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
