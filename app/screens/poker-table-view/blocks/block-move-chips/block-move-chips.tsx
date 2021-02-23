@@ -113,8 +113,12 @@ const Pot: React.FunctionComponent<any> = memo(
         // )
 
         const scale = animatedValue.interpolate({
-          inputRange: [duration.MOVE_CHIPS_POTS_HIDDEN, duration.MOVE_CHIPS_POTS_ACTIVE, duration.MOVE_CHIPS_POTS_BUMP],
-          outputRange: [0, 1, 1.4],
+          inputRange: [
+            duration.MOVE_CHIPS_POTS_HIDDEN,
+            duration.MOVE_CHIPS_POTS_ACTIVE,
+            duration.MOVE_CHIPS_POTS_BUMP_START,
+            duration.MOVE_CHIPS_POTS_BUMP],
+          outputRange: [0, 1, 1.4, 1],
           extrapolate: 'clamp',
         })
 
@@ -215,8 +219,8 @@ const Chip: React.FunctionComponent<ChipProps> = memo(
           },
           {
             scale: animatedBump.interpolate({
-              inputRange: [duration.MOVE_CHIPS_BUMP_START, duration.MOVE_CHIPS_BUMP_BUMP],
-              outputRange: [1, 1.4],
+              inputRange: [duration.MOVE_CHIPS_BUMP_START, duration.MOVE_CHIPS_BUMP_BUMP / 2, duration.MOVE_CHIPS_BUMP_BUMP],
+              outputRange: [1, 1.4, 1],
               extrapolate: 'clamp',
             }),
           },
@@ -471,25 +475,19 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           animationRequests.create('updateChips', () => {
             animations.update = Animated.parallel(
               currentChips.update.map(value =>
-                Animated.sequence([
-                  Animated.timing(value, {
-                    toValue: duration.MOVE_CHIPS_BUMP_BUMP,
-                    duration: duration.MOVE_CHIPS_BUMP_BUMP - time > 0 ? duration.MOVE_CHIPS_BUMP_BUMP - time : 0,
-                    useNativeDriver: true,
-                  }),
-                  Animated.timing(value, {
-                    toValue: duration.MOVE_CHIPS_BUMP_START,
-                    duration:
-                      time - duration.MOVE_CHIPS_BUMP_BUMP < 0
-                        ? duration.MOVE_CHIPS_BUMP_BUMP * 2 - time
-                        : duration.MOVE_CHIPS_BUMP_BUMP,
-                    useNativeDriver: true,
-                  }),
-                ]),
+                Animated.timing(value, {
+                  toValue: duration.MOVE_CHIPS_BUMP_BUMP,
+                  duration: duration.MOVE_CHIPS_BUMP_BUMP - time > 0 ? duration.MOVE_CHIPS_BUMP_BUMP - time : 0,
+                  useNativeDriver: true,
+                }),
               ),
             )
             animations.update.start(() => {
               animationRequests.clear('updateChips')
+              currentChips.update.map(value => {
+                value.setValue(duration.MOVE_CHIPS_BUMP_START)
+
+              })
             })
           })
         }
@@ -690,18 +688,11 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
               arr.push(
                 Animated.parallel(
                   currentAnimatedPots.update.map(value =>
-                    Animated.sequence([
-                      Animated.timing(value, {
-                        toValue: duration.MOVE_CHIPS_POTS_BUMP,
-                        duration: updateDuration / 2,
-                        useNativeDriver: true,
-                      }),
-                      Animated.timing(value, {
-                        toValue: duration.MOVE_CHIPS_POTS_ACTIVE,
-                        duration: updateDuration / 2,
-                        useNativeDriver: true,
-                      }),
-                    ]),
+                    Animated.timing(value, {
+                      toValue: duration.MOVE_CHIPS_POTS_BUMP,
+                      duration: updateDuration,
+                      useNativeDriver: true,
+                    }),
                   ),
                 ),
               )
@@ -735,6 +726,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
               //   resetChips()
               // }
               animationRequests.clear('stack')
+              currentAnimatedPots.update.forEach(value => value.setValue(duration.MOVE_CHIPS_POTS_ACTIVE))
             })
           })
         } else {
