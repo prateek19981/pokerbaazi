@@ -3,7 +3,7 @@ import { Animated, Text, TextInput, View } from 'react-native'
 import { Device } from '@utils'
 import { styles } from './block-chat-bubble.styles'
 import { BlockChatBubbleProps } from './block-chat-bubble.props'
-import { config } from '@config'
+import { DURATION_BLOCKS } from '../../poker-table-view.config'
 
 export const ChatBubble: React.FunctionComponent<any> = memo(
   forwardRef((props, ref: Ref<any>) => {
@@ -39,7 +39,7 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
     const fadeOutAnimation = () => {
       Animated.timing(opacity, {
         toValue: 0,
-        duration: config.DURATION_BLOCKS.CHAT_BUBBLE_HIDE,
+        duration: DURATION_BLOCKS.CHAT_BUBBLE_HIDE,
         delay: 3000,
         useNativeDriver: true,
       }).start(hideBubble)
@@ -48,7 +48,7 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
     const fadeInAnimation = () => {
       Animated.timing(opacity, {
         toValue: 1,
-        duration: config.DURATION_BLOCKS.CHAT_BUBBLE_SHOW,
+        duration: DURATION_BLOCKS.CHAT_BUBBLE_SHOW,
         useNativeDriver: true,
       }).start(fadeOutAnimation)
     }

@@ -16,6 +16,7 @@ import {
   BlockWinningHand
 } from '../blocks'
 import { config } from '@config'
+import { DURATION_BLOCKS } from '../poker-table-view.config'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 
@@ -100,14 +101,14 @@ export const useGameBlocks = (table, gameState, points) => {
         }}
         onLayout={onBlocksLayout}
       >
-        {config.ENABLED_BLOCKS.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={config.DURATION_BLOCKS} />}
-        {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={config.DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={config.DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.playerImage && <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={config.DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={config.DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.playerBadge && <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={config.DURATION_BLOCKS} />}
-        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={config.DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={config.DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS} />}
+        {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.playerImage && <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.playerBadge && <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} />}
+        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}
         {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} />}
         {config.ENABLED_BLOCKS.handStrength && <BlockHandStrength ref={blocks.handStrength} />}

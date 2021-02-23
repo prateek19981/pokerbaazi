@@ -20,7 +20,7 @@ import { UseCase } from '../../views'
 import { assets } from '../../../app/screens/poker-table-view/poker-table-view.assets'
 import { CustomImage } from '../../../app/components/custom-image/custom-image'
 import { CustomImageBackground } from '@components'
-import { config } from '@config'
+import { DURATION_BLOCKS } from '../../../app/screens/poker-table-view/poker-table-view.config'
 
 const cardsArr = [
   '3S', '4S', 'QH', 'AH', '8H',
@@ -227,43 +227,43 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         <BlockDealCards
           points={points}
           ref={dealCardsRef}
-          duration={config.DURATION_BLOCKS}
+          duration={DURATION_BLOCKS}
         />
         <BlockMoveChips
           ref={chipRef}
           points={points}
-          duration={config.DURATION_BLOCKS}
+          duration={DURATION_BLOCKS}
         />
         <BlockOpenCards
           ref={cardsBetRef}
-          duration={config.DURATION_BLOCKS}
+          duration={DURATION_BLOCKS}
         />
         <BlockWinner
           ref={winnerRefs}
           points={points}
-          duration={config.DURATION_BLOCKS}
+          duration={DURATION_BLOCKS}
         />
         <BlockPlayerImage
           ref={playerImageRef}
           points={points}
           onPress={(user) => console.log(user)}
-          duration={config.DURATION_BLOCKS}
+          duration={DURATION_BLOCKS}
         />
         <BlockPlayerBadge
           ref={playerBadgeRef}
           points={points}
           onPress={(user) => console.log(user)}
-          duration={config.DURATION_BLOCKS}
+          duration={DURATION_BLOCKS}
         />
         <BlockTiming
           ref={spinnerRef}
           points={points}
-          duration={config.DURATION_BLOCKS}
+          duration={DURATION_BLOCKS}
         />
         <BlockDealer
           ref={dealerRef}
           points={points}
-          duration={config.DURATION_BLOCKS}
+          duration={DURATION_BLOCKS}
         />
         <BlockChatBubble
           ref={chatBubbleRef}

@@ -4,6 +4,7 @@ import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
+import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
 import { config } from '@config'
@@ -342,7 +343,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-shift-seats') {
-      points.shiftSeats(gameState.state?.userSeatId, config.DURATION_BLOCKS.SHIFT_SEATS)
+      points.shiftSeats(gameState.state?.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
     }
 
     else if (event === 'table-player-hand-strength-show') {

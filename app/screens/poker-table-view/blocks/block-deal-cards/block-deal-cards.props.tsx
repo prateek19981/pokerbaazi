@@ -1,8 +1,7 @@
 import { Ref } from 'react'
 import { Animated, TextInput } from 'react-native'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
-import { config } from '@config'
-type DURATION_TYPE = typeof config.DURATION_BLOCKS
+import { DURATION_TYPE } from '../../poker-table-view.config'
 
 export interface DealCardProps {
   showPercentage: boolean,
