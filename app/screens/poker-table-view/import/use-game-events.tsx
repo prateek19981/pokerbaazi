@@ -4,9 +4,10 @@ import { AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
-import { DURATION_BLOCKS, enableAudio } from '../poker-table-view.config'
+import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
+import { config } from '@config'
 
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, tableIndex: number) => {
 
@@ -17,7 +18,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
   const play = useCallback(async (sound: string) => {
     try {
-      if (table.isAudible && !store.isAppMinimized && enableAudio) {
+      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
         await AudioPlayer.playSound(sound)
       }
     } catch (err) {
@@ -280,7 +281,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const winners = [...params.winnerInfo]
       params.winnerInfo = winners.map(winner => {
         const winnerProfit = store.PokerTables.getFormattedBalance(winner.winnerProfit, gameState.state?.gameBigBlind)
-        winner.winnerProfit = winnerProfit
+        winner.formattedWinnerProfit = winnerProfit
         return winner
       })
       blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)

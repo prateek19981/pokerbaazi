@@ -39,6 +39,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     easing: Easing.ease,
     useNativeDriver: true,
   }
+
   const onChangeFocus = (value) => {
     if (!isValue) {
       Animated.timing(animatedValue, {
@@ -68,11 +69,11 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     }
   }, [animatedConfig, animatedValue, isValue, value])
   useEffect(() => {
-    if (isValue) {
-      animatedValue.setValue(1)
-    } else {
-      animatedValue.setValue(0)
-    }
+    // if (isValue) {
+    //   animatedValue.setValue(1)
+    // } else {
+    //   animatedValue.setValue(0)
+    // }
     if (defaultValue) {
       setValue(defaultValue)
     }

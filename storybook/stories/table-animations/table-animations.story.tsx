@@ -13,7 +13,6 @@ import {
   BlockTiming,
   BlockWinner,
 } from '../../../app/screens/poker-table-view/blocks'
-import { DURATION_BLOCKS } from '../../../app/screens/poker-table-view/poker-table-view.config'
 import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
 
 import { styles } from './table-animations.styles'
@@ -21,6 +20,7 @@ import { UseCase } from '../../views'
 import { assets } from '../../../app/screens/poker-table-view/poker-table-view.assets'
 import { CustomImage } from '../../../app/components/custom-image/custom-image'
 import { CustomImageBackground } from '@components'
+import { DURATION_BLOCKS } from '../../../app/screens/poker-table-view/poker-table-view.config'
 
 const cardsArr = [
   '3S', '4S', 'QH', 'AH', '8H',

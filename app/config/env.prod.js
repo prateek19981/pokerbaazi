@@ -1,3 +1,7 @@
+const enableBlocks = true
+const enableMainModals = true
+const enableViewModals = true
+
 module.exports = {
 
   // Authentication environment
@@ -57,9 +61,6 @@ module.exports = {
   UPDATE_VERSION_URL: 'https://mobile.alphabetabox.com/sources/release-version.json',
   UPDATE_HISTORY_URL: 'https://mobile.alphabetabox.com/sources/release-history.json',
   UPDATE_APK_PROVIDER: 'com.baazigames.pokerbaazi.provider',
-  UPDATE_APK_URL: 'https://mobile.alphabetabox.com/sources/PokerBaazi-release-{version}.apk',
-  UPDATE_IPA_URL: 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910',
-
   // Add cash api
   WEB_ACCOUNT_URI: 'https://account.pokerbaazi.com',
 
@@ -68,5 +69,52 @@ module.exports = {
     service: 'in.juspay.ec',
     apiKey: 'A1A234A3E0C4C60A369DF9BB239333',
     merchantId: 'pokerbaazi'
-  }
+  },
+
+  // ENABLE_QUEUE: false,
+  ENABLE_AUDIO: true,
+  ENABLE_LAZY_MODALS: true,
+  ENABLED_BLOCKS: {
+    dealCards: enableBlocks || false,
+    moveChips: enableBlocks || false,
+    openCards: enableBlocks || false,
+    playerImage: enableBlocks || false,
+    playerBadge: enableBlocks || false,
+    timing: enableBlocks || false,
+    winner: enableBlocks || false,
+    dealer: enableBlocks || false,
+    chatBubble: enableBlocks || false,
+    emoji: enableBlocks || false,
+    handStrength: enableBlocks || false,
+    winningHand: enableBlocks || false,
+  },
+
+  ENABLED_MODALS: {
+    // Table Specific Modals
+    userActionMain: enableViewModals || false,
+    userActionRaise: enableViewModals || false,
+    userActionAdvance: enableViewModals || false,
+    userPostBlinds: enableViewModals || false,
+    joinWaitingList: enableViewModals || false,
+    tourneyBreak: enableViewModals || false,
+    reJoinTable: enableViewModals || false,
+    addOnModal: enableViewModals || false,
+    bountyModal: enableViewModals || false,
+    reBuyModal: enableViewModals || false,
+    tourneyAddOnAction: enableViewModals || false,
+    tourneyMessageModal: enableViewModals || false,
+    commonModal: enableViewModals || false,
+
+    // Common Modals
+    pokerModalMenu: enableMainModals || false,
+    pokerModalSettings: enableMainModals || false,
+    pokerModalTheme: enableMainModals || false,
+    pokerModalPlayerDetails: enableMainModals || false,
+    pokerModalGameTableStats: enableMainModals || false,
+    pokerModalMiniTourney: enableMainModals || false,
+    pokerModalHandHistory: enableMainModals || false,
+    pokerModalCha: enableMainModals || false,
+    pokerModalBuyIn: enableMainModals || false,
+    pokerModalTopup: enableMainModals || false,
+  },
 }

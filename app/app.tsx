@@ -141,11 +141,8 @@ const App: React.FunctionComponent = observer(() => {
     AppState.addEventListener('change', appStateListener)
 
     ;(async () => {
-
       // Restore config
-      await activateConfig(
-        await AsyncStorage.getItem('env') ||
-          Device.isStaging ? 'test' : 'prod')
+      await activateConfig(await AsyncStorage.getItem('env') || (Device.isStaging ? 'test' : 'prod'))
 
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.
@@ -154,7 +151,6 @@ const App: React.FunctionComponent = observer(() => {
         await appInitialize()
         await appCheckSession()
         setCanRenderApp(true)
-
       } else {
 
         // After logout or eject, we need to clear open

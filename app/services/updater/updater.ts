@@ -1,5 +1,5 @@
 import { Device, Storage } from '@utils'
-import { UpdateInfo, Options } from './types'
+import { UpdaterInfo, Options } from './types'
 import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
 import { UpdaterCodePush } from './update-code-push'
@@ -11,7 +11,7 @@ import semverParse from 'semver/functions/parse'
 const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
 
 export class Updater {
-  public info: UpdateInfo | null
+  public info: UpdaterInfo | null
   private readonly options: Options
   public driver: UpdaterApk | UpdaterIpa | UpdaterCodePush
   private skippedVersions: { [key: string]: string[] }
@@ -33,6 +33,7 @@ export class Updater {
       const remoteVersion = semverParse(Device.isIOS ? remote.ipa_version : remote.apk_version)
       const isOutdatedMajor = remoteVersion.major > currentVersion.major
       const isSoft = !isOutdatedMajor && remoteVersion.build.includes('soft')
+
       if (
         satisfies(currentVersion.version, `>= ${remoteVersion.version}`) ||
         isSkippedVersion(this.skippedVersions, remoteVersion.version)
@@ -40,31 +41,37 @@ export class Updater {
         this.info = null
         return null
       }
+
+      const body = await fetch(this.options.history)
+      const history: any = await body.json()
+      const historyRange = history.filter(
+        (item) => satisfies(item.version, `<= ${remoteVersion.version} > ${currentVersion.version}`)
+      )
       if (isOutdatedMajor) {
         remoteVersion.version = `${remoteVersion.major}.0.0`
       }
+      const historyCurrent = historyRange.find(
+        (item) => satisfies(item.version, `${remoteVersion.version}`)
+      )
+      if (!historyCurrent) {
+        return null
+      }
       if (isSoft && enabled.app) {
-        this.driver = new UpdaterCodePush(this.options, remoteVersion)
+        this.driver = new UpdaterCodePush(this.options, historyCurrent)
       } else if (enabled.apk) {
-        this.driver = new UpdaterApk(this.options, remoteVersion)
+        this.driver = new UpdaterApk(this.options, historyCurrent)
       } else if (enabled.ipa) {
-        this.driver = new UpdaterIpa(this.options, remoteVersion)
+        this.driver = new UpdaterIpa(this.options, historyCurrent)
       }
 
-      if (!this.driver || !await this.driver.checkForUpdate()) {
+      if (!this.driver || !await this.driver.checkForUpdate(remoteVersion)) {
         this.driver = null
         this.info = null
         return null
       }
 
-      const body = await fetch(this.options.history)
-      const history: any = await body.json()
-
-      const promo = history.filter(
-        (item) => satisfies(item.version, `<= ${remoteVersion.version} > ${currentVersion.version}`)
-      )
       this.info = Object.assign({}, remoteVersion, {
-        promo,
+        promo: historyRange,
         type: this.driver.type,
         force: remoteVersion.build.includes('force')
       })

@@ -1,9 +1,9 @@
-const { exec } = require('child_process');
-const fs = require('fs');
-const path = require('path');
-const chalk = require('chalk');
-const inquirer = require('inquirer');
-const semver = require('semver');
+const { exec } = require('child_process')
+const fs = require('fs')
+const path = require('path')
+const chalk = require('chalk')
+const inquirer = require('inquirer')
+const semver = require('semver')
 
 const packageFile = path.resolve(__dirname, '../package.json')
 const packageLock = path.resolve(__dirname, '../package-lock.json')
@@ -12,47 +12,49 @@ const historyFile = path.resolve(__dirname, '../app/config/history.json')
 const VERSION_BUMP = 'patch'
 const VERSION_REGEX = /^\d+\.\d+\.\d+\+(testing|staging|release)\.(soft|hard)(\.force)?$/
 const COMMIT_MSG = 'Deploying $VERSION$'
+const APK_URL = 'https://mobile.alphabetabox.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
+const IPA_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910'
 
 process.env['VISUAL'] = 'nano'
 process.env['EDITOR'] = 'nano'
 
-let config = null;
+let config = null
 
 function welcomeUser() {
-  console.log(chalk.green('DEPLOY POKER BAAZI MOBILE APP'));
-  console.log('');
+  console.log(chalk.green('DEPLOY POKER BAAZI MOBILE APP'))
+  console.log('')
 }
 
 async function explainUser() {
   // console.log('');
-  console.log('This utility will: ');
-  console.log('');
-  console.log('  1) Collect information about a new release (version and changes)');
-  console.log('  2) Save release info: package.json, package-lock.json, history.json');
-  console.log('  3) Commit and push release info to an application repository');
-  console.log('  4) Build pipeline will be triggered automatically by this commit');
-  console.log('');
+  console.log('This utility will: ')
+  console.log('')
+  console.log('  1) Collect information about a new release (version and changes)')
+  console.log('  2) Save release info: package.json, package-lock.json, history.json')
+  console.log('  3) Commit and push release info to an application repository')
+  console.log('  4) Build pipeline will be triggered automatically by this commit')
+  console.log('')
 }
 
 async function ensureFiles(files) {
   return Promise.all(
     Object.keys(files).map(fileName => new Promise((resolve, reject) => {
-      const fileContents = files[fileName];
+      const fileContents = files[fileName]
       fs.access(fileName, fs.W_OK, err => {
         if (err) {
           if (err.code === 'ENOENT' && err.errno === -2) {
             if (fileContents) {
               fs.writeFile(fileName, fileContents, err => {
                 if (err) {
-                  console.error(`Could not create ${fileName} file!`);
+                  console.error(`Could not create ${fileName} file!`)
                   reject(err)
                 } else {
                   // console.log(`Checking ${path.basename(fileName).underline} file write access -`, chalk.bold.green('CREATED'));
                   resolve(true)
                 }
-              });
+              })
             } else {
-              console.error(`Could not open ${fileName} file for write!`);
+              console.error(`Could not open ${fileName} file for write!`)
               reject(err)
             }
           }
@@ -60,15 +62,15 @@ async function ensureFiles(files) {
           // console.log(`Checking ${path.basename(fileName).underline} file write access -`, 'OK'.bold.green);
           resolve(true)
         }
-      });
+      })
     }))
-  );
+  )
 }
 
 async function enquireUser() {
 
-  const packageJson = JSON.parse(fs.readFileSync(packageFile));
-  const historyJson = JSON.parse(fs.readFileSync(historyFile));
+  const packageJson = JSON.parse(fs.readFileSync(packageFile))
+  const historyJson = JSON.parse(fs.readFileSync(historyFile))
 
   const changesList = []
 
@@ -129,9 +131,9 @@ async function enquireUser() {
       return false
     },
     message: chalk.red.bold('ATTENTION!') + ' Everything is ready to start deployment! Confirm?',
-  }]);
+  }])
 
-  console.log('');
+  console.log('')
 
 }
 
@@ -141,87 +143,95 @@ async function saveChanges() {
     return new Promise((resolve, reject) => {
       fs.writeFile(file, JSON.stringify(json, null, '  '), err => {
         if (err) {
-          console.error(`Could not save ${file} file!`);
+          console.error(`Could not save ${file} file!`)
           reject(err)
         } else {
           // console.log(`Checking ${path.basename(fileName).underline} file write access -`, chalk.bold.green('CREATED'));
           resolve(true)
         }
-      });
-    });
+      })
+    })
   }
 
   const execCommand = function(command) {
     return new Promise((resolve, reject) => {
       exec(command, (err, stdout, stderr) => {
         if (err) {
-          console.error(`Error executing command: ${err.message}`);
-          reject(err);
-          return;
+          console.error(`Error executing command: ${err.message}`)
+          reject(err)
+          return
         }
         if (stderr) {
           // console.error(`stderr: ${stderr}`);
           // reject(stderr);
-          resolve(true);
-          return;
+          resolve(true)
+          return
         }
         // console.log(`stdout: ${stdout}`);
-        resolve(true);
-      });
-    });
+        resolve(true)
+      })
+    })
   }
 
   if (config.confirm) {
-
-    const packageFileJson = JSON.parse(fs.readFileSync(packageFile));
-    const packageLockJson = JSON.parse(fs.readFileSync(packageLock));
-    const historyFileJson = JSON.parse(fs.readFileSync(historyFile));
+    const time = (new Date()).toISOString()
+    const packageFileJson = JSON.parse(fs.readFileSync(packageFile))
+    const packageLockJson = JSON.parse(fs.readFileSync(packageLock))
+    const historyFileJson = JSON.parse(fs.readFileSync(historyFile))
 
     const deployedVersion =
       (config.version + '+') +
       (config.type + '.') +
       (config.mode) +
-      (config.force ? '.force' : '');
+      (config.force ? '.force' : '')
 
-    packageFileJson.version = deployedVersion;
-    packageLockJson.version = deployedVersion;
+    packageFileJson.version = deployedVersion
+    packageLockJson.version = deployedVersion
 
-    historyFileJson.unshift({
+    const update = {
+      time,
       version: deployedVersion,
       changes: config.changes,
-    });
+    }
 
-    await refreshFile(historyFile, historyFileJson);
-    await refreshFile(packageLock, packageLockJson);
-    await refreshFile(packageFile, packageFileJson);
+    if (config.mode === 'hard') {
+      update['ipa_url'] = IPA_URL
+      update['apk_url'] = APK_URL.replace('$TYPE$', config.type).replace('$VERSION$', config.version)
+    }
 
-    const progressFeedback = setInterval(() => process.stdout.write('.'), 1000);
+    historyFileJson.unshift(update)
 
-    process.stdout.write(chalk.bold('  Working, please wait '));
-    await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}"`);
-    await execCommand(`git commit --no-verify -m "${COMMIT_MSG.replace('$VERSION$', deployedVersion)}"`);
-    await execCommand(`git push --no-verify`);
-    process.stdout.write(' ' + chalk.bold.green('Done!'));
-    process.stdout.write('\n\n');
+    await refreshFile(historyFile, historyFileJson)
+    await refreshFile(packageLock, packageLockJson)
+    await refreshFile(packageFile, packageFileJson)
+
+    const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
+
+    process.stdout.write(chalk.bold('  Working, please wait '))
+    await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}"`)
+    await execCommand(`git commit --no-verify -m "${COMMIT_MSG.replace('$VERSION$', deployedVersion)}"`)
+    await execCommand(`git push --no-verify`)
+    process.stdout.write(' ' + chalk.bold.green('Done!'))
+    process.stdout.write('\n\n')
 
     clearInterval(progressFeedback)
 
   }
 
-  return true;
+  return true
 
 }
 
-welcomeUser();
+welcomeUser()
 ensureFiles({
   [packageFile]: null,
   [packageLock]: null,
   [historyFile]: '[]',
 }).then(async () => {
-  await explainUser();
-  await enquireUser();
-  await saveChanges();
+  await explainUser()
+  await enquireUser()
+  await saveChanges()
   process.exit(0)
-}).catch((err) => {
+}).catch(() => {
   process.exit(0)
-});
+})

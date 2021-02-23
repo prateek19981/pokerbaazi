@@ -26,9 +26,9 @@ import { TableTabs } from './components/table-tabs/table-tabs'
 
 import { assets } from '../poker-table-view/poker-table-view.assets'
 import { useGameState } from './poker-table-main-state'
-import { enableLazyModals, ModalsEnabled } from '../poker-table-view/poker-table-view.config'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import * as Haptics from 'expo-haptics'
+import { config } from '@config'
 
 const Tab = createCustomTopTabNavigator()
 
@@ -192,16 +192,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const modals = useMemo(() => {
     return !canRenderModals ? null : (
       <>
-        {ModalsEnabled.pokerModalMenu && <PokerModalMenu />}
-        {ModalsEnabled.pokerModalSettings && <PokerModalSettings />}
-        {ModalsEnabled.pokerModalTheme && <PokerModalTheme />}
-        {ModalsEnabled.pokerModalPlayerDetails && <PokerModalPlayerDetails />}
-        {ModalsEnabled.pokerModalGameTableStats && <PokerModalStats lazy={enableLazyModals}/>}
-        {ModalsEnabled.pokerModalMiniTourney && <PokerModalMiniTourney lazy={enableLazyModals}/>}
-        {ModalsEnabled.pokerModalHandHistory && <PokerModalHandHistory lazy={enableLazyModals}/>}
-        {ModalsEnabled.pokerModalCha && <PokerModalChat />}
-        {ModalsEnabled.pokerModalBuyIn && <PokerModalBuyIn />}
-        {ModalsEnabled.pokerModalTopup && <PokerModalTopup />}
+        {config.ENABLED_MODALS.pokerModalMenu && <PokerModalMenu />}
+        {config.ENABLED_MODALS.pokerModalSettings && <PokerModalSettings />}
+        {config.ENABLED_MODALS.pokerModalTheme && <PokerModalTheme />}
+        {config.ENABLED_MODALS.pokerModalPlayerDetails && <PokerModalPlayerDetails />}
+        {config.ENABLED_MODALS.pokerModalGameTableStats && <PokerModalStats lazy={config.ENABLE_AUDIO}/>}
+        {config.ENABLED_MODALS.pokerModalMiniTourney && <PokerModalMiniTourney lazy={config.ENABLE_AUDIO}/>}
+        {config.ENABLED_MODALS.pokerModalHandHistory && <PokerModalHandHistory lazy={config.ENABLE_AUDIO}/>}
+        {config.ENABLED_MODALS.pokerModalCha && <PokerModalChat />}
+        {config.ENABLED_MODALS.pokerModalBuyIn && <PokerModalBuyIn />}
+        {config.ENABLED_MODALS.pokerModalTopup && <PokerModalTopup />}
       </>
     )
   }, [canRenderModals])
