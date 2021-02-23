@@ -1,9 +1,19 @@
 import EventEmitter from 'events'
-import { getEventExpiry } from '../../screens/poker-table-view/poker-table-view.config'
+import { config } from '@config'
 
 interface EventQueue {
   type: string
   params: any
+}
+
+const getEventExpiry = (event) => {
+
+  if (event.type === 'table-spinner-timing-show') {
+    return (event.params.spinnerInfo.timerTime + 1) * 1000
+  } else {
+    return config.EVENTS_EXPIRY[event.type]
+  }
+
 }
 
 export class EventQueueManager {

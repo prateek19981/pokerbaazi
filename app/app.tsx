@@ -151,7 +151,6 @@ const App: React.FunctionComponent = observer(() => {
         await appInitialize()
         await appCheckSession()
         setCanRenderApp(true)
-
       } else {
 
         // After logout or eject, we need to clear open

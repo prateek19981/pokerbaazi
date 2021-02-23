@@ -8,7 +8,7 @@ import { Button, Input } from 'react-native-elements'
 import { AudioPlayer } from '@utils'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { useStores } from '@models'
-import { enableAudio } from '../poker-table-view/poker-table-view.config'
+import { config } from '@config'
 
 // const fixedMaxRaiseValue = 1000
 
@@ -39,7 +39,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const step = useRef(Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1))))
     const play = useCallback(async (sound: string) => {
       try {
-        if (table.isAudible && !store.isAppMinimized && enableAudio) {
+        if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
           await AudioPlayer.playSound(sound)
         }
       } catch (err) {
