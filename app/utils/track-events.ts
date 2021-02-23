@@ -4,6 +4,7 @@ import { deeplinkNavigate } from './deeplink-navigate'
 import { getVersion } from './version'
 import { Device } from './device'
 import analytics from '@react-native-firebase/analytics'
+import axios from 'axios'
 
 // TODO: Remove console logs from this file
 
@@ -159,4 +160,16 @@ const trackCustomEventFirebase = async (userId = 0, username = "", eventName = "
 export const trackCustomEvent = async (userId, username, eventName, eventData) => {
   // console.log('trackCustomEvent', userId, username, eventName, eventData)
   trackCustomEventFirebase(userId.toString(), username.toString(), eventName.toString(), eventData)
+}
+
+export const getAppConfig = async () => {
+  const instance = axios.create({
+    baseURL: 'https://mobile.alphabetabox.com/config',
+    timeout: 1000,
+  })
+  const response = await instance.get('/app-config.json').then(function (response) {
+    console.log(response.status)
+  }).catch(function (error) {
+    console.log(error)
+  })
 }
