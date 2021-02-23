@@ -4,18 +4,18 @@ import { UpdateInfo, Version, Options } from './types'
 
 export class UpdaterCodePush {
   public type: string
-  public info: Version
+  public info: UpdateInfo
   private remotePackage: RemotePackage
   private localPackage: LocalPackage
 
-  constructor(options: Options, info: Version) {
+  constructor(options: Options, info: UpdateInfo) {
     this.type = 'code-push'
     this.info = info
   }
 
-  checkForUpdate = async () => {
+  async checkForUpdate (remoteVersion: Version) {
     this.remotePackage = await codePush.checkForUpdate()
-    return this.remotePackage && this.remotePackage.downloadUrl && this.remotePackage.description === this.info.raw
+    return this.remotePackage && this.remotePackage.downloadUrl && this.remotePackage.description === remoteVersion.raw
   }
 
   download = async (onProgress: (progress: {progress: number, receivedBytes: number, totalBytes: number}) => void) => {

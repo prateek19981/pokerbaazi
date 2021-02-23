@@ -474,7 +474,8 @@ export const images = {
   'image_chip_maroon': getSource(require('../screens/poker-table-view/blocks/block-move-chips/assets/chip-maroon.png')),
   'image_chip_pink': getSource(require('../screens/poker-table-view/blocks/block-move-chips/assets/chip-pink.png')),
   'image_chip_yellow': getSource(require('../screens/poker-table-view/blocks/block-move-chips/assets/chip-yellow.png')),
-  'image_chip_purple': getSource(require('../screens/poker-table-view/blocks/block-move-chips/assets/chip-purple.png'))
+  'image_chip_purple': getSource(require('../screens/poker-table-view/blocks/block-move-chips/assets/chip-purple.png')),
+  'welcome_banner': getSource(require('../screens/guest-welcome/assets/welcome-banner.png')),
 }
 
 export const initImages = () => {

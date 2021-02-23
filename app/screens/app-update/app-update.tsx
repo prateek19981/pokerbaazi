@@ -26,14 +26,11 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
     version: config.VERSION_ROW,
     url: config.UPDATE_VERSION_URL,
     history: config.UPDATE_HISTORY_URL,
-    apk: config.UPDATE_APK_URL,
-    ipa: config.UPDATE_IPA_URL,
     provider: config.UPDATE_APK_PROVIDER,
     enabled: {
       apk: Device.isAndroid && !Device.isDebug,
       ipa: Device.isIOS && !Device.isDebug,
-      // FIXME: Temporarily disabling CodePush updates, so that we could figure out where messed-up cards are coming from.
-      app: false, // !Device.isDebug,
+      app: !Device.isDebug,
     }
   }), [config])
 
@@ -52,6 +49,8 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
   const [showUpdateModal, setShowUpdateModal] = useState(true)
   const [remove, setRemove] = useState(false)
   const [info, setUpdateInfo] = useState<any>(null)
+
+  const [failedUpdates, setFailedUpdates] = useState<boolean>(false)
 
   const [progress, setProgress] = useState<{progress: number, receivedBytes: number, totalBytes: number}>({ progress: 0, receivedBytes: 0, totalBytes: 0 })
   const [downloadSize, setDownloadSize] = useState<number>(0)
@@ -132,24 +131,26 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
       duration: timing.quick,
       useNativeDriver: true,
     }).start(async () => {
+      try {
+        await update.download(info => setProgress({
+          receivedBytes: info.receivedBytes,
+          totalBytes: info.totalBytes,
+          progress: Math.round(info.progress * 100)
+        }))
+        setInstalllingUpdates(true)
+        await update.install()
+        setInstalllingUpdates(false)
 
-      await update.download(info => setProgress({
-        receivedBytes: info.receivedBytes,
-        totalBytes: info.totalBytes,
-        progress: Math.round(info.progress * 100)
-      }))
-
-      setInstalllingUpdates(true)
-      await update.install()
-      setInstalllingUpdates(false)
-
-      Animated.timing(timeline, {
-        toValue: 5,
-        duration: timing.quick,
-        useNativeDriver: true,
-      }).start(() => {
-        fadeLogo()
-      })
+        Animated.timing(timeline, {
+          toValue: 5,
+          duration: timing.quick,
+          useNativeDriver: true,
+        }).start(() => {
+          fadeLogo()
+        })
+      } catch {
+        setFailedUpdates(true)
+      }
     })
   }, [timeline])
 
@@ -166,38 +167,39 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
       useNativeDriver: true,
     }).start()
   }, [timeline])
+  const checkForUpdate = useCallback(async () => {
+    setFailedUpdates(false)
+    if (loaded) {
+      let updateInfo = null
+
+      if (!Device.isDebug) {
+        try {
+          setCheckingUpdates(true)
+          updateInfo = await update.checkForUpdate()
+        } catch (err) {
+          console.error('Error updating the app:', err)
+        }
+        setCheckingUpdates(false)
+      }
+
+      RNBootSplash.hide()
+
+      isFunction(props.onSplashed) && props.onSplashed()
+
+      if (updateInfo) {
+        timeline.setValue(1)
+        setShowUpdateModal(true)
+        setInstalllingUpdates(false)
+        setUpdateInfo(updateInfo)
+        startUpdateMovie()
+      } else {
+        fadeLogo()
+      }
+    }
+  }, [startUpdateMovie, loaded])
 
   useEffect(() => {
-
-    (async () => {
-
-      if (loaded) {
-
-        let updateInfo = null
-
-        if (!Device.isDebug) {
-          try {
-            setCheckingUpdates(true)
-            updateInfo = await update.checkForUpdate()
-          } catch (err) {
-            console.error('Error updating the app:', err)
-          }
-          setCheckingUpdates(false)
-        }
-
-        RNBootSplash.hide()
-
-        isFunction(props.onSplashed) && props.onSplashed()
-
-        if (updateInfo) {
-          setUpdateInfo(updateInfo)
-          startUpdateMovie()
-        } else {
-          fadeLogo()
-        }
-
-      }
-    })()
+    checkForUpdate()
   }, [startUpdateMovie, loaded])
 
   const componentContainer = useMemo(() => {
@@ -275,6 +277,27 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
       </View>
     </SwipeModal>, [isUpdates, isForce, showUpdateModal])
 
+  const failedModal = useMemo(() =>
+    <SwipeModal
+      isVisible={failedUpdates}
+      inOutAnimation={'fade'}
+      enableSwipe={false}
+      showHeader={false}
+      contentContainerStyle={{ flex: 1 }}
+      animatedContainerStyle={{ flex: 0.5 }}>
+      <View style={[styles.UpdateDialogContainer, styles.UpdateDialogWarningContainer]}>
+        <Text style={[styles.UpdateDialogTitle, styles.UpdateDialogWarningTitle]}>Error</Text>
+        <View style={styles.ChangelogContainer}>
+          <Text style={styles.ChangelogTitle}>Unknown update error. Check the connection.</Text>
+        </View>
+        <View style={styles.UpdateDialogButtonContainer}>
+          <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={checkForUpdate}>
+            <Text style={styles.TextLater}>Repeat updates</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </SwipeModal>
+  , [failedUpdates])
   return remove ? null : (
     <>
       <Animated.View style={[styles.Container, animation.Container]} />
@@ -282,6 +305,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
         <Text style={styles.LogoText}>PokerBaazi.com</Text>
         <Text style={styles.LogoTextSuper}>TM</Text>
       </Animated.View>
+      {failedModal}
       {componentContainer}
       {updateModal}
       {
@@ -295,7 +319,10 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
             <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
               <Text style={styles.UpdateStatus}>Downloading new update</Text>
               <ProgressBar progress={progress.progress} width={Device.windowWidth * 0.6}/>
-              <Text style={styles.DownloadProgress}>{convertFileSize(progress.receivedBytes)} / {convertFileSize(progress.totalBytes)} ({progress.progress}%)</Text>
+              <View style={styles.DownloadProgressContainer}>
+                <Text style={[styles.DownloadProgress, styles.DownloadProgressReceived]}>{convertFileSize(progress.receivedBytes)}</Text>
+                <Text style={styles.DownloadProgress}> / {convertFileSize(progress.totalBytes)} ({progress.progress}%)</Text>
+              </View>
             </Animated.View>
           ) : null}
     </>
