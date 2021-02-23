@@ -2,8 +2,7 @@ import { Instance, destroy, detach, flow, types, resolveIdentifier, cast } from 
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
-import { convertNumberToCommasKLC } from '@utils'
-import { enableQueue } from '../../screens/poker-table-view/poker-table-view.config'
+import { convertNumberToCommasKLC, Device } from '@utils'
 
 export const MAX_OPEN_TABLES = 3
 
@@ -318,7 +317,7 @@ const pokerTableMainProps = {
   // activeTable: types.safeReference(PokerTableViewModel),
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
-  isEventQueueEnabled: enableQueue,
+  isEventQueueEnabled: !Device.isRelease,
 }
 
 const pokerTableMainInstances = self => ({

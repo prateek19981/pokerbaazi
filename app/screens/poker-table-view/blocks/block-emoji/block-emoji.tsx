@@ -6,7 +6,6 @@ import Preset from '../../../poker-modal-player-details/poker-modal-player-detai
 import { styles } from './block-emoji.styles'
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
 import { config } from '@config'
-import { DURATION_BLOCKS } from '../../poker-table-view.config'
 
 const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -51,7 +50,7 @@ const Emoji = memo(
     const fadeOutEmoji = () => {
       Animated.timing(opacity, {
         toValue: 0,
-        duration: DURATION_BLOCKS.EMOJI_HIDE,
+        duration: config.DURATION_BLOCKS.EMOJI_HIDE,
         delay: 3500,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
@@ -61,7 +60,7 @@ const Emoji = memo(
     const fadeInEmoji = () => {
       Animated.timing(opacity, {
         toValue: 1,
-        duration: DURATION_BLOCKS.EMOJI_SHOW,
+        duration: config.DURATION_BLOCKS.EMOJI_SHOW,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(fadeOutEmoji)

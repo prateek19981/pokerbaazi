@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     height: 120 * Device.tableScale,
     left: -25 * Device.tableScale,
     position: 'absolute',
-    top: -27 * Device.tableScale,
+    top: -25 * Device.tableScale,
     width: 120 * Device.tableScale,
     zIndex: 1,
   } as ImageStyle,
