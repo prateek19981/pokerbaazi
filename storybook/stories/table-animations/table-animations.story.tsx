@@ -383,9 +383,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Open'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(0, users.map((users) => {
+                onPress={() => dealCardsRef.current.openCards(0, users.map((user) => {
                   return {
-                    ...users,
+                    ...user,
                     cards: ['3S', '4S']
                   }
                 }), 0)}
@@ -499,7 +499,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             <Button
               title={'Reset'}
               titleStyle={styles.TableButtonTitle}
-              onPress={() => dealCardsRef.current.resetPrecentage()}
+              onPress={() => dealCardsRef.current.resetPercentage()}
               buttonStyle={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
