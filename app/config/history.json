@@ -1,5 +1,11 @@
 [
   {
+    "version": "2.0.182+staging.soft",
+    "changes": [
+      "Testing CodePush login credentials"
+    ]
+  },
+  {
     "version": "2.0.181+release.hard.force",
     "changes": []
   },
