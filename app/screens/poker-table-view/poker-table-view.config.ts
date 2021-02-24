@@ -1,6 +1,3 @@
-import { useRef } from 'react'
-import { Device } from '@utils'
-
 const WINNING_SHOW_DURATION = 5000
 const WINNING_HIDE_DURATION = 50
 export const DURATION_BLOCKS = {
@@ -123,57 +120,4 @@ export const getEventExpiry = (event) => {
     return EVENTS_EXPIRY[event.type]
   }
 
-}
-
-// FIXME: Temporarily disabling event queue so we could safely deploy to test users.
-//        Will re-enable after making sure it's working consistently.
-export const enableQueue = false
-export const enableAudio = true
-export const enableLazyModals = true
-const enableBlocks = true
-const enableMainModals = true
-const enableViewModals = true
-
-export const BlocksEnabled = {
-  dealCards: enableBlocks || false,
-  moveChips: enableBlocks || false,
-  openCards: enableBlocks || false,
-  playerImage: enableBlocks || false,
-  playerBadge: enableBlocks || false,
-  timing: enableBlocks || false,
-  winner: enableBlocks || false,
-  dealer: enableBlocks || false,
-  chatBubble: enableBlocks || false,
-  emoji: enableBlocks || false,
-  handStrength: enableBlocks || false,
-  winningHand: enableBlocks || false,
-}
-
-export const ModalsEnabled = {
-  // Table Specific Modals
-  userActionMain: enableViewModals || false,
-  userActionRaise: enableViewModals || false,
-  userActionAdvance: enableViewModals || false,
-  userPostBlinds: enableViewModals || false,
-  joinWaitingList: enableViewModals || false,
-  tourneyBreak: enableViewModals || false,
-  reJoinTable: enableViewModals || false,
-  addOnModal: enableViewModals || false,
-  bountyModal: enableViewModals || false,
-  reBuyModal: enableViewModals || false,
-  tourneyAddOnAction: enableViewModals || false,
-  tourneyMessageModal: enableViewModals || false,
-  commonModal: enableViewModals || false,
-
-  // Common Modals
-  pokerModalMenu: enableMainModals || false,
-  pokerModalSettings: enableMainModals || false,
-  pokerModalTheme: enableMainModals || false,
-  pokerModalPlayerDetails: enableMainModals || false,
-  pokerModalGameTableStats: enableMainModals || false,
-  pokerModalMiniTourney: enableMainModals || false,
-  pokerModalHandHistory: enableMainModals || false,
-  pokerModalCha: enableMainModals || false,
-  pokerModalBuyIn: enableMainModals || false,
-  pokerModalTopup: enableMainModals || false,
 }

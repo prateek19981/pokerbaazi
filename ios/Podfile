@@ -21,6 +21,12 @@ end
 
 platform :ios, '10.0'
 
+project 'NewPokerBase', {
+  'Debug' => :debug,
+  'Staging' => :release,
+  'Release' => :release,
+}
+
 target 'NewPokerBase' do
   use_unimodules!(exclude: ['expo-splash-screen'])
   config = use_native_modules!

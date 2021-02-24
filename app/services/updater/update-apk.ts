@@ -17,13 +17,13 @@ export interface UpdateAPKVersion {
 
 export class UpdaterApk {
   public type: string
-  public info: Version
+  public info: UpdateInfo
   private options: Options
   private localPackage: {
     path: string | undefined
   }
 
-  constructor(options: Options, info: Version) {
+  constructor(options: Options, info: UpdateInfo) {
     this.type = 'server-apk'
     this.info = info
     this.options = options
@@ -33,12 +33,12 @@ export class UpdaterApk {
 
   }
 
-  async checkForUpdate () {
+  async checkForUpdate (remoteVersion: Version) {
     return true
   }
 
   download = async (onProgress: (progress: {progress: number, receivedBytes: number, totalBytes: number}) => void) => {
-    const fromUrl = this.options.apk.replace(/{\s*(\w+?)\s*}/g, (_, token) => this.info[token] || '')
+    const fromUrl = this.info.apk_url
     const toFile = `${RNFS.CachesDirectoryPath}/NewApp.apk`
     const progress = (p) => onProgress && onProgress({
       progress: p.bytesWritten / p.contentLength,

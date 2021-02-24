@@ -4,18 +4,21 @@ import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view.config'
 
 export interface DealCardProps {
+  id: number,
+  numberOfCards: number,
+  numberOfSeats: number,
   showPercentage: boolean,
   cardNumber: number,
-  numberOfCards: number,
   face: { current: string | null },
   cardRef: { current: string | null }
   percentageRef: { current: TextInput | null }
   position: AnimatedPoint,
-  id: Animated.Value,
   dealing: Animated.Value,
   visibleToggle: Animated.Value
   visibleCount: Animated.Value
   seat: { open: Animated.Value, visible: Animated.Value, percentVisible: Animated.Value, isCurrentUser: Animated.Value }
+  openAllCards: Animated.Value
+  showAllPercentages: Animated.Value
 }
 interface Duration {
   [key: string]: number,

@@ -1,22 +1,11 @@
 import * as React from 'react'
-import {
-  forwardRef,
-  FunctionComponent,
-  memo,
-  useImperativeHandle,
-  useCallback,
-  useMemo,
-  useEffect,
-  useRef,
-} from 'react'
-import { Animated, Easing, InteractionManager, TextInput, View } from 'react-native'
+import { forwardRef, FunctionComponent, memo, useImperativeHandle, useCallback, useMemo, useEffect, useRef } from 'react'
+import { Animated, Easing, TextInput, View } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
 import { percentageWidth, styles } from './block-deal-cards.styles'
 import { Device, isNumber } from '@utils'
 
-const trunc = v => Animated.subtract(v, Animated.modulo(v, 1))
-const modo = (a, n) => Animated.subtract(a, Animated.multiply(n, trunc(Animated.divide(a, n))))
 const useRequestAnimationFrames = () => {
   const tasks = useRef({}).current
   useEffect(() => () => Object.keys(tasks).forEach(key => cancelAnimationFrame(tasks[key])), [])
@@ -44,7 +33,10 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
     numberOfCards,
     cardNumber,
     percentageRef,
-    showPercentage
+    showPercentage,
+    openAllCards,
+    numberOfSeats,
+    showAllPercentages
   } = props
 
   const start = 0.5
@@ -59,20 +51,18 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
   const currentUserPercentageCenterOffset = marginOffset + margins + percentageWidth - percentageCenterOffset / 2
 
   const anim = useMemo(() => {
-    const numberOfSeats = Animated.divide(visibleCount, numberOfCards)
-    const number = modo(id, numberOfSeats)
-    const numberOfRounds = Animated.divide(visibleCount, numberOfSeats)
-    const currentOfRounds = trunc(Animated.divide(id, numberOfSeats))
-    const lengthOfRounds = Animated.divide(1, numberOfRounds)
-    const impositionOfRounds = Animated.multiply(lengthOfRounds, 0.85) // %
-    const fromOfRounds = Animated.multiply(Animated.subtract(lengthOfRounds, impositionOfRounds), currentOfRounds)
-    const speed = Animated.divide(Animated.add(lengthOfRounds, impositionOfRounds), numberOfSeats)
-    const impositionOfCard = Animated.multiply(speed, 0.5) // %
-    const from = Animated.add(fromOfRounds, Animated.multiply(number, Animated.subtract(speed, impositionOfCard)))
-    const to = Animated.add(from, Animated.add(speed, impositionOfCard))
+    const number = id % numberOfSeats
+    const currentRound = Math.floor(id / numberOfSeats)
+    const lengthOfRounds = 0.5
+    const impositionOfRounds = lengthOfRounds * 0.80 // %
+    const fromOfRounds = (lengthOfRounds - impositionOfRounds) * currentRound
+    const speed = (lengthOfRounds + impositionOfRounds) / numberOfSeats
+    const impositionOfCard = speed * 0.5 // %
+    const from = fromOfRounds + (number * (speed - impositionOfCard))
+    const to = from + speed + impositionOfCard
 
-    const move = Animated.divide(Animated.subtract(dealing, from), Animated.subtract(to, from)).interpolate({
-      inputRange: [0, 1],
+    const move = dealing.interpolate({
+      inputRange: [from, to],
       outputRange: [start, 1],
       extrapolate: 'clamp',
     })
@@ -82,7 +72,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       outputRange: [0, 0, 1],
     })
 
-    const isOpen = Animated.multiply(moveEnd, seat.open)
+    const isOpen = Animated.multiply(moveEnd, Animated.multiply(seat.open, Animated.diffClamp(Animated.add(openAllCards, seat.isCurrentUser), 0, 1)))
     const isVisible = Animated.multiply(seat.visible, visibleToggle)
     const notCurrentUser = Animated.subtract(1, seat.isCurrentUser)
 
@@ -102,12 +92,12 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
           numberOfCards >= 4
             ? position.x.interpolate({
               inputRange: [-1, 0, 1],
-              outputRange: [2 * margins, 0, center + (numberOfCards === 4 ? 10 * Device.tableScale : margins)],
+              outputRange: [(2 * margins) + (8 * Device.tableScale), 0, center + (numberOfCards === 4 ? 10 * Device.tableScale : margins - (10 * Device.tableScale))],
               extrapolate: 'clamp',
             })
             : center
         ),
-        Animated.add(cardNumber * margins, Animated.multiply(Animated.subtract(1, notCurrentUser), currentPlayerOffset))
+        Animated.add(cardNumber * margins, Animated.multiply(seat.isCurrentUser, currentPlayerOffset))
       ))
     )
 
@@ -155,7 +145,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       },
       percentage: {
         transform: percentageTransform,
-        opacity: seat.percentVisible
+        opacity: Animated.multiply(seat.percentVisible, showAllPercentages)
       }
     }
   }, [id, visibleCount, dealing, seat, position, center, cardNumber])
@@ -199,6 +189,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const dealing = useRef(new Animated.Value(0)).current
     const visibleToggle = useRef(new Animated.Value(0)).current
     const visibleCount = useRef(new Animated.Value(1)).current
+    const openAllCards = useRef(new Animated.Value(0)).current
+    const showAllPercentages = useRef(new Animated.Value(0)).current
     const dealingStatus = useRef<number>(0)
 
     const animations = useRef({
@@ -223,10 +215,10 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const metadata = useMemo(() => {
       return Array(points.numberOfCards * points.numberOfSeats)
         .fill(0)
-        .map((_, id) => {
+        .map((_, index) => {
 
-          const seatID = id % points.numberOfSeats
-          const cardNumber = Math.floor(id / points.numberOfSeats)
+          const seatID = index % points.numberOfSeats
+          const cardNumber = Math.floor(index / points.numberOfSeats)
           const cardRef = { current: null }
           const percentageRef: {current: TextInput} = { current: null }
           const face = { current: null }
@@ -254,7 +246,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             cardNumber,
             showPercentage: cardNumber === 0,
             seat: seats[seatID],
-            id: new Animated.Value(0),
             position: points.playerCards[seatID],
           }
         })
@@ -263,9 +254,11 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const cleanCards = () => {
       dealing.setValue(0)
+      openAllCards.setValue(0)
       seats.forEach(seat => {
         seat.visible.setValue(0)
         seat.open.setValue(0)
+        seat.isCurrentUser.setValue(0)
       })
       metadata.forEach(meta => {
         if (meta.cardRef.current) {
@@ -277,9 +270,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     }
 
     const openCards = (time, userSeats = [], userCurrentSeatId = -1, frontDeckType: string) => {
-      if (dealingStatus.current < 2) {
-        return null
-      }
+      if (dealingStatus.current < 2) return null
 
       const durationCards = duration.DEAL_CARDS_OPEN + (duration.DEAL_CARDS_OPEN - time)
       const openSeats = userSeats.reduce((total, info) => {
@@ -292,9 +283,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             meta: metadata[cardId],
             seatId: info.seatId,
           }
-        })
-          .filter(card => card.meta && !card.meta.face.current && card.face !== 'CB')
-
+        }).filter(card => card.meta && !card.meta.face.current && card.face !== 'CB')
         return (!cards.length || !meta)
           ? total
           : total.concat({
@@ -305,49 +294,49 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           })
       }, [])
 
-      openSeats.reduce((total, { current, cards, meta }) => {
-        current && meta.isCurrentUser.setValue(1)
-        return total.concat(cards)
-      }, [])
-        .forEach(({ meta, face }) => { meta.setCard(face, frontDeckType) })
+      const open = (animationValue) => {
 
-      const open = () => {
+        openSeats.reduce((total, { current, cards, meta }) => {
+          (animationValue === openAllCards) && current && meta.isCurrentUser.setValue(1)
+          return total.concat(cards)
+        }, [])
+          .forEach(({ meta, face }) => { meta.setCard(face, frontDeckType) })
 
         if (isNumber(time) && time < durationCards) {
-          const anims = openSeats.map(
-            ({ meta }) => {
-              time > 0 && meta.open.setValue(time / durationCards)
-              return Animated.timing(meta.open, {
-                toValue: 1,
-                duration: durationCards - time,
-                useNativeDriver: true,
-                easing: Easing.linear,
-              })
-            }
-          )
-          Animated.parallel(anims).start(() => {
-            onOpenAnimationEnd && onOpenAnimationEnd()
-          })
+          time > 0 && openAllCards.setValue(time / durationCards)
+
+          Animated.timing(animationValue, {
+            toValue: 1,
+            duration: durationCards - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(onOpenAnimationEnd)
+
         } else {
-          openSeats.forEach(({ meta }) => meta.open.setValue(1))
+          animationValue.setValue(1)
         }
       }
 
-      animationRequests('openCards', () => {
+      openSeats.length && animationRequests('openCards', () => {
+        const animationValue = (openSeats.length === 1 && openSeats[0].current) ? openSeats[0].meta.isCurrentUser : openAllCards
+        onOpenAnimationStart && onOpenAnimationStart()
+
+        openSeats.map(seat => seat.meta.open.setValue(1))
+
         if (isNumber(time) && time < duration.DEAL_CARDS_SCALE) {
-          onOpenAnimationStart && onOpenAnimationStart()
-          const anims = openSeats.map(({ meta }) => {
-            time > 0 && meta.open.setValue(time / duration.DEAL_CARDS_SCALE / 0.5)
-            return Animated.timing(meta.open, {
-              toValue: 0.5,
-              duration: duration.DEAL_CARDS_SCALE - time,
-              useNativeDriver: true,
-              easing: Easing.linear,
-            })
-          })
-          Animated.parallel(anims).start(open)
+          time > 0 && openAllCards.setValue(time / duration.DEAL_CARDS_SCALE / 0.5)
+
+          Animated.timing(animationValue, {
+            toValue: 0.5,
+            duration: duration.DEAL_CARDS_SCALE - time,
+            useNativeDriver: true,
+            easing: Easing.linear,
+          }).start(
+            () => open(animationValue)
+          )
+
         } else {
-          open()
+          open(animationValue)
         }
       })
     }
@@ -455,7 +444,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       }
 
       const cardsCount = seatIndices.length * points.numberOfCards
-      const durationCards = duration.DEAL_CARDS_DEALING * cardsCount
+      const durationCards = duration.DEAL_CARDS_DEALING * (seatIndices.length + points.numberOfCards)
       dealingStatus.current = 1
       visibleCount.setValue(cardsCount === 0 ? 1 : cardsCount)
       visibleToggle.setValue(1)
@@ -465,9 +454,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           seats[seat] && seats[seat].visible.setValue(1)
           Array(points.numberOfCards)
             .fill(0)
-            .map((_, card) => {
-              const id = seat + card * points.numberOfSeats
-              prev.push({ id, value: index + card * seatIndices.length })
+            .map((_, cardIndex) => {
+              const id = seat + cardIndex * points.numberOfSeats
+              prev.push({ id, value: index + cardIndex * seatIndices.length })
             })
           return prev
         }, [])
@@ -475,7 +464,6 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         .map(({ id, value }) => {
           const meta = metadata[id]
           if (meta) {
-            meta.id.setValue(value)
             meta.setCard(null, backDecktype)
           }
         })
@@ -522,53 +510,39 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         })
     }
 
-    const showPercentage = useRef((winPercentage: unknown[], time: number | null) => {
-      animationRequests('showPercentage', () => {
-        animations.percentage = Animated.parallel(metadata
-          .filter(meta => {
-            if (meta.showPercentage && winPercentage[meta.seatID] && meta.percentageRef.current) {
-              meta.percentageRef.current.setNativeProps({ text: `${winPercentage[meta.seatID]}%` })
-              return true
-            }
-            return false
-          })
-          .map(meta => {
-            const animationDuration = (isNumber(time) && time < duration.PERCENTAGE_SHOW) ? (duration.PERCENTAGE_SHOW - time) : 0
-            return (
-              Animated.timing(meta.seat.percentVisible, {
-                toValue: 1,
-                duration: animationDuration,
-                useNativeDriver: true,
-                easing: Easing.linear,
-              })
-            )
-          }))
-
-        animations.percentage.start(() => {
-          animations.percentage = null
-        })
-
-      })
-
-    }).current
-
-    const resetPrecentage = useRef(() => {
+    const showPercentage = useRef((winPercentage: string[], time: number | null) => {
       metadata.forEach(meta => {
-        if (meta.showPercentage && meta.percentageRef.current) {
-          meta.seat.percentVisible.setValue(0)
+        if (meta.showPercentage && winPercentage[meta.seatID] && meta.percentageRef.current) {
+          meta.percentageRef.current.setNativeProps({ text: `${winPercentage[meta.seatID]}%` })
+          meta.seat.percentVisible.setValue(1)
         }
       })
+      animationRequests('showPercentage', () => {
+        const animationDuration = (isNumber(time) && time < duration.PERCENTAGE_SHOW) ? (duration.PERCENTAGE_SHOW - time) : 0
+        Animated.timing(showAllPercentages, {
+          toValue: 1,
+          duration: animationDuration,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }).start()
+      })
+
     }).current
 
-    useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, dimCards, resetCards, highlightCards, updateCards, showPercentage, resetPrecentage }))
+    const resetPercentage = useRef(() => {
+      showAllPercentages.setValue(0)
+      metadata.forEach(meta => meta.showPercentage && meta.percentageRef.current && meta.seat.percentVisible.setValue(0))
+    }).current
+
+    useImperativeHandle(ref, () => ({ dealCards, openCards, removeCards, dimCards, resetCards, highlightCards, updateCards, showPercentage, resetPercentage }))
 
     const component = useMemo(
       () =>
-        metadata.map((meta, key) => {
+        metadata.map((meta, cardIndex) => {
           return (
             <CardDeal
-              key={`CardDeal-${key}`}
-              id={meta.id}
+              key={`CardDeal-${cardIndex}`}
+              id={cardIndex}
               face={meta.face}
               cardRef={meta.cardRef}
               percentageRef={meta.percentageRef}
@@ -580,6 +554,9 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
               cardNumber={meta.cardNumber}
               position={meta.position}
               showPercentage={meta.showPercentage}
+              openAllCards={openAllCards}
+              showAllPercentages={showAllPercentages}
+              numberOfSeats={points.numberOfSeats}
             />
           )
         }),

@@ -17,4 +17,5 @@ export interface CardProps extends CardViewProps {
   shadow: ViewStyle | Record<string, any>,
   type: CardType,
   cardRef: any
+  supportHighlight?: boolean
 }

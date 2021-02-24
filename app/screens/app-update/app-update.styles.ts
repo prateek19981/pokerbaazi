@@ -99,6 +99,9 @@ export const styles = StyleSheet.create({
     height: Device.windowHeight
   },
 
+  UpdateDialogWarningContainer: {
+    height: '60%'
+  },
   UpdateDialogContainer: {
     borderRadius: 6,
     width: '80%',
@@ -107,7 +110,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     height: '100%'
   },
-
+  UpdateDialogWarningTitle: {
+    backgroundColor: colors.palette.red45,
+  },
   UpdateDialogTitle: {
     fontFamily: fonts.regular,
     backgroundColor: colors.palette.blue67,
@@ -197,4 +202,13 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 10
   },
+
+  DownloadProgressContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  DownloadProgressReceived: {
+    width: 60,
+    textAlign: 'right'
+  }
 })

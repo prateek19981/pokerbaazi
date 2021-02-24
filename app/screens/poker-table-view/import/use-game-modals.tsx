@@ -15,8 +15,8 @@ import { PokerModalAddon } from '../../poker-modal-addon/poker-modal-addon'
 import { PokerModalBounty } from '../../poker-modal-bounty/poker-modal-bounty'
 import { PokerModalTourneyMessage } from '../../poker-modal-tourney-message/poker-modal-tourney-message'
 import { PokerModalAddOnAction } from '../../poker-modal-addon-action/poker-modal-add-on-action'
-import { ModalsEnabled } from '../poker-table-view.config'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
+import { config } from '@config'
 
 interface Blocks {
   show: (arg1?) => void
@@ -65,21 +65,21 @@ export const useGameModals = function(table: PokerTableView, tableIndex: number)
 
   const cachedModals = useMemo(() => (
     <>
-      {ModalsEnabled.userActionMain && <PokerModalPlayerAction ref={modals.playerAction} table={table} tableIndex={tableIndex} onRaisePress={showRaiseActions} />}
-      {ModalsEnabled.userActionRaise && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} tableIndex={tableIndex} onCloseModal={showMainActions} />}
-      {ModalsEnabled.userActionAdvance && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} tableIndex={tableIndex} onCloseModal={hideAdvanceActions} />}
-      {ModalsEnabled.commonModal && <PokerModalCommon ref={modals.commonMessage} table={table} tableIndex={tableIndex}/>}
+      {config.ENABLED_MODALS.userActionMain && <PokerModalPlayerAction ref={modals.playerAction} table={table} tableIndex={tableIndex} onRaisePress={showRaiseActions} />}
+      {config.ENABLED_MODALS.userActionRaise && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} tableIndex={tableIndex} onCloseModal={showMainActions} />}
+      {config.ENABLED_MODALS.userActionAdvance && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} tableIndex={tableIndex} onCloseModal={hideAdvanceActions} />}
+      {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={modals.commonMessage} table={table} tableIndex={tableIndex}/>}
 
-      {ModalsEnabled.userPostBlinds && !isTourney && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} tableIndex={tableIndex}/>}
-      {ModalsEnabled.joinWaitingList && !isTourney && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
+      {config.ENABLED_MODALS.userPostBlinds && !isTourney && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} tableIndex={tableIndex}/>}
+      {config.ENABLED_MODALS.joinWaitingList && !isTourney && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
 
-      {ModalsEnabled.tourneyBreak && isTourney && <PokerModalTourneyBreak ref={modals.tourneyBreak}/>}
-      {ModalsEnabled.reJoinTable && <PokerModalRejoin ref={modals.reJoin} table={table} tableIndex={tableIndex}/>}
-      {ModalsEnabled.addOnModal && isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
-      {ModalsEnabled.bountyModal && isTourney && <PokerModalBounty ref={modals.bounty} />}
-      {ModalsEnabled.reBuyModal && isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
-      {ModalsEnabled.tourneyAddOnAction && isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} tableIndex={tableIndex}/>}
-      {ModalsEnabled.tourneyMessageModal && isTourney && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
+      {config.ENABLED_MODALS.tourneyBreak && isTourney && <PokerModalTourneyBreak ref={modals.tourneyBreak}/>}
+      {config.ENABLED_MODALS.reJoinTable && <PokerModalRejoin ref={modals.reJoin} table={table} tableIndex={tableIndex}/>}
+      {config.ENABLED_MODALS.addOnModal && isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
+      {config.ENABLED_MODALS.bountyModal && isTourney && <PokerModalBounty ref={modals.bounty} />}
+      {config.ENABLED_MODALS.reBuyModal && isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
+      {config.ENABLED_MODALS.tourneyAddOnAction && isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} tableIndex={tableIndex}/>}
+      {config.ENABLED_MODALS.tourneyMessageModal && isTourney && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
     </>
   ), [])
 

@@ -214,27 +214,19 @@ function CardRiver({
   const frontCardRefs = useRef([]).current
   const backCardRefs = useRef([]).current
 
-  const setIcon = useCallback((icon: string, frontDeckType?: string, backDeckType?: string) => {
-    frontCardRefs.forEach((ref) => {
-      ref.setIcon(icon, frontDeckType)
-    })
+  const setIcon = useRef((icon: string, frontDeckType?: string, backDeckType?: string) => {
+    frontCardRefs.forEach(ref => ref.setIcon(icon, frontDeckType))
+    backCardRefs.forEach(ref => ref.setIcon('CB', backDeckType))
+  }).current
 
-    backCardRefs.forEach((ref) => {
-      ref.setIcon('CB', backDeckType)
-    })
-  }, [])
+  const setDeckType = useRef((frontDeckType: string, backDeckType: string) => {
+    frontCardRefs.forEach(ref => ref.setDeckType(frontDeckType))
+    backCardRefs.forEach(ref => ref.setDeckType(backDeckType))
+  }).current
 
-  const setDeckType = useCallback((frontDeckType: string, backDeckType: string) => {
-    frontCardRefs.forEach((ref) => {
-      ref.setDeckType(frontDeckType)
-    })
+  const setHighlight = useRef((highlight: boolean) => frontCardRefs.forEach(ref => ref.setHighlight(highlight))).current
 
-    backCardRefs.forEach((ref) => {
-      ref.setDeckType(backDeckType)
-    })
-  }, [])
-
-  useImperativeHandle(cardRef, () => ({ setIcon, setDeckType }))
+  useImperativeHandle(cardRef, () => ({ setIcon, setDeckType, setHighlight }))
 
   return (
     <Animated.View

@@ -430,6 +430,7 @@
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
+					"-w",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi;
 				PRODUCT_NAME = PokerBaazi;
@@ -523,6 +524,7 @@
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
+					"-w",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
 				PRODUCT_NAME = PokerBaazi;

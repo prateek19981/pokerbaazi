@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 export type UpdateTypes = 'app-store' | 'server-apk' | 'code-push'
 
 export interface Version {
@@ -10,20 +11,23 @@ export interface Version {
   force: boolean
 }
 
-export interface UpdateInfo extends Version {
-  type: UpdateTypes,
-}
-
 export interface Options {
   url: string
   history: string
   version: string
   provider: string
-  apk: string
-  ipa: string
   enabled: {
     apk: boolean
     ipa: boolean
     app: boolean
   }
+}
+
+export interface UpdateInfo {
+  ipa_url: string
+  apk_url: string
+}
+
+export interface UpdaterInfo extends Version {
+  type: UpdateTypes,
 }

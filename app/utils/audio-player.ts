@@ -1,5 +1,6 @@
 import RNSound from 'react-native-sound'
-import { enableAudio } from '../screens/poker-table-view/poker-table-view.config'
+import { config } from '@config'
+
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
 const files = {
   check: require('../screens/poker-table-view/assets/sounds/player-action-check.mp3'),
@@ -58,7 +59,7 @@ class Sound {
 const assets: { [name: string]: Promise<void | Sound> | Sound } = {}
 
 const loadSound = async (id: string, source?: string | number): Promise<void | Sound> => {
-  if (!enableAudio) return null
+  if (!config.ENABLE_AUDIO) return null
   if (assets[id]) {
     return assets[id]
   }

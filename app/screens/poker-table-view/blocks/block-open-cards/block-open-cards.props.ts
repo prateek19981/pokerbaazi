@@ -23,5 +23,5 @@ export interface OpenCardsProps {
     pointInitial?: Point
     pointOpened?: Point
     marginX?: number
-    cardsTemplate?: string[]
+    isRIT?: boolean
 }

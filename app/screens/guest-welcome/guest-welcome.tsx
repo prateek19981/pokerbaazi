@@ -12,6 +12,7 @@ import FastImage from 'react-native-fast-image'
 
 const playerIcon = images['image_player_icon']
 const pokerBaaziLogo = images['image_pokerbaazi_logo']
+const welcomeBanner = images['welcome_banner']
 
 export interface LoginWelcomeScreenProps {
 }
@@ -42,7 +43,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
             <Text style={styles.IndiaKhelgaText}>#RaiseYourGame</Text>
           </View>
           <View style={styles.MiddleContainer}>
-            <CustomImage resizeMode={FastImage.resizeMode.contain} style={styles.PlayerIcon} source={{ uri: 'https://mobile.alphabetabox.com/config/assets/pre-login/welcome-banner.png' }}/>
+            <CustomImage resizeMode={FastImage.resizeMode.contain} style={styles.PlayerIcon} source={welcomeBanner}/>
           </View>
           <View style={styles.BottomContainer}>
             <TouchableOpacity

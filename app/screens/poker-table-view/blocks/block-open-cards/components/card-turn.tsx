@@ -22,6 +22,7 @@ function CardTurn({
   animatedValue = new Value(0),
   style,
   shadow,
+  supportHighlight = true,
   ...props
 }: CardProps) {
   const _animatedValue = useRef(animatedValue).current
@@ -82,7 +83,11 @@ function CardTurn({
     backCardRef.current.setDeckType(backDeckType)
   }, [])
 
-  useImperativeHandle(cardRef, () => ({ setIcon, setDeckType }))
+  const setHighlight = useCallback((highlight: boolean) => {
+    frontCardRef.current.setHighlight(highlight)
+  }, [])
+
+  useImperativeHandle(cardRef, () => ({ setIcon, setDeckType, setHighlight }))
 
   return (
     <Animated.View style={[styles.card, shadow, size, style]}>
@@ -99,6 +104,7 @@ function CardTurn({
         <IconCard
           ref={frontCardRef}
           style={size}
+          supportHighlight={supportHighlight}
           {...props}
         />
         <Animated.View
