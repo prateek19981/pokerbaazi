@@ -63,7 +63,7 @@ const pokerTableGameState = (self) => ({
   /** @param userTabTimer: {types.boolean} */
   userTabTimer: false,
 
-  /** @param chatMessages: {types.array} */
+  /** @param chatMessages: {PokerTableChatHistoryItemModel[]} */
   chatMessages: []
 
 })

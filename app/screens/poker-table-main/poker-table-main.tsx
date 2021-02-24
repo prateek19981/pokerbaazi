@@ -26,6 +26,7 @@ import { TableTabs } from './components/table-tabs/table-tabs'
 
 import { assets } from '../poker-table-view/poker-table-view.assets'
 import { useGameState } from './poker-table-main-state'
+import { ModalsEnabled } from '../poker-table-view/poker-table-view.config'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import * as Haptics from 'expo-haptics'
 import { config } from '@config'
@@ -196,9 +197,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         {config.ENABLED_MODALS.pokerModalSettings && <PokerModalSettings />}
         {config.ENABLED_MODALS.pokerModalTheme && <PokerModalTheme />}
         {config.ENABLED_MODALS.pokerModalPlayerDetails && <PokerModalPlayerDetails />}
-        {config.ENABLED_MODALS.pokerModalGameTableStats && <PokerModalStats lazy={config.ENABLE_AUDIO}/>}
-        {config.ENABLED_MODALS.pokerModalMiniTourney && <PokerModalMiniTourney lazy={config.ENABLE_AUDIO}/>}
-        {config.ENABLED_MODALS.pokerModalHandHistory && <PokerModalHandHistory lazy={config.ENABLE_AUDIO}/>}
+        {config.ENABLED_MODALS.pokerModalGameTableStats && <PokerModalStats />}
+        {config.ENABLED_MODALS.pokerModalMiniTourney && <PokerModalMiniTourney />}
+        {config.ENABLED_MODALS.pokerModalHandHistory && <PokerModalHandHistory />}
         {config.ENABLED_MODALS.pokerModalCha && <PokerModalChat />}
         {config.ENABLED_MODALS.pokerModalBuyIn && <PokerModalBuyIn />}
         {config.ENABLED_MODALS.pokerModalTopup && <PokerModalTopup />}

@@ -51,11 +51,18 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   LoaderContainer: {
-    flex: 1,
-    backgroundColor: colors.palette.black2F,
+    display: 'none',
+    position: 'relative',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: '100%',
     width: Device.screenWidth * 0.8,
-    justifyContent: 'center',
+    backgroundColor: colors.palette.black2F,
+    alignSelf: 'center',
     alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
 })

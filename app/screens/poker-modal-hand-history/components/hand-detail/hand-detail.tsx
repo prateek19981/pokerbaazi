@@ -60,9 +60,15 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
 
   roundDetails = Object.entries(roundDetails)
   const noRecordAvailable = useRef<Text>(null)
-  const updateHandIndex = useRef((index) => { setHandIndex(index) }).current
+  const summaryRef = useRef<View>(null)
+  const updateHandIndex = useRef((index: number) => { setHandIndex(index) }).current
 
-  const setNoRecordAvailable = (bool) => { noRecordAvailable.current && noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' }) }
+  const setNoRecordAvailable = (bool: boolean) => {
+    noRecordAvailable.current &&
+    noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' })
+    summaryRef.current &&
+    summaryRef.current.setNativeProps({ display: !bool ? 'flex' : 'none' })
+  }
 
   useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
@@ -73,6 +79,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
             No details available
         </Text>
       </View>
+
       {roundDetails.map(([roundName, roundInfo], index) => {
         if (!roundInfo || roundInfo.length === 0) return null
         return (
@@ -111,8 +118,8 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
         )
       })}
       <View style={styles.ItemShowdownHeader}>
-        <View style={styles.ItemHeader}>
-          <Text style={styles.ItemHeaderText} >Summary</Text>
+        <View ref={summaryRef} style={[styles.ItemHeader, { display: 'none' }]}>
+          <Text style={styles.ItemHeaderText}>Summary</Text>
         </View>
         {playerDetails.map((item, index) => {
           const isSelf = item.username === store.AuthDetails.userNickname
