@@ -379,6 +379,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
     gameBigBlind,
     gameSmallBlind,
     gameId,
+    reservedSeatId
   } = gameState.state || { }
 
   const resetTimer = useRef(() => {
@@ -399,7 +400,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
 
   const unReserveSeat = async () => {
     if (!joinGameInPressed.current) {
-      await table.c.reserveSeat(gameState.state.reservedSeatId, false)
+      await store.PokerTables.activeTable.c.reserveSeat(reservedSeatId, false)
     }
   }
 

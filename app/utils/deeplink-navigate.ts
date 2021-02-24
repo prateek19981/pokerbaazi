@@ -4,7 +4,7 @@ import { GameListType } from '../models/constants'
 
 // TODO: Remove console logs from this file
 export const deeplinkNavigate = (navigation, item) => {
-  console.log('deeplinkNavigate item:', item)
+  // console.log('deeplinkNavigate item:', item)
   if (!item.redirectionType) {
     return
   }

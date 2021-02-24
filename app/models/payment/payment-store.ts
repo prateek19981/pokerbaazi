@@ -90,6 +90,10 @@ const PaymentStore = types
   }))
   .actions((self) => {
 
+    const updateDepositingLoader = (status: boolean) => {
+      self.isDepositingCash = status
+    }
+
     const updateIsDepositValid = (value) => {
       self.isDepositValid = value
     }
@@ -261,6 +265,13 @@ const PaymentStore = types
             status: SnackbarStatusEnum.ERROR,
             error: 'accountApi.addCashMinimumDepositValidation'
           }).setDynamicValues({ 'AMOUNT': amount || 25 })
+        } else if (error.code === 422104) {
+          const state = 'error.message'
+          self.snackbars.put({
+            id: screenId,
+            status: SnackbarStatusEnum.FAILURE,
+            error: 'accountApi.belongToBannedState'
+          }).setDynamicValues({ 'STATE_NAME': state })
         } else {
           const errorMeesage = getErrorMessage(error.code)
           self.snackbars.put({
@@ -344,7 +355,7 @@ const PaymentStore = types
         } else {
           updateJuspayOrderInfo(msg)
         }
-        self.isDepositingCash = false
+        self.isDepositingCash = self.selectedPaymentMode === PaymentModes.JUSPAY
       } catch (error) {
         self.isDepositingCash = false
         if (error.code === 422099) {
@@ -445,7 +456,8 @@ const PaymentStore = types
       setPaymentStatusLoader,
       preFetchPaymentStatus,
       updateSelectedCardDetail,
-      updateTransactionId
+      updateTransactionId,
+      updateDepositingLoader
     }
   })
 

@@ -2,8 +2,7 @@ import { Instance, destroy, detach, flow, types, resolveIdentifier, cast } from 
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
-import { convertNumberToCommasKLC } from '@utils'
-import { enableQueue } from '../../screens/poker-table-view/poker-table-view.config'
+import { convertNumberToCommasKLC, Device } from '@utils'
 
 export const MAX_OPEN_TABLES = 3
 
@@ -19,6 +18,12 @@ interface PokerTableThemes {
   frontCardType: 'classic'|'fullColor'|'fourColor'|'bigFoot'
 }
 
+interface PokerTableChatOptions {
+  muteSpectator: boolean
+  hideChatBubble: boolean
+  muteAll: boolean
+}
+
 export enum SETTINGS_OPTIONS {
   showHandStrength,
   showStackInBB,
@@ -27,6 +32,12 @@ export enum SETTINGS_OPTIONS {
   muckHand,
   sounds,
   vibration
+}
+
+export enum CHAT_OPTIONS {
+  muteSpectator,
+  hideChatBubble,
+  muteAll
 }
 
 export const initialListSwitchItems = [
@@ -70,6 +81,11 @@ const PokerTableSettingsModel = types.model({
     backCardType: 'classic',
     frontCardType: 'classic'
   }),
+  chatSettings: types.frozen<PokerTableChatOptions>({
+    muteSpectator: false,
+    hideChatBubble: false,
+    muteAll: false
+  })
 })
 
 const pokerTableMainActions = (self) => ({
@@ -258,12 +274,24 @@ const pokerTableMainViews = (self) => ({
     return !!self.openTables.filter(table => table.exitInProgress).length
   },
 
+  get isSpectatorChatMuted() {
+    return self.pokerTableSettings.chatSettings && self.pokerTableSettings.chatSettings.muteSpectator
+  },
+
+  get isChatBubbleHidden() {
+    return self.pokerTableSettings.chatSettings && self.pokerTableSettings.chatSettings.hideChatBubble
+  },
+
+  get isChatMuteAll() {
+    return self.pokerTableSettings.chatSettings && self.pokerTableSettings.chatSettings.muteAll
+  },
+
   getFormattedBalance(balance: number, bigBlind: number) {
     if (balance) {
       if (self.isBBSelected) {
 
         return convertNumberToCommasKLC(
-          (balance / bigBlind),
+          (balance / bigBlind) || 0,
           false,
           true,
           false
@@ -289,7 +317,7 @@ const pokerTableMainProps = {
   // activeTable: types.safeReference(PokerTableViewModel),
   openTables: types.array(PokerTableViewModel),
   isFocused: false,
-  isEventQueueEnabled: enableQueue,
+  isEventQueueEnabled: !Device.isRelease,
 }
 
 const pokerTableMainInstances = self => ({
@@ -390,6 +418,10 @@ const pokerTableSettingsActions = self => ({
 
   setThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string) => {
     self.pokerTableSettings.currentTheme = { backCardType, backgroundType, frontCardType }
+  },
+
+  setChatSettings: (key: string) => {
+    self.pokerTableSettings.chatSettings[key] = !self.pokerTableSettings.chatSettings[key]
   },
 
   setData: (data: any) => {

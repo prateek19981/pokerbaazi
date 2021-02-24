@@ -17,7 +17,8 @@ export enum SnackbarStatus {
   DONE = 'done',
   REQUESTED = 'requested',
   ERROR = 'error',
-  SUCCESS = 'success'
+  SUCCESS = 'success',
+  FAILURE = 'failure',
 }
 
 /**
@@ -39,4 +40,5 @@ export const SnackbarStatusColor = {
   [SnackbarStatus.SUCCESS]: colors.palette.green76,
   [SnackbarStatus.ERROR]: colors.palette.goldFB,
   [SnackbarStatus.REQUESTED]: colors.palette.goldFB,
+  [SnackbarStatus.FAILURE]: colors.palette.redFF,
 }

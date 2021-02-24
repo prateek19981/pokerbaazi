@@ -38,7 +38,7 @@ index 9b059a6..8dcae5c 100755
    if [[ $EMIT_SOURCEMAP == true ]]; then
      EXTRA_COMPILER_ARGS="$EXTRA_COMPILER_ARGS -output-source-map"
    fi
-+  EXTRA_COMPILER_ARGS="$EXTRA_COMPILER_ARGS -Wundefined-variable"
++  EXTRA_COMPILER_ARGS="$EXTRA_COMPILER_ARGS -w"
    "$HERMES_CLI_PATH" -emit-binary $EXTRA_COMPILER_ARGS -out "$DEST/main.jsbundle" "$BUNDLE_FILE"
    if [[ $EMIT_SOURCEMAP == true ]]; then
      HBC_SOURCEMAP_FILE="$BUNDLE_FILE.map"

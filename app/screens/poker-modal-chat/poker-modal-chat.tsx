@@ -22,17 +22,19 @@ import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { styles } from './poker-modal-chat-style'
 import { PokerModalChatProps } from './poker-modal-chat.props'
 import { FlatList } from "react-native-gesture-handler"
-import { IconAvatar, SwipeModal } from '@components'
+import { CustomImage, IconAvatar, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import PaperPlane from './assets/send.svg'
 import SendButton from './assets/send-button.svg'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { Entypo } from '@expo/vector-icons'
+
 import {
   PokerTableChatHistoryItemModel,
   PokerTableMiniTourneyModel,
 } from '../poker-table-main/poker-table-main-state.props'
 
+const checkboxIcon = images['image_checkbox']
 const chatOptions = ({ item, index }) => {
   return (
     <TouchableOpacity
@@ -90,6 +92,7 @@ const PokerModalChatComponent = memo(
     const chatInputRef = useRef<TextInput>(null)
     const chatList = useRef<FlatList<any>>(null)
     const gameModalRef = useRef(null)
+    const checkBoxRef = useRef([]).current
     const mainContainerRef = useRef<View>(null)
     const loaderContainerRef = useRef<View>(null)
     const loaderRef = useRef<ActivityIndicator>(null)
@@ -116,7 +119,7 @@ const PokerModalChatComponent = memo(
       { id: 6, label: 'Impossible Call !', onPress: index => { onSendPress('Impossible Call !'); closeActionSheet() } },
     ]
 
-    const getAvatarIcon = (avatarId) => {
+    const getAvatarIcon = avatarId => {
       avatarId = parseInt(avatarId)
       if (avatarId) {
         if (avatarId > 0 && avatarId <= 25) {
@@ -140,6 +143,13 @@ const PokerModalChatComponent = memo(
 
     const closeOptionSheet = () => {
       optionSheetRef.current.hide()
+    }
+
+    const onPressChatOption = (key, index) => {
+      const value = !store.PokerTables.pokerTableSettings.chatSettings[key]
+      store.PokerTables.setChatSettings(key)
+      checkBoxRef[index].setNativeProps({ style: value ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+      // closeOptionSheet()
     }
 
     const openOptionSheet = () => {
@@ -174,10 +184,29 @@ const PokerModalChatComponent = memo(
     }
 
     const chatOptionsList = [
-      { id: 1, label: 'Mute spectator chat', onPress: closeOptionSheet, },
-      { id: 2, label: 'Hide chat bubbles', onPress: closeOptionSheet, },
-      { id: 3, label: 'Mute all chat', onPress: closeOptionSheet, },
+      { id: 1, label: 'Mute spectator chat', key: 'muteSpectator', },
+      { id: 2, label: 'Hide chat bubbles', key: 'hideChatBubble', },
+      { id: 3, label: 'Mute all chat', key: 'muteAll', },
     ]
+
+    const chatOptions = ({ item, index }) => {
+      return (
+        <TouchableOpacity
+          activeOpacity={0.6}
+          style={[styles.ChatPhrasesContainer,
+            index === 2 && styles.ChatOptionsBottomRadius,
+            (index === 0) && styles.ChatOptionsTopRadius]}
+          onPress={() => onPressChatOption(item.key, index)}
+        >
+          <Text style={[styles.ChatPhrasesText, { marginLeft: 0 }]}> {item.label} </Text>
+          <CustomImage
+            ref={ref => { checkBoxRef[index] = ref }}
+            style={store.PokerTables.pokerTableSettings.chatSettings[item.key] ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+            source={checkboxIcon}
+          />
+        </TouchableOpacity>
+      )
+    }
 
     const renderItem = ({ item }) => {
       const isSelf = item.username === username

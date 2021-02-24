@@ -68,6 +68,7 @@ const Emoji = memo(
     }
 
     const showEmoji = useRef(() => {
+      opacity.stopAnimation()
       emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       fadeInEmoji()
       lottieRef[seatId] && lottieRef[seatId].play()

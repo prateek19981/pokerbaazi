@@ -87,7 +87,7 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
           <>
             {data.length !== 0 && (<Text style={styles.HeaderText}>Last 10 Deposits</Text>)}
             {data.length === 0 ? (
-              <View style={[styles.FullFlex, styles.Center]}>
+              <View style={[styles.FullFlex, styles.NoDataBox]}>
                 <Text style={styles.NoDataText}>No Data Available</Text>
               </View>
             ) : (

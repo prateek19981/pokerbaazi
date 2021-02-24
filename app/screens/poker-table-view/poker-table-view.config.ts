@@ -1,6 +1,3 @@
-import { useRef } from 'react'
-import { Device } from '@utils'
-
 const WINNING_SHOW_DURATION = 5000
 const WINNING_HIDE_DURATION = 50
 export const DURATION_BLOCKS = {
@@ -62,10 +59,11 @@ export const DURATION_BLOCKS = {
   MOVE_CHIPS_POTS_WIN_BANC_RIT: 1200,
   MOVE_CHIPS_POTS_WIN_END_RIT: 1900,
   MOVE_CHIPS_BUMP_START: 0,
-  MOVE_CHIPS_BUMP_BUMP: 50,
+  MOVE_CHIPS_BUMP_BUMP: 100,
   MOVE_CHIPS_POTS_HIDDEN: 0,
   MOVE_CHIPS_POTS_ACTIVE: 200,
-  MOVE_CHIPS_POTS_BUMP: 250,
+  MOVE_CHIPS_POTS_BUMP_START: 250,
+  MOVE_CHIPS_POTS_BUMP: 300,
 
   CHAT_BUBBLE_SHOW: 75,
   CHAT_BUBBLE_HIDE: 75,
@@ -123,54 +121,4 @@ export const getEventExpiry = (event) => {
     return EVENTS_EXPIRY[event.type]
   }
 
-}
-
-export const enableQueue = true
-export const enableAudio = true
-const enableBlocks = true
-const enableMainModals = true
-const enableViewModals = true
-
-export const BlocksEnabled = {
-  dealCards: enableBlocks || false,
-  moveChips: enableBlocks || false,
-  openCards: enableBlocks || false,
-  playerImage: enableBlocks || false,
-  playerBadge: enableBlocks || false,
-  timing: enableBlocks || false,
-  winner: enableBlocks || false,
-  dealer: enableBlocks || false,
-  chatBubble: enableBlocks || false,
-  emoji: enableBlocks || false,
-  handStrength: enableBlocks || false,
-  winningHand: enableBlocks || false,
-}
-
-export const ModalsEnabled = {
-  // Table Specific Modals
-  userActionMain: enableViewModals || false,
-  userActionRaise: enableViewModals || false,
-  userActionAdvance: enableViewModals || false,
-  userPostBlinds: enableViewModals || false,
-  joinWaitingList: enableViewModals || false,
-  tourneyBreak: enableViewModals || false,
-  reJoinTable: enableViewModals || false,
-  addOnModal: enableViewModals || false,
-  bountyModal: enableViewModals || false,
-  reBuyModal: enableViewModals || false,
-  tourneyAddOnAction: enableViewModals || false,
-  tourneyMessageModal: enableViewModals || false,
-  commonModal: enableViewModals || false,
-
-  // Common Modals
-  pokerModalMenu: enableMainModals || false,
-  pokerModalSettings: enableMainModals || false,
-  pokerModalTheme: enableMainModals || false,
-  pokerModalPlayerDetails: enableMainModals || false,
-  pokerModalGameTableStats: enableMainModals || false,
-  pokerModalMiniTourney: enableMainModals || false,
-  pokerModalHandHistory: enableMainModals || false,
-  pokerModalCha: enableMainModals || false,
-  pokerModalBuyIn: enableMainModals || false,
-  pokerModalTopup: enableMainModals || false,
 }

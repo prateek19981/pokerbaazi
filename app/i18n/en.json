@@ -162,7 +162,9 @@
     "branchShareReferCampaign": "refer-a-friend-share-invite-code-app",
     "branchShareReferDeskptopUrl": "https://www.pokerbaazi.com/promotions",
     "whatsAppShareUrl": "whatsapp://send?text=",
-    "twitterShareUrl": "https://twitter.com/intent/tweet?"
+    "twitterShareUrl": "https://twitter.com/intent/tweet?",
+    "belongToBannedState": "Sorry resident of STATE_NAME can't add cash",
+    "juspayError": "juspayError"
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",

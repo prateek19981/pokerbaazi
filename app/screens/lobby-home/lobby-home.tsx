@@ -5,7 +5,7 @@ import { DrawerActions, TabActions, useIsFocused, useNavigation, useFocusEffect 
 
 import { CardView, Carousel, IconHeader, Pagination, ScreenHeader, StatusBar } from '../../components'
 import { colors, Icon } from '@theme'
-import { Device } from '@utils'
+import { Device, trackCustomEvent } from '@utils'
 
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
@@ -83,6 +83,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
       const switchTo = (preset) => {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
+        trackCustomEvent(authDetails.userId, authDetails.userNickname, "HOME_CAROUSEL_PRESS", preset).then(() => {})
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':

@@ -14,8 +14,6 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
     version: config.VERSION_ROW,
     url: config.UPDATE_VERSION_URL,
     history: config.UPDATE_HISTORY_URL,
-    apk: config.UPDATE_APK_URL,
-    ipa: config.UPDATE_IPA_URL,
     provider: config.UPDATE_APK_PROVIDER,
     enabled: {
       apk: Device.isAndroid && !Device.isDebug,

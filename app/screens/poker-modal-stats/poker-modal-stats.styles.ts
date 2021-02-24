@@ -184,7 +184,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-around',
     marginHorizontal: 10,
-    marginVertical: 25,
+    marginVertical: 15,
   } as ViewStyle,
 
   CheckBox: {

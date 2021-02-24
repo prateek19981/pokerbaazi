@@ -82,7 +82,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             placeholderStyle={styles.TitleStyle}
             containerStyle={styles.BetterInputContainer}
             placeholderY={22}
-            maxLength={5}
+            maxLength={6}
             placeholder='Amount'
             value={value.replace(/\s/g, '')}
             returnKeyType={'done'}
@@ -106,6 +106,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 </View>
               ) : null
             }
+            contextMenuHidden={true}
           />
         </View>
 
@@ -153,7 +154,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
         <Text style={styles.DescriptiveText}>
           To play In PokerBaazi, you need to be 18 years or above, and not a resident of
-          <Text style={styles.DescriptiveRedText}> Assam, Nagaland, Odisha, Sikkim or Telangana</Text>
+          <Text style={styles.DescriptiveRedText}> Odisha, Tamilnadu, Andhra Pradesh, Telangana, Assam or Gujarat</Text>
         </Text>
       </CardView>
     )
