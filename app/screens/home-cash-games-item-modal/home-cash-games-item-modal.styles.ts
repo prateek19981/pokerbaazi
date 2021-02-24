@@ -254,14 +254,16 @@ export const styles = StyleSheet.create({
 
   ListHeaderComponent: {
     height: 5,
-    borderBottomWidth: 3,
-    borderColor: colors.palette.greyA2,
+    // borderBottomWidth: 3,
+    // borderColor: colors.palette.greyA2,
   } as ViewStyle,
 
   // ---------- FlatListCard Styles -------- //
 
   CardContainerWrapper: {
-    borderBottomWidth: 0.5,
+    // borderTopWidth: 0.5,
+    marginHorizontal: 8,
+    marginVertical: 4,
   } as ViewStyle,
 
   CardContainer: {

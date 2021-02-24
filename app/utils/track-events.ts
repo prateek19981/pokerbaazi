@@ -167,8 +167,8 @@ export const getAppConfig = async () => {
     baseURL: 'https://mobile.alphabetabox.com/config',
     timeout: 1000,
   })
-  const response = await instance.get('/app-config.json').then(function (response) {
-    console.log(response.status)
+  const response = await instance.get('/config.json').then(function (response) {
+    console.log(response.data)
   }).catch(function (error) {
     console.log(error)
   })
