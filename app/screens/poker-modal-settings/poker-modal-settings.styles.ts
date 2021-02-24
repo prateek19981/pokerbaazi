@@ -7,19 +7,15 @@ export const styles = StyleSheet.create({
   },
   Container: {
     backgroundColor: colors.palette.black11,
-    // borderTopLeftRadius: 55,
-    // borderTopRightRadius: 55,
-    borderTopLeftRadius: 0,
-    borderTopRightRadius: 0,
+    borderTopLeftRadius: 55,
+    borderTopRightRadius: 55,
     borderWidth: 1,
   },
   HeaderContainer: {
     borderWidth: 1,
     justifyContent: 'center',
-    // borderTopLeftRadius: 105,
-    // borderTopRightRadius: 105,
-    borderTopLeftRadius: 0,
-    borderTopRightRadius: 0,
+    borderTopLeftRadius: 105,
+    borderTopRightRadius: 105,
     borderColor: colors.palette.black13,
   },
   HeaderText: {
