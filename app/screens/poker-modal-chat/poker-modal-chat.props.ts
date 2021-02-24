@@ -1,5 +1,7 @@
 export interface PokerModalChatProps {
-  onModalHide: () => void,
+  onHide: () => void,
+  getData: () => void,
   onSendPress: (msg: string) => Promise<void>
   chatHistory: any
+  renderContent: boolean
 }

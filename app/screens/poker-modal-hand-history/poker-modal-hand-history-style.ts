@@ -40,7 +40,8 @@ export const styles = StyleSheet.create({
     height: 95,
     paddingTop: 20,
     backgroundColor: colors.palette.black1C,
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    borderBottomWidth: 1
   } as ViewStyle,
 
   HeaderInfoContainer: {
@@ -52,7 +53,6 @@ export const styles = StyleSheet.create({
     marginLeft: 14,
     marginBottom: Device.isIOS ? 8 : 0,
     justifyContent: 'flex-end',
-    // alignItems: 'center',
   } as ViewStyle,
 
   StakeText: {
@@ -81,11 +81,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FooterContainer: {
+    flexDirection: 'row',
     height: 60 + Device.insetBottom / 2,
     paddingHorizontal: 32,
     backgroundColor: colors.palette.black1C,
     justifyContent: 'space-around',
-    flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
 
@@ -93,9 +93,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 13,
     fontFamily: fonts.regular,
-    lineHeight: 13,
     textAlign: 'center',
-    bottom: 2,
   } as TextStyle,
 
   FooterActionContainer: {
@@ -105,24 +103,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   RecordHelper: {
-    display: 'flex',
-    position: 'absolute',
-    width: Device.screenWidth * 0.8,
-    top: 38,
-    left: 0,
-    justifyContent: 'space-between',
-    flexDirection: 'row',
+    width: 120,
+    justifyContent: 'center',
     alignItems: 'center',
     textAlign: 'center',
-    alignContent: 'center',
   } as ViewStyle,
 
   RecordHelperText: {
-    flex: 1,
     color: colors.palette.grey9E,
     fontSize: 11,
     fontFamily: fonts.regular,
-    lineHeight: 14,
     textAlign: 'center',
   } as TextStyle,
 

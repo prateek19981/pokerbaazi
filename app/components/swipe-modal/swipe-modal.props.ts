@@ -154,6 +154,11 @@ export interface SwipeModalProps {
   lazy?: boolean
 
   /**
+   * To render children or not.
+   */
+  renderContent?: boolean
+
+  /**
    * To set loader size.
    */
   loaderSize?: 'small' | 'large',

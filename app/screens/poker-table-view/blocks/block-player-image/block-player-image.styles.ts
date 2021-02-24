@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     borderRadius: (52 / 2) * Device.tableScale,
     height: 52 * Device.tableScale,
     width: 52 * Device.tableScale,
-    opacity: 0.7,
+    opacity: 1,
   },
 
   UserStatusIcon: {

@@ -104,7 +104,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.TextContainer}>
           <Text style={styles.LeftText}>{item.transId}</Text>
-          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY HH:MM:SS')}</Text>
+          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY HH:mm:ss')}</Text>
         </View>
         <View style={styles.CardContent}>
           <View style={{ flex: 1 }}>

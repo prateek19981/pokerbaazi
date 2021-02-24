@@ -13,7 +13,15 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { PokerModalHandHistoryComponentProps } from './poker-modal-hand-history.props'
-import { ActivityIndicator, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+  Pressable,
+  SafeAreaViewComponent,
+} from 'react-native'
 import * as Haptics from 'expo-haptics'
 import { SwipeModal } from '@components'
 import { styles } from './poker-modal-hand-history-style'
@@ -23,27 +31,30 @@ import { translate } from '../../i18n'
 import { CustomisedTabBar, HandDetail, HandSummary } from './components'
 import LeftArrowIcon from './assets/left-arrow.svg'
 import RightArrowIcon from './assets/right-arrow.svg'
+import { Device } from '@utils'
 
-interface PokerModalHandHistoryProps {
-  lazy: boolean
-}
+interface PokerModalHandHistoryProps { }
 
 const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
 
   const store = useStores()
-  const { handHistory = [], setHandHistory, smallBlind, bigBlind, gameId, lazy, getGameHandHistory, onHide } = props
+  const { handHistory = [], smallBlind, bigBlind, gameId, renderContent, getGameHandHistory, onHide } = props
   const handHistoryRef = useRef([])
   const tabsRef = useRef([]).current
   const activeTabIndex = useRef(0)
   const currentHandIndex = useRef(0)
 
-  const headerHandIdTextRef = useRef(null)
-  const footerRecordIndexRef = useRef(null)
-  const footerRecordHelperIndexRef = useRef(null)
+  const headerHandIdTextRef = useRef<TextInput>(null)
+  const footerRecordIndexRef = useRef<TextInput>(null)
+  const footerRecordHelperIndexRef = useRef<TextInput>(null)
+  const mainContainerRef = useRef(null)
   const swipeModalRef = useRef(null)
+
+  const loaderContainerRef = useRef<View>(null)
   const loaderRef = useRef<ActivityIndicator>(null)
-  const mainContainerRef = useRef<View>(null)
-  const footerRef = useRef<View>(null)
+
+  const leftArrowRef = useRef<TouchableOpacity>(null)
+  const rightArrowRef = useRef<TouchableOpacity>(null)
 
   const updateNewRecord = (newIndex: number) => {
     tabsRef[activeTabIndex.current] && tabsRef[activeTabIndex.current].updateHandIndex(newIndex)
@@ -52,23 +63,36 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     footerRecordHelperIndexRef.current && footerRecordHelperIndexRef.current.setNativeProps({ text: `Showing last ${handHistory.length} hands` })
   }
 
+  const hideLoader = () => {
+    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+  }
+
   useEffect(() => {
     if (handHistory) {
       handHistoryRef.current = handHistory
       if (handHistory.length) {
         tabsRef[activeTabIndex.current] && tabsRef[activeTabIndex.current].setNoRecordAvailable(false)
+        rightArrowRef.current && rightArrowRef.current.setNativeProps({ opacity: 0.5 })
         updateNewRecord(currentHandIndex.current)
       } else {
+        rightArrowRef.current && rightArrowRef.current.setNativeProps({ opacity: 0.5 })
+        leftArrowRef.current && leftArrowRef.current.setNativeProps({ opacity: 0.5 })
         tabsRef[activeTabIndex.current] && tabsRef[activeTabIndex.current].setNoRecordAvailable(true)
       }
     }
-    mainContainerRef.current && mainContainerRef.current.setNativeProps({ display: 'flex' })
-    footerRef.current && footerRef.current.setNativeProps({ display: 'flex' })
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
-  }, [handHistory, lazy])
+  }, [handHistory, renderContent])
 
   const goToPreviousHand = () => {
     if (currentHandIndex.current < handHistory.length - 1) {
+
+      rightArrowRef.current.setNativeProps({ opacity: 1 })
+
+      if (currentHandIndex.current === handHistory.length - 2) {
+        leftArrowRef.current.setNativeProps({ opacity: 0.5 })
+      } else {
+        leftArrowRef.current.setNativeProps({ opacity: 1 })
+      }
+
       const nextIndex = currentHandIndex.current + 1
       updateNewRecord(nextIndex)
       currentHandIndex.current = nextIndex
@@ -77,6 +101,14 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
 
   const goToNextHand = () => {
     if (currentHandIndex.current > 0) {
+
+      leftArrowRef.current.setNativeProps({ opacity: 1 })
+      if (currentHandIndex.current === 1) {
+        rightArrowRef.current.setNativeProps({ opacity: 0.5 })
+      } else {
+        rightArrowRef.current.setNativeProps({ opacity: 1 })
+      }
+
       const previousIndex = currentHandIndex.current - 1
       updateNewRecord(previousIndex)
       currentHandIndex.current = previousIndex
@@ -87,7 +119,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     if (activeTabIndex.current !== index && tabsRef[index].handIndex !== currentHandIndex.current) {
       if (handHistory.length === 0) {
-        !!handHistory.length && tabsRef[index].setNoRecordAvailable(true)
+        tabsRef[index].setNoRecordAvailable(true)
       } else {
         tabsRef[index].setNoRecordAvailable(false)
       }
@@ -98,17 +130,16 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
 
   const show = useRef(() => {
     currentHandIndex.current = 0
+    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
     loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
-    mainContainerRef.current && mainContainerRef.current.setNativeProps({ display: 'none' })
-    footerRef.current && footerRef.current.setNativeProps({ display: 'none' })
     swipeModalRef.current.show()
   }).current
 
   const hide = useRef(() => {
     swipeModalRef.current && swipeModalRef.current.hide()
+    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
     currentHandIndex.current = -1
-    // tabsRef.forEach(tab => { tab && tab.updateHandIndex(currentHandIndex.current) })
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -119,10 +150,20 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     onHide()
   }).current
 
+  const onLayout = () => {
+    mainContainerRef.current &&
+    mainContainerRef.current.measure(() => {
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      loaderRef.current.setNativeProps({ animating: false })
+    })
+  }
+
   return (
     <SwipeModal
+      tag={'PokerModalHandHistory'}
       ref={swipeModalRef}
       loaderRef={loaderRef}
+      loaderContainerRef={loaderContainerRef}
       onBackdropPress={() => { store.PokerTables.setShowHandHistory(false) }}
       horizontal={true}
       onModalHide={() => { onModalHide() }}
@@ -131,12 +172,14 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
       showHeader={false}
       animatedContainerStyle={styles.ModalContainer}
       contentContainerStyle={styles.ModalContainer}
-      onModalShow={!lazy ? getGameHandHistory : null}
-      lazy={lazy}
+      onModalShow={getGameHandHistory}
+      lazy={true}
+      renderContent={renderContent}
     >
-      <SafeAreaView
-        style={styles.SafeAreaContainer}
-        edges={['top', 'right', 'left']}
+      <View
+        ref={mainContainerRef}
+        style={[styles.SafeAreaContainer, { paddingTop: Device.insetTop }]}
+        onLayout={onLayout}
       >
         <View style={styles.HeaderContainer}>
           <View style={styles.HeaderTextContainer}>
@@ -157,9 +200,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
           </View>
         </View>
 
-        <ActivityIndicator ref={loaderRef} style={styles.AbsoluteCenter} color={colors.palette.grey99} size={'large'} animating={false}/>
-
-        <View ref={mainContainerRef} style={styles.TabContainer}>
+        <View style={styles.TabContainer}>
           <CustomisedTabBar
             onTabPress={onTabPress}
             state={{ routes: [{ name: 'Summary' }, { name: 'Details' }] }}
@@ -170,74 +211,67 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
           />
         </View>
 
-        <View ref={footerRef} style={styles.FooterContainer} >
-          <TouchableOpacity onPress={goToPreviousHand} activeOpacity={0.6}>
+        <View style={styles.FooterContainer}>
+          <Pressable ref={leftArrowRef} onPress={goToPreviousHand}>
             <LeftArrowIcon height={30} width={30}/>
-          </TouchableOpacity>
-          <TextInput ref={footerRecordIndexRef} style={styles.RecordText} editable={false} underlineColorAndroid={null} multiline={true}/>
+          </Pressable>
           <View style={styles.RecordHelper}>
+            <TextInput ref={footerRecordIndexRef} style={styles.RecordText} editable={false} underlineColorAndroid={null} multiline={true}/>
             <TextInput ref={footerRecordHelperIndexRef} style={styles.RecordHelperText} editable={false} underlineColorAndroid={null} multiline={true}/>
           </View>
-          <TouchableOpacity onPress={goToNextHand} activeOpacity={0.6}>
+          <Pressable ref={rightArrowRef} onPress={goToNextHand}>
             <RightArrowIcon height={30} width={30}/>
-          </TouchableOpacity>
+          </Pressable>
         </View>
-
-      </SafeAreaView>
+      </View>
     </SwipeModal>
   )
 }))
 
 export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = observer((props) => {
 
-  const { lazy } = props
-
   const store = useStores()
   const handHistoryRef = useRef(null)
 
-  const table = store.PokerTables.activeTable
   const isVisible = store.PokerTables.showHandHistory.isVisible
 
-  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
-  const gameState = useGameState(tableIndex)
+  const [data, setData] = useState({ loaded: false, handHistory: [], tableIndex: null })
 
+  const gameState = useGameState(data.tableIndex)
   const { gameSmallBlind, gameBigBlind, gameId } = gameState.state || { }
 
-  const [list, setList] = useState([])
-  const [renderData, setRenderData] = useState(lazy)
-
-  const getGameHandHistory = async () => {
+  const getGameHandHistory = useRef(async () => {
+    const table = store.PokerTables.activeTable
+    const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
     const handHistory = await table.c.getGameHandHistory()
-    setList(handHistory)
-    !lazy && setRenderData(true)
-  }
+    setData({ loaded: true, handHistory, tableIndex })
+  }).current
 
   const onHide = () => {
-    !lazy && setRenderData(false)
-    setList([])
+    setData({ loaded: false, handHistory: [], tableIndex: null })
   }
+
+  // console.log('PokerModalHandHistoryComponent Render')
 
   useEffect(() => {
     (async () => {
-      if (table && isVisible) {
+      if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected && isVisible) {
         handHistoryRef.current.show()
-        lazy && await getGameHandHistory() // If pre render then request will be sent from this useEffect else on modal opening
       } else {
         handHistoryRef.current.hide()
       }
     })()
-  }, [table, isVisible])
+  }, [isVisible])
 
   return (
     <PokerModalHandHistoryComponent
       ref={handHistoryRef}
       smallBlind={gameSmallBlind}
       bigBlind={gameBigBlind}
-      handHistory={list}
+      handHistory={data.handHistory}
       gameId={gameId}
-      setHandHistory={setList}
       getGameHandHistory={getGameHandHistory}
-      lazy={renderData}
+      renderContent={data.loaded}
       onHide={onHide}
     />
   )
