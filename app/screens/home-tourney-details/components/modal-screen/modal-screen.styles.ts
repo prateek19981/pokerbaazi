@@ -4,10 +4,8 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.white,
-    // borderTopLeftRadius: 50,
-    // borderTopRightRadius: 50,
-    borderTopLeftRadius: 0,
-    borderTopRightRadius: 0,
+    borderTopLeftRadius: 50,
+    borderTopRightRadius: 50,
     height: 500,
   } as ViewStyle,
 
@@ -20,10 +18,8 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.palette.white,
     justifyContent: 'flex-end',
-    // borderTopLeftRadius: 32,
-    // borderTopRightRadius: 32,
-    borderTopLeftRadius: 0,
-    borderTopRightRadius: 0,
+    borderTopLeftRadius: 32,
+    borderTopRightRadius: 32,
   } as ViewStyle,
 
   BackDropContainer: {

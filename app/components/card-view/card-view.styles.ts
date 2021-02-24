@@ -19,10 +19,10 @@ export const styles = StyleSheet.create({
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 0,
     },
-    shadowOpacity: 0.23,
-    shadowRadius: 2.62,
+    shadowOpacity: 0.1,
+    shadowRadius: 6,
 
     elevation: 4,
   },

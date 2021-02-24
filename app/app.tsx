@@ -18,6 +18,7 @@ import {
   initImages,
   initSounds,
   initBranch,
+  getAppConfig,
   setRootNavigation,
   useBackButtonHandler,
   RootNavigation,
@@ -57,6 +58,7 @@ const App: React.FunctionComponent = observer(() => {
       initSounds(),
       initImages(),
       initBranch(appNavRef),
+      getAppConfig(),
     ])
 
     rootTheme = rootThemeRef.current = await initTheme()
