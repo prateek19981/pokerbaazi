@@ -22,9 +22,11 @@ import { CustomImage } from '../../../app/components/custom-image/custom-image'
 import { CustomImageBackground } from '@components'
 import { DURATION_BLOCKS } from '../../../app/screens/poker-table-view/poker-table-view.config'
 
-const cardsArr = [
-  '3S', '4S', 'QH', 'AH', '8H',
-  null, null, null, '4S', 'QH',
+const cards = [
+  'AS', '2S', '3S', '4S', '5S', '6S', '7S', '8S', '9S', '10S', 'JS', 'QS', 'KS',
+  'AH', '2H', '3H', '4H', '5H', '6H', '7H', '8H', '9H', '10H', 'JH', 'QH', 'KH',
+  'AC', '2C', '3C', '4C', '5C', '6C', '7C', '8C', '9C', '10C', 'JC', 'QC', 'KC',
+  'AD', '2D', '3D', '4D', '5D', '6D', '7D', '8D', '9D', '10D', 'JD', 'QD', 'KD',
 ]
 
 const userInfo = {
@@ -367,7 +369,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.dealCards(numberOfSeats * numberOfCards * 75 / 2, seatIds, users)}
+                onPress={() => dealCardsRef.current.dealCards(numberOfSeats * numberOfCards * 75 / 2, users)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
@@ -383,36 +385,30 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title={'Open'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(0, users.map((users) => {
-                  return {
-                    ...users,
-                    cards: ['3S', '4S']
-                  }
-                }), 0)}
+                onPress={() => dealCardsRef.current.openCards(0, users.map((user, i) => ({
+                  ...user,
+                  cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards)
+                })))}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'50%'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(150, users.map((users) => {
-                  return {
-                    ...users,
-                    cards: ['3S', '4S']
-                  }
-                }), 0)}
+                onPress={() => dealCardsRef.current.openCards(150, users.map((user, i) => ({
+                  ...user,
+                  cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards)
+                })), 0)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title={'null'}
                 titleStyle={styles.TableButtonTitle}
-                onPress={() => dealCardsRef.current.openCards(null, users.map((users) => {
-                  return {
-                    ...users,
-                    cards: ['3S', '4S']
-                  }
-                }), 0)}
+                onPress={() => dealCardsRef.current.openCards(null, users.map((user, i) => ({
+                  ...user,
+                  cards: cards.slice(i * numberOfCards, (i + 1) * numberOfCards)
+                })), 0)}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
@@ -499,7 +495,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             <Button
               title={'Reset'}
               titleStyle={styles.TableButtonTitle}
-              onPress={() => dealCardsRef.current.resetPrecentage()}
+              onPress={() => dealCardsRef.current.resetPercentage()}
               buttonStyle={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
@@ -607,21 +603,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Flop"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 3))}
+                onPress={() => cardsBetRef.current.open(0, cards.slice(0, 3))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(625, cardsArr.slice(0, 3))}
+                onPress={() => cardsBetRef.current.open(625, cards.slice(0, 3))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 3))}
+                onPress={() => cardsBetRef.current.open(null, cards.slice(0, 3))}
                 containerStyle={styles.ButtonContainer}
               />
             </View>
@@ -630,21 +626,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Turn"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 4))}
+                onPress={() => cardsBetRef.current.open(0, cards.slice(0, 4))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(1250, cardsArr.slice(0, 4))}
+                onPress={() => cardsBetRef.current.open(1250, cards.slice(0, 4))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 4))}
+                onPress={() => cardsBetRef.current.open(null, cards.slice(0, 4))}
                 containerStyle={styles.ButtonContainer}
               />
             </View>
@@ -653,21 +649,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="River"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 5))}
+                onPress={() => cardsBetRef.current.open(0, cards.slice(0, 5))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(1875, cardsArr.slice(0, 5))}
+                onPress={() => cardsBetRef.current.open(1875, cards.slice(0, 5))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 5))}
+                onPress={() => cardsBetRef.current.open(null, cards.slice(0, 5))}
                 containerStyle={styles.ButtonContainer}
               />
             </View>
@@ -676,21 +672,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Flop 2"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 8))}
+                onPress={() => cardsBetRef.current.open(0, cards.slice(0, 8))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(1875, cardsArr.slice(0, 8))}
+                onPress={() => cardsBetRef.current.open(1875, cards.slice(0, 8))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 8))}
+                onPress={() => cardsBetRef.current.open(null, cards.slice(0, 8))}
                 containerStyle={styles.ButtonContainer}
               />
             </View>
@@ -699,21 +695,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="Turn 2"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 9))}
+                onPress={() => cardsBetRef.current.open(0, cards.slice(0, 9))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(1875, cardsArr.slice(0, 9))}
+                onPress={() => cardsBetRef.current.open(1875, cards.slice(0, 9))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 9))}
+                onPress={() => cardsBetRef.current.open(null, cards.slice(0, 9))}
                 containerStyle={styles.ButtonContainer}
               />
             </View>
@@ -722,21 +718,21 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 title="River 2"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(0, cardsArr.slice(0, 10))}
+                onPress={() => cardsBetRef.current.open(0, cards.slice(0, 10))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="50%"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(1875, cardsArr.slice(0, 10))}
+                onPress={() => cardsBetRef.current.open(1875, cards.slice(0, 10))}
                 containerStyle={styles.ButtonContainer}
               />
               <Button
                 title="null"
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
-                onPress={() => cardsBetRef.current.open(null, cardsArr.slice(0, 10))}
+                onPress={() => cardsBetRef.current.open(null, cards.slice(0, 10))}
                 containerStyle={styles.ButtonContainer}
               />
             </View>
@@ -744,13 +740,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               title="Highlight"
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
-              onPress={() => cardsBetRef.current.highlight(0, [
-                '3S',
-                // '4S',
-                'QH',
-                'AH',
-                '8H'
-              ])}
+              onPress={() => cardsBetRef.current.highlight(0, cards.slice(0, 10))}
               containerStyle={styles.ButtonContainer}
             />
             <Button
