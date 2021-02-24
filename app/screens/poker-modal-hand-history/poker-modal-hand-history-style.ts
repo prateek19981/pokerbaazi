@@ -81,11 +81,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FooterContainer: {
+    flexDirection: 'row',
     height: 60 + Device.insetBottom / 2,
     paddingHorizontal: 32,
     backgroundColor: colors.palette.black1C,
     justifyContent: 'space-around',
-    flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
 
@@ -93,9 +93,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 13,
     fontFamily: fonts.regular,
-    lineHeight: 13,
     textAlign: 'center',
-    bottom: 2,
   } as TextStyle,
 
   FooterActionContainer: {
@@ -109,15 +107,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     textAlign: 'center',
-    alignContent: 'center',
   } as ViewStyle,
 
   RecordHelperText: {
-    flex: 1,
     color: colors.palette.grey9E,
     fontSize: 11,
     fontFamily: fonts.regular,
-    lineHeight: 14,
     textAlign: 'center',
   } as TextStyle,
 

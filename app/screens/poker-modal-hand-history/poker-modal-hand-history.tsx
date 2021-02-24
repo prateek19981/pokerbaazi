@@ -31,6 +31,7 @@ import { translate } from '../../i18n'
 import { CustomisedTabBar, HandDetail, HandSummary } from './components'
 import LeftArrowIcon from './assets/left-arrow.svg'
 import RightArrowIcon from './assets/right-arrow.svg'
+import { Device } from '@utils'
 
 interface PokerModalHandHistoryProps { }
 
@@ -46,7 +47,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   const headerHandIdTextRef = useRef<TextInput>(null)
   const footerRecordIndexRef = useRef<TextInput>(null)
   const footerRecordHelperIndexRef = useRef<TextInput>(null)
-  const mainContainerRef = useRef<any>(null)
+  const mainContainerRef = useRef(null)
   const swipeModalRef = useRef(null)
 
   const loaderContainerRef = useRef<View>(null)
@@ -74,6 +75,8 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
         rightArrowRef.current && rightArrowRef.current.setNativeProps({ opacity: 0.5 })
         updateNewRecord(currentHandIndex.current)
       } else {
+        rightArrowRef.current && rightArrowRef.current.setNativeProps({ opacity: 0.5 })
+        leftArrowRef.current && leftArrowRef.current.setNativeProps({ opacity: 0.5 })
         tabsRef[activeTabIndex.current] && tabsRef[activeTabIndex.current].setNoRecordAvailable(true)
       }
     }
@@ -116,7 +119,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     if (activeTabIndex.current !== index && tabsRef[index].handIndex !== currentHandIndex.current) {
       if (handHistory.length === 0) {
-        !!handHistory.length && tabsRef[index].setNoRecordAvailable(true)
+        tabsRef[index].setNoRecordAvailable(true)
       } else {
         tabsRef[index].setNoRecordAvailable(false)
       }
@@ -173,10 +176,9 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
       lazy={true}
       renderContent={renderContent}
     >
-      <SafeAreaView
+      <View
         ref={mainContainerRef}
-        style={styles.SafeAreaContainer}
-        edges={['top', 'right', 'left']}
+        style={[styles.SafeAreaContainer, { paddingTop: Device.insetTop }]}
         onLayout={onLayout}
       >
         <View style={styles.HeaderContainer}>
@@ -214,14 +216,14 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
             <LeftArrowIcon height={30} width={30}/>
           </Pressable>
           <View style={styles.RecordHelper}>
-            <TextInput ref={footerRecordIndexRef} style={styles.RecordText} value={'- / -'} editable={false} underlineColorAndroid={null} multiline={true}/>
-            <TextInput ref={footerRecordHelperIndexRef} style={styles.RecordHelperText} value={'Showing last  -  hands'} editable={false} underlineColorAndroid={null} multiline={true}/>
+            <TextInput ref={footerRecordIndexRef} style={styles.RecordText} editable={false} underlineColorAndroid={null} multiline={true}/>
+            <TextInput ref={footerRecordHelperIndexRef} style={styles.RecordHelperText} editable={false} underlineColorAndroid={null} multiline={true}/>
           </View>
           <Pressable ref={rightArrowRef} onPress={goToNextHand}>
             <RightArrowIcon height={30} width={30}/>
           </Pressable>
         </View>
-      </SafeAreaView>
+      </View>
     </SwipeModal>
   )
 }))

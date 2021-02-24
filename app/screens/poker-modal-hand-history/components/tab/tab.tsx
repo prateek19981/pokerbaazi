@@ -41,13 +41,14 @@ export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress
 
   return (
     <View style={styles.FullFex}>
-      <View style={styles.FullFex}>
 
+      <View style={styles.FullFex}>
         <ActivityIndicator ref={loaderRef} style={styles.Loader} color={colors.palette.grey99} size={'large'} animating={false}/>
         <View ref={ref => { tabRefs[activeTab] = ref }}>
           <Tab {...props} />
         </View>
       </View>
+
       <View style={styles.RowDirectionBox}>
         {state.routes.map((route, index) => {
           const label = route.name
