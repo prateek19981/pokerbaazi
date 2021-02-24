@@ -226,6 +226,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     <View style={styles.Container}>
       <CustomImageBackground source={assets.Background['classic']} style={styles.Content}>
         <CustomImage style={styles.TableBackground} source={assets.Desk['classic']} fadeDuration={0} resizeMode={'contain'} />
+        {/* {points.renderTestPoints()} */}
         <BlockDealCards
           points={points}
           ref={dealCardsRef}
@@ -597,6 +598,38 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           {/*    containerStyle={styles.ButtonContainer} */}
           {/*  /> */}
           {/* </UseCase> */}
+          <UseCase text={'Should play dealer animation'}>
+            <View style={styles.Column}>
+              <Button
+                title="Dealer Show"
+                onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="50%"
+                onPress={() => dealerShow(100, Math.round(Math.random() * 7))}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title="null"
+                onPress={() => dealerShow(null, Math.round(Math.random() * 7))}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.Button}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <Button
+              title="Dealer Hide"
+              onPress={() => dealerHide(0)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+          </UseCase>
           <UseCase text={'Should play card animation'}>
             <View style={styles.Column}>
               <Button
@@ -906,38 +939,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               onPress={() => playerBadgeRef.current.balance([
                 { seatId: seatIds[1], balance: 100 }
               ])}
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              containerStyle={styles.ButtonContainer}
-            />
-          </UseCase>
-          <UseCase text={'Should play dealer animation'}>
-            <View style={styles.Column}>
-              <Button
-                title="Dealer Show"
-                onPress={() => dealerShow(0, Math.round(Math.random() * 7))}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="50%"
-                onPress={() => dealerShow(100, Math.round(Math.random() * 7))}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="null"
-                onPress={() => dealerShow(null, Math.round(Math.random() * 7))}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
-            <Button
-              title="Dealer Hide"
-              onPress={() => dealerHide(0)}
               titleStyle={styles.TableButtonTitle}
               buttonStyle={styles.Button}
               containerStyle={styles.ButtonContainer}
