@@ -5,7 +5,6 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   ScrollView: {
     height: '100%',
-    borderTopWidth: 1,
     backgroundColor: colors.palette.black18,
   } as ViewStyle,
 

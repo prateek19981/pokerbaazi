@@ -34,5 +34,12 @@ export const styles = StyleSheet.create({
 
   RowDirectionBox: {
     flexDirection: 'row'
-  } as ViewStyle
+  } as ViewStyle,
+
+  Loader: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 100,
+    alignSelf: 'center'
+  } as ViewStyle,
+
 })

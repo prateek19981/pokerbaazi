@@ -17,8 +17,17 @@ import { CustomImage, PieChart, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { FlatList } from "react-native-gesture-handler"
 
-interface PokerModalStatsProps {
-  lazy: boolean
+interface PokerModalStatsProps { }
+
+interface PokerModalStatsComponentProps{
+  username: string
+  isSeated: boolean
+  renderContent: boolean
+  userStats: any
+  profitLossData: any
+  time: number
+  getData: () => Promise<void>
+  onHide: () => void
 }
 
 const stats = images['image_stats']
@@ -31,17 +40,6 @@ const getPercent = (value, total) => {
   return 0
 }
 
-interface PokerModalStatsComponentProps{
-  username: string
-  isSeated: boolean
-  lazy: boolean
-  userStats: any
-  profitLossData: any
-  time: number
-  getData: () => Promise<void>
-  onHide: () => void
-}
-
 const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponentProps, ref) => {
   const store = useStores()
   const {
@@ -50,9 +48,9 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     profitLossData,
     isSeated,
     time,
-    lazy,
     onHide,
-    getData
+    getData,
+    renderContent
   } = props
 
   const {
@@ -68,39 +66,23 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
   } = userStats || { }
 
   const gameStatsModalRef = useRef(null)
-  const gameloaderRef = useRef<View>(null)
-  const gameContentRef = useRef<View>(null)
-  const sessionloaderRef = useRef<View>(null)
-  const sessionContentRef = useRef<View>(null)
-  const contentRef = useRef<View>(null)
-  const preRenderLoaderRef = useRef<View>(null)
-
-  const toggleLoader = useRef((loaderType: string, show: boolean) => {
-    const loaderRef = loaderType === 'game' ? gameloaderRef : sessionloaderRef
-    const contentRef = loaderType === 'game' ? gameContentRef : sessionContentRef
-
-    if (show) {
-      preRenderLoaderRef.current && preRenderLoaderRef.current.setNativeProps({ animating: true })
-      loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
-      contentRef.current && contentRef.current.setNativeProps({ display: 'none' })
-    } else {
-      preRenderLoaderRef.current && preRenderLoaderRef.current.setNativeProps({ animating: false })
-      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
-      contentRef.current && contentRef.current.setNativeProps({ display: 'flex' })
-    }
-  }).current
+  const loaderContainerRef = useRef<View>(null)
+  const loaderRef = useRef<View>(null)
+  const mainContainerRef = useRef<View>(null)
 
   const hide = useRef(() => {
+    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
     gameStatsModalRef.current.hide()
-    gameloaderRef.current && gameloaderRef.current.setNativeProps({ animating: false })
-    sessionloaderRef.current && sessionloaderRef.current.setNativeProps({ animating: false })
   }).current
 
-  useImperativeHandle(ref, () => ({
-    show: gameStatsModalRef.current.show,
-    hide,
-    toggleLoader
-  }))
+  const show = useRef(() => {
+    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+    loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
+    gameStatsModalRef.current.show()
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   const getItemLayout = (data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
@@ -125,13 +107,23 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     onHide()
   }).current
 
+  // console.log('PokerModalGameTableStats Render')
+
+  const onLayout = () => {
+    mainContainerRef.current &&
+    mainContainerRef.current.measure(() => {
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      loaderRef.current.setNativeProps({ animating: false })
+    })
+  }
+
   return (
     <SwipeModal
       ref={gameStatsModalRef}
       tag={'PokerModalGameTableStats'}
       onBackdropPress={() => { store.PokerTables.setShowGameStats(false) }}
       onModalHide={onModalHide}
-      onModalShow={!lazy ? getData : null}
+      onModalShow={getData}
       showHeader={false}
       horizontal={true}
       slideDirection={'right'}
@@ -139,10 +131,12 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
       animationDuration={300}
       contentContainerStyle={styles.Container}
       animatedContainerStyle={styles.Container}
-      lazy={lazy}
-      loaderRef={preRenderLoaderRef}
+      lazy={true}
+      renderContent={renderContent}
+      loaderRef={loaderRef}
+      loaderContainerRef={loaderContainerRef}
     >
-      <View style={styles.StatsContainer}>
+      <View ref={mainContainerRef} style={styles.StatsContainer} onLayout={onLayout}>
         <View style={styles.GameResultContainer}>
           <View style={styles.HeaderContainer}>
             <CustomImage style={styles.StatsIcon} source={stats} />
@@ -154,8 +148,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
             <Text style={styles.ListHeaderTextRight}>Buy-in</Text>
             <Text style={[styles.ListHeaderTextRight, styles.MR30]}>Winnings</Text>
           </View>
-          <ActivityIndicator ref={gameloaderRef} style={styles.LoaderContainer} color={colors.palette.grey99} size={'large'} animating={false}/>
-          <View ref={gameContentRef} style={styles.StatsContainer}>
+          <View style={styles.StatsContainer}>
             <FlatList
               style={styles.FlatList}
               data={profitLossData}
@@ -178,8 +171,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
             isSeated
               ? (
                 <>
-                  <ActivityIndicator ref={sessionloaderRef} style={styles.LoaderContainer} color={colors.palette.grey99} size={'large'} animating={false}/>
-                  <View ref={sessionContentRef} style={{ display: 'none' }}>
+                  <View>
                     <View style={styles.Session}>
                       <PieChart
                         radius={35}
@@ -242,63 +234,54 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
 
 export const PokerModalStats: Component<PokerModalStatsProps> = observer((props) => {
 
-  const { lazy } = props
-
   const store = useStores()
-  const table = store.PokerTables.activeTable
+
   const isVisible = store.PokerTables.showGameStats.isVisible
 
-  const [list, setList] = useState({ userProfitLossList: [], gameStats: {} })
-  const [renderData, setRenderData] = useState(lazy)
+  const [data, setData] = useState({ loaded: false, userProfitLossList: [], gameStats: {}, tableIndex: null })
 
-  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
-  const gameState = useGameState(tableIndex)
+  const gameState = useGameState(data.tableIndex)
 
   const { userSeated, gameAntiBankingTime } = gameState.state || { }
   const gameStatsModalRef = useRef(null)
 
   const getData = async () => {
+    const table = store.PokerTables.activeTable
+    const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
     const userProfitLossList = await table.c.getProfitLossDetails()
     let gameStatsData = { gameStats: { } }
     if (userSeated) {
       gameStatsData = await table.c.getUserStatistics()
     }
 
-    setList({ userProfitLossList, gameStats: gameStatsData?.gameStats ?? { } })
-
-    !lazy && setRenderData(true)
-
-    gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader('session', false)
-    gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader('game', false)
+    setData({ loaded: true, userProfitLossList, gameStats: gameStatsData?.gameStats ?? { }, tableIndex })
   }
 
   const onHide = () => {
-    !lazy && setRenderData(false)
-    setList({ userProfitLossList: [], gameStats: { } })
+    setData({ loaded: false, userProfitLossList: [], gameStats: { }, tableIndex: null })
   }
 
   useEffect(() => {
     (async () => {
-      if (table && table.connected && isVisible) {
-        gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader('game', true)
-        gameStatsModalRef.current && gameStatsModalRef.current.toggleLoader('session', true)
+      if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected && isVisible) {
         gameStatsModalRef.current && gameStatsModalRef.current.show()
-        lazy && await getData()
       } else {
         gameStatsModalRef.current && gameStatsModalRef.current.hide()
       }
     })()
-  }, [table && table.connected, isVisible])
+  }, [isVisible])
+
+  // console.log('PokerModalStats Wrapper Render')
 
   return (
     <PokerModalStatsComponent
       ref={gameStatsModalRef}
       username={store.AuthDetails.userNickname}
-      userStats={list.gameStats}
-      profitLossData={list.userProfitLossList}
+      userStats={data.gameStats}
+      profitLossData={data.userProfitLossList}
       isSeated={userSeated}
       time={gameAntiBankingTime}
-      lazy={renderData}
+      renderContent={data.loaded}
       onHide={onHide}
       getData={getData}
     />

@@ -60,9 +60,9 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
 
   roundDetails = Object.entries(roundDetails)
   const noRecordAvailable = useRef<Text>(null)
-  const updateHandIndex = useRef((index) => { setHandIndex(index) }).current
+  const updateHandIndex = useRef((index: number) => { setHandIndex(index) }).current
 
-  const setNoRecordAvailable = (bool) => { noRecordAvailable.current && noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' }) }
+  const setNoRecordAvailable = (bool: boolean) => { noRecordAvailable.current && noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' }) }
 
   useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 

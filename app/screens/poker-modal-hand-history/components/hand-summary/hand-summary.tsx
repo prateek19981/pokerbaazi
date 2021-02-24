@@ -3,7 +3,6 @@ import { forwardRef, FunctionComponent as Component, memo, useImperativeHandle, 
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './hand-summary.style'
 import { IconCard } from '@components'
-import card from '../../../poker-table-view/blocks/block-open-cards/components/card'
 import { convertNumberToCommasKLC } from '@utils'
 import { ScrollView } from 'react-native-gesture-handler'
 import { useStores } from '@models'
@@ -18,8 +17,9 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
   const [handIndex, setHandIndex] = useState(-1)
   const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [] } = props.handHistoryRef.current[handIndex] || { }
   const noRecordAvailable = useRef<Text>(null)
-  const updateHandIndex = useRef((index) => { setHandIndex(index) }).current
-  const setNoRecordAvailable = (bool) => { noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' }) }
+  const updateHandIndex = useRef((index: number) => { setHandIndex(index) }).current
+  const setNoRecordAvailable = (bool: boolean) => { noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' }) }
+
   useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
   return (
@@ -63,7 +63,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
 
                 <Text numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</Text>
               </View>
-              <HoleCards holeCards={item.holeCards}/>
+              <HoleCards holeCards={item.holeCards} />
             </View>
             <View style={styles.ItemRightBox}>
               <Text style={[styles.PointText, item.winningAmount <= 0 ? styles.RedText : styles.GreenText]}>
@@ -74,7 +74,6 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
           </View>
         )
       })}
-
     </ScrollView>
   )
 }))
@@ -86,7 +85,7 @@ const HoleCards = (props) => {
     cards.push(<IconCard key={`key${i}`} card={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15, }]} />)
   }
   return (
-    <View style={styles.HoleCardsContainer} >
+    <View style={styles.HoleCardsContainer}>
       {cards}
     </View>
   )

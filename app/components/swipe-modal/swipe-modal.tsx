@@ -52,7 +52,8 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
     avoidKeyboard,
     tag,
     visibleInitially = false,
-    lazy = true,
+    lazy = false,
+    renderContent = true,
     keyboardVerticalOffset = 0,
     loaderContainerRef,
     loaderRef,
@@ -322,11 +323,12 @@ export const SwipeModal = memo(forwardRef((props: SwipeModalProps, ref) => {
                   </View>
                 </TouchableWithoutFeedback>
               ) : null}
-              {lazy ? children
-                : <View ref={loaderContainerRef} style={[styles.LoaderContainer, loaderContainerStyle]}>
-                  <ActivityIndicator ref={loaderRef} style={loaderStyle} size={loaderSize} color={loaderColor}/>
-                </View>
+              {(!lazy || renderContent) ? children
+                : null
               }
+              <View ref={loaderContainerRef} style={[styles.LoaderContainer, loaderContainerStyle]}>
+                <ActivityIndicator ref={loaderRef} style={loaderStyle} size={loaderSize} color={loaderColor} animating={false}/>
+              </View>
             </Animated.View>
           </Animated.View>
         </PanGestureHandler>
