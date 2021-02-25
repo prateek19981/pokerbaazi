@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   ErrorDetail: {
@@ -16,9 +17,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   GuestAutoLogoutImage: {
-    resizeMode: 'contain',
-    width: 375,
-    // height: 375,
+    width: Device.screenWidth - 10,
+    height: 175,
+    resizeMode: 'contain'
   } as ImageStyle,
 
   TryAgain: {

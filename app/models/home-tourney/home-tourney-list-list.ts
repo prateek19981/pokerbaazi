@@ -12,12 +12,17 @@ export const HomeTourneyListModel = types
   .extend(withEnvironment)
   .props({
     list: types.optional(types.array(HomeTourneyListItemModel), []),
+    registeredTourneyList: types.optional(types.array(HomeTourneyListItemModel), []),
     filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues),
     isLoading: false,
     isTimeout: false,
     listCleared: false
   })
   .views(self => ({
+    get rtList() {
+      return self.filterDetails.filter(self.registeredTourneyList)
+    },
+
     get filteredList() {
       return self.filterDetails.filter(self.list)
     },
@@ -40,6 +45,10 @@ export const HomeTourneyListModel = types
       self.list = list
     },
 
+    setRegisteredTourneyList: list => {
+      self.registeredTourneyList = list
+    },
+
     updateList: list => {
       for (let i = 0; i < list.length; i++) {
         for (let j = 0; j < self.list.length; j++) {
@@ -57,6 +66,19 @@ export const HomeTourneyListModel = types
       self.list.clear()
     },
 
+    clearRegisteredTourneyList: () => {
+      self.registeredTourneyList.clear()
+    },
+
+  }))
+  .actions(self => ({
+    fetchRegisteredTourney: flow(function*(lobbyType: number) {
+      self.isLoading = true
+      const data = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
+      self.isLoading = false
+      self.isTimeout = false
+      self.setRegisteredTourneyList(data)
+    }),
   }))
   .actions(self => ({
     fetch: flow(function*(lobbyType: number) {
@@ -73,6 +95,14 @@ export const HomeTourneyListModel = types
       const listener = (type, event, data) => self.updateList(data)
       const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-tourney-list')
       yield self.fetch(lobbyType)
+      return unsubscribe
+    })
+  }))
+  .actions(self => ({
+    subscribeRt: flow(function*(lobbyType: number) {
+      const listener = (type, event, data) => self.updateList(data)
+      const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-tourney-list')
+      yield self.fetchRegisteredTourney(lobbyType)
       return unsubscribe
     })
   }))

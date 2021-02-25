@@ -22,10 +22,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthDetails
-  const table = store.PokerTables.activeTable
+  const table = store.PokerTables
   const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
   const [itemsList, setActiveItems] = useState([])
-  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
+  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table.activeTable)
   const gameState = useGameState(tableIndex)
 
   const sitOutImageRef = useRef<CustomImageRef>(null)
@@ -44,12 +44,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       gameState.setState(tableIndex, { gameOptionAutoReBuyChecked: !gameState.state?.gameOptionAutoReBuyChecked })
     }
 
-    await table.c.setAutoRebuy(value, isDoubleReBuy)
+    await table.activeTable.c.setAutoRebuy(value, isDoubleReBuy)
   }
 
   const setAutoAddOn = async (value: number) => {
     gameState.setState(tableIndex, { gameOptionAutoAddOnChecked: !gameState.state?.gameOptionAutoAddOnChecked })
-    await table.c.setAutoAddOn(value)
+    await table.activeTable.c.setAutoAddOn(value)
   }
 
   const tourneyOptionsListRef = useRef([{
@@ -120,7 +120,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const leaveSeatHandler = async () => {
     store.PokerTables.setShowPokerMenu(false)
     requestAnimationFrame(async () => {
-      await table.c.leaveSeat(gameState.state?.userSeatId)
+      await table.activeTable.c.leaveSeat(gameState.state?.userSeatId)
     })
   }
 
@@ -141,7 +141,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const reBuy = async () => {
     store.PokerTables.setShowPokerMenu(false)
-    await table.c.reBuyAvailability(gameState.state?.userSeatId)
+    await table.activeTable.c.reBuyAvailability(gameState.state?.userSeatId)
   }
 
   const exitTableHandler = async () => {
@@ -165,14 +165,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const toggleRit = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     gameState.setState(tableIndex, { gameOptionRitChecked: !gameState.state?.gameOptionRitChecked })
-    await table.c.setRit(gameState.state?.gameOptionRitChecked)
+    await table.activeTable.c.setRit(gameState.state?.gameOptionRitChecked)
     ritImageRef.current.setNativeProps({ style: gameState.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
   }
 
   const toggleStraddle = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     gameState.setState(tableIndex, { gameOptionStraddleChecked: !gameState.state?.gameOptionStraddleChecked })
-    await table.c.setStraddle(gameState.state?.gameOptionStraddleChecked)
+    await table.activeTable.c.setStraddle(gameState.state?.gameOptionStraddleChecked)
     straddleImageRef.current.setNativeProps({ style: gameState.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
 
   }
@@ -180,7 +180,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const updateStepAwayData = async (type: number, sitOut: boolean) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     sitOutImageRef.current.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
-    await table.c.userSitOut(sitOut, type)
+    await table.activeTable.c.userSitOut(sitOut, type)
   }
   useEffect(() => {
     if (gameState.state?.userSeated && gameState.state?.isTourney) {

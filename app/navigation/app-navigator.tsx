@@ -54,6 +54,7 @@ import {
   HomeTourneyDetails,
   HomeTourneyFilterModal,
   HomeTourney,
+  HomeRegisteredTourney,
   HomePracticeGames,
   PokerTableMain,
   Referral,
@@ -78,6 +79,7 @@ import {
   DrawerHandHistorySession,
   DrawerHandHistoryItemModal,
   DrawerMyCareer,
+
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -182,6 +184,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="HomeTourneyDetails" component={HomeTourneyDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomePracticeGames" component={HomePracticeGames} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="HomeRegisteredTourney" component={HomeRegisteredTourney} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeOpenFace" component={HomeOpenFace} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="Referral" component={Referral} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={styles.fadeModalConfig}/>

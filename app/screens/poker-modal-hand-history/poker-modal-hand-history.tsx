@@ -215,9 +215,11 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
           <Pressable ref={leftArrowRef} onPress={goToPreviousHand}>
             <LeftArrowIcon height={30} width={30}/>
           </Pressable>
-          <View style={styles.RecordHelper}>
+          <View style={styles.totalHistoryWrapper} >
             <TextInput ref={footerRecordIndexRef} style={styles.RecordText} editable={false} underlineColorAndroid={null} multiline={true}/>
-            <TextInput ref={footerRecordHelperIndexRef} style={styles.RecordHelperText} editable={false} underlineColorAndroid={null} multiline={true}/>
+            <View style={styles.RecordHelper}>
+              <TextInput ref={footerRecordHelperIndexRef} style={styles.RecordHelperText} editable={false} underlineColorAndroid={null} multiline={true}/>
+            </View>
           </View>
           <Pressable ref={rightArrowRef} onPress={goToNextHand}>
             <RightArrowIcon height={30} width={30}/>
