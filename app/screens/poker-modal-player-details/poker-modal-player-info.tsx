@@ -407,7 +407,7 @@ export const PlayerInfo = memo(
             {showDownProgress()}
           </View>
           <View ref={noStasticsViewRef} style={[styles.StatisticContainer, styles.CenteredAligned]}>
-            <Text style={styles.NoStasticsText}>No stastics available</Text>
+            <Text style={styles.NoStasticsText}>No statistics available</Text>
           </View>
 
           <View>

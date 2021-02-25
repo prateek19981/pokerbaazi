@@ -107,10 +107,10 @@ const TourneyListItemComponent: Component<TourneyListItemProps> = (
           <View
             style={[
               styles.RegistrationTextContainer,
-              { backgroundColor: Presets[preset].backgroundColor },
+              { backgroundColor: Presets[preset]?.backgroundColor || Presets[0].backgroundColor },
             ]}
           >
-            <Text style={styles.RegistrationText}>{Presets[preset].registrationAvailability}</Text>
+            <Text style={styles.RegistrationText}>{Presets[preset]?.registrationAvailability || Presets[0].registrationAvailability}</Text>
             <View style={styles.ArrowWrapper}>
               <View
                 style={styles.Arrow}

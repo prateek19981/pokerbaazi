@@ -10,7 +10,7 @@ import { observer } from 'mobx-react-lite'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
 import { AppUpdate, PokerSetTables as SetTables } from '@screens'
-import { RootStoreProvider, RootStore, initStore, useStores } from '@models'
+import { RootStoreProvider, RootStore, initStore } from '@models'
 import { config, activateConfig } from '@config'
 
 import {
