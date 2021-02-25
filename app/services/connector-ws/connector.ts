@@ -8,6 +8,7 @@ import loginAuthenticate from './methods/login/login-authenticate'
 import lobbyLogout from './methods/lobby/lobby-logout'
 import lobbyGetGroupTableList from './methods/lobby/lobby-get-group-table-list'
 import lobbyGetTableGroupList from './methods/lobby/lobby-get-table-group-list'
+import lobbyGetRegisteredTourneys from './methods/lobby/lobby-get-registered-tourneys'
 import lobbyGetUserOpenTableList from './methods/lobby/lobby-get-user-open-table-list'
 import lobbyGetTourneyAllocatedTable from './methods/lobby/lobby-get-tourney-allocated-table'
 import lobbyGetSimilarTable from './methods/lobby/lobby-get-similar-table'
@@ -471,6 +472,7 @@ export class LobbyConnector extends BaseConnector {
   logout = lobbyLogout.requestMethod
   getCashGameTableList = lobbyGetGroupTableList.requestMethod
   getTableGroupList = lobbyGetTableGroupList.requestMethod
+  getRegisteredTourneys = lobbyGetRegisteredTourneys.requestMethod
   getUserOpenTableList = lobbyGetUserOpenTableList.requestMethod
   getSimilarTable = lobbyGetSimilarTable.requestMethod
   getUserInfo = lobbyGetUserInfo.requestMethod

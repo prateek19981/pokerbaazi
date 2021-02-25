@@ -16,13 +16,11 @@ export const HomeTourneyListModel = types
     filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues),
     isLoading: false,
     isTimeout: false,
+    isRegisteredTourneyLoading: false,
+    isRegisteredTourneyTimeout: false,
     listCleared: false
   })
   .views(self => ({
-    get rtList() {
-      return self.filterDetails.filter(self.registeredTourneyList)
-    },
-
     get filteredList() {
       return self.filterDetails.filter(self.list)
     },
@@ -37,7 +35,7 @@ export const HomeTourneyListModel = types
 
     get plsList() {
       return self.filterDetails.filter(self.list, TourneyType.special2)
-    },
+    }
   }))
   .actions(self => ({
 
@@ -72,15 +70,6 @@ export const HomeTourneyListModel = types
 
   }))
   .actions(self => ({
-    fetchRegisteredTourney: flow(function*(lobbyType: number) {
-      self.isLoading = true
-      const data = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
-      self.isLoading = false
-      self.isTimeout = false
-      self.setRegisteredTourneyList(data)
-    }),
-  }))
-  .actions(self => ({
     fetch: flow(function*(lobbyType: number) {
       self.isLoading = true
       const data = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
@@ -89,20 +78,20 @@ export const HomeTourneyListModel = types
       self.listCleared = false
       self.setList(data)
     }),
+
+    fetchRegisteredTourney: flow(function*(lobbyType: number) {
+      self.isRegisteredTourneyLoading = true
+      const data = yield self.env.lobbyConnector.getRegisteredTourneys(lobbyType, 1)
+      self.isRegisteredTourneyLoading = false
+      self.isRegisteredTourneyTimeout = false
+      self.setRegisteredTourneyList(data)
+    }),
   }))
   .actions(self => ({
     subscribe: flow(function*(lobbyType: number) {
       const listener = (type, event, data) => self.updateList(data)
       const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-tourney-list')
       yield self.fetch(lobbyType)
-      return unsubscribe
-    })
-  }))
-  .actions(self => ({
-    subscribeRt: flow(function*(lobbyType: number) {
-      const listener = (type, event, data) => self.updateList(data)
-      const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-tourney-list')
-      yield self.fetchRegisteredTourney(lobbyType)
       return unsubscribe
     })
   }))

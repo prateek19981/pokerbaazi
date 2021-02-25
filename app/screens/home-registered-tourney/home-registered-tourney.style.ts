@@ -1,14 +1,22 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.greyF2,
     flex: 1,
+    backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 
-  headerView: {
+  HeaderView: {
     marginTop: 10
+  } as ViewStyle,
+
+  EmptyListComponent: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: '50%'
   } as ViewStyle,
 
 })

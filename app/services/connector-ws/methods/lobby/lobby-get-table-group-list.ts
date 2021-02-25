@@ -46,15 +46,15 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
       tourneyList['forEach'](tourney => {
         result.push({
           id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
-          maxPlayers: this.parseInt(tourney.tournamentMaxPlayers),
+          // maxPlayers: this.parseInt(tourney.tournamentMaxPlayers),
           playerCount: this.parseInt(tourney.tournamentPlayerCount),
-          roomId: this.parseInt(tourney.id),
+          // roomId: this.parseInt(tourney.id),
           type: tourney.subTabDetails.map(ele => parseInt(ele)), // Array containing to which tab what item to be displayed
           gameType: this.parseInt(tourney.gameType),
           buyIn: this.parseInt(tourney.buyIn) + this.parseInt(tourney.entryFee) + this.parseInt(tourney.bountyAmount) + this.parseInt(tourney.bountyEntryFee),
           serverId: this.parseInt(tourney.serverId),
           lobbyId: this.parseInt(tourney.lobbyId),
-          gameId: this.parseInt(tourney.gameId),
+          // gameId: this.parseInt(tourney.gameId),
           coinType: this.parseInt(tourney.coinType),
           status: this.parseInt(tourney.tournamentStatus),
           multiDay: this.parseInt(tourney.multiDay),
