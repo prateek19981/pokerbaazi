@@ -6,10 +6,14 @@ export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
-    left: 15 * Device.tableScale,
-    right: 15 * Device.tableScale,
+    left: 0,
+    right: 0,
     bottom: Device.insetBottom,
     zIndex: 100,
+  },
+
+  SubContainer: {
+    paddingHorizontal: 15 * Device.tableScale
   },
 
   ButtonContainer: {
@@ -83,8 +87,8 @@ export const styles = StyleSheet.create({
 
   SliderButtonContainer: {
     position: 'absolute',
-    top: '40%',
-    right: 90 * Device.tableScale,
+    top: '48%',
+    right: 104 * Device.tableScale,
     borderColor: colors.palette.grey4F,
     borderTopStartRadius: 8,
     borderBottomStartRadius: 8,

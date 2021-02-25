@@ -37,7 +37,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const play = useCallback(async (sound: string) => {
       try {
         if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-          await AudioPlayer.playSound(sound)
+          await AudioPlayer.playSound(sound, true)
         }
       } catch (err) {
         console.error('Cannot play sound: ', sound, err)
@@ -143,10 +143,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       else if (value <= values.min) newValue = values.min
       else newValue = values.min + Math.round((value - values.min) / step.current) * step.current
 
-      console.log({ value, newValue, prevSliderValue, step: step.current, values })
-
       if (step.current && newValue !== prevSliderValue) {
-        console.log('playSound')
         play('raiseBar').then(() => {})
         prevSliderValue = newValue
       }
@@ -180,7 +177,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     return (
       <Animated.View ref={raiseActionRef} style={[styles.Container, { opacity }]}>
         <TouchableWithoutFeedback onPress={onCloseModal}>
-          <View>
+          <View style={styles.SubContainer}>
             <View style={styles.ButtonContainer}>
               <View style={styles.RaiseMultipleContainer}>
                 {raisePresetLabels.map((label, index) => {
