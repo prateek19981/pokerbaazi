@@ -171,5 +171,10 @@
     "getGameTokenNotPresent": "Game token not present",
     "lobbyConnectionFailed": "Failed to connect to game lobby",
     "getUserInfoFailed": "Failed to fetch user info"
+  },
+  "trackingEventNames": {
+    "screenNavigation": "screen_navigation",
+    "screenName": "screen_name",
+    "buttonClick": "button_click"
   }
 }

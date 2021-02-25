@@ -15,6 +15,7 @@ import CardsData from './components/main-card/main-card-data.json'
 import { config } from '@config'
 import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
+import { translate } from '../../i18n'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -51,6 +52,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const isFocused = useIsFocused()
   const store = useStores()
   const authDetails = store.AuthDetails
+  const screenNavigationEventName = translate(`trackingEventNames.screenNavigation`)
+  const buttonClickEventName = translate(`trackingEventNames.buttonClick`)
   const { getNotificationsStatus, isNewNotificationsAvailable, isLoading, showDialog } = store.UserNotificationsStore
   const hasOpenTables = store.PokerTables.hasOpenTables
 
@@ -83,7 +86,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
       const switchTo = (preset) => {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
-        trackCustomEvent(authDetails.userId, authDetails.userNickname, "HOME_CAROUSEL_PRESS", preset).then(() => {})
+        trackCustomEvent(authDetails, screenNavigationEventName, { "screen_name": preset }).then(() => {})
         InteractionManager.runAfterInteractions(() => {
           switch (preset) {
             case 'cash-games':
@@ -154,6 +157,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     // console.log(Date.now(), 'Navigating to PokerTableMain')
     InteractionManager.runAfterInteractions(() => {
       // console.log(Date.now(), 'Navigating to PokerTableMain - calling navigate')
+      const buttonEventData = { "button_name": "Active Tables" }
+      const eventData = { "screen_name": "PokerTableMain" }
+      trackCustomEvent(authDetails, buttonClickEventName, buttonEventData).then(() => {})
+      trackCustomEvent(authDetails, screenNavigationEventName, eventData).then(() => {})
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
     })
   }, [])
@@ -168,12 +175,24 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     ) : null
   }
 
+  const navigateToCashier = () => {
+    const eventData = { "screen_name": "Cashier" }
+    trackCustomEvent(authDetails, screenNavigationEventName, eventData).then(() => {})
+    navigation.dispatch(jumpToCashier)
+  }
+
+  const navigateToNotifications = () => {
+    const eventData = { "screen_name": "UserNotifications" }
+    trackCustomEvent(authDetails, screenNavigationEventName, eventData).then(() => {})
+    navigation.navigate('UserNotifications')
+  }
+
   const getRightComponent = () => (
     <>
-      <TouchableOpacity onPress={() => navigation.dispatch(jumpToCashier)}>
+      <TouchableOpacity onPress={() => navigateToCashier()}>
         <IconHeader icon="header-wallet" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
       </TouchableOpacity>
-      <TouchableOpacity onPress={() => navigation.navigate('UserNotifications')}>
+      <TouchableOpacity onPress={() => navigateToNotifications()}>
         <IconHeader icon="header-notification" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
         {isNewNotificationsAvailable &&
         <Svg height="8" width="8" style={styles.NotificationDot}>

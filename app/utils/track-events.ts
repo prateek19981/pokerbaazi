@@ -150,34 +150,15 @@ export const initBranch = async (appNavRef) => {
   })
 }
 
-const trackCustomEventFirebase = async (userId = 0, username = "", eventName = "customEvent", eventData) => {
-  await analytics().logEvent(eventName, {
-    userId: userId,
-    username: username,
+const trackCustomEventFirebase = async (authDetails, eventName = "customEvent", eventData) => {
+  await analytics().logEvent(eventName.toString(), {
+    userId: authDetails.userId.toString(),
+    username: authDetails.userNickname.toString(),
     eventData: eventData,
   })
 }
 
-export const trackCustomEvent = async (userId, username, eventName, eventData) => {
-  console.log('trackCustomEvent', userId, username, eventName, eventData)
-  trackCustomEventFirebase(userId.toString(), username.toString(), eventName.toString(), eventData)
-}
-
-export const getAppConfig = async () => {
-  const instance = axios.create({
-    baseURL: config.APP_REMOTE_CONFIG.baseUrl,
-    timeout: config.APP_REMOTE_CONFIG.timeout,
-  })
-  const response = await instance.get(config.APP_REMOTE_CONFIG.configFileName).then(function (response) {
-    console.log(response.data)
-    if (response.data.banners) {
-      if (response.data.banners.tournament_list) {
-        response.data.banners.tournament_list.map((item, index) => {
-          console.log(index, item)
-        })
-      }
-    }
-  }).catch(function (error) {
-    console.log(error)
-  })
+export const trackCustomEvent = async (authDetails, eventName, eventData) => {
+  console.log('trackCustomEvent', authDetails, eventName, eventData)
+  trackCustomEventFirebase(authDetails, eventName, eventData)
 }
