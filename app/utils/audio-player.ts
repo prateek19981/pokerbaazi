@@ -21,14 +21,15 @@ const files = {
 class Sound {
   adapter: RNSound
   playing: boolean
+  filepath: string
 
   load(source) {
     return new Promise((resolve, reject) => {
       // Fix CodePush
       const asset = resolveAssetSource(source)
-      const filepath = asset ? asset.uri.replace('file://', '') : source
+      this.filepath = asset ? asset.uri.replace('file://', '') : source
 
-      this.adapter = new RNSound(filepath, null, error => (error ? reject(error) : resolve(this.adapter)))
+      this.adapter = new RNSound(this.filepath, null, error => (error ? reject(error) : resolve(this.adapter)))
     })
   }
 
@@ -46,6 +47,10 @@ class Sound {
     this.playing = false
   }
 
+  async forcePlay() {
+    const adapter = new RNSound(this.filepath, null, error => !error && adapter.play(() => adapter.release()))
+  }
+
   async stop() {
     try {
       return new Promise(resolve => (this.adapter as RNSound).stop(resolve))
@@ -53,6 +58,16 @@ class Sound {
       console.error(error)
     }
     this.playing = false
+  }
+
+  async release() {
+    try {
+      return new Promise(resolve => (this.adapter as RNSound).release())
+    } catch (error) {
+      console.error(error)
+    }
+    this.playing = false
+    this.adapter = null
   }
 }
 
@@ -87,13 +102,17 @@ const loadSounds = async (pathSounds: { [sound: string]: string | number }) => {
   await Promise.all(keys.map(id => loadSound(id, pathSounds[id])))
 }
 
-export const playSound = async (id: string): Promise<Sound | void> => {
+export const playSound = async (id: string, force: boolean): Promise<Sound | void> => {
   try {
 
     if (assets[id]) {
       const sound = assets[id] as Sound
-      sound.replay()
-      return sound
+      if (sound.playing && force) {
+        sound.forcePlay()
+      } else {
+        sound.replay()
+        return sound
+      }
     } else {
       console.error('Audio was not found: ', id)
     }
