@@ -317,9 +317,11 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
 
     // Below is to store the current status/action of the user and also condition to whether fade the badge or not
-    meta.statusName.label = statusName
-    meta.statusName.type = userStatus
-    meta.statusName.value.setValue(fadedActions.includes(statusName) ? 1 : 0) // Condition to whether fade the badge or not
+    if (statusName !== 'none') { // If status is not none then only set badge
+      meta.statusName.label = statusName
+      meta.statusName.type = userStatus
+    }
+    meta.statusName.value.setValue(fadedActions.includes(statusName) ? 1 : 0)
 
     // Below block is just for animation and setting the status/badge
     if (userStatus) {

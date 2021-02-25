@@ -122,6 +122,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.dealCards.current && blocks.dealCards.current.resetPercentage()
       blocks.handStrength.current && blocks.handStrength.current.hide()
       blocks.winningHand.current && blocks.winningHand.current.hide()
+      blocks.winner.current && blocks.winner.current.reset()
       blocks.timing.current && blocks.timing.current.hide()
       clearTimeout(timerRef.current)
     }
