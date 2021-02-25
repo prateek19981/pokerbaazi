@@ -8,8 +8,6 @@ export const deeplinkNavigate = (navigation, item) => {
   if (!item.redirectionType || !item.redirectionParams || !navigation) {
     return
   }
-  console.log(navigation)
-  console.log(item.redirectionParams.redirectionUrl)
   if (item.redirectionType === "SCREEN" && item.redirectionParams.redirectionUrl) {
     navigation.navigate(item.redirectionParams.redirectionUrl)
   } else if (item.redirectionType === "WEBLINK" && item.redirectionParams.redirectionUrl) {

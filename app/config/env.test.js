@@ -139,7 +139,7 @@ module.exports = {
 
   APP_REMOTE_CONFIG: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
-    configFileName: 'app-config.json',
+    configFileName: 'app-config.json?V=1',
     timeout: 5000,
   },
 }
