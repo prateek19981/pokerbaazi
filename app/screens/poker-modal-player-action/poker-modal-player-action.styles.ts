@@ -7,59 +7,35 @@ export const styles = StyleSheet.create({
     display: 'none',
     width: Device.screenWidth,
     position: 'relative',
-    bottom: Device.verticalScale(14),
-    marginBottom: Device.insetBottom,
-    height: 40,
-    zIndex: 6,
+    bottom: Device.insetBottom,
+    zIndex: 100,
     alignItems: 'center',
     flexDirection: 'row',
-    paddingHorizontal: 20
-  },
-
-  ButtonContainer: {
-    flexDirection: 'row',
-    marginHorizontal: 20,
-  },
-
-  ButtonSubContainer: {
-    flex: 2,
-    flexDirection: 'row',
+    paddingHorizontal: 10 * Device.tableScale,
   },
 
   ButtonCommon: {
     flex: 1,
-    paddingHorizontal: 5,
+    marginHorizontal: 5 * Device.tableScale,
   },
 
   ButtonFold: {
-    backgroundColor: colors.palette.redAE3,
     flex: 1,
-    marginHorizontal: 5,
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 35,
-    borderRadius: 4
+    borderRadius: 4,
+    backgroundColor: colors.palette.redAE3,
   } as ViewStyle,
 
   ButtonCall: {
-    backgroundColor: colors.palette.green4E,
     flex: 1,
-    marginHorizontal: 5,
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 35,
-    borderRadius: 4
+    borderRadius: 4,
+    backgroundColor: colors.palette.green4E,
   } as ViewStyle,
 
   ButtonRaise: {
-    backgroundColor: colors.palette.orange15,
     flex: 1,
-    marginHorizontal: 5,
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 35,
-    borderRadius: 4
-  },
+    borderRadius: 4,
+    backgroundColor: colors.palette.orange15,
+  } as ViewStyle,
 
   ButtonRaiseCommon: {
     backgroundColor: colors.palette.green4E,

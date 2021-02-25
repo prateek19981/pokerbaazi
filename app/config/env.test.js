@@ -74,7 +74,7 @@ module.exports = {
   AUTH_API_TIMEOUT: 15000,
 
   // Account api end point
-  ACCOUNT_API: 'https://newqaapi.alphabetabox.com/v2.0.0',
+  ACCOUNT_API: 'https://nextgenapiqa.alphabetabox.com/v2.0.0',
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 
   UPDATE_VERSION_URL: 'https://mobile.alphabetabox.com/sources/staging-version.json',

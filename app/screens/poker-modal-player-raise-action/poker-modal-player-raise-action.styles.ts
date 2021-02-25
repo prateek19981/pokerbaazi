@@ -5,16 +5,21 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
 
   Container: {
-    bottom: 0,
-    marginBottom: Device.insetBottom,
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: Device.insetBottom,
+    zIndex: 100,
+  },
+
+  SubContainer: {
+    paddingHorizontal: 15 * Device.tableScale
   },
 
   ButtonContainer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    marginHorizontal: 20,
     zIndex: 6,
-    bottom: 17,
     height: 450,
   },
 
@@ -25,13 +30,15 @@ export const styles = StyleSheet.create({
 
   ButtonCommon: {
     flex: 1,
-    paddingHorizontal: 5,
+    marginEnd: 10,
+    borderRadius: 4
   },
 
   RaiseContainer: {
-    flex: 1,
-    paddingHorizontal: 5,
     alignItems: 'center',
+    position: 'absolute',
+    right: 15 * Device.tableScale,
+    bottom: 35 * Device.tableScale
   },
 
   SliderContainer: {
@@ -60,14 +67,16 @@ export const styles = StyleSheet.create({
 
   ButtonRaise: {
     backgroundColor: colors.palette.orange15,
+    borderRadius: 4,
   },
 
   ButtonRaiseContainer: {
-    width: '100%',
+    flex: 0.915,
   },
 
   ButtonRaiseCommon: {
     backgroundColor: colors.palette.green4E,
+    borderRadius: 4,
   },
 
   TableButtonTitle: {
@@ -78,20 +87,27 @@ export const styles = StyleSheet.create({
 
   SliderButtonContainer: {
     position: 'absolute',
-    top: '40%',
-    left: Device.windowWidth - (Device.isIOS ? 179 : 177),
+    top: '48%',
+    right: 104 * Device.tableScale,
     borderColor: colors.palette.grey4F,
     borderTopStartRadius: 8,
     borderBottomStartRadius: 8,
     borderWidth: 2,
     borderEndWidth: 0,
-    zIndex: 101
+    zIndex: 6
+  },
+
+  AddButtonContainer: {
+    borderTopStartRadius: 5,
+  },
+
+  SubtractButtonContainer: {
+    borderBottomStartRadius: 5,
   },
 
   SliderButton: {
     backgroundColor: colors.palette.black1AD8,
     width: 60,
-    borderRadius: 0,
   },
 
   SliderButtonText: {
@@ -99,8 +115,12 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold,
   },
 
-  Modal: {
+  ModalContainer: {
     justifyContent: 'flex-end',
+  },
+
+  Modal: {
+    zIndex: 101,
   },
 
   InputContainer: {
