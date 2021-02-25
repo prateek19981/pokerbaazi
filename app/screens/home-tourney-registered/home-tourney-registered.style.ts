@@ -13,10 +13,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   EmptyListComponent: {
-    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: '50%'
+    marginTop: '80%'
   } as ViewStyle,
 
 })

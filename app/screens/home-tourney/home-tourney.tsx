@@ -57,7 +57,7 @@ const dropDownData = [
   {
     title: 'Registered Tourneys',
     IconName: 'registered-tourneys',
-    navigateTo: 'HomeRegisteredTourney',
+    navigateTo: 'HomeTourneyRegistered',
     uri: '',
   },
   {

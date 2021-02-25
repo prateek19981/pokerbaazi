@@ -3,14 +3,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, View, FlatList, RefreshControl, Text } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { LoadProgress, ScreenHeader } from '@components'
-import { styles } from './home-registered-tourney.style'
+import { styles } from './home-tourney-registered.style'
 import { useStores } from '@models'
 import { LobbyType } from '../../models/constants'
 import * as Haptics from 'expo-haptics'
 import { useNavigation } from '@react-navigation/native'
 import { TourneyListItem } from '../../components/tourney-list-item/tourney-list-item'
 
-export interface RegisteredTourneyProps {
+export interface TourneyRegisteredProps {
   navigation: any
   route: {
     params: {
@@ -23,7 +23,7 @@ const customProps = {
   title: 'Registered Tournaments',
 }
 
-export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyProps> = observer(props => {
+export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
   const {
