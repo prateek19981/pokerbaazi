@@ -102,11 +102,17 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  RecordHelper: {
-    width: 120,
-    justifyContent: 'center',
+  totalHistoryWrapper: {
+    flexDirection: 'column',
     alignItems: 'center',
-    textAlign: 'center',
+    justifyContent: 'center',
+  }as ViewStyle,
+
+  RecordHelper: {
+    width: Device.screenWidth * 0.33,
+    justifyContent: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
   } as ViewStyle,
 
   RecordHelperText: {

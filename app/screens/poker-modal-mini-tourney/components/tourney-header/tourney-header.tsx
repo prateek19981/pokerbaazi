@@ -104,7 +104,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
                 <Text style={styles.Contents}>{entrants || '-'}</Text>
               </View>
             </View>
-            <View style={styles.InnerContainer}>
+            <View style={[styles.InnerContainer, styles.TourneyBreakRowContainer]}>
               <View style={styles.EntrantsContainer}>
                 <Text style={styles.InnerHeader}>Paid</Text>
                 <Text style={styles.Contents}>{paidPlayers || '-'}</Text>
@@ -120,10 +120,10 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
                     </Text>
                   ) : null }
                   {isTournyOnBreak ? (
-                    <Text style={[styles.Contents, styles.FS11]}>
+                    <Text style={[styles.Contents, styles.touneyBreakText, styles.FS11]}>
                       Tournament is currently on break
-                    </Text>
-                  ) : null }
+                    </Text>)
+                    : null }
                 </>
               </View>
               <View style={styles.EntrantsContainer}>

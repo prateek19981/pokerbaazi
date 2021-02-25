@@ -21,6 +21,11 @@ export const styles = StyleSheet.create({
     color: colors.palette.yellow42,
   },
 
+  touneyBreakText: {
+    width: 250,
+    includeFontPadding: false,
+  },
+
   ContentContainer: {
     flex: 1,
   },
@@ -47,6 +52,10 @@ export const styles = StyleSheet.create({
   InnerContainer: {
     flex: 1,
     flexDirection: 'row',
+  },
+
+  TourneyBreakRowContainer: {
+    flex: 1.3
   },
 
   InnerLevel: {
