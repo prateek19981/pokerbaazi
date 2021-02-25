@@ -36,10 +36,12 @@ export const styles = StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
-  Loader: {
+  LoaderContainer: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 100,
-    alignSelf: 'center'
+    alignSelf: 'center',
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
 })

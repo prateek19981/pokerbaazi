@@ -18,14 +18,23 @@ export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress
   const tabRefs = useRef<Array<View>>([]).current
   const activeTabIndicatorRef = useRef<Array<View>>([]).current
   const activeTabIndex = useRef(0)
+  const loaderContainerRef = useRef<View>(null)
   const loaderRef = useRef<ActivityIndicator>(null)
   const [activeTab, setActiveTab] = useState(0)
 
   const { Tab, props } = tabs[activeTab]
 
   const setLoader = (value: boolean) => {
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: value })
+    if (loaderContainerRef.current && loaderRef.current) {
+      if (value) {
+        loaderContainerRef.current.setNativeProps({ display: 'flex' })
+      } else {
+        loaderContainerRef.current.setNativeProps({ display: 'none' })
+      }
+      loaderRef.current.setNativeProps({ animating: value })
+    }
   }
+
   useEffect(() => {
     tabRefs[activeTab].setNativeProps({ height: '100%' })
     activeTabIndicatorRef[activeTabIndex.current] && activeTabIndicatorRef[activeTabIndex.current].setNativeProps({ backgroundColor: colors.palette.black1C })
@@ -43,7 +52,9 @@ export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress
     <View style={styles.FullFex}>
 
       <View style={styles.FullFex}>
-        <ActivityIndicator ref={loaderRef} style={styles.Loader} color={colors.palette.grey99} size={'large'} animating={false}/>
+        <View ref={loaderContainerRef} style={styles.LoaderContainer}>
+          <ActivityIndicator ref={loaderRef} color={colors.palette.grey99} size={'large'} animating={false}/>
+        </View>
         <View ref={ref => { tabRefs[activeTab] = ref }}>
           <Tab {...props} />
         </View>
