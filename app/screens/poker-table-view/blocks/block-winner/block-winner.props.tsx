@@ -7,7 +7,7 @@ interface WinnerInfo {
 
 export interface BlockWinnerRef {
   reset: () => void
-  hide: (time: number | null) => void
+  // hide: (time: number | null) => void
   show: (time: number| null, winners: WinnerInfo[]) => void
 }
 

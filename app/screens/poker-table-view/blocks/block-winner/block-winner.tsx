@@ -388,7 +388,8 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
       })
     }
 
-    const hide = (time) => {
+    // Only used in storybook
+    const hide = (time: number) => {
       const WINNING_HIDE_DURATION = duration.WINNER_END - duration.WINNER_HIDE
       if (animations.start && time < WINNING_HIDE_DURATION) {
         animationRequests.create('hide', () => {
@@ -404,7 +405,7 @@ export const BlockWinner: React.FunctionComponent<BlockWinnerProps> = memo(
       }
     }
 
-    useImperativeHandle(ref, () => ({ reset, show, hide }))
+    useImperativeHandle(ref, () => ({ show, hide, reset }))
 
     const components = metadata.map(meta => (
       <Winner

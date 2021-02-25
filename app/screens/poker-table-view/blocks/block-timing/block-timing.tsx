@@ -192,7 +192,6 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           </Animated.View>
           <Animated.View style={[styles.Progress, meta.progressContainer]}>
             <CustomImage style={styles.ProgressImage} resizeMode={'contain'} source={assets.progress} />
-            {/* <Image style={styles.ProgressImage} resizeMode={'contain'} source={images.progressGlow} /> */}
           </Animated.View>
           <Animated.View style={[styles.GlowImageContainer, meta.glow]}>
             <CustomImage
