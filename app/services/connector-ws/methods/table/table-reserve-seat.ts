@@ -134,7 +134,8 @@ async function reserveSeat(this: TableConnector, seatId, reserve) {
       sessionId: session.SESSION_ID,
     }, [reserve ? {
       triggerAction: 'UserSeatActionResponse:reservedaction',
-      processMethod: processAutoReserveSeatAction
+      processMethod: processAutoReserveSeatAction,
+      canFail: true
     } : {
       triggerAction: 'UserSeatActionResponse:reservedcancelaction',
       processMethod: processUserAutoReserveCancellation,

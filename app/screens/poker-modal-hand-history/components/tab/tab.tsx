@@ -64,13 +64,16 @@ export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress
         {state.routes.map((route, index) => {
           const label = route.name
           const onPress = (tabIndex: number) => {
-            setActiveTab(() => { setLoader(true); return tabIndex })
+            tabIndex !== activeTab &&
+            setActiveTab(() => {
+              setLoader(true)
+              return tabIndex })
           }
 
           return (
             <TouchableOpacity
               key={route.name}
-              onPress={() => onPress(index)}
+              onPress={() => { onPress(index) }}
               style={styles.TabBar}
               activeOpacity={0.6}
             >

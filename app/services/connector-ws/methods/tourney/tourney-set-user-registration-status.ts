@@ -6,7 +6,6 @@ function processTourneyRegStatus(this: TourneyConnector, response: any) {
   const result = { regMessage: null, isUserRegistered: false, lateRegAvailable: false, tourneyStatus: null }
 
   if (source.action === 'TournamentRegResponse') {
-    console.log('source', source)
 
     if (this.parseInt(source.errorCode) === 1) {
       result.regMessage = 'You have insufficient balance. Kindly go the cashier to add more funds'
