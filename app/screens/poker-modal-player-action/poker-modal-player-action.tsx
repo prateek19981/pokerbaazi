@@ -1,5 +1,6 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, View } from 'react-native'
+import { Button } from 'react-native-elements'
 import { styles } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { SwipeModal } from '@components'
@@ -14,18 +15,16 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const store = useStores()
     const gameState = useGameState(tableIndex)
     const opacity = useRef(new Animated.Value(0)).current
-    const [actionData, setActionData] = useState<any>({ fold: true, callAmount: 500 })
-    // const actionsRef = useRef(null)
+    const [actionData, setActionData] = useState<any>(null)
     const actionsContainerRef = useRef<View>(null)
     const commonModalRef = useRef(null)
 
     const setData = useRef(userActions => setActionData(userActions)).current
 
     const hide = useRef(() => {
-      // actionsRef.current && actionsRef.current.hide()
       Animated.timing(opacity, {
         toValue: 0,
-        duration: 50,
+        duration: 0,
         useNativeDriver: true
       }).start()
       actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
@@ -33,12 +32,11 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     const show = useRef((data) => {
       data && setData(data)
-      // actionsRef.current && actionsRef.current.show()
       actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
 
       Animated.timing(opacity, {
         toValue: 1,
-        duration: 50,
+        duration: 0,
         useNativeDriver: true
       }).start()
 
@@ -78,33 +76,41 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
         <PokerModalCommon ref={commonModalRef}/>
         <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
           {actionData?.fold ? (
-            <TouchableOpacity style={styles.ButtonFold} onPress={onFoldPress} activeOpacity={0.6}>
-              <Text style={styles.TableButtonTitle}>
-                    Fold
-              </Text>
-            </TouchableOpacity>
+            <Button
+              title={'Fold'}
+              containerStyle={styles.ButtonCommon}
+              buttonStyle={styles.ButtonFold}
+              titleStyle={styles.TableButtonTitle}
+              onPress={onFoldPress}
+            />
           ) : null}
           {actionData?.callAmount ? (
-            <TouchableOpacity style={styles.ButtonCall} onPress={onCallPress} activeOpacity={0.6}>
-              <Text style={styles.TableButtonTitle}>
-                {`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState.state?.gameBigBlind)}`}
-              </Text>
-            </TouchableOpacity>
+            <Button
+              title={`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState.state?.gameBigBlind)}`}
+              containerStyle={styles.ButtonCommon}
+              buttonStyle={styles.ButtonCall}
+              titleStyle={styles.TableButtonTitle}
+              onPress={onCallPress}
+            />
           ) : null}
           {actionData?.check ? (
-            <TouchableOpacity style={styles.ButtonCall} onPress={onCheckPress} activeOpacity={0.6}>
-              <Text style={styles.TableButtonTitle}>
-                    Check
-              </Text>
-            </TouchableOpacity>
+            <Button
+              title={'Check'}
+              containerStyle={styles.ButtonCommon}
+              buttonStyle={styles.ButtonCall}
+              titleStyle={styles.TableButtonTitle}
+              onPress={onCheckPress}
+            />
           ) : null}
 
           {actionData?.raise ? (
-            <TouchableOpacity style={styles.ButtonRaise} onPress={onRaisePress} activeOpacity={0.6}>
-              <Text style={styles.TableButtonTitle}>
-                  Raise
-              </Text>
-            </TouchableOpacity>
+            <Button
+              title={'Raise'}
+              containerStyle={styles.ButtonCommon}
+              buttonStyle={styles.ButtonRaise}
+              titleStyle={styles.TableButtonTitle}
+              onPress={onRaisePress}
+            />
           ) : null}
         </Animated.View>
       </>

@@ -47,20 +47,24 @@ export const useGameModals = function(table: PokerTableView, tableIndex: number)
   }
 
   const showRaiseActions = useRef(() => {
-    modals.playerAction.current.hide()
     modals.raiseAction.current.show()
+    modals.playerAction.current.hide()
   }).current
 
   const showMainActions = useRef(() => {
-    modals.raiseAction.current.hide()
     modals.playerAction.current.show()
+    modals.raiseAction.current.hide()
   }).current
 
   const hideAdvanceActions = useRef(() => {
     modals.advanceAction.current.hide()
   }).current
 
-  const testUserTurnModal = useRef(showMainActions).current
+  const testUserTurnModal = useRef(() => {
+    modals.playerAction.current.setData({ fold: true, callAmount: 100, raise: true })
+    modals.raiseAction.current.setData({ callAmount: 100, raise: { min: 100, max: 1000 } })
+    showMainActions()
+  }).current
   const testBuyInModal = useRef(() => store.PokerTables.setShowBuyIn({ isVisible: true, seatId: 0 })).current
 
   const cachedModals = useMemo(() => (
