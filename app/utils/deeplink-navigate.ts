@@ -4,24 +4,25 @@ import { GameListType } from '../models/constants'
 
 // TODO: Remove console logs from this file
 export const deeplinkNavigate = (navigation, item) => {
-  // console.log('deeplinkNavigate item:', item)
-  if (!item.redirectionType) {
+  console.log('deeplinkNavigate item:', item)
+  if (!item.redirectionType || !item.redirectionParams || !navigation) {
     return
   }
-
-  if (item.redirectionType === "SCREEN" && item.redirectionUrl) {
-    navigation.navigate(item.redirectionUrl)
-  } else if (item.redirectionType === "WEBLINK" && item.redirectionUrl) {
-    if (item.redirectionParams && item.redirectionParams.browserRedirection && item.redirectionParams.browserRedirection === "internal") {
+  console.log(navigation)
+  console.log(item.redirectionParams.redirectionUrl)
+  if (item.redirectionType === "SCREEN" && item.redirectionParams.redirectionUrl) {
+    navigation.navigate(item.redirectionParams.redirectionUrl)
+  } else if (item.redirectionType === "WEBLINK" && item.redirectionParams.redirectionUrl) {
+    if (item.redirectionParams.browserRedirection && item.redirectionParams.browserRedirection === "internal") {
       navigation.navigate('BrowserView', {
-        uri: item.redirectionUrl,
-        title: item.name,
+        uri: item.redirectionParams.redirectionUrl,
+        title: item.redirectionParams.browserHeaderName ? item.redirectionParams.browserHeaderName : 'PokerBaazi',
       })
     } else {
-      Linking.openURL(item.redirectionUrl).then()
+      Linking.openURL(item.redirectionParams.redirectionUrl).then()
     }
   } else if (item.redirectionType === "GAMELISTING") {
-    if (item.redirectionParams && item.redirectionParams.gameType) {
+    if (item.redirectionParams.gameType) {
       if (item.redirectionParams.gameType === "CASH") {
         navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
       } else if (item.redirectionParams.gameType === "TOURNAMENT" && item.redirectionParams.subGameType) {
@@ -31,14 +32,13 @@ export const deeplinkNavigate = (navigation, item) => {
       }
     }
   } else if (item.redirectionType === "TOURNAMENT") {
-    if (item.redirectionParams && item.redirectionParams.tourneyId && item.redirectionParams.serverId && item.redirectionParams.serverUrl) {
-      item.redirectionParams.tournamentName = item.redirectionParams.tournamentName ? item.redirectionParams.tournamentName : 'Tournament'
+    if (item.redirectionParams.tournamentId && item.redirectionParams.tournamentServerId && item.redirectionParams.tournamentServerUrl) {
       navigation.navigate('HomeTourneyDetails', {
         item: {
-          tourneyId: item.redirectionParams.tourneyId,
-          serverId: item.redirectionParams.serverId,
-          serverUrl: item.redirectionParams.serverUrl,
-          name: item.redirectionParams.tournamentName
+          tourneyId: item.redirectionParams.tournamentId,
+          serverId: item.redirectionParams.tournamentServerId,
+          serverUrl: item.redirectionParams.tournamentServerUrl,
+          name: item.redirectionParams.tournamentName ? item.redirectionParams.tournamentName : 'Tournament'
         },
       })
     }

@@ -27,15 +27,17 @@ export default {
         name: 'Invite Friends',
         imageSource: images['image_invite'],
         redirectionType: 'SCREEN',
-        redirectionUrl: 'Referral'
+        redirectionParams: {
+          redirectionUrl: 'Referral'
+        }
       },
       {
         // source: flag ? HowToPlayLottie : SpinningWheel,
         name: 'How To Play Poker',
         imageSource: images['image_how_to_play'],
         redirectionType: 'WEBLINK',
-        redirectionUrl: 'https://www.pokerbaazi.com/gameplay-tutorial',
         redirectionParams: {
+          redirectionUrl: 'https://www.pokerbaazi.com/gameplay-tutorial',
           browserRedirection: 'internal'
         }
       },
@@ -67,15 +69,17 @@ export default {
         name: 'Coupon Codes',
         imageSource: images['image_offers'],
         redirectionType: 'SCREEN',
-        redirectionUrl: 'CashierOffers'
+        redirectionParams: {
+          redirectionUrl: 'CashierOffers'
+        }
       },
       {
         // source: flag ? PromotionsLottie : SpinningWheel,
         name: 'Promotions',
         imageSource: images['image_promotions'],
         redirectionType: 'WEBLINK',
-        redirectionUrl: 'https://www.pokerbaazi.com/promotions',
         redirectionParams: {
+          redirectionUrl: 'https://www.pokerbaazi.com/promotions',
           browserRedirection: 'internal'
         }
       }
@@ -87,8 +91,8 @@ export default {
         name: 'RummyBaazi',
         imageSource: images['image_rummy_baazi'],
         redirectionType: 'WEBLINK',
-        redirectionUrl: 'https://rummybaazi.app.link/poker-mobile-app',
         redirectionParams: {
+          redirectionUrl: 'https://rummybaazi.app.link/poker-mobile-app',
           browserRedirection: 'external'
         }
       },
@@ -97,8 +101,8 @@ export default {
         name: 'BalleBaazi',
         imageSource: images['image_balle_baazi'],
         redirectionType: 'WEBLINK',
-        redirectionUrl: 'https://ballebaazi.app.link/iLTsPandlQ?~campaign=Download01',
         redirectionParams: {
+          redirectionUrl: 'https://ballebaazi.app.link/iLTsPandlQ?~campaign=Download01',
           browserRedirection: 'external'
         }
       },

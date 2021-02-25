@@ -136,4 +136,10 @@ module.exports = {
     pokerModalBuyIn: enableMainModals || false,
     pokerModalTopup: enableMainModals || false,
   },
+
+  APP_REMOTE_CONFIG: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    configFileName: 'app-config.json',
+    timeout: 5000,
+  },
 }

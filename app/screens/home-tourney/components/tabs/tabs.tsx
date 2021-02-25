@@ -135,42 +135,42 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
       <TinyCarousel
         tournamentBanners = {[
           {
-            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-1.jpg?V=1',
+            imageUri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-1.jpg?V=1',
             redirectionType: 'WEBLINK',
-            name: 'Blockbuster',
-            redirectionUrl: 'https://www.pokerbaazi.com/promotions/blockbuster',
             redirectionParams: {
+              redirectionUrl: 'https://www.pokerbaazi.com/promotions/blockbuster',
+              browserHeaderName: 'Blockbuster',
               browserRedirection: 'internal'
             }
           },
           {
-            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-2.jpg?V=1',
+            imageUri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-2.jpg?V=1',
             redirectionType: 'TOURNAMENT',
             redirectionParams: {
-              tourneyId: 419618,
-              serverId: 1,
-              serverUrl: 'qatour1.alphabetabox.com:80',
+              tournamentId: 419618,
+              tournamentServerId: 1,
+              tournamentServerUrl: 'qatour1.alphabetabox.com:80',
               tournamentName: 'Tournament',
             }
           },
           {
-            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-3.jpg?V=1',
+            imageUri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-3.jpg?V=1',
             redirectionType: 'WEBLINK',
-            name: 'Blockbuster',
-            redirectionUrl: 'https://www.pokerbaazi.com/promotions/the-highroller',
             redirectionParams: {
+              browserHeaderName: 'Blockbuster',
+              redirectionUrl: 'https://www.pokerbaazi.com/promotions/the-highroller',
               browserRedirection: 'internal'
             }
           },
           {
-            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-4.jpg?V=1',
+            imageUri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-4.jpg?V=1',
             redirectionType: 'GAMELISTING',
             redirectionParams: {
               gameType: 'CASH'
             }
           },
           {
-            uri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-5.jpg?V=1',
+            imageUri: 'https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-5.jpg?V=1',
             redirectionType: 'GAMELISTING',
             redirectionParams: {
               gameType: 'FREEROLL',

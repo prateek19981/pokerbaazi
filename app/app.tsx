@@ -58,7 +58,6 @@ const App: React.FunctionComponent = observer(() => {
       initSounds(),
       initImages(),
       initBranch(appNavRef),
-      getAppConfig(),
     ])
 
     rootTheme = rootThemeRef.current = await initTheme()
@@ -152,6 +151,7 @@ const App: React.FunctionComponent = observer(() => {
 
         await appInitialize()
         await appCheckSession()
+        getAppConfig()
         setCanRenderApp(true)
       } else {
 
