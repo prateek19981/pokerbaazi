@@ -2,15 +2,18 @@ import { TableConnector } from '@services'
 
 function processResetGameTable(this: TableConnector, response: any) {
   const result = { turnSeatId: null, handStrength: null, timestamp: 0 }
-  const tabCardsState = { timestamp: null }
+  const hideState = { timestamp: null }
 
   result.turnSeatId = null
   result.timestamp = response.classObj.timestamp
 
+  // Data event
   this.fireDataEvent('table-reset', result)
 
-  this.fireAnimationEvent('table-player-tab-cards-hide', tabCardsState)
-  this.fireAnimationEvent('table-player-tab-indicator-hide', tabCardsState)
+  // Aniamtion events
+  this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
+  this.fireAnimationEvent('table-player-tab-indicator-hide', hideState)
+
   this.fireAnimationEvent('table-reset', result)
 }
 

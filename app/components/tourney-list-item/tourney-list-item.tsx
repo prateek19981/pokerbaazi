@@ -15,7 +15,7 @@ import RibbonLower from './assets/ribbon-lower.svg'
 import { CustomImage } from '../custom-image/custom-image'
 
 const cashGamesPlayersIcon = images['image_cash_games_players_icon']
-const cashGamesBuyInIcon = images['image_cash_games_buyin_icon']
+const cashGamesBuyInIcon = images['image_cash_games_buyIn_icon']
 
 const TourneyListItemComponent: Component<TourneyListItemProps> = (
   props,

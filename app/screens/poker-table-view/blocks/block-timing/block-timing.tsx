@@ -211,7 +211,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
             <TextInput ref={meta.timerRef} style={styles.TimerText} focusable={false} textAlignVertical={'center'} editable={false} underlineColorAndroid={null}/>
           </Animated.View>
           <Animated.View ref={meta.spinnerRef} style={[styles.Progress, meta.progressContainer]}>
-            <CustomImage style={styles.ProgressImage} rFesizeMode={'contain'} source={assets.progress} />
+            <CustomImage style={styles.ProgressImage} resizeMode={'contain'} source={assets.progress} />
           </Animated.View>
           <Animated.View ref={meta.glowRef} style={[styles.GlowImageContainer, meta.glow]}>
             <CustomImage source={winnerAssets.winnerTopGlow} style={styles.GlowImage} resizeMode={'contain'} />

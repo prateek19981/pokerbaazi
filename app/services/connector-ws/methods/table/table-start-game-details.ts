@@ -354,7 +354,7 @@ function processStartGame(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
 
   // Show/Hide rejoin
-  const showReJoin = isSitOut && userSeated && !userInGame
+  const showReJoin = isSitOut && userSeated && (!userInGame || this.isTourney)
 
   if (showReJoin) {
     this.fireAnimationEvent('table-player-extra-timer-hide', hideState)

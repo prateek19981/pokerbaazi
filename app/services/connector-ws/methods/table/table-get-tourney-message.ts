@@ -69,8 +69,11 @@ function processTourneyMessage(this: TableConnector, response: any) {
       const spaceIndex = blindsString.indexOf(' ')
       const blindAmount = blindsString.substring(0, spaceIndex)
       const blindAmountArr = blindAmount.split('/')
-      const smallBlind = Number.parseFloat(blindAmountArr[0])
-      const bigBlind = Number.parseFloat(blindAmountArr[1])
+
+      const updatedBlinds = {
+        smallBlind: Number.parseFloat(blindAmountArr[0]),
+        bigBlind: Number.parseFloat(blindAmountArr[1])
+      }
 
       const anteTextIndex = message.indexOf('ante ')
       const anteString = message.substring(anteTextIndex + 5, message.length)
@@ -82,7 +85,8 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.message = blindAmount + ', ' + anteAmount
       gameState.gameTableMessagesDetails.headerLabel = 'Blinds up'
 
-      this.fireDataEvent('table-update-tourney-blinds', { smallBlind, bigBlind })
+      this.fireDataEvent('table-update-tourney-blinds', updatedBlinds) // In tournaments blinds keep updating after some regular interval
+
     } else if (messageId === 304) {
 
       gameState.gameTableMessagesDetails.hideMessage = false

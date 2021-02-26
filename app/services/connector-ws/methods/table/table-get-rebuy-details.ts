@@ -8,6 +8,13 @@ function processAutoRebuy(this: TableConnector, response: any) {
   const reBuyDetails = source.userDetails[session.USER_ID]
   const resetTableDetails = { turnSeatId: null, timestamp: 0 }
   const userBadgeDetails = { seatId: null, status: null, timestamp: 0 }
+  const reBuyMessage = {
+    gameTableMessagesDetails: {
+      message: 'Waiting for players to rebuy',
+      headerLabel: 'Info'
+    },
+    timestamp: null
+  }
 
   const seatIds: number[] = []
 
@@ -25,6 +32,7 @@ function processAutoRebuy(this: TableConnector, response: any) {
 
   // Animation events
   this.fireAnimationEvent('table-reset', resetTableDetails)
+  this.fireAnimationEvent('table-tourney-message-show', reBuyMessage)
 
   seatIds.forEach(id => {
     userBadgeDetails.seatId = id
@@ -32,7 +40,6 @@ function processAutoRebuy(this: TableConnector, response: any) {
     userBadgeDetails.timestamp = source.timestamp
 
     this.fireAnimationEvent('table-player-badge-status', userBadgeDetails)
-
   })
 
   if (this.parseBool(reBuyDetails) && this.parseBool(reBuyDetails?.buttonShow)) {
@@ -59,10 +66,7 @@ function processAutoRebuy(this: TableConnector, response: any) {
         Math.floor(this.parseInt(source.doubleRebuyEntryAmount))
     }
 
-    // gameState.showRebuy = true
     gameState.timestamp = null
-
-    // this.fireDataEvent('table-auto-rebuy', gameState)
 
     this.fireAnimationEvent('table-rebuy-show', gameState)
   }
