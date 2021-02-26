@@ -18,7 +18,6 @@ import {
   initImages,
   initSounds,
   initBranch,
-  getAppConfig,
   setRootNavigation,
   useBackButtonHandler,
   RootNavigation,
@@ -58,12 +57,10 @@ const App: React.FunctionComponent = observer(() => {
       initSounds(),
       initImages(),
       initBranch(appNavRef),
-      getAppConfig(),
     ])
 
     rootTheme = rootThemeRef.current = await initTheme()
     rootStore = rootStoreRef.current = await initStore()
-
     // Initialize firebase app
     await rootStore.AuthDetails.init()
     return true
@@ -152,6 +149,7 @@ const App: React.FunctionComponent = observer(() => {
 
         await appInitialize()
         await appCheckSession()
+        rootStore.AppConfigStore.fetchAppConfig() // Used to fetch app config details like banners and tiny carousel data
         setCanRenderApp(true)
       } else {
 

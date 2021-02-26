@@ -8,7 +8,9 @@ import { ScreenHeaderProps } from './screen-header.props'
 import { styles } from './screen-header.styles'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
-import { Device } from '@utils'
+import { Device, trackCustomEvent } from '@utils'
+import { translate } from '../../i18n'
+import { useStores } from '@models'
 
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const {
@@ -25,6 +27,10 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     onUserAvatarPress,
   } = props
   const navigation = useNavigation()
+  const store = useStores()
+  const authDetails = store.AuthDetails
+  const buttonClickEventName = translate(`trackingEventNames.buttonClick`)
+  const openDrawer = DrawerActions.toggleDrawer()
 
   const getBackButtonComponent = () => (
     <IconHeader
@@ -35,11 +41,15 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
       style={styles.IconBack}
     />
   )
-
+  const openDrawerMenu = () => {
+    const buttonEventData = { "button_name": "Drawer User Avatar" }
+    trackCustomEvent(authDetails, buttonClickEventName, buttonEventData).then(() => {})
+    navigation.dispatch(openDrawer)
+  }
   const getUserAvatarComponent = () => (
     <TouchableOpacity
       activeOpacity={0.6}
-      onPress={onUserAvatarPress || (() => navigation.dispatch(DrawerActions.toggleDrawer()))}
+      onPress={onUserAvatarPress || (() => openDrawerMenu())}
     >
       <IconAvatar icon={avatarImage} style={styles.IconAvatar}/>
     </TouchableOpacity>

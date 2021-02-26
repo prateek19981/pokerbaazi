@@ -57,6 +57,7 @@ import { WinnersData } from '../winners/winners-data'
 import TwoFactorStore from '../two-factor/two-factor'
 import { ForgotPasswordStore } from '../forgot-password'
 import { ForgotPasswordData } from '../forgot-password/forgot-password-data'
+import { AppConfigModel, AppConfigData } from '../app-config/app-config-store'
 
 const rootStoreProps = {
   BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
@@ -93,7 +94,8 @@ const rootStoreProps = {
   WinnersStore: types.optional(WinnersModel, WinnersData),
   MyCareerStore: types.optional(MyCareerModel, MyCareerData),
   TwoStepStatusStore: types.optional(TwoFactorStore, {}),
-  ForgotPasswordStore: types.optional(ForgotPasswordStore, ForgotPasswordData)
+  ForgotPasswordStore: types.optional(ForgotPasswordStore, ForgotPasswordData),
+  AppConfigStore: types.optional(AppConfigModel, {})
 }
 
 const rootStoreVolatileProps = (self) => ({

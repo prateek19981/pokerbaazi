@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -52,4 +52,15 @@ export const styles = StyleSheet.create({
     height: 40,
     width: 40
   },
+
+  TabImage: {
+    width: 24,
+    height: 24,
+  } as ImageStyle,
+
+  TabView: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
 })
