@@ -102,7 +102,7 @@ const loadSounds = async (pathSounds: { [sound: string]: string | number }) => {
   await Promise.all(keys.map(id => loadSound(id, pathSounds[id])))
 }
 
-export const playSound = async (id: string, force: boolean): Promise<Sound | void> => {
+export const playSound = async (id: string, force = false): Promise<Sound | void> => {
   try {
 
     if (assets[id]) {

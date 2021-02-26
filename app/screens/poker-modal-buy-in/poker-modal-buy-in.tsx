@@ -74,7 +74,9 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const setReserveTimer = useRef(value => {
-      buyInData.reserveTimer = value
+      if (value || value === 0) {
+        buyInData.reserveTimer = value
+      }
     }).current
 
     const setReserveSeatMessage = useRef(msg => {
@@ -470,7 +472,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
           buyInModalRef.current.setReserveSeatMessage('')
           if (!store.PokerTables.showBuyIn.autoOpen && store.PokerTables.showBuyIn.seatId >= 0) {
             const data = await table.c.reserveSeat(store.PokerTables.showBuyIn.seatId, true)
-            setData(data)
+            data && setData(data)
           } else {
             setData(gameState.state)
           }

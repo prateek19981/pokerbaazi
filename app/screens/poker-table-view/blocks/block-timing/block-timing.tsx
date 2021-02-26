@@ -4,8 +4,8 @@ import assets from './block-timing.assets'
 import { styles } from './block-timing.styles'
 import winnerAssets from '../block-winner/block-winner.assets'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
-import { isNumber } from '@utils'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { images, isNumber } from '@utils'
+import { CustomImageBackground, CustomImage } from '@components'
 
 const useRequestAnimationFrames = () => {
   const tasks = useRef({}).current
@@ -27,6 +27,10 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
 
     const toggleRef = useRef<number>(0)
     const positionId = useRef<number>(0)
+
+    const extraTimerRef = useRef(null)
+    const extratimerTextRef = useRef<TextInput>(null)
+    const extraTimerValueRef = useRef<number>(0)
 
     const metadata = useMemo(() => {
       return points.timing.map(point => {
@@ -76,8 +80,10 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
           containerRef: { current: null },
           spinnerRef: { current: null },
           glowRef: { current: null },
+          isExtraTimer: false,
           timerValue: 0,
           durationShow: 0,
+          timerType: '',
           ms,
           abort,
           point,
@@ -99,9 +105,11 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
 
         meta.progress.addListener(({ value }) => {
           const timerValue = Math.floor((meta.durationShow * (1 - value)) / 1000)
-          if (timerValue !== meta.timerValue) {
+          if (timerValue < meta.timerValue) {
             meta.timerValue = timerValue
-            meta.timerRef.current.setNativeProps({ text: `0${timerValue}`.slice(-2) })
+            const timerText = `0${timerValue}`.slice(-2)
+            meta.timerRef.current.setNativeProps({ text: timerText })
+            meta.isExtraTimer && extratimerTextRef.current.setNativeProps({ text: timerText })
           }
         })
         return meta
@@ -139,7 +147,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
-    const show = (time = 0, userPositionId = 0, seconds = 0) => {
+    const show = (time = 0, userPositionId = 0, seconds = 0, isExtraTimer = false) => {
       onShowAnimationStart && onShowAnimationStart()
 
       hide(toggleRef.current)
@@ -149,10 +157,14 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       const meta = metadata[toggleRef.current]
 
       if (meta) {
+        meta.timerValue = seconds
         meta.durationShow = seconds * 1000
+        meta.isExtraTimer = isExtraTimer
+
         meta.containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         meta.spinnerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         meta.glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        meta.timerRef.current.setNativeProps({ text: `0${meta.timerValue}`.slice(-2) })
 
         meta.isHide = false
         animationRequests('show', () => {
@@ -176,15 +188,28 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
+    const showBalanceTimer = (time: number) => {
+      console.log('showBalanceTimer', time)
+      extraTimerValueRef.current = time
+      const timerText = `0${time}`.slice(-2)
+      extratimerTextRef.current.setNativeProps({ text: timerText, display: 'flex', style: { position: 'absolute' } })
+      extraTimerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+    }
+
+    const hideBalanceTimer = () => {
+      extraTimerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      extratimerTextRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    }
+
     useEffect(() => () => metadata.forEach(meta => meta.progress.removeAllListeners()), [])
 
-    useImperativeHandle(ref, () => ({ hide, show }))
+    useImperativeHandle(ref, () => ({ hide, show, showBalanceTimer, hideBalanceTimer }))
 
     const components = metadata.map((meta, key) => {
       return (
         <Fragment key={key}>
           <Animated.View ref={meta.containerRef} style={[styles.SpinnerContainer, meta.container]}>
-            <TextInput ref={meta.timerRef} style={styles.TimerText} focusable={false} editable={false}/>
+            <TextInput ref={meta.timerRef} style={styles.TimerText} focusable={false} textAlignVertical={'center'} editable={false} underlineColorAndroid={null}/>
           </Animated.View>
           <Animated.View ref={meta.spinnerRef} style={[styles.Progress, meta.progressContainer]}>
             <CustomImage style={styles.ProgressImage} rFesizeMode={'contain'} source={assets.progress} />
@@ -196,7 +221,14 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         </Fragment>
       )
     })
-    return <>{components}</>
+    return (
+      <>
+        {components}
+        <CustomImageBackground viewRef={extraTimerRef} style={styles.ExtraTimerIcon} source={images['image_extra_time']}>
+          <TextInput ref={extratimerTextRef} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} style={styles.ExtraTimerText} />
+        </CustomImageBackground>
+      </>
+    )
   }),
   (prevProps, nextProps) => true,
 )
