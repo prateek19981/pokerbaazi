@@ -151,12 +151,12 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onSliderIncrease = () => {
-      setRaiseValue(validateRaiseValue(raiseValue + (0.2 * gameState.state?.gameBigBlind)))
+      setRaiseValue(validateRaiseValue(raiseValue + Math.ceil(0.2 * gameState.state?.gameBigBlind)))
       play('raiseBar').then(() => {})
     }
 
     const onSliderDecrease = () => {
-      setRaiseValue(validateRaiseValue(raiseValue - (0.2 * gameState.state?.gameBigBlind)))
+      setRaiseValue(validateRaiseValue(raiseValue - Math.ceil(0.2 * gameState.state?.gameBigBlind)))
       play('raiseBar').then(() => {})
     }
 
@@ -193,41 +193,43 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                   )
                 })}
               </View>
-              <View style={styles.RaiseContainer}>
-                <View style={styles.SliderTextContainer}>
-                  <Input
-                    ref={raiseInputRef}
-                    keyboardType={'number-pad'}
-                    returnKeyType={'done'}
-                    inputContainerStyle={styles.InputUnderline}
-                    containerStyle={styles.InputContainer}
-                    value={`${raiseValue >= values.max && values.max >= Math.floor(userBalance)
+              <TouchableWithoutFeedback>
+                <View style={styles.RaiseContainer}>
+                  <View style={styles.SliderTextContainer}>
+                    <Input
+                      ref={raiseInputRef}
+                      keyboardType={'number-pad'}
+                      returnKeyType={'done'}
+                      inputContainerStyle={styles.InputUnderline}
+                      containerStyle={styles.InputContainer}
+                      value={`${raiseValue >= values.max && values.max >= Math.floor(userBalance)
                       ? getStatusText()
                       : store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind)}`}
-                    inputStyle={styles.InputText}
-                    onChangeText={onChangeText}
-                    underlineColorAndroid={null}
-                  />
+                      inputStyle={styles.InputText}
+                      onChangeText={onChangeText}
+                      underlineColorAndroid={null}
+                    />
+                  </View>
+                  <View style={styles.SliderContainer}>
+                    <RangeSlider
+                      ref={raiseSliderRef}
+                      activeColor={colors.palette.blue}
+                      inActiveColor={colors.palette.grey36}
+                      horizontal={false}
+                      sliderMin={values.min}
+                      sliderMax={values.max}
+                      step={step.current}
+                      handleSize={25}
+                      barWidth={6}
+                      snapping={true}
+                      value={raiseValue}
+                      containerStyle={styles.Slider}
+                      onValueChange={onSliderValueChange}
+                      debounceDelay={0}
+                    />
+                  </View>
                 </View>
-                <View style={styles.SliderContainer}>
-                  <RangeSlider
-                    ref={raiseSliderRef}
-                    activeColor={colors.palette.blue}
-                    inActiveColor={colors.palette.grey36}
-                    horizontal={false}
-                    sliderMin={values.min}
-                    sliderMax={values.max}
-                    step={step.current}
-                    handleSize={25}
-                    barWidth={6}
-                    snapping={true}
-                    value={raiseValue}
-                    containerStyle={styles.Slider}
-                    onValueChange={onSliderValueChange}
-                    debounceDelay={0}
-                  />
-                </View>
-              </View>
+              </TouchableWithoutFeedback>
               <Button
                 title="Raise"
                 containerStyle={styles.ButtonRaiseContainer}
