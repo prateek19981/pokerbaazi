@@ -1,5 +1,13 @@
 [
   {
+    "time": "2021-02-26T14:58:56.997Z",
+    "version": "2.0.185+staging.soft.force",
+    "changes": [
+      "Registered tourneys",
+      "Bug fixes"
+    ]
+  },
+  {
     "time": "2021-02-25T12:30:50.208Z",
     "version": "2.0.184+staging.soft.force",
     "changes": [
