@@ -542,7 +542,7 @@ function getHandStrengthInfo(this: TableConnector, response: any) {
   return result
 }
 
-function processInitDetails(this: TableConnector, response: any) {
+function processInitDetails(this: TableConnector, response: any, isShiftingTable: boolean) {
 
   const gameState: any = { }
   const dealerState: any = { }
@@ -771,9 +771,25 @@ function processInitDetails(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-player-tab-indicator-hide', hideUserCards)
   }
 
+  if (isShiftingTable) { // Show shifting message on shifting table in tourneys
+    const tableShiftingMessage = {
+      gameTableMessagesDetails: {
+        id: 303, // just to show up the message same as Blinds up
+        hideMessage: true,
+        time: 8000,
+        headerLabel: 'Info',
+        message: 'You have been shifted to a new table. Good Luck!'
+      },
+      fromInit: true,
+      timestamp: null
+    }
+    // console.log('table-tourney-message-show')
+    this.fireAnimationEvent('table-tourney-message-show', tableShiftingMessage)
+  }
+
 }
 
-async function init(this: TableConnector) {
+async function init(this: TableConnector, isShiftingTable?: boolean) {
 
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
@@ -787,7 +803,7 @@ async function init(this: TableConnector) {
     }
   )
 
-  processInitDetails.call(this, response)
+  processInitDetails.call(this, response, isShiftingTable)
 
 }
 

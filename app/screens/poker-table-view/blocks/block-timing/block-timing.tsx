@@ -139,9 +139,9 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
             meta.ms.setValue(0)
             meta.abort.setValue(0)
 
-            meta.containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-            meta.spinnerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-            meta.glowRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+            meta.containerRef.current && meta.containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+            meta.spinnerRef.current && meta.spinnerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+            meta.glowRef.current && meta.glowRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
           })
         })
       }

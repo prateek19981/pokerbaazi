@@ -134,10 +134,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       } else if (event === 'table-shift-players') {
         table.eventQueueManager.clearEventQueue()
-        const existingRoom = store.PokerTables.openTables.find(table => table.roomId === params.roomId)
+        const existingTable = store.PokerTables.openTables.find(table => table.roomId === params.roomId)
         table.replaceTable(params.roomId)
-        if (existingRoom) {
-          store.PokerTables.exitTable(existingRoom, false)
+        if (existingTable) {
+          store.PokerTables.exitTable(existingTable, false)
         }
         return
       }

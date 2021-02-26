@@ -6,6 +6,7 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { palette } from '../../../theme/palette'
 import { Device } from '@utils'
+import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 
 const styles = StyleSheet.create({
   TestButtonsContainer: {
@@ -34,17 +35,18 @@ const styles = StyleSheet.create({
 
 })
 
-export const useGameTests = function(table, points, modals) {
+export const useGameTests = function(table: PokerTableView, points, modals) {
 
   const navigation = useNavigation()
   const store = useStores()
 
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
+    table.replaceTable(103393)
   }, [])
 
   const renderButtons = useCallback(() => {
-    return Device.isExpo && (
+    return Device.isDebug && (
       <>
         <View style={styles.TestButtonsContainer}>
           <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" />

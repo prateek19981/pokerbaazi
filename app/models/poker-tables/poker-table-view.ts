@@ -139,6 +139,15 @@ const pokerTableModelHooks = (self) => ({
 
   }),
 
+  destroyConnector: () => {
+    self.c.removeAllListeners('error')
+    self.c.removeAllListeners('failed')
+    self.c.removeAllListeners('disconnect')
+    self.c.removeAllListeners('reconnecting')
+    self.c.removeAllListeners('connected')
+    self.c.destroy()
+  },
+
   connect: flow(function*() {
     try {
       yield self.connector.connect()
@@ -149,23 +158,23 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   initialize: flow(function*() {
-    yield self.connector.init()
+    const isReplacingTable = self.isReplacingTable
+    self.setReplacingTable(false)
+    yield self.connector.init(isReplacingTable)
   }),
 
   replaceTable: flow(function*(roomId: number) {
     self.setReplacingTable(true)
-    self.connector.destroy()
+    self.destroyConnector()
     self.roomId = roomId
     self.initializeConnector()
     yield self.connect()
-    yield self.initialize()
-    self.setReplacingTable(false)
   }),
 
   reconnectTable: flow(function*() {
     self.setInitialized(false)
     self.connectStatus = -1
-    self.connector.destroy()
+    self.destroyConnector()
     self.initializeConnector()
     yield self.connect()
     // yield self.initialize()
