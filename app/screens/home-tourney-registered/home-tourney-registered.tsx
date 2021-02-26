@@ -15,6 +15,7 @@ export interface TourneyRegisteredProps {
   route: {
     params: {
       tab?: string
+      lobbyType?: number
     }
   }
 }
@@ -25,6 +26,7 @@ const customProps = {
 
 export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredProps> = observer(props => {
   const navigation = useNavigation()
+
   const store = useStores()
   const {
     isRegisteredTourneyLoading,
@@ -48,7 +50,7 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
   const getTourneyList = async() => {
     try {
       setRefreshing(true)
-      await fetchRegisteredTourney(LobbyType.tourney)
+      await fetchRegisteredTourney(props.route.params.lobbyType)
     } finally {
       setRefreshing(false)
     }
@@ -62,7 +64,7 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
-      await fetchRegisteredTourney(LobbyType.tourney)
+      await fetchRegisteredTourney(props.route.params.lobbyType)
 
       timer.current = setTimeout(() => {
         setMount(true)
