@@ -115,7 +115,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     }
   }
 
-  const onTabPress = (index) => {
+  const onTabPress = (index: number) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
     if (activeTabIndex.current !== index && tabsRef[index].handIndex !== currentHandIndex.current) {
       if (handHistory.length === 0) {

@@ -502,6 +502,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-block-user') {
+      store.PokerTables.setShowBuyIn({ isVisible: false })
       modals.commonMessage.current && modals.commonMessage.current.show(params)
     }
 
