@@ -133,7 +133,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         play('playerTurn').then(() => {})
         timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 3) * 1000)
       }
-      blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime)
+      const startExtraTimer = params.isCurrentUserTurn && params.spinnerInfo.timerName === 'extraTime'
+      blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, startExtraTimer)
     }
 
     else if (event === 'table-spinner-timing-hide') {
@@ -162,6 +163,13 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         })
       }
 
+    }
+
+    else if (event === 'table-player-extra-timer-show') {
+      blocks.timing.current && blocks.timing.current.showTimer(params.spinnerInfo.availableExtraTime)
+    }
+    else if (event === 'table-player-extra-timer-hide') {
+      blocks.timing.current && blocks.timing.current.hideTimer()
     }
 
     else if (event === 'table-player-image-status') {
@@ -502,6 +510,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-block-user') {
+      store.PokerTables.setShowBuyIn({ isVisible: false })
       modals.commonMessage.current && modals.commonMessage.current.show(params)
     }
 
