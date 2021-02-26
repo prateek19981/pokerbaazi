@@ -482,7 +482,7 @@ export const images = {
   'stakes-icon': getSource(require('../screens/home-cash-games-item-modal/assets/stakes-icon.png')),
   'anonymous-available-icon': getSource(require('../screens/home-cash-games-item-modal/assets/anonymous-available-icon.png')),
   'rit-icon': getSource(require('../screens/home-cash-games-item-modal/assets/rit-icon.png')),
-  'straddle-icon': getSource(require('../screens/home-cash-games-item-modal/assets/stakes-icon.png')),
+  'straddle-icon': getSource(require('../screens/home-cash-games-item-modal/assets/straddle-icon.png')),
 }
 
 export const initImages = () => {
