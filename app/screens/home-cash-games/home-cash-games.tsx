@@ -47,75 +47,46 @@ const dropDownData = [
 export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
-  const tooltipRef = useRef(null)
 
-  const { isLoading, filteredList, fetch, subscribe, clearList, isTimeout, filterDetails } = store.HomeCashGamesGroups
+  const { isLoading, filteredList, isTimeout, filterDetails } = store.HomeCashGamesGroups
 
   const gameListType = props?.route?.params?.gameListType
   const isCashGames = gameListType === GameListType.cashGame
 
   const [isRefreshing, setRefreshing] = useState(false)
-  const [isMount, setMount] = useState(false)
-  const timer = useRef(null)
+  const [isFetchingData, setFetchingData] = useState(true)
 
-  const self = useRef({
-    isLoading,
-    isRefreshing,
-    unsubscribe: null,
-  }).current
+  const tooltipRef = useRef(null)
+  const unsubscribe = useRef(null)
 
-  self.isLoading = isLoading
-  self.isRefreshing = isRefreshing
-
-  const onPress = useRef((item) => {
-    const { isLoading, isRefreshing } = self
-
-    if (!isLoading || !isRefreshing) {
-      navigation.navigate('HomeCashGamesItemModal', { item })
-    }
-  }).current
+  const onPress = useRef((item) => navigation.navigate('HomeCashGamesItemModal', { item })).current
 
   const onRefresh = useRef(async () => {
-    try {
-      setRefreshing(true)
-      await fetch(gameListType)
-    } finally {
-      setRefreshing(false)
-    }
+    setRefreshing(true)
+    await store.HomeCashGamesGroups.fetch(gameListType)
+    setRefreshing(false)
   }).current
 
   useEffect(() => {
     if (store.PokerTables.isTransitionComplete) {
       store.PokerTables.setTransitionComplete(false)
     }
+    return () => {
+      store.HomeCashGamesGroups.clearList()
+      unsubscribe.current && unsubscribe.current()
+    }
   }, [])
 
   useEffect(() => {
-    return () => {
-      clearList()
-    }
-  }, [clearList])
-
-  useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(async () => {
-      self.unsubscribe = await subscribe(gameListType)
-
-      // fix: transition animation
-      timer.current = setTimeout(() => {
-        setMount(true)
-      }, 200)
-    })
-
-    return () => {
-      task.cancel()
-      clearTimeout(timer.current)
-      if (self.unsubscribe) {
-        self.unsubscribe()
+    InteractionManager.runAfterInteractions(async () => {
+      if (store.isLobbyConnected) {
+        unsubscribe.current = await store.HomeCashGamesGroups.subscribe(gameListType)
+        setFetchingData(false)
+      } else {
+        unsubscribe.current && unsubscribe.current()
       }
-    }
-  }, [self, subscribe])
-
-  const isPlaceholderVisible = !isMount || isLoading
+    })
+  }, [store.isLobbyConnected])
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -154,9 +125,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   )
 
   const openGameTables = useCallback(() => {
-    // console.log(Date.now(), 'Navigating to PokerTableMain')
     InteractionManager.runAfterInteractions(() => {
-      // console.log(Date.now(), 'Navigating to PokerTableMain - calling navigate')
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
     })
   }, [])
@@ -191,7 +160,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               <GameList
                 isLoading={isLoading}
                 isRefreshing={isRefreshing}
-                isPlaceholderVisible={isPlaceholderVisible}
+                isPlaceholderVisible={isFetchingData || isLoading}
                 list={filteredList}
                 onRefresh={onRefresh}
                 onItemPress={onPress}

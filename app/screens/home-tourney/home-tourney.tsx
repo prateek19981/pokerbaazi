@@ -83,80 +83,61 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   const store = useStores()
   const tooltipRef = useRef(null)
   const { tab } = props.route?.params || { tab: 'TAB1' }
-  const {
-    isLoading,
-    filteredList,
-    plsList,
-    nlpList,
-    satelliteList,
-    fetch,
-    subscribe,
-    clearList,
-    listCleared
-  } = store.HomeTourneysList
+  const { isLoading, filteredList, plsList, nlpList, satelliteList } = store.HomeTourneysList
 
   const [isRefreshing, setRefreshing] = useState(false)
-  const [isMount, setMount] = useState(false)
-  const timer = useRef(null)
+  const [isDataFetched, setDataFetched] = useState(false)
+
+  const unsubscribeVibration = useRef(null)
 
   const self = useRef({
     isLoading,
     isRefreshing,
     unsubscribe: null,
+    unsubscribeVibration: null
   }).current
 
   self.isLoading = isLoading
   self.isRefreshing = isRefreshing
 
-  const getTourneyList = async() => {
+  const getTourneyList = useRef(async () => {
     try {
       setRefreshing(true)
-      await fetch(LobbyType.tourney)
+      await store.HomeTourneysList.fetch(LobbyType.tourney)
     } finally {
       setRefreshing(false)
     }
-  }
-
-  const onRefresh = useRef(async () => {
-    getTourneyList()
   }).current
 
-  useFocusEffect(
-    useCallback(() => {
-      listCleared && getTourneyList()
-    }, [listCleared])
-  )
+  const openCashier = useRef(() => { navigation.navigate('Cashier') }).current
 
-  useEffect(() => {
-    return () => {
-      clearList()
-    }
-  }, [clearList])
-
-  useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(async () => {
-      self.unsubscribe = await subscribe(LobbyType.tourney)
-
-      timer.current = setTimeout(() => {
-        setMount(true)
-      }, 200)
-
-      const unsubscribeVibration = props.navigation.addListener('tabPress', e => {
-        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+  useFocusEffect(useCallback(() => {
+    if (store.isLobbyConnected) {
+      InteractionManager.runAfterInteractions(async () => {
+        self.unsubscribe = await store.HomeTourneysList.subscribe(LobbyType.tourney)
+        setDataFetched(true)
+        self.unsubscribeVibration = props.navigation.addListener('tabPress', e => {
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+        })
       })
-      return unsubscribeVibration
-    })
-
-    return () => {
-      task.cancel()
-      clearTimeout(timer.current)
-      if (self.unsubscribe) {
-        self.unsubscribe()
-      }
     }
-  }, [self, subscribe, props.navigation])
+    return () => {
+      setDataFetched(false)
+      self.unsubscribe && self.unsubscribe()
+    }
+  }, [store.isLobbyConnected]))
 
-  const isPlaceholderVisible = !isMount || isLoading
+  useEffect(() => {
+    (async () => { if (isDataFetched && store.isLobbyConnected) { await getTourneyList() } })()
+  }, [store.isLobbyConnected])
+
+  useEffect(() => {
+    return () => {
+      store.HomeTourneysList.clearList()
+      self.unsubscribe && self.unsubscribe()
+      self.unsubscribeVibration && self.unsubscribeVibration()
+    }
+  }, [])
 
   const tabs = useCallback(() => [{
     name: 'TAB1',
@@ -176,7 +157,14 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, uri }, index) => (
-        <TouchableOpacity key={`key-${index}`} activeOpacity={buttonActiveOpacity} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo, { uri: uri, title: title }); tooltipRef.current.toggleTooltip() } }>
+        <TouchableOpacity
+          key={`key-${index}`}
+          activeOpacity={buttonActiveOpacity}
+          style={styles.DropDownItem}
+          onPress={() => {
+            navigateTo && navigation.navigate(navigateTo, { uri: uri, title: title })
+            tooltipRef.current.toggleTooltip()
+          }}>
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
         </TouchableOpacity>
@@ -188,7 +176,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
     <>
       <IconHeader icon="header-wallet"
         color={colors.palette.white}
-        onPress={() => navigation.navigate('Cashier')}
+        onPress={openCashier}
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}/>
       <Tooltip
@@ -210,9 +198,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   )
 
   const openGameTables = useCallback(() => {
-    // console.log(Date.now(), 'Navigating to PokerTableMain')
     InteractionManager.runAfterInteractions(() => {
-      // console.log(Date.now(), 'Navigating to PokerTableMain - calling navigate')
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
     })
   }, [])
@@ -245,9 +231,9 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
             {props => (
               <TourneyList
                 tourneyList={tab.list.slice()}
-                onRefresh={onRefresh}
+                onRefresh={getTourneyList}
                 isRefreshing={isRefreshing}
-                isPlaceholderVisible={isPlaceholderVisible}
+                isPlaceholderVisible={!isDataFetched || isLoading}
               />
             )}
           </Tab.Screen>
