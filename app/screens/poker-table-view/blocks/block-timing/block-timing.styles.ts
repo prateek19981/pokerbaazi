@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageBackground, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -14,19 +14,18 @@ export const styles = StyleSheet.create({
     height: (seatAvatarSize - 7) * Device.tableScale,
     justifyContent: 'center',
     position: 'absolute',
-    left: -(seatAvatarSize - 7) / 2 * Device.tableScale + Device.tableWidth / 2,
-    top: -(seatAvatarSize - 7) / 2 * Device.tableScale + Device.tableHeight / 2,
+    left: (-(seatAvatarSize - 7) / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-(seatAvatarSize - 7) / 2) * Device.tableScale + Device.tableHeight / 2,
     backgroundColor: colors.palette.black50,
-    borderRadius: seatAvatarSize * Device.tableScale / 2,
-
+    borderRadius: (seatAvatarSize * Device.tableScale) / 2,
   } as ViewStyle,
 
   Progress: {
     width: spinnerImageSize * Device.tableScale,
     height: spinnerImageSize * Device.tableScale,
     position: 'absolute',
-    left: -spinnerImageSize / 2 * Device.tableScale + Device.tableWidth / 2,
-    top: -spinnerImageSize / 2 * Device.tableScale + Device.tableHeight / 2,
+    left: (-spinnerImageSize / 2) * Device.tableScale + Device.tableWidth / 2,
+    top: (-spinnerImageSize / 2) * Device.tableScale + Device.tableHeight / 2,
     zIndex: 1.3,
   } as ViewStyle,
 
@@ -40,7 +39,7 @@ export const styles = StyleSheet.create({
     width: 40 * Device.tableScale,
     height: 31 * Device.tableScale,
     overflow: 'hidden',
-    borderRadius: seatAvatarSize * Device.tableScale / 2,
+    borderRadius: (seatAvatarSize * Device.tableScale) / 2,
     position: 'absolute',
     left: -13 * Device.tableScale + Device.tableWidth / 2,
     top: -15 * Device.tableScale + Device.tableHeight / 2,
@@ -49,7 +48,7 @@ export const styles = StyleSheet.create({
   TimerNumber: {
     height: 30,
     width: 13,
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   TimerText: {
     fontFamily: fonts.regular,
@@ -82,7 +81,31 @@ export const styles = StyleSheet.create({
     height: EDGING_SIZE_RADIUS * Device.tableScale,
     left: -(EDGING_SIZE_RADIUS / 2) * Device.tableScale + Device.tableWidth / 2,
     top: -(EDGING_SIZE_RADIUS / 2) * Device.tableScale + Device.tableHeight / 2,
-    borderRadius: EDGING_SIZE_RADIUS * Device.tableScale / 2,
+    borderRadius: (EDGING_SIZE_RADIUS * Device.tableScale) / 2,
     backgroundColor: colors.palette.black50,
-  }
+  },
+
+  ExtraTimerIcon: {
+    display: 'none',
+    position: 'absolute',
+    bottom: 8 * Device.tableScale,
+    left: 70 * Device.tableScale,
+    height: 28 * Device.tableScale,
+    width: 28 * Device.tableScale,
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 11,
+  },
+
+  ExtraTimerText: {
+    fontSize: 10,
+    textAlign: 'center',
+    position: 'absolute',
+    left: 0,
+    top: 2,
+    right: 0,
+    bottom: 0,
+    padding: 0,
+    includeFontPadding: false,
+  },
 })

@@ -47,7 +47,8 @@ function getSpinnerInfo(this: TableConnector, response: any) {
     spinnerInfo: {
       timerName: null,
       timerTime: null,
-      turnSeatId: null
+      turnSeatId: null,
+      availableExtraTime: null
     },
     timestamp: 0
   }
@@ -55,6 +56,7 @@ function getSpinnerInfo(this: TableConnector, response: any) {
   result.spinnerInfo.timerName = getTimerName.call(this, response)
   result.spinnerInfo.timerTime = this.parseInt(source.timeCounter)
   result.spinnerInfo.turnSeatId = this.parseInt(source.tableIndex)
+  result.spinnerInfo.availableExtraTime = this.parseInt(source.availableExtraTime)
 
   result.timestamp = source.timestamp
 
@@ -130,18 +132,19 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     const isCurrentUserTurn = this.parseInt(source.userId) === this.parseInt(source.loggedInUserId)
     const isFolded = getFoldedStatus.call(this, response)
     const showAdvanceActions = !isCurrentUserTurn && this.parseBool(source.playing) && this.parseBool(source.playerInGame) && !isFolded
-
     const gameSpinner = getSpinnerInfo.call(this, response)
     const userStatus = getUserStatusInfo.call(this, response)
     const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
     const userAdvanceTurnOptions = showAdvanceActions ? getAdvanceTurnInfo.call(this, response) : null
-
     if (userStatus.status === 'none' && this.parseBool(source.playing)) {
       gameState.turnSeatId = this.parseInt(source.tableIndex)
       gameState.timestamp = null
 
       // Data event
       this.fireDataEvent('table-user-turn-remaining-time', gameState)
+      if (isCurrentUserTurn) {
+        this.fireAnimationEvent('table-player-extra-timer-show', gameSpinner)
+      }
 
       // Animation events
       // Show/Hide user actions
@@ -155,7 +158,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     }
 
     // Animation events
-    this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
+    this.fireAnimationEvent('table-spinner-timing-show', { ...gameSpinner, isCurrentUserTurn })
 
     if (userStatus.status !== 'none') {
       this.fireAnimationEvent('table-player-image-status', userStatus)
