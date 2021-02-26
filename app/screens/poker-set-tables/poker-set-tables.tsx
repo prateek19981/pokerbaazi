@@ -68,7 +68,7 @@ export const PokerSetTables = observer(
 
     useEffect(() => {
       (async() => {
-        if (store.AuthDetails.isLoggedIn) {
+        if (store.AuthDetails.isLoggedIn && store.isLobbyConnected) {
 
           // Upon receiving this event, we should display a prompt asking
           // user whether he wants to join tournament, which is starting.
@@ -86,7 +86,7 @@ export const PokerSetTables = observer(
         }
       })()
 
-    }, [store.AuthDetails.isLoggedIn])
+    }, [store.AuthDetails.isLoggedIn, store.isLobbyConnected])
 
     return null
 

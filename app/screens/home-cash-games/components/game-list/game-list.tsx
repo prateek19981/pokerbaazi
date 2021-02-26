@@ -59,12 +59,12 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
         <LoadProgress visible={true} />
       ) : (
         <AnimatedList
-          isEmptyList={!list.length && isShimmerFinished && !isPlaceholderVisible}
-          shouldAnimate={!isLoading && !isRefreshing && isShimmerFinished && !isPlaceholderVisible}
+          isEmptyList={!list.length && isShimmerFinished}
+          shouldAnimate={!isLoading && !isRefreshing && isShimmerFinished}
           itemHeight={ITEM_HEIGHT}
           layoutMargin={12}
           contentContainerStyle={styles.FlatList}
-          data={isLoading && isPlaceholderVisible && !isRefreshing ? placeholderData : list}
+          data={isLoading && !isRefreshing ? placeholderData : list}
           bounces={true}
           overScrollMode={'always'}
           scrollPosition={null}
