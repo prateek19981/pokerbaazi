@@ -14,7 +14,6 @@ export const AppConfigModel = types
   })
   .actions((self) => {
     const fetchAppConfig = flow(function* () {
-      console.log('reached fetchAppConfig')
       const instance = axios.create({
         baseURL: config.APP_REMOTE_CONFIG.baseUrl,
         timeout: config.APP_REMOTE_CONFIG.timeout,

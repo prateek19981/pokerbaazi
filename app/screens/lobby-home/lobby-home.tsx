@@ -22,10 +22,7 @@ export interface LobbyHomeProps {
   toolTip?: boolean
 }
 
-const tinyCarouselData = ['lottie-1', 'lottie-2', 'lottie-3']
-
-// const mainCarouselData = ['cash-games', 'tournaments', 'open-face', 'freerolls', 'sit-and-go']
-
+const tinyCarouselData = ['tinyCarousel1', 'tinyCarousel2', 'tinyCarousel3']
 const mainCarouselData = Object.keys(CardsData)
 
 const getMainCardInfo = () => {

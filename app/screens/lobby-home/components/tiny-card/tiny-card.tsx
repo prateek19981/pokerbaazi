@@ -17,12 +17,12 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
   (props: Props) => {
     const { preset } = props
 
-    const lotties = presets[preset]
+    const tinyCarouselItems = presets[preset]
     const timer = useRef<any>()
 
     const navigation = useNavigation()
 
-    const lottiesRef = lotties.map(() => ({
+    const tinyCarouselRef = tinyCarouselItems.map(() => ({
       // eslint-disable-next-line react-hooks/rules-of-hooks
       ref: useRef(null),
     }))
@@ -41,9 +41,9 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
 
     return (
       <View style={styles.Container}>
-        {lotties.map((lottie, index) => {
+        {tinyCarouselItems.map((tinyCarouselItem, index) => {
           return (
-            <TouchableOpacity key={`lottie-${index}`} onPress={() => deeplinkNavigate(navigation, lottie)} activeOpacity={0.6}>
+            <TouchableOpacity key={`lottie-${index}`} onPress={() => deeplinkNavigate(navigation, tinyCarouselItem)} activeOpacity={0.6}>
               <View key={index} style={styles.LottieView}>
                 {/* <LottieView */}
                 {/*  ref={lottiesRef[index].ref} */}
@@ -56,8 +56,8 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
                 {/*  source={lottie.source} */}
                 {/*  loop={false} */}
                 {/* /> */}
-                <CustomImage style={styles.TinyCarouselImage} source={lottie.imageSource} />
-                <Text style={styles.LottieLabel}>{lottie.name}</Text>
+                <CustomImage style={styles.TinyCarouselImage} source={{ uri: tinyCarouselItem.imageUri }} />
+                <Text style={styles.LottieLabel}>{tinyCarouselItem.name}</Text>
               </View>
             </TouchableOpacity>
           )
