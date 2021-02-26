@@ -1,52 +1,16 @@
 import React from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import { Device } from '@utils'
-
-import AllActiveIcon from '../../assets/all-active-icon.svg'
-import SatellitesIcon from '../../assets/satellites-icon.svg'
-import Special1Icon from '../../assets/nps-icon.svg'
-import Special2Icon from '../../assets/ppl-icon.svg'
 import { useStores } from '@models'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
-import { CardView } from '@components'
+import { CardView, CustomImage } from '@components'
 import { TinyCarousel } from '../../../../components/tiny-carousel/tiny-carousel'
-
-const getIcon = (index) => {
-  switch (index) {
-    case 0:
-      return <AllActiveIcon />
-    case 1:
-      return <SatellitesIcon />
-    case 2:
-      return <Special1Icon />
-    case 3:
-      return <Special2Icon />
-    default:
-      return <AllActiveIcon />
-  }
-}
-
-const getTournamentTabLabel = (index) => {
-  switch (index) {
-    case 0:
-      return "All"
-    case 1:
-      return "Satellites"
-    case 2:
-      return "APT"
-    case 3:
-      return "Bankroll Builder"
-    default:
-      return "All"
-  }
-}
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
-
 const { multiply, Extrapolate } = Animated
 
 export const Tabs: React.FunctionComponent<TabsProps> = ({
@@ -60,7 +24,69 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
   const tournamentBanners = store.AppConfigStore.banners.tournamentList
-  // console.log('tournamentBanners', tournamentBanners)
+  const tournamentTabsData = store.AppConfigStore.tournamentTabs
+
+  const getTournamentTabLabel = (index) => {
+    try {
+      switch (index) {
+        case 0:
+          return tournamentTabsData.tab1?.name1 ? tournamentTabsData.tab1?.name1 : "All"
+        case 1:
+          return tournamentTabsData.tab2?.name ? tournamentTabsData.tab2?.name : "Satellites"
+        case 2:
+          return tournamentTabsData.tab3?.name ? tournamentTabsData.tab3?.name : "Specials"
+        case 3:
+          return tournamentTabsData.tab4?.name ? tournamentTabsData.tab4?.name : "Events"
+        default:
+          return ""
+      }
+    } catch (e) {
+      return ""
+    }
+  }
+
+  const getTournamentTabIcon = (index) => {
+    try {
+      switch (index) {
+        case 0:
+          return (
+            <View style={styles.TabView}>
+              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData.tab1?.imageUri ? tournamentTabsData.tab1?.imageUri : "" }} />
+            </View>
+          )
+        case 1:
+          return (
+            <View style={styles.TabView}>
+              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData.tab1?.imageUri ? tournamentTabsData.tab1?.imageUri : "" }} />
+            </View>
+          )
+        case 2:
+          return (
+            <View style={styles.TabView}>
+              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData.tab2?.imageUri ? tournamentTabsData.tab2?.imageUri : "" }} />
+            </View>
+          )
+        case 3:
+          return (
+            <View style={styles.TabView}>
+              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData.tab3?.imageUri ? tournamentTabsData.tab3?.imageUri : "" }} />
+            </View>
+          )
+        default:
+          return (
+            <View style={styles.TabView}>
+              <CustomImage style={styles.TabImage} source={{ uri: "" }} />
+            </View>
+          )
+      }
+    } catch (e) {
+      return (
+        <View style={styles.TabView}>
+          <CustomImage style={styles.TabImage} source={{ uri: "" }} />
+        </View>
+      )
+    }
+  }
 
   return (
     <View>
@@ -109,7 +135,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
           }
 
           const translateX = state.routes.length > 1 ? getTranslateX(position, state.routes, TAB_WITH) : 0
-
           return (
             <TouchableOpacity
               key={`tab-${index}`}
@@ -121,7 +146,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
               onPress={onPress}
               style={styles.ButtonContainer}
             >
-              {getIcon(index)}
+              {getTournamentTabIcon(index)}
               <Animated.Text style={[styles.TextStyle, { opacity }]}>{getTournamentTabLabel(index)}</Animated.Text>
               <Animated.View
                 style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]}

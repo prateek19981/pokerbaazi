@@ -22,7 +22,6 @@ export interface LobbyHomeProps {
   toolTip?: boolean
 }
 
-const tinyCarouselData = ['tinyCarousel1', 'tinyCarousel2', 'tinyCarousel3']
 const mainCarouselData = Object.keys(CardsData)
 
 const getMainCardInfo = () => {
@@ -48,6 +47,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
+  const tinyCarouselData = Object.keys(store.AppConfigStore.tinyCarousel)
   const authDetails = store.AuthDetails
   const screenNavigationEventName = translate(`trackingEventNames.screenNavigation`)
   const buttonClickEventName = translate(`trackingEventNames.buttonClick`)
