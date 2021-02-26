@@ -1,29 +1,11 @@
 import React, { forwardRef, useEffect, Fragment, useCallback, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Easing, Text, View } from 'react-native'
+import { Animated, Easing, Text, TextInput, View } from 'react-native'
 import assets from './block-timing.assets'
 import { styles } from './block-timing.styles'
 import winnerAssets from '../block-winner/block-winner.assets'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
 import { isNumber } from '@utils'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
-
-const wrap = -30
-
-const Ten: React.FunctionComponent<any> = memo(props => {
-  return (
-    <Animated.View style={props.style}>
-      {Array(10)
-        .fill(0)
-        .map((_, number) => (
-          <View key={`Ten-${number}`} style={styles.TimerNumber}>
-            <Text style={styles.TimerText} key={number}>
-              {number}
-            </Text>
-          </View>
-        ))}
-    </Animated.View>
-  )
-})
 
 const useRequestAnimationFrames = () => {
   const tasks = useRef({}).current
@@ -41,9 +23,10 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
   forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {
     const { points, duration, onShowAnimationStart, onShowAnimationEnd } = props
 
-    const toggleRef = useRef(0)
-    const positionId = useRef<number>(0)
     const animationRequests = useRequestAnimationFrames()
+
+    const toggleRef = useRef<number>(0)
+    const positionId = useRef<number>(0)
 
     const metadata = useMemo(() => {
       return points.timing.map(point => {
@@ -53,12 +36,6 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
 
         const timeline = Animated.multiply(ms, progress)
         const seconds = Animated.subtract(Animated.divide(ms, 1000), Animated.divide(timeline, 1000))
-
-        const s1 = Animated.multiply(
-          wrap,
-          Animated.divide(Animated.subtract(seconds, Animated.modulo(seconds, 10)), 10),
-        )
-        const s2 = Animated.multiply(wrap, Animated.subtract(Animated.modulo(seconds, 10), Animated.modulo(seconds, 1)))
 
         const rotate = Animated.modulo(timeline, 1000).interpolate({
           inputRange: [0, 1000],
@@ -94,18 +71,18 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         const translateX = Animated.multiply(point.x, points.seatOpacity)
         const translateY = Animated.multiply(point.y, points.seatOpacity)
 
-        return {
+        const meta = {
+          timerRef: { current: null },
+          containerRef: { current: null },
+          spinnerRef: { current: null },
+          glowRef: { current: null },
+          timerValue: 0,
+          durationShow: 0,
           ms,
           abort,
           point,
           isHide: false,
           progress,
-          s1: {
-            transform: [{ translateY: s1 }],
-          },
-          s2: {
-            transform: [{ translateY: s2 }],
-          },
           container: {
             opacity,
             transform: [{ translateX }, { translateY }, { scale }],
@@ -119,6 +96,15 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
             transform: [{ translateX }, { translateY }],
           },
         }
+
+        meta.progress.addListener(({ value }) => {
+          const timerValue = Math.floor((meta.durationShow * (1 - value)) / 1000)
+          if (timerValue !== meta.timerValue) {
+            meta.timerValue = timerValue
+            meta.timerRef.current.setNativeProps({ text: `0${timerValue}`.slice(-2) })
+          }
+        })
+        return meta
       })
     }, [points])
 
@@ -130,8 +116,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
-    const hide = () => {
-      const meta = metadata[toggleRef.current]
+    const hide = (key?: number) => {
+      const meta = metadata[key || toggleRef.current]
       if (meta && !meta.isHide) {
         meta.isHide = true
         animationRequests('hide', () => {
@@ -144,28 +130,39 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
             meta.progress.setValue(0)
             meta.ms.setValue(0)
             meta.abort.setValue(0)
+
+            meta.containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+            meta.spinnerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+            meta.glowRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
           })
         })
       }
     }
 
     const show = (time = 0, userPositionId = 0, seconds = 0) => {
-      const durationShow = seconds * 1000
       onShowAnimationStart && onShowAnimationStart()
-      !metadata[toggleRef.current].isHide && hide()
+
+      hide(toggleRef.current)
       toggleRef.current = 1 - toggleRef.current
+
       shiftPoint(userPositionId)
       const meta = metadata[toggleRef.current]
 
       if (meta) {
+        meta.durationShow = seconds * 1000
+        meta.containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        meta.spinnerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        meta.glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+
         meta.isHide = false
         animationRequests('show', () => {
-          meta.ms.setValue(durationShow)
-          if (isNumber(time) && time < durationShow) {
-            time > 0 && meta.progress.setValue(time / durationShow)
+          meta.ms.setValue(meta.durationShow)
+          if (isNumber(time) && time < meta.durationShow) {
+            time > 0 && meta.progress.setValue(time / meta.durationShow)
+
             Animated.timing(meta.progress, {
               toValue: 1,
-              duration: durationShow - time,
+              duration: meta.durationShow - time,
               useNativeDriver: true,
               easing: Easing.linear,
             }).start(({ finished }) => {
@@ -179,28 +176,23 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
+    useEffect(() => () => metadata.forEach(meta => meta.progress.removeAllListeners()), [])
+
     useImperativeHandle(ref, () => ({ hide, show }))
 
     const components = metadata.map((meta, key) => {
       return (
         <Fragment key={key}>
-          <Animated.View style={[styles.SpinnerContainer, meta.container]}/>
-
-          <Animated.View style={[styles.TimerContainer, meta.container]}>
-            <Ten style={meta.s1} />
-            <Ten style={meta.s2} />
+          <Animated.View ref={meta.containerRef} style={[styles.SpinnerContainer, meta.container]}>
+            <TextInput ref={meta.timerRef} style={styles.TimerText} focusable={false} editable={false}/>
           </Animated.View>
-          <Animated.View style={[styles.Progress, meta.progressContainer]}>
-            <CustomImage style={styles.ProgressImage} resizeMode={'contain'} source={assets.progress} />
+          <Animated.View ref={meta.spinnerRef} style={[styles.Progress, meta.progressContainer]}>
+            <CustomImage style={styles.ProgressImage} rFesizeMode={'contain'} source={assets.progress} />
           </Animated.View>
-          <Animated.View style={[styles.GlowImageContainer, meta.glow]}>
-            <CustomImage
-              source={winnerAssets.winnerTopGlow}
-              style={styles.GlowImage}
-              resizeMode={'contain'}
-            />
+          <Animated.View ref={meta.glowRef} style={[styles.GlowImageContainer, meta.glow]}>
+            <CustomImage source={winnerAssets.winnerTopGlow} style={styles.GlowImage} resizeMode={'contain'} />
           </Animated.View>
-          <Animated.View style={[styles.Edging, meta.glow]}/>
+          {/* <Animated.View style={[styles.Edging, meta.glow]}/> */}
         </Fragment>
       )
     })

@@ -58,6 +58,8 @@ export const styles = StyleSheet.create({
     fontWeight: 'normal',
     position: 'absolute',
     zIndex: 1.4,
+    width: '100%',
+    textAlign: 'center'
   } as TextStyle,
 
   GlowImageContainer: {
