@@ -57,7 +57,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
         case 1:
           return (
             <View style={styles.TabView}>
-              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData.tab1?.imageUri ? tournamentTabsData.tab1?.imageUri : "" }} />
+              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData.tab2?.imageUri ? tournamentTabsData.tab2?.imageUri : "" }} />
             </View>
           )
         case 2:

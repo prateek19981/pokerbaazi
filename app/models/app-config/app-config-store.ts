@@ -22,12 +22,12 @@ export const AppConfigModel = types
       })
       try {
         const response = yield instance.get(config.APP_REMOTE_CONFIG.configFileName)
-        console.log(response.data)
+        // console.log(response.data)
         self.banners = response.data.banners
         self.tinyCarousel = response.data.tinyCarousel
         self.tournamentTabs = response.data.tournamentTabs
       } catch (err) {
-        console.log(err)
+        // console.log(err)
       }
     })
     return { fetchAppConfig }
