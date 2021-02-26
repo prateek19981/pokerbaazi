@@ -11,7 +11,7 @@ import { styles } from './home-practice-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { HomeCashGames as FreerollsGamesList } from '../home-cash-games/home-cash-games'
-import { GameListType } from '../../models/constants'
+import { GameListType, LobbyType } from '../../models/constants'
 
 const buttonActiveOpacity = 0.6
 
@@ -33,27 +33,32 @@ const dropDownData = [
   {
     title: 'My Tickets',
     IconName: 'my-tickets',
-    navigateTo: 'DrawerMyTickets'
+    navigateTo: 'DrawerMyTickets',
+    navigationParams: {}
   },
   {
     title: 'Registered Tourneys',
     IconName: 'registered-tourneys',
-    navigateTo: ''
+    navigateTo: 'HomeTourneyRegistered',
+    navigationParams: { lobbyType: LobbyType.practiceGame }
   },
   {
     title: 'Leaderboards',
     IconName: 'leader-boards',
-    navigateTo: ''
+    navigateTo: '',
+    navigationParams: {}
   },
   {
     title: 'Tutorial',
     IconName: 'leader-boards',
-    navigateTo: ''
+    navigateTo: '',
+    navigationParams: {}
   },
   {
     title: 'How to play tournaments',
     IconName: 'leader-boards',
-    navigateTo: ''
+    navigateTo: '',
+    navigationParams: {}
   },
 ]
 
@@ -66,12 +71,12 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
-      {dropDownData.map(({ IconName, title, navigateTo }, index) => (
+      {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <TouchableOpacity
           key={`key-${index}`}
           activeOpacity={buttonActiveOpacity}
           style={styles.DropDownItem}
-          onPress={() => { navigateTo && navigation.navigate(navigateTo); tooltipRef.current.toggleTooltip() } }
+          onPress={() => { navigateTo && navigation.navigate(navigateTo, navigationParams); tooltipRef.current.toggleTooltip() } }
         >
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
