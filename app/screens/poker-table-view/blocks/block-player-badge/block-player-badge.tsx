@@ -294,6 +294,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     visibleAction.setValue(1)
 
     const meta = metadata[seatId]
+
     if (previous && (!meta || meta.statusName.label === statusName)) {
       return
     }
@@ -326,7 +327,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     // Below block is just for animation and setting the status/badge
     if (userStatus) {
       const current = meta.status[userStatus].value
-      // const prev = meta.status[meta.statusName.type].value
 
       if (isNumber(time) && time < duration.PLAYER_BADGE_HIDE) {
         onStatusAnimationStart && onStatusAnimationStart()
@@ -340,7 +340,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
 
           if (time > 0) {
             current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
-            // prev && prev.setValue(1 - (time / duration.PLAYER_BADGE_SHOW))
           }
 
           meta.statusAnimated = Animated.timing(current, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
