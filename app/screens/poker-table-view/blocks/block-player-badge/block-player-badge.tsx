@@ -294,7 +294,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     visibleAction.setValue(1)
 
     const meta = metadata[seatId]
-    if (!meta || meta.statusName.label === statusName) {
+    if (previous && (!meta || meta.statusName.label === statusName)) {
       return
     }
 
@@ -390,9 +390,9 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         status && status.value.setValue(0)
         if (metadata[i].statusName.label !== 'fold') {
           metadata[i].statusName.value.setValue(0)
-          metadata[i].statusName.label = 'none'
-          metadata[i].statusName.type = 'action'
         }
+        metadata[i].statusName.label = 'none'
+        metadata[i].statusName.type = 'action'
       }
     }
   }
@@ -503,7 +503,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         meta.setName(user.username)
         meta.setBalance(user.stake)
         meta.setBorderColor(user.username, userNotes)
-        status(null, user.seatId, user.state)
+        status(null, user.seatId, user.state, false)
         meta.visible.setValue(1)
       }
     })
