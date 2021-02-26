@@ -26,7 +26,6 @@ import { TableTabs } from './components/table-tabs/table-tabs'
 
 import { assets } from '../poker-table-view/poker-table-view.assets'
 import { useGameState } from './poker-table-main-state'
-import { ModalsEnabled } from '../poker-table-view/poker-table-view.config'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import * as Haptics from 'expo-haptics'
 import { config } from '@config'

@@ -51,7 +51,7 @@ export * from './home-navigation-modal/home-navigation-modal'
 export * from './home-open-face/home-open-face'
 export * from './home-tourney-sattelites/home-tourney-sattelites'
 export * from './home-notifications/home-notifications'
-export * from './home-registered-tourney/home-registered-tourney'
+export * from './home-tourney-registered/home-tourney-registered'
 
 export * from './home-practice-games/home-practice-games'
 

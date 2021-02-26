@@ -1,16 +1,16 @@
 import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, View, FlatList, RefreshControl } from 'react-native'
+import { InteractionManager, View, FlatList, RefreshControl, Text } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { LoadProgress, ScreenHeader } from '@components'
-import { styles } from './home-registered-tourney.style'
+import { styles } from './home-tourney-registered.style'
 import { useStores } from '@models'
 import { LobbyType } from '../../models/constants'
 import * as Haptics from 'expo-haptics'
 import { useNavigation } from '@react-navigation/native'
 import { TourneyListItem } from '../../components/tourney-list-item/tourney-list-item'
 
-export interface RegisteredTourneyProps {
+export interface TourneyRegisteredProps {
   navigation: any
   route: {
     params: {
@@ -23,15 +23,14 @@ const customProps = {
   title: 'Registered Tournaments',
 }
 
-export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyProps> = observer(props => {
+export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
   const {
-    isLoading,
+    isRegisteredTourneyLoading,
     fetchRegisteredTourney,
-    subscribeRt,
     clearRegisteredTourneyList,
-    rtList
+    registeredTourneyList
   } = store.HomeTourneysList
 
   const [isRefreshing, setRefreshing] = useState(false)
@@ -39,12 +38,11 @@ export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyPro
   const timer = useRef(null)
 
   const self = useRef({
-    isLoading,
+    isLoading: isRegisteredTourneyLoading,
     isRefreshing,
-    unsubscribe: null,
   }).current
 
-  self.isLoading = isLoading
+  self.isLoading = isRegisteredTourneyLoading
   self.isRefreshing = isRefreshing
 
   const getTourneyList = async() => {
@@ -56,10 +54,6 @@ export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyPro
     }
   }
 
-  const onRefresh = useRef(async () => {
-    getTourneyList()
-  }).current
-
   useEffect(() => {
     return () => {
       clearRegisteredTourneyList()
@@ -68,7 +62,7 @@ export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyPro
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
-      self.unsubscribe = await subscribeRt(LobbyType.tourney)
+      await fetchRegisteredTourney(LobbyType.tourney)
 
       timer.current = setTimeout(() => {
         setMount(true)
@@ -83,15 +77,12 @@ export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyPro
     return () => {
       task.cancel()
       clearTimeout(timer.current)
-      if (self.unsubscribe) {
-        self.unsubscribe()
-      }
     }
-  }, [self, subscribeRt, props.navigation])
+  }, [])
 
-  const isPlaceholderVisible = !isMount || isLoading
+  const isPlaceholderVisible = !isMount || isRegisteredTourneyLoading
 
-  const _renderListItem = ({ item, index }) => {
+  const renderListItem = ({ item, index }) => {
     return (
       <TourneyListItem
         gameCardTitle={item.name}
@@ -118,28 +109,30 @@ export const HomeRegisteredTourney: React.FunctionComponent<RegisteredTourneyPro
       />
     ) }
 
-  const _renderHeaderComponent = () => {
+  const renderHeaderComponent = () => (<View style={styles.HeaderView} />)
+  const renderEmptyListComponent = () => {
     return (
-      <View style={styles.headerView} />
+      <View style={styles.EmptyListComponent}>
+        <Text>No tournaments match your filter criteria.</Text>
+      </View>
     )
   }
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        title={customProps.title}
-      />
+      <ScreenHeader title={customProps.title} />
       {isPlaceholderVisible
         ? <LoadProgress visible={true} />
         : <FlatList
-          data={rtList}
-          renderItem={_renderListItem}
+          data={registeredTourneyList}
+          renderItem={renderListItem}
           keyExtractor={item => item}
           bounces={true}
           maxToRenderPerBatch={20}
           overScrollMode={'always'}
-          ListHeaderComponent={_renderHeaderComponent}
-          refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
+          ListEmptyComponent={renderEmptyListComponent}
+          ListHeaderComponent={renderHeaderComponent}
+          refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={getTourneyList} />}
         />}
     </View>
   )
