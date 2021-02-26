@@ -3,6 +3,8 @@ import { TableConnector } from '@services'
 function processResetAutoRebuy(this: TableConnector, response: any) {
   const source = response.classObj
 
+  const hideState = { timestamp: null }
+
   if (source.userDetails) {
     const playerBadgeDetails = { status: 'none', seatId: null, timestamp: 0 }
 
@@ -18,6 +20,8 @@ function processResetAutoRebuy(this: TableConnector, response: any) {
       }
     }
   }
+
+  this.fireAnimationEvent('table-tourney-message-hide', hideState)
 }
 
 export default {

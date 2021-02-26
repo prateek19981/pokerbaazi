@@ -136,7 +136,9 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     const userStatus = getUserStatusInfo.call(this, response)
     const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
     const userAdvanceTurnOptions = showAdvanceActions ? getAdvanceTurnInfo.call(this, response) : null
+
     gameSpinner.isCurrentUserTurn = isCurrentUserTurn
+
     if (userStatus.status === 'none' && this.parseBool(source.playing)) {
       gameState.turnSeatId = this.parseInt(source.tableIndex)
       gameState.timestamp = null
