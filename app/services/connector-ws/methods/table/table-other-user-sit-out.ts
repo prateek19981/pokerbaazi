@@ -23,6 +23,7 @@ function processUserSitAction(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: 0 }
   const userState = { seatId: null, status: null, timestamp: 0 }
+  const hideState = { timestamp: null }
 
   const postBlinds = getPostBlindInfo.call(this, response)
 
@@ -41,7 +42,7 @@ function processUserSitAction(this: TableConnector, response: any) {
     gameState.isAutoSitout = this.parseBool(source.autoBurstSitOut)
 
     // Show/Hide rejoin
-    this.fireAnimationEvent('table-player-extra-timer-hide', {})
+    this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
     this.fireAnimationEvent('table-rejoin-show', gameState)
   }
 

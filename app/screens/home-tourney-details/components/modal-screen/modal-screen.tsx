@@ -22,7 +22,7 @@ export interface ModalScreenProps {
   }
   buyIn: number
   isUserRegistered: boolean
-  setTourneyRegistration: (arg1, arg2, arg3, arg4, arg5) => Promise<void>
+  setTourneyRegistration: (arg1, arg2, arg3, arg4, arg5, arg6) => Promise<void>
 }
 
 export const HomeTourneyDetailsModal = memo(
@@ -52,7 +52,7 @@ export const HomeTourneyDetailsModal = memo(
     const register = async () => {
       const action = isUserRegistered ? 'UNREGISTER' : 'REGISTER'
       setLoading(true)
-      await setTourneyRegistration(action, item.tourneyId, item.serverId, item.gameType, item.serverUrl)
+      await setTourneyRegistration(action, item.tourneyId, item.serverId, item.gameType, item.serverUrl, authDetails.userNickname)
       setLoading(false)
       modalRef.current.hide()
     }

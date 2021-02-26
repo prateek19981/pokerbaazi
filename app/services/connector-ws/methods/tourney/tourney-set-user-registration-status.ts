@@ -37,7 +37,7 @@ function processTourneyRegStatus(this: TourneyConnector, response: any) {
   return result
 }
 
-async function setUserRegistrationStatus(this: TourneyConnector, action, tourneyId, gameType) {
+async function setUserRegistrationStatus(this: TourneyConnector, action, tourneyId, gameType, userName) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -46,7 +46,7 @@ async function setUserRegistrationStatus(this: TourneyConnector, action, tourney
       action: action,
       tournamentId: tourneyId,
       gameType: gameType,
-      userName: session.USERNAME,
+      userName: userName,
       userId: session.USER_ID,
       sessionId: session.SESSION_ID,
     }

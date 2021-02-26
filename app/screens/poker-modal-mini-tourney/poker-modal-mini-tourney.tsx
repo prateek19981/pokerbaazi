@@ -142,7 +142,7 @@ export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = obse
 
   const onTablePress = useCallback(async item => {
 
-    const tableInfo = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType)
+    const tableInfo = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType, store.AuthDetails.userNickname)
     if (tableInfo && tableInfo.maxPlayers <= 8) {
       if (store.PokerTables.canJoinTables) {
         miniTourneyRef.current.hide()

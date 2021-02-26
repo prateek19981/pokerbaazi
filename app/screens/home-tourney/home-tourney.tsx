@@ -52,25 +52,25 @@ const dropDownData = [
     title: 'My Tickets',
     IconName: 'my-tickets',
     navigateTo: 'DrawerMyTickets',
-    uri: '',
+    navigationParams: { uri: '' },
   },
   {
     title: 'Registered Tourneys',
     IconName: 'registered-tourneys',
     navigateTo: 'HomeTourneyRegistered',
-    uri: '',
+    navigationParams: { lobbyType: LobbyType.tourney, uri: '' },
   },
   {
     title: 'Leaderboards',
     IconName: 'leader-boards',
     navigateTo: 'TournamentLeaderboard',
-    uri: '',
+    navigationParams: { uri: '' },
   },
   {
     title: 'How to play poker',
     IconName: 'leader-boards',
     navigateTo: 'BrowserView',
-    uri: URL.HOW_TO_PLAY_POKER,
+    navigationParams: { uri: URL.HOW_TO_PLAY_POKER },
   }
 ]
 
@@ -156,15 +156,16 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
-      {dropDownData.map(({ IconName, title, navigateTo, uri }, index) => (
-        <TouchableOpacity
-          key={`key-${index}`}
+      {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
+        <TouchableOpacity key={`key-${index}`}
           activeOpacity={buttonActiveOpacity}
           style={styles.DropDownItem}
           onPress={() => {
-            navigateTo && navigation.navigate(navigateTo, { uri: uri, title: title })
+            navigateTo &&
+            navigation.navigate(navigateTo, { title, ...navigationParams })
             tooltipRef.current.toggleTooltip()
-          }}>
+          }}
+        >
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
         </TouchableOpacity>

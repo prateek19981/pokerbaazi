@@ -93,6 +93,10 @@ function getUserCaption(this: TableConnector, user: any) {
     return 'fold'
   } else if (this.parseString(user.userAction)) {
     return this.parseString(user.userAction).toLowerCase()
+  } else if (this.parseBool(user.sb)) {
+    return 'sb'
+  } else if (this.parseBool(user.bb)) {
+    return 'bb'
   } else if (this.parseBool(user.straddle)) {
     return 'straddle'
   } else {
@@ -133,7 +137,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
     for (const user of userInfo) {
       const seatId = this.parseInt(user.tableIndex)
 
-      if (seatId === -1) continue
+      if (seatId === -1) continue // Server send us spectator data also, so not considering spectator data
 
       const state = getUserCaption.call(this, user)
       const cards = getFormattedCards.call(this, this.parseString(user.playersCards))
@@ -326,29 +330,6 @@ function processStartGame(this: TableConnector, response: any) {
   showUserCards.timestamp = null
   hideState.timestamp = null
 
-  if (gameState.userSeats.length === 2) {
-    const time = Date.now()
-    const sb = dealSeatId
-    const findBB = gameState.userSeats.find(user => user.seatId !== sb)
-    const bb = findBB.seatId
-    this.fireAnimationEvent('table-player-badge-status', { seatId: sb, status: 'sb', timestamp: time })
-    this.fireAnimationEvent('table-player-badge-status', { seatId: bb, status: 'bb', timestamp: time })
-  } else if (gameState.userSeats.length > 2) {
-    const time = Date.now()
-    const seatArr = gameState.userSeats.map(user => user.seatId).sort()
-    const dealerSeatIndex = seatArr.findIndex(i => i === dealSeatId)
-    let index = dealerSeatIndex
-    const nextSeat = () => {
-      index = index < seatArr.length - 1 ? index + 1 : 0
-      return seatArr[index]
-    }
-    const sb = nextSeat()
-    const bb = nextSeat()
-    this.fireAnimationEvent('table-player-badge-status', { seatId: sb, status: 'sb', timestamp: time })
-    this.fireAnimationEvent('table-player-badge-status', { seatId: bb, status: 'bb', timestamp: time })
-
-  }
-
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
   this.fireDataEvent('table-start-game', gameState)
@@ -376,7 +357,7 @@ function processStartGame(this: TableConnector, response: any) {
   const showReJoin = isSitOut && userSeated && !userInGame
 
   if (showReJoin) {
-    this.fireAnimationEvent('table-player-extra-timer-hide', {})
+    this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
     this.fireAnimationEvent('table-rejoin-show', reJoinState)
   } else {
     this.fireAnimationEvent('table-rejoin-hide', hideState)

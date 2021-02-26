@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
-    height: 500,
+    height: 400,
   } as ViewStyle,
 
   Modal: {
