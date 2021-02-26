@@ -189,7 +189,6 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     }
 
     const showBalanceTimer = (time: number) => {
-      console.log('showBalanceTimer', time)
       extraTimerValueRef.current = time
       const timerText = `0${time}`.slice(-2)
       extratimerTextRef.current.setNativeProps({ text: timerText, display: 'flex', style: { position: 'absolute' } })

@@ -142,9 +142,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
 
       // Data event
       this.fireDataEvent('table-user-turn-remaining-time', gameState)
-      console.log(1, isCurrentUserTurn, gameSpinner)
       if (isCurrentUserTurn) {
-        console.log(2, gameSpinner)
         this.fireAnimationEvent('table-player-extra-timer-show', gameSpinner)
       }
 
