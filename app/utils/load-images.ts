@@ -123,6 +123,7 @@ export const images = {
   'image_background_2': getSource(require('../screens/poker-table-view/assets/backgrounds/background-2.jpg')),
   'image_background_3': getSource(require('../screens/poker-table-view/assets/backgrounds/background-3.jpg')),
   'image_background_4': getSource(require('../screens/poker-table-view/assets/backgrounds/background-4.jpg')),
+  'image_extra_time': getSource(require('../screens/poker-table-view/assets/extra-time-icon.png')),
   'image_tab_10c': getSource(require('../components/icon-card/assets/tab/10C.png')),
   'image_tab_10d': getSource(require('../components/icon-card/assets/tab/10D.png')),
   'image_tab_10h': getSource(require('../components/icon-card/assets/tab/10H.png')),

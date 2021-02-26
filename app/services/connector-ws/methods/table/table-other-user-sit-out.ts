@@ -41,6 +41,7 @@ function processUserSitAction(this: TableConnector, response: any) {
     gameState.isAutoSitout = this.parseBool(source.autoBurstSitOut)
 
     // Show/Hide rejoin
+    this.fireAnimationEvent('table-player-extra-timer-hide', {})
     this.fireAnimationEvent('table-rejoin-show', gameState)
   }
 
