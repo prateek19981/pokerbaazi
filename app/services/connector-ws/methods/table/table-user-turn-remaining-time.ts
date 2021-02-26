@@ -136,15 +136,13 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     const userStatus = getUserStatusInfo.call(this, response)
     const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
     const userAdvanceTurnOptions = showAdvanceActions ? getAdvanceTurnInfo.call(this, response) : null
+    gameSpinner.isCurrentUserTurn = isCurrentUserTurn
     if (userStatus.status === 'none' && this.parseBool(source.playing)) {
       gameState.turnSeatId = this.parseInt(source.tableIndex)
       gameState.timestamp = null
 
       // Data event
       this.fireDataEvent('table-user-turn-remaining-time', gameState)
-      if (isCurrentUserTurn) {
-        this.fireAnimationEvent('table-player-extra-timer-show', gameSpinner)
-      }
 
       // Animation events
       // Show/Hide user actions
@@ -155,10 +153,14 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
         this.fireAnimationEvent('table-player-action-hide', hideState)
         this.fireAnimationEvent('table-player-tab-indicator-hide', hideState)
       }
+      // Show Extra Timer
+      if (isCurrentUserTurn) {
+        this.fireAnimationEvent('table-player-extra-timer-show', gameSpinner)
+      }
     }
 
     // Animation events
-    this.fireAnimationEvent('table-spinner-timing-show', { ...gameSpinner, isCurrentUserTurn })
+    this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
 
     if (userStatus.status !== 'none') {
       this.fireAnimationEvent('table-player-image-status', userStatus)

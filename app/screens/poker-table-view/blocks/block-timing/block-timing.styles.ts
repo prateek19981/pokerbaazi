@@ -57,6 +57,8 @@ export const styles = StyleSheet.create({
     fontWeight: 'normal',
     position: 'absolute',
     zIndex: 1.4,
+    width: '100%',
+    textAlign: 'center'
   } as TextStyle,
 
   GlowImageContainer: {
@@ -86,6 +88,7 @@ export const styles = StyleSheet.create({
   },
 
   ExtraTimerIcon: {
+    opacity: 0,
     display: 'none',
     position: 'absolute',
     bottom: 8 * Device.tableScale,
@@ -98,6 +101,7 @@ export const styles = StyleSheet.create({
   },
 
   ExtraTimerText: {
+    color: colors.palette.black,
     fontSize: 10,
     textAlign: 'center',
     position: 'absolute',

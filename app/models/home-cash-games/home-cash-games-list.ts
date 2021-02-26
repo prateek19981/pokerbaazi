@@ -33,10 +33,10 @@ export const HomeCashGamesGroupsListModel = types
     fetch: flow(function*(listType: string) {
       self.isLoading = true
       const response = yield self.env.lobbyConnector.getTableGroupList(LobbyType.cashGame, 1)
-      self.isLoading = false
-      self.isTimeout = false
       self.filterDetails.setListType(listType)
       self.setList(response.game)
+      self.isLoading = false
+      self.isTimeout = false
       return response.game
     }),
   }))

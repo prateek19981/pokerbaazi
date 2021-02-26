@@ -101,6 +101,7 @@ const rootStoreProps = {
 const rootStoreVolatileProps = (self) => ({
   isAppMinimized: false,
   lobbyConnector: null,
+  isLobbyConnected: false,
 })
 
 const rootStoreViews = (self) => ({
@@ -112,13 +113,17 @@ const rootStoreViews = (self) => ({
 const rootAppStateActions = (self) => {
   return {
     setAppMinimized: flow(function* (value: boolean) {
-      if (self.isAppMinimized !== value)
-        self.isAppMinimized = value
+      if (self.isAppMinimized !== value) self.isAppMinimized = value
     }),
     setLobbyConnector: (value) => {
       if (self.lobbyConnector !== value) {
         self.lobbyConnector = value
+        self.lobbyConnector.on('connected', () => self.setLobbyConnected(true))
+        self.lobbyConnector.on('disconnect', () => self.setLobbyConnected(false))
       }
+    },
+    setLobbyConnected: (value) => {
+      if (self.isLobbyConnected !== value) self.isLobbyConnected = value
     }
   }
 }

@@ -1,28 +1,28 @@
 import * as React from 'react'
-import { useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef, useCallback, useState } from 'react'
 import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { Header } from 'react-native-elements'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
-import { CardView } from '../../components'
+import { CardView, CustomImage } from '../../components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './home-cash-games-item-modal.styles'
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import Presets from './home-cash-games-item-modal.presets'
-import { convertNumberToCommasKLC, Device } from '@utils'
-
-import BlindsIcon from './assets/blinds-icon.svg'
-import PlayerLogo from './assets/player-logo-icon.svg'
-import StakesIcon from './assets/stakes-icon.svg'
-import Anonymous from './assets/anonymous-available-icon.svg'
-import Rit from './assets/rit-icon.svg'
-import Straddle from './assets/straddle-icon.svg'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import { colors, Icon } from '@theme'
 import { translate } from '../../i18n'
+
+const BlindsIcon = images['blinds-icon']
+const PlayerLogo = images['player-logo-icon']
+const StakesIcon = images['stakes-icon']
+const Anonymous = images['anonymous-available-icon']
+const Rit = images['rit-icon']
+const Straddle = images['straddle-icon']
 
 const arrFilters = [
   { title: 'Heads Up', key: 'headsUp' },
@@ -56,7 +56,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const itemTables = store.HomeCashGamesTables.filteredList
   const filters = store.HomeCashGamesTables.filterDetails
   const loading = store.HomeCashGamesTables.isLoading
-  const getCashGameTableList = store.HomeCashGamesTables.getCashGameTableList
+  const [isFetchingData, setFetchingData] = useState(true)
 
   const badgeColors = gameId && Presets[gameId]
   const scrollViewRef = React.useRef(null)
@@ -99,14 +99,13 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(async () => {
-      await getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
-    })
-
-    return () => {
-      task.cancel()
+    if (store.isLobbyConnected) {
+      InteractionManager.runAfterInteractions(async () => {
+        await store.HomeCashGamesTables.getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
+        setFetchingData(false)
+      })
     }
-  }, [gameType, getCashGameTableList, item.bigBlind, item.coinType, item.gameId])
+  }, [gameType, item.bigBlind, item.coinType, item.gameId, store.isLobbyConnected])
 
   useEffect(() => {
     if (store.PokerTables.isTransitionComplete) {
@@ -196,19 +195,19 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isStraddle && (<Straddle height={16} width={16}/>)}
+              {isStraddle && (<CustomImage source={Straddle} height={16} width={16}/>)}
             </View>
             <Text style={styles.TableDetailsValuesRit}>{isStraddle ? 'Straddle' : '' }</Text>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isRIT && (<Rit />)}
+              {isRIT && (<CustomImage source={Rit} height={13} width={32}/>)}
             </View>
             <Text style={styles.TableDetailsValuesRit}>{isRIT ? 'Run it Twice' : '' }</Text>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isAnonymous && (<Anonymous height={17} width={16}/>)}
+              {isAnonymous && (<CustomImage source={Anonymous} height={17} width={16}/>)}
             </View>
             <Text style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</Text>
           </View>
@@ -227,7 +226,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }
 
   const renderFlatListContent = () => {
-    if (!loading) {
+    if (!loading && !isFetchingData) {
       return (
         <>
           <Svg style={styles.Gradient} pointerEvents="none">
@@ -358,7 +357,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View style={styles.ModalHeaderContainer}>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <BlindsIcon height={18} width={18} />
+                <CustomImage source={BlindsIcon} height={18} width={18}/>
                 <Text style={styles.ContentValue}>
                   {item && convertNumberToCommasKLC(item.smallBlind, true, false, true)}/{item && convertNumberToCommasKLC(item.bigBlind, true, false, true)}
                 </Text>
@@ -367,7 +366,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <PlayerLogo height={18} width={18} />
+                <CustomImage source={PlayerLogo} height={18} width={18} />
                 <Text style={styles.ContentValue}>
                   {item && item.playersCount}
                   {item && item.playersCount > 0}
@@ -377,7 +376,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <StakesIcon height={18} width={18} />
+                <CustomImage source={StakesIcon} height={18} width={18} />
                 <Text style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, true)}</Text>
               </View>
               <Text style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</Text>
