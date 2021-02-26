@@ -104,9 +104,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         })
       }
       const totalPlayersStats = {
-        'cash-games': { count: 500, label: 'Now Playing' },
-        'tournaments': { count: 80, label: 'Tournaments Running' },
-        'freerolls': { count: 25, label: 'Tournaments Running' },
+        'cash-games': { count: authDetails.totalPlayers, label: 'Now Playing' },
+        'tournaments': { count: authDetails.totalTournaments, label: 'Tournaments Running' },
+        'freerolls': { count: authDetails.totalTournaments, label: 'Tournaments Running' },
       }
 
       return (

@@ -106,24 +106,24 @@ export const HomeTourneyDetailsModel = types
 
       }),
 
-      setTourneyRegistration: flow(function*(action, tourneyId, serverId, gameType, serverUrl) {
+      setTourneyRegistration: flow(function*(action, tourneyId, serverId, gameType, serverUrl, userName) {
 
         self.env.getTourneyConnector(tourneyId, serverId, serverUrl)
 
-        const response = yield self.env.tourneyConnector.setUserRegistrationStatus(action, tourneyId, gameType)
+        const response = yield self.env.tourneyConnector.setUserRegistrationStatus(action, tourneyId, gameType, userName)
 
         self.setRegStatus(response)
 
       }),
 
-      observeTable: flow(function*(tableId?: string) {
+      observeTable: flow(function*(tableId?: string, userName?: string) {
         const tables = self.tableList
           .filter(table => tableId ? (table.tableId === tableId) : (table.playerCount > 0))
           .filter(table => table !== null)
 
         if (tables.length) {
           const table = tableId ? tables[0] : tables[Math.floor(Math.random() * tables.length)]
-          const tableInfo = yield self.env.tourneyConnector.spectateTable(table.tableId, 2)
+          const tableInfo = yield self.env.tourneyConnector.spectateTable(table.tableId, 2, userName)
           const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
 
           if (!maxPlayers) {
@@ -140,8 +140,8 @@ export const HomeTourneyDetailsModel = types
         return null
       }),
 
-      joinMyTable: flow(function*(tourneyId: number, gameType: number) {
-        const tableInfo = yield self.env.tourneyConnector.reJoinTable(tourneyId, gameType)
+      joinMyTable: flow(function*(tourneyId: number, gameType: number, userName: string) {
+        const tableInfo = yield self.env.tourneyConnector.reJoinTable(tourneyId, gameType, userName)
         const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
         if (maxPlayers && maxPlayers <= 8) {
           return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }

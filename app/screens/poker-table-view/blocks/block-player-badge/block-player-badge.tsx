@@ -375,8 +375,11 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const cleanStatus = (roundResp) => {
+  const cleanStatus = (roundResp, flipResp) => {
     for (let i = 0; i < metadata.length; i++) {
+      if (flipResp && metadata[i].statusName.label === 'fold') {
+        continue
+      }
       if (roundResp && (metadata[i].statusName.label === 'fold' || metadata[i].statusName.label === 'allin')) {
         continue
       }
@@ -396,7 +399,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const clean = (time = 0, roundResp = false) => {
+  const clean = (time = 0, roundResp = false, flipResp = false) => {
     if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {
       animationRequests.create('hide', () => {
         const start = 1 - (time / duration.PLAYER_BADGE_CLEAN)
@@ -408,14 +411,14 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
           easing: Easing.linear,
         })
         cleanAnimated.current.start(() => {
-          cleanStatus(roundResp)
+          cleanStatus(roundResp, flipResp)
           cleanAnimated.current = null
           animationRequests.clear('hide')
           onHideAnimationEnd && onHideAnimationEnd()
         })
       })
     } else {
-      cleanStatus(roundResp)
+      cleanStatus(roundResp, flipResp)
     }
   }
 

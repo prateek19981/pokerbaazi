@@ -357,7 +357,7 @@ function processStartGame(this: TableConnector, response: any) {
   const showReJoin = isSitOut && userSeated && !userInGame
 
   if (showReJoin) {
-    this.fireAnimationEvent('table-player-extra-timer-hide', {})
+    this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
     this.fireAnimationEvent('table-rejoin-show', reJoinState)
   } else {
     this.fireAnimationEvent('table-rejoin-hide', hideState)

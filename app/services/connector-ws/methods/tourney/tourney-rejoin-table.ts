@@ -18,7 +18,7 @@ function processReJoinTable(this: TourneyConnector, response: any) {
   return result
 }
 
-async function reJoinTable(this: TourneyConnector, tourneyId, gameType) {
+async function reJoinTable(this: TourneyConnector, tourneyId, gameType, userName) {
 
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
@@ -28,7 +28,7 @@ async function reJoinTable(this: TourneyConnector, tourneyId, gameType) {
       tournamentId: tourneyId,
       gameType: gameType,
       userId: session.USER_ID,
-      userName: session.USERNAME,
+      userName: userName,
       sessionId: session.SESSION_ID
     }
   )
