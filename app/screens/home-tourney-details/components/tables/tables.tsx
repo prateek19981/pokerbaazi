@@ -31,7 +31,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   const tableList = HomeTourneysDetails.tableList
 
   const onTablePress = useCallback(async item => {
-    const tableInfo = await HomeTourneysDetails.observeTable(item.tableId)
+    const tableInfo = await HomeTourneysDetails.observeTable(item.tableId, store.AuthDetails.userNickname)
     if (tableInfo)
       navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
   }, [tourneyInfo.tourneyId])

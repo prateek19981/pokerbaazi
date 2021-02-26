@@ -161,10 +161,10 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         meta.durationShow = seconds * 1000
         meta.isExtraTimer = isExtraTimer
 
-        meta.containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        meta.spinnerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        meta.glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        meta.timerRef.current.setNativeProps({ text: `0${meta.timerValue}`.slice(-2) })
+        meta.containerRef.current && meta.containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        meta.spinnerRef.current && meta.spinnerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        meta.glowRef.current && meta.glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        meta.timerRef.current && meta.timerRef.current.setNativeProps({ text: `0${meta.timerValue}`.slice(-2) })
 
         meta.isHide = false
         animationRequests('show', () => {
@@ -191,13 +191,13 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     const showBalanceTimer = (time: number) => {
       extraTimerValueRef.current = time
       const timerText = `0${time}`.slice(-2)
-      extratimerTextRef.current.setNativeProps({ text: timerText, display: 'flex', style: { position: 'absolute' } })
-      extraTimerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+      extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ text: timerText, display: 'flex', style: { position: 'absolute' } })
+      extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' }, opacity: 1 })
     }
 
     const hideBalanceTimer = () => {
-      extraTimerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      extratimerTextRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' }, opacity: 0 })
+      extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     }
 
     useEffect(() => () => metadata.forEach(meta => meta.progress.removeAllListeners()), [])

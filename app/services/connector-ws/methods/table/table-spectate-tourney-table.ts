@@ -18,7 +18,7 @@ function processSpectateTable(this: TableConnector, response: any) {
   return result
 }
 
-async function spectateTable(this: TableConnector, tableId, gameType) {
+async function spectateTable(this: TableConnector, tableId, gameType, userName) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
@@ -27,7 +27,7 @@ async function spectateTable(this: TableConnector, tableId, gameType) {
       tournamentId: '',
       tableId: tableId,
       gameType: gameType,
-      userName: session.USERNAME,
+      userName: userName,
       sessionId: session.SESSION_ID,
       userId: session.USER_ID
     }

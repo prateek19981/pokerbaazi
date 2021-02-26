@@ -19,7 +19,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
   const play = useCallback(async (sound: string) => {
     try {
       if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-        await AudioPlayer.playSound(sound)
+        await AudioPlayer.playSound(sound, false)
       }
     } catch (err) {
       console.error('Cannot play sound: ', sound, err)
@@ -302,7 +302,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-deal-cards-open-cards') {
       if (flipCardResp.length !== params.userCards.length) {
-        blocks.playerBadge.current && blocks.playerBadge.current.clean(time)
+        blocks.playerBadge.current && blocks.playerBadge.current.clean(time, false, true)
         flipCardResp = [...params.userCards]
         play('flipCard').then(() => {})
         blocks.dealCards.current && blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType, theme.backCardType)

@@ -6,10 +6,11 @@ import { useNavigation } from '@react-navigation/native'
 import { styles } from './poker-modal-menu.styles'
 import { images } from '@utils'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
-import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, ScrollView, Text, TouchableOpacity, View, BackHandler } from 'react-native'
 import * as Haptics from 'expo-haptics'
 import { colors, Icon } from '@theme'
 import { Divider } from 'react-native-elements'
+import { GameListType } from '../../models/constants'
 
 const userLevel = images['image_user_level']
 const checkboxIcon = images['image_checkbox']
@@ -27,7 +28,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const [itemsList, setActiveItems] = useState([])
   const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table.activeTable)
   const gameState = useGameState(tableIndex)
-
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const straddleImageRef = useRef<CustomImageRef>(null)
   const ritImageRef = useRef<CustomImageRef>(null)
@@ -101,14 +101,30 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     })
   }
 
+  const goBack = () => {
+    if (gameState.state?.isTourney) {
+      navigation.navigate('HomeTourney')
+    } else {
+      navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
+    }
+  }
+
+  useEffect(() => (
+    navigation.addListener('beforeRemove', (e) => {
+      // Prevent default behavior of leaving the screen (if needed)
+      e.preventDefault()
+      goBack()
+    })
+  ), [navigation])
+
   const onGoBackToLobby = useCallback(() => {
     // console.log(Date.now(), 'Navigating to BackToLobby')
     store.PokerTables.setShowPokerMenu(false)
     InteractionManager.runAfterInteractions(() => {
       // console.log(Date.now(), 'Navigating to BackToLobby - calling navigate')
-      navigation.navigate('SwitchTabs', { screen: 'HomeNavigator', params: { screen: 'LobbyNavigator' } })
+      goBack()
     })
-  }, [])
+  }, [gameState.state?.isTourney])
 
   const onThemeSettingsPress = () => {
     store.PokerTables.setShowPokerMenu(false)

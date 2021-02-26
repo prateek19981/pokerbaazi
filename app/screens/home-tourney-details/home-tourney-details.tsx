@@ -102,7 +102,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       }
       case 4:
       case 11: {
-        const tableInfo = await MainTourneyDetails.joinMyTable(item.tourneyId, item.gameType)
+        const tableInfo = await MainTourneyDetails.joinMyTable(item.tourneyId, item.gameType, store.AuthDetails.userNickname)
         if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         break
       }
