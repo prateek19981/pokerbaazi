@@ -1,0 +1,13 @@
+diff --git a/node_modules/@react-navigation/material-top-tabs/src/views/MaterialTopTabView.tsx b/node_modules/@react-navigation/material-top-tabs/src/views/MaterialTopTabView.tsx
+index ef05ce6..2ff73a2 100644
+--- a/node_modules/@react-navigation/material-top-tabs/src/views/MaterialTopTabView.tsx
++++ b/node_modules/@react-navigation/material-top-tabs/src/views/MaterialTopTabView.tsx
+@@ -51,7 +51,7 @@ export default function MaterialTopTabView({
+       <TabView
+         {...rest}
+         onIndexChange={(index) =>
+-          navigation.dispatch({
++          state.routes[index] && navigation.dispatch({
+             ...TabActions.jumpTo(state.routes[index].name),
+             target: state.key,
+           })

@@ -543,7 +543,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
     }
 
-  }, [table.isReady])
+  }, [table.isReady, tableIndex])
 
   const stopEvents = useRef(() => {
     clearTimeout(timerRef.current)
