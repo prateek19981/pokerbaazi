@@ -11,24 +11,21 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props
   const { state, descriptors, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props
   const store = useStores()
 
-  const tabsRef = useRef(null)
-
   const tableTabTimers = store.PokerTables.openTables.map((table, index) => table.userTabTimer)
   const tableTabCards = store.PokerTables.openTables.map((table, index) => table.userCards)
   const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
 
+  const tabsRef = useRef(null)
   const screensCount = useRef({ current: 0, prev: 0 }).current
 
-  const onTabPress = useCallback((index) => {
-    handleOpenTable && handleOpenTable(store.PokerTables.openTables[index])
-  }, [])
+  const onTabPress = useRef((index) => { handleOpenTable && handleOpenTable(store.PokerTables.openTables[index]) }).current
 
-  const onJoinSimilarPress = useCallback(() => {
-    handleJoinSimilarTable && handleJoinSimilarTable()
-  }, [])
+  const onJoinSimilarPress = useRef(() => { handleJoinSimilarTable && handleJoinSimilarTable() }).current
 
   useEffect(() => {
     screensCount.current = openTables.length
+    openTables.forEach((table, index) => { tabsRef.current.setGameId(index, table.gameId) })
+
     if (screensCount.current > screensCount.prev) {
       for (let index = screensCount.prev; index < screensCount.current; index++) {
         tabsRef.current.insertButton()
@@ -43,16 +40,6 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props
     }
     screensCount.prev = screensCount.current
   }, [openTables.length])
-
-  //
-  // useEffect(() => {
-  //   if (store.PokerTables.isTableExitInProgress) {
-  //     tabsRef.current.removeButton(screensCount.current - 1, 0)
-  //     tabsRef.current.setHighlight(store.PokerTables.getNextActiveTableIndex())
-  //     screensCount.prev = screensCount.prev - 1
-  //     screensCount.current = screensCount.prev - 1
-  //   }
-  // }, [store.PokerTables.isTableExitInProgress])
 
   useEffect(() => {
     if (store.PokerTables.isJoinSimilarInProgress) {

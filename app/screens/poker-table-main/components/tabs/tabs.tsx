@@ -1,43 +1,26 @@
 import React, { memo, forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
+import { Text, TextInput, TouchableOpacity, View } from 'react-native'
+import Reanimated, { Value, Easing, timing, useCode, call, cond, set, abs, add, sub, divide, multiply, floor, round, lessThan, neq, interpolate, eq } from 'react-native-reanimated'
+import { between } from 'react-native-redash'
+import { observer } from 'mobx-react-lite'
+import uniq from 'lodash/uniq'
+import FastImage from 'react-native-fast-image'
+
+import { useStores } from '@models'
+import { IconCard, Loader, LottieView, CustomImage } from '@components'
+import { Device, images } from '@utils'
+import { colors, Icon } from '@theme'
+import { translate } from '../../../../i18n'
+
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
-import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
-import Reanimated, {
-  Value,
-  Easing,
-  timing,
-  useCode,
-  call,
-  cond,
-  set,
-  abs,
-  add,
-  sub,
-  divide,
-  multiply,
-  floor,
-  round,
-  lessThan,
-  neq,
-  interpolate,
-  eq,
-} from 'react-native-reanimated'
-import uniq from 'lodash/uniq'
-
-import { Text, TouchableOpacity, View } from 'react-native'
-import { IconCard, Loader, LottieView } from '@components'
-import { colors, Icon } from '@theme'
-import { Device, images } from '@utils'
-import { between } from 'react-native-redash'
-import { CustomImage } from '../../../../components/custom-image/custom-image'
-import { translate } from '../../../../i18n'
-import FastImage from 'react-native-fast-image'
 import loader from './assets/table-tab-loader.json'
 
 const tableTabsButtonNormal = images['image_table_switch_normal']
 const tableTabsButtonActive = images['image_table_switch_active']
-const AnimatedCustomImage = Reanimated.createAnimatedComponent(FastImage)
+
+const ReanimatedCustomImage = Reanimated.createAnimatedComponent(FastImage)
+const ReanimatedTextInput = Reanimated.createAnimatedComponent(TextInput)
 
 export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, ref) => {
   const {
@@ -63,7 +46,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     turnIndicatorOpacity: new Value<number>(0),
     cardsOpacity: new Value<number>(0),
     tabCardsRef: [],
-    tabTitleRef: null
+    tabTitleRef: null,
+    gameId: 0
   }))).current
 
   const joinSimilarInfo = useRef({
@@ -310,6 +294,15 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     }).start()
   }).current
 
+  const setGameId = useRef((index: number, gameId: number) => {
+    const tabInfo = tabsInfo[index]
+    if ((index >= 0) && (index < maximumTabs) && tabInfo.gameId !== gameId) {
+      tabInfo.gameId = gameId
+      tabInfo.tabTitleRef.setNativeProps({ text: translate(`gameVariants.variant-${gameId}`).toUpperCase() })
+      tabInfo.tabCardsRef.forEach(card => card.setNativeProps({ style: gameId === 1 ? styles.TabCard : styles.TabCardPLO }))
+    }
+  }).current
+
   useImperativeHandle(ref, () => ({
     insertButton,
     removeButton,
@@ -326,6 +319,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     hideTurnIndicator,
     showCards,
     hideCards,
+    setGameId,
   }))
 
   const precision = 0.001
@@ -401,10 +395,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     <View style={styles.TableTabs}>
 
       {tabsInfo.map((tabInfo, index: number) => {
-        const range = tabsInfo.map((_, i) => i)
-        const table = index < openTables.length && openTables[index]
-        const gameId = table?.gameId ? table.gameId : 0
-        const gameTitle = table?.gameId ? translate(`gameVariants.variant-${table.gameId}`).toUpperCase() : `Table-${index + 1}`
         return (
           <Reanimated.View
             key={`tab-${index}`}
@@ -432,7 +422,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 resizeMode={'contain'}
               />
 
-              <AnimatedCustomImage
+              <ReanimatedCustomImage
                 style={[styles.PokerTableTabsButtonImage,
                   { opacity: sub(tabInfo.highlightOpacity, joinSimilarInfo.highlightOpacity) }]}
                 source={tableTabsButtonActive}
@@ -447,10 +437,16 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                     key={item + cardIndex}
                     card={item}
                     deck={'tab'}
-                    style={gameId === 1 ? styles.TabCard : styles.TabCardPLO} />
+                  />
                 ))}
               </Reanimated.View>
-              <Reanimated.Text ref ={ref => { tabInfo.tabTitleRef = ref }} style={[styles.PokerTableTabsButtonTitle, { opacity: sub(1, tabInfo.cardsOpacity) }]}>{gameTitle}</Reanimated.Text>
+              <ReanimatedTextInput
+                ref={ref => { tabInfo.tabTitleRef = ref }}
+                style={[styles.PokerTableTabsButtonTitle, { opacity: sub(1, tabInfo.cardsOpacity) }]}
+                editable={false}
+                focusable={false}
+                underlineColorAndroid={null}
+              />
 
             </TouchableOpacity>
 
@@ -511,6 +507,4 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
     </View>
   )
-}), (prevProps, nextProps) => {
-  return prevProps.openTables.length === nextProps.openTables.length
-})
+}), () => true)
