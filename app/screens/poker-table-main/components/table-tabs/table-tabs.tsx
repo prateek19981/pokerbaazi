@@ -28,21 +28,31 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props
   }, [])
 
   useEffect(() => {
-    screensCount.current = store.PokerTables.openTables.length
+    screensCount.current = openTables.length
     if (screensCount.current > screensCount.prev) {
       for (let index = screensCount.prev; index < screensCount.current; index++) {
         tabsRef.current.insertButton()
       }
-    }
-    screensCount.prev = screensCount.current
-  }, [store.PokerTables.openTables.length])
-
-  useEffect(() => {
-    if (store.PokerTables.isTableExitInProgress) {
-      tabsRef.current.removeButton(screensCount.current - 1, 0)
+    } else if (screensCount.current < screensCount.prev) {
+      if (store.PokerTables.isTableExitInProgress) {
+        tabsRef.current.removeButton(screensCount.current, 0)
+      } else {
+        tabsRef.current.removeButton(screensCount.current)
+      }
       tabsRef.current.setHighlight(store.PokerTables.getNextActiveTableIndex())
     }
-  }, [store.PokerTables.isTableExitInProgress])
+    screensCount.prev = screensCount.current
+  }, [openTables.length])
+
+  //
+  // useEffect(() => {
+  //   if (store.PokerTables.isTableExitInProgress) {
+  //     tabsRef.current.removeButton(screensCount.current - 1, 0)
+  //     tabsRef.current.setHighlight(store.PokerTables.getNextActiveTableIndex())
+  //     screensCount.prev = screensCount.prev - 1
+  //     screensCount.current = screensCount.prev - 1
+  //   }
+  // }, [store.PokerTables.isTableExitInProgress])
 
   useEffect(() => {
     if (store.PokerTables.isJoinSimilarInProgress) {
