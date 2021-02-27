@@ -123,4 +123,10 @@ module.exports = {
     configFileName: 'app-config.json?V=10',
     timeout: 5000,
   },
+  FIREBASE_CONFIG: {
+    defaultTopic: 'pokerbaazi-mobile',
+    defaultiOSTopic: 'pokerbaazi-mobile-ios',
+    defaultAndroidTopic: 'pokerbaazi-mobile-android',
+    notificationTokenStorageKey: 'FIREBASE_NOTIFICATION_TOKEN',
+  },
 }

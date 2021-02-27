@@ -1,12 +1,13 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { Device, Storage } from '@utils'
+import { Device, Storage, saveTokenToFirestore } from '@utils'
 import ApiService from '../../services/account-api/network/api-service'
 import {
   getFirebaseUser,
   deleteSecondaryFirebase,
   getFirebaseCustomClaimsUserId,
+  getFirebaseCustomClaimsUsername,
   getFirebaseInstance,
   initFirebase,
 } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -70,9 +71,9 @@ const authSessionActions = (self) => ({
       self.isVerified = false
 
       const gameUserId = yield getFirebaseCustomClaimsUserId(user)
+      const gameUsername = yield getFirebaseCustomClaimsUsername(user)
 
       if (gameUserId) {
-
         if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected) {
           // Firebase user is presents and user signed in using custom token
           self.rootStore.PokerTables.disconnectTables()
@@ -186,7 +187,7 @@ const authSessionActions = (self) => ({
 
               autoLogin = true
               yield self.saveUserSession(userSessionData)
-
+              saveTokenToFirestore(gameUserId, gameUsername).then(() => {})
               return true
             }
 
@@ -204,7 +205,7 @@ const authSessionActions = (self) => ({
             return false
           }
         }
-
+        saveTokenToFirestore(gameUserId, gameUsername).then(() => {})
         return true
       }
 

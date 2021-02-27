@@ -43,6 +43,7 @@
     "@react-native-firebase/analytics": "^10.8.0",
     "@react-native-firebase/app": "v10.5.0",
     "@react-native-firebase/auth": "^10.5.1",
+    "@react-native-firebase/firestore": "^10.8.1",
     "@react-native-firebase/messaging": "^10.5.1",
     "@react-navigation/bottom-tabs": "^5.8.0",
     "@react-navigation/drawer": "^5.11.1",

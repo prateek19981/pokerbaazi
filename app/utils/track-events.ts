@@ -6,6 +6,9 @@ import { Device } from './device'
 import analytics from '@react-native-firebase/analytics'
 import axios from 'axios'
 import { config } from '@config'
+import messaging from '@react-native-firebase/messaging'
+import firestore from '@react-native-firebase/firestore'
+import { Storage } from './storage'
 
 // TODO: Remove console logs from this file
 
@@ -148,6 +151,100 @@ export const initBranch = async (appNavRef) => {
     console.log('clicked_branch_link')
     handleBranchDeeplink(appNavRef, params)
   })
+}
+
+const onFirebaseNotificationOpenedApp = async () => {
+  messaging().onNotificationOpenedApp(remoteMessage => {
+    console.log(
+      'Notification caused app to open from background state:',
+      remoteMessage.notification,
+    )
+    // navigation.navigate(remoteMessage.data.type)
+  })
+}
+
+const getInitialFirebaseNotification = async () => {
+  messaging()
+    .getInitialNotification()
+    .then(remoteMessage => {
+      if (remoteMessage) {
+        console.log(
+          'Notification caused app to open from quit state:',
+          remoteMessage.notification,
+        )
+        // setInitialRoute(remoteMessage.data.type) // e.g. "Settings"
+      }
+      // setLoading(false)
+    })
+}
+
+export const subscribeNotificationTopic = async (topicName) => {
+  messaging()
+    .subscribeToTopic(topicName)
+    .then(() => {
+      console.log('Subscribed to topic: ', topicName)
+    })
+}
+
+export const unsubscribeNotificationTopic = async (topicName) => {
+  messaging()
+    .unsubscribeFromTopic(topicName)
+    .then(() => {
+      console.log('Unsubscribed to topic: ', topicName)
+    })
+}
+const getFirebaseNotificationToken = async () => {
+  messaging()
+    .getToken()
+    .then(token => {
+      Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
+    })
+  messaging().onTokenRefresh(token => {
+    Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
+  })
+}
+
+const requestUserPermission = async () => {
+  const authStatus = await messaging().requestPermission()
+  const enabled =
+    authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+    authStatus === messaging.AuthorizationStatus.PROVISIONAL
+
+  if (enabled) {
+    console.log('Authorization status:', authStatus)
+  }
+}
+
+export const saveTokenToFirestore = async (userId, username) => {
+  // console.log('saveTokenToFirestore for user: ', userId, username)
+  const token = await Storage.loadString(config.FIREBASE_CONFIG.notificationTokenStorageKey, Device.isRelease)
+  if (userId && token) {
+    try {
+      await firestore()
+        .collection('user')
+        .doc(userId)
+        .set({
+          tokens: firestore.FieldValue.arrayUnion(token),
+          username: username
+        })
+        .then(() => {})
+    } catch (e) {
+      // console.log('saveTokenToFirestore Exception', e)
+    }
+  }
+}
+
+export const initFirebase = async () => {
+  requestUserPermission()
+  if (Device.isIOS)
+    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultiOSTopic)
+  else if (Device.isAndroid)
+    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultAndroidTopic)
+  else
+    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultTopic)
+  getFirebaseNotificationToken()
+  onFirebaseNotificationOpenedApp()
+  getInitialFirebaseNotification()
 }
 
 const trackCustomEventFirebase = async (authDetails, eventName = "customEvent", eventData) => {

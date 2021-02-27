@@ -22,6 +22,12 @@ export const getFirebaseCustomClaimsUserId = async (user) => {
   return idTokenResult?.claims?.['cst_uid']?.toString()
 }
 
+export const getFirebaseCustomClaimsUsername = async (user) => {
+  if (!user) return null
+  const idTokenResult = await user.getIdTokenResult()
+  return idTokenResult?.claims?.['cst_uname']?.toString()
+}
+
 export function getFirebaseUser () {
   return new Promise((resolve, reject) => {
     const unsubscribe = getFirebaseInstance().auth().onAuthStateChanged(() => {

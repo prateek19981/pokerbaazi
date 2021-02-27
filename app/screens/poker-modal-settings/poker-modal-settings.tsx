@@ -68,7 +68,7 @@ const PokerModalSettingsComponent = memo(
       if (identifier === 'preFlop') {
         preFlopList.current = items.map((item, index) => {
           if (item.isSelected) {
-            preFlopInputRef[index].setNativeProps({ text: `${value}BB` })
+            preFlopInputRef[index].setNativeProps({ text: `${value}X` })
             return { ...item, value }
           } else return item
         })
@@ -104,7 +104,7 @@ const PokerModalSettingsComponent = memo(
           if (item.isSelected) {
             preFlopSliderRef.current.setValue(item.value)
           }
-          preFlopInputRef[index].setNativeProps({ text: `${item.value}BB` })
+          preFlopInputRef[index].setNativeProps({ text: `${item.value}X` })
           if (item.isSelected)
             preFlop[index].setNativeProps({
               style: { borderColor: colors.palette.blue },
@@ -189,7 +189,7 @@ const PokerModalSettingsComponent = memo(
           </View>
 
           <View style={styles.FooterContainer}>
-            <Text style={styles.PreFlopText}> Preflop </Text>
+            <Text style={styles.PreFlopText}> Bet </Text>
 
             <View style={styles.SliderButtonsContainer}>
               {preFlopList.current.map((item, index) => (
@@ -236,7 +236,7 @@ const PokerModalSettingsComponent = memo(
             />
           </View>
           <View style={styles.FooterContainer}>
-            <Text style={styles.PreFlopText}> Postflop </Text>
+            <Text style={styles.PreFlopText}> Raise </Text>
 
             <View style={styles.SliderButtonsContainer}>
               {postFlopList.current.map((item, index) => (
