@@ -300,6 +300,14 @@ function getSplitPotsInfo(this: TableConnector, response: any) {
   const result = []
 
   Object.values(source.potBetOrder || { }).forEach(pot => result.push(this.parseInt(pot)))
+
+  return result
+}
+
+function getSplitPotsRitInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = []
+
   Object.values(source.potBetOrderRit || { }).forEach(pot => result.push(this.parseInt(pot)))
 
   return result
@@ -553,6 +561,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const gamePots = getSplitPotsInfo.call(this, response)
+  const gamePotsRit = getSplitPotsRitInfo.call(this, response)
   const userSeats = getUserSeatInfo.call(this, response)
   const userNotes = getUserNotesInfo.call(this, response)
   const openCards = getOpenCardsInfo.call(this, response)
@@ -645,6 +654,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.gameOptionAutoAddOnChecked = gameOptionAutoAddOnChecked
   gameState.gameTotalPotAmount = gameTotalPotAmount
   gameState.gamePots = gamePots
+  gameState.gamePotsRit = gamePotsRit
   gameState.sitOutNextHand = sitOutNextHand
   gameState.isAutoSitout = isAutoSitout
   gameState.gameId = gameId

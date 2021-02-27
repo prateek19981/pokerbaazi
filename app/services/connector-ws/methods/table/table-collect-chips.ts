@@ -2,20 +2,11 @@ import { TableConnector } from '@services'
 
 function getSplitPotsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gamePots: [], timestamp: 0 }
+  const result = { gamePots: [], gamePotsRit: [], timestamp: 0 }
 
-  // const isRITPot = this.parseBool(source.runItTwice)
+  Object.values(source.potBetOrderRit || { }).forEach(pot => result.gamePotsRit.push(this.parseFloat(pot)))
+  Object.values(source.potBetOrder || { }).forEach(pot => result.gamePots.push(this.parseFloat(pot)))
 
-  const pots = [...Object.values(source.potBetOrderRit || { }), ...Object.values(source.potBetOrder || { })]
-
-  pots.forEach(pot => result.gamePots.push(this.parseFloat(pot)))
-
-  // if (isRITPot) {
-  //   Object.values(source.potBetOrderRit || { }).forEach(pot => result.gamePots.push(this.parseFloat(pot)))
-  // } else {
-  // }
-
-  // result.isRITPot = isRITPot
   result.timestamp = source.timestamp
 
   return result

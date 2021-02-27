@@ -41,10 +41,11 @@ export interface MoveChipsProps {
     betChips: (time: number, seats: Seat[]) => void
     collectChips: (time: number) => void
     winChips: (time: number, seats: Seat[]) => void
-    updatePotsAmounts: (time: number, amounts: number[]) => void
+    updatePotsAmounts: (time: number, amounts: { potsRit: number[]; pots: number[] }) => void
     updateTotalPotAmount: (totalPotAmount: number) => void
     reset: () => void
   }>
+  isRit?: boolean
   duration: Duration
   points: PlayerPoints,
   onCollectAnimationStart?: () => void
