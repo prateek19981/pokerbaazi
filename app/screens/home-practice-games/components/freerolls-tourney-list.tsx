@@ -23,63 +23,46 @@ const styles = StyleSheet.create({
 export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListProps> = observer((props) => {
   const store = useStores()
 
-  const { isLoading, list, fetch, subscribe, clearList } = store.HomeTourneysList
+  const { isLoading, list } = store.HomeTourneysList
 
   const [isRefreshing, setRefreshing] = useState(false)
-  const [isMount, setMount] = useState(false)
-  const timer = useRef(null)
+  const [isFetchingData, setFetchingData] = useState(true)
 
-  const self = useRef({
-    isLoading,
-    isRefreshing,
-    unsubscribe: null,
-  }).current
-
-  self.isLoading = isLoading
-  self.isRefreshing = isRefreshing
+  const unsubscribe = useRef(null)
 
   const onRefresh = useRef(async () => {
     try {
       setRefreshing(true)
-      await fetch(LobbyType.practiceGame)
+      await store.HomeTourneysList.fetch(LobbyType.practiceGame)
     } finally {
       setRefreshing(false)
     }
   }).current
 
   useEffect(() => {
-    return () => {
-      clearList()
+    if (store.isLobbyConnected) {
+      InteractionManager.runAfterInteractions(async () => {
+        unsubscribe.current = await store.HomeTourneysList.subscribe(LobbyType.practiceGame)
+        setFetchingData(false)
+      })
+    } else {
+      unsubscribe.current && unsubscribe.current()
     }
-  }, [clearList])
+  }, [store.isLobbyConnected])
 
   useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(async () => {
-      self.unsubscribe = await subscribe(LobbyType.practiceGame)
-
-      // fix: transition animation
-      timer.current = setTimeout(() => {
-        setMount(true)
-      }, 200)
-    })
-
     return () => {
-      task.cancel()
-      clearTimeout(timer.current)
-      if (self.unsubscribe) {
-        self.unsubscribe()
-      }
+      unsubscribe.current && unsubscribe.current()
+      store.HomeTourneysList.clearList()
     }
-  }, [self, subscribe])
-
-  const isPlaceholderVisible = !isMount || isLoading
+  }, [])
 
   return (
     <TourneyList
       tourneyList={list.slice()}
       onRefresh={onRefresh}
       isRefreshing={isRefreshing}
-      isPlaceholderVisible={isPlaceholderVisible}
+      isPlaceholderVisible={isFetchingData || isLoading}
     />
   )
 })
