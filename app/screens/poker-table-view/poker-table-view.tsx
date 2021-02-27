@@ -38,6 +38,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const { tableIndex } = props
   const table = store.PokerTables.openTables[tableIndex]
   const gameState = useGameState(tableIndex)
+  const prevTableIndex = useRef(null)
 
   const points = useGamePoints(table)
   const modals = useGameModals(table, tableIndex)
@@ -61,7 +62,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, []))
 
   useEffect(() => {
-
+    prevTableIndex.current = tableIndex
     console.log(Date.now(), 'PokerTableView - MOUNT')
 
     return async () => {
@@ -97,7 +98,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   }, [])
 
-  const handleEvent = useRef((type: string, event: string, params: any) => {
+  const handleEvent = (type: string, event: string, params: any) => {
 
     // REALTIME EVENTS FROM THE CONNECTOR
     // const time = Date.now() - params.timestamp
@@ -165,10 +166,33 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         table.eventQueueManager.emit('model', event, params)
       }
     }
-  }).current
+  }
+
+  // useEffect(() => {
+  //   if (tableIndex !== prevTableIndex.current && prevTableIndex.current !== null) {
+  //     // Updating handler when the tableIndex changes due to exiting a table
+  //
+  //     events.stopEvents()
+  //
+  //     // Hide animation blocks (user feedback first of all).
+  //     blocks.hideBlocks()
+  //
+  //     // When our game table screen unmounts, we should stop event handling ASAP,
+  //     // before DOM stops being unavailable and this results in an exception.
+  //     table.eventQueueManager.detachQueueHandler()
+  //     table.c.detachEventHandler()
+  //     prevTableIndex.current = tableIndex
+  //
+  //     // Pass events from connector to event queue
+  //     table.c.attachEventHandler(handleEvent)
+  //
+  //     // Update game table and start animation
+  //     table.eventQueueManager.attachQueueHandler(events.handleMain)
+  //
+  //   }
+  // }, [tableIndex])
 
   useEffect(() => {
-
     // Pass events from connector to event queue
     table.c.attachEventHandler(handleEvent)
 
