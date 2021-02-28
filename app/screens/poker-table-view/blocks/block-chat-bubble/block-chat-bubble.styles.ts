@@ -43,7 +43,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.black75,
     borderRadius: 4 * tableScale,
-    display: 'none',
   } as ViewStyle,
 
   MessageTextInput: {

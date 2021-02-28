@@ -13,20 +13,20 @@ export const styles = StyleSheet.create({
     width: (seatAvatarSize - 7) * Device.tableScale,
     height: (seatAvatarSize - 7) * Device.tableScale,
     justifyContent: 'center',
-    position: 'absolute',
     left: (-(seatAvatarSize - 7) / 2) * Device.tableScale + Device.tableWidth / 2,
     top: (-(seatAvatarSize - 7) / 2) * Device.tableScale + Device.tableHeight / 2,
     backgroundColor: colors.palette.black50,
     borderRadius: (seatAvatarSize * Device.tableScale) / 2,
+    display: 'none'
   } as ViewStyle,
 
   Progress: {
     width: spinnerImageSize * Device.tableScale,
     height: spinnerImageSize * Device.tableScale,
-    position: 'absolute',
     left: (-spinnerImageSize / 2) * Device.tableScale + Device.tableWidth / 2,
     top: (-spinnerImageSize / 2) * Device.tableScale + Device.tableHeight / 2,
     zIndex: 1.3,
+    display: 'none'
   } as ViewStyle,
 
   ProgressImage: {
@@ -62,11 +62,11 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   GlowImageContainer: {
-    position: 'absolute',
     width: seatAvatarSize * Device.tableScale,
     height: seatAvatarSize * Device.tableScale,
     left: (-seatAvatarSize / 2) * Device.tableScale + Device.tableWidth / 2,
     top: (-seatAvatarSize / 2) * Device.tableScale + Device.tableHeight / 2,
+    display: 'none'
   },
   GlowImage: {
     height: 120 * Device.tableScale,

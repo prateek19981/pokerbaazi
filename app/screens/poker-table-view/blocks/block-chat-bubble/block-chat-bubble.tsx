@@ -31,9 +31,8 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
     )
 
     const hideBubble = useRef(() => {
-      bubbleContainerRef.current && bubbleContainerRef.current.setNativeProps({ display: 'none' })
-      arrowContainerRef.current && arrowContainerRef.current.setNativeProps({ display: 'none' })
-      // messageRef[index] && messageRef[index].setNativeProps({ text: '' })
+      bubbleContainerRef.current && bubbleContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      arrowContainerRef.current && arrowContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     }).current
 
     const fadeOutAnimation = () => {
@@ -56,8 +55,8 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
     const showBubble = useRef((message: string) => {
       setText(message)
       fadeInAnimation()
-      bubbleContainerRef.current && bubbleContainerRef.current.setNativeProps({ display: 'flex' })
-      arrowContainerRef.current && arrowContainerRef.current.setNativeProps({ display: 'flex' })
+      bubbleContainerRef.current && bubbleContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+      arrowContainerRef.current && arrowContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
     }).current
 
     useImperativeHandle(ref, () => ({ showBubble, hideBubble }))
@@ -80,8 +79,8 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
 
     return (
       <>
-        <Animated.View style={[styles.Container, { transform: anim.bubbleTransform, opacity: opacity }]}>
-          <View ref={bubbleContainerRef} style={styles.MessageInputTextContainer}>
+        <Animated.View ref={bubbleContainerRef} style={[styles.Container, { transform: anim.bubbleTransform, opacity: opacity }]}>
+          <View style={styles.MessageInputTextContainer}>
             <TextInput
               ref={ref => { messageRef[index] = ref }}
               style={styles.MessageTextInput}
