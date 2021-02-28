@@ -125,4 +125,10 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.white,
   } as ViewStyle,
 
+  Touchable: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+  } as ViewStyle,
+
 })

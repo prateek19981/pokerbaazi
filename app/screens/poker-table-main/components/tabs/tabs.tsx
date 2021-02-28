@@ -409,12 +409,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
               },
             ]}
           >
-            <TouchableOpacity
-              activeOpacity={1}
-              disabled={openTables.length < 2}
-              onPress={() => onTabPress && onTabPress(index)}
-              style={styles.Button}
-            >
+            <View style={styles.Button}>
               <CustomImage
                 style={styles.PokerTableTabsButtonImage}
                 source={tableTabsButtonNormal}
@@ -430,7 +425,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 resizeMode={'contain'}
               />
 
-              <Reanimated.View style={[styles.TabCardsContainer, { opacity: tabInfo.cardsOpacity }]}>
+              <Reanimated.View style={[styles.TabCardsContainer, { opacity: tabInfo.cardsOpacity }]} pointerEvents={'none'}>
                 {tabCards.map((item, cardIndex) => (
                   <IconCard
                     ref={ref => { tabInfo.tabCardsRef[cardIndex] = ref }}
@@ -447,8 +442,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 focusable={false}
                 underlineColorAndroid={null}
               />
-
-            </TouchableOpacity>
+              <TouchableOpacity onPress={() => onTabPress && onTabPress(index)} style={styles.Touchable}/>
+            </View>
 
             <Reanimated.View style={[
               styles.UserTurnNotification,
