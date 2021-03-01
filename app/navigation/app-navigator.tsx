@@ -1,7 +1,7 @@
 import React, { useRef, useCallback, useEffect } from 'react'
 import { Storybook } from '../../storybook'
 import { useStores } from '@models'
-import { Device } from '@utils'
+import { Device, initBranch } from '@utils'
 import { Text } from 'react-native'
 import { StatusBar, IconFooter, ScreenBlocker } from '@components'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
@@ -84,6 +84,7 @@ import {
 
 import { observer } from 'mobx-react-lite'
 import { createCustomTopTabNavigator } from './custom-top-tab-navigator'
+import { useNavigation } from '@react-navigation/native'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -145,7 +146,8 @@ const LobbyDrawerNavigator = observer((props) => {
 const LobbyStackNavigator = observer((props) => {
   const store = useStores()
   const blockerRef = useRef(null)
-
+  const navigation = useNavigation()
+  initBranch(navigation).then(() => {})
   const show = useCallback(() => {
     blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
   }, [blockerRef])
@@ -248,6 +250,8 @@ const SwitchTabsNavigator = observer((props) => {
 const GuestStackNavigator = observer((props) => {
 
   const store = useStores()
+  const navigation = useNavigation()
+  initBranch(navigation).then(() => {})
   return (
     <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {store.AuthDetails.autoLogout && (

@@ -12,7 +12,7 @@ import { Storage } from './storage'
 
 // TODO: Remove console logs from this file
 
-const handleBranchDeeplink = (appNavRef, params) => {
+const handleBranchDeeplink = (navigation, params) => {
   console.log('branch params', params)
 
   if (params.redirection_type) {
@@ -28,34 +28,32 @@ const handleBranchDeeplink = (appNavRef, params) => {
         tournamentServerUrl: '',
         tournamentName: '',
         gameType: '',
-        subGameType: ''
+        subGameType: '',
+        signUpCode: ''
       }
     }
     branchDeepLinkItem.redirectionType = params.redirection_type
     branchDeepLinkItem.redirectionParams.redirectionUrl = params.redirection_url ? params.redirection_url : ''
     branchDeepLinkItem.redirectionParams.browserHeaderName = params.browser_header_name ? params.browser_header_name : 'PokerBaazi'
+    branchDeepLinkItem.redirectionParams.browserRedirection = params.external_url ? (params.external_url === '0' ? 'internal' : 'external') : 'external'
     branchDeepLinkItem.redirectionParams.tournamentName = params.tournament_name ? params.tournament_name : 'Tournament'
+    branchDeepLinkItem.redirectionParams.tournamentId = params.tournament_id ? params.tournament_id : ''
+    branchDeepLinkItem.redirectionParams.tournamentServerId = params.server_id ? params.server_id : ''
+    branchDeepLinkItem.redirectionParams.tournamentServerUrl = params.server_url ? params.server_url : ''
+    branchDeepLinkItem.redirectionParams.gameType = params.game_type ? params.game_type : 'CASH'
+    branchDeepLinkItem.redirectionParams.subGameType = params.sub_game_type ? params.sub_game_type : '1'
+    branchDeepLinkItem.redirectionParams.signUpCode = params.sign_up_code ? params.sign_up_code : ''
     if (params.redirection_type === "TOURNAMENT" && params.tournament_id && params.server_id && params.server_url) {
-      branchDeepLinkItem.redirectionParams.tournamentId = params.tournament_name
-      branchDeepLinkItem.redirectionParams.tournamentServerId = params.server_id
-      branchDeepLinkItem.redirectionParams.tournamentServerUrl = params.server_url
-      deeplinkNavigate(appNavRef, branchDeepLinkItem)
+      deeplinkNavigate(navigation, branchDeepLinkItem)
     } else if (params.redirection_type === "WEBLINK") {
-      if (params.external_url && params.external_url === '0') {
-        branchDeepLinkItem.redirectionParams.browserRedirection = 'internal'
-      } else {
-        branchDeepLinkItem.redirectionParams.browserRedirection = 'external'
-      }
-      deeplinkNavigate(appNavRef, branchDeepLinkItem)
-    } else if (params.redirection_type === "GAMELISTING" && params.game_type) {
-      branchDeepLinkItem.redirectionParams.gameType = params.game_type
-      branchDeepLinkItem.redirectionParams.subGameType = params.sub_game_type ? params.sub_game_type : '1'
-      deeplinkNavigate(appNavRef, branchDeepLinkItem)
+      deeplinkNavigate(navigation, branchDeepLinkItem)
+    } else if (params.redirection_type === "GAMELISTING") {
+      deeplinkNavigate(navigation, branchDeepLinkItem)
     } else if (params.redirection_type === "SCREEN") {
-      deeplinkNavigate(appNavRef, branchDeepLinkItem)
+      deeplinkNavigate(navigation, branchDeepLinkItem)
     } else {
       // Do nothing as this kind of redirection, our app does not support
-      console.log('This kind of redirection, our app currently does not support')
+      console.error('This kind of redirection, our app currently does not support')
     }
   }
 }
@@ -117,7 +115,8 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
   return { branchUniversalObject, url }
 }
 
-export const initBranch = async (appNavRef) => {
+export const initBranch = async (navigation) => {
+  console.log('Branch -->initing branch')
   await branch.subscribe(({ error, params, uri }) => {
     if (error) {
       console.error('Branch --> Error: ' + error)
@@ -149,7 +148,7 @@ export const initBranch = async (appNavRef) => {
 
     // Now push the view for this URL
     console.log('clicked_branch_link')
-    handleBranchDeeplink(appNavRef, params)
+    handleBranchDeeplink(navigation, params)
   })
 }
 

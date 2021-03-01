@@ -149,7 +149,6 @@ const App: React.FunctionComponent = observer(() => {
 
         await appInitialize()
         await appCheckSession()
-        initBranch(appNavRef)
         initFirebase()
         rootStore.AppConfigStore.fetchAppConfig() // Used to fetch app config details like banners and tiny carousel data
         setCanRenderApp(true)

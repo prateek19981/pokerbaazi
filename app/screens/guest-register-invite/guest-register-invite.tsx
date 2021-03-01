@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -12,12 +12,13 @@ import { countryCode, validate } from '@utils'
 import { useRegisterHook } from '../guest-register/guest-register-hook'
 
 export interface GuestRegisterInviteProps {
+  route?: any
 }
 
 const BUTTON_ACTIVE_OPACITY = 0.6
-const CODE_LENGTH = { min: 8, max: 16 }
+const CODE_LENGTH = { min: 6, max: 16 }
 const PHONE_LENGTH = { min: 10, max: 10 }
-const INVITE_CODE_LENGTH = { min: 12, max: 14 }
+const INVITE_CODE_LENGTH = { min: 4, max: 20 }
 
 const registrationConstraints = {
   mobile: {
@@ -50,7 +51,7 @@ const registrationConstraints = {
   },
 }
 
-export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInviteProps> = () => {
+export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInviteProps> = ({ route }) => {
   const navigation = useNavigation()
 
   const [inviteCode, setInviteCode] = useState('')
@@ -63,6 +64,13 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
   const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
   const { isLoading, submitDetails } = useRegisterHook()
+  const { signUpCode = '' } = route.params || {}
+
+  useEffect(() => {
+    (async () => {
+      setInviteCode(signUpCode || '')
+    })()
+  }, [])
 
   const onSubmit = async () => {
     Keyboard.dismiss()
