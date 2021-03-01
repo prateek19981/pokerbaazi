@@ -137,7 +137,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
     const userAdvanceTurnOptions = showAdvanceActions ? getAdvanceTurnInfo.call(this, response) : null
 
-    gameSpinner.isCurrentUserTurn = isCurrentUserTurn
+    gameSpinner.isExtraTimer = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTime'
 
     if (userStatus.status === 'none' && this.parseBool(source.playing)) {
       gameState.turnSeatId = this.parseInt(source.tableIndex)
@@ -154,10 +154,6 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
       } else {
         this.fireAnimationEvent('table-player-action-hide', hideState)
         this.fireAnimationEvent('table-player-tab-indicator-hide', hideState)
-      }
-      // Show Extra Timer
-      if (isCurrentUserTurn) {
-        this.fireAnimationEvent('table-player-extra-timer-show', gameSpinner)
       }
     }
 

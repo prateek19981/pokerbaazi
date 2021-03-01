@@ -125,6 +125,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.winningHand.current && blocks.winningHand.current.hide()
       blocks.winner.current && blocks.winner.current.reset()
       blocks.timing.current && blocks.timing.current.hide()
+      blocks.timing.current && blocks.timing.current.hideBalanceTimer()
       clearTimeout(timerRef.current)
     }
 
@@ -134,8 +135,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         play('playerTurn').then(() => {})
         timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 3) * 1000)
       }
-      const startExtraTimer = params.isCurrentUserTurn && params.spinnerInfo.timerName === 'extraTime'
-      blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, startExtraTimer)
+      blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, params.isExtraTimer)
     }
 
     else if (event === 'table-spinner-timing-hide') {
@@ -167,7 +167,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-extra-timer-show') {
-      blocks.timing.current && blocks.timing.current.showBalanceTimer(params.spinnerInfo.availableExtraTime)
+      blocks.timing.current && blocks.timing.current.showBalanceTimer(params.availableExtraTime)
     }
     else if (event === 'table-player-extra-timer-hide') {
       blocks.timing.current && blocks.timing.current.hideBalanceTimer()
