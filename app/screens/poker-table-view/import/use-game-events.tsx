@@ -42,8 +42,21 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       return { seatId: user.seatId, balance }
     })
 
+    if (blocks.moveChips.current) {
+      const userChips = blocks.moveChips.current.currentChipsArr.current.map(user => {
+        const amount = store.PokerTables.getFormattedBalance(user.amount, gameState.state?.gameBigBlind)
+        return { ...user, amount }
+      })
+      const pots = [...blocks.moveChips.current.currentPots.current].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind))
+
+      blocks.moveChips.current.updateTotalPotAmount(store.PokerTables.getFormattedBalance(gameState.state?.gameTotalPotAmount, gameState.state?.gameBigBlind))
+      blocks.moveChips.current.updatePotsAmounts(null, pots)
+      blocks.moveChips.current.betChips(null, userChips)
+    }
+
     blocks.playerBadge.current && blocks.playerBadge.current.balance(usersBalance)
   }, [store.PokerTables.isBBSelected, store.PokerTables.isShowRoundedChipStack, gameState.state?.gameBigBlind])
+
   let flipCardResp = []
   let ritWinningHand = []
   const handleMain = useCallback((event: string, params: any) => {
@@ -52,7 +65,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     const time = params.timestamp ? Date.now() - params.timestamp : null
     // QUEUED EVENTS FROM THE MODEL:
-    // console.log(`Event [${table.id}/${time}/${event}]: `, JSON.stringify(params))
 
     if (event === 'table-init') {
 
@@ -78,6 +90,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
       // Formatting total pot amount
       const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState.state?.gameBigBlind)
+      // blocks.moveChips.current && blocks.moveChips.current.currentPots.current = params.gameTotalPotAmount
 
       // Setting seats with no player to cross or empty icon
 
@@ -94,6 +107,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         })
       }
 
+      if (blocks.moveChips.current) {
+        blocks.moveChips.current.currentPots.current = [...params.gamePots]
+        blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]
+      }
       blocks.playerBadge.current && blocks.playerBadge.current.init(null, seats, gameState.state.userNotes, true)
       blocks.playerImage.current && blocks.playerImage.current.init(null, seats, true)
       blocks.openCards.current && blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
@@ -127,6 +144,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.timing.current && blocks.timing.current.hide()
       blocks.timing.current && blocks.timing.current.hideBalanceTimer()
       clearTimeout(timerRef.current)
+
     }
 
     else if (event === 'table-spinner-timing-show') {
@@ -244,7 +262,16 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-move-chips-bet-chips') {
       play('betChips').then(() => {})
-
+      const currentChipsArr = blocks.moveChips.current.currentChipsArr.current
+      params.betChipsInfo.forEach(chips => {
+        const seatId = chips.seatId
+        const findSeatIndex = currentChipsArr.findIndex(user => user.seatId === seatId)
+        if (findSeatIndex !== -1) {
+          blocks.moveChips.current.currentChipsArr.current.splice(findSeatIndex, 1, chips)
+        } else {
+          blocks.moveChips.current.currentChipsArr.current.push(chips)
+        }
+      })
       const userChips = params.betChipsInfo.map(user => {
         const amount = store.PokerTables.getFormattedBalance(user.amount, gameState.state?.gameBigBlind)
         return { ...user, amount }
@@ -259,11 +286,13 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-move-chips-collect-chips') {
+      blocks.moveChips.current.currentChipsArr.current = []
       play('chipCollection').then(() => {})
       blocks.moveChips.current && blocks.moveChips.current.collectChips(time)
     }
 
     else if (event === 'table-move-chips-update-pot-amounts') {
+      blocks.moveChips.current.currentPots.current = [...params.gamePots]
       const pots = [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind))
       const potsRit = [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind))
 

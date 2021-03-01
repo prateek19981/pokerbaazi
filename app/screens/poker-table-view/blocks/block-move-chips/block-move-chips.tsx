@@ -301,6 +301,8 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     const totalPotAmountRef = useRef<TextInput>(null)
     const totalChipsAmounts = useRef(initialChips.map(() => []))
     const potsAmounts = useRef([])
+    const currentPots = useRef([])
+    const currentChipsArr = useRef([])
 
     const metadata = useRef({
       chips: initialChips.map(index => {
@@ -377,10 +379,12 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     const setTotalPotAmount = amount => {
       totalPotAmountRef.current &&
-        totalPotAmountRef.current.setNativeProps({ text: `Pot: ${amount}` })
+      totalPotAmountRef.current.setNativeProps({ text: `Pot: ${amount}` })
     }
 
     const reset = () => {
+      currentPots.current = []
+      currentChipsArr.current = []
       resetChips()
       resetPots()
       setTotalPotAmount(0)
@@ -710,6 +714,8 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       updatePotsAmounts,
       updateTotalPotAmount,
       reset,
+      currentPots,
+      currentChipsArr,
     }))
 
     const potsPositions = useMemo(() => {
