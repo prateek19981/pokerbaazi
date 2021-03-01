@@ -485,6 +485,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
   if (gameId === 17) gameNumberOfCards = 5
 
   return {
+    availableExtraTime: this.parseInt(source.availableExtraTime),
     userSeated: this.parseInt(source.tableIndex) >= 0,
     userInGame: this.parseBool(source.playing),
     userSeatId: this.parseInt(source.tableIndex),
@@ -558,6 +559,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const hideUserCards: any = { }
   const hideMessageState: any = { }
   const hideActions: any = { }
+  const extraTime: any = {}
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const gamePots = getSplitPotsInfo.call(this, response)
@@ -578,6 +580,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const postBlinds = getPostBlindInfo.call(this, response)
 
   const {
+    availableExtraTime,
     userSeated,
     userInGame,
     userSeatId,
@@ -629,6 +632,9 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     fromInit: true,
     timestamp: response.classObj.timestamp
   }
+
+  extraTime.availableExtraTime = availableExtraTime
+  extraTime.timeStamp = response.classObj.timestamp
 
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
@@ -692,6 +698,11 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   // Show spinner
   if (gameSpinner.spinnerInfo) {
     this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
+  }
+
+  // Show extra timer icon
+  if (userInGame) {
+    this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
   }
 
   // Show/Hide user action

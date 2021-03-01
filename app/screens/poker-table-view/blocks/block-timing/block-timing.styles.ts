@@ -106,7 +106,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     position: 'absolute',
     left: 0,
-    top: 2,
+    top: 2.5,
     right: 0,
     bottom: 0,
     padding: 0,

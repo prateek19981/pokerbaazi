@@ -51,6 +51,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameLevel: this.parseInt(source.level),
     sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
     isAutoSitout: this.parseBool(source.autoBurstSitOut),
+    availableExtraTime: this.parseInt(source.availableExtraTime)
   }
 
   if (source.details) {
@@ -278,6 +279,7 @@ function processStartGame(this: TableConnector, response: any) {
   const gameSplitPots: any = { }
   const showUserCards: any = { }
   const hideState: any = { }
+  const extraTime: any = {}
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
@@ -297,7 +299,8 @@ function processStartGame(this: TableConnector, response: any) {
     gameLevel,
     handStrength,
     sitOutNextHand,
-    isAutoSitout
+    isAutoSitout,
+    availableExtraTime
   } = getGameStateInfo.call(this, response)
 
   const reJoinState = {
@@ -330,6 +333,9 @@ function processStartGame(this: TableConnector, response: any) {
   showUserCards.timestamp = null
   hideState.timestamp = null
 
+  extraTime.availableExtraTime = availableExtraTime
+  extraTime.timeStamp = response.classObj.timestamp
+
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
   this.fireDataEvent('table-start-game', gameState)
@@ -352,6 +358,11 @@ function processStartGame(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
+
+  // Show extra timer icon
+  if (userInGame) {
+    this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
+  }
 
   // Show/Hide rejoin
   const showReJoin = isSitOut && userSeated && (!userInGame || this.isTourney)
