@@ -797,7 +797,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
       gameTableMessagesDetails: {
         id: 303, // just to show up the message same as Blinds up
         hideMessage: true,
-        time: 8000,
+        time: 3000,
         headerLabel: 'Info',
         message: 'You have been shifted to a new table. Good Luck!'
       },

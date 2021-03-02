@@ -12,6 +12,7 @@ export interface DealCardProps {
   face: { current: string | null },
   cardRef: { current: string | null }
   percentageRef: { current: TextInput | null }
+  showCardSelected: { current: boolean }
   position: AnimatedPoint,
   dealing: Animated.Value,
   visibleToggle: Animated.Value
@@ -19,6 +20,7 @@ export interface DealCardProps {
   seat: { open: Animated.Value, visible: Animated.Value, percentVisible: Animated.Value, isCurrentUser: Animated.Value }
   openAllCards: Animated.Value
   showAllPercentages: Animated.Value
+  onCardPress: (seatId: number, cardIndex: number, showCardSelected: boolean) => void
 }
 interface Duration {
   [key: string]: number,
@@ -43,4 +45,5 @@ export interface DealCardsProps {
   onResetAnimationEnd?: () => void
   onDealAnimationStart?: () => void
   onDealAnimationEnd?: () => void
+  onCardPress?: (seatId: number, cardIndex: number, showCardSelected: boolean) => void
 }

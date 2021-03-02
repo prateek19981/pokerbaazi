@@ -17,10 +17,12 @@ import {
 } from '../blocks'
 import { config } from '@config'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
+import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
+import { PlayerPoints } from './use-game-points'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 
-export const useGameBlocks = (table, gameState, points) => {
+export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints) => {
 
   const store = useStores()
   const opacity = useRef(new Animated.Value(0)).current
@@ -53,6 +55,13 @@ export const useGameBlocks = (table, gameState, points) => {
       store.PokerTables.setShowOpponentModal({ isVisible: true, seatId: seatIdPressed })
     }
   }, [table])
+
+  const onCardPress = useCallback(async (seatId: number, cardIndexPressed: number, showCardSelected: boolean) => {
+    if (gameState.state.userSeated && gameState.state.userSeatId === seatId) {
+      await table.c.setShowCards(cardIndexPressed, showCardSelected)
+    }
+
+  }, [table, gameState?.state])
 
   const onBlocksLayout = useCallback(() => {
     blocksRef.current.measure(() => table.setBlocksReady(true))
@@ -107,7 +116,7 @@ export const useGameBlocks = (table, gameState, points) => {
         {config.ENABLED_BLOCKS.playerImage && <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.playerBadge && <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} />}
-        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress}/>}
         {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}
         {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} />}

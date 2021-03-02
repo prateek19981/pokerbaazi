@@ -13,7 +13,7 @@ export interface AnimatedPlayerBadgeRef {
     init: (time: number | null, userInfo: UserInfo[], userNotes: PokerTableUserNoteModel[], isSelectedBB: boolean, bigBlind: number) => void
     show: (time: number | null, userInfo: UserInfo, userNotes: PokerTableUserNoteModel[], isSelectedBB: boolean, bigBlind: number) => void
     hide: (time: number | null, seatId: number) => void
-    clean: (time: number | null) => void
+    clean: () => void
     status: (time: number | null, seatId: number, status: 'call' | 'fold' | 'raise' | 'allin' | 'sitOut' | 'extraTime' | 'disconnectedTime'| 'disconnected' | 'waitingForBlinds') => void
     balance: (amounts: { seatId: number, betAmount: number }[], isSelectedBB: boolean, bigBlind: number) => void
 }

@@ -74,6 +74,7 @@ import tableGetBountyDetails from './methods/table/table-get-bounty-details'
 import tableShiftPlayers from './methods/table/table-shift-players-init'
 import tableCollectChips from './methods/table/table-collect-chips'
 import tableGetWinningPercentage from './methods/table/table-get-winning-percentage'
+import tableSetShowCards from './methods/table/table-set-show-cards'
 
 import tourneyGetDetails from './methods/tourney/tourney-get-details'
 import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
@@ -553,6 +554,7 @@ export class TableConnector extends BaseConnector {
   setStraddle = tableSetStraddle.requestMethod
   setAutoAddOn = tableSetAutoAddOn.requestMethod
   setAutoRebuy = tableSetAutoRebuy.requestMethod
+  setShowCards = tableSetShowCards.requestMethod
 
   private readonly _lobbyConnector: LobbyConnector
   private readonly _gameType: number

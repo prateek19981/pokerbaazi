@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent, memo, useImperativeHandle, useCallback, useMemo, useEffect, useRef } from 'react'
-import { Animated, Easing, TextInput, View } from 'react-native'
+import { Animated, Easing, TextInput, TouchableOpacity, View } from 'react-native'
 import { IconCard } from '@components'
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
 import { percentageWidth, styles } from './block-deal-cards.styles'
@@ -36,7 +36,9 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
     showPercentage,
     openAllCards,
     numberOfSeats,
-    showAllPercentages
+    showAllPercentages,
+    onCardPress,
+    showCardSelected
   } = props
 
   const start = 0.5
@@ -161,9 +163,16 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
         />
         : null}
       <Animated.View style={[styles.Container, anim.card]}>
-        <View style={styles.Shadow}>
+        <TouchableOpacity
+          style={styles.Shadow}
+          onPress={() => {
+            showCardSelected.current = !showCardSelected.current // Toggling card clicked value
+            onCardPress(id % numberOfSeats, cardNumber, showCardSelected.current)
+          }}
+          activeOpacity={1}
+        >
           <IconCard ref={cardRef} card={face.current || 'CB'} supportDim supportHighlight style={styles.Card} />
-        </View>
+        </TouchableOpacity>
       </Animated.View>
     </>
   )
@@ -182,6 +191,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       onResetAnimationEnd,
       onDealAnimationStart,
       onDealAnimationEnd,
+      onCardPress
     } = props
 
     const animationRequests = useRequestAnimationFrames()
@@ -208,6 +218,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             visible: new Animated.Value(0),
             percentVisible: new Animated.Value(0),
             isCurrentUser: new Animated.Value(0),
+            currentUser: false
           })),
       [points.numberOfSeats],
     )
@@ -222,6 +233,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           const cardRef = { current: null }
           const percentageRef: {current: TextInput} = { current: null }
           const face = { current: null }
+          const showCardSelected = { current: false } // State of card whether card is selected to show at game end or not
 
           const setCard = (icon?: string, cardType?: string) => {
             if (cardRef.current) {
@@ -244,6 +256,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             updateDeckType,
             face,
             cardNumber,
+            showCardSelected,
             showPercentage: cardNumber === 0,
             seat: seats[seatID],
             position: points.playerCards[seatID],
@@ -264,6 +277,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         if (meta.cardRef.current) {
           meta.cardRef.current.setDim(false, duration.DEAL_CARDS_DIM, null)
           meta.cardRef.current.setHighlight(false, duration.DEAL_CARDS_DIM, null)
+          meta.showCardSelected.current = false
           meta.setCard(null)
         }
       })
@@ -297,7 +311,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
       const open = (animationValue) => {
 
         openSeats.reduce((total, { current, cards, meta }) => {
-          (animationValue === openAllCards) && current && meta.isCurrentUser.setValue(1)
+          if ((animationValue === openAllCards) && current) { meta.isCurrentUser.setValue(1); meta.currentUser = true }
           return total.concat(cards)
         }, [])
           .forEach(({ meta, face }) => { meta.setCard(face, frontDeckType) })
@@ -439,9 +453,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         .map((seat: any) => seat.seatId)
         .sort()
 
-      if (!seatIndices.length) {
-        return null
-      }
+      if (!seatIndices.length) { return null }
 
       const cardsCount = seatIndices.length * points.numberOfCards
       const durationCards = duration.DEAL_CARDS_DEALING * (seatIndices.length + points.numberOfCards)
@@ -557,6 +569,8 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
               openAllCards={openAllCards}
               showAllPercentages={showAllPercentages}
               numberOfSeats={points.numberOfSeats}
+              showCardSelected={meta.showCardSelected}
+              onCardPress={onCardPress}
             />
           )
         }),

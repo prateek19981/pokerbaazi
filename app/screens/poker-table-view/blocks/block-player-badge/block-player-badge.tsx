@@ -91,7 +91,6 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
     seatId,
     visible,
     visibleAll,
-    visibleAction,
     blockOpacity,
     statusName,
     nameRef,
@@ -104,7 +103,6 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
 
   const anim = useMemo(() => {
     const isVisible = and(visibleAll, visible)
-    // const isVisibleAction = and(isVisible, visibleAction)
 
     const transform: any = [
       { translateX: point.x },
@@ -121,7 +119,6 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
 
     return {
       isVisible,
-      // isVisibleAction,
       touchable,
       transform,
       container,
@@ -142,7 +139,6 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
 
   const labelsComponents = useMemo(() => labels.map(({ value }) => {
     const userStatus = status[value]
-    // const animatedValue = and(black ? anim.isVisible : anim.isVisibleAction, userStatus.value)
     const animatedValue = and(anim.isVisible, userStatus.value)
     return (
       <Animated.View
@@ -212,7 +208,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   } = props
   const animationRequests = useRequestAnimationFrames()
   const visibleAll = useRef(new Animated.Value(0)).current // Responsible for hiding the whole badge (including username/balance/notes/action)
-  const visibleAction = useRef(new Animated.Value(0)).current
   const cleanAnimated = useRef(null) // Keeps reference of the animation running to clean badge
 
   const metadata = useMemo(() => points.playerBadges.map(point => {
@@ -290,8 +285,8 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
   }), [points])
 
   const turns = ['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForRebuy']
+
   const status = (time = 0, seatId: number, statusName: string, previous = true) => {
-    visibleAction.setValue(1)
 
     const meta = metadata[seatId]
 
@@ -367,7 +362,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       } else {
         meta.setStatus(userStatus, statusName)
         current && current.setValue(1)
-        // prev && prev.setValue(0)
       }
     } else {
       // Uncommnet this to debug, if some status is missing
@@ -375,7 +369,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
   }
 
-  const cleanStatus = (roundResp, flipResp) => {
+  const clean = (roundResp = false, flipResp = false) => {
     for (let i = 0; i < metadata.length; i++) {
       if (flipResp && metadata[i].statusName.label === 'fold') {
         continue
@@ -396,29 +390,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
         metadata[i].statusName.label = 'none'
         metadata[i].statusName.type = 'action'
       }
-    }
-  }
-
-  const clean = (time = 0, roundResp = false, flipResp = false) => {
-    if (isNumber(time) && time < duration.PLAYER_BADGE_CLEAN) {
-      animationRequests.create('hide', () => {
-        const start = 1 - (time / duration.PLAYER_BADGE_CLEAN)
-        time > 0 && visibleAction.setValue(start)
-        cleanAnimated.current = Animated.timing(visibleAction, {
-          toValue: 0,
-          duration: duration.PLAYER_BADGE_CLEAN - time,
-          useNativeDriver: true,
-          easing: Easing.linear,
-        })
-        cleanAnimated.current.start(() => {
-          cleanStatus(roundResp, flipResp)
-          cleanAnimated.current = null
-          animationRequests.clear('hide')
-          onHideAnimationEnd && onHideAnimationEnd()
-        })
-      })
-    } else {
-      cleanStatus(roundResp, flipResp)
     }
   }
 
@@ -553,7 +524,6 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
             status={meta.status}
             visible={meta.visible}
             visibleAll={visibleAll}
-            visibleAction={visibleAction}
             statusName={meta.statusName}
             nameRef={meta.nameRef}
             balanceRef={meta.balanceRef}
