@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.0.186+staging.hard.force",
+  "version": "2.0.187+staging.soft.force",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "react-native start",
