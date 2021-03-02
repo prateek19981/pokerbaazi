@@ -104,7 +104,8 @@ const Pot: React.FunctionComponent<any> = memo(
             duration.MOVE_CHIPS_POTS_HIDDEN,
             duration.MOVE_CHIPS_POTS_ACTIVE,
             duration.MOVE_CHIPS_POTS_BUMP_START,
-            duration.MOVE_CHIPS_POTS_BUMP],
+            duration.MOVE_CHIPS_POTS_BUMP
+          ],
           outputRange: [0, 1, 1.4, 1],
           extrapolate: 'clamp',
         })
@@ -776,20 +777,24 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           return prev ? add(prev, animatedPot || 0) : animatedPot
         }, 0)
 
-        const offsetY = Animated.subtract(
-          chipHeight + margin,
-          Animated.multiply(notWinMove, section * (chipHeight + margin)),
-        )
-
         const offsetX = Animated.multiply(
           notWinMove,
-          // add(
           totalItemsColumn.interpolate({
             inputRange: [1, 2, 3],
             outputRange: columnGrid.map(positions => positions[indexColumn]),
             extrapolate: 'clamp',
           })
-          // row % maxRowStacks * margin),
+        )
+
+        const offsetY = Animated.add(Animated.subtract(
+          chipHeight + margin,
+          Animated.multiply(notWinMove, section * (chipHeight + margin)),
+        ),
+        i < 7 ? offsetX.interpolate({
+          inputRange: [-chipsWidthWithMargin, -chipsWidthWithMargin / 2, 0, chipsWidthWithMargin / 2, chipsWidthWithMargin],
+          outputRange: [15 * Device.tableScale, 0, 0, 0, 15 * Device.tableScale],
+          extrapolate: 'clamp',
+        }) : 0
         )
 
         return {

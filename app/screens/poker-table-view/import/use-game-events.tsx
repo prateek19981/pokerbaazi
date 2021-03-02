@@ -94,18 +94,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
       // Setting seats with no player to cross or empty icon
 
-      if (gameState.state?.isTourney) {
-        seatsArray.forEach((_, index) => {
-          // In tourneys empty seats will always have empty icon
-          blocks.playerImage.current && blocks.playerImage.current.status(null, index, 'empty')
-        })
-      } else if (gameState.state?.isTourney || params.userSeated) {
-        seatsArray.forEach((_, index) => {
-          if (params.userSeats.findIndex(user => user.seatId === index) < 0) {
-            blocks.playerImage.current && blocks.playerImage.current.status(null, index, 'empty')
-          }
-        })
-      }
+      blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
+      blocks.commonValues.current.setTourney(gameState.state?.isTourney)
 
       if (blocks.moveChips.current) {
         blocks.moveChips.current.currentPots.current = [...params.gamePots]
@@ -174,13 +164,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
       blocks.playerImage.current && blocks.playerImage.current.status(null, params.joinSeat.seatId, 'none')
 
-      if (params.userSeated && !gameState.state?.isTourney) {
-        seatsArray.forEach((_, index) => {
-          if (index !== params.joinSeat.seatId && gameState.state?.userSeats.findIndex(user => user.seatId === index) < 0) {
-            blocks.playerImage.current && blocks.playerImage.current.status(null, index, 'empty')
-          }
-        })
-      }
+      blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
 
     }
 
@@ -198,7 +182,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         const user = gameState.state?.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
         !user && blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, params.status)
       } else if (params.status === 'none' && gameState.state?.userSeated) {
-        blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'empty')
+        blocks.commonValues.current.setCurrentUserSeated(true)
       } else {
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, params.status)
       }
@@ -213,9 +197,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
             blocks.playerImage.current && blocks.playerImage.current.status(time, index, 'none')
           }
         })
-      } else if (gameState.state?.userSeated || gameState.state?.isTourney) {
-        blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, 'empty')
       }
+      blocks.commonValues.current.setCurrentUserSeated(gameState.state?.userSeated)
     }
 
     else if (event === 'table-player-badge-init') {
