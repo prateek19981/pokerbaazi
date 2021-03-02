@@ -553,12 +553,30 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               buttonStyle={styles.Button}
               onPress={() => chipRef.current.updatePotsAmounts(0,
                 {
-                  pots: new Array(7).fill(0).map(() => Math.round(Math.random() * 1000)),
-                  potsRit: new Array(2).fill(0).map(() => Math.round(Math.random() * 1000))
+                  pots: new Array(7).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
+                  potsRit: new Array(2).fill(0).map((_, i) => Math.round((i + 1) * 1000))
                 }
               )}
               containerStyle={styles.ButtonContainer}
             />
+            {/* <View style={{ flexDirection: 'row' }}> */}
+            {/*  { */}
+            {/*    new Array(7).fill(0).map((_, i) => */}
+            {/*      <Button */}
+            {/*        key={`${i + 1}`} */}
+            {/*        title={`${i + 1}`} */}
+            {/*        titleStyle={styles.TableButtonTitle} */}
+            {/*        buttonStyle={styles.Button} */}
+            {/*        onPress={() => chipRef.current.updatePotsAmounts(0, */}
+            {/*          { */}
+            {/*            pots: new Array(i + 1).fill(0).map((_, i) => Math.round((i + 1) * 1000)), */}
+            {/*            potsRit: new Array(i + 1).fill(0).map((_, i) => Math.round((i + 1) * 1000)) */}
+            {/*          } */}
+            {/*        )} */}
+            {/*        containerStyle={styles.ButtonContainer} */}
+            {/*      />) */}
+            {/*  } */}
+            {/* </View> */}
             <Button
               title="bank"
               titleStyle={styles.TableButtonTitle}
