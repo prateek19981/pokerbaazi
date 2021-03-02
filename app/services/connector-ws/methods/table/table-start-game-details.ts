@@ -1,5 +1,68 @@
 import { TableConnector } from '@services'
 
+// @ts-ignore
+function getCardRank(this: TableConnector, rank: string) {
+  if (rank === '11') return 'J'
+  else if (rank === '12') return 'Q'
+  else if (rank === '13') return 'K'
+  else if (rank === '14') return 'A'
+  else { console.warn('Not found rank in StartGameResponse', rank) }
+}
+
+// @ts-ignore
+function getCardSuit(this: TableConnector, suit: string) {
+  if (suit === 'heart') return 'H'
+  else if (suit === 'spade') return 'S'
+  else if (suit === 'club') return 'C'
+  else if (suit === 'diamond') return 'D'
+  else { console.warn('Not found suit in StartGameResponse', suit) }
+}
+
+function getFormattedCards(this: TableConnector, cards: any) {
+  const result = []
+
+  if (cards) {
+    cards.split('~').toString().split(',').forEach(item => {
+
+      item = this.parseString(item)
+
+      if (item === 'card_back') {
+        result.push('CB')
+      } else if (item === '0' || item === '1') {
+      } else {
+        const cardsSplitted = item.split('_')
+        const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
+        const cardRank = this.parseInt(cardsSplitted[1]) > 10 ? getCardRank.call(this, this.parseString(cardsSplitted[1])) : this.parseString(cardsSplitted[1])
+        result.push(cardRank + cardSuit)
+      }
+    })
+  }
+
+  return result
+}
+
+function getUserCaption(this: TableConnector, user: any) {
+  if (this.parseBool(user.isSitOut)) {
+    return 'sitOut'
+  } else if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
+    return 'waitingForBlinds'
+  } else if (this.parseInt(user.status) === 2) {
+    return 'disconnected'
+  } else if (this.parseBool(user.userFold)) {
+    return 'fold'
+  } else if (this.parseString(user.userAction)) {
+    return this.parseString(user.userAction).toLowerCase()
+  } else if (this.parseBool(user.sb)) {
+    return 'sb'
+  } else if (this.parseBool(user.bb)) {
+    return 'bb'
+  } else if (this.parseBool(user.straddle)) {
+    return 'straddle'
+  } else {
+    return 'none'
+  }
+}
+
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: null }
@@ -43,11 +106,11 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
   const result = {
     userSeatId: null,
+    handStrength: null,
+    flopState: 'preFlop',
     userSeated: this.parseBool(source.playerInGame),
     userInGame: this.parseBool(source.playing),
     gameTotalPotAmount: this.parseFloat(source.totalPotAmount),
-    flopState: 'preFlop',
-    handStrength: null,
     gameLevel: this.parseInt(source.level),
     sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
     isAutoSitout: this.parseBool(source.autoBurstSitOut),
@@ -60,69 +123,6 @@ function getGameStateInfo(this: TableConnector, response: any) {
     if (user) {
       result.userSeatId = this.parseInt(user.tableIndex)
     }
-  }
-
-  return result
-}
-
-// @ts-ignore
-function getCardRank(this: TableConnector, rank: string) {
-  if (rank === '11') return 'J'
-  else if (rank === '12') return 'Q'
-  else if (rank === '13') return 'K'
-  else if (rank === '14') return 'A'
-  else { console.warn('Not found rank in StartGameResponse', rank) }
-}
-
-// @ts-ignore
-function getCardSuit(this: TableConnector, suit: string) {
-  if (suit === 'heart') return 'H'
-  else if (suit === 'spade') return 'S'
-  else if (suit === 'club') return 'C'
-  else if (suit === 'diamond') return 'D'
-  else { console.warn('Not found suit in StartGameResponse', suit) }
-}
-
-function getUserCaption(this: TableConnector, user: any) {
-  if (this.parseBool(user.isSitOut)) {
-    return 'sitOut'
-  } else if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
-    return 'waitingForBlinds'
-  } else if (this.parseInt(user.status) === 2) {
-    return 'disconnected'
-  } else if (this.parseBool(user.userFold)) {
-    return 'fold'
-  } else if (this.parseString(user.userAction)) {
-    return this.parseString(user.userAction).toLowerCase()
-  } else if (this.parseBool(user.sb)) {
-    return 'sb'
-  } else if (this.parseBool(user.bb)) {
-    return 'bb'
-  } else if (this.parseBool(user.straddle)) {
-    return 'straddle'
-  } else {
-    return 'none'
-  }
-}
-
-function getFormattedCards(this: TableConnector, cards: any) {
-  const result = []
-
-  if (cards) {
-    cards.split('~').toString().split(',').forEach(item => {
-
-      item = this.parseString(item)
-
-      if (item === 'card_back') {
-        result.push('CB')
-      } else if (item === '0' || item === '1') {
-      } else {
-        const cardsSplitted = item.split('_')
-        const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
-        const cardRank = this.parseInt(cardsSplitted[1]) > 10 ? getCardRank.call(this, this.parseString(cardsSplitted[1])) : this.parseString(cardsSplitted[1])
-        result.push(cardRank + cardSuit)
-      }
-    })
   }
 
   return result
@@ -273,22 +273,51 @@ function getTotalPotInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getBountyInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { seats: [], timestamp: 0 }
+
+  const userInfo = source?.details
+
+  if (this.isTourney && userInfo) {
+    for (const id in userInfo) {
+      const user = userInfo[id]
+      const seatId = this.parseInt(user.tableIndex)
+      if (seatId === -1) continue
+
+      result.seats.push({
+        showBounty: this.parseBool(user.showBountyDetails),
+        bountyAmount: this.parseInt(user.bountyAmount),
+      })
+    }
+  }
+
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 function processStartGame(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
   const gameSplitPots: any = { }
   const showUserCards: any = { }
+  const bountyHide: any = { }
+  const extraTime: any = { }
   const hideState: any = { }
-  const extraTime: any = {}
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
-  const { isFolded, isSitOut } = getUserState.call(this, response)
-
   const postBlinds = getPostBlindInfo.call(this, response)
+  const bountyDetails = getBountyInfo.call(this, response)
+
+  const {
+    isFolded,
+    isSitOut
+  } = getUserState.call(this, response)
 
   const {
     userSeated,
@@ -334,7 +363,9 @@ function processStartGame(this: TableConnector, response: any) {
   hideState.timestamp = null
 
   extraTime.availableExtraTime = availableExtraTime
-  extraTime.timeStamp = response.classObj.timestamp
+  extraTime.timestamp = response.classObj.timestamp
+
+  bountyHide.timestamp = response.classObj.timestamp
 
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
@@ -362,6 +393,13 @@ function processStartGame(this: TableConnector, response: any) {
   // Show extra timer icon
   if (userInGame) {
     this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
+  }
+
+  // Show/hide bounty in tourneys
+  if (this.isTourney) {
+    this.fireAnimationEvent('table-bounty-show', bountyDetails)
+  } else {
+    this.fireAnimationEvent('table-bounty-hide', bountyHide)
   }
 
   // Show/Hide rejoin

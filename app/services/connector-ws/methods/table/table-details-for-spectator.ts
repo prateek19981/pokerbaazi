@@ -81,12 +81,12 @@ function getUserSeatInfo(this: TableConnector, response: any) {
       const cards = getFormattedCards.call(this, userCards)
 
       result.seats.push({
-        seatId,
         userId: this.parseInt(user.userId),
         avatarId: this.parseInt(user.avatarNumber),
         username: this.parseString(user.userName),
         stake: this.parseFloat(user.tempBetBalance),
         level: this.parseString(user.tierLevelName),
+        seatId,
         state,
         cards
       })
@@ -116,11 +116,11 @@ function getGameStateInfo(this: TableConnector, response: any) {
 
   return {
     gameTotalPotAmount: this.parseInt(source.totalPotAmount),
-    flopState: 'preFlop',
     gameOptionAutoReBuyChecked: this.parseBool(source.autoRebuyChecked),
     gameOptionAutoDoubleReBuyChecked: this.parseBool(source.autoDoubleRebuyChecked),
     gameOptionAutoAddOnChecked: this.parseBool(source.autoAddonChecked),
     gameLevel: this.parseInt(source.level),
+    flopState: 'preFlop',
     userInGame,
     userSeatId
   }
@@ -222,19 +222,49 @@ function getTotalPotInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getBountyInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { seats: [], timestamp: 0 }
+
+  const userInfo = source?.details
+
+  if (userInfo) {
+    for (const id in userInfo) {
+      const user = userInfo[id]
+      const seatId = this.parseInt(user.tableIndex)
+      if (seatId === -1) continue
+
+      result.seats.push({
+        showBounty: this.parseBool(user.showBountyDetails),
+        bountyAmount: this.parseInt(user.bountyAmount),
+      })
+    }
+  }
+
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 function processSpectatorDetails(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
   const gameSplitPots: any = { }
   const showUserCards: any = { }
   const hideUserCards: any = { }
+  const bountyHide: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const dealCards = getDealCardsInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
-  const { isFolded, isSitOut } = getUserState.call(this, response)
+  const bountyDetails = getBountyInfo.call(this, response)
+
+  const {
+    isFolded,
+    isSitOut
+  } = getUserState.call(this, response)
 
   const {
     userInGame,
@@ -269,6 +299,8 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   showUserCards.timestamp = null
   hideUserCards.timestamp = null
 
+  bountyHide.timestamp = response.classObj.timestamp
+
   // Data events
   this.fireDataEvent('table-spectator-state-update', gameState)
   this.fireDataEvent('table-bet-chips', betChips)
@@ -282,6 +314,13 @@ function processSpectatorDetails(this: TableConnector, response: any) {
 
   if (this.isTourney && gameSplitPots?.gamePots[0]) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
+  }
+
+  // Show/hide bounty in tourneys
+  if (this.isTourney) {
+    this.fireAnimationEvent('table-bounty-show', bountyDetails)
+  } else {
+    this.fireAnimationEvent('table-bounty-hide', bountyHide)
   }
 
   this.fireAnimationEvent('table-player-image-init', userSeats)
