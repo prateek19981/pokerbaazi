@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, InteractionManager, TouchableOpacity, View, Text, Alert } from 'react-native'
 import Svg, { Circle, Ellipse } from 'react-native-svg'
 import { DrawerActions, TabActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
@@ -81,7 +81,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         },
       ]
 
-      const switchTo = (preset) => {
+      const switchTo = useRef((preset) => {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).then()
         trackCustomEvent(authDetails, screenNavigationEventName, { "screen_name": preset }).then(() => {})
         InteractionManager.runAfterInteractions(() => {
@@ -102,7 +102,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
               break
           }
         })
-      }
+      }).current
+
       const totalPlayersStats = {
         'cash-games': { count: authDetails.totalPlayers, label: 'Now Playing' },
         'tournaments': { count: authDetails.totalTournaments, label: 'Tournaments Running' },
@@ -113,14 +114,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         <Animated.View style={{ transform }}>
           <MainCard
             preset={item}
-            totalPlayersStats={totalPlayersStats}
+            totalPlayersStats={totalPlayersStats[item]}
             onViewTapped={switchTo}
-            // onViewTapped={() => {}}
             onSeatTapped={() => {}}
             showEyeButton={true}
             showImage={showImage}
             showStats={showStats}
-            // actionMethod={props.toggleToolTip()}
             toolTip={props.toolTip}
           />
         </Animated.View>
