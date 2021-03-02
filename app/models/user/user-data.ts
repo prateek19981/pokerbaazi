@@ -47,7 +47,11 @@ export const UserStoreData = {
     docUpdatedDate: '',
   },
   supportedDocuments: [],
-  kycRemainingStep: 0,
+  kycRemainingSteps: {
+    kycRemainingStep: 0,
+    status: '',
+    message: ''
+  },
 }
 
 export const PokerInsuranceData = {

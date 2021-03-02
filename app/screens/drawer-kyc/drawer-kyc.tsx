@@ -66,7 +66,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
   // Pull in navigation via hook
   const navigation = useNavigation()
 
-  const { getKycUrl, getKycRemainingSteps, kycRemainingStep, kycStatus, kycUrl, resetUrl } = rootStore.UserStore
+  const { getKycUrl, getKycRemainingSteps, kycRemainingSteps, kycStatus, kycUrl, resetUrl } = rootStore.UserStore
 
   const [isInitiatingKyc, SetIsInitiatingKyc] = useState(false)
   const [isLoadingKycDetails, setIsLoadingKycDetails] = useState(true)
@@ -145,7 +145,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
     if (kycStatus) {
       const copyList = [...kycStatusList]
       let updatedList
-      switch (kycRemainingStep) {
+      switch (kycRemainingSteps.kycRemainingStep) {
         case 2:
           updatedList = iconStatusHandler({ copyList, icon1: 2, icon2: 0, icon3: 1, subTextColorIcon1: true, subTextColorIcon2: false, subTextColorIcon3: false })
           break
@@ -160,10 +160,10 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
       }
       setKycStatusList(updatedList)
     }
-  }, [kycRemainingStep])
+  }, [kycRemainingSteps.kycRemainingStep])
 
   const onNavigationHandler = async () => {
-    if (kycRemainingStep) {
+    if (kycRemainingSteps.kycRemainingStep) {
       SetIsInitiatingKyc(true)
       await getKycUrl(ScreenID)
       SetIsInitiatingKyc(false)
@@ -192,11 +192,11 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         </View>
         <View style={styles.ChangeButtonContainer}>
           <Button
-            title= {kycRemainingStep ? "START YOUR KYC NOW" : 'VIEW YOUR KYC DETAILS'}
+            title= {kycRemainingSteps.kycRemainingStep ? "START YOUR KYC NOW" : 'VIEW YOUR KYC DETAILS'}
             type="solid"
             raised={true}
             disabled={isInitiatingKyc}
-            buttonStyle={[styles.ChangeButton, { backgroundColor: kycRemainingStep ? colors.palette.green22 : colors.palette.blue04 }]}
+            buttonStyle={[styles.ChangeButton, { backgroundColor: kycRemainingSteps.kycRemainingStep ? colors.palette.green22 : colors.palette.blue04 }]}
             titleStyle={styles.ChangeButtonText}
             onPress={onNavigationHandler}
             containerStyle={styles.ButtonRadius}

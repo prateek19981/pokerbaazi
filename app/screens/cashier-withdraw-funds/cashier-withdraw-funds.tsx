@@ -63,7 +63,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     isOtpRequesting
   } = rootStore.WithDrawStore
   const {
-    kycRemainingStep,
+    kycRemainingSteps,
     personalInformation,
     getProfileDetails,
     account,
@@ -300,7 +300,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                   <View style={styles.TotalCashTextContainer}>
                     <Text style={styles.TotalCashText}>KYC Status</Text>
                   </View>
-                  <Text style={[styles.TotalCashBalanceText, styles.KYCTextColor]}>{!kycRemainingStep ? 'Approved' : 'Pending'}</Text>
+                  <Text style={[styles.TotalCashBalanceText, styles.KYCTextColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</Text>
                 </View>
               </CardView>
               {withdrawalCardView()}

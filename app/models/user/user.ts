@@ -75,7 +75,11 @@ const UserStore = types
       message: ''
     },
     kycStatus: true,
-    kycRemainingStep: 0,
+    kycRemainingSteps: {
+      kycRemainingStep: 0,
+      status: '',
+      message: ''
+    },
     supportedDocuments: [],
     isLoadingProfileDetails: true,
     isLoadingKYCDetails: false,
@@ -143,7 +147,7 @@ const UserStore = types
         const data = yield Api.getKycStatus()
         self.isLoadingKYCDetails = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
-        self.kycRemainingStep = data.msg
+        self.kycRemainingSteps = data.msg
       } catch (error) {
         self.isLoadingKYCDetails = false
         self.kycStatus = false

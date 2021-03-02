@@ -27,6 +27,8 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     defaultValue,
     isAnimationRequired = true,
     allowSpacedValue = false,
+    onFocus,
+    onBlur,
     ...rest
   } = props
   const isValue = !!trim(value)
@@ -80,9 +82,11 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   }, [animatedValue, defaultValue, setValue])
   const handleFocus = () => {
     onChangeFocus(true)
+    onFocus && onFocus()
   }
   const handleBlur = () => {
     onChangeFocus(false)
+    onBlur && onBlur()
   }
   const transformPlaceholderContainer = [
     {

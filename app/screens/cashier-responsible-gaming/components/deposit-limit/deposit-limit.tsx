@@ -124,7 +124,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     isDecreaseLimitMode,
     resetEditStore
   } = rootStore.ResponsibleGamingStore.depositLimitStore
-  const { getKycRemainingSteps, kycRemainingStep } = rootStore.UserStore
+  const { getKycRemainingSteps, kycRemainingSteps } = rootStore.UserStore
 
   useToaster(ScreenID, rootStore.ResponsibleGamingStore.depositLimitStore)
   const [fomData, setFormData] = useState<DepositLimit>(editStore)
@@ -180,7 +180,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   }
 
   const onNavigation = () => {
-    if (kycRemainingStep === 4) {
+    if (kycRemainingSteps.kycRemainingStep === 4) {
       navigation.navigate('CashierVerifyAccount')
     } else {
       navigation.navigate('DrawerKyc')
@@ -216,7 +216,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
 
   const onIncreaseLimit = () => {
     resetEditStore()
-    if (!kycRemainingStep) {
+    if (!kycRemainingSteps.kycRemainingStep) {
       openIncreasedModal()
     } else {
       showKycPendingModal()
@@ -329,7 +329,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.FullFlex}>
             <View style={styles.Container}>
               <View style={styles.UpperInnerContainer}>
-                <TouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingStep && styles.GreyedOutBox]}>
+                <TouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingSteps.kycRemainingStep && styles.GreyedOutBox]}>
                   <Icon name={'arrow-up'} color={colors.palette.green22} />
                   <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Request Limit Increase</Text>
                 </TouchableOpacity>
