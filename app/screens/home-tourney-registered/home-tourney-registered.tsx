@@ -115,7 +115,7 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
   const renderEmptyListComponent = () => {
     return (
       <View style={styles.EmptyListComponent}>
-        <Text>No tournaments match your filter criteria.</Text>
+        <Text>No tournament matches your filter criteria.</Text>
       </View>
     )
   }
