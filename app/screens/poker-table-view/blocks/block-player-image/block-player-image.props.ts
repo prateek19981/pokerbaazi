@@ -1,5 +1,6 @@
 import React, { Ref } from 'react'
 import { PlayerPoints } from '../../import/use-game-points'
+import { BlocksCommonValues } from '../../import/use-game-blocks'
 
 export interface UserInfo {
     seatId: number
@@ -24,6 +25,7 @@ export interface BlockPlayerImageProps {
     ref: Ref<BlockPlayerImageRef>
     points: PlayerPoints
     duration: Duration
+    blocksCommonValues: BlocksCommonValues,
     onPress?: (seatId: number) => void
     onInitAnimationStart?: () => void
     onInitAnimationEnd?: () => void

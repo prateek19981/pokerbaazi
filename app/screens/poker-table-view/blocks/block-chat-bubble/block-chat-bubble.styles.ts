@@ -7,13 +7,13 @@ const isIOS = Device.isIOS
 
 export const styles = StyleSheet.create({
   Container: {
-    position: 'absolute',
     zIndex: 100,
     top: Device.tableHeight / 2 - (80 * Device.tableScale),
     left: Device.tableWidth / 2 - 10 * Device.tableScale,
     height: 46 * tableScale,
     width: 100 * tableScale,
     justifyContent: 'flex-end',
+    display: 'none',
   } as ViewStyle,
 
   MessageTextContainer: {

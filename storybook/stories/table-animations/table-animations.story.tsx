@@ -71,6 +71,12 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const dealCardsRef = useRef(null)
   const chatBubbleRef = useRef(null)
 
+  const blocksCommonValues = useRef({
+    isTourney: new Animated.Value(0),
+    opacity: new Animated.Value(0),
+    currentUserSeated: new Animated.Value(0),
+  }).current
+
   const self = useRef({
     status: 'none',
     turn: 'none',
@@ -95,7 +101,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
       setTimeout(() => {
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
-        userInit(0)
+        // userInit(0)
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
         chipsBet(0)
 
@@ -163,6 +169,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const userInit = (time) => {
     playerImageRef.current && playerImageRef.current.init(time, users)
     playerBadgeRef.current && playerBadgeRef.current.init(time, users)
+  }
+
+  const userReset = (time) => {
+    users.forEach((_, i) => {
+      playerBadgeRef.current && playerBadgeRef.current.hide(time, seatIds[i])
+      playerImageRef.current && playerImageRef.current.hide(time, seatIds[i])
+    })
   }
 
   const onChangeStatus = (time) => {
@@ -250,6 +263,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           points={points}
           onPress={(user) => console.log(user)}
           duration={DURATION_BLOCKS}
+          blocksCommonValues={blocksCommonValues}
         />
         <BlockPlayerBadge
           ref={playerBadgeRef}
@@ -928,6 +942,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               buttonStyle={styles.Button}
               containerStyle={styles.ButtonContainer}
             />
+            <Button
+              title="Reset"
+              onPress={() => userReset(0)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
           </UseCase>
           <UseCase text={'Should play dealer animation'}>
             <View style={styles.Column}>
@@ -975,6 +996,40 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                   />
                 )
               }
+            </View>
+          </UseCase>
+          <UseCase text="Should update common values">
+            <View style={styles.Column}>
+              <Button
+                title={'Join seat'}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.SpinButton}
+                onPress={() => blocksCommonValues.currentUserSeated.setValue(1)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title={'Leave seat'}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.SpinButton}
+                onPress={() => blocksCommonValues.currentUserSeated.setValue(0)}
+                containerStyle={styles.ButtonContainer}
+              />
+            </View>
+            <View style={styles.Column}>
+              <Button
+                title={'Set Tourney'}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.SpinButton}
+                onPress={() => blocksCommonValues.isTourney.setValue(1)}
+                containerStyle={styles.ButtonContainer}
+              />
+              <Button
+                title={'Set Not Tourey'}
+                titleStyle={styles.TableButtonTitle}
+                buttonStyle={styles.SpinButton}
+                onPress={() => blocksCommonValues.isTourney.setValue(0)}
+                containerStyle={styles.ButtonContainer}
+              />
             </View>
           </UseCase>
         </ScrollView>
