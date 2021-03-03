@@ -33,17 +33,6 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
           setVisible(false)
           setChecked(false)
         }
-        // Animated.timing(opacity, {
-        //   toValue: show ? 1 : 0,
-        //   duration: 50,
-        //   easing: Easing.inOut(Easing.ease),
-        //   useNativeDriver: true,
-        // }).start(() => {
-        //   if (!show) {
-        //     setVisible(false)
-        //     setChecked(false)
-        //   }
-        // })
       },
       [],
     )
@@ -77,7 +66,6 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
 
     return (
       <View ref={containerRef} style={styles.Container}>
-        {/* <Animated.View ref={containerRef} style={[styles.ButtonContainer, { opacity: 1 }]}> */}
         <CheckButtonGlow
           containerStyle={styles.Button}
           isChecked={isChecked}
@@ -85,7 +73,6 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
           onPress={onJoinWaitListPress}
         />
         <TextInput ref={waitingListMsgRef} editable={false} style={styles.WaitingListText} underlineColorAndroid={null}/>
-        {/* </Animated.View> */}
       </View>
     )
   }),

@@ -21,12 +21,12 @@ enum MESSAGE_ID {
 }
 
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
-  const { state, table, tableIndex } = props
+  const { state, table } = props
 
   const store = useStores()
   const navigation = useNavigation()
   const [buttons, setButtons] = useState([])
-  const gameState = useGameState(tableIndex)
+  const gameState = useGameState(table?.roomId)
 
   const commmonModalRef = useRef(null)
   const headerInputRef = useRef<TextInput>(null)

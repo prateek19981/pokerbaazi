@@ -16,9 +16,9 @@ const ADVANCE_OPTIONS = {
 }
 
 export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(forwardRef((props, ref) => {
-  const { table, onCloseModal, tableIndex } = props
+  const { table, onCloseModal } = props
   const store = useStores()
-  const gameState = useGameState(tableIndex)
+  const gameState = useGameState(table?.roomId)
   const opacity = useRef(new Animated.Value(0)).current
   const containerRef = useRef(null)
   const advanceOptions = useRef(ADVANCE_OPTIONS).current

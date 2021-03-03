@@ -11,9 +11,9 @@ import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
-    const { table, onRaisePress, tableIndex } = props
+    const { table, onRaisePress } = props
     const store = useStores()
-    const gameState = useGameState(tableIndex)
+    const gameState = useGameState(table?.roomId)
     const opacity = useRef(new Animated.Value(0)).current
     const [actionData, setActionData] = useState<any>(null)
     const actionsContainerRef = useRef<View>(null)
@@ -22,6 +22,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const setData = useRef(userActions => setActionData(userActions)).current
 
     const hide = useRef(() => {
+      commonModalRef.current.hide()
       Animated.timing(opacity, {
         toValue: 0,
         duration: 0,

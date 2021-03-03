@@ -237,20 +237,20 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
 
   const isVisible = store.PokerTables.showHandHistory.isVisible
 
-  const [data, setData] = useState({ loaded: false, handHistory: [], tableIndex: null })
-
-  const gameState = useGameState(data.tableIndex)
-  const { gameSmallBlind, gameBigBlind, gameId } = gameState.state || { }
+  const [data, setData] = useState({ loaded: false, handHistory: [], gameSmallBlind: 0, gameBigBlind: 0, gameId: 0, roomId: null })
 
   const getGameHandHistory = useRef(async () => {
     const table = store.PokerTables.activeTable
-    const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
+    const gameState = useGameState(table.roomId)
+
+    const { gameSmallBlind, gameBigBlind, gameId } = gameState.state
     const handHistory = await table.c.getGameHandHistory()
-    setData({ loaded: true, handHistory, tableIndex })
+
+    setData({ loaded: true, handHistory, gameSmallBlind, gameBigBlind, gameId, roomId: table.roomId })
   }).current
 
   const onHide = () => {
-    setData({ loaded: false, handHistory: [], tableIndex: null })
+    setData({ loaded: false, handHistory: [], gameSmallBlind: 0, gameBigBlind: 0, gameId: 0, roomId: null })
   }
 
   // console.log('PokerModalHandHistoryComponent Render')
@@ -268,10 +268,10 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
   return (
     <PokerModalHandHistoryComponent
       ref={handHistoryRef}
-      smallBlind={gameSmallBlind}
-      bigBlind={gameBigBlind}
+      smallBlind={data.gameSmallBlind}
+      bigBlind={data.gameBigBlind}
       handHistory={data.handHistory}
-      gameId={gameId}
+      gameId={data.gameId}
       getGameHandHistory={getGameHandHistory}
       renderContent={data.loaded}
       onHide={onHide}

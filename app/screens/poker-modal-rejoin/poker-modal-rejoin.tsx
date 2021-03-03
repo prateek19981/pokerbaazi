@@ -9,14 +9,14 @@ import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = memo(
   forwardRef((props, ref) => {
-    const { table, tableIndex } = props
+    const { table } = props
     const store = useStores()
 
     const [isAutoSitout, setAutoSitOut] = useState(false)
     const opacity = useRef(new Animated.Value(0)).current
     const containerRef = useRef(null)
 
-    const gameState = useGameState(tableIndex)
+    const gameState = useGameState(table.roomId)
 
     const setVisible = useRef((visible: boolean) => {
       if (containerRef.current) {

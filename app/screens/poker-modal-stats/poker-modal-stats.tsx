@@ -238,27 +238,27 @@ export const PokerModalStats: Component<PokerModalStatsProps> = observer((props)
 
   const isVisible = store.PokerTables.showGameStats.isVisible
 
-  const [data, setData] = useState({ loaded: false, userProfitLossList: [], gameStats: {}, tableIndex: null })
+  const [data, setData] = useState({ loaded: false, userProfitLossList: [], gameStats: { }, gameAntiBankingTime: 0, userSeated: false, roomId: null })
 
-  const gameState = useGameState(data.tableIndex)
-
-  const { userSeated, gameAntiBankingTime } = gameState.state || { }
   const gameStatsModalRef = useRef(null)
 
-  const getData = async () => {
+  const getData = useRef(async () => {
     const table = store.PokerTables.activeTable
-    const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
+    const gameState = useGameState(table.roomId)
+    const { userSeated, gameAntiBankingTime } = gameState.state
+
     const userProfitLossList = await table.c.getProfitLossDetails()
+
     let gameStatsData = { gameStats: { } }
     if (userSeated) {
       gameStatsData = await table.c.getUserStatistics()
     }
 
-    setData({ loaded: true, userProfitLossList, gameStats: gameStatsData?.gameStats ?? { }, tableIndex })
-  }
+    setData({ loaded: true, userProfitLossList, gameStats: gameStatsData?.gameStats ?? { }, gameAntiBankingTime, userSeated, roomId: table.roomId })
+  }).current
 
   const onHide = () => {
-    setData({ loaded: false, userProfitLossList: [], gameStats: { }, tableIndex: null })
+    setData({ loaded: false, userProfitLossList: [], gameStats: { }, gameAntiBankingTime: 0, userSeated: false, roomId: null })
   }
 
   useEffect(() => {
@@ -279,8 +279,8 @@ export const PokerModalStats: Component<PokerModalStatsProps> = observer((props)
       username={store.AuthDetails.userNickname}
       userStats={data.gameStats}
       profitLossData={data.userProfitLossList}
-      isSeated={userSeated}
-      time={gameAntiBankingTime}
+      isSeated={data.userSeated}
+      time={data.gameAntiBankingTime}
       renderContent={data.loaded}
       onHide={onHide}
       getData={getData}

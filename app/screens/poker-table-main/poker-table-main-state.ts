@@ -96,55 +96,56 @@ const state: PokerTableState = {
 
 }
 
-const gameState: PokerTableState[] = []
+const gameState: PokerTableState | { } = { }
 
-function setState (tableIndex: number, params: any) {
+function setState (roomId: number, params: any) {
 
   if (params) {
     Object.keys(params).forEach(key => {
 
-      if (gameState[tableIndex]) {
-        if (key in gameState[tableIndex]) {
-          gameState[tableIndex][key] = params[key]
+      if (gameState[roomId]) {
+        if (key in gameState[roomId]) {
+          gameState[roomId][key] = params[key]
         } else {
           // console.warn('Field not in the game state', key)
         }
       } else {
-        // console.warn(`Game state at ${tableIndex} is undefined`)
+        // console.warn(`Game state at ${roomId} is undefined`)
       }
 
     })
   }
 }
 
-function initializeState (tableIndex: number) {
-  gameState[tableIndex] = _.cloneDeep(state)
+function initializeState (roomId: number) {
+  gameState[roomId] = _.cloneDeep(state)
 }
 
-function resetGameState (tableIndex: number) {
-  gameState.splice(tableIndex, 1)
+function resetGameState (roomId: number) {
+  delete gameState[roomId]
+  console.log(Date.now(), 'PokerTableView - Removing game state for roomId: ', roomId)
 }
 
-export function useGameState (tableIndex?: number) {
+export function useGameState (roomId?: number) {
 
-  function updateGameState(tableIndex: number, event: string, params: any) {
+  function updateGameState(roomId: number, event: string, params: any) {
     // console.log('Event: ', event, JSON.stringify(params))
 
-    setState(tableIndex, params)
+    setState(roomId, params)
 
     if (event === 'table-bet-chips') {
       if (params.betChipsInfo) {
         const user = params.betChipsInfo.find(
           user =>
-            user.seatId === gameState[tableIndex].userSeatId
+            user.seatId === gameState[roomId].userSeatId
         )
 
-        if (user) { gameState[tableIndex].currentBetAmount = user.amount }
+        if (user) { gameState[roomId].currentBetAmount = user.amount }
 
         params.betChipsInfo.forEach(user => {
-          const userIndex = gameState[tableIndex].userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
+          const userIndex = gameState[roomId].userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
           if (userIndex >= 0) {
-            gameState[tableIndex].userSeats[userIndex].stake = user.balance
+            gameState[roomId].userSeats[userIndex].stake = user.balance
           }
         })
 
@@ -152,37 +153,38 @@ export function useGameState (tableIndex?: number) {
     }
 
     else if (event === 'table-join-seat') {
-      gameState[tableIndex].userSeats.push(params.joinSeat)
+      gameState[roomId].userSeats.push(params.joinSeat)
     }
 
     else if (event === 'table-free-seat') {
-      const userPosition = gameState[tableIndex].userSeats.findIndex(user => user.seatId === params.seatId)
-      userPosition >= 0 && gameState[tableIndex].userSeats.splice(userPosition, 1)
+      const userPosition = gameState[roomId].userSeats.findIndex(user => user.seatId === params.seatId)
+      userPosition >= 0 && gameState[roomId].userSeats.splice(userPosition, 1)
     }
 
     else if (event === 'table-reset') {
-      const userSeatIndex = gameState[tableIndex].userInGame ? gameState[tableIndex].userSeats.findIndex(
+      const userSeatIndex = gameState[roomId].userInGame ? gameState[roomId].userSeats.findIndex(
         user =>
-          user.seatId === gameState[tableIndex].userSeatId
+          user.seatId === gameState[roomId].userSeatId
       ) : -1
 
       if (userSeatIndex >= 0) {
-        gameState[tableIndex].userSeats[userSeatIndex].cards = []
+        gameState[roomId].userSeats[userSeatIndex].cards = []
       }
     }
     else if (event === 'table-update-tourney-blinds') {
-      gameState[tableIndex].gameSmallBlind = params.smallBlind
-      gameState[tableIndex].gameBigBlind = params.bigBlind
+      gameState[roomId].gameSmallBlind = params.smallBlind
+      gameState[roomId].gameBigBlind = params.bigBlind
     }
 
   }
 
-  if (!gameState[tableIndex]) {
-    initializeState(tableIndex)
+  if (roomId && !gameState[roomId]) {
+    console.log(Date.now(), 'PokerTableView - Initializing game state with roomId: ', roomId)
+    initializeState(roomId)
   }
 
   return {
-    state: gameState[tableIndex],
+    state: gameState[roomId],
     updateGameState,
     setState,
     resetGameState

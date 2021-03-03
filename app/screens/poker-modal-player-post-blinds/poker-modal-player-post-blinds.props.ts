@@ -6,5 +6,4 @@ export interface PokerModalPlayerPostBlindsProps {
   table: PokerTableView
   onCloseModal?: () => void
   onStateChange?: (state: boolean) => void
-  tableIndex: number
 }

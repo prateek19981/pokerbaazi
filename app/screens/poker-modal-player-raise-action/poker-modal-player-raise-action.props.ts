@@ -5,5 +5,4 @@ export interface PokerModalPlayerRaiseActionProps {
   ref?: Ref<{ show: any, hide: any, setData: any }>
   table: PokerTableView
   onCloseModal: () => void
-  tableIndex: number
 }

@@ -7,7 +7,7 @@ import { CheckButtonGlow } from '@components'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlayerPostBlindsProps> = memo(forwardRef((props, ref) => {
-  const { table, tableIndex, onCloseModal } = props
+  const { table, onCloseModal } = props
 
   const store = useStores()
   const containerRef = useRef(null)
@@ -15,7 +15,7 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   const opacity = useRef(new Animated.Value(0)).current
   const [isChecked, setChecked] = useState(false)
 
-  const gameState = useGameState(tableIndex)
+  const gameState = useGameState(table.roomId)
 
   const start = useCallback(
     (show: boolean) => {
@@ -52,7 +52,6 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   const onPostBlindPress = useCallback(async () => {
     await table.c.setWaitForBigBlindState(!isChecked, gameState.state?.userSeatId)
     setChecked(!isChecked)
-    // setState(index, { gamePostBlind: !isChecked })
   }, [isChecked, gameState.state])
 
   return (
@@ -62,7 +61,8 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
           containerStyle={styles.Button}
           isChecked={isChecked}
           title={'Post Blinds'}
-          onPress={onPostBlindPress} />
+          onPress={onPostBlindPress}
+        />
       </Animated.View>
     </View>
   )

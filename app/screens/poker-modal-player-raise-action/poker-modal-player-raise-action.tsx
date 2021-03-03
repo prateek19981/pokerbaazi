@@ -12,7 +12,7 @@ import { config } from '@config'
 
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
-    const { table, tableIndex, onCloseModal } = props
+    const { table, onCloseModal } = props
     const store = useStores()
     const getStatusText = () => {
       switch (table.gameType) {
@@ -24,7 +24,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           return 'All in'
       }
     }
-    const gameState = useGameState(tableIndex)
+    const gameState = useGameState(table?.roomId)
     const [raiseValue, setRaiseValue] = useState(0)
     const [callAmount, setCallAmount] = useState(0)
     const values = useRef({

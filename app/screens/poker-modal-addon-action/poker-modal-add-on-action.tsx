@@ -6,13 +6,12 @@ import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 interface PokerModalAddOnActionProps {
   table: PokerTableView
-  tableIndex: number
 }
 
 export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActionProps, ref) => {
-  const { table, tableIndex } = props
+  const { table } = props
 
-  const gameState = useGameState(tableIndex)
+  const gameState = useGameState(table?.roomId)
 
   const addOnButtonRef = useRef<TouchableOpacity>(null)
 

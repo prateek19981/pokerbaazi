@@ -72,13 +72,12 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   const { getMyCareerStats, isStatsLoading, cashPercentage, tournamentPercentage, noStatisticFound } = store.MyCareerStore
   const table = store.PokerTables.activeTable
 
-  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
-  const gameState = useGameState(tableIndex)
+  const gameState = useGameState(table?.roomId)
 
   const { seatId, isVisible } = store.PokerTables.showOpponentModal
   const { userSeatId, userSeats } = gameState.state || { userSeatId: -1, userSeats: [] }
   const userInfo = userSeats.find(user => user.seatId === seatId)
-  const { level, avatarId, username, userId, city, stateName, device } = userInfo || {}
+  const { level, avatarId, username, userId, city, stateName, device } = userInfo || { }
   const isOpponent = seatId !== userSeatId
 
   const playerInfoModalRef = useRef(null)
@@ -147,7 +146,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
         currentUserName.current,
         playerNote.current,
         color, seatId)
-      gameState.setState(tableIndex, { userNotes: [...data.userNotes] })
+      gameState.setState(table.roomId, { userNotes: [...data.userNotes] })
     }
 
     initialPlayerNote.current = playerNote.current
@@ -167,7 +166,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     } else {
       setPlayerNote('')
     }
-  }, [username, gameState.state.userNotes])
+  }, [username, gameState?.state?.userNotes])
 
   const emojiHandler = useCallback(async (emojiId) => {
     // Not able to access table.c inside for some reason, it shows table.c is undefined/null

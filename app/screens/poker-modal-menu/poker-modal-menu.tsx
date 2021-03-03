@@ -25,9 +25,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const authDetails = store.AuthDetails
   const table = store.PokerTables
   const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
+
   const [itemsList, setActiveItems] = useState([])
-  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table.activeTable)
-  const gameState = useGameState(tableIndex)
+  const gameState = useGameState(table?.activeTable?.roomId)
+
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const straddleImageRef = useRef<CustomImageRef>(null)
   const ritImageRef = useRef<CustomImageRef>(null)
@@ -39,16 +40,16 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const setAutoReBuy = async (value: number, isDoubleReBuy: boolean) => {
     if (isDoubleReBuy) {
-      gameState.setState(tableIndex, { gameOptionAutoDoubleReBuyChecked: !gameState.state?.gameOptionAutoDoubleReBuyChecked })
+      gameState.setState(table.activeTable.roomId, { gameOptionAutoDoubleReBuyChecked: !gameState.state?.gameOptionAutoDoubleReBuyChecked })
     } else {
-      gameState.setState(tableIndex, { gameOptionAutoReBuyChecked: !gameState.state?.gameOptionAutoReBuyChecked })
+      gameState.setState(table.activeTable.roomId, { gameOptionAutoReBuyChecked: !gameState.state?.gameOptionAutoReBuyChecked })
     }
 
     await table.activeTable.c.setAutoRebuy(value, isDoubleReBuy)
   }
 
   const setAutoAddOn = async (value: number) => {
-    gameState.setState(tableIndex, { gameOptionAutoAddOnChecked: !gameState.state?.gameOptionAutoAddOnChecked })
+    gameState.setState(table.activeTable.roomId, { gameOptionAutoAddOnChecked: !gameState.state?.gameOptionAutoAddOnChecked })
     await table.activeTable.c.setAutoAddOn(value)
   }
 
@@ -180,14 +181,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const toggleRit = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
-    gameState.setState(tableIndex, { gameOptionRitChecked: !gameState.state?.gameOptionRitChecked })
+    gameState.setState(table.activeTable.roomId, { gameOptionRitChecked: !gameState.state?.gameOptionRitChecked })
     await table.activeTable.c.setRit(gameState.state?.gameOptionRitChecked)
     ritImageRef.current.setNativeProps({ style: gameState.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
   }
 
   const toggleStraddle = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
-    gameState.setState(tableIndex, { gameOptionStraddleChecked: !gameState.state?.gameOptionStraddleChecked })
+    gameState.setState(table.activeTable.roomId, { gameOptionStraddleChecked: !gameState.state?.gameOptionStraddleChecked })
     await table.activeTable.c.setStraddle(gameState.state?.gameOptionStraddleChecked)
     straddleImageRef.current.setNativeProps({ style: gameState.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
 

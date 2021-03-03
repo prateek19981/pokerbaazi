@@ -9,12 +9,12 @@ import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
 import { config } from '@config'
 
-export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, tableIndex: number) => {
+export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals) => {
 
   const timerRef = useRef(null) // Maybe use NodeJS.Timeout as it's type, confirm if it is okay for desktop version
   const store = useStores()
 
-  const gameState = useGameState(tableIndex)
+  const gameState = useGameState(table?.roomId)
 
   const play = useCallback(async (sound: string) => {
     try {
@@ -557,7 +557,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
     }
 
-  }, [table.isReady, tableIndex])
+  }, [table.isReady])
 
   const stopEvents = useRef(() => {
     clearTimeout(timerRef.current)

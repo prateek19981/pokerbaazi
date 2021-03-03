@@ -67,8 +67,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleOpenStat = useCallback(() => {
-    const activeTableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === store.PokerTables.activeTable)
-    const gameState = useGameState(activeTableIndex)
+    const gameState = useGameState(store.PokerTables.activeTable?.roomId)
 
     if (gameState.state.isTourney) {
       store.PokerTables.setShowMiniTourneyLobby({ isVisible: true })
