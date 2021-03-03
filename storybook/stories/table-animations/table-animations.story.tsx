@@ -101,7 +101,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
       setTimeout(() => {
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
-        // userInit(0)
+        userInit(0)
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
         chipsBet(0)
 
@@ -141,10 +141,8 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const spinnerAbort = () => {
     spinnerRef.current && spinnerRef.current.hide()
   }
-  const spinner = (time) => {
+  const spinner = (time, userPositionId = Math.round(Math.random() * 7)) => {
     // spinnerAbort()
-    const userPositionId = Math.round(Math.random() * 7)
-    // const userPositionId = 1
     const seconds = 12
     spinnerRef.current && spinnerRef.current.show(time, userPositionId, seconds)
   }
@@ -784,6 +782,20 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             />
           </UseCase>
           <UseCase text={'Should play spinner animation'}>
+            <View style={styles.Column}>
+              {
+                new Array(numberOfSeats).fill(0).map((v, i) =>
+                  <Button
+                    key={`spin-${i}`}
+                    title={`${i}`}
+                    titleStyle={styles.TableButtonTitle}
+                    buttonStyle={styles.SpinButton}
+                    onPress={() => spinner(0, i)}
+                    containerStyle={styles.ButtonContainer}
+                  />
+                )
+              }
+            </View>
             <View style={styles.Column}>
               <Button
                 title="Timing"

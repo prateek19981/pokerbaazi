@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useMemo } from 'react'
+import React, { useCallback, useRef, useMemo, useEffect } from 'react'
 import { Animated } from 'react-native'
 import { useStores } from '@models'
 import {
@@ -40,6 +40,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     isTourney: new Animated.Value(0),
     opacity: new Animated.Value(0),
     currentUserSeated: new Animated.Value(0),
+    usersSeated: new Array(8).fill(0)
   }).current
 
   const blocksRef = useRef(null)
