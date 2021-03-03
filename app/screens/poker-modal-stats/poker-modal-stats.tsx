@@ -1,7 +1,7 @@
 import React, {
   forwardRef,
   FunctionComponent as Component,
-  memo,
+  memo, MutableRefObject,
   useEffect,
   useImperativeHandle,
   useRef,
@@ -26,8 +26,10 @@ interface PokerModalStatsComponentProps{
   userStats: any
   profitLossData: any
   time: number
-  getData: () => Promise<void>
   onHide: () => void
+  setModalOpen: () => void
+  loaderContainerRef: MutableRefObject<View>
+  loaderRef: MutableRefObject<ActivityIndicator>
 }
 
 const stats = images['image_stats']
@@ -49,8 +51,10 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     isSeated,
     time,
     onHide,
-    getData,
-    renderContent
+    renderContent,
+    loaderContainerRef,
+    loaderRef,
+    setModalOpen
   } = props
 
   const {
@@ -66,23 +70,12 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
   } = userStats || { }
 
   const gameStatsModalRef = useRef(null)
-  const loaderContainerRef = useRef<View>(null)
-  const loaderRef = useRef<View>(null)
   const mainContainerRef = useRef<View>(null)
 
-  const hide = useRef(() => {
-    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
-    gameStatsModalRef.current.hide()
-  }).current
-
-  const show = useRef(() => {
-    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
-    gameStatsModalRef.current.show()
-  }).current
-
-  useImperativeHandle(ref, () => ({ show, hide }))
+  useImperativeHandle(ref, () => ({
+    show: gameStatsModalRef.current.show,
+    hide: gameStatsModalRef.current.hide
+  }))
 
   const getItemLayout = (data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
@@ -109,13 +102,13 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
 
   // console.log('PokerModalGameTableStats Render')
 
-  const onLayout = () => {
-    mainContainerRef.current &&
-    mainContainerRef.current.measure(() => {
-      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      loaderRef.current.setNativeProps({ animating: false })
-    })
-  }
+  // const onLayout = () => {
+  //   mainContainerRef.current &&
+  //   mainContainerRef.current.measure(() => {
+  //     loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+  //     loaderRef.current.setNativeProps({ animating: false })
+  //   })
+  // }
 
   return (
     <SwipeModal
@@ -123,7 +116,6 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
       tag={'PokerModalGameTableStats'}
       onBackdropPress={() => { store.PokerTables.setShowGameStats(false) }}
       onModalHide={onModalHide}
-      onModalShow={getData}
       showHeader={false}
       horizontal={true}
       slideDirection={'right'}
@@ -132,11 +124,12 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
       contentContainerStyle={styles.Container}
       animatedContainerStyle={styles.Container}
       lazy={true}
+      onModalShow={setModalOpen}
       renderContent={renderContent}
-      loaderRef={loaderRef}
       loaderContainerRef={loaderContainerRef}
+      loaderRef={loaderRef}
     >
-      <View ref={mainContainerRef} style={styles.StatsContainer} onLayout={onLayout}>
+      <View ref={mainContainerRef} style={styles.StatsContainer}>
         <View style={styles.GameResultContainer}>
           <View style={styles.HeaderContainer}>
             <CustomImage style={styles.StatsIcon} source={stats} />
@@ -241,8 +234,30 @@ export const PokerModalStats: Component<PokerModalStatsProps> = observer((props)
   const [data, setData] = useState({ loaded: false, userProfitLossList: [], gameStats: { }, gameAntiBankingTime: 0, userSeated: false, roomId: null })
 
   const gameStatsModalRef = useRef(null)
+  const loaderContainerRef = useRef<View>(null)
+  const loaderRef = useRef<View>(null)
+  const isModalOpen = useRef(false)
+  const isDataReceived = useRef(false)
+
+  const loaderHide = () => {
+    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+  }
+
+  const setModalOpen = () => {
+    if (isDataReceived) {
+      loaderHide()
+    }
+    isModalOpen.current = true
+  }
+
+  const loaderShow = () => {
+    loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+    loaderRef.current.setNativeProps({ animating: true })
+  }
 
   const getData = useRef(async () => {
+
     const table = store.PokerTables.activeTable
     const gameState = useGameState(table.roomId)
     const { userSeated, gameAntiBankingTime } = gameState.state
@@ -255,18 +270,35 @@ export const PokerModalStats: Component<PokerModalStatsProps> = observer((props)
     }
 
     setData({ loaded: true, userProfitLossList, gameStats: gameStatsData?.gameStats ?? { }, gameAntiBankingTime, userSeated, roomId: table.roomId })
+
+    if (isModalOpen) {
+      loaderHide()
+    }
+    isDataReceived.current = true
   }).current
 
   const onHide = () => {
     setData({ loaded: false, userProfitLossList: [], gameStats: { }, gameAntiBankingTime: 0, userSeated: false, roomId: null })
+    loaderHide()
+  }
+
+  const showModal = () => {
+    loaderShow()
+    gameStatsModalRef.current && gameStatsModalRef.current.show()
+  }
+
+  const hideModal = () => {
+    gameStatsModalRef.current && gameStatsModalRef.current.hide()
+    loaderHide()
   }
 
   useEffect(() => {
     (async () => {
       if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected && isVisible) {
-        gameStatsModalRef.current && gameStatsModalRef.current.show()
+        getData()
+        showModal()
       } else {
-        gameStatsModalRef.current && gameStatsModalRef.current.hide()
+        hideModal()
       }
     })()
   }, [isVisible])
@@ -283,7 +315,9 @@ export const PokerModalStats: Component<PokerModalStatsProps> = observer((props)
       time={data.gameAntiBankingTime}
       renderContent={data.loaded}
       onHide={onHide}
-      getData={getData}
+      loaderContainerRef={loaderContainerRef}
+      loaderRef={loaderRef}
+      setModalOpen={setModalOpen}
     />
   )
 })
