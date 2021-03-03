@@ -85,7 +85,7 @@ const ITEM_HEIGHT = 64
 
 const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatProps, ref) => {
-    const { onHide, onSendPress, chatHistory, renderContent, getData } = props
+    const { onHide, onSendPress, chatHistory, renderContent } = props
 
     const optionSheetRef = useRef(null)
     const actionSheetRef = useRef(null)
@@ -95,8 +95,6 @@ const PokerModalChatComponent = memo(
     const gameModalRef = useRef(null)
     const checkBoxRef = useRef([]).current
     const mainContainerRef = useRef<View>(null)
-    const loaderContainerRef = useRef<View>(null)
-    const loaderRef = useRef<ActivityIndicator>(null)
 
     const store = useStores()
     const username = store.AuthDetails?.userNickname
@@ -160,13 +158,9 @@ const PokerModalChatComponent = memo(
 
     const hide = useRef(() => {
       gameModalRef.current.hide()
-      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
     }).current
 
     const show = useRef(() => {
-      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-      loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
       gameModalRef.current.show()
     }).current
 
@@ -230,13 +224,13 @@ const PokerModalChatComponent = memo(
       onHide()
     }).current
 
-    const onLayout = () => {
-      mainContainerRef.current &&
-      mainContainerRef.current.measure(() => {
-        loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-        loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
-      })
-    }
+    // const onLayout = () => {
+    //   mainContainerRef.current &&
+    //   mainContainerRef.current.measure(() => {
+    //     loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    //     loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+    //   })
+    // }
 
     // console.log('PokerModalChat Render')
 
@@ -244,20 +238,17 @@ const PokerModalChatComponent = memo(
       <SwipeModal
         tag={'PokerModalChat'}
         ref={gameModalRef}
-        loaderContainerRef={loaderContainerRef}
-        loaderRef={loaderRef}
         onBackdropPress={() => { store.PokerTables.setShowChatSidebar(false) }}
         onModalHide={onModalHide}
         animationOffset={-200}
         slideDirection={'right'}
         showHeader={false}
         lazy={true}
-        onModalShow={getData}
         renderContent={renderContent}
         containerStyle={styles.ModalContainer}
         contentContainerStyle={styles.MainContainer}
       >
-        <View ref={mainContainerRef} style={{ flex: 1 }} onLayout={onLayout}>
+        <View ref={mainContainerRef} style={{ flex: 1 }}>
           <FlatList
             ref={chatList}
             data={chatHistory || []}
@@ -380,6 +371,7 @@ export const PokerModalChat: Component = observer(() => {
     if (chatModalRef.current) {
       if (isVisible) {
         chatModalRef.current.show()
+        getData()
       } else {
         chatModalRef.current.hide()
       }
@@ -395,7 +387,6 @@ export const PokerModalChat: Component = observer(() => {
       chatHistory={data.chatMessages}
       onSendPress={onSendPress}
       renderContent={data.loaded}
-      getData={getData}
     />
   )
 })
