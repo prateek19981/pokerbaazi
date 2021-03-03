@@ -12,6 +12,7 @@ import {
   BlockPlayerImage,
   BlockTiming,
   BlockWinner,
+  BlockBountyChips
 } from '../../../app/screens/poker-table-view/blocks'
 import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
 
@@ -70,11 +71,13 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const dealerRef = useRef(null)
   const dealCardsRef = useRef(null)
   const chatBubbleRef = useRef(null)
+  const bountyChipsRef = useRef(null)
 
   const blocksCommonValues = useRef({
     isTourney: new Animated.Value(0),
     opacity: new Animated.Value(0),
     currentUserSeated: new Animated.Value(0),
+    seatsTaken: new Array(numberOfSeats).fill(0).map(_ => new Animated.Value(0))
   }).current
 
   const self = useRef({
@@ -101,9 +104,11 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
       setTimeout(() => {
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
-        userInit(0)
+        // userInit(0)
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
         chipsBet(0)
+        // eslint-disable-next-line @typescript-eslint/no-use-before-define
+        bountyChips()
 
         // dealCardsRef.current.dealCards(0, seatIds, points.numberOfCards, [{
         //   seatId: seatIds[2],
@@ -233,6 +238,17 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     }])
   }
 
+  const bountyChips = () => {
+    bountyChipsRef.current.show([
+      { showBountyDetails: true, bountyAmount: 1000 },
+      { showBountyDetails: true, bountyAmount: 2000 },
+      { showBountyDetails: true, bountyAmount: 3000 },
+      { showBountyDetails: true, bountyAmount: 4000 },
+      { showBountyDetails: true, bountyAmount: 5000 },
+      { showBountyDetails: true, bountyAmount: 6000 },
+    ])
+  }
+
   return ready && (
     <View style={styles.Container}>
       <CustomImageBackground source={assets.Background['classic']} style={styles.Content}>
@@ -283,6 +299,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           ref={chatBubbleRef}
           points={points}
         />
+        <BlockBountyChips ref={bountyChipsRef} duration={DURATION_BLOCKS} points={points}/>
         {/* {points && points.renderTestPoints()} */}
       </CustomImageBackground>
       <View style={styles.Buttons}>

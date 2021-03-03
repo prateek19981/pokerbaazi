@@ -8,11 +8,11 @@ const containerWidth = 64 * Device.tableScale
 export const styles = StyleSheet.create({
   Touchable: {
     position: 'absolute',
-    top: (Device.tableHeight / 2) + (25 * Device.tableScale),
+    top: (Device.tableHeight / 2),
     left: Device.tableWidth / 2 - containerWidth / 2,
-    height: containerHeight,
+    height: containerHeight + 25 * Device.tableScale,
     width: containerWidth,
-    zIndex: 3.5,
+    zIndex: 3.3,
     backgroundColor: colors.transparent,
   } as ViewStyle,
 
@@ -77,16 +77,6 @@ export const styles = StyleSheet.create({
     paddingVertical: 0,
   } as TextStyle,
 
-  BadgeWrapper: {
-    backgroundColor: colors.transparent,
-    bottom: 50 * Device.tableScale,
-    height: 60 * Device.tableScale,
-    left: -5 * Device.tableScale,
-    position: 'absolute',
-    width: 60 * Device.tableScale,
-    zIndex: 300,
-  } as ViewStyle,
-
   BadgeBlack: {
     position: 'absolute',
     fontFamily: fonts.regular,
@@ -94,7 +84,7 @@ export const styles = StyleSheet.create({
     top: Device.tableHeight / 2 + (12 * Device.tableScale),
     left: Device.tableWidth / 2 - containerWidth / 2,
     width: containerWidth,
-    zIndex: 5,
+    zIndex: 3.1,
   } as ViewStyle,
 
   LastTurnBadge: {
@@ -105,7 +95,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
     top: Device.tableHeight / 2 + (11 * Device.tableScale),
     left: Device.tableWidth / 2 - containerWidth / 2,
-    zIndex: 6,
+    zIndex: 3.2,
     width: null,
   } as ViewStyle,
 

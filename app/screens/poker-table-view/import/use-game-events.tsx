@@ -191,13 +191,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-player-image-hide') {
       blocks.playerImage.current && blocks.playerImage.current.hide(time, params.seatId)
 
-      if (params.userWasSeated && !gameState.state?.isTourney) {
-        seatsArray.forEach((_, index) => {
-          if (gameState.state?.userSeats.findIndex(user => user.seatId === index) < 0) {
-            blocks.playerImage.current && blocks.playerImage.current.status(time, index, 'none')
-          }
-        })
-      }
       blocks.commonValues.current.setCurrentUserSeated(gameState.state?.userSeated)
     }
 
@@ -415,6 +408,22 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       if (gameState.state?.userSeated) {
         blocks.playerImage.current.updateAvatar({ seatId: gameState.state?.userSeatId, avatarId: params })
       }
+    }
+
+    else if (event === 'table-bounty-show') {
+      const bountyChipsArr = params.seats.map(seat => {
+        const bountyAmount = store.PokerTables.getFormattedBalance(seat.bountyAmount, gameState.state?.gameBigBlind)
+        return { ...seat, bountyAmount }
+      })
+      blocks.bountyChips.current && blocks.bountyChips.current.show(bountyChipsArr)
+    }
+
+    // else if (event === 'table-bounty-hide') {
+    //   blocks.bountyChips.current && blocks.bountyChips.current.hide()
+    // }
+
+    else if (event === 'table-bounty-hide-chip') {
+      blocks.bountyChips.current && blocks.bountyChips.current.hideChip(params.seatId)
     }
 
     // -------------------------------------- Modals Events ------------------------------------- //

@@ -190,7 +190,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
     const metadata = useMemo(() => points.playerImages.map((point, index) => {
       const avatarRef = { current: null }
       const setAvatar = (avatarId?: number) => avatarRef.current && avatarRef.current.setIcon(getAvatarIcon(avatarId))
-      const visible = new Animated.Value(0)
+      const visible = blocksCommonValues.seatsTaken[index]
       const status = {
         sitOut: new Animated.Value(0),
         fold: new Animated.Value(0),

@@ -47,6 +47,7 @@ const initialState = {
   stakeDetails: [],
   parentTourneyDetails: [],
   winnerList: [],
+  buyInDetails: [],
 }
 
 export const HomeTourneyDetailsModel = types

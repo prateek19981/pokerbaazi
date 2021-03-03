@@ -149,13 +149,7 @@ const PlayerBadge: React.FunctionComponent<any> = memo(props => {
           transform: anim.transform.concat([{ scale: animatedValue }]),
         }}
       >
-        <TextInput
-          ref={userStatus.inputRef}
-          style={styles.BadgeBlackText}
-          underlineColorAndroid={null}
-          textAlignVertical={'center'}
-          editable={false}
-        />
+        <TextInput ref={userStatus.inputRef} style={styles.BadgeBlackText} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />
       </Animated.View>
     )
 

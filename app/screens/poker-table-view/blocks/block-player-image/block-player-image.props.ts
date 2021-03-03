@@ -25,7 +25,7 @@ export interface BlockPlayerImageProps {
     ref: Ref<BlockPlayerImageRef>
     points: PlayerPoints
     duration: Duration
-    blocksCommonValues: BlocksCommonValues,
+    blocksCommonValues?: BlocksCommonValues,
     onPress?: (seatId: number) => void
     onInitAnimationStart?: () => void
     onInitAnimationEnd?: () => void
