@@ -184,6 +184,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const getRightComponent = () => (
     <Tooltip
+      skipAndroidStatusBar={false}
       containerStyle={styles.DropDownContainer}
       backgroundColor={colors.palette.white}
       overlayColor={colors.palette.transparent}

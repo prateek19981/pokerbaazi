@@ -181,7 +181,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}/>
       <Tooltip
-        // skipAndroidStatusBar={true}
+        skipAndroidStatusBar={false}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
         backgroundColor={colors.palette.white}

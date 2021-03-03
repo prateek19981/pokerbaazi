@@ -97,7 +97,7 @@ export const AllOffersList: React.FunctionComponent<AllOffersScreenProps> = obse
             ) : null}
             <View style={styles.CouponCodeContainer}>
               <Tooltip
-                // skipAndroidStatusBar={true}
+                skipAndroidStatusBar={false}
                 pointerColor={colors.palette.white}
                 containerStyle={styles.DropDownContainer}
                 backgroundColor={colors.palette.white}

@@ -93,6 +93,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}/>
       <Tooltip
+        skipAndroidStatusBar={false}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
         backgroundColor={colors.palette.white}

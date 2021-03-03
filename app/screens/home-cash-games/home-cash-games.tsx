@@ -107,7 +107,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}/>
       <Tooltip
-        // skipAndroidStatusBar={true}
+        skipAndroidStatusBar={false}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
         backgroundColor={colors.palette.white}
