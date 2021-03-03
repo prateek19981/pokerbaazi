@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { View, FlatList, RefreshControl, TouchableOpacity, Text, Alert, InteractionManager } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, IconHeader, LoadProgress, ScreenHeader, SwipeModal } from '@components'
+import { CustomImage, IconHeader, InternetError, LoadProgress, ScreenHeader, SwipeModal } from '@components'
 import { styles } from './home-private-games.style'
 import { useStores } from '@models'
 import { GameListType, LobbyType } from '../../models/constants'
@@ -56,7 +56,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const privateTablesListBanners = store.AppConfigStore.banners.tournamentList
   const tooltipRef = useRef(null)
   const modalRef = useRef(null)
-  const { isLoading, fetch, deletePrivateTable, clearList, joinPrivateTable, isTimeout, list } = store.HomePrivateGames
+  const { isLoading, isFailed, isTimeout, list } = store.HomePrivateGames
 
   const [isRefreshing, setRefreshing] = useState(false)
 
@@ -71,10 +71,14 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   self.isLoading = isLoading
   self.isRefreshing = isRefreshing
 
+  const fetchData = useRef(async () => {
+    await store.HomePrivateGames.fetch(GameListType.cashGame)
+  }).current
+
   const getTableList = async() => {
     try {
       setRefreshing(true)
-      await fetch(GameListType.cashGame)
+      await fetchData()
     } finally {
       setRefreshing(false)
     }
@@ -88,13 +92,13 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
   useEffect(() => {
     (async () => {
-      await getTableList()
+      await fetchData()
     })()
 
     return () => {
-      clearList()
+      store.HomePrivateGames.clearList()
     }
-  }, [clearList])
+  }, [])
 
   const renderHeaderComponent = () => {
     return (
@@ -109,7 +113,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
   const handleDeletePrivateTable = useRef(async() => {
     try {
-      await deletePrivateTable(self.id)
+      await store.HomePrivateGames.deletePrivateTable(self.id)
     } catch (e) {
       // console.log('Error in deleting private table')
     }
@@ -161,7 +165,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
   const handleJoinPrivateTable = async (inviteCode: string) => {
 
-    const data = await joinPrivateTable(inviteCode, true)
+    const data = await store.HomePrivateGames.joinPrivateTable(inviteCode, true)
     if (data.table) {
       if (store.PokerTables.canJoinTables) {
         navigateToTableNavigator(data.table)
@@ -315,18 +319,20 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       </View>
       {isLoading
         ? <LoadProgress visible={true} />
-        : <FlatList
-          data={list}
-          renderItem={renderListItem}
-          bounces={true}
-          maxToRenderPerBatch={20}
-          overScrollMode={'always'}
-          keyExtractor={(item, index) => `${index}`}
-          ListHeaderComponent={renderHeaderComponent}
-          refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={getTableList} />}
-          ListEmptyComponent={getEmptyComponent}
-          contentContainerStyle={styles.ContentContainer}
-        />}
+        : isFailed
+          ? <InternetError onPress={fetchData}/>
+          : <FlatList
+            data={list}
+            renderItem={renderListItem}
+            bounces={true}
+            maxToRenderPerBatch={20}
+            overScrollMode={'always'}
+            keyExtractor={(item, index) => `${index}`}
+            ListHeaderComponent={renderHeaderComponent}
+            refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={getTableList} />}
+            ListEmptyComponent={getEmptyComponent}
+            contentContainerStyle={styles.ContentContainer}
+          />}
     </View>
   )
 })

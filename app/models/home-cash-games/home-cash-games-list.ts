@@ -10,9 +10,11 @@ export const HomeCashGamesGroupsListModel = types
   .props({
     list: types.array(HomeCashGamesListItemModel),
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
-    isLoading: true,
-    isTimeout: false,
   })
+  .volatile(() => ({
+    isLoading: true,
+    isFailed: false,
+  }))
   .views(self => ({
     get filteredList() {
       const filteredListData = self.filterDetails.filter(self.list)
@@ -32,12 +34,16 @@ export const HomeCashGamesGroupsListModel = types
   .actions(self => ({
     fetch: flow(function*(listType: string) {
       self.isLoading = true
+      self.isFailed = false
       const response = yield self.env.lobbyConnector.getTableGroupList(LobbyType.cashGame, 1)
-      self.filterDetails.setListType(listType)
-      self.setList(response.game)
-      self.isLoading = false
-      self.isTimeout = false
-      return response.game
+      if (response && response.success) {
+        self.filterDetails.setListType(listType)
+        self.setList(response.list)
+        self.isLoading = false
+        return response.list
+      } else {
+        self.isFailed = true
+      }
     }),
   }))
   .actions(self => ({

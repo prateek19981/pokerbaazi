@@ -48,7 +48,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const navigation = useNavigation()
   const store = useStores()
 
-  const { isLoading, filteredList, isTimeout, filterDetails } = store.HomeCashGamesGroups
+  const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroups
 
   const gameListType = props?.route?.params?.gameListType
   const isCashGames = gameListType === GameListType.cashGame
@@ -61,9 +61,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const onPress = useRef((item) => navigation.navigate('HomeCashGamesItemModal', { item })).current
 
+  const fetchData = useRef(async () => {
+    await store.HomeCashGamesGroups.fetch(gameListType)
+  }).current
+
   const onRefresh = useRef(async () => {
     setRefreshing(true)
-    await store.HomeCashGamesGroups.fetch(gameListType)
+    await fetchData()
     setRefreshing(false)
   }).current
 
@@ -154,8 +158,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         : null}
       <View style={styles.ListContainer}>
         {
-          isTimeout
-            ? (<InternetError connectionStatus={() => {}}/>)
+          isFailed
+            ? (<InternetError onPress={fetchData}/>)
             : (
               <GameList
                 isLoading={isLoading}

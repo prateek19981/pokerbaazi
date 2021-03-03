@@ -14,11 +14,13 @@ export const HomeTourneyListModel = types
     list: types.optional(types.array(HomeTourneyListItemModel), []),
     registeredTourneyList: types.optional(types.array(HomeTourneyListItemModel), []),
     filterDetails: types.optional(HomeTourneyFilterModel, defaultFilterValues),
+  })
+  .volatile(() => ({
     isLoading: false,
-    isTimeout: false,
+    isFailed: false,
     isRegisteredTourneyLoading: false,
     isRegisteredTourneyTimeout: false,
-  })
+  }))
   .views(self => ({
     get rtList() {
       return self.filterDetails.filter(self.registeredTourneyList)
@@ -74,10 +76,14 @@ export const HomeTourneyListModel = types
   .actions(self => ({
     fetch: flow(function*(lobbyType: number) {
       self.isLoading = true
-      const data = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
-      self.isLoading = false
-      self.isTimeout = false
-      self.setList(data)
+      self.isFailed = false
+      const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
+      if (response && response.success) {
+        self.isLoading = false
+        self.setList(response.list)
+      } else {
+        self.isFailed = true
+      }
     }),
 
     fetchRegisteredTourney: flow(function*(lobbyType: number) {

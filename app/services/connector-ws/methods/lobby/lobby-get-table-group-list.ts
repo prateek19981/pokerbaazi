@@ -3,7 +3,7 @@ import { hash } from '@utils'
 
 function parseCashGameGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = { game: [] }
+  const result = { success: true, list: [] }
 
   if (source.cashGameGroupingDetails) {
     const data = source.cashGameGroupingDetails
@@ -15,7 +15,7 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
 
           const gameVariant = this.parseInt(coinType) === 1 ? 'cashGame' : 'practiceGame'
 
-          result.game.push({
+          result.list.push({
             id,
             gameId: this.parseInt(gameId),
             coinType: this.parseInt(coinType),
@@ -29,7 +29,7 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
       }
     }
 
-    result.game.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
+    result.list.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
   }
 
   return result
@@ -37,14 +37,14 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
 
 function parseTourneyGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = []
+  const result = { success: true, list: [] }
 
   if (source.tournamentGroupingDetails) {
     const data = source.tournamentGroupingDetails
 
     for (const tourneyList of Object.values(data)) {
       tourneyList['forEach'](tourney => {
-        result.push({
+        result.list.push({
           id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
           // maxPlayers: this.parseInt(tourney.tournamentMaxPlayers),
           playerCount: this.parseInt(tourney.tournamentPlayerCount),
@@ -83,14 +83,14 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
 
 function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = []
+  const result = { success: true, list: [] }
 
   if (source.freerollGroupingDetails) {
     const data = source.freerollGroupingDetails
 
-    for (const tourneyList of Object.values(data)) {
-      tourneyList['forEach'](tourney => {
-        result.push({
+    Object.values(data).forEach((tourneyList: any[]) => {
+      tourneyList.forEach(tourney => {
+        result.list.push({
           id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
           maxPlayers: this.parseInt(tourney.maxPlayers),
           playerCount: this.parseInt(tourney.tournamentPlayerCount),
@@ -121,9 +121,8 @@ function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) 
           winAmount: this.parseFloat(tourney.tournamentWinAmount)
         })
       })
-    }
+    })
   }
-
   return result
 }
 
@@ -131,23 +130,24 @@ async function getTableGroupList(this: LobbyConnector, lobbyId, gameType) {
 
   const session = this.getSession()
 
-  const response: any = await this.emitAsync(
-    'TableRequest', {
-      lobbyId: lobbyId,
-      gameId: 0,
-      gameType: gameType,
-      sessionId: session.SESSION_ID,
-      userId: session.USER_ID
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'TableRequest', {
+        lobbyId: lobbyId,
+        gameId: 0,
+        gameType: gameType,
+        sessionId: session.SESSION_ID,
+        userId: session.USER_ID
+      }
+    )
+    if (lobbyId === 1) return parseCashGameGroupListData.call(this, response)
+    else if (lobbyId === 2) return parseTourneyGroupListData.call(this, response)
+    else if (lobbyId === 9) return parseFreeRollTourneyGroupListData.call(this, response)
+    // else if (lobbyId === 10) return processOfcGroupListData.call(this, response)
 
-  if (lobbyId === 1) return parseCashGameGroupListData.call(this, response)
-  else if (lobbyId === 2) return parseTourneyGroupListData.call(this, response)
-  else if (lobbyId === 9) return parseFreeRollTourneyGroupListData.call(this, response)
-  // else if (lobbyId === 10) return processOfcGroupListData.call(this, response)
-
-  return []
-
+  } catch (error) {
+    return { success: false }
+  }
 }
 
 export default {

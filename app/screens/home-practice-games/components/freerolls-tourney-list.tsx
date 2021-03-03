@@ -23,17 +23,21 @@ const styles = StyleSheet.create({
 export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListProps> = observer((props) => {
   const store = useStores()
 
-  const { isLoading, list } = store.HomeTourneysList
+  const { isLoading, list, isFailed } = store.HomeTourneysList
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
   const unsubscribe = useRef(null)
 
+  const fetchData = useRef(async() => {
+    await store.HomeTourneysList.fetch(LobbyType.practiceGame)
+  }).current
+
   const onRefresh = useRef(async () => {
     try {
       setRefreshing(true)
-      await store.HomeTourneysList.fetch(LobbyType.practiceGame)
+      await fetchData()
     } finally {
       setRefreshing(false)
     }
@@ -58,11 +62,15 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListPr
   }, [])
 
   return (
-    <TourneyList
-      tourneyList={list.slice()}
-      onRefresh={onRefresh}
-      isRefreshing={isRefreshing}
-      isPlaceholderVisible={isFetchingData || isLoading}
-    />
+    <>
+      {isFailed
+        ? <InternetError onPress={fetchData} />
+        : <TourneyList
+          tourneyList={list.slice()}
+          onRefresh={onRefresh}
+          isRefreshing={isRefreshing}
+          isPlaceholderVisible={isFetchingData || isLoading}
+        />}
+    </>
   )
 })

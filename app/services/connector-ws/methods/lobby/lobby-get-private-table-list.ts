@@ -2,7 +2,7 @@ import { LobbyConnector } from '../../connector'
 
 function processPrivateTableList(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = { tables: [], maxTableCount: null }
+  const result = { success: true, list: [], maxTableCount: null }
 
   const isSuccess = this.parseInt(source.error) === 0
 
@@ -10,7 +10,7 @@ function processPrivateTableList(this: LobbyConnector, response: any) {
   if (allTables && isSuccess) {
 
     allTables.map((table) => {
-      result.tables.push({
+      result.list.push({
         id: this.parseInt(table.id),
         roomId: this.parseInt(table.tableId),
         tourneyId: this.parseInt(table.tournamentId),
@@ -31,16 +31,19 @@ function processPrivateTableList(this: LobbyConnector, response: any) {
 
 async function getPrivateTableList(this: LobbyConnector, gameType: number) {
   const session = this.getSession()
+  try {
+    const response: any = await this.emitAsync(
+      'PlayersPrivateTablesRequest', {
+        sessionId: session.SESSION_ID,
+        userId: session.USER_ID,
+        gameType: gameType,
+      }
+    )
+    return processPrivateTableList.call(this, response)
+  } catch (error) {
+    return { success: false }
+  }
 
-  const response: any = await this.emitAsync(
-    'PlayersPrivateTablesRequest', {
-      sessionId: session.SESSION_ID,
-      userId: session.USER_ID,
-      gameType: gameType,
-    }
-  )
-
-  return processPrivateTableList.call(this, response)
 }
 
 export default {

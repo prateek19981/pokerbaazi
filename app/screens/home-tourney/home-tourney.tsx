@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { IconHeader, ScreenHeader } from '@components'
+import { IconHeader, InternetError, ScreenHeader } from '@components'
 import { TourneyList } from '../../components/tourney-list/tourney-list'
 import { styles } from './home-tourney.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -83,7 +83,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   const store = useStores()
   const tooltipRef = useRef(null)
   const { tab } = props.route?.params || { tab: 'TAB1' }
-  const { isLoading, filteredList, plsList, nlpList, satelliteList } = store.HomeTourneysList
+  const { isLoading, isFailed, filteredList, plsList, nlpList, satelliteList } = store.HomeTourneysList
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isDataFetched, setDataFetched] = useState(false)
@@ -100,10 +100,14 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   self.isLoading = isLoading
   self.isRefreshing = isRefreshing
 
+  const fetchData = useRef(async() => {
+    await store.HomeTourneysList.fetch(LobbyType.tourney)
+  }).current
+
   const getTourneyList = useRef(async () => {
     try {
       setRefreshing(true)
-      await store.HomeTourneysList.fetch(LobbyType.tourney)
+      await fetchData()
     } finally {
       setRefreshing(false)
     }
@@ -227,18 +231,23 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
         tabBar={props => <Tabs {...props} />}
         initialRouteName={tab}
       >
-        {tabs().map(tab => (
-          <Tab.Screen name={tab.name} key={tab.name}>
-            {props => (
-              <TourneyList
-                tourneyList={tab.list.slice()}
-                onRefresh={getTourneyList}
-                isRefreshing={isRefreshing}
-                isPlaceholderVisible={!isDataFetched || isLoading}
-              />
-            )}
-          </Tab.Screen>
-        ))}
+        {
+          tabs().map(tab => (
+            <Tab.Screen name={tab.name} key={tab.name}>
+              {props => (
+                <>
+                  {isFailed
+                    ? <InternetError onPress={fetchData} />
+                    : <TourneyList
+                      tourneyList={tab.list.slice()}
+                      onRefresh={getTourneyList}
+                      isRefreshing={isRefreshing}
+                      isPlaceholderVisible={!isDataFetched || isLoading}
+                    />}
+                </>
+              )}
+            </Tab.Screen>
+          ))}
       </Tab.Navigator>
       {renderGoToPoker()}
     </View>

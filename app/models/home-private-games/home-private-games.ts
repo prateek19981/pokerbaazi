@@ -13,22 +13,22 @@ export const HomePrivateGamesModel = types
     list: [],
     maxTableCount: null,
     isLoading: true,
-    isTimeout: false,
-    isJoinTableLoading: false,
-    isJoinTableTimeout: false,
+    isFailed: false,
     isCreateTableLoading: false,
-    isCreateTableTimeout: false,
   }))
   .actions(self => ({
     fetch: flow(function*(listType: string) {
       self.isLoading = true
+      self.isFailed = false
       const response = yield self.env.lobbyConnector.getPrivateTableList(1)
-
-      self.list = response.tables
-      self.maxTableCount = response.maxTableCount
-
       self.isLoading = false
-      self.isTimeout = false
+
+      if (response && response.success) {
+        self.list = response.list
+        self.maxTableCount = response.maxTableCount
+      } else {
+        self.isFailed = true
+      }
       return response
     }),
 
@@ -36,7 +36,6 @@ export const HomePrivateGamesModel = types
       !shouldLoad && (self.isLoading = true)
       const response = yield self.env.lobbyConnector.joinPrivateTable(1, inviteCode)
       !shouldLoad && (self.isLoading = false)
-      // self.isJoinTableTimeout = false
       return response
     }),
 
@@ -59,7 +58,6 @@ export const HomePrivateGamesModel = types
         self.isCreateTableLoading = true
         const response = yield self.env.lobbyConnector.createPrivateTable(gameType, bigBlind, gameType, maxBuyIn, minBuyIn, players, smallBlind)
         self.isCreateTableLoading = false
-        self.isCreateTableTimeout = false
 
         if (response.tables) {
           self.list = [...self.list, response.tables]
