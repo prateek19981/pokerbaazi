@@ -25,24 +25,16 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       }
     }
     const gameState = useGameState(table?.roomId)
+    const raiseStep = gameState.state?.gameBigBlind || 1
+    const user = gameState.state?.userSeats.filter(user => gameState.state.userSeatId === user.seatId)
+    const userBalance = user[0]?.stake
+
     const [raiseValue, setRaiseValue] = useState(0)
     const [callAmount, setCallAmount] = useState(0)
-    const values = useRef({
-      min: 0,
-      max: 1,
-    }).current
-    let prevSliderValue = useRef(0).current
 
     const step = useRef(Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1))))
-    const play = useCallback(async (sound: string) => {
-      try {
-        if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-          await AudioPlayer.playSound(sound, true)
-        }
-      } catch (err) {
-        console.error('Cannot play sound: ', sound, err)
-      }
-    }, [table, store.isAppMinimized])
+    const values = useRef({ min: 0, max: 1, }).current
+    let prevSliderValue = useRef(0).current
 
     const raiseActionRef = useRef(null)
     const raiseSliderRef = useRef(null)
@@ -63,26 +55,26 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }).current
 
     const hide = useRef(() => {
-      Animated.timing(opacity, {
-        toValue: 0,
-        duration: 0,
-        useNativeDriver: true
-      }).start()
+      opacity.setValue(0)
       raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
     }).current
 
     const show = useRef((data) => {
       raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
-
-      Animated.timing(opacity, {
-        toValue: 1,
-        duration: 0,
-        useNativeDriver: true
-      }).start()
-
+      opacity.setValue(1)
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
+
+    const play = useCallback(async (sound: string) => {
+      try {
+        if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+          await AudioPlayer.playSound(sound, true)
+        }
+      } catch (err) {
+        console.error('Cannot play sound: ', sound, err)
+      }
+    }, [table, store.isAppMinimized])
 
     const isPotOpen = (callAmount) => {
       if (callAmount) {
@@ -91,16 +83,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         return gameState.state?.flopState === 'preFlop'
       }
     }
-    const getRaisePresetLabels = () => {
-      if (isPotOpen(callAmount)) {
-        return store.PokerTables.pokerTableSettings.preFlopLabels.map(ele => ele + 'X')
-      } else {
-        return store.PokerTables.pokerTableSettings.postFlopLabels.map(ele => ele + '%')
-      }
-    }
-
-    const raiseStep = gameState.state?.gameBigBlind || 1
-    const raisePresetLabels = getRaisePresetLabels()
 
     const validateRaiseValue = (value: number) => {
       if (value < values.min) {
@@ -160,19 +142,23 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       play('raiseBar').then(() => {})
     }
 
-    const onRaisePresetPress = (index: number) => {
-      let value
-      const { preFlopLabels, postFlopLabels } = store.PokerTables.pokerTableSettings
-      if (isPotOpen(callAmount)) {
-        value = validateRaiseValue(preFlopLabels[index] * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0)))
+    const getRaisePresetLabels = () => {
+      if (!isPotOpen(callAmount)) {
+        return store.PokerTables.pokerTableSettings.preFlopLabels
+          .map(times => ({
+            label: `${times}X`,
+            value: times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
+          }))
       } else {
-        value = validateRaiseValue((postFlopLabels[index] / 100) * gameState.state?.gameTotalPotAmount)
+        return store.PokerTables.pokerTableSettings.postFlopLabels
+          .map(percent => ({
+            label: `${percent}%`,
+            value: (percent / 100) * gameState.state?.gameTotalPotAmount
+          }))
       }
-      setRaiseValue(value)
     }
 
-    const user = gameState.state?.userSeats.filter(user => gameState.state.userSeatId === user.seatId)
-    const userBalance = user[0]?.stake
+    const raisePresetLabels = getRaisePresetLabels().filter(preset => preset.value <= userBalance)
 
     return (
       <Animated.View ref={raiseActionRef} style={[styles.Container, { opacity }]}>
@@ -180,7 +166,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           <View style={styles.SubContainer}>
             <View style={styles.ButtonContainer}>
               <View style={styles.RaiseMultipleContainer}>
-                {raisePresetLabels.map((label, index) => {
+                {raisePresetLabels.map(({ label, value }, index) => {
                   return (
                     <Button
                       key={label + index}
@@ -188,7 +174,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       containerStyle={styles.ButtonCommon}
                       buttonStyle={styles.ButtonRaiseCommon}
                       titleStyle={styles.TableButtonTitle}
-                      onPress={() => { onRaisePresetPress(index) }}
+                      onPress={() => setRaiseValue(value)}
                     />
                   )
                 })}
