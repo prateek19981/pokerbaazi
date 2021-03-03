@@ -100,15 +100,14 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     }
   }
 
-  const onPlayerImagePress = useCallback(seatIdPressed => {
-
-    const seatInfo = gameState.state.userSeats.find((user: any) => user.seatId === seatIdPressed)
+  const onPlayerImagePress = useCallback(seatId => {
+    const seatInfo = gameState.state.userSeats.find((user: any) => user.seatId === seatId)
     if (!seatInfo) {
       if (!gameState.state.userSeated && !gameState.state.isTourney) {
-        store.PokerTables.setShowBuyIn({ isVisible: true, seatId: seatIdPressed })
+        store.PokerTables.setShowBuyIn({ isVisible: true, seatId: seatId })
       }
     } else {
-      store.PokerTables.setShowOpponentModal({ isVisible: true, seatId: seatIdPressed })
+      store.PokerTables.setShowOpponentModal({ isVisible: true, seatId: seatId })
     }
   }, [table])
 
@@ -167,7 +166,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.playerImage && <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.playerBadge && <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}

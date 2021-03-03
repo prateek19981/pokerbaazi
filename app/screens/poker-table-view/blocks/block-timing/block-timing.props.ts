@@ -17,4 +17,5 @@ export interface BlockTimingProps {
   blocksCommonValues?: BlocksCommonValues
   onShowAnimationStart?: () => void
   onShowAnimationEnd?: () => void
+  onTimerPress?: (seatId: number) => void
 }
