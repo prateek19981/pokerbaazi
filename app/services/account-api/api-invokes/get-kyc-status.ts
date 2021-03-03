@@ -9,10 +9,24 @@ export class GetKycStatus implements BaseApiHandler {
    * Function to invoke GET API to fetch KYC status
    */
   async invoke(): Promise<DefaultResult> {
-    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_KYC_STATUS)
+    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_KYC_STATUS, {
+      transformResponse: this.transformResponse
+    })
     const { data = {}, kind = '' } = result
-    const { response } = data
+    return { kind, msg: data }
+  }
 
-    return { kind, msg: response.data && response.data.remaining_steps }
+  transformResponse = (result) => {
+    if (result?.status === 'fail') return result
+    const {
+      remaining_steps: kycRemainingStep,
+      status,
+      message
+    } = result.response?.data[0]
+
+    const resultantObject = {
+      kycRemainingStep, status, message
+    }
+    return { ...resultantObject }
   }
 }

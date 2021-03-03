@@ -226,6 +226,31 @@ function getSpinnerInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getBountyInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = { seats: [], timestamp: 0 }
+
+  const userInfo = source?.spectators?.details
+
+  if (userInfo) {
+    for (const id in userInfo) {
+      const user = userInfo[id]
+      const seatId = this.parseInt(user.tableIndex)
+      if (seatId === -1) continue
+
+      result.seats.push({
+        showBounty: this.parseBool(user.showBountyDetails),
+        // bountyCount: this.parseInt(user.bountyCount),
+        bountyAmount: this.parseInt(user.bountyAmount),
+      })
+    }
+  }
+
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { gamePostBlind: false, showPostBlindCheckbox: false, fromInit: true, timestamp: source.timestamp }
@@ -560,6 +585,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const hideMessageState: any = { }
   const hideActions: any = { }
   const extraTime: any = {}
+  const bountyHide: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const gamePots = getSplitPotsInfo.call(this, response)
@@ -571,13 +597,17 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const flopState = getFlopStateInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const waitingListDetails = getWaitingListInfo.call(this, response)
+  const handStrength = getHandStrengthInfo.call(this, response)
+  const userTurnOptions = getTurnInfo.call(this, response)
+  const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
+  const tourneyMessage = getTourneyMessageInfo.call(this, response)
+  const postBlinds = getPostBlindInfo.call(this, response)
+  const bountyDetails = getBountyInfo.call(this, response)
 
   const {
     isFolded,
     isSitOut
   } = getUserStateInfo.call(this, response)
-
-  const postBlinds = getPostBlindInfo.call(this, response)
 
   const {
     availableExtraTime,
@@ -620,12 +650,6 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
 
   const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
 
-  const handStrength = getHandStrengthInfo.call(this, response)
-
-  const userTurnOptions = getTurnInfo.call(this, response)
-  const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
-  const tourneyMessage = getTourneyMessageInfo.call(this, response)
-
   const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
   const reJoinState = {
     isAutoSitout,
@@ -634,7 +658,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   }
 
   extraTime.availableExtraTime = availableExtraTime
-  extraTime.timeStamp = response.classObj.timestamp
+  extraTime.timestamp = response.classObj.timestamp
 
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
@@ -690,6 +714,8 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   hideActions.timestamp = response.classObj.timestamp
   hideUserCards.timestamp = response.classObj.timestamp
 
+  bountyHide.timestamp = response.classObj.timestamp
+
   this.fireDataEvent('table-init', gameState)
 
   // Animation events
@@ -703,6 +729,13 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   // Show extra timer icon
   if (userInGame) {
     this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
+  }
+
+  // Show/hide bounty in tourneys
+  if (this.isTourney) {
+    this.fireAnimationEvent('table-bounty-show', bountyDetails)
+  } else {
+    this.fireAnimationEvent('table-bounty-hide', bountyHide)
   }
 
   // Show/Hide user action

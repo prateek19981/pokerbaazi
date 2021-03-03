@@ -74,7 +74,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     getProfileDetails,
     updateProfileDetails,
     getKycRemainingSteps,
-    kycRemainingStep,
+    kycRemainingSteps,
     isLoadingKYCDetails,
     kycStatus
   } = rootStore.UserStore
@@ -179,24 +179,25 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               })}
             </View>
           </CardView>
-          <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Details</Text>
+          <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
           <CardView style={styles.Form}>
-            { kycRemainingStep === 0 ? (<View style={styles.AddressBlock}><Field lowSpace={true}
-              label={'Address'}
-              value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
-            <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
-            <Field lowSpace={true}
-              label={'City'}
-              value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
-            <Field lowSpace={true} label={'State'} value={addressProof.address.state} />
-            <Field label={'PAN Card'}
-              value={panCard.panNumber} />
-            <Field label={'Account Number'}
-              value={account.accountNumber} />
-            <Field label={'IFSC'}
-              value={account.ifscCode} />
-            { account.bankName ? <Field label={'Bank Name'}
-              value={account.bankName} /> : null}
+            { kycRemainingSteps.kycRemainingStep === 0 ? (<View style={styles.AddressBlock}>
+              <Field label={'PAN'}
+                value={panCard.panNumber} />
+              { account.bankName ? <Field label={'Bank'}
+                value={account.bankName} /> : null}
+              <Field label={'Account'}
+                value={account.accountNumber} />
+              <Field label={'IFSC'}
+                value={account.ifscCode} />
+              <Field lowSpace={true}
+                label={'Residential Address'}
+                value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
+              <Field lowSpace={true} label={'Pin Code'} value={addressProof.address.pinCode} />
+              <Field lowSpace={true}
+                label={'City'}
+                value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
+              <Field lowSpace={true} label={'State'} value={addressProof.address.state} />
             </View>)
               : (<><View style={styles.VerifyKyc}>
                 <View style={styles.Note}>

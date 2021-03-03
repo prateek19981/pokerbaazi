@@ -1,5 +1,5 @@
 import { TableConnector } from '@services'
-
+import _ from 'lodash'
 // @ts-ignore
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -22,15 +22,15 @@ function getFormattedCards(this: TableConnector, cards: any) {
   const result = []
 
   if (cards) {
-    cards.split('~').toString().split(',').forEach(item => {
-
-      item = this.parseString(item)
+    _.uniq(cards.split('~').toString().split('|')).toString().split(',').forEach(item => {
 
       if (item) {
 
+        item = this.parseString(item)
+
         if (item === 'card_back') {
           result.push('CB')
-        } else if (item === '0' || item === '1') {
+        } else if (item === '0' || item === '1' || item === 'null' || item === 'undefined') {
         } else {
           const cardsSplitted = item.split('_')
           const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))

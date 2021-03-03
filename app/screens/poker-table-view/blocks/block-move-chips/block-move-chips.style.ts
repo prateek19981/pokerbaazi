@@ -1,14 +1,14 @@
 import { StyleSheet, Platform, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
+import { Device, toRound } from '@utils'
 
 const totalPotTextWidth = 150
 
 const imageMarginLeft = 0
 
-export const chipHeight = 18 * Device.tableScale
-export const imageSize = 16 * Device.tableScale
-export const chipWidth = 65 * Device.tableScale
+export const chipHeight = toRound(18 * Device.tableScale, 2)
+export const imageSize = toRound(16 * Device.tableScale, 2)
+export const chipWidth = toRound(65 * Device.tableScale, 2)
 export const textWidth = chipWidth - imageSize
 const zIndex = 4.5
 

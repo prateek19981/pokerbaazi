@@ -1,7 +1,6 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
 import { Alert, Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
-// import { TouchableOpacity } from 'react-native-gesture-handler'
 import { CardView } from '../../../../components'
 import { Device, formatDecimal } from '@utils'
 import { colors, Icon } from '@theme'
@@ -11,6 +10,7 @@ import { MainCardProps } from './main-card.props'
 // import Presets from './main-card.presets'
 import Presets from './main-card-data.json'
 
+// @ts-ignore
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
 import assets from './assets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
@@ -21,7 +21,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
   (props, ref: Ref<{ enable: any; disable: any }>) => {
     const {
       preset = 'cash-games',
-      totalPlayersStats = { },
+      totalPlayersStats,
       onSeatTapped,
       onViewTapped,
       showImage,
@@ -44,23 +44,14 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       }
     })
 
-    const setInfo = () => {
-      if (info) {
-        showInfo(false)
-      } else {
-        showInfo(true)
-      }
-    }
+    const setInfo = () => showInfo(!info)
+
     const _onViewTapped = useCallback(() => {
       if (info) {
         showInfo(false)
       }
       !!onViewTapped && onViewTapped(preset)
     }, [onViewTapped, preset, info])
-
-    // const _onSeatTapped = useCallback((e) => {
-    //   !!onSeatTapped && onSeatTapped(e)
-    // }, [onSeatTapped])
 
     const getToolTipIcon = (preset, showImage) => {
       if (preset !== 'freerolls') {
@@ -117,7 +108,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         <TouchableOpacity
           activeOpacity={activeOpacityBtn}
           disabled={!enabled}
-          onPress={() => setInfo()}
+          onPress={setInfo}
           style={[styles.ToolTipIconContainer, (!showImage && styles.ToolTipIconContainerCorrection)]}
           hitSlop={styles.HitSlop}
         >
@@ -158,7 +149,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                   size={14} />
               )}
               <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
-                {totalPlayersStats[preset]?.label ?? 'Coming Soon'}
+                {totalPlayersStats?.label ?? 'Coming Soon'}
               </Text>
               <Text
                 style={[
@@ -166,7 +157,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                   (!showImage && styles.ContentValueCorrection),
                   { color: customProps.contentTextColor },
                 ]}>
-                {formatDecimal(totalPlayersStats[preset]?.count || '')}
+                {formatDecimal(totalPlayersStats?.count || 0)}
               </Text>
             </View>
           )}

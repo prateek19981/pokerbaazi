@@ -4,69 +4,39 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, ScreenHeader, useToaster } from '@components'
+import { BetterInput, CardView, ProgressBar, ScreenHeader, useToaster } from '@components'
 import { colors } from '@theme'
 import { validate } from '@utils'
 import { styles } from './drawer-change-password.styles'
 
 import { useStores } from '@models'
+import { PasswordProgress } from './components/password-progress'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const CODE_LENGTH = { min: 8, max: 16 }
 
-/**
- * regex expression for checking the password:
- * Minimum eight in length .{8,}
- */
-const MAX_CHAR_LENGTH_REGEX = /.{8,}/
-
-/**
- * regex expression for checking the password:
- * At least one lower case English letter,
- */
-const AT_LEAST_ONE_LOWERCASE_REGEX = /[a-z]/
-
-/**
- * regex expression for checking the password:
- * At least one digit,
- */
-const AT_LEAST_ONE_NUMBER_REGEX = /[0-9]/
-
-/**
- * regex expression for checking the password:
- * At least one special character,
- */
-const AT_LEAST_ONE_SYMBOL_REGEX = /[!@#$%^&*]/
-
-/**
- * regex expression for checking the password:
- * At least one upper case English letter,
- */
-const AT_LEAST_ONE_UPPERCASE_REGEX = /[A-Z]/
-
 const passwordConstraints = {
   currentPassword: {
-    presence: true,
+    presence: {
+      allowEmpty: false,
+      message: 'Field is required',
+    },
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: '^Invalid current password length',
+      message: '^Invalid current password',
     },
   },
   newPassword: {
-    presence: true,
-    length: {
-      minimum: CODE_LENGTH.min,
-      maximum: CODE_LENGTH.max,
-      message: '^Invalid new password length',
+    presence: {
+      allowEmpty: false,
+      message: 'Field is required',
     },
   },
   confirmPassword: {
-    presence: true,
-    length: {
-      minimum: CODE_LENGTH.min,
-      maximum: CODE_LENGTH.max,
-      message: '^Invalid confirm new password length',
+    presence: {
+      allowEmpty: false,
+      message: 'Field is required',
     },
   },
 }
@@ -75,7 +45,7 @@ const passwordEqualityConstraints = {
   confirmPassword: {
     equality: {
       attribute: 'password',
-      message: 'Passwords do not match',
+      message: 'Password do not match',
       comparator: function(v1, v2) {
         return v1 === v2
       },
@@ -83,61 +53,23 @@ const passwordEqualityConstraints = {
   },
 }
 
-/**
- * password validation rules
- */
-const PasswordValidationRules = [
-  {
-    symbol: '8-16',
-    header: 'Characters',
-    regexType: MAX_CHAR_LENGTH_REGEX,
-    flag: false,
-  },
-  {
-    symbol: 'A',
-    header: 'Uppercase',
-    regexType: AT_LEAST_ONE_UPPERCASE_REGEX,
-    flag: false,
-  },
-  {
-    symbol: 'a',
-    header: 'Lowercase',
-    regexType: AT_LEAST_ONE_LOWERCASE_REGEX,
-    flag: false,
-  },
-  {
-    symbol: '0-9',
-    header: 'Numbers',
-    regexType: AT_LEAST_ONE_NUMBER_REGEX,
-    flag: false,
-  },
-  {
-    symbol: '!*#',
-    header: 'Special',
-    regexType: AT_LEAST_ONE_SYMBOL_REGEX,
-    flag: false,
-  },
-]
-
 const FORM_INPUT_UPDATE = 'INPUT_UPDATE'
 
 const formReducer = (state, action) => {
-  let updatedValues = { ...state.inputValues }
-  let updatedValidities = { ...state.inputValidities }
-
   if (action.type === FORM_INPUT_UPDATE) {
-    updatedValues = {
+    const updatedValues = {
       ...state.inputValues,
-      [action.input]: action.value
+      [action.input]: action.value,
     }
-    updatedValidities = {
+    const updatedValidities = {
       ...state.inputValidities,
-      [action.input]: action.errorMsg
+      [action.input]: action.errorMsg,
     }
-  }
-  return {
-    inputValues: updatedValues,
-    inputValidities: updatedValidities
+    return {
+      ...state,
+      inputValues: updatedValues,
+      inputValidities: updatedValidities,
+    }
   }
 }
 
@@ -165,17 +97,17 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
     inputValues: {
       currentPassword: '',
       newPassword: '',
-      confirmPassword: ''
+      confirmPassword: '',
     },
     inputValidities: {
       currentPassword: '',
       newPassword: '',
-      confirmPassword: ''
-    }
+      confirmPassword: '',
+    },
   })
 
-  const [passwordState, setPasswordState] = useState(PasswordValidationRules)
-  const [buttonState, setButtonState] = useState(false)
+  const [passwordStrength, setPasswordStrength] = useState(0)
+  const [showPasswordStrength, setShowPasswordStregth] = useState('')
 
   useEffect(() => {
     if (ispasswordUpdated) {
@@ -183,19 +115,6 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
       setIsPasswordUpdated(false)
     }
   }, [ispasswordUpdated])
-
-  useEffect(() => {
-    const buttonStatus = []
-    const copyList = [...passwordState]
-    for (let index = 0; index < copyList.length; index++) {
-      copyList[index].flag = !!formState.inputValues.newPassword.match(copyList[index].regexType)
-      if (copyList[index].flag) {
-        buttonStatus.push(copyList[index].flag)
-      }
-    }
-    setButtonState(buttonStatus.length >= 5)
-    setPasswordState(copyList)
-  }, [formState.inputValues.newPassword])
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -208,49 +127,126 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
       return
     }
 
-    errors = validate(passwordEqualityConstraints, { password: formState.inputValues.newPassword, confirmPassword: formState.inputValues.confirmPassword })
+    if (passwordStrength !== 5) {
+      dispatch({
+        type: FORM_INPUT_UPDATE,
+        value: formState.inputValues['newPassword'],
+        errorMsg: `${5 - passwordStrength} condition(s) do not match`,
+        input: 'newPassword',
+      })
+      return
+    }
+
+    errors = validate(passwordEqualityConstraints, {
+      password: formState.inputValues.newPassword,
+      confirmPassword: formState.inputValues.confirmPassword,
+    })
+
     if (errors && errors.confirmPassword) {
-      dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues['confirmPassword'], errorMsg: errors.confirmPassword[0], input: 'confirmPassword' })
+      dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues.confirmPassword, errorMsg: errors.confirmPassword[0], input: 'confirmPassword' })
       return
     }
 
     const payload = {
       'password': formState.inputValues.newPassword,
-      'auth_token': formState.inputValues.currentPassword,
+      'old_password': formState.inputValues.currentPassword,
       'uuid': userNickname,
     }
     await changePassword(ScreenID, payload)
   }
 
   const textChangeHandler = (inputIdentifier, text) => {
-    dispatch({ type: FORM_INPUT_UPDATE, value: text, input: inputIdentifier, errorMsg: '' })
+    if (inputIdentifier === 'confirmPassword') {
+      if (formState.inputValues.newPassword !== text) {
+        const errors = validate(passwordEqualityConstraints, {
+          password: formState.inputValues.newPassword,
+          confirmPassword: text,
+        })
+        if (errors && errors.confirmPassword) {
+          dispatch({
+            type: FORM_INPUT_UPDATE,
+            value: text,
+            errorMsg: errors.confirmPassword[0],
+            input: 'confirmPassword'
+          })
+          return
+        }
+      }
+    }
+    if (inputIdentifier === 'newPassword') {
+      if (text !== formState.inputValues.confirmPassword && formState.inputValues.confirmPassword.length > 0) {
+        const errors = validate(passwordEqualityConstraints, {
+          password: formState.inputValues.newPassword,
+          confirmPassword: text,
+        })
+        if (errors && errors.confirmPassword) {
+          dispatch({
+            type: FORM_INPUT_UPDATE,
+            value: formState.inputValues.confirmPassword,
+            errorMsg: errors.confirmPassword[0],
+            input: 'confirmPassword'
+          })
+          dispatch({
+            type: FORM_INPUT_UPDATE,
+            value: text,
+            input: 'newPassword'
+          })
+          return
+        }
+      } else if (formState.inputValues.confirmPassword.length > 0) {
+        dispatch({
+          type: FORM_INPUT_UPDATE,
+          value: formState.inputValues.confirmPassword,
+          errorMsg: '',
+          input: 'confirmPassword'
+        })
+      }
+    }
+    dispatch({ type: FORM_INPUT_UPDATE, value: text, input: inputIdentifier })
+  }
+
+  const onFocusHandler = (inputIdentifier) => {
+    setShowPasswordStregth(inputIdentifier)
+  }
+
+  const onBlurHandler = () => {
+    setShowPasswordStregth('')
+  }
+
+  function isFormValid() {
+    return passwordStrength !== 5 || !(formState.inputValues.currentPassword.length >= 8) ||
+      !formState.inputValues.newPassword || !formState.inputValues.confirmPassword || formState.inputValidities.confirmPassword
+  }
+
+  const getQualfiedConditions = (value) => {
+    setPasswordStrength(value)
   }
 
   return (
-    <>
+    <View style={styles.Container}>
       <ScreenHeader title={'Change Password'} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
-        style={styles.KeyboardView}
+        style={styles.Container}
       >
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.Form}>
-            <View style={styles.mv14}>
-              <BetterInput
-                placeholder={'Current Password'}
-                value={formState.inputValues.currentPassword}
-                maxLength={CODE_LENGTH.max}
-                returnKeyType={'next'}
-                secureTextEntry={true}
-                isError={formState.inputValidities.currentPassword}
-                errorText={formState.inputValidities.currentPassword}
-                onChangeText={textChangeHandler.bind(null, 'currentPassword')}
-                onSubmitEditing={() => {}}
-                rightIcon={false}
-                editable={!isLoading}
-              />
-            </View>
             <BetterInput
+              containerStyle={{ marginTop: 30 }}
+              placeholder={'Current Password'}
+              value={formState.inputValues.currentPassword}
+              maxLength={CODE_LENGTH.max}
+              returnKeyType={'next'}
+              secureTextEntry={true}
+              isError={formState.inputValidities.currentPassword}
+              errorText={formState.inputValidities.currentPassword}
+              onChangeText={textChangeHandler.bind(null, 'currentPassword')}
+              onSubmitEditing={() => {}}
+              rightIcon={false}
+              editable={!isLoading}
+            />
+            <BetterInput
+              containerStyle={{ marginTop: 30 }}
               placeholder={'New Password'}
               value={formState.inputValues.newPassword}
               maxLength={CODE_LENGTH.max}
@@ -262,53 +258,34 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
               onSubmitEditing={() => {}}
               rightIcon={false}
               editable={!isLoading}
+              onFocus={onFocusHandler.bind(null, 'newPassword')}
+              onBlur={onBlurHandler}
             />
-            <View style={styles.mv14}>
-              <BetterInput
-                placeholder={'Confirm New Password'}
-                value={formState.inputValues.confirmPassword}
-                maxLength={CODE_LENGTH.max}
-                returnKeyType={'done'}
-                secureTextEntry={true}
-                isError={formState.inputValidities.confirmPassword}
-                errorText={formState.inputValidities.confirmPassword}
-                onChangeText={textChangeHandler.bind(null, 'confirmPassword')}
-                onSubmitEditing={() => {}}
-                rightIcon={false}
-                editable={!isLoading}
-              />
-            </View>
-            <View style={styles.ContainerPasswordStrengh}>
-              {passwordState.map(item => {
-                return (
-                  <View key={item.header}>
-                    <Text
-                      style={[
-                        styles.ContentPasswordHeader,
-                        { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
-                      ]}
-                    >
-                      {item.symbol}
-                    </Text>
-                    <Text
-                      style={[
-                        styles.ContentPasswordSymbol,
-                        { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
-                      ]}
-                    >
-                      {item.header}
-                    </Text>
-                  </View>
-                )
-              })}
-            </View>
+            {showPasswordStrength === 'newPassword' ? <PasswordProgress text={formState.inputValues.newPassword} qualifiedConditions={ getQualfiedConditions}/> : null}
+            <BetterInput
+              containerStyle={{ marginTop: 30 }}
+              placeholder={'Confirm New Password'}
+              value={formState.inputValues.confirmPassword}
+              maxLength={CODE_LENGTH.max}
+              returnKeyType={'done'}
+              secureTextEntry={true}
+              isError={formState.inputValidities.confirmPassword}
+              errorText={formState.inputValidities.confirmPassword}
+              onChangeText={textChangeHandler.bind(null, 'confirmPassword')}
+              onSubmitEditing={() => {}}
+              rightIcon={false}
+              editable={!isLoading}
+              onFocus={onFocusHandler.bind(null, 'confirmPassword')}
+              onBlur={onBlurHandler}
+            />
+            {showPasswordStrength === 'confirmPassword' ? <PasswordProgress text={formState.inputValues.confirmPassword}/> : null}
             <View style={styles.ChangeButtonContainer}>
               <Button
-                title="CHANGE PASSWORD"
-                type="solid"
+                title='CHANGE PASSWORD'
+                type='solid'
                 raised={true}
                 disabled={isLoading}
-                buttonStyle={[styles.ChangeButton, { backgroundColor: buttonState ? colors.palette.blue04 : colors.palette.greyBF }]}
+                buttonStyle={[styles.ChangeButton, { backgroundColor: isFormValid() ? colors.palette.greyBF : colors.palette.blue04 }]}
                 titleStyle={styles.ChangeButtonText}
                 onPress={onSubmit}
                 loading={isLoading}
@@ -318,6 +295,6 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
           </CardView>
         </ScrollView>
       </KeyboardAvoidingView>
-    </>
+    </View>
   )
 })

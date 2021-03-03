@@ -80,11 +80,13 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
 
   const mainTourneyDetails: any = source.details
 
+  const isBounty = this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament))
+  const isProgressiveBounty = this.parseInt(mainTourneyDetails.bountyTournament) === 2
+
   data.description = this.parseString(mainTourneyDetails.tournmentDesc)
   data.prizeAmount = this.parseFloat(mainTourneyDetails.tournmentPrize)
   data.reEntries = this.parseInt(mainTourneyDetails.tournmentRebuyInCount)
   data.status = this.parseInt(mainTourneyDetails.tournmentStatus)
-  data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
   data.startingStake = this.parseInt(mainTourneyDetails.startingStake)
   data.averageStake = this.parseInt(mainTourneyDetails.averageStake)
   data.breakIn = this.parseInt(mainTourneyDetails.nextBreak)
@@ -99,12 +101,19 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.nextLevel = this.parseInt(mainTourneyDetails.nextLevel)
   data.entrants = this.parseInt(mainTourneyDetails.tournmentRegPlayerCount)
   data.tourneyName = this.parseString(mainTourneyDetails.tournmentName)
-  data.isBounty = this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament))
+  data.isBounty = isBounty
   data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
   data.lateRegAvailable = this.parseBool(source.lateRegAvailable)
-
-  // data.isUserRegistered = this.parseString(source.isRegisteredUser) === 'true'
   data.isUserRegistered = this.parseInt(source.registerType) === 2
+
+  data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
+  data.buyInDetails = {
+    buyIn: this.parseInt(mainTourneyDetails.tournmentBuyIn),
+    entryFee: this.parseInt(mainTourneyDetails.tournmentEntryFee),
+    bountyAmount: isBounty ? this.parseInt(mainTourneyDetails.tournmentBountyAmount) : null,
+    bountyFee: isBounty ? this.parseInt(mainTourneyDetails.tournmentBountyEntryFee) : null,
+    bountyPercent: isProgressiveBounty ? this.parseInt(mainTourneyDetails.tournamentProgressivePercentage) : null
+  }
 
   data.tourneyStatus = getTourneyStatus.call(
     this,

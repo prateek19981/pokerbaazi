@@ -295,7 +295,7 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
     }
 
     if (turns.includes(statusName)) {
-      meta.status['otherAction'].value.setValue(0) // Removing extra time and disconnected badge when we recieve any turn badge
+      meta.status['otherAction'].value.setValue(0) // Removing extra timer and disconnected timer badge when we recieve any turn badge
     }
 
     let userStatus = null

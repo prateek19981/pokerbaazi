@@ -3,7 +3,6 @@ import { RootStoreModel } from '@models'
 
 export const HomeTourneyListItemModel = types.model('TourneyListItem').props({
   id: types.identifier,
-  // maxPlayers: 0,
   gameType: 2,
   name: ' ',
   buyIn: 0,
@@ -14,11 +13,9 @@ export const HomeTourneyListItemModel = types.model('TourneyListItem').props({
   playerCount: 32,
   winAmount: 0,
   lobbyId: 2,
-  // gameId: 1,
   coinType: 1,
   startTime: 0,
   featured: false,
-  // roomId: 0,
   type: types.optional(types.array(types.number), []),
   status: 1,
   isRebuy: false,

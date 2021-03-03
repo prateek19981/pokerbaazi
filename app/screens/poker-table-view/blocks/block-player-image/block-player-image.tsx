@@ -68,6 +68,7 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
     visible,
     visibleAll,
     blockOpacity,
+    showEmpty,
   } = props
 
   const anim = useMemo(() => {
@@ -95,11 +96,11 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         opacity
       },
       cross: {
-        opacity: Animated.subtract(Animated.subtract(1, opacity), Animated.add(status.reserved, status.empty)),
+        opacity: Animated.subtract(Animated.subtract(1, opacity), Animated.add(status.reserved, showEmpty)),
         transform: seatTransform,
       },
       empty: {
-        opacity: Animated.subtract(status.empty, Animated.add(status.reserved, opacity)),
+        opacity: Animated.subtract(showEmpty, Animated.add(status.reserved, opacity)),
         transform: seatTransform,
       },
       reserved: {
@@ -179,10 +180,12 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
       onShowAnimationStart,
       onShowAnimationEnd,
       duration,
+      blocksCommonValues
     } = props
 
     const animationRequests = useRequestAnimationFrames()
     const visibleAll = useRef(new Animated.Value(0)).current
+    const showEmpty = useRef(Animated.add(blocksCommonValues.currentUserSeated, blocksCommonValues.isTourney)).current
 
     const metadata = useMemo(() => points.playerImages.map((point, index) => {
       const avatarRef = { current: null }
@@ -194,7 +197,6 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
         reserved: new Animated.Value(0),
         waitingForBlinds: new Animated.Value(0),
         disconnected: new Animated.Value(0),
-        empty: new Animated.Value(0),
       }
 
       return { avatarRef, setAvatar, point, visible, status, statusName: 'none' }
@@ -381,6 +383,7 @@ export const BlockPlayerImage: React.FunctionComponent<BlockPlayerImageProps> = 
             status={meta.status}
             onPress={onPress}
             blockOpacity={points.seatOpacity}
+            showEmpty={showEmpty}
           />
         ))}
       </>

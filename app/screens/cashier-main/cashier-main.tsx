@@ -37,7 +37,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   let [isFieldColorActive, setIsFieldColorActive] = useState(false)
   const navigation = useNavigation()
   const store = useStores()
-  const { getKycRemainingSteps, kycRemainingStep, isLoadingKYCDetails } = store.UserStore
+  const { getKycRemainingSteps, kycRemainingSteps, isLoadingKYCDetails } = store.UserStore
   const {
     getCashierData,
     showDialog,
@@ -133,7 +133,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }, [])
 
   const onNavigation = () => {
-    if (kycRemainingStep === 4) {
+    if (kycRemainingSteps.kycRemainingStep === 4) {
       navigation.navigate('CashierVerifyAccount')
     } else {
       navigation.navigate('DrawerKyc')
@@ -141,7 +141,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const onWithdraw = () => {
-    if (!kycRemainingStep) {
+    if (!kycRemainingSteps.kycRemainingStep) {
       navigation.navigate('CashierWithdrawFunds')
     } else {
       showDialog(
@@ -237,7 +237,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                   <Text style={styles.ContentText}>Withdrawable</Text>
                   <CustomImage style={styles.InfoIcon} source={info} />
                 </TouchableOpacity>
-                {!!kycRemainingStep && (
+                {!!kycRemainingSteps.kycRemainingStep && (
                   <TouchableOpacity
                     onPress={onNavigation}
                     activeOpacity={BUTTON_ACTIVE_OPACITY}
@@ -286,7 +286,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
               <Text style={styles.ButtonText}>WITHDRAW</Text>
             </TouchableOpacity>
           </View>
-          {!!kycRemainingStep && (
+          {!!kycRemainingSteps.kycRemainingStep && (
             <View style={styles.VerifyTextContainer}>
               <Text style={styles.VerifyText}>Verify your account before making a withdrawal</Text>
             </View>

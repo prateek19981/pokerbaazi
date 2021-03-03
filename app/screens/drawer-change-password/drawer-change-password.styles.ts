@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject
   } as ViewStyle,
 
-  KeyboardView: {
+  Container: {
     flex: 1
   } as ViewStyle,
 
@@ -24,30 +24,6 @@ export const styles = StyleSheet.create({
   mv14: {
     marginVertical: 14
   } as ViewStyle,
-
-  PasswordStrength: {
-    fontSize: 10,
-    color: colors.palette.redFF,
-    marginLeft: 10
-  } as TextStyle,
-
-  ContainerPasswordStrengh: {
-    flexDirection: 'row',
-    marginHorizontal: 10,
-    justifyContent: 'space-between'
-  } as ViewStyle,
-
-  ContentPasswordHeader: {
-    alignSelf: 'center',
-    fontSize: 18,
-    fontFamily: fonts.regular
-  } as TextStyle,
-
-  ContentPasswordSymbol: {
-    alignSelf: 'center',
-    fontSize: 10,
-    fontFamily: fonts.regular
-  } as TextStyle,
 
   ChangeButtonContainer: {
     marginVertical: 18,
