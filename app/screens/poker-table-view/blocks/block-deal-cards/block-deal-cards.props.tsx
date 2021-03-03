@@ -2,6 +2,7 @@ import { Ref } from 'react'
 import { Animated, TextInput } from 'react-native'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view.config'
+import { BlocksCommonValues } from '../../import/use-game-blocks'
 
 export interface DealCardProps {
   id: number,
@@ -35,6 +36,7 @@ export interface DealCardsProps {
   }>
   duration: DURATION_TYPE
   points: PlayerPoints
+  blocksCommonValues?: BlocksCommonValues
   onOpenAnimationStart?: () => void
   onOpenAnimationEnd?: () => void
   onHighlightAnimationStart?: () => void

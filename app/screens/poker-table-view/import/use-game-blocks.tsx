@@ -25,6 +25,7 @@ export interface BlocksCommonValues{
   isTourney: Animated.Value
   opacity: Animated.Value
   currentUserSeated: Animated.Value
+  seatsTaken: Animated.Value[]
 }
 
 export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints) => {
@@ -34,13 +35,14 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   const blocksCommonFlags = useRef({
     isTourney: false,
     currentUserSeated: false,
+    seatsTaken: []
   }).current
 
   const blocksCommonValues = useRef({
     isTourney: new Animated.Value(0),
     opacity: new Animated.Value(0),
     currentUserSeated: new Animated.Value(0),
-    usersSeated: new Array(8).fill(0)
+    seatsTaken: new Array(8).fill(0).map(_ => new Animated.Value(0))
   }).current
 
   const blocksRef = useRef(null)
@@ -56,6 +58,18 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       }).start()
     }
   }).current
+
+  //
+  // const setUserSeated = useRef((time: number, seatId: number, isSeated: boolean) => {
+  //   if (isSeated !== blocksCommonFlags.seatsTaken[seatId]) {
+  //     blocksCommonFlags.seatsTaken[seatId] = isSeated
+  //     Animated.timing(blocksCommonValues.seatsTaken[seatId], {
+  //       toValue: isSeated ? 1 : 0,
+  //       duration: isSeated ? DURATION_BLOCKS.PLAYER_IMAGE_SHOW : DURATION_BLOCKS.PLAYER_IMAGE_SHOW,
+  //       useNativeDriver: true,
+  //     }).start()
+  //   }
+  // }).current
 
   const setTourney = useRef((isTourney: boolean) => {
     if (isTourney !== blocksCommonFlags.isTourney) {
@@ -80,7 +94,8 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     commonValues: {
       current: {
         setCurrentUserSeated,
-        setTourney
+        setTourney,
+        // setUserSeated,
       }
     }
   }
@@ -100,6 +115,8 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   const onCardPress = useCallback(async (seatId: number, cardIndexPressed: number, showCardSelected: boolean) => {
     if (gameState.state.userSeated && gameState.state.userSeatId === seatId) {
       await table.c.setShowCards(cardIndexPressed, showCardSelected)
+    } else {
+      onPlayerImagePress(seatId)
     }
 
   }, [table, gameState?.state])
@@ -148,14 +165,14 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       >
         {config.ENABLED_BLOCKS.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.playerImage && <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.playerBadge && <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} />}
-        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress}/>}
-        {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}
-        {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} />}
+        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.playerBadge && <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} blocksCommonValues={blocksCommonValues}/>}
         {config.ENABLED_BLOCKS.handStrength && <BlockHandStrength ref={blocks.handStrength} />}
         {config.ENABLED_BLOCKS.winningHand && <BlockWinningHand ref={blocks.winningHand} />}
       </Animated.View>

@@ -1,5 +1,6 @@
 import { Ref } from 'react'
 import { PlayerPoints } from '../../import/use-game-points'
+import { BlocksCommonValues } from '../../import/use-game-blocks'
 interface WinnerInfo {
   seatId: number
   profit: number
@@ -20,6 +21,7 @@ export interface BlockWinnerProps {
   particleCount?: number,
   points: PlayerPoints,
   duration: Duration,
+  blocksCommonValues?: BlocksCommonValues
   onStartAnimationStart?: () => void
   onStartAnimationEnd?: () => void
 }
