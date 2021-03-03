@@ -75,6 +75,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
     isTourney: new Animated.Value(0),
     opacity: new Animated.Value(0),
     currentUserSeated: new Animated.Value(0),
+    seatsTaken: new Array(numberOfSeats).fill(0).map(_ => new Animated.Value(0))
   }).current
 
   const self = useRef({
@@ -101,7 +102,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
       setTimeout(() => {
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
-        userInit(0)
+        // userInit(0)
         // eslint-disable-next-line @typescript-eslint/no-use-before-define
         chipsBet(0)
 

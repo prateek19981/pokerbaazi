@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, Fragment, useCallback, memo, Ref, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Easing, Text, TextInput, View } from 'react-native'
+import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import assets from './block-timing.assets'
 import { styles } from './block-timing.styles'
 import winnerAssets from '../block-winner/block-winner.assets'
@@ -7,6 +7,8 @@ import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
 import { images, isNumber } from '@utils'
 import { CustomImageBackground, CustomImage } from '@components'
 import { curry } from 'ramda'
+
+const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
 const useRequestAnimationFrames = () => {
   const tasks = useRef({}).current
@@ -22,7 +24,7 @@ const useRequestAnimationFrames = () => {
 
 export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
   forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {
-    const { points, duration, onShowAnimationStart, onShowAnimationEnd } = props
+    const { points, duration, onShowAnimationStart, onShowAnimationEnd, onTimerPress } = props
 
     const animationRequests = useRequestAnimationFrames()
 
@@ -54,6 +56,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     const translateY = useRef(Animated.multiply(point.y, points.seatOpacity)).current
 
     const metadata = useRef({
+      seatId: -1,
       isExtraTimer: false,
       timerType: '',
       isHide: false,
@@ -87,6 +90,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }).current
 
+    const onPress = useRef(() => { onTimerPress && onTimerPress(metadata.seatId) }).current
+
     const resetBlock = () => {
       progress.setValue(0)
       ms.setValue(0)
@@ -118,10 +123,11 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
-    const show = (time = 0, userPositionId = 0, seconds = 0, isExtraTimer = false) => {
+    const show = (time = 0, seatId = 0, seconds = 0, isExtraTimer = false) => {
       onShowAnimationStart && onShowAnimationStart()
 
-      shiftPoint(userPositionId)
+      shiftPoint(seatId)
+      metadata.seatId = seatId
       metadata.timerValue = seconds
       metadata.durationShow = seconds * 1000
       metadata.isExtraTimer = isExtraTimer
@@ -176,9 +182,9 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         <Animated.View ref={containerRef} style={[styles.SpinnerContainer, anim.container]}>
           <TextInput ref={timerRef} style={styles.TimerText} focusable={false} textAlignVertical={'center'} editable={false} underlineColorAndroid={null}/>
         </Animated.View>
-        <Animated.View ref={spinnerRef} style={[styles.Progress, anim.progressContainer]}>
+        <AnimatedTouchableOpacity ref={spinnerRef} activeOpacity={1} onPress={onPress} style={[styles.Progress, anim.progressContainer]}>
           <CustomImage style={styles.ProgressImage} resizeMode={'contain'} source={assets.progress} />
-        </Animated.View>
+        </AnimatedTouchableOpacity>
         <Animated.View ref={glowRef} style={[styles.GlowImageContainer, anim.glow]}>
           <CustomImage source={winnerAssets.winnerTopGlow} style={styles.GlowImage} resizeMode={'contain'} />
         </Animated.View>

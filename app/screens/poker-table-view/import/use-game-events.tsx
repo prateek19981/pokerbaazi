@@ -191,13 +191,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-player-image-hide') {
       blocks.playerImage.current && blocks.playerImage.current.hide(time, params.seatId)
 
-      if (params.userWasSeated && !gameState.state?.isTourney) {
-        seatsArray.forEach((_, index) => {
-          if (gameState.state?.userSeats.findIndex(user => user.seatId === index) < 0) {
-            blocks.playerImage.current && blocks.playerImage.current.status(time, index, 'none')
-          }
-        })
-      }
       blocks.commonValues.current.setCurrentUserSeated(gameState.state?.userSeated)
     }
 
