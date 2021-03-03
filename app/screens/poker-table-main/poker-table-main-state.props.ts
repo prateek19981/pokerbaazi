@@ -332,5 +332,8 @@ export interface PokerTableState {
 
   gameMaxBuyIn: number | null,
 
-  gameTourneyStakeDetails: PokerTableStakeDetails[]
+  gameTourneyStakeDetails: PokerTableStakeDetails[],
+
+  isProgressiveBounty: boolean,
+
 }

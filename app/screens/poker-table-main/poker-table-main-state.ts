@@ -94,6 +94,8 @@ const state: PokerTableState = {
 
   gameTourneyStakeDetails: [],
 
+  isProgressiveBounty: false
+
 }
 
 const gameState: PokerTableState | { } = { }

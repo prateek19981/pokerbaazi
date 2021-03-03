@@ -242,6 +242,7 @@ function getBountyInfo(this: TableConnector, response: any) {
         showBounty: this.parseBool(user.showBountyDetails),
         // bountyCount: this.parseInt(user.bountyCount),
         bountyAmount: this.parseInt(user.bountyAmount),
+        seatId: seatId
       })
     }
   }
@@ -504,6 +505,8 @@ function getGameStateInfo(this: TableConnector, response: any) {
   const source = response.classObj
 
   const gameId = this.parseInt(source.gameId)
+  const bounty = this.parseInt(source.bounty)
+  const isProgressiveBounty = this.parseBool(bounty === 2)
 
   let gameNumberOfCards = 2
   if (gameId === 2) gameNumberOfCards = 4
@@ -536,6 +539,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     showHandStrength: this.parseBool(source.handStrength) && this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards),
     sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
     isTourney: this.isTourney,
+    isProgressiveBounty,
     isInit: true,
     gameNumberOfCards,
     gameId,
@@ -645,6 +649,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     sitOutNextHand,
     gameId,
     isTourney,
+    isProgressiveBounty,
     isInit
   } = getGameStateInfo.call(this, response)
 
@@ -689,6 +694,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.isAutoSitout = isAutoSitout
   gameState.gameId = gameId
   gameState.isTourney = isTourney
+  gameState.isProgressiveBounty = isProgressiveBounty
 
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
@@ -734,9 +740,10 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   // Show/hide bounty in tourneys
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
-  } else {
-    this.fireAnimationEvent('table-bounty-hide', bountyHide)
   }
+  // else {
+  //   this.fireAnimationEvent('table-bounty-hide', bountyHide)
+  // }
 
   // Show/Hide user action
   if (userTurnOptions) {

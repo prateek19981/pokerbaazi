@@ -237,6 +237,7 @@ function getBountyInfo(this: TableConnector, response: any) {
       result.seats.push({
         showBounty: this.parseBool(user.showBountyDetails),
         bountyAmount: this.parseInt(user.bountyAmount),
+        seatId: seatId
       })
     }
   }
@@ -319,9 +320,10 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   // Show/hide bounty in tourneys
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
-  } else {
-    this.fireAnimationEvent('table-bounty-hide', bountyHide)
   }
+  // else {
+  //   this.fireAnimationEvent('table-bounty-hide', bountyHide)
+  // }
 
   this.fireAnimationEvent('table-player-image-init', userSeats)
   this.fireAnimationEvent('table-player-badge-init', userSeats)
