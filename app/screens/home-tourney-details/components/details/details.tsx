@@ -1,21 +1,32 @@
-import React, { useEffect, useState } from 'react'
-import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import {
+  Animated,
+  InteractionManager,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity, TouchableWithoutFeedback,
+  View,
+  ViewStyle,
+} from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { CardView, LoadProgress } from '../../../../components'
 
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, getMillis, images } from '@utils'
 import { getDateDiffInMiliseconds, getFormattedDate } from '../../../../utils/date'
 
 import { styles } from './details.styles'
 import { colors, Icon } from '@theme'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { Tooltip } from 'react-native-elements'
 
 const moneyIcon = images['image_money']
 const gobletIcon = images['image_goblet']
 const userIcon = images['image_user']
 const alarmClockIcon = images['image_alarm_clock']
+const info = images['image_info']
 
 const buttonActiveOpacity = 0.6
 
@@ -24,6 +35,11 @@ export interface DetailsScreenProps {
 }
 
 const getInFormat = (value) => [String(value).length === 1 ? `0${value}` : value]
+
+const customProps = {
+  dropDownHeight: 112,
+  dropDownWidth: 226,
+}
 
 export const Details: React.FunctionComponent<DetailsScreenProps> = observer((props: DetailsScreenProps) => {
   const store = useStores()
@@ -51,8 +67,12 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     isAddOnAvailable,
     addOnCount,
     parentTourneyDetails = [],
+    buyInDetails = []
   } = store.HomeTourneysDetails
 
+  const tooltipRef = useRef(null)
+  const upArrowRef = useRef(null)
+  let isToolTipOpen = useRef(false).current
   const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT['MMM_DD_YYYY_HHmm']))
   const [remainsDays, remainsHours, remainsMins] = tourneyStartTime
     ? getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1))
@@ -91,6 +111,41 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
 
     return () => task.cancel()
   }, [])
+  const closeTooltip = () => {
+    if (isToolTipOpen) {
+      isToolTipOpen = false
+      upArrowRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      tooltipRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    }
+  }
+
+  const onPressBreakUpInfo = () => {
+    if (!isToolTipOpen) {
+      isToolTipOpen = true
+      upArrowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+      tooltipRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+    } else {
+      closeTooltip()
+    }
+  }
+
+  const renderBreakIn = () => (
+    <>
+      <View ref={tooltipRef} style={styles.ToolTipContainer}>
+        <View style={styles.ToolTipContent}>
+          {buyInDetails.map(({ value, type }, index) => {
+            const _value = index === 4 ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
+            return (
+              <View style={styles.RowContainerSpaced} key={type}>
+                <Text style={styles.ToolTipTextType}>{type}</Text>
+                <Text style={styles.ToolTipTextValue}>{_value}</Text>
+              </View>
+            ) })}
+        </View>
+      </View>
+      <View ref={upArrowRef} style={styles.ToolTipArrow} />
+    </>
+  )
 
   const renderTime = () => (
     <CardView style={styles.TimeContainer}>
@@ -135,7 +190,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   )
 
   return (
-    <View style={styles.Container}>
+    <View style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={closeTooltip}>
       {/* {(isLoading || !isMount) && <LoadProgress />} */}
       {!isLoading && isMount && (
         <ScrollView>
@@ -147,7 +202,15 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                   <CustomImage source={moneyIcon} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
                 </View>
-                <Text style={styles.TextMinion}>Buy in</Text>
+                <View style={styles.RowContainer}>
+                  <Text style={styles.TextMinion}>Buy in</Text>
+                  <View>
+                    {renderBreakIn()}
+                    <TouchableOpacity onPress={onPressBreakUpInfo}>
+                      <CustomImage style={styles.InfoIcon} source={info} />
+                    </TouchableOpacity>
+                  </View>
+                </View>
               </View>
               <View style={styles.ContainerItemsCenter}>
                 <View style={styles.RowContainerCentered}>

@@ -100,6 +100,9 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         case 'PrivateTables':
           imageSrc = assets.cashGames
           break
+        case 'nps':
+          imageSrc = assets.nps
+          break
         default:
           break
       }
@@ -186,22 +189,16 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                   color={colors.palette.gray39}
                   size={14} />
               )}
-              {preset !== 'private-tables' ? (
-                <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
-                  {totalPlayersStats[preset]?.label ?? 'Coming Soon'}
-                </Text>
-              ) : (
-                <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
-                  {'Play with your friends'}
-                </Text>
-              )}
+              <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
+                {customProps.helperText}
+              </Text>
               <Text
                 style={[
                   styles.ContentValue,
                   (!showImage && styles.ContentValueCorrection),
                   { color: customProps.contentTextColor },
                 ]}>
-                {formatDecimal(totalPlayersStats[preset]?.count || '')}
+                {formatDecimal(totalPlayersStats[preset]?.count || customProps.helperText2)}
               </Text>
             </View>
           )}

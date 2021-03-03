@@ -50,6 +50,11 @@ function processLeaveSeat(this: TableConnector, response: any) {
   // Hide extra timer
   this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
 
+  // Hide bounty chips
+  if (this.isTourney) {
+    this.fireAnimationEvent('table-bounty-hide-chip', freeSeat)
+  }
+
 }
 
 function processAutoLeaveSeat(this: TableConnector, response: any) {
@@ -91,6 +96,9 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
   this.fireAnimationEvent('table-player-image-hide', freeSeat)
   this.fireAnimationEvent('table-player-badge-hide', freeSeat)
+  if (this.isTourney) {
+    this.fireAnimationEvent('table-bounty-hide-chip', freeSeat)
+  }
 
   if (freeSeat.userWasSeated) {
     this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)

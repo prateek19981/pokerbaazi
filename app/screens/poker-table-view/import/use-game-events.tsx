@@ -410,6 +410,22 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
     }
 
+    else if (event === 'table-bounty-show') {
+      const bountyChipsArr = params.seats.map(seat => {
+        const bountyAmount = store.PokerTables.getFormattedBalance(seat.bountyAmount, gameState.state?.gameBigBlind)
+        return { ...seat, bountyAmount }
+      })
+      blocks.bountyChips.current && blocks.bountyChips.current.show(bountyChipsArr)
+    }
+
+    // else if (event === 'table-bounty-hide') {
+    //   blocks.bountyChips.current && blocks.bountyChips.current.hide()
+    // }
+
+    else if (event === 'table-bounty-hide-chip') {
+      blocks.bountyChips.current && blocks.bountyChips.current.hideChip(params.seatId)
+    }
+
     // -------------------------------------- Modals Events ------------------------------------- //
 
     else if (event === 'table-player-action-show') {

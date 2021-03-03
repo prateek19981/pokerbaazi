@@ -44,19 +44,22 @@ function processUserSitAction(this: TableConnector, response: any) {
     // Show/Hide rejoin
     this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
     this.fireAnimationEvent('table-rejoin-show', gameState)
-  }
 
-  this.fireDataEvent('table-state-update', gameState)
+    if (!this.isTourney) {
+      if (postBlinds.showPostBlindCheckbox && !this.isTourney) {
+        this.fireAnimationEvent('table-post-blinds-show', postBlinds)
+      } else {
+        this.fireAnimationEvent('table-post-blinds-hide', postBlinds)
+      }
+    }
+
+    this.fireDataEvent('table-state-update', gameState) // Remove this??
+
+  }
 
   // Animation events
   this.fireAnimationEvent('table-player-image-status', userState)
   this.fireAnimationEvent('table-player-badge-status', userState)
-
-  if (postBlinds.showPostBlindCheckbox && !this.isTourney) {
-    this.fireAnimationEvent('table-post-blinds-show', postBlinds)
-  } else {
-    this.fireAnimationEvent('table-post-blinds-hide', postBlinds)
-  }
 
 }
 

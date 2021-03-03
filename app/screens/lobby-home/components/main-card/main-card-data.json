@@ -11,21 +11,25 @@
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "Play cash games wuth buy-ins starting from as low as ₹20. Choose from game formats such as Texas Hold'em, Omaha and 5 Card Omaha"
+    "tooolTipText": "Play cash games wuth buy-ins starting from as low as ₹20. Choose from game formats such as Texas Hold'em, Omaha and 5 Card Omaha",
+    "helperText": "Now playing",
+    "helperText2": "652"
   },
   "tournaments": {
     "titleOne": "Tour",
     "titleTwo": "naments",
-    "imageSrc": "TournamentsLottie",
-    "imageType": "lottie",
+    "imageSrc": "Tournaments",
+    "imageType": "image",
     "contentTextColor": "#FFFFFF",
-    "backgroundColor": "#6F0606",
+    "backgroundColor": "#B56089",
     "buttonText": "VIEW ALL",
-    "buttonBackgroundColor": "#6F0606",
+    "buttonBackgroundColor": "#B56089",
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "Tournaments start at a scheduled time with a fixed buy-in. All players start with a equal chip stack and compete until players keep getting eliminated"
+    "tooolTipText": "Tournaments start at a scheduled time with a fixed buy-in. All players start with a equal chip stack and compete until players keep getting eliminated",
+    "helperText": "Tournaments running",
+    "helperText2": "84"
   },
   "freerolls": {
     "titleOne": "Freerolls",
@@ -39,7 +43,9 @@
     "buttonBorderColor": "#14151A",
     "buttonTextColor": "#14151A",
     "showEyeButton": false,
-    "tooolTipText": "Practice your poker skills by playing tournaments with ₹0 buy-in and guaranteed prize-pool. Use your practice chips to play for free"
+    "tooolTipText": "Practice your poker skills by playing tournaments with ₹0 buy-in and guaranteed prize-pool. Use your practice chips to play for free",
+    "helperText": "Tournaments running",
+    "helperText2": "84"
   },
   "open-face": {
     "titleOne": "Open",
@@ -53,7 +59,9 @@
     "buttonBorderColor": "#D9FFFC",
     "buttonTextColor": "#D9FFFC",
     "showEyeButton": false,
-    "tooolTipText": "Open Face Chinese Poker - Coming soon"
+    "tooolTipText": "Open Face Chinese Poker - Coming soon",
+    "helperText": "Coming soon",
+    "helperText2": ""
   },
   "sit-and-go": {
     "titleOne": "Sit",
@@ -67,7 +75,9 @@
     "buttonBorderColor": "#E6FFFC",
     "buttonTextColor": "#E6FFFC",
     "showEyeButton": false,
-    "tooolTipText": "Sit & Go's are constantly running tournaments with limited no of players"
+    "tooolTipText": "Sit & Go's are constantly running tournaments with limited no of players",
+    "helperText": "Coming soon",
+    "helperText2": ""
   },
   "private-tables": {
     "titleOne": "Private",
@@ -81,20 +91,24 @@
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "Invite your friends and set up a home game"
+    "tooolTipText": "Invite your friends and set up a home game",
+    "helperText": "Play with your friends",
+    "helperText2": ""
   },
   "nps": {
     "titleOne": "National",
     "titleTwo": " Poker Series",
-    "imageSrc": "NPSLottie",
-    "imageType": "lottie",
+    "imageSrc": "nps",
+    "imageType": "image",
     "contentTextColor": "#FFFFFF",
-    "backgroundColor": "#000000",
+    "backgroundColor": "#191111",
     "buttonText": "VIEW ALL",
-    "buttonBackgroundColor": "#000000",
+    "buttonBackgroundColor": "#191111",
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "Invite your friends and set up a home game"
+    "tooolTipText": "India's biggest tournament series",
+    "helperText": "India's biggest",
+    "helperText2": "tournament series"
   }
 }

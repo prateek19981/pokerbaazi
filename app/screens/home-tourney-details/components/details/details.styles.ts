@@ -37,6 +37,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  RowContainerSpaced: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
+
   TimeItem: {
     alignItems: 'center',
     padding: 5,
@@ -131,6 +137,7 @@ export const styles = StyleSheet.create({
     borderRadius: 6,
     marginBottom: 20,
     padding: 20,
+    zIndex: 100,
 
     // shadowColor: colors.palette.shadowColor,
     // shadowOffset: {
@@ -221,4 +228,66 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
   } as ViewStyle,
+
+  InfoIcon: {
+    width: 14,
+    height: 14,
+    marginLeft: 7,
+  },
+
+  ToolTipContainer: {
+    display: 'none',
+    position: 'relative',
+    top: 19,
+    left: 0,
+    width: 150,
+    justifyContent: 'flex-end',
+    backgroundColor: colors.palette.white,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+    padding: 6,
+    paddingBottom: 0,
+  },
+
+  ToolTipContent: {
+    width: '100%',
+    alignSelf: 'flex-start',
+  },
+
+  ToolTipTextType: {
+    fontSize: 9,
+    color: colors.palette.grey9D,
+    fontFamily: fonts.regular,
+  },
+  ToolTipTextValue: {
+    fontSize: 9,
+    fontFamily: fonts.regular,
+  },
+
+  ToolTipArrow: {
+    display: 'none',
+    position: 'relative',
+    top: 14,
+    left: 9,
+    borderLeftWidth: 5,
+    borderRightWidth: 5,
+    borderBottomWidth: 5,
+    borderLeftColor: colors.palette.transparent,
+    borderRightColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.white,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+  },
 })
