@@ -7,6 +7,7 @@ import { HomeTourneyListModel } from '../home-tourney/home-tourney-list-list'
 import { HomeTourneyDetailsModel } from '../home-tourney/home-tourney-details'
 
 import { PokerTableMainModel } from '../poker-tables/poker-table-main'
+import { HomePrivateGamesModel } from '../home-private-games/home-private-games'
 import { AuthStoreModel } from './auth-store'
 import { PlayerStatsModel } from './player-stats'
 
@@ -81,6 +82,7 @@ const rootStoreProps = {
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   AuthDetails: types.optional(AuthStoreModel, {}),
   PokerTables: types.optional(PokerTableMainModel, {}),
+  HomePrivateGames: types.optional(HomePrivateGamesModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),
   HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),

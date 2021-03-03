@@ -1,0 +1,131 @@
+import * as React from 'react'
+import { useState } from 'react'
+import { View, TouchableOpacity, Text, Alert, ActivityIndicator } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import { BetterInput, CardView } from '@components'
+import { styles } from './join-table.style'
+import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
+import { colors, Icon } from '@theme'
+import { Device } from '@utils'
+import { Header } from 'react-native-elements'
+import { translate } from '../../../../i18n'
+
+export interface JoinTableProps {
+  navigation: any
+  route: {
+    params: {
+      tab?: string
+    }
+  }
+}
+
+const customProps = {
+  title: 'Join Private Table',
+  dropDownHeight: 100,
+  dropDownWidth: 180,
+}
+
+export const JoinTable: React.FunctionComponent<JoinTableProps> = observer(props => {
+  const navigation = useNavigation()
+  const store = useStores()
+  const { joinPrivateTable, isLoading } = store.HomePrivateGames
+  const [inviteCode, setInviteCode] = useState('')
+  const [errorMsg, setErrorMsg] = useState('')
+
+  const getLeftComponent = () => (
+    <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
+      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
+    </TouchableOpacity>
+  )
+
+  const getCenterComponent = () => (
+    <View style={styles.ItemCenterHeaderContainer}>
+      <Text style={styles.TitleText}>{customProps.title}</Text>
+    </View>
+  )
+
+  const navigateToTableNavigator = (item) => {
+    navigation.navigate('SwitchTabs', {
+      screen: 'PokerTableMain',
+      params: {
+        openTableIds: [{
+          id: item.id,
+          roomId: item.roomId,
+          serverId: item.serverId,
+          tourneyId: 1, // Not getting this
+          gameType: item.gameId,
+          lobbyId: item.lobbyId,
+          serverUrl: item.serverUrl,
+          gameId: item.gameId,
+          gameTitle: item.gameId ? translate(`gameVariants.variant-${item.gameId}`).toUpperCase() : ''
+        }],
+
+        // Need to disable navigation animation so that
+        // hiding modal dialog unveils game table.
+        disableAnimation: true
+      }
+    })
+  }
+
+  const handleJoinPrivateTable = async () => {
+    const data = await joinPrivateTable(inviteCode)
+    if (data.table) {
+      if (store.PokerTables.canJoinTables) {
+        navigateToTableNavigator(data.table)
+      } else {
+        Alert.alert(
+          'Maximum Tables Opened',
+          'You are only allowed to open 3 tables at a time',
+          [
+            { text: 'Go to my tables', onPress: () => { navigateToTableNavigator(data.table) } },
+            { text: 'Continue', onPress: () => { } },
+          ],
+        )
+      }
+    } else {
+      setErrorMsg(data.message)
+    }
+  }
+
+  return (
+    <View style={styles.Container}>
+      <Header
+        leftComponent={getLeftComponent()}
+        centerComponent={getCenterComponent()}
+        containerStyle={{
+          backgroundColor: colors.palette.blue04,
+          paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+          height: Device.isAndroid ? (50 + Device.insetTop) : 60,
+        }}
+      />
+      <CardView style={styles.CardView} >
+        <View style={styles.InputWrapper} >
+          <BetterInput
+            style={styles.TextInput}
+            containerStyle={styles.TextInputContainer}
+            placeholderY={15}
+            placeholder='Invite Code'
+            value={inviteCode}
+            returnKeyType={'done'}
+            isUnderline={true}
+            isError={errorMsg}
+            onChangeText={text => {
+              errorMsg && setErrorMsg('')
+              setInviteCode(text)
+            }}
+            errorText={errorMsg}
+            contextMenuHidden={true}
+          />
+          <Text style={styles.InfoText} >Enter invite code shared by your friend</Text>
+        </View>
+        <TouchableOpacity onPress={handleJoinPrivateTable} activeOpacity={0.5} style={styles.JoinButton}>
+          {isLoading
+            ? <ActivityIndicator color={colors.palette.whiteFF}/>
+            : <Text style={styles.JoinButtonText}>JOIN PRIVATE TABLE</Text>}
+
+        </TouchableOpacity>
+      </CardView>
+    </View>
+  )
+})

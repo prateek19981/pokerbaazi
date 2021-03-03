@@ -12,6 +12,10 @@ import lobbyGetRegisteredTourneys from './methods/lobby/lobby-get-registered-tou
 import lobbyGetUserOpenTableList from './methods/lobby/lobby-get-user-open-table-list'
 import lobbyGetTourneyAllocatedTable from './methods/lobby/lobby-get-tourney-allocated-table'
 import lobbyGetSimilarTable from './methods/lobby/lobby-get-similar-table'
+import lobbyGetPrivateTableList from './methods/lobby/lobby-get-private-table-list'
+import lobbyCreatePrivateTable from './methods/lobby/lobby-create-private-table'
+import lobbyDeletePrivateTable from './methods/lobby/lobby-delete-private-table'
+import lobbyJoinPrivateTable from './methods/lobby/lobby-join-private-table'
 import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
 import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
 import lobbyGetUserInfo from './methods/lobby/lobby-get-user-info'
@@ -476,6 +480,10 @@ export class LobbyConnector extends BaseConnector {
   getRegisteredTourneys = lobbyGetRegisteredTourneys.requestMethod
   getUserOpenTableList = lobbyGetUserOpenTableList.requestMethod
   getSimilarTable = lobbyGetSimilarTable.requestMethod
+  getPrivateTableList = lobbyGetPrivateTableList.requestMethod
+  createPrivateTable = lobbyCreatePrivateTable.requestMethod
+  deletePrivateTable = lobbyDeletePrivateTable.requestMethod
+  joinPrivateTable = lobbyJoinPrivateTable.requestMethod
   getUserInfo = lobbyGetUserInfo.requestMethod
   setTableSettings = lobbySetTableSettings.requestMethod
   setUserAvatar = lobbySetUserAvatar.requestMethod

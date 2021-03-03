@@ -24,8 +24,6 @@ import { PokerModalChatProps } from './poker-modal-chat.props'
 import { FlatList } from "react-native-gesture-handler"
 import { CustomImage, IconAvatar, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
-import PaperPlane from './assets/send.svg'
-import SendButton from './assets/send-button.svg'
 import { Device, images } from '@utils'
 import { Entypo } from '@expo/vector-icons'
 
@@ -35,6 +33,9 @@ import {
 } from '../poker-table-main/poker-table-main-state.props'
 
 const checkboxIcon = images['image_checkbox']
+const paperPlane = images['image_paper_plane']
+const sendButton = images['image_send_button']
+const send = images['image_send']
 const chatOptions = ({ item, index }) => {
   return (
     <TouchableOpacity
@@ -59,7 +60,7 @@ const chatPhrasesItems = ({ item, index }) => {
       onPress={item.onPress}
     >
       <Text style={[styles.ChatPhrasesText, styles.TextAlign]}> {item.label} </Text>
-      <PaperPlane style={styles.SendChatLogo} height={16} width={16} />
+      <CustomImage resizeMode='contain' source={send} style={styles.SendChatLogo} />
     </TouchableOpacity>
   )
 }
@@ -282,11 +283,9 @@ const PokerModalChatComponent = memo(
                 onChangeText={onChangeText}
                 underlineColorAndroid={null}
               />
-              <SendButton
-                onPress={submitText}
-                height={28}
-                width={28}
-              />
+              <TouchableOpacity activeOpacity={0.5} onPress={submitText}>
+                <CustomImage source={sendButton} style={styles.SendButton} resizeMode='contain'/>
+              </TouchableOpacity>
             </View>
             <Icon
               onPress={openedActionSheet}

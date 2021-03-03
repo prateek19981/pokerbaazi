@@ -73,7 +73,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     // navigation.navigate('HomeCashGames')
     if (item.isPrivate) {
       Alert.alert('Private Table', 'This is a private table please try to open some other table.')
-
     } else {
       navigation.navigate('SwitchTabs', {
         screen: 'PokerTableMain',

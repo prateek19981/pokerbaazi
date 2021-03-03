@@ -122,6 +122,13 @@ export const styles = StyleSheet.create({
   SendChatLogo: {
     flex: 0.5,
     marginRight: 31,
+    height: 16,
+    width: 16,
+  } as ViewStyle,
+
+  SendButton: {
+    height: 28,
+    width: 28,
   } as ViewStyle,
 
   ChatPhrasesFooterContainer: {

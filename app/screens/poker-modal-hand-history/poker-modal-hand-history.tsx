@@ -23,15 +23,16 @@ import {
   SafeAreaViewComponent,
 } from 'react-native'
 import * as Haptics from 'expo-haptics'
-import { SwipeModal } from '@components'
+import { CustomImage, SwipeModal } from '@components'
 import { styles } from './poker-modal-hand-history-style'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { colors, Icon } from '@theme'
 import { translate } from '../../i18n'
 import { CustomisedTabBar, HandDetail, HandSummary } from './components'
-import LeftArrowIcon from './assets/left-arrow.svg'
-import RightArrowIcon from './assets/right-arrow.svg'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
+
+const rightArrow = images['image_right_arrow']
+const leftArrow = images['image_left_arrow']
 
 interface PokerModalHandHistoryProps { }
 
@@ -213,7 +214,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
 
         <View style={styles.FooterContainer}>
           <Pressable ref={leftArrowRef} onPress={goToPreviousHand}>
-            <LeftArrowIcon height={30} width={30}/>
+            <CustomImage style={styles.Icon} source={leftArrow}/>
           </Pressable>
           <View style={styles.totalHistoryWrapper} >
             <TextInput ref={footerRecordIndexRef} style={styles.RecordText} editable={false} underlineColorAndroid={null} multiline={true}/>
@@ -222,7 +223,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
             </View>
           </View>
           <Pressable ref={rightArrowRef} onPress={goToNextHand}>
-            <RightArrowIcon height={30} width={30}/>
+            <CustomImage style={styles.Icon} source={rightArrow}/>
           </Pressable>
         </View>
       </View>

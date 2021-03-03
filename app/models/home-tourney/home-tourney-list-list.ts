@@ -20,6 +20,10 @@ export const HomeTourneyListModel = types
     isRegisteredTourneyTimeout: false,
   })
   .views(self => ({
+    get rtList() {
+      return self.filterDetails.filter(self.registeredTourneyList)
+    },
+
     get filteredList() {
       return self.filterDetails.filter(self.list)
     },
@@ -89,6 +93,14 @@ export const HomeTourneyListModel = types
       const listener = (type, event, data) => self.updateList(data)
       const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-tourney-list')
       yield self.fetch(lobbyType)
+      return unsubscribe
+    })
+  }))
+  .actions(self => ({
+    subscribeRt: flow(function*(lobbyType: number) {
+      const listener = (type, event, data) => self.updateList(data)
+      const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-tourney-list')
+      yield self.fetchRegisteredTourney(lobbyType)
       return unsubscribe
     })
   }))

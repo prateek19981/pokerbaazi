@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
 import { Text, TouchableOpacity, Vibration, View } from 'react-native'
-import { CardView, OverlapCardHolder, ScreenHeader, useToaster } from '@components'
+import { CardView, CustomImage, OverlapCardHolder, ScreenHeader, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -8,14 +8,14 @@ import { Tabs } from './components/tabs/tabs'
 import { styles } from './drawer-hand-history-item-modal.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import UpArrow from './assets/up-arrow.svg'
-import DownArrow from './assets/down-arrow.svg'
 import { Summary } from './components/summary/summary'
 import { Detail } from './components/detail/detail'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 
 const Tab = createMaterialTopTabNavigator()
 const ScreenId = 'HandHistoryModal'
+const upArrow = images['image_up_arrow']
+const downArrow = images['image_down_arrow']
 
 interface DrawerHandHistoryItemModalProps {}
 
@@ -32,7 +32,6 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
     winLoss,
     tableRit,
   } = handsHistory.hands[selectedHandIndex]
-  const SVG = +winLoss > 0 ? UpArrow : DownArrow
 
   useToaster(ScreenId, rootStore.GamingHistoryStore)
   useEffect(() => { getHandHistoryDetail(ScreenId) }, [])
@@ -67,7 +66,7 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
           <View style={styles.TextInfoWrapper}>
             <View style={styles.RowCenter}>
               <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
-              <SVG/>
+              <CustomImage source={+winLoss > 0 ? upArrow : downArrow} style={styles.ArrowIcon}/>
             </View>
             <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
           </View>

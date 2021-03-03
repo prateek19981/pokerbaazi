@@ -1,0 +1,162 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+export const styles = StyleSheet.create({
+  Container: {
+    backgroundColor: colors.palette.greyF2,
+    flex: 1,
+  } as ViewStyle,
+
+  ContentWrapper: {
+    paddingHorizontal: 16,
+  } as ViewStyle,
+
+  ModalButtonText: {
+    color: colors.palette.blue,
+    fontSize: 16,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  MessageText: {
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    textAlign: 'center'
+  } as TextStyle,
+
+  Content: {
+    backgroundColor: colors.palette.white,
+    width: '100%',
+    height: 210,
+    borderRadius: 20,
+    overflow: 'hidden',
+  } as ViewStyle,
+
+  MarginHelper: {
+    marginTop: 10
+  } as ViewStyle,
+
+  ModalButton: {
+    width: '50%',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+
+  ButtonWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.palette.greyFA,
+    height: 58
+  } as ViewStyle,
+
+  InfoWrapper: {
+    flex: 1,
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    paddingTop: Device.screenWidth * 0.05,
+    paddingBottom: Device.screenWidth * 0.1
+  } as ViewStyle,
+
+  TableRoundButton: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 32,
+    width: 24,
+  },
+
+  DeletePriTableText: {
+    textAlign: 'center',
+    fontSize: 14,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  Icon: {
+    width: 16,
+    height: 16,
+    marginLeft: 10
+  } as ImageStyle,
+
+  IconWallet: {
+    marginRight: 20,
+    marginLeft: 18,
+  },
+
+  DropDownContainer: {
+    backgroundColor: colors.palette.white,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+  } as ViewStyle,
+
+  IconMore: {
+    marginLeft: 0,
+    marginTop: -2
+  },
+
+  DropDownContentContainer: {
+    justifyContent: 'flex-start',
+    paddingVertical: 12,
+  } as ViewStyle,
+
+  DropDownItem: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+  } as ViewStyle,
+
+  DropDownText: {
+    fontSize: 12,
+    marginLeft: 10,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  ActionButton: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: Device.screenWidth * 0.42,
+    height: 35,
+    borderWidth: 1,
+    borderColor: colors.palette.blue04,
+    borderRadius: 5
+  },
+
+  ActionButtonWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginHorizontal: 16,
+    marginVertical: 20
+  },
+
+  ButtonText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.palette.blue04
+  },
+
+  EmptyView: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ContentContainer: {
+    flexGrow: 1
+  },
+
+  EmptyText: {
+    fontFamily: fonts.regular,
+    fontSize: 14
+  } as TextStyle
+
+})

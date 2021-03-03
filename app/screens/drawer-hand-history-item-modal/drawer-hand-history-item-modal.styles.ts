@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -10,6 +10,11 @@ export const styles = StyleSheet.create({
   OverlapCardStyle: {
     height: 60
   } as ViewStyle,
+
+  ArrowIcon: {
+    width: 15,
+    height: 15
+  } as ImageStyle,
 
   ItemConatiner: {
     paddingTop: 14,

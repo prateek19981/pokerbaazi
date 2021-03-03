@@ -79,6 +79,10 @@ import {
   DrawerHandHistorySession,
   DrawerHandHistoryItemModal,
   DrawerMyCareer,
+  HomePrivateGames,
+  JoinTable,
+  CreateTable,
+  ShareTable,
 
 } from '../screens'
 
@@ -179,6 +183,9 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="LobbyNavigator" component={LobbyDrawerNavigator} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeCashGamesFilterModal" component={HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomeCashGamesItemModal" component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name="JoinPrivateTableModal" component={JoinTable} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name="CreatePrivateTableModal" component={CreateTable} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name="SharePrivateTableModal" component={ShareTable} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomeTourneyBlindsModal" component={HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomeTourneyFilterModal" component={HomeTourneyFilterModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="HomeCashGames" component={HomeCashGames} options={styles.mainScreenConfig}/>
@@ -187,6 +194,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="TourneySatelliteListing" component={TourneySatelliteListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomePracticeGames" component={HomePracticeGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeTourneyRegistered" component={HomeTourneyRegistered} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="PokerPrivateTable" component={HomePrivateGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeOpenFace" component={HomeOpenFace} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="Referral" component={Referral} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={styles.fadeModalConfig}/>

@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '../../../../utils/device'
 
 const cardViewParams = {
   cornerRadius: 20,
@@ -81,6 +82,9 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
   } as ViewStyle,
+  LottieContainer: {
+    width: '100%',
+  } as ViewStyle,
 
   ImageContainerBackground: {
     backgroundColor: colors.palette.white,
@@ -119,10 +123,15 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 20,
     marginBottom: -32,
   } as ImageStyle,
+  LottieView: {
+    width: '100%',
+    aspectRatio: 264 / 248,
+    marginBottom: -32,
+  } as ViewStyle,
 
   TextContainer: {
     paddingTop: 24,
-    paddingHorizontal: 24,
+    paddingHorizontal: 12,
   } as ViewStyle,
 
   Title: {
@@ -136,7 +145,7 @@ export const styles = StyleSheet.create({
 
   TitleText: {
     lineHeight: 26,
-    fontSize: 22,
+    fontSize: 18,
     fontFamily: fonts.bold,
   } as TextStyle,
 
@@ -226,5 +235,5 @@ export const styles = StyleSheet.create({
 
   SvgIconWhite: {
     color: colors.palette.white,
-  } as ViewStyle
+  } as ViewStyle,
 })

@@ -98,6 +98,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             case 'open-face':
               Alert.alert('Coming Soon')
               break
+            case 'private-tables':
+              navigation.navigate('PokerPrivateTable')
+              break
             default:
               break
           }

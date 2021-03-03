@@ -1,7 +1,8 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
 import { Alert, Text, TouchableOpacity, View } from 'react-native'
 import { useObserver } from 'mobx-react-lite'
-import { CardView } from '../../../../components'
+// import { TouchableOpacity } from 'react-native-gesture-handler'
+import { CardView, LottieView } from '../../../../components'
 import { Device, formatDecimal } from '@utils'
 import { colors, Icon } from '@theme'
 
@@ -14,6 +15,9 @@ import Presets from './main-card-data.json'
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
 import assets from './assets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import PrivateTableLottie from '../../../home-private-games/assets/invite-friend.json'
+import NPSLottie from './assets/lotties/nps-lottie.json'
+import TournamentsLottie from './assets/lotties/tournament-lottie.json'
 
 const activeOpacityBtn = 0.6
 
@@ -21,7 +25,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
   (props, ref: Ref<{ enable: any; disable: any }>) => {
     const {
       preset = 'cash-games',
-      totalPlayersStats,
+      totalPlayersStats = { },
       onSeatTapped,
       onViewTapped,
       showImage,
@@ -44,14 +48,23 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
       }
     })
 
-    const setInfo = () => showInfo(!info)
-
+    const setInfo = () => {
+      if (info) {
+        showInfo(false)
+      } else {
+        showInfo(true)
+      }
+    }
     const _onViewTapped = useCallback(() => {
       if (info) {
         showInfo(false)
       }
       !!onViewTapped && onViewTapped(preset)
     }, [onViewTapped, preset, info])
+
+    // const _onSeatTapped = useCallback((e) => {
+    //   !!onSeatTapped && onSeatTapped(e)
+    // }, [onSeatTapped])
 
     const getToolTipIcon = (preset, showImage) => {
       if (preset !== 'freerolls') {
@@ -84,10 +97,31 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         case 'Sit-Go':
           imageSrc = assets.sitAndGo
           break
+        case 'PrivateTables':
+          imageSrc = assets.cashGames
+          break
         default:
           break
       }
       return imageSrc
+    }, [])
+
+    const getLottieSource = useCallback((lottie) => {
+      let lottieSrc
+      switch (lottie) {
+        case 'PrivateTableLottie':
+          lottieSrc = PrivateTableLottie
+          break
+        case 'NPSLottie':
+          lottieSrc = NPSLottie
+          break
+        case 'TournamentsLottie':
+          lottieSrc = TournamentsLottie
+          break
+        default:
+          break
+      }
+      return lottieSrc
     }, [])
 
     return useObserver(() => (
@@ -108,19 +142,23 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         <TouchableOpacity
           activeOpacity={activeOpacityBtn}
           disabled={!enabled}
-          onPress={setInfo}
+          onPress={() => setInfo()}
           style={[styles.ToolTipIconContainer, (!showImage && styles.ToolTipIconContainerCorrection)]}
           hitSlop={styles.HitSlop}
         >
           {getToolTipIcon(preset, showImage)}
         </TouchableOpacity>
-
-        {showImage && (
+        {showImage && customProps.imageType === 'image' && (
           <View style={[
             styles.ImageContainer,
             (preset === 'freerolls' && styles.ImageContainerBackground),
           ]}>
             <CustomImage style={[styles.ScreenMainImage, Device.isExpo && { height: null }]} fadeDuration={0} source={getImageSource(customProps.imageSrc)} />
+          </View>
+        )}
+        {showImage && customProps.imageType === 'lottie' && (
+          <View style={styles.LottieContainer}>
+            <LottieView style={styles.LottieView} source={getLottieSource(customProps.imageSrc)} autoPlay loop />
           </View>
         )}
 
@@ -148,16 +186,22 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
                   color={colors.palette.gray39}
                   size={14} />
               )}
-              <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
-                {totalPlayersStats?.label ?? 'Coming Soon'}
-              </Text>
+              {preset !== 'private-tables' ? (
+                <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
+                  {totalPlayersStats[preset]?.label ?? 'Coming Soon'}
+                </Text>
+              ) : (
+                <Text style={[styles.ContentText, { color: customProps.contentTextColor }]}>
+                  {'Play with your friends'}
+                </Text>
+              )}
               <Text
                 style={[
                   styles.ContentValue,
                   (!showImage && styles.ContentValueCorrection),
                   { color: customProps.contentTextColor },
                 ]}>
-                {formatDecimal(totalPlayersStats?.count || 0)}
+                {formatDecimal(totalPlayersStats[preset]?.count || '')}
               </Text>
             </View>
           )}

@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
@@ -22,6 +22,12 @@ export const styles = StyleSheet.create({
     left: 0,
     alignSelf: 'center',
   } as ViewStyle,
+
+  Icon: {
+    height: 30,
+    width: 30,
+    resizeMode: 'contain'
+  } as ImageStyle,
 
   HeaderTextContainer: {
     flexDirection: 'row',
