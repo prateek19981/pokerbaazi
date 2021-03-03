@@ -101,6 +101,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             case 'private-tables':
               navigation.navigate('PokerPrivateTable')
               break
+            case 'sit-and-go':
+              Alert.alert('Coming Soon')
+              break
+            case 'nps':
+              Alert.alert('Coming Soon')
+              break
             default:
               break
           }
