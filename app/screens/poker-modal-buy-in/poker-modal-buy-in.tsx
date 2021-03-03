@@ -374,8 +374,7 @@ const PokerModalBuyInInternal: Component = observer(() => {
   const timer = useRef(null)
   const joinGameInPressed = useRef<boolean>(false)
 
-  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
-  const gameState = useGameState(tableIndex)
+  const gameState = useGameState(table?.roomId)
 
   const {
     gameBigBlind,

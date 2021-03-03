@@ -23,7 +23,7 @@ import { PrizeList } from './components/prize-list/prize-list'
 import { TableList } from './components/table-list/table-list'
 import { BlindList } from './components/blind-list/blind-list'
 import { PokerModalMiniTourneyComponentProps, PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
-import { PokerTableMiniTourneyModel } from '../poker-table-main/poker-table-main-state.props'
+import { PokerTableMiniTourneyModel, PokerTableStakeDetails } from '../poker-table-main/poker-table-main-state.props'
 
 const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyComponentProps, ref) => {
   const { data, stakeDetails, onTablePress, getData, onHide, renderContent } = props
@@ -132,10 +132,8 @@ export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = obse
 
   const isVisible = store.PokerTables.showMiniTourneyLobby.isVisible
 
-  const [data, setData] = useState<{ loaded: boolean, gameMiniTourney: PokerTableMiniTourneyModel[], tableIndex: number|null }>({ loaded: false, gameMiniTourney: [], tableIndex: null })
-  const gameState = useGameState(data.tableIndex)
-
-  const { gameTourneyStakeDetails } = gameState.state || { }
+  const [data, setData] = useState<{ loaded: boolean, gameMiniTourney: PokerTableMiniTourneyModel[], gameTourneyStakeDetails: PokerTableStakeDetails[], roomId: number|null }>
+  ({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null })
 
   const pokerTableModalRef = useRef(null)
   const miniTourneyRef = useRef(null)
@@ -163,16 +161,18 @@ export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = obse
 
   }, [])
 
-  const getData = async () => {
+  const getData = useRef(async () => {
     const table = store.PokerTables.activeTable
-    const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
+    const gameState = useGameState(table.roomId)
+    const { gameTourneyStakeDetails } = gameState.state
     const { tourneyId, gameType } = table || { }
+
     const gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
-    setData({ loaded: true, gameMiniTourney, tableIndex })
-  }
+    setData({ loaded: true, gameMiniTourney, gameTourneyStakeDetails, roomId: table.roomId })
+  }).current
 
   const onHide = () => {
-    setData({ loaded: false, gameMiniTourney: [], tableIndex: null })
+    setData({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null })
   }
 
   useEffect(() => {
@@ -192,7 +192,7 @@ export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = obse
     <PokerModalMiniTourneyComponent
       ref={miniTourneyRef}
       data={data.gameMiniTourney}
-      stakeDetails={gameTourneyStakeDetails}
+      stakeDetails={data.gameTourneyStakeDetails}
       onTablePress={onTablePress}
       renderContent={data.loaded}
       getData={getData}

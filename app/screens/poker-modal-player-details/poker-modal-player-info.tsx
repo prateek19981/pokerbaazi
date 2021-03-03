@@ -326,12 +326,12 @@ export const PlayerInfo = memo(
 
     const showDownProgress = useRef(() => (
       <View style={styles.ProgressBarContainer}>
-        <TouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
+        <TouchableOpacity activeOpacity={0.6} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
           <Icon name={'info-icon-big'} color={colors.palette.yellow42} size={10} />
           <Text style={styles.OrangeProgressBarText}>WSD</Text>
         </TouchableOpacity>
         <ProgressBar ref={showDownProgressRef}/>
-        <TouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
+        <TouchableOpacity activeOpacity={0.6} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
           <Text style={styles.BlueProgressBarText}>WTSD</Text>
           <Icon name={'info-icon-big'} color={colors.palette.blueE3} size={10} />
         </TouchableOpacity>

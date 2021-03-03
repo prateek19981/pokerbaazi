@@ -45,10 +45,12 @@ function processUserBackAction(this: TableConnector, response: any) {
     }
 
     // Show/Hide post blinds
-    if (gameState.showPostBlindCheckbox && !this.isTourney) {
-      this.fireAnimationEvent('table-post-blinds-show', gameState)
-    } else {
-      this.fireAnimationEvent('table-post-blinds-hide', reJoinHideState)
+    if (!this.isTourney) {
+      if (gameState.showPostBlindCheckbox && !this.isTourney) {
+        this.fireAnimationEvent('table-post-blinds-show', gameState)
+      } else {
+        this.fireAnimationEvent('table-post-blinds-hide', reJoinHideState)
+      }
     }
   }
 

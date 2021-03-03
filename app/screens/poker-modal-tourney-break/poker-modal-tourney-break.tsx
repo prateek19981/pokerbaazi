@@ -5,8 +5,7 @@ import { SwipeModal } from '@components'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 
-interface PokerModalTournamentBreakProps {
-}
+interface PokerModalTournamentBreakProps { }
 
 export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTournamentBreakProps, ref) => {
 

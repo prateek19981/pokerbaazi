@@ -37,13 +37,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const navigation = useNavigation()
   const { tableIndex } = props
   const table = store.PokerTables.openTables[tableIndex]
-  const gameState = useGameState(tableIndex)
+  const gameState = useGameState(table.roomId)
   const prevTableIndex = useRef(null)
 
   const points = useGamePoints(table)
-  const modals = useGameModals(table, tableIndex)
+  const modals = useGameModals(table)
   const blocks = useGameBlocks(table, gameState, points)
-  const events = useGameEvents(table, points, blocks, modals, tableIndex)
+  const events = useGameEvents(table, points, blocks, modals)
   const tests = useGameTests(table, points, modals)
 
   const deskRef = useRef<CustomImageRef>(null)
@@ -83,6 +83,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       table.eventQueueManager.detachQueueHandler()
       table.c.detachEventHandler()
 
+      // Resetting state from custom state management
+      gameState.resetGameState(table.roomId)
+
       // Destroy if player left this table
       if (table.willDestroy)
         table.destroy()
@@ -90,9 +93,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
       // live reloads. Therefore, invalidating socket connection.
       // table.c.disconnect()
-
-      // Resetting state from custom state management
-      gameState.resetGameState(tableIndex)
 
     }
 
@@ -108,7 +108,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     if (type === 'data') {
 
       // table.updateModel(event, params)
-      gameState.updateGameState(tableIndex, event, params)
+      gameState.updateGameState(table.roomId, event, params)
 
       // After handling tale-init, we're initialized.
       // Note that table-init is still in the queue

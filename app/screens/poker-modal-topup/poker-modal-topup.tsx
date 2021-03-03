@@ -330,8 +330,7 @@ const PokerModalTopupInternal: Component = observer(() => {
   const table = store.PokerTables.activeTable
   const isVisible = store.PokerTables.showTopup.isVisible
 
-  const tableIndex = store.PokerTables.openTables.findIndex(pokerTable => pokerTable === table)
-  const gameState = useGameState(tableIndex)
+  const gameState = useGameState(table?.roomId)
   const { gameBigBlind, gameSmallBlind, gameId, userSeatId } = gameState.state || { }
 
   const topUpModalRef = useRef(null)
@@ -373,7 +372,7 @@ const PokerModalTopupInternal: Component = observer(() => {
 
   const onPressTopUp = useCallback(
     async topUpAmount => {
-      gameState.setState(tableIndex, { isTopUpSuccess: false, isTopUpPending: true })
+      gameState.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
       await table.c.topUpUserChips(topUpAmount)
       store.PokerTables.setShowTopup(false)
     },
