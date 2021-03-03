@@ -6,6 +6,7 @@ const assets = {
   freerolls: images['image_freerolls'],
   openFace: images['image_open_face'],
   sitAndGo: images['image_sit_and_go'],
+  nps: images['image_nps'],
 }
 
 export default assets

@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
   LogoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 50,
+    marginTop: 30,
   } as ViewStyle,
 
   PokerBaaziImage: {
@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
 
   PlayerIcon: {
     resizeMode: 'contain',
-    height: '66%',
+    height: '75%',
     width: '100%',
     marginLeft: 0,
   } as ImageStyle,

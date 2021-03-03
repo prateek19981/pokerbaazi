@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
 
   ContentValue: {
     paddingLeft: 24,
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   } as TextStyle,
