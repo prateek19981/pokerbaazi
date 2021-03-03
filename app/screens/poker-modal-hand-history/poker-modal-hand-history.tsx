@@ -39,7 +39,17 @@ interface PokerModalHandHistoryProps { }
 const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
 
   const store = useStores()
-  const { handHistory = [], smallBlind, bigBlind, gameId, renderContent, getGameHandHistory, onHide } = props
+  const {
+    handHistory = [],
+    smallBlind,
+    bigBlind,
+    gameId,
+    renderContent,
+    onHide,
+    loaderContainerRef,
+    loaderRef,
+    setModalOpen
+  } = props
   const handHistoryRef = useRef([])
   const tabsRef = useRef([]).current
   const activeTabIndex = useRef(0)
@@ -51,9 +61,6 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   const mainContainerRef = useRef(null)
   const swipeModalRef = useRef(null)
 
-  const loaderContainerRef = useRef<View>(null)
-  const loaderRef = useRef<ActivityIndicator>(null)
-
   const leftArrowRef = useRef<TouchableOpacity>(null)
   const rightArrowRef = useRef<TouchableOpacity>(null)
 
@@ -62,10 +69,6 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     headerHandIdTextRef.current && headerHandIdTextRef.current.setNativeProps({ text: `${handHistory[newIndex]?.handId || ''}` })
     footerRecordIndexRef.current && footerRecordIndexRef.current.setNativeProps({ text: `${handHistory.length - newIndex} / ${handHistory.length}` })
     footerRecordHelperIndexRef.current && footerRecordHelperIndexRef.current.setNativeProps({ text: `Showing last ${handHistory.length} hands` })
-  }
-
-  const hideLoader = () => {
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
   }
 
   useEffect(() => {
@@ -131,15 +134,11 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
 
   const show = useRef(() => {
     currentHandIndex.current = 0
-    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
     swipeModalRef.current.show()
   }).current
 
   const hide = useRef(() => {
     swipeModalRef.current && swipeModalRef.current.hide()
-    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
     currentHandIndex.current = -1
   }).current
 
@@ -151,13 +150,13 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     onHide()
   }).current
 
-  const onLayout = () => {
-    mainContainerRef.current &&
-    mainContainerRef.current.measure(() => {
-      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      loaderRef.current.setNativeProps({ animating: false })
-    })
-  }
+  // const onLayout = () => {
+  //   mainContainerRef.current &&
+  //   mainContainerRef.current.measure(() => {
+  //     loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+  //     loaderRef.current.setNativeProps({ animating: false })
+  //   })
+  // }
 
   return (
     <SwipeModal
@@ -173,14 +172,13 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
       showHeader={false}
       animatedContainerStyle={styles.ModalContainer}
       contentContainerStyle={styles.ModalContainer}
-      onModalShow={getGameHandHistory}
       lazy={true}
       renderContent={renderContent}
+      onModalShow={() => { setModalOpen() }}
     >
       <View
         ref={mainContainerRef}
         style={[styles.SafeAreaContainer, { paddingTop: Device.insetTop }]}
-        onLayout={onLayout}
       >
         <View style={styles.HeaderContainer}>
           <View style={styles.HeaderTextContainer}>
@@ -240,6 +238,28 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
 
   const [data, setData] = useState({ loaded: false, handHistory: [], gameSmallBlind: 0, gameBigBlind: 0, gameId: 0, roomId: null })
 
+  const loaderContainerRef = useRef<View>(null)
+  const loaderRef = useRef<View>(null)
+  const isModalOpen = useRef(false)
+  const isDataReceived = useRef(false)
+
+  const loaderHide = () => {
+    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+  }
+
+  const setModalOpen = () => {
+    if (isDataReceived) {
+      loaderHide()
+    }
+    isModalOpen.current = true
+  }
+
+  const loaderShow = () => {
+    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+    loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
+  }
+
   const getGameHandHistory = useRef(async () => {
     const table = store.PokerTables.activeTable
     const gameState = useGameState(table.roomId)
@@ -248,10 +268,26 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
     const handHistory = await table.c.getGameHandHistory()
 
     setData({ loaded: true, handHistory, gameSmallBlind, gameBigBlind, gameId, roomId: table.roomId })
+
+    if (isModalOpen) {
+      loaderHide()
+    }
+    isDataReceived.current = true
+
   }).current
 
   const onHide = () => {
     setData({ loaded: false, handHistory: [], gameSmallBlind: 0, gameBigBlind: 0, gameId: 0, roomId: null })
+  }
+
+  const showModal = () => {
+    loaderShow()
+    handHistoryRef.current && handHistoryRef.current.show()
+  }
+
+  const hideModal = () => {
+    handHistoryRef.current && handHistoryRef.current.hide()
+    loaderHide()
   }
 
   // console.log('PokerModalHandHistoryComponent Render')
@@ -259,9 +295,10 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
   useEffect(() => {
     (async () => {
       if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected && isVisible) {
-        handHistoryRef.current.show()
+        getGameHandHistory()
+        showModal()
       } else {
-        handHistoryRef.current.hide()
+        hideModal()
       }
     })()
   }, [isVisible])
@@ -273,9 +310,11 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
       bigBlind={data.gameBigBlind}
       handHistory={data.handHistory}
       gameId={data.gameId}
-      getGameHandHistory={getGameHandHistory}
       renderContent={data.loaded}
       onHide={onHide}
+      loaderContainerRef={loaderContainerRef}
+      loaderRef={loaderRef}
+      setModalOpen={setModalOpen}
     />
   )
 })
