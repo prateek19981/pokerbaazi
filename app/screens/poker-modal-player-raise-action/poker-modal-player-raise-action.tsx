@@ -143,7 +143,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const getRaisePresetLabels = () => {
-      if (!isPotOpen(callAmount)) {
+      if (isPotOpen(callAmount)) {
         return store.PokerTables.pokerTableSettings.preFlopLabels
           .map(times => ({
             label: `${times}X`,
