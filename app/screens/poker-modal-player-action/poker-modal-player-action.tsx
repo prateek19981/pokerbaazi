@@ -32,6 +32,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }).current
 
     const show = useRef((data) => {
+      commonModalRef.current.hide()
       data && setData(data)
       actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
 

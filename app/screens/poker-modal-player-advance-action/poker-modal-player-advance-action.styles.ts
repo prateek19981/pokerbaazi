@@ -5,8 +5,7 @@ export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
     width: Device.screenWidth,
-    bottom: Device.verticalScale(2),
-    marginBottom: Device.insetBottom,
+    bottom: Device.insetBottom + Device.verticalScale(2),
     zIndex: 6,
   },
 

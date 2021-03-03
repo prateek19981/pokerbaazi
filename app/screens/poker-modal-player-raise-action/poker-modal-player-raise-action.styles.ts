@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     right: 0,
-    bottom: Device.insetBottom,
+    bottom: Device.insetBottom + Device.verticalScale(11),
     zIndex: 100,
   },
 
