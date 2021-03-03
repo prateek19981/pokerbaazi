@@ -22,6 +22,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const setData = useRef(userActions => setActionData(userActions)).current
 
     const hide = useRef(() => {
+      commonModalRef.current.hide()
       Animated.timing(opacity, {
         toValue: 0,
         duration: 0,
