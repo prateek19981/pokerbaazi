@@ -478,7 +478,7 @@ export const images = {
   'image_chip_yellow': getSource(require('../screens/poker-table-view/blocks/block-move-chips/assets/chip-yellow.png')),
   'image_chip_purple': getSource(require('../screens/poker-table-view/blocks/block-move-chips/assets/chip-purple.png')),
   'image_bounty_chip': getSource(require('../screens/poker-table-view/blocks/block-bounty-chips/assets/bounty-icon-player.png')),
-  'welcome_banner': getSource(require('../screens/guest-welcome/assets/welcome-banner-new.png')),
+  'welcome_banner': getSource(require('../screens/guest-welcome/assets/welcome-banner.png')),
   'image_paper_plane': getSource(require('../screens/poker-modal-chat/assets/paper-plane.png')),
   'image_send_button': getSource(require('../screens/poker-modal-chat/assets/send-button.png')),
   'image_send': getSource(require('../screens/poker-modal-chat/assets/send.png')),
