@@ -13,6 +13,7 @@ export interface DealCardProps {
   face: { current: string | null },
   cardRef: { current: string | null }
   percentageRef: { current: TextInput | null }
+  showCardIconRef: { current: null }
   showCardSelected: { current: boolean }
   position: AnimatedPoint,
   dealing: Animated.Value,

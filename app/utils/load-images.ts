@@ -500,6 +500,7 @@ export const images = {
   'anonymous-available-icon': getSource(require('../screens/home-cash-games-item-modal/assets/anonymous-available-icon.png')),
   'rit-icon': getSource(require('../screens/home-cash-games-item-modal/assets/rit-icon.png')),
   'straddle-icon': getSource(require('../screens/home-cash-games-item-modal/assets/straddle-icon.png')),
+  'show-card-icon': getSource(require('../screens/poker-table-view/assets/show-card-icon.png')),
 }
 
 export const initImages = () => {

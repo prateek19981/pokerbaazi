@@ -1,10 +1,10 @@
 import * as React from 'react'
 import { forwardRef, FunctionComponent, memo, useImperativeHandle, useCallback, useMemo, useEffect, useRef } from 'react'
 import { Animated, Easing, TextInput, TouchableOpacity, View } from 'react-native'
-import { IconCard } from '@components'
+import { CustomImage, IconCard } from '@components'
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
 import { percentageWidth, styles } from './block-deal-cards.styles'
-import { Device, isNumber } from '@utils'
+import { Device, isNumber, images } from '@utils'
 
 const useRequestAnimationFrames = () => {
   const tasks = useRef({}).current
@@ -17,6 +17,8 @@ const useRequestAnimationFrames = () => {
     })
   }, [])
 }
+
+const showCardIcon = images['show-card-icon']
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
@@ -32,8 +34,9 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
     dealing,
     numberOfCards,
     cardNumber,
-    percentageRef,
     showPercentage,
+    percentageRef,
+    showCardIconRef,
     openAllCards,
     numberOfSeats,
     showAllPercentages,
@@ -168,10 +171,15 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
           onPress={() => {
             showCardSelected.current = !showCardSelected.current // Toggling card clicked value
             onCardPress(id % numberOfSeats, cardNumber, showCardSelected.current)
+            showCardIconRef.current && showCardIconRef.current.setNativeProps({
+              display: showCardSelected.current ? 'flex' : 'none',
+              style: { position: showCardSelected.current ? 'absolute' : 'relative' }
+            })
           }}
           activeOpacity={1}
         >
           <IconCard ref={cardRef} card={face.current || 'CB'} supportDim supportHighlight style={styles.Card} />
+          <CustomImage ref={showCardIconRef} source={showCardIcon} style={styles.ShowCardIcon}/>
         </TouchableOpacity>
       </Animated.View>
     </>
@@ -232,6 +240,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
           const cardNumber = Math.floor(index / points.numberOfSeats)
           const cardRef = { current: null }
           const percentageRef: {current: TextInput} = { current: null }
+          const showCardIconRef = { current: null }
           const face = { current: null }
           const showCardSelected = { current: false } // State of card whether card is selected to show at game end or not
 
@@ -252,6 +261,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
             seatID,
             cardRef,
             percentageRef,
+            showCardIconRef,
             setCard,
             updateDeckType,
             face,
@@ -277,6 +287,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
         if (meta.cardRef.current) {
           meta.cardRef.current.setDim(false, duration.DEAL_CARDS_DIM, null)
           meta.cardRef.current.setHighlight(false, duration.DEAL_CARDS_DIM, null)
+          meta.showCardIconRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
           meta.showCardSelected.current = false
           meta.setCard(null)
         }
@@ -558,6 +569,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
               face={meta.face}
               cardRef={meta.cardRef}
               percentageRef={meta.percentageRef}
+              showCardIconRef={meta.showCardIconRef}
               seat={meta.seat}
               visibleToggle={visibleToggle}
               visibleCount={visibleCount}

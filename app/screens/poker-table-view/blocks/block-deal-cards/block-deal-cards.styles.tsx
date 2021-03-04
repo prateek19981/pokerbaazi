@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts, cardAspectRatio } from '@theme'
 
@@ -36,6 +36,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.43,
     shadowRadius: 9.51,
     elevation: 15,
+    justifyContent: 'center'
   } as ViewStyle,
 
   Input: {
@@ -54,6 +55,13 @@ export const styles = StyleSheet.create({
     paddingTop: 0,
     paddingBottom: 0,
     includeFontPadding: false
-  } as TextStyle
+  } as TextStyle,
+
+  ShowCardIcon: {
+    height: 10,
+    width: 16,
+    display: 'none',
+    alignSelf: 'flex-start'
+  } as ImageStyle
 
 })
