@@ -50,21 +50,6 @@ const chatOptions = ({ item, index }) => {
   )
 }
 
-const chatPhrasesItems = ({ item, index }) => {
-  return (
-    <TouchableOpacity
-      activeOpacity={0.6}
-      style={[styles.ChatPhrasesContainer,
-        (index === 5) && styles.ChatOptionsBottomRadius,
-        (index === 0) && styles.ChatOptionsTopRadius]}
-      onPress={item.onPress}
-    >
-      <Text style={[styles.ChatPhrasesText, styles.TextAlign]}> {item.label} </Text>
-      <CustomImage resizeMode='contain' source={send} style={styles.SendChatLogo} />
-    </TouchableOpacity>
-  )
-}
-
 const CancelButton = (props) => {
   return (
     <View style={styles.ChatPhrasesFooterWrapper}>
@@ -82,6 +67,15 @@ const CancelButton = (props) => {
 const CHAT_OPTION_ITEM_HEIGHT = 50
 
 const ITEM_HEIGHT = 64
+
+const chatPhrases = [
+  { id: 1, label: 'Thanks Bro' },
+  { id: 2, label: 'I won. Wow!' },
+  { id: 3, label: 'I wanna go all-in' },
+  { id: 4, label: 'Such a big fish' },
+  { id: 5, label: 'Lucky you' },
+  { id: 6, label: 'Impossible Call !' }
+]
 
 const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatProps, ref) => {
@@ -108,15 +102,6 @@ const PokerModalChatComponent = memo(
       actionSheetRef.current.show()
       Keyboard.dismiss()
     }
-
-    const chatPhrases = [
-      { id: 1, label: 'Thanks Bro', onPress: index => { onSendPress('Thanks Bro'); closeActionSheet() } },
-      { id: 2, label: 'I won. Wow!', onPress: index => { onSendPress('I won. Wow!'); closeActionSheet() } },
-      { id: 3, label: 'I wanna go all-in', onPress: index => { onSendPress('I wanna go all-in'); closeActionSheet() } },
-      { id: 4, label: 'Such a big fish', onPress: index => { onSendPress('Such a big fish'); closeActionSheet() } },
-      { id: 5, label: 'Lucky you', onPress: index => { onSendPress('Lucky you'); closeActionSheet() } },
-      { id: 6, label: 'Impossible Call !', onPress: index => { onSendPress('Impossible Call !'); closeActionSheet() } },
-    ]
 
     const getAvatarIcon = avatarId => {
       avatarId = parseInt(avatarId)
@@ -164,6 +149,24 @@ const PokerModalChatComponent = memo(
       gameModalRef.current.show()
     }).current
 
+    const chatPhrasesItems = ({ item, index }) => {
+      return (
+        <TouchableOpacity
+          activeOpacity={0.6}
+          style={[styles.ChatPhrasesContainer,
+            (index === 5) && styles.ChatOptionsBottomRadius,
+            (index === 0) && styles.ChatOptionsTopRadius]}
+          onPress={ () => {
+            onSendPress(item.label).then()
+            closeActionSheet()
+          }}
+        >
+          <Text style={[styles.ChatPhrasesText, styles.TextAlign]}> {item.label} </Text>
+          <CustomImage resizeMode='contain' source={send} style={styles.SendChatLogo} />
+        </TouchableOpacity>
+      )
+    }
+
     useImperativeHandle(ref, () => ({ show, hide }))
 
     const onChangeText = (text: string) => {
@@ -187,7 +190,7 @@ const PokerModalChatComponent = memo(
     const chatOptions = ({ item, index }) => {
       return (
         <TouchableOpacity
-          activeOpacity={0.6}
+          activeOpacity={0.8}
           style={[styles.ChatPhrasesContainer,
             index === 2 && styles.ChatOptionsBottomRadius,
             (index === 0) && styles.ChatOptionsTopRadius]}
@@ -350,7 +353,6 @@ export const PokerModalChat: Component = observer(() => {
       const table = store.PokerTables.activeTable
       await table.c.sendChatMessage(msg)
     }
-    Keyboard.dismiss()
   }).current
 
   const getData = useRef(() => {

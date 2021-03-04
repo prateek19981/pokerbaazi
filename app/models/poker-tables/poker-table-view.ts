@@ -255,6 +255,9 @@ const pokerTableSetActions = (self) => ({
   },
 
   setChatMessages(value) {
+    if (self.chatMessages.length > 20) {
+      self.chatMessages.splice(0, 1)
+    }
     self.chatMessages = [...self.chatMessages, value]
   },
 
