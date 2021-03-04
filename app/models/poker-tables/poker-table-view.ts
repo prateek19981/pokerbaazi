@@ -255,10 +255,7 @@ const pokerTableSetActions = (self) => ({
   },
 
   setChatMessages(value) {
-    if (self.chatMessages.length > 20) {
-      self.chatMessages.splice(0, 1)
-    }
-    self.chatMessages = [...self.chatMessages, value]
+    self.chatMessages = [value, ...self.chatMessages].slice(0, 20)
   },
 
   setUserAvatar(avatarId: number) {

@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
 
   FlatListContainerStyle: {
     justifyContent: 'flex-end',
-    flexGrow: 1
+    flex: 1,
   } as ViewStyle,
 
   ModalContainer: {
