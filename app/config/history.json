@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-03-04T07:27:10.035Z",
+    "version": "2.0.188+staging.soft.force",
+    "changes": [
+      "Private tables",
+      "Bounty tourneys",
+      "Bug fixes"
+    ]
+  },
+  {
     "time": "2021-03-02T14:45:07.686Z",
     "version": "2.0.187+staging.soft.force",
     "changes": [
