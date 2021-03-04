@@ -141,7 +141,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       if (params.spinnerInfo.turnSeatId === gameState.state?.userSeatId) {
         vibrate()
         play('playerTurn').then(() => {})
-        timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 3) * 1000)
+        timerRef.current = setTimeout(() => { play('timeEnding').then(() => {}) }, (params.spinnerInfo.timerTime - 6) * 1000)
       }
       blocks.timing.current && blocks.timing.current.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, params.isExtraTimer)
     }
