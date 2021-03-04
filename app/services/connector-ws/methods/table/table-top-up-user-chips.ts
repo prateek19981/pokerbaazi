@@ -7,7 +7,7 @@ function processTopUpDetails(this: TableConnector, response: any) {
   const result = { topUpMessage: null, timestamp: 0 }
 
   if (!topUpResponseReceived) {
-    result.topUpMessage = 'Topup pending!'
+    result.topUpMessage = 'Top up will happen before the next hand!'
     result.timestamp = null
 
     // Animation Event
