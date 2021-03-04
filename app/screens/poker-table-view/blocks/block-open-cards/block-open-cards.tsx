@@ -377,6 +377,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       return {
         animations: {
           open: null,
+          finalValue: null,
         },
         timeline,
         reset,
@@ -455,6 +456,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           }
 
           const animation = () => {
+            metadata.animations.finalValue = toValue
             metadata.animations.open = Animated.timing(timeline, {
               toValue,
               duration: durationOpen,
@@ -478,6 +480,15 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
       [cards, metadata.animations.open],
     )
 
+    const finishOpeningCards = useRef(() => {
+      if (metadata.animations.open && metadata.animations.finalValue) {
+        metadata.animations.open.stop()
+        metadata.timeline.setValue(metadata.animations.finalValue)
+        metadata.animations.open = null
+        metadata.animations.finalValue = null
+      }
+    }).current
+
     const updateCards = useCallback((frontDeckType: string, backDeckType: string) => {
       cards.current.forEach((card, index) => {
         const meta = metadata.items[index]
@@ -488,6 +499,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     }, [cards.current])
 
     const highlight = useCallback((time, bestHandCards, secondTime) => {
+      finishOpeningCards()
       const indexes = bestHandCards
         .map(bestHandCard => secondTime ? cards.current.lastIndexOf(bestHandCard) : cards.current.findIndex(card => card === bestHandCard))
         .filter(index => index !== -1)

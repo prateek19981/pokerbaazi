@@ -88,38 +88,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const [ready, setReady] = useState(false)
   const points = useGamePoints(ready)
 
-  useEffect(() => {
-    if (!ready) {
-
-      points.initialize(numberOfSeats, numberOfCards, 500)
-      points.shiftSeats(0, 0)
-      points.shiftPoint(0, points.timing[0])
-      points.shiftPoint(1, points.winner[0])
-      points.shiftPoint(6, points.winner[1])
-      points.shiftPoint(1, points.winner[2])
-      points.shiftPoint(0, points.dealer[0])
-      points.shiftPoint(0, points.dealer[1])
-
-      setReady(true)
-
-      setTimeout(() => {
-        // eslint-disable-next-line @typescript-eslint/no-use-before-define
-        // userInit(0)
-        // eslint-disable-next-line @typescript-eslint/no-use-before-define
-        chipsBet(0)
-        // eslint-disable-next-line @typescript-eslint/no-use-before-define
-        bountyChips()
-
-        // dealCardsRef.current.dealCards(0, seatIds, points.numberOfCards, [{
-        //   seatId: seatIds[2],
-        //   userCards: ['3S', '4S']
-        // }])
-        // cardsBetRef.current.open(1250, cardsArr.slice(0, 5))
-      }, 0)
-
-    }
-  }, [points, ready])
-
   // useMemo(() => points.initialize(8, 500), [])
 
   // const cardsDealPosition = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current
@@ -248,6 +216,35 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       { showBountyDetails: true, bountyAmount: 6000 },
     ])
   }
+
+  useEffect(() => {
+    if (!ready) {
+
+      points.initialize(numberOfSeats, numberOfCards, 500)
+      points.shiftSeats(0, 0)
+      points.shiftPoint(0, points.timing[0])
+      points.shiftPoint(1, points.winner[0])
+      points.shiftPoint(6, points.winner[1])
+      points.shiftPoint(1, points.winner[2])
+      points.shiftPoint(0, points.dealer[0])
+      points.shiftPoint(0, points.dealer[1])
+
+      setReady(true)
+
+      setTimeout(() => {
+        userInit(0)
+        chipsBet(0)
+        bountyChips()
+
+        // dealCardsRef.current.dealCards(0, seatIds, points.numberOfCards, [{
+        //   seatId: seatIds[2],
+        //   userCards: ['3S', '4S']
+        // }])
+        // cardsBetRef.current.open(1250, cardsArr.slice(0, 5))
+      }, 0)
+
+    }
+  }, [points, ready])
 
   return ready && (
     <View style={styles.Container}>
