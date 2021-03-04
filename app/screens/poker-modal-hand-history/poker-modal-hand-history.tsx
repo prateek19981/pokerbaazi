@@ -241,7 +241,7 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
   }
 
   const setModalOpen = () => {
-    if (isDataReceived) {
+    if (isDataReceived.current) {
       loaderHide()
     }
     isModalOpen.current = true
@@ -261,7 +261,7 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
 
     setData({ loaded: true, handHistory, gameSmallBlind, gameBigBlind, gameId, roomId: table.roomId })
 
-    if (isModalOpen) {
+    if (isModalOpen.current) {
       loaderHide()
     }
     isDataReceived.current = true

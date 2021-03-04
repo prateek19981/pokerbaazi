@@ -26,12 +26,10 @@ import { PokerModalMiniTourneyComponentProps, PokerModalMiniTourneyProps } from 
 import { PokerTableMiniTourneyModel, PokerTableStakeDetails } from '../poker-table-main/poker-table-main-state.props'
 
 const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyComponentProps, ref) => {
-  const { data, stakeDetails, onTablePress, getData, onHide, renderContent } = props
+  const { data, stakeDetails, onTablePress, onHide, renderContent, loaderContainerRef, loaderRef, setModalOpen } = props
   const store = useStores()
 
   const pokerMiniTourneyModalRef = useRef(null)
-  const loaderContainerRef = useRef<View>(null)
-  const loaderRef = useRef<ActivityIndicator>(null)
   const mainContainerRef = useRef<View>(null)
 
   const {
@@ -44,23 +42,14 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
     gameLevel
   } = data || { }
 
-  const hide = useRef(() => {
-    pokerMiniTourneyModalRef.current.hide()
-    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
-  }).current
-
-  const show = useRef(() => {
-    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
-    pokerMiniTourneyModalRef.current.show()
-  }).current
-
   const onTabPress = (index) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
   }
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  useImperativeHandle(ref, () => ({
+    show: pokerMiniTourneyModalRef.current.show,
+    hide: pokerMiniTourneyModalRef.current.hide
+  }))
 
   const onModalHide = useRef(() => {
     store.PokerTables.setShowMiniTourneyLobby(false)
@@ -85,7 +74,7 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
       loaderRef={loaderRef}
       onBackdropPress={() => { store.PokerTables.setShowMiniTourneyLobby(false) }}
       onModalHide={onModalHide}
-      onModalShow={getData}
+      onModalShow={setModalOpen}
       showHeader={false}
       horizontal={true}
       slideDirection={'right'}
@@ -138,6 +127,28 @@ export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = obse
   const pokerTableModalRef = useRef(null)
   const miniTourneyRef = useRef(null)
 
+  const loaderContainerRef = useRef<View>(null)
+  const loaderRef = useRef<View>(null)
+  const isModalOpen = useRef(false)
+  const isDataReceived = useRef(false)
+
+  const loaderHide = () => {
+    loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+  }
+
+  const setModalOpen = () => {
+    if (isDataReceived.current) {
+      loaderHide()
+    }
+    isModalOpen.current = true
+  }
+
+  const loaderShow = () => {
+    loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+    loaderRef.current.setNativeProps({ animating: true })
+  }
+
   const onTablePress = useCallback(async item => {
 
     const tableInfo = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType, store.AuthDetails.userNickname)
@@ -169,18 +180,35 @@ export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = obse
 
     const gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
     setData({ loaded: true, gameMiniTourney, gameTourneyStakeDetails, roomId: table.roomId })
+
+    if (isModalOpen.current) {
+      loaderHide()
+    }
+    isDataReceived.current = true
   }).current
 
   const onHide = () => {
     setData({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null })
+    loaderHide()
+  }
+
+  const showModal = () => {
+    loaderShow()
+    miniTourneyRef.current && miniTourneyRef.current.show()
+  }
+
+  const hideModal = () => {
+    miniTourneyRef.current && miniTourneyRef.current.hide()
+    loaderHide()
   }
 
   useEffect(() => {
     (async () => {
       if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected && isVisible) {
-        miniTourneyRef.current.show()
+        showModal()
+        await getData()
       } else {
-        miniTourneyRef.current.hide()
+        hideModal()
       }
 
     })()
@@ -195,8 +223,10 @@ export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = obse
       stakeDetails={data.gameTourneyStakeDetails}
       onTablePress={onTablePress}
       renderContent={data.loaded}
-      getData={getData}
       onHide={onHide}
+      loaderContainerRef={loaderContainerRef}
+      loaderRef={loaderRef}
+      setModalOpen={setModalOpen}
     />
   )
 })

@@ -245,7 +245,7 @@ export const PokerModalStats: Component<PokerModalStatsProps> = observer((props)
   }
 
   const setModalOpen = () => {
-    if (isDataReceived) {
+    if (isDataReceived.current) {
       loaderHide()
     }
     isModalOpen.current = true
@@ -271,7 +271,7 @@ export const PokerModalStats: Component<PokerModalStatsProps> = observer((props)
 
     setData({ loaded: true, userProfitLossList, gameStats: gameStatsData?.gameStats ?? { }, gameAntiBankingTime, userSeated, roomId: table.roomId })
 
-    if (isModalOpen) {
+    if (isModalOpen.current) {
       loaderHide()
     }
     isDataReceived.current = true
