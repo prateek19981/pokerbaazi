@@ -241,7 +241,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     const shiftSeats = function(seatId, animationDuration = 500, viaCenter = true) {
       if (seatShift !== (playerPoints.length - seatId)) {
         seatShift = (playerPoints.length - seatId) % playerPoints.length
-        if (viaCenter && animationDuration) {
+        if (viaCenter) {
+          animationDuration = animationDuration || 1
           Animated.timing(seatRadius, {
             toValue: 0,
             duration: animationDuration / 2,
