@@ -61,7 +61,8 @@ export const styles = StyleSheet.create({
     height: 10,
     width: 16,
     display: 'none',
-    alignSelf: 'flex-start'
+    alignSelf: 'flex-start',
+    top: cardHeight / 2 + 6 * Device.tableScale
   } as ImageStyle
 
 })
