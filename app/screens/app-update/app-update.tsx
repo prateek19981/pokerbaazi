@@ -30,7 +30,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
     enabled: {
       apk: Device.isAndroid && !Device.isDebug,
       ipa: Device.isIOS && !Device.isDebug,
-      app: !Device.isDebug,
+      app: !Device.isDebug && !Device.isRelease,
     }
   }), [config])
 
