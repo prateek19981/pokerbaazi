@@ -74,6 +74,8 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
   const anim = useMemo(() => {
 
     const opacity = Animated.multiply(visibleAll, visible)
+    const invertOpacity = opacity.interpolate({ inputRange: [0, 0.1, 1], outputRange: [1, 0, 0] })
+
     const seatTransform = [
       { translateX: Animated.multiply(6 * Device.tableScale, Animated.diffClamp(point.x, -1, 1)) },
       {
@@ -96,15 +98,15 @@ export const PlayerImage: React.FunctionComponent<any> = memo(props => {
         opacity
       },
       cross: {
-        opacity: Animated.subtract(Animated.subtract(1, opacity), Animated.add(status.reserved, showEmpty)),
+        opacity: Animated.multiply(invertOpacity, Animated.subtract(1, Animated.add(status.reserved, showEmpty))),
         transform: seatTransform,
       },
       empty: {
-        opacity: Animated.subtract(showEmpty, Animated.add(status.reserved, opacity)),
+        opacity: Animated.multiply(invertOpacity, Animated.subtract(showEmpty, status.reserved)),
         transform: seatTransform,
       },
       reserved: {
-        opacity: Animated.subtract(status.reserved, opacity),
+        opacity: Animated.multiply(invertOpacity, status.reserved),
         transform: seatTransform,
       },
       blackout: {
