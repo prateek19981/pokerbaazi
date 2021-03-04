@@ -150,14 +150,6 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     onHide()
   }).current
 
-  // const onLayout = () => {
-  //   mainContainerRef.current &&
-  //   mainContainerRef.current.measure(() => {
-  //     loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-  //     loaderRef.current.setNativeProps({ animating: false })
-  //   })
-  // }
-
   return (
     <SwipeModal
       tag={'PokerModalHandHistory'}

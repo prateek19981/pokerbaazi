@@ -1,13 +1,13 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { IconAvatar, LottieView, SwipeModal } from '@components'
 import {
-  FlatList,
   KeyboardAvoidingView,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native'
+import { FlatList } from 'react-native-gesture-handler'
 import { styles } from './poker-modal-player-details.styles'
 import { colors, Icon } from '@theme'
 import Preset from './poker-modal-player-details.presets'

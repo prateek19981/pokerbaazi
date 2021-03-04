@@ -90,7 +90,6 @@ export const styles = StyleSheet.create({
   ExtraTimerIcon: {
     opacity: 0,
     display: 'none',
-    position: 'absolute',
     bottom: 8 * Device.tableScale,
     left: 70 * Device.tableScale,
     height: 28 * Device.tableScale,
@@ -101,12 +100,12 @@ export const styles = StyleSheet.create({
   },
 
   ExtraTimerText: {
+    display: 'none',
     color: colors.palette.black,
     fontSize: 10,
     textAlign: 'center',
-    position: 'absolute',
     left: 0,
-    top: 2.5,
+    top: 2.5 * Device.tableScale,
     right: 0,
     bottom: 0,
     padding: 0,

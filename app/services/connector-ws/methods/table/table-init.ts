@@ -663,7 +663,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   }
 
   extraTime.availableExtraTime = availableExtraTime
-  extraTime.timestamp = response.classObj.timestamp
+  extraTime.timestamp = null
 
   gameState.userSeatId = userSeatId
   gameState.dealSeatId = dealSeatId
@@ -735,6 +735,8 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   // Show extra timer icon
   if (userInGame) {
     this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
+  } else {
+    this.fireAnimationEvent('table-player-extra-timer-hide', extraTime)
   }
 
   // Show/hide bounty in tourneys

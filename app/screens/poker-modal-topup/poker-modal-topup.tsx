@@ -6,6 +6,7 @@ import React, {
   useEffect,
   useImperativeHandle,
   useRef,
+  useState
 } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
@@ -189,8 +190,11 @@ const PokerModalTopupComponent = memo(
       setSliderContent(topUpData.maxBuyIn)
     }
 
+    // console.log('PokerModalTopUp render')
+
     return (
       <SwipeModal
+        tag={'PokerModalTopUp'}
         ref={topUpRef}
         onBackdropPress={closeModal}
         onModalHide={closeModal}
@@ -254,8 +258,6 @@ const PokerModalTopupComponent = memo(
                   ref={sliderRef}
                   horizontal={true}
                   type={'value'}
-                  // sliderMin={topUpData.minBuyIn || 0}
-                  // sliderMax={topUpData.maxBuyIn || 1}
                   step={gameBigBlind || 1}
                   handleSize={20}
                   barWidth={10}
@@ -315,7 +317,7 @@ const PokerModalTopupComponent = memo(
             </View>
           </View>
           <View ref={loaderContainerRef} style={styles.LoaderContainer}>
-            <ActivityIndicator ref={loaderRef} size="large" />
+            <ActivityIndicator ref={loaderRef} color={colors.palette.grey99} size={'large'} />
           </View>
         </TouchableOpacity>
       </SwipeModal>
@@ -327,11 +329,13 @@ const PokerModalTopupInternal: Component = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const table = store.PokerTables.activeTable
   const isVisible = store.PokerTables.showTopup.isVisible
 
-  const gameState = useGameState(table?.roomId)
-  const { gameBigBlind, gameSmallBlind, gameId, userSeatId } = gameState.state || { }
+  const [data, setData] = useState({
+    gameBigBlind: null,
+    gameSmallBlind: null,
+    gameId: null
+  })
 
   const topUpModalRef = useRef(null)
   const sliderContent = useRef<string>('0')
@@ -365,41 +369,58 @@ const PokerModalTopupInternal: Component = observer(() => {
     topUpModalRef.current.setIsLoading(false)
   }, [])
 
-  const overrideTopUp = useCallback(async () => {
+  const overrideTopUp = useRef(async () => {
+    const table = store.PokerTables.activeTable
+    const gameState = useGameState(table?.roomId)
     const data = await table.c.getUserTopUpAvailability(gameState.state.userSeatId, 1)
     updateModalUI(data)
-  }, [table])
+  }).current
 
-  const onPressTopUp = useCallback(
+  const onPressTopUp = useRef(
     async topUpAmount => {
+      const table = store.PokerTables.activeTable
+      const gameState = useGameState(table?.roomId)
       gameState.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
       await table.c.topUpUserChips(topUpAmount)
       store.PokerTables.setShowTopup(false)
-    },
-    [table, isVisible],
-  )
+    }).current
 
   useEffect(() => {
     (async () => {
-      if (isVisible && table) {
-        topUpModalRef.current.show()
+      if (isVisible) {
         topUpModalRef.current.setIsLoading(true)
-        const data = await table.c.getUserTopUpAvailability(userSeatId, 0)
-        updateModalUI(data)
+        topUpModalRef.current.show()
+
+        const table = store.PokerTables.activeTable
+
+        const gameState = useGameState(table?.roomId)
+        const { gameBigBlind, gameSmallBlind, gameId, userSeatId } = gameState.state || { }
+
+        setData({
+          gameBigBlind,
+          gameSmallBlind,
+          gameId
+        })
+
+        const topUpData = await table.c.getUserTopUpAvailability(userSeatId, 0)
+
+        topUpData && updateModalUI(topUpData)
       } else {
         topUpModalRef.current.hide()
       }
     })()
-  }, [table, isVisible])
+  }, [isVisible])
+
+  // console.log('PokerModalTopUp Wrapper render')
 
   return (
     <PokerModalTopupComponent
       ref={topUpModalRef}
       overrideTopUp={overrideTopUp}
       onPressTopUp={onPressTopUp}
-      gameBigBlind={gameBigBlind}
-      gameSmallBlind={gameSmallBlind}
-      gameId={gameId}
+      gameBigBlind={data.gameBigBlind}
+      gameSmallBlind={data.gameSmallBlind}
+      gameId={data.gameId}
     />
   )
 })
