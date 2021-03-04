@@ -7,10 +7,11 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { Header } from 'react-native-elements'
-import { Device } from '@utils'
+import { Device, generateBranchObjectLink } from '@utils'
 import { ListItem } from '../list-item/list-item'
 import { LottieView } from '@components'
 import InviteFriend from '../../assets/invite-friend.json'
+import { translate } from '../../../../i18n'
 
 export interface SharePrivateTableProps {
   navigation: any
@@ -32,6 +33,18 @@ export const ShareTable: React.FunctionComponent<SharePrivateTableProps> = obser
   const inviteCodeRef = useRef(null)
   const { params = {} } = props?.route
   const { item = {}, created = false } = params
+  const privateTableShareTitle = translate(`accountApi.privateTableShareTitle`)
+  const privateTableShareMessage = translate(`accountApi.privateTableShareMessage`).replace('__PRIVATETABLECODE__', item.inviteCode)
+  const privateTableLinkTitle = translate(`accountApi.privateTableLinkTitle`)
+  const privateTableLinkDescription = translate(`accountApi.privateTableLinkDescription`).replace('__PRIVATETABLECODE__', item.inviteCode)
+  const privateTableShareCustomMetadata = {
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    redirection_type: 'SCREEN',
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    redirection_url: 'JoinTable',
+    // eslint-disable-next-line @typescript-eslint/camelcase
+    invite_code: item.inviteCode.toString(),
+  }
 
   const copyToClipboard = () => {
     Clipboard.setString(String(item.inviteCode))
@@ -56,10 +69,13 @@ export const ShareTable: React.FunctionComponent<SharePrivateTableProps> = obser
 
   const onShare = async () => {
     try {
+      const branchObjectLink = await generateBranchObjectLink(privateTableLinkTitle, privateTableLinkDescription, privateTableShareCustomMetadata, translate(`accountApi.branchSharePrivateTableFeature`), translate(`accountApi.branchSharePrivateTableGenericChannel`), translate(`accountApi.branchSharePrivateTableCampaign`), translate(`accountApi.branchSharePrivateTableDeskptopUrl`))
       const result = await Share.share({
-        message: String(item.inviteCode)
+        message: privateTableShareMessage.replace('__LINK__', branchObjectLink.url),
+        title: privateTableShareTitle
       })
     } catch (error) {
+      // console.error(error.message)
     }
   }
 

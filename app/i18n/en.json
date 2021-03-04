@@ -164,7 +164,15 @@
     "whatsAppShareUrl": "whatsapp://send?text=",
     "twitterShareUrl": "https://twitter.com/intent/tweet?",
     "belongToBannedState": "Sorry resident of STATE_NAME can't add cash",
-    "juspayError": "juspayError"
+    "juspayError": "juspayError",
+    "privateTableShareTitle": "Join my private game on PokerBaazi",
+    "privateTableShareMessage": "I have a created a private table on PokerBaazi. Join my private table with the code __PRIVATETABLECODE__ at __LINK__. I'll see you at the felts!",
+    "privateTableLinkTitle": "Join my private game on PokerBaazi",
+    "privateTableLinkDescription": "I have a created a private table on PokerBaazi. Join my private table with the code __PRIVATETABLECODE__. I'll see you at the felts!",
+    "branchSharePrivateTableFeature": "share",
+    "branchSharePrivateTableGenericChannel": "social-media",
+    "branchSharePrivateTableCampaign": "private-table-share-invite-code-app",
+    "branchSharePrivateTableDeskptopUrl": "https://www.pokerbaazi.com/promotions"
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",
