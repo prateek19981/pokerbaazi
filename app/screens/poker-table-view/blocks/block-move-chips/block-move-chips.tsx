@@ -111,22 +111,36 @@ const Pot: React.FunctionComponent<any> = memo(
         })
 
         return {
-          background: {
-            opacity: isMove.interpolate({
-              inputRange: [0, 0.5],
-              outputRange: [1, 0],
-              extrapolate: 'clamp',
-            }),
-            transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
+          container: {
+            opacity: Animated.subtract(1, Animated.diffClamp(isMove, 0, 1)),
+            transform: [{ translateX: add(point.x, Animated.multiply(isMove, chipWidth / 2)) }, { translateY: point.y }, { scale }],
           },
+          background: {
+            transform: [{
+              translateX: Animated.multiply(isMove, -chipWidth)
+            }]
+          },
+          chip: {
+            transform: [
+              {
+                rotate: isMove.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: ['0deg', '360deg'],
+                }),
+              }]
+          }
         }
       },
       [],
     )
     return (
-      <Animated.View style={[styles.Container, (index % 7) < 3 ? styles.PotContainer : styles.OverlapPotContainer, animatedStyles.background]} >
-        <IconChip type={getChipType(potsCount < 2 ? 1 : index)} style={styles.Image} />
-        <TextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null} />
+      <Animated.View style={[styles.Container, animatedStyles.container]} >
+        <Animated.View style={[(index % 7) < 3 ? styles.PotContainer : styles.OverlapPotContainer, animatedStyles.background]}>
+          <TextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null}/>
+        </Animated.View>
+        <Animated.View style={animatedStyles.chip}>
+          <IconChip type={getChipType(potsCount < 2 ? 1 : index)} style={styles.Image} />
+        </Animated.View>
       </Animated.View>
     )
   }, () => true,
@@ -847,6 +861,10 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
           outputRange: [0, 1, 0],
           extrapolate: 'clamp',
         })
+        const rotate = opacity.interpolate({
+          inputRange: [0, 1],
+          outputRange: ['360deg', '0deg']
+        })
         const translateX = add(
           bankAnimatedPoint.x,
           Animated.multiply(move, Animated.subtract(meta.seat.x, bankAnimatedPoint.x)),
@@ -864,7 +882,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
               styles.WinContainer,
               {
                 opacity,
-                transform: [{ translateX }, { translateY }],
+                transform: [{ translateX }, { translateY }, { rotate }],
               },
             ]}
           />

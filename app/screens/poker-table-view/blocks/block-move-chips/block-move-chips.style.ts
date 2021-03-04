@@ -4,8 +4,6 @@ import { Device, toRound } from '@utils'
 
 const totalPotTextWidth = 150
 
-const imageMarginLeft = 0
-
 export const chipHeight = toRound(18 * Device.tableScale, 2)
 export const imageSize = toRound(16 * Device.tableScale, 2)
 export const chipWidth = toRound(65 * Device.tableScale, 2)
@@ -35,9 +33,16 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     borderRadius: chipHeight / 2,
     height: chipHeight,
+    width: chipWidth,
     alignItems: 'center',
     zIndex,
   } as ViewStyle,
+
+  PotChipContainer: {
+    position: 'absolute',
+    left: Device.tableWidth / 2 - chipWidth / 2,
+    top: Device.tableHeight / 2 - chipHeight / 2,
+  },
 
   ChipContainer: {
     borderRadius: chipHeight / 2,
@@ -48,20 +53,26 @@ export const styles = StyleSheet.create({
     paddingLeft: imageSize,
   },
   PotContainer: {
+    position: 'absolute',
     borderRadius: chipHeight / 2,
     backgroundColor: colors.palette.black25,
     height: chipHeight,
-    width: chipWidth
+    width: chipWidth,
+    paddingStart: imageSize,
+    justifyContent: 'center'
   },
   OverlapPotContainer: {
+    position: 'absolute',
     borderRadius: chipHeight / 2,
     backgroundColor: colors.palette.black,
     height: chipHeight,
-    width: chipWidth
+    width: chipWidth,
+    paddingStart: imageSize,
+    justifyContent: 'center'
   },
   Background: {
     position: 'absolute',
-    width: chipWidth + imageMarginLeft,
+    width: chipWidth,
   },
   Text: {
     paddingRight: chipHeight / 4,
@@ -74,7 +85,6 @@ export const styles = StyleSheet.create({
   Image: {
     width: imageSize,
     height: imageSize,
-    marginLeft: imageMarginLeft,
   },
   WinContainer: {
     position: 'absolute',
