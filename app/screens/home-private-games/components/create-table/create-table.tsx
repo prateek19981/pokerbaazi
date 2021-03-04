@@ -42,7 +42,7 @@ const sections = [
     options: [
       { option: '4 Player', selected: false, players: 4 },
       { option: '6 Player', selected: true, players: 6 },
-      { option: '9 Player', selected: false, players: 9 },
+      { option: '8 Player', selected: false, players: 8 },
     ]
   },
   {
@@ -54,11 +54,15 @@ const sections = [
     options: [
       { label: '1/2', value: '1/2' },
       { label: '2/5', value: '2/5' },
+      { label: '3/6', value: '3/6' },
       { label: '5/10', value: '5/10' },
-      { label: '10/20', value: '10/20' },
+      { label: '10/25', value: '10/25' },
       { label: '25/50', value: '25/50' },
       { label: '50/100', value: '50/100' },
+      { label: '75/150', value: '75/150' },
       { label: '100/200', value: '100/200' },
+      { label: '150/300', value: '150/300' },
+      { label: '200/400', value: '200/400' },
       { label: '250/500', value: '250/500' },
       { label: '500/1K', value: '500/1000' },
     ]
