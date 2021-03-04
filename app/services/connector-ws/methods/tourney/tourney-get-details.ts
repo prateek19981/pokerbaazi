@@ -77,16 +77,6 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   //   bountyPercent: isProgressiveBounty ? this.parseInt(mainTourneyDetails.tournamentProgressivePercentage) : null
   // }
 
-  data.tourneyStatus = getTourneyStatus.call(
-    this,
-    this.parseInt(source.registerType),
-    this.parseInt(mainTourneyDetails.tournmentCoinType),
-    this.parseBool(source.lateRegAvailable),
-    this.parseInt(mainTourneyDetails.tournmentStatus),
-    this.parseBool(source.joinNow),
-    data.isUserRegistered
-  )
-
   mainTourneyDetails.nextLevelIn && (data.nextLevelIn = this.parseInt(mainTourneyDetails.nextLevelIn))
 
   source.tournamentTablesList &&
