@@ -8,7 +8,7 @@ const initialState = {
   description: '',
   prizeAmount: 0,
   reEntries: 0,
-  status: 0,
+  status: null,
   buyIn: 0,
   startingStake: 0,
   averageStake: 0,
@@ -30,7 +30,7 @@ const initialState = {
   addonAvailable: false,
   lateRegAvailable: false,
   nextLevelIn: 0,
-  tourneyStatus: 0,
+  tourneyStatus: null,
   tourneyName: '',
   addOnCount: 0,
   paidPlayers: 0,
@@ -76,6 +76,10 @@ export const HomeTourneyDetailsModel = types
 
     setRegMessage: () => {
       self.regMessage = ''
+    },
+
+    setLoading: (value: boolean) => {
+      self.isLoading !== value && (self.isLoading = value)
     },
   }))
   .actions(self => {

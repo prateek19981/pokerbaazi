@@ -17,7 +17,7 @@ import { LoadProgress } from '../../components/load-progress/load-progress'
 
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { CustomImage } from '../../components/custom-image/custom-image'
-import { DATE_FORMAT, getDateDiffInMiliseconds, getMillis, images } from '@utils'
+import { images } from '@utils'
 import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 
 const satellitesIcon = images['image_satellites']
@@ -50,12 +50,6 @@ export interface CashGamesModalProps {
   }
 }
 
-const getServerId = serverId => {
-  const [first] = serverId.split('.')
-
-  return +first[first.length - 1]
-}
-
 export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item } = props.route.params
 
@@ -67,12 +61,14 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const MainTourneyDetails = store.HomeTourneysDetails
   const status = MainTourneyDetails.tourneyStatus
-  const { buyIn, isUserRegistered, setTourneyRegistration, tourneyStartTime } = MainTourneyDetails
-  const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT['MMM_DD_YYYY_HHmm']))
-  const buttonDisabled = status === 5
-  const isRegisteredAndStarted = !(status === 2 && timeDifference < 0)
+  const { buyIn, isUserRegistered, setTourneyRegistration, tourneyStartTime, setLoading } = MainTourneyDetails
+  const buttonDisabled = [0, 6, 7, 8, 10, 11].includes(status)
 
   const buttonDetails = Presets[status]
+
+  // const onLayout = () => {
+  //   tabContainerRef.current && tabContainerRef.current.measure(() => { console.log('measure'); setLoading(false) })
+  // }
 
   const closeCommonModal = () => {
     store.HomeTourneysDetails.setRegMessage()
@@ -96,26 +92,25 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     switch (status) {
       case 1:
       case 2:
-      case 8: {
+      case 4: {
         tourneyDetailsModalRef.current.show()
         break
       }
-      case 4:
-      case 11: {
+      case 3: {
         const tableInfo = await MainTourneyDetails.joinMyTable(item.tourneyId, item.gameType, store.AuthDetails.userNickname)
         if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         break
       }
-      case 6: {
+      case 5: {
+        const tableInfo = await MainTourneyDetails.observeTable()
+        if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+        break
+      }
+      case 9: {
         navigation.navigate('HomeNavigator', {
           screen: 'CashierAddCash',
           params: { goBackRoute: 'HomeTourneyDetails' },
         })
-        break
-      }
-      case 9: {
-        const tableInfo = await MainTourneyDetails.observeTable()
-        if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         break
       }
     }
@@ -139,6 +134,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     }
   }, [item])
 
+  useEffect(() => {
+    return () => {
+      MainTourneyDetails.clearData()
+    }
+  }, [])
+
   const renderIcon = source => <CustomImage source={source} style={styles.LargeIcon} />
 
   const renderFooter = () => {
@@ -158,7 +159,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
               </View>
             )}
           </TouchableOpacity>
-          {(buttonDetails && isRegisteredAndStarted) && (
+          {buttonDetails && (
             <View style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}>
               <TouchableOpacity
                 disabled={buttonDisabled}
@@ -167,7 +168,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                 onPress={onButtonPress}
               >
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
-                {status !== 5 && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
+                <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />
               </TouchableOpacity>
             </View>
           )}

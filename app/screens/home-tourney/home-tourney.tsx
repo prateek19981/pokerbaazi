@@ -143,7 +143,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
     }
   }, [])
 
-  const tabs = useCallback(() => [{
+  const tabs = [{
     name: 'TAB1',
     list: filteredList
   }, {
@@ -155,8 +155,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   }, {
     name: 'TAB4',
     list: plsList
-  }],
-  [filteredList, satelliteList, nlpList, plsList])
+  }]
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -232,7 +231,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
         initialRouteName={tab}
       >
         {
-          tabs().map(tab => (
+          tabs.map(tab => (
             <Tab.Screen name={tab.name} key={tab.name}>
               {props => (
                 <>

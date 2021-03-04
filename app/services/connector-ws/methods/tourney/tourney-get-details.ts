@@ -1,65 +1,5 @@
 import { TourneyConnector } from '../../connector'
 
-/**
- * @param type = Type of tournament
- * observe = 0, register = 1, unRegister = 2, noChips = 3, joinNow = 4, noTickets = 5, lateReg = 6,
- * @param coinType = Type of coin
- * @param isLateReg = Late registration available or not
- * @param status = Status of tournament
- */
-
-function getTourneyStatus(this: TourneyConnector, type: number, coinType: number, isLateReg: boolean, status: number, joinNow: number, isUserRegistered: boolean) {
-  if (status === 5 || status === 6) {
-    return 0
-  }
-
-  if (type === 2) {
-    return type
-  }
-  // else if (isUserRegistered && isLateReg) {
-  //   return 0
-  // }
-
-  else if (type === 1 && status === 8 && !isUserRegistered) {
-    return 8
-  }
-
-  else if (type === 1) {
-    return type
-  }
-
-  else if (type === 3) {
-    if (coinType === 8) {
-      return 5
-    }
-    else {
-      return 6
-    }
-  }
-
-  else if (type === 4) {
-    if (joinNow) {
-      if (isLateReg) {
-        return 11
-      }
-      return type
-    }
-    return 0
-  }
-
-  else if (type === 0 && status === 3) {
-    return 9
-  }
-
-  else if (type === 0 && status === 0) {
-    return 3
-  }
-
-  else {
-    return 0
-  }
-}
-
 function getBuyInBreakUp(this: TourneyConnector, buyIn: number, entryFee: number, bountyAmt: number, bountyFee: number, bountyPercentage: number, isBounty: boolean, isProgressiveBounty: boolean) {
   const result = [{ type: 'Buy-in', value: buyIn }, { type: 'Entry Fee', value: entryFee }]
   const bountyInfoArr = [{ type: 'Bounty Amount', value: bountyAmt }, { type: 'Bounty Fee', value: bountyFee }]
@@ -70,10 +10,11 @@ function getBuyInBreakUp(this: TourneyConnector, buyIn: number, entryFee: number
   }
   return result
 }
-
 function processMainTourneyDetails(this: TourneyConnector, response: any) {
   const source = response.classObj
   const data: any = { }
+
+  data.tourneyStatus = this.parseInt(source.userButtonStatus.id)
 
   data.prizeList = source.tournamentPriceList.map(ele => ({
     label: this.parseString(ele.lable),

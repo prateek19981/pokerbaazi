@@ -90,17 +90,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const lateRegValue = lateRegAvailable ? lateRegEndTime + 'm' : 'Closed'
 
   let timeHeading = 'Finished since'
-  if (tourneyStatus === 1 || tourneyStatus === 2) {
+  if ([0, 1, 2, 11].includes(tourneyStatus)) {
     timeHeading = 'Starting in'
-  } else if (
-    tourneyStatus === 3 ||
-    tourneyStatus === 4 ||
-    tourneyStatus === 5 ||
-    tourneyStatus === 6 ||
-    tourneyStatus === 8 ||
-    tourneyStatus === 9 ||
-    tourneyStatus === 11
-  ) {
+  } else if ([3, 4, 5, 7, 8, 9].includes(tourneyStatus)) {
     timeHeading = 'Running since'
   }
 
