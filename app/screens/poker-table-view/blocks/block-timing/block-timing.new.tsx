@@ -9,23 +9,9 @@ import { CustomImageBackground, CustomImage } from '@components'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
-const useRequestAnimationFrames = () => {
-  const tasks = useRef({}).current
-  useEffect(() => () => Object.keys(tasks).forEach(key => cancelAnimationFrame(tasks[key])), [])
-  return useCallback((name, task) => {
-    tasks[name] = requestAnimationFrame(() => {
-      task()
-      cancelAnimationFrame(tasks[name])
-      tasks[name] = null
-    })
-  }, [])
-}
-
 export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
   forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {
     const { points, duration, onShowAnimationStart, onShowAnimationEnd, onTimerPress } = props
-
-    const animationRequests = useRequestAnimationFrames()
 
     const extraTimerRef = useRef(null)
     const extratimerTextRef = useRef(null)
@@ -98,15 +84,13 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
     const hide = () => {
       if (metadata && !metadata.isHide) {
         metadata.isHide = true
-        animationRequests('hide', () => {
-          Animated.timing(opacity, {
-            toValue: 0,
-            duration: duration.TIMING_HIDE,
-            useNativeDriver: true,
-            easing: Easing.linear,
-          }).start(() => {
-            resetBlock()
-          })
+        Animated.timing(opacity, {
+          toValue: 0,
+          duration: duration.TIMING_HIDE,
+          useNativeDriver: true,
+          easing: Easing.linear,
+        }).start(() => {
+          resetBlock()
         })
       }
     }
@@ -152,24 +136,22 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       onShowAnimationStart && onShowAnimationStart()
       resetBlock()
 
-      animationRequests('show', () => {
-        if (isNumber(time) && time < seconds * 1000) {
-          metadata.isHide = false
-          shiftPoint(seatId)
-          metadata.seatId = seatId
-          metadata.timerValue = seconds
-          metadata.durationShow = seconds * 1000
-          metadata.isExtraTimer = isExtraTimer
+      if (isNumber(time) && time < seconds * 1000) {
+        metadata.isHide = false
+        shiftPoint(seatId)
+        metadata.seatId = seatId
+        metadata.timerValue = seconds
+        metadata.durationShow = seconds * 1000
+        metadata.isExtraTimer = isExtraTimer
 
-          containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-          spinnerRef.current && spinnerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-          glowRef.current && glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-          timerRef.current && timerRef.current.setNativeProps({ text: `0${metadata.timerValue}`.slice(-2) })
+        containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        spinnerRef.current && spinnerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        glowRef.current && glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        timerRef.current && timerRef.current.setNativeProps({ text: `0${metadata.timerValue}`.slice(-2) })
 
-          time > 0 && progress.setValue(time / metadata.durationShow)
-          spin(time, metadata.durationShow, true)
-        }
-      })
+        time > 0 && progress.setValue(time / metadata.durationShow)
+        spin(time, metadata.durationShow, true)
+      }
     }
 
     const showBalanceTimer = (time: number) => {
