@@ -69,7 +69,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     if (event === 'table-init') {
 
       // Set player seat rotation.
-      const shiftSeatId = ((gameState.state?.userSeatId || gameState.state?.userSeatId === 0) && gameState.state?.userSeatId > -1) ? gameState.state?.userSeatId : 0
+      const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
       points.shiftSeats(shiftSeatId, 0)
 
       // Formatting users balances

@@ -99,12 +99,10 @@ const PokerModalChatComponent = memo(
         return 'avatar-1'
       }
     }
-    const chatScrollToEnd = () => {
-      chatList.current.scrollToEnd({ animated: true })
-    }
 
     const submitText = async () => {
       await onSendPress(inputText.current)
+      Keyboard.dismiss()
       chatInputRef.current.clear()
       inputText.current = ''
     }
@@ -211,16 +209,6 @@ const PokerModalChatComponent = memo(
       onHide()
     }).current
 
-    // const onLayout = () => {
-    //   mainContainerRef.current &&
-    //   mainContainerRef.current.measure(() => {
-    //     loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-    //     loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
-    //   })
-    // }
-
-    // console.log('PokerModalChat Render')
-
     return (
       <SwipeModal
         tag={'PokerModalChat'}
@@ -241,9 +229,6 @@ const PokerModalChatComponent = memo(
               ref={chatList}
               data={chatHistory || []}
               renderItem={renderItem}
-              // contentContainerStyle={styles.FlatListContainerStyle}
-              // onContentSizeChange={chatScrollToEnd}
-              // onLayout={chatScrollToEnd}
               keyExtractor={(item, index) => item.username + index}
               inverted={true}
             />
