@@ -30,6 +30,14 @@ export const styles = StyleSheet.create({
     textAlign: 'center'
   } as TextStyle,
 
+  KycStatusErrorMessage: {
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+    lineHeight: 15,
+    color: colors.palette.redD5,
+    marginHorizontal: 47
+  } as TextStyle,
+
   TopIconContainer: {
     marginHorizontal: 24,
     marginTop: 41,
@@ -71,6 +79,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     flex: 1,
     borderStyle: 'dashed',
+    borderRadius: 0.0000001,
   } as ViewStyle,
 
   ChangeButtonContainer: {

@@ -20,12 +20,12 @@ export class GetKycStatus implements BaseApiHandler {
     if (result?.status === 'fail') return result
     const {
       remaining_steps: kycRemainingStep,
-      status,
+      status: kycStepStatus,
       message
     } = result.response?.data[0]
 
     const resultantObject = {
-      kycRemainingStep, status, message
+      kycRemainingStep, kycStepStatus, message
     }
     return { ...resultantObject }
   }

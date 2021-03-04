@@ -14,12 +14,14 @@ import { PasswordProgress } from './components/password-progress'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const CODE_LENGTH = { min: 8, max: 16 }
+const REQUIRED_MESSAGE = 'Field is required'
+const PASSWARD_DO_NOT_MATCH = 'Password do not match'
 
 const passwordConstraints = {
   currentPassword: {
     presence: {
       allowEmpty: false,
-      message: 'Field is required',
+      message: REQUIRED_MESSAGE,
     },
     length: {
       minimum: CODE_LENGTH.min,
@@ -30,13 +32,13 @@ const passwordConstraints = {
   newPassword: {
     presence: {
       allowEmpty: false,
-      message: 'Field is required',
+      message: REQUIRED_MESSAGE,
     },
   },
   confirmPassword: {
     presence: {
       allowEmpty: false,
-      message: 'Field is required',
+      message: REQUIRED_MESSAGE,
     },
   },
 }
@@ -45,7 +47,7 @@ const passwordEqualityConstraints = {
   confirmPassword: {
     equality: {
       attribute: 'password',
-      message: 'Password do not match',
+      message: PASSWARD_DO_NOT_MATCH,
       comparator: function(v1, v2) {
         return v1 === v2
       },
@@ -186,14 +188,8 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
             errorMsg: errors.confirmPassword[0],
             input: 'confirmPassword'
           })
-          dispatch({
-            type: FORM_INPUT_UPDATE,
-            value: text,
-            input: 'newPassword'
-          })
-          return
         }
-      } else if (formState.inputValues.confirmPassword.length > 0) {
+      } else if ((formState.inputValidities.confirmPassword === PASSWARD_DO_NOT_MATCH && text.length === 0) || formState.inputValues.confirmPassword.length > 0) {
         dispatch({
           type: FORM_INPUT_UPDATE,
           value: formState.inputValues.confirmPassword,

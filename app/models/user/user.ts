@@ -77,7 +77,7 @@ const UserStore = types
     kycStatus: true,
     kycRemainingSteps: {
       kycRemainingStep: 0,
-      status: '',
+      kycStepStatus: '',
       message: ''
     },
     supportedDocuments: [],

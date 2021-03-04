@@ -180,6 +180,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
           <Image style={styles.Image} source={require('./assets/kyc.png')} resizeMode="cover"/>
         </View>
         <Text style={styles.KycStatusText}>YOUR CURRENT KYC STATUS !</Text>
+        {kycRemainingSteps.kycStepStatus.toLowerCase() === 'failed' ? <Text style={styles.KycStatusErrorMessage}>{kycRemainingSteps.message}</Text> : null}
         <View style={styles.TopIconContainer}>
           {
             kycStatusList.map((item, index) => <React.Fragment key={item.StatusText}><View style={styles.IconContainer}>
