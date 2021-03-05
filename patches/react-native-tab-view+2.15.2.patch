@@ -11,11 +11,11 @@ index 3441d69..3c974a6 100644
 +  EasingNode, useCode,
 +} from 'react-native-reanimated'
  import memoize from './memoize';
- 
+
  import {
 @@ -225,11 +225,13 @@ export default class Pager<T extends Route> extends React.Component<
      }
- 
+
      if (prevProps.timingConfig !== timingConfig) {
 +      // @ts-ignore
        this.timingConfig.duration.setValue(
@@ -26,10 +26,20 @@ index 3441d69..3c974a6 100644
 +      this.animatedDuration = timingConfig.animatedDuration || new Value(-1)
      }
    }
- 
-@@ -366,13 +368,15 @@ export default class Pager<T extends Route> extends React.Component<
+
+@@ -239,6 +241,9 @@ export default class Pager<T extends Route> extends React.Component<
+     if (this.interactionHandle !== null) {
+       InteractionManager.clearInteractionHandle(this.interactionHandle);
+     }
++    if(this.animationHandle !== null) {
++      InteractionManager.clearInteractionHandle(this.animationHandle)
++    }
+   }
+
+   mounted = false;
+@@ -366,13 +371,15 @@ export default class Pager<T extends Route> extends React.Component<
    };
- 
+
    private timingConfig = {
 -    duration: new Value(
 -      this.props.timingConfig.duration !== undefined
@@ -43,15 +53,15 @@ index 3441d69..3c974a6 100644
 +          : TIMING_CONFIG.duration
 +      ),
    };
- 
+
 +  private animatedDuration = this.props.timingConfig.animatedDuration || new Value(-1)
    // The reason for using this value instead of simply passing `this._velocity`
    // into a spring animation is that we need to reverse it if we're using RTL mode.
    // Also, it's not possible to pass multiplied value there, because
-@@ -463,6 +467,21 @@ export default class Pager<T extends Route> extends React.Component<
+@@ -463,6 +470,21 @@ export default class Pager<T extends Route> extends React.Component<
      this.enterListeners.forEach((listener) => listener(index));
    };
- 
+
 +  private animationHandle : number | null = null
 +
 +  private createTransitionHandle = () => {
@@ -70,7 +80,7 @@ index 3441d69..3c974a6 100644
    private transitionTo = (index: Animated.Node<number>) => {
      const toValue = new Value(0);
      const frameTime = new Value(0);
-@@ -472,7 +491,6 @@ export default class Pager<T extends Route> extends React.Component<
+@@ -472,7 +494,6 @@ export default class Pager<T extends Route> extends React.Component<
        time: new Value(0),
        finished: new Value(FALSE),
      };
@@ -78,7 +88,7 @@ index 3441d69..3c974a6 100644
      return block([
        cond(clockRunning(this.clock), NOOP, [
          // Animation wasn't running before
-@@ -505,12 +523,24 @@ export default class Pager<T extends Route> extends React.Component<
+@@ -505,12 +526,24 @@ export default class Pager<T extends Route> extends React.Component<
              { ...SPRING_CONFIG, ...this.springConfig, toValue }
            ),
          ],
@@ -108,7 +118,7 @@ index 3441d69..3c974a6 100644
        ),
        cond(not(clockRunning(this.clock)), startClock(this.clock)),
        cond(state.finished, [
-@@ -520,6 +550,9 @@ export default class Pager<T extends Route> extends React.Component<
+@@ -520,6 +553,9 @@ export default class Pager<T extends Route> extends React.Component<
          set(this.velocityX, 0),
          // When the animation finishes, stop the clock
          stopClock(this.clock),
@@ -118,21 +128,21 @@ index 3441d69..3c974a6 100644
        ]),
      ]);
    };
-@@ -639,9 +672,11 @@ export default class Pager<T extends Route> extends React.Component<
+@@ -639,9 +675,11 @@ export default class Pager<T extends Route> extends React.Component<
                    : TextInput.State.currentlyFocusedField();
- 
+
                  // When a gesture begins, blur the currently focused input
 +                // @ts-ignore
                  TextInput.State.blurTextInput(input);
- 
+
                  // Store the id of this input so we can refocus it if gesture was cancelled
 +                // @ts-ignore
                  this.previouslyFocusedTextInput = input;
                } else if (keyboardDismissMode === 'on-drag') {
                  Keyboard.dismiss();
-@@ -661,6 +696,7 @@ export default class Pager<T extends Route> extends React.Component<
+@@ -661,6 +699,7 @@ export default class Pager<T extends Route> extends React.Component<
                    const input = this.previouslyFocusedTextInput;
- 
+
                    if (input) {
 +                    // @ts-ignore
                      TextInput.State.focusTextInput(input);
