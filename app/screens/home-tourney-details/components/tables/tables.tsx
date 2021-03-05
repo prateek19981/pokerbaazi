@@ -9,6 +9,7 @@ import { useStores } from '@models'
 import { CardView } from '../../../../components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { IconHighlightActiveTable } from '../../../../components/icon-highlight-active-table/icon-highlight-active-table'
 
 const userIcon = images['image_user']
 const gamesChipIcon = images['image_games_chip']
@@ -29,6 +30,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   const { tourneyInfo, navigation } = props
   const HomeTourneysDetails = store.HomeTourneysDetails
   const tableList = HomeTourneysDetails.tableList
+  const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
   const onTablePress = useCallback(async item => {
     const tableInfo = await HomeTourneysDetails.observeTable(item.tableId, store.AuthDetails.userNickname)
@@ -41,12 +43,14 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     const minStake = convertNumberToCommasKLC(item.minStake, true, false, true)
     const maxStake = convertNumberToCommasKLC(item.maxStake, true, false, true)
     const isEmptyTable = item.status === 0
+    const isOpenTable = openTablesRoomIds.includes(item.tableId)
 
     return (
       <View style={styles.ItemContainer}>
         <CardView isTouchable={!isEmptyTable}
           style={[styles.ItemContentContainer, { opacity: isEmptyTable ? 0.6 : 1 }]}
           onPress={() => onTablePress(item)}>
+          {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
           <View style={styles.FirstItemOfRow}>
             <TableNumbericon style={styles.FirstItemOfRowIcon} />
             <Text style={styles.FirstItemOfRowText}>No. {tableNumber}</Text>

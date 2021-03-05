@@ -199,6 +199,10 @@ const pokerTableMainViews = (self) => ({
   // - true true false => false (invalidate state)
   // - true true true => false (invalidate state + reactive update isReady)
   //
+  get openTablesRoomIds() {
+    return self.openTables.map((table) => table.roomId)
+  },
+
   get isReady() {
     let result = !!self.openTables.length
     self.openTables.forEach((table: any) => {

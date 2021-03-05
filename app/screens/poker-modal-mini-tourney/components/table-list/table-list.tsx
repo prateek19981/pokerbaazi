@@ -7,18 +7,21 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { IconHighlightActiveTable } from '../../../../components/icon-highlight-active-table/icon-highlight-active-table'
 
 const chips = images['image_chips']
 
 const ITEM_HEIGHT = 40
 
 export const TableList: Component<TableListProps> = memo((props) => {
+  const store = useStores()
   const { tableList, onTablePress } = props
+  const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
   const renderItems = ({ item }) => {
     const disableTableOpening = item.playerCount <= 0 || item.status === 0 || item.status === 5
     const [skip, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
-
+    const isOpenTable = openTablesRoomIds.includes(item.tableId)
     return (
       <TouchableOpacity
         disabled={disableTableOpening}
@@ -26,6 +29,7 @@ export const TableList: Component<TableListProps> = memo((props) => {
         style={[styles.CardWrapper, { opacity: disableTableOpening ? 0.5 : 1 }]}
         onPress={() => { onTablePress({ tableId: item.tableId, gameType: 2 }) }}
       >
+        {isOpenTable && <IconHighlightActiveTable icon='yellow' iconDirection={'left'}/>}
         <View style={styles.TableDetailsContainer}>
           <View style={styles.TableCircle}>
             <Text style={styles.TableDetails}>{tableNumber}</Text>

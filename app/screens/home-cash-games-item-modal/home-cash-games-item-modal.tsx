@@ -16,6 +16,7 @@ import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import { colors, Icon } from '@theme'
 import { translate } from '../../i18n'
+import { IconHighlightActiveTable } from '../../components/icon-highlight-active-table/icon-highlight-active-table'
 
 const BlindsIcon = images['blinds-icon']
 const PlayerLogo = images['player-logo-icon']
@@ -56,6 +57,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const itemTables = store.HomeCashGamesTables.filteredList
   const filters = store.HomeCashGamesTables.filterDetails
   const loading = store.HomeCashGamesTables.isLoading
+  const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+
   const [isFetchingData, setFetchingData] = useState(true)
 
   const badgeColors = gameId && Presets[gameId]
@@ -167,6 +170,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     const isRIT = item.runItTwice
     const isStraddle = item.straddle
     const isAnonymous = item.isAnonymous
+    const isOpenTable = openTablesRoomIds.includes(item.roomId)
 
     return (
       <CardView
@@ -188,6 +192,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         style={styles.CardContainerWrapper}
       >
         <View style={styles.CardContainer}>
+          {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection={'right'} />}
           <View style={styles.TableDetailsContainer}>
             <Text style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</Text>
             <Text style={styles.TableDetailsValues}>Avg Stack</Text>

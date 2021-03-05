@@ -500,6 +500,8 @@ export const images = {
   'anonymous-available-icon': getSource(require('../screens/home-cash-games-item-modal/assets/anonymous-available-icon.png')),
   'rit-icon': getSource(require('../screens/home-cash-games-item-modal/assets/rit-icon.png')),
   'straddle-icon': getSource(require('../screens/home-cash-games-item-modal/assets/straddle-icon.png')),
+  'image_open_table_white': getSource(require('../components/icon-highlight-active-table/assets/open-table-icon-white.png')),
+  'image_open_table_yellow': getSource(require('../components/icon-highlight-active-table/assets/open-table-icon-yellow.png')),
   'show-card-icon': getSource(require('../screens/poker-table-view/assets/show-card-icon.png')),
 }
 
