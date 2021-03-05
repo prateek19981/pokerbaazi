@@ -22,7 +22,8 @@ export const useJsupaySdk = (screenId, store) => {
     updateTransactionId,
     clearPaymentState,
     setError,
-    updateDepositingLoader
+    updateDepositingLoader,
+    saveCard
   } = store
 
   const hyperEventListner = useRef(null)
@@ -63,7 +64,7 @@ export const useJsupaySdk = (screenId, store) => {
     const payload = {
       "orderId": juspayOrderInfo.orderId,
       "clientAuthToken": juspayOrderInfo.clientAuthToken,
-      "endUrls": ["https://www.pokerbaazi.com/deposits-and-withdrawals"]
+      "endUrls": [config.PAYMENT_RETURN_URL]
     }
 
     switch (selectedPaymentMethod) {
@@ -76,7 +77,7 @@ export const useJsupaySdk = (screenId, store) => {
           payload["cardNumber"] = newCard.cardNo
           payload["cardExpMonth"] = expiryMonth
           payload["cardExpYear"] = expiryYear
-          payload["saveToLocker"] = true
+          payload["saveToLocker"] = saveCard
         } else {
           payload["paymentMethod"] = getCardType(selectedCardDetail.cardNo)
           payload["cardToken"] = selectedPaymentMethodId

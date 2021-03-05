@@ -74,6 +74,7 @@ module.exports = {
   AUTH_API_TIMEOUT: 15000,
 
   // Account api end point
+  TRANSACTION_API: 'https://nextgenapiqa.alphabetabox.com/v2.0.0',
   ACCOUNT_API: 'https://nextgenapiqa.alphabetabox.com/v2.0.0',
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 
@@ -89,6 +90,9 @@ module.exports = {
     apiKey: 'A1A234A3E0C4C60A369DF9BB239333',
     merchantId: 'pokerbaazi'
   },
+
+  // Payment return url
+  PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
 
   // ENABLE_QUEUE: true,
   ENABLE_AUDIO: true,

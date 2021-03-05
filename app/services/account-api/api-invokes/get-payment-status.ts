@@ -1,7 +1,7 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import { getQueryString } from '@utils'
-
+import { config } from '@config'
 import { API_PATH } from '../network/api-constants'
 
 export class GetPaymentStatus implements BaseApiHandler {
@@ -11,6 +11,7 @@ export class GetPaymentStatus implements BaseApiHandler {
   async invoke(params): Promise<APIResult> {
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_PAYMENT_STATUS}?${queryString}`, {
+      baseURL: config.TRANSACTION_API,
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

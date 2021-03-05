@@ -85,10 +85,16 @@ const PaymentStore = types
     isGettingPaymentStatus: true,
     isNewUpiAdded: false,
     selectedWallet: '',
+    selectedUpi: '',
     paymentStatusRetryCount: 0,
-    selectedCardDetail: {}
+    selectedCardDetail: {},
+    saveCard: false,
   }))
   .actions((self) => {
+
+    const setSaveCard = (status: boolean) => {
+      self.saveCard = status
+    }
 
     const updateDepositingLoader = (status: boolean) => {
       self.isDepositingCash = status
@@ -127,6 +133,10 @@ const PaymentStore = types
 
     const updateSelectedWallet = (value) => {
       self.selectedWallet = value
+    }
+
+    const updateSelectedUpi = (value) => {
+      self.selectedUpi = value
     }
 
     const updateSelectedPaymentMethod = (selectedPaymentMethod) => {
@@ -307,8 +317,6 @@ const PaymentStore = types
             paymentMethodPayloads['name'] = self.newCard.name
             paymentMethodPayloads['expiry_month'] = expiryMonth
             paymentMethodPayloads['expiry_year'] = expiryYear
-            paymentMethodPayloads['cvv'] = self.selectedCardCvv
-            paymentMethodPayloads['save_payment_details'] = true
           } else {
             paymentMethodPayloads['payment_option_id'] = self.selectedPaymentMethodId
             paymentMethodPayloads['cvv'] = self.selectedCardCvv
@@ -322,6 +330,7 @@ const PaymentStore = types
         case 'upi': {
           if (self.isNewUpiAdded) {
             paymentMethodPayloads['vpa'] = self.newUPI
+            paymentMethodPayloads['nb_code'] = self.selectedUpi
           } else {
             paymentMethodPayloads['payment_option_id'] = self.selectedPaymentMethodId
           }
@@ -350,7 +359,12 @@ const PaymentStore = types
         self.isDepositingCash = true
         const { msg } = yield Api.postAddCash(payload)
         if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
-          self.paymentParameters = { ...msg.paymentParams, ccvv: self.selectedCardCvv }
+          if (self.selectedPaymentMethod === PaymentMethods.CARD) {
+            self.paymentParameters = { ...msg.paymentParams, ccvv: self.selectedCardCvv }
+          } else {
+            self.paymentParameters = msg.paymentParams
+          }
+          // ccvv: self.selectedCardCvv
           updatePaymentUrl(msg.paymentUrl)
         } else {
           updateJuspayOrderInfo(msg)
@@ -370,6 +384,8 @@ const PaymentStore = types
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidVPA' })
         } else if (error.code === 422062) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.failedToSavePaymentDetails' })
+        } else if (error.code === 422044) {
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.invalidExpityYear' })
         } else {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.depositCashFailed' })
         }
@@ -449,6 +465,7 @@ const PaymentStore = types
       updateNewUpiStatus,
       showInvalidCvvSnackbar,
       updateSelectedWallet,
+      updateSelectedUpi,
       setError,
       updateMinDepositForApplyiedCode,
       updateMessage,
@@ -457,7 +474,8 @@ const PaymentStore = types
       preFetchPaymentStatus,
       updateSelectedCardDetail,
       updateTransactionId,
-      updateDepositingLoader
+      updateDepositingLoader,
+      setSaveCard,
     }
   })
 

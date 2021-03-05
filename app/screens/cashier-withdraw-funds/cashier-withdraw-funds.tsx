@@ -300,7 +300,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                   <View style={styles.TotalCashTextContainer}>
                     <Text style={styles.TotalCashText}>KYC Status</Text>
                   </View>
-                  <Text style={[styles.TotalCashBalanceText, styles.KYCTextColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</Text>
+                  <Text style={[styles.TotalCashBalanceText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</Text>
                 </View>
               </CardView>
               {withdrawalCardView()}

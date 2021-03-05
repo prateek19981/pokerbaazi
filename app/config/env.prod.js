@@ -55,6 +55,7 @@ module.exports = {
   AUTH_API_TIMEOUT: 15000,
 
   // Account api end point
+  TRANSACTION_API: 'https://qanewapiapp.alphabetabox.com/v2.0.0',
   ACCOUNT_API: 'https://qanewapiapp.alphabetabox.com/v2.0.0',
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 

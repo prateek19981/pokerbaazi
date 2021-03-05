@@ -27,6 +27,7 @@ import { observer } from 'mobx-react-lite'
 import * as Haptics from 'expo-haptics'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { useJsupaySdk } from '../../services/juspay-payment'
+import { config } from '@config'
 
 const VISA = images['image_visa']
 const MASTER = images['image_master']
@@ -128,6 +129,13 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   useJsupaySdk(ScreenId, rootStore.PaymentStore)
   useToaster(ScreenId, rootStore.PaymentStore)
+
+  const updateQuickNetbankingCode = () => {
+    InternetBanking.map((bank, index) => {
+      console.log(netBankingStore.bankList)
+    })
+  }
+
   useEffect(() => { getPaymentStoreData(ScreenId) }, [])
 
   const paymentThroughCard = () => {
@@ -198,8 +206,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const onWebViewStateChange = (webViewState) => {
     const { url: currentWebViewUrl } = webViewState
-    const { surl = '', furl = '' } = paymentParameters
-    if (currentWebViewUrl.includes(paymentResponseUrlPath)) {
+    if (currentWebViewUrl.includes(config.PAYMENT_RETURN_URL)) {
       const popAction = StackActions.pop(1)
       navigation.dispatch(popAction)
       navigation.navigate('CahierPaymentStatus')
@@ -301,24 +308,23 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             </View>
             <Text style={styles.SectionTitleText}>MORE OPTIONS</Text>
             <View style={styles.MoreOptionContainer}>
-              <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi') }} style={styles.MoreOptionWraper}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                  <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={UPI} /></View>
-                  <Text style={styles.MoreOptionText}>Pay via UPI</Text>
-                </View>
-                {arrow}
-              </TouchableOpacity>
-              {upiStore.UPIList.map((upiInfo, index) => {
-                return (
-                  <TouchableOpacity key={`upi-${index}`} onPress={() => { onQuickUpiPress(upiInfo) }} style={styles.MoreOptionWraper}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
-                      <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={UPI} /></View>
-                      <Text style={styles.MoreOptionText}>{upiInfo.id}</Text>
-                    </View>
-                    {arrow}
-                  </TouchableOpacity>
-                )
-              })}
+              {selectedPaymentMode === 'juspay' ? (
+                <TouchableOpacity onPress={() => { navigation.navigate('CashierAddUpi') }} style={styles.MoreOptionWraper}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
+                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={UPI} /></View>
+                    <Text style={styles.MoreOptionText}>Pay via UPI</Text>
+                  </View>
+                  {arrow}
+                </TouchableOpacity>
+              ) : (
+                <TouchableOpacity onPress={() => { navigation.navigate('CashierUpiList') }} style={styles.MoreOptionWraper}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
+                    <View style={styles.OptionWrapper}><CustomImage style={styles.UpiLogo} source={UPI} /></View>
+                    <Text style={styles.MoreOptionText}>UPI</Text>
+                  </View>
+                  {arrow}
+                </TouchableOpacity>
+              )}
               <TouchableOpacity onPress={onWalletPress} style={styles.MoreOptionWraper}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginVertical: '2%' }}>
                   <View style={styles.OptionWrapper}><Wallet/></View>

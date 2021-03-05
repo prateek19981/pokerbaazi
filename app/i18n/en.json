@@ -165,6 +165,7 @@
     "twitterShareUrl": "https://twitter.com/intent/tweet?",
     "belongToBannedState": "Sorry resident of STATE_NAME can't add cash",
     "juspayError": "juspayError",
+    "invalidExpityYear": "Expiry year should be of 4 digits",
     "privateTableShareTitle": "Join my private game on PokerBaazi",
     "privateTableShareMessage": "I have a created a private table on PokerBaazi. Join my private table with the code __PRIVATETABLECODE__ at __LINK__. I'll see you at the felts!",
     "privateTableLinkTitle": "Join my private game on PokerBaazi",

@@ -31,6 +31,7 @@ import {
   CashierNetBanking,
   CashierAddUpi,
   CashierWalletList,
+  CashierUpiList,
   CashierAddName,
   GuestAutoLogout,
   GuestLoginCredentials,
@@ -232,6 +233,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name={'CashierAddUpi'} component={CashierAddUpi} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name={'CashierWalletList'} component={CashierWalletList} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name={'CashierAddName'} component={CashierAddName} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name={'CashierUpiList'} component={CashierUpiList} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
     </>

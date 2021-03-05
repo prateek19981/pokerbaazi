@@ -148,8 +148,11 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
   } as TextStyle,
-  KYCTextColor: {
+  KYCTextGreenColor: {
     color: colors.palette.green22,
+  } as TextStyle,
+  KYCTextRedColor: {
+    color: colors.palette.red06,
   } as TextStyle,
   SmallCardView: {
     marginBottom: 10,

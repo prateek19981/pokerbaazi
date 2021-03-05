@@ -1,6 +1,6 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, APIResult } from '../network/api-types'
-
+import { config } from '@config'
 import { API_PATH } from '../network/api-constants'
 const PaymentModes = { NONE: "None" }
 
@@ -10,6 +10,7 @@ export class GetPaymentGateway implements BaseApiHandler {
    */
   async invoke(): Promise<APIResult> {
     const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_PAYMENT_GATEWAY, {
+      baseURL: config.TRANSACTION_API,
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
@@ -19,7 +20,7 @@ export class GetPaymentGateway implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data = {} } = response
-    const { list: paymentModesList = {}, bank = {}, saved_list: savedList = {}, wallets = { list: [] } } = data
+    const { list: paymentModesList = {}, bank = {}, saved_list: savedList = {}, wallets = { list: [] }, upi = {} } = data
     const paymentModeKeys = Object.keys(paymentModesList)
     const paymentModes = paymentModeKeys.map((id) => {
       const mode = paymentModesList[id]
@@ -40,7 +41,7 @@ export class GetPaymentGateway implements BaseApiHandler {
         : { label: '', value: '' }
     const bankStore = { bankList, lastUsed }
 
-    const { cards = [], upis = [] } = savedList
+    const { cards = [] } = savedList
     const cardList = []
     cards.forEach((card) => {
       const {
@@ -58,12 +59,7 @@ export class GetPaymentGateway implements BaseApiHandler {
       }
       cardList.push(cardDetails)
     })
-    const UPIList = []
-    upis.forEach((upi) => {
-      const { payment_option_id: paymentOptionId = '', id = '', provider = '' } = upi
-      UPIList.push({ paymentOptionId: String(paymentOptionId), id, provider })
-    })
 
-    return { paymentModes, bankStore, cardList, UPIList, walletList: wallets.list }
+    return { paymentModes, bankStore, cardList, UPIList: upi?.list || [], walletList: wallets.list }
   }
 }

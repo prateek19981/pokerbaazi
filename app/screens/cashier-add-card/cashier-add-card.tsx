@@ -12,6 +12,7 @@ import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { types } from 'mobx-state-tree'
 import { DialogStateEnum } from '../../models/constants'
+import { CheckBox } from 'react-native-elements'
 
 const ACTIVE_BUTTON_OPACITY = 0.6
 const MAX_CARD_NUMBER_LENGTH = 23
@@ -21,6 +22,7 @@ const ScreenId = 'Cashier.AddCard'
 const REGEX = {
   CVV: /^[0-9]{3,4}$/,
   EXPITY_DATE: /^(0[1-9]|1[0-2])\/?([0-9]{2})$/,
+  EXPITY_DATE_WITH_FULL_YEAR: /^(0[1-9]|1[0-2])\/?([0-9]{4})$/,
   CARD_NUMBER: /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/
 }
 
@@ -43,7 +45,10 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     showDialog,
     updateSelectedPaymentMethod,
     depositCash,
-    isDepositingCash
+    isDepositingCash,
+    selectedPaymentMode,
+    setSaveCard,
+    saveCard,
   } = rootStore.PaymentStore
 
   const paymentThroughCard = () => {
@@ -58,15 +63,18 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
     Keyboard.dismiss()
     const cardNo = cardNumber.replace(/\W/gi, '')
     let hasError = false
-    if (!REGEX.EXPITY_DATE.test(expiry)) {
-      const [expiryMonth, expiryYear] = expiry.split('/')
+    const expiryRegex = selectedPaymentMode !== 'juspay' ? REGEX.EXPITY_DATE_WITH_FULL_YEAR : REGEX.EXPITY_DATE
+    if (!expiryRegex.test(expiry)) {
       hasError = true
-      if ((expiryYear || '').length < 4) {
-        setErrorMsgForExpiry('Plaese add full year')
-      } else {
-        setErrorMsgForExpiry('Invalid expiry date')
+      setErrorMsgForExpiry('Invalid expiry date')
+      if (selectedPaymentMode !== 'juspay') {
+        const [expiryMonth, expiryYear] = expiry.split('/')
+        if (expiryYear && (expiryYear || '').length < 4) {
+          setErrorMsgForExpiry('Invalid year')
+        }
       }
     }
+
     if (!REGEX.CVV.test(cvv)) {
       hasError = true
       setErrorMsgForCVV('Invalid CVV')
@@ -177,11 +185,11 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
                   keyboardType={'numbers-and-punctuation'}
                   value={expiry}
                   returnKeyType={'next'}
-                  descriptiveText="MM/YY"
+                  descriptiveText={`MM/${selectedPaymentMode === 'juspay' ? 'YY' : 'YYYY'}`}
                   isError={errorMsgForExpiry}
                   errorText={errorMsgForExpiry}
                   autoFocus={false}
-                  maxLength={5}
+                  maxLength={selectedPaymentMode !== 'juspay' ? 7 : 5}
                   onChangeText={handleExpiryTextChanges}
                   contextMenuHidden={true}
                 />
@@ -209,17 +217,32 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
               </View>
             </View>
             <View style={styles.CVVSecureTextConteiner}>
-              <Lock height={16} width={16}/>
+              <Lock height={18} width={18}/>
               <Text style={styles.CVVSecureText}>
                 Your CVV will not be saved
               </Text>
             </View>
+            {selectedPaymentMode === 'juspay' && (
+              <CheckBox
+                title={'Save this card for faster payments'}
+                textStyle={styles.CheckBoxText}
+                checkedIcon={<Icon name={'checkbox-checked'} size={18} color={colors.palette.green22} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={18} color={colors.palette.green22} />}
+                checkedColor={colors.palette.green22}
+                uncheckedColor={colors.palette.green22}
+                checked={saveCard}
+                containerStyle={styles.CheckBoxContainerStyle}
+                onPress={() => { setSaveCard(!saveCard) }}
+              />
+            )}
             <TouchableOpacity
               activeOpacity={ACTIVE_BUTTON_OPACITY}
               style={styles.Button}
               onPress={onSubmit}
             >
-              <Text style={styles.ButtonText}>SAVE CARD & PROCEED</Text>
+              <Text style={styles.ButtonText}>
+                {selectedPaymentMode === 'juspay' ? 'SAVE CARD & PROCEED' : 'PROCEED'}
+              </Text>
             </TouchableOpacity>
           </CardView>
         </ScrollView>

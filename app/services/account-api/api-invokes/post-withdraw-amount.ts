@@ -2,7 +2,7 @@
 
 import ApiService from '../network/api-service'
 import { get } from 'lodash'
-
+import { config } from '@config'
 import { BaseApiHandler, APIResult, ObjectInterface } from '../network/api-types'
 
 import { API_PATH, API_OK } from '../network/api-constants'
@@ -13,6 +13,7 @@ export class PostWithdrawAmount implements BaseApiHandler {
    */
   async invoke(payload: ObjectInterface): Promise<APIResult> {
     const result = await ApiService.getInstance().post(API_PATH.CHANGE_WITHDRAW_CHECK, payload, {
+      baseURL: config.TRANSACTION_API,
       transformResponse: this.transformResponse
     })
     const { kind = '', data = {} } = result

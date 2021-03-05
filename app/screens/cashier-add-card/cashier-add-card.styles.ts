@@ -83,7 +83,7 @@ export const styles = StyleSheet.create({
 
   Button: {
     marginHorizontal: 10,
-    marginTop: 18,
+    marginTop: 9,
     marginBottom: 22,
     backgroundColor: colors.palette.green22,
     borderRadius: 5,
@@ -107,6 +107,22 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 10,
     textAlign: 'left',
-    color: colors.palette.grey7C
-  } as TextStyle
+    color: colors.palette.grey7C,
+    marginLeft: 9
+  } as TextStyle,
+
+  CheckBoxContainerStyle: {
+    backgroundColor: colors.palette.transparent,
+    borderWidth: 0,
+    margin: 0,
+    padding: 0,
+    marginTop: 5,
+  } as ViewStyle,
+
+  CheckBoxText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    textAlign: 'left',
+    color: colors.palette.grey7C,
+  } as ViewStyle,
 })

@@ -1,16 +1,8 @@
 /* eslint-disable camelcase */
 import ApiService from '../network/api-service'
 import { APIResult, BaseApiHandler } from '../network/api-types'
-
+import { config } from '@config'
 import { API_PATH } from '../network/api-constants'
-
-const removeHttp = (url) => {
-  if (url.includes('http')) {
-    const [http, domain] = url.split('//')
-    return domain
-  }
-  return url
-}
 
 export class PostAddCash implements BaseApiHandler {
   /**
@@ -18,6 +10,7 @@ export class PostAddCash implements BaseApiHandler {
    */
   async invoke(payload): Promise<APIResult> {
     const result = await ApiService.getInstance().post(API_PATH.DEPOSIT_PAYMENT, payload, {
+      baseURL: config.TRANSACTION_API,
       transformResponse: this.transformResponse(payload)
     })
     const { data = {}, kind = '' } = result
@@ -47,8 +40,10 @@ export class PostAddCash implements BaseApiHandler {
           ccname,
           surl,
           furl,
+          curl,
           udf1,
           udf2,
+          vpa,
           first_name: firstname,
           last_name: lastname,
           mobile: phone,
@@ -66,8 +61,9 @@ export class PostAddCash implements BaseApiHandler {
           amount,
           productinfo,
           email,
-          surl: removeHttp(surl),
-          furl: removeHttp(furl),
+          surl,
+          furl,
+          curl,
           udf1,
           udf2,
           firstname,
@@ -75,14 +71,17 @@ export class PostAddCash implements BaseApiHandler {
           phone,
           pg,
           bankcode,
-          ccname,
-          ccnum,
-          ccexpmon,
-          ccexpyr,
-          'service_provider': data.gateway_code,
-          // Below data still need to fetch from server
-          'deposit_code': "",
         }
+
+        if (payload.payment_method === 'card') {
+          paymentParams['ccname'] = ccname
+          paymentParams['ccnum'] = ccnum
+          paymentParams['ccexpmon'] = ccexpmon
+          paymentParams['ccexpyr'] = ccexpyr
+        } else if (payload.payment_method === 'upi') {
+          paymentParams['vpa'] = vpa
+        }
+
         return { paymentParams, paymentUrl: data.redirect_url, gatewayCode: data.gateway_code }
       }
     }

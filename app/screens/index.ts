@@ -72,6 +72,7 @@ export * from './cashier-net-banking/cashier-net-banking'
 export * from './cashier-add-upi/cashier-add-upi'
 export * from './cashier-wallet-list/cashier-wallet-list'
 export * from './cashier-add-name/cashier-add-name'
+export * from './cashier-upi-list/cashier-upi-list'
 
 export * from './poker-modal-menu/poker-modal-menu'
 export * from './poker-modal-addon/poker-modal-addon'

@@ -19,9 +19,14 @@ const bank = types.model({
   value: types.string, // code of the bank
 })
 
+const upi = types.model({
+  code: types.string, // name of the bank
+  name: types.string, // code of the bank
+})
+
 const Wallet = types.model({
   code: types.string,
-  logo: types.string,
+  logo: types.maybeNull(types.string),
   name: types.string
 })
 
@@ -80,15 +85,31 @@ const CardStore = types
     },
   }))
 
-const UPIStore = types
-  .model({
-    UPIList: types.array(UPI),
-  })
-  .actions((self) => ({
-    updateUPIList(upiList) {
-      self.UPIList = upiList
-    },
-  }))
+const UPIStore = types.model({
+  UPIList: types.array(upi),
+  searchedText: types.string
+}).views(self => ({
+  searchedUpiList() {
+    if (self.searchedText) {
+      return self.UPIList.filter((upi) => {
+        const bankName = upi.name.toLowerCase()
+        return bankName.includes(self.searchedText.toLowerCase())
+      })
+    } else {
+      return self.UPIList
+    }
+  }
+})).actions((self) => ({
+  updateUPIList(upiList) {
+    self.UPIList = upiList
+  },
+  searchUpi(text) {
+    self.searchedText = text
+  },
+  clearUpiSearch() {
+    self.searchedText = ''
+  }
+}))
 
 const Wallets = types.model({
   walletsList: types.array(Wallet),

@@ -28,7 +28,8 @@ export const PaymentStoreData = {
       selectedCardCVV: '',
     },
     upiStore: {
-      UPIList: [{ paymentOptionId: '', id: '', provider: '' }],
+      UPIList: [],
+      searchedText: ''
     },
     netBankingStore: {
       bankList: [{ label: '', value: '' }],
