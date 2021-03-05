@@ -14,7 +14,10 @@ function chatMessageInfo(this: TableConnector, response: any) {
 }
 
 function processChatMessages(this: TableConnector, response: any) {
-  const result = { chatMessage: { }, timestamp: 0 }
+  const result = {
+    chatMessage: { },
+    timestamp: 0,
+  }
 
   const chatMessage = chatMessageInfo.call(this, response)
   result.chatMessage = chatMessage
@@ -35,19 +38,22 @@ async function sendChatMessage(this: TableConnector, message: string) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'ChatMessageRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      message: message,
-      sessionId: session.SESSION_ID,
-    }, [{
-      triggerAction: 'ChatMessageResponse',
-      processMethod: processChatMessages
-    }]
-  )
-
-  return response.ChatMessageResponse
+  try {
+    const response: any = await this.emitAsync(
+      'ChatMessageRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        message: message,
+        sessionId: session.SESSION_ID,
+      }, [{
+        triggerAction: 'ChatMessageResponse',
+        processMethod: processChatMessages,
+      }],
+    )
+    return response.ChatMessageResponse
+  } catch {
+    // Handle err
+  }
 }
 
 export default {

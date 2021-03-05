@@ -65,17 +65,21 @@ async function gameCallAction(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'CallRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sessionId: session.SESSION_ID,
-    },
-    [{
-      triggerAction: 'UserButtonActionResponse:Call',
-      processMethod: processUserCallAction
-    }]
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'CallRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sessionId: session.SESSION_ID,
+      },
+      [{
+        triggerAction: 'UserButtonActionResponse:Call',
+        processMethod: processUserCallAction,
+      }],
+    )
+  } catch (err) {
+    // Handle Error
+  }
 }
 
 export default {

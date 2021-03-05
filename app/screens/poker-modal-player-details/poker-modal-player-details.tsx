@@ -146,7 +146,9 @@ export const PokerModalPlayerDetails: Component = observer(() => {
         currentUserName.current,
         playerNote.current,
         color, seatId)
-      gameState.setState(table.roomId, { userNotes: [...data.userNotes] })
+      if (data.success) {
+        gameState.setState(table.roomId, { userNotes: [...data.userNotes] })
+      }
     }
 
     initialPlayerNote.current = playerNote.current

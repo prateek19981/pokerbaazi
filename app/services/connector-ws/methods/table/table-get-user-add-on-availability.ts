@@ -24,16 +24,20 @@ async function getUserAddOnAvailability(this: TableConnector, seatId: number) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'AddonLoadRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sessionId: session.SESSION_ID,
-      tableIndex: seatId
-    },
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'AddonLoadRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sessionId: session.SESSION_ID,
+        tableIndex: seatId,
+      },
+    )
 
-  return processAddOnAvailability.call(this, response)
+    return processAddOnAvailability.call(this, response)
+  } catch (err) {
+    // Handle Error
+  }
 }
 
 export default {

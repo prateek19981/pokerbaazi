@@ -15,16 +15,20 @@ async function setShowCards(this: TableConnector, cardIndex: number, showCardSel
     showCardDetails[`showCardNo${i + 1}`] = isShowCard
   }
 
-  const response: any = await this.emitAsync(
-    'ShowCardRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sessionId: session.SESSION_ID,
-      ...showCardDetails
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'ShowCardRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sessionId: session.SESSION_ID,
+        ...showCardDetails,
+      },
+    )
 
-  return response // Do we need this response?
+    return response // Do we need this response?
+  } catch {
+    // Handle Error
+  }
 
 }
 

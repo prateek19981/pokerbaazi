@@ -11,6 +11,7 @@ function processTopUpAvailability(this: TableConnector, response: any) {
   result.gameMaxBuyIn = this.parseFloat(source.maximumBuyIn)
   result.topUpMessageStatus = this.parseInt(source.header)
   result.timestamp = null
+  result.success = true
 
   return result
 }
@@ -19,17 +20,20 @@ async function getUserTopUpAvailability(this: TableConnector, seatId, override) 
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'TopupLoadRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      tableIndex: seatId,
-      override: override,
-      sessionId: session.SESSION_ID,
-    }
-  )
-
-  return processTopUpAvailability.call(this, response)
+  try {
+    const response: any = await this.emitAsync(
+      'TopupLoadRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        tableIndex: seatId,
+        override: override,
+        sessionId: session.SESSION_ID,
+      },
+    )
+    return processTopUpAvailability.call(this, response)
+  } catch {
+    return { success: false }
+  }
 }
 
 export default {

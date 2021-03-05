@@ -6,6 +6,7 @@ function processUserInfo(this: LobbyConnector, response: any) {
   if (source.themeEngineObject) {
 
     return {
+      success: true,
       userBalance: this.parseFloat(source.realTotalBalance),
       autoMuck: this.parseBool(source.themeEngineObject.autoMuck),
       showHandStrength: this.parseBool(source.themeEngineObject.showHandStrength),
@@ -21,17 +22,20 @@ function processUserInfo(this: LobbyConnector, response: any) {
 
 async function getUserInfo(this: LobbyConnector, appType, authToken, deviceType, gameType, sessionId, mobileRequest) {
 
-  const response: any = await this.emitAsync(
-    'PlayerInfoRequest', {
-      appType: appType,
-      authToken: authToken,
-      deviceType: deviceType,
-      gameType: gameType,
-      sessionId: sessionId,
-      mobileRequest: mobileRequest
-    })
-
-  return processUserInfo.call(this, response)
+  try {
+    const response: any = await this.emitAsync(
+      'PlayerInfoRequest', {
+        appType: appType,
+        authToken: authToken,
+        deviceType: deviceType,
+        gameType: gameType,
+        sessionId: sessionId,
+        mobileRequest: mobileRequest,
+      })
+    return processUserInfo.call(this, response)
+  } catch {
+    return { success: false }
+  }
 
 }
 

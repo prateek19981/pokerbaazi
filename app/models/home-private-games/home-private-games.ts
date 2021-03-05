@@ -35,13 +35,15 @@ export const HomePrivateGamesModel = types
     joinPrivateTable: flow(function*(inviteCode: string, shouldLoad?: boolean) {
       !shouldLoad && (self.isLoading = true)
       const response = yield self.env.lobbyConnector.joinPrivateTable(1, inviteCode)
-      !shouldLoad && (self.isLoading = false)
-      return response
+      if (response.success) {
+        !shouldLoad && (self.isLoading = false)
+        return response
+      }
     }),
 
     deletePrivateTable: flow(function*(tableId: string) {
       const response = yield self.env.lobbyConnector.deletePrivateTable(1, tableId)
-      if (response.isSuccess) {
+      if (response.isSuccess && response.success) {
         const tableIndex = self.list.findIndex(table => table.id === tableId)
         if (tableIndex >= 0) {
           const list = self.list
@@ -58,15 +60,16 @@ export const HomePrivateGamesModel = types
         self.isCreateTableLoading = true
         const response = yield self.env.lobbyConnector.createPrivateTable(gameType, bigBlind, gameType, maxBuyIn, minBuyIn, players, smallBlind)
         self.isCreateTableLoading = false
-
-        if (response.tables) {
-          self.list = [...self.list, response.tables]
-          self.maxTableCount = response.maxTableCount
-          return response
-        } else {
-          self.rootStore.ToasterStore.addSnackbar(response.message, SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-          console.warn('Error:', response.message)
-          return null
+        if (response.success) {
+          if (response.tables) {
+            self.list = [...self.list, response.tables]
+            self.maxTableCount = response.maxTableCount
+            return response
+          } else {
+            self.rootStore.ToasterStore.addSnackbar(response.message, SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+            console.warn('Error:', response.message)
+            return null
+          }
         }
       }
       return null

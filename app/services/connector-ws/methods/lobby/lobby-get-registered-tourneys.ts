@@ -2,7 +2,7 @@ import { LobbyConnector } from '@services'
 
 function processGetRegisteredTourney(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = []
+  const result = { success: true, list: [] }
 
   if (source.regTournaments) {
     const data = source.regTournaments
@@ -10,7 +10,7 @@ function processGetRegisteredTourney(this: LobbyConnector, response: any) {
     for (const id in data) {
 
       data[id].forEach(tourney => {
-        result.push({
+        result.list.push({
           id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
           playerCount: this.parseInt(tourney.tournamentPlayerCount),
           type: tourney.subTabDetails.map(ele => parseInt(ele)), // Array containing to which tab what item to be displayed
@@ -46,17 +46,19 @@ function processGetRegisteredTourney(this: LobbyConnector, response: any) {
 
 async function getRegisteredTourneys(this: LobbyConnector, lobbyId, gameType) {
   const session = this.getSession()
-
-  const response: any = await this.emitAsync(
-    'MyRegTournamentGroupingDetailsRequest', {
-      gameType: gameType,
-      lobbyId: lobbyId,
-      sessionId: session.SESSION_ID,
-      userId: session.USER_ID
-    }
-  )
-
-  return processGetRegisteredTourney.call(this, response)
+  try {
+    const response: any = await this.emitAsync(
+      'MyRegTournamentGroupingDetailsRequest', {
+        gameType: gameType,
+        lobbyId: lobbyId,
+        sessionId: session.SESSION_ID,
+        userId: session.USER_ID
+      }
+    )
+    return processGetRegisteredTourney.call(this, response)
+  } catch {
+    return { success: false }
+  }
 }
 
 export default {

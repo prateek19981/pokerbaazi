@@ -48,17 +48,21 @@ function processAddOnChips(this: TableConnector, response: any) {
 async function addOnChips(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
+  try {
+    const response: any = await this.emitAsync(
+      'AddonRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sessionId: session.SESSION_ID,
+      }, [{
+        triggerAction: 'AddonResponse',
+        processMethod: processAddOnChips
+      }]
+    )
+  } catch (err) {
+    console.log(err)
+  }
 
-  const response: any = await this.emitAsync(
-    'AddonRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sessionId: session.SESSION_ID,
-    }, [{
-      triggerAction: 'AddonResponse',
-      processMethod: processAddOnChips
-    }]
-  )
 }
 
 export default {

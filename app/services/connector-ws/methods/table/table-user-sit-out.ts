@@ -32,18 +32,22 @@ async function userSitOut(this: TableConnector, sitOut, type) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'SitoutRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sitOut: sitOut,
-      type: type,
-      sessionId: session.SESSION_ID
-    }, [{
-      triggerAction: 'SitOutResponse',
-      processMethod: processSitOutDetails
-    }]
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'SitoutRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sitOut: sitOut,
+        type: type,
+        sessionId: session.SESSION_ID,
+      }, [{
+        triggerAction: 'SitOutResponse',
+        processMethod: processSitOutDetails,
+      }],
+    )
+  } catch {
+    // Handle Error
+  }
 }
 
 export default {

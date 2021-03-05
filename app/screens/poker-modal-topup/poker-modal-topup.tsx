@@ -373,7 +373,9 @@ const PokerModalTopupInternal: Component = observer(() => {
     const table = store.PokerTables.activeTable
     const gameState = useGameState(table?.roomId)
     const data = await table.c.getUserTopUpAvailability(gameState.state.userSeatId, 1)
-    updateModalUI(data)
+    if (data.success) {
+      updateModalUI(data)
+    }
   }).current
 
   const onPressTopUp = useRef(
@@ -403,8 +405,9 @@ const PokerModalTopupInternal: Component = observer(() => {
         })
 
         const topUpData = await table.c.getUserTopUpAvailability(userSeatId, 0)
-
-        topUpData && updateModalUI(topUpData)
+        if (topUpData.success) {
+          topUpData && updateModalUI(topUpData)
+        }
       } else {
         topUpModalRef.current.hide()
       }

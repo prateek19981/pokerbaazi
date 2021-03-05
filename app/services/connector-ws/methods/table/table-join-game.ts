@@ -97,18 +97,22 @@ async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'JoinTableRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      tempBalance: buyInAmount,
-      tableIndex: seatId,
-      autoBuyin: autoBuyIn,
-      sessionId: session.SESSION_ID
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'JoinTableRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        tempBalance: buyInAmount,
+        tableIndex: seatId,
+        autoBuyin: autoBuyIn,
+        sessionId: session.SESSION_ID,
+      },
+    )
 
-  processUserJoinGame.call(this, response)
+    processUserJoinGame.call(this, response)
+  } catch (err) {
+    // Handle Error
+  }
 }
 
 export default {

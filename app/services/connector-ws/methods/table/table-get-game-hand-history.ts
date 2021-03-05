@@ -96,7 +96,7 @@ function getRoundDetails(this: TableConnector, roundDetails: any) {
 
 function processGameHandHistoryDetails(this: TableConnector, response: any) {
   const source = response.classObj
-  const result: any = { handHistory: [] }
+  const result: any = { success: true, handHistory: [] }
 
   if (source.data && source.data.hands) {
     const hands: any = Object.entries(source.data.hands)
@@ -116,22 +116,26 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
     }
   }
 
-  return result.handHistory
+  return result
 }
 
 async function getGameHandHistory(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'HandHistoryRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sessionId: session.SESSION_ID
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'HandHistoryRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sessionId: session.SESSION_ID,
+      },
+    )
 
-  return processGameHandHistoryDetails.call(this, response)
+    return processGameHandHistoryDetails.call(this, response)
+  } catch {
+    return { success: false }
+  }
 }
 
 export default {

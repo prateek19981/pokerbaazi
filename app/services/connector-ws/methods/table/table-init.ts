@@ -857,16 +857,20 @@ async function init(this: TableConnector, isShiftingTable?: boolean) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'InitRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sessionId: session.SESSION_ID,
-      messageId: -1
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'InitRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sessionId: session.SESSION_ID,
+        messageId: -1,
+      },
+    )
 
-  processInitDetails.call(this, response, isShiftingTable)
+    processInitDetails.call(this, response, isShiftingTable)
+  } catch (err) {
+    // Handle Error
+  }
 
 }
 

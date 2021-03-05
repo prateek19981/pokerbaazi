@@ -33,26 +33,34 @@ async function updatePlayerNotes(this: TableConnector, userName, message, color,
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'PlayerNotesRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      message: message,
-      color: color,
-      userName: userName,
-      type: 'add',
-      onPress: 'PlayerNotesRequest',
-      clickAction: 'ADD_PLAYER',
-      sessionId: session.SESSION_ID
-    }, [{
-      triggerAction: 'PlayerNotesResponse',
-      processMethod: processPlayerNotes
-    }]
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'PlayerNotesRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        message: message,
+        color: color,
+        userName: userName,
+        type: 'add',
+        onPress: 'PlayerNotesRequest',
+        clickAction: 'ADD_PLAYER',
+        sessionId: session.SESSION_ID,
+      }, [{
+        triggerAction: 'PlayerNotesResponse',
+        processMethod: processPlayerNotes,
+      }],
+    )
 
-  this.fireAnimationEvent('table-user-update-player-notes', { userNotes: response.PlayerNotesResponse.userNotes, userName, seatId })
+    this.fireAnimationEvent('table-user-update-player-notes', {
+      userNotes: response.PlayerNotesResponse.userNotes,
+      userName,
+      seatId,
+    })
 
-  return response.PlayerNotesResponse
+    return { success: true, ...response.PlayerNotesResponse }
+  } catch {
+    return { success: false }
+  }
 }
 
 export default {

@@ -2,8 +2,8 @@ import { TourneyConnector } from '../../connector'
 
 function processReJoinTable(this: TourneyConnector, response: any) {
   const source = response.classObj
-
-  const result = {
+  const result = { success: true, data: {} }
+  result.data = {
     id: this.getId('table', this.parseString(source.id)),
     roomId: this.parseInt(source.id),
     gameId: this.parseInt(source.gameId),
@@ -23,17 +23,21 @@ async function reJoinTable(this: TourneyConnector, tourneyId, gameType, userName
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'TournamentJoinNowTableRequest', {
-      tournamentId: tourneyId,
-      gameType: gameType,
-      userId: session.USER_ID,
-      userName: userName,
-      sessionId: session.SESSION_ID
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'TournamentJoinNowTableRequest', {
+        tournamentId: tourneyId,
+        gameType: gameType,
+        userId: session.USER_ID,
+        userName: userName,
+        sessionId: session.SESSION_ID,
+      },
+    )
 
-  return processReJoinTable.call(this, response)
+    return processReJoinTable.call(this, response)
+  } catch {
+    return { success: false }
+  }
 }
 
 export default {

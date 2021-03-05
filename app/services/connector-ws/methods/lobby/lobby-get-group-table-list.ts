@@ -2,14 +2,14 @@ import { LobbyConnector } from '../../connector'
 
 function processCashGameTableDetails(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = []
+  const result = { success: true, list: [] }
 
   if (source.cashGameGroupTables) {
     source.cashGameGroupTables.forEach(table => {
 
       const isPrivate = this.parseInt(table.privateTable) !== 0
 
-      !isPrivate && result.push({
+      !isPrivate && result.list.push({
         id: this.getId('table', this.parseString(table.id)),
         averageStack: this.parseInt(table.averageStack),
         runItTwice: this.parseInt(table.runItTwiceTable) !== 0,
@@ -39,18 +39,21 @@ function processCashGameTableDetails(this: LobbyConnector, response: any) {
 async function getCashGameTableList(this: LobbyConnector, gameId, gameType, coinType, bigBlind) {
 
   const session = this.getSession()
-  const response: any = await this.emitAsync(
-    'CashGameGroupTablesRequest', {
-      bigBlind: bigBlind,
-      gameId: gameId,
-      gameType: gameType,
-      coinType: coinType,
-      sessionId: session.SESSION_ID,
-      userId: session.USER_ID
-    }
-  )
-
-  return processCashGameTableDetails.call(this, response)
+  try {
+    const response: any = await this.emitAsync(
+      'CashGameGroupTablesRequest', {
+        bigBlind: bigBlind,
+        gameId: gameId,
+        gameType: gameType,
+        coinType: coinType,
+        sessionId: session.SESSION_ID,
+        userId: session.USER_ID
+      }
+    )
+    return processCashGameTableDetails.call(this, response)
+  } catch {
+    return { success: false }
+  }
 
 }
 

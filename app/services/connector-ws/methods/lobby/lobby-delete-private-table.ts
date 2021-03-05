@@ -2,7 +2,7 @@ import { LobbyConnector } from '../../connector'
 
 function processPrivateTable(this: LobbyConnector, response: any) {
   const source = response.classObj
-  const result = { tables: [], message: null, maxTableCount: null, isSuccess: false }
+  const result = { success: true, tables: [], message: null, maxTableCount: null, isSuccess: false }
 
   const allTables = source.privateTableDetails
   const isSuccess = this.parseInt(source.error) === 0
@@ -18,17 +18,20 @@ function processPrivateTable(this: LobbyConnector, response: any) {
 
 async function deletePrivateTable(this: LobbyConnector, gameType: number, id: string) {
   const session = this.getSession()
+  try {
+    const response: any = await this.emitAsync(
+      'PlayersPrivateTableDisableRequest', {
+        sessionId: session.SESSION_ID,
+        userId: session.USER_ID,
+        gameType: gameType,
+        id: id
+      }
+    )
+    return processPrivateTable.call(this, response)
+  } catch {
+    return { success: false }
+  }
 
-  const response: any = await this.emitAsync(
-    'PlayersPrivateTableDisableRequest', {
-      sessionId: session.SESSION_ID,
-      userId: session.USER_ID,
-      gameType: gameType,
-      id: id
-    }
-  )
-
-  return processPrivateTable.call(this, response)
 }
 
 export default {

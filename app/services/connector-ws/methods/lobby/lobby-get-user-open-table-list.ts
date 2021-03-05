@@ -24,46 +24,50 @@ function processUserOpenTableList(this: LobbyConnector, response: any) {
 
 async function getUserOpenTableList(this: LobbyConnector, gameType) {
   const session = this.getSession()
+  try {
+    const response: any = await this.emitAsync(
+      'userPlayedTableRequest', {
+        sessionId: session.SESSION_ID,
+        userId: session.USER_ID,
+        gameType: gameType,
+      },
+      [{
+        triggerAction: 'CashGamePlayedTablesResponse',
+        processMethod: processUserOpenTableList
+      }, {
+        triggerAction: 'OfcCashGamePlayedTablesResponse',
+        processMethod: processUserOpenTableList,
+      },
+      {
+        triggerAction: 'TournamentGamePlayedTablesResponse',
+        processMethod: processUserOpenTableList,
+        canFail: true,
+        count: 6
+      }
+      ]
+    )
 
-  const response: any = await this.emitAsync(
-    'userPlayedTableRequest', {
-      sessionId: session.SESSION_ID,
-      userId: session.USER_ID,
-      gameType: gameType,
-    },
-    [{
-      triggerAction: 'CashGamePlayedTablesResponse',
-      processMethod: processUserOpenTableList
-    }, {
-      triggerAction: 'OfcCashGamePlayedTablesResponse',
-      processMethod: processUserOpenTableList,
-    },
-    {
-      triggerAction: 'TournamentGamePlayedTablesResponse',
-      processMethod: processUserOpenTableList,
-      canFail: true,
-      count: 6
+    const openTables = []
+
+    if (response['CashGamePlayedTablesResponse']) {
+      openTables.push(...response['CashGamePlayedTablesResponse'])
     }
-    ]
-  )
 
-  const openTables = []
+    if (response['OfcCashGamePlayedTablesResponse']) {
+      openTables.push(...response['OfcCashGamePlayedTablesResponse'])
+    }
 
-  if (response['CashGamePlayedTablesResponse']) {
-    openTables.push(...response['CashGamePlayedTablesResponse'])
+    if (response['TournamentGamePlayedTablesResponse']) {
+      response['TournamentGamePlayedTablesResponse'].forEach(tourneyResponse => {
+        openTables.push(...tourneyResponse)
+      })
+    }
+
+    return { success: true, openTables }
+  } catch {
+    return { success: false }
   }
 
-  if (response['OfcCashGamePlayedTablesResponse']) {
-    openTables.push(...response['OfcCashGamePlayedTablesResponse'])
-  }
-
-  if (response['TournamentGamePlayedTablesResponse']) {
-    response['TournamentGamePlayedTablesResponse'].forEach(tourneyResponse => {
-      openTables.push(...tourneyResponse)
-    })
-  }
-
-  return openTables
 }
 
 export default {

@@ -2,8 +2,8 @@ import { TourneyConnector } from '@services'
 
 function processSpectateTable(this: TourneyConnector, response: any) {
   const source = response.classObj
-
-  const result = {
+  const result = { success: true, data: {} }
+  result.data = {
     id: this.getId('table', this.parseString(source.id)),
     roomId: this.parseInt(source.id),
     serverId: this.parseInt(source.serverId),
@@ -22,18 +22,21 @@ async function spectateTable(this: TourneyConnector, tableId, gameType, userName
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'TournamentObserveTableRequest', {
-      tournamentId: '',
-      tableId: tableId,
-      gameType: gameType,
-      userName: userName,
-      sessionId: session.SESSION_ID,
-      userId: session.USER_ID
-    }
-  )
-
-  return processSpectateTable.call(this, response)
+  try {
+    const response: any = await this.emitAsync(
+      'TournamentObserveTableRequest', {
+        tournamentId: '',
+        tableId: tableId,
+        gameType: gameType,
+        userName: userName,
+        sessionId: session.SESSION_ID,
+        userId: session.USER_ID,
+      },
+    )
+    return processSpectateTable.call(this, response)
+  } catch {
+    return { success: false }
+  }
 }
 
 export default {

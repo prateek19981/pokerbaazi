@@ -51,16 +51,20 @@ async function topUpUserChips(this: TableConnector, topUpAmount) {
 
   topUpResponseReceived = false
 
-  const response: any = await this.emitAsync(
-    'TopupRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      topupAmount: topUpAmount,
-      sessionId: session.SESSION_ID,
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'TopupRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        topupAmount: topUpAmount,
+        sessionId: session.SESSION_ID,
+      },
+    )
 
-  processTopUpDetails.call(this, response)
+    processTopUpDetails.call(this, response)
+  } catch {
+    // Handle Error
+  }
 }
 
 export default {

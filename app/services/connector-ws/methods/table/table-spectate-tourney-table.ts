@@ -12,7 +12,8 @@ function processSpectateTable(this: TableConnector, response: any) {
     lobbyId: this.parseInt(source.lobbyId),
     serverUrl: this.parseString(source.serverURL),
     gameId: this.parseInt(source.gameId),
-    maxPlayers: this.parseInt(source.maxPlayers)
+    maxPlayers: this.parseInt(source.maxPlayers),
+    success: true,
   }
 
   return result
@@ -22,18 +23,21 @@ async function spectateTable(this: TableConnector, tableId, gameType, userName) 
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'TournamentObserveTableRequest', {
-      tournamentId: '',
-      tableId: tableId,
-      gameType: gameType,
-      userName: userName,
-      sessionId: session.SESSION_ID,
-      userId: session.USER_ID
-    }
-  )
-
-  return processSpectateTable.call(this, response)
+  try {
+    const response: any = await this.emitAsync(
+      'TournamentObserveTableRequest', {
+        tournamentId: '',
+        tableId: tableId,
+        gameType: gameType,
+        userName: userName,
+        sessionId: session.SESSION_ID,
+        userId: session.USER_ID,
+      },
+    )
+    return processSpectateTable.call(this, response)
+  } catch {
+    return { success: false }
+  }
 }
 
 export default {

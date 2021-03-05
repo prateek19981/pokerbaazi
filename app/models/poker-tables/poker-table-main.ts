@@ -92,7 +92,10 @@ const pokerTableMainActions = (self) => ({
 
   fetchAutoOpenTables: flow(function*() {
     try {
-      return yield self.env.lobbyConnector.getUserOpenTableList(1)
+      const result = yield self.env.lobbyConnector.getUserOpenTableList(1)
+      if (result.success) {
+        return result.openTables
+      }
     } catch (err) {
       console.warn('Could not fetch auto-open table info: ', err)
     }
@@ -112,10 +115,10 @@ const pokerTableMainActions = (self) => ({
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null
     const tableInfo = yield self.env.lobbyConnector.getSimilarTable(self.activeTable)
-    if (!tableInfo) return null // Sometimes getSimilarTable returns null
+    if (tableInfo.success && !tableInfo.data) return null // Sometimes getSimilarTable returns null
     const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
     if (sameTable) return null
-    if (tableInfo) {
+    if (tableInfo.success && tableInfo.data) {
       const table = PokerTableViewModel.create(tableInfo)
       self.openTables.push(table)
       return table

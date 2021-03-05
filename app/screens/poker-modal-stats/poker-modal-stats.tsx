@@ -266,7 +266,10 @@ export const PokerModalStats: Component<PokerModalStatsProps> = observer((props)
 
     let gameStatsData = { gameStats: { } }
     if (userSeated) {
-      gameStatsData = await table.c.getUserStatistics()
+      const data = await table.c.getUserStatistics()
+      if (data.success) {
+        gameStatsData = data
+      }
     }
 
     setData({ loaded: true, userProfitLossList, gameStats: gameStatsData?.gameStats ?? { }, gameAntiBankingTime, userSeated, roomId: table.roomId })

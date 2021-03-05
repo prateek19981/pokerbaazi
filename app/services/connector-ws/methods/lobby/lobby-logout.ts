@@ -24,16 +24,19 @@ async function logout(this: LobbyConnector) {
 
   const session = this.getSession()
 
-  const response: any = await this.emitAsync(
-    'LogoutRequest', {
-      userId: session.USER_ID,
-      sessionId: session.SESSION_ID,
-      gameType: 1,
-    }
-  )
-
-  processLogout.call(this, response)
-  return null
+  try {
+    const response: any = await this.emitAsync(
+      'LogoutRequest', {
+        userId: session.USER_ID,
+        sessionId: session.SESSION_ID,
+        gameType: 1,
+      },
+    )
+    processLogout.call(this, response)
+    return null
+  } catch {
+    return { success: false }
+  }
 }
 
 export default {

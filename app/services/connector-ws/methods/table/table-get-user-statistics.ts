@@ -2,7 +2,7 @@ import { TableConnector } from '@services'
 
 function processUserStatisticsData(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { gameStats: { } }
+  const result = { success: true, gameStats: { } }
 
   result.gameStats = {
     numberOfPlayedHands: this.parseInt(source.playedHands),
@@ -24,15 +24,19 @@ async function getUserStatistics(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'UserStatisticsRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sessionId: session.SESSION_ID,
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'UserStatisticsRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sessionId: session.SESSION_ID,
+      },
+    )
 
-  return processUserStatisticsData.call(this, response)
+    return processUserStatisticsData.call(this, response)
+  } catch {
+    return { success: false }
+  }
 }
 
 export default {

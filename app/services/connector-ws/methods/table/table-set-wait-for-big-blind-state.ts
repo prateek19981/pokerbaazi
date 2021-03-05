@@ -10,7 +10,7 @@ function getUserStateInfo(this: TableConnector, response: any) {
   const result = {
     seatId: this.parseInt(source.tableIndex),
     status: 'waitingForBlinds',
-    timestamp: source.timestamp
+    timestamp: source.timestamp,
   }
 
   return result
@@ -28,25 +28,35 @@ async function setWaitForBigBlindState(this: TableConnector, status, seatId) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'WaitBBStateRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      tableIndex: seatId,
-      status: status ? 1 : 0,
-      autoPostBBCheckBox: true,
-      sessionId: session.SESSION_ID,
-    }, [{
-      triggerAction: 'WaitBBStateResponse',
-      processMethod: processWaitBBState
-    }]
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'WaitBBStateRequest',
+      {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        tableIndex: seatId,
+        status: status ? 1 : 0,
+        autoPostBBCheckBox: true,
+        sessionId: session.SESSION_ID,
+      },
+      [
+        {
+          triggerAction: 'WaitBBStateResponse',
+          processMethod: processWaitBBState,
+        },
+      ],
+    )
+  } catch {
+    // Handle Error
+  }
 }
 
 export default {
   requestMethod: setWaitForBigBlindState,
-  responseHandlers: [{
-    triggerAction: 'WaitBBStateResponse',
-    processMethod: processWaitBBState
-  }]
+  responseHandlers: [
+    {
+      triggerAction: 'WaitBBStateResponse',
+      processMethod: processWaitBBState,
+    },
+  ],
 }

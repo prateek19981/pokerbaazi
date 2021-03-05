@@ -32,17 +32,21 @@ async function gameCheckAction(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'CheckRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sessionId: session.SESSION_ID,
-    },
-    [{
-      triggerAction: 'UserButtonActionResponse:Check',
-      processMethod: processUserCheckAction
-    }]
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'CheckRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sessionId: session.SESSION_ID,
+      },
+      [{
+        triggerAction: 'UserButtonActionResponse:Check',
+        processMethod: processUserCheckAction,
+      }],
+    )
+  } catch (err) {
+    // Handle Error
+  }
 
 }
 

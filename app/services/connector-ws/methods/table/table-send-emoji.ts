@@ -15,17 +15,21 @@ async function sendEmoji(this: TableConnector, smileyId: number) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'SmilyRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sessionId: session.SESSION_ID,
-      smilyId: smileyId,
-    }, [{
-      triggerAction: 'SmilyResponse',
-      processMethod: processShowEmoji
-    }]
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'SmilyRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sessionId: session.SESSION_ID,
+        smilyId: smileyId,
+      }, [{
+        triggerAction: 'SmilyResponse',
+        processMethod: processShowEmoji,
+      }],
+    )
+  } catch {
+    // Handle Error
+  }
 }
 
 export default {

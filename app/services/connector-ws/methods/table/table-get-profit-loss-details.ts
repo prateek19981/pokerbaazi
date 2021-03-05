@@ -19,15 +19,19 @@ async function getProfitLossDetails(this: TableConnector) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'UsersProfitLossRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sessionId: session.SESSION_ID
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'UsersProfitLossRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sessionId: session.SESSION_ID,
+      },
+    )
 
-  return processUserProfitLossDetails.call(this, response)
+    return processUserProfitLossDetails.call(this, response)
+  } catch {
+    return []
+  }
 }
 
 export default {

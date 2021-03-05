@@ -257,15 +257,22 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
     const gameState = useGameState(table.roomId)
 
     const { gameSmallBlind, gameBigBlind, gameId } = gameState.state
-    const handHistory = await table.c.getGameHandHistory()
+    const data = await table.c.getGameHandHistory()
+    if (data.success) {
+      setData({
+        loaded: true,
+        handHistory: data.handHistory,
+        gameSmallBlind,
+        gameBigBlind,
+        gameId,
+        roomId: table.roomId
+      })
 
-    setData({ loaded: true, handHistory, gameSmallBlind, gameBigBlind, gameId, roomId: table.roomId })
-
-    if (isModalOpen.current) {
-      loaderHide()
+      if (isModalOpen) {
+        loaderHide()
+      }
+      isDataReceived.current = true
     }
-    isDataReceived.current = true
-
   }).current
 
   const onHide = () => {

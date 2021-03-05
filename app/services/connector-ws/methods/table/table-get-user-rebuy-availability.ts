@@ -28,16 +28,20 @@ async function reBuyAvailability(this: TableConnector, tableIndex) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'RebuyLoadRequest', {
-      roomId: this.roomId,
-      gameType: this.gameType,
-      sessionId: session.SESSION_ID,
-      tableIndex: tableIndex,
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'RebuyLoadRequest', {
+        roomId: this.roomId,
+        gameType: this.gameType,
+        sessionId: session.SESSION_ID,
+        tableIndex: tableIndex,
+      },
+    )
 
-  processReBuyAvailability.call(this, response)
+    processReBuyAvailability.call(this, response)
+  } catch (err) {
+    console.log(err)
+  }
 }
 
 export default {

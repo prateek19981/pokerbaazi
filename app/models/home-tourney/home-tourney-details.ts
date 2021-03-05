@@ -116,8 +116,9 @@ export const HomeTourneyDetailsModel = types
         self.env.getTourneyConnector(tourneyId, serverId, serverUrl)
 
         const response = yield self.env.tourneyConnector.setUserRegistrationStatus(action, tourneyId, gameType, userName)
-
-        self.setRegStatus(response)
+        if (response.success) {
+          self.setRegStatus(response.data)
+        }
 
       }),
 
@@ -129,14 +130,26 @@ export const HomeTourneyDetailsModel = types
         if (tables.length) {
           const table = tableId ? tables[0] : tables[Math.floor(Math.random() * tables.length)]
           const tableInfo = yield self.env.tourneyConnector.spectateTable(table.tableId, 2, userName)
-          const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
+          if (tableInfo.success) {
+            const {
+              id,
+              roomId,
+              serverId,
+              tourneyId,
+              gameType,
+              lobbyId,
+              serverUrl,
+              gameId,
+              maxPlayers,
+            } = tableInfo || {}
 
-          if (!maxPlayers) {
-            console.warn('Can not open empty table!')
-          } else if (maxPlayers <= 8) {
-            return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
-          } else {
-            console.warn('Current app does not support 9-player tables!')
+            if (!maxPlayers) {
+              console.warn('Can not open empty table!')
+            } else if (maxPlayers <= 8) {
+              return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
+            } else {
+              console.warn('Current app does not support 9-player tables!')
+            }
           }
         } else {
           console.warn('Could not pick a non-empty random table!')
@@ -147,11 +160,13 @@ export const HomeTourneyDetailsModel = types
 
       joinMyTable: flow(function*(tourneyId: number, gameType: number, userName: string) {
         const tableInfo = yield self.env.tourneyConnector.reJoinTable(tourneyId, gameType, userName)
-        const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
-        if (maxPlayers && maxPlayers <= 8) {
-          return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
-        } else {
-          console.warn('Current app does not support 9-player tables!')
+        if (tableInfo.success) {
+          const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
+          if (maxPlayers && maxPlayers <= 8) {
+            return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
+          } else {
+            console.warn('Current app does not support 9-player tables!')
+          }
         }
         return null
       }),

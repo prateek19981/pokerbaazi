@@ -164,10 +164,14 @@ const authSessionActions = (self) => ({
               // Should send a getUserInfo request to server after successful lobby socket connection
               try {
                 const userInfo = yield lobbyConnector.getUserInfo(4, gameAuthToken, 2, 1, gameAuthToken, 1)
-                self.userBalance = userInfo.userBalance
-                self.totalPlayers = userInfo.totalPlayers
-                self.totalTournaments = userInfo.totalTournaments
-                self.rootStore.PokerTables.setData(userInfo)
+                if (userInfo.success) {
+                  self.userBalance = userInfo.userBalance
+                  self.totalPlayers = userInfo.totalPlayers
+                  self.totalTournaments = userInfo.totalTournaments
+                  self.rootStore.PokerTables.setData(userInfo)
+                } else {
+                  throw Error('Failed to fetch user info')
+                }
               } catch (error) {
                 // console.log('Failed to fetch user info request', error)
                 yield self.reset(true, false)
