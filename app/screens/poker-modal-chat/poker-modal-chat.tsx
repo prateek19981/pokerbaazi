@@ -38,7 +38,7 @@ const CancelButton = (props) => {
   return (
     <View style={styles.ChatPhrasesFooterWrapper}>
       <TouchableOpacity
-        activeOpacity={0.6}
+        activeOpacity={1}
         onPress={props.onCancel}
         style={styles.ChatPhrasesFooterContainer}
       >
@@ -134,7 +134,7 @@ const PokerModalChatComponent = memo(
     const chatPhrasesItems = ({ item, index }) => {
       return (
         <TouchableOpacity
-          activeOpacity={0.6}
+          activeOpacity={1}
           style={[styles.ChatPhrasesContainer,
             (index === 5) && styles.ChatOptionsBottomRadius,
             (index === 0) && styles.ChatOptionsTopRadius]}
@@ -172,7 +172,7 @@ const PokerModalChatComponent = memo(
     const chatOptions = ({ item, index }) => {
       return (
         <TouchableOpacity
-          activeOpacity={0.8}
+          activeOpacity={1}
           style={[styles.ChatPhrasesContainer,
             index === 2 && styles.ChatOptionsBottomRadius,
             (index === 0) && styles.ChatOptionsTopRadius]}

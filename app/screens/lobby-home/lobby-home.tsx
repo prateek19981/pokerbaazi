@@ -99,7 +99,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
               Alert.alert('Coming Soon')
               break
             case 'private-tables':
-              navigation.navigate('PokerPrivateTable')
+              navigation.navigate('HomePrivateGames')
               break
             case 'sit-and-go':
               Alert.alert('Coming Soon')

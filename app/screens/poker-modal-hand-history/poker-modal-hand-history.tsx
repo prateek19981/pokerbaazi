@@ -140,6 +140,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   const hide = useRef(() => {
     swipeModalRef.current && swipeModalRef.current.hide()
     currentHandIndex.current = -1
+    activeTabIndex.current = 0
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))

@@ -55,7 +55,6 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const store = useStores()
   const privateTablesListBanners = store.AppConfigStore.banners.tournamentList
   const tooltipRef = useRef(null)
-  const modalRef = useRef(null)
   const { isLoading, isFailed, isTimeout, list } = store.HomePrivateGames
 
   const [isRefreshing, setRefreshing] = useState(false)
@@ -63,9 +62,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const self = useRef({
     isLoading,
     isRefreshing,
-    unsubscribe: null,
     id: 0,
-    show: false
   }).current
 
   self.isLoading = isLoading
@@ -105,11 +102,6 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       <View style={styles.MarginHelper} />
     )
   }
-
-  const hide = useRef(() => {
-    self.show = false
-    modalRef.current.hide()
-  }).current
 
   const handleDeletePrivateTable = useRef(async() => {
     try {
@@ -215,7 +207,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         item={item}
         isTouchable={true}
         isPlaceholder={!!item.isPlaceholder}
-        sharePrivateTable={() => { navigation.navigate('SharePrivateTableModal', { item }) }}
+        sharePrivateTable={() => { navigation.navigate('HomePrivateGamesShareTableModal', { item }) }}
         modalShow={show}
         onPress={async () => { await handleJoinPrivateTable(item.inviteCode) }}
       />
@@ -282,37 +274,14 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         title={customProps.title}
         showTitleDropDown
       />
-      {/* <SwipeModal */}
-      {/*  ref={modalRef} */}
-      {/*  animationOffset={0} */}
-      {/*  onBackdropPress={hide} */}
-      {/*  showHeader={false} */}
-      {/* > */}
-      {/*  <View style={styles.ContentWrapper}> */}
-      {/*    <View style={styles.Content}> */}
-      {/*      <View style={styles.InfoWrapper}> */}
-      {/*        <Text style={styles.DeletePriTableText} >Delete Private Table</Text> */}
-      {/*        <Text style={styles.MessageText}>Are you sure you want to delete this table?</Text> */}
-      {/*      </View> */}
-      {/*      <View style={styles.ButtonWrapper}> */}
-      {/*        <TouchableOpacity style={styles.ModalButton} onPress={hide}> */}
-      {/*          <Text style={styles.ModalButtonText} >No</Text> */}
-      {/*        </TouchableOpacity> */}
-      {/*        <TouchableOpacity style={styles.ModalButton} onPress={handleDeletePrivateTable}> */}
-      {/*          <Text style={styles.ModalButtonText}>Yes</Text> */}
-      {/*        </TouchableOpacity> */}
-      {/*      </View> */}
-      {/*    </View> */}
-      {/*  </View> */}
-      {/* </SwipeModal> */}
       <View style={styles.MarginHelper} />
       <TinyCarousel tournamentBanners={privateTablesListBanners} />
       <View style={styles.ActionButtonWrapper} >
-        <TouchableOpacity onPress={() => { navigation.navigate('CreatePrivateTableModal') }} activeOpacity={0.5} style={styles.ActionButton} >
+        <TouchableOpacity onPress={() => { navigation.navigate('HomePrivateGamesCreateTableModal') }} activeOpacity={0.5} style={styles.ActionButton} >
           <Text style={styles.ButtonText}>Create Private Table</Text>
           <CustomImage source={createIcon} style={styles.Icon} />
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => { navigation.navigate('JoinPrivateTableModal') }} activeOpacity={0.5} style={styles.ActionButton}>
+        <TouchableOpacity onPress={() => { navigation.navigate('HomePrivateGamesJoinTableModal') }} activeOpacity={0.5} style={styles.ActionButton}>
           <Text style={styles.ButtonText}>Join Private Table</Text>
           <CustomImage source={joinIcon} style={styles.Icon} />
         </TouchableOpacity>

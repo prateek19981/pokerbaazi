@@ -168,7 +168,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                 onPress={onButtonPress}
               >
                 <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
-                <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />
+                {!buttonDisabled && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
               </TouchableOpacity>
             </View>
           )}

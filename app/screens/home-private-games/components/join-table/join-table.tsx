@@ -26,7 +26,7 @@ const customProps = {
   dropDownWidth: 180,
 }
 
-export const JoinTable: React.FunctionComponent<JoinTableProps> = observer(props => {
+export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTableProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
   const { joinPrivateTable, isLoading } = store.HomePrivateGames

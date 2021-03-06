@@ -1,7 +1,7 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, Platform, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-
+const chatContainerHeight = Platform.OS === 'ios' ? 105 : 85
 export const styles = StyleSheet.create({
 
   MainContainer: {
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.black1C,
     paddingLeft: Device.horizontalScale(10),
-    height: 85,
+    height: Platform.OS === 'ios' ? 85 : 65,
   } as ViewStyle,
 
   ChatActionIcon: {
@@ -47,6 +47,8 @@ export const styles = StyleSheet.create({
 
   CloseOptionModal: {
     justifyContent: 'flex-end',
+    height: Device.screenHeight - chatContainerHeight,
+    paddingHorizontal: 25,
   } as ViewStyle,
 
   InputContainer: {
@@ -96,8 +98,6 @@ export const styles = StyleSheet.create({
 
   ChatPhrasesFooter: {
     borderRadius: 15,
-    marginHorizontal: 25,
-    marginBottom: 80,
   } as ViewStyle,
 
   ChatPhrasesContainer: {
@@ -106,11 +106,11 @@ export const styles = StyleSheet.create({
     height: 50,
     alignItems: 'center',
     backgroundColor: colors.palette.black46,
+    paddingHorizontal: 20,
+    justifyContent: 'space-between'
   } as ViewStyle,
 
   ChatPhrasesText: {
-    marginLeft: 20,
-    flex: 1,
     fontSize: 14,
     color: colors.palette.white,
     lineHeight: 20,
@@ -120,8 +120,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   SendChatLogo: {
-    flex: 0.5,
-    marginRight: 31,
     height: 16,
     width: 16,
   } as ViewStyle,

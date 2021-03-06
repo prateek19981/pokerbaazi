@@ -91,7 +91,7 @@ const sections = [
 
 const stakeKeys = ['slider', 'picker']
 
-export const CreateTable: React.FunctionComponent<CreateTableProps> = observer(props => {
+export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTableProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
   const rnPickerRef = useRef(null)
@@ -133,7 +133,7 @@ export const CreateTable: React.FunctionComponent<CreateTableProps> = observer(p
     if (res) {
       navigation.goBack()
       const item = res.tables
-      navigation.navigate('SharePrivateTableModal', { item, created: true })
+      navigation.navigate('HomePrivateGamesShareTableModal', { item, created: true })
     } else {
       Alert.alert('Info', 'You have already created maximum tables. Please delete the previous one and then continue.')
     }
@@ -219,7 +219,6 @@ export const CreateTable: React.FunctionComponent<CreateTableProps> = observer(p
         <View style={styles.ContentView} >
           {
             sections.map((item, index) => {
-              // @ts-ignore
               return (
                 <View key={index} style={styles.OptionView} >
                   <View style={styles.PickerWrapper} >

@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SubContainer: {
-    flex: 1,
+    height: '100%',
     justifyContent: 'center',
     transform: [{ translateY: 0 }]
   } as ViewStyle,

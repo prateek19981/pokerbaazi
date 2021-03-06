@@ -27,7 +27,7 @@ const customProps = {
   title: 'Share Private Table',
 }
 
-export const ShareTable: React.FunctionComponent<SharePrivateTableProps> = observer(props => {
+export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePrivateTableProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
   const inviteCodeRef = useRef(null)
