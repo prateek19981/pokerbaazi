@@ -105,6 +105,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const goBack = () => {
     if (gameState.state?.isTourney) {
       navigation.navigate('HomeTourney')
+    } else if (gameState.state?.isPrivateTable) {
+      navigation.navigate('HomePrivateGames')
     } else {
       navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
     }
@@ -165,7 +167,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     store.PokerTables.activeTable.setExitInProgress(true)
     store.PokerTables.setShowPokerMenu(false)
     if (store.PokerTables.openTables.length === 1) {
-      navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
+      goBack()
+      // navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
     }
   }
 

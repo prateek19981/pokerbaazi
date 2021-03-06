@@ -94,7 +94,9 @@ const state: PokerTableState = {
 
   gameTourneyStakeDetails: [],
 
-  isProgressiveBounty: false
+  isProgressiveBounty: false,
+
+  isPrivateTable: false
 
 }
 

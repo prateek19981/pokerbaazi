@@ -336,4 +336,6 @@ export interface PokerTableState {
 
   isProgressiveBounty: boolean,
 
+  isPrivateTable: boolean
+
 }
