@@ -20,6 +20,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           return 'All in'
         case 2:
           return 'Max'
+        case 17:
+          return 'Max'
         default:
           return 'All in'
       }
@@ -84,6 +86,10 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       }
     }
 
+    const isPLO = () => {
+      return (table.gameType === 2 || table.gameType === 17)
+    }
+
     const validateRaiseValue = (value: number) => {
       if (value < values.min) {
         value = values.min
@@ -145,20 +151,29 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const getRaisePresetLabels = () => {
       if (isPotOpen(callAmount)) {
         return store.PokerTables.pokerTableSettings.preFlopLabels
-          .map(times => ({
-            label: `${times}X`,
-            value: times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
-          }))
+          .map((times, index) => (
+            store.PokerTables.pokerTableSettings.preFlopLabels.length !== (index + 1) ? {
+              label: `${times}X`,
+              value: times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
+            } : {
+              label: isPLO() ? `Pot` : `${times}X`,
+              value: isPLO() ? ((callAmount || (gameState.state?.gameBigBlind || 0)) * 2) + gameState.state?.gameTotalPotAmount : times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
+            }
+          ))
       } else {
         return store.PokerTables.pokerTableSettings.postFlopLabels
-          .map(percent => ({
-            label: `${percent}%`,
-            value: (percent / 100) * gameState.state?.gameTotalPotAmount
-          }))
+          .map((percent, index) => (
+            store.PokerTables.pokerTableSettings.postFlopLabels.length !== (index + 1) ? {
+              label: `${percent}%`,
+              value: (percent / 100) * gameState.state?.gameTotalPotAmount
+            } : {
+              label: isPLO() ? `Pot` : `${percent}%`,
+              value: isPLO() ? gameState.state?.gameTotalPotAmount : (percent / 100) * gameState.state?.gameTotalPotAmount
+            }
+          ))
       }
     }
-
-    const raisePresetLabels = getRaisePresetLabels().filter(preset => preset.value <= userBalance)
+    const raisePresetLabels = getRaisePresetLabels().filter(preset => preset.value <= values.max)
 
     return (
       <Animated.View ref={raiseActionRef} style={[styles.Container, { opacity }]}>
