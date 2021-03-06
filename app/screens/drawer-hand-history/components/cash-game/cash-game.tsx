@@ -14,6 +14,8 @@ import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
+import { translate } from '../../../../i18n'
 
 const Cash = images['image_cash']
 const Coin = images['image_coin']
@@ -126,6 +128,7 @@ const CashGameItem = (props) => {
   const navigation = useNavigation()
   const { blinds, buyIn, gameType, minigamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef } = props
   const SVG = +winLoss > 0 ? UpArrow : DownArrow
+  const stakes = convertNumberToCommasKLC(blinds.toString().split("/")[0], true) + "/" + convertNumberToCommasKLC(blinds.toString().split("/")[1], true)
 
   const onItemPress = () => {
     setSelectedInternalRef(internalRef)
@@ -139,7 +142,7 @@ const CashGameItem = (props) => {
   return (
     <CardView isTouchable={true} style={styles.ItemConatiner} onPress={onItemPress}>
       <View style={styles.ItemHeader}>
-        <Text style={styles.HeaderLeftText}>{gameType.toUpperCase()}</Text>
+        <Text style={[styles.HeaderLeftText, Presets[minigamesTypeId]]}>{translate(`gameVariants.variant-${minigamesTypeId}`).toUpperCase()}</Text>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
           <Text style={styles.HeaderRightText}>{formatDate(startGameTime)}</Text>
@@ -149,7 +152,7 @@ const CashGameItem = (props) => {
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
             <CustomImage style={styles.CoinImage} source={Coin}/>
-            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{blinds}</Text>
+            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{stakes}</Text>
           </View>
           <Text style={styles.CardInfoDescText}>Blinds</Text>
         </View>

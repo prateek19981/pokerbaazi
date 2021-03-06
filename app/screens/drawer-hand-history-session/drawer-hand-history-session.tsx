@@ -13,6 +13,8 @@ import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { GAME_TYPES } from '../drawer-hand-history/constants'
 import { CustomImage } from '../../components/custom-image/custom-image'
+import { translate } from '../../i18n'
+import Presets from '../home-cash-games/components/game-list-item/game-list-item.presets'
 
 const Cash = images['image_cash']
 const Coin = images['image_coin']
@@ -68,6 +70,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
   }, [])
 
   const SVG = +winLoss > 0 ? UpArrow : DownArrow
+  const stakes = convertNumberToCommasKLC(blinds.toString().split("/")[0], true) + "/" + convertNumberToCommasKLC(blinds.toString().split("/")[1], true)
 
   const onEndReached = () => {
     if (totalRecords > hands.length) {
@@ -92,7 +95,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
               {isTournament ? (
                 <Text style={styles.TounamentNameText}>{tournamentName}</Text>
               ) : (
-                <Text style={styles.HeaderLeftText}>{gameType.toUpperCase()}</Text>
+                <Text style={[styles.HeaderLeftText, Presets[minigamesTypeId]]}>{translate(`gameVariants.variant-${minigamesTypeId}`).toUpperCase()}</Text>
               )}
               <Text style={styles.HeaderRightText}>{formatDate(startDateTime)}</Text>
             </View>
@@ -124,7 +127,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
                 <View style={styles.TextInfoWrapper}>
                   <View style={styles.RowCenter}>
                     <CustomImage style={styles.Coin} source={Coin}/>
-                    <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{blinds}</Text>
+                    <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{stakes}</Text>
                   </View>
                   <Text style={styles.CardInfoDescText}>Blinds</Text>
                 </View>
