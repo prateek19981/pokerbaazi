@@ -59,9 +59,15 @@ module.exports = {
   ACCOUNT_API: 'https://qanewapiapp.alphabetabox.com/v2.0.0',
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 
-  UPDATE_VERSION_URL: 'https://mobile.alphabetabox.com/sources/release-version.json',
-  UPDATE_HISTORY_URL: 'https://mobile.alphabetabox.com/sources/release-history.json',
-  UPDATE_APK_PROVIDER: 'com.baazigames.pokerbaazi.provider',
+  // App update
+  UPDATE_VERSION_URL_RELEASE: 'https://mobile.alphabetabox.com/sources/release-version.json',
+  UPDATE_HISTORY_URL_RELEASE: 'https://mobile.alphabetabox.com/sources/release-history.json',
+  UPDATE_APK_PROVIDER_RELEASE: 'com.baazigames.pokerbaazi.provider',
+
+  UPDATE_VERSION_URL_STAGING: 'https://mobile.alphabetabox.com/sources/staging-version.json',
+  UPDATE_HISTORY_URL_STAGING: 'https://mobile.alphabetabox.com/sources/staging-history.json',
+  UPDATE_APK_PROVIDER_STAGING: 'com.baazigames.pokerbaaziqa.provider',
+
   // Add cash api
   WEB_ACCOUNT_URI: 'https://account.pokerbaazi.com',
 

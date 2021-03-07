@@ -12,9 +12,9 @@ export interface UpdaterServiceProps {
 export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo(() => {
   const update = useMemo(() => new Updater({
     version: config.VERSION_ROW,
-    url: config.UPDATE_VERSION_URL,
-    history: config.UPDATE_HISTORY_URL,
-    provider: config.UPDATE_APK_PROVIDER,
+    url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE : config.UPDATE_VERSION_URL_STAGING,
+    history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : config.UPDATE_HISTORY_URL_STAGING,
+    provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : config.UPDATE_APK_PROVIDER_STAGING,
     enabled: {
       apk: Device.isAndroid && !Device.isDebug,
       ipa: Device.isIOS && !Device.isDebug,
