@@ -141,7 +141,7 @@ export const HomeTourneyDetailsModel = types
               serverUrl,
               gameId,
               maxPlayers,
-            } = tableInfo || {}
+            } = tableInfo?.data || {}
 
             if (!maxPlayers) {
               console.warn('Can not open empty table!')
