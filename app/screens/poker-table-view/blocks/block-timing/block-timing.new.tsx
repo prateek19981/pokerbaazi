@@ -94,6 +94,12 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       }
     }
 
+    const stop = (seatId) => {
+      if (seatId === metadata.seatId) {
+        hide()
+      }
+    }
+
     const spin = useRef((startTime, totalTime, init = false) => {
       updateTimer(Math.ceil((totalTime - startTime) / 1000) - 1)
       if (totalTime <= 1000) {
@@ -164,7 +170,7 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       extratimerTextRef.current && extratimerTextRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
     }
 
-    useImperativeHandle(ref, () => ({ hide, show, showBalanceTimer, hideBalanceTimer }))
+    useImperativeHandle(ref, () => ({ hide, show, stop, showBalanceTimer, hideBalanceTimer }))
 
     return (
       <>

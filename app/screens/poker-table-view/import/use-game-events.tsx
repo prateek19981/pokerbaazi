@@ -151,6 +151,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.timing.current && blocks.timing.current.hide()
     }
 
+    else if (event === 'table-spinner-timing-stop') {
+      clearTimeout(timerRef.current)
+      blocks.timing.current && blocks.timing.current.stop(params.seatId)
+    }
+
     else if (event === 'table-dealer-show') {
       blocks.dealer.current && blocks.dealer.current.show(time, params.dealSeatId)
     }
