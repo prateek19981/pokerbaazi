@@ -28,6 +28,7 @@ function processLeaveSeat(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
   this.fireAnimationEvent('table-player-image-hide', freeSeat)
   this.fireAnimationEvent('table-player-badge-hide', freeSeat)
+  this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
 
   // Hide post blinds
   this.fireAnimationEvent('table-post-blinds-hide', hideState)
@@ -96,6 +97,8 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
   this.fireAnimationEvent('table-player-image-hide', freeSeat)
   this.fireAnimationEvent('table-player-badge-hide', freeSeat)
+  this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
+
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-hide-chip', freeSeat)
   }
