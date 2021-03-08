@@ -110,6 +110,17 @@ export const styles = StyleSheet.create({
     textAlign: 'center'
   } as TextStyle,
 
+  BadgeBlackTextBig: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 12 * Device.tableScale,
+    lineHeight: 13 * Device.tableScale,
+    paddingHorizontal: 0,
+    includeFontPadding: false,
+    paddingVertical: 1,
+    textAlign: 'center'
+  } as TextStyle,
+
   LastTurnBadgeText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
@@ -128,10 +139,19 @@ export const styles = StyleSheet.create({
 
   Allin: { backgroundColor: colors.palette.redA8 } as ViewStyle,
   Raise: { backgroundColor: colors.palette.orangeD3 } as ViewStyle,
-  Fold: { backgroundColor: colors.palette.grey4D } as ViewStyle,
+  Fold: { backgroundColor: colors.palette.green36 } as ViewStyle,
   Call: { backgroundColor: colors.palette.green4C } as ViewStyle,
   Check: { backgroundColor: colors.palette.green4C } as ViewStyle,
   Straddle: { backgroundColor: colors.palette.blueC9 } as ViewStyle,
   SB: { backgroundColor: colors.palette.blueC9 } as ViewStyle,
-  BB: { backgroundColor: colors.palette.blueC9 } as ViewStyle
+  BB: { backgroundColor: colors.palette.blueC9 } as ViewStyle,
+
+  AllinText: { color: colors.palette.white } as ViewStyle,
+  RaiseText: { color: colors.palette.white } as ViewStyle,
+  FoldText: { color: colors.palette.black21 } as ViewStyle,
+  CallText: { color: colors.palette.white } as ViewStyle,
+  CheckText: { color: colors.palette.white } as ViewStyle,
+  StraddleText: { color: colors.palette.white } as ViewStyle,
+  SBText: { color: colors.palette.white } as ViewStyle,
+  BBText: { color: colors.palette.white } as ViewStyle
 })

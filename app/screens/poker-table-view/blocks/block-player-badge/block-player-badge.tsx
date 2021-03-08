@@ -18,6 +18,12 @@ const getBadgeStyle = (turn) => {
   }
 }
 
+const getBadgeTextStyle = (turn) => {
+  if (turn) {
+    return styles[upperFirst(turn) + "Text"]
+  }
+}
+
 const useRequestAnimationFrames = () => {
   const requests = useRef({}).current
 
@@ -52,23 +58,23 @@ const useRequestAnimationFrames = () => {
 }
 
 const actions = [
-  { value: 'call', title: 'Call', black: false },
+  { value: 'call', title: 'Call', black: false, big: false },
   // { value: 'none', title: '', black: false },
-  { value: 'fold', title: 'Fold', black: false },
-  { value: 'raise', title: 'Raise', black: false },
-  { value: 'check', title: 'Check', black: false },
-  { value: 'allin', title: 'All in', black: false },
-  { value: 'straddle', title: 'Straddle', black: false },
-  { value: 'muck', title: 'Muck', black: true },
-  { value: 'sb', title: 'SB', black: false },
-  { value: 'bb', title: 'BB', black: false },
-  { value: 'waitingForBlinds', title: 'Waiting for Blinds', black: true },
-  { value: 'waitingForRebuy', title: 'Waiting For Rebuy', black: true }
+  { value: 'fold', title: 'Fold', black: false, big: false },
+  { value: 'raise', title: 'Raise', black: false, big: false },
+  { value: 'check', title: 'Check', black: false, big: false },
+  { value: 'allin', title: 'All in', black: false, big: false },
+  { value: 'straddle', title: 'Straddle', black: false, big: false },
+  { value: 'muck', title: 'MUCK', black: true, big: true },
+  { value: 'sb', title: 'SB', black: false, big: false },
+  { value: 'bb', title: 'BB', black: false, big: false },
+  { value: 'waitingForBlinds', title: 'Waiting for Blinds', black: true, big: false },
+  { value: 'waitingForRebuy', title: 'Waiting For Rebuy', black: true, big: false }
 ]
 
 const otherActions = [
-  { value: 'extraTime', title: 'Extra Time', black: true },
-  { value: 'disconnectedTime', title: 'Disconnect Time', black: true }
+  { value: 'extraTime', title: 'Extra Time', black: true, big: false },
+  { value: 'disconnectedTime', title: 'Disconnect Time', black: true, big: false }
 ]
 
 const labels = [
@@ -263,8 +269,9 @@ export const BlockPlayerBadge: React.FunctionComponent<AnimationPlayerBadgeProps
       if (!status[userStatus]) return
 
       const isBlack = [...otherActions, ...actions].find(val => val.value === value)?.black // Finding badges with black background
+      const isBig = [...otherActions, ...actions].find(val => val.value === value)?.big // Finding badges with black background
       const viewStyle = isBlack ? styles.BadgeBlack : { ...styles.LastTurnBadge, ...getBadgeStyle(value) }
-      const inputStyle = isBlack ? styles.BadgeBlackText : styles.LastTurnBadgeText
+      const inputStyle = isBlack ? (isBig ? styles.BadgeBlackTextBig : styles.BadgeBlackText) : { ...styles.LastTurnBadgeText, ...getBadgeTextStyle(value) }
       const statusValue = [...otherActions, ...actions].find(val => val.value === value)?.title || ''
 
       if (status[userStatus] && statusValue) {

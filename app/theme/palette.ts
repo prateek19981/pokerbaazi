@@ -76,6 +76,7 @@ export const palette = {
   blackFF: '#1F1F1F',
   black40: '#404040',
   black5C: '#5C5C5C',
+  black21: '#212020',
 
   white: '#ffffff',
   whiteO1: 'rgba(255, 255, 255, 0.1)',
@@ -183,6 +184,7 @@ export const palette = {
   green76: '#3ECE76',
   green5F: '#5FD35F',
   greenA7: '#A7D100',
+  green36: '#366969',
 
   blue: '#0175E3',
   blue112: '#11242E',
