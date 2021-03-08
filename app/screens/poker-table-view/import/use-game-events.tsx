@@ -163,8 +163,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.playerImage.current && blocks.playerImage.current.show(time, params.joinSeat)
 
       blocks.playerImage.current && blocks.playerImage.current.status(null, params.joinSeat.seatId, 'none')
-
-      blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
+      if (params.userSeated) {
+        blocks.commonValues.current.setCurrentUserSeated(true)
+      }
 
     }
 
@@ -181,8 +182,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         // and this event applies only to users which are in the game.
         const user = gameState.state?.userSeats.find(user => user.seatId === params.seatId && user.cards.length)
         !user && blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, params.status)
-      } else if (params.status === 'none' && gameState.state?.userSeated) {
-        blocks.commonValues.current.setCurrentUserSeated(true)
       } else {
         blocks.playerImage.current && blocks.playerImage.current.status(time, params.seatId, params.status)
       }
@@ -190,8 +189,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-player-image-hide') {
       blocks.playerImage.current && blocks.playerImage.current.hide(time, params.seatId)
-
-      blocks.commonValues.current.setCurrentUserSeated(gameState.state?.userSeated)
+      if (params.userWasSeated) {
+        blocks.commonValues.current.setCurrentUserSeated(false)
+      }
     }
 
     else if (event === 'table-player-badge-init') {
