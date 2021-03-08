@@ -173,7 +173,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           ))
       }
     }
-    const raisePresetLabels = getRaisePresetLabels().filter(preset => preset.value <= values.max)
+    const raisePresetLabels = getRaisePresetLabels().filter(preset => preset.value <= values.max && preset.value <= userBalance)
 
     return (
       <Animated.View ref={raiseActionRef} style={[styles.Container, { opacity }]}>

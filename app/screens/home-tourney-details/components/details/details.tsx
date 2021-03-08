@@ -67,7 +67,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     isAddOnAvailable,
     addOnCount,
     parentTourneyDetails = [],
-    buyInDetails = []
+    buyInDetails = [],
+    status
   } = store.HomeTourneysDetails
 
   const tooltipRef = useRef(null)
@@ -89,11 +90,15 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const currentLevelLabel = tourneyStatus === 1 ? 'Starting Level' : 'Current Level'
   const lateRegValue = lateRegAvailable ? lateRegEndTime + 'm' : 'Closed'
 
-  let timeHeading = 'Finished since'
-  if ([0, 1, 2, 11].includes(tourneyStatus)) {
+  let timeHeading = ''
+  if ([0, 1].includes(status)) {
     timeHeading = 'Starting in'
-  } else if ([3, 4, 5, 7, 8, 9].includes(tourneyStatus)) {
+  } else if ([2, 3, 4, 7, 8].includes(status)) {
     timeHeading = 'Running since'
+  } else if ([5].includes(status)) {
+    timeHeading = 'Finished since'
+  } else if ([6].includes(status)) {
+    timeHeading = 'Cancelled'
   }
 
   useEffect(() => {

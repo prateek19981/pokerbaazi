@@ -353,4 +353,9 @@ export const styles = StyleSheet.create({
     fontSize: 16
   } as TextStyle,
 
+  ListContainer: {
+    paddingTop: 5,
+    backgroundColor: colors.palette.greyF2,
+  } as ViewStyle,
+
 })

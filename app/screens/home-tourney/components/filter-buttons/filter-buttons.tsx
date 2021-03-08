@@ -7,8 +7,10 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './filter-buttons.styles'
 
 import { AnimatedButton } from './animated-button'
+import { LobbyType } from '../../../../models/constants'
 
 const filters = [
+  { title: 'myTourneys', name: 'My Tourneys', key: 'categoryMyTourneys' },
   { title: 'lateRegistration', name: 'Late Registration', key: 'categoryLateRegistration' },
   { title: 'upcoming', name: 'Upcoming', key: 'categoryUpcoming' },
   { title: 'started', name: 'Started', key: 'categoryStarted' },
@@ -55,6 +57,10 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     const animatedButton = buttons[index]
     const { key, value } = filterValues[index]
+    if (key === 'categoryMyTourneys') {
+      navigation.navigate('HomeTourneyRegistered', { lobbyType: LobbyType.tourney, uri: '' })
+      return
+    }
 
     const newValue = !value
 
