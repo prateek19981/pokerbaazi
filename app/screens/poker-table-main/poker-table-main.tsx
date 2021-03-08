@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, TouchableOpacity, View, InteractionManager } from 'react-native'
+import { Alert, TouchableOpacity, View, InteractionManager, BackHandler } from 'react-native'
 import { createCustomTopTabNavigator } from '../../navigation/custom-top-tab-navigator'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -29,6 +29,7 @@ import { useGameState } from './poker-table-main-state'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import * as Haptics from 'expo-haptics'
 import { config } from '@config'
+import { GameListType } from '../../models/constants'
 
 const Tab = createCustomTopTabNavigator()
 
@@ -148,6 +149,32 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       }
 
     }, [])
+  )
+
+  useFocusEffect(
+    useCallback(() => {
+      const gameState = useGameState(store.PokerTables.activeTable?.roomId)
+
+      const hardwareBackAction = () => {
+        if (gameState.state?.isTourney) {
+          navigation.navigate('HomeTourney')
+        } else if (gameState.state?.isPrivateTable) {
+          navigation.navigate('HomePrivateGames')
+        } else {
+          navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
+        }
+        return true
+      }
+
+      const backHandler = BackHandler.addEventListener(
+        "hardwareBackPress",
+        hardwareBackAction
+      )
+
+      return () => {
+        backHandler.remove()
+      }
+    }, [store.PokerTables.activeTable])
   )
 
   useFocusEffect(

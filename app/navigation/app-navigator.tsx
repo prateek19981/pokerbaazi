@@ -2,7 +2,7 @@ import React, { useRef, useCallback, useEffect } from 'react'
 import { Storybook } from '../../storybook'
 import { useStores } from '@models'
 import { Device, initBranch } from '@utils'
-import { Text } from 'react-native'
+import { Text, BackHandler, Alert } from 'react-native'
 import { StatusBar, IconFooter, ScreenBlocker } from '@components'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
@@ -89,7 +89,7 @@ import {
 
 import { observer } from 'mobx-react-lite'
 import { createCustomTopTabNavigator } from './custom-top-tab-navigator'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useFocusEffect } from '@react-navigation/native'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -116,6 +116,27 @@ const LobbyTabsNavigator = observer((props) => {
       </>
     }
   }, [])
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        Alert.alert("Hold on!", "Are you sure you want to exit PokerBaazi?", [
+          {
+            text: "Cancel",
+            onPress: () => null,
+            style: "cancel"
+          },
+          { text: "YES", onPress: () => BackHandler.exitApp() }
+        ])
+        return true
+      }
+
+      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+
+      return () =>
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+    }, [])
+  )
 
   return (
     <LobbyTabs.Navigator lazy={false} tabBarOptions={styles.tabBarOptions} {...props}>
