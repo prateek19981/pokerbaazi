@@ -29,6 +29,18 @@ export const styles = StyleSheet.create({
     marginTop: 7
   } as ViewStyle,
 
+  AddCashButtonError: {
+    backgroundColor: colors.palette.green4E,
+    alignItems: 'center',
+    alignSelf: 'flex-end',
+    borderRadius: 4,
+    justifyContent: 'center',
+    height: 25,
+    width: 85,
+    marginTop: 0,
+    marginLeft: 100,
+  } as ViewStyle,
+
   AutoButtonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -87,7 +99,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     textAlign: 'center',
     color: colors.palette.white,
-    includeFontPadding: false
+    includeFontPadding: false,
+    marginVertical: 60,
   } as TextStyle,
 
   BuyInLabelContainer: {
@@ -98,7 +111,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingLeft: 25,
     paddingRight: 5,
-    marginBottom: 45,
+    marginBottom: 15,
   } as ViewStyle,
 
   BuyInLabel: {
@@ -207,7 +220,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'center',
     justifyContent: 'center',
-    marginTop: 40,
+    marginTop: 20,
     marginBottom: 70,
   } as ViewStyle,
 
@@ -267,7 +280,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black18,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
-    height: 500,
+    height: 400,
   } as ViewStyle,
 
   Modal: {
