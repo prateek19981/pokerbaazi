@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { SwipeModal } from '@components'
+import { Icon } from '@theme'
 
 const buyInSource = images['image_buy_in']
 
@@ -23,11 +24,13 @@ export interface ModalScreenProps {
   buyIn: number
   isUserRegistered: boolean
   setTourneyRegistration: (arg1, arg2, arg3, arg4, arg5, arg6) => Promise<void>
+  ticketAvailable: boolean
+  tournmentCoinType: number
 }
 
 export const HomeTourneyDetailsModal = memo(
   forwardRef((props: ModalScreenProps, ref) => {
-    const { item, buyIn, isUserRegistered, setTourneyRegistration } = props
+    const { item, buyIn, isUserRegistered, setTourneyRegistration, ticketAvailable, tournmentCoinType } = props
     const store = useStores()
     const navigation = useNavigation()
     const modalRef = useRef(null)
@@ -88,10 +91,18 @@ export const HomeTourneyDetailsModal = memo(
             <View style={styles.ContentContainer}>
               <View style={styles.BalanceView}>
                 <View style={styles.BuyInContainer}>
-                  <View style={styles.BuyInRow}>
-                    <CustomImage style={styles.TableRoundButton} source={buyInSource} />
-                    <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
-                  </View>
+                  {/* eslint-disable-next-line no-constant-condition */}
+                  {tournmentCoinType === 1 && !ticketAvailable ? (
+                    <View style={styles.BuyInRow}>
+                      <CustomImage style={styles.TableRoundButton} source={buyInSource} />
+                      <Text style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
+                    </View>
+                  ) : (
+                    <View style={styles.BuyInRow}>
+                      <Icon name={'my-tickets'} size={18} />
+                      <Text style={styles.AmountText}>{`Ticket`}</Text>
+                    </View>
+                  )}
                   <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy-in</Text>
                 </View>
 

@@ -60,7 +60,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const tourneyDetailsModalRef = useRef(null)
 
   const MainTourneyDetails = store.HomeTourneysDetails
+  const ticketAvailable = MainTourneyDetails.ticketAvailable
+  const tournmentCoinType = MainTourneyDetails.tournmentCoinType
   const status = MainTourneyDetails.tourneyStatus
+  const tournamentStatus = MainTourneyDetails.status
+  let shouldShowTicketAvailability = false
+  if ([1, 8].includes(tournamentStatus) && ticketAvailable) shouldShowTicketAvailability = true
   const { buyIn, isUserRegistered, setTourneyRegistration, tourneyStartTime, setLoading } = MainTourneyDetails
   const buttonDisabled = [0, 6, 7, 8, 10, 11].includes(status)
 
@@ -167,12 +172,21 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                 style={styles.ButtonTriggerTable}
                 onPress={onButtonPress}
               >
-                <Text style={styles.ButtonTriggerTableText}>{buttonDetails.title}</Text>
+                <Text style={styles.ButtonTriggerTableText}>{(tournmentCoinType === 8 && !ticketAvailable) ? 'Ticket unavailable' : buttonDetails.title}</Text>
                 {!buttonDisabled && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
               </TouchableOpacity>
             </View>
           )}
         </View>
+        {shouldShowTicketAvailability && (
+          <View style={styles.TicketAvailableContainer}>
+            <View style={styles.SatellitesButton}></View>
+            <View style={styles.ButtonTriggerTable}>
+              <Icon style={styles.TicketAvailable} name={'my-tickets'} size={14} />
+              <Text style={styles.TicketAvailable}>Ticket Available</Text>
+            </View>
+          </View>
+        )}
       </CardView>
     )
   }
@@ -236,6 +250,8 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         buyIn={buyIn}
         isUserRegistered={isUserRegistered}
         setTourneyRegistration={setTourneyRegistration}
+        ticketAvailable={ticketAvailable}
+        tournmentCoinType={tournmentCoinType}
       />
       <View style={styles.Container}>
         <ScreenHeader title={item.name} rightComponent={getRightComponent()} />

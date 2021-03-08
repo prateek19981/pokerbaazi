@@ -68,7 +68,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     addOnCount,
     parentTourneyDetails = [],
     buyInDetails = [],
-    status
+    status,
+    ticketAvailable,
+    tournmentCoinType,
   } = store.HomeTourneysDetails
 
   const tooltipRef = useRef(null)

@@ -140,6 +140,26 @@ export const styles = StyleSheet.create({
     paddingVertical: 0,
   } as TextStyle,
 
+  TicketAvailableContainer: {
+    flex: 1,
+    alignSelf: 'flex-end',
+    paddingVertical: 4,
+    paddingHorizontal: 4,
+    borderRadius: 4,
+    flexDirection: 'row',
+    paddingLeft: 20,
+    paddingRight: 20,
+  } as TextStyle,
+
+  TicketAvailable: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey3C,
+    paddingHorizontal: 4,
+    paddingBottom: 5,
+    // marginTop: 20,
+  } as ViewStyle,
+
   // ----- main-content ------//
 
   Container: {

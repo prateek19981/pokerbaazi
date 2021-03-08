@@ -57,6 +57,8 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
   data.lateRegAvailable = this.parseBool(source.lateRegAvailable)
   data.isUserRegistered = this.parseInt(source.registerType) === 2
+  data.ticketAvailable = this.parseBool(source.ticketAvailable)
+  data.tournmentCoinType = this.parseInt(mainTourneyDetails.tournmentCoinType)
 
   data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
   data.buyInDetails = getBuyInBreakUp.call(

@@ -4,9 +4,9 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.white,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
-    height: 400,
+    borderTopLeftRadius: 35,
+    borderTopRightRadius: 35,
+    height: 250,
   } as ViewStyle,
 
   Modal: {

@@ -48,6 +48,8 @@ const initialState = {
   parentTourneyDetails: [],
   winnerList: [],
   buyInDetails: [],
+  ticketAvailable: false,
+  tournmentCoinType: 1,
 }
 
 export const HomeTourneyDetailsModel = types

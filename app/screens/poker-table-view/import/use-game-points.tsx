@@ -133,23 +133,23 @@ const getLayout = (type: 'seats'|'dealer'|'chips', { points, pointsFactor }) => 
   if (type === 'dealer') {
     layout = {
       2: [halfPoint + (50 * pointsFactor), Math.ceil(l - 50 * pointsFactor)],
-      3: [halfPoint + (50 * pointsFactor), Math.ceil(l - 110 * pointsFactor), Math.floor(110 * pointsFactor)],
-      4: [halfPoint + (50 * pointsFactor), Math.ceil(l - 110 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(110 * pointsFactor)],
-      5: [halfPoint + (50 * pointsFactor), Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 70 * pointsFactor), Math.floor(70 * pointsFactor), Math.floor(360 * pointsFactor)],
-      6: [halfPoint + (50 * pointsFactor), Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 110 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(110 * pointsFactor), Math.floor(360 * pointsFactor)],
-      7: [halfPoint + (50 * pointsFactor), Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 325 * pointsFactor), Math.ceil(l - 70 * pointsFactor), Math.floor(70 * pointsFactor), Math.floor(325 * pointsFactor), Math.floor(400 * pointsFactor)],
-      8: [halfPoint + (50 * pointsFactor), Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 325 * pointsFactor), Math.ceil(l - 110 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(110 * pointsFactor), Math.floor(325 * pointsFactor), Math.floor(400 * pointsFactor)],
+      3: [halfPoint + (50 * pointsFactor), Math.ceil(l - 105 * pointsFactor), Math.floor(105 * pointsFactor)],
+      4: [halfPoint + (50 * pointsFactor), Math.ceil(l - 105 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(105 * pointsFactor)],
+      5: [halfPoint + (50 * pointsFactor), Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 60 * pointsFactor), Math.floor(60 * pointsFactor), Math.floor(360 * pointsFactor)],
+      6: [halfPoint + (50 * pointsFactor), Math.ceil(l - 360 * pointsFactor), Math.ceil(l - 105 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(105 * pointsFactor), Math.floor(360 * pointsFactor)],
+      7: [halfPoint + (50 * pointsFactor), Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 325 * pointsFactor), Math.ceil(l - 60 * pointsFactor), Math.floor(60 * pointsFactor), Math.floor(325 * pointsFactor), Math.floor(400 * pointsFactor)],
+      8: [halfPoint + (50 * pointsFactor), Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 325 * pointsFactor), Math.ceil(l - 105 * pointsFactor), Math.ceil(l - (50 * pointsFactor)), Math.floor(105 * pointsFactor), Math.floor(325 * pointsFactor), Math.floor(400 * pointsFactor)],
     }
   }
   else if (type === 'chips') {
     layout = {
       2: [halfPoint, 0],
-      3: [halfPoint, Math.ceil(l - 80 * pointsFactor), Math.floor(80 * pointsFactor)],
-      4: [halfPoint, Math.ceil(l - 80 * pointsFactor), 0, Math.floor(80 * pointsFactor)],
-      5: [halfPoint, Math.ceil(l - 370 * pointsFactor), Math.ceil(l - 55 * pointsFactor), Math.floor(55 * pointsFactor), Math.floor(370 * pointsFactor)],
-      6: [halfPoint, Math.ceil(l - 370 * pointsFactor), Math.ceil(l - 80 * pointsFactor), 0, Math.floor(80 * pointsFactor), Math.floor(370 * pointsFactor)],
-      7: [halfPoint, Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 330 * pointsFactor), Math.ceil(l - 55 * pointsFactor), Math.floor(55 * pointsFactor), Math.floor(330 * pointsFactor), Math.floor(400 * pointsFactor)],
-      8: [halfPoint, Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 330 * pointsFactor), Math.ceil(l - 80 * pointsFactor), 0, Math.floor(80 * pointsFactor), Math.floor(330 * pointsFactor), Math.floor(400 * pointsFactor)],
+      3: [halfPoint, Math.ceil(l - 100 * pointsFactor), Math.floor(100 * pointsFactor)],
+      4: [halfPoint, Math.ceil(l - 100 * pointsFactor), 0, Math.floor(100 * pointsFactor)],
+      5: [halfPoint, Math.ceil(l - 370 * pointsFactor), Math.ceil(l - 65 * pointsFactor), Math.floor(65 * pointsFactor), Math.floor(370 * pointsFactor)],
+      6: [halfPoint, Math.ceil(l - 370 * pointsFactor), Math.ceil(l - 100 * pointsFactor), 0, Math.floor(100 * pointsFactor), Math.floor(370 * pointsFactor)],
+      7: [halfPoint, Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 330 * pointsFactor), Math.ceil(l - 65 * pointsFactor), Math.floor(65 * pointsFactor), Math.floor(330 * pointsFactor), Math.floor(400 * pointsFactor)],
+      8: [halfPoint, Math.ceil(l - 400 * pointsFactor), Math.ceil(l - 330 * pointsFactor), Math.ceil(l - 100 * pointsFactor), 0, Math.floor(100 * pointsFactor), Math.floor(330 * pointsFactor), Math.floor(400 * pointsFactor)],
     }
   }
   else {
@@ -212,7 +212,7 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     y: new Animated.Value(-136 * Device.tableScale),
   }
   const { points, layout } = getLayout('seats', getEllipsePoints(145, 140, 150, 110, 210, Device.tableScale, numberOfPoints))
-  const { points: chipsPoints, layout: chipsLayout } = getLayout('chips', getEllipsePoints(75, 90, 75, 70, 170, Device.tableScale, numberOfPoints))
+  const { points: chipsPoints, layout: chipsLayout } = getLayout('chips', getEllipsePoints(85, 80, 75, 70, 170, Device.tableScale, numberOfPoints))
   const { points: dealerPoints, layout: dealerLayout } = getLayout('dealer', getEllipsePoints(135, 110, 110, 120, 220, Device.tableScale, numberOfPoints))
 
   const pointsFactor = numberOfPoints / 1000
