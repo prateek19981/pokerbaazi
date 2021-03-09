@@ -142,7 +142,8 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 23,
     color: colors.palette.redD5,
-    lineHeight: 15
+    lineHeight: 15,
+    marginHorizontal: 47
   } as TextStyle,
 
   NoteText: {

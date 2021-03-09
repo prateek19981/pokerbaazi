@@ -14,6 +14,7 @@ import { HomeCashGames as FreerollsGamesList } from '../home-cash-games/home-cas
 import { GameListType, LobbyType } from '../../models/constants'
 import { useStores } from '@models'
 import { Device } from '@utils'
+import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
 
 const buttonActiveOpacity = 0.6
 
@@ -113,22 +114,6 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
     </>
   )
 
-  const openGameTables = useCallback(() => {
-    InteractionManager.runAfterInteractions(() => {
-      navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
-    })
-  }, [])
-
-  const renderGoToPoker = () => {
-    const numberOfTables = store.PokerTables.openTables.length
-    return numberOfTables ? (
-      <TouchableOpacity style={[styles.OpenTable, { bottom: 25 + (Device.insetBottom / 2) }]} onPress={openGameTables} activeOpacity={0.6}>
-        <Text style={styles.OpenTableText}>{numberOfTables} Active Table{numberOfTables > 1 && 's'}</Text>
-        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={{ marginRight: 11 }}/>
-      </TouchableOpacity>
-    ) : null
-  }
-
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -163,7 +148,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
 
         </Tab.Navigator>
       </View>
-      {renderGoToPoker()}
+      <ActiveTableBadge/>
     </View>
   )
 }

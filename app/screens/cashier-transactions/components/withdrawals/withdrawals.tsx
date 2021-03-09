@@ -6,7 +6,6 @@ import { styles } from './withdrawals.styles'
 import { CardView, InfoButton, LoadProgress, OtpModal, useToaster } from '../../../../components'
 import { colors, Icon } from '@theme'
 import { FilterButtonsProps } from '../../../home-tourney-details/components/filter-buttons/filter-buttons.props'
-// import ScissorIcon from './scissor.svg'
 import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
 import { convertNumberToCommasKLC } from '@utils'
@@ -28,15 +27,6 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
 
-  /* const {
-    getSelectedTransactionType,
-    setSelectedIndex,
-    updateSelectedIndex,
-    selectedIndex
-  } = rootStore.WalletTransactionStore
-  const transactionTypeData = getSelectedTransactionType()
-  const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
-  const { transData, totalPages, isWalletTransactionLoading, revertTransaction, isRevertSuccessful } = transactionSubTypeData */
   const { personalInformation, getProfileDetails } = rootStore.UserStore
   const {
     isOTPDialogOpen,
@@ -71,11 +61,9 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }, [isRevertSuccessful])
 
   useEffect(() => {
-    // if (isFocused && (!withdrawalTransactions || withdrawalTransactions.length === 0)) {
     resetData(WalletTransactionTabs.withdrawal)
     getProfileDetails('PersonalInfo', ['personal_info'])
     fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
-    // }
   }, [])
 
   const onRefresh = async () => {
@@ -83,20 +71,6 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal, 1)
     setIsRefreshing(false)
   }
-
-  /* const otpRequest = () => {
-    requestOtp(ScreenID)
-  }
-
-  const onRevert = (transId) => {
-    setRevertTransId(transId)
-    otpRequest()
-  }
-
-  const onOTPSubmit = (otp) => {
-    toggleOTPDialog(ScreenID, false)
-    revertTransaction(ScreenID, revertTransId, 'cash', otp)
-  } */
 
   const renderItem = useCallback(({ item, index }) => {
     const statusColor = (item.status === 'Pending' || item.status === 'Initiated') ? 'yellow00' : (item.status === 'Success' || item.status === 'Approved') ? 'green22' : 'brown73'

@@ -16,6 +16,7 @@ import { config } from '@config'
 import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
 import { translate } from '../../i18n'
+import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -158,28 +159,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   //   }
   // }, [])
 
-  const openGameTables = useCallback(() => {
-    // console.log(Date.now(), 'Navigating to PokerTableMain')
-    InteractionManager.runAfterInteractions(() => {
-      // console.log(Date.now(), 'Navigating to PokerTableMain - calling navigate')
-      const buttonEventData = { "button_name": "Active Tables" }
-      const eventData = { "screen_name": "PokerTableMain" }
-      trackCustomEvent(authDetails, buttonClickEventName, buttonEventData).then(() => {})
-      trackCustomEvent(authDetails, screenNavigationEventName, eventData).then(() => {})
-      navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
-    })
-  }, [])
-
-  const renderGoToPoker = () => {
-    const numberOfTables = store.PokerTables.openTables.length
-    return numberOfTables ? (
-      <TouchableOpacity style={styles.OpenTable} onPress={openGameTables} activeOpacity={0.6}>
-        <Text style={styles.OpenTableText}>{numberOfTables} Active Table{numberOfTables > 1 && 's'}</Text>
-        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={{ marginRight: 11 }}/>
-      </TouchableOpacity>
-    ) : null
-  }
-
   const navigateToCashier = () => {
     const eventData = { "screen_name": "Cashier" }
     trackCustomEvent(authDetails, screenNavigationEventName, eventData).then(() => {})
@@ -250,7 +229,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         renderItem={renderMainItem}
       />
       {/* {renderTestTables()} */}
-      {renderGoToPoker()}
+      <ActiveTableBadge style={styles.OpenTable}/>
     </View>
   )
 })

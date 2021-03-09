@@ -25,19 +25,6 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
 
-  /* const {
-    getSelectedTransactionType,
-    setSelectedIndex,
-    updateSelectedIndex,
-    selectedIndex
-  } = rootStore.WalletTransactionStore
-  const transactionTypeData = getSelectedTransactionType()
-  // console.log('transactionTypeData: ', transactionTypeData)
-  const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
-  // console.log('transactionSubTypeData: ', transactionSubTypeData)
-  const { transData, totalPages, isWalletTransactionLoading, revertTransaction } = transactionSubTypeData */
-  // console.log('transData :', transData)
-
   const {
     fetchTransactions,
     isWalletTransactionLoading,
@@ -50,10 +37,8 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   useToaster(ScreenID, rootStore.WithDrawStore)
 
   useEffect(() => {
-    // if (isFocused && (!depositTransactions || depositTransactions.length === 0)) {
     resetData(WalletTransactionTabs.deposit)
     fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
-    // }
   }, [])
 
   const onRefresh = async () => {
@@ -98,7 +83,6 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
       setIsRefreshingFromBottom(true)
       await fetchTransactions(ScreenID, WalletTransactionTabs.deposit, 1)
       setIsRefreshingFromBottom(false)
-      // transactionSubTypeData.fetchData('Real.setSelectedIndex', 'deposit', 50)
     }
   }
 
@@ -108,7 +92,6 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
 
   return (
     <View style={styles.Container}>
-      {/* <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']} transactionTypeData={transactionTypeData}/> */}
       {isWalletTransactionLoading && !isRefreshing && !isRefreshingFromBottom && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={isWalletTransactionLoading} />
@@ -117,7 +100,6 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
       <FlatList
         // item.balance to be removed from keyExtractor
         keyExtractor={(item) => (item.transId + item.date + item.balance)}
-        // keyExtractor={(item, index) => `${item.transId}${+Math.random()}`}
         data={depositTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
