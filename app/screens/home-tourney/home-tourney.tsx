@@ -15,6 +15,7 @@ import { colors, Icon } from '@theme'
 import { Tooltip } from 'react-native-elements'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { URL } from '../static-screen-urls'
+import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -201,22 +202,6 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
     </>
   )
 
-  const openGameTables = useCallback(() => {
-    InteractionManager.runAfterInteractions(() => {
-      navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
-    })
-  }, [])
-
-  const renderGoToPoker = () => {
-    const numberOfTables = store.PokerTables.openTables.length
-    return numberOfTables ? (
-      <TouchableOpacity style={[styles.OpenTable, { bottom: 25 + (Device.insetBottom / 2) }]} onPress={openGameTables} activeOpacity={0.6}>
-        <Text style={styles.OpenTableText}>{numberOfTables} Active Table{numberOfTables > 1 && 's'}</Text>
-        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={{ marginRight: 11 }}/>
-      </TouchableOpacity>
-    ) : null
-  }
-
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -248,7 +233,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
             </Tab.Screen>
           ))}
       </Tab.Navigator>
-      {renderGoToPoker()}
+      <ActiveTableBadge/>
     </View>
   )
 })
