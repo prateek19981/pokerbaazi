@@ -172,10 +172,7 @@ export const styles = StyleSheet.create({
   },
 
   RangeSliderWrapper: {
-    // width: Device.screenWidth - 32,
-    // borderWidth: 1,
-    // marginLeft: -8,
-
+    marginHorizontal: -15 / 2,
   } as ViewStyle
 
 })

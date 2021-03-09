@@ -85,7 +85,7 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
       lazy={true}
       renderContent={renderContent}
     >
-
+      <View style={styles.InsetTopView}/>
       <View ref={mainContainerRef} style={styles.Container} onLayout={onLayout}>
 
         <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable} gameLevel={gameLevel}/>

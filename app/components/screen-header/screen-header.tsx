@@ -57,7 +57,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
 
   const getTitleComponent = () => ({
     text: title,
-    style: commonStyles.HeaderTitle,
+    style: [commonStyles.HeaderTitle, styles.HeaderTitleWidth],
   })
 
   const getRightComponent = () => (

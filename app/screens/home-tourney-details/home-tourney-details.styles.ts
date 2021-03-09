@@ -12,8 +12,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TableRoundButton: {
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
+    justifyContent: 'center',
+    alignItems: 'center',
     height: 32,
     width: 24,
   },
@@ -23,6 +23,7 @@ export const styles = StyleSheet.create({
   },
   IconQuestion: {
     marginRight: 10,
+    marginTop: -2
   },
   BlurModalButton: {
     flexDirection: 'row',
