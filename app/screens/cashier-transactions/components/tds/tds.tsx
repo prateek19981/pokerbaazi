@@ -23,13 +23,6 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
 
-  /* const {
-    getSelectedTransactionType,
-    setSelectedIndex,
-  } = rootStore.WalletTransactionStore
-  const transactionTypeData = getSelectedTransactionType()
-  const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
-  const { transData, totalPages, isWalletTransactionLoading } = transactionSubTypeData */
   const {
     fetchTransactions,
     isWalletTransactionLoading,
@@ -40,10 +33,8 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   } = rootStore.WalletTransactionStore
 
   useEffect(() => {
-    // if (isFocused && (!tdsTransactions || tdsTransactions.length === 0)) {
     resetData(WalletTransactionTabs.tds)
     fetchTransactions('TDS', WalletTransactionTabs.tds)
-    // }
   }, [])
 
   const onRefresh = async () => {

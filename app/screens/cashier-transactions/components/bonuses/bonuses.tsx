@@ -23,13 +23,6 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   const isFocused = useIsFocused()
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
-  /* const {
-    getSelectedTransactionType,
-    setSelectedIndex,
-  } = rootStore.WalletTransactionStore
-  const transactionTypeData = getSelectedTransactionType()
-  const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
-  const { transData, totalPages, isWalletTransactionLoading } = transactionSubTypeData */
 
   const {
     fetchTransactions,
@@ -41,10 +34,8 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   } = rootStore.WalletTransactionStore
 
   useEffect(() => {
-    // if (isFocused && (!bonusTransactions || bonusTransactions.length === 0)) {
     resetData(WalletTransactionTabs.bonus)
     fetchTransactions('Bonus', WalletTransactionTabs.bonus)
-    // }
   }, [])
   const onRefresh = async () => {
     setIsRefreshing(true)
@@ -65,10 +56,6 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
             <Text style={styles.LeftText}>{item.subType}</Text>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
-          {/* <View style={styles.Content}>
-            <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
-             <Text style={styles.RightText}>Withdrawal Amount: {'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
-          </View> */}
         </View>
       </CardView>
     )
@@ -95,7 +82,6 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
       )}
       <FlatList
         keyExtractor={(item) => (item.transId + item.date)}
-        // keyExtractor={(item, index) => `${item.transId}`}
         data={bonusTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
