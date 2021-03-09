@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -39,4 +40,8 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1.5,
   },
+
+  HeaderTitleWidth: {
+    width: Device.screenWidth * 0.7,
+  }
 })

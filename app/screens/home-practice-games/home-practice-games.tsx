@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { FunctionComponent, useEffect, useRef, useState } from 'react'
+import { FunctionComponent, useEffect, useRef, useState, useCallback } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 import { translate } from '../../i18n/translate'
@@ -12,6 +12,8 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { HomeCashGames as FreerollsGamesList } from '../home-cash-games/home-cash-games'
 import { GameListType, LobbyType } from '../../models/constants'
+import { useStores } from '@models'
+import { Device } from '@utils'
 
 const buttonActiveOpacity = 0.6
 
@@ -67,6 +69,7 @@ const Tab = createMaterialTopTabNavigator()
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
   const navigation = useNavigation()
   const tooltipRef = useRef(null)
+  const store = useStores()
   const { tab } = props.route?.params || { tab: 'TAB1' }
 
   const renderPopover = () => (
@@ -110,6 +113,22 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
     </>
   )
 
+  const openGameTables = useCallback(() => {
+    InteractionManager.runAfterInteractions(() => {
+      navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
+    })
+  }, [])
+
+  const renderGoToPoker = () => {
+    const numberOfTables = store.PokerTables.openTables.length
+    return numberOfTables ? (
+      <TouchableOpacity style={[styles.OpenTable, { bottom: 25 + (Device.insetBottom / 2) }]} onPress={openGameTables} activeOpacity={0.6}>
+        <Text style={styles.OpenTableText}>{numberOfTables} Active Table{numberOfTables > 1 && 's'}</Text>
+        <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={{ marginRight: 11 }}/>
+      </TouchableOpacity>
+    ) : null
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -144,6 +163,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
 
         </Tab.Navigator>
       </View>
+      {renderGoToPoker()}
     </View>
   )
 }

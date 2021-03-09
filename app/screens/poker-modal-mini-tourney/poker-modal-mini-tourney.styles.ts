@@ -60,7 +60,12 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    marginTop: Device.insetTop
+  } as ViewStyle,
+
+  InsetTopView: {
+    height: Device.insetTop,
+    opacity: 0.6,
+    backgroundColor: colors.palette.black11,
   } as ViewStyle,
 
   ModalContainer: {
