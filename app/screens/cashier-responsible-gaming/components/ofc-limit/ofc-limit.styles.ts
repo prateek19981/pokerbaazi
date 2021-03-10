@@ -91,4 +91,14 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyDB
   } as TextStyle,
+
+  BottomBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyDB,
+  } as ViewStyle,
+
+  InputAndroidContainer: {
+    zIndex: 10,
+    marginRight: 40
+  } as ViewStyle,
 })

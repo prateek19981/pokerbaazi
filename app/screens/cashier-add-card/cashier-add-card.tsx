@@ -240,9 +240,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer((p
               style={styles.Button}
               onPress={onSubmit}
             >
-              <Text style={styles.ButtonText}>
-                {selectedPaymentMode === 'juspay' ? 'SAVE CARD & PROCEED' : 'PROCEED'}
-              </Text>
+              <Text style={styles.ButtonText}>PROCEED</Text>
             </TouchableOpacity>
           </CardView>
         </ScrollView>

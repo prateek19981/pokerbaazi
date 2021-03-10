@@ -138,6 +138,17 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   useEffect(() => { getPaymentStoreData(ScreenId) }, [])
 
+  useEffect(() => {
+    netBankingStore.bankList.map((bank) => {
+      const { label, value } = bank
+      InternetBanking.map((quicKBank, index) => {
+        if (value.includes(quicKBank.name.toUpperCase())) {
+          InternetBanking[index].code = value
+        }
+      })
+    })
+  }, [netBankingStore.bankList])
+
   const paymentThroughCard = () => {
     updateSelectedPaymentMethod(PaymentMethods.CARD)
     depositCash(ScreenId)

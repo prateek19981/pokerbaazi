@@ -32,7 +32,7 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer((p
   }
 
   useEffect(() => {
-    if (personalInformation.firstName) {
+    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
       navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })
     }
   }, [personalInformation.firstName])

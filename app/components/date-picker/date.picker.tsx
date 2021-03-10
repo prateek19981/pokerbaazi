@@ -30,6 +30,7 @@ export const DatePicker: FunctionComponent<DatePickerProps> = (props) => {
             value={date}
             onChange={(event, date) => { onDateChange(date) }}
             mode={iosMode}
+            display="spinner"
           />
         </Modal>
       ) : (

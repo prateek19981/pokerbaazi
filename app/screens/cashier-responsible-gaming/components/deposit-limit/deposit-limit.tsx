@@ -167,7 +167,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   }
 
   const openIncreasedModal = () => {
-    if (!isUserInCooldown) {
+    if (isUserInCooldown) {
       showDialog(ScreenID, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.coolDownPeriodMessage')
     } else {
       if (isWinningPlayer) {
@@ -257,7 +257,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       fields: [
         {
           header: 'Transaction count',
-          desciption: 'Cannot be greater than limit per transaction',
+          desciption: 'Cannot be greater than limit per week',
           value: fomData[TYPES.LIMIT_PER_DAY][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_DAY),
           editable: isEditable.countLimts,
@@ -265,7 +265,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         },
         {
           header: 'Transaction amount',
-          desciption: 'Cannot be greater than limit per transaction',
+          desciption: 'Cannot be greater than limit per week',
           amount: true,
           value: fomData[TYPES.LIMIT_PER_DAY][KEYS.DEPOSIT_LIMIT_AMOUNT],
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_DAY),

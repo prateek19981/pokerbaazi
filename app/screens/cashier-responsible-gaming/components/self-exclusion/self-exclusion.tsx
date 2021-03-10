@@ -7,11 +7,12 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import moment from 'moment'
 import { useNavigation } from '@react-navigation/native'
-
+import DateTimePicker from '@react-native-community/datetimepicker'
 const CUSTOM = 'c'
 const DEFAULT_OPTION = { label: 'Duration', value: 'default' }
 
-const dateFormat = (date) => (moment(date).format('ll'))
+const dateFormatToShown = (date) => (moment(date).format('DD MMMM YYYY'))
+const dateFormatToSave = (date) => (moment(date).format('YYYY-MM-DD'))
 
 interface SelfExclusionProps {}
 
@@ -58,7 +59,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
   }, [])
 
   const onDatePicked = () => {
-    updateCustomDate(dateFormat(date))
+    updateCustomDate(dateFormatToSave(date))
     setShowDatePicker(false)
     setIsDatePicked(true)
   }
@@ -72,12 +73,26 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
     postPokerBreakData('SelfExclusion')
   }
 
-  const valueToBeShown = { value: isDatePicked ? dateFormat(date) : selectedOption.label }
-
+  const valueToBeShown = { value: isDatePicked ? dateFormatToShown(date) : selectedOption.label }
+  const valueToBeTexted = () => {
+    let tillDate = ''
+    if (selectedOption.value.includes('-')) {
+      const [amount, unit] = selectedOption.label.split(' ')
+      tillDate = moment().add(amount, unit).format('YYYY-MM-DD')
+    } else if (isDatePicked) {
+      tillDate = dateFormatToShown(date)
+    }
+    return tillDate ? `You will be restricted from playing till ${tillDate}` : ''
+  }
   return (
     <CardView style={styles.CardView}>
       <RNPickerSelect
-        style={{ viewContainer: styles.ViewContainer, placeholder: styles.PlaceholderText, inputAndroid: styles.InputAndroidPicker }}
+        style={{
+          viewContainer: styles.ViewContainer,
+          placeholder: styles.PlaceholderText,
+          inputAndroid: styles.InputAndroidPicker,
+          inputAndroidContainer: styles.InputAndroidContainer
+        }}
         placeholder={DEFAULT_OPTION}
         onValueChange={onValueChange}
         items={items}
@@ -85,8 +100,11 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
         onClose={onCloseSelectPicker}
         useNativeAndroidPickerStyle={false}
         textInputProps={valueToBeShown}
+        touchableWrapperProps={{
+          style: Platform.OS === 'ios' ? {} : styles.BottomBorder
+        }}
       />
-      <Text style={styles.DescriptionText}>You will be restricted from playing till 1st November, 2020</Text>
+      <Text style={styles.DescriptionText}>{valueToBeTexted()}</Text>
       <DatePicker
         date={date}
         showPicker={showDatePicker}

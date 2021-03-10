@@ -74,6 +74,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const navigation = useNavigation()
   const [isLoading, setLoading] = useState(true)
   const timer = useRef(null)
+  const nextApiWait = useRef(null)
 
   const onBlur = useCallback(() => {
     timer.current = setTimeout(() => {
@@ -127,7 +128,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   useEffect(() => {
     if (!isLockedAmountDetailsLoading && !isWithdrawableBalanceLoading && !isLoadingProfileDetails) {
-      setLoading(false)
+      nextApiWait.current = setTimeout(() => {
+        setLoading(false)
+      }, 250)
+    } else if (nextApiWait.current) {
+      clearInterval(nextApiWait.current)
     }
   }, [isLockedAmountDetailsLoading, isWithdrawableBalanceLoading, isLoadingProfileDetails])
 

@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { Keyboard, TouchableOpacity, View, Text } from 'react-native'
+import { Keyboard, TouchableOpacity, View, Text, Platform } from 'react-native'
 import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
 import { styles } from './ofc-limit.styles'
 import { useStores } from '@models'
@@ -42,12 +42,20 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
       )}
       <CardView style={styles.CardView}>
         <RNPickerSelect
-          style={{ viewContainer: styles.ViewContainer, placeholder: styles.PlaceholderText, inputAndroid: styles.InputAndroidPicker }}
+          style={{
+            viewContainer: styles.ViewContainer,
+            placeholder: styles.PlaceholderText,
+            inputAndroid: styles.InputAndroidPicker,
+            inputAndroidContainer: styles.InputAndroidContainer
+          }}
           placeholder={DEFAULT_OPTION}
           value={selectedOption.value}
           onValueChange={onValueChange}
           items={items}
           useNativeAndroidPickerStyle={false}
+          touchableWrapperProps={{
+            style: Platform.OS === 'ios' ? {} : styles.BottomBorder
+          }}
         />
         <TouchableOpacity onPress={onSetLimit} style={styles.Button}>
           <Text style={styles.ButtonText}>SET LIMIT</Text>

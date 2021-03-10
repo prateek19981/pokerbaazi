@@ -28,6 +28,7 @@ export const CahierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const { fetchPaymentStatus, isGettingPaymentStatus, paymentStatusInfo, paymentStatusRetryCount, preFetchPaymentStatus } = rootStore.PaymentStore
+  const { depositCode, amount } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
 
@@ -67,6 +68,20 @@ export const CahierPaymentStatus = observer(() => {
           <View style={styles.CenterFlex}>
             <LottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true}/>
           </View>
+          {(paymentStatus === PAYEMTN_STATUS.SUCESS && !!depositCode) && (
+            <View style={styles.SuccessInfoContainer}>
+              <Text style={styles.OfferText}>{`Offer Code: ${depositCode}`}</Text>
+              <View style={styles.DataFieldWrapper}>
+                <Text style={styles.BonusText}>+100% Bonus</Text>
+                <Text style={styles.AmountText}>₹ {amount}</Text>
+              </View>
+              <Text style={styles.BonusDefineText}>This amount will be credited as Bonus</Text>
+              <View style={styles.DataFieldWrapper}>
+                <Text style={styles.TotalText}>Total amount with Bonus</Text>
+                <Text style={styles.AmountText}>₹ {amount}</Text>
+              </View>
+            </View>
+          )}
           <View style={styles.ButtonWrapper}>
             {paymentStatus === PAYEMTN_STATUS.SUCESS ? (
               <TouchableOpacity onPress={onStratPlaying} style={styles.StartPlayingButton}>

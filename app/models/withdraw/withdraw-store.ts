@@ -175,6 +175,12 @@ const WithDrawStore = types
               status: SnackbarStatusEnum.ERROR,
               error: 'accountApi.postWithdrawKycIncomplete'
             })
+          } else if (error.code === 422052) {
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.noDepositYet'
+            })
           } else {
             self.snackbars.put({
               id: screenId,

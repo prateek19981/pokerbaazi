@@ -119,6 +119,7 @@ export const useJsupaySdk = (screenId, store) => {
     const { errorCode, payload, error, errorMessage } = JSON.parse(resp).payload
     const { orderId, action, status } = payload || {}
     if (errorCode && error) {
+      clearPaymentState()
       const juspayError = capitalize(errorMessage.split("_").join(" "))
       setError(screenId, 'accountApi.juspayError', { juspayError })
     } else if (orderId && action) {

@@ -317,30 +317,30 @@ const PokerModalBuyInComponent = memo(
                 <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null}/>
                 <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null}/>
               </View>
-              {/*<View style={styles.AutoButtonContainer}>*/}
-              {/*  {buyInData.itemsList.map((item, index) => {*/}
-              {/*    return (*/}
-              {/*      <TouchableOpacity*/}
-              {/*        ref={ref => { cardViewRef[index] = ref }}*/}
-              {/*        onPress={() => updateActiveItems(index)}*/}
-              {/*        key={`item-${index}`}*/}
-              {/*        style={[*/}
-              {/*          styles.AutoButton,*/}
-              {/*          item.isActive ? styles.BorderColorActive : styles.BorderColorInActive,*/}
-              {/*          item.isActive ? styles.BGActiveColor : styles.BGInActiveColor*/}
-              {/*        ]}*/}
-              {/*      >*/}
-              {/*        <CustomImage*/}
-              {/*          ref={ref => { checkBoxRef[index] = ref }}*/}
-              {/*          style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}*/}
-              {/*          source={checkboxIcon}*/}
-              {/*        />*/}
-              {/*        <Text style={styles.AutoButtonLabel}>{item.name}</Text>*/}
-              {/*        <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon}/>*/}
-              {/*      </TouchableOpacity>*/}
-              {/*    )*/}
-              {/*  })}*/}
-              {/*</View>*/}
+              {/* <View style={styles.AutoButtonContainer}> */}
+              {/*  {buyInData.itemsList.map((item, index) => { */}
+              {/*    return ( */}
+              {/*      <TouchableOpacity */}
+              {/*        ref={ref => { cardViewRef[index] = ref }} */}
+              {/*        onPress={() => updateActiveItems(index)} */}
+              {/*        key={`item-${index}`} */}
+              {/*        style={[ */}
+              {/*          styles.AutoButton, */}
+              {/*          item.isActive ? styles.BorderColorActive : styles.BorderColorInActive, */}
+              {/*          item.isActive ? styles.BGActiveColor : styles.BGInActiveColor */}
+              {/*        ]} */}
+              {/*      > */}
+              {/*        <CustomImage */}
+              {/*          ref={ref => { checkBoxRef[index] = ref }} */}
+              {/*          style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage} */}
+              {/*          source={checkboxIcon} */}
+              {/*        /> */}
+              {/*        <Text style={styles.AutoButtonLabel}>{item.name}</Text> */}
+              {/*        <Icon name={'info-icon-big'} color={colors.palette.white} size={20} style={styles.InfoIcon}/> */}
+              {/*      </TouchableOpacity> */}
+              {/*    ) */}
+              {/*  })} */}
+              {/* </View> */}
               <TouchableOpacity activeOpacity={0.6} style={styles.BuyInButton} onPress={onPressBuyIn}>
                 <Text style={styles.BuyInButtonText}>Buy-in</Text>
               </TouchableOpacity>

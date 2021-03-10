@@ -72,19 +72,31 @@ export const styles = StyleSheet.create({
     color: colors.palette.darkGrey
   } as TextStyle,
 
+  InputAndroidContainer: {
+    zIndex: 10,
+    marginRight: 40
+  } as ViewStyle,
+
   InputAndroidPicker: {
     fontFamily: fonts.regular,
     fontSize: 16,
     color: colors.palette.darkGrey,
     marginBottom: 0,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyDB
+    // borderBottomWidth: 1,
+    // borderBottomColor: colors.palette.greyDB,
+    height: 24
   } as TextStyle,
 
   DescriptionText: {
     fontSize: 10,
     fontFamily: fonts.regular,
     lineHeight: 12,
-    color: colors.palette.grey90
-  } as TextStyle
+    color: colors.palette.grey90,
+    minHeight: 12
+  } as TextStyle,
+
+  BottomBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyDB,
+  } as ViewStyle
 })

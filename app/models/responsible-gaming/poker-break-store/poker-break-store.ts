@@ -2,7 +2,6 @@ import { types, getRoot, flow } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
 import { SnackbarModel, SnackbarStatusEnum, DialogStateEnum, DialogModel, typeOfDialogStatus } from '../../constants'
-import moment from 'moment'
 
 const options = types.model('options', {
   label: types.string,
@@ -74,7 +73,7 @@ const PokerBreakStore = types
       const transKey = 'message.responsibleGaming.pokerBreak'
       const updatedSelectedValue = {
         'poker_break': self.selectedOption.value,
-        'custom_date': moment(new Date(self.customDate)).format('YYYY-MM-DD')
+        'custom_date': self.customDate
       }
       try {
         self.isPostPokerBreakDataLoading = true

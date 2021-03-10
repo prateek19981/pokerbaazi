@@ -24,6 +24,16 @@ export const styles = StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
+  SuccessInfoContainer: {
+    marginHorizontal: 15,
+    marginBottom: 35
+  } as ViewStyle,
+
+  DataFieldWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
   StartPlayingButton: {
     height: 50,
     backgroundColor: colors.palette.blue67,
@@ -32,6 +42,42 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flex: 1
   } as ViewStyle,
+
+  OfferText: {
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    color: colors.palette.black00,
+    marginBottom: 6
+  } as TextStyle,
+
+  BonusText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.green65,
+  } as TextStyle,
+
+  BonusDefineText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.grey64,
+    marginBottom: 16,
+  } as ViewStyle,
+
+  TotalText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.grey64,
+  } as ViewStyle,
+
+  AmountText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.grey64,
+  } as TextStyle,
 
   StartPlayingText: {
     fontFamily: fonts.regular,

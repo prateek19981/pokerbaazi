@@ -173,7 +173,8 @@
     "branchSharePrivateTableFeature": "share",
     "branchSharePrivateTableGenericChannel": "social-media",
     "branchSharePrivateTableCampaign": "private-table-share-invite-code-app",
-    "branchSharePrivateTableDeskptopUrl": "https://www.pokerbaazi.com/promotions"
+    "branchSharePrivateTableDeskptopUrl": "https://www.pokerbaazi.com/promotions",
+    "noDepositYet": "One time Deposit Is Required"
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",
