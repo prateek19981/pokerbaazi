@@ -67,13 +67,19 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   let shouldShowTicketAvailability = false
   if ([1, 8].includes(tournamentStatus) && ticketAvailable) shouldShowTicketAvailability = true
   const { buyIn, isUserRegistered, setTourneyRegistration, tourneyStartTime, setLoading } = MainTourneyDetails
+  const { showTourneyLoader, setShowTourneyLoader } = store.HomeTourneysList
   const buttonDisabled = [0, 6, 7, 8, 10, 11].includes(status)
-
   const buttonDetails = Presets[status]
 
   // const onLayout = () => {
   //   tabContainerRef.current && tabContainerRef.current.measure(() => { console.log('measure'); setLoading(false) })
   // }
+  useEffect(() => {
+    // For immediately showing loader on tourney listing page when going back
+    if (!showTourneyLoader && status !== null) {
+      setShowTourneyLoader(true)
+    }
+  }, [status])
 
   const closeCommonModal = () => {
     store.HomeTourneysDetails.setRegMessage()

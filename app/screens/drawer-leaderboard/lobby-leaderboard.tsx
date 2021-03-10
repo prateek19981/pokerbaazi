@@ -51,6 +51,7 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
   const [floatView, setFloatView] = useState(true)
   const flatListRef = useRef<FlatList>()
 
+  const { showTourneyLoader, setShowTourneyLoader } = rootStore.HomeTourneysList
   const {
     isLoading,
     isLoadingUserList,
@@ -69,6 +70,13 @@ export const TournamentLeaderboard: React.FunctionComponent<TournamentLeaderboar
   } = rootStore.LeaderBoardStore
 
   const [active, setActive] = useState(false)
+
+  useEffect(() => {
+    // For immediately showing loader on tourney listing page when going back
+    if (!showTourneyLoader && isLoading) {
+      setShowTourneyLoader(true)
+    }
+  }, [isLoading])
 
   useEffect(() => {
     if (leaderboardHeader.length === 0) {

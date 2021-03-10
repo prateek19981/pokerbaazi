@@ -32,7 +32,9 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
     isRegisteredTourneyLoading,
     fetchRegisteredTourney,
     clearRegisteredTourneyList,
-    registeredTourneyList
+    registeredTourneyList,
+    showTourneyLoader,
+    setShowTourneyLoader
   } = store.HomeTourneysList
 
   const [isRefreshing, setRefreshing] = useState(false)
@@ -55,6 +57,13 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
       setRefreshing(false)
     }
   }
+
+  useEffect(() => {
+    // For immediately showing loader on tourney listing page when going back
+    if (!showTourneyLoader && isMount) {
+      setShowTourneyLoader(true)
+    }
+  }, [isMount])
 
   useEffect(() => {
     return () => {

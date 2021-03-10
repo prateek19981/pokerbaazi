@@ -19,11 +19,19 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   const { tournaments, totalUpcomingRecords, getUserTickets, resetData, filterFlag, clearRequests } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(true)
   const [tournamentsData, setTournamentsData] = useState([])
+  const { showTourneyLoader, setShowTourneyLoader } = rootStore.HomeTourneysList
 
   /**
    * Will show messages for given key thrown by API call
    * */
   useToaster(ScreenID, rootStore.UserTicketsStore)
+
+  useEffect(() => {
+    // For immediately showing loader on tourney listing page when going back
+    if (!showTourneyLoader && !isLoading) {
+      setShowTourneyLoader(true)
+    }
+  }, [isLoading])
 
   const fetch = useCallback(async (tab = 'upcoming', offset = 0, limit = 10) => {
     await getUserTickets(ScreenID, tab, offset, limit)

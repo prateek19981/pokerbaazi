@@ -20,6 +20,7 @@ export const HomeTourneyListModel = types
     isFailed: false,
     isRegisteredTourneyLoading: false,
     isRegisteredTourneyTimeout: false,
+    showTourneyLoader: true,
   }))
   .views(self => ({
     get rtList() {
@@ -70,6 +71,10 @@ export const HomeTourneyListModel = types
 
     clearRegisteredTourneyList: () => {
       self.registeredTourneyList.clear()
+    },
+
+    setShowTourneyLoader: (value: boolean) => {
+      if (self.showTourneyLoader !== value) self.showTourneyLoader = value
     },
 
   }))

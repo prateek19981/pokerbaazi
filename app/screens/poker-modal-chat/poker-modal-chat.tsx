@@ -73,18 +73,64 @@ const PokerModalChatComponent = memo(
     const gameModalRef = useRef(null)
     const checkBoxRef = useRef([]).current
     const mainContainerRef = useRef<View>(null)
+    const actionModalRef = useRef(false)
+    const optionModalRef = useRef(false)
 
     const store = useStores()
     const username = store.AuthDetails?.userNickname
 
     const closeActionSheet = () => {
+      actionModalRef.current = false
       actionSheetRef.current.hide()
-      Keyboard.dismiss()
+      // Keyboard.dismiss()
     }
 
     const openedActionSheet = () => {
+      actionModalRef.current = true
       actionSheetRef.current.show()
       Keyboard.dismiss()
+    }
+
+    const closeOptionSheet = () => {
+      optionModalRef.current = false
+      optionSheetRef.current.hide()
+    }
+
+    const onPressChatOption = (key, index) => {
+      const value = !store.PokerTables.pokerTableSettings.chatSettings[key]
+      store.PokerTables.setChatSettings(key)
+      checkBoxRef[index].setNativeProps({ style: value ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+      // closeOptionSheet()
+    }
+
+    const openOptionSheet = () => {
+      optionModalRef.current = true
+      optionSheetRef.current.show()
+      Keyboard.dismiss()
+    }
+
+    const toggleOptionSheet = () => {
+      if (actionModalRef.current) {
+        closeActionSheet()
+      }
+
+      if (optionModalRef.current) {
+        closeOptionSheet()
+      } else {
+        openOptionSheet()
+      }
+    }
+
+    const toggleActionSheet = () => {
+      if (optionModalRef.current) {
+        closeOptionSheet()
+      }
+
+      if (actionModalRef.current) {
+        closeActionSheet()
+      } else {
+        openedActionSheet()
+      }
     }
 
     const getAvatarIcon = avatarId => {
@@ -105,22 +151,6 @@ const PokerModalChatComponent = memo(
       Keyboard.dismiss()
       chatInputRef.current.clear()
       inputText.current = ''
-    }
-
-    const closeOptionSheet = () => {
-      optionSheetRef.current.hide()
-    }
-
-    const onPressChatOption = (key, index) => {
-      const value = !store.PokerTables.pokerTableSettings.chatSettings[key]
-      store.PokerTables.setChatSettings(key)
-      checkBoxRef[index].setNativeProps({ style: value ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
-      // closeOptionSheet()
-    }
-
-    const openOptionSheet = () => {
-      optionSheetRef.current.show()
-      Keyboard.dismiss()
     }
 
     const hide = useRef(() => {
@@ -202,6 +232,11 @@ const PokerModalChatComponent = memo(
       )
     }
 
+    const closeSheet = () => {
+      closeActionSheet()
+      closeOptionSheet()
+    }
+
     const onModalHide = useRef(() => {
       store.PokerTables.setShowChatSidebar(false)
       closeActionSheet()
@@ -232,9 +267,10 @@ const PokerModalChatComponent = memo(
               keyExtractor={(item, index) => item.username + index}
               inverted={true}
             />
-            <View style={styles.ChatActionContainer}>
+            <View style={styles.ChatActionContainer} onStartShouldSetResponder={() => true} onResponderGrant={closeSheet}>
               <View style={styles.InputContainer}>
                 <TextInput
+                  onFocus={closeSheet}
                   ref={chatInputRef}
                   placeholder={'Type your message'}
                   placeholderTextColor={colors.palette.greyCC}
@@ -248,7 +284,7 @@ const PokerModalChatComponent = memo(
                 </TouchableOpacity>
               </View>
               <Icon
-                onPress={openedActionSheet}
+                onPress={toggleActionSheet}
                 style={styles.ChatActionIcon}
                 name={'table-chat'}
                 key={'table-chat'}
@@ -256,7 +292,7 @@ const PokerModalChatComponent = memo(
                 color={colors.palette.grey}
               />
               <Entypo
-                onPress={openOptionSheet}
+                onPress={toggleOptionSheet}
                 style={styles.ChatActionIcon}
                 name={'dots-three-horizontal'}
                 size={Device.horizontalScale(24)}
@@ -269,6 +305,7 @@ const PokerModalChatComponent = memo(
               animationOffset={-500}
               onBackdropPress={closeActionSheet}
               showHeader={false}
+              modalStyle={styles.ModalSheetStyle}
               backdropColor={colors.palette.transparent}
               containerStyle={styles.CloseOptionModal}
             >
@@ -289,6 +326,7 @@ const PokerModalChatComponent = memo(
               onBackdropPress={closeOptionSheet}
               backdropColor={colors.palette.transparent}
               showHeader={false}
+              modalStyle={styles.ModalSheetStyle}
               containerStyle={styles.CloseOptionModal}
             >
               <FlatList

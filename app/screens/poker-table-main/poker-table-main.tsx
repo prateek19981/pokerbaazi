@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, TouchableOpacity, View, InteractionManager, BackHandler } from 'react-native'
 import { createCustomTopTabNavigator } from '../../navigation/custom-top-tab-navigator'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
@@ -30,6 +30,7 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 import * as Haptics from 'expo-haptics'
 import { config } from '@config'
 import { GameListType } from '../../models/constants'
+import { PokerTableStub } from './components/poker-table-stub/poker-table-stub'
 
 const Tab = createCustomTopTabNavigator()
 
@@ -199,22 +200,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable])
   )
 
-  const stub = useMemo(() => {
-    return (
-      <CustomImageBackground
-        source={assets.Background[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
-        style={styles.Container}
-      >
-        <CustomImage
-          style={styles.TableBackground}
-          source={assets.Desk[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
-          fadeDuration={0}
-          resizeMode={'contain'}
-        />
-      </CustomImageBackground>
-    )
-  }, [])
-
   const modals = useMemo(() => {
     return !canRenderModals ? null : (
       <>
@@ -234,9 +219,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const tables = useMemo(() => {
     return (!store.PokerTables.openTables.length) ? (
-      <>
-        {stub}
-      </>
+      <PokerTableStub/>
     ) : (
       <Tab.Navigator
         lazy={false}
@@ -262,7 +245,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       </Tab.Navigator>
     )
   }, [store.PokerTables.openTables.length])
-
   return (
     <View style={styles.Container}>
 

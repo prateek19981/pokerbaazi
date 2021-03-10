@@ -3,7 +3,6 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 const chatContainerHeight = Platform.OS === 'ios' ? 105 : 85
 export const styles = StyleSheet.create({
-
   MainContainer: {
     width: Device.screenWidth * 0.8,
     backgroundColor: colors.palette.blue112,
@@ -44,6 +43,11 @@ export const styles = StyleSheet.create({
     paddingTop: 5,
     color: colors.palette.white,
   } as TextStyle,
+
+  ModalSheetStyle: {
+    width: Device.screenWidth * 0.8,
+    height: Device.screenHeight - chatContainerHeight,
+  }as ViewStyle,
 
   CloseOptionModal: {
     justifyContent: 'flex-end',
@@ -107,7 +111,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.black46,
     paddingHorizontal: 20,
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
   } as ViewStyle,
 
   ChatPhrasesText: {
@@ -116,7 +120,7 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     fontFamily: fonts.regular,
     textAlign: 'center',
-    includeFontPadding: false
+    includeFontPadding: false,
   } as TextStyle,
 
   SendChatLogo: {
@@ -167,14 +171,13 @@ export const styles = StyleSheet.create({
     tintColor: colors.palette.grey57,
     height: 20,
     width: 20,
-    marginRight: 24
+    marginRight: 24,
   } as ImageStyle,
 
   CheckBoxActiveImage: {
     tintColor: colors.palette.blue01,
     height: 20,
     width: 20,
-    marginRight: 24
+    marginRight: 24,
   } as ImageStyle,
-
 })
