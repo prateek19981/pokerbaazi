@@ -74,6 +74,7 @@ const PokerModalSettingsComponent = memo(
         })
       } else {
         postFlopList.current = items.map((item, index) => {
+          value = Math.ceil(value / 5) * 5
           if (item.isSelected) {
             postFlopInputRef[index].setNativeProps({ text: `${value}%` })
             return { ...item, value }
@@ -189,7 +190,7 @@ const PokerModalSettingsComponent = memo(
           </View>
 
           <View style={styles.FooterContainer}>
-            <Text style={styles.PreFlopText}> Bet </Text>
+            <Text style={styles.PreFlopText}> Raise </Text>
 
             <View style={styles.SliderButtonsContainer}>
               {preFlopList.current.map((item, index) => (
@@ -227,7 +228,7 @@ const PokerModalSettingsComponent = memo(
               sliderMax={6}
               step={0.1}
               handleSize={20}
-              barWidth={10}
+              barWidth={5}
               snapping={true}
               inActiveColor={colors.palette.blue}
               activeColor={colors.palette.darkGrey}
@@ -236,7 +237,7 @@ const PokerModalSettingsComponent = memo(
             />
           </View>
           <View style={styles.FooterContainer}>
-            <Text style={styles.PreFlopText}> Raise </Text>
+            <Text style={styles.PreFlopText}> Bet </Text>
 
             <View style={styles.SliderButtonsContainer}>
               {postFlopList.current.map((item, index) => (
@@ -270,12 +271,12 @@ const PokerModalSettingsComponent = memo(
               horizontal={true}
               type={'value'}
               sliderMin={20}
-              sliderMax={100}
+              sliderMax={200}
               step={5}
               inActiveColor={colors.palette.blue}
               activeColor={colors.palette.darkGrey}
               handleSize={20}
-              barWidth={10}
+              barWidth={5}
               snapping={true}
               onValueChange={value => setSliderValue(value, postFlopList.current, 'postFlop')}
               debounceDelay={0}

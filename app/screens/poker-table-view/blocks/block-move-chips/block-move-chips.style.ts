@@ -6,7 +6,7 @@ const totalPotTextWidth = 150
 
 export const chipHeight = toRound(18 * Device.tableScale, 2)
 export const imageSize = toRound(16 * Device.tableScale, 2)
-export const chipWidth = toRound(70 * Device.tableScale, 2)
+export const chipWidth = toRound(69 * Device.tableScale, 2)
 export const textWidth = chipWidth - imageSize
 const zIndex = 4.5
 

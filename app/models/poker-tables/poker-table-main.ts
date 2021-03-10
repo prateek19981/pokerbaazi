@@ -51,9 +51,9 @@ export const initialListSwitchItems = [
 ]
 
 export const initialPreFlops = [
-  { label: '2BB', value: 2, isSelected: true },
-  { label: '3BB', value: 3, isSelected: false },
-  { label: '6BB', value: 6, isSelected: false },
+  { label: '2X', value: 2, isSelected: true },
+  { label: '3X', value: 3, isSelected: false },
+  { label: '6X', value: 6, isSelected: false },
 ]
 
 export const initialPostFlops = [

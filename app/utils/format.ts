@@ -13,12 +13,17 @@ export const isNumber = (value: any) => {
   return /^-?[\d.]+(?:e-?\d+)?$/.test(value)
 }
 
+// export const addCommasToNumber = (value: number) => {
+//   const result = value.toString()
+//   const others = result.substring(0, result.length - 3)
+//   let lastThree = result.substring(result.length - 3)
+//   if (others !== '') lastThree = ',' + lastThree
+//   return others.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree
+// }
+
+// NOTE: [AVNEET] -> Temporarily wrote new logic for converting numbers, if verified, remove below
 export const addCommasToNumber = (value: number) => {
-  const result = value.toString()
-  const others = result.substring(0, result.length - 3)
-  let lastThree = result.substring(result.length - 3)
-  if (others !== '') lastThree = ',' + lastThree
-  return others.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree
+  return value.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",")
 }
 
 const NumberRange = [
@@ -27,24 +32,44 @@ const NumberRange = [
   { unit: 'K', limit: 1000 }
 ]
 
+// NOTE: [AVNEET] -> Temporarily wrote new logic for converting numbers, if verified, remove below
+// export const addKLCToNumber = (value, afterDot = 0) => {
+//
+//   let res = value
+//   const len = value.toString().length
+//   if (len === 4 || len === 5) {
+//     res = (Math.abs(Number(value)) / 1.0e3).toFixed(2)
+//     res = (Math.round(res * 100) / 100) + "K"
+//   } else if (len === 6 || len === 7) {
+//     res = (Math.abs(Number(value)) / 1.0e5).toFixed(2)
+//     res = (Math.round(res * 100) / 100) + "L"
+//   } else {
+//     res = (Math.abs(Number(value)) / 1.0e7).toFixed(2)
+//     res = (Math.round(res * 100) / 100) + "Cr"
+//   }
+//   if (res === "100K" || res === "100.00K") {
+//     res = "1L"
+//   } else if (res === "100L" || res === "100.00L") {
+//     res = "1Cr"
+//   }
+//   return res
+// }
+
 export const addKLCToNumber = (value, afterDot = 0) => {
 
   let res = value
   const len = value.toString().length
-  if (len === 4 || len === 5) {
+  if ([4, 5, 6].includes(len)) {
     res = (Math.abs(Number(value)) / 1.0e3).toFixed(2)
     res = (Math.round(res * 100) / 100) + "K"
-  } else if (len === 6 || len === 7) {
-    res = (Math.abs(Number(value)) / 1.0e5).toFixed(2)
-    res = (Math.round(res * 100) / 100) + "L"
   } else {
-    res = (Math.abs(Number(value)) / 1.0e7).toFixed(2)
-    res = (Math.round(res * 100) / 100) + "Cr"
+    res = (Math.abs(Number(value)) / 1.0e6).toFixed(2)
+    res = (Math.round(res * 100) / 100) + "M"
   }
-  if (res === "100K" || res === "100.00K") {
-    res = "1L"
-  } else if (res === "100L" || res === "100.00L") {
-    res = "1Cr"
+  if (res === "100.00K") {
+    res = "100K"
+  } else if (res === "1000K" || res === "1000.00K" || res === "1.00M") {
+    res = "1M"
   }
   return res
 }
@@ -56,6 +81,35 @@ export const fixedToDecimal = (number, decimalPlaces, isToDecimal) => {
   number = Number(number)
   return isToDecimal ? (Math.floor(number) === number ? number.toFixed(0) : number.toFixed(decimalPlaces)) : number.toFixed(decimalPlaces)
 }
+
+// NOTE: [AVNEET] -> Temporarily wrote new logic for converting numbers, if verified, remove below
+
+// export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = false, forceRound = false) => {
+//   try {
+//     let negativeFlag = false
+//     if (value < 0) {
+//       negativeFlag = true
+//       value = value * -1
+//     }
+//     if (forceRound) value = Math.floor(value)
+//     let finalValue = value
+//     if (isNumber(value)) {
+//       if (value % 1 === 0) value = Math.round(value)
+//       const roundedValue = Math.floor(value)
+//       const digitCount = roundedValue.toString().length
+//       if (digitCount <= 2) finalValue = (value % 1 === 0) ? value : Number(value).toFixed(2)
+//       else if (digitCount === 3) finalValue = roundedValue
+//       // else if (digitCount === 4) finalValue = forceKLC ? addKLCToNumber(roundedValue) : addCommasToNumber(roundedValue)
+//       else finalValue = forceComma ? addCommasToNumber(roundedValue) : addKLCToNumber(roundedValue)
+//     }
+//     if (negativeFlag) return "-" + finalValue
+//     return finalValue
+//   } catch (e) {
+//     console.error('Exception in converting number to a readable format.', e)
+//     console.error('Tried Number: ', value)
+//     return value
+//   }
+// }
 
 export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = false, forceRound = false) => {
   try {
@@ -72,8 +126,8 @@ export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = f
       const digitCount = roundedValue.toString().length
       if (digitCount <= 2) finalValue = (value % 1 === 0) ? value : Number(value).toFixed(2)
       else if (digitCount === 3) finalValue = roundedValue
-      // else if (digitCount === 4) finalValue = forceKLC ? addKLCToNumber(roundedValue) : addCommasToNumber(roundedValue)
-      else finalValue = forceComma ? addCommasToNumber(roundedValue) : addKLCToNumber(roundedValue)
+      else if ([4, 5, 6].includes(digitCount)) finalValue = forceComma ? addCommasToNumber(roundedValue) : addKLCToNumber(roundedValue)
+      else finalValue = addKLCToNumber(roundedValue)
     }
     if (negativeFlag) return "-" + finalValue
     return finalValue

@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AmountText: {
-    width: 70 * Device.tableScale,
+    width: 74 * Device.tableScale,
     marginTop: -16 * Device.tableScale,
     color: colors.palette.yellowE3,
     fontFamily: fonts.medium,
