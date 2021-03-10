@@ -84,18 +84,16 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   const store = useStores()
   const tooltipRef = useRef(null)
   const { tab } = props.route?.params || { tab: 'TAB1' }
-  const { isLoading, isFailed, filteredList, plsList, nlpList, satelliteList } = store.HomeTourneysList
+  const { isLoading, isFailed, filteredList, plsList, nlpList, satelliteList, showTourneyLoader, setShowTourneyLoader } = store.HomeTourneysList
 
   const [isRefreshing, setRefreshing] = useState(false)
-  const [isDataFetched, setDataFetched] = useState(false)
-
   const unsubscribeVibration = useRef(null)
 
   const self = useRef({
     isLoading,
     isRefreshing,
     unsubscribe: null,
-    unsubscribeVibration: null
+    unsubscribeVibration: null,
   }).current
 
   self.isLoading = isLoading
@@ -120,20 +118,19 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
     if (store.isLobbyConnected) {
       InteractionManager.runAfterInteractions(async () => {
         self.unsubscribe = await store.HomeTourneysList.subscribe(LobbyType.tourney)
-        setDataFetched(true)
+        setShowTourneyLoader(false)
         self.unsubscribeVibration = props.navigation.addListener('tabPress', e => {
           Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
         })
       })
     }
     return () => {
-      setDataFetched(false)
       self.unsubscribe && self.unsubscribe()
     }
   }, [store.isLobbyConnected]))
 
   useEffect(() => {
-    (async () => { if (isDataFetched && store.isLobbyConnected) { await getTourneyList() } })()
+    (async () => { if (!showTourneyLoader && store.isLobbyConnected) { await getTourneyList() } })()
   }, [store.isLobbyConnected])
 
   useEffect(() => {
@@ -226,7 +223,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
                       tourneyList={tab.list.slice()}
                       onRefresh={getTourneyList}
                       isRefreshing={isRefreshing}
-                      isPlaceholderVisible={!isDataFetched || isLoading}
+                      isPlaceholderVisible={showTourneyLoader || isLoading}
                     />}
                 </>
               )}
