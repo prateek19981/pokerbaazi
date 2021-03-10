@@ -9,9 +9,19 @@ import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
 import { config } from '@config'
 
+enum DELAY_TIME {
+  'flop' = DURATION_BLOCKS.OPEN_CARDS_FLOP_OPEN_1 + DURATION_BLOCKS.OPEN_CARDS_FLOP_MOVE_1,
+  'turn' = DURATION_BLOCKS.OPEN_CARDS_TURN_OPEN_1 + DURATION_BLOCKS.OPEN_CARDS_TURN_MOVE_1,
+  'river' = DURATION_BLOCKS.OPEN_CARDS_RIVER_OPEN_1 + DURATION_BLOCKS.OPEN_CARDS_RIVER_MOVE_1,
+  'flopRit' = DURATION_BLOCKS.OPEN_CARDS_FLOP_OPEN_2,
+  'turnRit' = DURATION_BLOCKS.OPEN_CARDS_TURN_OPEN_2,
+  'riverRit' = DURATION_BLOCKS.OPEN_CARDS_RIVER_OPEN_2
+}
+
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals) => {
 
   const timerRef = useRef(null) // Maybe use NodeJS.Timeout as it's type, confirm if it is okay for desktop version
+  const handStrengthRef = useRef(null)
   const store = useStores()
 
   const gameState = useGameState(table?.roomId)
@@ -368,7 +378,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-hand-strength-show') {
-      blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
+      const timeout = DELAY_TIME[params.flopState] || 0
+      handStrengthRef.current = setTimeout(() => {
+        blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
+      }, timeout)
     }
 
     else if (event === 'table-player-hand-strength-hide') {
@@ -576,6 +589,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
   const stopEvents = useRef(() => {
     clearTimeout(timerRef.current)
+    clearTimeout(handStrengthRef.current)
   }).current
 
   return {

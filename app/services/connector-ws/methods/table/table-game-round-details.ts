@@ -50,40 +50,6 @@ function getFormattedCards(this: TableConnector, cards: any) {
   return result
 }
 
-function getHandStrengthInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-
-  const result: any = { }
-
-  if (this.parseBool(source.handStrength)) {
-    result.handStrength = this.parseString(source.handStrength)
-  }
-
-  result.timestamp = source.timestamp
-
-  return result
-}
-
-// function getOpenCardsInfo(this: TableConnector, response: any) {
-//   const source = response.classObj
-//   const result = { openCards: [], isRITRound: false, roundName: null, timestamp: 0 }
-//
-//   const isRITRound = this.parseBool(source.runItTwice)
-//   const roundName = this.parseString(source.roundName)
-//
-//   if (isRITRound) {
-//     result.openCards = getFormattedCards.call(this, this.parseString(source.dealerCardsRit || ''))
-//   } else {
-//     result.openCards = getFormattedCards.call(this, this.parseString(source.dealerCards || ''))
-//   }
-//
-//   result.isRITRound = isRITRound
-//   result.roundName = roundName
-//   result.timestamp = source.timestamp
-//
-//   return result
-// }
-
 function getOpenCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { openCards: { }, timestamp: 0 }
@@ -100,10 +66,44 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getHandStrengthInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+
+  const result: any = { }
+
+  if (this.parseBool(source.handStrength)) {
+    const { openCards } = getOpenCardsInfo.call(this, response)
+
+    let flopState = 'flop'
+
+    if (openCards.length === 3) {
+      flopState = 'flop'
+    } else if (openCards.length === 4) {
+      flopState = 'turn'
+    } else if (openCards.length === 5) {
+      flopState = 'river'
+    } else if (openCards.length === 8) {
+      flopState = 'flopRit'
+    } else if (openCards.length === 9) {
+      flopState = 'turnRit'
+    } else if (openCards.length === 10) {
+      flopState = 'riverRit'
+    }
+
+    result.handStrength = this.parseString(source.handStrength)
+    result.flopState = flopState
+  }
+
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 function processRoundDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
   const playerBadge: any = { }
+  const hideHandStrength: any = { }
 
   const handStrengthInfo = getHandStrengthInfo.call(this, response)
   const openCardsInfo = getOpenCardsInfo.call(this, response)
@@ -115,6 +115,8 @@ function processRoundDetails(this: TableConnector, response: any) {
   gameState.handStrength = handStrengthInfo.handStrength
   gameState.currentBetAmount = 0
   gameState.timestamp = null
+
+  hideHandStrength.timestamp = null
 
   playerBadge.isNextRound = true
   playerBadge.timestamp = response.classObj.timestamp
@@ -128,6 +130,8 @@ function processRoundDetails(this: TableConnector, response: any) {
 
   if (showHandStrength) {
     this.fireAnimationEvent('table-player-hand-strength-show', handStrengthInfo)
+  } else {
+    this.fireAnimationEvent('table-player-hand-strength-hide', hideHandStrength)
   }
 
 }
