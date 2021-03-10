@@ -85,17 +85,24 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleJoinTable = useCallback(async () => {
-    store.PokerTables.setJoinSimilarInProgress(true)
-    const table = await store.PokerTables.joinTable()
-    if (!table) {
-      Alert.alert('Information', 'No similar table found!', [{
-        onPress: () => store.PokerTables.setJoinSimilarInProgress(false)
-      }])
+    const gameState = useGameState(store.PokerTables.activeTable?.roomId)
+    if (gameState.state?.isTourney) {
+      navigation.navigate('HomeTourney')
+    } else if (gameState.state?.isPrivateTable) {
+      navigation.navigate('HomePrivateGames')
     } else {
-      await blockerRef.current.show(200, 'Joining a table...')
-      store.PokerTables.setJoinSimilarInProgress(false)
-      store.PokerTables.setActiveTable(table)
-      navigation.navigate(table.id, { disableAnimation: true })
+      store.PokerTables.setJoinSimilarInProgress(true)
+      const table = await store.PokerTables.joinTable()
+      if (!table) {
+        Alert.alert('Information', 'No similar table found!', [{
+          onPress: () => store.PokerTables.setJoinSimilarInProgress(false)
+        }])
+      } else {
+        await blockerRef.current.show(200, 'Joining a table...')
+        store.PokerTables.setJoinSimilarInProgress(false)
+        store.PokerTables.setActiveTable(table)
+        navigation.navigate(table.id, { disableAnimation: true })
+      }
     }
   }, [])
 
@@ -190,7 +197,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         } else if (store.PokerTables.isReconnecting) {
           blockerRef.current.show(200, 'Reconnecting...')
         } else if (!store.PokerTables.isJoinSimilarInProgress) {
-          blockerRef.current.show(0, 'Initializing...')
+          blockerRef.current.show(0, '')
         }
 
       } else if (store.PokerTables.blocksReady) {
