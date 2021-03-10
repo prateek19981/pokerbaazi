@@ -82,11 +82,12 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   const rootStore = useStores()
 
   useToaster(SCREEN_ID, rootStore.ForgotPasswordStore)
-  const { ForgotPasswordStore: { resetPassword } } = rootStore
+  const { ForgotPasswordStore: { sendOtp, resetPassword } } = rootStore
   const { userId } = props.route.params
   const navigation = useNavigation()
   const [timerValue, setTimerValue] = useState(25)
   const [otp, setOtp] = useState('')
+  const [isLoading, setIsLoading] = useState<boolean>(false)
 
   useEffect(() => {
     let timerInterval
@@ -130,6 +131,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   }, [formState.inputValues.newPassword])
 
   const onSubmit = async () => {
+    setIsLoading(true)
     Keyboard.dismiss()
     let errors = validate(passwordConstraints, {
       newPassword: formState.inputValues.newPassword,
@@ -169,6 +171,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
     }
     console.log('Form is validated', payload)
     const completed = await resetPassword(SCREEN_ID, payload)
+    setIsLoading(false)
     if (completed) navigation.navigate('GuestResetPasswordSuccess')
   }
 
@@ -179,8 +182,11 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
     }
   }
 
-  const onResendOtpPress = () => {
+  const onResendOtpPress = async () => {
+    setIsLoading(true)
     setTimerValue(25)
+    const otpSent = await sendOtp(SCREEN_ID, { "uuid": userId })
+    setIsLoading(false)
   }
 
   const onOtpChange = (otp) => {
@@ -297,7 +303,8 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                 title='RESET PASSWORD'
                 type='solid'
                 raised={true}
-                disabled={isFormValid()}
+                disabled={isFormValid() || isLoading}
+                loading={isLoading}
                 buttonStyle={[styles.ChangeButton]}
                 titleStyle={styles.ChangeButtonText}
                 onPress={onSubmit}
