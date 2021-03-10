@@ -247,6 +247,17 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.playerBadge.current && blocks.playerBadge.current.balance(userChips)
     }
 
+    else if (event === 'table-player-badge-update-balance') {
+
+      const userChips = params.betChipsInfo.map(betChipUser => {
+        const userCurrentBalance = gameState.state?.userSeats.find(user => user.seatId === betChipUser.seatId)?.stake || 0
+        const balance = store.PokerTables.getFormattedBalance(betChipUser.balance + userCurrentBalance, gameState.state?.gameBigBlind)
+        return { ...betChipUser, balance }
+      })
+
+      blocks.playerBadge.current && blocks.playerBadge.current.balance(userChips)
+    }
+
     else if (event === 'table-player-badge-hide') {
       blocks.playerBadge.current && blocks.playerBadge.current.hide(time, params.seatId)
     }
