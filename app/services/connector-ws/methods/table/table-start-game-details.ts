@@ -150,6 +150,9 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         username: this.parseString(user.userName),
         stake: this.parseFloat(user.tempBetBalance),
         level: this.parseString(user.tierLevelName),
+        city: this.parseString(user.city),
+        stateName: this.parseString(user.state),
+        device: this.parseString(user.deviceType),
         state,
         cards
       })
@@ -367,7 +370,6 @@ function processStartGame(this: TableConnector, response: any) {
   extraTime.timestamp = response.classObj.timestamp
 
   bountyHide.timestamp = response.classObj.timestamp
-
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
   this.fireDataEvent('table-start-game', gameState)

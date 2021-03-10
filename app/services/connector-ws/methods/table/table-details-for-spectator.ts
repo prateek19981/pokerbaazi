@@ -86,6 +86,9 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         username: this.parseString(user.userName),
         stake: this.parseFloat(user.tempBetBalance),
         level: this.parseString(user.tierLevelName),
+        city: this.parseString(user.city),
+        stateName: this.parseString(user.state),
+        device: this.parseString(user.deviceType),
         seatId,
         state,
         cards

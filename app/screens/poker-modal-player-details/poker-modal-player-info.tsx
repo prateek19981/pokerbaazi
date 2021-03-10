@@ -117,21 +117,18 @@ export const PlayerInfo = memo(
     }).current
 
     const setUserCity = useRef(setUserCity => {
-      if (setUserCity) {
-        userCityRef.current.setNativeProps({ text: `${setUserCity}, ` })
-      }
+      const city = setUserCity && setUserCity !== 'none' ? `${setUserCity}, ` : ''
+      userCityRef.current.setNativeProps({ text: city })
     }).current
 
     const setUserState = useRef(setUserState => {
-      if (setUserState) {
-        userStateRef.current.setNativeProps({ text: setUserState })
-      }
+      const state = setUserState && setUserState !== 'none' ? `${setUserState}` : ''
+      userStateRef.current.setNativeProps({ text: state })
     }).current
 
     const setUserDevice = useRef(setUserDevice => {
-      if (setUserDevice) {
-        userDeviceRef.current.setNativeProps({ text: `Device: ${setUserDevice}` })
-      }
+      const device = setUserDevice ? `Device: ${setUserDevice}` : ''
+      userDeviceRef.current.setNativeProps({ text: device })
     }).current
 
     const setIsOpponent = useRef(isOpponent => {

@@ -24,6 +24,9 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
     userId: this.parseInt(source.userId),
     avatarId: this.parseInt(source.avatarNumber),
     level: this.parseString(source.tierLevelName),
+    city: this.parseString(source.city),
+    stateName: this.parseString(source.state),
+    device: this.parseString(source.deviceType),
     cards: [],
   }
 

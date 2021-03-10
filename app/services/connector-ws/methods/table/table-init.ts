@@ -65,12 +65,32 @@ function getFormattedCards(this: TableConnector, cards: any) {
   return result
 }
 
+function getOpenCardsInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const cards = []
+
+  if (source.timerResponse) {
+    const ritCards = getFormattedCards.call(this, this.parseString(source.timerResponse.dealerCardsRit))
+    const nonRitCards = getFormattedCards.call(this, this.parseString(source.timerResponse.dealerCards))
+    cards.push(...ritCards, ...nonRitCards)
+  }
+
+  return cards
+}
+
+function getFlopStateInfo(this: TableConnector, response: any) {
+  const openCards = getOpenCardsInfo.call(this, response)
+  return openCards.length > 0 ? 'postFlop' : 'preFlop'
+}
+
 function getUserSeatInfo(this: TableConnector, response: any) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
   const result = { seats: [], timestamp: 0 }
+
+  const flopState = getFlopStateInfo.call(this, response)
 
   if (source.spectators && source.spectators.details) {
     const userInfo: any[] = Object.values(source.spectators.details)
@@ -85,7 +105,8 @@ function getUserSeatInfo(this: TableConnector, response: any) {
       }
 
       const cards = getFormattedCards.call(this, userCards)
-      const state = getUserCaption.call(this, user)
+      const userState = getUserCaption.call(this, user)
+      const state = flopState === 'postFlop' && ['sb', 'bb'].includes(userState) ? 'none' : userState
 
       result.seats.push({
         seatId,
@@ -124,19 +145,6 @@ function getUserNotesInfo(this: TableConnector, response: any) {
   }
 
   return result
-}
-
-function getOpenCardsInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-  const cards = []
-
-  if (source.timerResponse) {
-    const ritCards = getFormattedCards.call(this, this.parseString(source.timerResponse.dealerCardsRit))
-    const nonRitCards = getFormattedCards.call(this, this.parseString(source.timerResponse.dealerCards))
-    cards.push(...ritCards, ...nonRitCards)
-  }
-
-  return cards
 }
 
 function getDealerSeatIdInfo(this: TableConnector, response: any) {
@@ -314,11 +322,6 @@ function getSitOutInfo(this: TableConnector, response: any) {
   }
 
   return { }
-}
-
-function getFlopStateInfo(this: TableConnector, response: any) {
-  const openCards = getOpenCardsInfo.call(this, response)
-  return openCards.length > 0 ? 'postFlop' : 'preFlop'
 }
 
 function getSplitPotsInfo(this: TableConnector, response: any) {
