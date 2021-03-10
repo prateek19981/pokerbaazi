@@ -163,7 +163,7 @@ export const HomeTourneyDetailsModel = types
       joinMyTable: flow(function*(tourneyId: number, gameType: number, userName: string) {
         const tableInfo = yield self.env.tourneyConnector.reJoinTable(tourneyId, gameType, userName)
         if (tableInfo.success) {
-          const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo || {}
+          const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
           if (maxPlayers && maxPlayers <= 8) {
             return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
           } else {

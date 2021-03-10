@@ -119,7 +119,7 @@ const pokerTableMainActions = (self) => ({
     const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
     if (sameTable) return null
     if (tableInfo.success && tableInfo.data) {
-      const table = PokerTableViewModel.create(tableInfo)
+      const table = PokerTableViewModel.create(tableInfo.data)
       self.openTables.push(table)
       return table
     }

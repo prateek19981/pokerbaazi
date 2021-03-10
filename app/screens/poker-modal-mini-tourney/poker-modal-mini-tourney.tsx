@@ -151,23 +151,25 @@ export const PokerModalMiniTourney: Component<PokerModalMiniTourneyProps> = obse
 
   const onTablePress = useCallback(async item => {
 
-    const tableInfo = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType, store.AuthDetails.userNickname)
-    if (tableInfo && tableInfo.maxPlayers <= 8) {
-      if (store.PokerTables.canJoinTables) {
-        miniTourneyRef.current.hide()
-        navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+    const { success, data: tableInfo } = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType, store.AuthDetails.userNickname)
+    if (success) {
+      if (tableInfo && tableInfo.maxPlayers <= 8) {
+        if (store.PokerTables.canJoinTables) {
+          miniTourneyRef.current.hide()
+          navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+        } else {
+          Alert.alert(
+            'Maximum Tables Opened',
+            'You are only allowed to open 3 tables at a time',
+            [
+              // { text: 'Go to my tables', onPress: () => { navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] }) } },
+              { text: 'OK', onPress: () => { } },
+            ],
+          )
+        }
       } else {
-        Alert.alert(
-          'Maximum Tables Opened',
-          'You are only allowed to open 3 tables at a time',
-          [
-            // { text: 'Go to my tables', onPress: () => { navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] }) } },
-            { text: 'OK', onPress: () => { } }
-          ]
-        )
+        console.warn('Current app does not support 9-player tables!')
       }
-    } else {
-      console.warn('Current app does not support 9-player tables!')
     }
 
   }, [])

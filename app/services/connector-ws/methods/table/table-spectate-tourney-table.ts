@@ -2,8 +2,8 @@ import { TableConnector } from '@services'
 
 function processSpectateTable(this: TableConnector, response: any) {
   const source = response.classObj
-
-  const result = {
+  const result = { success: true, data: {} }
+  result.data = {
     id: this.getId('table', this.parseString(source.id)),
     roomId: this.parseInt(source.id),
     serverId: this.parseInt(source.serverId),
