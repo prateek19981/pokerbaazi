@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { CustomImage, CustomImageRef, IconAvatar, SwipeModal } from '@components'
-import { useNavigation } from '@react-navigation/native'
+import { TabActions, useNavigation } from '@react-navigation/native'
 import { styles } from './poker-modal-menu.styles'
 import { images } from '@utils'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
@@ -170,6 +170,13 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       goBack()
       // navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
     }
+  }
+
+  const jumpToCashier = TabActions.jumpTo('Cashier')
+  const cashierHandler = async () => {
+    store.PokerTables.setShowPokerMenu(false)
+    navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
+    navigation.dispatch(jumpToCashier)
   }
 
   useEffect(() => {
@@ -390,6 +397,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         </TouchableOpacity>
 
       </ScrollView>
+      <Divider style={styles.Divider} />
+      <TouchableOpacity onPress={cashierHandler} style={styles.CashierButton} activeOpacity={0.6}>
+        <Icon name={'table-cashier'} color={colors.palette.green8B} size={24} />
+        <Text style={styles.CashierText}>Cashier</Text>
+        <View style={styles.ProfileArrow}>
+          <Icon name={'lobby-drawer-arrow'} color={colors.palette.green8B} size={16} />
+        </View>
+      </TouchableOpacity>
     </View>
   )
 })
