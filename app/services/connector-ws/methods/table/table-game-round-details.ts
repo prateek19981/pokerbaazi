@@ -125,7 +125,7 @@ function processRoundDetails(this: TableConnector, response: any) {
   this.fireDataEvent('table-reveal-cards', gameState)
 
   // Animation events
-  this.fireAnimationEvent('table-player-badge-clean', playerBadge)
+  this.fireAnimationEvent('table-player-clean', playerBadge)
   this.fireAnimationEvent('table-open-cards-open', openCardsInfo)
 
   if (showHandStrength) {

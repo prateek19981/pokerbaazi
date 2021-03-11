@@ -14,7 +14,6 @@ export interface EmojiProps {
   point: { x: Animated.Value; y: Animated.Value } | any
   seatId: number
   onPressEmoji: (seatId: number) => void
-  userSeated: Animated.Value
 }
 
 export interface EmojiRef {

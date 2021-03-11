@@ -57,9 +57,11 @@ function processUserSitAction(this: TableConnector, response: any) {
 
   }
 
+  // Data event
+  this.fireDataEvent('table-user-sit-out', userState)
+
   // Animation events
-  this.fireAnimationEvent('table-player-image-status', userState)
-  this.fireAnimationEvent('table-player-badge-status', userState)
+  this.fireAnimationEvent('table-player-status', userState)
 
 }
 

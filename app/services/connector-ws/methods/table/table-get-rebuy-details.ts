@@ -39,7 +39,7 @@ function processAutoRebuy(this: TableConnector, response: any) {
     userBadgeDetails.status = 'waitingForRebuy'
     userBadgeDetails.timestamp = source.timestamp
 
-    this.fireAnimationEvent('table-player-badge-status', userBadgeDetails)
+    this.fireAnimationEvent('table-player-status', userBadgeDetails)
   })
 
   if (this.parseBool(reBuyDetails) && this.parseBool(reBuyDetails?.buttonShow)) {

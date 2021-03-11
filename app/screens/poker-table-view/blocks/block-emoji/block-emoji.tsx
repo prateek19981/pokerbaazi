@@ -75,7 +75,6 @@ const Emoji = memo(
     }).current
 
     const _onPressEmoji = () => {
-      // hideEmoji()
       onPressEmoji(seatId)
     }
 
@@ -97,7 +96,6 @@ const Emoji = memo(
           source={emojiSource.lottieSource}
           stubImage={emojiSource.stubImage}
           style={[styles.LottieView, emojiSource.selfEmoji && styles.LottieSelfView]}
-          // onAnimationFinish={hideEmoji}
         />
 
       </AnimatedTouchable>

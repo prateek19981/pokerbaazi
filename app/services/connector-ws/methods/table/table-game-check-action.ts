@@ -23,8 +23,7 @@ function processUserCheckAction(this: TableConnector, response: any) {
   stopSpinner.timestamp = response.classObj.timestamp
 
   // Animation events
-  this.fireAnimationEvent('table-player-image-status', userStatus)
-  this.fireAnimationEvent('table-player-badge-status', userStatus)
+  this.fireAnimationEvent('table-player-status', userStatus)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
 }
 

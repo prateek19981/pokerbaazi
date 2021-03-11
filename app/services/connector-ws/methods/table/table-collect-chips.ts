@@ -54,7 +54,7 @@ function processCollectChips(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
 
   if (usersBalance.betChipsInfo.length) {
-    this.fireAnimationEvent('table-player-badge-update-balance', usersBalance)
+    this.fireAnimationEvent('table-player-update-balance', usersBalance)
   }
 }
 

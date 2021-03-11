@@ -40,7 +40,7 @@ function processAddOnChips(this: TableConnector, response: any) {
       timestamp: source.timestamp
     }
 
-    this.fireAnimationEvent('table-player-badge-balance', balanceDetails)
+    this.fireAnimationEvent('table-player-balance', balanceDetails)
   }
 
 }

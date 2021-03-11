@@ -292,14 +292,14 @@ function processWinnerDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-spinner-timing-hide', collectChips)
   this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
   this.fireAnimationEvent('table-deal-cards-open-cards', winnerInfo)
-  this.fireAnimationEvent('table-player-badge-balance', winnerInfo)
+  this.fireAnimationEvent('table-player-balance', winnerInfo)
   this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
   this.fireAnimationEvent('table-winner-show', winnerInfo)
   this.fireAnimationEvent('table-open-cards-highlight', winnerInfo)
   this.fireAnimationEvent('table-deal-cards-highlight', winnerInfo)
 
   muckInfo.forEach(muckData => {
-    this.fireAnimationEvent('table-player-badge-status', muckData)
+    this.fireAnimationEvent('table-player-status', muckData)
   })
 
   if (winnerHand.winningHand) {
