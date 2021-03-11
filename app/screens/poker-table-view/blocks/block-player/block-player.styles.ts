@@ -8,8 +8,8 @@ const seatAvatarRadius = AVATAR_BASE_RADIUS * Device.tableScale
 export const scaleAvatar = 50 * Device.tableScale / seatAvatarRadius
 const containerHeight = 32 * Device.tableScale
 const containerWidth = 64 * Device.tableScale
-const seatImageHeight = 35 * Device.tableScale
-const seatImageWidth = 35 * Device.tableScale
+const seatImageHeight = 26 * Device.tableScale
+const seatImageWidth = 26 * Device.tableScale
 
 export const styles = StyleSheet.create({
   Container: {
