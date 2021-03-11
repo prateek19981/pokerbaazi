@@ -114,7 +114,22 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.greyFC,
-    marginTop: 12,
   } as TextStyle,
+
+  AppVersionContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignContent: 'center',
+    justifyContent: 'center',
+    marginTop: 12,
+  } as ViewStyle,
+
+  AppVersionLogo: {
+    width: 30,
+    height: 30,
+    marginLeft: 8,
+    justifyContent: 'center',
+    resizeMode: 'contain',
+  } as ImageStyle,
 
 })

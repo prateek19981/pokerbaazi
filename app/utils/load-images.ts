@@ -503,6 +503,9 @@ export const images = {
   'image_seat_plus': getSource(require('../screens/poker-table-view/blocks/block-player/assets/seat-plus.png')),
   'image_seat_empty': getSource(require('../screens/poker-table-view/blocks/block-player/assets/seat-empty.png')),
   'image_seat_reserved': getSource(require('../screens/poker-table-view/blocks/block-player/assets/seat-reserved.png')),
+  'image_hermes_logo': getSource(require('../screens/lobby-drawer/assets/hermes-logo.png')),
+  'image_ios_logo': getSource(require('../screens/lobby-drawer/assets/ios-logo.png')),
+  'image_android_logo': getSource(require('../screens/lobby-drawer/assets/android-logo.png')),
 }
 
 export const initImages = () => {
