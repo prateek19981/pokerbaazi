@@ -94,9 +94,22 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       store.PokerTables.setJoinSimilarInProgress(true)
       const table = await store.PokerTables.joinTable()
       if (!table) {
-        Alert.alert('Information', 'No similar table found!', [{
-          onPress: () => store.PokerTables.setJoinSimilarInProgress(false)
-        }])
+        store.PokerTables.setJoinSimilarInProgress(false)
+        Alert.alert(
+          'Information',
+          'No similar table found!',
+          [
+            {
+              text: "Cancel",
+              style: "cancel"
+            },
+            {
+              text: "Lobby",
+              style: "default",
+              onPress: () => navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
+            }
+          ]
+        )
       } else {
         await blockerRef.current.show(200, 'Joining a table...')
         store.PokerTables.setJoinSimilarInProgress(false)
