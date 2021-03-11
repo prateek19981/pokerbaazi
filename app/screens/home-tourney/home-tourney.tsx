@@ -56,7 +56,7 @@ const dropDownData = [
     navigationParams: { uri: '' },
   },
   {
-    title: 'Registered Tourneys',
+    title: 'Registered Tournaments',
     IconName: 'registered-tourneys',
     navigateTo: 'HomeTourneyRegistered',
     navigationParams: { lobbyType: LobbyType.tourney, uri: '' },

@@ -13,7 +13,7 @@ export interface TourneysListProps {
   isPlaceholderVisible: boolean
 }
 
-const titles = ['Late reg available', 'Starting in next 2 hours', 'Starting later', 'Started/Finished']
+const titles = ['Late registration available', 'Starting in next 2 hours', 'Starting later', 'Started/Finished']
 
 const TourneyListComponent: Component<TourneysListProps> = props => {
   const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible } = props

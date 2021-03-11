@@ -125,7 +125,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                 <View style={styles.LeaderboardValuesContainer}>
                   <TournamentCashedAmount height={30} width={30} />
                   <Text style={styles.LeaderboardValues}>{convertNumberToCommasKLC(userData.tournamentsCashed, true, false)}</Text>
-                  <Text style={styles.LeaderboardDescription}>No. of tourneys cashed</Text>
+                  <Text style={styles.LeaderboardDescription}>No. of tournaments cashed</Text>
                 </View>
               </View>
               <View style={styles.CareerOuterViewTwo}>

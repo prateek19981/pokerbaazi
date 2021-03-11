@@ -130,7 +130,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
           onPress={() => { navigation.navigate('BrowserView', { uri: URL.JOBS, title: 'Jobs' }) }}>
           <View style={styles.LabelContainer}>
             <Icon name={'more-jobs'} size={20} />
-            <Text style={styles.Label}>Jobs</Text>
+            <Text style={styles.Label}>Careers</Text>
           </View>
           <Icon name={'more-arrow'} size={10} />
         </TouchableOpacity>

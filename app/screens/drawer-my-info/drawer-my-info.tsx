@@ -212,7 +212,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
           </Text>
           <TouchableOpacity style={styles.Link}
             onPress={() => { navigation.navigate('BrowserView', { uri: URL.NEED_HELP, title: 'Helpdesk' }) }}>
-            <Text style={styles.ContactText}>click here to chat with a support representative</Text>
+            <Text style={styles.ContactText}>Note: Click here to chat with a customer care representative</Text>
           </TouchableOpacity>
         </ScrollView>}
     </SafeAreaView>

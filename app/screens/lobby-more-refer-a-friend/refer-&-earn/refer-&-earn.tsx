@@ -147,7 +147,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                 }}>{isCopy ? 'COPIED' : 'COPY'}</Text>
               </TouchableOpacity>
 
-              <Text style={styles.ShareInfo}>Share <Text style={[styles.ShareInfo, { fontFamily: fonts.bold },
+              <Text style={styles.ShareInfo}>Share This <Text style={[styles.ShareInfo, { fontFamily: fonts.bold },
               ]}>Referral
                   Code </Text>
                   With Your

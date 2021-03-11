@@ -49,7 +49,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
     : '-'
 
   const formatPrizeAmount = convertNumberToCommasKLC(prizeAmount, true, false, true)
-  const lateRegValue = lateRegAvailable ? `Late reg ends in ${lateRegEndTime}m` : 'Late Reg closed'
+  const lateRegValue = lateRegAvailable ? `Late registration ends in ${lateRegEndTime}m` : 'Late registration closed'
 
   const formattedLargestStake = largestStake
     ? convertNumberToCommasKLC(largestStake, true, false, true)

@@ -167,7 +167,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
         <View style={styles.TimeBottomContainer}>
           <View style={styles.TimeCircleRed} />
           <Text style={styles.TimeTitle}>
-            {lateRegAvailable ? `Late reg ends in ${lateRegEndTime} min` : 'Late reg closed'}
+            {lateRegAvailable ? `Late registration ends in ${lateRegEndTime} min` : 'Late registration closed'}
           </Text>
         </View>
       </View>
