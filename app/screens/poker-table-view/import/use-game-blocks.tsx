@@ -8,8 +8,6 @@ import {
   BlockEmoji,
   BlockMoveChips,
   BlockOpenCards,
-  BlockPlayerBadge,
-  BlockPlayerImage,
   BlockTiming,
   BlockWinner,
   BlockHandStrength,
@@ -20,39 +18,48 @@ import { config } from '@config'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
+import { BlockPlayer } from '../blocks/block-player/block-player'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 export interface BlocksCommonValues{
-  isTourney: Animated.Value
-  opacity: Animated.Value
-  currentUserSeated: Animated.Value
-  seatsTaken: Animated.Value[]
+  values: {
+  isTourney: boolean
+  currentUserSeated: boolean
+  seatsTaken: any[]
+  },
+  animatedValues: {
+    isTourney: Animated.Value
+    opacity: Animated.Value
+    currentUserSeated: Animated.Value
+    seatsTaken: Animated.Value[]
+  }
 }
 
 export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints) => {
 
   const store = useStores()
 
-  const blocksCommonFlags = useRef({
-    isTourney: false,
-    currentUserSeated: false,
-    seatsTaken: []
-  }).current
-
   const blocksCommonValues = useRef({
-    isTourney: new Animated.Value(0),
-    opacity: new Animated.Value(0),
-    currentUserSeated: new Animated.Value(0),
-    seatsTaken: new Array(8).fill(0).map(_ => new Animated.Value(0))
+    values: {
+      isTourney: false,
+      currentUserSeated: false,
+      seatsTaken: []
+    },
+    animatedValues: {
+      isTourney: new Animated.Value(0),
+      opacity: new Animated.Value(0),
+      currentUserSeated: new Animated.Value(0),
+      seatsTaken: new Array(8).fill(0).map(_ => new Animated.Value(0))
+    }
   }).current
 
   const blocksRef = useRef(null)
   const blockerVisible = useRef(false)
 
   const setCurrentUserSeated = useRef((isSeated: boolean) => {
-    if (isSeated !== blocksCommonFlags.currentUserSeated) {
-      blocksCommonFlags.currentUserSeated = isSeated
-      Animated.timing(blocksCommonValues.currentUserSeated, {
+    if (isSeated !== blocksCommonValues.values.currentUserSeated) {
+      blocksCommonValues.values.currentUserSeated = isSeated
+      Animated.timing(blocksCommonValues.animatedValues.currentUserSeated, {
         toValue: isSeated ? 1 : 0,
         duration: 50,
         useNativeDriver: true,
@@ -60,22 +67,10 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     }
   }).current
 
-  //
-  // const setUserSeated = useRef((time: number, seatId: number, isSeated: boolean) => {
-  //   if (isSeated !== blocksCommonFlags.seatsTaken[seatId]) {
-  //     blocksCommonFlags.seatsTaken[seatId] = isSeated
-  //     Animated.timing(blocksCommonValues.seatsTaken[seatId], {
-  //       toValue: isSeated ? 1 : 0,
-  //       duration: isSeated ? DURATION_BLOCKS.PLAYER_IMAGE_SHOW : DURATION_BLOCKS.PLAYER_IMAGE_SHOW,
-  //       useNativeDriver: true,
-  //     }).start()
-  //   }
-  // }).current
-
   const setTourney = useRef((isTourney: boolean) => {
-    if (isTourney !== blocksCommonFlags.isTourney) {
-      blocksCommonFlags.isTourney = isTourney
-      blocksCommonValues.isTourney.setValue(isTourney ? 1 : 0)
+    if (isTourney !== blocksCommonValues.values.isTourney) {
+      blocksCommonValues.values.isTourney = isTourney
+      blocksCommonValues.animatedValues.isTourney.setValue(isTourney ? 1 : 0)
     }
   }).current
 
@@ -83,8 +78,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     dealCards: useRef(null),
     moveChips: useRef(null),
     openCards: useRef(null),
-    playerImage: useRef(null),
-    playerBadge: useRef(null),
+    player: useRef(null),
     timing: useRef(null),
     winner: useRef(null),
     dealer: useRef(null),
@@ -130,7 +124,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     return new Promise((resolve, reject) => {
       if (!blockerVisible.current) {
         blockerVisible.current = true
-        Animated.timing(blocksCommonValues.opacity, {
+        Animated.timing(blocksCommonValues.animatedValues.opacity, {
           toValue: 1,
           duration: duration,
           useNativeDriver: true,
@@ -146,7 +140,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       table.setBlocksVisible(false)
       if (blockerVisible.current) {
         blockerVisible.current = false
-        Animated.timing(blocksCommonValues.opacity, {
+        Animated.timing(blocksCommonValues.animatedValues.opacity, {
           toValue: 0,
           duration: duration,
           useNativeDriver: true,
@@ -161,19 +155,18 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     return table.pointsReady && (
       <Animated.View
         ref={blocksRef}
-        style={{ position: 'absolute', width: '100%', height: '100%', opacity: blocksCommonValues.opacity }}
+        style={{ position: 'absolute', width: '100%', height: '100%', opacity: blocksCommonValues.animatedValues.opacity }}
         onLayout={onBlocksLayout}
       >
         {config.ENABLED_BLOCKS.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>}
-        {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.playerImage && <BlockPlayerImage ref={blocks.playerImage} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.playerBadge && <BlockPlayerBadge ref={blocks.playerBadge} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />}
+        {config.ENABLED_BLOCKS.player && <BlockPlayer ref={blocks.player} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
+        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} />}
+        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} />}
+        {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
+        {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}
+        {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} />}
         {config.ENABLED_BLOCKS.handStrength && <BlockHandStrength ref={blocks.handStrength} />}
         {config.ENABLED_BLOCKS.winningHand && <BlockWinningHand ref={blocks.winningHand} />}
         {config.ENABLED_BLOCKS.bountyChips && gameState.state.isTourney && <BlockBountyChips ref={blocks.bountyChips} duration={DURATION_BLOCKS} points={points} />}

@@ -16,7 +16,7 @@ function processResetAutoRebuy(this: TableConnector, response: any) {
         playerBadgeDetails.seatId = this.parseInt(userInfo.tableIndex)
         playerBadgeDetails.timestamp = source.timestamp
 
-        this.fireAnimationEvent('table-player-badge-status', playerBadgeDetails)
+        this.fireAnimationEvent('table-player-status', playerBadgeDetails)
       }
     }
   }

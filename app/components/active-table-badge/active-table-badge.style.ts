@@ -1,12 +1,13 @@
 import { colors, fonts } from '@theme'
 import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
+import { Device } from '../../utils/device'
 
 export const styles = StyleSheet.create({
   OpenTable: {
     position: 'absolute',
     flexDirection: 'row',
-    height: 32,
-    borderRadius: 20,
+    height: 32 * Device.tableScale,
+    borderRadius: 20 * Device.tableScale,
     alignSelf: 'center',
     alignItems: 'center',
     backgroundColor: colors.palette.black1F,
@@ -25,4 +26,25 @@ export const styles = StyleSheet.create({
     marginLeft: 16,
     marginRight: 6,
   } as TextStyle,
+
+  UserTurnNotification: {
+    position: 'absolute',
+    width: 16 * Device.tableScale,
+    height: 16 * Device.tableScale,
+    top: -5 * Device.tableScale,
+    right: 0,
+    backgroundColor: colors.palette.redCC0,
+    borderRadius: 8 * Device.tableScale,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  Exclamation: {
+    color: colors.palette.whiteFF,
+    fontSize: 13 * Device.tableScale,
+    fontFamily: fonts.regular,
+    padding: 1,
+    includeFontPadding: false
+  } as TextStyle,
+
 })

@@ -53,9 +53,8 @@ function processUserCallAction(this: TableConnector, response: any) {
   this.fireDataEvent('table-update-pot', totalPot)
 
   // Animation events
-  this.fireAnimationEvent('table-player-image-status', userStatus)
-  this.fireAnimationEvent('table-player-badge-status', userStatus)
-  this.fireAnimationEvent('table-player-badge-balance', betChips)
+  this.fireAnimationEvent('table-player-status', userStatus)
+  this.fireAnimationEvent('table-player-balance', betChips)
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)

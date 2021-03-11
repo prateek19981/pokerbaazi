@@ -38,7 +38,7 @@ function processAutoTopUpDetails(this: TableConnector, response: any) {
       userBalanceDetails.betChipsInfo = [{ balance: this.parseFloat(source.currentTableAmount), seatId: this.parseInt(source.tableIndex) }]
       userBalanceDetails.timestamp = source.timestamp
 
-      this.fireAnimationEvent('table-player-badge-balance', userBalanceDetails)
+      this.fireAnimationEvent('table-player-balance', userBalanceDetails)
     }
 
     this.fireAnimationEvent('table-top-up-show-status', gameState)

@@ -20,8 +20,8 @@ function processWaitBBState(this: TableConnector, response: any) {
   const userState = getUserStateInfo.call(this, response)
 
   // Animation events
-  this.fireAnimationEvent('table-player-image-status', userState)
-  this.fireAnimationEvent('table-player-badge-status', userState)
+  this.fireAnimationEvent('table-player-status', userState)
+  this.fireAnimationEvent('table-player-status', userState)
 }
 
 async function setWaitForBigBlindState(this: TableConnector, status, seatId) {

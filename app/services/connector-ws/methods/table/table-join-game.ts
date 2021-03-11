@@ -71,8 +71,8 @@ function processUserJoinGame(this: TableConnector, response: any) {
 
     // Animation events
     this.fireAnimationEvent('table-shift-seats', shiftSeats)
-    this.fireAnimationEvent('table-player-image-show', joinSeat)
-    this.fireAnimationEvent('table-player-badge-show', joinSeat)
+    // this.fireAnimationEvent('table-player-image-show', joinSeat)
+    this.fireAnimationEvent('table-player-show', joinSeat)
 
     // Show/Hide post blinds
     if (postBlinds.showPostBlindCheckbox && !this.isTourney) {
@@ -92,8 +92,8 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
   this.fireDataEvent('table-join-seat', joinSeat)
 
   // Animation events
-  this.fireAnimationEvent('table-player-image-show', joinSeat)
-  this.fireAnimationEvent('table-player-badge-show', joinSeat)
+  // this.fireAnimationEvent('table-player-image-show', joinSeat)
+  this.fireAnimationEvent('table-player-show', joinSeat)
 }
 
 async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {

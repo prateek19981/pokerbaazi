@@ -175,9 +175,19 @@ export function useGameState (roomId?: number) {
         gameState[roomId].userSeats[userSeatIndex].cards = []
       }
     }
+
     else if (event === 'table-update-tourney-blinds') {
       gameState[roomId].gameSmallBlind = params.smallBlind
       gameState[roomId].gameBigBlind = params.bigBlind
+    }
+
+    else if (event === 'table-user-sit-out') {
+      if (params.status === 'sitOut') {
+        const userIndex = gameState[roomId].userSeats.findIndex(seat => seat.seatId === params.seatId)
+        if (userIndex >= 0) {
+          gameState[roomId].userSeats[userIndex].cards = []
+        }
+      }
     }
 
   }

@@ -136,7 +136,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
       <View ref={mainContainerRef} style={styles.StatsContainer}>
         <View style={styles.GameResultContainer}>
           <View style={styles.HeaderContainer}>
-            {/*<CustomImage style={styles.StatsIcon} source={stats} />*/}
+            {/* <CustomImage style={styles.StatsIcon} source={stats} /> */}
             <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
             <Text style={styles.HeaderText}>Game Results</Text>
           </View>

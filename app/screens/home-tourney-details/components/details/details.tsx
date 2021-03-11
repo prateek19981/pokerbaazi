@@ -20,7 +20,6 @@ import { getDateDiffInMiliseconds, getFormattedDate } from '../../../../utils/da
 import { styles } from './details.styles'
 import { colors, Icon } from '@theme'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
-import { Tooltip } from 'react-native-elements'
 
 const moneyIcon = images['image_money']
 const gobletIcon = images['image_goblet']

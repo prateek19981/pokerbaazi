@@ -33,7 +33,7 @@ function processReBuyAutoResponse (this: TableConnector, response: any) {
 
     userBalanceDetails.timestamp = source.timestamp
 
-    this.fireAnimationEvent('table-player-badge-balance', userBalanceDetails)
+    this.fireAnimationEvent('table-player-balance', userBalanceDetails)
 
   }
 

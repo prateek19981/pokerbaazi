@@ -385,10 +385,10 @@ function processStartGame(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }
 
-  this.fireAnimationEvent('table-player-image-init', userSeats)
-  this.fireAnimationEvent('table-player-badge-init', userSeats)
+  // this.fireAnimationEvent('table-player-image-init', userSeats)
+  this.fireAnimationEvent('table-player-init', userSeats)
   this.fireAnimationEvent('table-dealer-show', dealerState)
-  this.fireAnimationEvent('table-player-badge-balance', betChips)
+  this.fireAnimationEvent('table-player-balance', betChips)
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)

@@ -310,7 +310,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   this.fireDataEvent('table-bet-chips', betChips)
 
   // Animation events
-  if (gameState.userInGame && gameState.userSeated && userCards?.length) {
+  if (gameState.userInGame && userCards?.length) {
     this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
   } else {
     this.fireAnimationEvent('table-player-tab-cards-hide', hideUserCards)
@@ -328,10 +328,10 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   //   this.fireAnimationEvent('table-bounty-hide', bountyHide)
   // }
 
-  this.fireAnimationEvent('table-player-image-init', userSeats)
-  this.fireAnimationEvent('table-player-badge-init', userSeats)
+  // this.fireAnimationEvent('table-player-image-init', userSeats)
+  this.fireAnimationEvent('table-player-init', userSeats)
   this.fireAnimationEvent('table-dealer-show', dealerState)
-  this.fireAnimationEvent('table-player-badge-balance', betChips)
+  this.fireAnimationEvent('table-player-balance', betChips)
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)

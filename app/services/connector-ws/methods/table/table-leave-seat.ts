@@ -26,8 +26,8 @@ function processLeaveSeat(this: TableConnector, response: any) {
   // Animation events
   this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
   this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
-  this.fireAnimationEvent('table-player-image-hide', freeSeat)
-  this.fireAnimationEvent('table-player-badge-hide', freeSeat)
+  // this.fireAnimationEvent('table-player-image-hide', freeSeat)
+  this.fireAnimationEvent('table-player-hide', freeSeat)
   this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
 
   // Hide post blinds
@@ -95,8 +95,8 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
 
   // Animation events
   this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
-  this.fireAnimationEvent('table-player-image-hide', freeSeat)
-  this.fireAnimationEvent('table-player-badge-hide', freeSeat)
+  // this.fireAnimationEvent('table-player-image-hide', freeSeat)
+  this.fireAnimationEvent('table-player-hide', freeSeat)
   this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
 
   if (this.isTourney) {

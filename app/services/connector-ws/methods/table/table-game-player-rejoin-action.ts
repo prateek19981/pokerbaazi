@@ -35,8 +35,7 @@ function processUserBackAction(this: TableConnector, response: any) {
   this.fireDataEvent('table-player-rejoin-state-update', gameState)
 
   // Animation events
-  this.fireAnimationEvent('table-player-image-status', userState)
-  this.fireAnimationEvent('table-player-badge-status', userState)
+  this.fireAnimationEvent('table-player-status', userState)
 
   if (this.parseInt(source.userId) === session.USER_ID) {
 

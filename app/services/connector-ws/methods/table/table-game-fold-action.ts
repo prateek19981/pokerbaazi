@@ -36,8 +36,7 @@ function processUserFoldAction(this: TableConnector, response: any) {
   this.fireDataEvent('table-player-fold-action', userStatus)
 
   // Animation events
-  this.fireAnimationEvent('table-player-image-status', userStatus)
-  this.fireAnimationEvent('table-player-badge-status', userStatus)
+  this.fireAnimationEvent('table-player-status', userStatus)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
   if (userStatus.isFolded) {
     this.fireAnimationEvent('table-deal-cards-dim-cards', foldDetails)

@@ -161,8 +161,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
 
     if (userStatus.status !== 'none') {
-      this.fireAnimationEvent('table-player-image-status', userStatus)
-      this.fireAnimationEvent('table-player-badge-status', userStatus)
+      this.fireAnimationEvent('table-player-status', userStatus)
     }
 
     // Show/Hide advance actions
