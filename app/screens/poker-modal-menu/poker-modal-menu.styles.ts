@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
     paddingTop: Device.insetTop,
     height: '100%',
     backgroundColor: colors.palette.green29,
-    paddingBottom: Device.insetBottom,
+    // paddingBottom: Device.insetBottom,
   } as ViewStyle,
 
   Divider: {
@@ -113,16 +113,18 @@ export const styles = StyleSheet.create({
 
   CashierButton: {
     flexDirection: 'row',
-    marginLeft: 24,
-    marginTop: 16,
     alignItems: 'center',
+    backgroundColor: colors.palette.black1C,
+    paddingTop: 24,
+    paddingLeft: 24,
+    paddingBottom: Device.insetBottom ? Device.insetBottom : 24,
   } as ViewStyle,
 
   CashierText: {
     marginLeft: 17,
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.green8B,
+    color: colors.palette.white,
   } as TextStyle,
 
 })

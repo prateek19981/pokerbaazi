@@ -1,5 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import Device from '../../../../utils/device'
 
 export const styles = StyleSheet.create({
   Arrow: {
@@ -36,8 +37,8 @@ export const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    opacity: 0.6,
-    backgroundColor: colors.palette.black11,
+    // opacity: 0.6,
+    // backgroundColor: colors.palette.black11,
   },
 
   ContentFirstRowContainer: {
@@ -86,6 +87,7 @@ export const styles = StyleSheet.create({
   BlindsUpContainer: { flexDirection: 'row', alignItems: 'center' },
 
   BlindsUpText: { fontSize: 32, lineHeight: 30 },
+  BlindsUpMinuteText: { fontSize: 20, lineHeight: 24 },
 
   NextLevelContainer: { alignItems: 'center', flex: 1 },
 
@@ -105,7 +107,7 @@ export const styles = StyleSheet.create({
   },
 
   Separator: {
-    height: 1,
+    height: 8,
     backgroundColor: colors.palette.blackE6,
   },
 
@@ -149,5 +151,10 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-  }
+  },
+
+  TourneyNameHeader: {
+    backgroundColor: colors.palette.black11,
+    paddingTop: Device.insetTop,
+  } as ViewStyle,
 })

@@ -64,8 +64,8 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
   const tourneyBadge = Preset[tourneyStatus] || Preset[1]
 
   return (
-    <BlurView style={styles.Container} tint={'dark'} intensity={1}>
-      <View style={{ backgroundColor: colors.palette.black11 }}>
+    <BlurView style={styles.Container} tint={'dark'} intensity={70}>
+      <View style={styles.TourneyNameHeader}>
         <Text style={styles.TitleLabel}>{tourneyName}</Text>
       </View>
       <View style={styles.ContentContainer}>
@@ -81,8 +81,10 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
                 <Text style={styles.InnerHeader}>Blinds up in</Text>
                 <View style={styles.BlindsUpContainer}>
                   <Text style={[styles.Contents, styles.BlindsUpText]}>{nextLevelIn || '-'}</Text>
-                  <Text style={[styles.Contents, styles.BlindsUpText]}>m</Text>
-                  <Icon name={'arrow-up'} style={styles.Arrow} size={26} />
+                  <Text style={[styles.Contents, styles.BlindsUpMinuteText]}>{nextLevelIn ? 'm' : ''}</Text>
+                  {(nextLevelIn &&
+                    <Icon name={'arrow-up'} style={styles.Arrow} size={26} />
+                  )}
                 </View>
               </View>
               <View style={styles.NextLevelContainer}>

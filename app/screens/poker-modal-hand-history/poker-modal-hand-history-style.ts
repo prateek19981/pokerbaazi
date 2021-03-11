@@ -31,7 +31,8 @@ export const styles = StyleSheet.create({
 
   HeaderTextContainer: {
     flexDirection: 'row',
-    marginLeft: Device.horizontalScale(71)
+    marginLeft: Device.horizontalScale(71),
+    marginBottom: 16,
   } as ViewStyle,
 
   HeaderText: {
@@ -39,12 +40,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 17,
-    lineHeight: 23
+    lineHeight: 23,
+    marginLeft: 6,
   } as TextStyle,
 
   HeaderContainer: {
-    height: 95,
-    paddingTop: 20,
+    // height: 95,
+    // paddingTop: 20,
     backgroundColor: colors.palette.black1C,
     justifyContent: 'space-between',
     borderBottomWidth: 1

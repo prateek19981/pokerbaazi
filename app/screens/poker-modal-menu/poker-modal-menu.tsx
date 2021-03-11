@@ -399,10 +399,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       </ScrollView>
       <Divider style={styles.Divider} />
       <TouchableOpacity onPress={cashierHandler} style={styles.CashierButton} activeOpacity={0.6}>
-        <Icon name={'table-cashier'} color={colors.palette.green8B} size={24} />
+        <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
         <Text style={styles.CashierText}>Cashier</Text>
         <View style={styles.ProfileArrow}>
-          <Icon name={'lobby-drawer-arrow'} color={colors.palette.green8B} size={16} />
+          <Icon name={'lobby-drawer-arrow'} color={colors.palette.white} size={16} />
         </View>
       </TouchableOpacity>
     </View>
