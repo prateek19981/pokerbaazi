@@ -3,8 +3,10 @@ import { SectionList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './tourney-list.styles'
 import { colors, Icon } from '@theme'
-import { LoadProgress } from '@components'
+import { GenericErrorLottie, LoadProgress } from '@components'
 import { TourneyListItem } from '../../components/tourney-list-item/tourney-list-item'
+import NoItemsLottie from '../generic-error-lottie/assets/no-items-lottie.json'
+import { translate } from '../../i18n'
 
 export interface TourneysListProps {
   tourneyList?: any
@@ -116,9 +118,11 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
 
   const _renderEmptyListComponent = () => {
     return (
-      <View style={styles.EmptyListComponent}>
-        <Text>No tournament matches your filter criteria.</Text>
-      </View>
+      <GenericErrorLottie
+        detail={translate(`emptyStateMessages.noTournamentsAvailable`)}
+        lottieSource={NoItemsLottie}
+        sourceType={2}
+      />
     )
   }
 

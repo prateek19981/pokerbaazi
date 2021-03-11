@@ -13,9 +13,10 @@ import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { ActivityIndicator, Text, View } from 'react-native'
 import { styles } from './poker-modal-stats.styles'
-import { CustomImage, PieChart, SwipeModal } from '@components'
+import { CustomImage, GenericErrorLottie, PieChart, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { FlatList } from "react-native-gesture-handler"
+import { translate } from '../../i18n'
 
 interface PokerModalStatsProps { }
 
@@ -71,6 +72,9 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
 
   const gameStatsModalRef = useRef(null)
   const mainContainerRef = useRef<View>(null)
+
+  const detail = 'No game results available yet'
+  const detailMyStats = 'Your session statistics will be avaialble after your first hand'
 
   useImperativeHandle(ref, () => ({
     show: gameStatsModalRef.current.show,
@@ -149,7 +153,12 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
               renderItem={renderListItem}
               keyExtractor={item => item.username}
               getItemLayout={getItemLayout}
-              ListEmptyComponent={() => <Text style={styles.EmptyGameResultLabel}>No statistics available</Text> }
+              ListEmptyComponent={() =>
+                <GenericErrorLottie
+                  detail={translate(`emptyStateMessages.noGameResultsAvailable`)}
+                  sourceType={2}
+                />
+              }
               ItemSeparatorComponent={() => <View style={styles.FlatListSeparator} /> }
             />
           </View>
@@ -215,9 +224,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
                   </View>
                 </>
               )
-              : <View style={styles.NoDataTextContainer}>
-                <Text style={styles.NoDataText}>No session data available...</Text>
-              </View>
+              : <GenericErrorLottie detail={translate(`emptyStateMessages.noSessionStatsAvailable`)} />
           }
         </View>
       </View>

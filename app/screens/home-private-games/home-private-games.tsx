@@ -2,7 +2,14 @@ import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { View, FlatList, RefreshControl, TouchableOpacity, Text, Alert, InteractionManager } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { CustomImage, IconHeader, InternetError, LoadProgress, ScreenHeader, SwipeModal } from '@components'
+import {
+  CustomImage,
+  GenericErrorLottie,
+  IconHeader,
+  LoadProgress,
+  ScreenHeader,
+  SwipeModal,
+} from '@components'
 import { styles } from './home-private-games.style'
 import { useStores } from '@models'
 import { GameListType, LobbyType } from '../../models/constants'
@@ -14,6 +21,8 @@ import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
 import { images } from '@utils'
 import { ListItem } from './components/list-item/list-item'
 import { translate } from '../../i18n'
+import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
+import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
 
 export interface HomePrivateGamesProps {
   navigation: any
@@ -216,12 +225,14 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
   const getEmptyComponent = () => {
     return (
-      <View style={styles.EmptyView} >
-        <Text style={styles.EmptyText} >
-          You have not created any private table yet. {'\n'}
-          Create one and start inviting your friends.
-        </Text>
-      </View>
+      <GenericErrorLottie
+        title={translate(`emptyStateMessages.noGamesAvailableHeading`)}
+        detail={translate(`emptyStateMessages.noPrivateTablesAvailable`)}
+        actionText={translate(`emptyStateMessages.actionTextCreatePrivateTable`)}
+        lottieSource={NoItemsLottie}
+        sourceType={2}
+        onPress={() => { navigation.navigate('HomePrivateGamesCreateTableModal') }}
+      />
     )
   }
 
@@ -289,7 +300,13 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       {isLoading
         ? <LoadProgress visible={true} />
         : isFailed
-          ? <InternetError onPress={fetchData}/>
+          ? <GenericErrorLottie
+            detail={translate(`emptyStateMessages.noInternetAvailable`)}
+            actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+            lottieSource={InternetErrorListLottie}
+            sourceType={2}
+            onPress={fetchData}
+          />
           : <FlatList
             data={list}
             renderItem={renderListItem}

@@ -4,7 +4,7 @@ import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { Tooltip } from 'react-native-elements'
 import { translate } from '../../i18n/translate'
 import { observer } from 'mobx-react-lite'
-import { IconHeader, InternetError } from '@components'
+import { IconHeader, GenericErrorLottie } from '@components'
 import { GameList } from './components/game-list/game-list'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -17,6 +17,7 @@ import { GameListType } from '../../models/constants'
 import { URL } from '../static-screen-urls'
 import { Device } from '@utils'
 import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
+import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
 
 const buttonActiveOpacity = 0.6
 
@@ -144,7 +145,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       <View style={styles.ListContainer}>
         {
           isFailed
-            ? (<InternetError onPress={fetchData}/>)
+            ? (<GenericErrorLottie
+              detail={translate(`emptyStateMessages.noInternetAvailable`)}
+              actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+              lottieSource={InternetErrorListLottie}
+              sourceType={2}
+              onPress={fetchData}
+            />)
             : (
               <GameList
                 isLoading={isLoading}

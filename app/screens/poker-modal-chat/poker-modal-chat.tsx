@@ -6,7 +6,7 @@ import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { styles } from './poker-modal-chat-style'
 import { PokerModalChatProps } from './poker-modal-chat.props'
 import { FlatList } from "react-native-gesture-handler"
-import { CustomImage, IconAvatar, SwipeModal } from '@components'
+import { CustomImage, GenericErrorLottie, IconAvatar, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { Device, images } from '@utils'
 import { Entypo } from '@expo/vector-icons'
@@ -15,6 +15,8 @@ import {
   PokerTableChatHistoryItemModel,
   PokerTableMiniTourneyModel,
 } from '../poker-table-main/poker-table-main-state.props'
+import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
+import { translate } from '../../i18n'
 
 const checkboxIcon = images['image_checkbox']
 const paperPlane = images['image_paper_plane']
@@ -266,6 +268,14 @@ const PokerModalChatComponent = memo(
               renderItem={renderItem}
               keyExtractor={(item, index) => item.username + index}
               inverted={true}
+              ListEmptyComponent={() =>
+                <GenericErrorLottie
+                  style={styles.InvertedEmptyListComponent}
+                  detail={translate(`emptyStateMessages.noChatHistoryAvailable`)}
+                  lottieSource={NoItemsLottie}
+                  sourceType={2}
+                />
+              }
             />
             <View style={styles.ChatActionContainer} onStartShouldSetResponder={() => true} onResponderGrant={closeSheet}>
               <View style={styles.InputContainer}>

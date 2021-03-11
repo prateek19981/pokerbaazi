@@ -69,6 +69,7 @@ export const styles = StyleSheet.create({
   InputStyle: {
     flex: 1,
     paddingHorizontal: 16,
+    paddingVertical: 10,
     fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.palette.white,
@@ -180,4 +181,9 @@ export const styles = StyleSheet.create({
     width: 20,
     marginRight: 24,
   } as ImageStyle,
+
+  InvertedEmptyListComponent: {
+    transform: [{ scaleY: -1 }],
+    marginTop: 300,
+  } as ViewStyle,
 })

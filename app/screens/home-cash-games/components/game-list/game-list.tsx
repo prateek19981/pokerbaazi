@@ -2,12 +2,14 @@ import React, { memo, useCallback, useState } from 'react'
 import { Text, View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './game-list.styles'
-import { AnimatedList, LoadProgress } from '@components'
+import { AnimatedList, GenericErrorLottie, LoadProgress } from '@components'
 import { GameListItem } from '../game-list-item/game-list-item'
 import { HomeCashGamesItemInterface } from '../game-list-item/game-list-item.props'
 
 import { Device } from '@utils'
 import { CashGamesGroupList } from '../../../../models/home-cash-games/home-cash-games-list'
+import NoItemsLottie from '../../../../components/generic-error-lottie/assets/no-items-lottie.json'
+import { translate } from '../../../../i18n'
 
 const width = Device.screenWidth
 const ITEM_HEIGHT = 108
@@ -72,7 +74,13 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           renderItem={renderListItem}
           refreshing={isRefreshing}
           onRefresh={onRefresh}
-          ListEmptyComponent={<Text style={{ textAlign: 'center' }}>No tables match your filter criteria.</Text>}
+          ListEmptyComponent={
+            <GenericErrorLottie
+              detail={translate(`emptyStateMessages.noGamesAvailable`)}
+              lottieSource={NoItemsLottie}
+              sourceType={2}
+            />
+          }
           scrollEventThrottle={16}
           ListHeaderComponentStyle={
             [

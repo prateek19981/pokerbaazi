@@ -2,7 +2,7 @@ import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { IconHeader, InternetError, ScreenHeader } from '@components'
+import { IconHeader, GenericErrorLottie, ScreenHeader } from '@components'
 import { TourneyList } from '../../components/tourney-list/tourney-list'
 import { styles } from './home-tourney.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -16,6 +16,8 @@ import { Tooltip } from 'react-native-elements'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { URL } from '../static-screen-urls'
 import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
+import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
+import { translate } from '../../i18n'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -218,7 +220,13 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
               {props => (
                 <>
                   {isFailed
-                    ? <InternetError onPress={fetchData} />
+                    ? <GenericErrorLottie
+                      detail={translate(`emptyStateMessages.noInternetAvailable`)}
+                      actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+                      lottieSource={InternetErrorListLottie}
+                      sourceType={2}
+                      onPress={fetchData}
+                    />
                     : <TourneyList
                       tourneyList={tab.list.slice()}
                       onRefresh={getTourneyList}

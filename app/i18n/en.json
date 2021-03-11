@@ -186,5 +186,19 @@
     "screenNavigation": "screen_navigation",
     "screenName": "screen_name",
     "buttonClick": "button_click"
+  },
+  "emptyStateMessages": {
+    "noTournamentsAvailable": "No tournaments match your filter criteria. Please change filters and try again",
+    "noInternetAvailable": "Your internet seems be on a power nap.... :(",
+    "noGamesAvailable": "No tables match your filter criteria. Please change filters and try again",
+    "noPrivateTablesAvailable": "You have not created any private table yet. Create one and start inviting your friends",
+    "noRegisteredTournamentsAvailable": "You have not registered in any tournament yet",
+    "noChatHistoryAvailable": "There is no conversation in this dialog yet. Please try to speak first",
+    "noGameResultsAvailable": "No game results available yet",
+    "noSessionStatsAvailable": "Your session statistics will be avaialble after your first hand",
+    "actionTextTryAgain": "Try again",
+    "actionTextGoBack": "Go back",
+    "actionTextCreatePrivateTable": "Create Private Table",
+    "noGamesAvailableHeading": "No tables available"
   }
 }

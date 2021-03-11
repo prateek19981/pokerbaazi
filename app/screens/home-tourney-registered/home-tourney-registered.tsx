@@ -2,13 +2,15 @@ import * as React from 'react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { InteractionManager, View, FlatList, RefreshControl, Text } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { LoadProgress, ScreenHeader } from '@components'
+import { GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { styles } from './home-tourney-registered.style'
 import { useStores } from '@models'
 import { LobbyType } from '../../models/constants'
 import * as Haptics from 'expo-haptics'
 import { useNavigation } from '@react-navigation/native'
 import { TourneyListItem } from '../../components/tourney-list-item/tourney-list-item'
+import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
+import { translate } from '../../i18n'
 
 export interface TourneyRegisteredProps {
   navigation: any
@@ -121,11 +123,20 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
     ) }
 
   const renderHeaderComponent = () => (<View style={styles.HeaderView} />)
+
+  const goBack = () => {
+    navigation.goBack()
+  }
+
   const renderEmptyListComponent = () => {
     return (
-      <View style={styles.EmptyListComponent}>
-        <Text>No tournament matches your filter criteria.</Text>
-      </View>
+      <GenericErrorLottie
+        detail={translate(`emptyStateMessages.noRegisteredTournamentsAvailable`)}
+        actionText={translate(`emptyStateMessages.actionTextGoBack`)}
+        lottieSource={NoItemsLottie}
+        onPress={goBack}
+        sourceType={2}
+      />
     )
   }
 

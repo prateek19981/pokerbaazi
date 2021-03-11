@@ -1,12 +1,14 @@
 import * as React from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { InteractionManager, StyleSheet, Vibration, View, ViewStyle } from 'react-native'
-import { InternetError } from '../../../components/internet-error/internet-error'
 import { LoadProgress } from '../../../components/load-progress/load-progress'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { TourneyList } from '../../../components/tourney-list/tourney-list'
 import { LobbyType } from '../../../models/constants'
+import { translate } from '../../../i18n'
+import InternetErrorListLottie from '../../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
+import { GenericErrorLottie } from '@components'
 
 interface FreerollTourneyListProps {
   navigation: any
@@ -64,7 +66,13 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListPr
   return (
     <>
       {isFailed
-        ? <InternetError onPress={fetchData} />
+        ? <GenericErrorLottie
+          detail={translate(`emptyStateMessages.noInternetAvailable`)}
+          actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+          lottieSource={InternetErrorListLottie}
+          sourceType={2}
+          onPress={fetchData}
+        />
         : <TourneyList
           tourneyList={list.slice()}
           onRefresh={onRefresh}
