@@ -8,8 +8,6 @@ import {
   BlockDealer,
   BlockMoveChips,
   BlockOpenCards,
-  BlockPlayerBadge,
-  BlockPlayerImage,
   BlockTiming,
   BlockWinner,
   BlockBountyChips
@@ -139,26 +137,18 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const userHide = (time) => {
     playerRef.current && playerRef.current.hide(time, seatIds[0])
-    // playerBadgeRef.current && playerBadgeRef.current.hide(time, seatIds[0])
-    // playerImageRef.current && playerImageRef.current.hide(time, seatIds[0])
   }
   const userShow = (time) => {
     playerRef.current && playerRef.current.show(time, users[0])
-    // playerImageRef.current && playerImageRef.current.show(time, users[0])
-    // playerBadgeRef.current && playerBadgeRef.current.show(time, users[0])
   }
 
   const userInit = (time) => {
     playerRef.current && playerRef.current.init(time, users)
-    // playerImageRef.current && playerImageRef.current.init(time, users)
-    // playerBadgeRef.current && playerBadgeRef.current.init(time, users)
   }
 
   const userReset = (time) => {
     users.forEach((_, i) => {
       playerRef.current && playerRef.current.hide(time, seatIds[i])
-      // playerBadgeRef.current && playerBadgeRef.current.hide(time, seatIds[i])
-      // playerImageRef.current && playerImageRef.current.hide(time, seatIds[i])
     })
   }
 
@@ -171,8 +161,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       const nextIndex = index + 1 >= statuses.length ? 0 : index + 1
       const status = statuses[nextIndex]
       playerRef.current && playerRef.current.status(time, seatId, status)
-      // playerImageRef.current && playerImageRef.current.status(time, seatId, status)
-      // playerBadgeRef.current && playerBadgeRef.current.status(time, seatId, status)
       self.status = status
     }
   }
@@ -184,8 +172,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const cleanStatus = (time) => {
     playerRef.current && playerRef.current.clean(time)
-    // playerImageRef.current && playerImageRef.current.clean(time)
-    // playerBadgeRef.current && playerBadgeRef.current.clean(time)
   }
 
   const chipsBet = (time) => {
@@ -299,19 +285,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           duration={DURATION_BLOCKS}
           blocksCommonValues={blocksCommonValues}
         />
-        {/* <BlockPlayerImage */}
-        {/*  ref={playerImageRef} */}
-        {/*  points={points} */}
-        {/*  onPress={(user) => console.log(user)} */}
-        {/*  duration={DURATION_BLOCKS} */}
-        {/*  blocksCommonValues={blocksCommonValues} */}
-        {/* /> */}
-        {/* <BlockPlayerBadge */}
-        {/*  ref={playerBadgeRef} */}
-        {/*  points={points} */}
-        {/*  onPress={(user) => console.log(user)} */}
-        {/*  duration={DURATION_BLOCKS} */}
-        {/* /> */}
         <BlockTiming
           ref={spinnerRef}
           points={points}
@@ -382,7 +355,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             </View>
             <View style={styles.Column}>
               <Button
-                title="Hide"
+                title="hide"
                 onPress={() => userHide(0)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
@@ -405,7 +378,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             </View>
             <View style={styles.Column}>
               <Button
-                title="Toggle Status sitOut"
+                title="sit out"
                 onPress={() => onToggleStatus(0, 'sitOut')}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
@@ -427,7 +400,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               />
             </View><View style={styles.Column}>
               <Button
-                title="Toggle Status fold"
+                title="fold"
                 onPress={() => onToggleStatus(0, 'fold')}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
@@ -450,7 +423,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             </View>
             <View style={styles.Column}>
               <Button
-                title="Toggle Status disconnected"
+                title="disconnected"
                 onPress={() => onToggleStatus(0, 'disconnected')}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
@@ -470,9 +443,10 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}
               />
-            </View><View style={styles.Column}>
+            </View>
+            <View style={styles.Column}>
               <Button
-                title="Toggle Status waitingForBlinds"
+                title="waiting for blinds"
                 onPress={() => onToggleStatus(0, 'waitingForBlinds')}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
@@ -494,7 +468,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               />
             </View><View style={styles.Column}>
               <Button
-                title="Toggle Status none"
+                title="none"
                 onPress={() => onToggleStatus(0, 'none')}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
@@ -510,141 +484,6 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
               <Button
                 title="null"
                 onPress={() => onToggleStatus(null, 'none')}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
-            <View style={styles.Column}>
-              <Button
-                title="clean"
-                onPress={() => cleanStatus(0)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="50%"
-                onPress={() => cleanStatus(75)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="null"
-                onPress={() => cleanStatus(null)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
-            <Button
-              title="balance"
-              onPress={() => playerBadgeRef.current.balance([
-                { seatId: seatIds[1], balance: 100 }
-              ])}
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              containerStyle={styles.ButtonContainer}
-            />
-            <Button
-              title="Reset"
-              onPress={() => userReset(0)}
-              titleStyle={styles.TableButtonTitle}
-              buttonStyle={styles.Button}
-              containerStyle={styles.ButtonContainer}
-            />
-          </UseCase>
-
-          <UseCase text={'Should play player animation'}>
-            <View style={styles.Column}>
-              <Button
-                title="Init"
-                onPress={() => userInit(0)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="50%"
-                onPress={() => userInit(100)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-
-              <Button
-                title="null"
-                onPress={() => userInit(null)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
-            <View style={styles.Column}>
-              <Button
-                title="show"
-                onPress={() => userShow(0)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="50%"
-                onPress={() => userShow(100)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="null"
-                onPress={() => userShow(null)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
-            <View style={styles.Column}>
-              <Button
-                title="Hide"
-                onPress={() => userHide(0)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="50%"
-                onPress={() => userHide(100)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="null"
-                onPress={() => userHide(null)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-            </View>
-            <View style={styles.Column}>
-              <Button
-                title="Toggle Status"
-                onPress={() => onChangeStatus(0)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="50%"
-                onPress={() => onChangeStatus(50)}
-                titleStyle={styles.TableButtonTitle}
-                buttonStyle={styles.Button}
-                containerStyle={styles.ButtonContainer}
-              />
-              <Button
-                title="null"
-                onPress={() => onChangeStatus(null)}
                 titleStyle={styles.TableButtonTitle}
                 buttonStyle={styles.Button}
                 containerStyle={styles.ButtonContainer}

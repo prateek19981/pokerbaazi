@@ -217,7 +217,6 @@ export const styles = StyleSheet.create({
     fontSize: 7 * Device.tableScale,
     paddingHorizontal: 0,
     includeFontPadding: false,
-    paddingVertical: 1,
     textAlign: 'center'
   } as TextStyle,
 
@@ -235,10 +234,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 12 * Device.tableScale,
-    lineHeight: 13 * Device.tableScale,
     paddingHorizontal: 0,
     includeFontPadding: false,
-    paddingVertical: 1,
     textAlign: 'center'
   } as TextStyle,
 
