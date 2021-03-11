@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     height: 38,
-    marginTop: 3,
+    marginTop: 0,
     backgroundColor: colors.palette.black1C
   } as ViewStyle,
 

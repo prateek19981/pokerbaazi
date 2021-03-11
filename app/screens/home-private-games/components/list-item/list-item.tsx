@@ -54,7 +54,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
                       <CustomImage source={timerIcon} style={styles.TimerIcon} />
                       <Text style={styles.TimerText} >6 hrs 30m left</Text>
                     </View>
-                    <TouchableOpacity activeOpacity={0.5} onPress={() => modalShow(id)}>
+                    <TouchableOpacity activeOpacity={0.5} onPress={() => modalShow(id)} style={styles.DeleteIconContainer}>
                       <CustomImage source={deleteIcon} style={styles.DeleteIcon} />
                     </TouchableOpacity>
                   </View>}

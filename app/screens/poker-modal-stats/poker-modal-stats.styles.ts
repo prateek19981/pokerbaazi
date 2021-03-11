@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
 
   HeaderContainer: {
     flexDirection: 'row',
-    marginVertical: 10,
+    marginBottom: 10,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
@@ -42,6 +42,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 18,
     textAlign: 'center',
+    marginLeft: 6,
   } as TextStyle,
 
   AntiBankingTimeText: {

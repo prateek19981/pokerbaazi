@@ -14,7 +14,7 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { ActivityIndicator, Text, View } from 'react-native'
 import { styles } from './poker-modal-stats.styles'
 import { CustomImage, PieChart, SwipeModal } from '@components'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { FlatList } from "react-native-gesture-handler"
 
 interface PokerModalStatsProps { }
@@ -132,7 +132,8 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
       <View ref={mainContainerRef} style={styles.StatsContainer}>
         <View style={styles.GameResultContainer}>
           <View style={styles.HeaderContainer}>
-            <CustomImage style={styles.StatsIcon} source={stats} />
+            {/*<CustomImage style={styles.StatsIcon} source={stats} />*/}
+            <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
             <Text style={styles.HeaderText}>Game Results</Text>
           </View>
           <Text style={styles.AntiBankingTimeText}>Anti Banking Time: {time} mins</Text>
@@ -157,7 +158,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
         <View style={{ height: 340 }}>
           <Text style={[styles.HeaderText, styles.MV10]}>My Session Stats</Text>
           <View style={styles.ListHeaderContainer}>
-            <Text style={styles.ListHeaderTextCenter}>Flop Seen</Text>
+            <Text style={styles.ListHeaderTextCenter}>Flops Seen</Text>
             <Text style={styles.ListHeaderTextCenter}>Hands Won</Text>
           </View>
           {

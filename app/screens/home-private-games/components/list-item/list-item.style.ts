@@ -31,6 +31,14 @@ export const styles = StyleSheet.create({
     resizeMode: 'contain',
   } as ImageStyle,
 
+  DeleteIconContainer: {
+    width: 36,
+    height: 36,
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  } as ImageStyle,
+
   Content: {
     width: '100%',
     flexDirection: 'row',
@@ -56,7 +64,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
     position: 'relative',
-    marginTop: 8
+    // marginTop: 8
   } as ViewStyle,
 
   TimerText: {

@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FlatListContentContainer: {
-    paddingBottom: 35
+    paddingBottom: 0
   } as ViewStyle,
 
   FlatListContainerHeight: {
@@ -250,6 +250,7 @@ export const styles = StyleSheet.create({
 
   FlatListContainer: {
     flex: 1,
+    paddingBottom: 4,
   } as ViewStyle,
 
   ListHeaderComponent: {
@@ -356,6 +357,7 @@ export const styles = StyleSheet.create({
   ListContainer: {
     paddingTop: 5,
     backgroundColor: colors.palette.greyF2,
+    flex: 1,
   } as ViewStyle,
 
 })
