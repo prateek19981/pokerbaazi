@@ -143,11 +143,14 @@ function getUserSeatId(this: TableConnector, response: any) {
   return null
 }
 
-function getDealCardsInfo(this: TableConnector, response: any) {
-  const result = { userSeats: [], userSeatId: -1, timestamp: 0 }
+function getDealCardsInfo(this: TableConnector, response: any, userInGame: boolean) {
+  const result = { userSeats: [], userCards: [], userSeatId: -1, timestamp: 0 }
   const userSeatId = getUserSeatId.call(this, response)
   const { seats } = getUserSeatInfo.call(this, response)
 
+  const userCards = seats.find(user => user.seatId === userSeatId)?.cards
+
+  result.userCards = (userInGame && userCards?.length) ? userCards : []
   result.userSeatId = userSeatId
   result.userSeats = seats
   result.timestamp = response.classObj.timestamp
@@ -254,14 +257,11 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
   const gameSplitPots: any = { }
-  const showUserCards: any = { }
-  const hideUserCards: any = { }
   const bountyHide: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
-  const dealCards = getDealCardsInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
   const bountyDetails = getBountyInfo.call(this, response)
 
@@ -281,7 +281,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     gameLevel
   } = getGameStateInfo.call(this, response)
 
-  const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
+  const dealCards = getDealCardsInfo.call(this, response, userInGame)
 
   gameState.userSeatId = userSeatId
   gameState.userInGame = userInGame
@@ -299,10 +299,6 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameSplitPots.gamePots = [this.parseFloat(response.classObj.totalAnteAmount)]
   gameSplitPots.timestamp = response.classObj.timestamp
 
-  showUserCards.userCards = userCards
-  showUserCards.timestamp = null
-  hideUserCards.timestamp = null
-
   bountyHide.timestamp = response.classObj.timestamp
 
   // Data events
@@ -310,12 +306,6 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   this.fireDataEvent('table-bet-chips', betChips)
 
   // Animation events
-  if (gameState.userInGame && userCards?.length) {
-    this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
-  } else {
-    this.fireAnimationEvent('table-player-tab-cards-hide', hideUserCards)
-  }
-
   if (this.isTourney && gameSplitPots?.gamePots[0]) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }
