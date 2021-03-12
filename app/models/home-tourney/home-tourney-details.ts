@@ -67,7 +67,6 @@ export const HomeTourneyDetailsModel = types
         Object.keys(data).forEach(key => {
           self[key] = data[key]
         })
-      self.isLoading = false
 
     },
     setRegStatus: (data) => {
@@ -94,7 +93,10 @@ export const HomeTourneyDetailsModel = types
         self.env.getTourneyConnector(tourneyId, serverId, serverUrl)
 
         const mainTourneyDetailsListener = (type, event, data) => {
-          if (event === 'tourney-main-tourney-details' || event === 'tourney-stake-details') {
+          if (event === 'tourney-main-tourney-details') {
+            self.setData(data)
+            self.setLoading(false)
+          } else if (event === 'tourney-stake-details') {
             self.setData(data)
           }
         }

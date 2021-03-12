@@ -172,7 +172,8 @@ export const styles = StyleSheet.create({
   },
 
   RangeSliderWrapper: {
-    marginHorizontal: -15 / 2,
+    marginLeft: -18 / 2,
+    marginRight: -15 / 2
   } as ViewStyle
 
 })
