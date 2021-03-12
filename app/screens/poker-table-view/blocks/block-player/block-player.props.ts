@@ -56,7 +56,6 @@ export interface PlayerProps {
   }
   playerRef: {
     avatarRef: { current: null },
-    userStatusLabelRef: { current: TextInput | null },
     userStatusImageRef: { current: CustomImageRef | null },
     seatStatusImageRef: { current: CustomImageRef | null },
     nameRef: { current: TextInput | null },

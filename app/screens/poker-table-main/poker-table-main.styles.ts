@@ -23,7 +23,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    // top: 10 * Device.tableScale + Device.insetTop,
     top: Device.insetTop,
     left: 10 * Device.tableScale,
     zIndex: 1,

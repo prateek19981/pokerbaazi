@@ -69,11 +69,6 @@ const getBadgeTextStyle = (turn) => {
 
 const status = ['reserved', 'empty', 'sitOut', 'waitingForBlinds', 'disconnected', 'fold']
 const imageAction = {
-  label: {
-    sitOut: 'Sitting out',
-    disconnected: 'Disconnected',
-    waitingForBlinds: 'Waiting For Blinds'
-  },
   seatStatusImage: {
     none: images['image_seat_plus'],
     empty: images['image_seat_empty'],
@@ -177,7 +172,7 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
     [anim]
   )
 
-  const labelsComponents = useMemo(() => badgeLabelsType.map(({ value }) => {
+  const badgeLabelsComponent = useMemo(() => badgeLabelsType.map(({ value }) => {
     const userStatus = status[value]
     const animatedValue = and(visible, userStatus.value)
     return (
@@ -209,7 +204,6 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
         style={[
           styles.Container,
           styles.ImageContainer,
-          // anim.avatar,
           anim.container
         ]}
       >
@@ -221,7 +215,6 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
           {/*  User Status */}
           <Animated.View style={[styles.StatusContainer, anim.status]}>
             <CustomImage ref={playerRef.userStatusImageRef} source={images['sitting-out']} style={styles.UserStatusIcon}/>
-            <TextInput ref={playerRef.userStatusLabelRef} style={styles.Caption} editable={false} underlineColorAndroid={null}/>
           </Animated.View>
 
         </CustomImageBackground>
@@ -234,13 +227,14 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
         style={[
           styles.Container,
           styles.BadgeContainer,
-          // anim.avatar,
           anim.container,
         ]}
       >
         <Animated.View ref={playerRef.blackoutRef} style={[styles.BadgeContainer, styles.BadgeBlackOutContainer, styles.Blackout, anim.blackout]} />
         <Animated.View ref={playerRef.noteIndicatorBlackOutRef} style={[styles.NoteIndicatorBlock, styles.Blackout, anim.blackout]} />
-        {labelsComponents}
+
+        {badgeLabelsComponent}
+
         <View ref={playerRef.noteIndicatorRef} style={styles.NoteIndicatorBlock}>
           <Text style={styles.NoteIndicatorText}>N</Text>
         </View>
@@ -282,7 +276,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
       const playerRef = {
         avatarRef: { current: null },
-        userStatusLabelRef: { current: null }, // Status label on user avatar
         userStatusImageRef: { current: null }, // Status image on user avatar
         seatStatusImageRef: { current: null }, // Status image on empty seat
         nameRef: { current: null }, // User name in badge
@@ -306,12 +299,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       }
 
       const setImageStatus = (statusName: string) => {
-        if (['sitOut', 'disconnected'].includes(statusName)) { // Setting user status label
-          playerRef.userStatusLabelRef.current && playerRef.userStatusLabelRef.current.setNativeProps({ text: imageAction.label[statusName] })
-        } else {
-          playerRef.userStatusLabelRef.current && playerRef.userStatusLabelRef.current.setNativeProps({ text: '' })
-        }
-
         if (statusName in imageAction.userStatusImage) { // Setting user image status
           playerRef.userStatusImageRef.current && playerRef.userStatusImageRef.current.setNativeProps({ source: imageAction.userStatusImage[statusName] })
         } else if (statusName in imageAction.seatStatusImage) { // Setting seat image status

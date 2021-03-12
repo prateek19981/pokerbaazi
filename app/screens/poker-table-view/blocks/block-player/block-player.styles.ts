@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TouchableContainer: {
-    height: seatAvatarRadius + containerHeight - 7 * Device.tableScale,
+    height: seatAvatarRadius + containerHeight,
     width: containerWidth,
     zIndex: 5,
   } as ViewStyle,
@@ -85,9 +85,9 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   UserStatusIcon: {
-    margin: 2 * Device.tableScale,
-    height: 22 * Device.tableScale,
-    width: 22 * Device.tableScale
+    // margin: 2 * Device.tableScale,
+    height: 52 * Device.tableScale,
+    width: 52 * Device.tableScale
   } as ImageStyle,
 
   Caption: {
@@ -216,18 +216,19 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 7 * Device.tableScale,
     paddingHorizontal: 0,
+    paddingVertical: 1,
     includeFontPadding: false,
     textAlign: 'center'
   } as TextStyle,
 
   LastTurnBadgeText: {
+    textAlign: 'center',
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 10 * Device.tableScale,
     paddingHorizontal: 4 * Device.tableScale,
-    includeFontPadding: false,
     paddingVertical: 0,
-    textAlign: 'center'
+    includeFontPadding: false
   } as TextStyle,
 
   BadgeBlackTextBig: {
@@ -235,6 +236,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12 * Device.tableScale,
     paddingHorizontal: 0,
+    paddingVertical: 0,
     includeFontPadding: false,
     textAlign: 'center'
   } as TextStyle,

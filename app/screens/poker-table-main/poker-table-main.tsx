@@ -31,6 +31,7 @@ import * as Haptics from 'expo-haptics'
 import { config } from '@config'
 import { GameListType } from '../../models/constants'
 import { PokerTableStub } from './components/poker-table-stub/poker-table-stub'
+import { PokerTableTopUp } from './components/table-top-up/table-top-up'
 
 const Tab = createCustomTopTabNavigator()
 
@@ -265,6 +266,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       </Tab.Navigator>
     )
   }, [store.PokerTables.openTables.length])
+
   return (
     <View style={styles.Container}>
 
@@ -277,6 +279,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
+
+      <PokerTableTopUp/>
 
       {modals}
 

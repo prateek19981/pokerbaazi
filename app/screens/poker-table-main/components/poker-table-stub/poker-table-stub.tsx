@@ -1,4 +1,4 @@
-import React, { memo } from 'react'
+import React from 'react'
 import { useStores } from '@models'
 import { assets } from '../../../poker-table-view/poker-table-view.assets'
 import { styles } from '../../poker-table-main.styles'
