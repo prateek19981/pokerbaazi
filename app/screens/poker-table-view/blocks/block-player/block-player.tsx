@@ -319,21 +319,24 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         if (userNote) {
           if (userNote.color && colorRegex.test(userNote.color)) {
             playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({ borderColor: userNote.color, borderWidth: 1.5 })
+            playerRef.blackoutRef.current && playerRef.blackoutRef.current.setNativeProps({ style: { top: -1.5 * Device.tableScale } }) // Shifting black overlay to top to cover badge with notes colored border
           } else if (userNote?.color === "0") {
             playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({
               borderColor: colors.palette.grey70,
               borderWidth: 0.5 * Device.tableScale
             })
+            playerRef.blackoutRef.current && playerRef.blackoutRef.current.setNativeProps({ style: { top: 0 } })
+          } else {
+            playerRef.blackoutRef.current && playerRef.blackoutRef.current.setNativeProps({ style: { top: 0 } })
           }
 
           if (userNote.message) {
             playerRef.noteIndicatorRef.current && playerRef.noteIndicatorRef.current.setNativeProps({ display: 'flex', opacity: 1 })
             playerRef.noteIndicatorBlackOutRef.current && playerRef.noteIndicatorBlackOutRef.current.setNativeProps({ display: 'flex', opacity: 1 })
-            playerRef.blackoutRef.current && playerRef.blackoutRef.current.setNativeProps({ style: { top: -2 * Device.tableScale } })
+
           } else {
             playerRef.noteIndicatorRef.current && playerRef.noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
             playerRef.noteIndicatorBlackOutRef.current && playerRef.noteIndicatorBlackOutRef.current.setNativeProps({ display: 'none', opacity: 0 })
-            playerRef.blackoutRef.current && playerRef.blackoutRef.current.setNativeProps({ style: { top: 0 } })
           }
         } else {
           // Clearing out left-over border due to disconnection
@@ -409,6 +412,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         // Fade player image and badge
         if (['fold', 'waitingForBlinds', 'sitOut'].includes(statusName)) {
           meta.status.isFade.setValue(1)
+        } else if (statusName === 'disconnected') { // Ignoring updating isFade value for disconnected
         } else {
           meta.status.isFade.setValue(0)
         }

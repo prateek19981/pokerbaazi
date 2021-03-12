@@ -84,7 +84,6 @@ const PokerModalChatComponent = memo(
     const closeActionSheet = () => {
       actionModalRef.current = false
       actionSheetRef.current.hide()
-      // Keyboard.dismiss()
     }
 
     const openedActionSheet = () => {
@@ -268,12 +267,11 @@ const PokerModalChatComponent = memo(
               renderItem={renderItem}
               keyExtractor={(item, index) => item.username + index}
               inverted={true}
-              ListEmptyComponent={() =>
+              ListEmptyComponent={
                 <GenericErrorLottie
                   style={styles.InvertedEmptyListComponent}
                   detail={translate(`emptyStateMessages.noChatHistoryAvailable`)}
                   lottieSource={NoItemsLottie}
-                  sourceType={2}
                 />
               }
             />

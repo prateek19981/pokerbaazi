@@ -12,7 +12,6 @@ import { config } from '@config'
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals) => {
 
   const timerRef = useRef(null) // Maybe use NodeJS.Timeout as it's type, confirm if it is okay for desktop version
-  const handStrengthRef = useRef(null)
   const store = useStores()
 
   const gameState = useGameState(table?.roomId)
@@ -576,7 +575,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
   const stopEvents = useRef(() => {
     clearTimeout(timerRef.current)
-    clearTimeout(handStrengthRef.current)
   }).current
 
   return {

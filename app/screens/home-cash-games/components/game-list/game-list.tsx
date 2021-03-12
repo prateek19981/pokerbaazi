@@ -78,7 +78,6 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
             <GenericErrorLottie
               detail={translate(`emptyStateMessages.noGamesAvailable`)}
               lottieSource={NoItemsLottie}
-              sourceType={2}
             />
           }
           scrollEventThrottle={16}

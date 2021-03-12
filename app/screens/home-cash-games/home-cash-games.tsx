@@ -149,7 +149,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               detail={translate(`emptyStateMessages.noInternetAvailable`)}
               actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
               lottieSource={InternetErrorListLottie}
-              sourceType={2}
               onPress={fetchData}
             />)
             : (

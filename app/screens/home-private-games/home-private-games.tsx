@@ -231,7 +231,6 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         detail={translate(`emptyStateMessages.noPrivateTablesAvailable`)}
         actionText={translate(`emptyStateMessages.actionTextCreatePrivateTable`)}
         lottieSource={NoItemsLottie}
-        sourceType={2}
         onPress={() => { navigation.navigate('HomePrivateGamesCreateTableModal') }}
       />
     )
@@ -306,7 +305,6 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
             detail={translate(`emptyStateMessages.noInternetAvailable`)}
             actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
             lottieSource={InternetErrorListLottie}
-            sourceType={2}
             onPress={fetchData}
           />
           : <FlatList

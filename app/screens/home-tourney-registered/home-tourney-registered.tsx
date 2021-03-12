@@ -135,7 +135,6 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
         actionText={translate(`emptyStateMessages.actionTextGoBack`)}
         lottieSource={NoItemsLottie}
         onPress={goBack}
-        sourceType={2}
       />
     )
   }

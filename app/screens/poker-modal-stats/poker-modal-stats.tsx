@@ -17,6 +17,7 @@ import { CustomImage, GenericErrorLottie, PieChart, SwipeModal } from '@componen
 import { colors, Icon } from '@theme'
 import { FlatList } from "react-native-gesture-handler"
 import { translate } from '../../i18n'
+import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
 
 interface PokerModalStatsProps { }
 
@@ -153,10 +154,10 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
               renderItem={renderListItem}
               keyExtractor={item => item.username}
               getItemLayout={getItemLayout}
-              ListEmptyComponent={() =>
+              ListEmptyComponent={
                 <GenericErrorLottie
                   detail={translate(`emptyStateMessages.noGameResultsAvailable`)}
-                  sourceType={2}
+                  lottieSource={NoItemsLottie}
                 />
               }
               ItemSeparatorComponent={() => <View style={styles.FlatListSeparator} /> }
@@ -224,7 +225,10 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
                   </View>
                 </>
               )
-              : <GenericErrorLottie detail={translate(`emptyStateMessages.noSessionStatsAvailable`)} />
+              : <GenericErrorLottie
+                detail={translate(`emptyStateMessages.noSessionStatsAvailable`)}
+                lottieSource={NoItemsLottie}
+              />
           }
         </View>
       </View>

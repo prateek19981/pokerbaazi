@@ -224,7 +224,6 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
                       detail={translate(`emptyStateMessages.noInternetAvailable`)}
                       actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
                       lottieSource={InternetErrorListLottie}
-                      sourceType={2}
                       onPress={fetchData}
                     />
                     : <TourneyList
