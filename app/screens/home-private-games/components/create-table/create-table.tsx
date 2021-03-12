@@ -31,7 +31,7 @@ const sections = [
     title: 'Game Type',
     key: 'gameType',
     options: [
-      { option: 'Texas', selected: true, gameType: 1 },
+      { option: 'Texas Hold\'em', selected: true, gameType: 1 },
       { option: '4 PLO', selected: false, gameType: 2 },
       { option: '5 PLO', selected: false, gameType: 17 },
     ]

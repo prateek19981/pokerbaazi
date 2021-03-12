@@ -61,7 +61,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer((props) => {
           <Text style={styles.ButtonText}>SET LIMIT</Text>
         </TouchableOpacity>
         <Text style={styles.FooterText}>
-          By clicking SET LIMIT, I confirm the change in my stake preferences and agree to have read
+          By clicking SET LIMIT, I confirm the change in my stake preferences and agree to
           <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
           of Responsible Gaming
         </Text>

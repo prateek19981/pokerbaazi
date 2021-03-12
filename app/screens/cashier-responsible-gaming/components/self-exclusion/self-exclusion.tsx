@@ -117,7 +117,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
         <Text style={styles.ButtonText}>SELF EXCLUDE</Text>
       </TouchableOpacity>
       <Text style={styles.FooterText}>
-        By clicking self exclude, I confirm my self-exclusion and agree to have read
+        By clicking self exclude, I confirm my self-exclusion and agree to
         <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
         of Responsible Gaming
       </Text>

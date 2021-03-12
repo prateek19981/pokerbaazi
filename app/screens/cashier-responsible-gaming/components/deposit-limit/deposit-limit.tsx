@@ -331,11 +331,11 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
               <View style={styles.UpperInnerContainer}>
                 <TouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingSteps.kycRemainingStep && styles.GreyedOutBox]}>
                   <Icon name={'arrow-up'} color={colors.palette.green22} />
-                  <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Request Limit Increase</Text>
+                  <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Increase My Limit</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={[styles.LimitButton, styles.DecreaeLimit]} onPress={onDecreaseLimit}>
                   <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
-                  <Text style={[styles.LimitText, styles.DecreaeLimitText]}>Decrease Limit</Text>
+                  <Text style={[styles.LimitText, styles.DecreaeLimitText]}>Decrease My Limit</Text>
                 </TouchableOpacity>
               </View>
               <ScrollView contentContainerStyle={styles.ScrollView}>
@@ -349,7 +349,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                     <Text style={styles.ButtonText}>SAVE</Text>
                   </TouchableOpacity>
                   <Text style={styles.FooterText}>
-                    By clicking save, I confirm my self-exclusion and agree to have read
+                    By clicking save, I confirm my self-exclusion and agree to
                     <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
                     of Responsible Gaming
                   </Text>
