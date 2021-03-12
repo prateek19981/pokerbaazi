@@ -6,11 +6,10 @@ export const styles = StyleSheet.create({
   TableTopUpButton: {
     height: 40 * Device.tableScale,
     width: 40 * Device.tableScale,
-    borderRadius: 40 * Device.tableScale,
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    top: 75 * Device.tableScale + Device.insetTop,
+    top: Device.insetTop + (62 * Device.tableScale),
     left: 10 * Device.tableScale,
     zIndex: 1,
   } as ViewStyle,
