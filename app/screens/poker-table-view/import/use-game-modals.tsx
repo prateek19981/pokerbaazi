@@ -17,6 +17,7 @@ import { PokerModalTourneyMessage } from '../../poker-modal-tourney-message/poke
 import { PokerModalAddOnAction } from '../../poker-modal-addon-action/poker-modal-add-on-action'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { config } from '@config'
+import { Keyboard } from 'react-native'
 
 interface Blocks {
   show: (arg1?) => void
@@ -54,6 +55,7 @@ export const useGameModals = function(table: PokerTableView) {
   const showMainActions = useRef(() => {
     modals.playerAction.current.show()
     modals.raiseAction.current.hide()
+    Keyboard.dismiss()
   }).current
 
   const hideAdvanceActions = useRef(() => {

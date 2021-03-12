@@ -14,18 +14,15 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
   forwardRef((props, ref) => {
     const { table, onCloseModal } = props
     const store = useStores()
-    const getStatusText = () => {
-      switch (table.gameId) {
-        case 1:
-          return 'All in'
-        case 2:
-          return 'Max'
-        case 17:
-          return 'Max'
-        default:
-          return 'All in'
-      }
+
+    const isPLO = () => {
+      return (table?.gameId === 2 || table?.gameId === 17)
     }
+
+    const getStatusText = () => {
+      return isPLO ? 'Max' : 'All in'
+    }
+
     const gameState = useGameState(table?.roomId)
     const raiseStep = gameState.state?.gameBigBlind || 1
     const user = gameState.state?.userSeats.filter(user => gameState.state.userSeatId === user.seatId)
@@ -84,10 +81,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       } else {
         return gameState.state?.flopState === 'preFlop'
       }
-    }
-
-    const isPLO = () => {
-      return (table.gameType === 2 || table.gameType === 17)
     }
 
     const validateRaiseValue = (value: number) => {
@@ -151,29 +144,40 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const getRaisePresetLabels = () => {
       if (isPotOpen(callAmount)) {
         return store.PokerTables.pokerTableSettings.preFlopLabels
-          .map((times, index) => (
-            store.PokerTables.pokerTableSettings.preFlopLabels.length !== (index + 1) ? {
-              label: `${times}X`,
-              value: times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
-            } : {
-              label: isPLO() ? `Pot` : `${times}X`,
-              value: isPLO() ? ((callAmount || (gameState.state?.gameBigBlind || 0)) * 2) + gameState.state?.gameTotalPotAmount : times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
-            }
-          ))
+          .map((times, index) => {
+            const isLastPreset = store.PokerTables.pokerTableSettings.preFlopLabels.length === (index + 1)
+            const value = isLastPreset
+              ? isPLO() ? ((callAmount || (gameState.state?.gameBigBlind || 0)) * 2) + gameState.state?.gameTotalPotAmount : times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
+              : times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
+            const disabled = value > values.max || value > userBalance
+            const label = isLastPreset
+              ? isPLO() ? `Pot` : `${times}X`
+              : `${times}X`
+            return ({
+              label,
+              value,
+              disabled,
+            })
+          })
       } else {
         return store.PokerTables.pokerTableSettings.postFlopLabels
-          .map((percent, index) => (
-            store.PokerTables.pokerTableSettings.postFlopLabels.length !== (index + 1) ? {
-              label: `${percent}%`,
-              value: (percent / 100) * gameState.state?.gameTotalPotAmount
-            } : {
-              label: isPLO() ? `Pot` : `${percent}%`,
-              value: isPLO() ? gameState.state?.gameTotalPotAmount : (percent / 100) * gameState.state?.gameTotalPotAmount
-            }
-          ))
+          .map((percent, index) => {
+            const isLastPreset = store.PokerTables.pokerTableSettings.postFlopLabels.length === (index + 1)
+            const value = isLastPreset
+              ? isPLO() ? gameState.state?.gameTotalPotAmount : (percent / 100) * gameState.state?.gameTotalPotAmount
+              : (percent / 100) * gameState.state?.gameTotalPotAmount
+            const disabled = value > values.max || value > userBalance
+            const label = isLastPreset
+              ? isPLO() ? `Pot` : `${percent}%`
+              : `${percent}%`
+            return ({
+              label,
+              value,
+              disabled,
+            })
+          })
       }
     }
-    const raisePresetLabels = getRaisePresetLabels().filter(preset => preset.value <= values.max && preset.value <= userBalance)
 
     return (
       <Animated.View ref={raiseActionRef} style={[styles.Container, { opacity }]}>
@@ -181,18 +185,22 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           <View style={styles.SubContainer}>
             <View style={styles.ButtonContainer}>
               <View style={styles.RaiseMultipleContainer}>
-                {raisePresetLabels.map(({ label, value }, index) => {
-                  return (
-                    <Button
-                      key={label + index}
-                      title={label}
-                      containerStyle={styles.ButtonCommon}
-                      buttonStyle={styles.ButtonRaiseCommon}
-                      titleStyle={styles.TableButtonTitle}
-                      onPress={() => setRaiseValue(value)}
-                    />
-                  )
-                })}
+                {
+                  getRaisePresetLabels().map(({ label, value, disabled }, index) => {
+                    return (
+                      <Button
+                        key={label + index}
+                        title={label}
+                        containerStyle={styles.ButtonCommon}
+                        buttonStyle={styles.ButtonRaiseCommon}
+                        titleStyle={styles.TableButtonTitle}
+                        onPress={() => setRaiseValue(value)}
+                        disabled={disabled}
+                        disabledStyle={styles.ButtonRaiseCommonDisabled}
+                      />
+                    )
+                  })
+                }
               </View>
               <TouchableWithoutFeedback>
                 <View style={styles.RaiseContainer}>

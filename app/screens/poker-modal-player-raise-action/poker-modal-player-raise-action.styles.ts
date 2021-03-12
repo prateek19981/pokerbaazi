@@ -79,6 +79,12 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
   },
 
+  ButtonRaiseCommonDisabled: {
+    backgroundColor: colors.palette.green4E,
+    borderRadius: 4,
+    opacity: 0.2,
+  },
+
   TableButtonTitle: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
