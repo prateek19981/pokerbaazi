@@ -6,6 +6,8 @@ import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
 import { percentageWidth, styles } from './block-deal-cards.styles'
 import { Device, isNumber, images } from '@utils'
 
+const formatCardNo = (index) => `showCardNo${index + 1}`
+
 const useRequestAnimationFrames = () => {
   const tasks = useRef({}).current
   useEffect(() => () => Object.keys(tasks).forEach(key => cancelAnimationFrame(tasks[key])), [])
@@ -169,14 +171,16 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
       <Animated.View style={[styles.Container, anim.card]}>
         <TouchableOpacity
           style={styles.Shadow}
-          onPress={() => {
+          onPress={async() => {
             showCardSelected.current = !showCardSelected.current // Toggling card clicked value
-            showCardDetails.current[`showCardNo${cardNumber + 1}`] = showCardSelected.current ? 1 : 0
-            onCardPress(id % numberOfSeats, showCardDetails.current)
-            showCardIconRef.current && showCardIconRef.current.setNativeProps({
-              display: showCardSelected.current ? 'flex' : 'none',
-              style: { position: showCardSelected.current ? 'absolute' : 'relative' }
-            })
+            showCardDetails.current[formatCardNo(cardNumber)] = showCardSelected.current ? 1 : 0
+            const isCurrentUserCard = await onCardPress(id % numberOfSeats, showCardDetails.current)
+            if (isCurrentUserCard) {
+              showCardIconRef.current && showCardIconRef.current.setNativeProps({
+                display: showCardSelected.current ? 'flex' : 'none',
+                style: { position: showCardSelected.current ? 'absolute' : 'relative' },
+              })
+            }
           }}
           activeOpacity={1}
         >
@@ -279,7 +283,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     const setInitialShowCardsDetails = () => {
       Array(points.numberOfCards).fill(0).forEach((_, index) => {
-        showCardDetails.current[`showCardNo${index + 1}`] = 0
+        showCardDetails.current[formatCardNo(index)] = 0
       })
     }
 
