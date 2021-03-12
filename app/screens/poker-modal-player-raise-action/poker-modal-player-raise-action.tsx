@@ -147,7 +147,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           .map((times, index) => {
             const isLastPreset = store.PokerTables.pokerTableSettings.preFlopLabels.length === (index + 1)
             const value = isLastPreset
-              ? isPLO() ? ((callAmount || (gameState.state?.gameBigBlind || 0)) * 2) + gameState.state?.gameTotalPotAmount : times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
+              ? isPLO() ? ((callAmount || (gameState.state?.gameBigBlind || 0)) * 2) + gameState.state?.gameTotalPotAmount + (gameState.state?.currentBetAmount || 0) : times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
               : times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
             const disabled = value > values.max || value > userBalance
             const label = isLastPreset

@@ -80,9 +80,7 @@ export const styles = StyleSheet.create({
   },
 
   ButtonRaiseCommonDisabled: {
-    backgroundColor: colors.palette.green4E,
-    borderRadius: 4,
-    opacity: 0.2,
+    display: 'none',
   },
 
   TableButtonTitle: {

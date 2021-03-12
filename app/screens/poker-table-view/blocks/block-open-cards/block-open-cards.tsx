@@ -388,7 +388,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
     /* Api
     ------------------------------ */
     const open = useCallback(
-      (time: number|null, newCards: string[], frontDeckType: string, backDeckType: string) => {
+      (time: number|null, newCards: string[], frontDeckType: string, backDeckType: string, onOpenCardsAnimationFininshed) => {
         if (!newCards.length) {
           return null
         }
@@ -467,6 +467,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
             metadata.animations.open.start(({ finished }) => {
               if (finished) {
                 metadata.animations.open = null
+                onOpenCardsAnimationFininshed && onOpenCardsAnimationFininshed()
               }
               !!onAnimationEnd && onAnimationEnd()
             })
@@ -475,6 +476,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           metadata.animations.open ? metadata.animations.open.start(animation) : animation()
         } else {
           timeline.setValue(toValue)
+          onOpenCardsAnimationFininshed && onOpenCardsAnimationFininshed()
         }
       },
       [cards, metadata.animations.open],
