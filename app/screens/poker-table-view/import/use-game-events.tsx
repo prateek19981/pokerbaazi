@@ -376,7 +376,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-winning-hand-show') {
-      const isRITCardsOpen = (gameState.state.openCards)?.length > 5
+      const isRITCardsOpen = params.isRITCardsOpen || (gameState.state.openCards)?.length > 5
       blocks.winningHand.current && blocks.winningHand.current && blocks.winningHand.current.show(params.winningHand, isRITCardsOpen)
     }
 

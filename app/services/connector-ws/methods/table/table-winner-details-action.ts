@@ -58,7 +58,6 @@ function getWinningHandInfo(this: TableConnector, response: any) {
 
   if (winningHandData) {
     result.winningHand = winningHandData.charAt(0).toUpperCase() + winningHandData.slice(1)
-    // result.isRITCardsOpen = this.parseString(source.dealerCardsRit)?.length > 0
   }
 
   result.timestamp = source.timestamp
