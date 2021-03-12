@@ -211,7 +211,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         } else if (store.PokerTables.isReconnecting) {
           blockerRef.current.show(200, 'Reconnecting...')
         } else if (!store.PokerTables.isJoinSimilarInProgress) {
-          blockerRef.current.show(0, '')
+          blockerRef.current.show(0, 'Initializing...')
         }
 
       } else if (store.PokerTables.blocksReady) {

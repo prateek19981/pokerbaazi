@@ -9,15 +9,6 @@ import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
 import { config } from '@config'
 
-enum DELAY_TIME {
-  'flop' = DURATION_BLOCKS.OPEN_CARDS_FLOP_OPEN_1 + DURATION_BLOCKS.OPEN_CARDS_FLOP_MOVE_1,
-  'turn' = DURATION_BLOCKS.OPEN_CARDS_TURN_OPEN_1 + DURATION_BLOCKS.OPEN_CARDS_TURN_MOVE_1,
-  'river' = DURATION_BLOCKS.OPEN_CARDS_RIVER_OPEN_1 + DURATION_BLOCKS.OPEN_CARDS_RIVER_MOVE_1,
-  'flopRit' = DURATION_BLOCKS.OPEN_CARDS_FLOP_OPEN_2,
-  'turnRit' = DURATION_BLOCKS.OPEN_CARDS_TURN_OPEN_2,
-  'riverRit' = DURATION_BLOCKS.OPEN_CARDS_RIVER_OPEN_2
-}
-
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals) => {
 
   const timerRef = useRef(null) // Maybe use NodeJS.Timeout as it's type, confirm if it is okay for desktop version
@@ -69,6 +60,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
   let flipCardResp = []
   let ritWinningHand = []
+
   const handleMain = useCallback((event: string, params: any) => {
     const seatsArray = new Array(gameState.state?.gameNumberOfSeats || params.gameNumberOfSeats).fill(0)
     const theme = store.PokerTables.pokerTableSettings.currentTheme
@@ -318,13 +310,17 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.player.current && blocks.player.current.clean(false, true, false)
         flipCardResp = [...params.userCards]
         play('flipCard').then(() => {})
-        blocks.dealCards.current && blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType, theme.backCardType)
+        blocks.dealCards.current && blocks.dealCards.current.openCards(time, params.userCards, gameState.state?.userSeatId, theme.frontCardType)
       }
     }
 
     else if (event === 'table-deal-cards-deal-cards') {
       play('cardsDeal').then(() => {})
-      blocks.dealCards.current && blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId, theme.frontCardType, theme.backCardType)
+      const setTableTabCards = () => {
+        table.setTableTabCards(params.userCards)
+      }
+
+      blocks.dealCards.current && blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId, theme.frontCardType, theme.backCardType, true, setTableTabCards)
     }
 
     else if (event === 'table-deal-cards-remove-cards') {
@@ -343,7 +339,15 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       else if (numberOfCards === 4) play('turn').then(() => {})
       else play('flop').then(() => {})
 
-      blocks.openCards.current && blocks.openCards.current.open(time, params.openCards, theme.frontCardType, theme.backCardType)
+      const displayHandStrength = () => {
+        if (params.handStrength) {
+          blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
+        } else {
+          blocks.handStrength.current && blocks.handStrength.current.hide()
+        }
+      }
+
+      blocks.openCards.current && blocks.openCards.current.open(time, params.openCards, theme.frontCardType, theme.backCardType, displayHandStrength)
 
     }
 
@@ -365,10 +369,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-hand-strength-show') {
-      const timeout = DELAY_TIME[params.flopState] || 0
-      handStrengthRef.current = setTimeout(() => {
-        blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
-      }, timeout)
+      blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
     }
 
     else if (event === 'table-player-hand-strength-hide') {
@@ -551,11 +552,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-tab-cards-show') {
-      table.getTableTabCards(params.userCards)
+      table.setTableTabCards(params.userCards)
     }
 
     else if (event === 'table-player-tab-cards-hide') {
-      table.getTableTabCards([])
+      table.setTableTabCards([])
     }
 
     else if (event === 'table-chat-message') {

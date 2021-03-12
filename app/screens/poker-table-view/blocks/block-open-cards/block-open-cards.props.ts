@@ -4,7 +4,7 @@ interface Point{
     y: number
 }
 export interface OpenCardsRef{
-    open: (time: number|null, cards: string[], frontDeckType: string, backDeckType: string) => void
+    open: (time: number|null, cards: string[], frontDeckType: string, backDeckType: string, onOpenCardsAnimationFinished: () => void) => void
     highlight: (time: number|null, cards: string[], secondTime: boolean) => void
     reset: (time?: number|null) => void
 }

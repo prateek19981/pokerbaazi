@@ -59,14 +59,29 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   const commonModal = useRef(null)
   const tourneyDetailsModalRef = useRef(null)
 
-  const MainTourneyDetails = store.HomeTourneysDetails
-  const ticketAvailable = MainTourneyDetails.ticketAvailable
-  const tournmentCoinType = MainTourneyDetails.tournmentCoinType
-  const status = MainTourneyDetails.tourneyStatus
-  const tournamentStatus = MainTourneyDetails.status
+  const {
+    tourneyStatus,
+    buyIn,
+    isLoading,
+    isUserRegistered,
+    setTourneyRegistration,
+    tourneyStartTime,
+    setLoading,
+    description,
+    joinMyTable,
+    observeTable,
+    getTourneyDetails,
+    clearData,
+    satelliteTourneyCount,
+    ticketAvailable,
+    tournmentCoinType,
+  } = store.HomeTourneysDetails
+
+  // const ticketAvailable = ticketAvailable
+  const status = tourneyStatus
+  const tournamentStatus = status
   let shouldShowTicketAvailability = false
   if ([1, 8].includes(tournamentStatus) && ticketAvailable) shouldShowTicketAvailability = true
-  const { buyIn, isUserRegistered, setTourneyRegistration, tourneyStartTime, setLoading } = MainTourneyDetails
   const { showTourneyLoader, setShowTourneyLoader } = store.HomeTourneysList
   const buttonDisabled = [0, 6, 7, 8, 10, 11].includes(status)
   const buttonDetails = Presets[status]
@@ -108,12 +123,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         break
       }
       case 3: {
-        const tableInfo = await MainTourneyDetails.joinMyTable(item.tourneyId, item.gameType, store.AuthDetails.userNickname)
+        const tableInfo = await joinMyTable(item.tourneyId, item.gameType, store.AuthDetails.userNickname)
         if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         break
       }
       case 5: {
-        const tableInfo = await MainTourneyDetails.observeTable()
+        const tableInfo = await observeTable()
         if (tableInfo) navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
         break
       }
@@ -129,7 +144,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(async () => {
-      unsubscribe.current = await MainTourneyDetails.getTourneyDetails(
+      unsubscribe.current = await getTourneyDetails(
         item.tourneyId,
         item.serverId,
         item.gameType,
@@ -147,7 +162,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   useEffect(() => {
     return () => {
-      MainTourneyDetails.clearData()
+      clearData()
     }
   }, [])
 
@@ -160,13 +175,13 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
           <TouchableOpacity
             activeOpacity={buttonActiveOpacity}
             style={styles.SatellitesButton}
-            disabled={!MainTourneyDetails.satelliteTourneyCount}
+            disabled={!satelliteTourneyCount}
             onPress={() => navigation.navigate('TourneySatelliteListing')}
           >
-            {MainTourneyDetails.satelliteTourneyCount > 0 && (
+            {satelliteTourneyCount > 0 && (
               <View style={styles.SatellitesContainer}>
                 <CustomImage source={satellitesIcon} style={styles.SatellitesIconStyle} />
-                <Text style={styles.SatellitesText}>{MainTourneyDetails.satelliteTourneyCount} satellites</Text>
+                <Text style={styles.SatellitesText}>{satelliteTourneyCount} satellites</Text>
               </View>
             )}
           </TouchableOpacity>
@@ -199,7 +214,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
-      <Text style={styles.TourneyDetailText}>{MainTourneyDetails.description}</Text>
+      <Text style={styles.TourneyDetailText}>{description}</Text>
     </View>
   )
 
@@ -261,7 +276,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       />
       <View style={styles.Container}>
         <ScreenHeader title={item.name} rightComponent={getRightComponent()} />
-        {!MainTourneyDetails.isLoading ? (
+        {!isLoading ? (
           <>
             <View style={styles.NavigatorContainer}>
               <Tab.Navigator

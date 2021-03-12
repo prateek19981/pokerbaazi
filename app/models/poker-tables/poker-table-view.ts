@@ -249,7 +249,7 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.isReplacingTable) self.isReplacingTable = value
   },
 
-  getTableTabCards(cards: string[]) {
+  setTableTabCards(cards: string[]) {
     self.userCards = cards
   },
 

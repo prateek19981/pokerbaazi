@@ -52,7 +52,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
 
 function getOpenCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { openCards: { }, timestamp: 0 }
+  const result = { openCards: { }, timestamp: 0, handStrength: null }
 
   const dealerCards = this.parseString(source.dealerCards || '')
   const dealerCardsRit = this.parseString(source.dealerCardsRit || '')
@@ -60,40 +60,13 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
   const cards = dealerCards ? getFormattedCards.call(this, dealerCards) : []
   const cardsRit = dealerCardsRit ? getFormattedCards.call(this, dealerCardsRit) : []
 
-  result.openCards = [...cards, ...cardsRit]
-  result.timestamp = source.timestamp
+  const showHandStrength = this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards)
 
-  return result
-}
-
-function getHandStrengthInfo(this: TableConnector, response: any) {
-  const source = response.classObj
-
-  const result: any = { }
-
-  if (this.parseBool(source.handStrength)) {
-    const { openCards } = getOpenCardsInfo.call(this, response)
-
-    let flopState = 'flop'
-
-    if (openCards.length === 3) {
-      flopState = 'flop'
-    } else if (openCards.length === 4) {
-      flopState = 'turn'
-    } else if (openCards.length === 5) {
-      flopState = 'river'
-    } else if (openCards.length === 8) {
-      flopState = 'flopRit'
-    } else if (openCards.length === 9) {
-      flopState = 'turnRit'
-    } else if (openCards.length === 10) {
-      flopState = 'riverRit'
-    }
-
+  if (showHandStrength && this.parseBool(source.handStrength)) {
     result.handStrength = this.parseString(source.handStrength)
-    result.flopState = flopState
   }
 
+  result.openCards = [...cards, ...cardsRit]
   result.timestamp = source.timestamp
 
   return result
@@ -103,20 +76,14 @@ function processRoundDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
   const playerBadge: any = { }
-  const hideHandStrength: any = { }
 
-  const handStrengthInfo = getHandStrengthInfo.call(this, response)
   const openCardsInfo = getOpenCardsInfo.call(this, response)
-  const showHandStrength = this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards)
   const flopState = 'postFlop'
 
   gameState.flopState = flopState
   gameState.openCards = openCardsInfo.openCards
-  gameState.handStrength = handStrengthInfo.handStrength
   gameState.currentBetAmount = 0
   gameState.timestamp = null
-
-  hideHandStrength.timestamp = null
 
   playerBadge.isNextRound = true
   playerBadge.timestamp = response.classObj.timestamp
@@ -127,12 +94,6 @@ function processRoundDetails(this: TableConnector, response: any) {
   // Animation events
   this.fireAnimationEvent('table-player-clean', playerBadge)
   this.fireAnimationEvent('table-open-cards-open', openCardsInfo)
-
-  if (showHandStrength) {
-    this.fireAnimationEvent('table-player-hand-strength-show', handStrengthInfo)
-  } else {
-    this.fireAnimationEvent('table-player-hand-strength-hide', hideHandStrength)
-  }
 
 }
 

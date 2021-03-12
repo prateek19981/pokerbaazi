@@ -7,6 +7,7 @@ import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { CardView } from '../../../../components'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { useNavigation } from '@react-navigation/core'
 
 const gamesChipIcon = images['image_games_chip']
 
@@ -18,6 +19,7 @@ export interface EntriesScreenProps {
 
 export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() => {
   const store = useStores()
+  const navigation = useNavigation()
   const auth = store.AuthDetails
   const userName = auth.userNickname
   const playerEntriesList = store.HomeTourneysDetails.playerEntriesList
@@ -37,7 +39,14 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
     item => {
       return (
         <View style={styles.ItemContainer}>
-          <CardView style={styles.CardContainer}>
+          <CardView
+            isTouchable={true}
+            style={styles.CardContainer}
+            onPress={() => navigation.navigate('LobbyWinnersModal', {
+              winnerId: item.userId,
+              userName: item.userName,
+            })}
+          >
             <View style={styles.FistItemRowContent}>
               <Text style={styles.TextParagraph}>{item.rank || '-'}</Text>
             </View>

@@ -193,10 +193,14 @@ function getUserSeatId(this: TableConnector, response: any) {
   return null
 }
 
-function getDealCardsInfo(this: TableConnector, response: any) {
-  const result = { userSeats: [], userSeatId: -1, timestamp: 0 }
+function getDealCardsInfo(this: TableConnector, response: any, userInGame: boolean) {
+  const result = { userSeats: [], userCards: [], userSeatId: -1, timestamp: 0 }
   const userSeatId = getUserSeatId.call(this, response)
   const { seats } = getUserSeatInfo.call(this, response)
+
+  const userCards = seats.find(user => user.seatId === userSeatId)?.cards
+
+  result.userCards = (userInGame && userCards?.length) ? userCards : []
 
   result.userSeatId = userSeatId
   result.userSeats = seats
@@ -305,7 +309,6 @@ function processStartGame(this: TableConnector, response: any) {
   const gameState: any = { }
   const dealerState: any = { }
   const gameSplitPots: any = { }
-  const showUserCards: any = { }
   const bountyHide: any = { }
   const extraTime: any = { }
   const hideState: any = { }
@@ -314,7 +317,6 @@ function processStartGame(this: TableConnector, response: any) {
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
-  const dealCards = getDealCardsInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
   const postBlinds = getPostBlindInfo.call(this, response)
   const bountyDetails = getBountyInfo.call(this, response)
@@ -337,12 +339,12 @@ function processStartGame(this: TableConnector, response: any) {
     availableExtraTime
   } = getGameStateInfo.call(this, response)
 
+  const dealCards = getDealCardsInfo.call(this, response, userInGame)
+
   const reJoinState = {
     isAutoSitout,
     timestamp: null
   }
-
-  const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
 
   gameState.userSeatId = userSeatId
   gameState.userSeated = userSeated
@@ -363,8 +365,6 @@ function processStartGame(this: TableConnector, response: any) {
   gameSplitPots.gamePots = [this.parseFloat(response.classObj.totalAnteAmount)]
   gameSplitPots.timestamp = response.classObj.timestamp
 
-  showUserCards.userCards = userCards
-  showUserCards.timestamp = null
   hideState.timestamp = null
 
   extraTime.availableExtraTime = availableExtraTime
@@ -380,11 +380,6 @@ function processStartGame(this: TableConnector, response: any) {
 
   // Animation events
   this.fireAnimationEvent('table-user-seated', userSeatedState)
-  if (gameState.userInGame && gameState.userSeated && userCards?.length) {
-    this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
-  } else {
-    this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
-  }
 
   if (this.isTourney && gameSplitPots?.gamePots[0]) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)

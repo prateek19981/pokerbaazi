@@ -11,6 +11,7 @@ import { convertNumberToCommasKLC, images, fixedToDecimal } from '@utils'
 
 import { CardView } from '../../../../components'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { useNavigation } from '@react-navigation/core'
 
 const gobletGold = images['image_goblet_gold']
 const gobletSilver = images['image_goblet_silver']
@@ -38,6 +39,7 @@ const getItemData = (item, isWinnerList, prizeAmount) => {
 
 export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const store = useStores()
+  const navigation = useNavigation()
 
   const prizeList = store.HomeTourneysDetails.prizeList
   const winnerList = store.HomeTourneysDetails.winnerList
@@ -69,7 +71,14 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
 
       return (
         <View style={styles.ItemContainer}>
-          <CardView style={styles.CardContainer}>
+          <CardView
+            style={styles.CardContainer}
+            isTouchable={true}
+            onPress={() => navigation.navigate('LobbyWinnersModal', {
+              winnerId: item.userId,
+              userName: item.userName,
+            })}
+          >
             <View style={styles.FistItemRowContent}>
               {(item.label === 1 && <CustomImage source={gobletGold} style={styles.IconLarge} />) ||
                 (item.label === 2 && <CustomImage source={gobletSilver} style={styles.IconLarge} />) ||
