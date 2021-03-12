@@ -247,7 +247,7 @@ export interface PokerTableState {
 
   userInGame: boolean,
 
-  userSeated: boolean,
+  // userSeated: boolean,
 
   userSeats: PokerTableUserSeatModel[],
 

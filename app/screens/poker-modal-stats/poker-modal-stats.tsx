@@ -268,19 +268,19 @@ export const PokerModalStats: Component<PokerModalStatsProps> = observer((props)
 
     const table = store.PokerTables.activeTable
     const gameState = useGameState(table.roomId)
-    const { userSeated, gameAntiBankingTime } = gameState.state
+    const { gameAntiBankingTime } = gameState.state
 
     const userProfitLossList = await table.c.getProfitLossDetails()
 
     let gameStatsData = { gameStats: { } }
-    if (userSeated) {
+    if (table.userSeated) {
       const data = await table.c.getUserStatistics()
       if (data.success) {
         gameStatsData = data
       }
     }
 
-    setData({ loaded: true, userProfitLossList, gameStats: gameStatsData?.gameStats ?? { }, gameAntiBankingTime, userSeated, roomId: table.roomId })
+    setData({ loaded: true, userProfitLossList, gameStats: gameStatsData?.gameStats ?? { }, gameAntiBankingTime, userSeated: table.userSeated, roomId: table.roomId })
 
     if (isModalOpen.current) {
       loaderHide()

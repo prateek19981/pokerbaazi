@@ -50,6 +50,7 @@ function processUserJoinGame(this: TableConnector, response: any) {
   const source = response.classObj
   const shiftSeats = { timestamp: 0 }
   const gameState: any = { }
+  const userSeatedState: any = { }
 
   if (source.tableIndex !== undefined && source.tableIndex !== null && source.tempBetBalance && source.userName && source.userId) {
 
@@ -61,18 +62,18 @@ function processUserJoinGame(this: TableConnector, response: any) {
 
     gameState.userSeatId = userSeatId
     gameState.userSeated = userSeated
-    // gameState.showPostBlindCheckbox = showPostBlindCheckbox
-    // gameState.gamePostBlind = gamePostBlind
+
+    userSeatedState.userSeated = userSeated
 
     shiftSeats.timestamp = response.classObj.timestamp
 
-    this.fireDataEvent('table-state-update', gameState)
+    this.fireDataEvent('table-join-game-update', gameState)
     this.fireDataEvent('table-join-seat', joinSeat)
 
     // Animation events
     this.fireAnimationEvent('table-shift-seats', shiftSeats)
-    // this.fireAnimationEvent('table-player-image-show', joinSeat)
     this.fireAnimationEvent('table-player-show', joinSeat)
+    this.fireAnimationEvent('table-user-seated', userSeatedState)
 
     // Show/Hide post blinds
     if (postBlinds.showPostBlindCheckbox && !this.isTourney) {

@@ -24,7 +24,7 @@ const pokerTableProps = {
   tourneyId: types.integer,
   lobbyId: types.integer,
   serverId: types.integer,
-  serverUrl: types.string,
+  serverUrl: types.string
 }
 
 const pokerTableInstances = (self) => ({
@@ -64,7 +64,10 @@ const pokerTableGameState = (self) => ({
   userTabTimer: false,
 
   /** @param chatMessages: {PokerTableChatHistoryItemModel[]} */
-  chatMessages: []
+  chatMessages: [],
+
+  /** @param userSeated: {types.boolean} */
+  userSeated: false
 
 })
 
@@ -258,6 +261,10 @@ const pokerTableSetActions = (self) => ({
     self.chatMessages = [value, ...self.chatMessages].slice(0, 20)
   },
 
+  setUserSeated(value: boolean) {
+    if (value !== self.userSeated) self.userSeated = value
+  },
+
   setUserAvatar(avatarId: number) {
     self.eventQueueManager.emit('model', 'table-set-user-avatar', avatarId)
   },
@@ -344,4 +351,4 @@ export const PokerTableViewModel = types
   .actions(pokerTableSetActions)
   .views(pokerTableViews)
 
-export interface PokerTableView extends Instance<typeof PokerTableViewModel> {}
+export interface PokerTableView extends Instance<typeof PokerTableViewModel> { }

@@ -9,7 +9,7 @@ const state: PokerTableState = {
 
   userInGame: false,
 
-  userSeated: false,
+  // userSeated: false,
 
   userSeats: [],
 

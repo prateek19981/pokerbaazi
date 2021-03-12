@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { CustomImage, CustomImageRef, IconAvatar, SwipeModal } from '@components'
@@ -11,23 +11,26 @@ import * as Haptics from 'expo-haptics'
 import { colors, Icon } from '@theme'
 import { Divider } from 'react-native-elements'
 import { GameListType } from '../../models/constants'
+import { PokerTableState } from '../poker-table-main/poker-table-main-state.props'
 
-const userLevel = images['image_user_level']
-const checkboxIcon = images['image_checkbox']
+interface PokerModalMenuProps { }
 
-interface PokerModalMenuComponentProps { }
+interface PokerModalMenuComponentProps {
+  userSeated: boolean
+  gameState
+}
 
 const isOFC = false
 
-const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = observer(props => {
+const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo(props => {
+  const { userSeated, gameState } = props
+
   const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthDetails
   const table = store.PokerTables
-  const isMenuOpen = store.PokerTables.showPokerMenu.isVisible
 
   const [itemsList, setActiveItems] = useState([])
-  const gameState = useGameState(table?.activeTable?.roomId)
 
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const straddleImageRef = useRef<CustomImageRef>(null)
@@ -53,37 +56,31 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     await table.activeTable.c.setAutoAddOn(value)
   }
 
-  const tourneyOptionsListRef = useRef([{
+  const tourneyOptionsListRef = [{
     name: 'Auto Re-buy',
-    isActive: gameState.state?.gameOptionAutoReBuyChecked,
     onPress: async () => {
+      const isActive = gameState.state?.gameOptionAutoReBuyChecked
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
-      const isActive = tourneyOptionsListRef[0].isActive
-      tourneyOptionsListRef[0].isActive = !isActive
       tourneyOptionRef[0].image.setNativeProps({ style: !isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
       await setAutoReBuy(!isActive ? 1 : 0, false)
     }
   }, {
     name: 'Auto 2x Re-buy',
-    isActive: gameState.state?.gameOptionAutoDoubleReBuyChecked,
     onPress: async () => {
+      const isActive = gameState.state?.gameOptionAutoDoubleReBuyChecked
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
-      const isActive = tourneyOptionsListRef[1].isActive
-      tourneyOptionsListRef[1].isActive = !tourneyOptionsListRef[1].isActive
       tourneyOptionRef[1].image.setNativeProps({ style: !isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
       await setAutoReBuy(!isActive ? 1 : 0, true)
     }
   }, {
     name: 'Auto Add-on',
-    isActive: gameState.state?.gameOptionAutoAddOnChecked,
     onPress: async () => {
+      const isActive = gameState.state?.gameOptionAutoAddOnChecked
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
-      const isActive = tourneyOptionsListRef[2].isActive
-      tourneyOptionsListRef[2].isActive = !tourneyOptionsListRef[2].isActive
       tourneyOptionRef[2].image.setNativeProps({ style: !isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
       await setAutoAddOn(!isActive ? 1 : 0)
     }
-  }]).current
+  }]
 
   const updateActiveItems = index => {
     const copyList = [...itemsList]
@@ -120,14 +117,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     })
   ), [navigation])
 
-  const onGoBackToLobby = useCallback(() => {
+  const onGoBackToLobby = () => {
     // console.log(Date.now(), 'Navigating to BackToLobby')
     store.PokerTables.setShowPokerMenu(false)
     InteractionManager.runAfterInteractions(() => {
       // console.log(Date.now(), 'Navigating to BackToLobby - calling navigate')
       goBack()
     })
-  }, [gameState.state?.isTourney])
+  }
 
   const onThemeSettingsPress = () => {
     store.PokerTables.setShowPokerMenu(false)
@@ -181,13 +178,13 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   useEffect(() => {
     const itemsForCheckboxList = []
-    if (gameState.state?.userSeated) {
+    if (userSeated) {
       if (isOFC) {
         itemsForCheckboxList.push({ name: 'Exit Next Hard', isActive: false }, { name: 'Auto Ready', isActive: false })
       }
       setActiveItems(itemsForCheckboxList)
     }
-  }, [isOFC, gameState.state?.userSeated])
+  }, [])
 
   const toggleRit = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
@@ -201,16 +198,17 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     gameState.setState(table.activeTable.roomId, { gameOptionStraddleChecked: !gameState.state?.gameOptionStraddleChecked })
     await table.activeTable.c.setStraddle(gameState.state?.gameOptionStraddleChecked)
     straddleImageRef.current.setNativeProps({ style: gameState.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
-
   }
 
-  const updateStepAwayData = async (type: number, sitOut: boolean) => {
+  const updateStepAwayData = async () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
+    const sitOut = !gameState.state?.sitOutNextHand
     sitOutImageRef.current.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
-    await table.activeTable.c.userSitOut(sitOut, type)
+    await table.activeTable.c.userSitOut(sitOut, 1)
   }
+
   useEffect(() => {
-    if (gameState.state?.userSeated && gameState.state?.isTourney) {
+    if (userSeated && gameState.state?.isTourney) {
       if (gameState.state?.gameAutoReBuyAllowed) {
         tourneyOptionRef[0].view && tourneyOptionRef[0].view.setNativeProps({ display: 'flex' })
         tourneyOptionRef[0].image && tourneyOptionRef[0].image.setNativeProps({
@@ -238,7 +236,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         tourneyOptionRef[2].view && tourneyOptionRef[2].view.setNativeProps({ display: 'none' })
       }
     }
-  }, [gameState.state?.userSeated, gameState.state?.isTourney, gameState.state?.gameAutoReBuyAllowed, gameState.state?.gameAutoDoubleReBuyAllowed, gameState.state?.gameAutoAddOnAllowed])
+  }, [gameState])
+
+  // console.log('PokerModalMenu Render')
 
   return (
     <View style={styles.Container}>
@@ -247,7 +247,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>
           <View style={styles.UserLevel}>
-            <CustomImage style={styles.UserLevelIcon} source={userLevel} />
+            <CustomImage style={styles.UserLevelIcon} source={images['image_user_level']} />
             <Text style={styles.UserLevelText}>{authDetails.userLevel}</Text>
           </View>
         </View>
@@ -265,31 +265,31 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
         </TouchableOpacity>
 
-        {gameState.state?.userSeated && !gameState.state?.isTourney ? (
+        {userSeated && !gameState?.state?.isTourney ? (
           <TouchableOpacity onPress={leaveSeatHandler} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Leave Seat</Text>
           </TouchableOpacity>
         ) : null}
 
-        {gameState.state?.userSeated && !gameState.state?.isTourney ? (
+        {userSeated && !gameState?.state?.isTourney ? (
           <TouchableOpacity onPress={onTopUpPress} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Top up</Text>
           </TouchableOpacity>
         ) : null}
 
-        {gameState.state?.userSeated && gameState.state?.isTourney && gameState.state?.gameReBuyAllowed ? (
+        {userSeated && gameState?.state?.isTourney && gameState?.state?.gameReBuyAllowed ? (
           <TouchableOpacity onPress={reBuy} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Rebuy</Text>
           </TouchableOpacity>
         ) : null}
 
-        {gameState.state?.userSeated ? (
+        {userSeated ? (
           <>
             <TouchableOpacity
-              onPress={() => { updateStepAwayData(1, !gameState.state?.sitOutNextHand).then() } }
+              onPress={updateStepAwayData}
               style={styles.DrawerRowContainer}
               activeOpacity={0.6}
             >
@@ -299,8 +299,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               </View>
               <CustomImage
                 ref={sitOutImageRef}
-                style={gameState.state?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                source={checkboxIcon}
+                style={gameState?.state?.sitOutNextHand ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+                source={images['image_checkbox']}
               />
             </TouchableOpacity>
           </>
@@ -318,7 +318,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         <Divider style={styles.Divider} />
 
-        {gameState.state?.userSeated && gameState.state?.isTourney &&
+        {userSeated && gameState?.state?.isTourney &&
         (tourneyOptionsListRef.map((item, index) => (
           <TouchableOpacity
             key={item.name}
@@ -332,14 +332,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             </View>
             <CustomImage
               ref={ref => { tourneyOptionRef[index].image = ref }}
-              style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-              source={checkboxIcon}
+              style={styles.CheckBoxImage}
+              source={images['image_checkbox']}
             />
 
           </TouchableOpacity>
         ))) }
 
-        {gameState.state?.userSeated &&
+        {userSeated &&
         itemsList.map((item, index) => {
           return (
             <TouchableOpacity
@@ -353,14 +353,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               </View>
               <CustomImage
                 style={item.isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-                source={checkboxIcon}
+                source={images['image_checkbox']}
               />
 
             </TouchableOpacity>
           )
         })}
 
-        {gameState.state?.userSeated && gameState.state?.gameStraddleAllowed && (
+        {userSeated && gameState?.state?.gameStraddleAllowed && (
           <TouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer} activeOpacity={0.6}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
@@ -368,13 +368,13 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             </View>
             <CustomImage
               ref={straddleImageRef}
-              style={gameState.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-              source={checkboxIcon}
+              style={gameState?.state?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+              source={images['image_checkbox']}
             />
           </TouchableOpacity>
         )}
 
-        {!gameState.state?.isTourney && gameState.state?.userSeated && !gameState.state?.gameRitAllowed && (
+        {!gameState?.state?.isTourney && userSeated && !gameState?.state?.gameRitAllowed && (
           <TouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer} activeOpacity={0.6}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
@@ -382,8 +382,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             </View>
             <CustomImage
               ref={ritImageRef}
-              style={gameState.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
-              source={checkboxIcon}
+              style={gameState?.state?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage}
+              source={images['image_checkbox']}
             />
 
           </TouchableOpacity>
@@ -409,11 +409,16 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   )
 })
 
-interface PokerModalMenuProps { }
-
 export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
+
+  const gameMenuModalRef = useRef(null)
+  const isVisible = store.PokerTables.showPokerMenu.isVisible
+  const table = store.PokerTables.activeTable
+  const currGameState = table?.roomId ? useGameState(table.roomId) : { }
+
+  const [gameState, setGameState] = useState(currGameState)
 
   const onModalHide = async () => {
 
@@ -432,12 +437,27 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
       // Remove table from MST
       await store.PokerTables.exitTable(tableToExit, true)
     }
+
+    store.PokerTables.setShowPokerMenu(false)
   }
+
+  useEffect(() => {
+    (async () => {
+      if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected && isVisible) {
+        setGameState(currGameState)
+        gameMenuModalRef.current && gameMenuModalRef.current.show()
+      } else {
+        gameMenuModalRef.current && gameMenuModalRef.current.hide()
+      }
+    })()
+  }, [isVisible])
+
+  // console.log('PokerModalMenu Wrapper Render')
 
   return (
     <SwipeModal
-      isVisible={store.PokerTables.showPokerMenu.isVisible}
-      onBackdropPress={() => store.PokerTables.setShowPokerMenu(false)}
+      ref={gameMenuModalRef}
+      onBackdropPress={() => { store.PokerTables.setShowPokerMenu(false) }}
       onModalHide={onModalHide}
       slideDirection={'left'}
       showHeader={false}
@@ -446,7 +466,10 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
       containerStyle={styles.PokerMenuModal}
       animatedContainerStyle={styles.PokerMenuModal}
     >
-      <PokerModalMenuComponent/>
+      <PokerModalMenuComponent
+        userSeated={table?.userSeated}
+        gameState={gameState}
+      />
     </SwipeModal>
   )
 })

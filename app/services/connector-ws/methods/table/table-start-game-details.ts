@@ -309,6 +309,7 @@ function processStartGame(this: TableConnector, response: any) {
   const bountyHide: any = { }
   const extraTime: any = { }
   const hideState: any = { }
+  const userSeatedState: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
@@ -369,12 +370,16 @@ function processStartGame(this: TableConnector, response: any) {
   extraTime.availableExtraTime = availableExtraTime
   extraTime.timestamp = response.classObj.timestamp
 
+  userSeatedState.userSeated = userSeated
+
   bountyHide.timestamp = response.classObj.timestamp
+
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
   this.fireDataEvent('table-start-game', gameState)
 
   // Animation events
+  this.fireAnimationEvent('table-user-seated', userSeatedState)
   if (gameState.userInGame && gameState.userSeated && userCards?.length) {
     this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
   } else {

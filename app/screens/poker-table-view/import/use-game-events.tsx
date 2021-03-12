@@ -410,7 +410,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-set-user-avatar') {
-      if (gameState.state?.userSeated) {
+      if (table.userSeated) {
         blocks.player.current && blocks.player.current.updateAvatar({ seatId: gameState.state?.userSeatId, avatarId: params })
       }
     }
@@ -565,6 +565,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (!store.PokerTables.isChatMuteAll && !(params.chatMessage.seatId === -1 && store.PokerTables.isSpectatorChatMuted)) {
         table.setChatMessages(params.chatMessage)
       }
+    }
+
+    else if (event === 'table-user-seated') {
+      table.setUserSeated(params.userSeated)
     }
 
   }, [table.isReady])

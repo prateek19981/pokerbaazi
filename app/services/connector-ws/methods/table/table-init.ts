@@ -596,6 +596,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const hideActions: any = { }
   const extraTime: any = {}
   const bountyHide: any = { }
+  const userSeatedState: any = { }
 
   const gameSpinner = getSpinnerInfo.call(this, response)
   const gamePots = getSplitPotsInfo.call(this, response)
@@ -728,12 +729,16 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   hideActions.timestamp = response.classObj.timestamp
   hideUserCards.timestamp = response.classObj.timestamp
 
+  userSeatedState.userSeated = userSeated
+  userSeatedState.timestamp = response.classObj.timestamp
+
   bountyHide.timestamp = response.classObj.timestamp
 
   this.fireDataEvent('table-init', gameState)
 
   // Animation events
   this.fireAnimationEvent('table-init', gameState)
+  this.fireAnimationEvent('table-user-seated', userSeatedState)
 
   // Show spinner
   if (gameSpinner.spinnerInfo) {

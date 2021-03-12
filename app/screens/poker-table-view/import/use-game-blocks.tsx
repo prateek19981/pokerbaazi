@@ -99,7 +99,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   const onPlayerImagePress = useCallback(seatId => {
     const seatInfo = gameState.state.userSeats.find((user: any) => user.seatId === seatId)
     if (!seatInfo) {
-      if (!gameState.state.userSeated && !gameState.state.isTourney) {
+      if (!table.userSeated && !gameState.state.isTourney) {
         store.PokerTables.setShowBuyIn({ isVisible: true, seatId: seatId })
       }
     } else {
