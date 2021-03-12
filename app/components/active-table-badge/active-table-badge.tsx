@@ -21,7 +21,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const navigation = useNavigation()
   const authDetails = store.AuthDetails
 
-  const turnIndicatorOpacity = useRef(new Reanimated.Value(1)).current
+  const turnIndicatorOpacity = useRef(new Reanimated.Value(0)).current
 
   const activeTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
   const isUserTurn = store.PokerTables.openTables.filter(table => table.userTabTimer).length > 0
