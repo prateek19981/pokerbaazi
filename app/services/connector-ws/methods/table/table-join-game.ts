@@ -15,7 +15,12 @@ function getGameStateInfo(this: TableConnector, response: any) {
 function getJoinSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { joinSeat: { }, timestamp: 0 }
-
+  const isCity = this.parseString(source.city) && this.parseString(source.city) !== 'none'
+  const location = `${isCity ? this.parseString(source.city) : ''}${
+    this.parseString(source.state) && this.parseString(source.state) !== 'none'
+      ? `${isCity && `, `}${this.parseString(source.state)}`
+      : ''
+  }`
   result.joinSeat = {
     seatId: this.parseInt(source.tableIndex),
     state: !this.isTourney ? 'waitingForBlinds' : 'none',
@@ -24,8 +29,7 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
     userId: this.parseInt(source.userId),
     avatarId: this.parseInt(source.avatarNumber),
     level: this.parseString(source.tierLevelName),
-    city: this.parseString(source.city),
-    stateName: this.parseString(source.state),
+    location: location,
     device: this.parseString(source.deviceType),
     cards: [],
   }

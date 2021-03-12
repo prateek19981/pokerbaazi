@@ -107,9 +107,9 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     }
   }, [table])
 
-  const onCardPress = useCallback(async (seatId: number, cardIndexPressed: number, showCardSelected: boolean) => {
+  const onCardPress = useCallback(async (seatId: number, showCardDetails: any) => {
     if (gameState.state.userSeated && gameState.state.userSeatId === seatId) {
-      await table.c.setShowCards(cardIndexPressed, showCardSelected)
+      await table.c.setShowCards(showCardDetails)
     } else {
       onPlayerImagePress(seatId)
     }

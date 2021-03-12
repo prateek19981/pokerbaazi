@@ -41,7 +41,8 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
     numberOfSeats,
     showAllPercentages,
     onCardPress,
-    showCardSelected
+    showCardSelected,
+    showCardDetails
   } = props
 
   const start = 0.5
@@ -170,7 +171,8 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
           style={styles.Shadow}
           onPress={() => {
             showCardSelected.current = !showCardSelected.current // Toggling card clicked value
-            onCardPress(id % numberOfSeats, cardNumber, showCardSelected.current)
+            showCardDetails.current[`showCardNo${cardNumber + 1}`] = showCardSelected.current ? 1 : 0
+            onCardPress(id % numberOfSeats, showCardDetails.current)
             showCardIconRef.current && showCardIconRef.current.setNativeProps({
               display: showCardSelected.current ? 'flex' : 'none',
               style: { position: showCardSelected.current ? 'absolute' : 'relative' }
@@ -210,7 +212,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     const openAllCards = useRef(new Animated.Value(0)).current
     const showAllPercentages = useRef(new Animated.Value(0)).current
     const dealingStatus = useRef<number>(0)
-
+    const showCardDetails = useRef({})
     const animations = useRef({
       reset: null,
       deal: null,
@@ -275,7 +277,18 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
 
     }, [points.numberOfCards, points.numberOfSeats, points.playerCards, seats])
 
+    const setInitialShowCardsDetails = () => {
+      Array(points.numberOfCards).fill(0).forEach((_, index) => {
+        showCardDetails.current[`showCardNo${index + 1}`] = 0
+      })
+    }
+
+    const initialShowCardsDetails = useMemo(() => {
+      setInitialShowCardsDetails()
+    }, [points.numberOfCards])
+
     const cleanCards = () => {
+      setInitialShowCardsDetails()
       dealing.setValue(0)
       openAllCards.setValue(0)
       seats.forEach(seat => {
@@ -583,6 +596,7 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
               numberOfSeats={points.numberOfSeats}
               showCardSelected={meta.showCardSelected}
               onCardPress={onCardPress}
+              showCardDetails={showCardDetails}
             />
           )
         }),

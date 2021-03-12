@@ -133,8 +133,8 @@ function getUserSeatInfo(this: TableConnector, response: any) {
   const result = { seats: [], timestamp: 0 }
 
   if (source.details) {
-    const userInfo: any = Object.values(source.details)
-
+    const details = { ...source.cloneDetails, ...source.details }
+    const userInfo: any = Object.values(details)
     for (const user of userInfo) {
       const seatId = this.parseInt(user.tableIndex)
 
@@ -142,7 +142,8 @@ function getUserSeatInfo(this: TableConnector, response: any) {
 
       const state = getUserCaption.call(this, user)
       const cards = getFormattedCards.call(this, this.parseString(user.playersCards))
-
+      const isCity = user.city && user.city !== 'none'
+      const location = `${isCity ? user.city : ''}${user.state && user.state !== 'none' ? `${isCity && `, `}${user.state}` : ''}`
       result.seats.push({
         seatId,
         userId: this.parseInt(user.userId),
@@ -150,9 +151,8 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         username: this.parseString(user.userName),
         stake: this.parseFloat(user.tempBetBalance),
         level: this.parseString(user.tierLevelName),
-        city: this.parseString(user.city),
-        stateName: this.parseString(user.state),
         device: this.parseString(user.deviceType),
+        location,
         state,
         cards
       })

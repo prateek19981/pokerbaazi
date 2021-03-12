@@ -83,11 +83,10 @@ export const PlayerInfo = memo(
 
     const playerInfoModalRef = useRef(null)
     const avatarRef = useRef(null)
-    const lottiesViewRef = useRef<FlatList>(null)
+    const lottiesViewRef = useRef(null)
     const opponentViewRef = useRef(null)
     const userNameRef = useRef(null)
-    const userCityRef = useRef(null)
-    const userStateRef = useRef(null)
+    const userLocationRef = useRef(null)
     const userDeviceRef = useRef(null)
     const userLevelRef = useRef(null)
     const stasticsViewRef = useRef(null)
@@ -108,27 +107,21 @@ export const PlayerInfo = memo(
       avatarRef.current.setIcon(getAvatarIcon(avatarId))
     }).current
 
-    const setUserLevel = useRef(setUserLevel => {
-      userLevelRef.current.setNativeProps({ text: setUserLevel })
+    const setUserLevel = useRef(userLevel => {
+      userLevelRef.current.setNativeProps({ text: userLevel })
     }).current
 
-    const setUserName = useRef(setUserName => {
-      userNameRef.current.setNativeProps({ text: setUserName })
+    const setUserName = useRef(userName => {
+      userNameRef.current.setNativeProps({ text: userName })
     }).current
 
-    const setUserCity = useRef(setUserCity => {
-      const city = setUserCity && setUserCity !== 'none' ? `${setUserCity}, ` : ''
-      userCityRef.current.setNativeProps({ text: city })
-    }).current
-
-    const setUserState = useRef(setUserState => {
-      const state = setUserState && setUserState !== 'none' ? `${setUserState}` : ''
-      userStateRef.current.setNativeProps({ text: state })
-    }).current
-
-    const setUserDevice = useRef(setUserDevice => {
-      const device = setUserDevice ? `Device: ${setUserDevice}` : ''
+    const setUserDevice = useRef(userDevice => {
+      const device = userDevice ? `Device: ${userDevice}` : ''
       userDeviceRef.current.setNativeProps({ text: device })
+    }).current
+
+    const setLocation = useRef(location => {
+      userLocationRef.current.setNativeProps({ text: location })
     }).current
 
     const setIsOpponent = useRef(isOpponent => {
@@ -173,12 +166,11 @@ export const PlayerInfo = memo(
       setIsOpponent,
       setUserLevel,
       setUserName,
-      setUserCity,
-      setUserState,
+      setLocation,
       setUserDevice,
       setStasticsLoader,
       setStasticsData,
-      setNoStasticsFoundView
+      setNoStasticsFoundView,
     }))
 
     const onPressColorTag = (index) => {
@@ -364,8 +356,7 @@ export const PlayerInfo = memo(
               </View>
               <View style={styles.DeviceDetailContainer}>
                 <View style={styles.PlaceInfoContainer}>
-                  <TextInput ref={userCityRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
-                  <TextInput ref={userStateRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
+                  <TextInput ref={userLocationRef} style={styles.UserDetailText} editable={false} underlineColorAndroid={null}/>
                 </View>
                 <TextInput ref={userDeviceRef} style={styles.DeviceText} editable={false} underlineColorAndroid={null}/>
               </View>

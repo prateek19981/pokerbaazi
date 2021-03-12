@@ -15,7 +15,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const { table, onCloseModal } = props
     const store = useStores()
     const getStatusText = () => {
-      switch (table.gameType) {
+      switch (table.gameId) {
         case 1:
           return 'All in'
         case 2:
