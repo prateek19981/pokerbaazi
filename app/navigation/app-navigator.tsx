@@ -90,6 +90,7 @@ import {
 import { observer } from 'mobx-react-lite'
 import { createCustomTopTabNavigator } from './custom-top-tab-navigator'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
+import { ActiveTableBadge } from '../components/active-table-badge/active-table-badge'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -244,18 +245,19 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="LockedAmountDetail" component={LockedAmountDetail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="ResponsibleGaming" component={ResponsibleGaming} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="UserNotifications" component={HomeNotifications}/>
-        <LobbyStack.Screen name={"CashierBalanceDetails"} component={CashierBalanceDetails} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name={"DrawerHandHistory"} component={DrawerHandHistory} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name={"DrawerHandHistorySession"} component={DrawerHandHistorySession} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name={"DrawerHandHistoryItemModal"} component={DrawerHandHistoryItemModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name={"DrawerMyCareer"} component={DrawerMyCareer} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name={'CahierPaymentStatus'} component={CahierPaymentStatus} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name={'CashierNetBanking'} component={CashierNetBanking} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name={'CashierAddUpi'} component={CashierAddUpi} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name={'CashierWalletList'} component={CashierWalletList} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name={'CashierAddName'} component={CashierAddName} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name={'CashierUpiList'} component={CashierUpiList} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierBalanceDetails" component={CashierBalanceDetails} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerHandHistory" component={DrawerHandHistory} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerHandHistorySession" component={DrawerHandHistorySession} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="DrawerHandHistoryItemModal" component={DrawerHandHistoryItemModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name="DrawerMyCareer" component={DrawerMyCareer} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CahierPaymentStatus" component={CahierPaymentStatus} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierNetBanking" component={CashierNetBanking} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierAddUpi" component={CashierAddUpi} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierWalletList" component={CashierWalletList} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierAddName" component={CashierAddName} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierUpiList" component={CashierUpiList} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
+      <ActiveTableBadge/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
     </>
   )

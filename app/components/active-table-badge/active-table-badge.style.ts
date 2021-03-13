@@ -16,7 +16,8 @@ export const styles = StyleSheet.create({
     shadowOpacity: 1,
     shadowRadius: 20,
     elevation: 4.5,
-    zIndex: 10
+    zIndex: 10,
+    bottom: 25 + (Device.insetBottom / 2)
   } as ViewStyle,
 
   OpenTableText: {

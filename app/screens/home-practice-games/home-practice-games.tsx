@@ -14,7 +14,6 @@ import { HomeCashGames as FreerollsGamesList } from '../home-cash-games/home-cas
 import { GameListType, LobbyType } from '../../models/constants'
 import { useStores } from '@models'
 import { Device } from '@utils'
-import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
 
 const buttonActiveOpacity = 0.6
 
@@ -71,7 +70,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
   const navigation = useNavigation()
   const tooltipRef = useRef(null)
   const store = useStores()
-  const { tab } = props.route?.params || { tab: 'TAB1' }
+  const { tab } = props.route?.params || { tab: 'FreerollsTourney' }
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -138,17 +137,16 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
           tabBar={ props => <Tabs {...props} />}
           initialRouteName={tab}
         >
-          <Tab.Screen name={'TAB1'}>
+          <Tab.Screen name={'FreerollsTourney'}>
             {props => (<FreerollsTourneyList {...props}/>)}
           </Tab.Screen>
 
-          <Tab.Screen name={'TAB2'} initialParams={{ gameListType: GameListType.practiceGame }}>
+          <Tab.Screen name={'FreerollsGames'} initialParams={{ gameListType: GameListType.practiceGame }}>
             {props => (<FreerollsGamesList {...props} />)}
           </Tab.Screen>
 
         </Tab.Navigator>
       </View>
-      <ActiveTableBadge/>
     </View>
   )
 }

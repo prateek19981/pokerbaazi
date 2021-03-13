@@ -16,7 +16,6 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { GameListType } from '../../models/constants'
 import { URL } from '../static-screen-urls'
 import { Device } from '@utils'
-import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
 import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
 
 const buttonActiveOpacity = 0.6
@@ -163,7 +162,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             )
         }
       </View>
-      <ActiveTableBadge/>
     </View>
   )
 })

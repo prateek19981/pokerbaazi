@@ -4,7 +4,7 @@ import { onSnapshot } from 'mobx-state-tree'
 import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
 import { mst } from 'reactotron-mst'
 import { Device, RootNavigation } from '@utils'
-import { AsyncStorage } from 'react-native'
+import AsyncStorage from '@react-native-community/async-storage'
 import { config } from '@config'
 
 // Teach TypeScript about the bad things we want to do.
@@ -21,7 +21,7 @@ declare global {
 const noop = () => undefined
 
 // in dev, we attach Reactotron, in prod we attach a interface-compatible mock.
-if (Device.isExpo) {
+if (Device.isDebug) {
   console.tron = Tron // attach reactotron to `console.tron`
 } else {
   // attach a mock so if things sneaky by our __DEV__ guards, we won't crash.
@@ -84,7 +84,7 @@ export class Reactotron {
    * @param initialData Data to initially import into the store
    */
   setRootStore(rootStore: any, initialData: any) {
-    if (Device.isExpo) {
+    if (Device.isDebug) {
       rootStore = rootStore as RootStore // typescript hack
       this.rootStore = rootStore
 
@@ -110,7 +110,7 @@ export class Reactotron {
    */
   async setup() {
     // only run this in dev... metro bundler will ignore this block: 🎉
-    if (Device.isExpo) {
+    if (Device.isDebug) {
       // configure reactotron
       Tron.configure({
         name: this.config.name || require('../../../package.json').name,

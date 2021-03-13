@@ -15,7 +15,6 @@ import { colors, Icon } from '@theme'
 import { Tooltip } from 'react-native-elements'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { URL } from '../static-screen-urls'
-import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
 import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
 import { translate } from '../../i18n'
 
@@ -85,7 +84,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
-  const { tab } = props.route?.params || { tab: 'TAB1' }
+  const { tab } = props.route?.params || { tab: 'AllTourneysList' }
   const { isLoading, isFailed, filteredList, plsList, nlpList, satelliteList, showTourneyLoader, setShowTourneyLoader } = store.HomeTourneysList
 
   const [isRefreshing, setRefreshing] = useState(false)
@@ -144,16 +143,16 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   }, [])
 
   const tabs = [{
-    name: 'TAB1',
+    name: 'AllTourneysList',
     list: filteredList
   }, {
-    name: 'TAB2',
+    name: 'SatelliteList',
     list: satelliteList
   }, {
-    name: 'TAB3',
+    name: 'NlpList',
     list: nlpList
   }, {
-    name: 'TAB4',
+    name: 'PlsList',
     list: plsList
   }]
 
@@ -237,7 +236,6 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
             </Tab.Screen>
           ))}
       </Tab.Navigator>
-      <ActiveTableBadge/>
     </View>
   )
 })

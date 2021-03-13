@@ -21,7 +21,6 @@ import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
 import { images } from '@utils'
 import { ListItem } from './components/list-item/list-item'
 import { translate } from '../../i18n'
-import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
 import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
 import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
 
@@ -285,7 +284,6 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         title={customProps.title}
         showTitleDropDown
       />
-      <ActiveTableBadge/>
       <View style={styles.MarginHelper} />
       <TinyCarousel tournamentBanners={privateTablesListBanners} />
       <View style={styles.ActionButtonWrapper} >

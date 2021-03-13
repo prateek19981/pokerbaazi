@@ -60,10 +60,6 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
-  OpenTable: {
-    bottom: 11,
-  } as ViewStyle,
-
   NotificationDot: {
     position: 'absolute',
     right: 2,

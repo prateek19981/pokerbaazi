@@ -16,7 +16,6 @@ import { config } from '@config'
 import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
 import { translate } from '../../i18n'
-import { ActiveTableBadge } from '../../components/active-table-badge/active-table-badge'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -229,7 +228,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         renderItem={renderMainItem}
       />
       {/* {renderTestTables()} */}
-      <ActiveTableBadge style={styles.OpenTable}/>
     </View>
   )
 })

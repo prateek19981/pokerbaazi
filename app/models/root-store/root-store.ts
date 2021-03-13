@@ -110,6 +110,21 @@ const rootStoreViews = (self) => ({
   get isPlayingTable() {
     return self.PokerTables.autoOpenTables && self.PokerTables.autoOpenTables.length > 0
   },
+
+  get navigationRoute() {
+    const routeStack = []
+    let route = self.NavigationState
+    while (route) {
+      const state = route.state
+      route.name && routeStack.push(route.name)
+      if (state?.routes?.length && state.index < state.routes.length) {
+        route = state.routes[state.index]
+      } else {
+        return routeStack
+      }
+    }
+    return []
+  },
 })
 
 const rootAppStateActions = (self) => {
@@ -137,10 +152,13 @@ const rootNavStateActions = (self) => {
       const previousRouteName = routeName
       const currentRouteName = getActiveRouteName(navState)
       if (previousRouteName !== currentRouteName) {
-        Device.isExpo && console.tron.log(currentRouteName)
+        Device.isDebug && console.tron.log(currentRouteName)
       }
       routeName = currentRouteName
-      self.NavigationState = { state: navState }
+      self.NavigationState = {
+        state: navState,
+        currentRouteName,
+      }
     },
     initialNavState: () => {
       return self.NavigationState.state
@@ -151,7 +169,7 @@ const rootNavStateActions = (self) => {
     validateNavState: flow(function* () {
       if (self.NavigationState.state) {
         let stack
-        if (Device.isExpo) {
+        if (Device.isDebug) {
           stack = self.NavigationState.state.routes.find(route => route.name === 'MainStack')
         } else {
           stack = self.NavigationState.state
