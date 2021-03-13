@@ -17,25 +17,26 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.tourneyStatus = this.parseInt(source.userButtonStatus.id)
 
   if (source.tournamentWinnerList) {
-    data.prizeList = source.tournamentWinnerList.map(ele => ({
-      rank: this.parseInt(ele.rank),
-      userName: this.parseString(ele.userName),
-      userId: this.parseString(ele.userId),
-      amount: this.parseFloat(ele.prizeDetails?.split(' ')[0]),
+    data.prizeList = source.tournamentWinnerList.map(winner => ({
+      rank: this.parseInt(winner.rank),
+      userName: this.parseString(winner.userName),
+      userId: this.parseInt(winner.userId),
+      amount: this.parseFloat(winner.prizeDetails?.split(' ')[0]),
     }))
   } else {
-    data.prizeList = source.tournamentPriceList.map(ele => ({
-      rank: this.parseString(ele.lable),
-      amount: this.parseFloat(ele.value?.split(' ')[0])
+    data.prizeList = source.tournamentPriceList.map(prize => ({
+      rank: this.parseString(prize.lable),
+      amount: this.parseFloat(prize.value?.split(' ')[0])
     }))
   }
 
-  data.playerEntriesList = source.tournamentPlayerList.map(ele => ({
-    rank: this.parseInt(ele.rank),
-    walletAmount: this.parseFloat(ele.walletAmount),
-    userName: this.parseString(ele.userName),
-    bountyAmount: parseFloat(ele.bountyAmount),
-    status: parseInt(ele.status)
+  data.playerEntriesList = source.tournamentPlayerList.map(entry => ({
+    rank: this.parseInt(entry.rank),
+    walletAmount: this.parseFloat(entry.walletAmount),
+    userName: this.parseString(entry.userName),
+    bountyAmount: parseFloat(entry.bountyAmount),
+    status: parseInt(entry.status),
+    userId: this.parseInt(entry.userId),
   }))
 
   const mainTourneyDetails: any = source.details
@@ -90,28 +91,28 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   mainTourneyDetails.nextLevelIn && (data.nextLevelIn = this.parseInt(mainTourneyDetails.nextLevelIn))
 
   source.tournamentTablesList &&
-    (data.tableList = source.tournamentTablesList.map(el => ({
-      playerCount: this.parseInt(el.currentPlayersCount),
-      status: this.parseInt(el.status),
-      maxStake: this.parseInt(el.largestStake),
-      minStake: this.parseInt(el.smallestStake),
-      tourneyId: this.parseInt(el.tournamentId),
-      tableId: this.parseInt(el.tableId),
-      tableName: this.parseString(el.tableName)
+    (data.tableList = source.tournamentTablesList.map(table => ({
+      playerCount: this.parseInt(table.currentPlayersCount),
+      status: this.parseInt(table.status),
+      maxStake: this.parseInt(table.largestStake),
+      minStake: this.parseInt(table.smallestStake),
+      tourneyId: this.parseInt(table.tournamentId),
+      tableId: this.parseInt(table.tableId),
+      tableName: this.parseString(table.tableName)
     })))
 
   if (source.childTournamentDetails) {
-    data.satelliteTourneyList = source.childTournamentDetails.map(ele => ({
-      tourneyPlayerCount: this.parseInt(ele.tournamentPlayerCount),
-      tourneyWinAmount: this.parseFloat(ele.tournamentWinAmount),
-      tourneyStatus: this.parseInt(ele.tournamentStatus),
-      buyIn: this.parseInt(ele.buyIn),
-      entryFee: this.parseFloat(ele.entryFee),
-      tourneyName: this.parseString(ele.tournamentName),
-      tourneyStartTime: this.parseInt(ele.tournamentStartTime),
-      serverUrl: this.parseString(ele.serverURL),
-      serverId: this.parseInt(ele.serverId),
-      tourneyId: this.parseInt(ele.id)
+    data.satelliteTourneyList = source.childTournamentDetails.map(childTourney => ({
+      tourneyPlayerCount: this.parseInt(childTourney.tournamentPlayerCount),
+      tourneyWinAmount: this.parseFloat(childTourney.tournamentWinAmount),
+      tourneyStatus: this.parseInt(childTourney.tournamentStatus),
+      buyIn: this.parseInt(childTourney.buyIn),
+      entryFee: this.parseFloat(childTourney.entryFee),
+      tourneyName: this.parseString(childTourney.tournamentName),
+      tourneyStartTime: this.parseInt(childTourney.tournamentStartTime),
+      serverUrl: this.parseString(childTourney.serverURL),
+      serverId: this.parseInt(childTourney.serverId),
+      tourneyId: this.parseInt(childTourney.id)
     }))
 
     data.satelliteTourneyCount = this.parseInt(source.childTournamentDetails.length)
