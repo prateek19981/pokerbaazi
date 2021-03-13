@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import React, { useCallback, useEffect, useRef } from 'react'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './entries.styles'
@@ -20,53 +20,36 @@ export interface EntriesScreenProps {
 export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
-  const auth = store.AuthDetails
-  const userName = auth.userNickname
-  const playerEntriesList = store.HomeTourneysDetails.playerEntriesList
-  let isElementFound = false
-  let selectedItem
 
-  useEffect(() => {
-    playerEntriesList.map(element => {
-      if (element.userName === userName) {
-        selectedItem = element
-        isElementFound = true
-      }
-    })
-  })
+  const { playerEntriesList } = store.HomeTourneysDetails
+  const currentUser = playerEntriesList?.find(item => item.userName === store.AuthDetails.userNickname)
 
-  const renderItem = useCallback(
-    item => {
-      return (
-        <View style={styles.ItemContainer}>
-          <CardView
-            isTouchable={true}
-            style={styles.CardContainer}
-            onPress={() => navigation.navigate('LobbyWinnersModal', {
-              winnerId: item.userId,
-              userName: item.userName,
-            })}
-          >
-            <View style={styles.FistItemRowContent}>
-              <Text style={styles.TextParagraph}>{item.rank || '-'}</Text>
-            </View>
-            <View style={styles.SecondItemRowContent}>
-              <Text style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </Text>
-            </View>
-            <View style={styles.ThirdItemRowContent}>
-              <CustomImage source={gamesChipIcon} style={styles.GamesChipIconStyle} />
-              <Text style={styles.TextPrimaryBlack}>
-                {convertNumberToCommasKLC(item.walletAmount, false, false, true) || ' - '}
-              </Text>
-            </View>
-          </CardView>
-        </View>
-      )
-    },
-    [playerEntriesList],
-  )
+  const onItemPress = useRef(item => {
+    navigation.navigate('LobbyWinnersModal', { winnerId: item.userId, userName: item.userName })
+  }).current
 
-  const renderHeader = () => {
+  const renderItem = useRef(({ item }) => {
+    return (
+      <View style={styles.ItemContainer}>
+        <CardView isTouchable={!!item.userId} style={styles.CardContainer} onPress={() => onItemPress(item)}>
+          <View style={styles.FistItemRowContent}>
+            <Text style={styles.TextParagraph}>{item.rank || '-'}</Text>
+          </View>
+          <View style={styles.SecondItemRowContent}>
+            <Text style={styles.TextPrimary}>{item.userName || `${'User'} ${item.rank || '-'}`} </Text>
+          </View>
+          <View style={styles.ThirdItemRowContent}>
+            <CustomImage source={gamesChipIcon} style={styles.GamesChipIconStyle} />
+            <Text style={styles.TextPrimaryBlack}>
+              {convertNumberToCommasKLC(item.walletAmount, false, false, true) || ' - '}
+            </Text>
+          </View>
+        </CardView>
+      </View>
+    )
+  }).current
+
+  const renderHeader = useRef(() => {
     return (
       <View style={styles.HeaderContainer}>
         <View style={styles.HeaderContentContainer}>
@@ -79,39 +62,38 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
         </View>
       </View>
     )
-  }
+  }).current
 
-  const renderFooter = () => (
-    <View style={styles.ItemContainer}>
+  const renderFooter = useCallback(() => (
+    <TouchableOpacity style={styles.ItemContainer} activeOpacity={0.8} onPress={() => onItemPress(currentUser)}>
       <CardView style={styles.CardContainer}>
         <View style={styles.FistItemRowContent}>
-          <Text style={styles.TextParagraph}>{selectedItem.rank}</Text>
+          <Text style={styles.TextParagraph}>{currentUser.rank}</Text>
         </View>
         <View style={styles.SecondItemRowContent}>
-          <Text style={styles.TextPrimary}>{selectedItem.userName || `${'User'} ${selectedItem.rank}`} </Text>
+          <Text style={styles.TextPrimary}>{currentUser.userName || `${'User'} ${currentUser.rank}`} </Text>
         </View>
         <View style={styles.ThirdItemRowContent}>
           <CustomImage source={gamesChipIcon} style={styles.GamesChipIconStyle} />
           <Text style={styles.TextPrimaryBlack}>
-            {convertNumberToCommasKLC(selectedItem.walletAmount, false, false, true)}
+            {convertNumberToCommasKLC(currentUser.walletAmount, false, false, true)}
           </Text>
         </View>
       </CardView>
-    </View>
-  )
+    </TouchableOpacity>
+  ), [currentUser])
 
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
+  const getItemLayout = useRef((_, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })).current
+  const keyExtractor = useRef((item, index) => item.userName + index).current
 
   return (
     <View style={styles.Container}>
       <FlatList
-        data={playerEntriesList.slice()}
+        data={playerEntriesList}
         getItemLayout={getItemLayout}
         ListHeaderComponent={renderHeader}
-        renderItem={({ item }) => renderItem(item)}
-        keyExtractor={(item, index) => String((item.userName || '') + index)}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={
           <View style={styles.EmptyList}>
@@ -119,7 +101,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
           </View>
         }
       />
-      {isElementFound && renderFooter()}
+      {currentUser && renderFooter()}
     </View>
   )
 })
