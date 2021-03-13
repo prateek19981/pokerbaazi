@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import React, { useCallback, useEffect, useRef } from 'react'
+import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { observer } from 'mobx-react-lite'
 import last from 'lodash/last'
@@ -27,83 +27,49 @@ export interface PrizeScreenProps {
   tourneyInfo: any
 }
 
-const getItemData = (item, isWinnerList, prizeAmount) => {
-  const position = isWinnerList ? item.rank : item.label
-  const title = isWinnerList ? item.playerName : '-'
-  const value = isWinnerList ? `${item.winAmount}` : item.value
-  const splitType = isWinnerList ? '.' : ' '
-  let [money, percents] = typeof value === 'string' ? value.split(`${splitType}`) : [0, 0]
-  percents = isWinnerList ? `(${fixedToDecimal((Number(money) / Number(prizeAmount)) * 100, 2, false)}%)` : percents
-  return { position, title, money, percents }
-}
-
 export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const prizeList = store.HomeTourneysDetails.prizeList
-  const winnerList = store.HomeTourneysDetails.winnerList
+  const { prizeList, prizeAmount } = store.HomeTourneysDetails
+  const currentUser = prizeList?.find(item => item.userName === store.AuthDetails.userNickname)
 
-  const prizeAmount = store.HomeTourneysDetails.prizeAmount
-  const auth = store.AuthDetails
-  const userName = auth.userNickname
-  const isWinnerList = !!winnerList && !!winnerList.length
-  const list = isWinnerList ? winnerList : prizeList
-  const isAllItemsVisible = list && list.length < 6
+  const onItemPress = useRef(item => {
+    navigation.navigate('LobbyWinnersModal', { winnerId: item.userId, userName: item.userName })
+  }).current
 
-  let isElementFound = false
-  let selectedItem = {}
-
-  useEffect(() => {
-    if (isWinnerList) {
-      winnerList.map(element => {
-        if (element.playerName === userName) {
-          selectedItem = element
-          isElementFound = true
-        }
-      })
-    }
-  })
-
-  const renderItem = useCallback(
-    item => {
-      const { position, title, money, percents } = getItemData(item, isWinnerList, prizeAmount)
-
-      return (
-        <View style={styles.ItemContainer}>
-          <CardView
-            style={styles.CardContainer}
-            isTouchable={true}
-            onPress={() => navigation.navigate('LobbyWinnersModal', {
-              winnerId: item.userId,
-              userName: item.userName,
-            })}
-          >
-            <View style={styles.FistItemRowContent}>
-              {(item.label === 1 && <CustomImage source={gobletGold} style={styles.IconLarge} />) ||
+  const renderItem = useCallback(({ item }) => {
+    const winPercent = `(${fixedToDecimal((Number(item.amount) / Number(prizeAmount)) * 100, 2, false)}%)`
+    return (
+      <View style={styles.ItemContainer}>
+        <CardView
+          style={styles.CardContainer}
+          isTouchable={!!item.userId}
+          onPress={() => onItemPress(item)}
+        >
+          <View style={styles.FistItemRowContent}>
+            {(item.label === 1 && <CustomImage source={gobletGold} style={styles.IconLarge} />) ||
                 (item.label === 2 && <CustomImage source={gobletSilver} style={styles.IconLarge} />) ||
                 (item.label === 3 && <CustomImage source={gobletBronze} style={styles.IconLarge} />) || (
-                <Text style={styles.TextPrimary}>{position}</Text>
-              )}
-            </View>
-            <View style={styles.SecondItemRowContent}>
-              <Text style={styles.TextPrimary}>{title}</Text>
-            </View>
-            <View style={styles.ThirdItemRowContent}>
-              <CustomImage source={moneyIcon} style={styles.MoneyIconStyle} />
-              <Text style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
-                +money,
+              <Text style={styles.TextPrimary}>{item.rank}</Text>
+            )}
+          </View>
+          <View style={styles.SecondItemRowContent}>
+            <Text style={styles.TextPrimary}>{item.userName || '-'}</Text>
+          </View>
+          <View style={styles.ThirdItemRowContent}>
+            <CustomImage source={moneyIcon} style={styles.MoneyIconStyle} />
+            <Text style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
+                +item.amount,
                 true,
                 false,
                 true,
-              )}  ${`${percents}` || ''}`}</Text>
-            </View>
-          </CardView>
-        </View>
-      )
-    },
-    [isWinnerList],
-  )
+              )}  ${`${winPercent}` || ''}`}</Text>
+          </View>
+        </CardView>
+      </View>
+    )
+  }, [prizeAmount])
 
   const renderHeader = () => {
     return (
@@ -119,7 +85,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
             <View style={styles.ContainerCentered}>
               <View style={styles.RowContainerCentered}>
                 <CustomImage source={userIcon} style={styles.IconHeaderStyle} />
-                <Text style={styles.TextHeadline}>{list ? list.length : 0}</Text>
+                <Text style={styles.TextHeadline}>{prizeList?.length || 0}</Text>
               </View>
             </View>
           </View>
@@ -148,15 +114,9 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   }
 
   const renderListFooter = () => {
-    const lastItem = last(list)
-
-    if (!isElementFound || isAllItemsVisible) {
-      return undefined
-    }
-    const { position, title, money, percents } = getItemData(selectedItem, isWinnerList, prizeAmount)
-
+    const winPercent = `(${fixedToDecimal((Number(currentUser.amount) / Number(prizeAmount)) * 100, 2, false)}%)`
     return (
-      <View style={styles.ListFooterContainer}>
+      <TouchableOpacity style={styles.ListFooterContainer} activeOpacity={0.8} onPress={() => onItemPress(currentUser)}>
         <Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
           <Defs>
             <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
@@ -168,30 +128,30 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
         </Svg>
         <View style={styles.LinearGradientContainer}>
           <View style={styles.LinearGradientContentContainer}>
-            <Text style={styles.LinearGradientId}>{position}</Text>
-            <Text style={styles.QueensBoulevardText}>{title}</Text>
+            <Text style={styles.LinearGradientId}>{currentUser.rank}</Text>
+            <Text style={styles.QueensBoulevardText}>{currentUser.userName || '-'}</Text>
             <CustomImage source={moneyIcon} style={styles.MoneyIconStyle} />
             <Text style={styles.LinearGradientText}>
-              {convertNumberToCommasKLC(+money, true, false, true)} {percents}
+              {convertNumberToCommasKLC(+currentUser.amount, true, false, true)} {winPercent}
             </Text>
           </View>
         </View>
-      </View>
+      </TouchableOpacity>
     )
   }
 
-  const getItemLayout = (data, index) => {
-    return { length: ITEMS_HEIGHT, offset: ITEMS_HEIGHT * index, index }
-  }
+  const getItemLayout = useRef((data, index) => ({ length: ITEMS_HEIGHT, offset: ITEMS_HEIGHT * index, index })).current
+
+  const keyExtractor = useRef((item, index) => String(item.rank) + index).current
 
   return (
     <View style={styles.Container}>
       <FlatList
-        data={!isAllItemsVisible ? list.slice(0, list.length - 1) : list.slice()}
+        data={prizeList}
         ListHeaderComponent={renderHeader}
         getItemLayout={getItemLayout}
-        renderItem={({ item }) => renderItem(item)}
-        keyExtractor={(item, index) => String(((isWinnerList ? item.rank : item.label) || '') + index)}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
         contentContainerStyle={styles.FlatListContentContainer}
         ListEmptyComponent={
           <View style={styles.EmptyList}>
@@ -199,7 +159,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
           </View>
         }
       />
-      {renderListFooter()}
+      {currentUser && renderListFooter()}
     </View>
   )
 })

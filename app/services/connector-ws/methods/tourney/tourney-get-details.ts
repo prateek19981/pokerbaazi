@@ -16,11 +16,19 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
 
   data.tourneyStatus = this.parseInt(source.userButtonStatus.id)
 
-  data.prizeList = source.tournamentPriceList.map(ele => ({
-    label: this.parseString(ele.lable),
-    visible: this.parseString(ele.visible) === 'true',
-    value: this.parseString(ele.value)
-  }))
+  if (source.tournamentWinnerList) {
+    data.prizeList = source.tournamentWinnerList.map(ele => ({
+      rank: this.parseInt(ele.rank),
+      userName: this.parseString(ele.userName),
+      userId: this.parseString(ele.userId),
+      amount: this.parseFloat(ele.prizeDetails?.split(' ')[0]),
+    }))
+  } else {
+    data.prizeList = source.tournamentPriceList.map(ele => ({
+      rank: this.parseString(ele.lable),
+      amount: this.parseFloat(ele.value?.split(' ')[0])
+    }))
+  }
 
   data.playerEntriesList = source.tournamentPlayerList.map(ele => ({
     rank: this.parseInt(ele.rank),
@@ -111,16 +119,6 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   } else {
     data.satelliteTourneyList = []
   }
-
-  const winnerList = source.tournamentWinnerList
-
-  if (winnerList) {
-    data.winnerList = winnerList.map(ele => ({
-      rank: this.parseInt(ele.rank),
-      playerName: this.parseString(ele.userName),
-      winAmount: this.parseFloat(ele.prizeDetails)
-    }))
-  } else data.winnerList = null
 
   data.parentTourneyDetails = []
 

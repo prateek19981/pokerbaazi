@@ -46,7 +46,6 @@ const initialState = {
   prizeList: [],
   stakeDetails: [],
   parentTourneyDetails: [],
-  winnerList: [],
   buyInDetails: [],
   ticketAvailable: false,
   tournmentCoinType: 1,
