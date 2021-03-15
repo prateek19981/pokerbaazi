@@ -51,7 +51,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BadgeBlackOutContainer: {
-    top: 0
+    top: 0,
+    height: containerHeight - 3 * Device.tableScale,
+    width: containerWidth - 3 * Device.tableScale,
+    borderWidth: 0,
   } as ViewStyle,
 
   AvatarContainer: {
@@ -162,7 +165,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     height: 10 * Device.tableScale,
     width: 10 * Device.tableScale,
-    borderRadius: 2.5 * Device.tableScale
+    borderRadius: 2.5 * Device.tableScale,
+    zIndex: 5
   } as ViewStyle,
 
   BadgeTitle: {

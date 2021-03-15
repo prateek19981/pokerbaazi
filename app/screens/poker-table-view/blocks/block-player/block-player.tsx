@@ -231,7 +231,6 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
         ]}
       >
         <Animated.View ref={playerRef.blackoutRef} style={[styles.BadgeContainer, styles.BadgeBlackOutContainer, styles.Blackout, anim.blackout]} />
-        <Animated.View ref={playerRef.noteIndicatorBlackOutRef} style={[styles.NoteIndicatorBlock, styles.Blackout, anim.blackout]} />
 
         {badgeLabelsComponent}
 
@@ -282,7 +281,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         balanceRef: { current: null }, // User's balance in badge
         containerRef: { current: null }, // Badge container
         noteIndicatorRef: { current: null }, // User badge notes indicator
-        noteIndicatorBlackOutRef: { current: null }, // User badge notes indicator black overlay
         blackoutRef: { current: null } // Black overlay
       }
 
@@ -319,24 +317,17 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         if (userNote) {
           if (userNote.color && colorRegex.test(userNote.color)) {
             playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({ borderColor: userNote.color, borderWidth: 1.5 })
-            playerRef.blackoutRef.current && playerRef.blackoutRef.current.setNativeProps({ style: { top: -1.5 * Device.tableScale } }) // Shifting black overlay to top to cover badge with notes colored border
           } else if (userNote?.color === "0") {
             playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({
               borderColor: colors.palette.grey70,
               borderWidth: 0.5 * Device.tableScale
             })
-            playerRef.blackoutRef.current && playerRef.blackoutRef.current.setNativeProps({ style: { top: 0 } })
-          } else {
-            playerRef.blackoutRef.current && playerRef.blackoutRef.current.setNativeProps({ style: { top: 0 } })
           }
 
           if (userNote.message) {
             playerRef.noteIndicatorRef.current && playerRef.noteIndicatorRef.current.setNativeProps({ display: 'flex', opacity: 1 })
-            playerRef.noteIndicatorBlackOutRef.current && playerRef.noteIndicatorBlackOutRef.current.setNativeProps({ display: 'flex', opacity: 1 })
-
           } else {
             playerRef.noteIndicatorRef.current && playerRef.noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
-            playerRef.noteIndicatorBlackOutRef.current && playerRef.noteIndicatorBlackOutRef.current.setNativeProps({ display: 'none', opacity: 0 })
           }
         } else {
           // Clearing out left-over border due to disconnection
@@ -345,8 +336,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             borderWidth: 0.5 * Device.tableScale
           })
           playerRef.noteIndicatorRef.current && playerRef.noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
-          playerRef.noteIndicatorBlackOutRef.current && playerRef.noteIndicatorBlackOutRef.current.setNativeProps({ display: 'none', opacity: 0 })
-          playerRef.blackoutRef.current && playerRef.blackoutRef.current.setNativeProps({ style: { top: 0 } })
         }
       }
 
@@ -633,9 +622,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
       const meta = metadata[seatId]
 
-      meta.status.statusName = null
-      meta.status.statusType = 'seatStatusImage'
-
       if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney) {
         setEmpty(true)
       } else {
@@ -643,6 +629,9 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       }
 
       if (meta) {
+
+        meta.status.statusName = null
+        meta.status.statusType = 'seatStatusImage'
 
         const update = () => {
           meta.playerRef.nameRef.current && meta.playerRef.nameRef.current.setNativeProps('')
@@ -652,8 +641,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             borderWidth: 0.5 * Device.tableScale
           })
           meta.playerRef.noteIndicatorRef.current && meta.playerRef.noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
-          meta.playerRef.noteIndicatorBlackOutRef.current && meta.playerRef.noteIndicatorBlackOutRef.current.setNativeProps({ display: 'none', opacity: 0 })
-          meta.playerRef.blackoutRef.current && meta.playerRef.blackoutRef.current.setNativeProps({ style: { top: 0 } })
         }
 
         if (isNumber(time) && time < duration.PLAYER_IMAGE_HIDE) {

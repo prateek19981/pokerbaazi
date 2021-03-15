@@ -62,7 +62,6 @@ export interface PlayerProps {
     balanceRef: { current: TextInput | null },
     containerRef: { current: View | null },
     noteIndicatorRef: { current: View | null },
-    noteIndicatorBlackOutRef: { current: View | null },
     blackoutRef: { current: View | null }
   }
 }

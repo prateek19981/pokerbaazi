@@ -48,12 +48,12 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const onBackButtonPress = () => {
     if (goBackRoute) {
-      if (goBackRoute === 'Cashier')
+      if (goBackRoute === 'Cashier') {
         updateAppliedDepositCode(null)
+      }
       navigation.navigate(goBackRoute)
-    } else {
-      navigation.goBack()
     }
+    navigation.goBack()
   }
 
   const onAddCash = () => {

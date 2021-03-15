@@ -137,6 +137,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             rightComponent={getRightComponent()}
             title={customProps.title}
             showTitleDropDown
+            // onBackButtonPress={() => { navigation.dispatch({ type: 'stack', source: 'LobbyNavigator' }) }}
           />
           <FilterButtons filterDetails={filterDetails} />
         </>
