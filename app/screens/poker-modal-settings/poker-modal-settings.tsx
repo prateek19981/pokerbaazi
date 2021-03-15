@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { initialListSwitchItems, initialPostFlops, initialPreFlops } from '../../models/poker-tables/poker-table-main'
+import { initialListSwitchItems, initialPreFlops, initialBetOptions } from '../../models/poker-tables/poker-table-main'
 import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
 import { styles } from './poker-modal-settings.styles'
@@ -10,6 +10,21 @@ import { RangeSlider, SwipeModal, Switch } from '@components'
 interface PokerModalSettingsProps { }
 
 const ITEM_HEIGHT = 44
+
+const betOptionsConfig = [
+  { label: '1/5Pot', value: 20 },
+  { label: '1/4Pot', value: 25 },
+  { label: '1/3Pot', value: 33.33 },
+  { label: '2/5Pot', value: 40 },
+  { label: '1/2Pot', value: 50 },
+  { label: '3/5Pot', value: 60 },
+  { label: '2/3Pot', value: 66.67 },
+  { label: '3/4Pot', value: 75 },
+  { label: '4/5Pot', value: 80 },
+  { label: 'Pot', value: 100 },
+  { label: '1.5Pot', value: 150 },
+  { label: '2Pot', value: 200 },
+]
 
 const PokerModalSettingsComponent = memo(
   forwardRef((props: PokerModalSettingsProps, ref) => {
@@ -24,10 +39,10 @@ const PokerModalSettingsComponent = memo(
     const preFlopSliderRef = useRef(null)
     const preFlopInputRef = useRef<Array<TextInput>>([]).current
 
-    const postFlopList = useRef(initialPostFlops)
-    const postFlop = useRef<Array<TouchableOpacity>>([]).current
-    const postFlopSliderRef = useRef(null)
-    const postFlopInputRef = useRef<Array<TextInput>>([]).current
+    const betOptionsList = useRef(initialBetOptions)
+    const betOptions = useRef<Array<TouchableOpacity>>([]).current
+    const betOptionsSliderRef = useRef(null)
+    const betOptionsInputRef = useRef<Array<TextInput>>([]).current
 
     const settingsRef = useRef(null)
     const switchRefs = useRef<Array<any>>([]).current
@@ -52,35 +67,37 @@ const PokerModalSettingsComponent = memo(
         const borderColor = item.isSelected ? colors.palette.blue : colors.palette.grey
         identifier === 'preFlop'
           ? preFlop[idx].setNativeProps({ style: { borderColor } })
-          : postFlop[idx].setNativeProps({ style: { borderColor } })
+          : betOptions[idx].setNativeProps({ style: { borderColor } })
       })
       if (identifier === 'preFlop') {
         preFlopSliderRef.current.setValue(copyItems[index].value)
         preFlopList.current = copyItems
       } else {
-        postFlopSliderRef.current.setValue(copyItems[index].value)
-        postFlopList.current = copyItems
+        const betOptionIndex = betOptionsConfig.findIndex(function(items, i) {
+          return Number(items.value) === Number(copyItems[index].value)
+        })
+        betOptionsSliderRef.current.setValue(betOptionIndex + 1)
+        betOptionsList.current = copyItems
       }
     }
 
     // FIXME: Do not use loop everytime we update value.
-    const setSliderValue = (value, items, identifier) => {
-      if (identifier === 'preFlop') {
-        preFlopList.current = items.map((item, index) => {
-          if (item.isSelected) {
-            preFlopInputRef[index].setNativeProps({ text: `${value}X` })
-            return { ...item, value }
-          } else return item
-        })
-      } else {
-        postFlopList.current = items.map((item, index) => {
-          value = Math.ceil(value / 5) * 5
-          if (item.isSelected) {
-            postFlopInputRef[index].setNativeProps({ text: `${value}%` })
-            return { ...item, value }
-          } else return item
-        })
-      }
+    const setSliderValueRaise = (value, items) => {
+      preFlopList.current = items.map((item, index) => {
+        if (item.isSelected) {
+          preFlopInputRef[index].setNativeProps({ text: `${value}X` })
+          return { ...item, value }
+        } else return item
+      })
+    }
+
+    const setSliderValueBet = (value, label, items) => {
+      betOptionsList.current = items.map((item, index) => {
+        if (item.isSelected) {
+          betOptionsInputRef[index].setNativeProps({ text: `${label}` })
+          return { ...item, value, label }
+        } else return item
+      })
     }
 
     const getSliderValue = (items) => {
@@ -98,7 +115,7 @@ const PokerModalSettingsComponent = memo(
           })
 
           preFlopList.current = tableSettingsRef.current.preFlop
-          postFlopList.current = tableSettingsRef.current.postFlop
+          betOptionsList.current = tableSettingsRef.current.betOptions
         }
 
         preFlopList.current.forEach((item, index) => {
@@ -115,16 +132,19 @@ const PokerModalSettingsComponent = memo(
           })
         })
 
-        postFlopList.current.forEach((item, index) => {
+        betOptionsList.current.forEach((item, index) => {
           if (item.isSelected) {
-            postFlopSliderRef.current.setValue(item.value)
+            const betOptionIndex = betOptionsConfig.findIndex(function(items, i) {
+              return Number(items.value) === Number(item.value)
+            })
+            betOptionsSliderRef.current.setValue(betOptionIndex + 1)
           }
-          postFlopInputRef[index].setNativeProps({ text: `${item.value}%` })
+          betOptionsInputRef[index].setNativeProps({ text: `${item.label}` })
           if (item.isSelected)
-            postFlop[index].setNativeProps({
+            betOptions[index].setNativeProps({
               style: { borderColor: colors.palette.blue },
             })
-          else postFlop[index].setNativeProps({
+          else betOptions[index].setNativeProps({
             style: { borderColor: colors.palette.grey },
           })
         })
@@ -132,7 +152,7 @@ const PokerModalSettingsComponent = memo(
     }).current
 
     const saveModalSettings = async () => {
-      const tableSettings = { settingOptions, preFlop: preFlopList.current, postFlop: postFlopList.current }
+      const tableSettings = { settingOptions, preFlop: preFlopList.current, betOptions: betOptionsList.current }
       await store.PokerTables.saveTableSettings(tableSettings)
     }
 
@@ -232,7 +252,7 @@ const PokerModalSettingsComponent = memo(
               snapping={true}
               inActiveColor={colors.palette.blue}
               activeColor={colors.palette.darkGrey}
-              onValueChange={value => setSliderValue(value, preFlopList.current, 'preFlop')}
+              onValueChange={value => setSliderValueRaise(value, preFlopList.current)}
               debounceDelay={0}
             />
           </View>
@@ -240,10 +260,10 @@ const PokerModalSettingsComponent = memo(
             <Text style={styles.PreFlopText}> Bet </Text>
 
             <View style={styles.SliderButtonsContainer}>
-              {postFlopList.current.map((item, index) => (
+              {betOptionsList.current.map((item, index) => (
                 <TouchableOpacity
                   ref={ref => {
-                    postFlop[index] = ref
+                    betOptions[index] = ref
                   }}
                   activeOpacity={0.6}
                   key={`button-${index}`}
@@ -251,11 +271,11 @@ const PokerModalSettingsComponent = memo(
                     styles.ButtonContainer,
                     item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
                   ]}
-                  onPress={() => setActiveButton(index, postFlopList.current, 'postFlop')}
+                  onPress={() => setActiveButton(index, betOptionsList.current, 'betOptions')}
                 >
                   <TextInput
                     ref={ref => {
-                      postFlopInputRef[index] = ref
+                      betOptionsInputRef[index] = ref
                     }}
                     style={styles.ButtonText}
                     pointerEvents={'none'}
@@ -267,18 +287,18 @@ const PokerModalSettingsComponent = memo(
           </View>
           <View style={[styles.SliderContainer, styles.SliderContainerBottom]}>
             <RangeSlider
-              ref={postFlopSliderRef}
+              ref={betOptionsSliderRef}
               horizontal={true}
               type={'value'}
-              sliderMin={20}
-              sliderMax={200}
-              step={5}
+              sliderMin={1}
+              sliderMax={betOptionsConfig.length}
+              step={1}
               inActiveColor={colors.palette.blue}
               activeColor={colors.palette.darkGrey}
               handleSize={20}
               barWidth={5}
-              snapping={true}
-              onValueChange={value => setSliderValue(value, postFlopList.current, 'postFlop')}
+              snapping={false}
+              onValueChange={value => setSliderValueBet(betOptionsConfig[value - 1]['value'], betOptionsConfig[value - 1]['label'], betOptionsList.current)}
               debounceDelay={0}
             />
           </View>

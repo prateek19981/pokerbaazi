@@ -9,7 +9,7 @@ export const MAX_OPEN_TABLES = 3
 interface PokerTableSettingOptions {
   settingOptions: Array<{title: string, isSelected: boolean}>
   preFlop: Array<{ label: string, value: number, isSelected: boolean }>
-  postFlop: Array<{ label: string, value: number, isSelected: boolean }>
+  betOptions: Array<{ label: string, value: number, isSelected: boolean }>
 }
 
 interface PokerTableThemes {
@@ -56,10 +56,10 @@ export const initialPreFlops = [
   { label: '6X', value: 6, isSelected: false },
 ]
 
-export const initialPostFlops = [
-  { label: '20%', value: 20, isSelected: true },
-  { label: '50%', value: 50, isSelected: false },
-  { label: '75%', value: 75, isSelected: false },
+export const initialBetOptions = [
+  { label: '1/4Pot', value: 25, isSelected: true },
+  { label: '1/2Pot', value: 50, isSelected: false },
+  { label: '3/4Pot', value: 75, isSelected: false },
 ]
 
 const PokerModalsModel = types.model({
@@ -70,11 +70,11 @@ const PokerModalsModel = types.model({
 
 const PokerTableSettingsModel = types.model({
   preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
-  postFlopLabels: types.optional(types.array(types.number), [20, 50, 75]),
+  betOptionsLabels: types.optional(types.array(types.number), [25, 50, 75]),
   currentSettings: types.frozen<PokerTableSettingOptions>({
     settingOptions: initialListSwitchItems,
     preFlop: initialPreFlops,
-    postFlop: initialPostFlops
+    betOptions: initialBetOptions
   }),
   currentTheme: types.frozen<PokerTableThemes>({
     backgroundType: 'classic',
@@ -418,9 +418,9 @@ const pokerTableSettingsActions = self => ({
   }),
 
   saveTableSettings: flow(function*(tableSettings: any) {
-    const { settingOptions, preFlop, postFlop } = tableSettings
+    const { settingOptions, preFlop, betOptions } = tableSettings
     self.pokerTableSettings.preFlopLabels = preFlop.map(ele => Number(ele.value))
-    self.pokerTableSettings.postFlopLabels = postFlop.map(ele => Number(ele.value))
+    self.pokerTableSettings.betOptionsLabels = betOptions.map(ele => Number(ele.value))
     self.pokerTableSettings.currentSettings = tableSettings
     yield self.setTableSettings(settingOptions)
   }),

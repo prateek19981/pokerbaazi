@@ -143,37 +143,35 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const getRaisePresetLabels = () => {
       if (isPotOpen(callAmount)) {
-        return store.PokerTables.pokerTableSettings.preFlopLabels
-          .map((times, index) => {
-            const isLastPreset = store.PokerTables.pokerTableSettings.preFlopLabels.length === (index + 1)
-            const value = isLastPreset
-              ? isPLO() ? ((callAmount || (gameState.state?.gameBigBlind || 0)) * 2) + gameState.state?.gameTotalPotAmount + (gameState.state?.currentBetAmount || 0) : times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
-              : times * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
+        return store.PokerTables.pokerTableSettings.currentSettings.preFlop
+          .map((raiseOption, index) => {
+            const raiseOptionValue = Number(raiseOption.value)
+            const raiseOptionLabel = raiseOption.label
+            const isLastPreset = store.PokerTables.pokerTableSettings.currentSettings.preFlop.length === (index + 1)
+            const value = isLastPreset && isPLO()
+              ? values.max
+              : raiseOptionValue * (callAmount + gameState.state?.currentBetAmount)
             const disabled = value > values.max || value > userBalance
-            const label = isLastPreset
-              ? isPLO() ? `Pot` : `${times}X`
-              : `${times}X`
+            const label = isLastPreset && isPLO() ? `Pot` : raiseOptionLabel
             return ({
-              label,
-              value,
-              disabled,
+              label: isLastPreset && isPLO() && values.max === userBalance + gameState.state?.currentBetAmount ? 'All-in' : label,
+              value: isLastPreset && isPLO() && values.max === userBalance + gameState.state?.currentBetAmount ? values.max : value,
+              disabled: isLastPreset && isPLO() && values.max === userBalance + gameState.state?.currentBetAmount ? false : disabled,
             })
           })
       } else {
-        return store.PokerTables.pokerTableSettings.postFlopLabels
-          .map((percent, index) => {
-            const isLastPreset = store.PokerTables.pokerTableSettings.postFlopLabels.length === (index + 1)
-            const value = isLastPreset
-              ? isPLO() ? gameState.state?.gameTotalPotAmount : (percent / 100) * gameState.state?.gameTotalPotAmount
-              : (percent / 100) * gameState.state?.gameTotalPotAmount
+        return store.PokerTables.pokerTableSettings.currentSettings.betOptions
+          .map((betOption, index) => {
+            const betOptionValue = Number(betOption.value) / 100
+            const betOptionLabel = betOption.label
+            const isLastPreset = store.PokerTables.pokerTableSettings.currentSettings.betOptions.length === (index + 1)
+            const value = isLastPreset && isPLO() ? gameState.state?.gameTotalPotAmount : betOptionValue * gameState.state?.gameTotalPotAmount
             const disabled = value > values.max || value > userBalance
-            const label = isLastPreset
-              ? isPLO() ? `Pot` : `${percent}%`
-              : `${percent}%`
+            const label = isLastPreset && isPLO() ? `Pot` : betOptionLabel
             return ({
-              label,
-              value,
-              disabled,
+              label: isLastPreset && isPLO() && values.max === userBalance ? 'All-in' : label,
+              value: isLastPreset && isPLO() && values.max === userBalance ? userBalance : value,
+              disabled: isLastPreset && isPLO() && values.max === userBalance ? false : disabled,
             })
           })
       }
