@@ -33,7 +33,7 @@ export async function initStore() {
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
       if (dataFromStorage && !dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions) {
-        dataFromStorage.PokerTables.pokerTableSettings.betOptions = _.cloneDeep(initialBetOptions)
+        dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions = _.cloneDeep(initialBetOptions)
       }
       rootStore = RootStoreModel.create(dataFromStorage, env)
     } catch (e) {
