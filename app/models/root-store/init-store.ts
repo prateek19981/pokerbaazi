@@ -2,6 +2,8 @@ import { onSnapshot } from 'mobx-state-tree'
 import { RootStore, RootStoreModel } from './root-store'
 import { Environment } from '../environment'
 import { Device, Storage } from '@utils'
+import { initialBetOptions } from '../poker-tables/poker-table-main'
+import _ from 'lodash'
 
 /**
  * The key we'll be saving our state as within async storage.
@@ -30,12 +32,15 @@ export async function initStore() {
 
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
+      if (dataFromStorage && !dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions) {
+        dataFromStorage.PokerTables.pokerTableSettings.betOptions = _.cloneDeep(initialBetOptions)
+      }
       rootStore = RootStoreModel.create(dataFromStorage, env)
     } catch (e) {
       rootStore = RootStoreModel.create({}, env)
     }
-    onSnapshot(rootStore, snapshot => {
-      const save: any = Device.isDebug ? snapshot : {
+    onSnapshot(rootStore, (snapshot: any) => {
+      const save = Device.isDebug ? snapshot : {
         PokerTables: {
           pokerTableSettings: snapshot.PokerTables.pokerTableSettings,
         }
