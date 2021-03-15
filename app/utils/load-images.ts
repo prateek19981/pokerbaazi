@@ -506,7 +506,7 @@ export const images = {
   'image_hermes_logo': getSource(require('../screens/lobby-drawer/assets/hermes-logo.png')),
   'image_ios_logo': getSource(require('../screens/lobby-drawer/assets/ios-logo.png')),
   'image_android_logo': getSource(require('../screens/lobby-drawer/assets/android-logo.png')),
-  'image_top_up': getSource(require('../screens/poker-table-main/assets/top-up-icon.png')),
+  'image_top_up': getSource(require('../screens/poker-table-main/components/table-top-up/assets/top-up-icon.png')),
 }
 
 export const initImages = () => {

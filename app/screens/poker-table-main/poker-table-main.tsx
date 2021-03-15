@@ -30,7 +30,7 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 import * as Haptics from 'expo-haptics'
 import { config } from '@config'
 import { GameListType } from '../../models/constants'
-import { PokerTableStub } from './components/poker-table-stub/poker-table-stub'
+import { PokerTableStub } from './components/table-stub/table-stub'
 import { PokerTableTopUp } from './components/table-top-up/table-top-up'
 
 const Tab = createCustomTopTabNavigator()
