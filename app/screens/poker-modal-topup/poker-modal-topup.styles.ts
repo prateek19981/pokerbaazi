@@ -5,8 +5,8 @@ export const styles = StyleSheet.create({
   AddCashBalanceContainer: {
     borderBottomColor: colors.palette.whiteO1,
     borderBottomWidth: 1,
-    paddingTop: 21,
-    paddingBottom: 21,
+    paddingTop: 23,
+    paddingBottom: 23,
     flexDirection: 'row',
   },
   AddCashContainer: {
@@ -39,6 +39,7 @@ export const styles = StyleSheet.create({
     alignSelf: 'stretch',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
+    marginBottom: 15
   } as ViewStyle,
 
   BuyInLabel: {
@@ -82,8 +83,8 @@ export const styles = StyleSheet.create({
   },
   SliderContainer: {
     width: '80%',
-    marginTop: 35,
-    marginBottom: 111,
+    marginTop: 16,
+    // marginBottom: 111,
     alignItems: 'center',
   } as ViewStyle,
   SmallText: {
@@ -121,7 +122,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   TopUpButtonContainer: {
-    marginBottom: 51,
+    marginTop: 20,
+    marginBottom: 70,
   },
   TopUpButtonText: {
     color: colors.palette.white,
@@ -142,7 +144,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    marginVertical: 7,
+    marginVertical: 2,
   },
   TopUpContainer: {
     justifyContent: 'center',
@@ -152,7 +154,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black18,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
-    height: 500,
+    height: 400,
   },
   LoaderContainer: {
     justifyContent: 'center',
