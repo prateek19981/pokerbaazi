@@ -7,6 +7,9 @@ const scaleRatio = Device.windowWidth / 375
 const FOOTER_CONTAINER_HEIGHT = Device.windowHeight / 2
 const LOGO_SIZE = scaleRatio * 96
 
+const deviceWidth = Device.windowWidth
+const deviceHeight = Device.windowHeight
+
 export const LOGO_TRANSLATE_Y = FOOTER_CONTAINER_HEIGHT / 2
 
 export const styles = StyleSheet.create({
@@ -19,8 +22,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Logo: {
-    width: 374,
-    height: 810,
+    width: deviceWidth,
+    height: deviceHeight,
     alignSelf: 'center',
   } as ImageStyle,
 

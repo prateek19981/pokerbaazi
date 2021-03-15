@@ -146,7 +146,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         return store.PokerTables.pokerTableSettings.currentSettings.preFlop
           .map((raiseOption, index) => {
             const raiseOptionValue = Number(raiseOption.value)
-            const raiseOptionLabel = raiseOption.label
+            const raiseOptionLabel = `${raiseOption.value}X`
             const isLastPreset = store.PokerTables.pokerTableSettings.currentSettings.preFlop.length === (index + 1)
             const value = isLastPreset && isPLO()
               ? values.max
