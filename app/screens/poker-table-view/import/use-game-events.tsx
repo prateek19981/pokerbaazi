@@ -97,6 +97,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
       blocks.commonValues.current.setTourney(gameState.state?.isTourney)
 
+      if (gameState.state?.isTourney) {
+        blocks.bountyChips.current && blocks.bountyChips.current.hide()
+      }
+
       if (blocks.moveChips.current) {
         blocks.moveChips.current.currentPots.current = [...params.gamePots]
         blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]

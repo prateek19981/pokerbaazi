@@ -84,7 +84,8 @@ export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, r
       onBackdropPress={hide}
       onModalHide={hide}
       showHeader={false}
-      containerStyle={styles.ModalStyle}
+      modalStyle={styles.ModalStyle}
+      containerStyle={styles.ModalContainerStyle}
       animationOffset={-500}
     >
       <Svg width={'100%'} height={'100%'}>

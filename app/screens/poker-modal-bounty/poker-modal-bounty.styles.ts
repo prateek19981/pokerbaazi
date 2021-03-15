@@ -6,6 +6,10 @@ export const crossIconWidth = 48
 
 export const styles = StyleSheet.create({
   ModalStyle: {
+    zIndex: 150
+  }as ViewStyle,
+
+  ModalContainerStyle: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
