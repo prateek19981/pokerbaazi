@@ -10,6 +10,7 @@ export interface GenericErrorLottieStateProps {
   title?: string
   detail?: string
   actionText?: string
+  isImage?: boolean
   isLottie?: boolean
   style?: any
   lottieRef?
@@ -24,6 +25,7 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
     detail,
     actionText,
     onPress,
+    isImage = false,
     isLottie = true,
     style,
     lottieSource,
@@ -33,10 +35,8 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
 
   return (
     <View style={[styles.Container, style]}>
-      {isLottie
-        ? <LottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay loop />
-        : <CustomImage ref={imageRef} style={styles.LottieView} source={lottieSource} {...props} />
-      }
+      {isLottie && <LottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay loop />}
+      {isImage && <CustomImage ref={imageRef} style={styles.LottieView} source={lottieSource} {...props} />}
       {title &&
       <Text style={styles.ErrorTitle}>{title}</Text>
       }

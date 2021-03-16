@@ -158,6 +158,8 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
                 <GenericErrorLottie
                   detail={translate(`emptyStateMessages.noGameResultsAvailable`)}
                   lottieSource={NoItemsLottie}
+                  isLottie={false}
+                  isImage={false}
                 />
               }
               ItemSeparatorComponent={() => <View style={styles.FlatListSeparator} /> }
@@ -228,6 +230,8 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
               : <GenericErrorLottie
                 detail={translate(`emptyStateMessages.noSessionStatsAvailable`)}
                 lottieSource={NoItemsLottie}
+                isLottie={false}
+                isImage={false}
               />
           }
         </View>

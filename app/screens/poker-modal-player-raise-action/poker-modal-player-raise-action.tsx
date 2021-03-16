@@ -150,7 +150,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
             const isLastPreset = store.PokerTables.pokerTableSettings.currentSettings.preFlop.length === (index + 1)
             const value = isLastPreset && isPLO()
               ? values.max
-              : raiseOptionValue * (callAmount + gameState.state?.currentBetAmount)
+              : raiseOptionValue * ((callAmount || (gameState.state?.gameBigBlind || 0)) + (gameState.state?.currentBetAmount || 0))
             const disabled = value > values.max || value > userBalance
             const label = isLastPreset && isPLO() ? `Pot` : raiseOptionLabel
             return ({
