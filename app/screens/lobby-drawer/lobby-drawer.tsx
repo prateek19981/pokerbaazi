@@ -15,7 +15,7 @@ import HandHistoryIcon from './assets/hand-history.svg'
 import { config } from '@config'
 
 import { IconAvatar } from '../../components'
-import { Icon } from '@theme'
+import { Icon, colors } from '@theme'
 import { useCallback } from 'react'
 import { URL } from '../static-screen-urls'
 import { CustomImage } from '../../components/custom-image/custom-image'
@@ -43,10 +43,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
   const jumpToCashier = TabActions.jumpTo('Cashier')
 
   return (
-    <SafeAreaView
-      style={styles.Container}
-      edges={Device.isIOS ? ['top', 'right', 'left'] : ['top', 'right', 'left']}
-    >
+    <View style={styles.Container}>
       <TouchableOpacity activeOpacity={0.6} style={styles.UserInfoContainer} onPress={() => onPressNavigateToScreen('DrawerMyInfo')}>
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage}/>
         <View style={styles.UserDetails}>
@@ -57,7 +54,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           </View>
         </View>
         <View style={styles.ProfileArrow}>
-          <Icon name={'lobby-drawer-arrow'} size={16}/>
+          <Icon name={'lobby-drawer-arrow'} size={16} color={colors.palette.white}/>
         </View>
       </TouchableOpacity>
 
@@ -104,6 +101,6 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
           { !Device.isRelease && <CustomImage style={styles.AppVersionLogo} source={bug}/> }
         </View>
       </TouchableOpacity>
-    </SafeAreaView>
+    </View>
   )
 })

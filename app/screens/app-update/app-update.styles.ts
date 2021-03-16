@@ -30,7 +30,8 @@ export const styles = StyleSheet.create({
   bootsplash: {
     ...StyleSheet.absoluteFillObject,
     alignSelf: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    backgroundColor: colors.palette.black09,
   },
 
   LogoTextContainer: {
