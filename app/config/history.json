@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-03-16T08:16:43.379Z",
+    "version": "2.0.200+staging.soft.force",
+    "changes": [
+      "Auth log added"
+    ]
+  },
+  {
     "time": "2021-03-16T06:11:17.165Z",
     "version": "2.0.199+staging.hard.force",
     "changes": [
