@@ -1,15 +1,13 @@
+import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
+import { Text, TouchableOpacity, InteractionManager, ViewStyle, Animated, Easing } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Device, trackCustomEvent } from '@utils'
-import * as React from 'react'
-import { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
-import { Text, TouchableOpacity, InteractionManager, ViewStyle } from 'react-native'
-import { styles } from './active-table-badge.style'
 import { colors, Icon } from '@theme'
-import { useNavigation } from '@react-navigation/native'
+import { styles } from './active-table-badge.style'
 import { translate } from '../../i18n'
-import { observer } from 'mobx-react-lite'
-import Reanimated, { Easing } from 'react-native-reanimated'
-const ReanimatedTouchableOpacity = Reanimated.createAnimatedComponent(TouchableOpacity)
+const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
 interface ActiveTableBadgeProps {}
 
@@ -30,8 +28,8 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const store = useStores()
   const navigation = useNavigation()
 
-  const turnIndicatorOpacity = useRef(new Reanimated.Value(0)).current
-  const translateY = useRef(new Reanimated.Value(0)).current
+  const turnIndicatorOpacity = useRef(new Animated.Value(0)).current
+  const translateY = useRef(new Animated.Value(0)).current
 
   const authDetails = store.AuthDetails
   const currentRouteName = store.NavigationState.currentRouteName
@@ -56,33 +54,35 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   }, [])
 
   useEffect(() => {
-    Reanimated.timing(turnIndicatorOpacity, {
+    Animated.timing(turnIndicatorOpacity, {
       toValue: isUserTurn ? 1 : 0,
       duration: 100,
-      easing: Easing.linear
+      easing: Easing.linear,
+      useNativeDriver: true
     }).start()
   }, [isUserTurn])
 
   useEffect(() => {
-    Reanimated.timing(translateY, {
+    Animated.timing(translateY, {
       toValue: isBottomTab ? -45 : 0,
       duration: 100,
-      easing: Easing.linear
+      easing: Easing.linear,
+      useNativeDriver: true
     }).start()
   }, [isBottomTab])
 
   return useMemo(() => {
     return isVisible ? (
-      <ReanimatedTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }] }]} onPress={openGameTables} activeOpacity={0.6}>
+      <AnimatedTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }] }]} onPress={openGameTables} activeOpacity={0.6}>
         <Text style={styles.OpenTableText}>{activeTablesCount} Active Table{activeTablesCount > 1 && 's'}</Text>
         <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={{ marginRight: 11 }}/>
-        <Reanimated.View style={[
+        <Animated.View style={[
           styles.UserTurnNotification,
           { opacity: turnIndicatorOpacity, transform: [{ scale: turnIndicatorOpacity }] }
         ]}>
           <Text style={styles.Exclamation}>!</Text>
-        </Reanimated.View>
-      </ReanimatedTouchableOpacity>
+        </Animated.View>
+      </AnimatedTouchableOpacity>
     ) : null
   }, [isVisible, activeTablesCount])
 })
