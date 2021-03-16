@@ -13,7 +13,7 @@ import {
 import { styles } from './home-private-games.style'
 import { useStores } from '@models'
 import { GameListType, LobbyType } from '../../models/constants'
-import { useNavigation } from '@react-navigation/native'
+import { CommonActions, useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
 import { Tooltip } from 'react-native-elements'
 import { URL } from '../static-screen-urls'
@@ -283,6 +283,14 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         rightComponent={getRightComponent()}
         title={customProps.title}
         showTitleDropDown
+        onBackButtonPress={() => {
+          navigation.dispatch((state) => (
+            CommonActions.reset({
+              ...state,
+              history: []
+            })))
+          navigation.navigate('LobbyNavigator')
+        }}
       />
       <View style={styles.MarginHelper} />
       <TinyCarousel tournamentBanners={privateTablesListBanners} />

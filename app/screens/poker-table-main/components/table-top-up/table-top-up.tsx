@@ -9,7 +9,7 @@ import * as Haptics from 'expo-haptics'
 
 const notTourneyIds = [1, 9]
 
-export const PokerTableTopUp: React.FunctionComponent = observer(() => {
+export const TableTopUp: React.FunctionComponent = observer(() => {
   const store = useStores()
 
   const handleOpenTopUp = useCallback(() => {

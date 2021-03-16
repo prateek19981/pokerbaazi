@@ -4,7 +4,7 @@ import { assets } from '../../../poker-table-view/poker-table-view.assets'
 import { styles } from '../../poker-table-main.styles'
 import { CustomImage, CustomImageBackground } from '@components'
 
-export const PokerTableStub: React.FunctionComponent = () => {
+export const TableStub: React.FunctionComponent = () => {
   const store = useStores()
   return (
     <CustomImageBackground

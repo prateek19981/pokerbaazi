@@ -13,7 +13,7 @@ import { LobbyType } from '../../models/constants'
 import * as Haptics from 'expo-haptics'
 import { colors, Icon } from '@theme'
 import { Tooltip } from 'react-native-elements'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { URL } from '../static-screen-urls'
 import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
 import { translate } from '../../i18n'
@@ -206,6 +206,14 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
         rightComponent={getRightComponent()}
         title={customProps.title}
         showTitleDropDown
+        onBackButtonPress={() => {
+          navigation.dispatch((state) => (
+            CommonActions.reset({
+              ...state,
+              history: []
+            })))
+          navigation.navigate('LobbyNavigator')
+        }}
       />
       <Tab.Navigator
         lazy={true}

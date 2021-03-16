@@ -5,7 +5,7 @@ import { Tooltip } from 'react-native-elements'
 import { translate } from '../../i18n/translate'
 import { IconHeader, InternetError } from '../../components'
 import { colors, Icon } from '@theme'
-import { useNavigation } from '@react-navigation/native'
+import { CommonActions, useNavigation } from '@react-navigation/native'
 import { FreerollsTourneyList, Tabs } from './components'
 import { styles } from './home-practice-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
@@ -119,6 +119,14 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
         rightComponent={getRightComponent()}
         title={customProps.title}
         showTitleDropDown
+        onBackButtonPress={() => {
+          navigation.dispatch((state) => (
+            CommonActions.reset({
+              ...state,
+              history: []
+            })))
+          navigation.navigate('LobbyNavigator')
+        }}
       />
       <View style={styles.ListContainer}>
         <Tab.Navigator

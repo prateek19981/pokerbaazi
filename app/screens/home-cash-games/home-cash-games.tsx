@@ -8,7 +8,7 @@ import { IconHeader, GenericErrorLottie } from '@components'
 import { GameList } from './components/game-list/game-list'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, CommonActions } from '@react-navigation/native'
 
 import { FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
@@ -137,7 +137,14 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             rightComponent={getRightComponent()}
             title={customProps.title}
             showTitleDropDown
-            // onBackButtonPress={() => { navigation.dispatch({ type: 'stack', source: 'LobbyNavigator' }) }}
+            onBackButtonPress={() => {
+              navigation.dispatch((state) => (
+                CommonActions.reset({
+                  ...state,
+                  history: []
+                })))
+              navigation.navigate('LobbyNavigator')
+            }}
           />
           <FilterButtons filterDetails={filterDetails} />
         </>

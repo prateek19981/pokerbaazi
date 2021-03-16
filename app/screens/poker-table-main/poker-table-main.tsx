@@ -30,8 +30,8 @@ import { CustomImage } from '../../components/custom-image/custom-image'
 import * as Haptics from 'expo-haptics'
 import { config } from '@config'
 import { GameListType } from '../../models/constants'
-import { PokerTableStub } from './components/table-stub/table-stub'
-import { PokerTableTopUp } from './components/table-top-up/table-top-up'
+import { TableStub } from './components/table-stub/table-stub'
+import { TableTopUp } from './components/table-top-up/table-top-up'
 
 const Tab = createCustomTopTabNavigator()
 
@@ -240,7 +240,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const tables = useMemo(() => {
     return (!store.PokerTables.openTables.length) ? (
-      <PokerTableStub/>
+      <TableStub/>
     ) : (
       <Tab.Navigator
         lazy={false}
@@ -280,7 +280,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      {/* <PokerTableTopUp/>  FIXME: Shift this component to poker-table-view */}
+      {/* <TableTopUp/>  FIXME: Shift this component to poker-table-view */}
 
       {modals}
 
