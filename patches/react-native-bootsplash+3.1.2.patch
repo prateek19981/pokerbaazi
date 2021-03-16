@@ -1,0 +1,39 @@
+diff --git a/node_modules/react-native-bootsplash/android/src/main/java/com/zoontek/rnbootsplash/RNBootSplashModule.java b/node_modules/react-native-bootsplash/android/src/main/java/com/zoontek/rnbootsplash/RNBootSplashModule.java
+index 0111b5d..f881b88 100644
+--- a/node_modules/react-native-bootsplash/android/src/main/java/com/zoontek/rnbootsplash/RNBootSplashModule.java
++++ b/node_modules/react-native-bootsplash/android/src/main/java/com/zoontek/rnbootsplash/RNBootSplashModule.java
+@@ -4,10 +4,14 @@ import android.animation.Animator;
+ import android.animation.AnimatorListenerAdapter;
+ import android.app.Activity;
+ import android.content.Context;
++import android.graphics.Color;
++import android.graphics.drawable.Drawable;
++import android.media.Image;
+ import android.view.View;
+ import android.view.ViewGroup;
+ import android.view.animation.AccelerateInterpolator;
+ import android.view.animation.DecelerateInterpolator;
++import android.widget.ImageView;
+ import android.widget.LinearLayout;
+ import android.widget.LinearLayout.LayoutParams;
+ 
+@@ -64,13 +68,16 @@ public class RNBootSplashModule extends ReactContextBaseJavaModule implements Li
+   private static LinearLayout getLayout(@NonNull Activity activity, LayoutParams params) {
+     Context context = activity.getApplicationContext();
+     LinearLayout layout = new LinearLayout(context);
+-    View view = new View(context);
+ 
+-    view.setBackgroundResource(mDrawableResId);
+     layout.setId(R.id.bootsplash_layout_id);
+     layout.setLayoutTransition(null);
+     layout.setOrientation(LinearLayout.VERTICAL);
+-    layout.addView(view, params);
++
++    ImageView imageView = new ImageView(context);
++    imageView.setImageResource(mDrawableResId);
++    imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
++
++    layout.addView(imageView, params);
+ 
+     return layout;
+   }
