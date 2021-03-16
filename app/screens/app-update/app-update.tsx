@@ -210,7 +210,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
             style={styles.Logo as unknown}
             source={splash}
             onLoad={() => setLoaded(true)}
-            resizeMode={'cover'}
+            resizeMode={'contain'}
           />
         </Animated.View>
       </>

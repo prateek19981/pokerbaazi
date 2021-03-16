@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
 
@@ -17,8 +18,9 @@ export const styles = StyleSheet.create({
   UserInfoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: 24,
-    paddingBottom: 24,
+    paddingTop: 18 + Device.insetTop,
+    paddingBottom: 18,
+    backgroundColor: colors.palette.black,
   } as ViewStyle,
 
   AvatarImage: {
@@ -26,6 +28,8 @@ export const styles = StyleSheet.create({
     height: 48,
     marginLeft: 16,
     marginRight: 8,
+    borderWidth: 2,
+    borderColor: colors.palette.white86
   } as ImageStyle,
 
   UserDetails: {
@@ -34,6 +38,7 @@ export const styles = StyleSheet.create({
 
   UserNickname: {
     marginLeft: 8,
+    color: colors.palette.white,
   } as ViewStyle,
 
   UserLevel: {
@@ -55,6 +60,7 @@ export const styles = StyleSheet.create({
 
   UserLevelText: {
     marginLeft: 0,
+    color: colors.palette.white,
   } as TextStyle,
 
   ProfileArrow: {
@@ -86,6 +92,7 @@ export const styles = StyleSheet.create({
     marginBottom: 24,
     alignItems: 'center',
     height: 75,
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   HelpIconText: {
