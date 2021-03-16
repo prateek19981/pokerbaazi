@@ -222,7 +222,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
     paddingVertical: 1,
     includeFontPadding: false,
-    textAlign: 'center'
+    textAlign: 'center',
+    lineHeight: 8 * Device.tableScale,
   } as TextStyle,
 
   LastTurnBadgeText: {
@@ -232,7 +233,8 @@ export const styles = StyleSheet.create({
     fontSize: 10 * Device.tableScale,
     paddingHorizontal: 4 * Device.tableScale,
     paddingVertical: 0,
-    includeFontPadding: false
+    includeFontPadding: false,
+    lineHeight: 12 * Device.tableScale,
   } as TextStyle,
 
   BadgeBlackTextBig: {
@@ -242,7 +244,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 0,
     paddingVertical: 0,
     includeFontPadding: false,
-    textAlign: 'center'
+    textAlign: 'center',
+    lineHeight: 14 * Device.tableScale,
   } as TextStyle,
 
   Allin: { backgroundColor: colors.palette.redA8 } as ViewStyle,
