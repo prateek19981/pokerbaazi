@@ -31,29 +31,47 @@ const getCommonParams = async () => {
 }
 
 const getSignInParams = async () => {
-  const commonParams = await getCommonParams()
-  // Specify signin specific params if any
-  const signInParams = {}
-  return {
-    ...commonParams,
-    ...signInParams
+  try {
+    const commonParams = await getCommonParams()
+    // Specify signin specific params if any
+    const signInParams = {}
+    return {
+      ...commonParams,
+      ...signInParams
+    }
+  } catch (error) {
+    console.log("Error while preparing sign in params", error)
+    // Return required fields with default values
+    return {
+      "app_type": 0,
+      "device_type": "2"
+    }
   }
 }
 
 const getSignUpParams = async (signUpCode?: string) => {
-  const commonParams = await getCommonParams()
-  // Specify signup specific params
-  const signUpParams: any = {
-    "device_model": Device.modelName,
-    "device_unique_id": Constants.deviceId,
-    "reg_type_id": 2, // Default for mobile app
-    "pack_version": "PACK_VERSION", // FIXME: populate pack version
-    "build_version": Device.osBuildId,
-  }
-  if (signUpCode) signUpParams["sign_up_code"] = signUpCode
-  return {
-    ...commonParams,
-    ...signUpParams
+  try {
+    const commonParams = await getCommonParams()
+    // Specify signup specific params
+    const signUpParams: any = {
+      "device_model": Device.modelName,
+      "device_unique_id": Constants.deviceId,
+      "reg_type_id": 2, // Default for mobile app
+      "pack_version": "PACK_VERSION", // FIXME: populate pack version
+      "build_version": Device.osBuildId,
+    }
+    if (signUpCode) signUpParams["sign_up_code"] = signUpCode
+    return {
+      ...commonParams,
+      ...signUpParams
+    }
+  } catch (error) {
+    console.log("Error while preparing sign up params", error)
+    // Return required fields with default values
+    return {
+      "app_type": 0,
+      "device_type": "2"
+    }
   }
 }
 
