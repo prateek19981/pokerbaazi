@@ -66,6 +66,7 @@ export const images = {
   'image_bg': getSource(require('../screens/guest-splash/assets/bg.png')),
   'image_logo': getSource(require('../screens/guest-splash/assets/logo.png')),
   'image_player_icon': getSource(require('../screens/guest-welcome/assets/player-icon.png')),
+  'image_welcome_background': getSource(require('../screens/guest-welcome/assets/guest-welcome-background.png')),
   'image_pokerbaazi_logo': getSource(require('../screens/guest-welcome/assets/pokerbaazi-logo.png')),
   // image_banner': getSource(require('../screens/home-tourney/assets/banner' }, // Not u.pngs))d
   'image_alarm_clock': getSource(require('../screens/home-tourney-details/assets/alarm-clock.png')),

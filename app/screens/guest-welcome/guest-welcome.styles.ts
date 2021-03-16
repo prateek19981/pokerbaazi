@@ -4,8 +4,14 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyFE,
+    // backgroundColor: colors.palette.greyFE,
   } as ViewStyle,
+
+  BackgroundImageContainer: {
+    width: '100%',
+    height: '100%',
+    flex: 1,
+  } as ImageStyle,
 
   LoginTextPosition: {
     textAlign: 'right',
@@ -43,7 +49,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   IndiaKhelgaText: {
-    color: colors.palette.grey70,
+    color: colors.palette.white,
     fontFamily: fonts.italic,
     fontSize: 16,
     marginTop: 26,
@@ -83,7 +89,7 @@ export const styles = StyleSheet.create({
 
   ButtonStyle: {
     alignItems: 'center',
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.white,
     padding: 15,
     marginHorizontal: 20,
     marginBottom: 20,
@@ -91,7 +97,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   RegisterText: {
-    color: colors.palette.white,
+    color: colors.palette.blue04,
     fontFamily: fonts.regular,
     fontSize: 16,
   } as TextStyle,
@@ -141,13 +147,13 @@ export const styles = StyleSheet.create({
   LoginTextOne: {
     fontSize: 13,
     fontFamily: fonts.regular,
-    color: colors.palette.grey57,
+    color: colors.palette.white,
   } as TextStyle,
 
   LoginTextTwo: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.black27,
+    color: colors.palette.white,
   } as TextStyle,
 
   HitSlop: {
