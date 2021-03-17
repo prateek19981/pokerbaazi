@@ -12,7 +12,7 @@ import { Storage } from './storage'
 
 // TODO: Remove console logs from this file
 
-const handleBranchDeeplink = (navigation, params) => {
+const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
   console.log('branch params', params)
 
   if (params.redirection_type) {
@@ -29,7 +29,8 @@ const handleBranchDeeplink = (navigation, params) => {
         tournamentName: '',
         gameType: '',
         subGameType: '',
-        signUpCode: ''
+        signUpCode: '',
+        inviteCode: ''
       }
     }
     branchDeepLinkItem.redirectionType = params.redirection_type
@@ -43,14 +44,17 @@ const handleBranchDeeplink = (navigation, params) => {
     branchDeepLinkItem.redirectionParams.gameType = params.game_type ? params.game_type : 'CASH'
     branchDeepLinkItem.redirectionParams.subGameType = params.sub_game_type ? params.sub_game_type : '1'
     branchDeepLinkItem.redirectionParams.signUpCode = params.sign_up_code ? params.sign_up_code : ''
-    if (params.redirection_type === "TOURNAMENT" && params.tournament_id && params.server_id && params.server_url) {
-      deeplinkNavigate(navigation, branchDeepLinkItem)
-    } else if (params.redirection_type === "WEBLINK") {
-      deeplinkNavigate(navigation, branchDeepLinkItem)
-    } else if (params.redirection_type === "GAMELISTING") {
-      deeplinkNavigate(navigation, branchDeepLinkItem)
-    } else if (params.redirection_type === "SCREEN") {
-      deeplinkNavigate(navigation, branchDeepLinkItem)
+    branchDeepLinkItem.redirectionParams.inviteCode = params.invite_code ? params.invite_code : ''
+    if (
+      (params.redirection_type === "TOURNAMENT" && params.tournament_id && params.server_id && params.server_url) ||
+      params.redirection_type === "WEBLINK" ||
+      params.redirection_type === "GAMELISTING" ||
+      params.redirection_type === "SCREEN"
+    ) {
+      console.log('isLoggedIn', isLoggedIn)
+      isLoggedIn || branchDeepLinkItem.redirectionParams.redirectionUrl === ''
+        ? deeplinkNavigate(navigation, branchDeepLinkItem)
+        : console.log('isLoggedIn', isLoggedIn)
     } else {
       // Do nothing as this kind of redirection, our app does not support
       console.error('This kind of redirection, our app currently does not support')
@@ -115,8 +119,9 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
   return { branchUniversalObject, url }
 }
 
-export const initBranch = async (navigation) => {
+export const initBranch = async (navigation, isLoggedIn) => {
   console.log('Branch -->initing branch')
+  console.log('Branch -->Is user logged in?', isLoggedIn)
   await branch.subscribe(({ error, params, uri }) => {
     if (error) {
       console.error('Branch --> Error: ' + error)
@@ -148,7 +153,7 @@ export const initBranch = async (navigation) => {
 
     // Now push the view for this URL
     console.log('clicked_branch_link')
-    handleBranchDeeplink(navigation, params)
+    handleBranchDeeplink(navigation, params, isLoggedIn)
   })
 }
 

@@ -15,7 +15,8 @@ export interface JoinTableProps {
   navigation: any
   route: {
     params: {
-      tab?: string
+      tab?: string,
+      inviteCode?: string
     }
   }
 }
@@ -26,12 +27,16 @@ const customProps = {
   dropDownWidth: 180,
 }
 
-export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTableProps> = observer(props => {
+export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTableProps> = ({ route }) => {
   const navigation = useNavigation()
   const store = useStores()
   const { joinPrivateTable, isLoading } = store.HomePrivateGames
-  const [inviteCode, setInviteCode] = useState('')
+  // const inviteCode = useState(props?.route?.params?.inviteCode || '')
+  // const setInviteCode = useState('')
+  const [setInviteCode] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
+  const { inviteCode = '' } = route.params || {}
+  console.log('inviteCode', inviteCode)
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
@@ -128,4 +133,4 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
       </CardView>
     </View>
   )
-})
+}

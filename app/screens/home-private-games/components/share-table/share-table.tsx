@@ -41,7 +41,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
     // eslint-disable-next-line @typescript-eslint/camelcase
     redirection_type: 'SCREEN',
     // eslint-disable-next-line @typescript-eslint/camelcase
-    redirection_url: 'JoinTable',
+    redirection_url: 'HomePrivateGamesJoinTableModal',
     // eslint-disable-next-line @typescript-eslint/camelcase
     invite_code: item.inviteCode.toString(),
   }

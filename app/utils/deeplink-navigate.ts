@@ -10,7 +10,8 @@ export const deeplinkNavigate = (navigation, item) => {
   }
   if (item.redirectionType === "SCREEN" && item.redirectionParams.redirectionUrl) {
     const signUpCode = item.redirectionParams.signUpCode ? item.redirectionParams.signUpCode : ''
-    navigation.navigate(item.redirectionParams.redirectionUrl, { signUpCode: signUpCode })
+    const inviteCode = item.redirectionParams.inviteCode ? item.redirectionParams.inviteCode : ''
+    navigation.navigate(item.redirectionParams.redirectionUrl, { signUpCode: signUpCode, inviteCode: inviteCode })
   } else if (item.redirectionType === "WEBLINK" && item.redirectionParams.redirectionUrl) {
     if (item.redirectionParams.browserRedirection && item.redirectionParams.browserRedirection === "internal") {
       navigation.navigate('BrowserView', {
