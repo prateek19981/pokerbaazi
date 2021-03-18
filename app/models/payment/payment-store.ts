@@ -15,7 +15,9 @@ const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   txnid: types.string,
   updatedDate: types.string,
   tickets: types.array(types.string),
-  rcb: types.maybeNull(types.string)
+  rcb: types.maybeNull(types.string),
+  totalAmount: types.maybeNull(types.number),
+  depositCodeDesc: types.maybeNull(types.string),
 })
 
 const JuspayOrderInfo = types.model('', {
@@ -276,7 +278,7 @@ const PaymentStore = types
             error: 'accountApi.addCashMinimumDepositValidation'
           }).setDynamicValues({ 'AMOUNT': amount || 25 })
         } else if (error.code === 422104) {
-          const state = 'error.message'
+          const state = error.message
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.FAILURE,
@@ -293,13 +295,16 @@ const PaymentStore = types
       }
     })
 
-    const clearPaymentState = () => {
+    const clearPaymentState = (isDetailesSubmitted) => {
       updatePaymentUrl('')
       updateSelectedNetBankingOption({ value: '', label: '' })
       self.isNewUpiAdded = false
       self.isNewCardAdded = false
       self.selectedWallet = ''
       self.juspayOrderInfo.clientTokenExpiry = 0
+      if (isDetailesSubmitted) {
+        updateAppliedDepositCode('')
+      }
     }
 
     const getAddCashPayloads = () => {

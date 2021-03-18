@@ -9,7 +9,7 @@ import moment from 'moment'
 import { useNavigation } from '@react-navigation/native'
 import DateTimePicker from '@react-native-community/datetimepicker'
 const CUSTOM = 'c'
-const DEFAULT_OPTION = { label: 'Duration', value: 'default' }
+const DEFAULT_OPTION = { label: 'Duration', value: '' }
 
 const dateFormatToShown = (date) => (moment(date).format('DD MMMM YYYY'))
 const dateFormatToSave = (date) => (moment(date).format('YYYY-MM-DD'))
@@ -46,10 +46,12 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
   }, [isSelfExcluded])
 
   const onValueChange = useCallback((itemValue, index) => {
-    const { label, value } = items?.[index - 1] || {}
-    setIsDatePicked(label === CUSTOM)
-    label && updateSelectedOption({ label, value })
-    Platform.OS === 'android' && onCloseSelectPicker()
+    if (itemValue) {
+      const { label, value } = items?.[index - 1] || {}
+      setIsDatePicked(label === CUSTOM)
+      label && updateSelectedOption({ label, value })
+      Platform.OS === 'android' && onCloseSelectPicker()
+    }
   }, [])
 
   useEffect(() => {
@@ -73,7 +75,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
     postPokerBreakData('SelfExclusion')
   }
 
-  const valueToBeShown = { value: isDatePicked ? dateFormatToShown(date) : selectedOption.label }
+  const valueToBeShown = { value: isDatePicked ? dateFormatToShown(date) : selectedOption.label, style: styles.InputStyle }
   const valueToBeTexted = () => {
     let tillDate = ''
     if (selectedOption.value.includes('-')) {
@@ -100,6 +102,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
         onClose={onCloseSelectPicker}
         useNativeAndroidPickerStyle={false}
         textInputProps={valueToBeShown}
+        // value={valueToBeShown.value}
         touchableWrapperProps={{
           style: Platform.OS === 'ios' ? {} : styles.BottomBorder
         }}

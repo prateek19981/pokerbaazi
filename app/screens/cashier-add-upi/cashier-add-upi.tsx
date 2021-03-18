@@ -70,10 +70,10 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
         <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.Form}>
             <BetterInput
-              placeholder={'Enter VPA'}
+              placeholder={'Enter UPI ID'}
               keyboardType={'email-address'}
               returnKeyType={'done'}
-              descriptiveText="VPA details will be saved securely"
+              descriptiveText="UPI details will be saved securely"
               isError={errorMsgForVPA}
               errorText={errorMsgForVPA}
               value={vpa}
