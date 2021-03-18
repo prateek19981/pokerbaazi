@@ -27,16 +27,15 @@ const customProps = {
   dropDownWidth: 180,
 }
 
-export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTableProps> = ({ route }) => {
+export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTableProps> = observer(props => {
+
   const navigation = useNavigation()
   const store = useStores()
   const { joinPrivateTable, isLoading } = store.HomePrivateGames
-  // const inviteCode = useState(props?.route?.params?.inviteCode || '')
-  // const setInviteCode = useState('')
-  const [setInviteCode] = useState('')
+  const [inviteCode, setInviteCode] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
-  const { inviteCode = '' } = route.params || {}
-  console.log('inviteCode', inviteCode)
+  // const { inviteCode = '' } = route.params || {}
+  // console.log('inviteCode', inviteCode)
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
@@ -133,4 +132,4 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
       </CardView>
     </View>
   )
-}
+})
