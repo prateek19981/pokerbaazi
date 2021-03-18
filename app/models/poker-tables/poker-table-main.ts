@@ -53,13 +53,13 @@ export const initialListSwitchItems = [
 export const initialPreFlops = [
   { label: '2X', value: 2, isSelected: true },
   { label: '3X', value: 3, isSelected: false },
-  { label: '6X', value: 6, isSelected: false },
+  { label: '4X', value: 4, isSelected: false },
 ]
 
 export const initialBetOptions = [
-  { label: '1/4Pot', value: 25, isSelected: true },
-  { label: '1/2Pot', value: 50, isSelected: false },
+  { label: '1/2Pot', value: 50, isSelected: true },
   { label: '3/4Pot', value: 75, isSelected: false },
+  { label: 'Pot', value: 100, isSelected: false },
 ]
 
 const PokerModalsModel = types.model({
