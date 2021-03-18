@@ -32,10 +32,8 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
   const navigation = useNavigation()
   const store = useStores()
   const { joinPrivateTable, isLoading } = store.HomePrivateGames
-  const [inviteCode, setInviteCode] = useState('')
+  const [inviteCode, setInviteCode] = useState(props?.route?.params?.inviteCode || '')
   const [errorMsg, setErrorMsg] = useState('')
-  // const { inviteCode = '' } = route.params || {}
-  // console.log('inviteCode', inviteCode)
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
