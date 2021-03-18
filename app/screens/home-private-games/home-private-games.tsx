@@ -21,8 +21,8 @@ import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
 import { images } from '@utils'
 import { ListItem } from './components/list-item/list-item'
 import { translate } from '../../i18n'
-import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
-import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
+// import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
+// import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
 
 export interface HomePrivateGamesProps {
   navigation: any
@@ -229,7 +229,9 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         title={translate(`emptyStateMessages.noGamesAvailableHeading`)}
         detail={translate(`emptyStateMessages.noPrivateTablesAvailable`)}
         actionText={translate(`emptyStateMessages.actionTextCreatePrivateTable`)}
-        lottieSource={NoItemsLottie}
+        // lottieSource={NoItemsLottie}
+        isLottie={false}
+        isImage={false}
         onPress={() => { navigation.navigate('HomePrivateGamesCreateTableModal') }}
       />
     )
@@ -310,7 +312,9 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           ? <GenericErrorLottie
             detail={translate(`emptyStateMessages.noInternetAvailable`)}
             actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-            lottieSource={InternetErrorListLottie}
+            // lottieSource={InternetErrorListLottie}
+            isLottie={false}
+            isImage={false}
             onPress={fetchData}
           />
           : <FlatList

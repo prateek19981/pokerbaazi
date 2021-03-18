@@ -15,7 +15,7 @@ import {
   PokerTableChatHistoryItemModel,
   PokerTableMiniTourneyModel,
 } from '../poker-table-main/poker-table-main-state.props'
-import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
+// import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
 import { translate } from '../../i18n'
 
 const checkboxIcon = images['image_checkbox']
@@ -271,7 +271,9 @@ const PokerModalChatComponent = memo(
                 <GenericErrorLottie
                   style={styles.InvertedEmptyListComponent}
                   detail={translate(`emptyStateMessages.noChatHistoryAvailable`)}
-                  lottieSource={NoItemsLottie}
+                  // lottieSource={NoItemsLottie}
+                  isLottie={false}
+                  isImage={false}
                 />
               }
             />

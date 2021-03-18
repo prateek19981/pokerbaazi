@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { TourneyList } from '../../../components/tourney-list/tourney-list'
 import { LobbyType } from '../../../models/constants'
 import { translate } from '../../../i18n'
-import InternetErrorListLottie from '../../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
+// import InternetErrorListLottie from '../../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
 import { GenericErrorLottie } from '@components'
 
 interface FreerollTourneyListProps {
@@ -69,8 +69,10 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListPr
         ? <GenericErrorLottie
           detail={translate(`emptyStateMessages.noInternetAvailable`)}
           actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-          lottieSource={InternetErrorListLottie}
+          // lottieSource={InternetErrorListLottie}
           onPress={fetchData}
+          isLottie={false}
+          isImage={false}
         />
         : <TourneyList
           tourneyList={list.slice()}
