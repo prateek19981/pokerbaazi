@@ -164,6 +164,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
               }
               ItemSeparatorComponent={() => <View style={styles.FlatListSeparator} /> }
             />
+            <Text style={styles.HelperText}>Stats only for current seated players</Text>
           </View>
         </View>
 
