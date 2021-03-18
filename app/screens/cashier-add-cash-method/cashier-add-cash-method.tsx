@@ -246,7 +246,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         ...paymentMethodOptions,
         onNavigationStateChange: onWebViewStateChange
       })
-      clearPaymentState()
+      clearPaymentState(true)
     }
   }, [paymentUrl])
 

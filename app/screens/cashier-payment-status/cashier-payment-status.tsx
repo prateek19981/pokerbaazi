@@ -28,7 +28,7 @@ export const CahierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const rootStore = useStores()
   const { fetchPaymentStatus, isGettingPaymentStatus, paymentStatusInfo, paymentStatusRetryCount, preFetchPaymentStatus } = rootStore.PaymentStore
-  const { depositCode, amount } = paymentStatusInfo
+  const { depositCode, totalAmount, depositCodeDesc, rcb } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
   const lottieSource = getLottieSource(paymentStatus)
 
@@ -72,13 +72,13 @@ export const CahierPaymentStatus = observer(() => {
             <View style={styles.SuccessInfoContainer}>
               <Text style={styles.OfferText}>{`Offer Code: ${depositCode}`}</Text>
               <View style={styles.DataFieldWrapper}>
-                <Text style={styles.BonusText}>+100% Bonus</Text>
-                <Text style={styles.AmountText}>₹ {amount}</Text>
+                <Text style={styles.BonusText}>{depositCodeDesc}</Text>
+                <Text style={styles.AmountText}>₹ {rcb}</Text>
               </View>
               <Text style={styles.BonusDefineText}>This amount will be credited as Bonus</Text>
               <View style={styles.DataFieldWrapper}>
                 <Text style={styles.TotalText}>Total amount with Bonus</Text>
-                <Text style={styles.AmountText}>₹ {amount}</Text>
+                <Text style={styles.AmountText}>₹ {totalAmount}</Text>
               </View>
             </View>
           )}

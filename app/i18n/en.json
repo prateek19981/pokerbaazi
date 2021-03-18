@@ -163,7 +163,7 @@
     "branchShareReferDeskptopUrl": "https://www.pokerbaazi.com/promotions",
     "whatsAppShareUrl": "whatsapp://send?text=",
     "twitterShareUrl": "https://twitter.com/intent/tweet?",
-    "belongToBannedState": "Sorry resident of STATE_NAME can't add cash",
+    "belongToBannedState": "Resident of STATE_NAME are restricted to make deposits",
     "juspayError": "juspayError",
     "invalidExpityYear": "Expiry year should be of 4 digits",
     "privateTableShareTitle": "Join my private game on PokerBaazi",
@@ -174,7 +174,8 @@
     "branchSharePrivateTableGenericChannel": "social-media",
     "branchSharePrivateTableCampaign": "private-table-share-invite-code-app",
     "branchSharePrivateTableDeskptopUrl": "https://www.pokerbaazi.com/promotions",
-    "noDepositYet": "One time Deposit Is Required"
+    "noDepositYet": "One time successful deposit is required before withdrawal",
+    "pendingRequestToIncreaseDepositLimit": "Either you are in cooldown period or Your request is alreday pending."
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",

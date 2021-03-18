@@ -125,7 +125,7 @@ export const useJsupaySdk = (screenId, store) => {
     } else if (orderId && action) {
       navigation.navigate('CahierPaymentStatus')
       updateTransactionId(orderId)
-      clearPaymentState()
+      clearPaymentState(true)
     }
   }
 

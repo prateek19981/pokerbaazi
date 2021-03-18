@@ -178,6 +178,8 @@ const DepositLimitStore = types
         self.isPostDepositLimitDataLoading = false
         if (error.code === 422026) {
           self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.putDepositLimitDataAlredayMaximumLimit' })
+        } else if (error.code === 422025) {
+          showDialog(screenId, DialogStateEnum.FAILURE, 'accountApi.coolDownPeriodHeader', 'accountApi.pendingRequestToIncreaseDepositLimit')
         } else {
           self.snackbars.put({
             id: screenId,
@@ -209,8 +211,16 @@ const DepositLimitStore = types
       const MONTH_LOWER_THAN_WEEK = 'monthLowerthanWeek'
       const minValue = 0
       const maxValue = 500000
-      const NUMBER_OF_DAY_IN_WEEK = 4
-      const NUMBER_OF_WEEK_IN_MONTH = 3
+      const config = {
+        numberOfTransactions: {
+          NUMBER_OF_DAY_IN_WEEK: 4,
+          NUMBER_OF_WEEK_IN_MONTH: 3
+        },
+        depositLimitAmount: {
+          NUMBER_OF_DAY_IN_WEEK: 6,
+          NUMBER_OF_WEEK_IN_MONTH: 4
+        },
+      }
       const parsedValue = value
       const newValue = parsedValue ? parseInt(parsedValue) : minValue
       updateActiveField(name, id)
@@ -224,8 +234,8 @@ const DepositLimitStore = types
           case LIMIT_PER_DAY:
             if (newValue <= originalLimitPerDay[name] && newValue >= minValue) {
               limitPerDay[name] = newValue.toString()
-              limitPerWeek[name] = (NUMBER_OF_DAY_IN_WEEK * newValue).toString()
-              limitPerMonth[name] = (NUMBER_OF_DAY_IN_WEEK * NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              limitPerWeek[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * newValue).toString()
+              limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
               errors[name][DAY_LOWER_THAN_PER_TRANSACTION] = newValue < parseInt(limitPerTransaction[name])
               errors[name][WEEK_LOWER_THAN_PER_DAY] = false
               errors[name][MONTH_LOWER_THAN_WEEK] = false
@@ -234,7 +244,7 @@ const DepositLimitStore = types
           case LIMIT_PER_WEEK:
             if (newValue <= originalLimitPerWeek[name] && newValue >= minValue) {
               limitPerWeek[name] = newValue.toString()
-              limitPerMonth[name] = (NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              limitPerMonth[name] = (config[name].NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
               errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < parseInt(limitPerDay[name])
               errors[name][MONTH_LOWER_THAN_WEEK] = false
             }
@@ -255,8 +265,8 @@ const DepositLimitStore = types
               limitPerTransaction[name] = newValue.toString()
               if (newValue > limitPerDay[name]) {
                 limitPerDay[name] = newValue.toString()
-                limitPerWeek[name] = (NUMBER_OF_DAY_IN_WEEK * newValue).toString()
-                limitPerMonth[name] = (NUMBER_OF_DAY_IN_WEEK * NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+                limitPerWeek[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * newValue).toString()
+                limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
               }
               errors[name][LIMIT_PER_TRANSACTION] = newValue < originalLimitPerTransaction[name]
             }
@@ -264,8 +274,8 @@ const DepositLimitStore = types
           case LIMIT_PER_DAY:
             if (newValue <= maxValue) {
               limitPerDay[name] = newValue.toString()
-              limitPerWeek[name] = (NUMBER_OF_DAY_IN_WEEK * newValue).toString()
-              limitPerMonth[name] = (NUMBER_OF_DAY_IN_WEEK * NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              limitPerWeek[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * newValue).toString()
+              limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
               errors[name][DAY_LOWER_THAN_PER_TRANSACTION] = newValue < parseInt(limitPerTransaction[name])
               errors[name][WEEK_LOWER_THAN_PER_DAY] = false
               errors[name][MONTH_LOWER_THAN_WEEK] = false
@@ -275,7 +285,7 @@ const DepositLimitStore = types
           case LIMIT_PER_WEEK:
             if (newValue <= maxValue) {
               limitPerWeek[name] = newValue.toString()
-              limitPerMonth[name] = (NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              limitPerMonth[name] = (config[name].NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
               errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < parseInt(limitPerDay[name])
               errors[name][MONTH_LOWER_THAN_WEEK] = false
             }
