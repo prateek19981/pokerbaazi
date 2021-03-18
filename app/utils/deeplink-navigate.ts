@@ -1,17 +1,51 @@
 import { NavigationContainerRef, NavigationState, PartialState, useNavigation } from '@react-navigation/native'
 import { Linking } from 'react-native'
 import { GameListType } from '../models/constants'
+import { Storage } from './storage'
+import { Device } from './device'
+import { config } from '@config'
 
 // TODO: Remove console logs from this file
-export const deeplinkNavigate = (navigation, item) => {
-  console.log('deeplinkNavigate item:', item)
+export const deeplinkNavigate = (navigation, item, isLoggedIn = true) => {
+  console.log('deeplinkNavigate isLoggedIn, item:', isLoggedIn, item)
   if (!item.redirectionType || !item.redirectionParams || !navigation) {
     return
   }
+  let canNavigate = true
+  if (isLoggedIn) {
+    if (
+      item.redirectionParams.redirectionUrl &&
+      item.redirectionParams.redirectionUrl === "GuestRegisterInvite"
+    ) {
+      console.log('Cannot navigate to a pre-login screen since user is logged in')
+      canNavigate = false
+    }
+  } else {
+    if (
+      item.redirectionType === "SCREEN" &&
+      item.redirectionParams.redirectionUrl !== "GuestRegisterInvite"
+    ) {
+      console.log('Cannot navigate to a post-login screen since user is not logged in. Will save this and navigate him post login')
+      canNavigate = false
+      // TODO: Save in async and fetch navigate post login
+      // Storage.save(config.DEEPLINKING_CONFIG.DEEPLINKING_ITEM, item, Device.isRelease).then(() => {
+      //   console.log('Saved item', config.DEEPLINKING_CONFIG.DEEPLINKING_ITEM, Device.isRelease, item)
+      // })
+      // console.log('Going to load back the item now')
+      // const loadedItem = Storage.load(config.DEEPLINKING_CONFIG.DEEPLINKING_ITEM, Device.isRelease)
+      // console.log('Loaded Item', loadedItem)
+    }
+  }
+  if (!canNavigate) {
+    return
+  }
   if (item.redirectionType === "SCREEN" && item.redirectionParams.redirectionUrl) {
-    const signUpCode = item.redirectionParams.signUpCode ? item.redirectionParams.signUpCode : ''
-    const inviteCode = item.redirectionParams.inviteCode ? item.redirectionParams.inviteCode : ''
-    navigation.navigate(item.redirectionParams.redirectionUrl, { signUpCode: signUpCode, inviteCode: inviteCode })
+    navigation.navigate(
+      item.redirectionParams.redirectionUrl, {
+        inviteCode: item.redirectionParams.inviteCode ? item.redirectionParams.inviteCode : '',
+        signUpCode: item.redirectionParams.signUpCode ? item.redirectionParams.signUpCode : ''
+      }
+    )
   } else if (item.redirectionType === "WEBLINK" && item.redirectionParams.redirectionUrl) {
     if (item.redirectionParams.browserRedirection && item.redirectionParams.browserRedirection === "internal") {
       navigation.navigate('BrowserView', {

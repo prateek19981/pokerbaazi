@@ -27,7 +27,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
         <LinearGradient colors={[colors.palette.greyBB, colors.palette.grey9E]}
           style={styles.CardViewGradient}
         />
-        <TouchableOpacity onPress={() => deeplinkNavigate(navigation, item)} activeOpacity={0.6} style={styles.CardViewImage}>
+        <TouchableOpacity onPress={() => deeplinkNavigate(navigation, item, true)} activeOpacity={0.6} style={styles.CardViewImage}>
           <CustomImage resizeMode={'cover'} source={{ uri: item.imageUri }} style={styles.CardViewImage}/>
         </TouchableOpacity>
       </View>

@@ -12,7 +12,7 @@ import { Storage } from './storage'
 
 // TODO: Remove console logs from this file
 
-const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
+const handleBranchDeeplink = (navigation, params, authDetails) => {
   console.log('branch params', params)
 
   if (params.redirection_type) {
@@ -51,10 +51,8 @@ const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
       params.redirection_type === "GAMELISTING" ||
       params.redirection_type === "SCREEN"
     ) {
-      console.log('isLoggedIn', isLoggedIn)
-      isLoggedIn || branchDeepLinkItem.redirectionParams.redirectionUrl === ''
-        ? deeplinkNavigate(navigation, branchDeepLinkItem)
-        : console.log('isLoggedIn', isLoggedIn)
+      console.log('handleBranchDeeplink -> authDetails', authDetails)
+      deeplinkNavigate(navigation, branchDeepLinkItem, authDetails.isLoggedIn)
     } else {
       // Do nothing as this kind of redirection, our app does not support
       console.error('This kind of redirection, our app currently does not support')
@@ -119,9 +117,9 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
   return { branchUniversalObject, url }
 }
 
-export const initBranch = async (navigation, isLoggedIn) => {
+export const initBranch = async (navigation, authDetails) => {
   console.log('Branch -->initing branch')
-  console.log('Branch -->Is user logged in?', isLoggedIn)
+  console.log('Branch -->authDetails', authDetails)
   await branch.subscribe(({ error, params, uri }) => {
     if (error) {
       console.error('Branch --> Error: ' + error)
@@ -153,7 +151,7 @@ export const initBranch = async (navigation, isLoggedIn) => {
 
     // Now push the view for this URL
     console.log('clicked_branch_link')
-    handleBranchDeeplink(navigation, params, isLoggedIn)
+    handleBranchDeeplink(navigation, params, authDetails)
   })
 }
 

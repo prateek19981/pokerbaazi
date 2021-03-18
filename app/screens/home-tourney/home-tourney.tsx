@@ -143,16 +143,16 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
   }, [])
 
   const tabs = [{
-    name: 'AllTourneysList',
+    name: 'TAB1',
     list: filteredList
   }, {
-    name: 'SatelliteList',
+    name: 'TAB2',
     list: satelliteList
   }, {
-    name: 'NlpList',
+    name: 'TAB3',
     list: nlpList
   }, {
-    name: 'PlsList',
+    name: 'TAB4',
     list: plsList
   }]
 

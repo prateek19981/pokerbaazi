@@ -264,10 +264,6 @@ const LobbyStackNavigator = observer((props) => {
 })
 
 const SwitchTabsNavigator = observer((props) => {
-  const navigation = useNavigation()
-  useEffect(() => {
-    initBranch(navigation, true).then(() => {})
-  }, [])
   return (
     <SwitchTabs.Navigator
       lazy={false}
@@ -287,10 +283,6 @@ const SwitchTabsNavigator = observer((props) => {
 const GuestStackNavigator = observer((props) => {
 
   const store = useStores()
-  const navigation = useNavigation()
-  useEffect(() => {
-    initBranch(navigation, false).then(() => {})
-  }, [])
   return (
     <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {store.AuthDetails.autoLogout && (
@@ -315,6 +307,10 @@ const GuestStackNavigator = observer((props) => {
 
 const MainStackNavigator = observer((props) => {
   const store = useStores()
+  const navigation = useNavigation()
+  useEffect(() => {
+    initBranch(navigation, store.AuthDetails).then(() => {})
+  }, [])
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {!store.AuthDetails.isLoggedIn ? (
