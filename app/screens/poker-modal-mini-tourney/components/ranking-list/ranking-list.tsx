@@ -28,8 +28,8 @@ export const RankingList: Component<RankingListProps> = memo((props) => {
       <TouchableOpacity style={styles.SubContainer} activeOpacity={1}>
         <Text style={styles.RankLabel}>{item.rank || '-'}</Text>
         <Text style={styles.UsernameLabel}>{item.userName || '-'}</Text>
-        <Text style={[styles.WalletLabel, styles.PL15]}>{convertNumberToCommasKLC(item.walletAmount) || '-'}</Text>
-        {isBounty && <Text style={[styles.BountyLabel, styles.PL10]}>{item.bountyAmount}</Text>}
+        <Text style={styles.WalletLabel}>{convertNumberToCommasKLC(item.walletAmount) || '-'}</Text>
+        {isBounty && <Text style={styles.BountyLabel}>{item.bountyAmount}</Text>}
       </TouchableOpacity>
     )
   }
@@ -49,6 +49,8 @@ export const RankingList: Component<RankingListProps> = memo((props) => {
       initialNumToRender={8}
       style={styles.ListContainer}
       getItemLayout={getItemLayout}
+      // Fix for scrollbar placement issue in Flatlist - https://github.com/facebook/react-native/issues/26610
+      scrollIndicatorInsets={{ right: 1 }}
     />
   )
 }

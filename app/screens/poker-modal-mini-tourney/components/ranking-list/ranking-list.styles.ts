@@ -16,9 +16,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     fontSize: 11,
     fontFamily: fonts.regular,
-    lineHeight: 13,
     color: colors.palette.white,
-    textAlign: 'center'
+    textAlign: 'center',
   } as TextStyle,
 
   NameHeader: {
@@ -27,7 +26,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     fontSize: 11,
     fontFamily: fonts.regular,
-    lineHeight: 13,
     color: colors.palette.white,
   } as TextStyle,
 
@@ -35,12 +33,10 @@ export const styles = StyleSheet.create({
     flex: 0.25,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingRight: 10,
     fontSize: 11,
     fontFamily: fonts.regular,
-    lineHeight: 13,
     color: colors.palette.white,
-    textAlign: 'center'
+    textAlign: 'center',
   } as TextStyle,
 
   HeaderText: {
@@ -54,12 +50,11 @@ export const styles = StyleSheet.create({
     flex: 0.2,
     justifyContent: 'center',
     alignItems: 'center',
-    paddingRight: 10,
     fontSize: 11,
     fontFamily: fonts.regular,
-    lineHeight: 13,
     color: colors.palette.white,
-    textAlign: 'center'
+    textAlign: 'center',
+
   } as ViewStyle,
 
   ListContainer: {
@@ -70,16 +65,15 @@ export const styles = StyleSheet.create({
     flex: 0.2,
     fontSize: 12,
     fontFamily: fonts.regular,
-    lineHeight: 14,
     color: colors.palette.white,
     textAlign: 'center',
+
   } as TextStyle,
 
   BountyLabel: {
     flex: 0.2,
     fontSize: 12,
     fontFamily: fonts.regular,
-    lineHeight: 14,
     color: colors.palette.white,
     textAlign: 'center',
   } as TextStyle,
@@ -89,7 +83,6 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     paddingLeft: 10,
     fontFamily: fonts.regular,
-    lineHeight: 14,
     color: colors.palette.white,
   } as TextStyle,
 
@@ -97,9 +90,8 @@ export const styles = StyleSheet.create({
     flex: 0.25,
     fontSize: 12,
     fontFamily: fonts.regular,
-    lineHeight: 14,
     color: colors.palette.white,
-    textAlign: 'center'
+    textAlign: 'center',
   } as TextStyle,
 
   SubContainer: {
@@ -114,18 +106,6 @@ export const styles = StyleSheet.create({
 
   TACenter: {
     textAlign: 'center',
-  } as ViewStyle,
-
-  PL15: {
-    paddingLeft: 15,
-  } as ViewStyle,
-
-  PL10: {
-    paddingLeft: 10,
-  } as ViewStyle,
-
-  PB35: {
-    paddingBottom: 35,
   } as ViewStyle,
 
   EmptyList: {
