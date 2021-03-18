@@ -82,8 +82,8 @@
   "private-tables": {
     "titleOne": "Private",
     "titleTwo": " Tables",
-    "imageSrc": "PrivateTableLottie",
-    "imageType": "lottie",
+    "imageSrc": "PrivateTables",
+    "imageType": "image",
     "contentTextColor": "#FFFFFF",
     "backgroundColor": "#AA0202",
     "buttonText": "VIEW ALL",
