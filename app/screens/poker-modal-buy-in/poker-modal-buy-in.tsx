@@ -114,8 +114,8 @@ const PokerModalBuyInComponent = memo(
       buyInData.minBuyIn = minBuyIn
       buyInData.maxBuyIn = maxBuyIn
       setSliderContent(maxBuyIn)
-      sliderRef.current.setValue(maxBuyIn)
       sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
+      sliderRef.current.setValue(maxBuyIn)
     }).current
 
     const setBalance = useRef((balance: number) => {
