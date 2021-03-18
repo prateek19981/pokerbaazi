@@ -1,6 +1,6 @@
 import * as React from 'react'
 import RealWebView from 'react-native-webview'
-import { View, LogBox } from 'react-native'
+import { View, LogBox, KeyboardAvoidingView } from 'react-native'
 import { useEffect } from 'react'
 
 import { StatusBar, ScreenHeader } from '../../components'
@@ -20,7 +20,8 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     title,
     showHeader = true,
     onNavigationStateChange = () => {},
-    injectedJavaScript = ''
+    injectedJavaScript = '',
+    avoidKeyboard = false
   } = route.params || {}
 
   useEffect(() => {
@@ -29,8 +30,10 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     ])
   }, [])
 
+  const ContainerCmp = avoidKeyboard ? KeyboardAvoidingView : View
+
   return uri ? (
-    <View style={styles.Container}>
+    <ContainerCmp behavior={'padding'} style={styles.Container}>
       {!!showHeader && (
         <ScreenHeader
           title={title}
@@ -46,6 +49,6 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         injectedJavaScript={injectedJavaScript}
         onMessage={(event) => {}}
       />
-    </View>
+    </ContainerCmp>
   ) : null
 }

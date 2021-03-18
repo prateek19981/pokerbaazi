@@ -114,6 +114,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer((prop
         uri: kycUrl.url,
         title: 'Your KYC',
         onNavigationStateChange: onNavigationStateChangeHandler,
+        avoidKeyboard: true
         // injectedJavaScript: runFirst
       })
     }
