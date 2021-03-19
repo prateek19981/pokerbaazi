@@ -141,6 +141,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const onWithdraw = () => {
+    console.log('kycRemainingSteps.kycRemainingStep ', kycRemainingSteps.kycRemainingStep)
     if (!kycRemainingSteps.kycRemainingStep) {
       navigation.navigate('CashierWithdrawFunds')
     } else {
@@ -210,7 +211,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     } else {
       console.log(JSON.stringify(personalInformation, null, 2))
       if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-        navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })
+        navigation.navigate('CashierAddCash')
       } else {
         navigation.navigate('CashierAddName')
       }
@@ -465,7 +466,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
 
   const renderRightHeaderComponent = () => (
     <TouchableOpacity
-      onPress={() => navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier' })}
+      onPress={onAddCash}
       style={styles.RightComponent}
     >
       <Text style={styles.RightComponentText}>ADD CASH</Text>

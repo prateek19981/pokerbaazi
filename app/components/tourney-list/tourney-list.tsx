@@ -5,7 +5,7 @@ import { styles } from './tourney-list.styles'
 import { colors, Icon } from '@theme'
 import { GenericErrorLottie, LoadProgress } from '@components'
 import { TourneyListItem } from '../../components/tourney-list-item/tourney-list-item'
-import NoItemsLottie from '../generic-error-lottie/assets/no-items-lottie.json'
+// import NoItemsLottie from '../generic-error-lottie/assets/no-items-lottie.json'
 import { translate } from '../../i18n'
 
 export interface TourneysListProps {
@@ -120,8 +120,9 @@ const TourneyListComponent: Component<TourneysListProps> = props => {
     return (
       <GenericErrorLottie
         detail={translate(`emptyStateMessages.noTournamentsAvailable`)}
-        lottieSource={NoItemsLottie}
-        sourceType={2}
+        // lottieSource={NoItemsLottie}
+        isLottie={false}
+        isImage={false}
       />
     )
   }

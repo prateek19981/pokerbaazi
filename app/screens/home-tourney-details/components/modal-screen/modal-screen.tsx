@@ -41,7 +41,38 @@ export const HomeTourneyDetailsModal = memo(
     const [isModalVisible, setModalVisible] = useState<boolean>(true)
     const [isLoading, setLoading] = useState<boolean>(false)
 
-    const isBalance = balance >= buyIn
+    let messageToBeDisplayed = ''
+    let buttonText = ''
+    let canRegisterOrUnregister = false
+
+    if (isUserRegistered) {
+      messageToBeDisplayed = 'Are you sure you want to un-register?'
+      buttonText = 'UNREGISTER'
+      canRegisterOrUnregister = true
+    } else {
+      if (tournmentCoinType === 1) {
+        if (balance >= buyIn) {
+          messageToBeDisplayed = 'Are you sure you want to register?'
+          buttonText = 'REGISTER'
+          canRegisterOrUnregister = true
+        } else {
+          messageToBeDisplayed = 'Your balance is insufficient to register'
+          buttonText = 'ADD CASH'
+          canRegisterOrUnregister = false
+        }
+      } else {
+        if (ticketAvailable) {
+          messageToBeDisplayed = 'Are you sure you want to register?'
+          buttonText = 'REGISTER'
+          canRegisterOrUnregister = true
+        } else {
+          messageToBeDisplayed = 'This tournament requires a ticket to register'
+          buttonText = 'TICKET UNAVAILABLE'
+          canRegisterOrUnregister = false
+        }
+      }
+    }
+
     const close = () => {
       modalRef.current.hide()
     }
@@ -80,12 +111,7 @@ export const HomeTourneyDetailsModal = memo(
           </View>
           <View style={styles.ModalContainer}>
             <View style={styles.TitleContainer}>
-              <Text style={styles.TitleText}>
-                {isBalance
-                  ? isUserRegistered
-                    ? 'Are you sure you want to un-register?'
-                    : 'Are you sure you want to register?'
-                  : 'Insufficient balance'}
+              <Text style={styles.TitleText}>{messageToBeDisplayed}
               </Text>
             </View>
             <View style={styles.ContentContainer}>
@@ -100,7 +126,7 @@ export const HomeTourneyDetailsModal = memo(
                   ) : (
                     <View style={styles.BuyInRow}>
                       <Icon name={'my-tickets'} size={18} />
-                      <Text style={styles.AmountText}>{`Ticket`}</Text>
+                      <Text style={styles.AmountText}>Ticket</Text>
                     </View>
                   )}
                   <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy-in</Text>
@@ -116,11 +142,11 @@ export const HomeTourneyDetailsModal = memo(
                   <Text style={[styles.StaticText, { marginRight: 11 }]}>My Balance</Text>
                 </View>
               </View>
-              <TouchableOpacity onPress={isBalance ? register : close} disabled={isLoading} style={styles.Button}>
+              <TouchableOpacity onPress={canRegisterOrUnregister ? register : close} disabled={isLoading} style={styles.Button}>
                 {!isLoading ? (
                   <Text style={styles.ButtonText}>
                     {' '}
-                    {isBalance ? (isUserRegistered ? 'UNREGISTER' : 'REGISTER') : 'ADD CASH'}{' '}
+                    {buttonText}{' '}
                   </Text>
                 ) : (
                   <ActivityIndicator color={'white'} />

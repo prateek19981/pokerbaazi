@@ -15,9 +15,6 @@ import Presets from './main-card-data.json'
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
 import assets from './assets'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
-import PrivateTableLottie from '../../../home-private-games/assets/invite-friend.json'
-import NPSLottie from './assets/lotties/nps-lottie.json'
-import TournamentsLottie from './assets/lotties/tournament-lottie.json'
 
 const activeOpacityBtn = 0.6
 
@@ -80,7 +77,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
     }
 
     const getImageSource = useCallback((image) => {
-      let imageSrc
+      let imageSrc = assets.cashGames
       switch (image) {
         case 'CashGames':
           imageSrc = assets.cashGames
@@ -98,7 +95,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
           imageSrc = assets.sitAndGo
           break
         case 'PrivateTables':
-          imageSrc = assets.cashGames
+          imageSrc = assets.privatTables
           break
         case 'nps':
           imageSrc = assets.nps
@@ -107,24 +104,6 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
           break
       }
       return imageSrc
-    }, [])
-
-    const getLottieSource = useCallback((lottie) => {
-      let lottieSrc
-      switch (lottie) {
-        case 'PrivateTableLottie':
-          lottieSrc = PrivateTableLottie
-          break
-        case 'NPSLottie':
-          lottieSrc = NPSLottie
-          break
-        case 'TournamentsLottie':
-          lottieSrc = TournamentsLottie
-          break
-        default:
-          break
-      }
-      return lottieSrc
     }, [])
 
     return useObserver(() => (
@@ -157,11 +136,6 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
             (preset === 'freerolls' && styles.ImageContainerBackground),
           ]}>
             <CustomImage style={[styles.ScreenMainImage, Device.isExpo && { height: null }]} fadeDuration={0} source={getImageSource(customProps.imageSrc)} />
-          </View>
-        )}
-        {showImage && customProps.imageType === 'lottie' && (
-          <View style={styles.LottieContainer}>
-            <LottieView style={styles.LottieView} source={getLottieSource(customProps.imageSrc)} autoPlay loop />
           </View>
         )}
 

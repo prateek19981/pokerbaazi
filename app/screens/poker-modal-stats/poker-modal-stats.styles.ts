@@ -2,8 +2,6 @@ import { Dimensions, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-const screen = Dimensions.get('window')
-
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
@@ -87,6 +85,14 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginLeft: 0,
     marginVertical: 8
+  } as TextStyle,
+
+  HelperText: {
+    color: colors.palette.grey97,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    textAlign: 'center',
+    marginBottom: 15,
   } as TextStyle,
 
   EmptyGameResultLabel: {

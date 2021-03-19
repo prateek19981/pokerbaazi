@@ -23,8 +23,10 @@ export class GetPaymentStatus implements BaseApiHandler {
     const { data } = response
     const result = {
       amount: data.amount,
+      totalAmount: data.total_amount_with_bonus,
       createdDate: data.created_date,
       depositCode: data.deposit_code,
+      depositCodeDesc: data.deposit_code_description,
       paymentStatus: data.status,
       txnid: data.txnid,
       updatedDate: data.updated_date,

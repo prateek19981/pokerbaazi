@@ -5,7 +5,7 @@ import { CustomImage } from '../custom-image/custom-image'
 import { AnimationObject, LottieView } from '../lottie-view/lottie-view'
 
 export interface GenericErrorLottieStateProps {
-  lottieSource: string | AnimationObject | { uri: string }
+  lottieSource?: string | AnimationObject | { uri: string }
   onPress?: (...arg) => void,
   title?: string
   detail?: string
@@ -28,7 +28,7 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
     isImage = false,
     isLottie = true,
     style,
-    lottieSource,
+    lottieSource = '',
     lottieRef,
     imageRef
   } = props

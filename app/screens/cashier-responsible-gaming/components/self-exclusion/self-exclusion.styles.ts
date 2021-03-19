@@ -65,6 +65,11 @@ export const styles = StyleSheet.create({
     marginBottom: 1
   } as ViewStyle,
 
+  InputStyle: {
+    borderWidth: 1,
+    borderColor: colors.palette.transparent
+  } as ViewStyle,
+
   PlaceholderText: {
     fontFamily: fonts.regular,
     fontSize: 12,

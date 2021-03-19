@@ -8,7 +8,7 @@ import { HomeCashGamesItemInterface } from '../game-list-item/game-list-item.pro
 
 import { Device } from '@utils'
 import { CashGamesGroupList } from '../../../../models/home-cash-games/home-cash-games-list'
-import NoItemsLottie from '../../../../components/generic-error-lottie/assets/no-items-lottie.json'
+// import NoItemsLottie from '../../../../components/generic-error-lottie/assets/no-items-lottie.json'
 import { translate } from '../../../../i18n'
 
 const width = Device.screenWidth
@@ -77,7 +77,9 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           ListEmptyComponent={
             <GenericErrorLottie
               detail={translate(`emptyStateMessages.noGamesAvailable`)}
-              lottieSource={NoItemsLottie}
+              // lottieSource={NoItemsLottie}
+              isLottie={false}
+              isImage={false}
             />
           }
           scrollEventThrottle={16}

@@ -138,6 +138,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
       onModalHide={cancelRebuy}
       showHeader={false}
       containerStyle={styles.Modal}
+      modalStyle={styles.ModalStyle}
     >
 
       <View ref={mainContentRef} style={styles.Container}>
@@ -225,5 +226,4 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   )
 
 }),
-() => true
-)
+() => true)

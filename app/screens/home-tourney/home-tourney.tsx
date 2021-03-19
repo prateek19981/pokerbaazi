@@ -15,7 +15,7 @@ import { colors, Icon } from '@theme'
 import { Tooltip } from 'react-native-elements'
 import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { URL } from '../static-screen-urls'
-import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
+// import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
 import { translate } from '../../i18n'
 
 const Tab = createMaterialTopTabNavigator()
@@ -230,7 +230,9 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
                     ? <GenericErrorLottie
                       detail={translate(`emptyStateMessages.noInternetAvailable`)}
                       actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                      lottieSource={InternetErrorListLottie}
+                      // lottieSource={InternetErrorListLottie}
+                      isLottie={false}
+                      isImage={false}
                       onPress={fetchData}
                     />
                     : <TourneyList
