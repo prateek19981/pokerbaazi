@@ -393,7 +393,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         <TouchableOpacity onPress={exitTableHandler} style={styles.Button} activeOpacity={0.6}>
           <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
-          <Text style={styles.MenuItemText}>Exit</Text>
+          <Text style={styles.MenuItemText}>Exit Table</Text>
         </TouchableOpacity>
 
       </ScrollView>

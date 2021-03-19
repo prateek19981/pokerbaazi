@@ -174,7 +174,6 @@ const LobbyStackNavigator = observer((props) => {
   const store = useStores()
   const blockerRef = useRef(null)
   const navigation = useNavigation()
-  // initBranch(navigation).then(() => {})
   const show = useCallback(() => {
     blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
   }, [blockerRef])
@@ -283,8 +282,6 @@ const SwitchTabsNavigator = observer((props) => {
 const GuestStackNavigator = observer((props) => {
 
   const store = useStores()
-  const navigation = useNavigation()
-  // initBranch(navigation).then(() => {})
   return (
     <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {store.AuthDetails.autoLogout && (
@@ -309,6 +306,10 @@ const GuestStackNavigator = observer((props) => {
 
 const MainStackNavigator = observer((props) => {
   const store = useStores()
+  const navigation = useNavigation()
+  useEffect(() => {
+    initBranch(navigation, store.AuthDetails).then(() => {})
+  }, [])
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {!store.AuthDetails.isLoggedIn ? (

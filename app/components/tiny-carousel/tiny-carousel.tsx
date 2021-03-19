@@ -7,7 +7,7 @@ import LinearGradient from 'react-native-linear-gradient'
 import { CustomImage } from '../custom-image/custom-image'
 import { images, deeplinkNavigate } from '@utils'
 import { colors } from '@theme'
-import { useNavigation } from '@react-navigation/native'
+import { useNavigation, useIsFocused } from '@react-navigation/native'
 
 const banner = images['image_banner']
 
@@ -20,14 +20,14 @@ export interface TinyCarouselProps {
 const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props) => {
   const width = Dimensions.get('window').width
   const navigation = useNavigation()
-
+  const isFocused = useIsFocused()
   const renderTinyItem = ({ item }) => (
     <View style={styles.CardViewContainer}>
       <View style={styles.CardView}>
         <LinearGradient colors={[colors.palette.greyBB, colors.palette.grey9E]}
           style={styles.CardViewGradient}
         />
-        <TouchableOpacity onPress={() => deeplinkNavigate(navigation, item)} activeOpacity={0.6} style={styles.CardViewImage}>
+        <TouchableOpacity onPress={() => deeplinkNavigate(navigation, item, true)} activeOpacity={0.6} style={styles.CardViewImage}>
           <CustomImage resizeMode={'cover'} source={{ uri: item.imageUri }} style={styles.CardViewImage}/>
         </TouchableOpacity>
       </View>
@@ -35,16 +35,19 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   )
 
   const renderTinyPagination = useCallback(
-    ({ data, animatedIndex }) => (
-      <View style={styles.PaginationContainer}>
+    ({ data, animatedIndex }) => {
+      return (<View style={styles.PaginationContainer}>
         <Pagination animatedIndex={animatedIndex} total={data.length} />
-      </View>
-    ),
+      </View>)
+    },
     [],
   )
 
   return (
     <Carousel
+      loop
+      autoplay={isFocused}
+      interval={5000}
       width={width}
       itemWidth={width}
       data={props.tournamentBanners}

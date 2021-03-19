@@ -7,6 +7,8 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import Preset from './tourney-header.presets'
 import { BlurView } from "expo-blur"
 import { CustomImage } from '../../../../components/custom-image/custom-image'
+import { useStores } from '@models'
+import { useGameState } from '../../../poker-table-main/poker-table-main-state'
 
 const cup = images['image_cup']
 
@@ -35,6 +37,10 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
     isTournyOnBreak,
   } = props.tourneyDetails || { }
 
+  const store = useStores()
+  const table = store.PokerTables.activeTable
+  const gameState = useGameState(table?.roomId)
+
   const { isAddOnAvailable, gameLevel } = props || { }
 
   const formattedCurrentLevel = currentLevel
@@ -52,13 +58,13 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
   const lateRegValue = lateRegAvailable ? `Late registration ends in ${lateRegEndTime}m` : 'Late registration closed'
 
   const formattedLargestStake = largestStake
-    ? convertNumberToCommasKLC(largestStake, true, false, true)
+    ? store.PokerTables.getFormattedBalance(largestStake, gameState.state?.gameBigBlind)
     : '-'
   const formattedAverageStake = averageStake
-    ? convertNumberToCommasKLC(averageStake, true, false, true)
+    ? store.PokerTables.getFormattedBalance(averageStake, gameState.state?.gameBigBlind)
     : '-'
   const formattedSmallestStake = smallestStake
-    ? convertNumberToCommasKLC(smallestStake, true, false, true)
+    ? store.PokerTables.getFormattedBalance(smallestStake, gameState.state?.gameBigBlind)
     : '-'
 
   const tourneyBadge = Preset[tourneyStatus] || Preset[1]

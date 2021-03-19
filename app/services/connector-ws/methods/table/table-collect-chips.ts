@@ -4,8 +4,8 @@ function getSplitPotsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { gamePots: [], gamePotsRit: [], timestamp: 0 }
 
-  Object.values(source.potBetOrderRit || { }).forEach(pot => result.gamePotsRit.push(this.parseFloat(pot)))
-  Object.values(source.potBetOrder || { }).forEach(pot => result.gamePots.push(this.parseFloat(pot)))
+  Object.values(source.potBetOrderRit || { }).forEach(pot => pot && result.gamePotsRit.push(this.parseFloat(pot)))
+  Object.values(source.potBetOrder || { }).forEach(pot => pot && result.gamePots.push(this.parseFloat(pot)))
 
   result.timestamp = source.timestamp
 

@@ -29,7 +29,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
       <View style={styles.Container}>
         {tinyCarouselItems.map((tinyCarouselItem, index) => {
           return (
-            <TouchableOpacity key={`lottie-${index}`} onPress={() => deeplinkNavigate(navigation, tinyCarouselItem)} activeOpacity={0.6}>
+            <TouchableOpacity key={`lottie-${index}`} onPress={() => deeplinkNavigate(navigation, tinyCarouselItem, true)} activeOpacity={0.6}>
               <View key={index} style={styles.LottieView}>
                 <CustomImage style={styles.TinyCarouselImage} source={{ uri: tinyCarouselItem.imageUri }} />
                 <Text style={styles.LottieLabel}>{tinyCarouselItem.name}</Text>

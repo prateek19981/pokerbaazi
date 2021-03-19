@@ -15,7 +15,8 @@ export interface JoinTableProps {
   navigation: any
   route: {
     params: {
-      tab?: string
+      tab?: string,
+      inviteCode?: string
     }
   }
 }
@@ -27,10 +28,11 @@ const customProps = {
 }
 
 export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTableProps> = observer(props => {
+
   const navigation = useNavigation()
   const store = useStores()
   const { joinPrivateTable, isLoading } = store.HomePrivateGames
-  const [inviteCode, setInviteCode] = useState('')
+  const [inviteCode, setInviteCode] = useState(props?.route?.params?.inviteCode || '')
   const [errorMsg, setErrorMsg] = useState('')
 
   const getLeftComponent = () => (
@@ -115,7 +117,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
               setInviteCode(text)
             }}
             errorText={errorMsg}
-            contextMenuHidden={true}
+            contextMenuHidden={false}
           />
           <Text style={styles.InfoText} >Enter invite code shared by your friend</Text>
         </View>

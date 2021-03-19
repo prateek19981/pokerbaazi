@@ -13,7 +13,7 @@ interface ActiveTableBadgeProps {}
 
 const ActiveTableBadgeScreens = [
   'Home', 'Rewards', 'Winners', 'Cashier', 'More', // Lobby Screens
-  'AllTourneysList', 'SatelliteList', 'NlpList', 'PlsList', // Tourney Screens
+  'TAB1', 'TAB2', 'TAB3', 'TAB4', // Tourney Screens
   'FreerollsTourney', 'FreerollsGames', // Freerolls Screens
   'HomeCashGames',
   'HomePrivateGames',

@@ -12,11 +12,8 @@ import { Storage } from './storage'
 
 // TODO: Remove console logs from this file
 
-const handleBranchDeeplink = (navigation, params) => {
-  console.log('branch params', params)
-
+const handleBranchDeeplink = (navigation, params, authDetails) => {
   if (params.redirection_type) {
-    console.log('redirection_type', params.redirection_type)
     const branchDeepLinkItem = {
       redirectionType: '',
       redirectionParams: {
@@ -29,7 +26,8 @@ const handleBranchDeeplink = (navigation, params) => {
         tournamentName: '',
         gameType: '',
         subGameType: '',
-        signUpCode: ''
+        signUpCode: '',
+        inviteCode: ''
       }
     }
     branchDeepLinkItem.redirectionType = params.redirection_type
@@ -43,17 +41,17 @@ const handleBranchDeeplink = (navigation, params) => {
     branchDeepLinkItem.redirectionParams.gameType = params.game_type ? params.game_type : 'CASH'
     branchDeepLinkItem.redirectionParams.subGameType = params.sub_game_type ? params.sub_game_type : '1'
     branchDeepLinkItem.redirectionParams.signUpCode = params.sign_up_code ? params.sign_up_code : ''
-    if (params.redirection_type === "TOURNAMENT" && params.tournament_id && params.server_id && params.server_url) {
-      deeplinkNavigate(navigation, branchDeepLinkItem)
-    } else if (params.redirection_type === "WEBLINK") {
-      deeplinkNavigate(navigation, branchDeepLinkItem)
-    } else if (params.redirection_type === "GAMELISTING") {
-      deeplinkNavigate(navigation, branchDeepLinkItem)
-    } else if (params.redirection_type === "SCREEN") {
-      deeplinkNavigate(navigation, branchDeepLinkItem)
+    branchDeepLinkItem.redirectionParams.inviteCode = params.invite_code ? params.invite_code : ''
+    if (
+      (params.redirection_type === "TOURNAMENT" && params.tournament_id && params.server_id && params.server_url) ||
+      params.redirection_type === "WEBLINK" ||
+      params.redirection_type === "GAMELISTING" ||
+      params.redirection_type === "SCREEN"
+    ) {
+      deeplinkNavigate(navigation, branchDeepLinkItem, authDetails.isLoggedIn).then(() => {})
     } else {
       // Do nothing as this kind of redirection, our app does not support
-      console.error('This kind of redirection, our app currently does not support')
+      console.warn('This kind of redirection, our app currently does not support')
     }
   }
 }
@@ -115,8 +113,9 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
   return { branchUniversalObject, url }
 }
 
-export const initBranch = async (navigation) => {
+export const initBranch = async (navigation, authDetails) => {
   console.log('Branch -->initing branch')
+  console.log('Branch -->authDetails', authDetails)
   await branch.subscribe(({ error, params, uri }) => {
     if (error) {
       console.error('Branch --> Error: ' + error)
@@ -148,7 +147,7 @@ export const initBranch = async (navigation) => {
 
     // Now push the view for this URL
     console.log('clicked_branch_link')
-    handleBranchDeeplink(navigation, params)
+    handleBranchDeeplink(navigation, params, authDetails)
   })
 }
 
@@ -210,8 +209,9 @@ const requestUserPermission = async () => {
     authStatus === messaging.AuthorizationStatus.PROVISIONAL
 
   if (enabled) {
-    console.log('Authorization status:', authStatus)
+    return true
   }
+  return false
 }
 
 export const saveTokenToFirestore = async (userId, username) => {
@@ -234,16 +234,18 @@ export const saveTokenToFirestore = async (userId, username) => {
 }
 
 export const initFirebase = async () => {
-  requestUserPermission()
-  if (Device.isIOS)
-    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultiOSTopic)
-  else if (Device.isAndroid)
-    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultAndroidTopic)
-  else
-    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultTopic)
-  getFirebaseNotificationToken()
-  onFirebaseNotificationOpenedApp()
-  getInitialFirebaseNotification()
+
+  let subscribtionConfig = config.FIREBASE_CONFIG.defaultTopic
+  if (Device.isIOS) subscribtionConfig = config.FIREBASE_CONFIG.defaultiOSTopic
+  if (Device.isAndroid) subscribtionConfig = config.FIREBASE_CONFIG.defaultAndroidTopic
+
+  const enabled = await requestUserPermission()
+  if (enabled) {
+    await subscribeNotificationTopic(subscribtionConfig)
+    await getFirebaseNotificationToken()
+    await onFirebaseNotificationOpenedApp()
+    await getInitialFirebaseNotification()
+  }
 }
 
 const trackCustomEventFirebase = async (authDetails, eventName = "customEvent", eventData) => {

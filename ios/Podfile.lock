@@ -265,6 +265,9 @@ PODS:
     - UMCore
   - EXLinearGradient (8.3.1):
     - UMCore
+  - EXLocalAuthentication (9.3.0):
+    - UMConstantsInterface
+    - UMCore
   - EXLocalization (9.0.0):
     - UMCore
   - EXLocation (9.0.1):
@@ -909,6 +912,7 @@ DEPENDENCIES:
   - EXImagePicker (from `../node_modules/expo-image-picker/ios`)
   - EXKeepAwake (from `../node_modules/expo-keep-awake/ios`)
   - EXLinearGradient (from `../node_modules/expo-linear-gradient/ios`)
+  - EXLocalAuthentication (from `../node_modules/expo-local-authentication/ios`)
   - EXLocalization (from `../node_modules/expo-localization/ios`)
   - EXLocation (from `../node_modules/expo-location/ios`)
   - EXPermissions (from `../node_modules/react-native-unimodules/node_modules/expo-permissions/ios`)
@@ -1089,6 +1093,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-keep-awake/ios"
   EXLinearGradient:
     :path: "../node_modules/expo-linear-gradient/ios"
+  EXLocalAuthentication:
+    :path: "../node_modules/expo-local-authentication/ios"
   EXLocalization:
     :path: "../node_modules/expo-localization/ios"
   EXLocation:
@@ -1265,6 +1271,7 @@ SPEC CHECKSUMS:
   EXImagePicker: 985ae75a3e0673101bdfc90a91e260d6a0fc2d3d
   EXKeepAwake: 4502a0ed7b7c5135587004e6d118acf8cea055fc
   EXLinearGradient: 54bec9b1b4940407fc498cab6a0c49c617c8cf54
+  EXLocalAuthentication: 39e9c3d452b8b10f1926cbe4c7b0588351d1dc11
   EXLocalization: dfd0cd6505eb3e598b4e72e0d9ae373e93751253
   EXLocation: 210d39a6e5d793f9721117a11c0b27dc523a3183
   EXPermissions: 55cadfd11547c07a5390ba7eea63bd998a71018d

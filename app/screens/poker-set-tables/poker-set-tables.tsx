@@ -14,22 +14,9 @@ export const PokerSetTables = observer(
     const showTourneyStartAlert = useCallback(
       table => {
         if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
-          Alert.alert(
-            'Tournament starting',
-            'The tournament is now starting. Would you like to open game table right away?',
-            [
-              {
-                text: 'Yes',
-                onPress: () => { RootNavigation.navigate('PokerTableMain', { openTableIds: [table] }) },
-                style: 'default',
-              },
-              {
-                text: 'No',
-                onPress: () => {},
-                style: 'destructive',
-              },
-            ],
-          )
+          // open game table right away
+          RootNavigation.navigate('PokerTableMain', { openTableIds: [table] })
+
         } else {
           Alert.alert(
             'Tournament starting',

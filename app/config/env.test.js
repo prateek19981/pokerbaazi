@@ -158,4 +158,12 @@ module.exports = {
     defaultAndroidTopic: 'pokerbaazi-mobile-staging-android',
     notificationTokenStorageKey: 'FIREBASE_NOTIFICATION_TOKEN',
   },
+  DEEPLINKING_CONFIG: {
+    deepLinkItemStorageKey: 'DEEPLINKING_ITEM'
+  },
+  BIOMETRICS_CONFIG: {
+    biometricsEnabledKey: 'BIOMETRICS_ENABLED',
+    biometricsEnabled: 'ENABLED',
+    biometricsDisabled: 'DISABLED',
+  },
 }

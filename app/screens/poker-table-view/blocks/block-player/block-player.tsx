@@ -343,7 +343,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       const statusName = { label: 'none', type: 'action', value: new Animated.Value(0) }
 
       const setName = (name?: string) => {
-        name = (name && name.length > 11) ? `${name.split('').splice(0, 8).join('')}...` : name
+        name = (name && name.length > 10) ? `${name.split('').splice(0, 7).join('')}...` : name
         playerRef.nameRef.current && playerRef.nameRef.current.setNativeProps({ text: `${name || ''}` })
       }
 

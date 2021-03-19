@@ -204,7 +204,7 @@ const PokerModalTopupComponent = memo(
         avoidKeyboard={true}
         keyboardVerticalOffset={-100}
       >
-        <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
+        <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => { Keyboard.dismiss() }}>
           <View ref={errorFalseRef}>
             <View style={styles.Header}>
               <View style={styles.Nodge} />

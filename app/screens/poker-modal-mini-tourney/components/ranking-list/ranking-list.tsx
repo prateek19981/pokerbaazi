@@ -4,12 +4,16 @@ import { styles } from './ranking-list.styles'
 import { FlatList } from 'react-native-gesture-handler'
 import { RankingListProps } from './ranking-list.props'
 import { convertNumberToCommasKLC } from '@utils'
+import { useStores } from '@models'
+import { useGameState } from '../../../poker-table-main/poker-table-main-state'
 
 const ITEM_HEIGHT = 40
 
 export const RankingList: Component<RankingListProps> = memo((props) => {
   const { isBounty, playerEntriesList } = props
-
+  const store = useStores()
+  const table = store.PokerTables.activeTable
+  const gameState = useGameState(table?.roomId)
   const ListHeader = () => {
     return (
       <View style={styles.ListHeader}>
@@ -28,7 +32,7 @@ export const RankingList: Component<RankingListProps> = memo((props) => {
       <TouchableOpacity style={styles.SubContainer} activeOpacity={1}>
         <Text style={styles.RankLabel}>{item.rank || '-'}</Text>
         <Text style={styles.UsernameLabel}>{item.userName || '-'}</Text>
-        <Text style={styles.WalletLabel}>{convertNumberToCommasKLC(item.walletAmount) || '-'}</Text>
+        <Text style={styles.WalletLabel}>{store.PokerTables.getFormattedBalance(item.walletAmount, gameState.state?.gameBigBlind) || '-'}</Text>
         {isBounty && <Text style={styles.BountyLabel}>{item.bountyAmount}</Text>}
       </TouchableOpacity>
     )
