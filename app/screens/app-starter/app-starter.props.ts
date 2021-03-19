@@ -1,4 +1,4 @@
 export default interface IntroScreen {
   onFinished?: () => void
-  onSplashed?: () => void
+  onRendered?: () => void
 }

@@ -5,7 +5,8 @@ import Device from './device'
 const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
 
 export const images = {
-  'image_splash': getSource(require('../screens/app-update/assets/splash.png')),
+  'image_splash': getSource(require('../screens/app-starter/assets/splash.png')),
+  // 'image_tourney_details': getSource(require('../screens/app-starter/assets/tourney-details.png')),
   'image_stub': getSource(require('../components/lottie-view/stub.png')),
   'image_button_glow': getSource(require('../components/check-button-glow/assets/button-glow.png')),
   'image_button_no_glow': getSource(require('../components/check-button-glow/assets/button-no-glow.png')),
@@ -56,7 +57,6 @@ export const images = {
   'image_ready': getSource(require('../screens/app-debug/assets/ready.png')),
   'image_storybook': getSource(require('../screens/app-debug/assets/storybook.png')),
   'image_password': getSource(require('../screens/drawer-account-security/assets/password.png')),
-  'image_tourney_details': getSource(require('../screens/app-update/assets/tourney-details.png')),
   'image_cash_games_buyIn_icon': getSource(require('../screens/cashier-main/assets/cash-games-buyIn-icon.png')),
   'image_chip': getSource(require('../screens/cashier-main/assets/chip.png')),
   'image_info': getSource(require('../screens/cashier-main/assets/info.png')),

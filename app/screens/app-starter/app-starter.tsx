@@ -3,8 +3,8 @@ import { ActivityIndicator, Animated, Text, TouchableOpacity, View } from 'react
 import RNBootSplash from 'react-native-bootsplash'
 import { colors, timing } from '@theme'
 import isFunction from 'lodash/isFunction'
-import { LOGO_TRANSLATE_Y, styles } from './app-update.styles'
-import IntroScreenProps from './app-update.props'
+import { LOGO_TRANSLATE_Y, styles } from './app-starter.styles'
+import IntroScreenProps from './app-starter.props'
 import { ProgressBar, SwipeModal } from '../../components'
 import { Device, images } from '@utils'
 import { Updater } from '@services'
@@ -14,14 +14,14 @@ import { convertFileSize } from '../../services/updater/utils'
 import FastImage from 'react-native-fast-image'
 
 const splash = images['image_splash']
-const tourneyDetails = images['image_tourney_details']
+// const tourneyDetails = images['image_tourney_details']
 
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's used.
 
 const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
-export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
+export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
   const update = useMemo(() => new Updater({
     version: config.VERSION_ROW,
     url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE : config.UPDATE_VERSION_URL_STAGING,
@@ -184,7 +184,7 @@ export const AppUpdate: FunctionComponent<IntroScreenProps> = memo(props => {
 
       RNBootSplash.hide()
 
-      isFunction(props.onSplashed) && props.onSplashed()
+      isFunction(props.onRendered) && props.onRendered()
 
       if (updateInfo) {
         timeline.setValue(1)

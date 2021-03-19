@@ -9,7 +9,7 @@ import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { RootNavigator, canExit } from '@navigation'
-import { AppUpdate, PokerSetTables as SetTables } from '@screens'
+import { AppStarter, PokerSetTables as SetTables } from '@screens'
 import { RootStoreProvider, RootStore, initStore } from '@models'
 import { config, activateConfig } from '@config'
 
@@ -214,11 +214,11 @@ const App: React.FunctionComponent = observer(() => {
               </NavigationContainer>
             )}
             <SetTables ref={autoOpenRef} />
-            <AppUpdate
-              onFinished={showTorneyAlerts}
-              onSplashed={showNavigation}
-            />
             <Toaster/>
+            <AppStarter
+              onFinished={showTorneyAlerts}
+              onRendered={showNavigation}
+            />
           </SafeAreaProvider>
         </RootStoreProvider>
       </ThemeProvider>

@@ -1,7 +1,7 @@
 export * from './stubs'
 
 export * from './app-debug/app-debug'
-export * from './app-update/app-update'
+export * from './app-starter/app-starter'
 export * from './browser-view/browser-view'
 
 export * from './guest-auto-logout/guest-auto-logout'
