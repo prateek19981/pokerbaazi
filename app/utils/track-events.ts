@@ -13,10 +13,7 @@ import { Storage } from './storage'
 // TODO: Remove console logs from this file
 
 const handleBranchDeeplink = (navigation, params, authDetails) => {
-  console.log('branch params', params)
-
   if (params.redirection_type) {
-    console.log('redirection_type', params.redirection_type)
     const branchDeepLinkItem = {
       redirectionType: '',
       redirectionParams: {
@@ -51,11 +48,10 @@ const handleBranchDeeplink = (navigation, params, authDetails) => {
       params.redirection_type === "GAMELISTING" ||
       params.redirection_type === "SCREEN"
     ) {
-      console.log('handleBranchDeeplink -> authDetails', authDetails)
-      deeplinkNavigate(navigation, branchDeepLinkItem, authDetails.isLoggedIn)
+      deeplinkNavigate(navigation, branchDeepLinkItem, authDetails.isLoggedIn).then(() => {})
     } else {
       // Do nothing as this kind of redirection, our app does not support
-      console.error('This kind of redirection, our app currently does not support')
+      console.warn('This kind of redirection, our app currently does not support')
     }
   }
 }

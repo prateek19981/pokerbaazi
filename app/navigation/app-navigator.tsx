@@ -174,7 +174,6 @@ const LobbyStackNavigator = observer((props) => {
   const store = useStores()
   const blockerRef = useRef(null)
   const navigation = useNavigation()
-  // initBranch(navigation).then(() => {})
   const show = useCallback(() => {
     blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
   }, [blockerRef])
