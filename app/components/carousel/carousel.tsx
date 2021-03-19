@@ -261,7 +261,7 @@ export const Carousel = memo((props: CarouselProps) => {
         </Animated.View>
       </PanGestureHandler>
       {!!renderPagination && renderPagination({
-        data: _data,
+        data: data,
         animatedIndex: loop
           ? animatedIndex.interpolate({
             inputRange: [2, _data.length + 2],

@@ -161,14 +161,10 @@ const App: React.FunctionComponent = observer(() => {
         }
 
       }
-      await Storage.remove('winnerScreen', false)
     })()
 
     return () => { // Hmm, is this ever getting called?!
-      AppState.removeEventListener('change', appStateListener);
-      (async () => {
-        await Storage.remove('winnerScreen', false)
-      })()
+      AppState.removeEventListener('change', appStateListener)
     }
 
   }, [isLoggedIn])
