@@ -209,8 +209,9 @@ const requestUserPermission = async () => {
     authStatus === messaging.AuthorizationStatus.PROVISIONAL
 
   if (enabled) {
-    console.log('Authorization status:', authStatus)
+    return true
   }
+  return false
 }
 
 export const saveTokenToFirestore = async (userId, username) => {
@@ -233,16 +234,17 @@ export const saveTokenToFirestore = async (userId, username) => {
 }
 
 export const initFirebase = async () => {
-  requestUserPermission()
-  if (Device.isIOS)
-    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultiOSTopic)
-  else if (Device.isAndroid)
-    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultAndroidTopic)
-  else
-    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultTopic)
-  getFirebaseNotificationToken()
-  onFirebaseNotificationOpenedApp()
-  getInitialFirebaseNotification()
+  if (await requestUserPermission()) {
+    if (Device.isIOS)
+      subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultiOSTopic)
+    else if (Device.isAndroid)
+      subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultAndroidTopic)
+    else
+      subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultTopic)
+    getFirebaseNotificationToken()
+    onFirebaseNotificationOpenedApp()
+    getInitialFirebaseNotification()
+  }
 }
 
 const trackCustomEventFirebase = async (authDetails, eventName = "customEvent", eventData) => {

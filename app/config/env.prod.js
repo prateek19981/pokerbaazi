@@ -139,4 +139,9 @@ module.exports = {
   DEEPLINKING_CONFIG: {
     deepLinkItemStorageKey: 'DEEPLINKING_ITEM'
   },
+  BIOMETRICS_CONFIG: {
+    biometricsEnabledKey: 'BIOMETRICS_ENABLED',
+    biometricsEnabled: 'ENABLED',
+    biometricsDisabled: 'DISABLED',
+  },
 }
