@@ -26,6 +26,7 @@ import {
 } from '@utils'
 import { Toaster } from '@components'
 import AsyncStorage from '@react-native-community/async-storage'
+import RNBootSplash from 'react-native-bootsplash'
 
 ReactScreens.enableScreens()
 
@@ -131,7 +132,8 @@ const App: React.FunctionComponent = observer(() => {
       autoOpenRef.current.showTourneyAlerts()
   }, [])
 
-  const showNavigation = useCallback(() => {
+  const renderNavigation = useCallback(() => {
+    (async () => { await RNBootSplash.hide() })()
     setCanRenderNav(true)
   }, [])
 
@@ -217,7 +219,7 @@ const App: React.FunctionComponent = observer(() => {
             <Toaster/>
             <AppStarter
               onFinished={showTorneyAlerts}
-              onRendered={showNavigation}
+              onRendered={renderNavigation}
             />
           </SafeAreaProvider>
         </RootStoreProvider>

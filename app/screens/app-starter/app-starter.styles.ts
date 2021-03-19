@@ -17,22 +17,24 @@ export const styles = StyleSheet.create({
   Container: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: colors.palette.white,
-    justifyContent: 'flex-end',
+    justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
-  Logo: {
-    width: deviceWidth,
-    height: deviceHeight,
-    alignSelf: 'center',
-  } as ImageStyle,
-
-  bootsplash: {
+  SplashContainer: {
     ...StyleSheet.absoluteFillObject,
     alignSelf: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.black09,
   },
+
+  SplashImage: {
+    // Image size is 375 x 812 - need to scale!
+    // 375 - deviceWidth
+    // 812 - ?height?
+    width: deviceWidth,
+    height: deviceWidth * 812 / 375,
+  } as ImageStyle,
 
   LogoTextContainer: {
     height: 36,

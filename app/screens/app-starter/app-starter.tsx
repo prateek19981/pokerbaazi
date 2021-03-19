@@ -1,6 +1,5 @@
 import React, { FunctionComponent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, Animated, Text, TouchableOpacity, View } from 'react-native'
-import RNBootSplash from 'react-native-bootsplash'
+import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar } from 'react-native'
 import { colors, timing } from '@theme'
 import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-starter.styles'
@@ -55,9 +54,9 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
   const [progress, setProgress] = useState<{progress: number, receivedBytes: number, totalBytes: number}>({ progress: 0, receivedBytes: 0, totalBytes: 0 })
   const [downloadSize, setDownloadSize] = useState<number>(0)
 
-  const isUpdates = !!info
-  const isDownload = isUpdates && (progress.progress <= 1 && info.type !== 'app-store')
-  const isForce = isUpdates && update.force
+  const hasUpdates = !!info
+  const isDownload = hasUpdates && (progress.progress <= 1 && info.type !== 'app-store')
+  const isForce = hasUpdates && update.force
 
   const timeline = useRef(new Animated.Value(1)).current
 
@@ -167,6 +166,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
       useNativeDriver: true,
     }).start()
   }, [timeline])
+
   const checkForUpdate = useCallback(async () => {
     setFailedUpdates(false)
     if (loaded) {
@@ -182,8 +182,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
         setCheckingUpdates(false)
       }
 
-      RNBootSplash.hide()
-
+      // This is where we hide native splash screen
       isFunction(props.onRendered) && props.onRendered()
 
       if (updateInfo) {
@@ -199,15 +198,15 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
   }, [startUpdateMovie, loaded])
 
   useEffect(() => {
-    checkForUpdate()
+    (async () => { await checkForUpdate() })()
   }, [startUpdateMovie, loaded])
 
   const componentContainer = useMemo(() => {
-    return !isUpdates && (
+    return !hasUpdates && (
       <>
-        <Animated.View style={[styles.bootsplash, animation.LogoImage]}>
+        <Animated.View style={[styles.SplashContainer, animation.LogoImage]}>
           <FastImage
-            style={styles.Logo as unknown}
+            style={styles.SplashImage as unknown}
             source={splash}
             onLoad={() => setLoaded(true)}
             resizeMode={'contain'}
@@ -215,7 +214,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
         </Animated.View>
       </>
     )
-  }, [isUpdates])
+  }, [hasUpdates])
 
   const renderChangeLogItem = useRef(({ item, index = 0 }) => {
     return (
@@ -245,61 +244,68 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
 
   const keyExtractor = useRef((_, i) => `changelog-${i}`).current
 
-  const updateModal = useMemo(() =>
-    <SwipeModal
-      isVisible={isUpdates && showUpdateModal}
-      inOutAnimation={'fade'}
-      enableSwipe={false}
-      showHeader={false}
-      contentContainerStyle={{ flex: 1 }}
-      animatedContainerStyle={{ flex: 0.5 }}>
-      <View style={styles.UpdateDialogContainer}>
-        <Text style={styles.UpdateDialogTitle}>New Update</Text>
-        <View style={styles.ChangelogContainer}>
-          <Text style={styles.ChangelogTitle}>Changelog</Text>
-          <FlatList
-            keyExtractor={keyExtractor}
-            data={info?.promo || []}
-            renderItem={renderChangeLogItem}
-            ListEmptyComponent={renderEmptyChangeLogItem} />
+  const updateModal = useMemo(() => {
+    return (
+      <SwipeModal
+        isVisible={hasUpdates && showUpdateModal}
+        inOutAnimation={'fade'}
+        enableSwipe={false}
+        showHeader={false}
+        contentContainerStyle={{ flex: 1 }}
+        animatedContainerStyle={{ flex: 0.5 }}>
+        <View style={styles.UpdateDialogContainer}>
+          <Text style={styles.UpdateDialogTitle}>New Update</Text>
+          <View style={styles.ChangelogContainer}>
+            <Text style={styles.ChangelogTitle}>Changelog</Text>
+            <FlatList
+              keyExtractor={keyExtractor}
+              data={info?.promo || []}
+              renderItem={renderChangeLogItem}
+              ListEmptyComponent={renderEmptyChangeLogItem} />
+          </View>
+          <View style={styles.UpdateDialogButtonContainer}>
+            {
+              !isForce
+                ? <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={onLaterPress}>
+                  <Text style={styles.TextLater}>Later</Text>
+                </TouchableOpacity> : null
+            }
+            <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={onUpdatePress}>
+              <Text style={styles.TextUpdate}>Update</Text>
+            </TouchableOpacity>
+          </View>
         </View>
-        <View style={styles.UpdateDialogButtonContainer}>
-          {
-            !isForce
-              ? <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={onLaterPress}>
-                <Text style={styles.TextLater}>Later</Text>
-              </TouchableOpacity> : null
-          }
-          <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={onUpdatePress}>
-            <Text style={styles.TextUpdate}>Update</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-    </SwipeModal>, [isUpdates, isForce, showUpdateModal])
+      </SwipeModal>
+    )
+  }, [hasUpdates, isForce, showUpdateModal])
 
-  const failedModal = useMemo(() =>
-    <SwipeModal
-      isVisible={failedUpdates}
-      inOutAnimation={'fade'}
-      enableSwipe={false}
-      showHeader={false}
-      contentContainerStyle={{ flex: 1 }}
-      animatedContainerStyle={{ flex: 0.5 }}>
-      <View style={[styles.UpdateDialogContainer, styles.UpdateDialogWarningContainer]}>
-        <Text style={[styles.UpdateDialogTitle, styles.UpdateDialogWarningTitle]}>Error</Text>
-        <View style={styles.ChangelogContainer}>
-          <Text style={styles.ChangelogTitle}>Unknown update error. Check the connection.</Text>
+  const failedModal = useMemo(() => {
+    return (
+      <SwipeModal
+        isVisible={failedUpdates}
+        inOutAnimation={'fade'}
+        enableSwipe={false}
+        showHeader={false}
+        contentContainerStyle={{ flex: 1 }}
+        animatedContainerStyle={{ flex: 0.5 }}>
+        <View style={[styles.UpdateDialogContainer, styles.UpdateDialogWarningContainer]}>
+          <Text style={[styles.UpdateDialogTitle, styles.UpdateDialogWarningTitle]}>Error</Text>
+          <View style={styles.ChangelogContainer}>
+            <Text style={styles.ChangelogTitle}>Unknown update error. Check the connection.</Text>
+          </View>
+          <View style={styles.UpdateDialogButtonContainer}>
+            <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={checkForUpdate}>
+              <Text style={styles.TextLater}>Repeat updates</Text>
+            </TouchableOpacity>
+          </View>
         </View>
-        <View style={styles.UpdateDialogButtonContainer}>
-          <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={checkForUpdate}>
-            <Text style={styles.TextLater}>Repeat updates</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-    </SwipeModal>
-  , [failedUpdates])
+      </SwipeModal>
+    )
+  }, [failedUpdates])
+
   return remove ? null : (
     <>
+      <StatusBar hidden />
       <Animated.View style={[styles.Container, animation.Container]} />
       <Animated.View style={[styles.LogoTextContainer, animation.LogoText]}>
         <Text style={styles.LogoText}>PokerBaazi.com</Text>
@@ -314,17 +320,17 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
             <Text style={styles.UpdateStatus}>{checkingUpdates ? 'Checking for updates' : 'Applying update'}</Text>
             <ActivityIndicator animating={true} size={'large'} color={'grey'}/>
           </View>
-        )
-          : isUpdates ? (
-            <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
-              <Text style={styles.UpdateStatus}>Downloading new update</Text>
-              <ProgressBar progress={progress.progress} width={Device.windowWidth * 0.6}/>
-              <View style={styles.DownloadProgressContainer}>
-                <Text style={[styles.DownloadProgress, styles.DownloadProgressReceived]}>{convertFileSize(progress.receivedBytes)}</Text>
-                <Text style={styles.DownloadProgress}> / {convertFileSize(progress.totalBytes)} ({progress.progress}%)</Text>
-              </View>
-            </Animated.View>
-          ) : null}
+        ) : hasUpdates ? (
+          <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
+            <Text style={styles.UpdateStatus}>Downloading new update</Text>
+            <ProgressBar progress={progress.progress} width={Device.windowWidth * 0.6}/>
+            <View style={styles.DownloadProgressContainer}>
+              <Text style={[styles.DownloadProgress, styles.DownloadProgressReceived]}>{convertFileSize(progress.receivedBytes)}</Text>
+              <Text style={styles.DownloadProgress}> / {convertFileSize(progress.totalBytes)} ({progress.progress}%)</Text>
+            </View>
+          </Animated.View>
+        ) : null
+      }
     </>
   )
 })
