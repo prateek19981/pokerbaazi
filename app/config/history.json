@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-03-19T15:57:15.408Z",
+    "version": "2.0.203+staging.soft.force",
+    "changes": [
+      "Bug fixes and improvements"
+    ]
+  },
+  {
     "time": "2021-03-18T06:36:37.708Z",
     "version": "2.0.202+staging.hard.force",
     "changes": [
