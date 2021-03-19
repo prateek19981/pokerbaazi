@@ -132,12 +132,12 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onSliderIncrease = () => {
-      setRaiseValue(validateRaiseValue(raiseValue + Math.ceil(0.2 * gameState.state?.gameBigBlind)))
+      setRaiseValue(validateRaiseValue(raiseValue + Math.ceil(0.5 * gameState.state?.gameBigBlind)))
       play('raiseBar').then(() => {})
     }
 
     const onSliderDecrease = () => {
-      setRaiseValue(validateRaiseValue(raiseValue - Math.ceil(0.2 * gameState.state?.gameBigBlind)))
+      setRaiseValue(validateRaiseValue(raiseValue - Math.ceil(0.5 * gameState.state?.gameBigBlind)))
       play('raiseBar').then(() => {})
     }
 

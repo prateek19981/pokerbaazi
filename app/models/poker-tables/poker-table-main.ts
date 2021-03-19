@@ -46,8 +46,8 @@ export const initialListSwitchItems = [
   { title: 'Show Complete Chip Stack', isSelected: false },
   { title: 'Auto Table Switching (Coming soon)', isSelected: false, isDisabled: true },
   { title: 'Muck Hand', isSelected: false },
-  { title: 'Sounds', isSelected: false },
-  { title: 'Vibration', isSelected: false },
+  { title: 'Sounds', isSelected: true },
+  { title: 'Vibration', isSelected: true },
 ]
 
 export const initialPreFlops = [
