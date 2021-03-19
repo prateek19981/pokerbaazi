@@ -149,9 +149,15 @@ const App: React.FunctionComponent = observer(() => {
 
         await appInitialize()
         await appCheckSession()
+
+        // As requested by Avneet, we should not wait for the following calls execution.
+        // This may or may not lead to race conditions. E.g. following calls may not finish
+        // by the time when we already expect their execution results.
         initFirebase()
         rootStore.AppConfigStore.fetchAppConfig() // Used to fetch app config details like banners and tiny carousel data
+
         setCanRenderApp(true)
+
       } else {
 
         // After logout or eject, we need to clear open
@@ -161,14 +167,10 @@ const App: React.FunctionComponent = observer(() => {
         }
 
       }
-      await Storage.remove('winnerScreen', false)
     })()
 
     return () => { // Hmm, is this ever getting called?!
-      AppState.removeEventListener('change', appStateListener);
-      (async () => {
-        await Storage.remove('winnerScreen', false)
-      })()
+      AppState.removeEventListener('change', appStateListener)
     }
 
   }, [isLoggedIn])

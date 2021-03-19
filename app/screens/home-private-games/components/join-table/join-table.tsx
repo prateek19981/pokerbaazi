@@ -117,7 +117,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
               setInviteCode(text)
             }}
             errorText={errorMsg}
-            contextMenuHidden={true}
+            contextMenuHidden={false}
           />
           <Text style={styles.InfoText} >Enter invite code shared by your friend</Text>
         </View>
