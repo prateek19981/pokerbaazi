@@ -168,37 +168,42 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
   }, [timeline])
 
   const checkForUpdate = useCallback(async () => {
+
     setFailedUpdates(false)
-    if (loaded) {
-      let updateInfo = null
 
-      if (!Device.isDebug) {
-        try {
-          setCheckingUpdates(true)
-          updateInfo = await update.checkForUpdate()
-        } catch (err) {
-          console.error('Error updating the app:', err)
-        }
-        setCheckingUpdates(false)
+    let updateInfo = null
+
+    if (!Device.isDebug) {
+      try {
+        setCheckingUpdates(true)
+        updateInfo = await update.checkForUpdate()
+      } catch (err) {
+        console.error('Error updating the app:', err)
       }
-
-      // This is where we hide native splash screen
-      isFunction(props.onRendered) && props.onRendered()
-
-      if (updateInfo) {
-        timeline.setValue(1)
-        setShowUpdateModal(true)
-        setInstalllingUpdates(false)
-        setUpdateInfo(updateInfo)
-        startUpdateMovie()
-      } else {
-        fadeLogo()
-      }
+      setCheckingUpdates(false)
     }
+
+    // This is where we hide native splash screen
+    isFunction(props.onRendered) && props.onRendered()
+
+    if (updateInfo) {
+      timeline.setValue(1)
+      setShowUpdateModal(true)
+      setInstalllingUpdates(false)
+      setUpdateInfo(updateInfo)
+      startUpdateMovie()
+    } else {
+      fadeLogo()
+    }
+
   }, [startUpdateMovie, loaded])
 
   useEffect(() => {
-    (async () => { await checkForUpdate() })()
+    if (loaded) {
+      (async () => {
+        await checkForUpdate()
+      })()
+    }
   }, [startUpdateMovie, loaded])
 
   const componentContainer = useMemo(() => {
@@ -291,11 +296,11 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
         <View style={[styles.UpdateDialogContainer, styles.UpdateDialogWarningContainer]}>
           <Text style={[styles.UpdateDialogTitle, styles.UpdateDialogWarningTitle]}>Error</Text>
           <View style={styles.ChangelogContainer}>
-            <Text style={styles.ChangelogTitle}>Unknown update error. Check the connection.</Text>
+            <Text style={styles.ChangelogTitle}>Unknown error. Please check your connection.</Text>
           </View>
           <View style={styles.UpdateDialogButtonContainer}>
             <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={checkForUpdate}>
-              <Text style={styles.TextLater}>Repeat updates</Text>
+              <Text style={styles.TextLater}>Retry</Text>
             </TouchableOpacity>
           </View>
         </View>

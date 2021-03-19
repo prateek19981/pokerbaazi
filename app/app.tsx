@@ -24,6 +24,7 @@ import {
   RootNavigation,
   Storage,
 } from '@utils'
+
 import { Toaster } from '@components'
 import AsyncStorage from '@react-native-community/async-storage'
 import RNBootSplash from 'react-native-bootsplash'
@@ -62,8 +63,18 @@ const App: React.FunctionComponent = observer(() => {
 
     rootTheme = rootThemeRef.current = await initTheme()
     rootStore = rootStoreRef.current = await initStore()
+
     // Initialize firebase app
     await rootStore.AuthDetails.init()
+
+    // As requested by Avneet, we should not wait for the following calls execution.
+    // This may or may not lead to race condition issues. E.g. following calls may not
+    // finish by the time when we already expect their execution results.
+    initFirebase()
+
+    // Used to fetch app config details like banners and tiny carousel data
+    rootStore.AppConfigStore.fetchAppConfig()
+
     return true
 
   }
@@ -77,13 +88,6 @@ const App: React.FunctionComponent = observer(() => {
   const appCheckSession = async () => {
 
     const prevIsLoggedIn = isLoggedIn
-
-    // As required by Avneet, in production
-    // we should not persist session. Will
-    // remove after having Firebase OAuth.
-    // if (!Device.isExpo) {
-    //   await appResetSession()
-    // }
 
     // If we reopen/reload the app and the
     // session is no longer valid, we reset
@@ -104,6 +108,7 @@ const App: React.FunctionComponent = observer(() => {
     if (rootStore) {
 
       if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
+
         await rootStore.setAppMinimized(false)
 
         // We don't know for how long our app was minimized,
@@ -113,16 +118,13 @@ const App: React.FunctionComponent = observer(() => {
       }
 
       else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
+
         await rootStore.AuthDetails.reset()
         await rootStore.setAppMinimized(true)
 
-        // DEBUG: Uncomment following to disconnect socket right after minimize and see how it's gonna restore
-        // connection after app maximize.
-        // console.log('[app.tsx] Before DISCONNECTING all tables: ', rootStore.PokerTables.openTables.length)
-        // rootStore.PokerTables.openTables.forEach(table => table.c.disconnect())
-
       }
     }
+
     appStateRef.current = nextAppState
 
   }
@@ -142,6 +144,7 @@ const App: React.FunctionComponent = observer(() => {
     AppState.addEventListener('change', appStateListener)
 
     ;(async () => {
+
       // Restore config
       await activateConfig(await AsyncStorage.getItem('env') || (Device.isStaging ? 'test' : 'prod'))
 
@@ -151,12 +154,6 @@ const App: React.FunctionComponent = observer(() => {
 
         await appInitialize()
         await appCheckSession()
-
-        // As requested by Avneet, we should not wait for the following calls execution.
-        // This may or may not lead to race conditions. E.g. following calls may not finish
-        // by the time when we already expect their execution results.
-        initFirebase()
-        rootStore.AppConfigStore.fetchAppConfig() // Used to fetch app config details like banners and tiny carousel data
 
         setCanRenderApp(true)
 
@@ -169,6 +166,7 @@ const App: React.FunctionComponent = observer(() => {
         }
 
       }
+
     })()
 
     return () => { // Hmm, is this ever getting called?!
@@ -208,8 +206,8 @@ const App: React.FunctionComponent = observer(() => {
           <SafeAreaProvider initialSafeAreaInsets={initialWindowMetrics.insets}>
             {canRenderNav && (
               <NavigationContainer
-                initialState={initialState}
                 ref={appNavRef}
+                initialState={initialState}
                 onStateChange={rootStore.onNavStateChange}
               >
                 <RootNavigator />
