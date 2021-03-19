@@ -257,6 +257,10 @@ export interface PokerTableState {
 
   gameBigBlind: number | null,
 
+  gameName: string | null,
+
+  anteAmount: number | null,
+
   userStake: number | null,
 
   isSitOut: boolean,
