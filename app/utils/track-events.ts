@@ -239,11 +239,11 @@ export const initFirebase = async () => {
   if (Device.isIOS) subscribtionConfig = config.FIREBASE_CONFIG.defaultiOSTopic
   if (Device.isAndroid) subscribtionConfig = config.FIREBASE_CONFIG.defaultAndroidTopic
 
-  await requestUserPermission()
-  await subscribeNotificationTopic(subscribtionConfig)
-  await getFirebaseNotificationToken()
-  await onFirebaseNotificationOpenedApp()
-  await getInitialFirebaseNotification()
+  requestUserPermission()
+  subscribeNotificationTopic(subscribtionConfig)
+  getFirebaseNotificationToken()
+  onFirebaseNotificationOpenedApp()
+  getInitialFirebaseNotification()
 }
 
 const trackCustomEventFirebase = async (authDetails, eventName = "customEvent", eventData) => {

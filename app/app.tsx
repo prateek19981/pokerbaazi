@@ -149,8 +149,12 @@ const App: React.FunctionComponent = observer(() => {
 
         await appInitialize()
         await appCheckSession()
-        await initFirebase()
-        await rootStore.AppConfigStore.fetchAppConfig() // Used to fetch app config details like banners and tiny carousel data
+
+        // As requested by Avneet, we should not wait for the following calls execution.
+        // This may or may not lead to race conditions. E.g. following calls may not finish
+        // by the time when we already expect their execution results.
+        initFirebase()
+        rootStore.AppConfigStore.fetchAppConfig() // Used to fetch app config details like banners and tiny carousel data
 
         setCanRenderApp(true)
 
