@@ -62,8 +62,10 @@ const App: React.FunctionComponent = observer(() => {
 
     rootTheme = rootThemeRef.current = await initTheme()
     rootStore = rootStoreRef.current = await initStore()
+
     // Initialize firebase app
     await rootStore.AuthDetails.init()
+
     return true
 
   }
@@ -77,13 +79,6 @@ const App: React.FunctionComponent = observer(() => {
   const appCheckSession = async () => {
 
     const prevIsLoggedIn = isLoggedIn
-
-    // As required by Avneet, in production
-    // we should not persist session. Will
-    // remove after having Firebase OAuth.
-    // if (!Device.isExpo) {
-    //   await appResetSession()
-    // }
 
     // If we reopen/reload the app and the
     // session is no longer valid, we reset
@@ -113,16 +108,13 @@ const App: React.FunctionComponent = observer(() => {
       }
 
       else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
+
         await rootStore.AuthDetails.reset()
         await rootStore.setAppMinimized(true)
 
-        // DEBUG: Uncomment following to disconnect socket right after minimize and see how it's gonna restore
-        // connection after app maximize.
-        // console.log('[app.tsx] Before DISCONNECTING all tables: ', rootStore.PokerTables.openTables.length)
-        // rootStore.PokerTables.openTables.forEach(table => table.c.disconnect())
-
       }
     }
+
     appStateRef.current = nextAppState
 
   }
