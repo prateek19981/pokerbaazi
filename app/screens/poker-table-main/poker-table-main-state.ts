@@ -17,6 +17,10 @@ const state: PokerTableState = {
 
   gameSmallBlind: null,
 
+  gameName: '',
+
+  anteAmount: 0,
+
   gameBigBlind: null,
 
   userStake: null,

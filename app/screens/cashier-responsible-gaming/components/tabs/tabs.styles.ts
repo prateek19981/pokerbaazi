@@ -73,7 +73,6 @@ export const styles = StyleSheet.create({
 
   HaederText: {
     fontSize: 16,
-    lineHeight: 23,
     fontFamily: fonts.regular,
     color: colors.palette.black933,
     marginRight: 8,

@@ -67,8 +67,12 @@ export const styles = StyleSheet.create({
 
   InputStyle: {
     borderWidth: 1,
-    borderColor: colors.palette.transparent
-  } as ViewStyle,
+    borderColor: colors.palette.transparent,
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    lineHeight: 17,
+    color: colors.palette.darkGrey
+  } as TextStyle,
 
   PlaceholderText: {
     fontFamily: fonts.regular,
@@ -79,7 +83,9 @@ export const styles = StyleSheet.create({
 
   InputAndroidContainer: {
     zIndex: 10,
-    marginRight: 40
+    marginRight: 40,
+    borderWidth: 1,
+    borderColor: colors.palette.transparent
   } as ViewStyle,
 
   InputAndroidPicker: {

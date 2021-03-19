@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { TouchableOpacity, View, Text } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { TouchableOpacity, View, Text, TextInput } from 'react-native'
 import Animated from 'react-native-reanimated'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
@@ -40,12 +40,15 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
   const { showDialog } = store.ResponsibleGamingStore.depositLimitStore
+  const titleRef = useRef(null)
+  const activeTab = useRef(null)
   useToaster(ScreenID, store.ResponsibleGamingStore.depositLimitStore)
   const goToBaaziCare = () => {
     navigation.navigate('BrowserView', { uri: URL.BAAZI_CARE, title: 'Baazi Care' })
   }
 
-  const getModalInfo = (tab) => {
+  const getModalInfo = () => {
+    const tab = activeTab.current
     switch (tab) {
       case 'Deposit Limits': return { header: 'depositLimitHeader', message: 'depositLimitMessage' }
       case 'Self Exclusion': return { header: 'selfExclusionHeader', message: 'selfExclusionMessage' }
@@ -55,8 +58,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
     }
   }
 
-  const openTabInfoModal = (tab) => {
-    const { header = '', message = '' } = getModalInfo(tab)
+  const openTabInfoModal = () => {
+    const { header = '', message = '' } = getModalInfo()
     showDialog(ScreenID, DialogStateEnum.NONE, `accountApi.${header}`, `accountApi.${message}`)
   }
 
@@ -110,6 +113,12 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
 
           const translateX = state.routes.length > 1 ? getTranslateX(position, state.routes, TAB_WITH) : 0
 
+          if (isFocused && titleRef.current) {
+            const text = getTabContentTitle(state.routes[index].name)
+            activeTab.current = state.routes[index].name
+            titleRef.current.setNativeProps({ text })
+          }
+
           return (
             <TouchableOpacity
               key={`tab-${index}`}
@@ -128,8 +137,14 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
         })}
       </CardView>
       <View style={styles.UpperInnerContainer}>
-        <TouchableOpacity onPress={() => openTabInfoModal(route)} style={styles.RowCenter}>
-          <Text style={styles.HaederText}>{getTabContentTitle(route)}</Text>
+        <TouchableOpacity onPress={() => openTabInfoModal()} style={styles.RowCenter}>
+          <TextInput
+            ref={titleRef}
+            editable={false}
+            underlineColorAndroid={colors.palette.transparent}
+            style={styles.HaederText}
+            value={getTabContentTitle(route)}
+          />
           <Icon name={'info-icon-big'} size={14} color={colors.palette.grey90} />
         </TouchableOpacity>
         <TouchableOpacity onPress={goToBaaziCare} style={styles.RowCenter}>
