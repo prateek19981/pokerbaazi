@@ -149,9 +149,11 @@ const App: React.FunctionComponent = observer(() => {
 
         await appInitialize()
         await appCheckSession()
-        initFirebase()
-        rootStore.AppConfigStore.fetchAppConfig() // Used to fetch app config details like banners and tiny carousel data
+        await initFirebase()
+        await rootStore.AppConfigStore.fetchAppConfig() // Used to fetch app config details like banners and tiny carousel data
+
         setCanRenderApp(true)
+
       } else {
 
         // After logout or eject, we need to clear open

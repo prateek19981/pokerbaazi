@@ -234,16 +234,16 @@ export const saveTokenToFirestore = async (userId, username) => {
 }
 
 export const initFirebase = async () => {
-  requestUserPermission()
-  if (Device.isIOS)
-    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultiOSTopic)
-  else if (Device.isAndroid)
-    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultAndroidTopic)
-  else
-    subscribeNotificationTopic(config.FIREBASE_CONFIG.defaultTopic)
-  getFirebaseNotificationToken()
-  onFirebaseNotificationOpenedApp()
-  getInitialFirebaseNotification()
+
+  let subscribtionConfig = config.FIREBASE_CONFIG.defaultTopic
+  if (Device.isIOS) subscribtionConfig = config.FIREBASE_CONFIG.defaultiOSTopic
+  if (Device.isAndroid) subscribtionConfig = config.FIREBASE_CONFIG.defaultAndroidTopic
+
+  await requestUserPermission()
+  await subscribeNotificationTopic(subscribtionConfig)
+  await getFirebaseNotificationToken()
+  await onFirebaseNotificationOpenedApp()
+  await getInitialFirebaseNotification()
 }
 
 const trackCustomEventFirebase = async (authDetails, eventName = "customEvent", eventData) => {
