@@ -8,6 +8,7 @@ import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { IconHighlightActiveTable } from '../../../../components/icon-highlight-active-table/icon-highlight-active-table'
+import { useGameState } from '../../../poker-table-main/poker-table-main-state'
 
 const chips = images['image_chips']
 
@@ -17,6 +18,8 @@ export const TableList: Component<TableListProps> = memo((props) => {
   const store = useStores()
   const { tableList, onTablePress } = props
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+  const table = store.PokerTables.activeTable
+  const gameState = useGameState(table?.roomId)
 
   const renderItems = ({ item }) => {
     const disableTableOpening = item.playerCount <= 0 || item.status === 0 || item.status === 5
@@ -45,7 +48,7 @@ export const TableList: Component<TableListProps> = memo((props) => {
           <View style={styles.TableContentIcon}>
             <CustomImage source={chips} style={styles.MR5} />
             <Text style={styles.TableDetails}>
-              {convertNumberToCommasKLC(item.maxStake, true, false, true)}/{convertNumberToCommasKLC(item.minStake, true, false, true)}
+              {store.PokerTables.getFormattedBalance(item.maxStake, gameState.state?.gameBigBlind)}/{store.PokerTables.getFormattedBalance(item.minStake, gameState.state?.gameBigBlind)}
             </Text>
           </View>
         </View>

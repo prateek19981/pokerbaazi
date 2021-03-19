@@ -46,6 +46,8 @@ const getPercent = (value, total) => {
 
 const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponentProps, ref) => {
   const store = useStores()
+  const table = store.PokerTables.activeTable
+  const gameState = useGameState(table?.roomId)
   const {
     username,
     userStats,
@@ -93,7 +95,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
       <View style={styles.ContentListItem}>
         <Text style={[styles.ContentListItemText, isSelf && styles.ContentTextForMe]}>{item.username}</Text>
         <Text style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>{convertNumberToCommasKLC(item.buyIn, true, false, true)}</Text>
-        <Text style={[styles.ContentListRightItemText, isSelf ? styles.ContentTextForMe : (!isProfit && styles.ContentListRightItemTextRed)]}>{(isProfit) ? '+' : ''}{convertNumberToCommasKLC(item.profit, true, false, true)}</Text>
+        <Text style={[styles.ContentListRightItemText, isSelf ? styles.ContentTextForMe : (!isProfit && styles.ContentListRightItemTextRed)]}>{(isProfit) ? '+' : ''}{store.PokerTables.getFormattedBalance(item.profit, gameState.state?.gameBigBlind)}</Text>
       </View>
     )
   }

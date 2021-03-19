@@ -30,7 +30,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
   const store = useStores()
   const scrollViewRef = React.useRef(null)
   const [refreshing, setRefreshing] = useState(false)
-  const [active, setActive] = useState(false)
+  const [dataFetched, setDataFetched] = useState(false)
   const ref = useRef({ offset: 0 }).current
 
   const {
@@ -52,12 +52,10 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
   useFocusEffect(useCallback(() => {
     (async () => {
-      const tab = await AsyncStorage.getItem('winnerScreen')
-      if (tab === null) {
+      if (!winnersList.length) {
         updateLoadingStatus(true)
         await fetch(ScreenId)
-        await AsyncStorage.setItem('winnerScreen', 'true')
-        setActive(true)
+        setDataFetched(true)
       }
     })()
     return () => {
@@ -74,7 +72,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
 
   const renderFooterListComponent = () => {
     return (
-      loadMore ? <View style={styles.FooterLoader}>
+      winnersList.length > 0 && loadMore ? <View style={styles.FooterLoader}>
         <ActivityIndicator size='large' />
       </View> : null
     )
@@ -162,7 +160,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
         <Text style={styles.HeadingText}>
           Last 30 Days Winners
         </Text>
-        {isLoading ? (<LoadProgress visible={true} />)
+        {(!winnersList.length || isLoading) ? (<LoadProgress visible={true} />)
           : (
             <FlatList
               data={winnersList}
