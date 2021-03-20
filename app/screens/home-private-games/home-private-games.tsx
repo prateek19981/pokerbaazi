@@ -15,7 +15,7 @@ import { useStores } from '@models'
 import { GameListType, LobbyType } from '../../models/constants'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { colors, Icon } from '@theme'
-import { Tooltip } from 'react-native-elements'
+import { Tooltip } from '../../components/tooltip/tooltip'
 import { URL } from '../static-screen-urls'
 import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
 import { images } from '@utils'
@@ -262,7 +262,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}/>
       <Tooltip
-        // skipAndroidStatusBar={true}
+        skipAndroidStatusBar={true}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
         backgroundColor={colors.palette.white}

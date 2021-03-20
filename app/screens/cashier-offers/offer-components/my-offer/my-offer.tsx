@@ -7,7 +7,8 @@ import { styles } from './offer.styles'
 import { useStores } from '@models'
 import { CardView, LoadProgress } from '@components'
 import { colors, fonts, Icon } from '@theme'
-import { Button, Tooltip } from 'react-native-elements'
+import { Button } from 'react-native-elements'
+import { Tooltip } from '../../../../components/tooltip/tooltip'
 import { validate } from '@utils'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import moment from 'moment'
@@ -101,7 +102,7 @@ export const MYOffersList: React.FunctionComponent<MyOfferScreenProps> = observe
             ) : null}
             <View style={styles.CouponCodeContainer}>
               <Tooltip
-                skipAndroidStatusBar={false}
+                skipAndroidStatusBar={true}
                 pointerColor={colors.palette.white}
                 containerStyle={styles.DropDownContainer}
                 backgroundColor={colors.palette.white}

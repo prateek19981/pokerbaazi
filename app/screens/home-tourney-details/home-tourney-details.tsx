@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { useNavigation } from '@react-navigation/native'
-import { Tooltip } from 'react-native-elements'
+import { Tooltip } from '../../components/tooltip/tooltip'
 import { observer } from 'mobx-react-lite'
 
 import { Details, Entries, Prize, Tables } from './components'
@@ -201,7 +201,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         </View>
         {shouldShowTicketAvailability && (
           <View style={styles.TicketAvailableContainer}>
-            <View style={styles.SatellitesButton}></View>
+            <View style={styles.SatellitesButton}/>
             <View style={styles.ButtonTriggerTable}>
               <Icon style={styles.TicketAvailable} name={'my-tickets'} size={14} />
               <Text style={styles.TicketAvailable}>Ticket Available</Text>
@@ -220,7 +220,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const getRightComponent = () => (
     <Tooltip
-      skipAndroidStatusBar={false}
+      skipAndroidStatusBar={true}
       containerStyle={styles.DropDownContainer}
       backgroundColor={colors.palette.white}
       overlayColor={colors.palette.transparent}

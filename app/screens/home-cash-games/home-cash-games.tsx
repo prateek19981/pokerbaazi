@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { FunctionComponent, useEffect, useRef, useState, useCallback } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-import { Tooltip } from 'react-native-elements'
+import { Tooltip } from '../../components/tooltip/tooltip'
 import { translate } from '../../i18n/translate'
 import { observer } from 'mobx-react-lite'
 import { IconHeader, GenericErrorLottie } from '@components'
@@ -112,7 +112,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}/>
       <Tooltip
-        skipAndroidStatusBar={false}
+        skipAndroidStatusBar={true}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
         backgroundColor={colors.palette.white}

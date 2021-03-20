@@ -12,7 +12,7 @@ import { Tabs } from './components'
 import { LobbyType } from '../../models/constants'
 import * as Haptics from 'expo-haptics'
 import { colors, Icon } from '@theme'
-import { Tooltip } from 'react-native-elements'
+import { Tooltip } from '../../components/tooltip/tooltip'
 import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { URL } from '../static-screen-urls'
 // import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
@@ -183,7 +183,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}/>
       <Tooltip
-        skipAndroidStatusBar={false}
+        skipAndroidStatusBar={true}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
         backgroundColor={colors.palette.white}

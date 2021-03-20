@@ -22,7 +22,6 @@ export const styles = StyleSheet.create({
     marginLeft: 18,
   },
   IconQuestion: {
-    marginRight: 10,
     marginTop: -2
   },
   BlurModalButton: {
