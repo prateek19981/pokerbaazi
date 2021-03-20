@@ -23,6 +23,7 @@ import { useLoginCredentials } from './guest-login-credentials-hook'
 import isEmpty from 'lodash/isEmpty'
 import { signInCreds } from '../../services/firebase-oauth'
 import { config } from '@config'
+import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
 
 const CODE_LENGTH = { min: 4, max: 16 }
 const BUTTON_ACTIVE_OPACITY = 0.6
@@ -100,6 +101,12 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.CardWrapper}>
+            {(!Device.isRelease || !Device.isIOS) &&
+            <View>
+              <GuestLoginProvider />
+              <Text style={styles.OptionDivider}>or</Text>
+            </View>
+            }
             <BetterInput
               placeholder={'Username or Email'}
               keyboardType={'email-address'}

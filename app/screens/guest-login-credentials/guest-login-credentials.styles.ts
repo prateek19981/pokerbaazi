@@ -20,6 +20,12 @@ export const styles = StyleSheet.create({
     // elevation: 5,
   } as ViewStyle,
 
+  OptionDivider: {
+    color: colors.palette.grey71,
+    fontSize: 12,
+    textAlign: 'center',
+  } as TextStyle,
+
   ContactTextContainer: {
     flexDirection: 'row',
     justifyContent: 'center',

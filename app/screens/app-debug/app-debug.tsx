@@ -102,7 +102,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
 
     store.AuthDetails.isLoggedIn
       ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
-      : navigation.navigate('MainStack', { screen: 'GuestLoginMobileNumber' })
+      : navigation.navigate('MainStack', { screen: 'GuestLoginCredentials' })
   }, [])
 
   const startLinks = [{
