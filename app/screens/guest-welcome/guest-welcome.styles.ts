@@ -1,10 +1,17 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+const TOP_CONTAINER_HEIGHT = 100
+const TOP_CONTAINER_MARGIN_TOP = Device.insetTop ? Device.insetTop : 20
+const BOTTOM_CONTAINER_HEIGHT = 100
+const BOTTOM_CONTAINER_MARGIN_BOTTOM = Device.insetBottom ? Device.insetBottom + 10 : 30
+const MIDDLE_CONTAINER_HEIGHT = Device.screenHeight - TOP_CONTAINER_HEIGHT - TOP_CONTAINER_MARGIN_TOP - BOTTOM_CONTAINER_HEIGHT - BOTTOM_CONTAINER_MARGIN_BOTTOM
 
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
-    // backgroundColor: colors.palette.greyFE,
+    flexDirection: 'column',
   } as ViewStyle,
 
   BackgroundImageContainer: {
@@ -17,16 +24,9 @@ export const styles = StyleSheet.create({
     textAlign: 'right',
   } as ViewStyle,
 
-  UserInfoContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  } as ViewStyle,
-
   TopContainer: {
-    height: 210,
+    marginTop: TOP_CONTAINER_MARGIN_TOP,
+    height: TOP_CONTAINER_HEIGHT,
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
@@ -34,7 +34,6 @@ export const styles = StyleSheet.create({
   LogoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 30,
   } as ViewStyle,
 
   PokerBaaziImage: {
@@ -52,14 +51,20 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.italic,
     fontSize: 16,
-    marginTop: 26,
+    marginTop: 4,
   } as TextStyle,
 
   MiddleContainer: {
-    flexGrow: 1,
-    height: null,
+    alignContent: 'center',
+    alignSelf: 'center',
+    justifyContent: 'center',
+    height: MIDDLE_CONTAINER_HEIGHT,
     width: '100%',
     alignItems: 'center',
+  } as ViewStyle,
+
+  CarouselOuterContainer: {
+    flexDirection: 'column',
   } as ViewStyle,
 
   Gradient: {
@@ -80,11 +85,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   BottomContainer: {
-    height: 120,
-    position: 'absolute',
-    bottom: 14,
-    right: 0,
-    left: 0,
+    height: BOTTOM_CONTAINER_HEIGHT,
+    marginBottom: BOTTOM_CONTAINER_MARGIN_BOTTOM,
   } as ViewStyle,
 
   ButtonStyle: {
@@ -92,7 +94,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     padding: 15,
     marginHorizontal: 20,
-    marginBottom: 20,
     borderRadius: 5,
   } as TextStyle,
 
@@ -145,13 +146,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LoginTextOne: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   } as TextStyle,
 
   LoginTextTwo: {
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: fonts.medium,
     color: colors.palette.white,
   } as TextStyle,
@@ -162,4 +163,67 @@ export const styles = StyleSheet.create({
     right: 5,
     left: 5,
   },
+
+  CarouselContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100%',
+    width: '100%',
+    borderRadius: 50,
+  } as ViewStyle,
+
+  CarouselImageContainer: {
+
+  } as ViewStyle,
+
+  CarouselImage: {
+    resizeMode: 'contain',
+    height: 276,
+    width: 276,
+    borderRadius: 100,
+  } as ImageStyle,
+
+  CarouselTextContainer: {
+
+  } as ViewStyle,
+
+  CarouselTextHeading: {
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 20,
+    lineHeight: 22,
+    marginTop: 6,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  CarouselTextDetail: {
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 12,
+    lineHeight: 16,
+    marginTop: 6,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  PaginationContainer: {
+
+  } as ViewStyle,
+
+  PaginationDotActive: {
+    width: 20,
+    height: 6,
+    borderRadius: 5,
+    marginHorizontal: 1,
+    backgroundColor: colors.palette.whiteFF
+  } as ViewStyle,
+
+  PaginationDotInactive: {
+    width: 6,
+    height: 6,
+    borderRadius: 5,
+    marginHorizontal: 1,
+    backgroundColor: colors.palette.grey3E3,
+  } as ViewStyle,
 })
