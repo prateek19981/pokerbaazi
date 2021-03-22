@@ -32,6 +32,7 @@ export * from './drawer-kyc/drawer-kyc'
 export * from './drawer-kyc-details-modal/drawer-kyc-details-modal'
 export * from './drawer-account-security/drawer-account-security'
 export * from './drawer-change-password/drawer-change-password'
+export * from './drawer-kyc-pb/drawer-kyc-pb'
 
 export * from './lobby-drawer/lobby-drawer'
 export * from './lobby-home/lobby-home'

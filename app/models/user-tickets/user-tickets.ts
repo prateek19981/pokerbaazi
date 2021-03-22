@@ -36,7 +36,7 @@ const UserTicketsStore = types
 
     const updatePastTickets = (result: any, reset: boolean, ticketType: string) => {
       const { ticketList, totalRecords } = result
-      if (ticketType === 'pastTickets' && totalRecords > 0) self.showFilters = true
+      if (ticketType === 'pastTickets') self.showFilters = totalRecords > 0
       self.totalPastRecords = totalRecords
       if (reset) {
         self.pastTickets = Object.values(ticketList)
