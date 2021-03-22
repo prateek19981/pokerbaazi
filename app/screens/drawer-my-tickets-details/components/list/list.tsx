@@ -15,15 +15,15 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   // Pull in navigation via hook
   // const navigation = useNavigation()
 
-  const [isRefreshing, setRefreshing] = useState(false)
-  const [loading, setLoading] = useState(true)
-  const { ticketsData, tournamentDate, buyIn, fetchData } = props
+  // const [isRefreshing, setRefreshing] = useState(false)
+  // const [loading, setLoading] = useState(true)
+  const { ticketsData, tournamentDate, buyIn } = props
 
-  const onRefresh = async () => {
-    setRefreshing(true)
-    await fetchData()
-    setRefreshing(false)
-  }
+  // const onRefresh = async () => {
+  //   setRefreshing(true)
+  //   await fetchData()
+  //   setRefreshing(false)
+  // }
 
   const renderItemListComponent = ({ item, index }) => {
     return (
@@ -53,8 +53,8 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
         keyExtractor={(item, index) => String(item.ticketId)}
         data={ticketsData}
         renderItem={renderItemListComponent}
-        refreshing={isRefreshing}
-        onRefresh={onRefresh}
+        // refreshing={isRefreshing}
+        // onRefresh={onRefresh}
         ListEmptyComponent={renderEmptyListComponent}
         ListHeaderComponent={ticketsData.length ? renderHeaderListComponent : null}
       />

@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -17,8 +17,17 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     right: 0,
     left: 0,
-    zIndex: 1
+    zIndex: 1,
+    marginHorizontal: 16,
   } as ViewStyle,
+
+  CrossIcon: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    marginRight: 10,
+    marginBottom: -6,
+  } as ImageStyle,
 
   AlertInfoContainer: {
     paddingTop: 50,

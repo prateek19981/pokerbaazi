@@ -13,13 +13,11 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const { ticketsData, fetchData, tabName, totalRecords, loadMore, filterType } = props
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
-  const ref = useRef({ offset: 0 }).current
 
   const onRefresh = async () => {
     try {
-      ref.offset = 0
       setRefreshing(true)
-      await fetchData(tabName)
+      await fetchData(tabName, 0, filterType)
     } finally {
       setRefreshing(false)
     }
@@ -29,7 +27,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
     return (
       <View style={styles.EmptyListComponent}>
         {tabName === 'upcoming' ? (<><Text>You don’t have any tickets yet.</Text>
-          <Text>Please check again later.</Text></>) : (<Text style={styles.EmptyStateText}>{filterType === 'usedPastTickets' ? 'Your used tickets will appear here.' : filterType === 'expiredPastTickets' ? 'Your expired tickets will appear here.' : 'Your used or expired tickets will appear here.'}</Text>)}
+          <Text>Please check again later.</Text></>) : (<Text style={styles.EmptyStateText}>{filterType === 'used' ? 'Your used tickets will appear here.' : filterType === 'expired' ? 'Your expired tickets will appear here.' : 'Your used or expired tickets will appear here.'}</Text>)}
       </View>
     )
   }
@@ -47,11 +45,9 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   }
 
   const onEndReached = async () => {
-    if ((totalRecords > ticketsData.length) && loadMore) {
-      ref.offset = ref.offset + 1
-
+    if (totalRecords > ticketsData.length) {
       setIsLoading(true)
-      await fetchData(tabName, ref.offset)
+      await fetchData(tabName, 1, filterType)
       setIsLoading(false)
     }
   }
@@ -69,10 +65,11 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
         refreshing={isRefreshing}
         onRefresh={onRefresh}
         onEndReached={onEndReached}
-        onEndReachedThreshold={0.7}
+        onEndReachedThreshold={0.3}
         ListEmptyComponent={renderEmptyListComponent}
         ListFooterComponent={renderFooterListComponent}
         getItemLayout={getItemLayout}
+        removeClippedSubviews={true}
       />
     </View>
   )

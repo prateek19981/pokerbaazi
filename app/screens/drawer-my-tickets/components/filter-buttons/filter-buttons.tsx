@@ -55,9 +55,9 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
         const handleFilterButtonPress = () => {
           if (!buttons[index].check[0]) {
             if (index === 0) {
-              toggleData('usedPastTickets')
+              toggleData('used')
             } else if (index === 1) {
-              toggleData('expiredPastTickets')
+              toggleData('expired')
             }
           } else {
             toggleData('pastTickets')

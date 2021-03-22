@@ -32,10 +32,10 @@ export const DrawerMyTicketsDetails: React.FunctionComponent<DrawerMyTicketsDeta
   const [ticketsData, setTicketsData] = useState([])
   const { getUserTickets, getTicketDataById } = rootStore.UserTicketsStore
   const { tournamentName, tournamentStartDate, tournamentKey, tournamentBuyIn } = props.route?.params
-  const [isLoading, setIsLoading] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
-  const fetch = async () => {
-    await getUserTickets(ScreenID, 'upcoming', 0, 10)
+  const fetch = () => {
+    // await getUserTickets(ScreenID, 'upcoming', 0)
     const { tickets } = getTicketDataById(tournamentKey)
     setTicketsData(tickets)
   }
@@ -53,7 +53,7 @@ export const DrawerMyTicketsDetails: React.FunctionComponent<DrawerMyTicketsDeta
       <ScreenHeader
         title={tournamentName}
       />
-      {isLoading ? <LoadProgress visible={true}/> : <List ticketsData={ticketsData} tournamentDate={tournamentStartDate} buyIn={tournamentBuyIn} fetchData={fetch}/>}
+      {isLoading ? <LoadProgress visible={true}/> : <List ticketsData={ticketsData} tournamentDate={tournamentStartDate} buyIn={tournamentBuyIn}/>}
     </View>
   )
 })

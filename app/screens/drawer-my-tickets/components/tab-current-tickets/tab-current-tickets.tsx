@@ -5,6 +5,7 @@ import { InteractionManager, View } from 'react-native'
 import { LoadProgress, useToaster } from '@components'
 import { styles } from './tab-current-tickets.styles'
 import { List } from '../'
+
 import { useStores } from '@models'
 
 const ScreenID = 'TabCurrentTickets'
@@ -16,7 +17,7 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
-  const { tournaments, totalUpcomingRecords, getUserTickets, resetData, filterFlag, clearRequests } = rootStore.UserTicketsStore
+  const { tournaments, totalCurrentRecords, getUserTickets, resetData, clearRequests } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(true)
   const [tournamentsData, setTournamentsData] = useState([])
   const { showTourneyLoader, setShowTourneyLoader } = rootStore.HomeTourneysList
@@ -33,8 +34,8 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
     }
   }, [isLoading])
 
-  const fetch = useCallback(async (tab = 'upcoming', offset = 0, limit = 10) => {
-    await getUserTickets(ScreenID, tab, offset, limit)
+  const fetch = useCallback(async (tab = 'upcoming', offset = 0) => {
+    await getUserTickets(ScreenID, tab, offset)
   }, [])
 
   useEffect(() => {
@@ -58,7 +59,7 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
 
   return (
     <View style={styles.Container}>
-      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={tournamentsData} tabName = 'upcoming' fetchData={fetch} totalRecords={totalUpcomingRecords} loadMore={filterFlag}/>}
+      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={tournamentsData} tabName = 'upcoming' fetchData={fetch} totalRecords={totalCurrentRecords}/>}
     </View>
   )
 })

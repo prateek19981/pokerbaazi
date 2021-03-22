@@ -2,6 +2,7 @@ import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
+import { UserTicketsConstants } from './user-tickets-data'
 
 const UserTicketsStore = types
   .model('UserTicketsStore')
@@ -9,75 +10,71 @@ const UserTicketsStore = types
     snackbars: types.map(SnackbarModel)
   })
   .volatile(() => ({
-    isLoading: true,
+    /** @param to use for different offset each time invoking api */
+    offset: 0,
+    /** variable to show filters */
+    showFilters: false,
     /** @param tournaments: {UserTicketsModel} */
     tournaments: {},
     /** @param pastTickets: {UserPastTicketsData[]} */
     pastTickets: [],
-    /** @param usedPastTickets: {UserPastTicketsData[]} */
-    usedPastTickets: [],
-    /** @param expiredPastTickets: {UserPastTicketsData[]} */
-    expiredPastTickets: [],
     /** total no of records in upcoming tickets */
-    totalUpcomingRecords: 0,
+    totalCurrentRecords: 0,
     /** total no of records in past tickets */
     totalPastRecords: 0,
-    /** flag to determine if loadmore request need to send */
-    filterFlag: true
   }))
   .actions((self) => {
 
     const updateTickets = (result: any, reset: boolean) => {
       const { tournamentList, totalRecords } = result
-      self.totalUpcomingRecords = totalRecords
+      self.totalCurrentRecords = totalRecords
       if (reset) self.tournaments = {}
       for (const id in tournamentList) {
         self.tournaments[id] = { ...tournamentList[id] }
       }
     }
-    const updatePastTickets = (result: any, reset: boolean) => {
+
+    const updatePastTickets = (result: any, reset: boolean, ticketType: string) => {
       const { ticketList, totalRecords } = result
+      if (ticketType === 'pastTickets' && totalRecords > 0) self.showFilters = true
       self.totalPastRecords = totalRecords
       if (reset) {
-        self.filterFlag = true
         self.pastTickets = Object.values(ticketList)
       } else {
-        if (ticketList.length < 10) self.filterFlag = false
         self.pastTickets = [...self.pastTickets, ...Object.values(ticketList)]
       }
-      self.usedPastTickets = []
-      self.expiredPastTickets = []
-      self.pastTickets.forEach((item) => {
-        if (item.used) {
-          self.usedPastTickets.push(item)
-        } else {
-          self.expiredPastTickets.push(item)
-        }
-      })
       // console.log("self.pastTickets: ", JSON.stringify(self.pastTickets))
       // console.log(self.usedPastTickets)
       // console.log(self.expiredPastTickets) */
     }
+
     const getTicketDataById = (id: string) => {
       return self.tournaments[id]
     }
-    const getUserTickets = flow(function* (screenId: string, type = 'upcoming', offset = 0, limit = 10) {
+
+    const getUserTickets = flow(function* (screenId: string, type = 'upcoming', offset = 0, ticketType = '') {
       try {
-        self.isLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+        if (offset === 0) {
+          self.offset = offset
+        } else {
+          self.offset = self.offset + offset
+        }
         const params = [
           { key: 'type', value: type },
-          { key: 'offset', value: offset },
-          { key: 'limit', value: limit },
-          { key: 'sub_type', value: 'app' },
+          { key: 'offset', value: self.offset },
+          { key: 'limit', value: UserTicketsConstants.STANDARD_LIMIT },
+          { key: 'sub_type', value: 'app' }
         ]
+
+        if (ticketType === 'used' || ticketType === 'expired') params.push({ key: 'ticket_type', value: ticketType })
+
         const data = yield Api.getUserTickets(params)
-        self.isLoading = false
         if (data.msg) {
           if (type === 'upcoming')
-            updateTickets(data.msg, offset === 0)
+            updateTickets(data.msg, self.offset === 0)
           else
-            updatePastTickets(data.msg, offset === 0)
+            updatePastTickets(data.msg, self.offset === 0, ticketType)
         } else {
           self.snackbars.put({
             id: screenId,
@@ -86,7 +83,6 @@ const UserTicketsStore = types
           })
         }
       } catch (error) {
-        self.isLoading = false
         self.snackbars.put({
           id: screenId,
           status: SnackbarStatusEnum.ERROR,
@@ -98,8 +94,6 @@ const UserTicketsStore = types
     const resetData = () => {
       self.tournaments = {}
       self.pastTickets = []
-      self.usedPastTickets = []
-      self.expiredPastTickets = []
     }
 
     const clearRequests = () => {

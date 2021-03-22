@@ -11,5 +11,4 @@ export interface ListComponentProps {
   ticketsData: Array<ListItemProps>
   tournamentDate: string
   buyIn: string
-  fetchData: () => {}
 }
