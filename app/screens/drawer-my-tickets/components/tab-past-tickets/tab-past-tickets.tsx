@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { View, InteractionManager } from 'react-native'
 
@@ -17,9 +17,8 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
-  const { getUserTickets, totalPastRecords, pastTickets, usedPastTickets, expiredPastTickets, filterFlag, resetData, clearRequests } = rootStore.UserTicketsStore
+  const { getUserTickets, totalPastRecords, pastTickets, resetData, clearRequests, showFilters } = rootStore.UserTicketsStore
   const [isLoading, setIsLoading] = useState(true)
-  const [ticketsData, setTicketsData] = useState([])
   const [filter, setFilter] = useState('pastTickets')
 
   /**
@@ -27,43 +26,36 @@ export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = obse
    * */
   useToaster(ScreenID, rootStore.UserTicketsStore)
 
-  const fetch = async (tab = 'past', offset = 0, limit = 10) => {
-    await getUserTickets(ScreenID, tab, offset, limit)
-  }
-
-  useEffect(() => {
-    if (filter === 'usedPastTickets') {
-      setTicketsData(usedPastTickets)
-    } else if (filter === 'expiredPastTickets') {
-      setTicketsData(expiredPastTickets)
-    } else {
-      setTicketsData(pastTickets)
-    }
-  }, [pastTickets, usedPastTickets, expiredPastTickets, filter])
+  const fetch = useCallback(async (tab = 'past', offset = 0, ticketType = '') => {
+    await getUserTickets(ScreenID, tab, offset, ticketType)
+  }, [])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        await fetch()
+        await fetch('past', 0, 'pastTickets')
         setIsLoading(false)
       })()
     })
     return () => { task.cancel(); resetData(); clearRequests() }
   }, [])
 
-  const showFilterData = (dataType) => {
+  const showFilterData = useCallback(async (dataType) => {
     setFilter(dataType)
-  }
+    setIsLoading(true)
+    await fetch('past', 0, dataType)
+    setIsLoading(false)
+  }, [setIsLoading, setFilter])
 
   return (
     <View style={styles.Container}>
-      { pastTickets.length > 0 ? <View style={styles.Filters}>
+      { showFilters ? <View style={styles.Filters}>
         <FilterButtons
           filters={['Used', 'Expired']} toggleData={showFilterData}
         />
       </View> : null}
-      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={ticketsData} tabName = 'past' fetchData={fetch} totalRecords={totalPastRecords} loadMore={filterFlag} filterType={filter}/>}
+      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={pastTickets} tabName = 'past' fetchData={fetch} totalRecords={totalPastRecords} filterType={filter}/>}
     </View>
   )
 })

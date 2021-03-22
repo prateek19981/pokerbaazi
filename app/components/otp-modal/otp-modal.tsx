@@ -1,7 +1,7 @@
 import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
 import { Clipboard, InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './otp-modal.styles'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { ModalOtpProps } from './otp-modal.props'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 import Lock from './assets/lock.svg'
@@ -204,12 +204,13 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
       enableSwipe={true}
       onModalHide={() => setTimerValue(25)}
       animationDuration={150}
-      onBackdropPress={onModalClose}
+      // onBackdropPress={onModalClose}
       onModalClosing={onModalClose}
     >
       <View style={styles.Container}>
         <View style={styles.ContainerLock}>
           <Lock height={70} width={70} />
+          <Icon name={'header-cross'} size={30} color={colors.palette.greyC9} style={styles.CrossIcon} onPress={onModalClose}/>
         </View>
         <View style={styles.AlertInfoContainer}>
           <Text style={styles.OTPText}>Enter OTP</Text>

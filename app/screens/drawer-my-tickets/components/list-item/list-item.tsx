@@ -11,8 +11,6 @@ import UsedIcon from './assets/used-icon.svg'
 import { convertNumberToCommasKLC, getDurationFromNow, images } from '@utils'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 
-import { useStores } from '@models'
-
 const buyInIcon = images['image_buy_in_icon']
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
