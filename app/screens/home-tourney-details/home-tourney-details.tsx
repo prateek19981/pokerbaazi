@@ -193,21 +193,18 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                 style={styles.ButtonTriggerTable}
                 onPress={onButtonPress}
               >
+                {shouldShowTicketAvailability && (
+                  <View style={styles.TicketAvailableContainer}>
+                    <Icon name={'my-tickets'} size={18} color={colors.palette.white} />
+                    <Text style={styles.TicketAvailable}>Ticket{"\n"}Available</Text>
+                  </View>
+                )}
                 <Text style={styles.ButtonTriggerTableText}>{(tournmentCoinType === 8 && !ticketAvailable) ? 'Ticket unavailable' : buttonDetails.title}</Text>
                 {!buttonDisabled && <Icon name={'ios-arrow-forward'} size={16} color={colors.palette.white} />}
               </TouchableOpacity>
             </View>
           )}
         </View>
-        {shouldShowTicketAvailability && (
-          <View style={styles.TicketAvailableContainer}>
-            <View style={styles.SatellitesButton}/>
-            <View style={styles.ButtonTriggerTable}>
-              <Icon style={styles.TicketAvailable} name={'my-tickets'} size={14} />
-              <Text style={styles.TicketAvailable}>Ticket Available</Text>
-            </View>
-          </View>
-        )}
       </CardView>
     )
   }

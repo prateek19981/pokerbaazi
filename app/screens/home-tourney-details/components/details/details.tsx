@@ -188,28 +188,28 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   )
 
   return (
-    <View style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={closeTooltip}>
+    <ScrollView style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={closeTooltip}>
       {/* {(isLoading || !isMount) && <LoadProgress />} */}
       {!isLoading && isMount && (
         <ScrollView>
           <View style={styles.ContentContainer}>
             {renderTime()}
             <CardView style={styles.FirstCardContainer}>
-              <View style={styles.ContainerItemsFlexStart}>
-                <View style={styles.RowContainerCentered}>
-                  <CustomImage source={moneyIcon} style={styles.IconStyle} />
-                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
-                </View>
-                <View style={styles.RowContainerCentered}>
-                  <Text style={styles.TextMinion}>Buy in</Text>
-                  <View>
-                    {renderBreakIn()}
-                    <TouchableOpacity onPress={onPressBreakUpInfo}>
+              <TouchableOpacity onPress={onPressBreakUpInfo}>
+                <View style={styles.ContainerItemsFlexStart}>
+                  <View style={styles.RowContainerCentered}>
+                    <CustomImage source={moneyIcon} style={styles.IconStyle} />
+                    <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
+                  </View>
+                  <View style={styles.RowContainerCentered}>
+                    <Text style={styles.TextMinion}>Buy in</Text>
+                    <View>
+                      {renderBreakIn()}
                       <CustomImage style={styles.InfoIcon} source={info} />
-                    </TouchableOpacity>
+                    </View>
                   </View>
                 </View>
-              </View>
+              </TouchableOpacity>
               <View style={styles.ContainerItemsCenter}>
                 <View style={styles.RowContainerCentered}>
                   <CustomImage source={gobletIcon} style={styles.IconStyle} />
@@ -319,6 +319,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
           </View>
         </ScrollView>
       )}
-    </View>
+    </ScrollView>
   )
 })

@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
   // ------- footer -------- //
 
   Footer: {
-    height: 76,
+    height: Device.insetBottom ? 76 : 56,
     paddingTop: 10,
     backgroundColor: colors.palette.white,
     shadowColor: colors.palette.shadowColor,
@@ -142,22 +142,20 @@ export const styles = StyleSheet.create({
 
   TicketAvailableContainer: {
     flex: 1,
-    alignSelf: 'flex-end',
-    paddingVertical: 4,
-    paddingHorizontal: 4,
-    borderRadius: 4,
+    alignSelf: 'flex-start',
+    alignContent: 'flex-start',
     flexDirection: 'row',
-    paddingLeft: 20,
-    paddingRight: 20,
+    paddingHorizontal: 2,
+    justifyContent: 'flex-start',
+    alignItems: 'center',
   } as TextStyle,
 
   TicketAvailable: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey3C,
-    paddingHorizontal: 4,
-    paddingBottom: 5,
-    // marginTop: 20,
+    color: colors.palette.white,
+    fontSize: 9,
+    lineHeight: 12,
+    paddingHorizontal: 2,
+    textAlign: 'center',
   } as ViewStyle,
 
   // ----- main-content ------//

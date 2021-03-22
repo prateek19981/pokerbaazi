@@ -112,7 +112,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TextParagraph: {
-    fontSize: 14,
+    fontSize: 13,
     color: colors.palette.black,
     fontFamily: fonts.regular,
   } as TextStyle,
@@ -187,7 +187,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CircleContainer: {
-    width: 40,
+    width: 20,
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
@@ -198,7 +198,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InsertView: {
-    width: 40,
+    width: 20,
     alignItems: 'center',
   } as ViewStyle,
 
@@ -232,7 +232,7 @@ export const styles = StyleSheet.create({
   InfoIcon: {
     width: 12,
     height: 12,
-    marginLeft: 10,
+    marginLeft: 4,
   },
 
   ToolTipContainer: {
