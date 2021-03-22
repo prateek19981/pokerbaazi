@@ -167,7 +167,7 @@
     "juspayError": "juspayError",
     "invalidExpityYear": "Expiry year should be of 4 digits",
     "privateTableShareTitle": "Join my private game on PokerBaazi",
-    "privateTableShareMessage": "I have a created a private table on PokerBaazi. Join my private table with the code __PRIVATETABLECODE__ at __LINK__. I'll see you at the felts!",
+    "privateTableShareMessage": "I have created a private table on PokerBaazi. Join my private table with the code __PRIVATETABLECODE__ at __LINK__. I'll see you at the felts!",
     "privateTableLinkTitle": "Join my private game on PokerBaazi",
     "privateTableLinkDescription": "I have a created a private table on PokerBaazi. Join my private table with the code __PRIVATETABLECODE__. I'll see you at the felts!",
     "branchSharePrivateTableFeature": "share",
