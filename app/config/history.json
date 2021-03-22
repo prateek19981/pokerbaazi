@@ -1,5 +1,15 @@
 [
   {
+    "time": "2021-03-22T15:26:02.657Z",
+    "version": "2.0.204+staging.hard.force",
+    "changes": [
+      "React navigation updated to v6",
+      "Bug fixes and improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-2.0.204.apk"
+  },
+  {
     "time": "2021-03-19T15:57:15.408Z",
     "version": "2.0.203+staging.soft.force",
     "changes": [
