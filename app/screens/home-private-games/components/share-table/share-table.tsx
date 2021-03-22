@@ -38,12 +38,9 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
   const privateTableLinkTitle = translate(`accountApi.privateTableLinkTitle`)
   const privateTableLinkDescription = translate(`accountApi.privateTableLinkDescription`).replace('__PRIVATETABLECODE__', item.inviteCode)
   const privateTableShareCustomMetadata = {
-    // eslint-disable-next-line @typescript-eslint/camelcase
-    redirection_type: 'SCREEN',
-    // eslint-disable-next-line @typescript-eslint/camelcase
-    redirection_url: 'HomePrivateGamesJoinTableModal',
-    // eslint-disable-next-line @typescript-eslint/camelcase
-    invite_code: item.inviteCode.toString(),
+    "redirection_type": 'SCREEN',
+    "redirection_url": 'HomePrivateGamesJoinTableModal',
+    "invite_code": item.inviteCode.toString(),
   }
 
   const copyToClipboard = () => {
