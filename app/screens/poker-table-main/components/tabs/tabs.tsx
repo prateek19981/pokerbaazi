@@ -1,9 +1,6 @@
 import React, { memo, forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
-import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import Reanimated, { Value, Easing, timing, useCode, call, cond, set, abs, add, sub, divide, multiply, floor, round, lessThan, neq, interpolate, eq } from 'react-native-reanimated'
-import { between } from 'react-native-redash'
+import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import uniq from 'lodash/uniq'
 import FastImage from 'react-native-fast-image'
 
 import { useStores } from '@models'
@@ -16,11 +13,8 @@ import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import loader from './assets/table-tab-loader.json'
 
-const tableTabsButtonNormal = images['image_table_switch_normal']
-const tableTabsButtonActive = images['image_table_switch_active']
-
-const ReanimatedCustomImage = Reanimated.createAnimatedComponent(FastImage)
-const ReanimatedTextInput = Reanimated.createAnimatedComponent(TextInput)
+const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
+const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, ref) => {
   const {
@@ -36,38 +30,39 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   const store = useStores()
 
   const activeTabsCount = useRef(0)
-  const positionAnimationEnabled = useRef(new Value<number>(1)).current
+  const positionAnimationEnabled = useRef(new Animated.Value<number>(1)).current
   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme?.frontCardType
   const tabCards = new Array(5).fill('')
   const tabsInfo = useRef(new Array(maximumTabs).fill(0).map((_, i) => ({
     active: false,
-    visiblity: new Value<number>(openTables.length > i ? 1 : 0),
-    highlightOpacity: new Value<number>(0),
-    turnIndicatorOpacity: new Value<number>(0),
-    cardsOpacity: new Value<number>(0),
+    visiblity: new Animated.Value<number>(openTables.length > i ? 1 : 0),
+    highlightOpacity: new Animated.Value<number>(0),
+    turnIndicatorOpacity: new Animated.Value<number>(0),
+    cardsOpacity: new Animated.Value<number>(0),
     tabCardsRef: [],
     tabTitleRef: null,
     gameId: 0
   }))).current
 
   const joinSimilarInfo = useRef({
-    visiblity: new Value<number>(1),
-    highlightOpacity: new Value<number>(0),
-    translation: new Value<number>(0),
+    visiblity: new Animated.Value<number>(1),
+    highlightOpacity: new Animated.Value<number>(0),
+    translation: new Animated.Value<number>(0),
   }).current
 
   const loaderRef = useRef(null)
-  const loaderOpacity = useRef(new Value<number>(0)).current
+  const loaderOpacity = useRef(new Animated.Value<number>(0)).current
 
   const showHighlight = useRef((index: number, duration = animationDuration) => {
     if (index < maximumTabs && tabsInfo[index].active) {
       if (duration) {
-        timing(
+        Animated.timing(
           tabsInfo[index].highlightOpacity,
           {
             toValue: 1,
             duration,
             easing: Easing.linear,
+            useNativeDriver: true
           }).start()
       } else {
         tabsInfo[index].highlightOpacity.setValue(1)
@@ -78,12 +73,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   const hideHighlight = useRef((index: number, duration = animationDuration) => {
     if (index < maximumTabs && tabsInfo[index].active) {
       if (duration) {
-        timing(
+        Animated.timing(
           tabsInfo[index].highlightOpacity,
           {
             toValue: 0,
             duration,
             easing: Easing.linear,
+            useNativeDriver: true
           }).start()
       } else {
         tabsInfo[index].highlightOpacity.setValue(0)
@@ -95,12 +91,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     if (index < maximumTabs && tabsInfo[index].active) {
       if (duration) {
         tabsInfo.forEach((tabInfo, i) => {
-          timing(
+          Animated.timing(
             tabInfo.highlightOpacity,
             {
               toValue: index === i ? 1 : 0,
               duration,
               easing: Easing.linear,
+              useNativeDriver: true
             }).start()
         })
       } else {
@@ -115,12 +112,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
       showHighlight(activeTabsCount.current)
       if (duration) {
         positionAnimationEnabled.setValue(0)
-        timing(
+        Animated.timing(
           tabsInfo[activeTabsCount.current].visiblity,
           {
             toValue: 1,
             duration,
             easing: Easing.linear,
+            useNativeDriver: true
           }).start(() => {
           positionAnimationEnabled.setValue(1)
         })
@@ -138,12 +136,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     if (index < maximumTabs && tabsInfo[index].active) {
       tabsInfo[index].active = false
       if (duration) {
-        timing(
+        Animated.timing(
           tabsInfo[index].visiblity,
           {
             toValue: 0,
             duration,
             easing: Easing.linear,
+            useNativeDriver: true
           }).start()
       } else {
         tabsInfo[index].visiblity.setValue(0)
@@ -154,12 +153,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const showJoinSimilarButton = useRef((duration = animationDuration) => {
     if (duration) {
-      timing(
+      Animated.timing(
         joinSimilarInfo.visiblity,
         {
           toValue: 1,
           duration,
           easing: Easing.linear,
+          useNativeDriver: true
         }).start()
     } else {
       joinSimilarInfo.visiblity.setValue(1)
@@ -168,12 +168,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const hideJoinSimilarButton = useRef((duration = animationDuration) => {
     if (duration) {
-      timing(
+      Animated.timing(
         joinSimilarInfo.visiblity,
         {
           toValue: 0,
           duration,
           easing: Easing.linear,
+          useNativeDriver: true
         }).start()
     } else {
       joinSimilarInfo.visiblity.setValue(0)
@@ -183,12 +184,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   const showJoinSimilarLoader = useRef((duration = animationDuration) => {
     loaderRef.current.play()
     if (duration) {
-      timing(
+      Animated.timing(
         loaderOpacity,
         {
           toValue: 1,
           duration,
           easing: Easing.linear,
+          useNativeDriver: true
         }).start()
     } else {
       loaderOpacity.setValue(1)
@@ -197,12 +199,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const hideJoinSimilarLoader = useRef((duration = animationDuration) => {
     if (duration) {
-      timing(
+      Animated.timing(
         loaderOpacity,
         {
           toValue: 0,
           duration,
           easing: Easing.linear,
+          useNativeDriver: true
         }).start(() => {
         loaderRef.current.reset()
       })
@@ -214,12 +217,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const showJoinSimilarHighlight = useRef((duration = animationDuration) => {
     if (duration) {
-      timing(
+      Animated.timing(
         joinSimilarInfo.highlightOpacity,
         {
           toValue: 1,
           duration,
           easing: Easing.linear,
+          useNativeDriver: true
         }).start()
     } else {
       joinSimilarInfo.highlightOpacity.setValue(1)
@@ -229,12 +233,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const hideJoinSimilarHighlight = useRef((duration = animationDuration) => {
     if (duration) {
-      timing(
+      Animated.timing(
         joinSimilarInfo.highlightOpacity,
         {
           toValue: 0,
           duration,
           easing: Easing.linear,
+          useNativeDriver: true
         }).start()
     } else {
       joinSimilarInfo.highlightOpacity.setValue(0)
@@ -244,12 +249,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const showTurnIndicator = useRef((index: number, duration = animationDuration) => {
     if (duration) {
-      timing(
+      Animated.timing(
         tabsInfo[index].turnIndicatorOpacity,
         {
           toValue: 1,
           duration,
           easing: Easing.linear,
+          useNativeDriver: true
         }).start()
     } else {
       tabsInfo[index].turnIndicatorOpacity.setValue(1)
@@ -258,12 +264,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const hideTurnIndicator = useRef((index: number, duration = animationDuration) => {
     if (duration) {
-      timing(
+      Animated.timing(
         tabsInfo[index].turnIndicatorOpacity,
         {
           toValue: 0,
           duration,
           easing: Easing.linear,
+          useNativeDriver: true
         }).start()
     } else {
       tabsInfo[index].turnIndicatorOpacity.setValue(0)
@@ -279,18 +286,20 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
         cardRef.setNativeProps({ display: 'none' })
       }
     })
-    timing(tabsInfo[index].cardsOpacity, {
+    Animated.timing(tabsInfo[index].cardsOpacity, {
       toValue: 1,
       duration,
       easing: Easing.linear,
+      useNativeDriver: true
     }).start()
   }).current
 
   const hideCards = useRef((index: number, duration = animationDuration) => {
-    timing(tabsInfo[index].cardsOpacity, {
+    Animated.timing(tabsInfo[index].cardsOpacity, {
       toValue: 0,
       duration,
       easing: Easing.linear,
+      useNativeDriver: true
     }).start()
   }).current
 
@@ -322,81 +331,12 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     setGameId,
   }))
 
-  const precision = 0.001
-
-  const main = useRef(new Value<number>(0)).current
-  const newMin = useRef(new Value<number>(0)).current
-  const newMax = useRef(new Value<number>(0)).current
-  const newMid = useRef(new Value<number>(0)).current
-  const oldMid = useRef(new Value<number>(0)).current
-
-  const updateTabStatus = useCallback(
-    ([value]) => {
-      function limit(v) {
-        v = Math.max(v, 0)
-        v = Math.min(activeTabsCount.current - 1, v)
-        return v
-      }
-
-      let result = []
-
-      if (value % 1 === 0.5) {
-        const tableOne = Math.floor(value)
-        const tableTwo = Math.ceil(value)
-        result.push(limit(tableOne))
-        result.push(limit(tableTwo))
-        result = uniq(result)
-      } else {
-        result.push(limit(value))
-      }
-      if (result.length === 1) {
-        setHighlight(result[0], 0)
-      }
-      onActiveScreenChange(result)
-    },
-    [onActiveScreenChange],
-  )
-
-  useCode(() => {
-    return [
-      set(main, position),
-      cond(
-        lessThan(abs(sub(main, round(main))), precision),
-        [set(newMid, round(main))],
-        [
-          set(newMin, floor(main)),
-          set(newMax, add(newMin, 1)),
-          set(newMid, add(newMin, divide(sub(newMax, newMin), 2))),
-        ],
-      ),
-      cond(eq(positionAnimationEnabled, 1),
-        cond(
-          between(main, 0, 1, false),
-          [
-            set(tabsInfo[0].highlightOpacity, sub(1, main)),
-            set(tabsInfo[1].highlightOpacity, sub(main, 0)),
-            set(tabsInfo[2].highlightOpacity, 0),
-          ],
-          cond(between(main, 1, 2, false),
-            [
-              set(tabsInfo[0].highlightOpacity, 0),
-              set(tabsInfo[1].highlightOpacity, sub(2, main)),
-              set(tabsInfo[2].highlightOpacity, sub(main, 1)),
-            ])
-        )),
-      cond(neq(newMid, oldMid), [
-        call([newMid], updateTabStatus),
-      ]),
-      set(oldMid, newMid),
-    ]
-  }, [position])
-
   return (
     <View style={styles.TableTabs}>
 
       {tabsInfo.map((tabInfo, index: number) => {
         return (
-          <Reanimated.View
+          <Animated.View
             key={`tab-${index}`}
             style={[
               styles.PokerTableTabsButton,
@@ -404,7 +344,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 opacity: tabInfo.visiblity,
                 transform: [
                   { scale: tabInfo.visiblity },
-                  { translateX: index === 0 ? multiply(sub(1, tabsInfo[1].visiblity), 39 * Device.tableScale) : 0 }
+                  { translateX: index === 0 ? Animated.multiply(Animated.subtract(1, tabsInfo[1].visiblity), 39 * Device.tableScale) : 0 }
                 ]
               },
             ]}
@@ -412,20 +352,20 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
             <View style={styles.Button}>
               <CustomImage
                 style={styles.PokerTableTabsButtonImage}
-                source={tableTabsButtonNormal}
+                source={images['image_table_switch_normal']}
                 fadeDuration={0}
                 resizeMode={'contain'}
               />
 
-              <ReanimatedCustomImage
+              <AnimatedCustomImage
                 style={[styles.PokerTableTabsButtonImage,
-                  { opacity: sub(tabInfo.highlightOpacity, joinSimilarInfo.highlightOpacity) }]}
-                source={tableTabsButtonActive}
+                  { opacity: Animated.subtract(tabInfo.highlightOpacity, joinSimilarInfo.highlightOpacity) }]}
+                source={images['image_table_switch_active']}
                 fadeDuration={0}
                 resizeMode={'contain'}
               />
 
-              <Reanimated.View style={[styles.TabCardsContainer, { opacity: tabInfo.cardsOpacity }]} pointerEvents={'none'}>
+              <Animated.View style={[styles.TabCardsContainer, { opacity: tabInfo.cardsOpacity }]} pointerEvents={'none'}>
                 {tabCards.map((item, cardIndex) => (
                   <IconCard
                     ref={ref => { tabInfo.tabCardsRef[cardIndex] = ref }}
@@ -434,10 +374,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                     deck={'tab'}
                   />
                 ))}
-              </Reanimated.View>
-              <ReanimatedTextInput
+              </Animated.View>
+              <AnimatedTextInput
                 ref={ref => { tabInfo.tabTitleRef = ref }}
-                style={[styles.PokerTableTabsButtonTitle, { opacity: sub(1, tabInfo.cardsOpacity) }]}
+                style={[styles.PokerTableTabsButtonTitle, { opacity: Animated.subtract(1, tabInfo.cardsOpacity) }]}
                 editable={false}
                 focusable={false}
                 underlineColorAndroid={null}
@@ -445,24 +385,24 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
               <TouchableOpacity onPress={() => onTabPress && onTabPress(index)} style={styles.Touchable}/>
             </View>
 
-            <Reanimated.View style={[
+            <Animated.View style={[
               styles.UserTurnNotification,
               { opacity: tabInfo.turnIndicatorOpacity, transform: [{ scale: tabInfo.turnIndicatorOpacity }] }
             ]}>
               <Text style={styles.Exclamation}>!</Text>
-            </Reanimated.View>
+            </Animated.View>
 
-          </Reanimated.View>
+          </Animated.View>
         )
       })}
-      <Reanimated.View
+      <Animated.View
         style={[
           styles.JoinSimilarTableTabButton,
           {
-            opacity: sub(joinSimilarInfo.visiblity, tabsInfo[tabsInfo.length - 1].visiblity),
+            opacity: Animated.subtract(joinSimilarInfo.visiblity, tabsInfo[tabsInfo.length - 1].visiblity),
             transform: [
-              { scale: sub(joinSimilarInfo.visiblity, tabsInfo[tabsInfo.length - 1].visiblity) },
-              { translateX: multiply(sub(1, tabsInfo[1].visiblity), -39 * Device.tableScale) }
+              { scale: Animated.subtract(joinSimilarInfo.visiblity, tabsInfo[tabsInfo.length - 1].visiblity) },
+              { translateX: Animated.multiply(Animated.subtract(1, tabsInfo[1].visiblity), -39 * Device.tableScale) }
             ]
           },
         ]}
@@ -473,32 +413,30 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           onPress={() => onJoinSimilarPress && onJoinSimilarPress()}>
           <CustomImage
             style={styles.PokerTableTabsButtonImage}
-            source={tableTabsButtonNormal}
+            source={images['image_table_switch_normal']}
             fadeDuration={0}
             resizeMode={'contain'}
           />
 
-          <Reanimated.Image
+          <Animated.Image
             style={[styles.PokerTableTabsButtonImage, { opacity: joinSimilarInfo.highlightOpacity }]}
-            source={tableTabsButtonActive}
+            source={images['image_table_switch_active']}
             fadeDuration={0}
             resizeMode={'contain'}
           />
 
-          <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0, 0] }) }]}>
+          <Animated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0, 0] }) }]}>
             <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
             <Text style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</Text>
-          </Reanimated.View>
-          <Reanimated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.49, 1], outputRange: [0, 0, 1] }) }]}>
+          </Animated.View>
+          <Animated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.49, 1], outputRange: [0, 0, 1] }) }]}>
             <View style={styles.Button}>
-              <CustomImage resizeMode={'contain'} source={tableTabsButtonNormal} style={styles.PokerTableTabsButtonImage} />
-              {/* <Loader ref={loaderRef} blockStyle={styles.LoaderBlockStyle} borderStyle={styles.LoaderBorderStyle} count={5}/> */}
-              {/* <CustomImage resizeMode={'contain'} source={{ uri: Image.resolveAssetSource(require('./assets/table-tab-loader.gif')).uri } } style={{ height: 120, width: 150 }}/> */}
+              <CustomImage resizeMode={'contain'} source={images['image_table_switch_normal']} style={styles.PokerTableTabsButtonImage} />
               <LottieView ref={loaderRef} source={loader} loop={true} style={styles.LoaderBlockStyle}/>
             </View>
-          </Reanimated.View>
+          </Animated.View>
         </TouchableOpacity>
-      </Reanimated.View>
+      </Animated.View>
 
     </View>
   )

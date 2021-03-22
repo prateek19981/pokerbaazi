@@ -131,8 +131,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
       <View style={styles.ListContainer}>
         <Tab.Navigator
           initialLayout={styles.InitialLayout}
-          // lazy={false}
-          tabBarOptions={{
+          screenOptions={{
             style: styles.TabBarStyle,
             indicatorStyle: styles.IndicatorStyle,
             showIcon: true,

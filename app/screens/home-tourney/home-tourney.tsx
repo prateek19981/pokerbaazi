@@ -216,7 +216,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
         }}
       />
       <Tab.Navigator
-        lazy={true}
+        screenOptions={{ lazy: true }}
         initialLayout={{ width: width, height: 100 }}
         tabBar={props => <Tabs {...props} />}
         initialRouteName={tab}

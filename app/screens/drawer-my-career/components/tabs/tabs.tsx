@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
-import { TouchableOpacity, View, Text } from 'react-native'
-import Animated from 'react-native-reanimated'
+import { Animated, TouchableOpacity, View, Text } from 'react-native'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import { Device } from '@utils'
@@ -8,8 +7,6 @@ import { CardView } from '../../../../components'
 import { colors, Icon } from '@theme'
 
 const windowWidth = Device.screenWidth
-
-const { multiply, Extrapolate } = Animated
 
 export const Tabs: React.FunctionComponent<TabsProps> = ({
   state,
@@ -50,7 +47,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
           }
 
           const inputRange = state.routes.map((_, i) => i)
-          const opacity = Animated.interpolate(position, {
+          const opacity = position.interpolate({
             inputRange,
             outputRange: inputRange.map(i => (i === index ? 1 : 0.5)),
           })
@@ -63,10 +60,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
               return [...acc, acc[i - 1] + TAB_WITH]
             }, [])
 
-            return Animated.interpolate(position, {
+            return position.interpolate({
               inputRange,
               outputRange,
-              extrapolate: Extrapolate.CLAMP,
+              extrapolate: 'clamp',
             })
           }
 

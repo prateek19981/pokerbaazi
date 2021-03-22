@@ -432,7 +432,7 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
 
       // Navigate!
       if (nextActiveTable) {
-        navigation.navigate(nextActiveTable.id, { disableAnimation: true })
+        navigation.navigate(nextActiveTable.id)
       }
       // Remove table from MST
       await store.PokerTables.exitTable(tableToExit, true)
@@ -442,14 +442,12 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
   }
 
   useEffect(() => {
-    (async () => {
-      if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected && isVisible) {
-        setGameState(currGameState)
-        gameMenuModalRef.current && gameMenuModalRef.current.show()
-      } else {
-        gameMenuModalRef.current && gameMenuModalRef.current.hide()
-      }
-    })()
+    if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected && isVisible) {
+      setGameState(currGameState)
+      gameMenuModalRef.current && gameMenuModalRef.current.show()
+    } else {
+      gameMenuModalRef.current && gameMenuModalRef.current.hide()
+    }
   }, [isVisible])
 
   // console.log('PokerModalMenu Wrapper Render')

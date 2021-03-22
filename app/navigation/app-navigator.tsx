@@ -2,12 +2,11 @@ import React, { useRef, useCallback, useEffect } from 'react'
 import { Storybook } from '../../storybook'
 import { useStores } from '@models'
 import { Device, initBranch } from '@utils'
-import { Text, BackHandler, Alert } from 'react-native'
+import { Text, BackHandler, Alert, View } from 'react-native'
 import { StatusBar, IconFooter, ScreenBlocker } from '@components'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
-// import { createStackNavigator as createNativeStackNavigator } from '@react-navigation/stack'
 import * as styles from './app-navigator.styles'
 
 import {
@@ -88,9 +87,10 @@ import {
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
-import { createCustomTopTabNavigator } from './custom-top-tab-navigator'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { ActiveTableBadge } from '../components/active-table-badge/active-table-badge'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { colors } from '@theme'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -99,7 +99,7 @@ const MainStack = createNativeStackNavigator()
 const LobbyStack = createNativeStackNavigator()
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
-const SwitchTabs = createCustomTopTabNavigator()
+const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isRelease ? null : createNativeStackNavigator()
 
@@ -107,14 +107,13 @@ const LobbyTabsNavigator = observer((props) => {
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
-        ? styles.tabBarOptions.activeTintColor
-        : styles.tabBarOptions.inactiveTintColor
+        ? styles.tabBarOptions.tabBarActiveTintColor
+        : styles.tabBarOptions.tabBarInactiveTintColor
     })
     return {
-      tabBarIcon: ({ focused }) => <>
-        <IconFooter style={styles.tabBarOptions.iconStyle} icon={icon} active={focused}/>
-        <Text style={[styles.tabBarOptions.labelStyle, getTextColor(focused)]}>{label}</Text>
-      </>
+      tabBarIcon: ({ focused }) => <IconFooter icon={icon} active={focused}/>,
+      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarShowLabel: true,
     }
   }, [])
 
@@ -140,7 +139,7 @@ const LobbyTabsNavigator = observer((props) => {
   )
 
   return (
-    <LobbyTabs.Navigator lazy={false} tabBarOptions={styles.tabBarOptions} {...props}>
+    <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets}>
       <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('footer-rewards', 'Rewards')} />
       <LobbyTabs.Screen name="Winners" component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
@@ -156,9 +155,8 @@ const LobbyDrawerNavigator = observer((props) => {
 
   return (
     <LobbyMenu.Navigator
-      screenOptions={{ headerShown: false }}
-      drawerStyle={styles.drawerStyle}
-      drawerContentOptions={styles.drawerContentOptions}
+      screenOptions={styles.drawerContentOptions}
+      // drawerStyle={styles.drawerStyle}
       drawerContent={drawerContent}
       drawerType={'front'}
       openByDefault={false}
@@ -173,7 +171,7 @@ const LobbyDrawerNavigator = observer((props) => {
 const LobbyStackNavigator = observer((props) => {
   const store = useStores()
   const blockerRef = useRef(null)
-  const navigation = useNavigation()
+
   const show = useCallback(() => {
     blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
   }, [blockerRef])
@@ -265,8 +263,7 @@ const LobbyStackNavigator = observer((props) => {
 const SwitchTabsNavigator = observer((props) => {
   return (
     <SwitchTabs.Navigator
-      lazy={false}
-      timingConfig={{ duration: 200 }}
+      screenOptions={{ lazy: false }}
       backBehavior={'none'}
       removeClippedSubviews={false}
       swipeEnabled={false}

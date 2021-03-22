@@ -1,6 +1,5 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, TouchableOpacity, View, InteractionManager, BackHandler } from 'react-native'
-import { createCustomTopTabNavigator } from '../../navigation/custom-top-tab-navigator'
 import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import * as KeepAwake from 'expo-keep-awake'
@@ -31,8 +30,9 @@ import * as Haptics from 'expo-haptics'
 import { config } from '@config'
 import { GameListType } from '../../models/constants'
 import { TableStub } from './components/table-stub/table-stub'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
-const Tab = createCustomTopTabNavigator()
+const Tab = createMaterialTopTabNavigator()
 
 // FIXME: Try eliminate excessive re-renders by:
 //
@@ -106,7 +106,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             {
               text: "Lobby",
               style: "default",
-              onPress: () => navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame })
+              onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GameListType.cashGame }) }
             }
           ]
         )
@@ -114,7 +114,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         await blockerRef.current.show(200, 'Joining a table...')
         store.PokerTables.setJoinSimilarInProgress(false)
         store.PokerTables.setActiveTable(table)
-        navigation.navigate(table.id, { disableAnimation: true })
+        navigation.navigate(table.id)
       }
     }
   }, [])
@@ -129,7 +129,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
           store.PokerTables.setActiveTable(tables[tables.length - 1])
           const activeTable = store.PokerTables.activeTable
-          if (activeTable) requestAnimationFrame(() => navigation.navigate(activeTable.id, { disableAnimation: true }))
+          if (activeTable) requestAnimationFrame(() => { navigation.navigate(activeTable.id) })
           if (store.PokerTables.openTables.length === 1) {
             store.PokerTables.setTransitionComplete(true)
           } else {
@@ -242,12 +242,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       <TableStub/>
     ) : (
       <Tab.Navigator
-        lazy={false}
-        timingConfig={{ duration: 200 }}
         backBehavior={'none'}
-        removeClippedSubviews={false}
-        swipeEnabled={true}
-        // lazyPlaceholder={() => stub}
+        screenOptions={{ lazy: false, tabBarBounces: false }}
         sceneContainerStyle={styles.TabSceneContainerStyle}
         tabBar={props => (
           <TableTabs {...props}
@@ -258,10 +254,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         )}
       >
         {store.PokerTables.openTables.map((table, tableIndex) => (
-          <Tab.Screen key={table.id} name={table.id}>
+          <Tab.Screen key={table.roomId} name={table.id}>
             {() => <PokerTableView tableIndex={tableIndex}/>}
           </Tab.Screen>
-        ))}
+        )
+        )}
       </Tab.Navigator>
     )
   }, [store.PokerTables.openTables.length])

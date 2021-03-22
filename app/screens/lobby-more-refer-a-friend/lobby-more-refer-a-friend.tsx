@@ -42,13 +42,14 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
         title={'Referrals'}
       />
       <View style={{ flex: 1, height: 43 }}>
-        <Tab.Navigator initialRouteName={tab} initialLayout={{ flex: 1 }} tabBarOptions={{
-          indicatorStyle: styles.IndicatorStyle,
-          showIcon: true,
-          activeTintColor: colors.palette.white,
-          inactiveTintColor: colors.palette.grey9E,
-          pressColor: colors.palette.transparent,
-        }} tabBar={props => <Tabs {...props} />}>
+        <Tab.Navigator initialRouteName={tab} initialLayout={{ flex: 1 }}
+          screenOptions={{
+            indicatorStyle: styles.IndicatorStyle,
+            showIcon: true,
+            activeTintColor: colors.palette.white,
+            inactiveTintColor: colors.palette.grey9E,
+            pressColor: colors.palette.transparent,
+          }} tabBar={props => <Tabs {...props} />}>
           <Tab.Screen name={'Refer & Earn'} component={ReferAndEarn} />
           <Tab.Screen name={'Transactions'} component={Transactions} />
           <Tab.Screen name={'Friends Invited'} component={FriendsInvited} />

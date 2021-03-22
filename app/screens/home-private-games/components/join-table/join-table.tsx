@@ -61,11 +61,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
           serverUrl: item.serverUrl,
           gameId: item.gameId,
           gameTitle: item.gameId ? translate(`gameVariants.variant-${item.gameId}`).toUpperCase() : ''
-        }],
-
-        // Need to disable navigation animation so that
-        // hiding modal dialog unveils game table.
-        disableAnimation: true
+        }]
       }
     })
   }

@@ -116,7 +116,9 @@ const pokerTableMainActions = (self) => ({
     if (!self.activeTable) return null
     const tableInfo = yield self.env.lobbyConnector.getSimilarTable(self.activeTable)
     if (tableInfo.success && !tableInfo.data) return null // Sometimes getSimilarTable returns null
-    const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
+    const sameTable = self.openTables.find(table => {
+      return ((table.roomId === tableInfo.data.roomId) || (table.id === tableInfo.data.id))
+    })
     if (sameTable) return null
     if (tableInfo.success && tableInfo.data) {
       const table = PokerTableViewModel.create(tableInfo.data)
