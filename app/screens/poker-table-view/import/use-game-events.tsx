@@ -298,7 +298,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const winners = [...params.winnerInfo]
       params.winnerInfo = winners.map(winner => {
         const winnerProfit = store.PokerTables.getFormattedBalance(winner.winnerProfit, gameState.state?.gameBigBlind)
-        winner.formattedWinnerProfit = winnerProfit
+        winner.winnerProfit = winnerProfit
         return winner
       })
       blocks.winner.current && blocks.winner.current.show(time, params.winnerInfo)
@@ -453,6 +453,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-player-advance-action-hide') {
       modals.advanceAction.current && modals.advanceAction.current.hide()
+    }
+
+    else if (event === 'table-player-advance-action-reset-checkbox') {
+      modals.advanceAction.current && modals.advanceAction.current.reset()
     }
 
     else if (event === 'table-tourney-message-show') {

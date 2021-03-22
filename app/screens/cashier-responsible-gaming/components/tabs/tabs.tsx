@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { TouchableOpacity, View, Text, TextInput } from 'react-native'
-import Animated from 'react-native-reanimated'
+import React, { useState, useRef } from 'react'
+import { Animated, TouchableOpacity, View, Text, TextInput } from 'react-native'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import { Device, images } from '@utils'
@@ -18,8 +17,6 @@ const ScreenID = 'ResponsibleGamingTabs'
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
-
-const { multiply, Extrapolate } = Animated
 
 const getTabContentTitle = (tabName) => {
   switch (tabName) {
@@ -91,7 +88,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
           }
 
           const inputRange = state.routes.map((_, i) => i)
-          const opacity = Animated.interpolate(position, {
+          const opacity = position.interpolate({
             inputRange,
             outputRange: inputRange.map(i => (i === index ? 1 : 0.5)),
           })
@@ -104,10 +101,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
               return [...acc, acc[i - 1] + TAB_WITH]
             }, [])
 
-            return Animated.interpolate(position, {
+            return position.interpolate({
               inputRange,
               outputRange,
-              extrapolate: Extrapolate.CLAMP,
+              extrapolate: 'clamp',
             })
           }
 

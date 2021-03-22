@@ -90,11 +90,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             serverUrl: item.serverUrl,
             gameId,
             gameTitle
-          }],
-
-          // Need to disable navigation animation so that
-          // hiding modal dialog unveils game table.
-          disableAnimation: true
+          }]
         }
       })
     }

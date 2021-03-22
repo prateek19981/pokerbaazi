@@ -24,7 +24,7 @@ export const DrawerMyTickets: React.FunctionComponent<DrawerMyTicketsProps> = pr
       <ScreenHeader
         title={'My Tickets'}
       />
-      <Tab.Navigator lazy={true} initialLayout={{ width: width, height: 100 }} tabBar={props => <Tabs {...props} />}>
+      <Tab.Navigator screenOptions={{ lazy: true }} initialLayout={{ width: width, height: 100 }} tabBar={props => <Tabs {...props} />}>
         <Tab.Screen name="CURRENT TICKETS" component={TabCurrentTickets} />
         <Tab.Screen name="PAST TICKETS" component={TabPastTickets} />
       </Tab.Navigator>

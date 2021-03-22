@@ -176,7 +176,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             activeOpacity={buttonActiveOpacity}
             style={styles.SatellitesButton}
             disabled={!satelliteTourneyCount}
-            onPress={() => navigation.navigate('TourneySatelliteListing')}
+            onPress={() => { navigation.navigate('TourneySatelliteListing') }}
           >
             {satelliteTourneyCount > 0 && (
               <View style={styles.SatellitesContainer}>
@@ -278,16 +278,16 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             <View style={styles.NavigatorContainer}>
               <Tab.Navigator
                 initialLayout={styles.InitialLayout}
-                lazy={false}
-                tabBarOptions={{
-                  style: styles.TabBarStyle,
-                  indicatorStyle: styles.IndicatorStyle,
-                  showIcon: true,
-                  activeTintColor: colors.palette.blue04,
-                  inactiveTintColor: colors.palette.grey71,
-                  labelStyle: styles.LabelStyle,
-                  iconStyle: styles.NavigatorIconStyle,
-                  pressColor: colors.palette.transparent,
+                screenOptions={{
+                  lazy: false,
+                  tabBarStyle: styles.TabBarStyle,
+                  tabBarIndicatorStyle: styles.IndicatorStyle,
+                  tabBarShowIcon: true,
+                  tabBarActiveTintColor: colors.palette.blue04,
+                  tabBarInactiveTintColor: colors.palette.grey71,
+                  tabBarLabelStyle: styles.LabelStyle,
+                  tabBarIconStyle: styles.NavigatorIconStyle,
+                  tabBarPressColor: colors.palette.transparent
                 }}
               >
                 {tabs.map(({ icon, name, Screen }) => (

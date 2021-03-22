@@ -1,9 +1,10 @@
 import { NativeStackNavigationOptions } from 'react-native-screens/native-stack'
-import { StyleProp, ViewStyle } from 'react-native'
-import { DrawerContentOptions } from '@react-navigation/drawer/src/types'
-import { BottomTabBarOptions } from '@react-navigation/bottom-tabs/src/types'
+import { StyleProp, TextStyle, ViewStyle } from 'react-native'
+import { BottomTabBarProps } from '@react-navigation/bottom-tabs/src/types'
 import { Device } from '@utils'
 import { colors } from '@theme'
+import { DrawerNavigationOptions } from '@react-navigation/drawer'
+import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
 
 export const mainScreenConfig: NativeStackNavigationOptions = {
   stackAnimation: Device.isIOS ? 'default' : 'fade',
@@ -29,24 +30,27 @@ export const drawerStyle: StyleProp<ViewStyle> = {
   width: Device.screenWidth * 0.8,
 }
 
-export const drawerContentOptions: DrawerContentOptions = {
-  labelStyle: { fontSize: 14, color: colors.palette.black },
-  activeTintColor: colors.palette.pinkE9,
+export const drawerContentOptions: DrawerNavigationOptions = {
+  headerShown: false,
+  // labelStyle: { fontSize: 14, color: colors.palette.black },
+  // activeTintColor: colors.palette.pinkE9,
 }
 
-export const tabBarOptions: BottomTabBarOptions = {
+export const tabBarOptions: BottomTabNavigationOptions = {
   // We hide action bar on Android, but our bottom tabs is thinking that
   // action bar is still there, so we need to suppress notches on Android.
   // We can also use <SafeAreaView> wrapper around <LobbyTabs.Navigator>,
   // as recommended here:
-  safeAreaInsets: { bottom: Device.isIOS ? null : 10 },
-  activeTintColor: colors.palette.blue04,
-  inactiveTintColor: colors.palette.gray,
-  allowFontScaling: false,
-  showLabel: false,
-  adaptive: false,
-  tabStyle: { height: 55 },
-  iconStyle: {},
-  labelStyle: { fontSize: 10, lineHeight: 20 },
-  style: { justifyContent: 'flex-start' },
+  tabBarActiveTintColor: colors.palette.blue04,
+  tabBarInactiveTintColor: colors.palette.gray,
+  tabBarAllowFontScaling: false,
+  tabBarShowLabel: false,
+  tabBarAdaptive: false,
+  tabBarStyle: { justifyContent: 'flex-start' },
+  lazy: true,
+  headerShown: false,
+  tabBarItemStyle: { height: 45 }
 }
+
+export const tabBarLabelStyle: TextStyle = { fontSize: 10 }
+export const safeAreaInsets = { bottom: Device.isIOS ? null : 10 }

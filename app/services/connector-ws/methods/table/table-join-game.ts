@@ -91,7 +91,13 @@ function processUserJoinGame(this: TableConnector, response: any) {
 }
 
 function processAutoUserJoinGame(this: TableConnector, response: any) {
+  const source = response.classObj
+  const shiftSeats = { timestamp: 0 }
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
   const joinSeat = getJoinSeatInfo.call(this, response)
+
+  shiftSeats.timestamp = source.timestamp
 
   // Data event
   this.fireDataEvent('table-join-seat', joinSeat)
@@ -99,6 +105,9 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
   // Animation events
   // this.fireAnimationEvent('table-player-image-show', joinSeat)
   this.fireAnimationEvent('table-player-show', joinSeat)
+  if (source.userId === session.USER_ID) {
+    this.fireAnimationEvent('table-shift-seats', shiftSeats)
+  }
 }
 
 async function joinGame(this: TableConnector, seatId, buyInAmount, autoBuyIn) {

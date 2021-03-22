@@ -145,9 +145,8 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
       <View style={styles.TabsContainer}>
         <Tab.Navigator
           initialLayout={styles.InitialLayout}
-          tabBarOptions={{
+          screenOptions={{
             indicatorStyle: styles.IndicatorStyle,
-            // showIcon: true,
             activeTintColor: colors.palette.blue04,
             inactiveTintColor: colors.palette.grey9E,
             labelStyle: styles.LabelStyle,

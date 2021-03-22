@@ -1,6 +1,5 @@
 import React from 'react'
-import { TouchableOpacity, View } from 'react-native'
-import Animated from 'react-native-reanimated'
+import { Animated, TouchableOpacity, View } from 'react-native'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import { Device } from '@utils'
@@ -10,8 +9,6 @@ import { TinyCarousel } from '../../../../components/tiny-carousel/tiny-carousel
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
-
-const { multiply, Extrapolate } = Animated
 
 const getPracticeTabLabel = (index) => {
   switch (index) {
@@ -63,7 +60,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
           }
 
           const inputRange = state.routes.map((_, i) => i)
-          const opacity = Animated.interpolate(position, {
+          const opacity = position.interpolate({
             inputRange,
             outputRange: inputRange.map(i => (i === index ? 1 : 0.5)),
           })
@@ -76,10 +73,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
               return [...acc, acc[i - 1] + TAB_WITH]
             }, [])
 
-            return Animated.interpolate(position, {
+            return position.interpolate({
               inputRange,
               outputRange,
-              extrapolate: Extrapolate.CLAMP,
+              extrapolate: 'clamp',
             })
           }
 

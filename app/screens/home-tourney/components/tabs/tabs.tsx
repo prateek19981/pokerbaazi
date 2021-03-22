@@ -1,6 +1,5 @@
 import React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
-import Animated from 'react-native-reanimated'
+import { Animated, Text, TouchableOpacity, View } from 'react-native'
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 import { Device } from '@utils'
@@ -11,16 +10,16 @@ import { TinyCarousel } from '../../../../components/tiny-carousel/tiny-carousel
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
-const { multiply, Extrapolate } = Animated
 
-export const Tabs: React.FunctionComponent<TabsProps> = ({
-  state,
-  descriptors,
-  navigation,
-  position,
-  tables,
-  setTables,
-}) => {
+export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
+  const {
+    state,
+    descriptors,
+    navigation,
+    position,
+    tables,
+    setTables,
+  } = props
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
   const tournamentBanners = store.AppConfigStore.banners.tournamentList
@@ -114,23 +113,21 @@ export const Tabs: React.FunctionComponent<TabsProps> = ({
           }
 
           const inputRange = state.routes.map((_, i) => i)
-          const opacity = Animated.interpolate(position, {
+          const opacity = position.interpolate({
             inputRange,
             outputRange: inputRange.map(i => (i === index ? 1 : 0.5)),
           })
 
           const getTranslateX = (position, routes, TAB_WITH) => {
-            const inputRange = routes.map((_, i) => i)
-
             const outputRange = routes.reduce((acc, _, i) => {
               if (i === 0) return [0]
               return [...acc, acc[i - 1] + TAB_WITH]
             }, [])
 
-            return Animated.interpolate(position, {
+            return position.interpolate({
               inputRange,
               outputRange,
-              extrapolate: Extrapolate.CLAMP,
+              extrapolate: 'clamp'
             })
           }
 

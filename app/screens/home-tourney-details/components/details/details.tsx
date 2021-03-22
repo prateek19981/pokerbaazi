@@ -15,7 +15,7 @@ import { CardView, LoadProgress } from '../../../../components'
 
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, getMillis, images } from '@utils'
-import { getDateDiffInMiliseconds, getFormattedDate } from '../../../../utils/date'
+import { getDateDiffInMiliseconds, getFormattedDate, getTimeInHMS } from '../../../../utils/date'
 
 import { styles } from './details.styles'
 import { colors, Icon } from '@theme'
@@ -70,13 +70,18 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     status,
     ticketAvailable,
     tournmentCoinType,
+    tournmentEndTime
   } = store.HomeTourneysDetails
 
   const tooltipRef = useRef(null)
   const upArrowRef = useRef(null)
   let isToolTipOpen = useRef(false).current
-  const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT['MMM_DD_YYYY_HHmm']))
-  const [remainsDays, remainsHours, remainsMins] = tourneyStartTime
+  const isTourneyFinished = [5].includes(status)
+  let timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT['MMM_DD_YYYY_HHmm']))
+  if (isTourneyFinished) {
+    timeDifference = getDateDiffInMiliseconds(getMillis(tournmentEndTime, DATE_FORMAT['MMM_DD_YYYY_HHmm']), Date.now())
+  }
+  const [remainsDays, remainsHours, remainsMins] = (tourneyStartTime || tournmentEndTime)
     ? getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1))
     : []
 
@@ -145,6 +150,13 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
     </>
   )
 
+  let timeTitle = ''
+  if (lateRegAvailable) {
+    timeTitle = `Late registration available for ${lateRegEndTime} min${lateRegEndTime > 0 ? 's' : ''}`
+  } else {
+    timeTitle = `Finished at ${getTimeInHMS(tournmentEndTime, DATE_FORMAT['MMM_DD_YYYY_HHmm'])}`
+  }
+
   const renderTime = () => (
     <CardView style={styles.TimeContainer}>
       <View style={styles.TimeContentContainer}>
@@ -166,7 +178,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
         <View style={styles.TimeBottomContainer}>
           <View style={styles.TimeCircleRed} />
           <Text style={styles.TimeTitle}>
-            {lateRegAvailable ? `Late registration ends in ${lateRegEndTime} min` : 'Late registration closed'}
+            {timeTitle}
           </Text>
         </View>
       </View>
