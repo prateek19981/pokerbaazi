@@ -77,7 +77,13 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
 
   const hide = useRef(() => { start(false) }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  const reset = useRef(() => {
+    if (!([-1, 2].includes(selectedKey))) {
+      setSelectedKey(-1)
+    }
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide, reset }))
 
   if (!buttonsData.length) return null
 

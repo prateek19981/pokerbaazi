@@ -76,6 +76,7 @@ function processRoundDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
   const playerBadge: any = { }
+  const advanceAction: any = {}
 
   const openCardsInfo = getOpenCardsInfo.call(this, response)
   const flopState = 'postFlop'
@@ -88,12 +89,15 @@ function processRoundDetails(this: TableConnector, response: any) {
   playerBadge.isNextRound = true
   playerBadge.timestamp = response.classObj.timestamp
 
+  advanceAction.timestamp = response.classObj.timestamp
+
   // Data event
   this.fireDataEvent('table-reveal-cards', gameState)
 
   // Animation events
   this.fireAnimationEvent('table-player-clean', playerBadge)
   this.fireAnimationEvent('table-open-cards-open', openCardsInfo)
+  this.fireAnimationEvent('table-player-advance-action-reset-checkbox', advanceAction)
 
 }
 

@@ -455,6 +455,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       modals.advanceAction.current && modals.advanceAction.current.hide()
     }
 
+    else if (event === 'table-player-advance-action-reset-checkbox') {
+      modals.advanceAction.current && modals.advanceAction.current.reset()
+    }
+
     else if (event === 'table-tourney-message-show') {
       modals.tourneyMessage.current && modals.tourneyMessage.current.show(params.gameTableMessagesDetails)
     }
