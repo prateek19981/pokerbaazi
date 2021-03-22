@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     display: 'none',
     width: Device.screenWidth,
     position: 'relative',
-    bottom: Device.insetBottom + Device.verticalScale(11),
+    bottom: Device.insetBottom + Device.verticalScale(6),
     zIndex: 100,
     alignItems: 'center',
     flexDirection: 'row',

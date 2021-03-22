@@ -3,7 +3,7 @@ import { Animated, Easing, View } from 'react-native'
 import { styles } from './poker-modal-player-post-blinds.styles'
 import { PokerModalPlayerPostBlindsProps } from './poker-modal-player-post-blinds.props'
 import { useStores } from '@models'
-import { CheckButtonGlow } from '@components'
+import { CheckboxButtonGlow } from '@components'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlayerPostBlindsProps> = memo(forwardRef((props, ref) => {
@@ -57,7 +57,7 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
   return (
     <View ref={containerRef} style={styles.Container} pointerEvents={'none'} >
       <Animated.View style={[styles.ButtonContainer, { opacity }]}>
-        <CheckButtonGlow
+        <CheckboxButtonGlow
           containerStyle={styles.Button}
           isChecked={isChecked}
           title={'Post Blinds'}

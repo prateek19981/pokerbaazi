@@ -3,12 +3,17 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
+    flex: 1,
+    flexDirection: 'row',
+    alignContent: 'flex-start',
+    // justifyContent: 'left',
+    alignItems: 'center',
     position: 'absolute',
-    bottom: Device.verticalScale(10),
-    marginBottom: Device.insetBottom,
-    zIndex: 10,
     display: 'none',
-    alignSelf: 'center'
+    bottom: Device.insetBottom + Device.verticalScale(6),
+    marginHorizontal: 5,
+    zIndex: 10,
+    alignSelf: 'flex-start',
   },
 
   ButtonContainer: {

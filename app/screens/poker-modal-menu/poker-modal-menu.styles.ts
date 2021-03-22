@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    paddingTop: Device.insetTop,
+    paddingTop: Device.insetTop ? Device.insetTop : 10,
     height: '100%',
     backgroundColor: colors.palette.green29,
     // paddingBottom: Device.insetBottom,

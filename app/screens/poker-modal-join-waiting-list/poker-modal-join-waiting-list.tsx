@@ -3,7 +3,7 @@ import { Animated, Easing, TextInput, View } from 'react-native'
 import { styles } from './poker-modal-join-waiting-list.styles'
 import { PokerModalJoinWaitingListProps } from './poker-modal-join-waiting-list.props'
 import { useStores } from '@models'
-import { CheckButtonGlow } from '@components'
+import { CheckboxButtonGlow } from '@components'
 import { toPosition } from '../../utils/number'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
@@ -66,7 +66,7 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
 
     return (
       <View ref={containerRef} style={styles.Container}>
-        <CheckButtonGlow
+        <CheckboxButtonGlow
           containerStyle={styles.Button}
           isChecked={isChecked}
           title={'Join Wait List'}

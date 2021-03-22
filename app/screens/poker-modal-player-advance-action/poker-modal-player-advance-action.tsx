@@ -4,7 +4,7 @@ import { styles } from './poker-modal-player-advance-action.styles'
 import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
 import { useStores } from '@models'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
-import { CheckButtonGlow } from '@components'
+import { CheckboxButtonGlow } from '@components'
 
 const ADVANCE_OPTIONS = {
   FOLD: { key: 1, title: 'Fold', amount: 0, displayAmount: 0, isSelected: false },
@@ -85,7 +85,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     <View ref={containerRef} style={styles.Container}>
       <Animated.View style={[styles.ButtonContainer, { opacity }]}>
         {buttonsData.map(button => (
-          <CheckButtonGlow
+          <CheckboxButtonGlow
             key={button.key}
             isChecked={button.key === selectedKey}
             title={button.title + `${button.displayAmount ? ' ' + button.displayAmount : ''}`}

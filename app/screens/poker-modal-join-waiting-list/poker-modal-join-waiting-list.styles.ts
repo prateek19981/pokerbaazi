@@ -4,12 +4,17 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
+    flex: 1,
+    flexDirection: 'row',
+    alignContent: 'flex-start',
+    // justifyContent: 'left',
+    alignItems: 'center',
     position: 'relative',
     display: 'none',
-    bottom: Device.verticalScale(0),
-    marginBottom: Device.insetBottom,
+    bottom: Device.insetBottom + Device.verticalScale(6),
+    marginHorizontal: 5,
     zIndex: 5,
-    alignSelf: 'center',
+    alignSelf: 'flex-start',
   } as ViewStyle,
 
   // ButtonContainer: {
@@ -22,14 +27,17 @@ export const styles = StyleSheet.create({
   // },
 
   Button: {
-    width: 170,
-    height: 25
+    width: 115,
+    height: 36
   } as ViewStyle,
 
   WaitingListText: {
     color: colors.palette.white,
-    marginTop: 2,
-    height: 35,
-    textAlign: 'center'
+    // marginTop: 2,
+    // height: 35,
+    textAlign: 'left',
+    fontSize: 12,
+    lineHeight: 14,
+    marginHorizontal: 5,
   } as TextStyle
 })
