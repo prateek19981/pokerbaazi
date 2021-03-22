@@ -113,6 +113,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
       navigation.navigate('CashierVerifyAccount')
     } else {
       navigation.navigate('DrawerKyc')
+      // navigation.navigate('DrawerKycPb')
     }
   }
 
