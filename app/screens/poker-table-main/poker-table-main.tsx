@@ -49,6 +49,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const store = useStores()
   const navigation = useNavigation()
   const blockerRef = useRef(null)
+  const activeScreenIndexRef = useRef(0)
+  const isUserTurnOnInActiveTable = store.PokerTables.openTables.filter((table, index) => (table.userTabTimer && index !== activeScreenIndexRef.current)).length > 0
 
   const [canRenderModals, setCanRenderModals] = useState(false)
 
@@ -59,6 +61,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   // becomes invisible, that table immediately switches into a queued mode.
   const onActiveScreenChange = useCallback((activeScreens: number[]) => {
     store.PokerTables.openTables.forEach((table, index) => {
+      if (activeScreens.includes(index)) {
+        activeScreenIndexRef.current = index
+      }
       table.setForceActive(activeScreens.includes(index))
     })
   }, [])
@@ -118,6 +123,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       }
     }
   }, [])
+
+  useEffect(() => {
+    if (isUserTurnOnInActiveTable) {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).then()
+    }
+  }, [isUserTurnOnInActiveTable])
 
   useFocusEffect(
     useCallback(() => {

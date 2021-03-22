@@ -23,6 +23,7 @@ const initialState = {
   satelliteTourneyCount: 0,
   isRegistered: false,
   tourneyStartTime: null,
+  tournmentEndTime: null,
   isUserRegistered: false,
   lateRegEndLevel: 0,
   rebuyInCount: 0,

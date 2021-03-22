@@ -24,6 +24,10 @@ export const getDateDiffInMiliseconds = (firstDate, secondDate) => {
   return new Date(secondDate).valueOf() - new Date(firstDate).valueOf()
 }
 
+export const getTimeInHMS = (time, format) => {
+  return moment(time, format).format('HH:mm:ss')
+}
+
 export const getMillis = (date: string, format: string) => {
   return moment(date, format).valueOf()
 }
