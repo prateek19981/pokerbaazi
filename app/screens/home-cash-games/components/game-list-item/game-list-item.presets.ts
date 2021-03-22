@@ -7,7 +7,7 @@ export default {
   },
   // 2 - PLO
   '2': {
-    backgroundColor: colors.palette.redC2,
+    backgroundColor: colors.palette.green35,
   },
   // 17 - PLO
   '17': {
@@ -15,6 +15,6 @@ export default {
   },
   // 18 - Texas 6+
   '18': {
-    backgroundColor: colors.palette.green00,
+    backgroundColor: colors.palette.green35,
   },
 }

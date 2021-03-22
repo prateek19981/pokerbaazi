@@ -1,7 +1,7 @@
 {
   "gameVariants": {
     "variant-1": "Hold'em",
-    "variant-2": "PLO",
+    "variant-2": "4 PLO",
     "variant-17": "5 PLO",
     "variant-18": "Texas 6+"
   },

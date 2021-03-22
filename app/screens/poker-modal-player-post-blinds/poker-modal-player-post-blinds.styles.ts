@@ -5,7 +5,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     flexDirection: 'row',
-    alignContent: 'flex-start',
+    alignContent: 'center',
     // justifyContent: 'left',
     alignItems: 'center',
     position: 'absolute',
@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     bottom: Device.insetBottom + Device.verticalScale(6),
     marginHorizontal: 5,
     zIndex: 10,
-    alignSelf: 'flex-start',
+    alignSelf: 'center',
   },
 
   ButtonContainer: {
