@@ -33,12 +33,13 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 8,
-    paddingBottom: 16,
+    paddingTop: 8,
+    paddingBottom: 8,
     borderBottomColor: colors.palette.greyB3,
     borderBottomWidth: 0.5,
-    alignItems: 'center',
     paddingRight: 11,
-    paddingLeft: 13
+    paddingLeft: 13,
+    alignItems: 'flex-end'
   } as ViewStyle,
 
   NotificationHeader: {

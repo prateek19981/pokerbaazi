@@ -9,7 +9,7 @@ import moment from 'moment'
 import { useNavigation } from '@react-navigation/native'
 import DateTimePicker from '@react-native-community/datetimepicker'
 const CUSTOM = 'c'
-const DEFAULT_OPTION = { label: 'Duration', value: '' }
+const DEFAULT_OPTION = { label: 'Duration', value: 'default' }
 
 const dateFormatToShown = (date) => (moment(date).format('DD MMMM YYYY'))
 const dateFormatToSave = (date) => (moment(date).format('YYYY-MM-DD'))
@@ -46,12 +46,14 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
   }, [isSelfExcluded])
 
   const onValueChange = useCallback((itemValue, index) => {
-    if (itemValue) {
-      const { label, value } = items?.[index - 1] || {}
-      setIsDatePicked(label === CUSTOM)
-      label && updateSelectedOption({ label, value })
-      Platform.OS === 'android' && onCloseSelectPicker()
-    }
+    const { label, value } = items?.[index - 1] || {}
+    setIsDatePicked(label === CUSTOM)
+    label && updateSelectedOption({ label, value })
+    Platform.OS === 'android' && setShowDatePicker(value === CUSTOM)
+  }, [items])
+
+  useEffect(() => {
+    updateSelectedOption(DEFAULT_OPTION)
   }, [])
 
   useEffect(() => {
@@ -68,7 +70,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
 
   const onBackDropOrCancelDatePicker = () => {
     setShowDatePicker(false)
-    onCancelClick()
+    updateSelectedOption(DEFAULT_OPTION)
   }
 
   const onSunmit = () => {
@@ -102,7 +104,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(pro
         onClose={onCloseSelectPicker}
         useNativeAndroidPickerStyle={false}
         textInputProps={valueToBeShown}
-        // value={valueToBeShown.value}
+        // value={selectedOption.label}
         touchableWrapperProps={{
           style: Platform.OS === 'ios' ? {} : styles.BottomBorder
         }}

@@ -148,7 +148,8 @@ export const styles = StyleSheet.create({
   Center: {
     justifyContent: 'center',
     alignItems: 'center',
-    flex: 1
+    flex: 1,
+    paddingHorizontal: 4
   } as ViewStyle,
 
   LeftBorder: {

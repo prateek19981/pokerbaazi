@@ -8,6 +8,7 @@ import { colors } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useCallback, useEffect } from 'react'
+import moment from 'moment'
 
 const ScreenID = 'Cashier.LockedAmount'
 
@@ -28,14 +29,16 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
     return (
       <CardView key={index} style={styles.CardContainer}>
         <View style={styles.TopContainer}>
-          <Text style={styles.NotificationHeaderText}>
-            Amount: ₹{convertNumberToCommasKLC(item.depositAmount, false, true)}
-          </Text>
+          <View>
+            <Text style={styles.NotificationHeaderText}>
+              Amount: ₹{convertNumberToCommasKLC(item.depositAmount, false, true)}
+            </Text>
+            <Text style={styles.DateTimeHeaderText}>{moment(item.date).format('Do MMM, YYYY HH:mm:ss')}</Text>
+          </View>
           <View style={styles.Center}>
-            <Text style={styles.CodeTitleText}>Code Used</Text>
+            {/* <Text style={styles.CodeTitleText}>Code Used</Text> */}
             <Text style={styles.CodeText}>{item.codeUsed ? item.codeUsed : 'No CODE'}</Text>
           </View>
-          <Text style={styles.DateTimeHeaderText}>{item.date}</Text>
         </View>
         <View style={styles.DetailMainContainer}>
           <View style={styles.DetailRow}>

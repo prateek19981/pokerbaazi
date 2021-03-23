@@ -16,9 +16,10 @@ import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { Icon, colors } from '@theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, validate } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, validate } from '@utils'
 import { URL } from '../static-screen-urls'
 import { DialogStateEnum } from '../../models/constants'
+import { TdsDialog } from './components/tds-dialog/tds-dialog'
 
 const withDrawableConstraints = {
   withdrawalAmount: {
@@ -60,7 +61,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     isPostWithdrawAmoutLoading,
     isWithdrawAmoutLoading,
     otpError,
-    isOtpRequesting
+    isOtpRequesting,
+    isTDSDialogOpen,
+    toggleTDSDialog,
+    tdsStore
   } = rootStore.WithDrawStore
   const {
     kycRemainingSteps,
@@ -69,6 +73,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     account,
     isLoadingProfileDetails
   } = rootStore.UserStore
+  const {
+    tdsRequired = false,
+    amount = 0,
+    taxableAmount = 0,
+    nonTaxableAmount = 0,
+    tds = 0,
+    fee = 0,
+  } = tdsStore
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [errorMsgForWithdrawalAmount, setErrorMsgForWithdrawalAmount] = useState('')
   const navigation = useNavigation()
@@ -138,6 +150,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const onOTPSubmit = (otp) => {
     otp && withdrawMoney(ScreenID, otp)
+  }
+
+  const onTdsProceed = () => {
+    toggleTDSDialog(false)
+    otpRequest()
   }
 
   const goToTdsPolicy = () => {
@@ -324,6 +341,19 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           />
         </>
       )}
+      <TdsDialog
+        show={isTDSDialogOpen}
+        onClose={() => { toggleTDSDialog(false) }}
+        header={'TDS Alert!'}
+        data={[
+          { info: 'Total Withdrawal', value: addCommasToNumber(+withdrawalAmount) },
+          { info: 'Amount Eligible Without Tax', value: addCommasToNumber(nonTaxableAmount) },
+          { info: 'Taxable Amount', value: addCommasToNumber(taxableAmount) },
+          { info: 'TDS - On withdrawing more than 10,000 of winnings', value: addCommasToNumber(tds) },
+          { info: '', value: taxableAmount > 0 ? `(30% of ${addCommasToNumber(taxableAmount)})` : '' }
+        ]}
+        buttons={[{ actionText: 'PROCEED', action: onTdsProceed, style: { button: {}, text: {} } }]}
+      />
     </View>
   )
 })

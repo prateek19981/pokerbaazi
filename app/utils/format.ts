@@ -14,11 +14,12 @@ export const isNumber = (value: any) => {
 }
 
 export const addCommasToNumber = (value: number) => {
-  const result = value.toString()
+  const [result, decimal] = value.toString().split('.')
+  const decimalValue = decimal ? `.${decimal}` : ''
   const others = result.substring(0, result.length - 3)
   let lastThree = result.substring(result.length - 3)
   if (others !== '') lastThree = ',' + lastThree
-  return others.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree
+  return others.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + lastThree + decimalValue
 }
 
 // NOTE: [AVNEET] -> Temporarily wrote new logic for converting numbers, if verified, remove below
