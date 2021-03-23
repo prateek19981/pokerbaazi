@@ -103,9 +103,14 @@ const pokerTableMainActions = (self) => ({
   }),
 
   openTable: flow(function*(tableInfo: any) {
-    if (!self.canJoinTables) return null
+    // Check if table instance already exists
     const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
     if (sameTable) return sameTable
+
+    // Check if new table instance can be created
+    if (!self.canJoinTables) return null
+
+    // Create new table insatance
     const table = PokerTableViewModel.create(tableInfo)
     self.openTables.push(table)
     return table
@@ -322,16 +327,14 @@ const pokerTableMainViews = (self) => ({
 
 const pokerTableMainProps = {
   activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
-  // activeTableId: types.maybe(types.string),
-  // activeTable: types.safeReference(PokerTableViewModel),
   openTables: types.array(PokerTableViewModel),
-  isFocused: false,
-  isEventQueueEnabled: !Device.isRelease,
 }
 
 const pokerTableMainInstances = self => ({
   isTransitionComplete: false,
-  isJoinSimilarInProgress: false
+  isJoinSimilarInProgress: false,
+  isFocused: false,
+  isEventQueueEnabled: false,
 })
 
 const pokerTableModalProps = {

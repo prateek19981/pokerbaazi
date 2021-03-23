@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
 import { styles } from './app-debug.styles'
 import { CardView, StatusBar } from '@components'
-import { getVersion, images } from '@utils'
+import { Device, getVersion, images } from '@utils'
 import { useStores } from '@models'
 import { Icon } from '@theme'
 import { observer } from 'mobx-react-lite'
@@ -169,10 +169,12 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
 
       <View style={styles.ClearStore}>
 
-        <TouchableOpacity style={styles.Button} onPress={toggleEventQueue} activeOpacity={0.2}>
-          <Text style={styles.ButtonText}>{`${store.PokerTables.isEventQueueEnabled ? 'Disable' : 'Enable'} event queue`}</Text>
-        </TouchableOpacity>
-
+        {
+          Device.isDebug &&
+          <TouchableOpacity style={styles.Button} onPress={toggleEventQueue} activeOpacity={0.2}>
+            <Text style={styles.ButtonText}>{`${store.PokerTables.isEventQueueEnabled ? 'Disable' : 'Enable'} event queue`}</Text>
+          </TouchableOpacity>
+        }
         <TouchableOpacity style={styles.Button} onPress={resetAsyncStorage} activeOpacity={0.2}>
           <Text style={styles.ButtonText}>Clear AsyncStorage</Text>
         </TouchableOpacity>
