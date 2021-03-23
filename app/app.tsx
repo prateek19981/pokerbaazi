@@ -152,29 +152,13 @@ const App: React.FunctionComponent = observer(() => {
       // our session (from AsyncStorage) is valid.
       if (!canRenderApp) {
 
-        const tt = null // Date.now()
-
         // Very basic app initialization, preloads fonts, icons, sounds, images
         await appInitialize()
-
-        tt && console.log('appInitialize: ', Date.now() - tt)
 
         // After a basic app initialization we should render our init screen and
         // replace native splash screen with a custom one that we control. If we
         // don't do this, we won't be able to update initialization status label.
         setCanRenderApp(true)
-
-        starterRef.current.updateInitStatus('checking session...')
-        await appCheckSession()
-
-        tt && console.log('appCheckSession: ', Date.now() - tt)
-
-        starterRef.current.updateInitStatus('checking for updates...')
-        await starterRef.current.checkForUpdate()
-
-        tt && console.log('checkForUpdate: ', Date.now() - tt)
-
-        starterRef.current.updateInitStatus('ready')
 
       } else {
 
@@ -193,6 +177,32 @@ const App: React.FunctionComponent = observer(() => {
     }
 
   }, [isLoggedIn])
+
+  useEffect(() => {
+
+    if (canRenderApp && starterRef.current) {
+
+      const tt = null // Date.now()
+
+      ;(async () => {
+
+        starterRef.current.updateInitStatus('checking session...')
+        await appCheckSession()
+
+        tt && console.log('appCheckSession: ', Date.now() - tt)
+
+        starterRef.current.updateInitStatus('checking for updates...')
+        await starterRef.current.checkForUpdate()
+
+        tt && console.log('checkForUpdate: ', Date.now() - tt)
+
+        starterRef.current.updateInitStatus('ready')
+
+      })()
+
+    }
+
+  }, [canRenderApp])
 
   return useMemo(() => {
 

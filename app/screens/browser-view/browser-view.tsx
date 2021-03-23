@@ -1,5 +1,5 @@
 import * as React from 'react'
-import RealWebView from 'react-native-webview'
+import ProgressWebView from 'react-native-progress-webview'
 import { View, LogBox, KeyboardAvoidingView } from 'react-native'
 import { useEffect } from 'react'
 
@@ -40,7 +40,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         />
       )}
       <StatusBar barStyle={'light-content'} translucent={true}/>
-      <RealWebView
+      <ProgressWebView
         source={{ uri, method, headers, body }}
         javaScriptEnabled={true}
         domStorageEnabled={true}

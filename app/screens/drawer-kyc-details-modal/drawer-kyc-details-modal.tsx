@@ -9,6 +9,8 @@ import { styles } from './drawer-kyc-details-modal.styles'
 
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
+import { Device } from '../../utils/device'
+import { Header } from 'react-native-elements'
 
 const ScreenID = 'KYCDetailsModal'
 
@@ -53,15 +55,29 @@ export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModa
     }
   }, [])
 
-  const getLeftComponent = useCallback(() => (
-    <TouchableOpacity activeOpacity={0.6} onPress={() => navigation.goBack()}>
+  const getLeftComponent = () => (
+    <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
     </TouchableOpacity>
-  ), [])
+  )
+
+  const getCenterComponent = (title) => (
+    <View style={styles.ItemCenterHeaderContainer}>
+      <Text style={styles.TitleText}>{title}</Text>
+    </View>
+  )
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Your KYC Details'} leftComponent={getLeftComponent()} />
+      <Header
+        centerComponent={getCenterComponent('Your KYC Details')}
+        leftComponent={getLeftComponent()}
+        containerStyle={{
+          backgroundColor: colors.palette.blue04,
+          paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+          height: Device.isAndroid ? (50 + Device.insetTop) : 60,
+        }}
+      />
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView contentContainerStyle={styles.Fields}>
           <Field label={'Full Name'}

@@ -141,12 +141,13 @@ const WithDrawStore = types
           const result = yield Api.postWithdrawAmount(payload)
           const { msg } = result
           const { tdsRequired = false } = msg
-          if (tdsRequired) {
-            toggleTDSDialog(true)
-          } else {
-            otpRequestStatus(screenId, true)
-            // toggleOTPDialog(screenId, true)
-          }
+
+          // if (tdsRequired) {
+          toggleTDSDialog(true)
+          // } else {
+          //   otpRequestStatus(screenId, true)
+          //   // toggleOTPDialog(screenId, true)
+          // }
           self.tdsStore.updateTdsDetails(msg)
           self.amount = ''
           // remove loader

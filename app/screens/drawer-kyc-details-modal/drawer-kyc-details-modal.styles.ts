@@ -7,6 +7,21 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 
+  ItemLeftHeaderContainer: {
+    height: 55,
+  } as ViewStyle,
+
+  ItemCenterHeaderContainer: {
+    height: 45,
+  } as ViewStyle,
+
+  TitleText: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    paddingLeft: 4,
+  } as TextStyle,
+
   Loader: {
     zIndex: 1,
     ...StyleSheet.absoluteFillObject,

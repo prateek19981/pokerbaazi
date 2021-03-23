@@ -10,7 +10,7 @@ import { colors, Icon } from '@theme'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, Device } from '@utils'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -59,7 +59,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const onAddCash = () => {
     Keyboard.dismiss()
     updateDepositAmount(parseInt(value))
-    if (+value < minimumDeposit || +value < minDepositForApplyiedCode) {
+    if (!Device.isStaging && (+value < minimumDeposit || +value < minDepositForApplyiedCode)) {
       setError(ScreenId, 'accountApi.addCashMinimumDepositValidation', { 'AMOUNT': Math.max(minDepositForApplyiedCode, minimumDeposit) })
     } else {
       validateDepositAmount(ScreenId)

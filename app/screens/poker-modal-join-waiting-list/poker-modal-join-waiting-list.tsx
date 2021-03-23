@@ -66,13 +66,13 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
 
     return (
       <View ref={containerRef} style={styles.Container}>
-        <TextInput ref={waitingListMsgRef} editable={false} style={styles.WaitingListText} underlineColorAndroid={null}/>
         <CheckboxButtonGlow
           containerStyle={styles.Button}
           isChecked={isChecked}
           title={'Join Wait List'}
           onPress={onJoinWaitListPress}
         />
+        <TextInput ref={waitingListMsgRef} editable={false} style={styles.WaitingListText} underlineColorAndroid={null}/>
       </View>
     )
   }),

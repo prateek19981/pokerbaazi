@@ -2,9 +2,10 @@ export const WithdrawData = {
   amount: '',
   tdsStore: {
     tdsRequired: false,
-    amount: '',
-    taxableAmount: '',
-    nonTaxableAmount: '',
-    tds: '',
+    amount: 0,
+    taxableAmount: 0,
+    nonTaxableAmount: 0,
+    tds: 0,
+    fee: 0,
   },
 }

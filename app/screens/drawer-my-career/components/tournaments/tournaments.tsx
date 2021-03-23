@@ -251,7 +251,7 @@ const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.
   return (
     <TouchableOpacity onPress={onPress} style={styles.CenteredRow}>
       {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={10} />}
-      <Text style={textStyle}>{text}</Text>
+      <Text numberOfLines={1} style={textStyle}>{text}</Text>
       {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={10} />}
     </TouchableOpacity>
   )

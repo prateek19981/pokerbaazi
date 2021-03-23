@@ -117,16 +117,16 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
                 layout={'default'}
                 data={carouselItems}
                 sliderWidth={Device.screenWidth}
-                itemWidth={280}
+                itemWidth={Device.screenWidth}
                 renderItem={renderWelcomeCarousel}
                 vertical={false}
                 autoplay={true}
                 autoplayDelay={5000}
                 autoplayInterval={5000}
                 inactiveSlideOpacity={0}
-                inactiveSlideScale={0.7}
+                inactiveSlideScale={0.8}
                 onScrollIndexChanged={ index => setActiveSlide(index) }
-                loop={true}
+                loop={false}
               />
               { displayPagination() }
             </View>
