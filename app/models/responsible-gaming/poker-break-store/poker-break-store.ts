@@ -11,7 +11,7 @@ const options = types.model('options', {
 const PokerBreakStore = types
   .model('PokerBreakStore', {
     pokerBreakOptionList: types.array(options),
-    selectedOption: options,
+    // selectedOption: options,
     defaultOption: options,
     customDate: types.string,
     snackbars: types.map(SnackbarModel),
@@ -20,7 +20,8 @@ const PokerBreakStore = types
   .volatile(() => ({
     isPokerBreakDataLoading: true,
     isPostPokerBreakDataLoading: true,
-    isSelfExcluded: false
+    isSelfExcluded: false,
+    selectedOption: { label: '', value: '' }
   }))
   .actions((self) => {
     const updatePokerBreakData = (pokerStoreData) => {

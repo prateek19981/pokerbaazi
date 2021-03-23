@@ -4,10 +4,11 @@ import { formatNumber } from '../../../services/account-api/utils'
 const TdsStore = types
   .model('TdsStore', {
     tdsRequired: types.boolean,
-    amount: types.string,
-    taxableAmount: types.string,
-    nonTaxableAmount: types.string,
-    tds: types.string,
+    amount: types.number,
+    taxableAmount: types.number,
+    nonTaxableAmount: types.number,
+    tds: types.number,
+    fee: types.number
   })
   .volatile(() => ({
     intAmount: 0,
@@ -18,11 +19,12 @@ const TdsStore = types
      */
     const updateTdsDetails = (data) => {
       self.tdsRequired = data.tdsRequired
-      self.amount = formatNumber(data.amount)
-      self.taxableAmount = formatNumber(data.taxableAmount)
-      self.nonTaxableAmount = formatNumber(data.nonTaxableAmount)
-      self.tds = formatNumber(data.tds)
+      self.amount = data.amount
+      self.taxableAmount = data.taxableAmount
+      self.nonTaxableAmount = data.nonTaxableAmount
+      self.tds = data.tds
       self.intAmount = data.amount
+      self.fee = data.fee
     }
 
     return { updateTdsDetails }

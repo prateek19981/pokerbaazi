@@ -6,6 +6,7 @@ import {
   Text,
   TouchableOpacity,
   View,
+  ScrollView,
   Clipboard,
   Linking,
   Alert,
@@ -35,6 +36,7 @@ import { translate } from '../../../i18n'
 import { ShareDialog } from 'react-native-fbsdk'
 
 const Rakeback = images['image_total_winnings']
+const referralImage = images['image_raf']
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -128,8 +130,10 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
         <LoadProgress visible={true} />
       ) : (
         <>
-          <View style={styles.Container}>
-
+          <ScrollView style={styles.Container}>
+            <TouchableOpacity activeOpacity={0.6}>
+              <CustomImage style={styles.ReferImage} source={referralImage} resizeMode={'contain'}/>
+            </TouchableOpacity>
             <View style={styles.TopInnerContainer}>
               <Text style={styles.MainHeading}>HERE’S
                   YOUR REFERRAL
@@ -172,7 +176,7 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                 <CardView style={styles.FriendInvitedCard}
                   isTouchable={true}
                   onPress={() => navigation.navigate('Friends Invited')}>
-                  <Friends height={30} width={30} />
+                  <Friends height={24} width={24} />
                   <Text style={styles.FriendInvitedText}>
                     {referralCode.friendsInvited}
                   </Text>
@@ -184,32 +188,24 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
                   onPress={() => navigation.navigate('Transactions')}>
                   <CustomImage source={Rakeback} style={styles.Rakeback} />
                   <Text style={styles.FriendInvitedText}>
-                    {convertNumberToCommasKLC(referralCode.rackbackEarned, false, true)}
+                    {convertNumberToCommasKLC(referralCode.rackbackEarned, true, false)}
                   </Text>
                   <Text style={styles.DetailText}>
-                      Rakeback Earned</Text>
+                      Bonus Earned</Text>
                 </CardView>
-
+                <CardView style={styles.FriendInvitedCard}
+                  isTouchable={true}
+                  onPress={() => navigation.navigate('Friends Invited')}>
+                  <CustomImage source={Rakeback} style={styles.Rakeback} />
+                  <Text style={styles.FriendInvitedText}>
+                    {convertNumberToCommasKLC(referralCode.moreToEarn, true, false)}
+                  </Text>
+                  <Text style={styles.DetailText}>
+                    Bonus Left</Text>
+                </CardView>
               </View>
             </View>
-            <View style={styles.ImageContainer}>
-
-              <CustomImageBackground
-                source={images['image_raf']}
-                style={styles.Flex}
-                resizeMode={'contain'}
-              >
-                <View style={styles.MoreToEarnView}>
-                  <Text style={styles.MoreToEarnAmount}>{'\u20B9'}{convertNumberToCommasKLC(referralCode.moreToEarn, false, true)}</Text>
-                  <Text style={styles.MoreToEarnText}>More to
-                      Earn</Text>
-                </View>
-
-              </CustomImageBackground>
-            </View>
-
-          </View>
-
+          </ScrollView>
         </>
       )}
     </>

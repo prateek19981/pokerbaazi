@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     flexDirection: 'row',
-    alignContent: 'flex-end',
+    alignContent: 'flex-start',
     // justifyContent: 'left',
     alignItems: 'center',
     position: 'relative',
@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     bottom: Device.insetBottom + Device.verticalScale(6),
     marginHorizontal: 5,
     zIndex: 5,
-    alignSelf: 'flex-end',
+    alignSelf: 'flex-start',
   } as ViewStyle,
 
   // ButtonContainer: {
@@ -28,7 +28,9 @@ export const styles = StyleSheet.create({
 
   Button: {
     width: 115,
-    height: 36
+    maxWidth: 130,
+    height: 36,
+    marginLeft: 10,
   } as ViewStyle,
 
   WaitingListText: {
