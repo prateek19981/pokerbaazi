@@ -180,7 +180,7 @@ const App: React.FunctionComponent = observer(() => {
 
   useEffect(() => {
 
-    if (canRenderApp && starterRef.current) {
+    if (canRenderApp && canRenderNav && starterRef.current) {
 
       const tt = null // Date.now()
 
@@ -202,7 +202,7 @@ const App: React.FunctionComponent = observer(() => {
 
     }
 
-  }, [canRenderApp])
+  }, [canRenderApp, canRenderNav])
 
   return useMemo(() => {
 

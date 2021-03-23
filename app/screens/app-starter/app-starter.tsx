@@ -213,6 +213,8 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const updateInitStatus = useCallback((statusLabel: string) => {
 
+    // console.log('Calling updateInitStatus: ', statusLabel)
+
     // @ts-ignore
     initStatusLabel.current.setNativeProps({ text: statusLabel })
 
