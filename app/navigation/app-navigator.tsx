@@ -304,11 +304,6 @@ const GuestStackNavigator = observer((props) => {
 const MainStackNavigator = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
-
-  useEffect(() => {
-    initBranch(navigation, store.AuthDetails).then(() => {})
-  }, [])
-
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {!store.AuthDetails.isLoggedIn ? (

@@ -114,8 +114,8 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
 }
 
 export const initBranch = async (navigation, authDetails) => {
-  console.log('Branch -->initing branch')
-  console.log('Branch -->authDetails', authDetails)
+  // console.log('Branch -->initing branch')
+  // console.log('Branch -->authDetails', authDetails)
   await branch.subscribe(({ error, params, uri }) => {
     if (error) {
       console.error('Branch --> Error: ' + error)
@@ -126,14 +126,14 @@ export const initBranch = async (navigation, authDetails) => {
     if (params['+non_branch_link']) {
       const nonBranchUrl = params['+non_branch_link']
       // Route non-Branch URL if appropriate.
-      console.log('Branch --> App opened with nonBranchUrl', nonBranchUrl)
+      // console.log('Branch --> App opened with nonBranchUrl', nonBranchUrl)
       return
     }
 
     if (!params['+clicked_branch_link']) {
       // Indicates initialization success and some other conditions.
       // No link was opened.
-      console.log('Branch --> No link was opened.')
+      // console.log('Branch --> No link was opened.')
       return
     }
 
@@ -146,7 +146,7 @@ export const initBranch = async (navigation, authDetails) => {
     const image = params.$og_image_url
 
     // Now push the view for this URL
-    console.log('clicked_branch_link')
+    // console.log('clicked_branch_link')
     handleBranchDeeplink(navigation, params, authDetails)
   })
 }
