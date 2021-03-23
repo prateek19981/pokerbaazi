@@ -73,9 +73,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }).current
 
   useEffect(() => {
-    if (store.PokerTables.isTransitionComplete) {
-      store.PokerTables.setTransitionComplete(false)
-    }
+    // if (store.PokerTables.isTransitionComplete) {
+    //   store.PokerTables.setTransitionComplete(false)
+    // }
     return () => {
       store.HomeCashGamesGroups.clearList()
       unsubscribe.current && unsubscribe.current()

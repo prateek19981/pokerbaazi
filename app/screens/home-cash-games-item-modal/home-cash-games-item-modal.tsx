@@ -108,34 +108,23 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }, [gameType, item.bigBlind, item.coinType, item.gameId, store.isLobbyConnected])
 
   useEffect(() => {
-    if (store.PokerTables.isTransitionComplete) {
-      // Hides modal in an animated manner, unveiling
-      // game table.
-      navigation.goBack()
+    return () => store.HomeCashGamesTables.clearList()
+  }, [])
 
-      // Wait till modal dialog completes hiding.
-      InteractionManager.runAfterInteractions(() => {
-        // Disable stack navigation animations.
-        navigation.setOptions({ stackAnimation: 'none' })
-
-        // Wait till animations actualy disable.
-        requestAnimationFrame(() => {
-
-          // Go back to lobby home, so that when we
-          // choose to 'Go back to Lobby', we don't
-          // have to animate navigation through an
-          // already open 'Cash Games'.
-          navigation.goBack()
-
-          // Re-enable stack navigator animations.
-          navigation.setOptions({ stackAnimation: 'default' })
-
-          // Clear cash games list.
-          store.HomeCashGamesTables.clearList()
-        })
-      })
-    }
-  }, [store.PokerTables.isTransitionComplete])
+  // useEffect(() => {
+  //   if (store.PokerTables.isTransitionComplete) {
+  //     // Hides modal in an animated manner, unveiling
+  //     // game table.
+  //     console.log('useEffect')
+  //     navigation.goBack()
+  //
+  //     // Wait till modal dialog completes hiding.
+  //     InteractionManager.runAfterInteractions(() => {
+  //       // Clear cash games list.
+  //       store.HomeCashGamesTables.clearList()
+  //     })
+  //   }
+  // }, [store.PokerTables.isTransitionComplete])
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
