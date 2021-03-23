@@ -432,7 +432,7 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
 
       // Navigate!
       if (nextActiveTable) {
-        navigation.navigate(nextActiveTable.id)
+        navigation.navigate(nextActiveTable.id, { disableAnimation: true })
       }
       // Remove table from MST
       await store.PokerTables.exitTable(tableToExit, true)
