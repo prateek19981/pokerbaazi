@@ -199,6 +199,8 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       setCheckingUpdates(false)
     }
 
+    isFunction(props.onRendered) && props.onRendered()
+
     if (updateInfo) {
       timeline.setValue(1)
       setShowUpdateModal(true)
@@ -334,7 +336,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   useEffect(() => {
     if (loaded) {
       RNBootSplash.hide().then(() => {})
-      isFunction(props.onRendered) && props.onRendered()
+      checkForUpdate().then(() => {})
     }
   }, [startUpdateMovie, loaded])
 
