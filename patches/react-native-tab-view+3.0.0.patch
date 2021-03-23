@@ -1,0 +1,80 @@
+diff --git a/node_modules/react-native-tab-view/src/Pager.native.tsx b/node_modules/react-native-tab-view/src/Pager.native.tsx
+index 9d7d192..4db61af 100644
+--- a/node_modules/react-native-tab-view/src/Pager.native.tsx
++++ b/node_modules/react-native-tab-view/src/Pager.native.tsx
+@@ -70,9 +70,13 @@ export default function Pager<T extends Route>({
+     if (keyboardDismissMode === 'auto') {
+       Keyboard.dismiss();
+     }
+-
+     if (indexRef.current !== index) {
+-      pagerRef.current?.setPage(index);
++      const disableAnimation = navigationStateRef?.current?.routes[index]?.params?.disableAnimation
++      if(disableAnimation) {
++        pagerRef.current?.setPageWithoutAnimation(index)
++      } else {
++        pagerRef.current?.setPage(index)
++      }
+     }
+   }, [keyboardDismissMode, index]);
+ 
+@@ -125,6 +129,8 @@ export default function Pager<T extends Route>({
+         ref={pagerRef}
+         style={[styles.container, style]}
+         initialPage={index}
++        overdrag={false}
++        overScrollMode={'never'}
+         keyboardDismissMode={
+           keyboardDismissMode === 'auto' ? 'on-drag' : keyboardDismissMode
+         }
+diff --git a/node_modules/react-native-tab-view/src/types.tsx b/node_modules/react-native-tab-view/src/types.tsx
+index ab8c9c5..9b22e20 100644
+--- a/node_modules/react-native-tab-view/src/types.tsx
++++ b/node_modules/react-native-tab-view/src/types.tsx
+@@ -1,4 +1,5 @@
+ import type { Animated } from 'react-native';
++//@ts-ignore
+ import type { ViewPagerProps } from 'react-native-pager-view';
+ 
+ export type Route = {
+@@ -8,6 +9,7 @@ export type Route = {
+   accessible?: boolean;
+   accessibilityLabel?: string;
+   testID?: string;
++  params?: any
+ };
+ 
+ export type Event = {
+diff --git a/node_modules/react-native-tab-view/tsconfig.json b/node_modules/react-native-tab-view/tsconfig.json
+new file mode 100644
+index 0000000..7578bbb
+--- /dev/null
++++ b/node_modules/react-native-tab-view/tsconfig.json
+@@ -0,0 +1,27 @@
++{
++  "compilerOptions": {
++    "baseUrl": ".",
++    "paths": {
++      "react-native-tab-view": ["./src/index"]
++    },
++    "allowUnreachableCode": false,
++    "allowUnusedLabels": false,
++    "esModuleInterop": true,
++    "forceConsistentCasingInFileNames": true,
++    "jsx": "react",
++    "lib": ["esnext", "dom"],
++    "module": "esnext",
++    "moduleResolution": "node",
++    "noFallthroughCasesInSwitch": true,
++    "noImplicitReturns": true,
++    "noImplicitUseStrict": false,
++    "noStrictGenericChecks": false,
++    "noUnusedLocals": true,
++    "noUnusedParameters": true,
++    "resolveJsonModule": true,
++    "skipLibCheck": true,
++    "strict": true,
++    "target": "esnext",
++    "isolatedModules": true,
++  }
++}

@@ -49,7 +49,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
       const eventData = { "screen_name": "PokerTableMain" }
       trackCustomEvent(authDetails, buttonClickEventName, buttonEventData).then(() => {})
       trackCustomEvent(authDetails, screenNavigationEventName, eventData).then(() => {})
-      navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null } })
+      navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
     })
   }, [])
 

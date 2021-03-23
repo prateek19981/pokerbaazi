@@ -119,7 +119,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         await blockerRef.current.show(200, 'Joining a table...')
         store.PokerTables.setJoinSimilarInProgress(false)
         store.PokerTables.setActiveTable(table)
-        navigation.navigate(table.id)
+        navigation.navigate(table.id, { disableAnimation: true })
       }
     }
   }, [])
@@ -140,7 +140,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
           store.PokerTables.setActiveTable(tables[tables.length - 1])
           const activeTable = store.PokerTables.activeTable
-          if (activeTable) requestAnimationFrame(() => { navigation.navigate(activeTable.id) })
+          if (activeTable) requestAnimationFrame(() => { navigation.navigate(activeTable.id, { disableAnimation: true }) })
           if (store.PokerTables.openTables.length === 1) {
             store.PokerTables.setTransitionComplete(true)
           } else {

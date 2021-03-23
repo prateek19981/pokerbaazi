@@ -77,6 +77,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     if (item.isPrivate) {
       Alert.alert('Private Table', 'This is a private table please try to open some other table.')
     } else {
+      navigation.goBack()
       navigation.navigate('SwitchTabs', {
         screen: 'PokerTableMain',
         params: {
@@ -90,7 +91,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             serverUrl: item.serverUrl,
             gameId,
             gameTitle
-          }]
+          }],
+          disableAnimation: true
         }
       })
     }

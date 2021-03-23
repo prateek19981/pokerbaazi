@@ -157,13 +157,11 @@ const LobbyDrawerNavigator = observer((props) => {
   return (
     <LobbyMenu.Navigator
       screenOptions={styles.drawerContentOptions}
-      // drawerStyle={styles.drawerStyle}
       drawerContent={drawerContent}
-      drawerType={'front'}
       openByDefault={false}
       {...props}
     >
-      <LobbyMenu.Screen name="AppDrawer" component={LobbyTabsNavigator} />
+      <LobbyMenu.Screen name="AppDrawer" component={LobbyTabsNavigator} options={styles.drawerScreenOptions}/>
     </LobbyMenu.Navigator>
   )
 
@@ -306,9 +304,11 @@ const GuestStackNavigator = observer((props) => {
 const MainStackNavigator = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
+
   useEffect(() => {
     initBranch(navigation, store.AuthDetails).then(() => {})
   }, [])
+
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {!store.AuthDetails.isLoggedIn ? (
