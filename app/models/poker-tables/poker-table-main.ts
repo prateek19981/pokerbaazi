@@ -327,16 +327,14 @@ const pokerTableMainViews = (self) => ({
 
 const pokerTableMainProps = {
   activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
-  // activeTableId: types.maybe(types.string),
-  // activeTable: types.safeReference(PokerTableViewModel),
   openTables: types.array(PokerTableViewModel),
-  isFocused: false,
-  isEventQueueEnabled: !Device.isRelease,
 }
 
 const pokerTableMainInstances = self => ({
   isTransitionComplete: false,
-  isJoinSimilarInProgress: false
+  isJoinSimilarInProgress: false,
+  isFocused: false,
+  isEventQueueEnabled: false,
 })
 
 const pokerTableModalProps = {
