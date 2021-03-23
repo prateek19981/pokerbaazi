@@ -28,6 +28,7 @@ import {
 import { Toaster } from '@components'
 import AsyncStorage from '@react-native-community/async-storage'
 import RNBootSplash from 'react-native-bootsplash'
+import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 
 ReactScreens.enableScreens()
 
@@ -38,6 +39,7 @@ const App: React.FunctionComponent = observer(() => {
   const [canRenderApp, setCanRenderApp] = useState(false)
   const [canRenderNav, setCanRenderNav] = useState(false)
 
+  const starterRef = useRef<IntroScreenRef>()
   const appNavRef = useRef<NavigationContainerRef>()
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
@@ -134,7 +136,6 @@ const App: React.FunctionComponent = observer(() => {
   }, [])
 
   const renderNavigation = useCallback(() => {
-    (async () => { await RNBootSplash.hide() })()
     setCanRenderNav(true)
   }, [])
 
@@ -151,10 +152,29 @@ const App: React.FunctionComponent = observer(() => {
       // our session (from AsyncStorage) is valid.
       if (!canRenderApp) {
 
+        const tt = null // Date.now()
+
+        // Very basic app initialization, preloads fonts, icons, sounds, images
         await appInitialize()
+
+        tt && console.log('appInitialize: ', Date.now() - tt)
+
+        // After a basic app initialization we should render our init screen and
+        // replace native splash screen with a custom one that we control. If we
+        // don't do this, we won't be able to update initialization status label.
+        setCanRenderApp(true)
+
+        starterRef.current.updateInitStatus('checking session...')
         await appCheckSession()
 
-        setCanRenderApp(true)
+        tt && console.log('appCheckSession: ', Date.now() - tt)
+
+        starterRef.current.updateInitStatus('checking for updates...')
+        await starterRef.current.checkForUpdate()
+
+        tt && console.log('checkForUpdate: ', Date.now() - tt)
+
+        starterRef.current.updateInitStatus('ready')
 
       } else {
 
@@ -213,8 +233,9 @@ const App: React.FunctionComponent = observer(() => {
               </NavigationContainer>
             )}
             <SetTables ref={autoOpenRef} />
-            <Toaster/>
+            <Toaster />
             <AppStarter
+              ref={starterRef}
               onFinished={showTorneyAlerts}
               onRendered={renderNavigation}
             />

@@ -1,9 +1,20 @@
-import React, { FunctionComponent, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar } from 'react-native'
+import React, {
+  FunctionComponent,
+  memo,
+  forwardRef,
+  useImperativeHandle,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  Ref,
+} from 'react'
+import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar, TextInput } from 'react-native'
 import { colors, timing } from '@theme'
 import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-starter.styles'
-import IntroScreenProps from './app-starter.props'
+import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
 import { ProgressBar, SwipeModal } from '../../components'
 import { Device, images } from '@utils'
 import { Updater } from '@services'
@@ -11,6 +22,8 @@ import { config } from '@config'
 import { FlatList } from 'react-native-gesture-handler'
 import { convertFileSize } from '../../services/updater/utils'
 import FastImage from 'react-native-fast-image'
+import { BlockTimingProps, BlockTimingRef } from '../poker-table-view/blocks/block-timing/block-timing.props'
+import RNBootSplash from 'react-native-bootsplash'
 
 const splash = images['image_splash']
 // const tourneyDetails = images['image_tourney_details']
@@ -20,7 +33,8 @@ const splash = images['image_splash']
 
 const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
-export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
+export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((props: IntroScreenProps, ref: Ref<IntroScreenRef>) => {
+
   const update = useMemo(() => new Updater({
     version: config.VERSION_ROW,
     url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE : config.UPDATE_VERSION_URL_STAGING,
@@ -57,6 +71,8 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
   const hasUpdates = !!info
   const isDownload = hasUpdates && (progress.progress <= 1 && info.type !== 'app-store')
   const isForce = hasUpdates && update.force
+
+  const initStatusLabel = useRef()
 
   const timeline = useRef(new Animated.Value(1)).current
 
@@ -183,9 +199,6 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
       setCheckingUpdates(false)
     }
 
-    // This is where we hide native splash screen
-    isFunction(props.onRendered) && props.onRendered()
-
     if (updateInfo) {
       timeline.setValue(1)
       setShowUpdateModal(true)
@@ -198,26 +211,34 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
 
   }, [startUpdateMovie, loaded])
 
-  useEffect(() => {
-    if (loaded) {
-      (async () => {
-        await checkForUpdate()
-      })()
-    }
-  }, [startUpdateMovie, loaded])
+  const updateInitStatus = useCallback((statusLabel: string) => {
 
-  const componentContainer = useMemo(() => {
+    // @ts-ignore
+    initStatusLabel.current.setNativeProps({ text: statusLabel })
+
+  }, [])
+
+  const splashImage = useMemo(() => {
     return !hasUpdates && (
-      <>
-        <Animated.View style={[styles.SplashContainer, animation.LogoImage]}>
-          <FastImage
-            style={styles.SplashImage as unknown}
-            source={splash}
-            onLoad={() => setLoaded(true)}
-            resizeMode={'contain'}
-          />
-        </Animated.View>
-      </>
+      <Animated.View style={[styles.SplashContainer, animation.LogoImage]}>
+        <FastImage
+          style={styles.SplashImage as unknown}
+          source={splash}
+          onLoad={() => setLoaded(true)}
+          resizeMode={'contain'}
+        />
+        <ActivityIndicator
+          style={styles.StatusIndicator}
+          size="small"
+          color="#ffffff"
+        />
+        <TextInput
+          style={styles.StatusLabel}
+          ref={initStatusLabel}
+          value={''}
+          editable={false}
+        />
+      </Animated.View>
     )
   }, [hasUpdates])
 
@@ -308,6 +329,15 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
     )
   }, [failedUpdates])
 
+  useEffect(() => {
+    if (loaded) {
+      RNBootSplash.hide().then(() => {})
+      isFunction(props.onRendered) && props.onRendered()
+    }
+  }, [startUpdateMovie, loaded])
+
+  useImperativeHandle(ref, () => ({ updateInitStatus, checkForUpdate }))
+
   return remove ? null : (
     <>
       <StatusBar hidden />
@@ -316,8 +346,8 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
         <Text style={styles.LogoText}>PokerBaazi.com</Text>
         <Text style={styles.LogoTextSuper}>TM</Text>
       </Animated.View>
+      {splashImage}
       {failedModal}
-      {componentContainer}
       {updateModal}
       {
         (checkingUpdates || installingUpdate) ? (
@@ -338,4 +368,4 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(props => {
       }
     </>
   )
-})
+}))

@@ -36,6 +36,23 @@ export const styles = StyleSheet.create({
     height: deviceWidth * 812 / 375,
   } as ImageStyle,
 
+  StatusLabel: {
+    color: colors.palette.white,
+    fontSize: 16,
+    textAlign: 'center',
+    position: 'absolute',
+    top: 275,
+    left: 0,
+    right: 0,
+  },
+
+  StatusIndicator: {
+    position: 'absolute',
+    top: 250,
+    left: 0,
+    right: 0,
+  },
+
   LogoTextContainer: {
     height: 36,
     position: 'absolute',
