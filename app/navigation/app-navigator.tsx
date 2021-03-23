@@ -141,7 +141,7 @@ const LobbyTabsNavigator = observer((props) => {
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets}>
       <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
-      <LobbyTabs.Screen name="Rewards" component={LobbyRewardsStub} options={getTabOptions('footer-rewards', 'Rewards')} />
+      <LobbyTabs.Screen name="Referral" component={Referral} options={getTabOptions('footer-rewards', 'Invite & Earn')} />
       <LobbyTabs.Screen name="Winners" component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
       <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
       <LobbyTabs.Screen name="More" component={LobbyMore} options={getTabOptions('footer-more', 'More')} />
@@ -216,7 +216,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="HomePracticeGames" component={HomePracticeGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeTourneyRegistered" component={HomeTourneyRegistered} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeOpenFace" component={HomeOpenFace} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name="Referral" component={Referral} options={styles.mainScreenConfig}/>
+        {/* <LobbyStack.Screen name="Referral" component={Referral} options={styles.mainScreenConfig}/> */}
         <LobbyStack.Screen name="HomeNavigationModal" component={HomeNavigationModal} options={styles.fadeModalConfig}/>
         <LobbyStack.Screen name="CashierMain" component={CashierMain} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierAddCash" component={CashierAddCash} options={styles.mainScreenConfig}/>

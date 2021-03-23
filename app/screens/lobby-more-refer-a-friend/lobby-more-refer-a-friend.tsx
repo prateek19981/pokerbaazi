@@ -6,7 +6,7 @@ import { Device } from '@utils'
 import { colors, Icon } from '@theme'
 import { ScreenHeader, useToaster } from '@components'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { NavigationContainer } from '@react-navigation/native'
+import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import { Tabs } from './tabs/tabs'
 import { ReferAndEarn } from './refer-&-earn/refer-&-earn'
 import { Transactions } from './transaction-raf/transaction-raf'
@@ -30,16 +30,35 @@ export interface ReferralProps {
 export const Referral: React.FunctionComponent<ReferralProps> = observer((props) => {
   const { tab } = props.route?.params || {}
   const store = useStores()
+  const navigation = useNavigation()
+  const authDetails = store.AuthDetails
   const { updateLoader } = store.ReferralStore
   useEffect(() => {
     return () => {
       updateLoader()
     }
   }, [])
+
+  const navigateToRefferal = () => {
+    navigation.navigate('BrowserView', {
+      uri: 'https://www.pokerbaazi.com/promotions',
+      title: 'Invite & Earn',
+    })
+  }
+
+  const getRightComponent = () => (
+    <TouchableOpacity onPress={() => navigateToRefferal()}>
+      <Icon name={'tool-tip-dark-icon'} color={colors.palette.white} size={24} />
+    </TouchableOpacity>
+  )
+
   return (
     <View style={{ flex: 1 }}>
       <ScreenHeader
-        title={'Referrals'}
+        title={'Invite & Earn'}
+        showUserAvatar={authDetails.isLoggedIn}
+        avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
+        rightComponent={getRightComponent()}
       />
       <View style={{ flex: 1, height: 43 }}>
         <Tab.Navigator initialRouteName={tab} initialLayout={{ flex: 1 }}

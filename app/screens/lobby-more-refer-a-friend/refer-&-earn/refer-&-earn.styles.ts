@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TopInnerContainer: {
-    marginHorizontal: 30,
+    marginHorizontal: 10,
   } as ViewStyle,
 
   MainHeading: {
@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ReferCodeContainer: {
-    height: Device.verticalScale(30),
+    height: Device.verticalScale(32),
     borderStyle: 'dashed',
     borderColor: colors.palette.grey70,
     paddingHorizontal: 16,
@@ -38,6 +38,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
+    marginHorizontal: 16,
   } as ViewStyle,
 
   ReferCode: {
@@ -98,7 +99,8 @@ export const styles = StyleSheet.create({
     marginTop: Device.verticalScale(13),
     backgroundColor: colors.palette.green22,
     borderRadius: 5,
-    height: Device.verticalScale(30),
+    height: Device.verticalScale(32),
+    marginHorizontal: 16,
   } as ViewStyle,
 
   ShareButtonText: {
@@ -113,40 +115,39 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FriendInvitedCard: {
-    height: Device.verticalScale(64),
-    width: Device.horizontalScale(142),
+    height: Device.verticalScale(70),
+    width: Device.horizontalScale(110),
     alignItems: 'center',
     justifyContent: 'center',
     marginVertical: 28,
+    // paddingHorizontal: 12,
   } as ViewStyle,
 
   FriendInvitedText: {
-    fontSize: 18,
+    fontSize: 16,
     textAlign: 'center',
-    lineHeight: 25,
+    lineHeight: 20,
   } as TextStyle,
 
   DetailText: {
-    fontSize: 14,
+    fontSize: 12,
     textAlign: 'center',
     lineHeight: 20,
     color: colors.palette.grey5D,
   } as TextStyle,
 
-  ImageContainer: {
-    height: Device.verticalScale(160),
-    width: Device.verticalScale(160 * 1.47),
-    marginHorizontal: 16,
-    alignSelf: 'center',
-  } as ViewStyle,
+  ReferImage: {
+    height: 150,
+    width: 375,
+  } as ImageStyle,
 
   MH10: {
     marginHorizontal: 10
   },
 
   Rakeback: {
-    height: 30,
-    width: 30
+    height: 24,
+    width: 24
   } as ImageStyle,
 
 })

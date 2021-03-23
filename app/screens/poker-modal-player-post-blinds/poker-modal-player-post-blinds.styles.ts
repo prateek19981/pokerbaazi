@@ -22,5 +22,6 @@ export const styles = StyleSheet.create({
 
   Button: {
     width: 150,
+    maxWidth: 150,
   }
 })
