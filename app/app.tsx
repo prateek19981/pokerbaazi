@@ -71,9 +71,8 @@ const App: React.FunctionComponent = observer(() => {
     // This may or may not lead to race condition issues. E.g. following calls may not
     // finish by the time when we already expect their execution results.
     initFirebase()
-
-    // Used to fetch app config details like banners and tiny carousel data
     rootStore.AppConfigStore.fetchAppConfig()
+    initBranch(appNavRef, rootStore.AuthDetails)
 
     return true
 
