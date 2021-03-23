@@ -32,8 +32,12 @@ export const drawerStyle: StyleProp<ViewStyle> = {
 
 export const drawerContentOptions: DrawerNavigationOptions = {
   headerShown: false,
-  // labelStyle: { fontSize: 14, color: colors.palette.black },
-  // activeTintColor: colors.palette.pinkE9,
+  drawerType: 'front',
+}
+
+export const drawerScreenOptions = {
+  drawerLabelStyle: { fontSize: 14, color: colors.palette.black },
+  drawerActiveTintColor: colors.palette.pinkE9,
 }
 
 export const tabBarOptions: BottomTabNavigationOptions = {

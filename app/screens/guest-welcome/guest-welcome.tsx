@@ -74,10 +74,10 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
       <View style={styles.CarouselImageContainer}>
         <CustomImage resizeMode={FastImage.resizeMode.contain} style={styles.CarouselImage} source={getImageSource(item.index)}/>
       </View>
-      {/*<View style={styles.CarouselTextContainer}>*/}
-      {/*  <Text style={styles.CarouselTextHeading}>{item.title}</Text>*/}
-      {/*  <Text style={styles.CarouselTextDetail}>{item.text}</Text>*/}
-      {/*</View>*/}
+      {/* <View style={styles.CarouselTextContainer}> */}
+      {/*  <Text style={styles.CarouselTextHeading}>{item.title}</Text> */}
+      {/*  <Text style={styles.CarouselTextDetail}>{item.text}</Text> */}
+      {/* </View> */}
     </View>
   , [])
 
