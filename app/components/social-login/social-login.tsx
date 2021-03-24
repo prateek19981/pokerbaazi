@@ -11,6 +11,7 @@ import { GoogleSignin } from '@react-native-community/google-signin'
 import { LoginManager, AccessToken } from 'react-native-fbsdk'
 import { config } from '@config'
 import { Device } from '@utils'
+import firebaseAuth from '@react-native-firebase/auth'
 
 import FacebookIcon from './assets/facebook-logo.svg'
 import GoogleIcon from './assets/google-logo.svg'
@@ -51,13 +52,20 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
       if (isCancelled) throw new Error('User authentication failed')
       const { accessToken } = await AccessToken.getCurrentAccessToken()
       if (!accessToken) throw new Error('User authentication failed')
-      const facebookCredential = getFirebaseInstance().auth.FacebookAuthProvider.credential(accessToken)
+      const facebookCredential = firebaseAuth.FacebookAuthProvider.credential(accessToken)
       await getFirebaseInstance().auth().signInWithCredential(facebookCredential)
       const userInfo: any = await getUserInfo()
+      // Logout from facebook, we are maintaing firebase session
+      LoginManager.logOut()
       props.onProcess(userInfo.idToken, 'facebook', userInfo.firebaseUser)
     } catch (error) {
-      addSnackbar('Social login failed', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      console.error('Error while signin using facebook', error)
+      if (error?.code === 'auth/account-exists-with-different-credential') {
+        addSnackbar('Account already exists with different credentials, please sign in with credentials once and link your account',
+          SnackbarStatus.ERROR, true, SnackbarDuration.LONG)
+      } else {
+        addSnackbar('Social login failed', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        console.error('Error while signin using facebook', error)
+      }
     } finally {
       setIsLoadingFacebook(false)
     }
@@ -73,13 +81,20 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
       GoogleSignin.configure()
       const { idToken } = await GoogleSignin.signIn()
       if (!idToken) throw new Error('User authentication failed')
-      const googleCredential = getFirebaseInstance().auth.GoogleAuthProvider.credential(idToken)
+      const googleCredential = firebaseAuth.GoogleAuthProvider.credential(idToken)
       await getFirebaseInstance().auth().signInWithCredential(googleCredential)
       const userInfo: any = await getUserInfo()
+      // Logout from google, we are maintaing firebase session
+      await GoogleSignin.signOut()
       props.onProcess(userInfo.idToken, 'google', userInfo.firebaseUser)
     } catch (error) {
-      addSnackbar('Social login failed', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      console.error('Error while signin using google', error)
+      if (error?.code === 'auth/account-exists-with-different-credential') {
+        addSnackbar('Account already exists with different credentials, please sign in with credentials once and link your account',
+          SnackbarStatus.ERROR, true, SnackbarDuration.LONG)
+      } else {
+        addSnackbar('Social login failed', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        console.error('Error while signin using google', error)
+      }
     } finally {
       setIsLoadingGoogle(false)
     }

@@ -27,7 +27,7 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>fb378086333414385</string>
+				<string>fb$(FACEBOOK_APP_ID)</string>
 			</array>
 		</dict>
 		<dict>
@@ -35,7 +35,7 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.88513268070-8j5hrr7kleo5iu9lpsm86pvplk7p6ses</string>
+				<string>$(GOOGLE_REVERSE_CLIENT_ID)</string>
 			</array>
 		</dict>
 		<dict>

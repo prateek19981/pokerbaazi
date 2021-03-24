@@ -8,8 +8,8 @@ index bb60b9a..e630484 100644
          final ReadableArray scopes = config.hasKey("scopes") ? config.getArray("scopes") : Arguments.createArray();
 -        final String webClientId = config.hasKey("webClientId") ? config.getString("webClientId") : null;
 +
-+        // Reading default_web_client_id from google-services.json file if not provided in config
-+        int defaultWebClientKey = getCurrentActivity().getResources().getIdentifier("default_web_client_id", "string", getCurrentActivity().getPackageName());
++        // Reading web_client_id from strings resources if not provided in config
++        int defaultWebClientKey = getCurrentActivity().getResources().getIdentifier("web_client_id", "string", getCurrentActivity().getPackageName());
 +        String defaultWebClientId = getCurrentActivity().getResources().getString(defaultWebClientKey);
 +        final String webClientId = config.hasKey("webClientId") ? config.getString("webClientId") : defaultWebClientId;
 +
