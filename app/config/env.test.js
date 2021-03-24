@@ -115,7 +115,8 @@ module.exports = {
     emoji: enableBlocks || false,
     handStrength: enableBlocks || false,
     winningHand: enableBlocks || false,
-    bountyChips: enableBlocks || false
+    bountyChips: enableBlocks || false,
+    tableDetails: enableBlocks || false
   },
 
   ENABLED_MODALS: {

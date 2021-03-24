@@ -12,7 +12,8 @@ import {
   BlockWinner,
   BlockHandStrength,
   BlockWinningHand,
-  BlockBountyChips
+  BlockBountyChips,
+  BlockTableDetails
 } from '../blocks'
 import { config } from '@config'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
@@ -86,6 +87,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     emoji: useRef(null),
     handStrength: useRef(null),
     winningHand: useRef(null),
+    tableDetails: useRef(null),
     commonValues: {
       current: {
         setCurrentUserSeated,
@@ -171,6 +173,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} />}
         {config.ENABLED_BLOCKS.handStrength && <BlockHandStrength ref={blocks.handStrength} />}
         {config.ENABLED_BLOCKS.winningHand && <BlockWinningHand ref={blocks.winningHand} />}
+        {config.ENABLED_BLOCKS.tableDetails && <BlockTableDetails ref={blocks.tableDetails} />}
         {config.ENABLED_BLOCKS.bountyChips && gameState.state.isTourney && <BlockBountyChips ref={blocks.bountyChips} duration={DURATION_BLOCKS} points={points} />}
       </Animated.View>
     )

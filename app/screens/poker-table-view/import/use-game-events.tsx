@@ -112,6 +112,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(null, { pots, potsRit })
       blocks.moveChips.current && blocks.moveChips.current.betChips(null, userChips)
       blocks.dealer.current && blocks.dealer.current.show(null, params.dealSeatId)
+      blocks.tableDetails.current && blocks.tableDetails.current.setDetails(params)
 
     }
 

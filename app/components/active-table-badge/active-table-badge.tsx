@@ -7,6 +7,7 @@ import { Device, trackCustomEvent } from '@utils'
 import { colors, Icon } from '@theme'
 import { styles } from './active-table-badge.style'
 import { translate } from '../../i18n'
+import * as Haptics from 'expo-haptics'
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
 interface ActiveTableBadgeProps {}
@@ -36,6 +37,8 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const activeTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
   const isUserTurn = store.PokerTables.openTables.filter(table => table.userTabTimer).length > 0
   const activeTablesCount = activeTables.length
+  const currentAactiveTable = store.PokerTables.activeTable
+  const isUserTurnOnInActiveTable = store.PokerTables.openTables.filter((table, index) => (table.userTabTimer && (currentRouteName.includes('table-') ? currentAactiveTable.roomId !== table.roomId : true))).length > 0
 
   const isBottomTab = BottomTabScreens.includes(currentRouteName)
   const isVisible = activeTablesCount && ActiveTableBadgeScreens.includes(currentRouteName)
@@ -70,6 +73,12 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
       useNativeDriver: true
     }).start()
   }, [isBottomTab])
+
+  useEffect(() => {
+    if (isUserTurnOnInActiveTable) {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).then()
+    }
+  }, [isUserTurnOnInActiveTable])
 
   return useMemo(() => {
     return isVisible ? (

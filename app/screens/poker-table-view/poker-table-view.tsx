@@ -15,7 +15,6 @@ import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { CustomImage, CustomImageRef, CustomImageBackground } from '@components'
-import { useGameDetails } from './import/use-game-details'
 import { TableTopUp } from './components/table-top-up/table-top-up'
 
 const PERIMETER_POINTS_COUNT = 500
@@ -47,7 +46,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, gameState, points)
   const events = useGameEvents(table, points, blocks, modals)
   const tests = useGameTests(table, points, modals)
-  const details = useGameDetails(gameState)
 
   const deskRef = useRef<CustomImageRef>(null)
   const backgroundRef = useRef(null)
@@ -351,7 +349,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
         </TouchableOpacity>
         {tests.renderButtons()}
-        {details.renderTableDetails()}
       </View>
       {modals.renderModals()}
     </CustomImageBackground>
