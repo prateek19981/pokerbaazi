@@ -58,7 +58,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const [loaded, setLoaded] = useState(false)
   const [checkingUpdates, setCheckingUpdates] = useState(false)
-  const [installingUpdate, setInstalllingUpdates] = useState(false)
+  const [installingUpdate, setInstallingUpdates] = useState(false)
   const [showUpdateModal, setShowUpdateModal] = useState(true)
   const [remove, setRemove] = useState(false)
   const [info, setUpdateInfo] = useState<any>(null)
@@ -152,9 +152,9 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           totalBytes: info.totalBytes,
           progress: Math.round(info.progress * 100)
         }))
-        setInstalllingUpdates(true)
+        setInstallingUpdates(true)
         await update.install()
-        setInstalllingUpdates(false)
+        setInstallingUpdates(false)
 
         Animated.timing(timeline, {
           toValue: 5,
@@ -199,23 +199,21 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       setCheckingUpdates(false)
     }
 
-    isFunction(props.onRendered) && props.onRendered()
-
     if (updateInfo) {
       timeline.setValue(1)
       setShowUpdateModal(true)
-      setInstalllingUpdates(false)
+      setInstallingUpdates(false)
       setUpdateInfo(updateInfo)
       startUpdateMovie()
+      return true
     } else {
-      fadeLogo()
+      // fadeLogo()
+      return false
     }
 
   }, [startUpdateMovie, loaded])
 
   const updateInitStatus = useCallback((statusLabel: string) => {
-
-    // console.log('Calling updateInitStatus: ', statusLabel)
 
     // @ts-ignore
     initStatusLabel.current.setNativeProps({ text: statusLabel })
@@ -336,11 +334,12 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   useEffect(() => {
     if (loaded) {
       RNBootSplash.hide().then(() => {})
-      checkForUpdate().then(() => {})
+      isFunction(props.onRendered) && props.onRendered()
+      // checkForUpdate().then(() => {})
     }
   }, [startUpdateMovie, loaded])
 
-  useImperativeHandle(ref, () => ({ updateInitStatus, checkForUpdate }))
+  useImperativeHandle(ref, () => ({ updateInitStatus, checkForUpdate, fadeLogo }))
 
   return remove ? null : (
     <>
@@ -354,15 +353,16 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       {failedModal}
       {updateModal}
       {
-        (checkingUpdates || installingUpdate) ? (
-          <View style={styles.UpdateStatusContainer}>
-            <Text style={styles.UpdateStatus}>{checkingUpdates ? 'Checking for updates' : 'Applying update'}</Text>
-            <ActivityIndicator animating={true} size={'large'} color={'grey'}/>
-          </View>
-        ) : hasUpdates ? (
+        // installingUpdate ? (
+        //   <View style={styles.UpdateStatusContainer}>
+        //     <Text style={styles.UpdateStatus}>{'Applying update'}</Text>
+        //     <ActivityIndicator animating={true} size={'large'} color={'grey'} />
+        //   </View>
+        // ) :
+        hasUpdates ? (
           <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
             <Text style={styles.UpdateStatus}>Downloading new update</Text>
-            <ProgressBar progress={progress.progress} width={Device.windowWidth * 0.6}/>
+            <ProgressBar progress={progress.progress} width={Device.windowWidth * 0.6} />
             <View style={styles.DownloadProgressContainer}>
               <Text style={[styles.DownloadProgress, styles.DownloadProgressReceived]}>{convertFileSize(progress.receivedBytes)}</Text>
               <Text style={styles.DownloadProgress}> / {convertFileSize(progress.totalBytes)} ({progress.progress}%)</Text>

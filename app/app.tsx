@@ -36,8 +36,9 @@ const App: React.FunctionComponent = observer(() => {
 
   // After suspense mode stable release, we should update to it.
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
-  const [canRenderApp, setCanRenderApp] = useState(false)
-  const [canRenderNav, setCanRenderNav] = useState(false)
+  const [canRenderApp, setCanRenderApp] = useState(false) // #1 - Set true to trigger app JSX rendering (everything).
+  const [starterReady, setStarterReady] = useState(false) // #2 - This is how we know RN-based splash screen is ready.
+  const [canRenderNav, setCanRenderNav] = useState(false) // #3 - Only render navigation after session has been checked.
 
   const starterRef = useRef<IntroScreenRef>()
   const appNavRef = useRef<NavigationContainerRef>()
@@ -102,52 +103,50 @@ const App: React.FunctionComponent = observer(() => {
 
   }
 
-  const appStateListener = async (nextAppState: AppStateStatus) => {
+  const appStateListener = useCallback(async (nextAppState: AppStateStatus) => {
+
+    if (!rootStore) return
 
     const appState = appStateRef.current
 
-    if (rootStore) {
+    if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
 
-      if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
+      await rootStore.setAppMinimized(false)
 
-        await rootStore.setAppMinimized(false)
+      // We don't know for how long our app was minimized,
+      // so need to make sure our session is still valid.
+      await rootStore.AuthDetails.check()
 
-        // We don't know for how long our app was minimized,
-        // so need to make sure our session is still valid.
-        await rootStore.AuthDetails.check()
+    }
 
-      }
+    else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
 
-      else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
+      await rootStore.AuthDetails.reset()
+      await rootStore.setAppMinimized(true)
 
-        await rootStore.AuthDetails.reset()
-        await rootStore.setAppMinimized(true)
-
-      }
     }
 
     appStateRef.current = nextAppState
 
-  }
+  }, [])
 
-  const showTorneyAlerts = useCallback(() => {
+  const handleStarterFinished = useCallback(() => {
     if (autoOpenRef.current)
       autoOpenRef.current.showTourneyAlerts()
   }, [])
 
-  const renderNavigation = useCallback(() => {
-    setCanRenderNav(true)
+  const handleStarterRendered = useCallback(() => {
+    setStarterReady(true)
   }, [])
 
   useEffect(() => {
 
-    AppState.addEventListener('change', appStateListener)
-
-    ;(async () => {
+    (async () => {
 
       // Restore config
       await activateConfig(await AsyncStorage.getItem('env') || (Device.isStaging ? 'test' : 'prod'))
 
+      // STEP #1 - Do basic app initialisation.
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.
       if (!canRenderApp) {
@@ -155,20 +154,43 @@ const App: React.FunctionComponent = observer(() => {
         // Very basic app initialization, preloads fonts, icons, sounds, images
         await appInitialize()
 
-        // await starterRef.current.checkForUpdate()
-
-        await appCheckSession()
-
         // After a basic app initialization we should render our init screen and
         // replace native splash screen with a custom one that we control. If we
         // don't do this, we won't be able to update initialization status label.
         setCanRenderApp(true)
 
-        // starterRef.current.updateInitStatus('checking for updates...')
-        // starterRef.current.updateInitStatus('checking session...')
-        // starterRef.current.updateInitStatus('ready')
+      }
 
-      } else {
+    })()
+
+  }, [isLoggedIn])
+
+  useEffect(() => {
+
+    (async () => {
+
+      // STEP #2 - Do all kinds of slow initialisations.
+      // We MAY NOT render navigation before our session is inisialised.
+      // This is why we need canRenderNav variable.
+      //
+      if (starterReady && canRenderApp && !canRenderNav) {
+
+        starterRef.current.updateInitStatus('checking for updates...')
+        const appShouldUpdate = await starterRef.current.checkForUpdate()
+
+        if (!appShouldUpdate) {
+
+          starterRef.current.updateInitStatus('checking your session...')
+          await appCheckSession()
+
+          setCanRenderNav(true)
+
+        }
+
+      }
+
+      // STEP #3 - Hide RN-based splash screen.
+      if (starterReady && canRenderApp && canRenderNav) {
 
         // After logout or eject, we need to clear open
         // table information, which is persisted in MST.
@@ -176,30 +198,19 @@ const App: React.FunctionComponent = observer(() => {
           await appResetSession()
         }
 
+        await starterRef.current.fadeLogo()
       }
 
     })()
 
+  }, [starterReady, canRenderApp, canRenderNav])
+
+  useEffect(() => {
+    AppState.addEventListener('change', appStateListener)
     return () => { // Hmm, is this ever getting called?!
       AppState.removeEventListener('change', appStateListener)
     }
-
-  }, [isLoggedIn])
-
-  // useEffect(() => {
-  //
-  //   if (canRenderApp && canRenderNav && starterRef.current) {
-  //
-  //
-  //     ;(async () => {
-  //
-  //
-  //
-  //     })()
-  //
-  //   }
-  //
-  // }, [canRenderApp, canRenderNav])
+  }, [])
 
   return useMemo(() => {
 
@@ -243,8 +254,8 @@ const App: React.FunctionComponent = observer(() => {
             <Toaster />
             <AppStarter
               ref={starterRef}
-              onFinished={showTorneyAlerts}
-              onRendered={renderNavigation}
+              onFinished={handleStarterFinished}
+              onRendered={handleStarterRendered}
             />
           </SafeAreaProvider>
         </RootStoreProvider>
