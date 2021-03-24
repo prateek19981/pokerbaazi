@@ -43,6 +43,12 @@ export enum PaymentMethods {
   NONE = 'none',
 }
 
+const cardIconItem = types.model('CardIconItem', {
+  name: types.string,
+  code: types.string,
+  logo: types.string
+})
+
 const PaymentStore = types
   .model('PaymentStore', {
     paymentModes: types.array(
@@ -74,7 +80,8 @@ const PaymentStore = types
     paymentUrl: types.string,
     newUPI: types.string,
     juspayCustomerId: types.string,
-    juspayOrderInfo: JuspayOrderInfo
+    juspayOrderInfo: JuspayOrderInfo,
+    cardIcons: types.array(cardIconItem)
   })
   .volatile(() => ({
     isPaymentGatewayLoading: false,
@@ -171,11 +178,12 @@ const PaymentStore = types
       self.paymentMethods.walletStore.updateWalletsList(walletList)
     }
 
-    const updatepaymentMethods = ({ bankStore, cardList, UPIList, walletList }) => {
+    const updatepaymentMethods = ({ bankStore, cardList, UPIList, walletList, cardIconList }) => {
       updateCardStore(cardList)
       updateNetBankingStore(bankStore)
       updateUPIStore(UPIList)
       updateWalletList(walletList)
+      self.cardIcons = cardIconList
     }
 
     const addNewCard = (card) => {
@@ -242,14 +250,14 @@ const PaymentStore = types
       try {
         const response = yield Api.getPaymentGateway()
         const { msg } = response
-        const { paymentModes, bankStore, cardList, UPIList, walletList } = msg
+        const { paymentModes, bankStore, cardList, UPIList, walletList, cardIconList } = msg
         updatePaymentModes(paymentModes)
         if (paymentModes.includes(PaymentModes.JUSPAY)) {
           updateSelectedPaymentMode(PaymentModes.JUSPAY)
         } else if (paymentModes.includes(PaymentModes.PAYU)) {
           updateSelectedPaymentMode(PaymentModes.PAYU)
         }
-        updatepaymentMethods({ bankStore, cardList, UPIList, walletList })
+        updatepaymentMethods({ bankStore, cardList, UPIList, walletList, cardIconList })
         self.isPaymentGatewayLoading = false
       } catch (error) {
         self.isPaymentGatewayLoading = false
