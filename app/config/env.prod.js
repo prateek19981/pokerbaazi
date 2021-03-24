@@ -78,6 +78,9 @@ module.exports = {
     merchantId: 'pokerbaazi'
   },
 
+  // Payment return url
+  PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
+
   // ENABLE_QUEUE: false,
   ENABLE_AUDIO: true,
   ENABLE_LAZY_MODALS: true,

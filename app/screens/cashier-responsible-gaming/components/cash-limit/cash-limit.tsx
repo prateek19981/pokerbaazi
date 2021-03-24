@@ -5,8 +5,9 @@ import { styles } from './cash-limit.styles'
 import { useStores } from '@models'
 import RNPickerSelect from 'react-native-picker-select'
 import { observer } from 'mobx-react-lite'
+import { colors } from '@theme'
 
-const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default' }
+const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
 const ScreenID = 'ResponsibleGaming.CashLimit'
 
 interface CashLimitProps {}
