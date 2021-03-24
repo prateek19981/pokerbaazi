@@ -28,6 +28,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black09,
   },
 
+  StatusContainer: {
+    ...StyleSheet.absoluteFillObject,
+    alignSelf: 'center',
+    justifyContent: 'center',
+
+  },
+
   SplashImage: {
     // Image size is 375 x 812 - need to scale!
     // 375 - deviceWidth

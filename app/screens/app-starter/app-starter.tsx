@@ -228,17 +228,20 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           onLoad={() => setLoaded(true)}
           resizeMode={'contain'}
         />
-        <ActivityIndicator
-          style={styles.StatusIndicator}
-          size="small"
-          color="#ffffff"
-        />
-        <TextInput
-          style={styles.StatusLabel}
-          ref={initStatusLabel}
-          value={''}
-          editable={false}
-        />
+        <Animated.View style={styles.StatusContainer}>
+          <ActivityIndicator
+            style={styles.StatusIndicator}
+            size="small"
+            color="#ffffff"
+          />
+          <TextInput
+            style={styles.StatusLabel}
+            ref={initStatusLabel}
+            value={''}
+            editable={false}
+          />
+        </Animated.View>
+
       </Animated.View>
     )
   }, [hasUpdates])
