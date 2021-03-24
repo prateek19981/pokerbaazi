@@ -58,7 +58,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const [loaded, setLoaded] = useState(false)
   const [checkingUpdates, setCheckingUpdates] = useState(false)
-  const [installingUpdate, setInstallingUpdates] = useState(false)
+  const [installinUpdate, setInstallinUpdates] = useState(false)
   const [showUpdateModal, setShowUpdateModal] = useState(true)
   const [remove, setRemove] = useState(false)
   const [info, setUpdateInfo] = useState<any>(null)
@@ -152,16 +152,15 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           totalBytes: info.totalBytes,
           progress: Math.round(info.progress * 100)
         }))
-        setInstallingUpdates(true)
-        await update.install()
-        setInstallingUpdates(false)
 
+        await update.install()
         Animated.timing(timeline, {
           toValue: 5,
           duration: timing.quick,
           useNativeDriver: true,
         }).start(() => {
-          fadeLogo()
+          setProgress({ progress: 0, receivedBytes: 0, totalBytes: 0 })
+          setShowUpdateModal(true)
         })
       } catch {
         setFailedUpdates(true)
@@ -202,7 +201,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     if (updateInfo) {
       timeline.setValue(1)
       setShowUpdateModal(true)
-      setInstallingUpdates(false)
+      setInstallinUpdates(false)
       setUpdateInfo(updateInfo)
       startUpdateMovie()
       return true
