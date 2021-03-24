@@ -84,6 +84,7 @@ import {
   HomePrivateGamesJoinTableModal,
   HomePrivateGamesCreateTableModal,
   HomePrivateGamesShareTableModal,
+  GuestActivateLegacyUser,
 
 } from '../screens'
 
@@ -297,6 +298,7 @@ const GuestStackNavigator = observer((props) => {
       <GuestStack.Screen name="GuestVerifyMobile" component={GuestVerifyMobile} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestForgotPassword" component={GuestForgotPassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestActivateLegacyUser" component={GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
     </GuestStack.Navigator>
   )
 })

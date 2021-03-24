@@ -3,8 +3,9 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { FlowType, getMessage, getSignInParams, isEmail, MfaType } from '@utils'
 import { useSignInCred } from '../../services/firebase-oauth/react-hooks'
-import { USER_NOT_FOUND } from '../../services/firebase-oauth/oauth-errors/err-codes'
+import { PHONE_NOT_VERIFIED, USER_NOT_FOUND } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 export const useLoginCredentials = () => {
   const [isLoading, setIsloading] = useState<boolean>(false)
@@ -26,7 +27,7 @@ export const useLoginCredentials = () => {
         navigation.navigate('GuestOneTimePassword', {
           creds,
           apiStatus,
-          phoneNo: `+${apiStatus.userInfo.phno}`,
+          phoneNo: apiStatus.userInfo?.phno?.number,
           flowType: FlowType.SignInCredential,
           mfaType: MfaType.CustomMfa,
         })
@@ -35,7 +36,7 @@ export const useLoginCredentials = () => {
         navigation.navigate('GuestOneTimePassword', {
           creds,
           apiStatus,
-          phoneNo: apiStatus.userInfo.phno,
+          phoneNo: apiStatus.userInfo?.phno?.number,
           flowType: FlowType.SignInCredential,
           mfaType: MfaType.CustomMfa,
         })
@@ -46,8 +47,17 @@ export const useLoginCredentials = () => {
 
   useEffect(() => {
     if (apiError) {
-      addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      // console.log("Error in sign in credentials", JSON.stringify(apiError))
+      if ('errCode' in apiError && apiError.errCode === PHONE_NOT_VERIFIED.errCode) {
+        addSnackbar("Phone number is not verified, Please verify once.", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        const activateCreds: ActivateLegacy = {
+          'key_type': creds.key_type,
+          'userKey': creds.userKey,
+          'pass': creds.pass,
+        }
+        navigation.navigate('GuestActivateLegacyUser', { activateCreds })
+      } else {
+        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      }
     }
     setIsloading(false)
   }, [apiError])

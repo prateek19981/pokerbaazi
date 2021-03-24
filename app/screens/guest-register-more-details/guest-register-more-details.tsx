@@ -49,7 +49,8 @@ const maxLengthMobNumber = 10
 export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDetailsProps> = (props) => {
   const navigation = useNavigation()
   const { firebaseToken, provider, phoneNumber, email } = props.route?.params
-  const [mobile, setMobile] = useState(getPhoneNumberWithoutCountryCode(phoneNumber) || '')
+  const [mobile, setMobile] = useState('')
+  const [emailAddress, setEmail] = useState('')
   const [username, setUsername] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
@@ -68,16 +69,13 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
       error.username && setErrorMsgForUsername(error.username[0])
     } else {
       const signUpParams = await getSignUpParams()
-      // TODO: Need to remove name and password from payload, once server is updated
       setCreds({
         email,
         username,
         provider,
         'firebase_token': firebaseToken,
-        'phno': getPhoneNumberWithCountryCode(mobile),
-        'name': '',
-        'pass': '',
-        extras: { ...signUpParams },
+        'phno': { 'number': Number(mobile), 'country_code': countryCode },
+        'extras': { ...signUpParams },
       })
     }
   }
@@ -93,7 +91,7 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
         setIsloading(false)
         navigation.navigate('GuestOneTimePassword', {
           creds,
-          phoneNo: getPhoneNumberWithCountryCode(mobile),
+          phoneNo: mobile,
           flowType: FlowType.SignUpProvider,
           mfaType: MfaType.CustomMfa,
         })
@@ -101,7 +99,7 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
         setIsloading(false)
         navigation.navigate('GuestOneTimePassword', {
           creds,
-          phoneNo: getPhoneNumberWithCountryCode(mobile),
+          phoneNo: mobile,
           flowType: FlowType.SignUpProvider,
           mfaType: MfaType.FirebaseMfa,
         })
@@ -156,7 +154,8 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
                 descriptiveText="You’ll receive an OTP for verification"
                 isError={errorMsgForMobile}
                 errorText={errorMsgForMobile}
-                value={mobile}
+                value={phoneNumber || mobile}
+                editable={!phoneNumber}
                 onChangeText={handleMobileTextChange}
               />
             </View>
@@ -169,6 +168,18 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
                 isError={errorMsgForUsername}
                 errorText={errorMsgForUsername}
                 onChangeText={handleUsernameTextChanges}
+              />
+            </View>
+            <View style={styles.Input}>
+              <BetterInput
+                placeholder={'Email'}
+                keyboardType={'email-address'}
+                value={email || emailAddress}
+                returnKeyType={'next'}
+                descriptiveText="Enter your email address"
+                onChangeText={setEmail}
+                autoFocus={false}
+                editable={!email}
               />
             </View>
             <View style={styles.RegistrationButton}>

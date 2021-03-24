@@ -17,6 +17,7 @@ export * from './guest-splash/guest-splash'
 export * from './guest-verify-mobile/guest-verify-mobile'
 export * from './guest-welcome/guest-welcome'
 export * from './guest-forgot-password/guest-forgot-password'
+export * from './guest-activate-legacy-user/guest-activate-legacy-user'
 
 export * from './drawer-my-info/drawer-my-info'
 export * from './drawer-my-info-modal/drawer-my-info-modal'
