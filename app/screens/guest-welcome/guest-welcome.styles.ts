@@ -14,6 +14,17 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
   } as ViewStyle,
 
+  ScreenHeader: {
+    opacity: 0.9,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 1000,
+    backgroundColor: colors.palette.black
+  },
+
   BackgroundImageContainer: {
     width: '100%',
     height: '100%',

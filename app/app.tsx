@@ -104,7 +104,7 @@ const App: React.FunctionComponent = observer(() => {
   }
 
   const appStateListener = useCallback(async (nextAppState: AppStateStatus) => {
-
+    // console.log('APP-STATE-LISTENER')
     if (!rootStore) return
 
     const appState = appStateRef.current
