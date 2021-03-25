@@ -176,57 +176,57 @@ android {
         }
     }
     buildTypes {
-        debug {
-            debuggable true
-            signingConfig signingConfigs.debug
-            applicationIdSuffix "pokerbaaziqa"
-            resValue "string", "app_name", "PokerBaazi"
-            buildConfigField 'String', 'BUILD_TYPE', '"debug"'
-            resValue "string", "CodePushDeploymentKey", '""'
-            resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
-            resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
-            resValue "string", "facebook_app_id", '"378086333414385"'
-            resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
-        }
-        staging {
-            initWith release
-            matchingFallbacks = ['release']
-            ndk {
-              abiFilters 'armeabi-v7a', 'arm64-v8a'
-            }
-            debuggable false
-            signingConfig signingConfigs.release
-            minifyEnabled enableProguardInReleaseBuilds
-            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-            applicationIdSuffix "pokerbaaziqa"
-            resValue "string", "app_name", "PokerBaazi"
-            buildConfigField 'String', 'BUILD_TYPE', '"staging"'
-            resValue "string", "CodePushDeploymentKey", '"us3a0nRUbDG1dhX28jdY_sNZqaz5XJbNaKE6t"'
-            resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
-            resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
-            resValue "string", "facebook_app_id", '"378086333414385"'
-            resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
-        }
-        release {
-            ndk {
-              abiFilters 'armeabi-v7a', 'arm64-v8a'
-            }
-            debuggable false
-            signingConfig signingConfigs.release
-            minifyEnabled enableProguardInReleaseBuilds
-            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-            applicationIdSuffix "pokerbaazi"
-            resValue "string", "app_name", "PokerBaazi"
-            buildConfigField 'String', 'BUILD_TYPE', '"release"'
-            resValue "string", "CodePushDeploymentKey", '"sqiCqIqiGyc2dFg2nh-wNQzRAApYXLQIPucrm"'
-            resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
-            resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
-            resValue "string", "facebook_app_id", '"500668337563975"'
-            resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
-        }
+      debug {
+        signingConfig signingConfigs.debug
+        buildConfigField 'String', 'BUILD_TYPE', '"debug"'
+        resValue "string", "app_name", "PokerBaazi"
+        resValue "string", "CodePushDeploymentKey", '""'
+        resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
+        resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
+        resValue "string", "facebook_app_id", '"378086333414385"'
+        resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
+
+      }
+      staging {
+          initWith release
+          matchingFallbacks = ['release']
+          ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+          }
+          debuggable false
+          signingConfig signingConfigs.release
+          buildConfigField 'String', 'BUILD_TYPE', '"staging"'
+          resValue "string", "app_name", "PokerBaazi"
+          resValue "string", "CodePushDeploymentKey", '"us3a0nRUbDG1dhX28jdY_sNZqaz5XJbNaKE6t"'
+          resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
+          resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
+          resValue "string", "facebook_app_id", '"378086333414385"'
+          resValue "string", "web_client_id", '"88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com"'
+      }
+      release {
+          ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+          }
+          signingConfig signingConfigs.release
+          minifyEnabled enableProguardInReleaseBuilds
+          proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+          buildConfigField 'String', 'BUILD_TYPE', '"release"'
+          resValue "string", "app_name", "PokerBaazi"
+          resValue "string", "CodePushDeploymentKey", '"sqiCqIqiGyc2dFg2nh-wNQzRAApYXLQIPucrm"'
+          resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
+          resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
+          resValue "string", "facebook_app_id", '"500668337563975"'
+          resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
+      }
     }
     flavorDimensions "version"
     productFlavors {
+      Qa {
+        applicationIdSuffix "pokerbaaziqa"
+      }
+      Prod {
+        applicationIdSuffix "pokerbaazi"
+      }
     }
 
     // applicationVariants are e.g. debug, release
