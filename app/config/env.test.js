@@ -74,8 +74,8 @@ module.exports = {
   AUTH_API_TIMEOUT: 15000,
 
   // Account api end point
-  TRANSACTION_API: 'https://nextgenapiqa.alphabetabox.com/v2.0.0',
-  ACCOUNT_API: 'https://nextgenapiqa.alphabetabox.com/v2.0.0',
+  TRANSACTION_API: 'https://nxtgenapiqa.alphabetabox.com/txn',
+  ACCOUNT_API: 'https://nxtgenapiqa.alphabetabox.com/msc',
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
 
   // App update
