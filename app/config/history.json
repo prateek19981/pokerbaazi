@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-03-25T08:34:53.649Z",
+    "version": "2.0.209+staging.soft.force",
+    "changes": [
+      "API urls updated"
+    ]
+  },
+  {
     "time": "2021-03-25T04:07:49.105Z",
     "version": "2.0.208+staging.hard.force",
     "changes": [
