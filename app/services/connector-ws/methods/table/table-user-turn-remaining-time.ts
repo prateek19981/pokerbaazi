@@ -153,7 +153,7 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
         this.fireAnimationEvent('table-player-tab-indicator-show', hideState)
       } else {
         this.fireAnimationEvent('table-player-action-hide', hideState)
-        this.fireAnimationEvent('table-player-tab-indicator-hide', hideState)
+        this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
       }
     }
 

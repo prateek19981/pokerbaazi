@@ -10,13 +10,8 @@ import { CustomImage, GenericErrorLottie, IconAvatar, SwipeModal } from '@compon
 import { colors, Icon } from '@theme'
 import { Device, images } from '@utils'
 import { Entypo } from '@expo/vector-icons'
-
-import {
-  PokerTableChatHistoryItemModel,
-  PokerTableMiniTourneyModel,
-} from '../poker-table-main/poker-table-main-state.props'
-// import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
 import { translate } from '../../i18n'
+import { PokerTableChatHistoryItemModel, PokerTableMiniTourneyModel } from '../poker-table-main/poker-table-main-state.props'
 
 const checkboxIcon = images['image_checkbox']
 const paperPlane = images['image_paper_plane']
@@ -101,7 +96,6 @@ const PokerModalChatComponent = memo(
       const value = !store.PokerTables.pokerTableSettings.chatSettings[key]
       store.PokerTables.setChatSettings(key)
       checkBoxRef[index].setNativeProps({ style: value ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
-      // closeOptionSheet()
     }
 
     const openOptionSheet = () => {
@@ -180,8 +174,6 @@ const PokerModalChatComponent = memo(
       )
     }
 
-    useImperativeHandle(ref, () => ({ show, hide }))
-
     const onChangeText = (text: string) => {
       inputText.current = text
     }
@@ -239,17 +231,21 @@ const PokerModalChatComponent = memo(
     }
 
     const onModalHide = useRef(() => {
-      store.PokerTables.setShowChatSidebar(false)
+      gameModalRef.current.hide()
       closeActionSheet()
       closeOptionSheet()
       onHide()
     }).current
 
+    useImperativeHandle(ref, () => ({ show, hide }))
+
+    // console.log('PokerModalChat Render')
+
     return (
       <SwipeModal
         tag={'PokerModalChat'}
         ref={gameModalRef}
-        onBackdropPress={() => { store.PokerTables.setShowChatSidebar(false) }}
+        onBackdropPress={() => { gameModalRef.current.hide() }}
         onModalHide={onModalHide}
         animationOffset={-200}
         slideDirection={'right'}
@@ -357,10 +353,9 @@ const PokerModalChatComponent = memo(
   }),
 )
 
-export const PokerModalChat: Component = observer(() => {
+export const PokerModalChat = forwardRef((_, ref) => {
   const store = useStores()
   const chatModalRef = useRef(null)
-  const isVisible = store.PokerTables.showChatDrawer.isVisible
   const [data, setData] = useState<{ loaded: boolean, chatMessages: PokerTableChatHistoryItemModel[]}>({ loaded: false, chatMessages: [] })
 
   const onSendPress = useRef(async (msg) => {
@@ -370,30 +365,25 @@ export const PokerModalChat: Component = observer(() => {
     }
   }).current
 
-  const getData = useRef(() => {
-    setData({ loaded: true, chatMessages: store.PokerTables.activeTable.chatMessages || [] })
+  const addMessage = useRef(gameState => {
+    setData({ loaded: true, chatMessages: gameState?.state?.chatMessages || [] })
   }).current
+
+  const show = (gameState) => {
+    chatModalRef.current.show()
+    addMessage(gameState)
+  }
 
   const onHide = () => {
     Keyboard.dismiss()
     setData({ loaded: false, chatMessages: [] })
   }
 
-  // Cannot prevent modal re render on swiping of table
-  useEffect(() => {
-    data.loaded && setData({ loaded: data.loaded, chatMessages: store.PokerTables.activeTable?.chatMessages || [] })
-  }, [store.PokerTables.activeTable?.chatMessages])
-
-  useEffect(() => {
-    if (chatModalRef.current) {
-      if (isVisible) {
-        chatModalRef.current.show()
-        getData()
-      } else {
-        chatModalRef.current.hide()
-      }
-    }
-  }, [isVisible])
+  useImperativeHandle(ref, () => ({
+    show,
+    hide: chatModalRef.current.hide,
+    addMessage
+  }))
 
   // console.log('PokerModalChat Wrapper Render')
 

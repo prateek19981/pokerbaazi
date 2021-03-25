@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { MutableRefObject, useCallback } from 'react'
 import { useStores } from '@models'
 import { CustomImage } from '@components'
 import { TouchableOpacity } from 'react-native'
@@ -6,18 +6,28 @@ import { images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { styles } from './table-top-up.styles'
 import * as Haptics from 'expo-haptics'
+import { useGameState } from '../../../poker-table-main/poker-table-main-state'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
-const notTourneyIds = [1, 9]
+interface TableTopUpProps {
+  topUpRef: MutableRefObject<{ show: (arg) => void }>
+  table: PokerTableView
+  gameState
+}
 
-export const TableTopUp: React.FunctionComponent = observer(() => {
+export const TableTopUp: React.FunctionComponent<TableTopUpProps> = observer((props) => {
   const store = useStores()
+
+  const { topUpRef, table, gameState } = props
 
   const handleOpenTopUp = useCallback(() => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
-    store.PokerTables.setShowTopup(true)
+
+    const gameState = useGameState(table?.roomId)
+    topUpRef.current.show(gameState)
   }, [])
 
-  const showTopUpButton = notTourneyIds.includes(store.PokerTables?.activeTable?.lobbyId) && store.PokerTables?.activeTable?.userSeated
+  const showTopUpButton = !gameState.state.isTourney && table?.userSeated
 
   return (
     <>

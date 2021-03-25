@@ -93,6 +93,7 @@ export * from './poker-modal-player-advance-action/poker-modal-player-advance-ac
 export * from './poker-modal-player-raise-action/poker-modal-player-raise-action'
 export * from './poker-modal-player-post-blinds/poker-modal-player-post-blinds'
 export * from './poker-modal-bounty/poker-modal-bounty'
+export * from './poker-modal-mini-tourney/poker-modal-mini-tourney'
 export * from './poker-set-tables/poker-set-tables'
 export * from './poker-table-main/poker-table-main'
 export * from './poker-table-view/poker-table-view'

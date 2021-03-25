@@ -339,67 +339,7 @@ const pokerTableMainInstances = self => ({
 
 const pokerTableModalProps = {
   pokerTableSettings: types.optional(PokerTableSettingsModel, {}),
-  showThemeSettings: types.optional(PokerModalsModel, {}),
-  showTableSettings: types.optional(PokerModalsModel, {}),
-  showTopup: types.optional(PokerModalsModel, {}),
-  showOpponentModal: types.optional(PokerModalsModel, {}),
-  showGameStats: types.optional(PokerModalsModel, {}),
-  showBuyIn: types.optional(PokerModalsModel, {}),
-  showPokerMenu: types.optional(PokerModalsModel, {}),
-  showChatDrawer: types.optional(PokerModalsModel, {}),
-  showHandHistory: types.optional(PokerModalsModel, {}),
-  showMiniTourneyLobby: types.optional(PokerModalsModel, {}),
-  showReBuy: types.optional(PokerModalsModel, {}),
 }
-
-const pokerTableModalActions = self => ({
-
-  hideAllModal: () => {
-    self.showPokerMenu.isVisible && self.setShowPokerMenu(false)
-    self.showTableSettings.isVisible && self.setShowTableSettings(false)
-    self.showThemeSettings.isVisible && self.setShowThemeSettings(false)
-    self.showOpponentModal.isVisible && self.setShowOpponentModal({ isVisible: false })
-    self.showGameStats.isVisible && self.setShowGameStats(false)
-    self.showMiniTourneyLobby.isVisible && self.setShowMiniTourneyLobby(false)
-    self.showHandHistory.isVisible && self.setShowHandHistory(false)
-    self.showChatDrawer.isVisible && self.setShowChatSidebar(false)
-    self.showBuyIn.isVisible && self.setShowBuyIn({ isVisible: false })
-  },
-
-  setShowOpponentModal: (value) => {
-    self.showOpponentModal.isVisible = value.isVisible
-    if (value.isVisible) self.showOpponentModal.seatId = value.seatId
-  },
-
-  setShowBuyIn: (value) => {
-    self.showBuyIn.isVisible = value.isVisible
-    self.showBuyIn.autoOpen = !!value.autoOpen
-    if (value.isVisible) { self.showBuyIn.seatId = value.seatId }
-  },
-
-  setShowGameStats: (value) => { self.showGameStats.isVisible = !!value },
-
-  setShowHandHistory: (value) => { self.showHandHistory.isVisible = !!value },
-
-  setShowThemeSettings: (value) => { self.showThemeSettings.isVisible = !!value },
-
-  setShowTableSettings: (value) => { self.showTableSettings.isVisible = !!value },
-
-  setShowPokerMenu: (value) => { self.showPokerMenu.isVisible = !!value },
-
-  setShowChatSidebar: (value) => { self.showChatDrawer.isVisible = !!value },
-
-  setShowMiniTourneyLobby: (value) => { self.showMiniTourneyLobby.isVisible = !!value },
-
-  setShowTopup: (value) => {
-    self.showTopup.isVisible = !!value
-    if (self.activeTable) {
-      self.activeTable.isTopUpAllowed = false
-      self.activeTable.topUpAvailabilityMessage = ''
-    }
-  },
-
-})
 
 const pokerTableSettingsActions = self => ({
 
@@ -468,7 +408,6 @@ export const PokerTableMainModel = types
   .views(pokerTableMainViews)
   .actions(pokerTableMainActions)
   .props(pokerTableModalProps)
-  .actions(pokerTableModalActions)
   .actions(pokerTableSettingsActions)
 
 export interface PokerTableMain extends Instance<typeof PokerTableMainModel> {}

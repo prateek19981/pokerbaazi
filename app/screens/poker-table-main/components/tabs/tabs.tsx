@@ -1,4 +1,13 @@
-import React, { memo, forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
+import React, {
+  memo,
+  forwardRef,
+  Ref,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  MutableRefObject,
+} from 'react'
 import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import FastImage from 'react-native-fast-image'
@@ -16,6 +25,18 @@ import loader from './assets/table-tab-loader.json'
 const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
+interface TabsInfoRef {
+  active: boolean
+  visiblity: Animated.Value
+  highlightOpacity: Animated.Value
+  turnIndicatorOpacity: Animated.Value
+  cardsOpacity: Animated.Value
+  gameId: number
+  tabTimerRef
+  tabTitleRef
+  tabCardsRef
+}
+
 export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, ref) => {
   const {
     onTabPress,
@@ -30,59 +51,43 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   const store = useStores()
 
   const activeTabsCount = useRef(0)
-  const positionAnimationEnabled = useRef(new Animated.Value<number>(1)).current
+  const positionAnimationEnabled = useRef(new Animated.Value(1)).current
   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme?.frontCardType
   const tabCards = new Array(5).fill('')
-  const tabsInfo = useRef(new Array(maximumTabs).fill(0).map((_, i) => ({
+  const tabsInfo = useRef<TabsInfoRef[]>(new Array(maximumTabs).fill(0).map((_, i) => ({
     active: false,
-    visiblity: new Animated.Value<number>(openTables.length > i ? 1 : 0),
-    highlightOpacity: new Animated.Value<number>(0),
-    turnIndicatorOpacity: new Animated.Value<number>(0),
-    cardsOpacity: new Animated.Value<number>(0),
+    visiblity: new Animated.Value(openTables.length > i ? 1 : 0),
+    highlightOpacity: new Animated.Value(0),
+    turnIndicatorOpacity: new Animated.Value(0),
+    cardsOpacity: new Animated.Value(0),
     tabCardsRef: [],
     tabTitleRef: null,
+    tabTimerRef: null,
     gameId: 0
   }))).current
 
   const joinSimilarInfo = useRef({
-    visiblity: new Animated.Value<number>(1),
-    highlightOpacity: new Animated.Value<number>(0),
-    translation: new Animated.Value<number>(0),
+    visiblity: new Animated.Value(1),
+    highlightOpacity: new Animated.Value(0),
+    translation: new Animated.Value(0),
   }).current
 
   const loaderRef = useRef(null)
-  const loaderOpacity = useRef(new Animated.Value<number>(0)).current
+  const loaderOpacity = useRef(new Animated.Value(0)).current
 
-  const showHighlight = useRef((index: number, duration = animationDuration) => {
+  const toggleHighlight = useRef((index: number, toValue: number, duration = animationDuration) => {
     if (index < maximumTabs && tabsInfo[index].active) {
       if (duration) {
         Animated.timing(
           tabsInfo[index].highlightOpacity,
           {
-            toValue: 1,
+            toValue,
             duration,
             easing: Easing.linear,
             useNativeDriver: true
           }).start()
       } else {
-        tabsInfo[index].highlightOpacity.setValue(1)
-      }
-    }
-  }).current
-
-  const hideHighlight = useRef((index: number, duration = animationDuration) => {
-    if (index < maximumTabs && tabsInfo[index].active) {
-      if (duration) {
-        Animated.timing(
-          tabsInfo[index].highlightOpacity,
-          {
-            toValue: 0,
-            duration,
-            easing: Easing.linear,
-            useNativeDriver: true
-          }).start()
-      } else {
-        tabsInfo[index].highlightOpacity.setValue(0)
+        tabsInfo[index].highlightOpacity.setValue(toValue)
       }
     }
   }).current
@@ -109,7 +114,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const insertButton = useRef((duration = animationDuration) => {
     if (activeTabsCount.current < maximumTabs) {
-      showHighlight(activeTabsCount.current)
+      toggleHighlight(activeTabsCount.current, 1)
       if (duration) {
         positionAnimationEnabled.setValue(0)
         Animated.timing(
@@ -151,129 +156,68 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     }
   }).current
 
-  const showJoinSimilarButton = useRef((duration = animationDuration) => {
+  const toggleJoinSimilarButton = useRef((toValue: number, duration = animationDuration) => {
     if (duration) {
       Animated.timing(
         joinSimilarInfo.visiblity,
         {
-          toValue: 1,
+          toValue,
           duration,
           easing: Easing.linear,
           useNativeDriver: true
         }).start()
     } else {
-      joinSimilarInfo.visiblity.setValue(1)
+      joinSimilarInfo.visiblity.setValue(toValue)
     }
   }).current
 
-  const hideJoinSimilarButton = useRef((duration = animationDuration) => {
-    if (duration) {
-      Animated.timing(
-        joinSimilarInfo.visiblity,
-        {
-          toValue: 0,
-          duration,
-          easing: Easing.linear,
-          useNativeDriver: true
-        }).start()
-    } else {
-      joinSimilarInfo.visiblity.setValue(0)
-    }
-  }).current
-
-  const showJoinSimilarLoader = useRef((duration = animationDuration) => {
+  const toggleJoinSimilarLoader = useRef((toValue: number, duration = animationDuration) => {
     loaderRef.current.play()
     if (duration) {
       Animated.timing(
         loaderOpacity,
         {
-          toValue: 1,
-          duration,
-          easing: Easing.linear,
-          useNativeDriver: true
-        }).start()
-    } else {
-      loaderOpacity.setValue(1)
-    }
-  }).current
-
-  const hideJoinSimilarLoader = useRef((duration = animationDuration) => {
-    if (duration) {
-      Animated.timing(
-        loaderOpacity,
-        {
-          toValue: 0,
+          toValue,
           duration,
           easing: Easing.linear,
           useNativeDriver: true
         }).start(() => {
-        loaderRef.current.reset()
+        !toValue && loaderRef.current.reset()
       })
     } else {
-      loaderOpacity.setValue(0)
-      loaderRef.current.reset()
+      loaderOpacity.setValue(toValue)
+      !toValue && loaderRef.current.reset()
     }
   }).current
 
-  const showJoinSimilarHighlight = useRef((duration = animationDuration) => {
+  const toggleJoinSimilarHighlight = useRef((toValue: number, duration = animationDuration) => {
     if (duration) {
       Animated.timing(
         joinSimilarInfo.highlightOpacity,
         {
-          toValue: 1,
+          toValue,
           duration,
           easing: Easing.linear,
           useNativeDriver: true
         }).start()
     } else {
-      joinSimilarInfo.highlightOpacity.setValue(1)
+      joinSimilarInfo.highlightOpacity.setValue(toValue)
     }
-    showJoinSimilarLoader()
+    toggleJoinSimilarLoader(toValue)
   }).current
 
-  const hideJoinSimilarHighlight = useRef((duration = animationDuration) => {
-    if (duration) {
-      Animated.timing(
-        joinSimilarInfo.highlightOpacity,
-        {
-          toValue: 0,
-          duration,
-          easing: Easing.linear,
-          useNativeDriver: true
-        }).start()
-    } else {
-      joinSimilarInfo.highlightOpacity.setValue(0)
-    }
-    hideJoinSimilarLoader()
-  }).current
-
-  const showTurnIndicator = useRef((index: number, duration = animationDuration) => {
+  const toggleTurnTimer = useRef((index: number, toValue: number, time, duration = animationDuration) => {
     if (duration) {
       Animated.timing(
         tabsInfo[index].turnIndicatorOpacity,
         {
-          toValue: 1,
+          toValue,
           duration,
           easing: Easing.linear,
           useNativeDriver: true
         }).start()
     } else {
-      tabsInfo[index].turnIndicatorOpacity.setValue(1)
-    }
-  }).current
-
-  const hideTurnIndicator = useRef((index: number, duration = animationDuration) => {
-    if (duration) {
-      Animated.timing(
-        tabsInfo[index].turnIndicatorOpacity,
-        {
-          toValue: 0,
-          duration,
-          easing: Easing.linear,
-          useNativeDriver: true
-        }).start()
-    } else {
-      tabsInfo[index].turnIndicatorOpacity.setValue(0)
+      tabsInfo[index].turnIndicatorOpacity.setValue(toValue)
     }
   }).current
 
@@ -312,23 +256,23 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     }
   }).current
 
+  const setTabTimer = useRef((tableIndex: number, time: number) => {
+    tabsInfo[tableIndex].tabTimerRef.setNativeProps({ text: `${time}` })
+  }).current
+
   useImperativeHandle(ref, () => ({
     insertButton,
     removeButton,
-    showHighlight,
-    hideHighlight,
+    toggleHighlight,
     setHighlight,
-    showJoinSimilarButton,
-    hideJoinSimilarButton,
-    showJoinSimilarHighlight,
-    hideJoinSimilarHighlight,
-    showJoinSimilarLoader,
-    hideJoinSimilarLoader,
-    showTurnIndicator,
-    hideTurnIndicator,
+    toggleJoinSimilarButton,
+    toggleJoinSimilarHighlight,
+    toggleJoinSimilarLoader,
+    toggleTurnTimer,
     showCards,
     hideCards,
     setGameId,
+    setTabTimer
   }))
 
   return (
@@ -382,14 +326,20 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 focusable={false}
                 underlineColorAndroid={null}
               />
-              <TouchableOpacity onPress={() => onTabPress && onTabPress(index)} style={styles.Touchable}/>
+              <TouchableOpacity onPress={() => { onTabPress && onTabPress(index) }} style={styles.Touchable}/>
             </View>
 
             <Animated.View style={[
               styles.UserTurnNotification,
               { opacity: tabInfo.turnIndicatorOpacity, transform: [{ scale: tabInfo.turnIndicatorOpacity }] }
             ]}>
-              <Text style={styles.Exclamation}>!</Text>
+              <TextInput
+                ref={ref => { tabInfo.tabTimerRef = ref }}
+                style={styles.Exclamation}
+                focusable={false}
+                underlineColorAndroid={null}
+                editable={false}
+              />
             </Animated.View>
 
           </Animated.View>
@@ -410,7 +360,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
         <TouchableOpacity
           activeOpacity={1}
           style={styles.Button}
-          onPress={() => onJoinSimilarPress && onJoinSimilarPress()}>
+          onPress={() => { onJoinSimilarPress && onJoinSimilarPress() }}>
           <CustomImage
             style={styles.PokerTableTabsButtonImage}
             source={images['image_table_switch_normal']}

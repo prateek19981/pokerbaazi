@@ -8,17 +8,6 @@ import { PokerTableMainProps } from './poker-table-main.props'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 
-import { PokerModalMenu } from '../poker-modal-menu/poker-modal-menu'
-import { PokerModalSettings } from '../poker-modal-settings/poker-modal-settings'
-import { PokerModalTheme } from '../poker-modal-theme/poker-modal-theme'
-import { PokerModalStats } from '../poker-modal-stats/poker-modal-stats'
-import { PokerModalChat } from '../poker-modal-chat/poker-modal-chat'
-import { PokerModalBuyIn } from '../poker-modal-buy-in/poker-modal-buy-in'
-import { PokerModalTopup } from '../poker-modal-topup/poker-modal-topup'
-import { PokerModalHandHistory } from '../poker-modal-hand-history/poker-modal-hand-history'
-import { PokerModalPlayerDetails } from '../poker-modal-player-details/poker-modal-player-details'
-import { PokerModalMiniTourney } from '../poker-modal-mini-tourney/poker-modal-mini-tourney'
-
 import { StatusBar, ScreenBlocker, CustomImageBackground } from '@components'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { TableTabs } from './components/table-tabs/table-tabs'
@@ -30,6 +19,7 @@ import * as Haptics from 'expo-haptics'
 import { config } from '@config'
 import { GameListType } from '../../models/constants'
 import { TableStub } from './components/table-stub/table-stub'
+import { useGameSharedComponents } from './import/use-game-shared-components'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 const Tab = createMaterialTopTabNavigator()
@@ -49,7 +39,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const store = useStores()
   const navigation = useNavigation()
   const blockerRef = useRef(null)
-
+  const sharedComponents = useGameSharedComponents()
   const [canRenderModals, setCanRenderModals] = useState(false)
 
   // This monitors game table tab switching, tracks in-between-tables state
@@ -65,16 +55,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleOpenMenu = useCallback(() => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).then()
-    store.PokerTables.setShowPokerMenu(true)
+    const table = store.PokerTables.activeTable
+    const gameState = table?.roomId ? useGameState(table.roomId) : { }
+    sharedComponents.componentsRef.menu.current.show(gameState)
   }, [])
 
   const handleOpenStat = useCallback(() => {
     const gameState = useGameState(store.PokerTables.activeTable?.roomId)
-
     if (gameState.state.isTourney) {
-      store.PokerTables.setShowMiniTourneyLobby({ isVisible: true })
+      sharedComponents.componentsRef.miniTourney.current.show(gameState)
     } else {
-      store.PokerTables.setShowGameStats({ isVisible: true })
+      sharedComponents.componentsRef.stats.current.show(gameState)
     }
   }, [store.PokerTables.activeTable])
 
@@ -220,23 +211,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable])
   )
 
-  const modals = useMemo(() => {
-    return !canRenderModals ? null : (
-      <>
-        {config.ENABLED_MODALS.pokerModalMenu && <PokerModalMenu />}
-        {config.ENABLED_MODALS.pokerModalSettings && <PokerModalSettings />}
-        {config.ENABLED_MODALS.pokerModalTheme && <PokerModalTheme />}
-        {config.ENABLED_MODALS.pokerModalPlayerDetails && <PokerModalPlayerDetails />}
-        {config.ENABLED_MODALS.pokerModalGameTableStats && <PokerModalStats />}
-        {config.ENABLED_MODALS.pokerModalMiniTourney && <PokerModalMiniTourney />}
-        {config.ENABLED_MODALS.pokerModalHandHistory && <PokerModalHandHistory />}
-        {config.ENABLED_MODALS.pokerModalCha && <PokerModalChat />}
-        {config.ENABLED_MODALS.pokerModalBuyIn && <PokerModalBuyIn />}
-        {config.ENABLED_MODALS.pokerModalTopup && <PokerModalTopup />}
-      </>
-    )
-  }, [canRenderModals])
-
   const tables = useMemo(() => {
     return (!store.PokerTables.openTables.length) ? (
       <TableStub/>
@@ -246,16 +220,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         screenOptions={{ lazy: false, tabBarBounces: false }}
         sceneContainerStyle={styles.TabSceneContainerStyle}
         tabBar={props => (
-          <TableTabs {...props}
-            handleOpenTable={handleOpenTable}
-            handleJoinSimilarTable={handleJoinTable}
-            onActiveScreenChange={onActiveScreenChange}
-          />
+          sharedComponents.tableTabs({
+            ...props,
+            handleOpenTable: handleOpenTable,
+            handleJoinSimilarTable: handleJoinTable,
+            onActiveScreenChange: onActiveScreenChange
+          })
         )}
       >
         {store.PokerTables.openTables.map((table, tableIndex) => (
           <Tab.Screen key={table.roomId} name={table.id}>
-            {() => <PokerTableView tableIndex={tableIndex}/>}
+            {() => <PokerTableView tableIndex={tableIndex} sharedComponents={sharedComponents.componentsRef} />}
           </Tab.Screen>
         )
         )}
@@ -276,11 +251,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
       </TouchableOpacity>
 
-      {modals}
+      { canRenderModals && sharedComponents.modals }
 
       {tables}
 
-      <ScreenBlocker ref={blockerRef} onOpen={store.PokerTables.hideAllModal}/>
+      <ScreenBlocker ref={blockerRef} onOpen={sharedComponents.hideAllModals}/>
 
       { console.log(Date.now(), 'Rendering PokerTableMain') }
 

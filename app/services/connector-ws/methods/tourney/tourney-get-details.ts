@@ -41,55 +41,52 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
 
   const mainTourneyDetails: any = source.details
 
-  const isBounty = this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament))
-  const isProgressiveBounty = this.parseInt(mainTourneyDetails.bountyTournament) === 2
+  if (mainTourneyDetails) {
 
-  data.description = this.parseString(mainTourneyDetails.tournmentDesc)
-  data.prizeAmount = this.parseFloat(mainTourneyDetails.tournmentPrize)
-  data.reEntries = this.parseInt(mainTourneyDetails.tournmentRebuyInCount)
-  data.status = this.parseInt(mainTourneyDetails.tournmentStatus)
-  data.startingStake = this.parseInt(mainTourneyDetails.startingStake)
-  data.averageStake = this.parseInt(mainTourneyDetails.averageStake)
-  data.breakIn = this.parseInt(mainTourneyDetails.nextBreak)
-  data.currentLevel = this.parseString(mainTourneyDetails.currentLevel)
-  data.lateRegEndTime = this.parseString(mainTourneyDetails.lateRegEndTime)
-  data.regButtonType = this.parseInt(mainTourneyDetails.tournmentRegButtonType)
-  data.regStartTime = this.parseString(mainTourneyDetails.regStartTime)
-  data.tourneyStartTime = this.parseString(mainTourneyDetails.tournmentStartTime)
-  data.tournmentEndTime = this.parseString(mainTourneyDetails.tournmentEndTime)
-  data.lateRegEndLevel = this.parseInt(mainTourneyDetails.lateRegEndLevel)
-  data.smallestStake = this.parseInt(mainTourneyDetails.smallestStake)
-  data.largestStake = this.parseInt(mainTourneyDetails.largestStake)
-  data.nextLevel = this.parseInt(mainTourneyDetails.nextLevel)
-  data.entrants = this.parseInt(mainTourneyDetails.tournmentRegPlayerCount)
-  data.tourneyName = this.parseString(mainTourneyDetails.tournmentName)
-  data.isBounty = isBounty
-  data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
+    const isBounty = this.parseBool(this.parseInt(mainTourneyDetails.bountyTournament))
+    const isProgressiveBounty = this.parseInt(mainTourneyDetails.bountyTournament) === 2
+
+    data.description = this.parseString(mainTourneyDetails.tournmentDesc)
+    data.prizeAmount = this.parseFloat(mainTourneyDetails.tournmentPrize)
+    data.reEntries = this.parseInt(mainTourneyDetails.tournmentRebuyInCount)
+    data.status = this.parseInt(mainTourneyDetails.tournmentStatus)
+    data.startingStake = this.parseInt(mainTourneyDetails.startingStake)
+    data.averageStake = this.parseInt(mainTourneyDetails.averageStake)
+    data.breakIn = this.parseInt(mainTourneyDetails.nextBreak)
+    data.currentLevel = this.parseString(mainTourneyDetails.currentLevel)
+    data.lateRegEndTime = this.parseString(mainTourneyDetails.lateRegEndTime)
+    data.regButtonType = this.parseInt(mainTourneyDetails.tournmentRegButtonType)
+    data.regStartTime = this.parseString(mainTourneyDetails.regStartTime)
+    data.tourneyStartTime = this.parseString(mainTourneyDetails.tournmentStartTime)
+    data.tournmentEndTime = this.parseString(mainTourneyDetails.tournmentEndTime)
+    data.lateRegEndLevel = this.parseInt(mainTourneyDetails.lateRegEndLevel)
+    data.smallestStake = this.parseInt(mainTourneyDetails.smallestStake)
+    data.largestStake = this.parseInt(mainTourneyDetails.largestStake)
+    data.nextLevel = this.parseInt(mainTourneyDetails.nextLevel)
+    data.entrants = this.parseInt(mainTourneyDetails.tournmentRegPlayerCount)
+    data.tourneyName = this.parseString(mainTourneyDetails.tournmentName)
+    data.isBounty = isBounty
+    data.addOnCount = this.parseInt(mainTourneyDetails.tournmentAddOnCount)
+    data.tournmentCoinType = this.parseInt(mainTourneyDetails.tournmentCoinType)
+
+    data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
+    data.buyInDetails = getBuyInBreakUp.call(
+      this,
+      this.parseInt(mainTourneyDetails.tournmentBuyIn),
+      this.parseInt(mainTourneyDetails.tournmentEntryFee),
+      this.parseInt(mainTourneyDetails.tournmentBountyAmount),
+      this.parseInt(mainTourneyDetails.tournmentBountyEntryFee),
+      this.parseFloat(mainTourneyDetails.tournamentProgressivePercentage),
+      isBounty,
+      isProgressiveBounty
+    )
+
+    mainTourneyDetails.nextLevelIn && (data.nextLevelIn = this.parseInt(mainTourneyDetails.nextLevelIn))
+  }
+
   data.lateRegAvailable = this.parseBool(source.lateRegAvailable)
   data.isUserRegistered = this.parseInt(source.registerType) === 2
   data.ticketAvailable = this.parseBool(source.ticketAvailable)
-  data.tournmentCoinType = this.parseInt(mainTourneyDetails.tournmentCoinType)
-
-  data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
-  data.buyInDetails = getBuyInBreakUp.call(
-    this,
-    this.parseInt(source.details.tournmentBuyIn),
-    this.parseInt(source.details.tournmentEntryFee),
-    this.parseInt(source.details.tournmentBountyAmount),
-    this.parseInt(source.details.tournmentBountyEntryFee),
-    this.parseFloat(source.details.tournamentProgressivePercentage),
-    isBounty,
-    isProgressiveBounty
-  )
-  // data.buyInDetails = {
-  //   buyIn: this.parseInt(mainTourneyDetails.tournmentBuyIn),
-  //   entryFee: this.parseInt(mainTourneyDetails.tournmentEntryFee),
-  //   bountyAmount: isBounty ? this.parseInt(mainTourneyDetails.tournmentBountyAmount) : null,
-  //   bountyFee: isBounty ? this.parseInt(mainTourneyDetails.tournmentBountyEntryFee) : null,
-  //   bountyPercent: isProgressiveBounty ? this.parseInt(mainTourneyDetails.tournamentProgressivePercentage) : null
-  // }
-
-  mainTourneyDetails.nextLevelIn && (data.nextLevelIn = this.parseInt(mainTourneyDetails.nextLevelIn))
 
   source.tournamentTablesList &&
     (data.tableList = source.tournamentTablesList.map(table => ({

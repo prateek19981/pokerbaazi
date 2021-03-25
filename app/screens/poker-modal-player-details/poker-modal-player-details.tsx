@@ -1,4 +1,13 @@
-import React, { FunctionComponent as Component, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, {
+  forwardRef,
+  FunctionComponent as Component,
+  memo,
+  useCallback,
+  useEffect, useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import * as Progress from 'react-native-progress'
 import { CardView, IconAvatar, LottieView, SwipeModal } from '@components'
@@ -67,18 +76,12 @@ const modalContentKeys = {
   }
 }
 
-export const PokerModalPlayerDetails: Component = observer(() => {
+export const PokerModalPlayerDetails = forwardRef((_, ref) => {
   const store = useStores()
   const { getMyCareerStats, isStatsLoading, cashPercentage, tournamentPercentage, noStatisticFound } = store.MyCareerStore
-  const table = store.PokerTables.activeTable
 
-  const gameState = useGameState(table?.roomId)
-
-  const { seatId, isVisible } = store.PokerTables.showOpponentModal
-  const { userSeatId, userSeats } = gameState.state || { userSeatId: -1, userSeats: [] }
-  const userInfo = userSeats.find(user => user.seatId === seatId)
-  const { level, avatarId, username, userId, location, device } = userInfo || { }
-  const isOpponent = seatId !== userSeatId
+  const currentUserSeatId = useRef(null)
+  const currGameState = useRef(null)
 
   const playerInfoModalRef = useRef(null)
   const notesInputModalRef = useRef(null)
@@ -140,25 +143,29 @@ export const PokerModalPlayerDetails: Component = observer(() => {
   }).current
 
   const savePlayerNotes = useCallback(async () => {
+    const table = store.PokerTables.activeTable
     if (table) {
       const color = activeColorIndex.current === 0 ? 0 : colorLiterals[activeColorIndex.current]
       const data = await table.c.updatePlayerNotes(
         currentUserName.current,
         playerNote.current,
-        color, seatId)
+        color, currentUserSeatId.current)
       if (data.success) {
-        gameState.setState(table.roomId, { userNotes: [...data.userNotes] })
+        currGameState.current.setState(table.roomId, { userNotes: [...data.userNotes] })
       }
     }
 
     initialPlayerNote.current = playerNote.current
     showPlayerInfo()
-  }, [table, seatId])
+  }, [])
 
   const getPlayerNote = useCallback(() => {
-    const playerNotes = gameState.state.userNotes
-    if (playerNotes && playerNotes.length && username) {
-      const playerNote = playerNotes.find(playerNote => playerNote.username === username)
+    const { userSeats, userNotes } = currGameState.current.state || { userSeatId: -1, userSeats: [], userNotes: {} }
+    const userInfo = userSeats.find(user => user.seatId === currentUserSeatId.current)
+    const { username } = userInfo
+
+    if (userNotes && userNotes.length && username) {
+      const playerNote = userNotes.find(playerNote => playerNote.username === username)
       const { message = '', color = colorLiterals[0] } = playerNote || { }
       initialPlayerNote.current = message || ''
       setPlayerNote(message)
@@ -168,7 +175,7 @@ export const PokerModalPlayerDetails: Component = observer(() => {
     } else {
       setPlayerNote('')
     }
-  }, [username, gameState?.state?.userNotes])
+  }, [])
 
   const emojiHandler = useCallback(async (emojiId) => {
     // Not able to access table.c inside for some reason, it shows table.c is undefined/null
@@ -179,55 +186,54 @@ export const PokerModalPlayerDetails: Component = observer(() => {
 
   }, [store.PokerTables.activeTable])
 
-  useEffect(() => {
-    if (isVisible) {
-      const gameType = gameState.state?.isTourney ? 'tournament' : 'cash'
-      colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
-      playerInfoModalRef.current.setStasticsLoader()
-      showPlayerInfo()
-      getPlayerNote()
-      getMyCareerStats(screenId, gameType, userId)
-    } else {
-      editNotesEnabled.current = true
-      playerInfoModalRef.current && playerInfoModalRef.current.hide()
-    }
-  }, [isVisible])
+  const setData = (userInfo, isOpponent) => {
+    const { level, avatarId, username, location, device } = userInfo || { }
 
-  useEffect(() => {
-    if (isVisible && !isStatsLoading[screenId]) {
-      if (noStatisticFound) {
-        playerInfoModalRef.current.setStasticsData({})
-      } else {
-        playerInfoModalRef.current.setStasticsData(gameState.state?.isTourney ? tournamentPercentage : cashPercentage)
-      }
-    }
-  }, [isStatsLoading[screenId]])
-
-  useEffect(() => {
     currentUserName.current = username
     playerInfoModalRef.current.setUserName(username)
     notesInputModalRef.current.setUserName(username)
-  }, [username])
-
-  useEffect(() => {
     playerInfoModalRef.current.setIsOpponent(isOpponent)
-  }, [isOpponent])
-
-  useEffect(() => {
     playerInfoModalRef.current.setUserLevel(level)
-  }, [level])
-
-  useEffect(() => {
     playerInfoModalRef.current.setLocation(location)
-  }, [location])
-
-  useEffect(() => {
     playerInfoModalRef.current.setUserDevice(device)
-  }, [device])
+    playerInfoModalRef.current.setAvatarId(avatarId)
+  }
+
+  const show = async (seatId: number, gameState) => {
+    currentUserSeatId.current = seatId
+    currGameState.current = gameState
+    const { userSeatId, userSeats, isTourney } = currGameState.current.state || { userSeatId: -1, userSeats: [] }
+    const userInfo = userSeats.find(user => user.seatId === seatId)
+    const { userId } = userInfo
+
+    setData(userInfo, seatId !== userSeatId)
+
+    const gameType = isTourney ? 'tournament' : 'cash'
+    colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
+    playerInfoModalRef.current.setStasticsLoader()
+    showPlayerInfo()
+    getPlayerNote()
+    getMyCareerStats(screenId, gameType, userId)
+  }
+
+  const hide = () => {
+    editNotesEnabled.current = true
+    playerInfoModalRef.current && playerInfoModalRef.current.hide()
+  }
+
+  const setStatisticsData = () => {
+    if (!isStatsLoading[screenId]) {
+      if (noStatisticFound) {
+        playerInfoModalRef.current.setStasticsData({})
+      } else {
+        playerInfoModalRef.current.setStasticsData(currGameState.current?.state?.isTourney ? tournamentPercentage : cashPercentage)
+      }
+    }
+  }
 
   useEffect(() => {
-    playerInfoModalRef.current.setAvatarId(avatarId)
-  }, [avatarId])
+    setStatisticsData()
+  }, [isStatsLoading[screenId]])
 
   const onInfoIconPress = useRef(field => {
     field = field.toUpperCase()
@@ -239,6 +245,10 @@ export const PokerModalPlayerDetails: Component = observer(() => {
       })
     }
   }).current
+
+  useImperativeHandle(ref, () => ({ show, hide }))
+
+  // console.log('PokerModalPlayerDetails Render')
 
   return (
     <>

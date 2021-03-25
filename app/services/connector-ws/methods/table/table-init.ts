@@ -850,7 +850,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   if (userInGame && (turnSeatId === gameState.userSeatId)) {
     this.fireAnimationEvent('table-player-tab-indicator-show', hideUserCards)
   } else {
-    this.fireAnimationEvent('table-player-tab-indicator-hide', hideUserCards)
+    this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
   }
 
   if (isShiftingTable) { // Show shifting message on shifting table in tourneys

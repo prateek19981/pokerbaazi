@@ -56,15 +56,6 @@ const pokerTableGameState = (self) => ({
 
   /** @param isReplacingTable: {types.boolean} */
   isReplacingTable: false,
-  //
-  /** @param userCards: {types.string[]} */
-  userCards: [],
-
-  /** @param userTabTimer: {types.boolean} */
-  userTabTimer: false,
-
-  /** @param chatMessages: {PokerTableChatHistoryItemModel[]} */
-  chatMessages: [],
 
   /** @param userSeated: {types.boolean} */
   userSeated: false
@@ -247,18 +238,6 @@ const pokerTableSetActions = (self) => ({
 
   setReplacingTable: (value: boolean) => {
     if (value !== self.isReplacingTable) self.isReplacingTable = value
-  },
-
-  setTableTabCards(cards: string[]) {
-    self.userCards = cards
-  },
-
-  getTableTabTimer(value: boolean) {
-    self.userTabTimer = value
-  },
-
-  setChatMessages(value) {
-    self.chatMessages = [value, ...self.chatMessages].slice(0, 20)
   },
 
   setUserSeated(value: boolean) {
