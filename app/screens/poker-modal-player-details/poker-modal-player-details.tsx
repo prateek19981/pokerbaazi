@@ -164,12 +164,12 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   }, [])
 
   const getPlayerNote = useCallback(() => {
-    const { userSeats, userNotes } = currGameState.current.state || { userSeatId: -1, userSeats: [], userNotes: {} }
+    const { userSeats, userNotes } = currGameState.current.state || { userSeatId: -1, userSeats: [], userNotes: [] }
     const userInfo = userSeats.find(user => user.seatId === currentUserSeatId.current)
     const { username } = userInfo
 
     if (userNotes && userNotes.length && username) {
-      const playerNote = userNotes.find(playerNote => playerNote.username === username)
+      const playerNote = userNotes.find(playerNote => playerNote.username.toLowerCase() === username.toLowerCase())
       const { message = '', color = colorLiterals[0] } = playerNote || { }
       initialPlayerNote.current = message || ''
       setPlayerNote(message)
