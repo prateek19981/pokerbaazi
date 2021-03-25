@@ -9,7 +9,7 @@ const state: PokerTableState = {
 
   userInGame: false,
 
-  // userSeated: false,
+  userSeated: false,
 
   userSeats: [],
 
@@ -100,7 +100,9 @@ const state: PokerTableState = {
 
   isProgressiveBounty: false,
 
-  isPrivateTable: false
+  isPrivateTable: false,
+
+  chatMessages: []
 
 }
 

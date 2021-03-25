@@ -1,23 +1,22 @@
-import React, { useCallback, useEffect, useRef } from 'react'
-import { View } from 'react-native'
+import React, { useCallback, useEffect, useImperativeHandle, useRef } from 'react'
+import { Animated, TextInput, View } from 'react-native'
 
 import { TableTabsProps } from './table-tabs.props'
 import { styles } from './table-tabs.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { Tabs } from '../tabs/tabs'
+import { TabsRef } from '../tabs/tabs.props'
 
-export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props => {
+export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((props, ref) => {
   const { state, descriptors, navigation, position, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = 3, tabAnimationDuration = 200 } = props
   const store = useStores()
 
-  const tableTabTimers = store.PokerTables.openTables.map((table, index) => table.userTabTimer)
-  const tableTabCards = store.PokerTables.openTables.map((table, index) => table.userCards)
   const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
 
-  const tabsRef = useRef(null)
+  const tabsRef = useRef<TabsRef>(null)
   const screensCount = useRef({ current: 0, prev: 0 }).current
-
+  const tabTimersRef = new Array(maximumTabs).fill(0).map((_, i) => (useRef<TextInput>(null)))
   const onTabPress = useRef((index) => { handleOpenTable && handleOpenTable(store.PokerTables.openTables[index]) }).current
 
   const onJoinSimilarPress = useRef(() => { handleJoinSimilarTable && handleJoinSimilarTable() }).current
@@ -43,9 +42,9 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props
 
   useEffect(() => {
     if (store.PokerTables.isJoinSimilarInProgress) {
-      tabsRef.current.showJoinSimilarHighlight()
+      tabsRef.current.toggleJoinSimilarHighlight(1)
     } else {
-      tabsRef.current.hideJoinSimilarHighlight()
+      tabsRef.current.toggleJoinSimilarHighlight(0)
     }
   }, [store.PokerTables.isJoinSimilarInProgress])
 
@@ -56,25 +55,19 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props
     }
   }, [store.PokerTables.activeTable])
 
-  useEffect(() => {
-    tableTabCards.forEach((cards, index) => {
-      if (cards?.length) {
-        tabsRef.current.showCards(index, cards, 75)
-      } else {
-        tabsRef.current.hideCards(index, 75)
-      }
-    })
-  }, [tableTabCards])
+  const showTabCards = useRef((tableIndex: number, tableTabCards: string[]) => {
+    tabsRef.current.showCards(tableIndex, tableTabCards, 75)
+  }).current
 
-  useEffect(() => {
-    tableTabTimers.forEach((timer, index) => {
-      if (timer) {
-        tabsRef.current.showTurnIndicator(index)
-      } else {
-        tabsRef.current.hideTurnIndicator(index)
-      }
-    })
-  }, [tableTabTimers])
+  const hideTabCards = useRef((tableIndex: number) => {
+    tabsRef.current.hideCards(tableIndex, 75)
+  }).current
+
+  const toggleTabTimer = useRef((tableIndex: number, showTimer: boolean, time: number) => {
+    tabsRef.current.toggleTurnTimer(tableIndex, showTimer ? 1 : 0, time)
+  }).current
+
+  useImperativeHandle(ref, () => ({ showTabCards, hideTabCards, toggleTabTimer, setTabTimer: tabsRef.current.setTabTimer }))
 
   return (
     <View style={styles.TableTabs}>
@@ -89,4 +82,4 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(props
       />
     </View>
   )
-})
+}, { forwardRef: true })

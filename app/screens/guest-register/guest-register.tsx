@@ -6,9 +6,9 @@ import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-register.styles'
 import { BetterInput, CardView, ScreenHeader, StatusBar } from '../../components'
 import { countryCode, Device, validate } from '@utils'
-import { GuestRegisterProvider } from '../guest-register-providers/guest-register-provider'
 import { useRegisterHook } from './guest-register-hook'
 import { Button } from 'react-native-elements'
+import { GuestLoginProvider } from '../guest-login-providers/guest-login-provider'
 
 export interface GuestRegisterProps {
 }
@@ -112,7 +112,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = () => 
           >
             {(!Device.isRelease || !Device.isIOS) &&
               <View>
-                <GuestRegisterProvider />
+                <GuestLoginProvider />
                 <Text style={styles.OptionDivider}>or</Text>
               </View>
             }

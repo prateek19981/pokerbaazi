@@ -3,18 +3,18 @@
  *
  */
 
-import { Observable, of } from 'rxjs'
-import { DEFAULT_MFA, SERVER_MFA_SUPPORT } from './config'
-import { OauthApiError } from './oauth-errors'
-import { API_NOT_IMPLEMENTED } from './oauth-errors/err-codes'
-import { ajax } from 'rxjs/ajax'
-import { map, mergeMap } from 'rxjs/operators'
-import { makeFirebaseSession, sendOTP, validateAjaxResp } from './util'
-import { SignInOtp } from './types/sign-in/sign-in-otp'
-import { MfaChannels } from './types/others/mfa-helper'
-import { SignInOTPType } from './api-types'
+import { Observable, of } from "rxjs"
+import { DEFAULT_MFA, SERVER_MFA_SUPPORT } from "./config"
+import { OauthApiError } from "./oauth-errors"
+import { API_NOT_IMPLEMENTED } from "./oauth-errors/err-codes"
+import { ajax } from "rxjs/ajax"
+import { map, mergeMap } from "rxjs/operators"
+import { makeFirebaseSession, sendOTP, validateAjaxResp } from "./util"
+import { SignInOtp } from "./types/sign-in/sign-in-otp"
+import { MfaChannels } from "./types/others/mfa-helper"
+import { SignInOTPType } from "./api-types"
+import { SignUpOtp } from './types/sign-up/sign-up-otp'
 import { config } from '@config'
-
 /**
  * Starts the whole Process to sign in the user using the OTP
  * Handles the Both flows Custom OTP and firebase OTP
@@ -31,15 +31,18 @@ import { config } from '@config'
  *
  * @param phno to Login user from
  *
+ * @param countryCode
+ *
+ * @param isProtected
  * @return {observable(function)} function to Sign in via MFA code received by the user
  * */
-export function sendOtp(phno: string): Observable<SignInOTPType> {
+export function sendOtp(phno: number, countryCode: string, isProtected = true): Observable<SignInOTPType> {
   // check server support for Custom MFA
   // check the default set
   if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
-    const mfaChannels: MfaChannels = [{ 'key_type': 'phno', 'key': phno }]
-    return sendOTP({ 'mfa_channels': mfaChannels }).pipe(
-      map(_ => ({
+    const mfaChannels: MfaChannels = { phno: { 'number': phno, 'country_code': countryCode } }
+    return sendOTP({ 'mfa_channels': mfaChannels }, isProtected).pipe(
+      map(() => ({
         "mfa_flow": 'CUSTOM_MFA',
       })),
     )
@@ -75,9 +78,8 @@ export function signInOtp(signInOtp: SignInOtp) {
   // do a preliminary check on the front END
   if (
     (signInOtp.custom_mfa && SERVER_MFA_SUPPORT === 'firebase') ||
-    (signInOtp.firebase_token && SERVER_MFA_SUPPORT === 'custom')
+        (signInOtp.firebase_token && SERVER_MFA_SUPPORT === 'custom')
   ) { throw new OauthApiError(API_NOT_IMPLEMENTED.errCode, `${API_NOT_IMPLEMENTED.errMessage}, Preliminary check`) }
-
   return ajax({
     url: `${config.AUTH_URL}/oauth/user/signin/otp`,
     method: 'post',
@@ -85,6 +87,23 @@ export function signInOtp(signInOtp: SignInOtp) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify(signInOtp),
-    timeout: config.AUTH_API_TIMEOUT,
+  }).pipe(mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)))
+}
+
+export function signUpOtp(signUpOtp: SignUpOtp) {
+  // check the server support for MFA
+  // do a preliminary check on the front END
+  if (
+    (signUpOtp.custom_mfa && SERVER_MFA_SUPPORT === 'firebase') ||
+        (signUpOtp.firebase_token && SERVER_MFA_SUPPORT === 'custom')
+  ) { throw new OauthApiError(API_NOT_IMPLEMENTED.errCode, `${API_NOT_IMPLEMENTED.errMessage}, Preliminary check`) }
+
+  return ajax({
+    url: `${config.AUTH_URL}/oauth/user/signup/otp`,
+    method: 'post',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(signUpOtp),
   }).pipe(mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)))
 }

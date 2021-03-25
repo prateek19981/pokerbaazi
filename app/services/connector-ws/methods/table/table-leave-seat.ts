@@ -50,7 +50,7 @@ function processLeaveSeat(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
 
   // Hide tab indicator
-  this.fireAnimationEvent('table-player-tab-indicator-hide', hideState)
+  this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
 
   // Hide extra timer
   this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
@@ -132,7 +132,7 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
 
     // Hide tab indicator
-    this.fireAnimationEvent('table-player-tab-indicator-hide', hideState)
+    this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
 
     // Hide extra timer
     this.fireAnimationEvent('table-player-extra-timer-hide', hideState)

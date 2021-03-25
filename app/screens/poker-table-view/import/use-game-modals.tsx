@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, MutableRefObject, Ref } from 'react'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
 
 import { PokerModalPlayerAction } from './../../poker-modal-player-action/poker-modal-player-action'
 import { PokerModalPlayerRaiseAction } from './../../poker-modal-player-raise-action/poker-modal-player-raise-action'
@@ -27,7 +26,6 @@ interface Blocks {
 
 export const useGameModals = function(table: PokerTableView) {
   const store = useStores()
-  const navigation = useNavigation()
 
   const isTourney = table?.lobbyId !== 1
 

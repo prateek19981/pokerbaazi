@@ -7,14 +7,13 @@ import {
   useEffect,
   useImperativeHandle,
   useRef,
-  useState,
+  useState
 } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { PokerModalHandHistoryComponentProps } from './poker-modal-hand-history.props'
 import {
-  ActivityIndicator,
   Text,
   TextInput,
   TouchableOpacity,
@@ -37,8 +36,6 @@ const leftArrow = images['image_left_arrow']
 interface PokerModalHandHistoryProps { }
 
 const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
-
-  const store = useStores()
   const {
     handHistory = [],
     smallBlind,
@@ -50,6 +47,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     loaderRef,
     setModalOpen
   } = props
+
   const handHistoryRef = useRef([])
   const tabsRef = useRef([]).current
   const activeTabIndex = useRef(0)
@@ -146,10 +144,12 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   useImperativeHandle(ref, () => ({ show, hide }))
 
   const onModalHide = useRef(() => {
-    store.PokerTables.setShowHandHistory(false)
+    swipeModalRef.current.hide()
     tabsRef.forEach(tab => { tab && tab.updateHandIndex(currentHandIndex.current) })
     onHide()
   }).current
+
+  // console.log('PokerModalHandHistory Render')
 
   return (
     <SwipeModal
@@ -157,7 +157,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
       ref={swipeModalRef}
       loaderRef={loaderRef}
       loaderContainerRef={loaderContainerRef}
-      onBackdropPress={() => { store.PokerTables.setShowHandHistory(false) }}
+      onBackdropPress={() => { swipeModalRef.current.hide() }}
       horizontal={true}
       onModalHide={() => { onModalHide() }}
       animationOffset={-100}
@@ -222,12 +222,10 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   )
 }))
 
-export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = observer((props) => {
+export const PokerModalHandHistory = forwardRef((_, ref) => {
 
   const store = useStores()
   const handHistoryRef = useRef(null)
-
-  const isVisible = store.PokerTables.showHandHistory.isVisible
 
   const [data, setData] = useState({ loaded: false, handHistory: [], gameSmallBlind: 0, gameBigBlind: 0, gameId: 0, roomId: null })
 
@@ -253,10 +251,8 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
     loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
   }
 
-  const getGameHandHistory = useRef(async () => {
+  const getGameHandHistory = useRef(async (gameState) => {
     const table = store.PokerTables.activeTable
-    const gameState = useGameState(table.roomId)
-
     const { gameSmallBlind, gameBigBlind, gameId } = gameState.state
     const data = await table.c.getGameHandHistory()
     if (data.success) {
@@ -280,28 +276,22 @@ export const PokerModalHandHistory: Component<PokerModalHandHistoryProps> = obse
     setData({ loaded: false, handHistory: [], gameSmallBlind: 0, gameBigBlind: 0, gameId: 0, roomId: null })
   }
 
-  const showModal = () => {
-    loaderShow()
-    handHistoryRef.current && handHistoryRef.current.show()
+  const show = async (gameState) => {
+    if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected) {
+      loaderShow()
+      handHistoryRef.current && handHistoryRef.current.show()
+      await getGameHandHistory(gameState)
+    }
   }
 
-  const hideModal = () => {
+  const hide = () => {
     handHistoryRef.current && handHistoryRef.current.hide()
     loaderHide()
   }
 
   // console.log('PokerModalHandHistoryComponent Render')
 
-  useEffect(() => {
-    (async () => {
-      if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected && isVisible) {
-        getGameHandHistory()
-        showModal()
-      } else {
-        hideModal()
-      }
-    })()
-  }, [isVisible])
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
     <PokerModalHandHistoryComponent

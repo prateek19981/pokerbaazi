@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
-import { SignUpFlowTypes } from '../api-types'
-import { Errs } from '../oauth-errors'
-import { SignInProviders } from '../types/sign-in/sign-in-providers'
-import { signInProviders } from '../signup-in-providers'
+import { useEffect, useState } from "react"
+import { SignUpFlowTypes } from "../api-types"
+import { Errs } from "../oauth-errors"
+import { SignInProviders } from "../types/sign-in/sign-in-providers"
+import { signInProviders } from "../signup-in-providers"
 
 /**
  * User Sign In provider Hook
@@ -16,7 +16,7 @@ import { signInProviders } from '../signup-in-providers'
 export function useSignInProvider() {
   const [apiStatus, setStatus] = useState<SignUpFlowTypes>(null)
   const [creds, setCreds] = useState<SignInProviders>(null)
-  const [apiError, setApiErr] = useState<Error | Errs>(null)
+  const [apiError, setApiErr] = useState<Error|Errs>(null)
 
   useEffect(() => {
     // call the back end API
@@ -27,12 +27,12 @@ export function useSignInProvider() {
 
     signInProviders(creds).subscribe({
       error(err) {
-        // console.log(err.errCode, err.errMessage, err)
+        // console.error(err.errCode, err.errMessage)
         setApiErr(err)
       },
       next(val) {
         setStatus(val)
-      },
+      }
     })
   }, [creds])
 

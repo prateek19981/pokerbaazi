@@ -1,16 +1,18 @@
-import { useSignUpCred } from '../../services/firebase-oauth/react-hooks'
+import { useSignUpOTP } from '../../services/firebase-oauth/react-hooks'
 import { useEffect, useState } from 'react'
 import { useStores } from '@models'
-import { FlowType, getMessage, getPhoneNumberWithCountryCode, getSignUpParams, MfaType } from '@utils'
+import { countryCode, FlowType, getMessage, getPhoneNumberWithCountryCode, getSignUpParams, MfaType } from '@utils'
 import { USER_ALREADY_EXIST } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useNavigation } from '@react-navigation/native'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
 
 export const useRegisterHook = () => {
   const navigation = useNavigation()
-  const { apiError, apiStatus, creds, setCreds } = useSignUpCred()
+  const { apiError, apiStatus, sendOTP, signUpWithOTP } = useSignUpOTP()
   const [isLoading, setIsloading] = useState<boolean>(false)
   const rootStore = useStores()
+  const [creds, setCreds] = useState<SignUpOtp>(null)
   const { addSnackbar } = rootStore.ToasterStore
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export const useRegisterHook = () => {
         setIsloading(false)
         navigation.navigate('GuestOneTimePassword', {
           creds,
-          phoneNo: creds.phno,
+          phoneNo: creds.phno.number,
           flowType: FlowType.SignUpCredential,
           mfaType: MfaType.CustomMfa,
         })
@@ -31,7 +33,7 @@ export const useRegisterHook = () => {
         setIsloading(false)
         navigation.navigate('GuestOneTimePassword', {
           creds,
-          phoneNo: creds.phno,
+          phoneNo: creds.phno.number,
           flowType: FlowType.SignUpCredential,
           mfaType: MfaType.FirebaseMfa,
         })
@@ -43,33 +45,21 @@ export const useRegisterHook = () => {
   useEffect(() => {
     if (apiError) {
       addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      // console.log("Error in sign in credentials", JSON.stringify(apiError))
+      console.log("Error in sign up credentials", JSON.stringify(apiError))
     }
     setIsloading(false)
   }, [apiError])
 
-  // This will return random uuid of type 4, It will be used as password
-  // Once server upgraded, this should be removed
-  const getRandomUUID = () => {
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-      const r = Math.random() * 16 | 0
-      const v = c === 'x' ? r : (r & 0x3 | 0x8)
-      return v.toString(16)
-    })
-  }
-
   const submitDetails = async (phoneNumber, email, username, inviteCode?) => {
-    const signUpParams = await getSignUpParams(inviteCode)
     setIsloading(true)
-    // FIXME: Need to remove name and password from payload, once server upgraded
+    const signUpParams = await getSignUpParams(inviteCode)
     setCreds({
-      email: email,
-      name: '',
-      username: username,
-      pass: `NONE-${getRandomUUID()}`,
-      phno: getPhoneNumberWithCountryCode(phoneNumber),
-      extras: { ...signUpParams },
+      'email': email,
+      'username': username,
+      'phno': { 'number': Number(phoneNumber), 'country_code': countryCode },
+      'extras': { ...signUpParams },
     })
+    sendOTP(phoneNumber, countryCode)
   }
 
   return { isLoading, submitDetails }

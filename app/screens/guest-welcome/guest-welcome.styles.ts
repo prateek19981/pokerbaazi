@@ -3,10 +3,15 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 const TOP_CONTAINER_HEIGHT = 80
-const TOP_CONTAINER_MARGIN_TOP = Device.insetTop ? Device.insetTop : 20
+const TOP_CONTAINER_MARGIN_TOP = Device.insetTop ? Device.insetTop + 20 : 40
 const BOTTOM_CONTAINER_HEIGHT = 100
 const BOTTOM_CONTAINER_MARGIN_BOTTOM = Device.insetBottom ? Device.insetBottom + 10 : 30
-const MIDDLE_CONTAINER_HEIGHT = Device.screenHeight - TOP_CONTAINER_HEIGHT - TOP_CONTAINER_MARGIN_TOP - BOTTOM_CONTAINER_HEIGHT - BOTTOM_CONTAINER_MARGIN_BOTTOM
+const MIDDLE_CONTAINER_MARGIN_TOP = 10
+const MIDDLE_CONTAINER_HEIGHT = Device.screenHeight - TOP_CONTAINER_HEIGHT - TOP_CONTAINER_MARGIN_TOP - BOTTOM_CONTAINER_HEIGHT - BOTTOM_CONTAINER_MARGIN_BOTTOM - MIDDLE_CONTAINER_MARGIN_TOP
+
+const CAROUSEL_IMAGE_ASPECT_RATIO = 280 / 370
+const CAROUSEL_IMAGE_HEIGHT = MIDDLE_CONTAINER_HEIGHT * 0.8
+const CAROUSEL_IMAGE_WIDTH = CAROUSEL_IMAGE_HEIGHT * CAROUSEL_IMAGE_ASPECT_RATIO
 
 export const styles = StyleSheet.create({
   Container: {
@@ -72,6 +77,7 @@ export const styles = StyleSheet.create({
     height: MIDDLE_CONTAINER_HEIGHT,
     width: '100%',
     alignItems: 'center',
+    marginTop: MIDDLE_CONTAINER_MARGIN_TOP,
   } as ViewStyle,
 
   CarouselOuterContainer: {
@@ -191,8 +197,8 @@ export const styles = StyleSheet.create({
 
   CarouselImage: {
     resizeMode: 'contain',
-    height: 370,
-    width: 280,
+    height: CAROUSEL_IMAGE_HEIGHT,
+    width: CAROUSEL_IMAGE_WIDTH,
   } as ImageStyle,
 
   CarouselTextContainer: {

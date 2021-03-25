@@ -2,28 +2,32 @@ import {
   useSignInCred,
   useSignInOTP,
   useSignInProvider,
-  useSignUpCred,
+  useSignUpOTP,
   useSignUpProvider,
 } from '../../services/firebase-oauth/react-hooks'
-import { FlowType, getMessage, MfaType } from '@utils'
+import { countryCode, FlowType, getMessage, getSignInParams, MfaType } from '@utils'
 import { useEffect, useState } from 'react'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { useStores } from '@models'
 import { MFA_FAILED } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useNavigation } from '@react-navigation/native'
+import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
+import { useActivateLegacyUser } from '../../services/firebase-oauth/react-hooks/activate-legacy-user'
+import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
 
 /**
  * This will return respective hook, on the basis of flow type
  * returns sendOTP and signInWithOtp in case of flow type = SIGN_IN_OTP
  * otherwise it will return setCreds function
  **/
-export const useOauthHook = (flowType: FlowType): { apiStatus, apiError, setCreds?, sendOTP?, signInWithOTP? } => {
+export const useOauthHook = (flowType: FlowType): { apiStatus, apiError, setCreds?, sendOTP?, signInWithOTP?, signUpWithOTP?, update? } => {
 
   const signInOtp = useSignInOTP()
   const signInCred = useSignInCred()
-  const signUpCred = useSignUpCred()
+  const signUpCred = useSignUpOTP()
   const signInProvider = useSignInProvider()
   const signUpProvider = useSignUpProvider()
+  const activateLegacyUser = useActivateLegacyUser()
 
   switch (flowType) {
     case FlowType.SignInOtp:
@@ -36,18 +40,20 @@ export const useOauthHook = (flowType: FlowType): { apiStatus, apiError, setCred
       return signUpCred
     case FlowType.SignUpProvider:
       return signUpProvider
+    case FlowType.ActivateLegacyUser:
+      return activateLegacyUser
     default:
       throw new Error(`Flow type: ${flowType} not supported`)
   }
 }
 
-export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo) => {
+export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) => {
   const [isLoading, setIsloading] = useState<boolean>(false)
   const navigation = useNavigation()
   const rootStore = useStores()
   const { addSnackbar } = rootStore.ToasterStore
 
-  const { setCreds, apiStatus, apiError, sendOTP, signInWithOTP } = useOauthHook(flowType)
+  const { setCreds, apiStatus, apiError, sendOTP, signInWithOTP, signUpWithOTP, update } = useOauthHook(flowType)
 
   useEffect(() => {
     let unmounted = false
@@ -81,30 +87,41 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo) => {
     setIsloading(false)
   }, [apiError])
 
-  const getCustomMfaPayload = (otp: string): any => {
+  const getCustomMfaPayload = (otp: string): MfaHelper => {
     return {
       'mfa_code': otp,
-      'mfa_channels': [{
-        'key_type': 'phno',
-        'key': phoneNo,
-      }],
+      'mfa_channels': {
+        'phno': {
+          'number': phoneNo,
+          'country_code': countryCode
+        }
+      }
     }
   }
 
-  const submit = (otp: string) => {
+  const submit = async (otp: string) => {
     setIsloading(true)
     if (mfaType === MfaType.CustomMfa) {
       switch (flowType) {
         case FlowType.SignInOtp:
-          signInWithOTP({ 'custom_mfa': getCustomMfaPayload(otp), 'otp_provider': 'custom' })
+          signInWithOTP({
+            'custom_mfa': getCustomMfaPayload(otp),
+            'otp_provider': 'custom',
+            "extras": await getSignInParams()
+          })
           break
         case FlowType.SignInCredential:
           setCreds({ ...creds, 'custom_mfa': otp })
           break
-        case FlowType.SignInProvider:
         case FlowType.SignUpCredential:
+          signUpWithOTP({ ...creds, 'custom_mfa': getCustomMfaPayload(otp) })
+          break
+        case FlowType.SignInProvider:
         case FlowType.SignUpProvider:
           setCreds({ ...creds, 'custom_mfa': getCustomMfaPayload(otp) })
+          break
+        case FlowType.ActivateLegacyUser:
+          update(creds, userInfo, otp)
           break
       }
     } else {
@@ -117,13 +134,21 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo) => {
     if (mfaType === MfaType.CustomMfa) {
       switch (flowType) {
         case FlowType.SignInOtp:
-          sendOTP(phoneNo)
+        case FlowType.SignUpCredential:
+          sendOTP(phoneNo, countryCode)
           break
         case FlowType.SignInCredential:
         case FlowType.SignInProvider:
-        case FlowType.SignUpCredential:
         case FlowType.SignUpProvider:
           setCreds({ ...creds })
+          break
+        case FlowType.ActivateLegacyUser:
+          sendOTP({
+            'transaction_key': userInfo.transaction_key,
+            'nonce': userInfo.nonce,
+            'user_id': userInfo.user_id,
+            'phno': phoneNo,
+          })
           break
       }
     } else {

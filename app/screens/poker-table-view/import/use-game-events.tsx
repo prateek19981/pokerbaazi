@@ -8,8 +8,9 @@ import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
 import { config } from '@config'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
-export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals) => {
+export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
   const timerRef = useRef(null) // Maybe use NodeJS.Timeout as it's type, confirm if it is okay for desktop version
   const store = useStores()
@@ -228,7 +229,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-update-balance') {
-
       const userChips = params.betChipsInfo.map(betChipUser => {
         const userCurrentBalance = gameState.state?.userSeats.find(user => user.seatId === betChipUser.seatId)?.stake || 0
         const balance = store.PokerTables.getFormattedBalance(betChipUser.balance + userCurrentBalance, gameState.state?.gameBigBlind)
@@ -321,7 +321,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-deal-cards-deal-cards') {
       play('cardsDeal').then(() => {})
       const setTableTabCards = () => {
-        table.setTableTabCards(params.userCards)
+        sharedComponents.tabs.current.showTabCards(tableIndex, params.userCards)
       }
 
       blocks.dealCards.current && blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId, theme.frontCardType, theme.backCardType, true, setTableTabCards)
@@ -543,36 +543,37 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-block-user') {
-      store.PokerTables.setShowBuyIn({ isVisible: false })
+      sharedComponents.buyIn.current && sharedComponents.buyIn.current.hide()
       modals.commonMessage.current && modals.commonMessage.current.show(params)
     }
 
     else if (event === 'table-buy-in-open') {
-      store.PokerTables.setShowBuyIn({ isVisible: true, autoOpen: true })
+      sharedComponents.buyIn.current && sharedComponents.buyIn.current.show(gameState, null, true)
     }
 
     else if (event === 'table-player-tab-indicator-show') {
-      table.getTableTabTimer(true)
+      sharedComponents.tabs.current.toggleTabTimer(tableIndex, true)
     }
 
-    else if (event === 'table-player-tab-indicator-hide') {
-      table.getTableTabTimer(false)
+    else if (event === 'table-player-tab-timer-hide') {
+      sharedComponents.tabs.current.toggleTabTimer(tableIndex, false)
     }
 
     else if (event === 'table-player-tab-cards-show') {
-      table.setTableTabCards(params.userCards)
+      sharedComponents.tabs.current.showTabCards(tableIndex, params.userCards)
     }
 
     else if (event === 'table-player-tab-cards-hide') {
-      table.setTableTabCards([])
+      sharedComponents.tabs.current.hideTabCards(tableIndex)
     }
 
-    else if (event === 'table-chat-message') {
+    else if (event === 'table-chat-message') { // Confirm this logic
       const { userId } = store.AuthDetails
-      if (userId === params.chatMessage.userId) {
-        table.setChatMessages(params.chatMessage)
-      } else if (!store.PokerTables.isChatMuteAll && !(params.chatMessage.seatId === -1 && store.PokerTables.isSpectatorChatMuted)) {
-        table.setChatMessages(params.chatMessage)
+      if ((userId === params.chatMessage.userId) ||
+        (!store.PokerTables.isChatMuteAll && !(params.chatMessage.seatId === -1 && store.PokerTables.isSpectatorChatMuted))) {
+        gameState.setState(table.roomId, { chatMessages: [params.chatMessage, ...gameState.state.chatMessages].slice(0, 20) })
+
+        sharedComponents.chat.current.addMessage(gameState)
       }
     }
 
