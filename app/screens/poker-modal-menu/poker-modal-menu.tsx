@@ -448,6 +448,8 @@ export const PokerModalMenu = forwardRef((props: PokerModalProps, ref) => {
       await store.PokerTables.exitTable(tableToExit, true)
     }
 
+    setGameState({})
+
   }
 
   const show = useRef((currGameState) => {
