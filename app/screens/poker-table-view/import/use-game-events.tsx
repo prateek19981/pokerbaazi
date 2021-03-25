@@ -100,6 +100,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
       if (gameState.state?.isTourney) {
         blocks.bountyChips.current && blocks.bountyChips.current.hide()
+        modals.bounty.current && modals.bounty.current.setTournamentName(params.gameName)
       }
 
       if (blocks.moveChips.current) {

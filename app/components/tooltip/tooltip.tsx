@@ -78,7 +78,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
 
     useEffect(() => {
       requestAnimationFrame(getElementPosition)
-    })
+    }, [])
 
     const toggleTooltip = () => {
       getElementPosition(0, true)

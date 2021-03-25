@@ -7,7 +7,6 @@ function processTourneyMessage(this: TableConnector, response: any) {
   const source = response.classObj
   const gameState: any = { }
   const hideMessageState: any = { }
-
   const message = this.parseString(source.message)
   const messageId = this.parseInt(source.messageId)
 
@@ -35,23 +34,21 @@ function processTourneyMessage(this: TableConnector, response: any) {
   } else if (messageId === 308) {
 
     const rank = source.rank
-
-    if (rank && [1, 2, 3].includes(rank)) {
-      const winnerDetails: any = { }
-
-      winnerDetails.gameTourneyWinnerDetails = {
+    const prize = source.prize
+    if (this.parseFloat(prize) > 0) {
+      const winnerDetails = {
         rank,
-        amount: rank.prize, // FIXME: Add required param here once its added at BE.
+        amount: prize,
         isBounty: false
       }
-
-    } else {
-
+      gameState.showTourneyWinner = true
+      gameState.gameTourneyWinnerDetails = winnerDetails
+    }
+    else {
       gameState.gameTableMessagesDetails.message = message
       gameState.gameTableMessagesDetails.hideMessage = true
       gameState.gameTableMessagesDetails.time = AUTO_HIDE_WINNER_MESSAGE_TIME
       gameState.showTableMessages = true
-
     }
 
   } else {
