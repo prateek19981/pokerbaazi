@@ -55,7 +55,7 @@ export const Storybook: FunctionComponent = props => {
     <>
       <StatusBar barStyle={'light-content'} translucent={true}/>
       <Stack.Navigator>
-        <Stack.Screen name={'Storybook'} component={Welcome} options={{ ...headerProps, headerLeft }}/>
+        <Stack.Screen name={'Welcome'} component={Welcome} options={{ ...headerProps, headerLeft }}/>
         {storyBook &&
         storyBook.map(storyItem =>
           storyItem.stories.map(story => (
