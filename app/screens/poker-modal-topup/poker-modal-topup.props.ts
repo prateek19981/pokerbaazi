@@ -1,21 +1,5 @@
-export interface ModalTopUpProps {
-  /**
-   * Title
-   */
-  title?: string
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
-  /**
-   * Visibility of popup
-   */
-  visible: boolean
-
-  /**
-   * Function to toggle visible state of modal.
-   */
-  onCloseModal: () => void
-
-  /**
-   * Table identifier to send request.
-   */
-  tableId: string
+export interface PokerModalTopupProps {
+  componentsRef: SharedComponentsRef
 }

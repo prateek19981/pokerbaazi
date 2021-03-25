@@ -416,11 +416,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   )
 })
 
-interface PokerModalProps {
+interface PokerModalMenuProps {
   componentsRef: SharedComponentsRef
 }
 
-export const PokerModalMenu = forwardRef((props: PokerModalProps, ref) => {
+export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const navigation = useNavigation()
   const store = useStores()
 

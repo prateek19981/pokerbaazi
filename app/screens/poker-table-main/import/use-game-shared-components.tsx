@@ -1,5 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, MutableRefObject, Ref } from 'react'
-import { useStores } from '@models'
+import React, { useMemo, useRef, MutableRefObject } from 'react'
 import { config } from '@config'
 import { PokerModalMenu } from '../../poker-modal-menu/poker-modal-menu'
 import { PokerModalSettings } from '../../poker-modal-settings/poker-modal-settings'
@@ -41,7 +40,6 @@ export interface SharedComponentsRef {
 }
 
 export const useGameSharedComponents = function() {
-  const store = useStores()
 
   const componentsRef = {
     menu: useRef<Modal>(null),
@@ -60,15 +58,15 @@ export const useGameSharedComponents = function() {
   const modals = useMemo(() => (
     <>
       {config.ENABLED_MODALS.pokerModalMenu && <PokerModalMenu ref={componentsRef.menu} componentsRef={componentsRef} />}
-      {config.ENABLED_MODALS.pokerModalSettings && <PokerModalSettings ref={componentsRef.settings} />}
-      {config.ENABLED_MODALS.pokerModalTheme && <PokerModalTheme ref={componentsRef.theme} />}
-      {config.ENABLED_MODALS.pokerModalPlayerDetails && <PokerModalPlayerDetails ref={componentsRef.playerDetails} />}
-      {config.ENABLED_MODALS.pokerModalGameTableStats && <PokerModalStats ref={componentsRef.stats} />}
-      {config.ENABLED_MODALS.pokerModalMiniTourney && <PokerModalMiniTourney ref={componentsRef.miniTourney} />}
-      {config.ENABLED_MODALS.pokerModalHandHistory && <PokerModalHandHistory ref={componentsRef.handHistory} />}
-      {config.ENABLED_MODALS.pokerModalCha && <PokerModalChat ref={componentsRef.chat} />}
-      {config.ENABLED_MODALS.pokerModalBuyIn && <PokerModalBuyIn ref={componentsRef.buyIn} />}
-      {config.ENABLED_MODALS.pokerModalTopup && <PokerModalTopup ref={componentsRef.topUp} />}
+      {config.ENABLED_MODALS.pokerModalSettings && <PokerModalSettings ref={componentsRef.settings} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.pokerModalTheme && <PokerModalTheme ref={componentsRef.theme} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.pokerModalPlayerDetails && <PokerModalPlayerDetails ref={componentsRef.playerDetails} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.pokerModalGameTableStats && <PokerModalStats ref={componentsRef.stats} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.pokerModalMiniTourney && <PokerModalMiniTourney ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.pokerModalHandHistory && <PokerModalHandHistory ref={componentsRef.handHistory} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.pokerModalCha && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.pokerModalBuyIn && <PokerModalBuyIn ref={componentsRef.buyIn} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.pokerModalTopup && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
     </>
   ), [])
 

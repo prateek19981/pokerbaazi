@@ -5,6 +5,7 @@ import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
 import { styles } from './poker-modal-settings.styles'
 import { RangeSlider, SwipeModal, Switch } from '@components'
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 interface PokerModalSettingsRef {
   show: () => void
@@ -28,7 +29,11 @@ const betOptionsConfig = [
   { label: '2Pot', value: 200 },
 ]
 
-export const PokerModalSettings = forwardRef((_, ref) => {
+interface PokerModalSettingsProps {
+  componentsRef: SharedComponentsRef
+}
+
+export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, ref) => {
   const store = useStores()
   const tableSettingsRef = useRef(null)
   const settingOptions = useRef<Array<{title: string, isSelected: boolean}>>(initialListSwitchItems).current

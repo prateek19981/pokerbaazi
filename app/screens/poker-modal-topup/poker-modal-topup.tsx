@@ -17,6 +17,7 @@ import { CustomImage, RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-topup.styles'
 import { translate } from '../../i18n'
 import { colors } from '@theme'
+import { PokerModalTopupProps } from './poker-modal-topup.props'
 
 const chips = images['image_chips']
 
@@ -58,27 +59,7 @@ const PokerModalTopupComponent = memo(
       maxBuyIn: 0,
       isTopUpAllowed: false,
       sliderContent: '',
-      topUpMessageStatus: 0,
-    }).current
-
-    const setTopUpAvailabilityMessage = useRef(msg => {
-      topUpMessageRef.current.setNativeProps({ text: msg })
-    }).current
-
-    const setTopUpLoad = useRef(value => {
-      topUpData.isTopUpAllowed = value
-    }).current
-
-    const setTopUpMessageStatus = useRef(status => {
-      topUpData.topUpMessageStatus = status
-    }).current
-
-    const setMinBuyInRef = useRef(value => {
-      minBuyInText.current.setNativeProps({ text: `${value}` })
-    }).current
-
-    const setMaxBuyInRef = useRef(value => {
-      maxBuyInText.current.setNativeProps({ text: `${value}` })
+      override: false,
     }).current
 
     const setBalance = useRef(balance => {
@@ -91,13 +72,6 @@ const PokerModalTopupComponent = memo(
 
     const setSliderContent = useRef(value => {
       topUpData.sliderContent = `${value}`
-    }).current
-
-    const setBuyInData = useRef((minBuyIn, maxBuyIn) => {
-      topUpData.minBuyIn = minBuyIn
-      topUpData.maxBuyIn = maxBuyIn
-      sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
-      sliderRef.current && sliderRef.current.setValue(maxBuyIn)
     }).current
 
     const setIsLoading = useRef(loading => {
@@ -116,7 +90,7 @@ const PokerModalTopupComponent = memo(
           errorStatusRef.current.setNativeProps({ display: 'none' })
         } else {
           errorTrueRef.current.setNativeProps({ display: 'flex' })
-          if (topUpData.topUpMessageStatus === 103) {
+          if (topUpData.override) {
             errorStatusRef.current.setNativeProps({ display: 'flex' })
             errorFalseRef.current.setNativeProps({ display: 'none' })
           }
@@ -129,19 +103,28 @@ const PokerModalTopupComponent = memo(
       loaderRef.current.setNativeProps({ animating: false })
     }).current
 
+    const setTopUpData = useRef((minBuyIn: number, maxBuyIn: number, isTopUpAllowed: boolean, override: boolean, topUpMessage: string) => {
+      minBuyInText.current.setNativeProps({ text: `${minBuyIn}` })
+      maxBuyInText.current.setNativeProps({ text: `${maxBuyIn}` })
+
+      topUpData.minBuyIn = minBuyIn
+      topUpData.maxBuyIn = maxBuyIn
+      sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
+      sliderRef.current && sliderRef.current.setValue(maxBuyIn)
+      topUpData.isTopUpAllowed = isTopUpAllowed
+
+      topUpData.override = override
+      topUpMessageRef.current && topUpMessageRef.current.setNativeProps({ text: topUpMessage })
+    }).current
+
     useImperativeHandle(ref, () => ({
       show: topUpRef.current.show,
       hide,
       setTopUpInput,
       setSliderContent,
       setIsLoading,
-      setMinBuyInRef,
-      setMaxBuyInRef,
       setBalance,
-      setBuyInData,
-      setTopUpAvailabilityMessage,
-      setTopUpMessageStatus,
-      setTopUpLoad
+      setTopUpData,
     }))
 
     const validateTopUpAmount = () => {
@@ -228,7 +211,7 @@ const PokerModalTopupComponent = memo(
                 </View>
                 <View style={styles.AddCashContainer}>
                   <TouchableOpacity
-                    activeOpacity={0.3}
+                    activeOpacity={activeOpacity}
                     style={styles.AddCashButton}
                     onPress={() => {
                       closeModal()
@@ -323,7 +306,7 @@ const PokerModalTopupComponent = memo(
   })
 )
 
-export const PokerModalTopup = forwardRef((_, ref) => {
+export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => {
   const navigation = useNavigation()
   const store = useStores()
 
@@ -339,7 +322,7 @@ export const PokerModalTopup = forwardRef((_, ref) => {
   const currGameState = useRef(null)
 
   const updateModalUI = useCallback((data) => {
-    const { isTopUpAllowed, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, topUpMessageStatus } = data
+    const { isTopUpAllowed, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, override } = data
 
     const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
     const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
@@ -348,14 +331,7 @@ export const PokerModalTopup = forwardRef((_, ref) => {
       topUpModalRef.current.setBalance(userStake)
     }
 
-    topUpModalRef.current.setTopUpAvailabilityMessage(topUpAvailabilityMessage)
-    topUpModalRef.current.setTopUpMessageStatus(topUpMessageStatus)
-
-    gameMinBuyIn && topUpModalRef.current.setMinBuyInRef(roundedMinBuyIn)
-    gameMaxBuyIn && topUpModalRef.current.setMaxBuyInRef(roundedMaxBuyIn)
-    gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
-
-    topUpModalRef.current.setTopUpLoad(isTopUpAllowed)
+    gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setTopUpData(roundedMinBuyIn, roundedMaxBuyIn, isTopUpAllowed, override, topUpAvailabilityMessage)
 
     if (isTopUpAllowed && gameMaxBuyIn) {
       sliderContent.current = `${roundedMaxBuyIn}`

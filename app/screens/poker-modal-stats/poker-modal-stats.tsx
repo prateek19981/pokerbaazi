@@ -17,8 +17,7 @@ import { CustomImage, GenericErrorLottie, PieChart, SwipeModal } from '@componen
 import { colors, Icon } from '@theme'
 import { FlatList } from "react-native-gesture-handler"
 import { translate } from '../../i18n'
-
-interface PokerModalStatsProps { }
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 interface PokerModalStatsComponentProps{
   username: string
@@ -235,7 +234,11 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
   )
 }))
 
-export const PokerModalStats = forwardRef((_, ref) => {
+interface PokerModalStatsProps {
+  componentsRef: SharedComponentsRef
+}
+
+export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => {
 
   const store = useStores()
 

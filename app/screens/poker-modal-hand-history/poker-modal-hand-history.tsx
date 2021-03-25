@@ -12,7 +12,7 @@ import {
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
-import { PokerModalHandHistoryComponentProps } from './poker-modal-hand-history.props'
+import { PokerModalHandHistoryComponentProps, PokerModalHandHistoryProps } from './poker-modal-hand-history.props'
 import {
   Text,
   TextInput,
@@ -32,8 +32,6 @@ import { Device, images } from '@utils'
 
 const rightArrow = images['image_right_arrow']
 const leftArrow = images['image_left_arrow']
-
-interface PokerModalHandHistoryProps { }
 
 const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
   const {
@@ -222,7 +220,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   )
 }))
 
-export const PokerModalHandHistory = forwardRef((_, ref) => {
+export const PokerModalHandHistory = forwardRef((props: PokerModalHandHistoryProps, ref) => {
 
   const store = useStores()
   const handHistoryRef = useRef(null)

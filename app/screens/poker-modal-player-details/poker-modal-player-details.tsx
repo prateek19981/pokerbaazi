@@ -20,6 +20,7 @@ import { PlayerInfo } from './poker-modal-player-info'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { translate } from '../../i18n'
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 const colorLiterals = [
   colors.palette.white,
@@ -76,7 +77,11 @@ const modalContentKeys = {
   }
 }
 
-export const PokerModalPlayerDetails = forwardRef((_, ref) => {
+interface PokerModalPlayerDetails {
+  componentsRef: SharedComponentsRef
+}
+
+export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetails, ref) => {
   const store = useStores()
   const { getMyCareerStats, isStatsLoading, cashPercentage, tournamentPercentage, noStatisticFound } = store.MyCareerStore
 
@@ -135,11 +140,10 @@ export const PokerModalPlayerDetails = forwardRef((_, ref) => {
     }
   }).current
 
-  const hideModal = useRef(() => {
+  const hide = useRef(() => {
     editNotesEnabled.current = true
     playerInfoModalRef.current && playerInfoModalRef.current.hide()
     notesInputModalRef.current && notesInputModalRef.current.hide()
-    store.PokerTables.setShowOpponentModal({ isVisible: false })
   }).current
 
   const savePlayerNotes = useCallback(async () => {
@@ -181,7 +185,7 @@ export const PokerModalPlayerDetails = forwardRef((_, ref) => {
     // Not able to access table.c inside for some reason, it shows table.c is undefined/null
     // table.c.sendEmoji(emojiId)
 
-    hideModal()
+    hide()
     await store.PokerTables.activeTable.c.sendEmoji(emojiId)
 
   }, [store.PokerTables.activeTable])
@@ -214,11 +218,6 @@ export const PokerModalPlayerDetails = forwardRef((_, ref) => {
     showPlayerInfo()
     getPlayerNote()
     getMyCareerStats(screenId, gameType, userId)
-  }
-
-  const hide = () => {
-    editNotesEnabled.current = true
-    playerInfoModalRef.current && playerInfoModalRef.current.hide()
   }
 
   const setStatisticsData = () => {
@@ -254,7 +253,7 @@ export const PokerModalPlayerDetails = forwardRef((_, ref) => {
     <>
       <PlayerInfo
         ref={playerInfoModalRef}
-        hideModal={hideModal}
+        hideModal={hide}
         editPlayerNotes={editPlayerNotes}
         colorLiterals={colorLiterals}
         setColorActive={setColorActive}

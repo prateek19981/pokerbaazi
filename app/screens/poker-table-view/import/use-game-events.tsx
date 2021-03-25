@@ -94,7 +94,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState.state?.gameBigBlind)
 
       // Setting seats with no player to cross or empty icon
-
       blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
       blocks.commonValues.current.setTourney(gameState.state?.isTourney)
 

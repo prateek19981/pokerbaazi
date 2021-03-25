@@ -12,6 +12,7 @@ import { images } from '@utils'
 import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
 import { styles } from './poker-modal-theme.styles'
 import { Text, TouchableOpacity, View } from 'react-native'
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 const tabPreviews = {
   classic: images['image_table_preview_1'],
@@ -59,7 +60,11 @@ interface PokerModalThemeRef {
   hide: () => void
 }
 
-export const PokerModalTheme = forwardRef((_, ref) => {
+interface PokerModalThemeProps {
+  componentsRef: SharedComponentsRef
+}
+
+export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => {
   const store = useStores()
 
   const themeModalRef = useRef(null)
