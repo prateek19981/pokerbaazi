@@ -40,19 +40,26 @@ function getTotalPotInfo(this: TableConnector, response: any) {
 }
 
 function processUserAllInAction(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const source = response.classObj
   const stopSpinner = { timestamp: 0 }
 
   const betChips = getBetChipsInfo.call(this, response)
   const userStatus = getUserStatusInfo.call(this, response)
   const totalPot = getTotalPotInfo.call(this, response)
 
-  stopSpinner.timestamp = response.classObj.timestamp
+  stopSpinner.timestamp = source.timestamp
 
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
   this.fireDataEvent('table-update-pot', totalPot)
 
   // Animation events
+  if (this.parseInt(source.userId) === session.USER_ID) {
+    this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
+  }
   this.fireAnimationEvent('table-player-status', userStatus)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
   this.fireAnimationEvent('table-player-balance', betChips)

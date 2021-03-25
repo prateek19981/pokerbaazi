@@ -206,7 +206,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     toggleJoinSimilarLoader(toValue)
   }).current
 
-  const toggleTurnTimer = useRef((index: number, toValue: number, time, duration = animationDuration) => {
+  const toggleTurnTimer = useRef((index: number, toValue: number, duration = animationDuration) => {
     if (duration) {
       Animated.timing(
         tabsInfo[index].turnIndicatorOpacity,

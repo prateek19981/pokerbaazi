@@ -540,13 +540,13 @@ function getGameStateInfo(this: TableConnector, response: any) {
     showHandStrength: this.parseBool(source.handStrength) && this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards),
     sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
     isTourney: this.isTourney,
+    anteAmount: this.parseInt(source.ante),
     isProgressiveBounty,
     isInit: true,
     gameNumberOfCards,
     gameId,
     isPrivateTable,
     gameName: source.tournamentName,
-    anteAmount: this.parseFloat(source.ante)
   }
 }
 
@@ -844,7 +844,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
 
   // Show hide user tab indicator
   if (userInGame && (turnSeatId === gameState.userSeatId)) {
-    this.fireAnimationEvent('table-player-tab-indicator-show', hideUserCards)
+    this.fireAnimationEvent('table-player-tab-timer-show', hideUserCards)
   } else {
     this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
   }

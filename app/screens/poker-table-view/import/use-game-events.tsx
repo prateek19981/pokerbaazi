@@ -547,7 +547,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       modals.commonMessage.current && modals.commonMessage.current.show(params)
     }
 
-    else if (event === 'block-details-set-data') {
+    else if (event === 'table-details-set-data') {
       blocks.details.current && blocks.details.current.setData(params)
     }
 
@@ -555,7 +555,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       sharedComponents.buyIn.current && sharedComponents.buyIn.current.show(gameState, null, true)
     }
 
-    else if (event === 'table-player-tab-indicator-show') {
+    else if (event === 'table-player-tab-timer-show') {
       sharedComponents.tabs.current.toggleTabTimer(tableIndex, true)
     }
 

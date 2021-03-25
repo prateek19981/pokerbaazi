@@ -123,6 +123,9 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameOptionAutoDoubleReBuyChecked: this.parseBool(source.autoDoubleRebuyChecked),
     gameOptionAutoAddOnChecked: this.parseBool(source.autoAddonChecked),
     gameLevel: this.parseInt(source.level),
+    gameSmallBlind: this.parseInt(source.smallBlind),
+    gameBigBlind: this.parseInt(source.bigBlind),
+    anteAmount: this.parseInt(source.ante),
     flopState: 'preFlop',
     userInGame,
     userSeatId
@@ -279,7 +282,10 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     gameOptionAutoReBuyChecked,
     gameOptionAutoDoubleReBuyChecked,
     gameOptionAutoAddOnChecked,
-    gameLevel
+    gameLevel,
+    gameSmallBlind,
+    gameBigBlind,
+    anteAmount
   } = getGameStateInfo.call(this, response)
 
   const dealCards = getDealCardsInfo.call(this, response, userInGame)
@@ -293,9 +299,9 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.isSitOut = isSitOut
   gameState.gameLevel = gameLevel
 
-  details.gameSmallBlind = response.classObj.smallBlind
-  details.gameBigBlind = response.classObj.bigBlind
-  details.anteAmount = response.classObj.ante
+  details.gameSmallBlind = gameSmallBlind
+  details.gameBigBlind = gameBigBlind
+  details.anteAmount = anteAmount
   details.timestamp = response.classObj.timestamp
 
   gameState.timestamp = response.classObj.timestamp
@@ -319,11 +325,8 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   // Show/hide bounty in tourneys
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
-    this.fireAnimationEvent('block-details-set-data', details)
+    this.fireAnimationEvent('table-details-set-data', details)
   }
-  // else {
-  //   this.fireAnimationEvent('table-bounty-hide', bountyHide)
-  // }
 
   // this.fireAnimationEvent('table-player-image-init', userSeats)
   this.fireAnimationEvent('table-player-init', userSeats)

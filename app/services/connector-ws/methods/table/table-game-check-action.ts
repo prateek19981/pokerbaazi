@@ -16,13 +16,20 @@ function getUserStatusInfo(this: TableConnector, response: any) {
 }
 
 function processUserCheckAction(this: TableConnector, response: any) {
+  const lobbyConnector = this.getLobbyConnector()
+  const session = lobbyConnector.getSession()
+
+  const source = response.classObj
   const stopSpinner = { timestamp: 0 }
 
   const userStatus = getUserStatusInfo.call(this, response)
 
-  stopSpinner.timestamp = response.classObj.timestamp
+  stopSpinner.timestamp = source.timestamp
 
   // Animation events
+  if (this.parseInt(source.userId) === session.USER_ID) {
+    this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
+  }
   this.fireAnimationEvent('table-player-status', userStatus)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
 }
