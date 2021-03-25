@@ -1,39 +1,28 @@
-import React, { useCallback, forwardRef, useImperativeHandle, useRef, Ref, memo } from 'react'
-import { StyleSheet, TextStyle, View, ViewStyle, TextInput } from 'react-native'
-import { palette } from '../../../../theme/palette'
-import { Device, convertNumberToCommasKLC } from '@utils'
+import React, { forwardRef, useImperativeHandle, useRef, Ref, memo } from 'react'
+import { View, TextInput } from 'react-native'
+import { convertNumberToCommasKLC } from '@utils'
 import { translate } from '../../../../i18n'
 import { colors } from '@theme'
-import { BlockTableDetailsProps, BlockTableDetailsRef } from './block-table-details.props'
+import { BlockDetailsProps, BlockDetailsRef } from './block-details.props'
+import { styles } from './block-details.style'
 
-const styles = StyleSheet.create({
-  Container: {
-    position: 'absolute',
-    bottom: 170 * Device.tableScale,
-    left: '50%',
-    width: 240 * Device.tableScale,
-    marginLeft: -120 * Device.tableScale,
-    flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  TableName: {
-    color: palette.whiteFF,
-    marginRight: 8 * Device.tableScale,
-    fontSize: 10,
-    opacity: 0.35
-  } as TextStyle,
-
-})
-
-export const BlockTableDetails: React.FunctionComponent<any> = memo(
-  forwardRef((props: BlockTableDetailsProps, ref: Ref<BlockTableDetailsRef>) => {
+export const BlockDetails: React.FunctionComponent<any> = memo(
+  forwardRef((props: BlockDetailsProps, ref: Ref<BlockDetailsRef>) => {
 
     const gameNameRef = useRef<TextInput>(null)
     const gameInfoRef = useRef<TextInput>(null)
+    const details = useRef({
+      gameName: '',
+      gameSmallBlind: 0,
+      gameBigBlind: 0,
+      anteAmount: 0,
+      gameRitAllowed: false,
+      isTourney: false,
+      gameId: 1
+    })
 
-    const setDetails = useRef((details) => {
+    const setData = useRef((data) => {
+      details.current = { ...details.current, ...data }
       const {
         gameName,
         gameSmallBlind,
@@ -42,7 +31,7 @@ export const BlockTableDetails: React.FunctionComponent<any> = memo(
         gameRitAllowed,
         isTourney,
         gameId
-      } = details
+      } = details.current
 
       if (isTourney) {
         gameNameRef.current.setNativeProps({ text: `${gameName}` })
@@ -53,7 +42,7 @@ export const BlockTableDetails: React.FunctionComponent<any> = memo(
       }
     }).current
 
-    useImperativeHandle(ref, () => ({ setDetails }))
+    useImperativeHandle(ref, () => ({ setData }))
 
     return (
       <View style={styles.Container}>

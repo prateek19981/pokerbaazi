@@ -113,7 +113,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(null, { pots, potsRit })
       blocks.moveChips.current && blocks.moveChips.current.betChips(null, userChips)
       blocks.dealer.current && blocks.dealer.current.show(null, params.dealSeatId)
-      blocks.tableDetails.current && blocks.tableDetails.current.setDetails(params)
+      blocks.details.current && blocks.details.current.setData(params)
 
     }
 
@@ -545,6 +545,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-block-user') {
       sharedComponents.buyIn.current && sharedComponents.buyIn.current.hide()
       modals.commonMessage.current && modals.commonMessage.current.show(params)
+    }
+
+    else if (event === 'block-details-set-data') {
+      blocks.details.current && blocks.details.current.setData(params)
     }
 
     else if (event === 'table-buy-in-open') {

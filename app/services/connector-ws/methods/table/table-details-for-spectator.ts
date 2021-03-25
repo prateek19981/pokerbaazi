@@ -258,6 +258,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const dealerState: any = { }
   const gameSplitPots: any = { }
   const bountyHide: any = { }
+  const details: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
@@ -292,6 +293,11 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.isSitOut = isSitOut
   gameState.gameLevel = gameLevel
 
+  details.gameSmallBlind = response.classObj.smallBlind
+  details.gameBigBlind = response.classObj.bigBlind
+  details.anteAmount = response.classObj.ante
+  details.timestamp = response.classObj.timestamp
+
   gameState.timestamp = response.classObj.timestamp
 
   dealerState.dealSeatId = dealSeatId
@@ -313,6 +319,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   // Show/hide bounty in tourneys
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
+    this.fireAnimationEvent('block-details-set-data', details)
   }
   // else {
   //   this.fireAnimationEvent('table-bounty-hide', bountyHide)

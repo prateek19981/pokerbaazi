@@ -313,6 +313,7 @@ function processStartGame(this: TableConnector, response: any) {
   const extraTime: any = { }
   const hideState: any = { }
   const userSeatedState: any = { }
+  const details: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
@@ -359,6 +360,11 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.handStrength = handStrength
   gameState.timestamp = null
 
+  details.gameSmallBlind = response.classObj.smallBlind
+  details.gameBigBlind = response.classObj.bigBlind
+  details.anteAmount = response.classObj.ante
+  details.timestamp = response.classObj.timestamp
+
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
 
@@ -401,6 +407,7 @@ function processStartGame(this: TableConnector, response: any) {
   // Show/hide bounty in tourneys
   if (this.isTourney) {
     this.fireAnimationEvent('table-bounty-show', bountyDetails)
+    this.fireAnimationEvent('block-details-set-data', details)
   }
   // else {
   //   this.fireAnimationEvent('table-bounty-hide', bountyHide)

@@ -116,7 +116,7 @@ module.exports = {
     handStrength: enableBlocks || false,
     winningHand: enableBlocks || false,
     bountyChips: enableBlocks || false,
-    tableDetails: enableBlocks || false
+    details: enableBlocks || false
   },
 
   ENABLED_MODALS: {

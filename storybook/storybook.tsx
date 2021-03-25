@@ -1,10 +1,11 @@
 import React, { FunctionComponent, useEffect } from 'react'
 import { configure, getStorybook, getStorybookUI } from '@storybook/react-native'
-import { createStackNavigator, HeaderBackButton } from '@react-navigation/stack'
+import { createStackNavigator } from '@react-navigation/stack'
 import { Welcome } from './views'
 import { useNavigation } from '@react-navigation/native'
 import { colors } from '../app/theme'
 import { StatusBar } from 'react-native'
+import { IconHeader } from '@components'
 declare let module
 
 configure(() => require('./storybook-registry'), module)
@@ -23,10 +24,16 @@ export const Storybook: FunctionComponent = props => {
   const navigation = useNavigation()
 
   const headerLeft = () => (
-    <HeaderBackButton
-      tintColor={colors.palette.white}
-      // style={{ labelStyle: { color: colors.palette.white } }}
+    <IconHeader
       onPress={() => navigation.goBack()}
+      icon="header-back"
+      size={41}
+      color={colors.palette.white}
+      style={{
+        height: 41,
+        width: 41,
+        justifyContent: 'center',
+      }}
     />
   )
 
