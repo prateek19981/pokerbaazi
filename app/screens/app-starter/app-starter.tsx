@@ -75,6 +75,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   const initStatusLabel = useRef()
 
   const timeline = useRef(new Animated.Value(1)).current
+  const statusValue = useRef(new Animated.Value(0)).current
 
   const animation = useMemo(() => {
 
@@ -85,6 +86,13 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     })
 
     return {
+      Status: {
+        opacity: statusValue.interpolate({
+          inputRange: [0, 1],
+          outputRange: [1, 0],
+          extrapolate: 'clamp',
+        })
+      },
       Container: {
         opacity: isUpdateMovie,
       },
@@ -127,6 +135,14 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       }
     }
   }, [])
+
+  const fadeStatus = useCallback(async () => {
+    Animated.timing(statusValue, {
+      toValue: 1,
+      duration: 150,
+      useNativeDriver: true,
+    }).start()
+  }, [statusValue])
 
   const fadeLogo = useCallback(async () => {
     Animated.timing(timeline, {
@@ -228,7 +244,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           onLoad={() => setLoaded(true)}
           resizeMode={'contain'}
         />
-        <Animated.View style={styles.StatusContainer}>
+        <Animated.View style={[styles.StatusContainer, animation.Status]}>
           <ActivityIndicator
             style={styles.StatusIndicator}
             size="small"
@@ -338,6 +354,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       RNBootSplash.hide().then(() => {})
       isFunction(props.onRendered) && props.onRendered()
       // checkForUpdate().then(() => {})
+      fadeStatus()
     }
   }, [startUpdateMovie, loaded])
 
