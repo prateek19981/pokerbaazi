@@ -7,7 +7,7 @@ function processTourneyStakeDetails(this: TourneyConnector, response: any) {
   result.rebuyInCount = this.parseInt(source.rebuyCount)
   result.rebuyEndLevel = this.parseInt(source.rebuyEndLevel)
   result.addonAvailable = this.parseBool(source.addonAvailable)
-  result.lateRegAvailable = this.parseBool(source.lateRegAvailabl)
+  result.lateRegAvailable = this.parseBool(source.lateRegAvailable)
   result.paidPlayers = this.parseInt(source.playersPerTable)
   result.isAddOnAvailable = this.parseBool(source.addonAvailable)
 

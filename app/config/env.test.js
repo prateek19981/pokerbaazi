@@ -143,7 +143,7 @@ module.exports = {
     pokerModalGameTableStats: enableMainModals || false,
     pokerModalMiniTourney: enableMainModals || false,
     pokerModalHandHistory: enableMainModals || false,
-    pokerModalCha: enableMainModals || false,
+    pokerModalChat: enableMainModals || false,
     pokerModalBuyIn: enableMainModals || false,
     pokerModalTopup: enableMainModals || false,
   },

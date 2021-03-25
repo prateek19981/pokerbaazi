@@ -64,7 +64,7 @@ export const useGameSharedComponents = function() {
       {config.ENABLED_MODALS.pokerModalGameTableStats && <PokerModalStats ref={componentsRef.stats} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalMiniTourney && <PokerModalMiniTourney ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalHandHistory && <PokerModalHandHistory ref={componentsRef.handHistory} componentsRef={componentsRef}/>}
-      {config.ENABLED_MODALS.pokerModalCha && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.pokerModalChat && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalBuyIn && <PokerModalBuyIn ref={componentsRef.buyIn} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalTopup && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
     </>
