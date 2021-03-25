@@ -214,23 +214,29 @@ const requestUserPermission = async () => {
   return false
 }
 
-export const saveTokenToFirestore = async (userId, username) => {
-  // console.log('saveTokenToFirestore for user: ', userId, username)
+// export const saveTokenToFirestore = async (userId, username) => {
+//   console.log('saveTokenToFirestore for user: ', userId, username)
+//   const token = await Storage.loadString(config.FIREBASE_CONFIG.notificationTokenStorageKey, Device.isRelease)
+//   if (userId && token) {
+//     try {
+//       await firestore()
+//         .collection('user')
+//         .doc(userId)
+//         .set({
+//           tokens: firestore.FieldValue.arrayUnion(token),
+//           username: username
+//         })
+//         .then(() => {})
+//     } catch (e) {
+//       console.log('saveTokenToFirestore Exception', e)
+//     }
+//   }
+// }
+
+export const loadFirebaseMessagingTokenFromAsync = async () => {
   const token = await Storage.loadString(config.FIREBASE_CONFIG.notificationTokenStorageKey, Device.isRelease)
-  if (userId && token) {
-    try {
-      await firestore()
-        .collection('user')
-        .doc(userId)
-        .set({
-          tokens: firestore.FieldValue.arrayUnion(token),
-          username: username
-        })
-        .then(() => {})
-    } catch (e) {
-      // console.log('saveTokenToFirestore Exception', e)
-    }
-  }
+  if (token) return token
+  return ""
 }
 
 export const initFirebase = async () => {

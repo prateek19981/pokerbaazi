@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-import { Device, Storage, saveTokenToFirestore } from '@utils'
+import { Device, Storage, loadFirebaseMessagingTokenFromAsync, getCommonParams } from '@utils'
 import ApiService from '../../services/account-api/network/api-service'
 import {
   getFirebaseUser,
@@ -90,9 +90,16 @@ const authSessionActions = (self) => ({
             }
 
             if (!gameAuthToken) {
-              const gameTokenResponse = yield Api.gameLogin({
-                'firebase_id_token': firebaseIdToken,
+              const firebaseMessagingToken = yield loadFirebaseMessagingTokenFromAsync()
+              const deviceParams = yield getCommonParams()
+              const gameLoginParams: any = {
+                "firebase_id_token": firebaseIdToken,
                 'user_id': gameUserId,
+                'firebase_messaging_token': firebaseMessagingToken
+              }
+              const gameTokenResponse = yield Api.gameLogin({
+                ...deviceParams,
+                ...gameLoginParams
               })
               if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.['game_auth_token']) {
                 userSessionData = gameTokenResponse.msg
@@ -191,7 +198,6 @@ const authSessionActions = (self) => ({
 
               autoLogin = true
               yield self.saveUserSession(userSessionData)
-              saveTokenToFirestore(gameUserId, gameUsername).then(() => {})
               return true
             }
 
@@ -209,7 +215,6 @@ const authSessionActions = (self) => ({
             return false
           }
         }
-        saveTokenToFirestore(gameUserId, gameUsername).then(() => {})
         return true
       }
 
