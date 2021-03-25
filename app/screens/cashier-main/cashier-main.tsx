@@ -5,6 +5,7 @@ import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 import StarIcon from './assets/star-icon.svg'
+import CommissionIcon from './assets/commission-icon.svg'
 
 import { CardView, InfoButton, LoadProgress, useToaster } from '../../components'
 
@@ -118,6 +119,15 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     )
   }
 
+  const openCommissionAmountModal = () => {
+    showDialog(
+      ScreenID,
+      DialogStateEnum.NONE,
+      'accountApi.CommissionInfoHeader',
+      'accountApi.CommissionInfoMessage'
+    )
+  }
+
   useFocusEffect(useCallback(() => {
     (async () => {
       await initCashierInfo()
@@ -141,7 +151,6 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const onWithdraw = () => {
-    console.log('kycRemainingSteps.kycRemainingStep ', kycRemainingSteps.kycRemainingStep)
     if (!kycRemainingSteps.kycRemainingStep) {
       navigation.navigate('CashierWithdrawFunds')
     } else {
@@ -209,7 +218,6 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       const uri = `${config.WEB_ACCOUNT_URI}/pbuser/buychips?token=${sessionId}&type=app`
       navigation.navigate('BrowserView', { uri, title: 'Add Cash' })
     } else {
-      console.log(JSON.stringify(personalInformation, null, 2))
       if (personalInformation.firstName && personalInformation.firstName !== 'none') {
         navigation.navigate('CashierAddCash')
       } else {
@@ -348,7 +356,13 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
             <Text style={styles.ContentText}>{title}</Text>
             <CustomImage style={styles.InfoIcon} source={info} />
           </TouchableOpacity>
-          <InfoButton style={isGreyedOutAction && styles.GreyedOutButton} onPress={onFieldAction} label={infoButtonText} />
+          {!!infoButtonText && (
+            <InfoButton
+              style={isGreyedOutAction && styles.GreyedOutButton}
+              onPress={onFieldAction}
+              label={infoButtonText}
+            />
+          )}
         </View>
         <Text style={styles.AmountText}>
           {isRealMoney ? '\u20B9' : ''}{convertNumberToCommasKLC(value, false, true)}
@@ -393,6 +407,15 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
             isRealMoney: true,
             onInfoIconPress: openLockedAmountModal,
             onFieldAction: () => { navigation.navigate('LockedAmountDetail') }
+          })}
+          {balancesField({
+            title: "Commission Balance",
+            infoButtonText: '',
+            value: CashierStore.commission,
+            isRealMoney: true,
+            onInfoIconPress: openCommissionAmountModal,
+            onFieldAction: () => {},
+            IconSvg: CommissionIcon
           })}
         </CardView>
       </>

@@ -20,6 +20,7 @@ import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
 import { BlockPlayer } from '../blocks/block-player/block-player'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 export interface BlocksCommonValues{
@@ -36,7 +37,7 @@ export interface BlocksCommonValues{
   }
 }
 
-export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints) => {
+export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
   const store = useStores()
 
@@ -92,7 +93,6 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       current: {
         setCurrentUserSeated,
         setTourney,
-        // setUserSeated,
       }
     },
     bountyChips: useRef(null)
@@ -102,10 +102,10 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     const seatInfo = gameState.state.userSeats.find((user: any) => user.seatId === seatId)
     if (!seatInfo) {
       if (!table.userSeated && !gameState.state.isTourney) {
-        store.PokerTables.setShowBuyIn({ isVisible: true, seatId: seatId })
+        sharedComponents.buyIn.current.show(gameState, seatId)
       }
     } else {
-      store.PokerTables.setShowOpponentModal({ isVisible: true, seatId: seatId })
+      sharedComponents.playerDetails.current.show(seatId, gameState)
     }
   }, [table])
 
@@ -166,7 +166,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.player && <BlockPlayer ref={blocks.player} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} />}
+        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} sharedComponents={sharedComponents} tableIndex={tableIndex}/>}
         {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} />}
         {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} />}

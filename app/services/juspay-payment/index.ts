@@ -120,7 +120,12 @@ export const useJsupaySdk = (screenId, store) => {
     const { orderId, action, status } = payload || {}
     if (errorCode && error) {
       clearPaymentState()
-      const juspayError = capitalize(errorMessage.split("_").join(" "))
+      let juspayError = ''
+      if (errorMessage === 'USER_ABORTED') {
+        juspayError = 'You have aborted the transaction'
+      } else {
+        juspayError = capitalize(errorMessage.split("_").join(" "))
+      }
       setError(screenId, 'accountApi.juspayError', { juspayError })
     } else if (orderId && action) {
       navigation.navigate('CahierPaymentStatus')

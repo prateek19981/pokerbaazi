@@ -10,8 +10,6 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native'
-import Facebook from './assets/facebook-logo.svg'
-import Google from './assets/google-logo.svg'
 
 import { SafeAreaView } from 'react-native-safe-area-context'
 

@@ -8,8 +8,10 @@ import { useStores } from '@models'
 import moment from 'moment'
 import { useNavigation } from '@react-navigation/native'
 import DateTimePicker from '@react-native-community/datetimepicker'
+import { colors } from '@theme'
 const CUSTOM = 'c'
-const DEFAULT_OPTION = { label: 'Duration', value: 'default' }
+
+const DEFAULT_OPTION = { label: 'Duration', value: 'default', color: colors.palette.grey57 }
 
 const dateFormatToShown = (date) => (moment(date).format('DD MMMM YYYY'))
 const dateFormatToSave = (date) => (moment(date).format('YYYY-MM-DD'))

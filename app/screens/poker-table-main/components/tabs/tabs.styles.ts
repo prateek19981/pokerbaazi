@@ -79,14 +79,14 @@ export const styles = StyleSheet.create({
     color: colors.palette.whiteFF,
     fontSize: 13 * Device.tableScale,
     fontFamily: fonts.regular,
-    padding: 1,
+    textAlign: 'center',
     includeFontPadding: false
   } as TextStyle,
 
   UserTurnNotification: {
     position: 'absolute',
-    width: 16 * Device.tableScale,
-    height: 16 * Device.tableScale,
+    width: 19 * Device.tableScale,
+    height: 19 * Device.tableScale,
     top: -5 * Device.tableScale,
     right: -5 * Device.tableScale,
     backgroundColor: colors.palette.redCC0,

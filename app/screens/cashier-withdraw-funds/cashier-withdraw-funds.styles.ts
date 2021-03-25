@@ -86,6 +86,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
+  CenteredRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   ButtonIconPosition: {
     marginLeft: 6,
   },

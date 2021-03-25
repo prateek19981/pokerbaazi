@@ -1,5 +1,6 @@
 import { TableConnector } from '@services'
 import _ from 'lodash'
+
 // @ts-ignore
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -379,6 +380,8 @@ function processWinnerDetails(this: TableConnector, response: any) {
   if (winnerHand.winningHand) {
     this.fireAnimationEvent('table-winning-hand-show', winnerHand)
   }
+
+  this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
 
 }
 

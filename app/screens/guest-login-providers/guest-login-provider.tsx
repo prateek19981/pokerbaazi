@@ -4,9 +4,14 @@ import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { useNavigation } from '@react-navigation/native'
 import { useSignInProvider } from '../../services/firebase-oauth/react-hooks'
-import { USER_NOT_FOUND } from '../../services/firebase-oauth/oauth-errors/err-codes'
+import {
+  EMAIL_NOT_VERIFIED,
+  PHONE_NOT_VERIFIED,
+  USER_NOT_FOUND,
+} from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { FlowType, getMessage, getSignInParams, MfaType } from '@utils'
 import { SocialLogin } from '../../components/social-login/social-login'
+import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 const BUTTON_ACTIVE_OPACITY = 0.6
 const MAX_LENGTH = 10
@@ -18,6 +23,7 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
   const rootStore = useStores()
   const [isLoading, setIsLoading] = useState(false)
   const [provider, setProvider] = useState('')
+  const [user, setUser] = useState(null)
   const { addSnackbar } = rootStore.ToasterStore
 
   const { apiError, apiStatus, creds, setCreds } = useSignInProvider()
@@ -26,8 +32,27 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
   // This will show the toast message during errors
   useEffect(() => {
     if (apiError) {
-      addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      // console.log("Error in sign in credentials", JSON.stringify(apiError))
+      if ('errCode' in apiError && apiError.errCode === USER_NOT_FOUND.errCode) {
+        navigation.navigate('GuestRegisterMoreDetails', {
+          provider: creds.provider,
+          firebaseToken: creds.firebase_token,
+          phoneNumber: user.phoneNumber,
+          email: user.email,
+        })
+      } else if ('errCode' in apiError && apiError.errCode === EMAIL_NOT_VERIFIED.errCode) {
+        addSnackbar('Email is not verified, please login using mobile number/credentials', SnackbarStatus.ERROR, true, SnackbarDuration.LONG)
+        navigation.navigate('GuestLoginCredentials')
+      } else if ('errCode' in apiError && apiError.errCode === PHONE_NOT_VERIFIED.errCode) {
+        addSnackbar("Phone number is not verified, Please verify once.", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        const activateCreds: ActivateLegacy = {
+          'firebase_token': creds.firebase_token,
+          'provider': creds.provider,
+        }
+        navigation.navigate('GuestActivateLegacyUser', { activateCreds })
+      } else {
+        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        // console.log("Error in sign in credentials", JSON.stringify(apiError))
+      }
     }
     setIsLoading(false)
   }, [apiError])
@@ -43,7 +68,7 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
       } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {
         setIsLoading(false)
         navigation.navigate('GuestOneTimePassword', {
-          phoneNo: apiStatus.userInfo.phno,
+          phoneNo: apiStatus.userInfo.phno.number,
           flowType: FlowType.SignInProvider,
           mfaType: MfaType.CustomMfa,
           creds,
@@ -51,7 +76,7 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
       } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'FIREBASE_MFA') {
         setIsLoading(false)
         navigation.navigate('GuestOneTimePassword', {
-          phoneNo: apiStatus.userInfo.phno,
+          phoneNo: apiStatus.userInfo.phno.number,
           flowType: FlowType.SignInProvider,
           mfaType: MfaType.FirebaseMfa,
           creds,
@@ -65,6 +90,7 @@ export const GuestLoginProvider: React.FunctionComponent<GuestLoginProviderProps
   const signIn = async (fireBaseToken: string, provider: 'google' | 'facebook', user) => {
     setIsLoading(true)
     setProvider(provider)
+    setUser(user)
     const signInParams = await getSignInParams()
     setCreds(
       {

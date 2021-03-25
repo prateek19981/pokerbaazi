@@ -8,7 +8,6 @@ import React, {
   useRef,
 } from 'react'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 import { images } from '@utils'
 import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
 import { styles } from './poker-modal-theme.styles'
@@ -55,7 +54,12 @@ const cardBackTabItems = [
   { key: 'bigFoot', name: 'Retro', isActive: false, card: 'CB' },
 ]
 
-export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
+interface PokerModalThemeRef {
+  show: () => void
+  hide: () => void
+}
+
+export const PokerModalTheme = forwardRef((_, ref) => {
   const store = useStores()
 
   const themeModalRef = useRef(null)
@@ -143,11 +147,6 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
     }
   }).current
 
-  useImperativeHandle(ref, () => ({
-    show: themeModalRef.current.show,
-    hide: themeModalRef.current.hide
-  }))
-
   const getValue = () => {
     if (store.PokerTables.pokerTableSettings.currentTheme) {
       const { backgroundType, frontCardType, backCardType } = store.PokerTables.pokerTableSettings.currentTheme
@@ -164,7 +163,7 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
       cardBackItemsList[selectedCardBackIndex.current].key
     )
 
-    store.PokerTables.setShowThemeSettings(false)
+    themeModalRef.current.hide()
   }
 
   const resetThemes = () => {
@@ -274,16 +273,23 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
     )
   }
   const hideModal = useRef(() => {
-    store.PokerTables.setShowThemeSettings(false)
+    themeModalRef.current.hide()
   }).current
 
   useEffect(() => {
     updateTabActiveItems(0)
   }, [])
 
+  useImperativeHandle(ref, () => ({
+    show: themeModalRef.current.show,
+    hide: themeModalRef.current.hide
+  }))
+
+  // console.log('PokerModalTheme Render')
+
   return (
     <SwipeModal
-      ref={themeModalRef }
+      ref={themeModalRef}
       onBackdropPress={hideModal}
       onModalHide={hideModal}
       showHeader={false}
@@ -323,24 +329,5 @@ export const PokerModalThemeComponent = memo(forwardRef((props: {}, ref) => {
         <View style={styles.Bottom}>{renderFooter()}</View>
       </View>
     </SwipeModal>
-  )
-}))
-
-export const PokerModalTheme: Component = observer(() => {
-  const store = useStores()
-
-  const themeModalRef = useRef(null)
-  const isVisible = store.PokerTables.showThemeSettings.isVisible
-
-  useEffect(() => {
-    if (themeModalRef.current) {
-      isVisible ? themeModalRef.current.show() : themeModalRef.current.hide()
-    }
-  }, [isVisible])
-
-  return (
-    <PokerModalThemeComponent
-      ref={themeModalRef}
-    />
   )
 })

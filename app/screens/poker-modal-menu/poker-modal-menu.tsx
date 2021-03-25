@@ -1,29 +1,38 @@
-import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
-import { observer } from 'mobx-react-lite'
+import React, {
+  forwardRef,
+  memo,
+  MutableRefObject,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState
+} from 'react'
 import { useStores } from '@models'
 import { CustomImage, CustomImageRef, IconAvatar, SwipeModal } from '@components'
 import { TabActions, useNavigation } from '@react-navigation/native'
 import { styles } from './poker-modal-menu.styles'
 import { images } from '@utils'
-import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { InteractionManager, ScrollView, Text, TouchableOpacity, View, BackHandler } from 'react-native'
 import * as Haptics from 'expo-haptics'
 import { colors, Icon } from '@theme'
 import { Divider } from 'react-native-elements'
 import { GameListType } from '../../models/constants'
 import { PokerTableState } from '../poker-table-main/poker-table-main-state.props'
-
-interface PokerModalMenuProps { }
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 interface PokerModalMenuComponentProps {
-  userSeated: boolean
   gameState
+  hide: () => void
+  settingsRef: MutableRefObject<{show: () => void}>
+  themeRef: MutableRefObject<{show: () => void}>
+  topUpRef: MutableRefObject<{show: (arg?) => void}>
 }
 
 const isOFC = false
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo(props => {
-  const { userSeated, gameState } = props
+  const { gameState, hide, settingsRef, themeRef, topUpRef } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -89,7 +98,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   const onPressNavigateToScreen = (screen = null, params = {}) => {
-    store.PokerTables.setShowPokerMenu(false)
+    hide()
     requestAnimationFrame(() => {
       if (screen && screen === 'goBack') {
         navigation.goBack()
@@ -118,51 +127,49 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   ), [navigation])
 
   const onGoBackToLobby = () => {
-    // console.log(Date.now(), 'Navigating to BackToLobby')
-    store.PokerTables.setShowPokerMenu(false)
+    hide()
     InteractionManager.runAfterInteractions(() => {
-      // console.log(Date.now(), 'Navigating to BackToLobby - calling navigate')
       goBack()
     })
   }
 
   const onThemeSettingsPress = () => {
-    store.PokerTables.setShowPokerMenu(false)
+    hide()
     requestAnimationFrame(() => {
-      store.PokerTables.setShowThemeSettings(true)
+      themeRef.current && themeRef.current.show()
     })
   }
 
   const leaveSeatHandler = async () => {
-    store.PokerTables.setShowPokerMenu(false)
+    hide()
     requestAnimationFrame(async () => {
       await table.activeTable.c.leaveSeat(gameState.state?.userSeatId)
     })
   }
 
   const onTableSettingsPress = () => {
-    store.PokerTables.setShowPokerMenu(false)
+    hide()
     requestAnimationFrame(() => {
-      store.PokerTables.setShowTableSettings(true)
+      settingsRef.current && settingsRef.current.show()
     })
 
   }
 
   const onTopUpPress = () => {
-    store.PokerTables.setShowPokerMenu(false)
+    hide()
     requestAnimationFrame(() => {
-      store.PokerTables.setShowTopup(true)
+      topUpRef.current && topUpRef.current.show(gameState)
     })
   }
 
   const reBuy = async () => {
-    store.PokerTables.setShowPokerMenu(false)
+    hide()
     await table.activeTable.c.reBuyAvailability(gameState.state?.userSeatId)
   }
 
   const exitTableHandler = async () => {
     store.PokerTables.activeTable.setExitInProgress(true)
-    store.PokerTables.setShowPokerMenu(false)
+    hide()
     if (store.PokerTables.openTables.length === 1) {
       goBack()
       // navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
@@ -171,14 +178,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const jumpToCashier = TabActions.jumpTo('Cashier')
   const cashierHandler = async () => {
-    store.PokerTables.setShowPokerMenu(false)
+    hide()
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
     navigation.dispatch(jumpToCashier)
   }
 
   useEffect(() => {
     const itemsForCheckboxList = []
-    if (userSeated) {
+    if (gameState?.state?.userSeated) {
       if (isOFC) {
         itemsForCheckboxList.push({ name: 'Exit Next Hard', isActive: false }, { name: 'Auto Ready', isActive: false })
       }
@@ -208,7 +215,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   useEffect(() => {
-    if (userSeated && gameState.state?.isTourney) {
+    if (gameState?.state?.userSeated && gameState.state?.isTourney) {
       if (gameState.state?.gameAutoReBuyAllowed) {
         tourneyOptionRef[0].view && tourneyOptionRef[0].view.setNativeProps({ display: 'flex' })
         tourneyOptionRef[0].image && tourneyOptionRef[0].image.setNativeProps({
@@ -265,28 +272,28 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           <Text style={styles.MenuItemText}>Back to Lobby</Text>
         </TouchableOpacity>
 
-        {userSeated && !gameState?.state?.isTourney ? (
+        {gameState?.state?.userSeated && !gameState?.state?.isTourney ? (
           <TouchableOpacity onPress={leaveSeatHandler} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Leave Seat</Text>
           </TouchableOpacity>
         ) : null}
 
-        {userSeated && !gameState?.state?.isTourney ? (
+        {gameState?.state?.userSeated && !gameState?.state?.isTourney ? (
           <TouchableOpacity onPress={onTopUpPress} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Top up</Text>
           </TouchableOpacity>
         ) : null}
 
-        {userSeated && gameState?.state?.isTourney && gameState?.state?.gameReBuyAllowed ? (
+        {gameState?.state?.userSeated && gameState?.state?.isTourney && gameState?.state?.gameReBuyAllowed ? (
           <TouchableOpacity onPress={reBuy} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Rebuy</Text>
           </TouchableOpacity>
         ) : null}
 
-        {userSeated ? (
+        {gameState?.state?.userSeated ? (
           <>
             <TouchableOpacity
               onPress={updateStepAwayData}
@@ -318,7 +325,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         <Divider style={styles.Divider} />
 
-        {userSeated && gameState?.state?.isTourney &&
+        {gameState?.state?.userSeated && gameState?.state?.isTourney &&
         (tourneyOptionsListRef.map((item, index) => (
           <TouchableOpacity
             key={item.name}
@@ -339,7 +346,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           </TouchableOpacity>
         ))) }
 
-        {userSeated &&
+        {gameState?.state?.userSeated &&
         itemsList.map((item, index) => {
           return (
             <TouchableOpacity
@@ -360,7 +367,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           )
         })}
 
-        {userSeated && gameState?.state?.gameStraddleAllowed && (
+        {gameState?.state?.userSeated && gameState?.state?.gameStraddleAllowed && (
           <TouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer} activeOpacity={0.6}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
@@ -374,7 +381,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           </TouchableOpacity>
         )}
 
-        {!gameState?.state?.isTourney && userSeated && !gameState?.state?.gameRitAllowed && (
+        {!gameState?.state?.isTourney && gameState?.state?.userSeated && !gameState?.state?.gameRitAllowed && (
           <TouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer} activeOpacity={0.6}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
@@ -409,18 +416,21 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   )
 })
 
-export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = observer(props => {
+interface PokerModalProps {
+  componentsRef: SharedComponentsRef
+}
+
+export const PokerModalMenu = forwardRef((props: PokerModalProps, ref) => {
   const navigation = useNavigation()
   const store = useStores()
 
+  const { settings, theme, topUp } = props.componentsRef || { }
   const gameMenuModalRef = useRef(null)
-  const isVisible = store.PokerTables.showPokerMenu.isVisible
-  const table = store.PokerTables.activeTable
-  const currGameState = table?.roomId ? useGameState(table.roomId) : { }
 
-  const [gameState, setGameState] = useState(currGameState)
+  const [gameState, setGameState] = useState({})
 
   const onModalHide = async () => {
+    const table = store.PokerTables.activeTable
 
     const tableToExit = store.PokerTables.openTables.find(table => table.exitInProgress)
 
@@ -438,24 +448,25 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
       await store.PokerTables.exitTable(tableToExit, true)
     }
 
-    store.PokerTables.setShowPokerMenu(false)
   }
 
-  useEffect(() => {
-    if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected && isVisible) {
-      setGameState(currGameState)
-      gameMenuModalRef.current && gameMenuModalRef.current.show()
-    } else {
-      gameMenuModalRef.current && gameMenuModalRef.current.hide()
-    }
-  }, [isVisible])
+  const show = useRef((currGameState) => {
+    setGameState(currGameState)
+    gameMenuModalRef.current && gameMenuModalRef.current.show()
+  }).current
 
-  // console.log('PokerModalMenu Wrapper Render')
+  const hide = useRef(() => {
+    gameMenuModalRef.current && gameMenuModalRef.current.hide()
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide }))
+
+  // console.log('PokerModalMenuWrapper Render')
 
   return (
     <SwipeModal
       ref={gameMenuModalRef}
-      onBackdropPress={() => { store.PokerTables.setShowPokerMenu(false) }}
+      onBackdropPress={hide}
       onModalHide={onModalHide}
       slideDirection={'left'}
       showHeader={false}
@@ -465,9 +476,13 @@ export const PokerModalMenu: React.FunctionComponent<PokerModalMenuProps> = obse
       animatedContainerStyle={styles.PokerMenuModal}
     >
       <PokerModalMenuComponent
-        userSeated={table?.userSeated}
         gameState={gameState}
+        hide={hide}
+        settingsRef={settings}
+        themeRef={theme}
+        topUpRef={topUp}
       />
     </SwipeModal>
   )
-})
+}
+)

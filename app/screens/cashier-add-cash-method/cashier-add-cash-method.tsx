@@ -122,19 +122,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     selectedPaymentMode,
     selectedWallet,
     updateAppliedDepositCode,
-    updateSelectedCardDetail
+    updateSelectedCardDetail,
+    cardIcons
   } = rootStore.PaymentStore
   const { cardStore, upiStore, netBankingStore } = paymentMethods
   const { personalInformation } = rootStore.UserStore
 
   useJsupaySdk(ScreenId, rootStore.PaymentStore)
   useToaster(ScreenId, rootStore.PaymentStore)
-
-  const updateQuickNetbankingCode = () => {
-    InternetBanking.map((bank, index) => {
-      console.log(netBankingStore.bankList)
-    })
-  }
 
   useEffect(() => { getPaymentStoreData(ScreenId) }, [])
 
@@ -189,7 +184,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onQuickNetBankingIconPress = (bank) => {
     const { name, code } = bank
     updateSelectedNetBankingOption({ value: code, label: name })
-    paymentThroughNetBanking()
   }
 
   const onQuickUpiPress = (upiInfo) => {

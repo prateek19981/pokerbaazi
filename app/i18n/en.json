@@ -175,7 +175,9 @@
     "branchSharePrivateTableCampaign": "private-table-share-invite-code-app",
     "branchSharePrivateTableDeskptopUrl": "https://www.pokerbaazi.com/promotions",
     "noDepositYet": "One time successful deposit is required before withdrawal",
-    "pendingRequestToIncreaseDepositLimit": "Either you are in cooldown period or Your request is alreday pending."
+    "pendingRequestToIncreaseDepositLimit": "Either you are in cooldown period or Your request is alreday pending.",
+    "CommissionInfoHeader": "Commission Balance",
+    "CommissionInfoMessage": "This is some temporary text of Commission Dialog"
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",

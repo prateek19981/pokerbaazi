@@ -11,7 +11,6 @@ import React, {
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { ActivityIndicator, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { CustomImage, RangeSlider, SwipeModal } from '@components'
@@ -35,7 +34,6 @@ const PokerModalTopupComponent = memo(
   forwardRef((props: PokerModalTopUpProps, ref) => {
     const { overrideTopUp, onPressTopUp, gameBigBlind, gameSmallBlind, gameId } = props
 
-    const store = useStores()
     const navigation = useNavigation()
 
     const topUpRef = useRef(null)
@@ -183,14 +181,14 @@ const PokerModalTopupComponent = memo(
     }
 
     const closeModal = () => {
-      store.PokerTables.setShowTopup(false)
       Keyboard.dismiss()
+      topUpRef.current.hide()
       setTopUpInput(topUpData.maxBuyIn)
       sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
       setSliderContent(topUpData.maxBuyIn)
     }
 
-    // console.log('PokerModalTopUp render')
+    // console.log('PokerModalTopUp Render')
 
     return (
       <SwipeModal
@@ -233,7 +231,7 @@ const PokerModalTopupComponent = memo(
                     activeOpacity={0.3}
                     style={styles.AddCashButton}
                     onPress={() => {
-                      store.PokerTables.showTopup && store.PokerTables.setShowTopup(false)
+                      closeModal()
                       navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
                     }}
                   >
@@ -308,7 +306,7 @@ const PokerModalTopupComponent = memo(
               <TouchableOpacity
                 activeOpacity={activeOpacity}
                 onPress={() => {
-                  store.PokerTables.setShowTopup(false)
+                  closeModal()
                 }}
                 style={[styles.TopUpButton, styles.ButtonWidth]}
               >
@@ -325,11 +323,9 @@ const PokerModalTopupComponent = memo(
   })
 )
 
-const PokerModalTopupInternal: Component = observer(() => {
+export const PokerModalTopup = forwardRef((_, ref) => {
   const navigation = useNavigation()
   const store = useStores()
-
-  const isVisible = store.PokerTables.showTopup.isVisible
 
   const [data, setData] = useState({
     gameBigBlind: null,
@@ -340,6 +336,7 @@ const PokerModalTopupInternal: Component = observer(() => {
   const topUpModalRef = useRef(null)
   const sliderContent = useRef<string>('0')
   const sliderRef = useRef(null)
+  const currGameState = useRef(null)
 
   const updateModalUI = useCallback((data) => {
     const { isTopUpAllowed, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, topUpMessageStatus } = data
@@ -371,50 +368,45 @@ const PokerModalTopupInternal: Component = observer(() => {
 
   const overrideTopUp = useRef(async () => {
     const table = store.PokerTables.activeTable
-    const gameState = useGameState(table?.roomId)
-    const data = await table.c.getUserTopUpAvailability(gameState.state.userSeatId, 1)
+    const data = await table.c.getUserTopUpAvailability(currGameState.current.state.userSeatId, 1)
     if (data.success) {
       updateModalUI(data)
     }
   }).current
 
-  const onPressTopUp = useRef(
-    async topUpAmount => {
-      const table = store.PokerTables.activeTable
-      const gameState = useGameState(table?.roomId)
-      gameState.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
-      await table.c.topUpUserChips(topUpAmount)
-      store.PokerTables.setShowTopup(false)
-    }).current
+  const onPressTopUp = useRef(async topUpAmount => {
+    const table = store.PokerTables.activeTable
+    currGameState.current.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
+    await table.c.topUpUserChips(topUpAmount)
+    topUpModalRef.current.hide()
+  }).current
 
-  useEffect(() => {
-    (async () => {
-      if (isVisible) {
-        topUpModalRef.current.setIsLoading(true)
-        topUpModalRef.current.show()
+  const show = async (gameState) => {
+    topUpModalRef.current.setIsLoading(true)
+    topUpModalRef.current.show()
 
-        const table = store.PokerTables.activeTable
+    currGameState.current = gameState
+    const { gameBigBlind, gameSmallBlind, gameId, userSeatId } = gameState.state || { }
 
-        const gameState = useGameState(table?.roomId)
-        const { gameBigBlind, gameSmallBlind, gameId, userSeatId } = gameState.state || { }
+    setData({
+      gameBigBlind,
+      gameSmallBlind,
+      gameId
+    })
 
-        setData({
-          gameBigBlind,
-          gameSmallBlind,
-          gameId
-        })
+    const table = store.PokerTables.activeTable
+    const topUpData = await table.c.getUserTopUpAvailability(userSeatId, 0)
+    if (topUpData.success) {
+      topUpData && updateModalUI(topUpData)
+    }
+  }
 
-        const topUpData = await table.c.getUserTopUpAvailability(userSeatId, 0)
-        if (topUpData.success) {
-          topUpData && updateModalUI(topUpData)
-        }
-      } else {
-        topUpModalRef.current.hide()
-      }
-    })()
-  }, [isVisible])
+  useImperativeHandle(ref, () => ({
+    show,
+    hide: topUpModalRef.current.hide
+  }))
 
-  // console.log('PokerModalTopUp Wrapper render')
+  // console.log('PokerModalTopUp Wrapper Render')
 
   return (
     <PokerModalTopupComponent
@@ -427,5 +419,3 @@ const PokerModalTopupInternal: Component = observer(() => {
     />
   )
 })
-
-export const PokerModalTopup = memo(PokerModalTopupInternal)

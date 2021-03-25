@@ -34,28 +34,30 @@ const tableBackgrounds = {
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
+  const { tableIndex, sharedComponents } = props
+  const { handHistory, chat, buyIn, playerDetails, topUp } = sharedComponents
+
   const store = useStores()
   const navigation = useNavigation()
-  const { tableIndex } = props
   const table = store.PokerTables.openTables[tableIndex]
   const gameState = useGameState(table.roomId)
   const prevRoomId = useRef(null)
 
   const points = useGamePoints(table)
   const modals = useGameModals(table)
-  const blocks = useGameBlocks(table, gameState, points)
-  const events = useGameEvents(table, points, blocks, modals)
+  const blocks = useGameBlocks(table, gameState, points, sharedComponents, tableIndex)
+  const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(table, points, modals)
 
   const deskRef = useRef<CustomImageRef>(null)
   const backgroundRef = useRef(null)
 
   const handleHandHistory = useCallback(() => {
-    store.PokerTables.setShowHandHistory(true)
+    handHistory.current && handHistory.current.show(gameState)
   }, [])
 
   const handleChatSidebar = useCallback(() => {
-    store.PokerTables.setShowChatSidebar(true)
+    chat.current && chat.current.show(gameState)
   }, [])
 
   useFocusEffect(useCallback(() => {
@@ -332,7 +334,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       source={tableBackgrounds[backgroundType || 'classic']}
       style={styles.Container}
     >
-      <TableTopUp/>
+      <TableTopUp topUpRef={sharedComponents.topUp} table={table} gameState={gameState}/>
       <View style={styles.TableContainer}>
         <CustomImage
           ref={deskRef}

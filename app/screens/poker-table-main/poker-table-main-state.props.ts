@@ -247,7 +247,7 @@ export interface PokerTableState {
 
   userInGame: boolean,
 
-  // userSeated: boolean,
+  userSeated: boolean,
 
   userSeats: PokerTableUserSeatModel[],
 
@@ -340,6 +340,8 @@ export interface PokerTableState {
 
   isProgressiveBounty: boolean,
 
-  isPrivateTable: boolean
+  isPrivateTable: boolean,
+
+  chatMessages: PokerTableChatHistoryItemModel[]
 
 }

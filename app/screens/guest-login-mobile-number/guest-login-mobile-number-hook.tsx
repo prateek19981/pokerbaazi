@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { USER_NOT_FOUND } from '../../services/firebase-oauth/oauth-errors/err-codes'
+import { PHONE_NOT_VERIFIED, USER_NOT_FOUND } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { useSignInOTP } from '../../services/firebase-oauth/react-hooks'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
-import { FlowType, getMessage, getPhoneNumberWithCountryCode, MfaType } from '@utils'
+import { countryCode, FlowType, getMessage, getPhoneNumberWithCountryCode, MfaType } from '@utils'
 
 export const useLoginMobile = () => {
   const { apiStatus, apiError, sendOTP, signInWithOTP } = useSignInOTP()
@@ -16,8 +16,12 @@ export const useLoginMobile = () => {
 
   useEffect(() => {
     if (apiError) {
-      addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
-      // console.log("Error in sign in credentials", JSON.stringify(apiError))
+      if ('errCode' in apiError && apiError.errCode === PHONE_NOT_VERIFIED.errCode) {
+        addSnackbar("Phone number is not verified, Please login with credential once", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        navigation.navigate('GuestLoginCredentials')
+      } else {
+        addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+      }
     }
     setIsloading(false)
   }, [apiError])
@@ -31,13 +35,13 @@ export const useLoginMobile = () => {
         navigation.navigate('GuestOneTimePassword', {
           flowType: FlowType.SignInOtp,
           mfaType: MfaType.CustomMfa,
-          phoneNo: getPhoneNumberWithCountryCode(mobile),
+          phoneNo: mobile,
         })
       } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'FIREBASE_MFA') {
         navigation.navigate('GuestOneTimePassword', {
           flowType: FlowType.SignInOtp,
           mfaType: MfaType.FirebaseMfa,
-          phoneNo: getPhoneNumberWithCountryCode(mobile),
+          phoneNo: mobile,
         })
       }
     })()
@@ -47,7 +51,7 @@ export const useLoginMobile = () => {
   const submitDetails = (phone) => {
     setIsloading(true)
     setMobile(phone)
-    sendOTP(getPhoneNumberWithCountryCode(phone))
+    sendOTP(phone, countryCode)
   }
 
   return { isLoading, submitDetails }

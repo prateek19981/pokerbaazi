@@ -53,5 +53,6 @@ export const PaymentStoreData = {
   selectedNetBankingCode: '',
   newUPI: '',
   juspayCustomerId: '',
-  juspayOrderInfo
+  juspayOrderInfo,
+  cardIcons: []
 }

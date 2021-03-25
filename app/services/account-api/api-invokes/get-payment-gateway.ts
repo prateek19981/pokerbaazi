@@ -20,7 +20,15 @@ export class GetPaymentGateway implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data = {} } = response
-    const { list: paymentModesList = {}, bank = {}, saved_list: savedList = {}, wallets = { list: [] }, upi = {} } = data
+    const {
+      list: paymentModesList = {},
+      bank = {},
+      saved_list: savedList = {},
+      wallets = { list: [] },
+      upi = {},
+      cards: cardIcons
+    } = data
+    const cardIconList = cardIcons?.list || []
     const paymentModeKeys = Object.keys(paymentModesList)
     const paymentModes = paymentModeKeys.map((id) => {
       const mode = paymentModesList[id]
@@ -60,6 +68,6 @@ export class GetPaymentGateway implements BaseApiHandler {
       cardList.push(cardDetails)
     })
 
-    return { paymentModes, bankStore, cardList, UPIList: upi?.list || [], walletList: wallets.list }
+    return { paymentModes, bankStore, cardList, UPIList: upi?.list || [], walletList: wallets.list, cardIconList }
   }
 }

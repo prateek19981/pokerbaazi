@@ -18,12 +18,13 @@ export function useSignInCred() {
   const [creds, setCreds] = useState<SignInCredentials>(null)
   const [apiError, setApiErr] = useState<Errs | Error>(null)
 
+  // read the value from mobx state tree here
+  // if the user exist set the status to DONE
+
   useEffect(() => {
     // call the back end API
-    if (!creds) return
-
-    // Clearing exising apiStatus
-    setStatus(null)
+    if (!creds)
+      return
 
     signInCreds(creds).subscribe({
       error(err) {
@@ -32,9 +33,10 @@ export function useSignInCred() {
       },
       next(val) {
         setStatus(val)
-      },
+      }
     })
   }, [creds])
 
   return { apiStatus, creds, apiError, setCreds }
+
 }

@@ -20,6 +20,7 @@ import { useSignInCred, useSignInOTP } from '../../services/firebase-oauth/react
 import { FlowType, MfaType } from '@utils'
 import { signInCreds } from '../../services/firebase-oauth'
 import { useGuestOTPHook } from './guest-one-time-password-hook'
+import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
 export interface LoginOneTimePasswordScreenProps {
   route: {
@@ -28,6 +29,7 @@ export interface LoginOneTimePasswordScreenProps {
       mfaType: MfaType,
       phoneNo: string,
       creds: any
+      userInfo?: ActivateLegacyReponse
     }
   }
 }
@@ -149,8 +151,8 @@ export const Otp = (props) => {
 
 export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = ({ route }) => {
   const [timerValue, setTimerValue] = useState(25)
-  const { flowType, mfaType, phoneNo, creds } = route.params
-  const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo)
+  const { flowType, mfaType, phoneNo, creds, userInfo } = route.params
+  const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, userInfo)
 
   const navigation = useNavigation()
   const goToContactUs = () => {
