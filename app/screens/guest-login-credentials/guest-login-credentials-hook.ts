@@ -3,7 +3,11 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { FlowType, getMessage, getSignInParams, isEmail, MfaType } from '@utils'
 import { useSignInCred } from '../../services/firebase-oauth/react-hooks'
-import { PHONE_NOT_VERIFIED, USER_NOT_FOUND } from '../../services/firebase-oauth/oauth-errors/err-codes'
+import {
+  PASSWORD_EXPIRED,
+  PHONE_NOT_VERIFIED,
+  USER_NOT_FOUND,
+} from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
@@ -55,6 +59,9 @@ export const useLoginCredentials = () => {
           'pass': creds.pass,
         }
         navigation.navigate('GuestActivateLegacyUser', { activateCreds })
+      } if ('errCode' in apiError && apiError.errCode === PASSWORD_EXPIRED.errCode) {
+        addSnackbar("Password is expired, Please change your password.", SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
       } else {
         addSnackbar(getMessage(apiError), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
       }

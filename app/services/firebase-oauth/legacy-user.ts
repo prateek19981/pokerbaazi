@@ -12,6 +12,7 @@ import { ActivateUpdate } from './types/legacy-user/activate-update'
 import { DEFAULT_MFA, SERVER_MFA_SUPPORT } from './config'
 import { ActivateLegacyUserStatus, SignUpFlowTypes } from './api-types'
 import { config } from '@config'
+import { UpdatePass } from './types/legacy-user/update-pass'
 
 export function sendOtpActivateLegacyUser(creds: ActivateSendOtp): Observable<ActivateLegacyUserStatus> {
   if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
@@ -57,4 +58,16 @@ export function updateActivateLegacyUser(creds: ActivateUpdate): Observable<bool
   }).pipe(
     mergeMap(_ => makeFirebaseSession(validateAjaxResp<string>(_).data)),
   )
+}
+
+export function updatePassword(creds: UpdatePass): Observable<boolean> {
+
+  return ajax({
+    url: `${config.AUTH_URL}/oauth/activate/update_pass`,
+    method: 'post',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(creds),
+  }).pipe(map(_ => !!validateAjaxResp<null>(_)))
 }

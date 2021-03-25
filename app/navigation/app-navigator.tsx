@@ -46,6 +46,7 @@ import {
   GuestVerifyMobile,
   GuestWelcome,
   GuestForgotPassword,
+  GuestPasswordExpired,
   HomeCashGames,
   HomeCashGamesFilterModal,
   HomeCashGamesItemModal,
@@ -299,6 +300,7 @@ const GuestStackNavigator = observer((props) => {
       <GuestStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestForgotPassword" component={GuestForgotPassword} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name="GuestActivateLegacyUser" component={GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name="GuestPasswordExpired" component={GuestPasswordExpired} options={styles.mainScreenConfig}/>
     </GuestStack.Navigator>
   )
 })
