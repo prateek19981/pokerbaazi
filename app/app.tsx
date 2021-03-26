@@ -142,7 +142,6 @@ const App: React.FunctionComponent = observer(() => {
   useEffect(() => {
 
     (async () => {
-
       // Restore config
       await activateConfig(await AsyncStorage.getItem('env') || Device.mode)
 
