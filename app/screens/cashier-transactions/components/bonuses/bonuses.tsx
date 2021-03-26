@@ -6,7 +6,6 @@ import { FilterButtons } from '../real-cash/real-cash'
 import { CardView, LoadProgress } from '../../../../components'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { useIsFocused } from '@react-navigation/native'
 import { useCallback, useEffect, useState } from 'react'
 import { convertNumberToCommasKLC } from '@utils'
 import { observer } from 'mobx-react-lite'
@@ -15,18 +14,19 @@ import moment from 'moment'
 
 const ITEM_HEIGHT = 89
 
+const ScreenID = 'Bonus'
+
 export interface BonusScreenProps {
 }
 
 export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() => {
   const rootStore = useStores()
-  const isFocused = useIsFocused()
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
   const {
     fetchTransactions,
-    isWalletTransactionLoading,
     totalPages,
     transactions,
     bonusTransactions,
@@ -34,12 +34,21 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   } = rootStore.WalletTransactionStore
 
   useEffect(() => {
-    resetData(WalletTransactionTabs.bonus)
-    fetchTransactions('Bonus', WalletTransactionTabs.bonus)
+    (async () => {
+      setIsLoading(true)
+      await fetchTransactions(ScreenID, WalletTransactionTabs.bonus)
+      setIsLoading(false)
+    })()
+
+    return () => {
+      // resetData(WalletTransactionTabs.bonus, ScreenID)
+    }
   }, [])
+
   const onRefresh = async () => {
+    if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await fetchTransactions('Bonus', WalletTransactionTabs.bonus, 1)
+    await fetchTransactions(ScreenID, WalletTransactionTabs.bonus)
     setIsRefreshing(false)
   }
 
@@ -62,9 +71,10 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   }, [])
 
   const onEndReached = async () => {
-    if (totalPages > bonusTransactions.length) {
+    if (isRefreshingFromBottom || isRefreshing) return
+    if (totalPages[ScreenID] > bonusTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await fetchTransactions('Bonus', WalletTransactionTabs.bonus, 1)
+      await fetchTransactions(ScreenID, WalletTransactionTabs.bonus, 1)
       setIsRefreshingFromBottom(false)
     }
   }
@@ -75,34 +85,33 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
 
   return (
     <View style={styles.Container}>
-      {isWalletTransactionLoading && !isRefreshing && !isRefreshingFromBottom && (
+      {isLoading ? (
         <View style={styles.LoaderContainer}>
-          <LoadProgress visible={isWalletTransactionLoading} />
+          <LoadProgress visible={true} />
         </View>
-      )}
-      <FlatList
-        keyExtractor={(item) => (item.transId + item.date)}
-        data={bonusTransactions}
-        renderItem={renderItem}
-        onEndReached={onEndReached}
-        onEndReachedThreshold={0.7}
-        onRefresh={onRefresh}
-        getItemLayout={getItemLayout}
-        refreshing={isRefreshing}
-        ListEmptyComponent={!isWalletTransactionLoading ? (
-          <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>) : null}
-        ListFooterComponent={
-          isRefreshingFromBottom && !isWalletTransactionLoading
-            ? (
+      )
+        : <FlatList
+          keyExtractor={(item) => item.transId}
+          data={bonusTransactions}
+          renderItem={renderItem}
+          onEndReached={onEndReached}
+          onEndReachedThreshold={0.7}
+          onRefresh={onRefresh}
+          getItemLayout={getItemLayout}
+          refreshing={isRefreshing}
+          ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+          ListFooterComponent={
+            isRefreshingFromBottom ? (
               <ActivityIndicator
                 style={styles.ActivityIndicator}
                 hidesWhenStopped={true}
                 color={colors.palette.blue04}
                 size="large"
               />)
-            : null
-        }
-      />
+              : null
+          }
+        />
+      }
     </View>
   )
 })

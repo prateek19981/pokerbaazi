@@ -2,6 +2,18 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
+
+  Container: {
+    flex: 1,
+  } as ViewStyle,
+
+  LoaderContainer: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 9,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
   CardsContainer: {
     marginTop: 20,
     paddingHorizontal: 10
@@ -33,7 +45,9 @@ export const styles = StyleSheet.create({
 
   CardContainer: {
     paddingVertical: 12,
-    marginBottom: 10
+    marginHorizontal: 15,
+    marginTop: 7,
+    marginBottom: 10,
   },
 
   leftText: {
@@ -121,4 +135,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
+  NoDataContainer: {
+    padding: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  ActivityIndicator: {
+    marginVertical: 20,
+  } as ViewStyle,
 })

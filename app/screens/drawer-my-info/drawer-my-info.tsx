@@ -138,7 +138,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 <EditAvataorIcon style={styles.AvatarIcon}/>
               </TouchableOpacity>
               <Field label={'Name'}
-                value={personalInformation.firstName && `${personalInformation.firstName !== 'none' ? personalInformation.firstName : ''} ${personalInformation.lastName !== 'none' ? personalInformation.lastName : ''}`} />
+                value={`${personalInformation.firstName && (personalInformation.firstName.toLowerCase() !== 'none' && personalInformation.firstName.toLowerCase() !== 'null') ? personalInformation.firstName : ''} ${personalInformation.lastName && (personalInformation.lastName.toLowerCase() !== 'none' && personalInformation.lastName.toLowerCase() !== 'null') ? personalInformation.lastName : ''}`} />
             </View>
             {passwordStatus ? (
               <Field label={'Password'}

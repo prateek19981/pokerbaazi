@@ -35,5 +35,5 @@ export const UserTicketsConstants = {
   DEFAULT_OFFSET: 0,
   INCREASED_OFFSET: 50,
   DEFAULT_LIMIT: 50,
-  STANDARD_LIMIT: 8,
+  STANDARD_LIMIT: 10,
 }
