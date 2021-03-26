@@ -22,8 +22,10 @@ end
 platform :ios, '10.0'
 
 project 'NewPokerBase', {
-  'Debug' => :debug,
-  'Staging' => :release,
+  'DebugTest' => :debug,
+  'DebugProd' => :debug,
+  'StagingTest' => :release,
+  'StagingProd' => :release,
   'Release' => :release,
 }
 
@@ -51,7 +53,7 @@ target 'NewPokerBase' do
   #   react_native_post_install(installer)
   # end
 
-  use_flipper!
+  use_flipper!(configurations: ['DebugTest', 'DebugProd'])
   post_install do |installer|
     flipper_post_install(installer)
   end

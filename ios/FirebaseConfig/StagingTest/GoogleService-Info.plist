@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>88513268070-k4jgjhel11iat79lgc968p9a38si4fu5.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyAQJlNM92oi0CnzBuyAQsFYrJeW2OW6CJQ</string>
+	<key>GCM_SENDER_ID</key>
+	<string>88513268070</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.baazigames.pokerbaaziqa</string>
+	<key>PROJECT_ID</key>
+	<string>pokerbaazi-qa</string>
+	<key>STORAGE_BUCKET</key>
+	<string>pokerbaazi-qa.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:88513268070:ios:5f1694d61248adfa53a0a7</string>
+	<key>DATABASE_URL</key>
+	<string>https://pokerbaazi-qa.firebaseio.com</string>
+</dict>
+</plist>
