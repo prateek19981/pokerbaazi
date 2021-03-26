@@ -1,34 +1,4 @@
-export interface PokerModalBuyInProps {
-  /**
-   * User balance value
-   */
-  balance?: string
-
-  /**
-   * Modal title
-   */
-  title?: string
-
-  /**
-   * For showing modal
-   */
-  visible: boolean
-
-  /**
-   * Function to toggle visible state of modal.
-   */
-  onCloseModal: () => void
-
-  /**
-   * Table identifier to send request.
-   */
-  tableId: string
-
-  /**
-   * Seat identifier to send request.
-   */
-  seatId: number
-}
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 export interface PokerModalBuyInComponentProps {
   resetTimer: () => void
@@ -37,4 +7,8 @@ export interface PokerModalBuyInComponentProps {
   gameBigBlind: number
   gameSmallBlind: number
   gameId: number
+}
+
+export interface PokerModalBuyInProps {
+  componentsRef: SharedComponentsRef
 }

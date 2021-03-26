@@ -24,7 +24,7 @@ export class GetReferralList implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-    const { data } = response
+    const { data = [] } = response
     const referralList = data.map(item => {
       return {
         referralName: item.referral_name,

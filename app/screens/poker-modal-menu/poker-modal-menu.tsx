@@ -416,11 +416,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   )
 })
 
-interface PokerModalProps {
+interface PokerModalMenuProps {
   componentsRef: SharedComponentsRef
 }
 
-export const PokerModalMenu = forwardRef((props: PokerModalProps, ref) => {
+export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const navigation = useNavigation()
   const store = useStores()
 
@@ -447,6 +447,8 @@ export const PokerModalMenu = forwardRef((props: PokerModalProps, ref) => {
       // Remove table from MST
       await store.PokerTables.exitTable(tableToExit, true)
     }
+
+    setGameState({})
 
   }
 

@@ -9,7 +9,7 @@ function processTopUpAvailability(this: TableConnector, response: any) {
   result.topUpAvailabilityMessage = result.isTopUpAllowed ? '' : this.parseString(source.message)
   result.gameMinBuyIn = this.parseFloat(source.minimumBuyIn)
   result.gameMaxBuyIn = this.parseFloat(source.maximumBuyIn)
-  result.topUpMessageStatus = this.parseInt(source.header)
+  result.override = this.parseBool(source.override)
   result.timestamp = null
   result.success = true
 

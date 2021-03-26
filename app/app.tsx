@@ -182,6 +182,7 @@ const App: React.FunctionComponent = observer(() => {
           starterRef.current.updateInitStatus('checking your session...')
           await appCheckSession()
 
+          starterRef.current.updateInitStatus('')
           setCanRenderNav(true)
 
         }

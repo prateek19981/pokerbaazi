@@ -1,147 +1,182 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { TextInput, TouchableOpacity, View } from 'react-native'
-import { crossIconWidth, styles } from './poker-modal-bounty.styles'
+import { TextInput, TouchableOpacity, View, Alert, Platform } from 'react-native'
+import { IconWidth, styles } from './poker-modal-bounty.styles'
 import assets from './poker-modal-bounty.assets'
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
 import { colors, Icon } from '@theme'
 import { CustomImageBackground, SwipeModal } from '@components'
 import { SwipeModalProps } from '../../components/swipe-modal/swipe-modal.props'
 import { convertNumberToCommasKLC } from '@utils'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
+import ViewShot from 'react-native-view-shot'
+import Share from 'react-native-share'
+import CameraRoll from '@react-native-community/cameraroll'
+import { useStores } from '@models'
+import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 
-const getUserWinnerImage = (place) => {
-  switch (place) {
-    case 1:
-      return assets.winner1
-    case 2: return assets.winner2
-    case 3: return assets.winner3
-    default: return assets.winner1
-  }
-}
+interface PokerModalBountyProps {}
 
-const getCardWinnerImage = (place) => {
-  switch (place) {
-    case 1: return assets.cardWinner1
-    case 2: return assets.cardWinner2
-    case 3: return assets.cardWinner3
-    default: return assets.cardWinner1
-  }
-}
+const screenShotConfig = { format: 'jpg', quality: 0.9 }
 
-interface PokerModalBountyProps {
-}
+export const PokerModalBounty = memo(
+  forwardRef((props: PokerModalBountyProps, ref) => {
+    const store = useStores()
+    const bountyModalRef = useRef(null)
+    const bountyContainerRef = useRef<View>(null)
+    const winnerContainerRef = useRef<View>(null)
+    const winningAmountRef = useRef<TextInput>(null)
+    const bountyAmountRef = useRef<TextInput>(null)
+    const eliminatedPlayersRef = useRef<TextInput>(null)
+    const rankRef = useRef<TextInput>(null)
+    const tournamentNameRef = useRef<TextInput>(null)
+    const viewShot = useRef<ViewShot>(null)
 
-export const PokerModalBounty = memo(forwardRef((props: PokerModalBountyProps, ref) => {
+    const setData = data => {
+      if (data.isBounty) {
+        eliminatedPlayersRef.current.setNativeProps({ text: `${data.eliminatedUsersCount}` })
+        bountyAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.earnedBountyAmount)}` })
 
-  const bountyModalRef = useRef(null)
+        bountyContainerRef.current.setNativeProps({ display: 'flex' })
+        winnerContainerRef.current.setNativeProps({ display: 'none' })
+      } else {
+        winningAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })
+        rankRef.current.setNativeProps({ text: `${data.rank}` })
 
-  const bountyContainerRef = useRef<View>(null)
-  const winnerContainerRef = useRef<View>(null)
-
-  const winningAmountRef = useRef<TextInput>(null)
-  const bountyAmountRef = useRef<TextInput>(null)
-  const eliminatedPlayersRef = useRef<TextInput>(null)
-
-  const winnerImageRef = useRef<CustomImageRef>(null)
-  const winnerCardImageRef = useRef(null)
-
-  const setData = (data) => {
-    if (data.isBounty) {
-
-      eliminatedPlayersRef.current.setNativeProps({ text: `${data.eliminatedUsersCount}` })
-      bountyAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.earnedBountyAmount)}` })
-
-      bountyContainerRef.current.setNativeProps({ display: 'flex' })
-      winnerContainerRef.current.setNativeProps({ display: 'none' })
-
-    } else {
-
-      winnerImageRef.current.setNativeProps({ source: getUserWinnerImage(data.rank) })
-      winnerCardImageRef.current.setNativeProps({ source: getCardWinnerImage(data.rank) })
-
-      winningAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.amount)}` })
-
-      winnerContainerRef.current.setNativeProps({ display: 'flex' })
-      bountyContainerRef.current.setNativeProps({ display: 'none' })
-
+        winnerContainerRef.current.setNativeProps({ display: 'flex' })
+        bountyContainerRef.current.setNativeProps({ display: 'none' })
+      }
     }
-  }
 
-  const show = useRef((data) => {
-    bountyModalRef.current && bountyModalRef.current.show()
-    setData(data)
-  }).current
+    const show = useRef(data => {
+      bountyModalRef.current && bountyModalRef.current.show()
+      setData(data)
+    }).current
 
-  const hide = useRef(() => {
-    bountyModalRef.current && bountyModalRef.current.hide()
-  }).current
+    const hide = useRef(() => {
+      bountyModalRef.current && bountyModalRef.current.hide()
+    }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+    const setTournamentName = useRef(name => {
+      tournamentNameRef.current && tournamentNameRef.current.setNativeProps({ text: name })
+    }).current
 
-  return (
-    <SwipeModal
-      ref={bountyModalRef}
-      onBackdropPress={hide}
-      onModalHide={hide}
-      showHeader={false}
-      modalStyle={styles.ModalStyle}
-      containerStyle={styles.ModalContainerStyle}
-      animationOffset={-500}
-    >
-      <Svg width={'100%'} height={'100%'}>
-        <Defs>
-          <LinearGradient id={'grad'} x1={'0'} y1={'0'} x2={'0'} y2={'1'}>
-            <Stop offset={'0'} stopColor={colors.palette.grey56} stopOpacity={'0.9'}/>
-            <Stop offset={'1'} stopColor={colors.palette.black22} stopOpacity={'1'}/>
-          </LinearGradient>
-        </Defs>
-        <Rect
-          rx={'4'}
-          ry={'4'}
-          x={'0'}
-          y={'0'}
-          width={'100%'}
-          height={'100%'}
-          strokeWidth={'0'}
-          stroke={colors.palette.black}
-          fill={'url(#grad)'}
-        />
+    useImperativeHandle(ref, () => ({ show, hide, setTournamentName }))
 
+    const captureAndShareScreenshot = useRef(() => {
+      viewShot.current.capture().then(uri => {
+        const options = {
+          title: 'Share Title',
+          url: Platform.OS === 'android' ? 'file://' + uri : uri,
+          type: 'image/jpeg',
+        }
+        Share.open(options)
+          .then(res => {
+            console.log(res)
+          })
+          .catch(err => {
+            err && console.log(err)
+          })
+      })
+    }).current
+
+    const downloadPrizeImg = useRef(() => {
+      viewShot.current.capture().then(uri => {
+        const tag = Platform.OS === 'android' ? 'file://' + uri : uri
+        CameraRoll.save(tag)
+          .then(resp => {
+            hide()
+            store.ToasterStore.addSnackbar(
+              'Downloaded Successfully',
+              SnackbarStatus.SUCCESS,
+              true,
+              SnackbarDuration.MEDIUM,
+            )
+          })
+          .catch(() => {
+            hide()
+            store.ToasterStore.addSnackbar('Downloaded Failed', SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
+          })
+      })
+    }).current
+
+    return (
+      <SwipeModal
+        ref={bountyModalRef}
+        onBackdropPress={hide}
+        onModalHide={hide}
+        showHeader={false}
+        modalStyle={styles.ModalStyle}
+        containerStyle={styles.ModalContainerStyle}
+        animationOffset={-500}
+      >
         {/* Bounty */}
-
-        <View ref={bountyContainerRef} style={styles.Container}>
-          <View style={styles.BountyPopupContainer}>
-            <CustomImage resizeMode={'contain'} style={styles.CoinsImage} source={assets.coinsIcon} />
-            <CustomImageBackground resizeMode={'contain'} style={styles.CardBounty} source={assets.cardBounty}>
-              <TextInput ref={bountyAmountRef} style={styles.TextAmount} editable={false} underlineColorAndroid={null}/>
-            </CustomImageBackground>
-            <View style={styles.BountyDecorationLine} />
-            <CustomImage resizeMode={'contain'} style={styles.TotalKOImage} source={assets.totalKO} />
+        <ViewShot style={styles.ViewShotContainer} ref={viewShot} options={{ format: 'jpg', quality: 0.9 }}>
+          <View ref={bountyContainerRef} style={styles.Container}>
+            <View style={styles.BountyPopupContainer}>
+              <CustomImageBackground
+                resizeMode={'contain'}
+                style={styles.CardBounty}
+                source={assets.tournamentBountyPopup}
+              >
+                <TextInput
+                  ref={bountyAmountRef}
+                  style={styles.BountyAmount}
+                  editable={false}
+                  underlineColorAndroid={null}
+                  textAlignVertical={'bottom'}
+                />
+                <TextInput
+                  ref={eliminatedPlayersRef}
+                  style={styles.KOPlayersText}
+                  editable={false}
+                  underlineColorAndroid={null}
+                  textAlignVertical={'bottom'}
+                />
+              </CustomImageBackground>
+            </View>
           </View>
-          <CustomImageBackground style={styles.KOBlankImage} source={assets.koBlank}>
-            <TextInput ref={eliminatedPlayersRef} style={styles.KOBlankText} editable={false} underlineColorAndroid={null}/>
-          </CustomImageBackground>
-        </View>
 
-        {/* Winner */}
+          {/* Winner */}
 
-        <View ref={winnerContainerRef} style={styles.Container}>
-          <CustomImage style={styles.BlastRaysImage} source={assets.blastRaysImage} />
-          <View style={styles.PopupContainer}>
-            <CustomImage ref={winnerImageRef} resizeMode={'contain'} style={styles.VictoryImage} source={getUserWinnerImage(1)} />
-            <CustomImageBackground imageRef={winnerCardImageRef} resizeMode={'contain'} style={styles.CardWinner} source={getCardWinnerImage(1)}>
-              <TextInput ref={winningAmountRef} style={styles.TextAmount} editable={false} underlineColorAndroid={null}/>
-            </CustomImageBackground>
+          <View ref={winnerContainerRef} style={styles.Container}>
+            <View style={styles.PopupContainer}>
+              <CustomImageBackground
+                resizeMode={'contain'}
+                style={styles.CardWinner}
+                source={assets.tournamentWinPopup}
+              >
+                <TextInput
+                  ref={tournamentNameRef}
+                  style={styles.TournamentName}
+                  editable={false}
+                  underlineColorAndroid={null}
+                />
+                <TextInput
+                  ref={winningAmountRef}
+                  style={styles.WinnerAmount}
+                  editable={false}
+                  textAlignVertical={'bottom'}
+                  underlineColorAndroid={null}
+                />
+                <TextInput ref={rankRef} style={styles.RankAmount} editable={false} underlineColorAndroid={null} />
+              </CustomImageBackground>
+            </View>
           </View>
-          <CustomImage style={styles.CongratulationsImage} source={assets.congratulationsImage} />
-        </View>
+        </ViewShot>
 
-      </Svg>
-      <TouchableOpacity onPress={hide} style={styles.CrossIconContainer} activeOpacity={0.6}>
-        <Icon name={'header-cross-filled-sharp'} size={crossIconWidth} color={colors.palette.white} />
-      </TouchableOpacity>
-    </SwipeModal>
-  )
-}),
-() => true
+        {/* Footer */}
+        <View style={styles.FooterContainer}>
+          <TouchableOpacity onPress={captureAndShareScreenshot} style={styles.IconContainer} activeOpacity={0.6}>
+            <Icon name={'icon-share'} size={IconWidth} color={colors.palette.blue06} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={0.6}>
+            <Icon name={'icon-save'} size={IconWidth} color={colors.palette.blue06} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={0.6}>
+            <Icon name={'header-cross'} size={IconWidth} color={colors.palette.blue06} />
+          </TouchableOpacity>
+        </View>
+      </SwipeModal>
+    )
+  }),
+  () => true,
 )

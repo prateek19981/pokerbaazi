@@ -94,12 +94,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState.state?.gameBigBlind)
 
       // Setting seats with no player to cross or empty icon
-
       blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
       blocks.commonValues.current.setTourney(gameState.state?.isTourney)
 
       if (gameState.state?.isTourney) {
         blocks.bountyChips.current && blocks.bountyChips.current.hide()
+        modals.bounty.current && modals.bounty.current.setTournamentName(params.gameName)
       }
 
       if (blocks.moveChips.current) {
@@ -113,7 +113,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(null, { pots, potsRit })
       blocks.moveChips.current && blocks.moveChips.current.betChips(null, userChips)
       blocks.dealer.current && blocks.dealer.current.show(null, params.dealSeatId)
-      blocks.tableDetails.current && blocks.tableDetails.current.setDetails(params)
+      blocks.details.current && blocks.details.current.setData(params)
 
     }
 
@@ -547,16 +547,22 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       modals.commonMessage.current && modals.commonMessage.current.show(params)
     }
 
+    else if (event === 'table-details-set-data') {
+      blocks.details.current && blocks.details.current.setData(params)
+    }
+
     else if (event === 'table-buy-in-open') {
       sharedComponents.buyIn.current && sharedComponents.buyIn.current.show(gameState, null, true)
     }
 
-    else if (event === 'table-player-tab-indicator-show') {
+    else if (event === 'table-player-tab-timer-show') {
       sharedComponents.tabs.current.toggleTabTimer(tableIndex, true)
+      table.setTableTabTimer(true)
     }
 
     else if (event === 'table-player-tab-timer-hide') {
       sharedComponents.tabs.current.toggleTabTimer(tableIndex, false)
+      table.setTableTabTimer(false)
     }
 
     else if (event === 'table-player-tab-cards-show') {

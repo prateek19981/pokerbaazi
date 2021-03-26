@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { styles } from './poker-modal-chat-style'
-import { PokerModalChatProps } from './poker-modal-chat.props'
+import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
 import { FlatList } from "react-native-gesture-handler"
 import { CustomImage, GenericErrorLottie, IconAvatar, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
@@ -59,7 +59,7 @@ const chatPhrases = [
 ]
 
 const PokerModalChatComponent = memo(
-  forwardRef((props: PokerModalChatProps, ref) => {
+  forwardRef((props: PokerModalChatComponentProps, ref) => {
     const { onHide, onSendPress, chatHistory, renderContent } = props
 
     const optionSheetRef = useRef(null)
@@ -353,7 +353,7 @@ const PokerModalChatComponent = memo(
   }),
 )
 
-export const PokerModalChat = forwardRef((_, ref) => {
+export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   const store = useStores()
   const chatModalRef = useRef(null)
   const [data, setData] = useState<{ loaded: boolean, chatMessages: PokerTableChatHistoryItemModel[]}>({ loaded: false, chatMessages: [] })

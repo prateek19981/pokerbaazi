@@ -2,12 +2,12 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-export const crossIconWidth = 48
+export const IconWidth = 24
 
 export const styles = StyleSheet.create({
   ModalStyle: {
-    zIndex: 150
-  }as ViewStyle,
+    zIndex: 150,
+  } as ViewStyle,
 
   ModalContainerStyle: {
     flex: 1,
@@ -24,128 +24,122 @@ export const styles = StyleSheet.create({
     width: Device.windowWidth,
   } as ViewStyle,
 
+  ViewShotContainer: {
+    height: '100%',
+    width: '100%',
+  },
+
   PopupContainer: {
-    height: '45%',
-    width: '90%',
-    justifyContent: 'flex-end',
+    height: '100%',
+    width: '100%',
+    justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: colors.palette.black57,
-    borderRadius: 15,
   } as ViewStyle,
 
-  BlastRaysImage: {
+  FooterContainer: {
     position: 'absolute',
-    top: '0%',
-    height: 359,
-    width: 358,
-  } as ImageStyle,
-
-  VictoryImage: {
-    position: 'absolute',
-    height: '70%',
-    width: 290,
-    top: '-30%',
-  } as ImageStyle,
-
-  CongratulationsImage: {
-    marginTop: 20,
-    width: 303,
-    height: 79,
-  } as ImageStyle,
-
-  CrossIconContainer: {
-    position: 'absolute',
-    bottom: '3%',
-    alignSelf: 'center',
     zIndex: 10000,
+    bottom: Device.insetBottom + 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'center',
+    width: '50%',
+    justifyContent: 'space-between',
+  },
+
+  IconContainer: {
+    height: 50,
+    width: 50,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    borderColor: colors.palette.blue06,
+    borderWidth: 1,
+    borderRadius: 25,
+    backgroundColor: colors.palette.blue48,
   } as ViewStyle,
 
   CardWinner: {
     position: 'absolute',
-    height: '100%',
-    width: '100%',
-    top: '20%',
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ImageStyle,
-
-  TextAmount: {
-    fontSize: 26,
-    fontFamily: fonts.medium,
-    color: colors.palette.grey98,
-    textShadowColor: colors.palette.white,
-    textShadowOffset: { width: 2, height: 1 },
-    textShadowRadius: 2,
-  } as TextStyle,
-
-  // ------------------ Bounty Popup ------------------- //
-
-  BountyPopupContainer: {
-    height: '50%',
-    width: '90%',
-    justifyContent: 'flex-end',
-    alignItems: 'center',
-    backgroundColor: colors.palette.black57,
-    borderRadius: 15,
-  } as ViewStyle,
-
-  CoinsImage: {
-    position: 'absolute',
-    height: 239,
-    width: 316,
-    top: -120,
-  } as ImageStyle,
-
-  TitleCardText: {
-    position: 'absolute',
-    top: '31%',
-    fontSize: 24,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    textShadowColor: colors.palette.yellow255,
-    textShadowOffset: { width: 2, height: 1 },
-    textShadowRadius: 2,
-  } as TextStyle,
-
-  KOBlankText: {
-    fontSize: 82,
-    fontFamily: fonts.medium,
-    color: colors.palette.redFF3,
-    textShadowColor: colors.palette.black,
-    textShadowOffset: { width: 4, height: 1 },
-    textShadowRadius: 2,
-  } as TextStyle,
-
-  BountyDecorationLine: {
-    height: 3,
-    width: '40%',
-    backgroundColor: colors.palette.grey62,
-  } as ViewStyle,
-
-  TotalKOImage: {
-    marginTop: 40,
-    width: 155,
-    height: 23,
-  } as ImageStyle,
-
-  KOBlankImage: {
-    height: 192,
-    width: 257,
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-  } as ImageStyle,
-
-  CardBounty: {
-    position: 'absolute',
-    height: 242,
-    width: 403,
+    height: 434,
+    width: 392,
     top: 80,
     justifyContent: 'center',
     alignItems: 'center',
   } as ImageStyle,
 
-  MR20: {
-    marginTop: Device.insetTop + 20
-  } as ViewStyle
+  WinnerAmount: {
+    fontSize: 32,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey3E,
+    position: 'absolute',
+    top: '57%',
+    paddingVertical: 0,
+    height: 38,
+    includeFontPadding: false,
+    textAlign: 'center',
+  } as TextStyle,
+
+  RankAmount: {
+    position: 'absolute',
+    top: '15%',
+    fontSize: 42,
+    fontFamily: fonts.medium,
+    color: colors.palette.yellowFB,
+  },
+
+  TournamentName: {
+    position: 'absolute',
+    top: '46.5%',
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.brownAD,
+    paddingVertical: 0,
+    includeFontPadding: false,
+    textAlign: 'center',
+  },
+
+  // ------------------ Bounty Popup ------------------- //
+
+  BountyPopupContainer: {
+    height: '100%',
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  BountyAmount: {
+    fontSize: 32,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey3E,
+    position: 'absolute',
+    top: '42.5%',
+    height: 38,
+    includeFontPadding: false,
+    textAlign: 'center',
+  } as TextStyle,
+
+  KOPlayersText: {
+    position: 'absolute',
+    fontSize: 100,
+    fontFamily: fonts.medium,
+    color: colors.palette.redFF3,
+    textShadowColor: colors.palette.black,
+    textShadowOffset: { width: 4, height: 1 },
+    textShadowRadius: 2,
+    includeFontPadding: false,
+    padding: 0,
+    height: 100,
+    top: '69%',
+  } as TextStyle,
+
+  CardBounty: {
+    position: 'absolute',
+    height: 547,
+    width: 392,
+    top: 80,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ImageStyle,
 
 })

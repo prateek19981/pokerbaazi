@@ -12,6 +12,24 @@ function getGameStateInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getUserNotesInfo(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result = []
+
+  if (source.players) {
+    const userInfo: any = Object.values(source.players)
+    for (const user of userInfo) {
+      result.push({
+        username: this.parseString(user.name),
+        color: this.parseString(user.color),
+        message: this.parseString(user.message)
+      })
+    }
+  }
+
+  return result
+}
+
 function getJoinSeatInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { joinSeat: { }, timestamp: 0 }
@@ -21,6 +39,8 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
       ? `${isCity && `, `}${this.parseString(source.state)}`
       : ''
   }`
+  const userNotes = getUserNotesInfo.call(this, response)
+
   result.joinSeat = {
     seatId: this.parseInt(source.tableIndex),
     state: !this.isTourney ? 'waitingForBlinds' : 'none',
@@ -32,6 +52,7 @@ function getJoinSeatInfo(this: TableConnector, response: any) {
     location: location,
     device: this.parseString(source.deviceType),
     cards: [],
+    userNotes
   }
 
   result.timestamp = source.timestamp
@@ -98,7 +119,6 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
   const joinSeat = getJoinSeatInfo.call(this, response)
 
   shiftSeats.timestamp = source.timestamp
-
   // Data event
   this.fireDataEvent('table-join-seat', joinSeat)
 

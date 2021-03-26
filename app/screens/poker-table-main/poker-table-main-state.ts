@@ -164,6 +164,7 @@ export function useGameState (roomId?: number) {
 
     else if (event === 'table-join-seat') {
       gameState[roomId].userSeats.push(params.joinSeat)
+      gameState[roomId].userNotes = [...gameState[roomId].userNotes, ...params.joinSeat.userNotes]
     }
 
     else if (event === 'table-free-seat') {

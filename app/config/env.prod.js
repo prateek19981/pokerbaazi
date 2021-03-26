@@ -94,7 +94,7 @@ module.exports = {
     handStrength: enableBlocks || false,
     winningHand: enableBlocks || false,
     bountyChips: enableBlocks || false,
-    tableDetails: enableBlocks || false
+    details: enableBlocks || false
   },
 
   ENABLED_MODALS: {
@@ -121,7 +121,7 @@ module.exports = {
     pokerModalGameTableStats: enableMainModals || false,
     pokerModalMiniTourney: enableMainModals || false,
     pokerModalHandHistory: enableMainModals || false,
-    pokerModalCha: enableMainModals || false,
+    pokerModalChat: enableMainModals || false,
     pokerModalBuyIn: enableMainModals || false,
     pokerModalTopup: enableMainModals || false,
   },

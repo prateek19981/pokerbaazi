@@ -111,7 +111,7 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
   )
 }))
 
-export const PokerModalMiniTourney = forwardRef((_, ref) => {
+export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyProps, ref) => {
 
   const store = useStores()
   const navigation = useNavigation()

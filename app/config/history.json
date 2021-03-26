@@ -1,5 +1,31 @@
 [
   {
+    "time": "2021-03-26T09:25:50.610Z",
+    "version": "2.0.211+staging.hard.force",
+    "changes": [
+      "Proguard enabled",
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-2.0.211.apk"
+  },
+  {
+    "time": "2021-03-25T09:14:07.352Z",
+    "version": "2.0.210+staging.hard.force",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-2.0.210.apk"
+  },
+  {
+    "time": "2021-03-25T08:34:53.649Z",
+    "version": "2.0.209+staging.soft.force",
+    "changes": [
+      "API urls updated"
+    ]
+  },
+  {
     "time": "2021-03-25T04:07:49.105Z",
     "version": "2.0.208+staging.hard.force",
     "changes": [

@@ -24,7 +24,7 @@ export class GetReferralCode implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-    const { data } = response
+    const { data = [] } = response
 
     const referralCodeData = {
       referalCode: data.referal_code,

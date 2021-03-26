@@ -152,7 +152,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
 
   let timeTitle = ''
   if (lateRegAvailable) {
-    timeTitle = `Late registration available for ${lateRegEndTime} min${lateRegEndTime > 0 ? 's' : ''}`
+    timeTitle = [0, 1].includes(status)
+      ? `Late registration available for ${lateRegEndTime} min${lateRegEndTime > 0 ? 's' : ''}`
+      : `Late reg ending in ${lateRegEndTime} min${lateRegEndTime > 0 ? 's' : ''}`
   } else {
     timeTitle = `Finished at ${getTimeInHMS(tournmentEndTime, DATE_FORMAT['MMM_DD_YYYY_HHmm'])}`
   }

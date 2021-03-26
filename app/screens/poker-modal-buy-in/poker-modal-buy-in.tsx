@@ -12,7 +12,7 @@ import { observer } from 'mobx-react-lite'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import * as Haptics from 'expo-haptics'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { PokerModalBuyInComponentProps } from './poker-modal-buy-in.props'
+import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { useNavigation } from '@react-navigation/native'
 import { ActivityIndicator, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { AnimatedCircularProgress } from "react-native-circular-progress"
@@ -20,6 +20,7 @@ import { CustomImage, CustomImageRef, RangeSlider, SwipeModal } from '@component
 import { colors, Icon } from '@theme'
 import { styles } from './poker-modal-buy-in.styles'
 import { translate } from '../../i18n'
+import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 const chips = images['image_chips']
 const checkboxIcon = images['image_checkbox_icon']
@@ -405,7 +406,7 @@ const PokerModalBuyInComponent = memo(
   }),
 )
 
-export const PokerModalBuyIn = forwardRef((_, ref) => {
+export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => {
   const store = useStores()
   const buyInModalRef = useRef(null)
   const timer = useRef(null)

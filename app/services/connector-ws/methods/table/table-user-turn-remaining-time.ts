@@ -150,10 +150,10 @@ function processTimeRemainDetails(this: TableConnector, response: any) {
       // Show/Hide user actions
       if (userTurnOptions) {
         this.fireAnimationEvent('table-player-action-show', userTurnOptions)
-        this.fireAnimationEvent('table-player-tab-indicator-show', hideState)
+        this.fireAnimationEvent('table-player-tab-timer-show', hideState)
       } else {
-        this.fireAnimationEvent('table-player-action-hide', hideState)
         this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
+        this.fireAnimationEvent('table-player-action-hide', hideState)
       }
     }
 

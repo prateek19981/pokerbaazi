@@ -398,21 +398,17 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
     } else if (messageId === 308) {
 
-      const rank = this.parseInt(this.parseString(source.message).replace(/[^0-9]/g, ''))
-
-      if (rank && (rank === 1 || rank === 2 || rank === 3)) {
-
-        gameTourneyWinnerDetails.rank = rank
-        gameTourneyWinnerDetails.amount = 1000 // FIXME: Add required param here once its added at BE.
-        gameTourneyWinnerDetails.isBounty = false
-
+      const rank = source.rank
+      const prize = source.prize
+      if (this.parseFloat(prize) > 0) {
         showTourneyWinner = true
-
-      } else {
-
+        gameTourneyWinnerDetails.rank = rank
+        gameTourneyWinnerDetails.amount = prize
+        gameTourneyWinnerDetails.isBounty = false
+      }
+      else {
         gameTableMessagesDetails.hideMessage = false
         showTableMessages = true
-
       }
 
     } else {
@@ -544,13 +540,13 @@ function getGameStateInfo(this: TableConnector, response: any) {
     showHandStrength: this.parseBool(source.handStrength) && this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards),
     sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
     isTourney: this.isTourney,
+    anteAmount: this.parseInt(source.ante),
     isProgressiveBounty,
     isInit: true,
     gameNumberOfCards,
     gameId,
     isPrivateTable,
     gameName: source.tournamentName,
-    anteAmount: this.parseFloat(source.ante)
   }
 }
 
@@ -848,7 +844,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
 
   // Show hide user tab indicator
   if (userInGame && (turnSeatId === gameState.userSeatId)) {
-    this.fireAnimationEvent('table-player-tab-indicator-show', hideUserCards)
+    this.fireAnimationEvent('table-player-tab-timer-show', hideUserCards)
   } else {
     this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
   }
