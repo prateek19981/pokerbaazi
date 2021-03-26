@@ -61,6 +61,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useFocusEffect(useCallback(() => {
+    sharedComponents.tabs.current && sharedComponents.tabs.current.setHighlight(tableIndex, 0)
     store.PokerTables.setActiveTable(table)
   }, []))
 
