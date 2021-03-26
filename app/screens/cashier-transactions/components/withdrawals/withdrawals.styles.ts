@@ -46,16 +46,40 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LeftText: {
-    fontSize: 12,
+    fontSize: 11,
+    lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.greyFC
+    color: colors.palette.greyB3,
+  } as TextStyle,
+
+  LeftTextType: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.black00,
   } as TextStyle,
 
   RightText: {
-    fontSize: 10,
+    fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.greyB3
+    color: colors.palette.greyFC,
   } as TextStyle,
+
+  LeftTextStatus: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  LeftTextStatusContainer: {
+    backgroundColor: colors.palette.green22,
+    marginTop: 8,
+    borderRadius: 4,
+    paddingHorizontal: 6,
+    paddingVertical: 4,
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
 
   TextContainer: {
     width: '100%',
@@ -64,17 +88,17 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     borderBottomColor: colors.palette.greyF0,
     borderBottomWidth: 1,
-    paddingBottom: 12
+    paddingBottom: 8,
   } as ViewStyle,
 
   CardContent: {
     paddingHorizontal: 15,
-    paddingTop: 20,
-    paddingBottom: 8,
+    paddingTop: 10,
+    paddingBottom: 2,
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   ButtonBorder: {
@@ -125,7 +149,7 @@ export const styles = StyleSheet.create({
 
   BalanceText: {
     color: colors.palette.black27,
-    fontSize: 14,
+    fontSize: 16,
     lineHeight: 20,
     fontFamily: fonts.medium,
   } as TextStyle,

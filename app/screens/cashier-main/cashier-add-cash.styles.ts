@@ -306,7 +306,7 @@ export const styles = StyleSheet.create({
   },
 
   VerifyText: {
-    fontSize: 10,
+    fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.greyB3,
   },

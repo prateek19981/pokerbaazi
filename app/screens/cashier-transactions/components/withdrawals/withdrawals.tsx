@@ -78,12 +78,14 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.TextContainer}>
           <Text style={styles.LeftText}>{item.transId}</Text>
-          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY HH:mm:ss')}</Text>
+          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, HH:mm')}</Text>
         </View>
         <View style={styles.CardContent}>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.LeftText}>{item.subType}</Text>
-            <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
+          <View style={{ }}>
+            <Text style={styles.LeftTextType}>{item.subType}</Text>
+            <View style={[styles.LeftTextStatusContainer, { backgroundColor: colors.palette[statusColor] }]}>
+              <Text style={styles.LeftTextStatus}>{item.status}</Text>
+            </View>
           </View>
           {item.status === 'Pending' &&
           <InfoButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
