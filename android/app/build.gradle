@@ -77,13 +77,19 @@ import com.android.build.OutputFile
  * ]
  */
 
+
+
+
 project.ext.react = [
     enableHermes: true, // project.hasProperty('enableHermes') ? project.property('enableHermes') as boolean : true
-    bundleInDebug: false,
-    bundleInStaging: true,
+    bundleInDebugProd: false,
+    bundleInDebugTest: false,
+    bundleInStagingProd: true,
+    bundleInStagingTest: true,
     bundleInRelease: true,
     devDisabledInDebug: false,
-    devDisabledInStaging: false,
+    devDisabledInStagingProd: false,
+    devDisabledInStagingTest: false,
     devDisabledInRelease: true,
 ]
 
@@ -215,6 +221,8 @@ android {
           debuggable false
           applicationIdSuffix "pokerbaazi"
           signingConfig signingConfigs.release
+          minifyEnabled enableProguardInReleaseBuilds
+          proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
           buildConfigField 'String', 'MODE', '"prod"'
           buildConfigField 'String', 'BUILD_TYPE', '"staging"'
           resValue "string", "app_name", "PokerBaazi"
@@ -232,6 +240,8 @@ android {
           }
           debuggable false
           signingConfig signingConfigs.release
+          minifyEnabled enableProguardInReleaseBuilds
+          proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
           applicationIdSuffix "pokerbaaziqa"
           buildConfigField 'String', 'MODE', '"test"'
           buildConfigField 'String', 'BUILD_TYPE', '"staging"'
