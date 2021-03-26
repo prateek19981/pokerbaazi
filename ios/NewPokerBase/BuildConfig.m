@@ -5,10 +5,12 @@
 RCT_EXPORT_MODULE()
 
 -(NSDictionary *)constantsToExport {
-  NSBundle *mainBundle = [NSBundle mainBundle];
-  NSString *versionName = [mainBundle objectForInfoDictionaryKey: @"CFBundleShortVersionString"];
-  NSString *buildType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"BUILD_TYPE"] ?: @"";
+    NSBundle *mainBundle = [NSBundle mainBundle];
+    NSString *versionName = [mainBundle objectForInfoDictionaryKey: @"CFBundleShortVersionString"];
+    NSString *buildType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"BUILD_TYPE"] ?: @"";
+    NSString *mode = (NSString *) [mainBundle objectForInfoDictionaryKey:@"MODE"] ?: @"";
     return @{
+        @"MODE": mode,
         @"BUILD_TYPE": buildType,
         @"VERSION_NAME": versionName
     };

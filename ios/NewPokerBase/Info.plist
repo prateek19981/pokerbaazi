@@ -4,6 +4,8 @@
 <dict>
 	<key>BUILD_TYPE</key>
 	<string>$(BUILD_TYPE)</string>
+  <key>MODE</key>
+	<string>$(MODE)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>

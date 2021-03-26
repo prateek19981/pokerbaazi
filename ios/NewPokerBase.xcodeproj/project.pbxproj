@@ -385,7 +385,7 @@
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
 				BRANCH_URI_SCHEME = pokerbaaziqa;
-				BUILD_TYPE = release;
+				BUILD_TYPE = debug;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_PUSH_DEPLOYMENT_KEY = "";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
@@ -404,6 +404,7 @@
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MODE = prod;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -440,6 +441,7 @@
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MODE = prod;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -522,7 +524,7 @@
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
 				BRANCH_URI_SCHEME = pokerbaaziqa;
-				BUILD_TYPE = debug;
+				BUILD_TYPE = staging;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_PUSH_DEPLOYMENT_KEY = "t68cQ-BaVWyz2N8NYBHKeLemujMmuFJg4C1uy";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
@@ -536,6 +538,7 @@
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MODE = prod;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -769,6 +772,7 @@
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MODE = test;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -851,7 +855,7 @@
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
 				BRANCH_URI_SCHEME = pokerbaaziqa;
-				BUILD_TYPE = release;
+				BUILD_TYPE = staging;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_PUSH_DEPLOYMENT_KEY = "t68cQ-BaVWyz2N8NYBHKeLemujMmuFJg4C1uy";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
@@ -865,6 +869,7 @@
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MODE = test;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

@@ -159,6 +159,18 @@ export const Device = {
     return Constants.appOwnership === 'expo'
   },
 
+  get mode (): string {
+    return BuildConfig.MODE
+  },
+
+  get isProd (): boolean {
+    return BuildConfig.MODE === 'prod'
+  },
+
+  get isTest (): boolean {
+    return BuildConfig.MODE === 'test'
+  },
+
   get buildType (): string {
     return BuildConfig.BUILD_TYPE
   },
