@@ -23,7 +23,7 @@ const chips = images['image_chips']
 
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
-  onPressTopUp: (arg) => void
+  onTopUpPress: (arg) => void
   gameBigBlind: number
   gameSmallBlind: number
   gameId: number
@@ -33,7 +33,7 @@ const activeOpacity = 0.6
 
 const PokerModalTopupComponent = memo(
   forwardRef((props: PokerModalTopUpProps, ref) => {
-    const { overrideTopUp, onPressTopUp, gameBigBlind, gameSmallBlind, gameId } = props
+    const { overrideTopUp, onTopUpPress, gameBigBlind, gameSmallBlind, gameId } = props
 
     const navigation = useNavigation()
 
@@ -112,8 +112,8 @@ const PokerModalTopupComponent = memo(
       sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
       sliderRef.current && sliderRef.current.setValue(maxBuyIn)
       topUpData.isTopUpAllowed = isTopUpAllowed
-
       topUpData.override = override
+
       topUpMessageRef.current && topUpMessageRef.current.setNativeProps({ text: topUpMessage })
     }).current
 
@@ -261,7 +261,7 @@ const PokerModalTopupComponent = memo(
                   style={styles.TopUpButton}
                   onPress={() => {
                     validateTopUpAmount()
-                    onPressTopUp(+topUpData.sliderContent) }
+                    onTopUpPress(+topUpData.sliderContent) }
                   }
                 >
                   <Text style={styles.TopUpButtonText}>Top-up</Text>
@@ -324,19 +324,24 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
   const updateModalUI = useCallback((data) => {
     const { isTopUpAllowed, userStake, gameMinBuyIn, gameMaxBuyIn, topUpAvailabilityMessage, override } = data
 
-    const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
-    const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
+    // const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
+    // const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
 
     if (userStake || userStake === 0) {
       topUpModalRef.current.setBalance(userStake)
     }
 
-    gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setTopUpData(roundedMinBuyIn, roundedMaxBuyIn, isTopUpAllowed, override, topUpAvailabilityMessage)
+    gameMinBuyIn && gameMaxBuyIn && topUpModalRef.current.setTopUpData(gameMinBuyIn,
+      gameMaxBuyIn,
+      isTopUpAllowed,
+      override,
+      topUpAvailabilityMessage
+    )
 
     if (isTopUpAllowed && gameMaxBuyIn) {
-      sliderContent.current = `${roundedMaxBuyIn}`
-      topUpModalRef.current.setTopUpInput(roundedMaxBuyIn)
-      topUpModalRef.current.setSliderContent(roundedMaxBuyIn)
+      sliderContent.current = `${gameMaxBuyIn}`
+      topUpModalRef.current.setTopUpInput(gameMaxBuyIn)
+      topUpModalRef.current.setSliderContent(gameMaxBuyIn)
     }
 
     topUpModalRef.current.setIsLoading(false)
@@ -350,7 +355,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     }
   }).current
 
-  const onPressTopUp = useRef(async topUpAmount => {
+  const onTopUpPress = useRef(async topUpAmount => {
     const table = store.PokerTables.activeTable
     currGameState.current.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
     await table.c.topUpUserChips(topUpAmount)
@@ -388,7 +393,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     <PokerModalTopupComponent
       ref={topUpModalRef}
       overrideTopUp={overrideTopUp}
-      onPressTopUp={onPressTopUp}
+      onTopUpPress={onTopUpPress}
       gameBigBlind={data.gameBigBlind}
       gameSmallBlind={data.gameSmallBlind}
       gameId={data.gameId}

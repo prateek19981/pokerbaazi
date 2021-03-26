@@ -557,10 +557,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-player-tab-timer-show') {
       sharedComponents.tabs.current.toggleTabTimer(tableIndex, true)
+      table.setTableTabTimer(true)
     }
 
     else if (event === 'table-player-tab-timer-hide') {
       sharedComponents.tabs.current.toggleTabTimer(tableIndex, false)
+      table.setTableTabTimer(false)
     }
 
     else if (event === 'table-player-tab-cards-show') {
