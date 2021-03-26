@@ -10,6 +10,7 @@ import {
   Clipboard,
   Linking,
   Alert,
+  ImageBackground,
 } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { CardView, CustomImageBackground, LoadProgress, ScreenHeader } from '@components'
@@ -131,9 +132,13 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
       ) : (
         <>
           <ScrollView style={styles.Container}>
-            <TouchableOpacity activeOpacity={0.6}>
-              <CustomImage style={styles.ReferImage} source={referralImage} resizeMode={'contain'}/>
-            </TouchableOpacity>
+            <ImageBackground style={styles.ReferImage} source={referralImage}>
+              <TouchableOpacity onPress={() => navigation.navigate('How It Works?')} >
+                <Text style={styles.WorkingText}>*How it works ?</Text>
+              </TouchableOpacity>
+
+            </ImageBackground>
+
             <View style={styles.TopInnerContainer}>
               <Text style={styles.MainHeading}>HERE’S
                   YOUR REFERRAL

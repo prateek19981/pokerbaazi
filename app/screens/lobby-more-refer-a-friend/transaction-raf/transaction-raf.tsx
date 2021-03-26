@@ -178,26 +178,28 @@ export const Transactions: React.FunctionComponent<TransactionsProps> = observer
   return (
     <View style={styles.Container}>
       <View style={styles.TransactionContainer}>
-        <FilterButtons
-          // css={{marginBottom: 20}}
-          filters={['Last 30 Days', 'Older Transactions']}
-          fetchReferralTransaction={fetchReferralTransaction}
-        />
+
         {!isTransactionlistLoad && !refreshing ? <LoadProgress />
-          : <FlatList
-            onRefresh={onRefresh}
-            refreshing={refreshing}
-            data={transData}
-            getItemLayout={getItemLayout}
-            renderItem={({ item, index }) => renderItem(item, index)}
-            keyExtractor={(item, index) => String(index)}
-            contentContainerStyle={{ paddingHorizontal: 3 }}
-            ListEmptyComponent={
-              <View style={styles.EmptyList}>
-                <Text style={styles.TextPrimaryBlack}>No Friend Invited Yet !?!</Text>
-              </View>
-            }
-          />
+          : <>
+            <FilterButtons
+              // css={{marginBottom: 20}}
+              filters={['Last 30 Days', 'Older Transactions']}
+              fetchReferralTransaction={fetchReferralTransaction}
+            />
+            <FlatList
+              onRefresh={onRefresh}
+              refreshing={refreshing}
+              data={transData}
+              getItemLayout={getItemLayout}
+              renderItem={({ item, index }) => renderItem(item, index)}
+              keyExtractor={(item, index) => String(index)}
+              contentContainerStyle={{ paddingHorizontal: 3 }}
+              ListEmptyComponent={
+                <View style={styles.EmptyList}>
+                  <Text style={styles.TextPrimaryBlack}>No Friend Invited Yet !?!</Text>
+                </View>
+              }
+            /></>
         }
 
       </View>

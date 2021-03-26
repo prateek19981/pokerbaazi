@@ -40,13 +40,6 @@ export const styles = StyleSheet.create({
     height: 43,
   },
 
-  IndicatorStyle: {
-    height: 3,
-    width: 200,
-    backgroundColor: colors.palette.white,
-    marginHorizontal: (width / 3 - 60) / 3,
-  } as ViewStyle,
-
   LabelStyle: {
     fontSize: 12,
     lineHeight: 17,

@@ -154,7 +154,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
                 <CustomImage source={images['image_money_earned']}
                   style={styles.MoneyEarned} />
                 <Text style={styles.ContentValue}>
-                  {item.totalMoneyEarned}
+                  {(item.totalMoneyEarned).toFixed(2)}
                 </Text>
               </View>
 

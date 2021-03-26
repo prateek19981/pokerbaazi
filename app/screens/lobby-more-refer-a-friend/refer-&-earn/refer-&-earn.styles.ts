@@ -139,6 +139,8 @@ export const styles = StyleSheet.create({
   ReferImage: {
     height: 150,
     width: 375,
+    resizeMode: 'cover',
+    justifyContent: 'flex-end'
   } as ImageStyle,
 
   MH10: {
@@ -149,5 +151,12 @@ export const styles = StyleSheet.create({
     height: 24,
     width: 24
   } as ImageStyle,
+
+  WorkingText: {
+    fontSize: 10,
+    textAlign: 'right',
+    color: colors.palette.white,
+    padding: 8
+  }
 
 })
