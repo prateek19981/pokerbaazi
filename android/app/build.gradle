@@ -82,13 +82,9 @@ import com.android.build.OutputFile
 
 project.ext.react = [
     enableHermes: true, // project.hasProperty('enableHermes') ? project.property('enableHermes') as boolean : true
-    bundleInDebugProd: false,
-    bundleInDebugTest: false,
     bundleInStagingProd: true,
     bundleInStagingTest: true,
     bundleInRelease: true,
-    devDisabledInDebugProd: false,
-    devDisabledInDebugTest: false,
     devDisabledInStagingProd: false,
     devDisabledInStagingTest: false,
     devDisabledInRelease: true,
