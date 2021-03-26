@@ -62,10 +62,6 @@ module.exports = {
   NEW_ZONE: 'PokerGame',
   NEW_DEBUG: false,
 
-  // Firebase config
-  FIREBASE_CONFIG_IOS: global.firebase.ios,
-  FIREBASE_CONFIG_ANDROID: global.firebase.android,
-
   // My career stastics api end point
   CAREER_STATS_API: 'https://alfred.alphabetabox.com/stats',
 

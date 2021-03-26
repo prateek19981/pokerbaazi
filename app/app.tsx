@@ -142,10 +142,13 @@ const App: React.FunctionComponent = observer(() => {
   useEffect(() => {
 
     (async () => {
-
+// console.log(
+//   await AsyncStorage.getItem('env') || (Device.isStaging ? 'test' : 'prod')
+// )
       // Restore config
-      await activateConfig(await AsyncStorage.getItem('env') || (Device.isStaging ? 'test' : 'prod'))
-
+      // await activateConfig(await AsyncStorage.getItem('env') || (Device.isStaging ? 'test' : 'prod'))
+      await activateConfig(await AsyncStorage.getItem('env') || (Device.isDebug ? 'test' : 'prod'))
+      // console.log('Mode', await AsyncStorage.getItem('env') || (Device.isDebug ? 'test' : 'prod'))
       // STEP #1 - Do basic app initialisation.
       // After initializing the app, we check whether
       // our session (from AsyncStorage) is valid.

@@ -91,14 +91,6 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
   }, [])
 
   const setEnvAndProceed = useCallback(async (env) => {
-    const OLD_ENV = await AsyncStorage.getItem('env')
-    await AsyncStorage.setItem('env', await activateConfig(env))
-    if (env !== OLD_ENV) {
-      if (store.AuthDetails.isLoggedIn) {
-        await store.AuthDetails.logout()
-      }
-      await store.AuthDetails.init()
-    }
 
     store.AuthDetails.isLoggedIn
       ? navigation.navigate('MainStack', { screen: 'LobbyNavigator' })
@@ -108,15 +100,10 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
   const startLinks = [{
     enabled: true,
     icon: modeProd,
-    title: 'Main Application - PROD MODE',
+    title: 'Main Application',
     description: 'Use https://prodmain.pokerbaazi.com',
+    // description: '',
     onPress: useCallback(async () => await setEnvAndProceed('prod'), []),
-  }, {
-    enabled: true,
-    icon: modeTest,
-    title: 'Main Application - TEST MODE',
-    description: 'Use https://qamain.alphabetabox.com',
-    onPress: useCallback(async () => await setEnvAndProceed('test'), []),
   }, {
     enabled: true,
     icon: storybook,

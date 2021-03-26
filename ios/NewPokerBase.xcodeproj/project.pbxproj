@@ -385,7 +385,7 @@
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
 				BRANCH_URI_SCHEME = pokerbaaziqa;
-				BUILD_TYPE = debug;
+				BUILD_TYPE = release;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_PUSH_DEPLOYMENT_KEY = "";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
@@ -522,7 +522,7 @@
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
 				BRANCH_URI_SCHEME = pokerbaaziqa;
-				BUILD_TYPE = staging;
+				BUILD_TYPE = debug;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_PUSH_DEPLOYMENT_KEY = "t68cQ-BaVWyz2N8NYBHKeLemujMmuFJg4C1uy";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
@@ -851,7 +851,7 @@
 				BRANCH_DOMAIN = "pokerbaazi.test-app.link";
 				BRANCH_KEY = key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp;
 				BRANCH_URI_SCHEME = pokerbaaziqa;
-				BUILD_TYPE = staging;
+				BUILD_TYPE = release;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_PUSH_DEPLOYMENT_KEY = "t68cQ-BaVWyz2N8NYBHKeLemujMmuFJg4C1uy";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
