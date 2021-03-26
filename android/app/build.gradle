@@ -196,7 +196,7 @@ android {
         initWith debug
         matchingFallbacks = ['debug']
         applicationIdSuffix "pokerbaaziqa"
-         buildConfigField 'String', 'MODE', '"test"'
+        buildConfigField 'String', 'MODE', '"test"'
         buildConfigField 'String', 'BUILD_TYPE', '"debug"'
         resValue "string", "app_name", "PokerBaazi"
         resValue "string", "CodePushDeploymentKey", '""'
@@ -215,7 +215,7 @@ android {
           debuggable false
           applicationIdSuffix "pokerbaazi"
           signingConfig signingConfigs.release
-           buildConfigField 'String', 'MODE', '"prod"'
+          buildConfigField 'String', 'MODE', '"prod"'
           buildConfigField 'String', 'BUILD_TYPE', '"staging"'
           resValue "string", "app_name", "PokerBaazi"
           resValue "string", "CodePushDeploymentKey", '"us3a0nRUbDG1dhX28jdY_sNZqaz5XJbNaKE6t"'
