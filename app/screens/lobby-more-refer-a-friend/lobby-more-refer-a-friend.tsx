@@ -11,10 +11,11 @@ import { Tabs } from './tabs/tabs'
 import { ReferAndEarn } from './refer-&-earn/refer-&-earn'
 import { Transactions } from './transaction-raf/transaction-raf'
 import { FriendsInvited } from './friends-invited/friends-invited'
-import { useEffect, useRef } from 'react'
+import { lazy, useEffect, useRef } from 'react'
 import { useStores } from '@models'
 import { DialogStateEnum } from '../../models/constants'
 import { styles } from './lobby-more-refer-a-friend.styles'
+import { HowItWorks } from './how-it-works'
 
 const Tab = createMaterialTopTabNavigator()
 const ScreenID = 'Referral'
@@ -62,16 +63,11 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer((props)
       />
       <View style={{ flex: 1, height: 43 }}>
         <Tab.Navigator initialRouteName={tab} initialLayout={{ flex: 1 }}
-          screenOptions={{
-            indicatorStyle: styles.IndicatorStyle,
-            showIcon: true,
-            activeTintColor: colors.palette.white,
-            inactiveTintColor: colors.palette.grey9E,
-            pressColor: colors.palette.transparent,
-          }} tabBar={props => <Tabs {...props} />}>
+          screenOptions={{ lazy: true }} tabBar={props => <Tabs {...props} />}>
           <Tab.Screen name={'Refer & Earn'} component={ReferAndEarn} />
           <Tab.Screen name={'Transactions'} component={Transactions} />
           <Tab.Screen name={'Friends Invited'} component={FriendsInvited} />
+          <Tab.Screen name={'How It Works?'} component={HowItWorks} />
         </Tab.Navigator>
       </View>
 

@@ -144,7 +144,7 @@ const LobbyTabsNavigator = observer((props) => {
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets}>
       <LobbyTabs.Screen name="Home" component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
-      <LobbyTabs.Screen name="Referral" component={Referral} options={getTabOptions('footer-rewards', 'Invite & Earn')} />
+      <LobbyTabs.Screen name="Referral" component={Referral} options={getTabOptions('footer-raf', 'Invite & Earn')} />
       <LobbyTabs.Screen name="Winners" component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
       <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
       <LobbyTabs.Screen name="More" component={LobbyMore} options={getTabOptions('footer-more', 'More')} />

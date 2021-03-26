@@ -142,8 +142,8 @@ export const RangeSlider = React.memo(
               _onValueChange &&
                 _onValueChange(
                   +(horizontal
-                    ? _sliderMax.current - currentValue.current
-                    : _sliderMin.current + currentValue.current
+                    ? Math.max(_sliderMin.current, _sliderMax.current - currentValue.current)
+                    : Math.min(_sliderMax.current, _sliderMin.current + currentValue.current)
                   ).toFixed(_roundDigits),
                 )
             }
@@ -232,7 +232,10 @@ export const RangeSlider = React.memo(
             currentValue.current = _step.current * Math.round(newValue / _step.current)
             _onValueChange &&
               _onValueChange(
-                +(horizontal ? _sliderMax.current - currentValue.current : currentValue.current).toFixed(_roundDigits),
+                +(horizontal
+                  ? Math.max(_sliderMin.current, _sliderMax.current - currentValue.current)
+                  : Math.min(_sliderMax.current, currentValue.current)
+                ).toFixed(_roundDigits),
               )
           }
         }
