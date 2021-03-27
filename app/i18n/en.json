@@ -12,6 +12,7 @@
     "postWithdrawAmountFailed": "Failed to fetch withdrawal balance",
     "requestOtpLimitFailed": "Your otp send limit exceeded. Try after 30 minutes.",
     "requestOtpFailed": "Failed to send otp",
+    "resetOtpFailed": "We reached far and wide and couldn't find you in our files. Try signing up?",
     "withdrawMoneyFailed": "Withdraw request failed. Please try again",
     "updateProfileDetailsFailed": "Unable to update details",
     "updateProfileDetailsSuccess": "Details updated successfully",

@@ -20,7 +20,7 @@ export const DrawerKycPb: React.FunctionComponent<DrawerKycPbProps> = props => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'KYC Details'} />
-      <Tab.Navigator lazy={true} initialLayout={{ width: width, height: 100 }} tabBar={props => <Tabs {...props} />}>
+      <Tab.Navigator screenOptions={{ lazy: true }} initialLayout={{ width: width, height: 100 }} tabBar={props => <Tabs {...props} />}>
         <Tab.Screen name="Address Proof" component={AddressProof} />
         <Tab.Screen name="PAN" component={Pan} />
         <Tab.Screen name="Bank Account" component={BankAccount} />
