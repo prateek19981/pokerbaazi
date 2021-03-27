@@ -30,16 +30,22 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   } as TextStyle,
 
-  GuestAutoLogoutImage: {
-    width: 150,
-    height: 150,
-    resizeMode: 'contain'
-  } as ImageStyle,
-
   TryAgain: {
     color: colors.palette.whiteFF,
     textDecorationLine: 'underline',
   } as TextStyle,
+
+  LogoContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  PokerBaaziImage: {
+    height: 70,
+    width: 70,
+    marginHorizontal: 10,
+  } as ImageStyle,
 
   Wrapper: {
     flex: 1,

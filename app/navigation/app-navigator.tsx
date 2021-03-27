@@ -94,6 +94,7 @@ import { useNavigation, useFocusEffect } from '@react-navigation/native'
 import { ActiveTableBadge } from '../components/active-table-badge/active-table-badge'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { colors } from '@theme'
+import { BannerModal } from '../screens/lobby-home/components/banner-modal/banner-modal'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -171,6 +172,7 @@ const LobbyDrawerNavigator = observer((props) => {
 
 const LobbyStackNavigator = observer((props) => {
   const store = useStores()
+  const { homescreenBanner } = store.AppBannersStore
   const blockerRef = useRef(null)
 
   const show = useCallback(() => {
@@ -257,6 +259,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierUpiList" component={CashierUpiList} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
+      <BannerModal homescreenBanner={homescreenBanner}/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
     </>
   )

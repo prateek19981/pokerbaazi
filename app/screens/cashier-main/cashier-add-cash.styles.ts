@@ -74,6 +74,15 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
   },
 
+  CardViewCommission: {
+    marginTop: 20,
+    paddingHorizontal: 10,
+    paddingVertical: 20,
+    justifyContent: 'center',
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 15,
+  } as ViewStyle,
+
   CardViewContentContainer: {
     width: '100%',
   },

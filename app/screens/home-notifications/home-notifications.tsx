@@ -1,13 +1,21 @@
 import * as React from 'react'
 import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  Device,
+  getDateDiffInMiliseconds,
+  getFormattedDate,
+  getMillis,
+} from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { styles } from './home-notifications.styles'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { useEffect, useCallback, useState, useRef } from 'react'
 import ClearNotificationIcon from './assets/clear-notification-icon.svg'
+import NotificationIcon from './assets/notification-icon.svg'
 import { observer } from 'mobx-react-lite'
 import { DialogStateEnum } from '../../models/constants'
 import { NotificationDataType } from '../../models/user-notifications/user-notifications-data-store'
@@ -57,24 +65,31 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   }, [isLoading])
 
   const renderItem = useCallback(({ item, index }) => {
+    const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(item.date, DATE_FORMAT['YYYY-MM-DD HH:mm:ss']))
+    const [remainsDays, remainsHours, remainsMins] = getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1))
+    const finalDate =
+      remainsDays > 0
+        ? (`${remainsDays} days ago`)
+        : (remainsHours > 0
+          ? (`${remainsHours} hours ago`)
+          : (`${remainsMins} mins ago`)
+        )
     return (
       <CardView style={styles.NotificationContainer}>
         <View style={styles.TopContainer}>
           <View style={styles.NotificationHeader}>
-            <Text style={styles.NotificationHeaderText}>{item.type === 0 ? 'Promotional' : 'Transactional'}</Text>
-            <View style={styles.DateTimeHeader}>
-              <Text style={styles.DateText}>
-                {item.date.split(' ')[0] + ' '}
-              </Text>
-              <Text style={styles.TimeHeaderText}>{item.date.split(' ')[1]}</Text>
+            <View style={styles.NotificationHeaderLeft}>
+              <NotificationIcon size={16} style={styles.NotificationIcon}/>
+              <Text style={styles.NotificationHeaderText}>{item.title}</Text>
+            </View>
+            <View style={styles.NotificationHeaderRight}>
+              <Text style={styles.DateText}>{finalDate}</Text>
             </View>
           </View>
         </View>
         <View style={styles.NotificationBody}>
           <View style={styles.NotificationBodyContainer}>
-            <Text style={styles.NotificationHeaderText}>{item.title}</Text>
-            <Text style={styles.NotificationDetailText}>{item.description}
-            </Text>
+            <Text style={styles.NotificationDetailText}>{item.description}</Text>
           </View>
         </View>
       </CardView>
