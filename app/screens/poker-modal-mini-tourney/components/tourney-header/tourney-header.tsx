@@ -58,13 +58,13 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
   const lateRegValue = lateRegAvailable ? `Late registration ends in ${lateRegEndTime}m` : 'Late registration closed'
 
   const formattedLargestStake = largestStake
-    ? store.PokerTables.getFormattedBalance(largestStake, gameState.state?.gameBigBlind)
+    ? store.PokerTables.getFormattedBalance(largestStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
     : '-'
   const formattedAverageStake = averageStake
-    ? store.PokerTables.getFormattedBalance(averageStake, gameState.state?.gameBigBlind)
+    ? store.PokerTables.getFormattedBalance(averageStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
     : '-'
   const formattedSmallestStake = smallestStake
-    ? store.PokerTables.getFormattedBalance(smallestStake, gameState.state?.gameBigBlind)
+    ? store.PokerTables.getFormattedBalance(smallestStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
     : '-'
 
   const tourneyBadge = Preset[tourneyStatus] || Preset[1]

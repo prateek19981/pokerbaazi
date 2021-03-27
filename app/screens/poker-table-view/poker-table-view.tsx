@@ -41,7 +41,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const navigation = useNavigation()
   const table = store.PokerTables.openTables[tableIndex]
   const gameState = useGameState(table.roomId)
-  const prevRoomId = useRef(null)
+  const prevRoomId = useRef<number>(null)
 
   const points = useGamePoints(table)
   const modals = useGameModals(table)
@@ -61,6 +61,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useFocusEffect(useCallback(() => {
+    sharedComponents.tabs.current && sharedComponents.tabs.current.setHighlight(tableIndex, 0)
     store.PokerTables.setActiveTable(table)
   }, []))
 

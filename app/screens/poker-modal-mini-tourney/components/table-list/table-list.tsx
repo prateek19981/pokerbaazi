@@ -48,7 +48,7 @@ export const TableList: Component<TableListProps> = memo((props) => {
           <View style={styles.TableContentIcon}>
             <CustomImage source={chips} style={styles.MR5} />
             <Text style={styles.TableDetails}>
-              {store.PokerTables.getFormattedBalance(item.maxStake, gameState.state?.gameBigBlind)}/{store.PokerTables.getFormattedBalance(item.minStake, gameState.state?.gameBigBlind)}
+              {store.PokerTables.getFormattedBalance(item.maxStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)}/{store.PokerTables.getFormattedBalance(item.minStake, gameState.state?.gameBigBlind, gameState.state?.isTourney)}
             </Text>
           </View>
         </View>

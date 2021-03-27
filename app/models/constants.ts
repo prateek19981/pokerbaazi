@@ -7,6 +7,13 @@ export const CashGameVariants = {
   '18': 'Texas 6+',
 }
 
+export enum CashGameLobbyType {
+  'Holdem' = 1,
+  'PLO' = 2,
+  '5 PLO' = 17,
+  'Texas 6+' = 18
+}
+
 export enum GameListType {
   cashGame = 'cashGame',
   practiceGame = 'practiceGame',

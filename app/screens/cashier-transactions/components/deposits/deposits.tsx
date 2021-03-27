@@ -7,7 +7,6 @@ import { CardView, InfoButton, LoadProgress, OtpModal, useToaster } from '../../
 import { colors, Icon } from '@theme'
 import { FilterButtonsProps } from '../../../home-tourney-details/components/filter-buttons/filter-buttons.props'
 import { useStores } from '@models'
-import { useIsFocused } from '@react-navigation/native'
 import { convertNumberToCommasKLC } from '@utils'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import moment from 'moment'
@@ -21,15 +20,13 @@ export interface DepositsScreenProps {}
 
 export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(props => {
   const rootStore = useStores()
-  const isFocused = useIsFocused()
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
   const {
     fetchTransactions,
-    isWalletTransactionLoading,
     totalPages,
-    transactions,
     depositTransactions,
     resetData,
   } = rootStore.WalletTransactionStore
@@ -37,13 +34,22 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   useToaster(ScreenID, rootStore.WithDrawStore)
 
   useEffect(() => {
-    resetData(WalletTransactionTabs.deposit)
-    fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
+    (async () => {
+      setIsLoading(true)
+      await fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
+      setIsLoading(false)
+    })()
+
+    // return () => {
+    //   resetData(WalletTransactionTabs.deposit, ScreenID)
+    // }
+
   }, [])
 
   const onRefresh = async () => {
+    if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await fetchTransactions(ScreenID, WalletTransactionTabs.deposit, 1)
+    await fetchTransactions(ScreenID, WalletTransactionTabs.deposit)
     setIsRefreshing(false)
   }
 
@@ -79,7 +85,8 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   }, [])
 
   const onEndReached = async () => {
-    if (totalPages > depositTransactions.length) {
+    if (isRefreshingFromBottom || isRefreshing) return
+    if (totalPages[ScreenID] > depositTransactions.length) {
       setIsRefreshingFromBottom(true)
       await fetchTransactions(ScreenID, WalletTransactionTabs.deposit, 1)
       setIsRefreshingFromBottom(false)
@@ -92,35 +99,36 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
 
   return (
     <View style={styles.Container}>
-      {isWalletTransactionLoading && !isRefreshing && !isRefreshingFromBottom && (
+      {isLoading ? (
         <View style={styles.LoaderContainer}>
-          <LoadProgress visible={isWalletTransactionLoading} />
+          <LoadProgress visible={true} />
         </View>
-      )}
-      <FlatList
+      )
+        : <FlatList
         // item.balance to be removed from keyExtractor
-        keyExtractor={(item) => (item.transId + item.date + item.balance)}
-        data={depositTransactions}
-        renderItem={renderItem}
-        onEndReached={onEndReached}
-        onEndReachedThreshold={0.7}
-        getItemLayout={getItemLayout}
-        onRefresh={onRefresh}
-        refreshing={isRefreshing}
-        ListEmptyComponent={!isWalletTransactionLoading ? (
-          <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>) : null}
-        ListFooterComponent={
-          isRefreshingFromBottom && !isWalletTransactionLoading
-            ? (
-              <ActivityIndicator
-                style={styles.ActivityIndicator}
-                hidesWhenStopped={true}
-                color={colors.palette.blue04}
-                size='large'
-              />)
-            : null
-        }
-      />
+          keyExtractor={(item) => item.transId}
+          data={depositTransactions}
+          renderItem={renderItem}
+          onEndReached={onEndReached}
+          onEndReachedThreshold={0.7}
+          getItemLayout={getItemLayout}
+          onRefresh={onRefresh}
+          refreshing={isRefreshing}
+          ListEmptyComponent={
+            <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+          ListFooterComponent={
+            isRefreshingFromBottom
+              ? (
+                <ActivityIndicator
+                  style={styles.ActivityIndicator}
+                  hidesWhenStopped={true}
+                  color={colors.palette.blue04}
+                  size='large'
+                />)
+              : null
+          }
+        />
+      }
     </View>
   )
 })

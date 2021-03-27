@@ -26,7 +26,7 @@ const customProps = {
   title: 'Create Private Table',
 }
 
-const sections = [
+const sections: any = [
   {
     title: 'Game Type',
     key: 'gameType',
@@ -178,8 +178,6 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
     modalRef.current.show()
   }).current
 
-  const pickerItems = sections[2].options
-
   return (
     <View style={styles.Container}>
       <Header
@@ -199,7 +197,6 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
       >
         <View style={styles.AndroidPickerItemsContainer} >
           {
-            // @ts-ignore
             sections[2].options.map((item, index) => (
               <TouchableOpacity
                 key={index}
@@ -241,7 +238,6 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                       <RNPickerSelect
                         ref={rnPickerRef}
                         onValueChange={(value, index) => handleChange(item.key['picker'], value, index)}
-                        // @ts-ignore
                         items={item.options}
                         style={{ inputIOS: { opacity: 0 }, inputAndroid: { opacity: 0 } }}
                       />}
@@ -272,13 +268,13 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                     </>
                   }
                   <View style={styles.OptionsWrapper} >
-                    {// @ts-ignore
+                    {
                       !item.slider && item?.options?.map((option, i) => {
                         return (
                           <TouchableOpacity
-                            ref={ref => { // @ts-ignore
+                            ref={ref => {
                               buttonsRef[item.key][i] = ref }}
-                            onPress={() => { // @ts-ignore
+                            onPress={() => {
                               handleChange(item.key, option[item.key], i) }}
                             key={`${i + index}`}
                             activeOpacity={0.5}
@@ -287,10 +283,9 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                               option.selected && styles.ActiveCheckIconWrapper
                             ]}
                           >
-                            {/* @ts-ignore */}
                             <Text ref={ref => { btnTextRef[item.key][i] = ref }} style={[styles.OptionText, option.selected && styles.ActiveOptionText]}>{option.option}</Text>
                             <CustomImage
-                              ref={ref => { // @ts-ignore
+                              ref={ref => {
                                 imagesRef[item.key][i] = ref }}
                               source={checkedIcon}
                               style={[

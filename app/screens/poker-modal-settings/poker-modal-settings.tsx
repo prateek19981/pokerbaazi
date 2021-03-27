@@ -5,6 +5,7 @@ import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { colors } from '@theme'
 import { styles } from './poker-modal-settings.styles'
 import { RangeSlider, SwipeModal, Switch } from '@components'
+import { CashGameLobbyType } from '../../models/constants'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 interface PokerModalSettingsRef {
@@ -50,6 +51,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
   const settingsRef = useRef(null)
   const switchRefs = useRef<Array<any>>([]).current
+  const isPLO = useRef(false)
 
   const setValue = (index: number, value: boolean) => {
     settingOptions[index].isSelected = value
@@ -106,6 +108,12 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
   const handleTableSetting = useRef(() => {
     tableSettingsRef.current = store.PokerTables.pokerTableSettings.currentSettings
+
+    isPLO.current = false
+    if ([CashGameLobbyType['5 PLO'], CashGameLobbyType['PLO']].includes(store.PokerTables.activeTable.gameId)) {
+      isPLO.current = true
+    }
+
     if (tableSettingsRef.current) {
       if (tableSettingsRef.current.settingOptions) {
         tableSettingsRef.current.settingOptions.forEach((ele, index) => {
@@ -118,10 +126,15 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
       }
 
       preFlopList.current.forEach((item, index) => {
+        const isLastItemIndex = (preFlopList.current.length - 1 === index)
         if (item.isSelected) {
           preFlopSliderRef.current.setValue(item.value)
         }
-        preFlopInputRef[index].setNativeProps({ text: `${item.value}X` })
+        let value = `${item.value}X`
+        if (isPLO.current && isLastItemIndex) {
+          value = 'Pot'
+        }
+        preFlopInputRef[index].setNativeProps({ text: value })
         if (item.isSelected)
           preFlop[index].setNativeProps({
             style: { borderColor: colors.palette.blue },
@@ -129,9 +142,16 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         else preFlop[index].setNativeProps({
           style: { borderColor: colors.palette.grey },
         })
+
+        // If the last option was selected and game type is PLO then second last option will be the max one and be selected as well
+        if (isPLO.current && item.isSelected && isLastItemIndex) {
+          const secondLastItemIndex = preFlopList.current.length - 2
+          setActiveButton(secondLastItemIndex, preFlopList.current, 'preFlop')
+        }
       })
 
       betOptionsList.current.forEach((item, index) => {
+        const isLastItemIndex = (betOptionsList.current.length - 1 === index)
         if (item.isSelected) {
           const betOptionIndex = betOptionsConfig.findIndex(function(items, i) {
             return Number(items.value) === Number(item.value)
@@ -146,6 +166,12 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         else betOptions[index].setNativeProps({
           style: { borderColor: colors.palette.grey },
         })
+
+        // If the last option was selected and game type is PLO then second last option will be the max one and be selected as well
+        if (isPLO.current && item.isSelected && isLastItemIndex) {
+          const secondLastItemIndex = betOptionsList.current.length - 2
+          setActiveButton(secondLastItemIndex, betOptionsList.current, 'betOptions')
+        }
       })
     }
   }).current
@@ -224,13 +250,18 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
                 ref={ref => {
                   preFlop[index] = ref
                 }}
+                disabled={(isPLO.current && preFlopList.current.length - 1 === index)}
                 activeOpacity={0.6}
                 key={`button-${index}`}
                 style={[
                   styles.ButtonContainer,
                   item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
                 ]}
-                onPress={() => setActiveButton(index, preFlopList.current, 'preFlop')}
+                onPress={() => {
+                  if (!(isPLO.current && preFlopList.current.length - 1 === index)) {
+                    setActiveButton(index, preFlopList.current, 'preFlop')
+                  }
+                }}
               >
                 <TextInput
                   ref={ref => {
@@ -277,7 +308,11 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
                   styles.ButtonContainer,
                   item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
                 ]}
-                onPress={() => setActiveButton(index, betOptionsList.current, 'betOptions')}
+                onPress={() => {
+                  if (!(isPLO.current && betOptionsList.current.length - 1 === index)) {
+                    setActiveButton(index, betOptionsList.current, 'betOptions')
+                  }
+                }}
               >
                 <TextInput
                   ref={ref => {

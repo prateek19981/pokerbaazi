@@ -138,7 +138,7 @@ export const styles = StyleSheet.create({
 
   ReferImage: {
     height: 150,
-    width: 375,
+    // width: 375,
     resizeMode: 'cover',
     justifyContent: 'flex-end'
   } as ImageStyle,

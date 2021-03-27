@@ -12,14 +12,6 @@ const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpaci
 
 interface ActiveTableBadgeProps {}
 
-const ActiveTableBadgeScreens = [
-  'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More', // Lobby Screens
-  'TAB1', 'TAB2', 'TAB3', 'TAB4', // Tourney Screens
-  'FreerollsTourney', 'FreerollsGames', // Freerolls Screens
-  'HomeCashGames',
-  'HomePrivateGames',
-]
-
 const BottomTabScreens = [
   'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More', // Lobby Screens
 ]
@@ -34,14 +26,18 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const authDetails = store.AuthDetails
   const currentRouteName = store.NavigationState.currentRouteName
-  const activeTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
-  const isUserTurn = store.PokerTables.openTables.filter(table => table.userTabTimer).length > 0
-  const activeTablesCount = activeTables.length
-  const currentAactiveTable = store.PokerTables.activeTable
-  const isUserTurnOnInActiveTable = store.PokerTables.openTables.filter((table, index) => (table.userTabTimer && (currentRouteName.includes('table-') ? currentAactiveTable.roomId !== table.roomId : true))).length > 0
+  const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
+
+  const activeTablesCount = openTables.length
+  const isUserTurn = openTables.filter(table => table.userTabTimer).length > 0
+  const isTableFocused = currentRouteName?.startsWith('table-')
+
+  const isUserTurnOnInActiveTable = openTables.filter(
+    table => table.userTabTimer && (isTableFocused ? table !== store.PokerTables.activeTable : true)
+  ).length > 0
 
   const isBottomTab = BottomTabScreens.includes(currentRouteName)
-  const isVisible = activeTablesCount && ActiveTableBadgeScreens.includes(currentRouteName)
+  const isVisible = activeTablesCount && !isTableFocused
 
   const screenNavigationEventName = translate(`trackingEventNames.screenNavigation`)
   const buttonClickEventName = translate(`trackingEventNames.buttonClick`)

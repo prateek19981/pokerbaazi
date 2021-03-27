@@ -58,7 +58,10 @@ const pokerTableGameState = (self) => ({
   isReplacingTable: false,
 
   /** @param userSeated: {types.boolean} */
-  userSeated: false
+  userSeated: false,
+
+  /** @param userTabTimer: {types.boolean} */
+  userTabTimer: false,
 
 })
 
@@ -250,6 +253,10 @@ const pokerTableSetActions = (self) => ({
 
   setConnected(value: boolean) {
     if (value !== self.connected) self.connected = value
+  },
+
+  setTableTabTimer(value: boolean) {
+    self.userTabTimer = value
   }
 
 })

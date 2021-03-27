@@ -26,25 +26,16 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const [revertTransId, setRevertTransId] = useState('')
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
   const { personalInformation, getProfileDetails } = rootStore.UserStore
   const {
-    isOTPDialogOpen,
-    requestOtp,
     sendingOTP,
-    toggleOTPDialog,
-    showDialog,
-    toggleWithdrawDoneStatus,
-    isPostWithdrawAmoutLoading,
-    isWithdrawAmoutLoading,
-    otpError,
   } = rootStore.WithDrawStore
 
   const {
     fetchTransactions,
-    isWalletTransactionLoading,
     totalPages,
-    transactions,
     withdrawalTransactions,
     isRevertSuccessful,
     revertTransaction,
@@ -61,14 +52,23 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }, [isRevertSuccessful])
 
   useEffect(() => {
-    resetData(WalletTransactionTabs.withdrawal)
-    getProfileDetails('PersonalInfo', ['personal_info'])
-    fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+    (async () => {
+      setIsLoading(true)
+      await getProfileDetails('PersonalInfo', ['personal_info'])
+      await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+      setIsLoading(false)
+    })()
+
+    return () => {
+      // resetData(WalletTransactionTabs.withdrawal, ScreenID)
+    }
+
   }, [])
 
   const onRefresh = async () => {
+    if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal, 1)
+    await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
     setIsRefreshing(false)
   }
 
@@ -96,7 +96,8 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   }, [])
 
   const onEndReached = async () => {
-    if (totalPages > withdrawalTransactions.length) {
+    if (isRefreshingFromBottom || isRefreshing) return
+    if (totalPages[ScreenID] > withdrawalTransactions.length) {
       setIsRefreshingFromBottom(true)
       await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal, 1)
       setIsRefreshingFromBottom(false)
@@ -110,18 +111,17 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   return (
     <View style={styles.Container}>
       {/* <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']} transactionTypeData={transactionTypeData}/> */}
-      {isWalletTransactionLoading && !isRefreshing && !isRefreshingFromBottom && (
-        <View style={styles.LoaderContainer}>
-          <LoadProgress visible={isWalletTransactionLoading} />
-        </View>
-      )}
       {(sendingOTP) && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={true} />
         </View>
       )}
-      <FlatList
-        keyExtractor={(item) => (item.transId + item.date)}
+      {isLoading ? (
+        <View style={styles.LoaderContainer}>
+          <LoadProgress visible={true} />
+        </View>
+      ) : <FlatList
+        keyExtractor={(item) => item.transId}
         data={withdrawalTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}
@@ -129,20 +129,19 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         getItemLayout={getItemLayout}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
-        ListEmptyComponent={!isWalletTransactionLoading ? (
-          <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>) : null}
+        ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
         ListFooterComponent={
-          isRefreshingFromBottom && !isWalletTransactionLoading
-            ? (
-              <ActivityIndicator
-                style={styles.ActivityIndicator}
-                hidesWhenStopped={true}
-                color={colors.palette.blue04}
-                size="large"
-              />)
+          isRefreshingFromBottom ? (
+            <ActivityIndicator
+              style={styles.ActivityIndicator}
+              hidesWhenStopped={true}
+              color={colors.palette.blue04}
+              size="large"
+            />)
             : null
         }
       />
+      }
     </View>
   )
 })

@@ -7,7 +7,7 @@ import { CustomImageBackground, SwipeModal } from '@components'
 import { SwipeModalProps } from '../../components/swipe-modal/swipe-modal.props'
 import { convertNumberToCommasKLC } from '@utils'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
-import ViewShot from 'react-native-view-shot'
+import { captureScreen } from 'react-native-view-shot'
 import Share from 'react-native-share'
 import CameraRoll from '@react-native-community/cameraroll'
 import { useStores } from '@models'
@@ -28,7 +28,7 @@ export const PokerModalBounty = memo(
     const eliminatedPlayersRef = useRef<TextInput>(null)
     const rankRef = useRef<TextInput>(null)
     const tournamentNameRef = useRef<TextInput>(null)
-    const viewShot = useRef<ViewShot>(null)
+    const footerRef = useRef<View>(null)
 
     const setData = data => {
       if (data.isBounty) {
@@ -62,7 +62,8 @@ export const PokerModalBounty = memo(
     useImperativeHandle(ref, () => ({ show, hide, setTournamentName }))
 
     const captureAndShareScreenshot = useRef(() => {
-      viewShot.current.capture().then(uri => {
+      footerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      captureScreen().then(uri => {
         const options = {
           title: 'Share Title',
           url: Platform.OS === 'android' ? 'file://' + uri : uri,
@@ -70,16 +71,19 @@ export const PokerModalBounty = memo(
         }
         Share.open(options)
           .then(res => {
+            footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
             console.log(res)
           })
           .catch(err => {
+            footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
             err && console.log(err)
           })
       })
     }).current
 
     const downloadPrizeImg = useRef(() => {
-      viewShot.current.capture().then(uri => {
+      footerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      captureScreen().then(uri => {
         const tag = Platform.OS === 'android' ? 'file://' + uri : uri
         CameraRoll.save(tag)
           .then(resp => {
@@ -108,9 +112,9 @@ export const PokerModalBounty = memo(
         containerStyle={styles.ModalContainerStyle}
         animationOffset={-500}
       >
-        {/* Bounty */}
-        <ViewShot style={styles.ViewShotContainer} ref={viewShot} options={{ format: 'jpg', quality: 0.9 }}>
-          <View ref={bountyContainerRef} style={styles.Container}>
+        <View style={styles.Container}>
+          {/* Bounty */}
+          <View ref={bountyContainerRef} style={styles.InnerContainer}>
             <View style={styles.BountyPopupContainer}>
               <CustomImageBackground
                 resizeMode={'contain'}
@@ -137,7 +141,7 @@ export const PokerModalBounty = memo(
 
           {/* Winner */}
 
-          <View ref={winnerContainerRef} style={styles.Container}>
+          <View ref={winnerContainerRef} style={styles.InnerContainer}>
             <View style={styles.PopupContainer}>
               <CustomImageBackground
                 resizeMode={'contain'}
@@ -161,19 +165,19 @@ export const PokerModalBounty = memo(
               </CustomImageBackground>
             </View>
           </View>
-        </ViewShot>
 
-        {/* Footer */}
-        <View style={styles.FooterContainer}>
-          <TouchableOpacity onPress={captureAndShareScreenshot} style={styles.IconContainer} activeOpacity={0.6}>
-            <Icon name={'icon-share'} size={IconWidth} color={colors.palette.blue06} />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={0.6}>
-            <Icon name={'icon-save'} size={IconWidth} color={colors.palette.blue06} />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={0.6}>
-            <Icon name={'header-cross'} size={IconWidth} color={colors.palette.blue06} />
-          </TouchableOpacity>
+          {/* Footer */}
+          <View style={styles.FooterContainer} ref={footerRef}>
+            <TouchableOpacity onPress={captureAndShareScreenshot} style={styles.IconContainer} activeOpacity={0.6}>
+              <Icon name={'icon-share'} size={IconWidth} color={colors.palette.blue06} />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={0.6}>
+              <Icon name={'icon-save'} size={IconWidth} color={colors.palette.blue06} />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={0.6}>
+              <Icon name={'header-cross'} size={IconWidth} color={colors.palette.blue06} />
+            </TouchableOpacity>
+          </View>
         </View>
       </SwipeModal>
     )

@@ -6,13 +6,14 @@ import { convertNumberToCommasKLC } from '@utils'
 import { PokerTableStakeDetails } from '../../../poker-table-main/poker-table-main-state.props'
 
 export interface GameTableBlindListProps {
-  stakeDetails: PokerTableStakeDetails[]
+  stakeDetails: PokerTableStakeDetails[],
+  currentLevel: string
 }
 
 const ITEM_HEIGHT = 40
 
 export const BlindList: Component<GameTableBlindListProps> = (props) => {
-  const { stakeDetails } = props
+  const { stakeDetails, currentLevel = '' } = props
 
   const ListHeader = () => {
     return (
@@ -26,15 +27,21 @@ export const BlindList: Component<GameTableBlindListProps> = (props) => {
   }
 
   const renderItems = ({ item }: {item: PokerTableStakeDetails}) => {
+    const currentLevels = currentLevel.split('/')
+    let isHighlight
+    if (currentLevels.length > 1) {
+      isHighlight = (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
+    }
+
     return (
       <TouchableOpacity activeOpacity={1} style={styles.SubContainer}>
-        <Text style={[styles.LevelLabel, styles.TACenter]}>{item.level}</Text>
-        <Text style={styles.SmallBlindLabel}>
+        <Text style={[styles.LevelLabel, styles.TACenter, isHighlight && styles.HighlightText]}>{item.level}</Text>
+        <Text style={[styles.SmallBlindLabel, isHighlight && styles.HighlightText]}>
           {convertNumberToCommasKLC(item.smallBlind, true, false, true)}
           / {convertNumberToCommasKLC(item.bigBlind, true, false, true)}
         </Text>
-        <Text style={styles.AnteLabel}>{convertNumberToCommasKLC(item.ante, true, false, true)}</Text>
-        <Text style={styles.PeriodLabel}>{item.levelPeriod}</Text>
+        <Text style={[styles.AnteLabel, isHighlight && styles.HighlightText]}>{convertNumberToCommasKLC(item.ante, true, false, true)}</Text>
+        <Text style={[styles.PeriodLabel, isHighlight && styles.HighlightText]}>{item.levelPeriod}</Text>
       </TouchableOpacity>
     )
   }

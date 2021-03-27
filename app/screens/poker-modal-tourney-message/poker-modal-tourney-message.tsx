@@ -20,17 +20,21 @@ export const PokerModalTourneyMessage = memo(
     const headerLabelRef = useRef<TextInput>(null)
     const messageRef = useRef<TextInput>(null)
     const hideTimerRef = useRef(null)
+    const messageId = useRef<number>(null)
 
-    const hide = useRef(() => {
-      modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'none' })
-      tourneyMessageModalRef.current && tourneyMessageModalRef.current.hide()
+    const hide = useRef((isFinalBubble: boolean|undefined) => {
+      if ((messageId.current === 318 && isFinalBubble) || (messageId.current !== 318 && !isFinalBubble)) {
+        modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'none' })
+        tourneyMessageModalRef.current && tourneyMessageModalRef.current.hide()
 
-      clearInterval(hideTimerRef.current)
+        clearInterval(hideTimerRef.current)
 
-      hideTimerRef.current = null
+        hideTimerRef.current = null
+      }
     }).current
 
     const show = useRef((data) => {
+      messageId.current = data.id
 
       if (data.id === MESSAGE_ID.BLINDS_UP || data.id === MESSAGE_ID.HAND_FOR_HAND) {
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ style: { bottom: -110 } })
