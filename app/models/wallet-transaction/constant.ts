@@ -7,6 +7,10 @@ export const WalletTransactionTabs = {
     'transaction_type': 'real',
     'transaction_sub_type': 'withdrawals',
   },
+  commission: {
+    'transaction_type': 'commission',
+    'transaction_sub_type': 'all',
+  },
   tds: {
     'transaction_type': 'tds',
     'transaction_sub_type': 'real-cash',

@@ -3,7 +3,14 @@ import { Animated, InteractionManager, TouchableOpacity, View, Text, Alert } fro
 import Svg, { Circle, Ellipse } from 'react-native-svg'
 import { DrawerActions, TabActions, useIsFocused, useNavigation, useFocusEffect } from '@react-navigation/native'
 
-import { CardView, Carousel, IconHeader, Pagination, ScreenHeader, StatusBar } from '../../components'
+import {
+  CardView,
+  Carousel,
+  IconHeader,
+  Pagination,
+  ScreenHeader,
+  StatusBar,
+} from '../../components'
 import { colors, Icon } from '@theme'
 import { Device, trackCustomEvent } from '@utils'
 
@@ -16,6 +23,8 @@ import { config } from '@config'
 import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
 import { translate } from '../../i18n'
+import { URL } from '../static-screen-urls'
+import { BannerModal } from './components/banner-modal/banner-modal'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -49,6 +58,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const store = useStores()
   const tinyCarouselData = Object.keys(store.AppConfigStore.tinyCarousel)
   const authDetails = store.AuthDetails
+  const { homescreenBanner } = store.AppBannersStore
   const screenNavigationEventName = translate(`trackingEventNames.screenNavigation`)
   const buttonClickEventName = translate(`trackingEventNames.buttonClick`)
   const { getNotificationsStatus, isNewNotificationsAvailable, isLoading, showDialog } = store.UserNotificationsStore
@@ -190,11 +200,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       <Svg height="160" width="100%" style={styles.BackgroundImage}>
         <Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
       </Svg>
-      <ScreenHeader
-        rightComponent={getRightComponent()}
-        showUserAvatar={true}
-        avatarImage={authDetails.avatarImage}
-      />
+      <ScreenHeader rightComponent={getRightComponent()} showUserAvatar={true} avatarImage={authDetails.avatarImage} />
       <CardView
         style={[
           styles.Card,
@@ -227,6 +233,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
+      <BannerModal homescreenBanner={homescreenBanner}/>
+
       {/* {renderTestTables()} */}
     </View>
   )

@@ -5,7 +5,7 @@ export interface TabsRef {
   insertButton: (duration?: number) => void,
   setGameId: (index: number, gameId: number) => void,
   removeButton: (index: number, duration?: number) => void,
-  setHighlight: (index: number, duration?: number) => void,
+  setHighlight: (index: number, duration?: number) => void
   hideCards: (index: number, duration?: number) => void,
   showCards: (index: number, cards: string[], duration?: number) => void,
   toggleTurnTimer: (index: number, toValue: number, duration?: number) => void,

@@ -6,7 +6,6 @@ import { CardView, LoadProgress } from '../../../../components'
 import { colors } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { useIsFocused } from '@react-navigation/native'
 import { useCallback, useEffect, useState } from 'react'
 import { convertNumberToCommasKLC } from '@utils'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
@@ -14,18 +13,19 @@ import moment from 'moment'
 
 const ITEM_HEIGHT = 103
 
+const ScreenID = 'TDS'
+
 export interface TdsScreenProps {
 }
 
 export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   const rootStore = useStores()
-  const isFocused = useIsFocused()
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
   const {
     fetchTransactions,
-    isWalletTransactionLoading,
     totalPages,
     transactions,
     tdsTransactions,
@@ -33,13 +33,22 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   } = rootStore.WalletTransactionStore
 
   useEffect(() => {
-    resetData(WalletTransactionTabs.tds)
-    fetchTransactions('TDS', WalletTransactionTabs.tds)
+    (async () => {
+      setIsLoading(true)
+      await fetchTransactions(ScreenID, WalletTransactionTabs.tds)
+      setIsLoading(false)
+    })()
+
+    return () => {
+      // resetData(WalletTransactionTabs.tds, ScreenID)
+    }
+
   }, [])
 
   const onRefresh = async () => {
+    if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await fetchTransactions('TDS', WalletTransactionTabs.tds)
+    await fetchTransactions(ScreenID, WalletTransactionTabs.tds)
     setIsRefreshing(false)
   }
 
@@ -67,9 +76,10 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
   }, [])
 
   const onEndReached = async () => {
-    if (totalPages > tdsTransactions.length) {
+    if (isRefreshingFromBottom || isRefreshing) return
+    if (totalPages[ScreenID] > tdsTransactions.length) {
       setIsRefreshingFromBottom(true)
-      await fetchTransactions('TDS', WalletTransactionTabs.tds, 1)
+      await fetchTransactions(ScreenID, WalletTransactionTabs.tds, 1)
       setIsRefreshingFromBottom(false)
     }
   }
@@ -80,13 +90,12 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
 
   return (
     <View style={styles.Container}>
-      {isWalletTransactionLoading && !isRefreshing && !isRefreshingFromBottom && (
+      {isLoading ? (
         <View style={styles.LoaderContainer}>
-          <LoadProgress visible={isWalletTransactionLoading} />
+          <LoadProgress visible={true} />
         </View>
-      )}
-      <FlatList
-        keyExtractor={(item) => (item.transId + item.date)}
+      ) : <FlatList
+        keyExtractor={(item) => item.transId}
         // keyExtractor={(item, index) => `${item.transId}${+Math.random()}`}
         data={tdsTransactions}
         renderItem={renderItem}
@@ -95,20 +104,19 @@ export const Tds: React.FunctionComponent<TdsScreenProps> = observer(props => {
         onRefresh={onRefresh}
         getItemLayout={getItemLayout}
         refreshing={isRefreshing}
-        ListEmptyComponent={!isWalletTransactionLoading ? (
-          <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>) : null}
+        ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
         ListFooterComponent={
-          isRefreshingFromBottom && !isWalletTransactionLoading
-            ? (
-              <ActivityIndicator
-                style={styles.ActivityIndicator}
-                hidesWhenStopped={true}
-                color={colors.palette.blue04}
-                size="large"
-              />)
+          isRefreshingFromBottom ? (
+            <ActivityIndicator
+              style={styles.ActivityIndicator}
+              hidesWhenStopped={true}
+              color={colors.palette.blue04}
+              size="large"
+            />)
             : null
         }
       />
+      }
     </View>
   )
 })

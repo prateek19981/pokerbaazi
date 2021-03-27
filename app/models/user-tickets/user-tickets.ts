@@ -11,7 +11,7 @@ const UserTicketsStore = types
   })
   .volatile(() => ({
     /** @param to use for different offset each time invoking api */
-    offset: 0,
+    offset: {},
     /** variable to show filters */
     showFilters: false,
     /** @param tournaments: {UserTicketsModel} */
@@ -56,13 +56,13 @@ const UserTicketsStore = types
       try {
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         if (offset === 0) {
-          self.offset = offset
+          self.offset[screenId] = offset
         } else {
-          self.offset = self.offset + offset
+          self.offset[screenId] = self.offset[screenId] + offset
         }
         const params = [
           { key: 'type', value: type },
-          { key: 'offset', value: self.offset },
+          { key: 'offset', value: self.offset[screenId] },
           { key: 'limit', value: UserTicketsConstants.STANDARD_LIMIT },
           { key: 'sub_type', value: 'app' }
         ]
@@ -72,9 +72,9 @@ const UserTicketsStore = types
         const data = yield Api.getUserTickets(params)
         if (data.msg) {
           if (type === 'upcoming')
-            updateTickets(data.msg, self.offset === 0)
+            updateTickets(data.msg, self.offset[screenId] === 0)
           else
-            updatePastTickets(data.msg, self.offset === 0, ticketType)
+            updatePastTickets(data.msg, self.offset[screenId] === 0, ticketType)
         } else {
           self.snackbars.put({
             id: screenId,

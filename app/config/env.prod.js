@@ -134,6 +134,13 @@ module.exports = {
     configFileName: 'app-config.json?V=10',
     timeout: 5000,
   },
+  APP_REMOTE_BANNERS: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    bannersFileName: 'app-banners.json?V=10',
+    timeout: 5000,
+    lastShownBannerTimestampKey: 'LAST_SHOWN_BANNER_TIMESTAMP',
+    lastUpdatedBannerTimestampKey: 'LAST_UPDATED_BANNER_TIMESTAMP',
+  },
   FIREBASE_CONFIG: {
     defaultTopic: 'pokerbaazi-mobile',
     defaultiOSTopic: 'pokerbaazi-mobile-ios',

@@ -16,6 +16,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
+    height: '100%',
+    width: '100%',
+  } as ViewStyle,
+
+  InnerContainer: {
     display: 'none',
     marginTop: Device.insetTop,
     justifyContent: 'center',
@@ -23,11 +28,6 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: Device.windowWidth,
   } as ViewStyle,
-
-  ViewShotContainer: {
-    height: '100%',
-    width: '100%',
-  },
 
   PopupContainer: {
     height: '100%',
@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
   FooterContainer: {
     position: 'absolute',
     zIndex: 10000,
-    bottom: Device.insetBottom + 20,
+    bottom: Device.insetBottom,
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'center',

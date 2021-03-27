@@ -11,21 +11,22 @@ const WalletTransactionModel = types
   .model('WalletTransactionModel', {
     selectedIndex: types.number,
     transactions: types.optional(types.array(TransactionData), []),
-    offset: types.number,
-    limit: types.number,
     snackbars: types.map(SnackbarModel),
     dialogs: types.map(DialogModel),
-    totalPages: types.number,
   })
   .views((self) => ({}))
   .volatile(() => ({
-    isWalletTransactionLoading: false,
+    isWalletTransactionLoading: true,
     isRevertWalletTransactionLoading: false,
     isRevertSuccessful: false,
     depositTransactions: [],
     withdrawalTransactions: [],
+    commissionsTransactions: [],
     tdsTransactions: [],
     bonusTransactions: [],
+    offset: {},
+    limit: 10,
+    totalPages: {},
   }))
   .actions((self) => {
 
@@ -72,28 +73,34 @@ const WalletTransactionModel = types
     }
 
     // make account-api-invokes call with different offset and limit
-    const updateTransData = (data, type, subType) => {
+    const updateTransData = (data, type, subType, screenId) => {
       const updatedTrans = data.map((item) => TransactionData.create(item))
       if (type === 'real' && subType === 'purchase') {
-        if (self.offset === 0) {
+        if (self.offset[screenId] === 0) {
           self.depositTransactions = updatedTrans
         } else {
           self.depositTransactions.push(...updatedTrans)
         }
       } else if (type === 'real' && subType === 'withdrawals') {
-        if (self.offset === 0) {
+        if (self.offset[screenId] === 0) {
           self.withdrawalTransactions = updatedTrans
         } else {
           self.withdrawalTransactions.push(...updatedTrans)
         }
+      } else if (type === 'commission' && subType === 'all') {
+        if (self.offset[screenId] === 0) {
+          self.commissionsTransactions = updatedTrans
+        } else {
+          self.commissionsTransactions.push(...updatedTrans)
+        }
       } else if (type === 'tds') {
-        if (self.offset === 0) {
+        if (self.offset[screenId] === 0) {
           self.tdsTransactions = updatedTrans
         } else {
           self.tdsTransactions.push(...updatedTrans)
         }
       } else if (type === 'bonus') {
-        if (self.offset === 0) {
+        if (self.offset[screenId] === 0) {
           self.bonusTransactions = updatedTrans
         } else {
           self.bonusTransactions.push(...updatedTrans)
@@ -102,26 +109,30 @@ const WalletTransactionModel = types
       // console.log("updated data: ", self.depositTransactions)
     }
 
-    const updateTotalPages = (totalPages) => {
-      self.totalPages = totalPages
+    const updateTotalPages = (totalPages, screenId) => {
+      self.totalPages[screenId] = totalPages
     }
-    const resetData = (selectedTab) => {
+
+    const resetData = (selectedTab, screenId) => {
       const type = selectedTab['transaction_type']
       const subType = selectedTab['transaction_sub_type']
-      self.isWalletTransactionLoading = true
-      self.offset = 0
-      updateTransData([], type, subType)
+      // self.isWalletTransactionLoading = true
+      updateTransData([], type, subType, screenId)
     }
 
     const fetchTransactions = flow(function* (screenId: string, selectedTab, offset = 0) {
       const type = selectedTab['transaction_type']
       const subType = selectedTab['transaction_sub_type']
-      self.offset = self.offset + offset
+      if (offset === 0) {
+        self.offset[screenId] = offset
+      } else {
+        self.offset[screenId] = self.offset[screenId] + offset
+      }
       self.limit = WALLET_TRANSACTION_CONSTANTS.DEFAULT_LIMIT
       self.isWalletTransactionLoading = true
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       const params = [
-        { key: 'offset', value: self.offset },
+        { key: 'offset', value: self.offset[screenId] },
         { key: 'limit', value: self.limit },
         { key: 'transaction_type', value: type },
         { key: 'transaction_sub_type', value: subType },
@@ -133,8 +144,8 @@ const WalletTransactionModel = types
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         self.isWalletTransactionLoading = false
         const newData = getTransformedData(get(data, ['list'], []))
-        updateTransData(newData, type, subType)
-        updateTotalPages(get(data, ['total_records'], 0))
+        updateTransData(newData, type, subType, screenId)
+        updateTotalPages(get(data, ['total_records'], 0), screenId)
       } catch (error) {
         self.isWalletTransactionLoading = false
         self.snackbars.put({
