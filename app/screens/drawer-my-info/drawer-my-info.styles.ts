@@ -173,7 +173,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Note: {
-    flexDirection: 'row',
     justifyContent: 'center'
   } as ViewStyle,
 

@@ -158,7 +158,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinners> = observer(() =
       />
       <View style={styles.FF}>
         <Text style={styles.HeadingText}>
-          Last 30 Days Winners
+          Recent Big Tournament Winners
         </Text>
         {(!winnersList.length || isLoading) ? (<LoadProgress visible={true} />)
           : (

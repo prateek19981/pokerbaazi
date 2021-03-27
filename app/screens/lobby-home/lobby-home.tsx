@@ -24,7 +24,6 @@ import * as Haptics from 'expo-haptics'
 import { GameListType } from '../../models/constants'
 import { translate } from '../../i18n'
 import { URL } from '../static-screen-urls'
-import { BannerModal } from './components/banner-modal/banner-modal'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -233,7 +232,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         interval={5000}
         renderItem={renderMainItem}
       />
-      <BannerModal homescreenBanner={homescreenBanner}/>
 
       {/* {renderTestTables()} */}
     </View>

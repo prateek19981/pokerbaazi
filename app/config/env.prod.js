@@ -140,6 +140,8 @@ module.exports = {
     timeout: 5000,
     lastShownBannerTimestampKey: 'LAST_SHOWN_BANNER_TIMESTAMP',
     lastUpdatedBannerTimestampKey: 'LAST_UPDATED_BANNER_TIMESTAMP',
+    timesBannerShownKey: 'TIMES_BANNER_SHOWN',
+    maxTimesBannerShouldShow: 3,
   },
   FIREBASE_CONFIG: {
     defaultTopic: 'pokerbaazi-mobile',

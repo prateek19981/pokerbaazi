@@ -1,23 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
 import axios from 'axios'
 import { config } from '@config'
-import { Device, Storage } from '@utils'
-
-// Example Response
-// {
-//   "homescreenBanner": {
-//     "name": "Blockbuster",
-//     "buttonText": "Details",
-//     "imageUri": "https://mobile.alphabetabox.com/config/assets/tournament-banners/tournament-banner-1.jpg?V=1",
-//     "redirectionType": "WEBLINK",
-//     "redirectionParams": {
-//       "browserHeaderName": "Blockbuster",
-//       "redirectionUrl": "https://www.pokerbaazi.com/promotions/blockbuster",
-//       "browserRedirection": "internal"
-//     },
-//     "lastUpdatedTimestamp": "2021-03-26 13:00:00"
-//   }
-// }
+import { DATE_FORMAT, Device, getMillis, Storage } from '@utils'
 
 export const AppBannersData = {
   homescreenBanner: {}
@@ -35,23 +19,38 @@ export const AppBannersModel = types
       })
       try {
         const response = yield instance.get(config.APP_REMOTE_BANNERS.bannersFileName)
-        if (response?.data?.homescreenBanner && response?.data?.homescreenBanner?.lastUpdatedTimestamp) {
-          const lastUpdatedBannerTimestamp = yield Storage.loadString(config.APP_REMOTE_BANNERS.lastUpdatedBannerTimestampKey, Device.isRelease)
 
-          if (lastUpdatedBannerTimestamp) {
-            const lastUpdatedBannerDate = new Date(lastUpdatedBannerTimestamp).getDate()
-            const today = new Date().getDate()
-            if (lastUpdatedBannerDate !== today) {
-              self.homescreenBanner = { ...response.data.homescreenBanner, showBanner: true }
-              // yield Storage.saveString(config.APP_REMOTE_BANNERS.lastShownBannerTimestampKey, null, Device.isRelease)
-              yield Storage.saveString(config.APP_REMOTE_BANNERS.lastUpdatedBannerTimestampKey, response.data.homescreenBanner.lastUpdatedTimestamp, Device.isRelease)
-            } else {
-              self.homescreenBanner = { showBanner: false }
-            }
-          } else {
+        if (response?.data?.homescreenBanner && response?.data?.homescreenBanner?.lastUpdatedTimestamp) {
+          const lastUpdatedBannerTimestampStorage = Number(yield Storage.loadString(config.APP_REMOTE_BANNERS.lastUpdatedBannerTimestampKey, Device.isRelease))
+          const lastShownBannerTimestampStorage = Number(yield Storage.loadString(config.APP_REMOTE_BANNERS.lastShownBannerTimestampKey, Device.isRelease))
+          const lastUpdatedBannerTimestampResponse = Number(getMillis(response?.data?.homescreenBanner?.lastUpdatedTimestamp, DATE_FORMAT['YYYY-MM-DD HH:mm:ss']))
+
+          const maxTimesBannerShouldShow = config.APP_REMOTE_BANNERS.maxTimesBannerShouldShow
+          const timesBannerShown = Number(yield Storage.loadString(config.APP_REMOTE_BANNERS.timesBannerShownKey, Device.isRelease))
+
+          if (lastUpdatedBannerTimestampStorage !== lastUpdatedBannerTimestampResponse) {
             self.homescreenBanner = { ...response.data.homescreenBanner, showBanner: true }
-            // yield Storage.saveString(config.APP_REMOTE_BANNERS.lastShownBannerTimestampKey, null, Device.isRelease)
-            yield Storage.saveString(config.APP_REMOTE_BANNERS.lastUpdatedBannerTimestampKey, response.data.homescreenBanner.lastUpdatedTimestamp, Device.isRelease)
+            yield Storage.saveString(config.APP_REMOTE_BANNERS.lastUpdatedBannerTimestampKey, lastUpdatedBannerTimestampResponse.toString(), Device.isRelease)
+            yield Storage.saveString(config.APP_REMOTE_BANNERS.lastShownBannerTimestampKey, Date.now().toString(), Device.isRelease)
+            yield Storage.saveString(config.APP_REMOTE_BANNERS.timesBannerShownKey, "1", Device.isRelease)
+          } else {
+            const lastShownBannerTimestampStorageDay = new Date(lastShownBannerTimestampStorage).getDate()
+            const today = new Date().getDate()
+            if (today !== lastShownBannerTimestampStorageDay) {
+              self.homescreenBanner = { ...response.data.homescreenBanner, showBanner: true }
+              yield Storage.saveString(config.APP_REMOTE_BANNERS.lastUpdatedBannerTimestampKey, lastUpdatedBannerTimestampResponse.toString(), Device.isRelease)
+              yield Storage.saveString(config.APP_REMOTE_BANNERS.lastShownBannerTimestampKey, Date.now().toString(), Device.isRelease)
+              yield Storage.saveString(config.APP_REMOTE_BANNERS.timesBannerShownKey, "1", Device.isRelease)
+            } else {
+              if (timesBannerShown < maxTimesBannerShouldShow) {
+                self.homescreenBanner = { ...response.data.homescreenBanner, showBanner: true }
+                yield Storage.saveString(config.APP_REMOTE_BANNERS.lastUpdatedBannerTimestampKey, lastUpdatedBannerTimestampResponse.toString(), Device.isRelease)
+                yield Storage.saveString(config.APP_REMOTE_BANNERS.lastShownBannerTimestampKey, Date.now().toString(), Device.isRelease)
+                yield Storage.saveString(config.APP_REMOTE_BANNERS.timesBannerShownKey, (timesBannerShown + 1).toString(), Device.isRelease)
+              } else {
+                self.homescreenBanner = { showBanner: false }
+              }
+            }
           }
         }
       } catch (err) {

@@ -307,41 +307,41 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
   }
 
   const commissionBalanceCard = () => {
-    return (
+    const { CashierStore } = store
+    return (!CashierStore.commission || CashierStore.commission <= 0) ? null : (
       <>
-        <View style={styles.CashBalanceHeader}>
-          <View style={styles.CashBalanceTitle}>
-            <Text style={styles.StaticText}>Commission Balance</Text>
-          </View>
-          <View style={styles.CashBalanceValue}>
-            <Text style={styles.BalanceText}>{'\u20B9'}14,000</Text>
-          </View>
-        </View>
-        <CardView style={styles.CardView}>
-          <View style={[styles.CardViewContentContainer, styles.SecondColumnCustom]}>
+        <CardView style={styles.CardViewCommission}>
+          <View style={styles.CardViewContentContainer}>
             <View style={styles.CardViewContent}>
-              <View style={styles.LeftColumn}>
+              <TouchableOpacity onPress={openCommissionAmountModal} style={styles.LeftColumn}>
                 <CustomImage style={styles.BuyInIcon} source={cashGamesBuyInIcon} />
-                <Text style={styles.ContentText}>Withdrawable</Text>
+                <Text style={styles.ContentText}>Commission Balance</Text>
                 <CustomImage style={styles.InfoIcon} source={info} />
-              </View>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('CashierWithdrawFunds')}
+                activeOpacity={BUTTON_ACTIVE_OPACITY}
+                style={styles.VerifyButton}
+              >
+                <Text style={styles.VerifyNowText}>WITHDRAW</Text>
+              </TouchableOpacity>
               <View>
-                <Text style={styles.AmountText}>{'\u20B9'}14,000</Text>
+                <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(CashierStore.commission, false, true)}</Text>
               </View>
             </View>
           </View>
-          <View style={[styles.TableTopButtons, styles.CommissionBalanceButtons]}>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('CashierTransferFunds')}
-              style={[styles.Button, styles.LeftButton]}
-            >
-              <Text style={styles.ButtonText}>TRANSFER</Text>
-            </TouchableOpacity>
-            <TouchableOpacity onPress={() => navigation.navigate('CashierWithdrawFunds')}
-              style={[styles.Button, styles.RightButton]}>
-              <Text style={styles.ButtonText}>WITHDRAW</Text>
-            </TouchableOpacity>
-          </View>
+          {/*<View style={[styles.TableTopButtons, styles.CommissionBalanceButtons]}>*/}
+          {/*  <TouchableOpacity*/}
+          {/*    onPress={() => navigation.navigate('CashierTransferFunds')}*/}
+          {/*    style={[styles.Button, styles.LeftButton]}*/}
+          {/*  >*/}
+          {/*    <Text style={styles.ButtonText}>TRANSFER</Text>*/}
+          {/*  </TouchableOpacity>*/}
+          {/*  <TouchableOpacity onPress={() => navigation.navigate('CashierWithdrawFunds')}*/}
+          {/*    style={[styles.Button, styles.RightButton]}>*/}
+          {/*    <Text style={styles.ButtonText}>WITHDRAW</Text>*/}
+          {/*  </TouchableOpacity>*/}
+          {/*</View>*/}
         </CardView>
       </>
     )
@@ -373,6 +373,9 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
 
   const otherBalancesCard = () => {
     const { CashierStore } = store
+    let shouldShowLockedAmount = true
+    if (!CashierStore.lockedAmount) shouldShowLockedAmount = false
+    console.log('shouldShowLockedAmount', shouldShowLockedAmount)
     return (
       <>
         <View style={styles.CashBalanceHeader}>
@@ -400,22 +403,13 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
             isGreyedOutAction: true,
             IconSvg: StarIcon
           })}
-          {balancesField({
+          {shouldShowLockedAmount && balancesField({
             title: "Locked Amount",
             infoButtonText: 'DETAIL',
             value: CashierStore.lockedAmount,
             isRealMoney: true,
             onInfoIconPress: openLockedAmountModal,
             onFieldAction: () => { navigation.navigate('LockedAmountDetail') }
-          })}
-          {balancesField({
-            title: "Commission Balance",
-            infoButtonText: '',
-            value: CashierStore.commission,
-            isRealMoney: true,
-            onInfoIconPress: openCommissionAmountModal,
-            onFieldAction: () => {},
-            IconSvg: CommissionIcon
           })}
         </CardView>
       </>
@@ -512,7 +506,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
           style={styles.ContentContainer}
         >
           {cashBalanceCard()}
-          {/* {commissionBalanceCard()} */}
+          {commissionBalanceCard()}
           {otherBalancesCard()}
           <View style={styles.CardsContainer}>
             <View style={[styles.CashBalanceTitle, styles.OthersTitleWrapper]}>

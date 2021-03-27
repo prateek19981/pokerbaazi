@@ -3,6 +3,8 @@ import { CustomImage, SwipeModal } from '@components'
 import { styles } from './banner-modal.styles'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import { deeplinkNavigate } from '@utils'
+import FastImage from 'react-native-fast-image'
 
 // FIXME - add interface
 interface BannerModalProps {
@@ -17,6 +19,13 @@ export const BannerModal: FunctionComponent<BannerModalProps> = props => {
   const closeBannerModal = () => {
     bannerModalRef.current.hide()
   }
+
+  if (homescreenBanner && homescreenBanner.imageUri) {
+    FastImage.preload(
+      [{ uri: homescreenBanner.imageUri }]
+    )
+  }
+
   return (
     <SwipeModal
       ref={bannerModalRef}
@@ -28,26 +37,19 @@ export const BannerModal: FunctionComponent<BannerModalProps> = props => {
       isVisible={homescreenBanner.showBanner}
     >
       <View style={styles.Container}>
-        <CustomImage
-          source={{ uri: homescreenBanner.imageUri }}
-          style={{ height: 100 }}
-          resizeMode={'contain'}
-        />
-        {homescreenBanner.buttonText && (
-          <TouchableOpacity
-            onPress={() => {
-              closeBannerModal()
-              navigation.navigate('BrowserView', {
-                uri: homescreenBanner.redirectionParams.redirectionUrl,
-                title: homescreenBanner.name,
-              })
-            }
-            }
-            style={styles.Button}
-          >
-            <Text style={styles.ButtonText}>{homescreenBanner.buttonText}</Text>
-          </TouchableOpacity>
-        )}
+        <TouchableOpacity
+          activeOpacity={0.95}
+          onPress={() => {
+            closeBannerModal()
+            deeplinkNavigate(navigation, homescreenBanner, true).then(() => {})
+          }}
+        >
+          <CustomImage
+            source={{ uri: homescreenBanner.imageUri }}
+            style={styles.BannerImage}
+            resizeMode={'contain'}
+          />
+        </TouchableOpacity>
       </View>
     </SwipeModal>
   )

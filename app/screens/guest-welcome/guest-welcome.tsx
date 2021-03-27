@@ -14,7 +14,6 @@ import { useCallback, useState } from 'react'
 
 const pokerBaaziLogo = images['image_pokerbaazi_logo']
 const welcomeBackground = images['image_welcome_background']
-const welcomeBanner = images['welcome_banner']
 
 export interface LoginWelcomeScreenProps {
 }
@@ -25,24 +24,16 @@ const BUTTON_ACTIVE_OPACITY = 0.6
 
 const carouselItems = [
   {
-    index: welcomeBanner,
-    title: "Welcome to PokerBaazi",
-    text: "Ready to start winning? Swipe left to learn the basics of online poker",
+    image: images['welcome_carousel_banner_1'],
   },
   {
-    image: '1',
-    title: "Chose your game",
-    text: "Ready to start winning? Swipe left to learn the basics of online poker",
+    image: images['welcome_carousel_banner_2'],
   },
   {
-    image: '2',
-    title: "Customize your poker table",
-    text: "Ready to start winning? Swipe left to learn the basics of online poker",
+    image: images['welcome_carousel_banner_3'],
   },
   {
-    image: '3',
-    title: "Express yourself",
-    text: "Ready to start winning? Swipe left to learn the basics of online poker",
+    image: images['welcome_carousel_banner_4'],
   }
 ]
 
@@ -50,34 +41,11 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
   const navigation = useNavigation()
   const [activeSlide, setActiveSlide] = useState(0)
 
-  const getImageSource = useCallback((index) => {
-    let imageSrc = welcomeBanner
-    switch (index) {
-      case 0:
-        imageSrc = welcomeBanner
-        break
-      case 1:
-        imageSrc = welcomeBanner
-        break
-      case 2:
-        imageSrc = welcomeBanner
-        break
-      case 3:
-        imageSrc = welcomeBanner
-        break
-    }
-    return imageSrc
-  }, [])
-
   const renderWelcomeCarousel = useCallback(({ item }) =>
     <View style={styles.CarouselContainer}>
       <View style={styles.CarouselImageContainer}>
-        <CustomImage resizeMode={FastImage.resizeMode.contain} style={styles.CarouselImage} source={getImageSource(item.index)}/>
+        <CustomImage resizeMode={FastImage.resizeMode.contain} style={styles.CarouselImage} source={item.image}/>
       </View>
-      {/* <View style={styles.CarouselTextContainer}> */}
-      {/*  <Text style={styles.CarouselTextHeading}>{item.title}</Text> */}
-      {/*  <Text style={styles.CarouselTextDetail}>{item.text}</Text> */}
-      {/* </View> */}
     </View>
   , [])
 

@@ -27,6 +27,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
+  const [isRevertLoading, setIsRevertLoading] = useState(false)
 
   const { personalInformation, getProfileDetails } = rootStore.UserStore
   const {
@@ -47,7 +48,9 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
 
   useEffect(() => {
     if (isRevertSuccessful && isFocused) {
+      setIsRevertLoading(true)
       fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+      setIsRevertLoading(false)
     }
   }, [isRevertSuccessful])
 
@@ -78,12 +81,14 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.TextContainer}>
           <Text style={styles.LeftText}>{item.transId}</Text>
-          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY HH:mm:ss')}</Text>
+          <Text style={styles.RightText}>{moment(item.date).format('Do MMM, HH:mm')}</Text>
         </View>
         <View style={styles.CardContent}>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.LeftText}>{item.subType}</Text>
-            <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
+          <View style={{ }}>
+            <Text style={styles.LeftTextType}>{item.subType}</Text>
+            <View style={[styles.LeftTextStatusContainer, { backgroundColor: colors.palette[statusColor] }]}>
+              <Text style={styles.LeftTextStatus}>{item.status}</Text>
+            </View>
           </View>
           {item.status === 'Pending' &&
           <InfoButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
@@ -111,7 +116,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   return (
     <View style={styles.Container}>
       {/* <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']} transactionTypeData={transactionTypeData}/> */}
-      {(sendingOTP) && (
+      {(sendingOTP || isRevertLoading) && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={true} />
         </View>

@@ -11,7 +11,7 @@
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "Play cash games with buy-ins starting from as low as ₹20. Choose from game formats such as Texas Hold'em, Omaha and 5 Card Omaha",
+    "tooolTipText": "Poker games played with a minimum buy-in but not a pre-determined fixed amount. Players start with a chip stack equal to their buy-in amount. Players compete to win other players' chips.",
     "helperText": "Now playing",
     "helperText2": "652"
   },
@@ -27,7 +27,7 @@
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "Tournaments start at a scheduled time with a fixed buy-in. All players start with a equal chip stack and compete until players keep getting eliminated",
+    "tooolTipText": "Poker games that start at a fixed time and with a pre-determined buy-in. All players start with an equal chip stack and compete to eliminate other players by winning their chips.",
     "helperText": "Tournaments running",
     "helperText2": "84"
   },
@@ -43,7 +43,7 @@
     "buttonBorderColor": "#14151A",
     "buttonTextColor": "#14151A",
     "showEyeButton": false,
-    "tooolTipText": "Practice your poker skills by playing tournaments with ₹0 buy-in and guaranteed prize-pool. Use your practice chips to play for free",
+    "tooolTipText": "Freerolls: Poker games that test your skills with zero buy-in tournaments with a guaranteed real money prize-pool credited as RCB. \n\nPractice Zone: Use your practice chips to play at a practice table and try out new strategies.",
     "helperText": "Tournaments running",
     "helperText2": "84"
   },
@@ -59,7 +59,7 @@
     "buttonBorderColor": "#D9FFFC",
     "buttonTextColor": "#D9FFFC",
     "showEyeButton": false,
-    "tooolTipText": "Open Face Chinese Poker - Coming soon",
+    "tooolTipText": "An exciting poker variant that's coming soon",
     "helperText": "Coming soon",
     "helperText2": ""
   },
@@ -75,7 +75,7 @@
     "buttonBorderColor": "#E6FFFC",
     "buttonTextColor": "#E6FFFC",
     "showEyeButton": false,
-    "tooolTipText": "Sit & Go's are constantly running tournaments with limited no of players",
+    "tooolTipText": "Poker games that run constantly in a tournament format with limited players. All players on a table start with an equal chip stack and compete to eliminate other players, only on their table, by winning their chips.",
     "helperText": "Coming soon",
     "helperText2": ""
   },
@@ -91,7 +91,7 @@
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "Invite your friends and set up a home game",
+    "tooolTipText": "Invite your friends and set up a home game in a poker variant of your choice!",
     "helperText": "Play with your friends",
     "helperText2": ""
   },
@@ -107,7 +107,7 @@
     "buttonBorderColor": "#FFFFFF",
     "buttonTextColor": "#FFFFFF",
     "showEyeButton": false,
-    "tooolTipText": "India's biggest tournament series",
+    "tooolTipText": "Indian poker's search for its first gold-medallist, an opportunity to represent the country internationally in Las Vegas, and win from a guranteed prize pool of Rs. 15,00,00,000.",
     "helperText": "India's biggest",
     "helperText2": "tournament series"
   }
