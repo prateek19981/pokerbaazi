@@ -465,7 +465,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-tourney-message-hide') {
-      modals.tourneyMessage.current && modals.tourneyMessage.current.hide()
+      modals.tourneyMessage.current && modals.tourneyMessage.current.hide(params?.isFinalBubble)
     }
 
     else if (event === 'table-tourney-break-show') {

@@ -262,6 +262,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const gameSplitPots: any = { }
   const bountyHide: any = { }
   const details: any = { }
+  const tourneyMessageHideState: any = { }
 
   const userSeats = getUserSeatInfo.call(this, response)
   const betChips = getBetChipsInfo.call(this, response)
@@ -313,6 +314,9 @@ function processSpectatorDetails(this: TableConnector, response: any) {
 
   bountyHide.timestamp = response.classObj.timestamp
 
+  tourneyMessageHideState.isFinalBubble = true
+  tourneyMessageHideState.timestamp = null
+
   // Data events
   this.fireDataEvent('table-spectator-state-update', gameState)
   this.fireDataEvent('table-bet-chips', betChips)
@@ -328,13 +332,13 @@ function processSpectatorDetails(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-details-set-data', details)
   }
 
-  // this.fireAnimationEvent('table-player-image-init', userSeats)
   this.fireAnimationEvent('table-player-init', userSeats)
   this.fireAnimationEvent('table-dealer-show', dealerState)
   this.fireAnimationEvent('table-player-balance', betChips)
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
+  this.fireAnimationEvent('table-tourney-message-hide', tourneyMessageHideState)
 }
 
 export default {
