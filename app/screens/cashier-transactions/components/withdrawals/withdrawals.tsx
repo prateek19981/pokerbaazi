@@ -27,6 +27,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
+  const [isRevertLoading, setIsRevertLoading] = useState(false)
 
   const { personalInformation, getProfileDetails } = rootStore.UserStore
   const {
@@ -47,7 +48,9 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
 
   useEffect(() => {
     if (isRevertSuccessful && isFocused) {
+      setIsRevertLoading(true)
       fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+      setIsRevertLoading(false)
     }
   }, [isRevertSuccessful])
 
@@ -113,7 +116,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   return (
     <View style={styles.Container}>
       {/* <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']} transactionTypeData={transactionTypeData}/> */}
-      {(sendingOTP) && (
+      {(sendingOTP || isRevertLoading) && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={true} />
         </View>

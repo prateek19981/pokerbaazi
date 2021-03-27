@@ -184,7 +184,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
                 keyboardType={'email-address'}
                 value={email}
                 returnKeyType={'next'}
-                descriptiveText="No spam, we promise!"
+                descriptiveText="Sincerely, no spamming"
                 isError={errorMsgForEmail}
                 errorText={errorMsgForEmail}
                 onChangeText={handleEmailTextChange}
