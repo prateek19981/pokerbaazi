@@ -32,7 +32,7 @@ export const RankingList: Component<RankingListProps> = memo((props) => {
       <TouchableOpacity style={styles.SubContainer} activeOpacity={1}>
         <Text style={styles.RankLabel}>{item.rank || '-'}</Text>
         <Text style={styles.UsernameLabel}>{item.userName || '-'}</Text>
-        <Text style={styles.WalletLabel}>{store.PokerTables.getFormattedBalance(item.walletAmount, gameState.state?.gameBigBlind) || '-'}</Text>
+        <Text style={styles.WalletLabel}>{store.PokerTables.getFormattedBalance(item.walletAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney) || '-'}</Text>
         {isBounty && <Text style={styles.BountyLabel}>{item.bountyAmount}</Text>}
       </TouchableOpacity>
     )

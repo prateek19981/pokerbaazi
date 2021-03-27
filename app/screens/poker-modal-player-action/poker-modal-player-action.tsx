@@ -88,7 +88,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
           ) : null}
           {actionData?.callAmount ? (
             <Button
-              title={`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState.state?.gameBigBlind)}`}
+              title={`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney)}`}
               containerStyle={styles.ButtonCommon}
               buttonStyle={styles.ButtonCall}
               titleStyle={styles.TableButtonTitle}

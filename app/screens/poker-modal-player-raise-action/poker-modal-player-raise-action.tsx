@@ -211,7 +211,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       containerStyle={styles.InputContainer}
                       value={`${raiseValue >= values.max && values.max >= Math.floor(userBalance)
                       ? getStatusText()
-                      : store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind)}`}
+                      : store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind, gameState.state?.isTourney)}`}
                       inputStyle={styles.InputText}
                       onChangeText={onChangeText}
                       underlineColorAndroid={null}

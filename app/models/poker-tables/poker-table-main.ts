@@ -26,9 +26,8 @@ interface PokerTableChatOptions {
 
 export enum SETTINGS_OPTIONS {
   showHandStrength,
-  showStackInBB,
-  showRoundedChipStack,
-  autoTableSwitching,
+  showStackInBBTourney,
+  showStackInBBCashGame,
   muckHand,
   sounds,
   vibration
@@ -42,9 +41,8 @@ export enum CHAT_OPTIONS {
 
 export const initialListSwitchItems = [
   { title: 'Show Hand Strength', isSelected: false },
-  { title: 'Show Stack in BB', isSelected: false },
-  { title: 'Show Complete Chip Stack', isSelected: false },
-  { title: 'Auto Table Switching (Coming soon)', isSelected: false, isDisabled: true },
+  { title: 'Show Stack in BB(Tournaments)', isSelected: false },
+  { title: 'Show Stack in BB(Cash games)', isSelected: false },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
   { title: 'Vibration', isSelected: true },
@@ -259,9 +257,14 @@ const pokerTableMainViews = (self) => ({
 
   get openTableCount() { return self.openTables.length },
 
-  get isBBSelected() {
+  get isBBTourneySelected() {
     return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].isSelected
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBBTourney].isSelected
+  },
+
+  get isBBCashGameSelected() {
+    return self.pokerTableSettings.currentSettings &&
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBBCashGame].isSelected
   },
 
   get isSoundSelected() {
@@ -272,11 +275,6 @@ const pokerTableMainViews = (self) => ({
   get isShowHandStrengthSelected() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
-  },
-
-  get isShowRoundedChipStack() {
-    return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showRoundedChipStack].isSelected
   },
 
   get isVibrationSelected() {
@@ -300,9 +298,9 @@ const pokerTableMainViews = (self) => ({
     return self.pokerTableSettings.chatSettings && self.pokerTableSettings.chatSettings.muteAll
   },
 
-  getFormattedBalance(balance: number, bigBlind: number) {
+  getFormattedBalance(balance: number, bigBlind: number, isTourney: boolean) {
     if (balance) {
-      if (self.isBBSelected) {
+      if ((self.isBBTourneySelected && isTourney) || (self.isBBCashGameSelected && !isTourney)) {
 
         return convertNumberToCommasKLC(
           (balance / bigBlind) || 0,
@@ -312,7 +310,7 @@ const pokerTableMainViews = (self) => ({
         ) + 'BB'
 
       } else {
-        return convertNumberToCommasKLC(balance, false, self.isShowRoundedChipStack, false)
+        return convertNumberToCommasKLC(balance, false, true, false)
       }
     } else {
       return '0'
@@ -320,7 +318,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   getFormattedAmount(amount: number) {
-    return convertNumberToCommasKLC(amount, false, self.isShowRoundedChipStack, false)
+    return convertNumberToCommasKLC(amount, false, true, false)
   }
 
 })
