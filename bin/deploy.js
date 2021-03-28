@@ -88,7 +88,8 @@ async function enquireUser() {
     name: 'type',
     message: 'Who is this deployment intended for?',
     choices: [
-      { value: 'staging', name: 'Staging - Goes to internal testers, debug screen is enabled', short: 'Staging' },
+      { value: 'staging-prod', name: 'Staging (Prod) - Goes to internal testers, debug screen is enabled', short: 'Staging-Prod' },
+      { value: 'staging-test', name: 'Staging (Test) - Goes to internal testers, debug screen is enabled', short: 'Staging-Test' },
       { value: 'release', name: 'Release - Goes to end users, production-ready build', short: chalk.red('Release') },
     ],
   }, {

@@ -37,9 +37,9 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const update = useMemo(() => new Updater({
     version: config.VERSION_ROW,
-    url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE : config.UPDATE_VERSION_URL_STAGING,
-    history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : config.UPDATE_HISTORY_URL_STAGING,
-    provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : config.UPDATE_APK_PROVIDER_STAGING,
+    url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE : (Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD : config.UPDATE_VERSION_URL_STAGING_TEST),
+    history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : (Device.isProd ? config.UPDATE_HISTORY_URL_STAGING_PROD : config.UPDATE_HISTORY_URL_STAGING_TEST),
+    provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : (Device.isProd ? config.UPDATE_APK_PROVIDER_STAGING_PROD: config.UPDATE_APK_PROVIDER_STAGING_TEST),
     enabled: {
       apk: Device.isAndroid && !Device.isDebug,
       ipa: Device.isIOS && !Device.isDebug,
