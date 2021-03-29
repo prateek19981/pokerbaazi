@@ -27,7 +27,6 @@ import {
 
 import { Toaster } from '@components'
 import AsyncStorage from '@react-native-community/async-storage'
-import RNBootSplash from 'react-native-bootsplash'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 
 ReactScreens.enableScreens()
@@ -179,13 +178,17 @@ const App: React.FunctionComponent = observer(() => {
         const appShouldUpdate = await starterRef.current.checkForUpdate()
 
         if (!appShouldUpdate) {
+          try {
+            starterRef.current.updateInitStatus('checking your session...')
+            await appCheckSession()
 
-          starterRef.current.updateInitStatus('checking your session...')
-          await appCheckSession()
+            starterRef.current.updateInitStatus('')
+            setCanRenderNav(true)
 
-          starterRef.current.updateInitStatus('')
-          setCanRenderNav(true)
-
+          } catch (err) {
+            console.log('[appCheckSession]', err)
+            starterRef.current.disconnected()
+          }
         }
 
       }

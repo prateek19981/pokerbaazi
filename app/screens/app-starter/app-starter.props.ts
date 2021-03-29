@@ -4,6 +4,7 @@ export interface IntroScreenRef {
   updateInitStatus: (statusLabel: string) => void
   checkForUpdate: () => boolean
   fadeLogo: () => void
+  disconnected: () => void
 }
 
 export default interface IntroScreenProps {

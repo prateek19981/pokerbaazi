@@ -24,6 +24,7 @@ import { convertFileSize } from '../../services/updater/utils'
 import FastImage from 'react-native-fast-image'
 import { BlockTimingProps, BlockTimingRef } from '../poker-table-view/blocks/block-timing/block-timing.props'
 import RNBootSplash from 'react-native-bootsplash'
+import CodePush from 'react-native-code-push'
 
 const splash = images['image_splash']
 // const tourneyDetails = images['image_tourney_details']
@@ -62,6 +63,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   const [showUpdateModal, setShowUpdateModal] = useState(true)
   const [remove, setRemove] = useState(false)
   const [info, setUpdateInfo] = useState<any>(null)
+  const [hasDisconnected, setDisconnected] = useState(false)
 
   const [failedUpdates, setFailedUpdates] = useState<boolean>(false)
 
@@ -199,7 +201,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   }, [timeline])
 
   const checkForUpdate = useCallback(async () => {
-
+    setDisconnected(false)
     setFailedUpdates(false)
 
     let updateInfo = null
@@ -227,6 +229,8 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
 
   }, [startUpdateMovie, loaded])
+
+  const disconnected = useCallback(async () => setDisconnected(true), [])
 
   const updateInitStatus = useCallback((statusLabel: string) => {
 
@@ -351,6 +355,30 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     )
   }, [failedUpdates])
 
+  const disconnectedModal = useMemo(() => {
+    return (
+      <SwipeModal
+        isVisible={hasDisconnected}
+        inOutAnimation={'fade'}
+        enableSwipe={false}
+        showHeader={false}
+        contentContainerStyle={{ flex: 1 }}
+        animatedContainerStyle={{ flex: 0.5 }}>
+        <View style={[styles.UpdateDialogContainer, styles.UpdateDialogWarningContainer]}>
+          <Text style={[styles.UpdateDialogTitle, styles.UpdateDialogWarningTitle]}>Error</Text>
+          <View style={styles.ChangelogContainer}>
+            <Text style={styles.ChangelogTitle}>Your Internet is disconnected.</Text>
+          </View>
+          <View style={styles.UpdateDialogButtonContainer}>
+            <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={() => CodePush.restartApp()}>
+              <Text style={styles.TextLater}>Retry</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </SwipeModal>
+    )
+  }, [hasDisconnected])
+
   useEffect(() => {
     if (loaded) {
       RNBootSplash.hide().then(() => {})
@@ -359,7 +387,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
   }, [startUpdateMovie, loaded])
 
-  useImperativeHandle(ref, () => ({ updateInitStatus, checkForUpdate, fadeLogo }))
+  useImperativeHandle(ref, () => ({ updateInitStatus, disconnected, checkForUpdate, fadeLogo }))
 
   return remove ? null : (
     <>
@@ -371,6 +399,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       </Animated.View>
       {splashImage}
       {failedModal}
+      {disconnectedModal}
       {updateModal}
       {
         // installingUpdate ? (

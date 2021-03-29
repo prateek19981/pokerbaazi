@@ -1055,7 +1055,7 @@ SPEC CHECKSUMS:
   HyperSDK: 9881e9c2205e3579fe51dc7fa34045864c4a2e93
   JuspaySafeBrowser: b23aa291e2dfa9bbe3c48b2a2cad13d47450171d
   JWT: 9b5c05abbcc1a0e69c3c91e1655b3387fc7e581d
-  libevent: 867cc03e654415675bcacf9726871a37c4b56b8a
+  libevent: b00601ac33d4bf2545a3ded65f5c05c6f5fdc0d4
   libwebp: 946cb3063cea9236285f7e9a8505d806d30e07f3
   lottie-ios: 3a3758ef5a008e762faec9c9d50a39842f26d124
   lottie-react-native: 1fb4ce21d6ad37dab8343eaff8719df76035bd93
