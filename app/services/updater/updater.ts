@@ -4,11 +4,14 @@ import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
 import { UpdaterCodePush } from './update-code-push'
 import { isSkippedVersion } from './utils'
-
+import axios from 'axios'
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
 
 const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
+
+const instance = axios.create()
+instance.defaults.timeout = 5000
 
 export class Updater {
   public info: UpdaterInfo | null
@@ -27,10 +30,10 @@ export class Updater {
 
     try {
       this.skippedVersions = (await Storage.load(ROOT_STORAGE_KEY, false)) || {}
-      const response = await fetch(this.options.url)
-      const remote: any = await response.json()
+      const response = await instance.get(this.options.url)
+
       const currentVersion = semverParse(this.options.version)
-      const remoteVersion = semverParse(Device.isIOS ? remote.ipa_version : remote.apk_version)
+      const remoteVersion = semverParse(Device.isIOS ? response.data.ipa_version : response.data.apk_version)
       const isOutdatedMajor = remoteVersion.major > currentVersion.major
       const isSoft = !isOutdatedMajor && remoteVersion.build.includes('soft')
 
