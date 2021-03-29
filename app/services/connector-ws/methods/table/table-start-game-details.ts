@@ -315,6 +315,7 @@ function processStartGame(this: TableConnector, response: any) {
   const bountyHide: any = { }
   const extraTime: any = { }
   const hideState: any = { }
+  const tourneyMessageHideState: any = { }
   const userSeatedState: any = { }
   const details: any = { }
 
@@ -379,6 +380,9 @@ function processStartGame(this: TableConnector, response: any) {
 
   hideState.timestamp = null
 
+  tourneyMessageHideState.isFinalBubble = true
+  tourneyMessageHideState.timestamp = null
+
   extraTime.availableExtraTime = availableExtraTime
   extraTime.timestamp = response.classObj.timestamp
 
@@ -431,6 +435,8 @@ function processStartGame(this: TableConnector, response: any) {
   } else {
     this.fireAnimationEvent('table-post-blinds-hide', hideState)
   }
+
+  this.fireAnimationEvent('table-tourney-message-hide', tourneyMessageHideState)
 
 }
 

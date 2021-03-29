@@ -7,7 +7,7 @@ export default {
   },
   // 2 - PLO
   '2': {
-    backgroundColor: colors.palette.green35,
+    backgroundColor: colors.palette.redA80,
   },
   // 17 - PLO
   '17': {

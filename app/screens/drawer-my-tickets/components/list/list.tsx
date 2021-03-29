@@ -15,6 +15,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const [isLoading, setIsLoading] = useState(false)
 
   const onRefresh = async () => {
+    if (isRefreshing || isLoading) return
     try {
       setRefreshing(true)
       await fetchData(tabName, 0, filterType)
@@ -45,6 +46,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   }
 
   const onEndReached = async () => {
+    if (isRefreshing || isLoading) return
     if (totalRecords > ticketsData.length) {
       setIsLoading(true)
       await fetchData(tabName, 1, filterType)
@@ -65,7 +67,7 @@ const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
         refreshing={isRefreshing}
         onRefresh={onRefresh}
         onEndReached={onEndReached}
-        onEndReachedThreshold={0.3}
+        onEndReachedThreshold={0.7}
         ListEmptyComponent={renderEmptyListComponent}
         ListFooterComponent={renderFooterListComponent}
         getItemLayout={getItemLayout}

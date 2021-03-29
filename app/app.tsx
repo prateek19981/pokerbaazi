@@ -75,6 +75,7 @@ const App: React.FunctionComponent = observer(() => {
     // finish by the time when we already expect their execution results.
     initFirebase()
     rootStore.AppConfigStore.fetchAppConfig()
+    rootStore.AppBannersStore.fetchAppBanners()
     initBranch(appNavRef, rootStore.AuthDetails)
 
     return true

@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
 
   TourneyAmount: {
     marginLeft: 10,
-    color: colors.palette.yellowFFC,
+    color: colors.palette.black00,
     fontSize: 18,
     lineHeight: 20,
     fontFamily: fonts.regular

@@ -72,7 +72,7 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
               keyboardType={'email-address'}
               value={emailUsername}
               returnKeyType={'next'}
-              descriptiveText='Enter your registered email address or username'
+              descriptiveText='An OTP will be sent to your registered email id'
               isError={errorMsgForEmailUsername}
               errorText={errorMsgForEmailUsername}
               onChangeText={handleEmailUsernameChange}

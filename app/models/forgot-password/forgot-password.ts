@@ -37,7 +37,7 @@ const ForgotPasswordStore = types
             error: 'accountApi.invalidEmail',
           })
         } else {
-          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.requestOtpFailed' })
+          self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.resetOtpFailed' })
         }
         self.sendingOTP = false
         return false

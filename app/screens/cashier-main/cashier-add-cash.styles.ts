@@ -74,6 +74,15 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
   },
 
+  CardViewCommission: {
+    marginTop: 20,
+    paddingHorizontal: 10,
+    paddingVertical: 20,
+    justifyContent: 'center',
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 15,
+  } as ViewStyle,
+
   CardViewContentContainer: {
     width: '100%',
   },
@@ -306,7 +315,7 @@ export const styles = StyleSheet.create({
   },
 
   VerifyText: {
-    fontSize: 10,
+    fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.greyB3,
   },

@@ -6,8 +6,11 @@ import { ScreenHeader, StatusBar } from '@components'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { Device, images } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import FastImage from 'react-native-fast-image'
+import { colors, Icon } from '@theme'
 
 const guestAutoLogout = images['image_guest_auto_logout']
+const pokerBaaziLogo = images['image_pokerbaazi_logo']
 const BUTTON_ACTIVE_OPACITY = 0.6
 
 export interface GuestAutoLogoutProps { }
@@ -26,10 +29,10 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
   return (
     <View style={styles.Wrapper}>
       <StatusBar hidden={isFocused}/>
-      <CustomImage
-        style={styles.GuestAutoLogoutImage}
-        source={guestAutoLogout}
-      />
+      <View style={styles.LogoContainer}>
+        <CustomImage style={styles.PokerBaaziImage} source={pokerBaaziLogo}/>
+        <Icon name={'pokerbaazi-text'} size={24} color={colors.palette.white} />
+      </View>
       <Text style={styles.ErrorTitle}>Logged Out</Text>
       <Text style={styles.ErrorDetail}>
         You have been logged out from this device since you logged in from another device

@@ -64,6 +64,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     right: 2,
     top: 2,
-  } as ViewStyle
+  } as ViewStyle,
 
 })

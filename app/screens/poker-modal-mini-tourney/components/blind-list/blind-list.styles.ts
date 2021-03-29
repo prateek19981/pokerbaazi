@@ -113,4 +113,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     marginVertical: 30,
   } as TextStyle,
+
+  HighlightText: {
+    color: colors.palette.yellow250
+  }
 })

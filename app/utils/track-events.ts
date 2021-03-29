@@ -7,7 +7,6 @@ import analytics from '@react-native-firebase/analytics'
 import axios from 'axios'
 import { config } from '@config'
 import messaging from '@react-native-firebase/messaging'
-import firestore from '@react-native-firebase/firestore'
 import { Storage } from './storage'
 
 // TODO: Remove console logs from this file
@@ -214,23 +213,10 @@ const requestUserPermission = async () => {
   return false
 }
 
-export const saveTokenToFirestore = async (userId, username) => {
-  // console.log('saveTokenToFirestore for user: ', userId, username)
+export const loadFirebaseMessagingTokenFromAsync = async () => {
   const token = await Storage.loadString(config.FIREBASE_CONFIG.notificationTokenStorageKey, Device.isRelease)
-  if (userId && token) {
-    try {
-      await firestore()
-        .collection('user')
-        .doc(userId)
-        .set({
-          tokens: firestore.FieldValue.arrayUnion(token),
-          username: username
-        })
-        .then(() => {})
-    } catch (e) {
-      // console.log('saveTokenToFirestore Exception', e)
-    }
-  }
+  if (token) return token
+  return ""
 }
 
 export const initFirebase = async () => {

@@ -138,7 +138,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 <EditAvataorIcon style={styles.AvatarIcon}/>
               </TouchableOpacity>
               <Field label={'Name'}
-                value={personalInformation.firstName && `${personalInformation.firstName !== 'none' ? personalInformation.firstName : ''} ${personalInformation.lastName !== 'none' ? personalInformation.lastName : ''}`} />
+                value={`${personalInformation.firstName && (personalInformation.firstName.toLowerCase() !== 'none' && personalInformation.firstName.toLowerCase() !== 'null') ? personalInformation.firstName : ''} ${personalInformation.lastName && (personalInformation.lastName.toLowerCase() !== 'none' && personalInformation.lastName.toLowerCase() !== 'null') ? personalInformation.lastName : ''}`} />
             </View>
             {passwordStatus ? (
               <Field label={'Password'}
@@ -202,8 +202,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             </View>)
               : (<><View style={styles.VerifyKyc}>
                 <View style={styles.Note}>
-                  <Text style={[styles.ContactText, { color: colors.palette.grey9E, fontFamily: fonts.regular, fontSize: 12 }]}>To fill your address information, </Text>
-                  <TouchableOpacity onPress={navigationHandler}><Text style={[styles.ContactText, { fontSize: 12 }]}>complete your KYC</Text></TouchableOpacity></View>
+                  <Text style={[styles.ContactText, { color: colors.palette.grey9E, fontFamily: fonts.regular, fontSize: 12 }]}>So you can make those future poker moves.</Text>
+                  <TouchableOpacity onPress={navigationHandler}><Text style={[styles.ContactText, { fontSize: 12 }]}>Knock off your KYC now!</Text></TouchableOpacity></View>
                 <TouchableOpacity style={styles.CompleteNowContainer} onPress={navigationHandler}><Text style={styles.CompleteNow}>COMPLETE KYC NOW</Text></TouchableOpacity>
               </View></>)
             }

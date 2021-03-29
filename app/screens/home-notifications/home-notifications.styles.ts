@@ -31,24 +31,39 @@ export const styles = StyleSheet.create({
   NotificationHeader: {
     flex: 1,
     flexDirection: 'row',
-    paddingHorizontal: 8,
-    marginHorizontal: 8,
-    justifyContent: 'space-between',
+    paddingHorizontal: 4,
+    marginHorizontal: 2,
+    justifyContent: 'center',
+    alignSelf: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   NotificationHeaderText: {
-    color: colors.palette.greyFC,
+    color: colors.palette.black00,
     textAlign: 'left',
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 17,
   } as TextStyle,
 
-  DateTimeHeader: {
+  NotificationIcon: {
+    marginRight: 4,
+  } as ViewStyle,
+
+  NotificationHeaderLeft: {
+    flex: 1,
     flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignSelf: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  NotificationHeaderRight: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
   } as ViewStyle,
 
   DateText: {
-    color: colors.palette.greyB3,
+    color: colors.palette.greyFC,
     fontSize: 10,
     lineHeight: 15,
     textAlign: 'right',
@@ -56,16 +71,16 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TimeHeaderText: {
-    color: colors.palette.greyB3,
+    color: colors.palette.greyFC,
     fontSize: 10,
     lineHeight: 15,
     paddingLeft: 2,
   } as TextStyle,
 
   NotificationDetailText: {
-    color: colors.palette.grey9B,
-    fontSize: 10,
-    lineHeight: 15,
+    color: colors.palette.greyFC,
+    fontSize: 12,
+    lineHeight: 18,
     textAlign: 'left',
   } as TextStyle,
 

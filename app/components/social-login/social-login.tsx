@@ -63,7 +63,8 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
         addSnackbar('Account already exists with different credentials, please sign in with credentials once and link your account',
           SnackbarStatus.ERROR, true, SnackbarDuration.LONG)
       } else {
-        addSnackbar('Social login failed', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        addSnackbar('Looks like you shied away from your social login. \n' +
+          'Try again.', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         console.error('Error while signin using facebook', error)
       }
     } finally {
@@ -92,7 +93,8 @@ export const SocialLogin: React.FunctionComponent<SocialLoginProps> = (props) =>
         addSnackbar('Account already exists with different credentials, please sign in with credentials once and link your account',
           SnackbarStatus.ERROR, true, SnackbarDuration.LONG)
       } else {
-        addSnackbar('Social login failed', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+        addSnackbar('Looks like you shied away from your social login. \n' +
+          'Try again.', SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
         console.error('Error while signin using google', error)
       }
     } finally {

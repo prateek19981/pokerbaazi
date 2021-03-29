@@ -78,10 +78,8 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
               <IconAvatar icon={'avatar-' + userData.image} style={styles.Avatar}/>
 
               <View>
-                {userData.fullName === '' ? <Text style={styles.UserName}>- -</Text>
-                  : <Text style={styles.UserName}>{userData.fullName}</Text>}
-                <Text style={styles.UserPhone}>Phone
-                    Number: {userData.mobile}</Text>
+                <Text style={styles.UserName}>{userName}</Text>
+                <Text style={styles.UserPhone}>Phone Number: {userData.mobile}</Text>
               </View>
 
             </View>
@@ -95,8 +93,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
               </View>
               <View style={{ flexDirection: 'row' }}>
                 <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-                <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing
-                    Since </Text>
+                <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing Since</Text>
                 <Text style={styles.UserHistoryInfo}>{moment(item.date).format('MMM, yyyy')}</Text>
               </View>
             </View>
