@@ -175,10 +175,13 @@
     "branchSharePrivateTableGenericChannel": "social-media",
     "branchSharePrivateTableCampaign": "private-table-share-invite-code-app",
     "branchSharePrivateTableDeskptopUrl": "https://www.pokerbaazi.com/promotions",
+    "winnerListFailed": "Unable to fetch data",
+    "noLeaderboardFound": "No Leaderboard Created",
     "noDepositYet": "One time successful deposit is required before withdrawal",
     "pendingRequestToIncreaseDepositLimit": "Either you are in cooldown period or Your request is alreday pending.",
     "CommissionInfoHeader": "Commission Balance",
-    "CommissionInfoMessage": "Commission Balance is the the balance earned by inviting your freinds"
+    "CommissionInfoMessage": "Commission Balance is the the balance earned by inviting your freinds",
+    "LeaderboardFailedToLoad": "Unable to fetch leaderboards"
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",

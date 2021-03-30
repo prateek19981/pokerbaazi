@@ -28,6 +28,7 @@ export const palette = {
   greyC9: '#C9C9C9',
 
   whiteFF: '#FFFAFA',
+  whiteF8: '#FAFAF8',
 
   // black2D: '#2E2D2D',
   black00: '#000',

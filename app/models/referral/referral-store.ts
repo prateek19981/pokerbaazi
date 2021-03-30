@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { WALLET_TRANSACTION_CONSTANTS } from '../../services/account-api/constants'
-import { SnackbarStatusEnum } from '../constants'
+import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum } from '../constants'
 import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
 
@@ -35,6 +35,8 @@ const Referral = types
     referralCode: ReferralCodeTypes,
     referralTransacion: types.array(ReferralTransactionTypes),
     referralList: types.array(ReferralListTypes),
+    snackbars: types.map(SnackbarModel),
+    dialogs: types.map(DialogModel),
   })
   // .views((self) => ({}))
   .volatile(() => ({
@@ -97,18 +99,43 @@ const Referral = types
     })
 
     const fetchReferralList = flow(function* (screenId: string) {
+      self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
       try {
         self.isLoading = true
         const { msg } = yield Api.getReferralList()
+        console.log(msg, 'message')
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.DONE, error: '' })
         self.isLoading = false
         const { referralList } = msg
+        console.log(referralList, 'referralList')
         updateReferralListData(referralList)
       } catch (e) {
-        console.error(e)
+        console.log(e, 'expected')
+        self.isLoading = false
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.getWalletTransactionFailed',
+        })
       }
     })
 
-    return { fetchReferralCode, fetchReferralTransaction, fetchReferralList, updateLoader }
+    const clearRequests = () => {
+      self.snackbars.clear()
+    }
+
+    const removeRequest = (id: string) => {
+      self.snackbars.delete(id)
+    }
+
+    return {
+      fetchReferralCode,
+      fetchReferralTransaction,
+      fetchReferralList,
+      updateLoader,
+      clearRequests,
+      removeRequest,
+    }
 
   })
 

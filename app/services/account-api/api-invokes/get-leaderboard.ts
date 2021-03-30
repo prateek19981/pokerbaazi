@@ -12,12 +12,60 @@ export class GetLeaderBoard implements BaseApiHandler {
   async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
     const queryString = getQueryString(params)
-    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_LEADERBOARD}?${queryString}`)
+    const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_LEADERBOARD}?${queryString}`, {
+      // baseURL: 'https://newdevapi.alphabetabox.com', //use this url to test leaderboardlist and similar process for leaderboard user list
+      transformResponse: this.transformResponse,
+    })
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {
       return { kind, msg: data }
     } else {
       throw new Error(result)
     }
+  }
+
+  transformResponse = ({ response }) => {
+    const { data = [] } = response
+    const { leaderboard_group: leaderboardGroup } = data
+
+    const leaderboardList = leaderboardGroup.map(item => {
+      const filterTypeCondition = {
+        id: item.id,
+        name: item.name,
+        description: item.desc,
+        startDate: item.start_date,
+        endDate: item.end_date,
+        filterType: item.filter_type,
+        paidPlaces: item.paid_places,
+        prizePool: item.prize_pool,
+        gameType: item.game_type || null,
+
+      }
+      let leaderboards = []
+      if (item.leaderboards) {
+        leaderboards = item.leaderboards.map(leaderboardsItem => {
+          return {
+            id: leaderboardsItem.id,
+            name: leaderboardsItem.name,
+            startDate: leaderboardsItem.start_date,
+            endDate: leaderboardsItem.end_date,
+          }
+
+        }) }
+      let intervals = []
+      if (item.intervals) {
+        intervals = item.intervals.map(intervalsItem => {
+          return {
+            startTime: intervalsItem.start_time,
+            endTime: intervalsItem.end_time,
+          }
+        })
+      }
+
+      return { ...filterTypeCondition, leaderboards, intervals }
+    })
+    // console.log(leaderboardList, 'leaderboardList')
+
+    return { leaderboardList }
   }
 }

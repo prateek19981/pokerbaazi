@@ -41,7 +41,6 @@ const PromoCardStore = types
 
       } else {
         self.allPromoCards = newData
-
       }
     }
 

@@ -13,7 +13,9 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
   async invoke(params: []): Promise<APIResult> {
     // TODO: define request type.
     const queryString = getQueryString(params)
+    // console.log( "paramssss",JSON.stringify(params, null, 5))
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_LEADERBOARD_USERS}?${queryString}`, {
+      // baseURL: 'https://newdevapi.alphabetabox.com',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
@@ -26,31 +28,37 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
 
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
-    const { data } = response
-    const { users, current_user: currentUser } = data
-    const currentUserData = {
-      rank: currentUser.rank,
-      fullName: currentUser.full_name,
-      img: currentUser.img,
-      mobile: currentUser.mobile,
-      location: currentUser.location,
-      regDate: currentUser.reg_date,
-      gameName: currentUser.game_name,
-      totalWinnings: currentUser.total_winnings,
-      tournamentsWon: currentUser.tournaments_won,
-      tournamentsCashed: currentUser.tournaments_cashed,
-      tournamentsPlayed: currentUser.tournaments_played,
-      username: currentUser.username,
-      points: currentUser.points,
-      prize: currentUser.prize,
-    } || null
+    const { data = {} } = response
+    // console.log('data from api', JSON.stringify(data, null, 5))
+    const { users, current_user: currentUser, info, updated_date: updateNote, start_date: startDate } = data
+
+    let currentUserData = {}
+    if (currentUser) {
+      currentUserData = {
+        rank: currentUser.rank,
+        fullName: currentUser.full_name,
+        img: currentUser.img,
+        mobile: currentUser.mobile,
+        location: currentUser.location,
+        regDate: currentUser.reg_date,
+        gameName: currentUser.game_name,
+        totalWinnings: currentUser.total_winnings,
+        tournamentsWon: currentUser.tournaments_won,
+        tournamentsCashed: currentUser.tournaments_cashed,
+        tournamentsPlayed: currentUser.tournaments_played,
+        username: currentUser.username,
+        points: currentUser.points,
+        prize: currentUser.prize,
+      }
+    }
+
     // const currentUserData = {}
     const topUsers = {}
 
     const userList = users.map(item => {
-
-      if (item.rank === "1" || item.rank === "2" || item.rank === "3") {
-        topUsers[`rank${item.rank}`] = {
+      // console.log(item, 'usersGetting rnak')
+      if (item.rank === 1 || item.rank === 2 || item.rank === 3) {
+        topUsers['rank' + item.rank] = {
           rank: item.rank,
           fullName: item.full_name,
           img: item.img,
@@ -84,7 +92,7 @@ export class GetLeaderBoardUsers implements BaseApiHandler {
         prize: item.prize,
       }
     })
-    return { userList, currentUserData, topUsers }
+    return { userList, currentUserData, topUsers, info, updateNote, startDate }
   }
 
 }

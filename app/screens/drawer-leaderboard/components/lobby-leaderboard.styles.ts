@@ -11,6 +11,34 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
   },
 
+  LeaderboardInfoSection: {
+    paddingVertical: 16,
+    alignContent: 'center',
+    borderBottomWidth: 0.5,
+    borderColor: colors.palette.grey
+  } as ViewStyle,
+
+  LeaderboardInfoText: {
+    textAlign: 'center',
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.grey
+  } as TextStyle,
+
+  SelectLeaderboard: {
+    textAlign: 'center',
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: fonts.medium,
+    // fontWeight: '500',
+    color: colors.palette.blue04,
+    marginTop: 13
+  } as TextStyle,
+
+  Row: {
+    flexDirection: 'row',
+  },
+
   HeaderContentContainer: {
     borderBottomWidth: 10,
     borderColor: colors.palette.greyF2,
@@ -118,14 +146,14 @@ export const styles = StyleSheet.create({
 
   TextPrimary: {
     fontSize: 14,
-    color: colors.palette.black4E,
+    color: colors.palette.black00,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimaryLevel: {
     fontSize: 14,
     color: colors.palette.black54,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   CardContainer: {
@@ -233,6 +261,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   WinnerTopContainer: {
+    marginTop: 9,
     justifyContent: 'center',
   } as ViewStyle,
 
@@ -254,5 +283,79 @@ export const styles = StyleSheet.create({
 
   ML20: {
     marginLeft: -20
-  }
+  },
+
+  ModalIcon: {
+    alignItems: 'center',
+    position: 'absolute',
+    right: 0,
+    left: 0,
+    zIndex: 1
+  } as ViewStyle,
+
+  ModalInfoContainer: {
+    marginTop: 38,
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 16,
+    borderRadius: 16
+  } as ViewStyle,
+
+  ModalInfoInnerConatiner: {
+    marginTop: 50,
+    marginBottom: 30,
+    marginHorizontal: 24,
+    minHeight: Device.verticalScale(100),
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  ModalHeading: {
+    fontFamily: fonts.medium,
+    color: colors.palette.black00,
+    fontSize: 18,
+    lineHeight: 21,
+    marginBottom: 12,
+    textAlign: 'center'
+  } as TextStyle,
+
+  ModalFD: {
+    flexDirection: 'row'
+  },
+
+  ButtonContainer: {
+    marginTop: 24,
+    height: 41,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+    backgroundColor: colors.palette.blue04
+  } as ViewStyle,
+
+  OkText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    fontSize: 16,
+  } as TextStyle,
+
+  infoTextView: {
+    marginTop: 16,
+    width: 268
+  } as ViewStyle,
+
+  ModalLabel: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.greyB3,
+    fontFamily: fonts.regular,
+    textAlign: 'left'
+  } as TextStyle,
+
+  ModalValue: {
+    fontSize: 15,
+    lineHeight: 21,
+    color: colors.palette.greyFC,
+    fontFamily: fonts.regular,
+    textAlign: 'left'
+  } as TextStyle
+
 })

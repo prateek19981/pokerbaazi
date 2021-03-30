@@ -1,0 +1,153 @@
+import React, { useCallback, useEffect, useState } from 'react'
+import { observer } from 'mobx-react-lite'
+import {
+  View,
+  Text,
+  FlatList,
+  InteractionManager,
+} from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { colors, Icon } from '@theme'
+import { CardView, IconAvatar, LoadProgress, ScreenHeader, useToaster } from '@components'
+import { useStores } from '@models'
+import { convertNumberToCommasKLC } from '@utils'
+import SmallCupIcon from '../assets/small-cup-icon.svg'
+import { styles } from '../components/leaderboard-tab.style'
+import { FilterButtons } from '../components/filter-buttons/filter-buttons'
+import { LeaderBoardGameType } from '../../../models/leaderboard/constant'
+export interface TourneyLeaderboard {}
+
+const ITEM_HEIGHT = 274
+const ScreenID = 'cashLeaderboard'
+
+export interface CashLeaderboardProps {
+}
+
+export const CashLeaderboard: React.FunctionComponent<CashLeaderboardProps> = observer(props => {
+  const navigation = useNavigation()
+  const rootStore = useStores()
+  const [active, setActive] = useState(false)
+  const [leaderboardGroup, setLeaderboardGroup] = useState([])
+  const [filter, setFilter] = useState('all')
+  const {
+    isLoading,
+    fetchHeader,
+    updateHeaderOnClick,
+    updateleaderboardTypeDetails,
+    cashData,
+  } = rootStore.LeaderBoardStore
+
+  const fetch = async () => {
+    await fetchHeader(ScreenID, LeaderBoardGameType.Cash)
+  }
+
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      (async () => {
+        await fetch()
+      })()
+    })
+    return () => { task.cancel() }
+  }, [])
+
+  useEffect(() => {
+    setLeaderboardGroup(cashData)
+  }, [cashData])
+
+  useEffect(() => {
+
+    if (filter === 'texas') {
+      const texasHoldem = cashData.filter((item) => {
+        // console.log("item", item)
+
+        return item.gameType === 'texas'
+      })
+      setLeaderboardGroup(texasHoldem)
+    } else if (filter === 'plo') {
+      const plo = cashData.filter((item) => {
+        return item.gameType === 'plo'
+      })
+      setLeaderboardGroup(plo)
+    } else {
+      setLeaderboardGroup(cashData)
+    }
+  }, [filter])
+
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+  const showFilterData = (filterType) => {
+    setFilter(filterType)
+  }
+
+  const renderEmptyListComponent = () => {
+    return (
+      <View style={styles.EmptyList}>
+        <Text >No data available. Please try again.</Text>
+      </View>
+    )
+  }
+
+  const renderItem = useCallback((item, index) => {
+    return (
+      <CardView style={styles.CardConatiner} isTouchable={true} onPress={() => {
+        updateHeaderOnClick(index)
+        updateleaderboardTypeDetails(LeaderBoardGameType.Cash)
+        navigation.navigate('LeaderboardInfo', { gameType: LeaderBoardGameType.Cash }) }}>
+        <View>
+          <View style={styles.CardName}>
+            <Text style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>{item.name}</Text>
+            <Icon name={'ios-arrow-forward'} size={14} />
+          </View>
+
+          <View style={{ width: 283 }}>
+            <Text style={styles.Description} numberOfLines={2}>{item.description}</Text>
+          </View>
+          <View style={styles.ValueConatiner}>
+            <View>
+              <View style={styles.ItemContainer}>
+                <SmallCupIcon/>
+                <Text style={styles.ValueText}> {convertNumberToCommasKLC(item.prizePool, false, true)}</Text>
+              </View>
+              <Text style={styles.ItemText}>Prize Pool</Text>
+            </View>
+            <View>
+              <View style={styles.ItemContainer}>
+                <Icon name={'player-icon'} color={colors.palette.greyA2}/>
+                <Text style={styles.ValueText}> {item.paidPlaces}</Text>
+              </View>
+              <Text style={styles.ItemText}>Places Paid</Text>
+            </View>
+          </View>
+        </View>
+
+      </CardView>
+
+    )
+  }, [])
+
+  return (
+    <View style={styles.Container}>
+      <View style={styles.FilterContainer}>
+        <FilterButtons
+          filters={['All', 'Texas', 'PLO']} toggleData={showFilterData}
+        />
+      </View>
+
+      <View style={styles.FlatListContainer}>
+        {isLoading ? (<LoadProgress visible={true} />)
+          : (
+            <FlatList
+              data={leaderboardGroup}
+              getItemLayout={getItemLayout}
+              renderItem={({ item, index }) => renderItem(item, index)}
+              keyExtractor={(item, index) => String(index)}
+              onEndReachedThreshold={0.7}
+              ListEmptyComponent={renderEmptyListComponent}
+            />
+          )
+        }
+      </View>
+    </View>
+  )
+})

@@ -12,7 +12,7 @@ import {
 } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
-import { CardView, LoadProgress, ScreenHeader } from '@components'
+import { CardView, LoadProgress, ScreenHeader, useToaster } from '@components'
 
 // import { styles } from './refer-&-earn.styles'
 
@@ -42,6 +42,8 @@ const customProps = {
   title: 'Referrals',
 }
 
+const ScreenID = 'ReferAndEarn'
+
 export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = observer(props => {
   const unsubscribe = useRef(null)
   const store = useStores()
@@ -55,10 +57,12 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
   const referList = referralList.map((item) => item)
   const width = Device.screenWidth
 
+  useToaster(ScreenID, store.ReferralStore)
+
   useEffect(() => {
     if (!active && isFocused) {
       // afterCreate()
-      fetchReferralList('ReferAndEarn')
+      fetchReferralList(ScreenID)
       setActive(true)
     }
   }, [isFocused])
@@ -178,7 +182,7 @@ export const FriendsInvited: React.FunctionComponent<FriendsInvitedProps> = obse
     <View
       style={styles.Container}
     >
-      {!isreferralListLoad && !refreshing ? <LoadProgress />
+      {!isreferralListLoad && !refreshing && isLoading ? <LoadProgress />
         : <FlatList data={referList}
           onRefresh={onRefresh}
           getItemLayout={getItemLayout}

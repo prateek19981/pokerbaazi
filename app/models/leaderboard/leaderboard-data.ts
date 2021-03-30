@@ -7,5 +7,8 @@ export const LeaderBoardStoreData = {
   currentUser: {},
   topUsers: {},
   selectedLeaderboardListIndex: -1,
+  info: "",
+  updateNote: "",
+  startDate: "",
 
 }

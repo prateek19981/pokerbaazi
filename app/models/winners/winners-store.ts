@@ -3,13 +3,11 @@ import { DialogModel, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } fr
 import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
 import { useLocalStore } from 'mobx-react-lite'
-// import { LeaderBoardGameType } from './constant'
-import AsyncStorage from '@react-native-community/async-storage'
 
 const WinnersList = types.model('WinnersList', {
   winnerId: types.number,
   userName: types.string,
-  rank: types.number,
+  rank: types.maybeNull(types.number),
   amount: types.number,
   image: types.maybeNull(types.string),
 })
@@ -24,7 +22,7 @@ const TorneyWinners = types
 const RecentActivity = types.model('recentActivity', {
   date: types.string,
   prize: types.number,
-  rank: types.number,
+  rank: types.maybeNull(types.number),
   tournamentName: types.string,
 })
 const WinnerUserData = types
@@ -84,7 +82,6 @@ const WinnersHeader = types
 
     const fetchHeader = flow(function* (screenId: string, offset = 0, limit = 10) {
       try {
-        // self.isLoading = true
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const params = [
           { key: 'offset', value: offset },
@@ -103,9 +100,7 @@ const WinnersHeader = types
         }
         self.isLoading = false
         self.isLoad = true
-        const { response } = msg
       } catch (e) {
-        console.error(e)
         self.isLoading = false
         self.snackbars.put({
           id: screenId,
@@ -134,10 +129,8 @@ const WinnersHeader = types
           })
         }
         self.isuserDetailLoading = false
-        const { response } = msg
       } catch (e) {
         self.isuserDetailLoading = false
-        console.error(e)
         self.isuserDetailLoading = false
         self.snackbars.put({
           id: screenId,
@@ -146,7 +139,15 @@ const WinnersHeader = types
         })
       }
     })
-    return { fetchHeader, fetchUserDetails, updateLoadingStatus }
+    const clearRequests = () => {
+      self.snackbars.clear()
+    }
+
+    const removeRequest = (id: string) => {
+      self.snackbars.delete(id)
+    }
+
+    return { fetchHeader, fetchUserDetails, updateLoadingStatus, clearRequests, removeRequest }
   })
 
 export default WinnersHeader

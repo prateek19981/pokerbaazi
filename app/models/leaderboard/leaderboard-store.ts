@@ -1,22 +1,45 @@
-import { flow, types } from 'mobx-state-tree'
+import { applySnapshot, flow, types } from 'mobx-state-tree'
 
 import { WALLET_TRANSACTION_CONSTANTS } from '../../services/account-api/constants'
-import { SnackbarStatusEnum } from '../constants'
+import { DialogModel, DialogStateEnum, SnackbarModel, SnackbarStatusEnum, typeOfDialogStatus } from '../constants'
 import { Api } from '../../services/account-api/network/api'
 import { get } from 'lodash'
 import { LeaderBoardGameType } from './constant'
+
+const LeaderBoardsType = types.model(
+  'LeaderBoardsType', {
+    id: types.optional(types.number, 0),
+    name: types.optional(types.string, ''),
+    startDate: types.optional(types.string, ''),
+    endDate: types.optional(types.string, '')
+  },
+)
+const LeaderboardIntervalTypes = types.model(
+  'LeaderboardIntervalTypes', {
+    startTime: types.string,
+    endTime: types.string
+  },
+)
 
 const LeaderBoardHeaderTypes = types
   .model('LeaderBoardHeaderTypes', {
     id: types.number,
     name: types.string,
+    description: types.string,
+    startDate: types.string,
+    endDate: types.string,
+    filterType: types.string,
+    paidPlaces: types.number,
+    prizePool: types.number,
+    leaderboards: types.array(LeaderBoardsType),
+    intervals: types.array(LeaderboardIntervalTypes),
   })
 
 const LeaderBoardUserListTypes = types
   .model('LeaderBoardHeaderTypes', {
-    rank: types.optional(types.string, ''),
+    rank: types.maybeNull(types.number),
     fullName: types.maybeNull(types.string),
-    img: types.optional(types.string, ''),
+    img: types.optional(types.number, 1),
     mobile: types.optional(types.string, ''),
     location: types.maybeNull(types.string),
     regDate: types.optional(types.string, ''),
@@ -36,14 +59,27 @@ const LeaderBoardTopsUserTypes = types.model('LeaderBoardTopsUserTypes', {
   rank3: types.optional(LeaderBoardUserListTypes, {}),
 })
 
+const LeaderboardTypeDetails = types.model('LeaderboardTypeDetails', {
+  name: types.optional(types.string, ''),
+  startDate: types.optional(types.string, ''),
+  endDate: types.optional(types.string, ''),
+  filterType: types.optional(types.string, ''),
+  leaderboards: types.optional(types.array(LeaderBoardsType), []),
+  intervals: types.optional(types.array(LeaderboardIntervalTypes), [])
+})
+
 const LeaderBoardHeader = types
   .model('LeaderBoard', {
     selectedIndex: types.number,
-    // leaderboardHeader: types.array(LeaderBoardHeaderTypes),
     leaderboarduserlist: types.array(LeaderBoardUserListTypes),
     currentUser: types.optional(LeaderBoardUserListTypes, {}),
     selectedLeaderboardListIndex: types.number,
     topUsers: types.optional(LeaderBoardTopsUserTypes, {}),
+    info: types.optional(types.string, ''),
+    startDate: types.optional(types.string, ''),
+    updateNote: types.optional(types.string, ''),
+    snackbars: types.map(SnackbarModel),
+    dialogs: types.map(DialogModel),
   })
   .views((self) => ({}))
   .volatile(() => ({
@@ -51,16 +87,18 @@ const LeaderBoardHeader = types
     isLoadingUserList: false,
     isHeaderFetched: false,
     leaderboardHeader: [],
+    cashData: [],
+    tournamentData: [],
+    leaderboardTypeDetails: {}
   }))
   .actions((self) => {
 
-    const updateHeaderData = (data) => {
-      self.leaderboardHeader = data
-      self.isHeaderFetched = true
+    const showDialog = (screenId: string, status: typeOfDialogStatus, header?: string, message?: string, note?: string, buttons?: any) => {
+      self.dialogs.put({ id: screenId, status, header, message, note })
     }
 
-    const resetLeaderboard = () => {
-      self.leaderboardHeader = []
+    const hideDialog = (screenId: string) => {
+      self.dialogs.delete(screenId)
     }
 
     const updateLoaderStatus = (status) => {
@@ -73,12 +111,26 @@ const LeaderBoardHeader = types
 
     const updateHeaderOnClick = (currentIndex) => {
       self.selectedIndex = currentIndex
+
+    }
+
+    const updateLeaderBoardupdateNote = (data) => {
+      self.updateNote = data
+    }
+
+    const updateLeaderBoardinfo = (data) => {
+      self.info = data
+    }
+
+    const updateLeaderBoardstartDate = (data) => {
+      self.startDate = data
     }
 
     const updateLeaderBoardUsers = (data) => {
       self.leaderboarduserlist = data.filter(tournament =>
-        tournament.rank !== '1' && tournament.rank !== '2' && tournament.rank !== '3',
+        tournament.rank !== 1 && tournament.rank !== 2 && tournament.rank !== 3,
       )
+      // console.log('daaatattata', data)
     }
 
     const updateLeaderBoardTopUsers = (data) => {
@@ -93,41 +145,165 @@ const LeaderBoardHeader = types
       self.selectedLeaderboardListIndex = index
     }
 
+    const updateleaderboardTypeDetails = (gameType) => {
+      if (gameType === 'cash') {
+
+        const {
+          name,
+          startDate,
+          endDate,
+          filterType,
+          leaderboards,
+          intervals,
+        } = self.cashData[self.selectedIndex]
+        self.leaderboardTypeDetails = {
+          name,
+          startDate,
+          endDate,
+          filterType,
+          leaderboards,
+          intervals,
+        }
+      } else {
+        const {
+          name,
+          startDate,
+          endDate,
+          filterType,
+          leaderboards,
+          intervals,
+        } = self.tournamentData[self.selectedIndex]
+        self.leaderboardTypeDetails = {
+          name,
+          startDate,
+          endDate,
+          filterType,
+          leaderboards,
+          intervals,
+        }
+      }
+
+    }
+
+    const resetLeaderboardUser = () => { applySnapshot(self, {}) }
+
     const fetchHeader = flow(function* (screenId: string, gameType: LeaderBoardGameType) {
       const params = [
-        { key: 'game_type', value: gameType },
+        { key: 'leaderboard_type', value: gameType },
       ]
       try {
         self.isLoading = true
         const { msg } = yield Api.getLeaderBoard(params)
-        const { response } = msg
-        const { data } = response
-        const { leaderboards } = data
-        updateHeaderData(leaderboards)
+        if (gameType === "cash") {
+          self.cashData = msg.leaderboardList
+        } else {
+          self.tournamentData = msg.leaderboardList
+        }
+        const { leaderboardList } = msg
+
+        self.isLoading = false
       } catch (e) {
         self.isLoading = false
-        console.error(e)
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.LeaderboardFailedToLoad' })
       }
     })
 
-    const fetchLeaderBoardUserLists = flow(function* (screenId: string, gameType: string) {
-      const id = self.leaderboardHeader[self.selectedIndex]?.id
-      const params = [
-        { key: 'game_type', value: gameType },
-        { key: 'lb_id', value: id },
-      ]
+    const getFilterUserParams = (selectedHeader, filter) => {
+      const { filterType, leaderboards, startDate, intervals, id } = selectedHeader
+      const { index, date, time } = filter
+      if (Object.keys(filter).length) {
+        switch (filterType) {
+          case 'custom':
+            return [
+              { key: 'leaderboard_id', value: leaderboards[index]?.id },
+            ]
+          case 'date_time':
+            return [
+              { key: 'group_id', value: id },
+              { key: 'start_date', value: `${startDate} ${time}` },
+            ]
+          case 'date':
+            return [
+              { key: 'group_id', value: id },
+            ]
+        }
+      } else {
+        switch (filterType) {
+          case 'custom':
+            return [
+              { key: 'group_id', value: id },
+            ]
+          case 'date_time':
+            return [
+              { key: 'group_id', value: id },
+            ]
+          case 'date':
+            return [
+              { key: 'group_id', value: id },
+            ]
+        }
+      }
+
+      return []
+    }
+
+    const fetchLeaderBoardUserLists = flow(function* (screenId: string, gameType: string, filter?: {}) {
+
       try {
+        let params
+
+        if (gameType === "cash") {
+          params = getFilterUserParams(self.cashData[self.selectedIndex] || {}, filter)
+
+        } else {
+          params = getFilterUserParams(self.tournamentData[self.selectedIndex] || {}, filter)
+
+        }
+
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
         const { msg } = yield Api.getLeaderBoardUsers(params)
-        const { userList, currentUserData, topUsers } = msg
+        const { userList, currentUserData, topUsers, info, updateNote, startDate } = msg
+        updateLeaderBoardupdateNote(updateNote)
+        updateLeaderBoardinfo(info)
+        updateLeaderBoardstartDate(startDate)
         updateLeaderBoardUsers(userList)
         updateLeaderBoardCurrentUser(currentUserData)
         updateLeaderBoardTopUsers(topUsers)
         self.isLoadingUserList = false
       } catch (e) {
         self.isLoadingUserList = false
-        console.error(e)
+        switch (e.code) {
+          case 422080 :
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.noLeaderboardFound',
+            })
+            break
+          case 422110 :
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.noLeaderboardFound',
+            })
+            break
+          default :
+            self.snackbars.put({
+              id: screenId,
+              status: SnackbarStatusEnum.ERROR,
+              error: 'accountApi.noLeaderboardFound',
+            })
+        }
       }
     })
+
+    const clearRequests = () => {
+      self.snackbars.clear()
+    }
+
+    const removeRequest = (id: string) => {
+      self.snackbars.delete(id)
+    }
 
     return {
       fetchHeader,
@@ -136,7 +312,12 @@ const LeaderBoardHeader = types
       setSelectedLeaderboardListIndex,
       updateLoaderStatus,
       updateLoaderUserStatus,
-      resetLeaderboard
+      showDialog,
+      hideDialog,
+      clearRequests,
+      removeRequest,
+      resetLeaderboardUser,
+      updateleaderboardTypeDetails,
     }
 
   })

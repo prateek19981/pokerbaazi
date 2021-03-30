@@ -71,7 +71,6 @@ import {
   LobbyMoreStub,
   LockedAmountDetail,
   ResponsibleGaming,
-  TournamentLeaderboard,
   DrawerChangePassword,
   DrawerAccountSecurity,
   DrawerMyTickets,
@@ -86,7 +85,8 @@ import {
   HomePrivateGamesCreateTableModal,
   HomePrivateGamesShareTableModal,
   GuestActivateLegacyUser,
-
+  Leaderboards,
+  LeaderboardInfo
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -234,7 +234,8 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierAddCard" component={CashierAddCard} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierAddCashMethod" component={CashierAddCashMethod} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="BrowserView" component={BrowserView} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name="TournamentLeaderboard" component={TournamentLeaderboard}/>
+        <LobbyStack.Screen name="Leaderboards" component={Leaderboards} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="LeaderboardInfo" component={LeaderboardInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="LeaderboardUserModal" component={LeaderboardUserModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="LobbyWinnersModal" component={LobbyWinnersModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name="DrawerMyInfo" component={DrawerMyInfo} options={styles.mainScreenConfig}/>
