@@ -94,7 +94,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
               <View style={{ flexDirection: 'row' }}>
                 <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
                 <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing Since</Text>
-                <Text style={styles.UserHistoryInfo}>{moment(item.date).format('MMM, yyyy')}</Text>
+                <Text style={styles.UserHistoryInfo}>{moment(userData.regDate).format('MMM, yyyy')}</Text>
               </View>
             </View>
           </CardView>
