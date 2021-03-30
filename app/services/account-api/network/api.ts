@@ -103,8 +103,8 @@ export class Api {
    * Get user locked amount balances using axios
    * @param data
    */
-  static async getLockedAmount(): Promise<Types.DefaultResult> {
-    return new GetLockedAmount().invoke()
+  static async getLockedAmount(payload): Promise<Types.DefaultResult> {
+    return new GetLockedAmount().invoke(payload)
   }
 
   /**

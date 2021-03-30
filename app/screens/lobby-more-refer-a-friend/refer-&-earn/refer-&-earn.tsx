@@ -64,12 +64,9 @@ export const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer
   const referLinkTitle = translate(`accountApi.referLinkTitle`)
   const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRALCODE__', referralCode.referalCode)
   const referShareCustomMetadata = {
-    // eslint-disable-next-line @typescript-eslint/camelcase
-    redirection_type: 'SCREEN',
-    // eslint-disable-next-line @typescript-eslint/camelcase
-    redirection_url: 'GuestRegisterInvite',
-    // eslint-disable-next-line @typescript-eslint/camelcase
-    sign_up_code: referralCode.referalCode,
+    'redirection_type': 'SCREEN',
+    'redirection_url': 'GuestRegisterInvite',
+    'sign_up_code': referralCode.referalCode,
   }
   const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
   const twitterShareUrl = translate(`accountApi.twitterShareUrl`)

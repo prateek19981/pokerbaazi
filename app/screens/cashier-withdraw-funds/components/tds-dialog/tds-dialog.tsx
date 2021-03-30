@@ -61,12 +61,12 @@ export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
             <View>
               <Text style={styles.TitleText}>{header}</Text>
               <View style={styles.DataContainer}>
-                {data.map(({ info, value }) => {
+                {data.map(({ info, value }, index) => {
                   return (
-                    <>
+                    <View key={index}>
                       {!!info && <Text style={styles.InfoText}>{info}</Text>}
                       {!!value && <Text style={styles.InfoValueText}>{value}</Text>}
-                    </>
+                    </View>
                   )
                 })}
               </View>

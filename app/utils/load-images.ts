@@ -384,7 +384,7 @@ export const images = {
   'image_logo_big_dark': getSource(require('../screens/cashier-add-cash-method/assets/cashfree-big/logo-dark.png')),
   'image_logo_dark': getSource(require('../screens/cashier-add-cash-method/assets/cashfree-small/logo-dark.png')),
   'image_gpay': getSource(require('../screens/cashier-add-cash-method/assets/gpay/gpay.png')),
-  'image_hdfc': getSource(require('../screens/cashier-add-cash-method/assets/hdfc/Hdfc.png')),
+  'image_kotak': getSource(require('../screens/cashier-add-cash-method/assets/kotak/kotak.png')),
   'image_icici': getSource(require('../screens/cashier-add-cash-method/assets/icici/icici.png')),
   'image_master': getSource(require('../screens/cashier-add-cash-method/assets/master/master.png')),
   'image_mastercard': getSource(require('../screens/cashier-add-cash-method/assets/mastercard/mastercard.png')),

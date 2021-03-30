@@ -23,7 +23,8 @@ export const styles = StyleSheet.create({
 
   CenteredRow: {
     alignItems: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    marginHorizontal: 5
   } as ViewStyle,
 
   CircleProgressUpperText: {

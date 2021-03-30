@@ -28,14 +28,11 @@ import * as Haptics from 'expo-haptics'
 import { CustomImage } from '../../components/custom-image/custom-image'
 import { useJsupaySdk } from '../../services/juspay-payment'
 import { config } from '@config'
-
-const VISA = images['image_visa']
-const MASTER = images['image_master']
-const AMAX = images['image_amax']
+import { VISA, MASTER, MAESTRO, AMEX, RUPAY, DISCOVER, JCB, DINERS } from './assets/cards'
 
 const AXIS = images['image_axis']
 const ICICI = images['image_icici']
-const HDFC = images['image_hdfc']
+const KOTAK = images['image_kotak']
 const SBI = images['image_sbi']
 const YES = images['image_yes']
 
@@ -52,11 +49,11 @@ const GPAY_METHOD = images['image_gpay']
 const CASH_FREE_METHOD = images['image_logo_dark']
 const PAY_U_METHOD = images['image_payu']
 
-const AddCardTypes = [{ img: VISA }, { img: MASTER }, { img: AMAX }]
+// const AddCardTypes = [{ img: VISA }, { img: MASTER }, { img: AMAX }]
 const InternetBanking = [
   { img: AXIS, name: 'AXIS', code: 'NB_AXIS' },
   { img: ICICI, name: 'ICICI', code: 'NB_ICICI' },
-  { img: HDFC, name: 'HDFC', code: 'NB_HDFC' },
+  { img: KOTAK, name: 'KOTAK', code: 'NB_KOTAK' },
   { img: SBI, name: 'SBI', code: 'NB_SBI' },
   { img: YES, name: 'YES', code: 'NB_YESB' },
 ]
@@ -85,8 +82,13 @@ const cardTypeImage = (type) => {
   switch (type) {
     case 'visa': return VISA
     case 'mastercard': return MASTER
-    case 'american-express': return AMAX
-    default: return MASTER
+    case 'american-express': return AMEX
+    case 'discover': return DISCOVER
+    case 'jcb': return JCB
+    case 'maestro': return AMEX
+    case 'rupay': return RUPAY
+    case 'diners': return DINERS
+    default: return MAESTRO
   }
 }
 
@@ -280,8 +282,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                     <Text style={styles.AddNewCardTittleText}>ADD NEW CARD</Text>
                     <Text style={styles.AddNewCardDescriptionText}>Save and pay via cards</Text>
                     <View style={styles.AddCardMethodContainer}>
-                      {AddCardTypes.map((card, index) => {
-                        return <CustomImage style={styles.AddCardType} key={`card-${index}`} source={card.img} resizeMode={'contain'}/>
+                      {[VISA, MASTER, MAESTRO, AMEX, RUPAY].map((SVG, index) => {
+                        return <SVG key={index} style={styles.AddCardType}/>
                       })}
                     </View>
                   </View>
@@ -368,6 +370,7 @@ const AddedCard = ({ cards, onPayPress }) => {
     <>
       {(cards || []).map((card, index) => {
         const { type: typeOfCard } = cardType((card.cardNo || '').substr(0, 4))[0] || {}
+        const SVG = cardTypeImage(typeOfCard)
         return (
           <TouchableOpacity
             onPress={() => { toggleRadio(card.cardNo) }}
@@ -376,7 +379,7 @@ const AddedCard = ({ cards, onPayPress }) => {
           >
             <View style={styles.AddedCardInfoContainer}>
               <View style={styles.CardNumberCntainer}>
-                <View style={styles.CardImageContainer}><CustomImage resizeMode={'contain'} source={cardTypeImage(typeOfCard)} style={styles.MasterCardImage}/></View>
+                <View style={styles.CardImageContainer}><SVG style={styles.MasterCardImage}/></View>
                 <Text style={styles.CardNumberText}>{card.cardNo}</Text>
               </View>
               <View

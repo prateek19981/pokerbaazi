@@ -67,8 +67,12 @@ const LockedAmountStore = types
     const getLockedAmountDetails = flow(function* (screenId: string) {
       self.isLockedAmountDetailsLoading = true
       self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
+      const payload = [
+        { key: 'limit', value: 10 },
+        { key: 'offset', value: 0 }
+      ]
       try {
-        const data = yield Api.getLockedAmount()
+        const data = yield Api.getLockedAmount(payload)
         const { msg = {} } = data
         updateLockedAmountStore(msg)
         self.isLockedAmountDetailsLoading = false
