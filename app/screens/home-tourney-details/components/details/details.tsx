@@ -211,18 +211,16 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
           <View style={styles.ContentContainer}>
             {renderTime()}
             <CardView style={styles.FirstCardContainer}>
-              <TouchableOpacity onPress={onPressBreakUpInfo}>
-                <View style={styles.ContainerItemsFlexStart}>
-                  <View style={styles.RowContainerCentered}>
-                    <CustomImage source={moneyIcon} style={styles.IconStyle} />
-                    <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
-                  </View>
-                  <View style={styles.RowContainerCentered}>
-                    <Text style={styles.TextMinion}>Buy in</Text>
-                    <View>
-                      {renderBreakIn()}
-                      <CustomImage style={styles.InfoIcon} source={info} />
-                    </View>
+              <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo}>
+                <View style={styles.RowContainerCentered}>
+                  <CustomImage source={moneyIcon} style={styles.IconStyle} />
+                  <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
+                </View>
+                <View style={styles.RowContainerCentered}>
+                  <Text style={styles.TextMinion}>Buy in</Text>
+                  <View>
+                    {renderBreakIn()}
+                    <CustomImage style={styles.InfoIcon} source={info} />
                   </View>
                 </View>
               </TouchableOpacity>

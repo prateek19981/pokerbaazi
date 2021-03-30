@@ -44,6 +44,13 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   } as TextStyle,
 
+  HeaderTitleText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    textAlign: 'center',
+  } as TextStyle,
+
   TitleText: {
     fontSize: 16,
     fontFamily: fonts.regular,

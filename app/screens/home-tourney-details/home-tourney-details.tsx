@@ -260,6 +260,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     [],
   )
 
+  const getCenterComponent = () => (
+    <View>
+      <Text style={styles.HeaderTitleText}>{item.name}</Text>
+    </View>
+  )
+
   return (
     <>
       <HomeTourneyDetailsModal
@@ -272,7 +278,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         tournmentCoinType={tournmentCoinType}
       />
       <View style={styles.Container}>
-        <ScreenHeader title={item.name} rightComponent={getRightComponent()} />
+        <ScreenHeader title={item.name} rightComponent={getRightComponent()} centerComponent={getCenterComponent()} />
         {!isLoading ? (
           <>
             <View style={styles.NavigatorContainer}>
