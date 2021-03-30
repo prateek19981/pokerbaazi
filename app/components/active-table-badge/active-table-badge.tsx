@@ -14,6 +14,7 @@ interface ActiveTableBadgeProps {}
 
 const BottomTabScreens = [
   'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More', // Lobby Screens
+  'HomeTourneyDetails', 'Details', 'Entries', 'Prize', 'Tables' // Tourney Details Tabs
 ]
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
@@ -64,7 +65,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   useEffect(() => {
     Animated.timing(translateY, {
       toValue: isBottomTab ? -45 : 0,
-      duration: 100,
+      duration: 200,
       easing: Easing.linear,
       useNativeDriver: true
     }).start()
