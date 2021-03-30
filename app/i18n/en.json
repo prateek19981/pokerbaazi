@@ -197,16 +197,19 @@
   },
   "emptyStateMessages": {
     "noTournamentsAvailable": "No tournaments match your filter criteria. Please change filters and try again",
+    "noInternetAvailableHeading": "Oops",
     "noInternetAvailable": "Your internet seems be on a power nap.... :(",
     "noGamesAvailable": "No tables match your filter criteria. Please change filters and try again",
-    "noPrivateTablesAvailable": "You have not created any private table yet. Create one and start inviting your friends",
+    "noPrivateTablesAvailable": "You can create your own private tables and start inviting your friends",
     "noRegisteredTournamentsAvailable": "You have not registered in any tournament yet",
-    "noChatHistoryAvailable": "There is no conversation in this dialog yet. Please try to speak first",
+    "noChatHistoryAvailable": "It's too quite in here today",
     "noGameResultsAvailable": "No game results available yet",
     "noSessionStatsAvailable": "Your session statistics will be available after your first hand",
     "actionTextTryAgain": "Try again",
     "actionTextGoBack": "Go back",
     "actionTextCreatePrivateTable": "Create Private Table",
-    "noGamesAvailableHeading": "No tables available"
+    "noGamesAvailableHeading": "No tables available",
+    "noDataAvailableGenericHeading": "No Results",
+    "noDataAvailableGenericText": "We couldnt find any data for your request"
   }
 }

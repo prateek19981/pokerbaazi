@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   ErrorDetail: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.grey97,
+    color: colors.palette.grey61,
     textAlign: 'center',
     paddingHorizontal: 20,
     marginTop: 6,
@@ -16,14 +16,13 @@ export const styles = StyleSheet.create({
   ErrorTitle: {
     fontSize: 20,
     fontFamily: fonts.medium,
-    color: colors.palette.grey61,
+    color: colors.palette.black24,
     lineHeight: 50,
     marginTop: 6,
   } as TextStyle,
 
   ButtonText: {
     color: colors.palette.grey61,
-    // textDecorationLine: 'underline',
   } as TextStyle,
 
   ButtonContainer: {
@@ -42,8 +41,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LottieView: {
-    height: 200,
-    width: Device.screenWidth - 36 * 2,
+    height: 180,
+    width: 180,
     alignItems: 'center',
     alignSelf: 'center',
     marginVertical: 6,

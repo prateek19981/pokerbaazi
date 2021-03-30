@@ -6,7 +6,7 @@ import { IconHeader, GenericErrorLottie, ScreenHeader } from '@components'
 import { TourneyList } from '../../components/tourney-list/tourney-list'
 import { styles } from './home-tourney.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { useStores } from '@models'
 import { Tabs } from './components'
 import { LobbyType } from '../../models/constants'
@@ -15,10 +15,10 @@ import { colors, Icon } from '@theme'
 import { Tooltip } from '../../components/tooltip/tooltip'
 import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { URL } from '../static-screen-urls'
-// import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
 import { translate } from '../../i18n'
 
 const Tab = createMaterialTopTabNavigator()
+const failedImage = images['image_no_internet']
 
 export interface MainTourneyProps {
   navigation: any
@@ -230,9 +230,9 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
                     ? <GenericErrorLottie
                       detail={translate(`emptyStateMessages.noInternetAvailable`)}
                       actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                      // lottieSource={InternetErrorListLottie}
+                      lottieSource={failedImage}
                       isLottie={false}
-                      isImage={false}
+                      isImage={true}
                       onPress={fetchData}
                     />
                     : <TourneyList

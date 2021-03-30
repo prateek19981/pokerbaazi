@@ -21,8 +21,6 @@ import { TinyCarousel } from '../../components/tiny-carousel/tiny-carousel'
 import { images } from '@utils'
 import { ListItem } from './components/list-item/list-item'
 import { translate } from '../../i18n'
-// import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
-// import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
 
 export interface HomePrivateGamesProps {
   navigation: any
@@ -35,6 +33,8 @@ export interface HomePrivateGamesProps {
 
 const createIcon = images['image_create']
 const joinIcon = images['image_join']
+const noResultsImage = images['image_no_results']
+const failedImage = images['image_no_internet']
 
 const buttonActiveOpacity = 0.6
 
@@ -225,9 +225,9 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         title={translate(`emptyStateMessages.noGamesAvailableHeading`)}
         detail={translate(`emptyStateMessages.noPrivateTablesAvailable`)}
         actionText={translate(`emptyStateMessages.actionTextCreatePrivateTable`)}
-        // lottieSource={NoItemsLottie}
+        lottieSource={noResultsImage}
         isLottie={false}
-        isImage={false}
+        isImage={true}
         onPress={() => { navigation.navigate('HomePrivateGamesCreateTableModal') }}
       />
     )
@@ -304,13 +304,13 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       </View>
       {isLoading
         ? <LoadProgress visible={true} />
-        : isFailed
+        : !isFailed
           ? <GenericErrorLottie
             detail={translate(`emptyStateMessages.noInternetAvailable`)}
             actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-            // lottieSource={InternetErrorListLottie}
+            lottieSource={failedImage}
             isLottie={false}
-            isImage={false}
+            isImage={true}
             onPress={fetchData}
           />
           : <FlatList

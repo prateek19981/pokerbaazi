@@ -6,14 +6,14 @@ import { AnimatedList, GenericErrorLottie, LoadProgress } from '@components'
 import { GameListItem } from '../game-list-item/game-list-item'
 import { HomeCashGamesItemInterface } from '../game-list-item/game-list-item.props'
 
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { CashGamesGroupList } from '../../../../models/home-cash-games/home-cash-games-list'
-// import NoItemsLottie from '../../../../components/generic-error-lottie/assets/no-items-lottie.json'
 import { translate } from '../../../../i18n'
 
 const width = Device.screenWidth
 const ITEM_HEIGHT = 108
 const numberOfPlaceholders = 8
+const noResultsImage = images['image_no_results']
 
 const placeholdersData = new Array(numberOfPlaceholders).fill(0).reduce((result, item, index) => {
   const offset = index * ITEM_HEIGHT
@@ -77,9 +77,9 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           ListEmptyComponent={
             <GenericErrorLottie
               detail={translate(`emptyStateMessages.noGamesAvailable`)}
-              // lottieSource={NoItemsLottie}
+              lottieSource={noResultsImage}
               isLottie={false}
-              isImage={false}
+              isImage={true}
             />
           }
           scrollEventThrottle={16}

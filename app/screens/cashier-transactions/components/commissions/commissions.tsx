@@ -2,7 +2,7 @@ import * as React from 'react'
 import { ActivityIndicator, FlatList, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { styles } from './commissions.styles'
-import { CardView, LoadProgress, useToaster } from '../../../../components'
+import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '../../../../components'
 import { FilterButtons } from '../real-cash/real-cash'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -10,14 +10,16 @@ import { useIsFocused } from '@react-navigation/native'
 import { useCallback, useEffect, useState } from 'react'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import moment from 'moment'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { observer } from 'mobx-react-lite'
+import { translate } from '../../../../i18n'
 
 export interface CommissionsScreenProps {
 }
 
 const ScreenID = 'CommissionsMyTransaction'
 const ITEM_HEIGHT = 100
+const noResultsImage = images['image_no_results']
 
 export const Commissions: React.FunctionComponent<CommissionsScreenProps> = observer(() => {
 
@@ -96,7 +98,13 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
   }
 
   const listEmptyComponent = () => (
-    <View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataAvailableGenericHeading`)}
+      detail={translate(`emptyStateMessages.noDataAvailableGenericText`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
   )
 
   const listFooterComponent = () => (

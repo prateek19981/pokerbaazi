@@ -9,8 +9,8 @@ import { LobbyType } from '../../models/constants'
 import * as Haptics from 'expo-haptics'
 import { useNavigation } from '@react-navigation/native'
 import { TourneyListItem } from '../../components/tourney-list-item/tourney-list-item'
-// import NoItemsLottie from '../../components/generic-error-lottie/assets/no-items-lottie.json'
 import { translate } from '../../i18n'
+import { images } from '@utils'
 
 export interface TourneyRegisteredProps {
   navigation: any
@@ -25,6 +25,7 @@ export interface TourneyRegisteredProps {
 const customProps = {
   title: 'Registered Tournaments',
 }
+const noChatsImage = images['image_no_chats']
 
 export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredProps> = observer(props => {
   const navigation = useNavigation()
@@ -133,9 +134,9 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
       <GenericErrorLottie
         detail={translate(`emptyStateMessages.noRegisteredTournamentsAvailable`)}
         actionText={translate(`emptyStateMessages.actionTextGoBack`)}
-        // lottieSource={NoItemsLottie}
+        lottieSource={noChatsImage}
         isLottie={false}
-        isImage={false}
+        isImage={true}
         onPress={goBack}
       />
     )

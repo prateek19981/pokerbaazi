@@ -15,10 +15,10 @@ import { styles } from './home-cash-games.styles'
 import { ScreenHeader } from '../../components/screen-header/screen-header'
 import { GameListType } from '../../models/constants'
 import { URL } from '../static-screen-urls'
-import { Device } from '@utils'
-// import InternetErrorListLottie from '../../components/generic-error-lottie/assets/internet-error-list-lottie.json'
+import { Device, images } from '@utils'
 
 const buttonActiveOpacity = 0.6
+const failedImage = images['image_no_internet']
 
 export interface HomeCashGamesProps {
   route: any
@@ -155,9 +155,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             ? (<GenericErrorLottie
               detail={translate(`emptyStateMessages.noInternetAvailable`)}
               actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-              // lottieSource={InternetErrorListLottie}
+              lottieSource={failedImage}
               isLottie={false}
-              isImage={false}
+              isImage={true}
               onPress={fetchData}
             />)
             : (

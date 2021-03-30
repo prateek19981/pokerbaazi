@@ -3,17 +3,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { observer, useObserver } from 'mobx-react-lite'
 import { Animated, ScrollView, Text, TouchableOpacity, View, FlatList, ActivityIndicator } from 'react-native'
 import { styles } from './withdrawals.styles'
-import { CardView, InfoButton, LoadProgress, OtpModal, useToaster } from '../../../../components'
+import { CardView, GenericErrorLottie, InfoButton, LoadProgress, OtpModal, useToaster } from '../../../../components'
 import { colors, Icon } from '@theme'
 import { FilterButtonsProps } from '../../../home-tourney-details/components/filter-buttons/filter-buttons.props'
 import { useStores } from '@models'
 import { useIsFocused } from '@react-navigation/native'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import moment from 'moment'
+import { translate } from '../../../../i18n'
 
 const ScreenID = 'WithdrawalsMyTransaction'
-
+const noResultsImage = images['image_no_results']
 const ITEM_HEIGHT = 106
 
 export interface WithdrawalsScreenProps {
@@ -113,6 +114,16 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataAvailableGenericHeading`)}
+      detail={translate(`emptyStateMessages.noDataAvailableGenericText`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   return (
     <View style={styles.Container}>
       {/* <FilterButtons filters={['Deposits', 'Withdrawals', 'All Transactions']} transactionTypeData={transactionTypeData}/> */}
@@ -134,7 +145,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         getItemLayout={getItemLayout}
         onRefresh={onRefresh}
         refreshing={isRefreshing}
-        ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+        ListEmptyComponent={listEmptyComponent}
         ListFooterComponent={
           isRefreshingFromBottom ? (
             <ActivityIndicator

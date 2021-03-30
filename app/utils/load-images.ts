@@ -503,6 +503,9 @@ export const images = {
   'image_ios_logo': getSource(require('../screens/lobby-drawer/assets/ios-logo.png')),
   'image_android_logo': getSource(require('../screens/lobby-drawer/assets/android-logo.png')),
   'image_top_up': getSource(require('../screens/poker-table-view/components/table-top-up/assets/top-up-icon.png')),
+  'image_no_internet': getSource(require('../components/generic-error-lottie/assets/no-internet.png')),
+  'image_no_results': getSource(require('../components/generic-error-lottie/assets/no-results.png')),
+  'image_no_chats': getSource(require('../components/generic-error-lottie/assets/no-chats.png')),
 }
 
 export const initImages = () => {

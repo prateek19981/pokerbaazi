@@ -17,6 +17,7 @@ const checkboxIcon = images['image_checkbox']
 const paperPlane = images['image_paper_plane']
 const sendButton = images['image_send_button']
 const send = images['image_send']
+const noChatsImage = images['image_no_chats']
 const chatOptions = ({ item, index }) => {
   return (
     <TouchableOpacity
@@ -267,9 +268,9 @@ const PokerModalChatComponent = memo(
                 <GenericErrorLottie
                   style={styles.InvertedEmptyListComponent}
                   detail={translate(`emptyStateMessages.noChatHistoryAvailable`)}
-                  // lottieSource={NoItemsLottie}
+                  lottieSource={noChatsImage}
                   isLottie={false}
-                  isImage={false}
+                  isImage={true}
                 />
               }
             />

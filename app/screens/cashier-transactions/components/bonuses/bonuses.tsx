@@ -3,17 +3,18 @@ import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-nativ
 
 import { styles } from './bonuses.styles'
 import { FilterButtons } from '../real-cash/real-cash'
-import { CardView, LoadProgress } from '../../../../components'
+import { CardView, GenericErrorLottie, LoadProgress } from '../../../../components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { useCallback, useEffect, useState } from 'react'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import moment from 'moment'
+import { translate } from '../../../../i18n'
 
 const ITEM_HEIGHT = 89
-
+const noResultsImage = images['image_no_results']
 const ScreenID = 'Bonus'
 
 export interface BonusScreenProps {
@@ -83,6 +84,16 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataAvailableGenericHeading`)}
+      detail={translate(`emptyStateMessages.noDataAvailableGenericText`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   return (
     <View style={styles.Container}>
       {isLoading ? (
@@ -99,7 +110,7 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
           onRefresh={onRefresh}
           getItemLayout={getItemLayout}
           refreshing={isRefreshing}
-          ListEmptyComponent={<View style={styles.NoDataContainer}><Text>No transaction to display</Text></View>}
+          ListEmptyComponent={listEmptyComponent}
           ListFooterComponent={
             isRefreshingFromBottom ? (
               <ActivityIndicator
