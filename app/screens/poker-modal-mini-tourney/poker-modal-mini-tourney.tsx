@@ -118,8 +118,8 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   const navigation = useNavigation()
   const gameState = useGameState(store.PokerTables.activeTable?.roomId)
 
-  const [data, setData] = useState<{ loaded: boolean, gameMiniTourney: PokerTableMiniTourneyModel[], roomId: number|null }>
-  ({ loaded: false, gameMiniTourney: [], roomId: null })
+  const [data, setData] = useState<{ loaded: boolean, gameMiniTourney: PokerTableMiniTourneyModel[], gameTourneyStakeDetails: PokerTableStakeDetails[], roomId: number|null }>
+  ({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null })
 
   const pokerTableModalRef = useRef(null)
   const miniTourneyRef = useRef(null)
@@ -174,9 +174,10 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   const getData = useRef(async (gameState) => {
     const table = store.PokerTables.activeTable
     const { tourneyId, gameType } = table || { }
-
     const gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
-    setData({ loaded: true, gameMiniTourney, roomId: table.roomId })
+
+    const { gameTourneyStakeDetails } = gameState.state
+    setData({ loaded: true, gameMiniTourney, gameTourneyStakeDetails, roomId: table.roomId })
 
     if (isModalOpen.current) {
       loaderHide()
@@ -185,7 +186,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   }).current
 
   const onHide = () => {
-    setData({ loaded: false, gameMiniTourney: [], roomId: null })
+    setData({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null })
     loaderHide()
   }
 
@@ -210,7 +211,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
     <PokerModalMiniTourneyComponent
       ref={miniTourneyRef}
       data={data.gameMiniTourney}
-      stakeDetails={gameState?.state?.gameTourneyStakeDetails}
+      stakeDetails={data.gameTourneyStakeDetails}
       onTablePress={onTablePress}
       renderContent={data.loaded}
       onHide={onHide}

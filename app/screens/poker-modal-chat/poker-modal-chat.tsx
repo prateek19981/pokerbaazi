@@ -1,5 +1,14 @@
 import React, { forwardRef, FunctionComponent as Component, memo, useCallback, useEffect, useImperativeHandle, useRef, useState, } from 'react'
-import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
@@ -18,6 +27,7 @@ const paperPlane = images['image_paper_plane']
 const sendButton = images['image_send_button']
 const send = images['image_send']
 const noChatsImage = images['image_no_chats']
+
 const chatOptions = ({ item, index }) => {
   return (
     <TouchableOpacity
@@ -70,7 +80,6 @@ const PokerModalChatComponent = memo(
     const chatList = useRef<FlatList<any>>(null)
     const gameModalRef = useRef(null)
     const checkBoxRef = useRef([]).current
-    const mainContainerRef = useRef<View>(null)
     const actionModalRef = useRef(false)
     const optionModalRef = useRef(false)
 
@@ -256,7 +265,7 @@ const PokerModalChatComponent = memo(
         containerStyle={styles.ModalContainer}
         contentContainerStyle={styles.MainContainer}
       >
-        <View ref={mainContainerRef} style={{ flex: 1 }}>
+        <View style={{ flex: 1 }}>
           <KeyboardAvoidingView style={{ flex: 1 }} behavior={'height'} keyboardVerticalOffset={15} >
             <FlatList
               ref={chatList}
