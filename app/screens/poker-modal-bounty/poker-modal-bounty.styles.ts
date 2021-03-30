@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
 
   InnerContainer: {
     display: 'none',
-    marginTop: Device.insetTop,
+    marginTop: Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop,
     justifyContent: 'center',
     alignItems: 'center',
     height: '100%',

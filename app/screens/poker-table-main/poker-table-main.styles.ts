@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StatusBar, StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    top: Device.insetTop,
+    top: Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight * Device.tableScale) : Device.insetTop,
     left: 10 * Device.tableScale,
     zIndex: 1,
   },
@@ -38,8 +38,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    // top: 10 * Device.tableScale + Device.insetTop,
-    top: Device.insetTop,
+    top: Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight * Device.tableScale) : Device.insetTop,
     right: 10 * Device.tableScale,
     zIndex: 1,
   },

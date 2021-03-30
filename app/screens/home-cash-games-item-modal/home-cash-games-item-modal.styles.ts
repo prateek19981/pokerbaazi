@@ -81,6 +81,8 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.palette.grey9D,
     fontFamily: fonts.regular,
+    marginHorizontal: 15,
+    textAlign: 'center'
   } as TextStyle,
 
   CloseHandleContainer: {

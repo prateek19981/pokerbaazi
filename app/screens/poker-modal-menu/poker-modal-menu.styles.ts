@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    paddingTop: Device.insetTop ? Device.insetTop : 10,
+    paddingTop: Device.insetTop ? Device.insetTop : StatusBar.currentHeight,
     height: '100%',
     backgroundColor: colors.palette.green29,
     // paddingBottom: Device.insetBottom,
