@@ -289,6 +289,6 @@ export const styles = StyleSheet.create({
     },
     shadowOpacity: 0.10,
     shadowRadius: 1.84,
-    elevation: 4.5,
+    // elevation: 4.5,
   },
 })

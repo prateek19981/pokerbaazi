@@ -30,14 +30,14 @@ export const styles = StyleSheet.create({
 
   CenteredRow: {
     alignItems: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    marginHorizontal: 5
   } as ViewStyle,
 
   CircleProgressUpperTitle: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.grey777,
-    marginRight: 4
   } as TextStyle,
 
   CircleProgressLowerText: {
@@ -51,7 +51,8 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     fontFamily: fonts.regular,
     color: colors.palette.grey777,
-    marginRight: 4
+    marginRight: 4,
+    // borderWidth: 1
   } as TextStyle,
 
   ProgressText: {

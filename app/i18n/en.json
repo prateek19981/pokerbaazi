@@ -179,6 +179,7 @@
     "noLeaderboardFound": "No Leaderboard Created",
     "noDepositYet": "One time successful deposit is required before withdrawal",
     "pendingRequestToIncreaseDepositLimit": "Either you are in cooldown period or Your request is alreday pending.",
+    "failedToCreateOrder": "Failed to create order",
     "commissionInfoHeader": "Commission Balance",
     "commissionInfoMessage": "Commission Balance is the the balance earned by inviting your freinds",
     "leaderboardFailedToLoad": "Unable to fetch leaderboards"

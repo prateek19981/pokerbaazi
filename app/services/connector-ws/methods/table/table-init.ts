@@ -584,6 +584,19 @@ function getHandStrengthInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getFinalTableDetails(this: TableConnector, response: any) {
+  const source = response.classObj
+  const result: any = { isFinalTable: false }
+
+  if (source.themeEngineObject.backGroundType === 4 && source.themeEngineObject.tableType === 4) {
+    result.isFinalTable = true
+  }
+
+  result.timestamp = source.timestamp
+
+  return result
+}
+
 function processInitDetails(this: TableConnector, response: any, isShiftingTable: boolean) {
 
   const gameState: any = { }
@@ -612,6 +625,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const tourneyMessage = getTourneyMessageInfo.call(this, response)
   const postBlinds = getPostBlindInfo.call(this, response)
   const bountyDetails = getBountyInfo.call(this, response)
+  const finalTableDetails = getFinalTableDetails.call(this, response)
 
   const {
     isFolded,
@@ -847,6 +861,10 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     this.fireAnimationEvent('table-player-tab-timer-show', hideUserCards)
   } else {
     this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
+  }
+
+  if (finalTableDetails.isFinalTable) {
+    this.fireAnimationEvent('table-final-table', finalTableDetails)
   }
 
   if (isShiftingTable) { // Show shifting message on shifting table in tourneys

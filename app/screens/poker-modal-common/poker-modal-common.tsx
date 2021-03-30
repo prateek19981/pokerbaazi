@@ -38,16 +38,6 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     messageId.current = null
   }).current
 
-  const topUpAction = useRef(() => {
-    hide()
-    store.PokerTables.setShowTopup(true)
-  }).current
-
-  const leaveSeatAction = useRef(() => {
-    hide()
-    table.c.leaveSeat(gameState.state?.userSeatId)
-  }).current
-
   const buyChips = useRef(() => {
     hide()
     navigation.navigate('HomeNavigator', { screen: 'CashierAddCash', params: { goBackRoute: 'PokerTableMain' } })
@@ -57,9 +47,9 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     if (data.id === MESSAGE_ID.NO_BALANCE) {
       data = {
         buttons: [
-          { label: 'Top-up', handler: topUpAction },
+          { label: 'Top-up', handler: data.topUpAction },
           { label: 'Buy chips', handler: buyChips },
-          { label: 'Leave seat', handler: leaveSeatAction }
+          { label: 'Leave seat', handler: data.leaveSeatAction }
         ],
         description: data.message,
         header: 'Rebuy',

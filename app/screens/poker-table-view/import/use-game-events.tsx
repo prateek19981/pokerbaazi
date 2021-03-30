@@ -539,6 +539,17 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-common-message-show') {
+      const topUpAction = () => {
+        modals.commonMessage.current && modals.commonMessage.current.hide()
+        sharedComponents.topUp.current.show(gameState)
+      }
+
+      const leaveSeatAction = () => {
+        modals.commonMessage.current && modals.commonMessage.current.hide()
+        table.c.leaveSeat(gameState.state?.userSeatId)
+      }
+      params.gameTableMessagesDetails.topUpAction = topUpAction
+      params.gameTableMessagesDetails.leaveSeatAction = leaveSeatAction
       modals.commonMessage.current && modals.commonMessage.current.show(params.gameTableMessagesDetails)
     }
 
@@ -585,6 +596,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-user-seated') {
       table.setUserSeated(params.userSeated)
+    }
+
+    else if (event === 'table-final-table') {
+      table.setFinalTable(params.isFinalTable)
     }
 
   }, [table.isReady, table?.roomId])

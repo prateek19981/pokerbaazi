@@ -238,10 +238,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       onPress = () => {},
       title = '',
       description = '',
-      Icon
+      Icon,
+      key = +new Date()
     } = params || {}
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={onPress}>
+      <CardView key={key} isTouchable={true} style={styles.SmallCardView} onPress={onPress}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
           <View style={styles.CenteredRow}>
             <Icon style={styles.ButtonIconPosition} />
@@ -277,9 +278,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     )
   }
 
-  const infoItem = (title: string, value: any, onDetail?: () => void, onInfo?: () => void) => {
+  const infoItem = (key: any, title: string, value: any, onDetail?: () => void, onInfo?: () => void) => {
     return (
-      <View style={styles.BalanceDetails}>
+      <View key={key} style={styles.BalanceDetails}>
         <View style={styles.TotalCashTextContainer}>
           <TouchableOpacity activeOpacity={onInfo ? 0.4 : 1} onPress={onInfo} style={styles.InfoContainer}>
             <Text style={styles.TotalCashText}>{title}</Text>
@@ -341,9 +342,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 </TouchableOpacity>
               </CardView>
               <CardView style={[styles.WithdrawContainer, { marginBottom: 16 }]}>
-                {infoItem('Total Cash Balance', totalCashBal)}
-                {infoItem('Withdrawable Balance', withdrawableBalance, () => { navigation.navigate('CashierBalanceDetails') })}
-                {infoItem('Locked Balance', lockedAmount, () => { navigation.navigate('LockedAmountDetail') }, openLockedAmountModal)}
+                {infoItem('totalCash', 'Total Cash Balance', totalCashBal)}
+                {infoItem('withdrawBalance', 'Withdrawable Balance', withdrawableBalance, () => { navigation.navigate('CashierBalanceDetails') })}
+                {infoItem('lockedBalance', 'Locked Balance', lockedAmount, () => { navigation.navigate('LockedAmountDetail') }, openLockedAmountModal)}
                 <View style={[styles.BalanceDetails, { paddingBottom: 0 }]}>
                   <View style={styles.TotalCashTextContainer}>
                     <Text style={styles.TotalCashText}>KYC Status</Text>
@@ -355,14 +356,16 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 onPress: goToTdsPolicy,
                 title: 'Transfer/Withdraw Commission',
                 description: 'Transfer to real money or withdraw to bank account',
-                Icon: CommissionIcon
+                Icon: CommissionIcon,
+                key: 'Commission'
               })}
               {withdrawalCardView()}
               {tab({
                 onPress: goToTdsPolicy,
                 title: 'TDS Policy',
                 description: 'Set your deposit limits',
-                Icon: TDSIcon
+                Icon: TDSIcon,
+                key: 'tds_policy'
               })}
               {balanceMechanicsCardView()}
             </View>

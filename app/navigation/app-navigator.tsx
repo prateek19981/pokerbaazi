@@ -2,8 +2,8 @@ import React, { useRef, useCallback, useEffect } from 'react'
 import { Storybook } from '../../storybook'
 import { useStores } from '@models'
 import { Device, initBranch } from '@utils'
-import { Text, BackHandler, Alert, View } from 'react-native'
-import { StatusBar, IconFooter, ScreenBlocker } from '@components'
+import { Text, BackHandler, Alert, View, StatusBar } from 'react-native'
+import { IconFooter, ScreenBlocker } from '@components'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
@@ -201,7 +201,7 @@ const LobbyStackNavigator = observer((props) => {
 
   return (
     <>
-      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={false}/>
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyStack.Screen name="LobbyNavigator" component={LobbyDrawerNavigator} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="HomeCashGamesFilterModal" component={HomeCashGamesFilterModal} options={styles.baseModalConfig}/>

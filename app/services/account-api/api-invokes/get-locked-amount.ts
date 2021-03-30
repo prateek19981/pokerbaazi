@@ -2,13 +2,15 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
+import { getQueryString } from '@utils'
 
 export class GetLockedAmount implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch withdraw balances
    */
-  async invoke(): Promise<DefaultResult> {
-    const result = await ApiService.getInstance().get(API_PATH.LOCKED_AMOUNT, {
+  async invoke(params): Promise<DefaultResult> {
+    const quesryString = getQueryString(params)
+    const result = await ApiService.getInstance().get(`${API_PATH.LOCKED_AMOUNT}?${quesryString}`, {
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

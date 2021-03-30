@@ -38,6 +38,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     minDepositForApplyiedCode
   } = store.PaymentStore
 
+  const { kycRemainingSteps } = store.UserStore
+
   const {
     totalBalance,
     availableLimit,
@@ -59,7 +61,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const onAddCash = () => {
     Keyboard.dismiss()
     updateDepositAmount(parseInt(value))
-    if (!Device.isStaging && (+value < minimumDeposit || +value < minDepositForApplyiedCode)) {
+    if (+value < minimumDeposit || +value < minDepositForApplyiedCode) {
       setError(ScreenId, 'accountApi.addCashMinimumDepositValidation', { 'AMOUNT': Math.max(minDepositForApplyiedCode, minimumDeposit) })
     } else {
       validateDepositAmount(ScreenId)
@@ -237,7 +239,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             </View>
             <View style={styles.ThirdDetailView}>
               <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
-              <Text style={styles.GreenText}>Approved</Text>
+              <Text style={[styles.GreenText, !!kycRemainingSteps.kycRemainingStep && {
+                color: colors.palette.yellow00
+              }]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</Text>
             </View>
           </CardView>
           {offersAndPromotionsCard()}
