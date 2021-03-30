@@ -236,6 +236,7 @@ export const HomeTourney: React.FunctionComponent<MainTourneyProps> = observer(p
                       onPress={fetchData}
                     />
                     : <TourneyList
+                      tabFocused={props.navigation.isFocused()}
                       tourneyList={tab.list.slice()}
                       onRefresh={getTourneyList}
                       isRefreshing={isRefreshing}
