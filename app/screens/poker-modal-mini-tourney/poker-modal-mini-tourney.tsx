@@ -22,6 +22,7 @@ import { TableList } from './components/table-list/table-list'
 import { BlindList } from './components/blind-list/blind-list'
 import { PokerModalMiniTourneyComponentProps, PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
 import { PokerTableMiniTourneyModel, PokerTableStakeDetails } from '../poker-table-main/poker-table-main-state.props'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
 
 const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyComponentProps, ref) => {
   const { data, stakeDetails, onTablePress, onHide, renderContent, loaderContainerRef, loaderRef, setModalOpen } = props
@@ -115,9 +116,10 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
 
   const store = useStores()
   const navigation = useNavigation()
+  const gameState = useGameState(store.PokerTables.activeTable?.roomId)
 
-  const [data, setData] = useState<{ loaded: boolean, gameMiniTourney: PokerTableMiniTourneyModel[], gameTourneyStakeDetails: PokerTableStakeDetails[], roomId: number|null }>
-  ({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null })
+  const [data, setData] = useState<{ loaded: boolean, gameMiniTourney: PokerTableMiniTourneyModel[], roomId: number|null }>
+  ({ loaded: false, gameMiniTourney: [], roomId: null })
 
   const pokerTableModalRef = useRef(null)
   const miniTourneyRef = useRef(null)
@@ -171,11 +173,10 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
 
   const getData = useRef(async (gameState) => {
     const table = store.PokerTables.activeTable
-    const { gameTourneyStakeDetails } = gameState.state
     const { tourneyId, gameType } = table || { }
 
     const gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
-    setData({ loaded: true, gameMiniTourney, gameTourneyStakeDetails, roomId: table.roomId })
+    setData({ loaded: true, gameMiniTourney, roomId: table.roomId })
 
     if (isModalOpen.current) {
       loaderHide()
@@ -184,7 +185,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   }).current
 
   const onHide = () => {
-    setData({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null })
+    setData({ loaded: false, gameMiniTourney: [], roomId: null })
     loaderHide()
   }
 
@@ -209,7 +210,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
     <PokerModalMiniTourneyComponent
       ref={miniTourneyRef}
       data={data.gameMiniTourney}
-      stakeDetails={data.gameTourneyStakeDetails}
+      stakeDetails={gameState.state.gameTourneyStakeDetails}
       onTablePress={onTablePress}
       renderContent={data.loaded}
       onHide={onHide}

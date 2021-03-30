@@ -127,21 +127,29 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
       preFlopList.current.forEach((item, index) => {
         const isLastItemIndex = (preFlopList.current.length - 1 === index)
+        const lastItemIndex = preFlopList.current.length - 1
         if (item.isSelected) {
           preFlopSliderRef.current.setValue(item.value)
         }
-        let value = `${item.value}X`
-        if (isPLO.current && isLastItemIndex) {
-          value = 'Pot'
-        }
-        preFlopInputRef[index].setNativeProps({ text: value })
+
         if (item.isSelected)
           preFlop[index].setNativeProps({
             style: { borderColor: colors.palette.blue },
+            pointerEvents: 'auto'
           })
         else preFlop[index].setNativeProps({
           style: { borderColor: colors.palette.grey },
+          pointerEvents: 'auto'
         })
+
+        let value = `${item.value}X`
+        if (isPLO.current && isLastItemIndex) {
+          value = 'Pot'
+          preFlop[lastItemIndex].setNativeProps({
+            pointerEvents: 'none'
+          })
+        }
+        preFlopInputRef[index].setNativeProps({ text: value })
 
         // If the last option was selected and game type is PLO then second last option will be the max one and be selected as well
         if (isPLO.current && item.isSelected && isLastItemIndex) {
@@ -152,20 +160,32 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
       betOptionsList.current.forEach((item, index) => {
         const isLastItemIndex = (betOptionsList.current.length - 1 === index)
+        const lastItemIndex = betOptionsList.current.length - 1
         if (item.isSelected) {
           const betOptionIndex = betOptionsConfig.findIndex(function(items, i) {
             return Number(items.value) === Number(item.value)
           })
           betOptionsSliderRef.current.setValue(betOptionIndex + 1)
         }
-        betOptionsInputRef[index].setNativeProps({ text: `${item.label}` })
+
         if (item.isSelected)
           betOptions[index].setNativeProps({
             style: { borderColor: colors.palette.blue },
+            pointerEvents: 'auto'
           })
         else betOptions[index].setNativeProps({
           style: { borderColor: colors.palette.grey },
+          pointerEvents: 'auto'
         })
+
+        let value = `${item.label}`
+        if (isPLO.current && isLastItemIndex) {
+          value = 'Pot'
+          betOptions[lastItemIndex].setNativeProps({
+            pointerEvents: 'none'
+          })
+        }
+        betOptionsInputRef[index].setNativeProps({ text: `${value}` })
 
         // If the last option was selected and game type is PLO then second last option will be the max one and be selected as well
         if (isPLO.current && item.isSelected && isLastItemIndex) {
