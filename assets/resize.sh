@@ -50,3 +50,21 @@ foreach i ( 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 
   sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}@2x.png -q 80 resize 140 140
   sharp -i ./assets/avatars/avatar-${i}.png -o ./app/components/icon-avatar/assets/avatar-${i}@3x.png -q 80 resize 210 210
 end
+
+
+
+# Generate Splash Screen
+#
+npx sharp -i ./assets/splash-screen.png -o ./app/screens/app-starter/assets/splash-screen.jpg -q 80 resize 510
+npx sharp -i ./assets/splash-screen.png -o ./app/screens/app-starter/assets/splash-screen@2x.jpg -q 80 resize 1020
+npx sharp -i ./assets/splash-screen.png -o ./app/screens/app-starter/assets/splash-screen@3x.jpg -q 80 resize 1530
+
+cp ./app/screens/app-starter/assets/splash-screen.jpg ./ios/NewPokerBase/Images.xcassets/BootSplashLogo.imageset/bootsplash_logo.png
+cp ./app/screens/app-starter/assets/splash-screen@2x.jpg ./ios/NewPokerBase/Images.xcassets/BootSplashLogo.imageset/bootsplash_logo@2x.png
+cp ./app/screens/app-starter/assets/splash-screen@3x.jpg ./ios/NewPokerBase/Images.xcassets/BootSplashLogo.imageset/bootsplash_logo@3x.png
+
+cp ./app/screens/app-starter/assets/splash-screen.jpg  ./android/app/src/main/res/mipmap-mdpi/bootsplash_logo.png
+cp ./app/screens/app-starter/assets/splash-screen@2x.jpg ./android/app/src/main/res/mipmap-hdpi/bootsplash_logo.png
+cp ./app/screens/app-starter/assets/splash-screen@3x.jpg ./android/app/src/main/res/mipmap-xhdpi/bootsplash_logo.png
+cp ./app/screens/app-starter/assets/splash-screen@3x.jpg ./android/app/src/main/res/mipmap-xxhdpi/bootsplash_logo.png
+cp ./app/screens/app-starter/assets/splash-screen@3x.jpg ./android/app/src/main/res/mipmap-xxxhdpi/bootsplash_logo.png
