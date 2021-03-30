@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
 
   TableTabs: {
     position: 'absolute',
-    top: 7 * Device.tableScale + Device.insetTop,
+    top: 7 * Device.tableScale + (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight * Device.tableScale) : Device.insetTop),
     left: 0,
     right: 0,
     flexDirection: 'row',

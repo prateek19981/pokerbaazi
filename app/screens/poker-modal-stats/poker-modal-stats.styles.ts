@@ -1,4 +1,4 @@
-import { Dimensions, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { Dimensions, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     width: Device.screenWidth * 0.8,
-    paddingTop: Device.insetTop / 2,
+    paddingTop: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) / 2,
     paddingBottom: Device.insetBottom / 3,
     alignSelf: 'flex-end',
     borderColor: colors.palette.black13,

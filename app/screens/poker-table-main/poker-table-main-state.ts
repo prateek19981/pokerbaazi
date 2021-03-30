@@ -183,10 +183,10 @@ export function useGameState (roomId?: number) {
       }
     }
 
-    else if (event === 'table-update-tourney-blinds') {
-      gameState[roomId].gameSmallBlind = params.smallBlind
-      gameState[roomId].gameBigBlind = params.bigBlind
-    }
+    // else if (event === 'table-update-tourney-blinds') {
+    //   gameState[roomId].gameSmallBlind = params.gameSmallBlind
+    //   gameState[roomId].gameBigBlind = params.gameBigBlind
+    // }
 
     else if (event === 'table-user-sit-out') {
       if (params.status === 'sitOut') {

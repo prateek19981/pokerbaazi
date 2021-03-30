@@ -309,6 +309,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
+
   gameSplitPots.gamePots = [this.parseFloat(response.classObj.totalAnteAmount)]
   gameSplitPots.timestamp = response.classObj.timestamp
 
@@ -320,6 +321,10 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   // Data events
   this.fireDataEvent('table-spectator-state-update', gameState)
   this.fireDataEvent('table-bet-chips', betChips)
+
+  if (this.isTourney) {
+    this.fireDataEvent('table-update-tourney-blinds', details) // In tournaments blinds keep updating after some regular interval
+  }
 
   // Animation events
   if (this.isTourney && gameSplitPots?.gamePots[0]) {

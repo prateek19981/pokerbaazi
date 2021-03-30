@@ -19,7 +19,7 @@ import {
   TouchableOpacity,
   View,
   Pressable,
-  SafeAreaViewComponent,
+  SafeAreaViewComponent, StatusBar,
 } from 'react-native'
 import * as Haptics from 'expo-haptics'
 import { CustomImage, SwipeModal } from '@components'
@@ -169,7 +169,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     >
       <View
         ref={mainContainerRef}
-        style={[styles.SafeAreaContainer, { paddingTop: Device.insetTop }]}
+        style={[styles.SafeAreaContainer, { paddingTop: Device.isAndroid ? StatusBar.currentHeight : Device.insetTop }]}
       >
         <View style={styles.HeaderContainer}>
           <View style={styles.HeaderTextContainer}>

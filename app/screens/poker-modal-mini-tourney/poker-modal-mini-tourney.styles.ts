@@ -63,7 +63,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   InsetTopView: {
-    // height: Device.insetTop,
     opacity: 0.6,
     backgroundColor: colors.palette.black11,
   } as ViewStyle,

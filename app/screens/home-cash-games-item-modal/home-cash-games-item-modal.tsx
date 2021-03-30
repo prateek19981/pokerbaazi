@@ -239,7 +239,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               getItemLayout={getItemLayout}
               ListEmptyComponent={
                 <View style={styles.EmptyList}>
-                  <Text style={styles.TextCaption}>There are no tables</Text>
+                  <Text style={styles.TextCaption}>
+                    All tables for your selected stakes are occupied, but should be available soon. How about a few hands at other stakes?
+                  </Text>
                 </View>
               }
             />

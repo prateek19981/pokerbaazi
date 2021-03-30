@@ -67,13 +67,6 @@ function getPostBlindInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { gamePostBlind: false, showPostBlindCheckbox: false, timestamp: null }
 
-  // if (this.parseBool(source.autoPostBB) && this.parseBool(source.autoPostBBButtonClicked)) {
-  //   result.gamePostBlind = true
-  //   result.showPostBlindCheckbox = true
-  // } else {
-  //   result.showPostBlindCheckbox = true
-  // }
-
   if (this.parseBool(source.autoPostBB) || this.parseInt(source.autoPostBB) === 0) {
     if (source && source.details) {
 
@@ -393,6 +386,10 @@ function processStartGame(this: TableConnector, response: any) {
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
   this.fireDataEvent('table-start-game', gameState)
+
+  if (this.isTourney) {
+    this.fireDataEvent('table-update-tourney-blinds', details) // In tournaments blinds keep updating after some regular interval
+  }
 
   // Animation events
   this.fireAnimationEvent('table-user-seated', userSeatedState)
