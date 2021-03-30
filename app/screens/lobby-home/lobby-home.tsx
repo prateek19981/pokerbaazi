@@ -12,7 +12,7 @@ import {
   StatusBar,
 } from '../../components'
 import { colors, Icon } from '@theme'
-import { Device, trackCustomEvent } from '@utils'
+import { Device, initBranch, trackCustomEvent } from '@utils'
 
 import { mainCarousel, styles, tinyCarousel } from './lobby-home.styles'
 import { MainCard, TinyCard } from './components'
@@ -66,6 +66,15 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const { showStats, showImage } = getMainCardInfo()
   const jumpToCashier = TabActions.jumpTo('Cashier')
   const [isNotificationAvailable, setIsNotificationAvailable] = useState(isNewNotificationsAvailable)
+  const branchUnsubscribe = useRef(null)
+
+  useEffect(() => {
+    (async () => {
+      console.log('Going to initialise branch from LobbyHome')
+      branchUnsubscribe.current = await initBranch(navigation, true)
+    })()
+    return branchUnsubscribe.current
+  }, [])
 
   useEffect(() => {
     isFocused && getNotificationsStatus('Lobby-home')

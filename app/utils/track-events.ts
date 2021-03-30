@@ -11,7 +11,7 @@ import { Storage } from './storage'
 
 // TODO: Remove console logs from this file
 
-const handleBranchDeeplink = (navigation, params, authDetails) => {
+const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
   if (params.redirection_type) {
     const branchDeepLinkItem = {
       redirectionType: '',
@@ -47,7 +47,7 @@ const handleBranchDeeplink = (navigation, params, authDetails) => {
       params.redirection_type === "GAMELISTING" ||
       params.redirection_type === "SCREEN"
     ) {
-      deeplinkNavigate(navigation, branchDeepLinkItem, authDetails.isLoggedIn).then(() => {})
+      deeplinkNavigate(navigation, branchDeepLinkItem, isLoggedIn).then(() => {})
     } else {
       // Do nothing as this kind of redirection, our app does not support
       console.warn('This kind of redirection, our app currently does not support')
@@ -112,10 +112,10 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
   return { branchUniversalObject, url }
 }
 
-export const initBranch = async (navigation, authDetails) => {
+export const initBranch = async (navigation, isLoggedIn) => {
   // console.log('Branch -->initing branch')
-  // console.log('Branch -->authDetails', authDetails)
-  await branch.subscribe(({ error, params, uri }) => {
+  // console.log('Branch -->isLoggedIn', isLoggedIn)
+  const branchUnsubscribe = await branch.subscribe(({ error, params, uri }) => {
     if (error) {
       console.error('Branch --> Error: ' + error)
       return
@@ -146,8 +146,9 @@ export const initBranch = async (navigation, authDetails) => {
 
     // Now push the view for this URL
     // console.log('clicked_branch_link')
-    handleBranchDeeplink(navigation, params, authDetails)
+    handleBranchDeeplink(navigation, params, isLoggedIn)
   })
+  return branchUnsubscribe
 }
 
 const onFirebaseNotificationOpenedApp = async () => {

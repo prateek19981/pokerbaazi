@@ -8,8 +8,9 @@ import { Button } from 'react-native-elements'
 import { styles } from './guest-register-invite.styles'
 
 import WalletIcon from './assets/wallet-icon.svg'
-import { countryCode, validate } from '@utils'
+import { countryCode, Device, validate } from '@utils'
 import { useRegisterHook } from '../guest-register/guest-register-hook'
+import { SafeAreaView } from 'react-native-safe-area-context'
 
 export interface GuestRegisterInviteProps {
   route?: any
@@ -124,7 +125,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   }
 
   return (
-    <>
+    <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Invite'} />
       {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView
@@ -249,6 +250,6 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </>
+    </SafeAreaView>
   )
 }

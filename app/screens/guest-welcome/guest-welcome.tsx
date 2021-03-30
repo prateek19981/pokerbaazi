@@ -3,14 +3,14 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { useNavigation } from '@react-navigation/native'
 import { styles } from './guest-welcome.styles'
-import { Device, images } from '@utils'
+import { Device, images, initBranch } from '@utils'
 import { StatusBar, ScreenHeader } from '../../components'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
 import { CustomImage, CustomImageBackground } from '@components'
 import FastImage from 'react-native-fast-image'
 import Carousel, { Pagination } from 'react-native-snap-carousel'
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const pokerBaaziLogo = images['image_pokerbaazi_logo']
 const welcomeBackground = images['image_welcome_background']
@@ -40,6 +40,15 @@ const carouselItems = [
 export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = () => {
   const navigation = useNavigation()
   const [activeSlide, setActiveSlide] = useState(0)
+  const branchUnsubscribe = useRef(null)
+
+  useEffect(() => {
+    (async () => {
+      console.log('Going to initialise branch from GuestWelcome')
+      branchUnsubscribe.current = await initBranch(navigation, false)
+    })()
+    return branchUnsubscribe.current
+  }, [])
 
   const renderWelcomeCarousel = useCallback(({ item }) =>
     <View style={styles.CarouselContainer}>

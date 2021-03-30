@@ -17,7 +17,6 @@ import {
   Device,
   initImages,
   initSounds,
-  initBranch,
   initFirebase,
   setRootNavigation,
   useBackButtonHandler,
@@ -75,7 +74,6 @@ const App: React.FunctionComponent = observer(() => {
     initFirebase()
     rootStore.AppConfigStore.fetchAppConfig()
     rootStore.AppBannersStore.fetchAppBanners()
-    initBranch(appNavRef, rootStore.AuthDetails)
 
     return true
 

@@ -63,22 +63,6 @@
     "helperText": "Coming soon",
     "helperText2": ""
   },
-  "sit-and-go": {
-    "titleOne": "Sit",
-    "titleTwo": " & Go",
-    "imageSrc": "Sit-Go",
-    "imageType": "image",
-    "contentTextColor": "#E6FFFC",
-    "backgroundColor": "#4B88E2",
-    "buttonText": "VIEW ALL",
-    "buttonBackgroundColor": "#4B78E6",
-    "buttonBorderColor": "#E6FFFC",
-    "buttonTextColor": "#E6FFFC",
-    "showEyeButton": false,
-    "tooolTipText": "Poker games that run constantly in a tournament format with limited players. All players on a table start with an equal chip stack and compete to eliminate other players, only on their table, by winning their chips.",
-    "helperText": "Coming soon",
-    "helperText2": ""
-  },
   "private-tables": {
     "titleOne": "Private",
     "titleTwo": " Tables",

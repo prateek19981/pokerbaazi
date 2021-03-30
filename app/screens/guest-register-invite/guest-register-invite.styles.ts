@@ -3,6 +3,11 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
 
+  Container: {
+    flex: 1,
+    backgroundColor: colors.palette.greyFA,
+  } as ViewStyle,
+
   ContactTextContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
