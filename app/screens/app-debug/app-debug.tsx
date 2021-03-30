@@ -100,9 +100,8 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer((props)
   const startLinks = [{
     enabled: true,
     icon: modeProd,
-    title: 'Main Application',
-    description: 'Use https://prodmain.pokerbaazi.com',
-    // description: '',
+    title: `Main Application ${Device.isProd ? 'PROD' : 'TEST'}`,
+    description: `Use ${Device.isProd ? 'https://prodmain.pokerbaazi.com' : 'https://qamain.alphabetabox.com'}`,
     onPress: useCallback(async () => await setEnvAndProceed('prod'), []),
   }, {
     enabled: true,
