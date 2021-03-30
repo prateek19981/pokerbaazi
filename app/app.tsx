@@ -185,7 +185,7 @@ const App: React.FunctionComponent = observer(() => {
 
           } catch (err) {
             console.log('[appCheckSession]', err)
-            starterRef.current.disconnected()
+            starterRef.current.disconnect()
           }
         }
 
@@ -200,7 +200,7 @@ const App: React.FunctionComponent = observer(() => {
           await appResetSession()
         }
 
-        await starterRef.current.fadeLogo()
+        await starterRef.current.hide()
       }
 
     })()

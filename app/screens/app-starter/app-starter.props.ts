@@ -2,9 +2,9 @@ import { Ref } from 'react'
 
 export interface IntroScreenRef {
   updateInitStatus: (statusLabel: string) => void
-  checkForUpdate: () => boolean
-  fadeLogo: () => void
-  disconnected: () => void
+  checkForUpdate: () => Promise<boolean>
+  hide: () => void
+  disconnect: () => void
 }
 
 export default interface IntroScreenProps {
