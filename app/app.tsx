@@ -202,7 +202,7 @@ const App: React.FunctionComponent = observer(() => {
           await appResetSession()
         }
 
-        await starterRef.current.fadeLogo()
+        await starterRef.current.hide()
       }
 
     })()

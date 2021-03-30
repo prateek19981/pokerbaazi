@@ -3,7 +3,7 @@ import { Ref } from 'react'
 export interface IntroScreenRef {
   updateInitStatus: (statusLabel: string) => void
   checkForUpdate: () => Promise<boolean>
-  fadeLogo: () => void
+  hide: () => void
   disconnect: () => void
 }
 

@@ -144,7 +144,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
   }, [timeline])
 
-  const fadeLogo = useCallback(async () => {
+  const hide = useCallback(async () => {
     Animated.timing(visible, {
       toValue: 0,
       duration: timing.quick,
@@ -195,7 +195,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   const onLaterPress = useCallback(async () => {
     setShowUpdateModal(false)
     await update.skip()
-    fadeLogo()
+    hide()
   }, [])
 
   const checkForUpdate = useCallback(async () => {
@@ -241,7 +241,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
   }, [loaded])
 
-  useImperativeHandle(ref, () => ({ updateInitStatus, disconnect, checkForUpdate, fadeLogo }))
+  useImperativeHandle(ref, () => ({ updateInitStatus, disconnect, checkForUpdate, hide }))
 
   const renderChangeLogItem = useRef(({ item, index = 0 }) => {
     return (
