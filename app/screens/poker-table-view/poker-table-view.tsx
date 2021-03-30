@@ -24,12 +24,14 @@ const tableDesks = {
   modern: images['image_desk_2'],
   futuristic: images['image_desk_3'],
   retro: images['image_desk_4'],
+  final: images['image_desk_final_table']
 }
 const tableBackgrounds = {
   classic: images['image_background_1'],
   modern: images['image_background_2'],
   futuristic: images['image_background_3'],
   retro: images['image_background_4'],
+  final: images['image_background_final_table']
 }
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
@@ -305,7 +307,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-    if (currentTheme) {
+    const finalTable = store.PokerTables.activeTable?.finalTable
+    if (finalTable) {
+      deskRef.current.setNativeProps({ source: tableDesks['final'] })
+      backgroundRef.current.setNativeProps({ source: tableBackgrounds['final'] })
+    } else if (currentTheme) {
       const { backgroundType, frontCardType, backCardType } = currentTheme
 
       // Updating Desk image
@@ -318,7 +324,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)
       blocks.dealCards.current && blocks.dealCards.current.updateCards(frontCardType, backCardType)
     }
-  }, [store.PokerTables.pokerTableSettings.currentTheme])
+  }, [store.PokerTables.pokerTableSettings.currentTheme, store.PokerTables.activeTable?.finalTable])
 
   useEffect(() => {
     if (!store.PokerTables.isShowHandStrengthSelected) {

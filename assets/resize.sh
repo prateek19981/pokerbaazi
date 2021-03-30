@@ -33,6 +33,16 @@ foreach i ( 1 2 3 4 )
   sharp -i ./assets/tables/table-desk-${i}.png -o ./app/screens/poker-table-view/assets/desks/desk-${i}@3x.png resize 1284
 end
 
+# Final table background
+sharp -i ./assets/tables/table-background-final-table.png -o ./app/screens/poker-table-view/assets/backgrounds/background-final-table.jpg -q 80 resize 510
+sharp -i ./assets/tables/table-background-final-table.png -o ./app/screens/poker-table-view/assets/backgrounds/background-final-table@2x.jpg -q 80 resize 1020
+sharp -i ./assets/tables/table-background-final-table.png -o ./app/screens/poker-table-view/assets/backgrounds/background-final-table@3x.jpg -q 80 resize 1530
+
+# Final table desk
+sharp -i ./assets/tables/table-desk-final-table.png -o ./app/screens/poker-table-view/assets/desks/desk-final-table.png resize 428
+sharp -i ./assets/tables/table-desk-final-table.png -o ./app/screens/poker-table-view/assets/desks/desk-final-table@2x.png resize 856
+sharp -i ./assets/tables/table-desk-final-table.png -o ./app/screens/poker-table-view/assets/desks/desk-final-table@3x.png resize 1284
+
 foreach i ( 1 2 3 4 )
   sharp -i ./assets/tables/table-preview-${i}.png -o ./app/screens/poker-modal-theme/assets/table-preview-${i}.png -q 80 resize 180 300
   sharp -i ./assets/tables/table-preview-${i}.png -o ./app/screens/poker-modal-theme/assets/table-preview-${i}@2x.png -q 80 resize 360 600

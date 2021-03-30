@@ -598,6 +598,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       table.setUserSeated(params.userSeated)
     }
 
+    else if (event === 'table-final-table') {
+      table.setFinalTable(params.isFinalTable)
+    }
+
   }, [table.isReady, table?.roomId])
 
   const stopEvents = useRef(() => {
