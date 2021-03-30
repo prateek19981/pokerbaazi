@@ -70,8 +70,6 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
   }), [config])
 
-  const player = useRef(null)
-
   // FIXME: Only use ONE animated variable to control all animations:
   //  - Splash screen logo fade out
   //  - App update animation
@@ -80,21 +78,15 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   // const appUpdateMovieValue = useRef(new Animated.Value(0)).current
 
   const [loaded, setLoaded] = useState(false)
-  const [checkingUpdates, setCheckingUpdates] = useState(false)
-  const [installinUpdate, setInstallinUpdates] = useState(false)
   const [showUpdateModal, setShowUpdateModal] = useState(true)
   const [remove, setRemove] = useState(false)
   const [info, setUpdateInfo] = useState<any>(null)
-
   const [progress, setProgress] = useState<{progress: number, receivedBytes: number, totalBytes: number}>({ progress: 0, receivedBytes: 0, totalBytes: 0 })
-
   const hasUpdates = !!info
   const isForce = hasUpdates && update.force
-
-  const initStatusLabel = useRef()
-
   const visible = useRef(new Animated.Value(1)).current
   const timeline = useRef(new Animated.Value(0)).current
+  const initStatusLabel = useRef(null)
   const statusShown = useRef(false)
 
   const animation = useMemo(() => {
@@ -203,18 +195,15 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
     if (!Device.isDebug) {
       try {
-        setCheckingUpdates(true)
         updateInfo = await update.checkForUpdate()
       } catch (err) {
         console.error('Error updating the app:', err)
       }
-      setCheckingUpdates(false)
     }
 
     if (updateInfo) {
       timeline.setValue(1)
       setShowUpdateModal(true)
-      setInstallinUpdates(false)
       setUpdateInfo(updateInfo)
       return true
     } else {
@@ -226,12 +215,10 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   const keyExtractor = useRef((_, i) => `changelog-${i}`).current
 
   const updateInitStatus = useCallback((statusLabel: string) => {
-
-    // @ts-ignore
-    initStatusLabel.current.setNativeProps({ text: statusLabel })
-
-    fadeInStatus()
-
+    if (initStatusLabel.current) {
+      initStatusLabel.current.setNativeProps({ text: statusLabel })
+      fadeInStatus()
+    }
   }, [])
 
   useEffect(() => {
@@ -243,7 +230,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   useImperativeHandle(ref, () => ({ updateInitStatus, disconnect, checkForUpdate, hide }))
 
-  const renderChangeLogItem = useRef(({ item, index = 0 }) => {
+  const renderChangeLogItem = useCallback(({ item, index = 0 }) => {
     return (
       <>
         <Text style={styles.TextVersion}>Version {item.version}</Text>
@@ -256,7 +243,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           ))
         }
       </>)
-  }).current
+  }, [])
 
   const renderEmptyChangeLogItem = useMemo(() => {
     if (info) {
