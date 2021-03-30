@@ -187,7 +187,7 @@ const App: React.FunctionComponent = observer(() => {
 
           } catch (err) {
             console.log('[appCheckSession]', err)
-            starterRef.current.disconnected()
+            starterRef.current.disconnect()
           }
         }
 

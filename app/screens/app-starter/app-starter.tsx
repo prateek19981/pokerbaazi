@@ -11,7 +11,6 @@ import React, {
   Ref,
 } from 'react'
 import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar, TextInput } from 'react-native'
-import { colors, timing } from '@theme'
 import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-starter.styles'
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
@@ -22,17 +21,40 @@ import { config } from '@config'
 import { FlatList } from 'react-native-gesture-handler'
 import { convertFileSize } from '../../services/updater/utils'
 import FastImage from 'react-native-fast-image'
-import { BlockTimingProps, BlockTimingRef } from '../poker-table-view/blocks/block-timing/block-timing.props'
 import RNBootSplash from 'react-native-bootsplash'
 import CodePush from 'react-native-code-push'
 
 const splash = images['image_splash']
-// const tourneyDetails = images['image_tourney_details']
+const updateAvailable = images['image_update_available']
+
+/**
+ * The duration (ms) for quick animations.
+ */
+export const timing = {
+  quick: 150,
+  double: 300
+}
+
+const STEPS = {
+  START: 0,
+
+  STATUS_START: 0,
+  STATUS_VISIBLE: 1,
+  STATUS_END: 2,
+
+  FAILED_START: 2,
+  FAILED_VISIBLE: 3,
+  FAILED_END: 4,
+
+  PROGRESS_START: 4,
+  PROGRESS_VISIBLE: 5,
+  PROGRESS_END: 6,
+
+  END: 6
+}
 
 // IMPORTANT: This screen is not a part of the navigation.
 // See app.tsx to understand how it's used.
-
-const AnimatedCustomImage = Animated.createAnimatedComponent(FastImage)
 
 export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((props: IntroScreenProps, ref: Ref<IntroScreenRef>) => {
 
@@ -40,7 +62,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     version: config.VERSION_ROW,
     url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE : (Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD : config.UPDATE_VERSION_URL_STAGING_TEST),
     history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : (Device.isProd ? config.UPDATE_HISTORY_URL_STAGING_PROD : config.UPDATE_HISTORY_URL_STAGING_TEST),
-    provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : (Device.isProd ? config.UPDATE_APK_PROVIDER_STAGING_PROD: config.UPDATE_APK_PROVIDER_STAGING_TEST),
+    provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : (Device.isProd ? config.UPDATE_APK_PROVIDER_STAGING_PROD : config.UPDATE_APK_PROVIDER_STAGING_TEST),
     enabled: {
       apk: Device.isAndroid && !Device.isDebug,
       ipa: Device.isIOS && !Device.isDebug,
@@ -63,105 +85,89 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   const [showUpdateModal, setShowUpdateModal] = useState(true)
   const [remove, setRemove] = useState(false)
   const [info, setUpdateInfo] = useState<any>(null)
-  const [hasDisconnected, setDisconnected] = useState(false)
-
-  const [failedUpdates, setFailedUpdates] = useState<boolean>(false)
 
   const [progress, setProgress] = useState<{progress: number, receivedBytes: number, totalBytes: number}>({ progress: 0, receivedBytes: 0, totalBytes: 0 })
-  const [downloadSize, setDownloadSize] = useState<number>(0)
 
   const hasUpdates = !!info
-  const isDownload = hasUpdates && (progress.progress <= 1 && info.type !== 'app-store')
   const isForce = hasUpdates && update.force
 
   const initStatusLabel = useRef()
 
-  const timeline = useRef(new Animated.Value(1)).current
-  const statusValue = useRef(new Animated.Value(0)).current
+  const visible = useRef(new Animated.Value(1)).current
+  const timeline = useRef(new Animated.Value(0)).current
   const statusShown = useRef(false)
 
   const animation = useMemo(() => {
-
-    const isUpdateMovie = timeline.interpolate({
-      inputRange: [0, 1],
-      outputRange: [0, 1],
-      extrapolate: 'clamp',
-    })
-
     return {
-      Status: {
-        opacity: statusValue,
-      },
-      Container: {
-        opacity: isUpdateMovie,
+      Splash: {
+        opacity: visible.interpolate({
+          inputRange: [0, 1],
+          outputRange: [0, 1],
+          extrapolate: 'clamp',
+        }),
       },
 
-      FooterImage: {
-        opacity: isUpdateMovie,
+      Status: {
+        opacity: timeline.interpolate({
+          inputRange: [STEPS.STATUS_START, STEPS.STATUS_VISIBLE, STEPS.STATUS_END],
+          outputRange: [0, 1, 0],
+          extrapolate: 'clamp',
+        })
+      },
+
+      Failed: {
+        opacity: timeline.interpolate({
+          inputRange: [STEPS.FAILED_START, STEPS.FAILED_VISIBLE, STEPS.FAILED_END],
+          outputRange: [0, 1, 0],
+          extrapolate: 'clamp',
+        })
       },
 
       Progress: {
-        opacity: Animated.multiply(
-          isUpdateMovie,
-          timeline.interpolate({
-            inputRange: [3, 4, 5],
-            outputRange: [0, 1, 0],
-            extrapolate: 'clamp',
-          })
-        ),
+        opacity: timeline.interpolate({
+          inputRange: [STEPS.PROGRESS_START, STEPS.PROGRESS_VISIBLE, STEPS.PROGRESS_END],
+          outputRange: [0, 1, 0],
+          extrapolate: 'clamp',
+        })
       },
-
-      LogoText: {
-        opacity: Animated.multiply(
-          isUpdateMovie,
-          timeline.interpolate({
-            inputRange: [2, 2.5],
-            outputRange: [0, 1],
-            extrapolate: 'clamp',
-          }),
-        )
-      },
-
-      LogoImage: {
-        opacity: isUpdateMovie,
-        transform: [{
-          translateY: timeline.interpolate({
-            inputRange: [1, 2],
-            outputRange: [0, -LOGO_TRANSLATE_Y],
-            extrapolate: 'clamp',
-          })
-        }]
-      }
     }
   }, [])
 
   const fadeInStatus = useCallback(async () => {
     if (!statusShown.current) {
       statusShown.current = true
-      Animated.timing(statusValue, {
-        toValue: 1,
-        duration: 150,
+      Animated.timing(timeline, {
+        toValue: STEPS.STATUS_VISIBLE,
+        duration: timing.quick,
         useNativeDriver: true,
       }).start()
     }
-  }, [statusValue])
+  }, [timeline])
 
   const fadeLogo = useCallback(async () => {
-    Animated.timing(timeline, {
+    Animated.timing(visible, {
       toValue: 0,
-      duration: 150,
+      duration: timing.quick,
       useNativeDriver: true,
     }).start(() => {
       isFunction(props.onFinished) && props.onFinished()
       setRemove(true)
     })
+  }, [visible])
+
+  const disconnect = useCallback(async () => {
+    Animated.timing(timeline, {
+      toValue: STEPS.FAILED_VISIBLE,
+      duration: timing.quick,
+      useNativeDriver: true,
+    }).start()
   }, [timeline])
 
   const onUpdatePress = useCallback(async () => {
     setShowUpdateModal(false)
     Animated.timing(timeline, {
-      toValue: 4,
-      duration: timing.quick,
+      toValue: STEPS.PROGRESS_VISIBLE,
+      duration: timing.double,
       useNativeDriver: true,
     }).start(async () => {
       try {
@@ -173,15 +179,15 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
         await update.install()
         Animated.timing(timeline, {
-          toValue: 5,
-          duration: timing.quick,
+          toValue: STEPS.PROGRESS_END,
+          duration: timing.double,
           useNativeDriver: true,
         }).start(() => {
           setProgress({ progress: 0, receivedBytes: 0, totalBytes: 0 })
           setShowUpdateModal(true)
         })
       } catch {
-        setFailedUpdates(true)
+        disconnect()
       }
     })
   }, [timeline])
@@ -192,18 +198,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     fadeLogo()
   }, [])
 
-  const startUpdateMovie = useCallback(async () => {
-    Animated.timing(timeline, {
-      toValue: 3,
-      duration: timing.quick,
-      useNativeDriver: true,
-    }).start()
-  }, [timeline])
-
   const checkForUpdate = useCallback(async () => {
-    setDisconnected(false)
-    setFailedUpdates(false)
-
     let updateInfo = null
 
     if (!Device.isDebug) {
@@ -221,16 +216,14 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       setShowUpdateModal(true)
       setInstallinUpdates(false)
       setUpdateInfo(updateInfo)
-      startUpdateMovie()
       return true
     } else {
-      // fadeLogo()
       return false
     }
 
-  }, [startUpdateMovie, loaded])
+  }, [loaded])
 
-  const disconnected = useCallback(async () => setDisconnected(true), [])
+  const keyExtractor = useRef((_, i) => `changelog-${i}`).current
 
   const updateInitStatus = useCallback((statusLabel: string) => {
 
@@ -241,37 +234,19 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   }, [])
 
-  const splashImage = useMemo(() => {
-    return !hasUpdates && (
-      <Animated.View style={[styles.SplashContainer, animation.LogoImage]}>
-        <FastImage
-          style={styles.SplashImage as unknown}
-          source={splash}
-          onLoad={() => setLoaded(true)}
-          resizeMode={'contain'}
-        />
-        <Animated.View style={[styles.StatusContainer, animation.Status]}>
-          <ActivityIndicator
-            style={styles.StatusIndicator}
-            size="small"
-            color="#ffffff"
-          />
-          <TextInput
-            style={styles.StatusLabel}
-            ref={initStatusLabel}
-            value={''}
-            editable={false}
-          />
-        </Animated.View>
+  useEffect(() => {
+    if (loaded) {
+      RNBootSplash.hide().then(() => {})
+      isFunction(props.onRendered) && props.onRendered()
+    }
+  }, [loaded])
 
-      </Animated.View>
-    )
-  }, [hasUpdates])
+  useImperativeHandle(ref, () => ({ updateInitStatus, disconnect, checkForUpdate, fadeLogo }))
 
   const renderChangeLogItem = useRef(({ item, index = 0 }) => {
     return (
       <>
-        <Text style={styles.TextVersion}>{item.version}</Text>
+        <Text style={styles.TextVersion}>Version {item.version}</Text>
         {
           item?.changes?.map((change, i) => (
             <View key={`change-${index}-${i}`} style={styles.ChangeLogItem}>
@@ -294,26 +269,68 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     return null
   }, [info])
 
-  const keyExtractor = useRef((_, i) => `changelog-${i}`).current
+  const renderListHeaderComponent = useCallback(() => (
+    <View style={styles.Center}>
+      <FastImage
+        style={styles.ImageAvailable as unknown}
+        source={updateAvailable}
+        resizeMode={'contain'}
+      />
+    </View>
+  ), [])
+
+  const headers = useMemo(() => {
+    return (<>
+      <StatusBar hidden />
+      <Animated.View style={[styles.SplashContainer, animation.Splash]}>
+        <FastImage
+          style={styles.SplashImage as unknown}
+          source={splash}
+          onLoad={() => setLoaded(true)}
+          resizeMode={'contain'}
+        />
+      </Animated.View>
+      <Animated.View style={[styles.StatusContainer, animation.Status]}>
+        <ActivityIndicator
+          style={styles.StatusIndicator}
+          size="small"
+          color="#ffffff"
+        />
+        <TextInput
+          style={styles.StatusLabel}
+          ref={initStatusLabel}
+          value={''}
+          editable={false}
+        />
+      </Animated.View>
+      <Animated.View style={[styles.FailedDialogContainer, animation.Failed]}>
+        <TouchableOpacity activeOpacity={0.5} onPress={() => CodePush.restartApp()}>
+          <Text style={styles.FailedDialogButtonText}> Retry </Text>
+        </TouchableOpacity>
+        <Text style={styles.FailedTitle}>Your Internet is disconnected.</Text>
+      </Animated.View>
+    </>)
+  }, [])
 
   const updateModal = useMemo(() => {
     return (
       <SwipeModal
         isVisible={hasUpdates && showUpdateModal}
-        inOutAnimation={'fade'}
+        inOutAnimation={'slide'}
         enableSwipe={false}
         showHeader={false}
-        contentContainerStyle={{ flex: 1 }}
-        animatedContainerStyle={{ flex: 0.5 }}>
+        containerStyle={styles.SwipeContentStyle}
+        animatedContainerStyle={styles.AnimatedContainerStyle}
+      >
         <View style={styles.UpdateDialogContainer}>
           <Text style={styles.UpdateDialogTitle}>New Update</Text>
           <View style={styles.ChangelogContainer}>
-            <Text style={styles.ChangelogTitle}>Changelog</Text>
             <FlatList
               keyExtractor={keyExtractor}
-              data={info?.promo || []}
+              data={ info?.promo || []}
               renderItem={renderChangeLogItem}
-              ListEmptyComponent={renderEmptyChangeLogItem} />
+              ListEmptyComponent={renderEmptyChangeLogItem}
+              ListHeaderComponent={renderListHeaderComponent}/>
           </View>
           <View style={styles.UpdateDialogButtonContainer}>
             {
@@ -331,94 +348,18 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     )
   }, [hasUpdates, isForce, showUpdateModal])
 
-  const failedModal = useMemo(() => {
-    return (
-      <SwipeModal
-        isVisible={failedUpdates}
-        inOutAnimation={'fade'}
-        enableSwipe={false}
-        showHeader={false}
-        contentContainerStyle={{ flex: 1 }}
-        animatedContainerStyle={{ flex: 0.5 }}>
-        <View style={[styles.UpdateDialogContainer, styles.UpdateDialogWarningContainer]}>
-          <Text style={[styles.UpdateDialogTitle, styles.UpdateDialogWarningTitle]}>Error</Text>
-          <View style={styles.ChangelogContainer}>
-            <Text style={styles.ChangelogTitle}>Unknown error. Please check your connection.</Text>
-          </View>
-          <View style={styles.UpdateDialogButtonContainer}>
-            <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={checkForUpdate}>
-              <Text style={styles.TextLater}>Retry</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </SwipeModal>
-    )
-  }, [failedUpdates])
-
-  const disconnectedModal = useMemo(() => {
-    return (
-      <SwipeModal
-        isVisible={hasDisconnected}
-        inOutAnimation={'fade'}
-        enableSwipe={false}
-        showHeader={false}
-        contentContainerStyle={{ flex: 1 }}
-        animatedContainerStyle={{ flex: 0.5 }}>
-        <View style={[styles.UpdateDialogContainer, styles.UpdateDialogWarningContainer]}>
-          <Text style={[styles.UpdateDialogTitle, styles.UpdateDialogWarningTitle]}>Error</Text>
-          <View style={styles.ChangelogContainer}>
-            <Text style={styles.ChangelogTitle}>Your Internet is disconnected.</Text>
-          </View>
-          <View style={styles.UpdateDialogButtonContainer}>
-            <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={() => CodePush.restartApp()}>
-              <Text style={styles.TextLater}>Retry</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </SwipeModal>
-    )
-  }, [hasDisconnected])
-
-  useEffect(() => {
-    if (loaded) {
-      RNBootSplash.hide().then(() => {})
-      isFunction(props.onRendered) && props.onRendered()
-      // checkForUpdate().then(() => {})
-    }
-  }, [startUpdateMovie, loaded])
-
-  useImperativeHandle(ref, () => ({ updateInitStatus, disconnected, checkForUpdate, fadeLogo }))
-
   return remove ? null : (
     <>
-      <StatusBar hidden />
-      <Animated.View style={[styles.Container, animation.Container]} />
-      <Animated.View style={[styles.LogoTextContainer, animation.LogoText]}>
-        <Text style={styles.LogoText}>PokerBaazi.com</Text>
-        <Text style={styles.LogoTextSuper}>TM</Text>
-      </Animated.View>
-      {splashImage}
-      {failedModal}
-      {disconnectedModal}
+      {headers}
       {updateModal}
-      {
-        // installingUpdate ? (
-        //   <View style={styles.UpdateStatusContainer}>
-        //     <Text style={styles.UpdateStatus}>{'Applying update'}</Text>
-        //     <ActivityIndicator animating={true} size={'large'} color={'grey'} />
-        //   </View>
-        // ) :
-        hasUpdates ? (
-          <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
-            <Text style={styles.UpdateStatus}>Downloading new update</Text>
-            <ProgressBar progress={progress.progress} width={Device.windowWidth * 0.6} />
-            <View style={styles.DownloadProgressContainer}>
-              <Text style={[styles.DownloadProgress, styles.DownloadProgressReceived]}>{convertFileSize(progress.receivedBytes)}</Text>
-              <Text style={styles.DownloadProgress}> / {convertFileSize(progress.totalBytes)} ({progress.progress}%)</Text>
-            </View>
-          </Animated.View>
-        ) : null
-      }
+      <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
+        <View style={styles.DownloadProgressContainer}>
+          <Text style={styles.UpdateStatus}>Downloading</Text>
+          <Text style={styles.UpdateStatusProgress}> ({progress.progress}%)</Text>
+        </View>
+        <ProgressBar progress={progress.progress} width={Device.windowWidth * 0.6} style={styles.ContainerProgress} progressStyle={styles.Progress}/>
+        <Text style={styles.DownloadProgress}> {convertFileSize(progress.totalBytes)}</Text>
+      </Animated.View>
     </>
   )
 }))

@@ -21,6 +21,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  Center: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  ImageAvailable: {
+    width: 230,
+    height: 230,
+  },
+
   SplashContainer: {
     ...StyleSheet.absoluteFillObject,
     alignSelf: 'center',
@@ -30,9 +39,17 @@ export const styles = StyleSheet.create({
 
   StatusContainer: {
     ...StyleSheet.absoluteFillObject,
-    alignSelf: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
+    marginBottom: 36,
+  },
 
+  StatusLabel: {
+    color: colors.palette.white,
+    fontSize: 16,
+    textAlign: 'center',
+  },
+
+  StatusIndicator: {
   },
 
   SplashImage: {
@@ -42,23 +59,6 @@ export const styles = StyleSheet.create({
     width: deviceWidth,
     height: deviceWidth * 812 / 375,
   } as ImageStyle,
-
-  StatusLabel: {
-    color: colors.palette.white,
-    fontSize: 16,
-    textAlign: 'center',
-    position: 'absolute',
-    top: 275,
-    left: 0,
-    right: 0,
-  },
-
-  StatusIndicator: {
-    position: 'absolute',
-    top: 250,
-    left: 0,
-    right: 0,
-  },
 
   LogoTextContainer: {
     height: 36,
@@ -100,7 +100,7 @@ export const styles = StyleSheet.create({
 
   ProgressBarContainer: {
     position: 'absolute',
-    bottom: 50,
+    bottom: 10,
     width: Device.windowWidth,
     alignItems: 'center',
     justifyContent: 'center',
@@ -132,24 +132,67 @@ export const styles = StyleSheet.create({
   UpdateDialogWarningContainer: {
     height: '60%'
   },
+
+  SwipeContentStyle: {
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
+  AnimatedContainerStyle: {
+    flex: 0.7,
+  },
   UpdateDialogContainer: {
-    borderRadius: 6,
-    width: '80%',
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: 0,
+    borderTopLeftRadius: 36,
+    borderTopRightRadius: 36,
+    width: '100%',
     alignSelf: 'center',
     overflow: 'hidden',
+    justifyContent: 'flex-end',
     backgroundColor: colors.palette.white,
-    height: '100%'
+    height: '100%',
+    paddingBottom: 40,
+    paddingLeft: 40,
+    paddingRight: 40,
+    paddingTop: 0,
   },
-  UpdateDialogWarningTitle: {
-    backgroundColor: colors.palette.red45,
+
+  FailedTitle: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    paddingVertical: 12,
+    color: colors.palette.white,
   },
+
   UpdateDialogTitle: {
     fontFamily: fonts.regular,
-    backgroundColor: colors.palette.blue67,
-    fontSize: 14,
-    paddingVertical: 14,
-    color: colors.palette.white,
+    backgroundColor: colors.palette.white,
+    fontSize: 16,
+    paddingVertical: 16,
+    color: colors.palette.black,
     textAlign: 'center',
+  },
+
+  FailedDialogContainer: {
+    position: 'absolute',
+    bottom: 10,
+    width: '100%',
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+    justifyContent: "center",
+    alignItems: "center"
+  },
+
+  FailedDialogButtonText: {
+    borderRadius: 5,
+    color: colors.palette.white,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    textAlign: 'center',
+    backgroundColor: colors.palette.transparent,
+    marginRight: 10,
+    borderWidth: 1,
+    borderColor: colors.palette.white,
   },
 
   ChangelogContainer: {
@@ -174,13 +217,16 @@ export const styles = StyleSheet.create({
   },
 
   TextLater: {
+    borderRadius: 5,
     color: colors.palette.black,
     paddingVertical: 12,
     textAlign: 'center',
     backgroundColor: colors.palette.greyF2,
+    marginRight: 10,
   },
 
   TextUpdate: {
+    borderRadius: 5,
     color: colors.palette.white,
     paddingVertical: 12,
     textAlign: 'center',
@@ -189,8 +235,8 @@ export const styles = StyleSheet.create({
 
   TextVersion: {
     fontFamily: fonts.regular,
-    fontSize: 12,
-    paddingVertical: 12,
+    fontSize: 14,
+    paddingVertical: 14,
     color: colors.palette.black40,
   },
 
@@ -220,15 +266,22 @@ export const styles = StyleSheet.create({
   UpdateStatus: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.grey70,
+    color: colors.palette.white,
     textAlign: 'center',
-    marginBottom: 20
+  },
+
+  UpdateStatusProgress: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.palette.white,
+    textAlign: 'center',
+    width: 50,
   },
 
   DownloadProgress: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.grey70,
+    color: colors.palette.white,
     textAlign: 'center',
     marginTop: 10
   },
@@ -236,9 +289,21 @@ export const styles = StyleSheet.create({
   DownloadProgressContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
+    marginBottom: 10,
   },
+
   DownloadProgressReceived: {
     width: 60,
     textAlign: 'right'
+  },
+  ContainerProgress: {
+    borderRadius: 7,
+    borderWidth: 1,
+    borderColor: colors.palette.white,
+    backgroundColor: colors.palette.transparent,
+  },
+  Progress: {
+    borderRadius: 7,
+    backgroundColor: colors.palette.white,
   }
 })
