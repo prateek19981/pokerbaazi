@@ -1,5 +1,5 @@
 import React, { memo } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { Header } from 'react-native-elements'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
@@ -76,7 +76,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   return (
     <Header
       barStyle={'light-content'}
-      containerStyle={[styles.Container, Device.isAndroid && { paddingTop: Device.insetTop, height: 50 + Device.insetTop }, containerStyle]}
+      containerStyle={[styles.Container, Device.isAndroid && { paddingTop: StatusBar.currentHeight, height: 50 + StatusBar.currentHeight }, containerStyle]}
       leftComponent={ leftComponent || (showUserAvatar && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent()) }
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent()}

@@ -1,12 +1,4 @@
-import React, {
-  Fragment,
-  useState,
-  useEffect,
-  useRef,
-  memo,
-  forwardRef,
-  useImperativeHandle,
-} from 'react'
+import React, { Fragment, useState, useEffect, useRef, memo, forwardRef, useImperativeHandle } from 'react'
 import {
   TouchableOpacity,
   Modal,
@@ -62,7 +54,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
         renderedElement.current.measure(
           (frameOffsetX, frameOffsetY, elewidth = 0, eleheight = 0, pageOffsetX = 0, pageOffsetY = 0) => {
             setXOffset(pageOffsetX)
-            setYOffset(Device.isIOS || skipAndroidStatusBar ? pageOffsetY : pageOffsetY - StatusBar.currentHeight)
+            setYOffset(Device.isIOS ? pageOffsetY : pageOffsetY - Device.insetTop)
             setElementWidth(elewidth)
             setElementHeight(eleheight)
             // To prevent flickering of tooltip
