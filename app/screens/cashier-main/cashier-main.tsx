@@ -123,8 +123,8 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     showDialog(
       ScreenID,
       DialogStateEnum.NONE,
-      'accountApi.CommissionInfoHeader',
-      'accountApi.CommissionInfoMessage'
+      'accountApi.commissionInfoHeader',
+      'accountApi.commissionInfoMessage'
     )
   }
 

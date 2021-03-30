@@ -204,7 +204,7 @@ const LeaderBoardHeader = types
         self.isLoading = false
       } catch (e) {
         self.isLoading = false
-        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.LeaderboardFailedToLoad' })
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.ERROR, error: 'accountApi.leaderboardFailedToLoad' })
       }
     })
 

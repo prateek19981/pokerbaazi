@@ -179,9 +179,9 @@
     "noLeaderboardFound": "No Leaderboard Created",
     "noDepositYet": "One time successful deposit is required before withdrawal",
     "pendingRequestToIncreaseDepositLimit": "Either you are in cooldown period or Your request is alreday pending.",
-    "CommissionInfoHeader": "Commission Balance",
-    "CommissionInfoMessage": "Commission Balance is the the balance earned by inviting your freinds",
-    "LeaderboardFailedToLoad": "Unable to fetch leaderboards"
+    "commissionInfoHeader": "Commission Balance",
+    "commissionInfoMessage": "Commission Balance is the the balance earned by inviting your freinds",
+    "leaderboardFailedToLoad": "Unable to fetch leaderboards"
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",
