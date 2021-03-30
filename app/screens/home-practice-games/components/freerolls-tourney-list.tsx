@@ -67,7 +67,7 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListPr
 
   return (
     <>
-      {!isFailed
+      {isFailed
         ? <GenericErrorLottie
           detail={translate(`emptyStateMessages.noInternetAvailable`)}
           actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
