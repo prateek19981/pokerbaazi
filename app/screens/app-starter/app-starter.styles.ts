@@ -54,10 +54,10 @@ export const styles = StyleSheet.create({
 
   SplashImage: {
     // Image size is 375 x 812 - need to scale!
-    // 375 - deviceWidth
-    // 812 - ?height?
+    // 510 - deviceWidth
+    // 1133 - ?height?
     width: deviceWidth,
-    height: deviceWidth * 812 / 375,
+    height: deviceWidth * 1133 / 510,
   } as ImageStyle,
 
   LogoTextContainer: {
