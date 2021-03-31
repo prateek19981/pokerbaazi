@@ -139,13 +139,13 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     activeTabIndex.current = 0
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
-
   const onModalHide = useRef(() => {
-    swipeModalRef.current.hide()
+    hide()
     tabsRef.forEach(tab => { tab && tab.updateHandIndex(currentHandIndex.current) })
     onHide()
   }).current
+
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   // console.log('PokerModalHandHistory Render')
 
@@ -155,10 +155,10 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
       ref={swipeModalRef}
       loaderRef={loaderRef}
       loaderContainerRef={loaderContainerRef}
-      onBackdropPress={() => { swipeModalRef.current.hide() }}
+      onBackdropPress={hide}
       horizontal={true}
       onModalHide={() => { onModalHide() }}
-      animationOffset={-100}
+      animationOffset={-150}
       slideDirection={'left'}
       showHeader={false}
       animatedContainerStyle={styles.ModalContainer}
