@@ -396,7 +396,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
         const { timeline } = metadata
         const isRITRound = newCards.length > 5
 
-        const getValue = (cardsLength: number) => {
+        const getToValue = (cardsLength: number) => {
           let value = 0
 
           if (cardsLength > 0 && cardsLength <= 3) {
@@ -423,9 +423,37 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           return value
         }
 
+        const getFromValue = (oldCardsLength: number, newCardsLength: number) => {
+          let value = 0
+
+          if (oldCardsLength === 0) {
+            if ((oldCardsLength > 0 && oldCardsLength <= 3) || newCardsLength === 4) {
+              value = STEPS.FLOP_END
+            }
+            else if (newCardsLength === 5) {
+              value = STEPS.TURN_END
+            }
+            else if (newCardsLength > 5 && newCardsLength < 9) {
+              value = STEPS.RIVER_END
+            }
+            else if (newCardsLength === 9) {
+              value = STEPS.FLOP_END_RIT
+            }
+            else if (newCardsLength === 10) {
+              value = STEPS.TURN_END_RIT
+            }
+          }
+          else
+          {
+            value = getToValue(oldCardsLength)
+          }
+
+          return value
+        }
+
         const oldCardsLength = cards.current.length
-        const toValue = getValue(newCards.length)
-        let fromValue = getValue(oldCardsLength) + time
+        const toValue = getToValue(newCards.length)
+        let fromValue = getFromValue(oldCardsLength, newCards.length) + time
 
         let durationOpen = toValue - fromValue
 
@@ -443,7 +471,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
           }
 
           if (!card) {
-            fromValue = getValue(id) + time
+            fromValue = getFromValue(id, newCards.length) + time
             durationOpen = toValue - fromValue
           }
         })
