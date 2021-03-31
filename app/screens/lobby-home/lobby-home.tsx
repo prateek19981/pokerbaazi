@@ -123,7 +123,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
               Alert.alert('Coming Soon')
               break
             case 'nps':
-              Alert.alert('Coming Soon')
+              navigation.navigate('SpecialSeries')
               break
             default:
               break
