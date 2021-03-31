@@ -59,15 +59,15 @@ module.exports = {
   // App update
   UPDATE_VERSION_URL_RELEASE: 'https://mobile.alphabetabox.com/sources/release-version.json',
   UPDATE_HISTORY_URL_RELEASE: 'https://mobile.alphabetabox.com/sources/release-history.json',
-  UPDATE_APK_PROVIDER_RELEASE: 'com.baazigames.pokerbaazi.provider',
+  UPDATE_APK_PROVIDER_RELEASE: 'com.baazigames.pokerbaazi.new.provider',
 
   UPDATE_VERSION_URL_STAGING_PROD: 'https://mobile.alphabetabox.com/sources/staging-prod-version.json',
   UPDATE_HISTORY_URL_STAGING_PROD: 'https://mobile.alphabetabox.com/sources/staging-prod-history.json',
-  UPDATE_APK_PROVIDER_STAGING_PROD: 'com.baazigames.pokerbaaziqa.provider',
+  UPDATE_APK_PROVIDER_STAGING_PROD: 'com.baazigames.pokerbaazi.new.provider',
 
   UPDATE_VERSION_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/staging-test-version.json',
   UPDATE_HISTORY_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/staging-test-history.json',
-  UPDATE_APK_PROVIDER_STAGING_TEST: 'com.baazigames.pokerbaaziqa.provider',
+  UPDATE_APK_PROVIDER_STAGING_TEST: 'com.baazigames.pokerbaaziqa.new.provider',
 
   // Add cash api
   WEB_ACCOUNT_URI: 'https://account.pokerbaazi.com',
