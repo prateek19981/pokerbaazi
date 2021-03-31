@@ -543,7 +543,7 @@
 					"-lc++",
 					"-w",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi;
+				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
 				PRODUCT_NAME = PokerBaazi;
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
@@ -874,7 +874,7 @@
 					"-lc++",
 					"-w",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
+				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi;
 				PRODUCT_NAME = PokerBaazi;
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;

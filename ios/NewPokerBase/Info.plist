@@ -4,8 +4,6 @@
 <dict>
 	<key>BUILD_TYPE</key>
 	<string>$(BUILD_TYPE)</string>
-  <key>MODE</key>
-	<string>$(MODE)</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
@@ -85,6 +83,8 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>MODE</key>
+	<string>$(MODE)</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
