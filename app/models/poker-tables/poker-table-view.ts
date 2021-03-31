@@ -63,9 +63,6 @@ const pokerTableGameState = (self) => ({
   /** @param userTabTimer: {types.boolean} */
   userTabTimer: false,
 
-  /** @param finalTable: {types.boolean} */
-  finalTable: false
-
 })
 
 const pokerTableModelHooks = (self) => ({
@@ -261,11 +258,6 @@ const pokerTableSetActions = (self) => ({
   setTableTabTimer(value: boolean) {
     self.userTabTimer = value
   },
-
-  setFinalTable(value: boolean) {
-    self.finalTable = value
-  },
-
 })
 
 const pokerTableViews = (self) => ({

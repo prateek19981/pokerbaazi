@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState, useEffect } from 'react'
 import * as Haptics from 'expo-haptics'
-import { AudioPlayer } from '@utils'
+import { AudioPlayer, images } from '@utils'
 import { useStores } from '@models'
 import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
@@ -9,6 +9,21 @@ import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SnackbarDuration, SnackbarStatus } from '../../../components/toaster/constants'
 import { config } from '@config'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
+
+const tableDesks = {
+  classic: images['image_desk_1'],
+  modern: images['image_desk_2'],
+  futuristic: images['image_desk_3'],
+  retro: images['image_desk_4'],
+  final: images['image_desk_final_table']
+}
+const tableBackgrounds = {
+  classic: images['image_background_1'],
+  modern: images['image_background_2'],
+  futuristic: images['image_background_3'],
+  retro: images['image_background_4'],
+  final: images['image_background_final_table']
+}
 
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
@@ -57,6 +72,23 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     blocks.player.current && blocks.player.current.balance(usersBalance)
   }, [store.PokerTables.isBBTourneySelected, store.PokerTables.isBBCashGameSelected, gameState.state?.gameBigBlind])
+
+  useEffect(() => {
+    const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+    if (currentTheme) {
+      const { backgroundType, frontCardType, backCardType } = currentTheme
+
+      // Updating Desk image
+      sharedComponents.desk.current[tableIndex] && sharedComponents.desk.current[tableIndex].setNativeProps({ source: tableDesks[backgroundType] })
+
+      // Updating Background image
+      sharedComponents.background.current[tableIndex] && sharedComponents.background.current[tableIndex].setNativeProps({ source: tableBackgrounds[backgroundType] })
+
+      // Updating table and deal cards front and back
+      blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)
+      blocks.dealCards.current && blocks.dealCards.current.updateCards(frontCardType, backCardType)
+    }
+  }, [store.PokerTables.pokerTableSettings.currentTheme])
 
   let flipCardResp = []
   let ritWinningHand = []
@@ -599,7 +631,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-final-table') {
-      table.setFinalTable(params.isFinalTable)
+      sharedComponents.desk.current[tableIndex] && sharedComponents.desk.current[tableIndex].setNativeProps({ source: tableDesks['final'] })
+      sharedComponents.background.current[tableIndex] && sharedComponents.background.current[tableIndex].setNativeProps({ source: tableBackgrounds['final'] })
     }
 
   }, [table.isReady, table?.roomId])

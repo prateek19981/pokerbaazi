@@ -306,27 +306,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.isReady])
 
   useEffect(() => {
-    const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-    const finalTable = store.PokerTables.activeTable?.finalTable
-    if (finalTable) {
-      deskRef.current.setNativeProps({ source: tableDesks['final'] })
-      backgroundRef.current.setNativeProps({ source: tableBackgrounds['final'] })
-    } else if (currentTheme) {
-      const { backgroundType, frontCardType, backCardType } = currentTheme
-
-      // Updating Desk image
-      deskRef.current.setNativeProps({ source: tableDesks[backgroundType] })
-
-      // Updating Background image
-      backgroundRef.current.setNativeProps({ source: tableBackgrounds[backgroundType] })
-
-      // Updating table and deal cards front and back
-      blocks.openCards.current && blocks.openCards.current.updateCards(frontCardType, backCardType)
-      blocks.dealCards.current && blocks.dealCards.current.updateCards(frontCardType, backCardType)
-    }
-  }, [store.PokerTables.pokerTableSettings.currentTheme, store.PokerTables.activeTable?.finalTable])
-
-  useEffect(() => {
     if (!store.PokerTables.isShowHandStrengthSelected) {
       blocks.handStrength.current && blocks.handStrength.current.hide()
     }
@@ -334,17 +313,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
   const { backgroundType } = currentTheme
-
   return (
     <CustomImageBackground
-      imageRef={(ref) => { backgroundRef.current = ref }}
+      imageRef={(ref) => { sharedComponents.background.current[tableIndex] = ref }}
       source={tableBackgrounds[backgroundType || 'classic']}
       style={styles.Container}
     >
       <TableTopUp topUpRef={sharedComponents.topUp} table={table} gameState={gameState}/>
       <View style={styles.TableContainer}>
         <CustomImage
-          ref={deskRef}
+          ref={(ref) => { sharedComponents.desk.current[tableIndex] = ref }}
           source={tableDesks['classic']}
           style={styles.TableBackground}
           fadeDuration={0}

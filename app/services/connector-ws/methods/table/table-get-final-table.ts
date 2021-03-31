@@ -9,7 +9,6 @@ async function processFinalTable(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-final-table', tableDetails)
   }
 
-  console.log(response, 'res')
 }
 
 export default {
