@@ -6,6 +6,7 @@ async function processFinalTable(this: TableConnector, response: any) {
 
   if (source.themeEngineObject.backGroundType === 4 && source.themeEngineObject.tableType === 4) {
     tableDetails.isFinalTable = true
+    this.fireDataEvent('table-final-table', tableDetails)
     this.fireAnimationEvent('table-final-table', tableDetails)
   }
 

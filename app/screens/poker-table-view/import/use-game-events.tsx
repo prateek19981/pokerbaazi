@@ -75,7 +75,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
   useEffect(() => {
     const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-    if (currentTheme) {
+    const isFinalGame = gameState?.state?.isFinalGame
+    if (!isFinalGame && currentTheme) {
       const { backgroundType, frontCardType, backCardType } = currentTheme
 
       // Updating Desk image

@@ -102,7 +102,9 @@ const state: PokerTableState = {
 
   isPrivateTable: false,
 
-  chatMessages: []
+  chatMessages: [],
+
+  isFinalGame: false
 
 }
 
@@ -195,6 +197,10 @@ export function useGameState (roomId?: number) {
           gameState[roomId].userSeats[userIndex].cards = []
         }
       }
+    }
+
+    else if (event === 'table-final-table') {
+      gameState[roomId].isFinalGame = true
     }
 
   }

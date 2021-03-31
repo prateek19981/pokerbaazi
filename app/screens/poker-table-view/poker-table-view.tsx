@@ -313,10 +313,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
   const { backgroundType } = currentTheme
+
   return (
     <CustomImageBackground
       imageRef={(ref) => { sharedComponents.background.current[tableIndex] = ref }}
-      source={tableBackgrounds[backgroundType || 'classic']}
+      source={tableBackgrounds['classic']}
       style={styles.Container}
     >
       <TableTopUp topUpRef={sharedComponents.topUp} table={table} gameState={gameState}/>
