@@ -55,7 +55,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-  const tinyCarouselData = Object.keys(store.AppConfigStore.tinyCarousel)
+  const tinyCarouselData = store?.AppConfigStore?.tinyCarousel && Object.keys(store.AppConfigStore.tinyCarousel)
   const authDetails = store.AuthDetails
   const screenNavigationEventName = translate(`trackingEventNames.screenNavigation`)
   const buttonClickEventName = translate(`trackingEventNames.buttonClick`)
@@ -219,14 +219,15 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             shadowColor: colors.palette.shadowColor,
           },
         ]}
-      >
-        <Carousel
-          width={tinyCarousel.width}
-          itemWidth={tinyCarousel.width}
-          data={tinyCarouselData}
-          renderItem={renderTinyItem}
-          renderPagination={renderTinyPagination}
-        />
+      >{tinyCarouselData && (
+          <Carousel
+            width={tinyCarousel.width}
+            itemWidth={tinyCarousel.width}
+            data={tinyCarouselData}
+            renderItem={renderTinyItem}
+            renderPagination={renderTinyPagination}
+          />
+        )}
       </CardView>
       <Carousel
         width={mainCarousel.width}

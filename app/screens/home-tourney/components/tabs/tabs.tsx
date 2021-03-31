@@ -22,20 +22,20 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
   } = props
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
-  const tournamentBanners = store.AppConfigStore.banners.tournamentList
-  const tournamentTabsData = store.AppConfigStore.tournamentTabs
+  const tournamentBanners = store?.AppConfigStore?.banners?.tournamentList
+  const tournamentTabsData = store?.AppConfigStore?.tournamentTabs
 
   const getTournamentTabLabel = (index) => {
     try {
       switch (index) {
         case 0:
-          return tournamentTabsData.tab1?.name1 ? tournamentTabsData.tab1?.name1 : "All"
+          return tournamentTabsData?.tab1?.name ? tournamentTabsData?.tab1?.name : "All"
         case 1:
-          return tournamentTabsData.tab2?.name ? tournamentTabsData.tab2?.name : "Satellites"
+          return tournamentTabsData?.tab2?.name ? tournamentTabsData?.tab2?.name : "Satellites"
         case 2:
-          return tournamentTabsData.tab3?.name ? tournamentTabsData.tab3?.name : "Specials"
+          return tournamentTabsData?.tab3?.name ? tournamentTabsData?.tab3?.name : "Specials"
         case 3:
-          return tournamentTabsData.tab4?.name ? tournamentTabsData.tab4?.name : "Events"
+          return tournamentTabsData?.tab4?.name ? tournamentTabsData?.tab4?.name : "Events"
         default:
           return ""
       }
@@ -50,25 +50,25 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
         case 0:
           return (
             <View style={styles.TabView}>
-              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData.tab1?.imageUri ? tournamentTabsData.tab1?.imageUri : "" }} />
+              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab1?.imageUri ? tournamentTabsData?.tab1?.imageUri : "" }} />
             </View>
           )
         case 1:
           return (
             <View style={styles.TabView}>
-              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData.tab2?.imageUri ? tournamentTabsData.tab2?.imageUri : "" }} />
+              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab2?.imageUri ? tournamentTabsData?.tab2?.imageUri : "" }} />
             </View>
           )
         case 2:
           return (
             <View style={styles.TabView}>
-              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData.tab3?.imageUri ? tournamentTabsData.tab3?.imageUri : "" }} />
+              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab3?.imageUri ? tournamentTabsData?.tab3?.imageUri : "" }} />
             </View>
           )
         case 3:
           return (
             <View style={styles.TabView}>
-              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData.tab4?.imageUri ? tournamentTabsData.tab4?.imageUri : "" }} />
+              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab4?.imageUri ? tournamentTabsData?.tab4?.imageUri : "" }} />
             </View>
           )
         default:
@@ -156,7 +156,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
         filterOfTourney={store.HomeTourneysList.filterDetails}
         filterDetails={store.HomeCashGamesGroups.filterDetails}
       />
-      <TinyCarousel tournamentBanners={tournamentBanners} />
+      {tournamentBanners && <TinyCarousel tournamentBanners={tournamentBanners} />}
     </View>
   )
 }
