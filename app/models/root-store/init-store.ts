@@ -43,6 +43,11 @@ export async function initStore() {
       const save = Device.isDebug ? snapshot : {
         PokerTables: {
           pokerTableSettings: snapshot.PokerTables.pokerTableSettings,
+        },
+        AppBannersStore: {
+          lastUpdatedBannerTimestamp: snapshot.AppBannersStore.lastUpdatedBannerTimestamp,
+          lastShownBannerTimestamp: snapshot.AppBannersStore.lastShownBannerTimestamp,
+          timesBannerShown: snapshot.AppBannersStore.timesBannerShown
         }
       }
       Storage.save(ROOT_STATE_STORAGE_KEY, save, false)

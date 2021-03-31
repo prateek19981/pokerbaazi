@@ -172,7 +172,6 @@ const LobbyDrawerNavigator = observer((props) => {
 
 const LobbyStackNavigator = observer((props) => {
   const store = useStores()
-  const { homescreenBanner } = store.AppBannersStore
   const blockerRef = useRef(null)
 
   const show = useCallback(() => {
@@ -260,7 +259,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierUpiList" component={CashierUpiList} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
-      <BannerModal homescreenBanner={homescreenBanner}/>
+      <BannerModal />
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
     </>
   )
