@@ -386,7 +386,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-debug";
 				BRANCH_DOMAIN = pokerbaazi.app.link;
 				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
-				BRANCH_URI_SCHEME = pokerbaaziqa;
+				BRANCH_URI_SCHEME = pokerbaazimobile;
 				BUILD_TYPE = debug;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_PUSH_DEPLOYMENT_KEY = "";
@@ -396,13 +396,13 @@
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
-				FACEBOOK_APP_ID = 378086333414385;
+				FACEBOOK_APP_ID = 500668337563975;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
 				);
-				GOOGLE_CLIENT_ID = "88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g.apps.googleusercontent.com";
-				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
+				GOOGLE_CLIENT_ID = "845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com";
+				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -438,7 +438,7 @@
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FACEBOOK_APP_ID = 500668337563975;
-				GOOGLE_CLIENT_ID = "845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j.apps.googleusercontent.com";
+				GOOGLE_CLIENT_ID = "845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com";
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
@@ -528,14 +528,14 @@
 				BRANCH_URI_SCHEME = pokerbaaziqa;
 				BUILD_TYPE = staging;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_PUSH_DEPLOYMENT_KEY = "t68cQ-BaVWyz2N8NYBHKeLemujMmuFJg4C1uy";
+				CODE_PUSH_DEPLOYMENT_KEY = "V-C2D1Ysx6wsxm1s9QgX_fqjR8SuKDuFUJjv1";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FACEBOOK_APP_ID = 378086333414385;
-				GOOGLE_CLIENT_ID = "88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g.apps.googleusercontent.com";
+				GOOGLE_CLIENT_ID = "88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com";
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
@@ -769,7 +769,7 @@
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
 				);
-				GOOGLE_CLIENT_ID = "88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g.apps.googleusercontent.com";
+				GOOGLE_CLIENT_ID = "88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com";
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
@@ -856,18 +856,18 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-staging";
 				BRANCH_DOMAIN = pokerbaazi.app.link;
 				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
-				BRANCH_URI_SCHEME = pokerbaaziqa;
+				BRANCH_URI_SCHEME = pokerbaazimobile;
 				BUILD_TYPE = staging;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_PUSH_DEPLOYMENT_KEY = "t68cQ-BaVWyz2N8NYBHKeLemujMmuFJg4C1uy";
+				CODE_PUSH_DEPLOYMENT_KEY = "DmnmhFPLZe-zY7fn3f7cBkw0gE9gqgnaaBK-G";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/PokerBaaziStagingProd.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
-				FACEBOOK_APP_ID = 378086333414385;
-				GOOGLE_CLIENT_ID = "88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g.apps.googleusercontent.com";
-				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
+				FACEBOOK_APP_ID = 500668337563975;
+				GOOGLE_CLIENT_ID = "845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com";
+				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
