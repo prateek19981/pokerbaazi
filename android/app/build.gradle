@@ -183,7 +183,7 @@ android {
         signingConfig signingConfigs.debug
         initWith debug
         matchingFallbacks = ['debug']
-        applicationIdSuffix "pokerbaazi"
+        applicationIdSuffix "pokerbaazi.new"
         buildConfigField 'String', 'BUILD_TYPE', '"debug"'
         buildConfigField 'String', 'MODE', '"prod"'
         resValue "string", "app_name", "PokerBaazi"
@@ -198,7 +198,7 @@ android {
         signingConfig signingConfigs.debug
         initWith debug
         matchingFallbacks = ['debug']
-        applicationIdSuffix "pokerbaaziqa"
+        applicationIdSuffix "pokerbaaziqa.new"
         buildConfigField 'String', 'MODE', '"test"'
         buildConfigField 'String', 'BUILD_TYPE', '"debug"'
         resValue "string", "app_name", "PokerBaazi"
@@ -216,7 +216,7 @@ android {
             abiFilters 'armeabi-v7a', 'arm64-v8a'
           }
           debuggable false
-          applicationIdSuffix "pokerbaazi"
+          applicationIdSuffix "pokerbaazi.new"
           signingConfig signingConfigs.release
           minifyEnabled enableProguardInReleaseBuilds
           proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
@@ -238,7 +238,7 @@ android {
           signingConfig signingConfigs.release
           minifyEnabled enableProguardInReleaseBuilds
           proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-          applicationIdSuffix "pokerbaaziqa"
+          applicationIdSuffix "pokerbaaziqa.new"
           buildConfigField 'String', 'MODE', '"test"'
           buildConfigField 'String', 'BUILD_TYPE', '"staging"'
           resValue "string", "app_name", "PokerBaazi"
@@ -255,7 +255,7 @@ android {
           signingConfig signingConfigs.release
           minifyEnabled enableProguardInReleaseBuilds
           proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-          applicationIdSuffix "pokerbaazi"
+          applicationIdSuffix "pokerbaazi.new"
           buildConfigField 'String', 'MODE', '"prod"'
           buildConfigField 'String', 'BUILD_TYPE', '"release"'
           resValue "string", "app_name", "PokerBaazi"
