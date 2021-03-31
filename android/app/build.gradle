@@ -226,6 +226,7 @@ android {
           resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
           resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
           resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
+          resValue "string", "facebook_app_id", '"500668337563975"'
           resValue "string", "web_client_id", '"845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com"'
       }
       stagingTest {
