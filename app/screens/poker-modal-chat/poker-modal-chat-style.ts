@@ -1,7 +1,9 @@
-import { ImageStyle, Platform, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-const chatContainerHeight = Platform.OS === 'ios' ? 105 : 85
+
+const chatContainerHeight = Device.isIOS ? 105 : 85
+
 export const styles = StyleSheet.create({
   MainContainer: {
     width: Device.screenWidth * 0.8,
@@ -15,7 +17,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.black1C,
     paddingLeft: Device.horizontalScale(10),
-    height: Platform.OS === 'ios' ? 85 : 65,
+    height: Device.isIOS ? 85 : 65,
   } as ViewStyle,
 
   ChatActionIcon: {

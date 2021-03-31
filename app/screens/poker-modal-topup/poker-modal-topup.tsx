@@ -12,7 +12,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { ActivityIndicator, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { CustomImage, RangeSlider, SwipeModal } from '@components'
 import { styles } from './poker-modal-topup.styles'
 import { translate } from '../../i18n'
@@ -99,8 +99,10 @@ const PokerModalTopupComponent = memo(
     }).current
 
     const hide = useRef(() => {
+      StatusBar.setHidden(true)
       topUpRef.current.hide()
       loaderRef.current.setNativeProps({ animating: false })
+      Keyboard.dismiss()
     }).current
 
     const setTopUpData = useRef((minBuyIn: number, maxBuyIn: number, isTopUpAllowed: boolean, override: boolean, topUpMessage: string) => {
@@ -164,8 +166,7 @@ const PokerModalTopupComponent = memo(
     }
 
     const closeModal = () => {
-      Keyboard.dismiss()
-      topUpRef.current.hide()
+      hide()
       setTopUpInput(topUpData.maxBuyIn)
       sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
       setSliderContent(topUpData.maxBuyIn)
@@ -363,6 +364,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
   }).current
 
   const show = async (gameState) => {
+    StatusBar.setHidden(false)
     topUpModalRef.current.setIsLoading(true)
     topUpModalRef.current.show()
 
@@ -382,10 +384,11 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     }
   }
 
-  useImperativeHandle(ref, () => ({
-    show,
-    hide: topUpModalRef.current.hide
-  }))
+  const hide = () => {
+    topUpModalRef.current && topUpModalRef.current.hide()
+  }
+
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   // console.log('PokerModalTopUp Wrapper Render')
 

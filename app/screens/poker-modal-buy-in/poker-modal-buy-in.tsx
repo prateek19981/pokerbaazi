@@ -14,7 +14,7 @@ import * as Haptics from 'expo-haptics'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { useNavigation } from '@react-navigation/native'
-import { ActivityIndicator, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { AnimatedCircularProgress } from "react-native-circular-progress"
 import { CustomImage, CustomImageRef, RangeSlider, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
@@ -125,6 +125,8 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const hide = useRef(() => {
+      StatusBar.setHidden(true)
+      Keyboard.dismiss()
       buyInRef.current.hide()
       loaderRef.current.setNativeProps({ animating: false })
     }).current
@@ -189,8 +191,7 @@ const PokerModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
-      buyInRef.current.hide()
-      Keyboard.dismiss()
+      hide()
       if (buyInData.reserveTimer) {
         resetTimer()
         await unReserveSeat()
@@ -499,6 +500,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   }
 
   const show = async (gameState, seatId: number, autoOpen = false) => {
+    StatusBar.setHidden(false)
     currGameState.current = gameState
     buyInModalRef.current.setIsLoading(true)
     buyInModalRef.current.show()
