@@ -18,13 +18,7 @@ export const BannerModal: FunctionComponent = observer(() => {
     store.AppBannersStore.setVisible(false)
   }
 
-  useEffect(() => {
-    if (homescreenBanner && homescreenBanner.imageUri) {
-      FastImage.preload(
-        [{ uri: homescreenBanner.imageUri }]
-      )
-    }
-  }, [homescreenBanner.imageUri])
+  if (!homescreenBanner) return null
 
   return (
     <SwipeModal
@@ -43,11 +37,14 @@ export const BannerModal: FunctionComponent = observer(() => {
             deeplinkNavigate(navigation, homescreenBanner, true).then(() => {})
           }}
         >
-          <CustomImage
-            source={{ uri: homescreenBanner.imageUri }}
-            style={styles.BannerImage}
-            resizeMode={'contain'}
-          />
+          {
+            homescreenBanner?.imageUri &&
+            <CustomImage
+              source={{ uri: homescreenBanner.imageUri }}
+              style={styles.BannerImage}
+              resizeMode={'contain'}
+            />
+          }
         </TouchableOpacity>
       </View>
     </SwipeModal>

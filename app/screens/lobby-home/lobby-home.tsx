@@ -57,7 +57,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const store = useStores()
   const tinyCarouselData = Object.keys(store.AppConfigStore.tinyCarousel)
   const authDetails = store.AuthDetails
-  const { homescreenBanner } = store.AppBannersStore
   const screenNavigationEventName = translate(`trackingEventNames.screenNavigation`)
   const buttonClickEventName = translate(`trackingEventNames.buttonClick`)
   const { getNotificationsStatus, isNewNotificationsAvailable, isLoading, showDialog } = store.UserNotificationsStore
