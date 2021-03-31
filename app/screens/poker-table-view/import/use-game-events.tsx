@@ -94,8 +94,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
 
       // Setting seats with no player to cross or empty icon
-      blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
-      blocks.commonValues.current.setTourney(gameState.state?.isTourney)
+      blocks.commonValues.current && blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
+      blocks.commonValues.current && blocks.commonValues.current.setTourney(gameState.state?.isTourney)
 
       if (gameState.state?.isTourney) {
         blocks.bountyChips.current && blocks.bountyChips.current.hide()
@@ -166,7 +166,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-player-show') {
       if (params.userSeated) {
-        blocks.commonValues.current.setCurrentUserSeated(true)
+        blocks.commonValues.current && blocks.commonValues.current.setCurrentUserSeated(true)
       }
 
       const stake = store.PokerTables.getFormattedBalance(params.joinSeat.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
@@ -191,7 +191,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-player-hide') {
       if (params.userWasSeated) {
-        blocks.commonValues.current.setCurrentUserSeated(false)
+        blocks.commonValues.current && blocks.commonValues.current.setCurrentUserSeated(false)
       }
 
       blocks.player.current && blocks.player.current.hide(time, params.seatId)
@@ -321,7 +321,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-deal-cards-deal-cards') {
       play('cardsDeal').then(() => {})
       const setTableTabCards = () => {
-        sharedComponents.tabs.current.showTabCards(tableIndex, params.userCards)
+        sharedComponents.tabs.current && sharedComponents.tabs.current.showTabCards(tableIndex, params.userCards)
       }
 
       blocks.dealCards.current && blocks.dealCards.current.dealCards(time, params.userSeats, params.userSeatId, theme.frontCardType, theme.backCardType, true, setTableTabCards)
@@ -541,7 +541,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     else if (event === 'table-common-message-show') {
       const topUpAction = () => {
         modals.commonMessage.current && modals.commonMessage.current.hide()
-        sharedComponents.topUp.current.show(gameState)
+        sharedComponents.topUp.current && sharedComponents.topUp.current.show(gameState)
       }
 
       const leaveSeatAction = () => {
@@ -567,21 +567,21 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-player-tab-timer-show') {
-      sharedComponents.tabs.current.toggleTabTimer(tableIndex, true)
+      sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(tableIndex, true)
       table.setTableTabTimer(true)
     }
 
     else if (event === 'table-player-tab-timer-hide') {
-      sharedComponents.tabs.current.toggleTabTimer(tableIndex, false)
+      sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(tableIndex, false)
       table.setTableTabTimer(false)
     }
 
     else if (event === 'table-player-tab-cards-show') {
-      sharedComponents.tabs.current.showTabCards(tableIndex, params.userCards)
+      sharedComponents.tabs.current && sharedComponents.tabs.current.showTabCards(tableIndex, params.userCards)
     }
 
     else if (event === 'table-player-tab-cards-hide') {
-      sharedComponents.tabs.current.hideTabCards(tableIndex)
+      sharedComponents.tabs.current && sharedComponents.tabs.current.hideTabCards(tableIndex)
     }
 
     else if (event === 'table-chat-message') { // Confirm this logic
@@ -590,7 +590,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         (!store.PokerTables.isChatMuteAll && !(params.chatMessage.seatId === -1 && store.PokerTables.isSpectatorChatMuted))) {
         gameState.setState(table.roomId, { chatMessages: [params.chatMessage, ...gameState.state.chatMessages].slice(0, 20) })
 
-        sharedComponents.chat.current.addMessage(gameState)
+        sharedComponents.chat.current && sharedComponents.chat.current.addMessage(gameState)
       }
     }
 
