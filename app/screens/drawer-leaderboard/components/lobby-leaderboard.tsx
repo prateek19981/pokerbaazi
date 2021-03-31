@@ -33,6 +33,7 @@ import DateTimePickerModal from "react-native-modal-datetime-picker"
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import moment from 'moment'
 import { Picker } from '@react-native-picker/picker'
+import { get } from 'lodash'
 
 const prizeIcon = images['image_buyIn_icon']
 
@@ -90,11 +91,35 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     showDialog,
   } = rootStore.LeaderBoardStore
 
+  const intialFilter = () => {
+    const { endDate, filterType, intervals } = leaderboardTypeDetails
+    const today = moment().format('YYYY-MM-DD')
+    const date = moment(today).isAfter(endDate) ? endDate : today
+    const currentTime = moment().format('HH')
+    let time = get(intervals, '[0].startTime', '')
+    switch (filterType) {
+      case 'custom':
+        return { index: 0 }
+      case 'date_time':
+        intervals.forEach(({ startTime }) => {
+          const hour = startTime.slice(0, 2)
+          if (+currentTime >= +hour) {
+            time = startTime
+          }
+        })
+        return { date, time: time }
+      case 'date':
+        return {}
+      default: return {}
+    }
+  }
+
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         updateLoaderStatus(true)
-        await fetchLeaderBoardUserLists(ScreenID, gameType, {})
+        const filter = intialFilter()
+        await fetchLeaderBoardUserLists(ScreenID, gameType, filter)
         updateLoaderStatus(false)
         // setActive(true)
       })()
