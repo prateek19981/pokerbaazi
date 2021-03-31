@@ -23,7 +23,6 @@ import { convertFileSize } from '../../services/updater/utils'
 import FastImage from 'react-native-fast-image'
 import RNBootSplash from 'react-native-bootsplash'
 import CodePush from 'react-native-code-push'
-import { useFocusEffect } from '@react-navigation/native'
 import * as KeepAwake from 'expo-keep-awake'
 
 const splash = images['image_splash']
@@ -230,7 +229,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }
   }, [loaded])
 
-  useFocusEffect(
+  useEffect(
     useCallback(() => {
       KeepAwake.activateKeepAwake()
 

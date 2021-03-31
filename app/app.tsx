@@ -172,12 +172,12 @@ const App: React.FunctionComponent = observer(() => {
       //
       if (starterReady && canRenderApp && !canRenderNav) {
 
-        starterRef.current.updateInitStatus('checking for updates...')
+        starterRef.current.updateInitStatus('Checking for updates')
         const appShouldUpdate = await starterRef.current.checkForUpdate()
 
         if (!appShouldUpdate) {
           try {
-            starterRef.current.updateInitStatus('checking your session...')
+            starterRef.current.updateInitStatus('Logging you in')
             await appCheckSession()
 
             starterRef.current.updateInitStatus('')
