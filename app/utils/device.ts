@@ -1,3 +1,4 @@
+// eslint-disable-next-line react-native/split-platform-components
 import { AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform, PermissionsAndroid } from 'react-native'
 import Constants from 'expo-constants'
 import { initialWindowMetrics } from 'react-native-safe-area-context'
@@ -195,7 +196,6 @@ export const Device = {
   }
 
 }
-
 
 setAccessibility()
 

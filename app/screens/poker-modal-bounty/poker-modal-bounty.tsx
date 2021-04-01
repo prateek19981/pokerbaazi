@@ -1,4 +1,5 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
+// eslint-disable-next-line react-native/split-platform-components
 import { TextInput, TouchableOpacity, View, Alert, Platform, PermissionsAndroid } from 'react-native'
 import { IconWidth, styles } from './poker-modal-bounty.styles'
 import assets from './poker-modal-bounty.assets'

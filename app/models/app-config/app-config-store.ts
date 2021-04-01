@@ -14,15 +14,14 @@ export const AppConfigModel = types
     tinyCarousel: types.maybe(types.frozen()),
     tournamentTabs: types.maybe(types.frozen())
   })
-  .actions((self) => {
-    const fetchAppConfig = flow(function* () {
+  .actions((self) => ({
+    fetchAppConfig: flow(function* () {
       const instance = axios.create({
         baseURL: config.APP_REMOTE_CONFIG.baseUrl,
         timeout: config.APP_REMOTE_CONFIG.timeout,
       })
       try {
         const response = yield instance.get(config.APP_REMOTE_CONFIG.configFileName)
-        // console.log(response.data)
         self.banners = response.data.banners
         self.tinyCarousel = response.data.tinyCarousel
         self.tournamentTabs = response.data.tournamentTabs
@@ -30,5 +29,4 @@ export const AppConfigModel = types
         // console.log(err)
       }
     })
-    return { fetchAppConfig }
-  })
+  }))

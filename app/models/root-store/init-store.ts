@@ -50,7 +50,8 @@ export async function initStore() {
         PokerTables: {
           pokerTableSettings: snapshot.PokerTables.pokerTableSettings,
         },
-        AppBannersStore: snapshot.AppBannersStore
+        AppBannersStore: snapshot.AppBannersStore,
+        AppConfigStore: snapshot.AppConfigStore
       }
       Storage.save(ROOT_STATE_STORAGE_KEY, save, false)
     })
