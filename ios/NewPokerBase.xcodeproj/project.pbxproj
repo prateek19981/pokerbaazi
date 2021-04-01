@@ -17,6 +17,7 @@
 		84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */; };
 		96905EF65AED1B983A6B3ABC /* libPods-NewPokerBase.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 58EEBF8E8E6FB1BC6CAF49B5 /* libPods-NewPokerBase.a */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
+		BBFE5CF62615FCC9007F2A41 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,6 +44,7 @@
 		84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = BuildConfig.h; path = NewPokerBase/BuildConfig.h; sourceTree = "<group>"; };
 		A590E37825CDC0300015742C /* PokerBaaziRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziRelease.entitlements; path = NewPokerBase/PokerBaaziRelease.entitlements; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
+		BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		D01ED953C768AEAAD32E331B /* Pods-NewPokerBase.testing.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.testing.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.testing.xcconfig"; sourceTree = "<group>"; };
 		E77AA7317246A4EDF96E6688 /* Pods-NewPokerBase.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.staging.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.staging.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -55,6 +57,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				96905EF65AED1B983A6B3ABC /* libPods-NewPokerBase.a in Frameworks */,
+				BBFE5CF62615FCC9007F2A41 /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -84,6 +87,7 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				ED2971642150620600B7C4FE /* JavaScriptCore.framework */,
 				58EEBF8E8E6FB1BC6CAF49B5 /* libPods-NewPokerBase.a */,
