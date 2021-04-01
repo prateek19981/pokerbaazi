@@ -11,7 +11,9 @@ const formats = {
 }
 
 export const DATE_FORMAT = {
-  'MMM_DD_YYYY_HHmm': 'MMM DD, YYYY HH:mm'
+  'MMM_DD_YYYY_HHmm': 'MMM DD, YYYY HH:mm',
+  'YYYY_MM_DD_HH_mm_ss': 'YYYY-MM-DD HH:mm:ss',
+  'DD_MM_YYYY': 'DD/MM/YYYY'
 }
 
 const getInFormat = (value, format) => {
@@ -20,17 +22,13 @@ const getInFormat = (value, format) => {
   return [v, value - v * formats[format]]
 }
 
-export const getDateDiffInMiliseconds = (firstDate, secondDate) => {
-  return new Date(secondDate).valueOf() - new Date(firstDate).valueOf()
-}
+export const getDateDiffInMiliseconds = (firstDate, secondDate) => new Date(secondDate).valueOf() - new Date(firstDate).valueOf()
 
-export const getTimeInHMS = (time, format) => {
-  return moment(time, format).format('HH:mm:ss')
-}
+export const getTimeInHMS = (time, format) => moment(time, format).format('HH:mm:ss')
 
-export const getMillis = (date: string, format: string) => {
-  return moment(date, format).valueOf()
-}
+export const getMillis = (date: string, format: string) => moment(date, format).valueOf()
+
+export const getFormattedDate = (timeInMillis, dateFormat = DATE_FORMAT.DD_MM_YYYY) => moment(timeInMillis).format(dateFormat)
 
 export const checkUpcomingTorney = (item) => {
   const nowTime = new Date().getHours()
@@ -44,7 +42,7 @@ export const checkUpcomingTorney = (item) => {
   return ((torneyTime - nowTime > 2) && (nowDay <= torneyDay) && (nowMonth <= torneyMonth))
 }
 
-export const getFormattedDate = (timeInMilis) => {
+export const getSplitDateTime = (timeInMilis) => {
   const [days, restMs] = getInFormat(timeInMilis, 'day')
   const [hours, resMs2] = getInFormat(restMs, 'hour')
   const [minutes] = getInFormat(resMs2, 'min')

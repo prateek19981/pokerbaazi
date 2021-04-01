@@ -11,7 +11,7 @@ import { useStores } from '@models'
 export const BannerModal: FunctionComponent = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
-  const { homescreenBanner, showBanner } = store.AppBannersStore
+  const { homescreenBanner, isVisible } = store.AppBannersStore
   const bannerModalRef = useRef(null)
 
   const closeBannerModal = () => {
@@ -27,7 +27,7 @@ export const BannerModal: FunctionComponent = observer(() => {
       showHeader={false}
       animationOffset={-500}
       containerStyle={styles.Modal}
-      isVisible={showBanner}
+      isVisible={isVisible}
     >
       <View style={styles.Container}>
         <TouchableOpacity

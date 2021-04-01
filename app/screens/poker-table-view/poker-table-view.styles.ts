@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
@@ -8,7 +8,6 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     flex: 1,
-    // backgroundColor: colors.palette.black1A,
   } as ViewStyle,
 
   Animations: {
@@ -34,14 +33,14 @@ export const styles = StyleSheet.create({
     right: 10 * Device.tableScale,
     height: 40 * Device.tableScale,
     width: 40 * Device.tableScale,
-  },
+  } as ViewStyle,
 
   StarImage: {
     position: 'absolute',
     height: 20 * Device.tableScale,
     width: 20 * Device.tableScale,
     top: 8 * Device.tableScale,
-  },
+  } as ImageStyle,
 
   ButtonHand: {
     position: 'absolute',
@@ -56,7 +55,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 11,
-  },
+  } as ViewStyle,
 
   ButtonChat: {
     position: 'absolute',
@@ -71,7 +70,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 11,
-  },
+  } as ViewStyle,
 
   TableContainer: {
     width: Device.tableWidth,
@@ -93,6 +92,6 @@ export const styles = StyleSheet.create({
     marginTop: -9 * Device.tableScale + Device.tableHeight / 2,
     textAlign: 'center',
     color: colors.palette.whiteFF,
-  }
+  } as TextStyle
 
 })

@@ -15,7 +15,7 @@ import { CardView, LoadProgress } from '../../../../components'
 
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, getMillis, images } from '@utils'
-import { getDateDiffInMiliseconds, getFormattedDate, getTimeInHMS } from '../../../../utils/date'
+import { getDateDiffInMiliseconds, getSplitDateTime, getTimeInHMS } from '../../../../utils/date'
 
 import { styles } from './details.styles'
 import { colors, Icon } from '@theme'
@@ -77,12 +77,12 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
   const upArrowRef = useRef(null)
   let isToolTipOpen = useRef(false).current
   const isTourneyFinished = [5].includes(status)
-  let timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT['MMM_DD_YYYY_HHmm']))
+  let timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
   if (isTourneyFinished) {
-    timeDifference = getDateDiffInMiliseconds(getMillis(tournmentEndTime, DATE_FORMAT['MMM_DD_YYYY_HHmm']), Date.now())
+    timeDifference = getDateDiffInMiliseconds(getMillis(tournmentEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm), Date.now())
   }
   const [remainsDays, remainsHours, remainsMins] = (tourneyStartTime || tournmentEndTime)
-    ? getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1))
+    ? getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))
     : []
 
   const currentLevelValue = currentLevel
@@ -156,7 +156,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
       ? `Late registration available for ${lateRegEndTime} min${lateRegEndTime > 0 ? 's' : ''}`
       : `Late reg ending in ${lateRegEndTime} min${lateRegEndTime > 0 ? 's' : ''}`
   } else if (status === 5) {
-    timeTitle = `Finished at ${getTimeInHMS(tournmentEndTime, DATE_FORMAT['MMM_DD_YYYY_HHmm'])}`
+    timeTitle = `Finished at ${getTimeInHMS(tournmentEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm)}`
   } else {
     timeTitle = 'Late registration closed'
   }
