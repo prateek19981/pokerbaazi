@@ -1,11 +1,11 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { TextInput, TouchableOpacity, View, Alert, Platform } from 'react-native'
+import { TextInput, TouchableOpacity, View, Alert, Platform, PermissionsAndroid } from 'react-native'
 import { IconWidth, styles } from './poker-modal-bounty.styles'
 import assets from './poker-modal-bounty.assets'
 import { colors, Icon } from '@theme'
 import { CustomImageBackground, SwipeModal } from '@components'
 import { SwipeModalProps } from '../../components/swipe-modal/swipe-modal.props'
-import { convertNumberToCommasKLC } from '@utils'
+import { Device, convertNumberToCommasKLC } from '@utils'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 import { captureScreen } from 'react-native-view-shot'
 import Share from 'react-native-share'
@@ -81,13 +81,16 @@ export const PokerModalBounty = memo(
       })
     }).current
 
-    const downloadPrizeImg = useRef(() => {
+    const downloadPrizeImg = useRef(async () => {
+      if (Platform.OS === "android" && !(await Device.hasAndroidPermission(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE))) {
+        store.ToasterStore.addSnackbar('Storage permission denied. Please try again', SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
+        return
+      }
       footerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
       captureScreen().then(uri => {
         const tag = Platform.OS === 'android' ? 'file://' + uri : uri
         CameraRoll.save(tag)
           .then(resp => {
-            hide()
             store.ToasterStore.addSnackbar(
               'Downloaded Successfully',
               SnackbarStatus.SUCCESS,
@@ -96,7 +99,6 @@ export const PokerModalBounty = memo(
             )
           })
           .catch(() => {
-            hide()
             store.ToasterStore.addSnackbar('Downloaded Failed', SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
           })
       })
