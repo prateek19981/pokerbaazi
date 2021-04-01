@@ -2,6 +2,10 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
+const MAIN_BANNER_WIDTH_ASPECT_RATIO = 375 / 150
+const MAIN_BANNER_WIDTH = Device.screenWidth
+const MAIN_BANNER_HEIGHT = MAIN_BANNER_WIDTH / MAIN_BANNER_WIDTH_ASPECT_RATIO
+
 export const styles = StyleSheet.create({
 
   Container: {
@@ -19,5 +23,11 @@ export const styles = StyleSheet.create({
     bottom: 0,
     zIndex: 1000,
   } as ViewStyle,
+
+  MainBanner: {
+    resizeMode: 'contain',
+    height: MAIN_BANNER_HEIGHT,
+    width: MAIN_BANNER_WIDTH,
+  } as ImageStyle,
 
 })

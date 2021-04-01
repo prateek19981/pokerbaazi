@@ -18,7 +18,8 @@ export const SpecialSeriesInfo: React.FunctionComponent<SpecialSeriesInfoProps> 
       <CustomImage
         resizeMode={FastImage.resizeMode.contain}
         style={styles.MainBanner}
-        source={{ uri: 'https://mobile.alphabetabox.com/config/special-series/assets/ss-info-main-banner.png' }}/>
+        source={{ uri: 'https://mobile.alphabetabox.com/config/special-series/assets/ss-info-main-banner.png?V=10' }}
+      />
     </SafeAreaView>
   )
 })
