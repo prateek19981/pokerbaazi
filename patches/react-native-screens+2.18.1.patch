@@ -1,0 +1,44 @@
+diff --git a/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenFragment.java b/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenFragment.java
+index 6a8ef5c..1a37d62 100644
+--- a/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenFragment.java
++++ b/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenFragment.java
+@@ -65,13 +65,13 @@ public class ScreenFragment extends Fragment {
+   }
+
+   public void onContainerUpdate() {
+-    if (!hasChildScreenWithConfig(getScreen())) {
+-      // if there is no child with config, we look for a parent with config to set the orientation
+-      ScreenStackHeaderConfig config = findHeaderConfig();
+-      if (config != null && config.getScreenFragment().getActivity() != null) {
+-        config.getScreenFragment().getActivity().setRequestedOrientation(config.getScreenOrientation());
+-      }
+-    }
++//    if (!hasChildScreenWithConfig(getScreen())) {
++//      // if there is no child with config, we look for a parent with config to set the orientation
++//      ScreenStackHeaderConfig config = findHeaderConfig();
++//      if (config != null && config.getScreenFragment().getActivity() != null) {
++//        config.getScreenFragment().getActivity().setRequestedOrientation(config.getScreenOrientation());
++//      }
++//    }
+   }
+
+   private @Nullable ScreenStackHeaderConfig findHeaderConfig() {
+diff --git a/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStackHeaderConfig.java b/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStackHeaderConfig.java
+index 0cdd4fb..fbed805 100644
+--- a/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStackHeaderConfig.java
++++ b/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStackHeaderConfig.java
+@@ -173,10 +173,10 @@ public class ScreenStackHeaderConfig extends ViewGroup {
+     }
+
+     // orientation
+-    if (getScreenFragment() == null || !getScreenFragment().hasChildScreenWithConfig(getScreen())) {
+-      // we check if there is no child that provides config, since then we shouldn't change orientation here
+-      activity.setRequestedOrientation(mScreenOrientation);
+-    }
++    //    if (getScreenFragment() == null || !getScreenFragment().hasChildScreenWithConfig(getScreen())) {
++    //      // we check if there is no child that provides config, since then we shouldn't change orientation here
++    //      activity.setRequestedOrientation(mScreenOrientation);
++    //    }
+
+     if (mIsHidden) {
+       if (mToolbar.getParent() != null) {
