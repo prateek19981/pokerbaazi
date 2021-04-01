@@ -857,7 +857,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 4E6074C183DC504620A124B1 /* Pods-NewPokerBase.stagingprod.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-staging";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-staging-prod";
 				BRANCH_DOMAIN = pokerbaazi.app.link;
 				BRANCH_KEY = key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5;
 				BRANCH_URI_SCHEME = pokerbaazimobile;
