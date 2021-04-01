@@ -304,7 +304,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       </View>
       {isLoading
         ? <LoadProgress visible={true} />
-        : !isFailed
+        : isFailed
           ? <GenericErrorLottie
             detail={translate(`emptyStateMessages.noInternetAvailable`)}
             actionText={translate(`emptyStateMessages.actionTextTryAgain`)}

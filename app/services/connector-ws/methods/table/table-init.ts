@@ -864,6 +864,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   }
 
   if (finalTableDetails.isFinalTable) {
+    this.fireDataEvent('table-final-table', finalTableDetails)
     this.fireAnimationEvent('table-final-table', finalTableDetails)
   }
 

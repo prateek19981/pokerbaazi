@@ -220,7 +220,7 @@ const LeaderBoardHeader = types
           case 'date_time':
             return [
               { key: 'group_id', value: id },
-              { key: 'start_date', value: `${startDate} ${time}` },
+              { key: 'start_date', value: `${date} ${time}` },
             ]
           case 'date':
             return [
@@ -250,14 +250,11 @@ const LeaderBoardHeader = types
     const fetchLeaderBoardUserLists = flow(function* (screenId: string, gameType: string, filter?: {}) {
 
       try {
-        let params
-
+        let params = []
         if (gameType === "cash") {
           params = getFilterUserParams(self.cashData[self.selectedIndex] || {}, filter)
-
         } else {
           params = getFilterUserParams(self.tournamentData[self.selectedIndex] || {}, filter)
-
         }
 
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.PENDING, error: '' })
@@ -272,6 +269,7 @@ const LeaderBoardHeader = types
         self.isLoadingUserList = false
       } catch (e) {
         self.isLoadingUserList = false
+        updateLeaderBoardUsers([])
         switch (e.code) {
           case 422080 :
             self.snackbars.put({

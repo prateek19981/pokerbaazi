@@ -4,6 +4,7 @@ import {
   Keyboard,
   KeyboardAvoidingView,
   Platform,
+  StatusBar,
   Text,
   TextInput,
   TouchableOpacity,
@@ -160,9 +161,11 @@ const PokerModalChatComponent = memo(
 
     const hide = useRef(() => {
       gameModalRef.current.hide()
+      StatusBar.setHidden(true)
     }).current
 
     const show = useRef(() => {
+      StatusBar.setHidden(false)
       gameModalRef.current.show()
     }).current
 
@@ -241,7 +244,7 @@ const PokerModalChatComponent = memo(
     }
 
     const onModalHide = useRef(() => {
-      gameModalRef.current.hide()
+      hide()
       closeActionSheet()
       closeOptionSheet()
       onHide()
@@ -255,7 +258,7 @@ const PokerModalChatComponent = memo(
       <SwipeModal
         tag={'PokerModalChat'}
         ref={gameModalRef}
-        onBackdropPress={() => { gameModalRef.current.hide() }}
+        onBackdropPress={hide}
         onModalHide={onModalHide}
         animationOffset={-200}
         slideDirection={'right'}
@@ -266,7 +269,7 @@ const PokerModalChatComponent = memo(
         contentContainerStyle={styles.MainContainer}
       >
         <View style={{ flex: 1 }}>
-          <KeyboardAvoidingView style={{ flex: 1 }} behavior={'height'} keyboardVerticalOffset={15} >
+          <KeyboardAvoidingView style={{ flex: 1 }} behavior={'height'} keyboardVerticalOffset={15}>
             <FlatList
               ref={chatList}
               data={chatHistory || []}
@@ -286,8 +289,8 @@ const PokerModalChatComponent = memo(
             <View style={styles.ChatActionContainer} onStartShouldSetResponder={() => true} onResponderGrant={closeSheet}>
               <View style={styles.InputContainer}>
                 <TextInput
-                  onFocus={closeSheet}
                   ref={chatInputRef}
+                  onFocus={closeSheet}
                   placeholder={'Type your message'}
                   placeholderTextColor={colors.palette.greyCC}
                   style={styles.InputStyle}
@@ -385,7 +388,6 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   }
 
   const onHide = () => {
-    Keyboard.dismiss()
     setData({ loaded: false, chatMessages: [] })
   }
 

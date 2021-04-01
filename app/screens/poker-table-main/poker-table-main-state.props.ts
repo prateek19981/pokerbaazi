@@ -342,6 +342,8 @@ export interface PokerTableState {
 
   isPrivateTable: boolean,
 
-  chatMessages: PokerTableChatHistoryItemModel[]
+  chatMessages: PokerTableChatHistoryItemModel[],
+
+  isFinalGame: boolean
 
 }

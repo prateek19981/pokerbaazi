@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { CardView, SwipeModal } from '@components'
-import { KeyboardAvoidingView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { KeyboardAvoidingView, StatusBar, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from './poker-modal-player-details.styles'
 import { colors } from '@theme'
 import { Device } from '@utils'
@@ -21,11 +21,17 @@ export const NotesInput = memo(
 
     const setUserName = useRef(setUserName => userNameRef.current.setNativeProps({ text: setUserName })).current
 
-    useImperativeHandle(ref, () => ({
-      show: notesInputModalRef.current.show,
-      hide: notesInputModalRef.current.hide,
-      setUserName,
-    }))
+    const show = useRef(() => {
+      StatusBar.setHidden(false)
+      notesInputModalRef.current && notesInputModalRef.current.show()
+    }).current
+
+    const hide = useRef(() => {
+      StatusBar.setHidden(true)
+      notesInputModalRef.current && notesInputModalRef.current.hide()
+    }).current
+
+    useImperativeHandle(ref, () => ({ show, hide, setUserName }))
 
     const closeModal = () => {
       playerNoteRef.current.blur()

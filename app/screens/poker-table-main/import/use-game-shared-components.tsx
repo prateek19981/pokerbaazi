@@ -38,6 +38,8 @@ export interface SharedComponentsRef {
   buyIn: MutableRefObject<Modal>
   topUp: MutableRefObject<Modal>
   tabs: MutableRefObject<Tabs>
+  desk: MutableRefObject<any>
+  background: MutableRefObject<any>
 }
 
 export const useGameSharedComponents = function() {
@@ -54,6 +56,8 @@ export const useGameSharedComponents = function() {
     buyIn: useRef<Modal>(null),
     topUp: useRef<Modal>(null),
     tabs: useRef<Tabs>(null),
+    desk: useRef(new Array(3).map((_, i) => null)),
+    background: useRef(new Array(3).map((_, i) => null))
   }
 
   const modals = useMemo(() => (
