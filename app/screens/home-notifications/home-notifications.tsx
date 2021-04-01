@@ -6,7 +6,7 @@ import {
   DATE_FORMAT,
   Device,
   getDateDiffInMiliseconds,
-  getFormattedDate,
+  getSplitDateTime,
   getMillis,
 } from '@utils'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -65,8 +65,8 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   }, [isLoading])
 
   const renderItem = useCallback(({ item, index }) => {
-    const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(item.date, DATE_FORMAT['YYYY-MM-DD HH:mm:ss']))
-    const [remainsDays, remainsHours, remainsMins] = getFormattedDate(timeDifference * (timeDifference > 0 ? 1 : -1))
+    const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(item.date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss))
+    const [remainsDays, remainsHours, remainsMins] = getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))
     const finalDate =
       remainsDays > 0
         ? (`${remainsDays} days ago`)

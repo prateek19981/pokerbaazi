@@ -59,7 +59,7 @@ import TwoFactorStore from '../two-factor/two-factor'
 import { ForgotPasswordStore } from '../forgot-password'
 import { ForgotPasswordData } from '../forgot-password/forgot-password-data'
 import { AppConfigModel, AppConfigData } from '../app-config/app-config-store'
-import { AppBannersModel, AppBannersData } from '../app-banners/app-banners-store'
+import { AppBannersModel } from '../app-banners/app-banners-store'
 
 const rootStoreProps = {
   BaaziRewardStore: types.optional(BaaziRewardsModel, BaaziRewardsData),
