@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useRef } from 'react'
+import React, { FunctionComponent, useState } from 'react'
 import { CustomImage, SwipeModal } from '@components'
 import { styles } from './banner-modal.styles'
 import { Text, TouchableOpacity, View } from 'react-native'
@@ -12,11 +12,12 @@ export const BannerModal: FunctionComponent = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const { homescreenBanner, isVisible } = store.AppBannersStore
-  const bannerModalRef = useRef(null)
-
+  const [imageLoaded, setImageLoaded] = useState(false)
   const closeBannerModal = () => {
     store.AppBannersStore.setVisible(false)
   }
+
+  const onLoad = () => setImageLoaded(true)
 
   if (!homescreenBanner) return null
 
@@ -25,28 +26,28 @@ export const BannerModal: FunctionComponent = observer(() => {
       onBackdropPress={closeBannerModal}
       onModalHide={closeBannerModal}
       showHeader={false}
-      animationOffset={-500}
+      animationOffset={-150}
       containerStyle={styles.Modal}
-      isVisible={isVisible}
+      isVisible={isVisible && imageLoaded}
     >
-      <View style={styles.Container}>
-        <TouchableOpacity
-          activeOpacity={0.95}
-          onPress={() => {
-            closeBannerModal()
-            deeplinkNavigate(navigation, homescreenBanner, true).then(() => {})
-          }}
-        >
-          {
+      <TouchableOpacity
+        style={styles.Container}
+        activeOpacity={0.95}
+        onPress={() => {
+          closeBannerModal()
+          deeplinkNavigate(navigation, homescreenBanner, true).then(() => {})
+        }}
+      >
+        {
             homescreenBanner?.imageUri &&
             <CustomImage
               source={{ uri: homescreenBanner.imageUri }}
               style={styles.BannerImage}
               resizeMode={'contain'}
+              onLoad={onLoad}
             />
-          }
-        </TouchableOpacity>
-      </View>
+        }
+      </TouchableOpacity>
     </SwipeModal>
   )
 })

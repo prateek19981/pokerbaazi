@@ -40,8 +40,6 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
     screen && navigation.navigate(screen, params)
   }, [])
 
-  const jumpToCashier = TabActions.jumpTo('Cashier')
-
   return (
     <View style={styles.Container}>
       <TouchableOpacity activeOpacity={0.6} style={styles.UserInfoContainer} onPress={() => onPressNavigateToScreen('DrawerMyInfo')}>
@@ -63,7 +61,7 @@ export const LobbyDrawer: React.FunctionComponent<LobbyDrawerProps> = observer((
       <ScrollView {...props}>
         <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerMyInfo')} style={styles.Button}><Icon name={'lobby-drawer-my-profile'} size={20}/><Text
           style={styles.MenuItemText}>My Profile</Text></TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} onPress={() => { navigation.dispatch(DrawerActions.closeDrawer()); navigation.dispatch(jumpToCashier) }} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
+        <TouchableOpacity activeOpacity={0.6} onPress={() => { navigation.dispatch(DrawerActions.closeDrawer()); navigation.navigate('Cashier') }} style={styles.Button}><Icon name={'lobby-drawer-cashier'} size={20}/><Text
           style={styles.MenuItemText}>Cashier</Text></TouchableOpacity>
         <TouchableOpacity activeOpacity={0.6} onPress={() => onPressNavigateToScreen('CashierOffers')} style={styles.Button}><Icon name={'lobby-drawer-promotion'} size={20}/><Text
           style={styles.MenuItemText}>Promotions & Offers</Text></TouchableOpacity>

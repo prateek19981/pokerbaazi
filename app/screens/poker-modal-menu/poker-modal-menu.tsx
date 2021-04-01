@@ -176,11 +176,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
   }
 
-  const jumpToCashier = TabActions.jumpTo('Cashier')
   const cashierHandler = async () => {
     hide()
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
-    navigation.dispatch(jumpToCashier)
+    navigation.navigate('Cashier')
   }
 
   useEffect(() => {

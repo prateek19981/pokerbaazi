@@ -48,6 +48,12 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
   )
 
   const navigateToTableNavigator = (item) => {
+    // Issue or restriction with stackPresentation:modal doesn't close the modal
+    // when navgating away (works for 1st time)
+    // Could be related to https://github.com/software-mansion/react-native-screens/issues/826
+    if (Device.isIOS) {
+      navigation.goBack()
+    }
     navigation.navigate('SwitchTabs', {
       screen: 'PokerTableMain',
       params: {

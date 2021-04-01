@@ -63,7 +63,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const hasOpenTables = store.PokerTables.hasOpenTables
 
   const { showStats, showImage } = getMainCardInfo()
-  const jumpToCashier = TabActions.jumpTo('Cashier')
   const [isNotificationAvailable, setIsNotificationAvailable] = useState(isNewNotificationsAvailable)
   const branchUnsubscribe = useRef(null)
 
@@ -178,7 +177,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const navigateToCashier = () => {
     const eventData = { "screen_name": "Cashier" }
     trackCustomEvent(authDetails, screenNavigationEventName, eventData).then(() => {})
-    navigation.dispatch(jumpToCashier)
+    navigation.navigate('Cashier')
   }
 
   const navigateToNotifications = () => {
