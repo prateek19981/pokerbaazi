@@ -76,7 +76,7 @@ export const styles = StyleSheet.create({
     marginLeft: 5,
   },
   SwitchStyle: {
-    transform: [{ scaleX: 0.8 }, { scaleY: 0.8 }],
+    transform: [{ scaleX: 0.9 }, { scaleY: 0.9 }],
   },
   ButtonText: {
     fontFamily: fonts.regular,
@@ -102,7 +102,7 @@ export const styles = StyleSheet.create({
   ItemContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 44,
+    minHeight: 51,
   },
   ItemText: {
     flex: 1,
