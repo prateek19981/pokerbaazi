@@ -1,5 +1,4 @@
-// eslint-disable-next-line react-native/split-platform-components
-import { AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform, PermissionsAndroid } from 'react-native'
+import { AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform } from 'react-native'
 import Constants from 'expo-constants'
 import { initialWindowMetrics } from 'react-native-safe-area-context'
 import { isNumber } from './format'
@@ -184,17 +183,6 @@ export const Device = {
   get isRelease(): boolean {
     return BuildConfig.BUILD_TYPE === 'release'
   },
-
-  hasAndroidPermission: async (permission) => {
-    const hasPermission = await PermissionsAndroid.check(permission)
-    if (hasPermission) {
-      return true
-    }
-
-    const status = await PermissionsAndroid.request(permission)
-    return status === 'granted'
-  }
-
 }
 
 setAccessibility()

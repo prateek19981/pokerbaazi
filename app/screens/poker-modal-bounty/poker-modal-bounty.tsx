@@ -1,12 +1,11 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-// eslint-disable-next-line react-native/split-platform-components
-import { TextInput, TouchableOpacity, View, Alert, Platform, PermissionsAndroid } from 'react-native'
+import { TextInput, TouchableOpacity, View, Alert, Platform } from 'react-native'
 import { IconWidth, styles } from './poker-modal-bounty.styles'
 import assets from './poker-modal-bounty.assets'
 import { colors, Icon } from '@theme'
 import { CustomImageBackground, SwipeModal } from '@components'
 import { SwipeModalProps } from '../../components/swipe-modal/swipe-modal.props'
-import { Device, convertNumberToCommasKLC } from '@utils'
+import { AndroidPermissions, convertNumberToCommasKLC } from '@utils'
 import { CustomImage, CustomImageRef } from '../../components/custom-image/custom-image'
 import { captureScreen } from 'react-native-view-shot'
 import Share from 'react-native-share'
@@ -83,7 +82,7 @@ export const PokerModalBounty = memo(
     }).current
 
     const downloadPrizeImg = useRef(async () => {
-      if (Platform.OS === "android" && !(await Device.hasAndroidPermission(PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE))) {
+      if (Platform.OS === "android" && !(await AndroidPermissions.hasAndroidPermission(AndroidPermissions.WRITE_EXTERNAL_STORAGE))) {
         store.ToasterStore.addSnackbar('Storage permission denied. Please try again', SnackbarStatus.FAILURE, true, SnackbarDuration.MEDIUM)
         return
       }
