@@ -86,7 +86,11 @@ import {
   HomePrivateGamesShareTableModal,
   GuestActivateLegacyUser,
   Leaderboards,
-  LeaderboardInfo
+  LeaderboardInfo,
+  SpecialSeriesInfo,
+  SpecialSeriesSchedule,
+  SpecialSeriesOffers,
+  SpecialSeriesLeaderboard
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -103,6 +107,7 @@ const MainStack = createNativeStackNavigator()
 const LobbyStack = createNativeStackNavigator()
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
+const SpecialSeriesTabs = createBottomTabNavigator()
 const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isRelease ? null : createNativeStackNavigator()
@@ -150,6 +155,30 @@ const LobbyTabsNavigator = observer((props) => {
       <LobbyTabs.Screen name="Cashier" component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
       <LobbyTabs.Screen name="More" component={LobbyMore} options={getTabOptions('footer-more', 'More')} />
     </LobbyTabs.Navigator>
+  )
+})
+
+const SpecialSeriesTabsNavigator = observer((props) => {
+  const getTabOptions = useCallback((icon, label) => {
+    const getTextColor = (focused) => ({
+      color: focused
+        ? styles.tabBarOptions.tabBarActiveTintColor
+        : styles.tabBarOptions.tabBarInactiveTintColor
+    })
+    return {
+      tabBarIcon: ({ focused }) => <IconFooter icon={icon} active={focused}/>,
+      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarShowLabel: true,
+    }
+  }, [])
+
+  return (
+    <SpecialSeriesTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets}>
+      <SpecialSeriesTabs.Screen name="SpecialSeriesInfo" component={SpecialSeriesInfo} options={getTabOptions('footer-home', 'Info')} />
+      <SpecialSeriesTabs.Screen name="SpecialSeriesSchedule" component={SpecialSeriesSchedule} options={getTabOptions('footer-winners', 'Schedule')} />
+      <SpecialSeriesTabs.Screen name="SpecialSeriesOffers" component={SpecialSeriesOffers} options={getTabOptions('footer-cashier', 'Offers')} />
+      <SpecialSeriesTabs.Screen name="SpecialSeriesLeaderboard" component={SpecialSeriesLeaderboard} options={getTabOptions('footer-more', 'Leaderboard')} />
+    </SpecialSeriesTabs.Navigator>
   )
 })
 
@@ -257,6 +286,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierWalletList" component={CashierWalletList} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierAddName" component={CashierAddName} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierUpiList" component={CashierUpiList} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="SpecialSeries" component={SpecialSeriesTabsNavigator} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />
