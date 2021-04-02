@@ -2,6 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 const FontSizeAndFamily = { fontSize: 12, fontFamily: fonts.regular }
+
 const SubFontSizeAndFamily = {
   fontSize: 10,
   fontFamily: fonts.regular,
@@ -12,28 +13,26 @@ const middle = {
 }
 
 export const styles = StyleSheet.create({
-  Flex: {
-    flex: 1,
-  },
-  PlusButtonPosition: {
-    marginRight: 7,
+  Container: {
+    flexGrow: 1,
   } as ViewStyle,
 
-  DocumentNumberText: {
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey90,
-    marginLeft: 10,
-    // marginTop: 5
-  },
-
-  BackSideButtonPosition: {
-    marginRight: 8,
+  Loader: {
+    zIndex: 1,
+    ...StyleSheet.absoluteFillObject,
   } as ViewStyle,
 
-  UploadDocumentWrapperBorder: {
-    borderStyle: 'dashed',
-  },
+  CardViewContainer: {
+    marginHorizontal: 17,
+    marginVertical: 17,
+  } as ViewStyle,
+
+  AddressProofContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 17,
+    marginHorizontal: 17,
+  } as ViewStyle,
 
   AddressProofDescription: {
     color: colors.palette.grey61,
@@ -44,144 +43,71 @@ export const styles = StyleSheet.create({
     marginRight: 17,
   },
 
-  DocumentTypeButtonIcon: {
-    width: 16,
-    paddingHorizontal: 7,
+  DocumentTypeContainer: {
+    marginHorizontal: 10,
   } as ViewStyle,
 
-  AddressProofWrapper: {
-    flexDirection: 'row',
-    marginVertical: 17,
-    marginHorizontal: 17,
-    alignItems: 'center',
+  DocumentTypeText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey90,
+  },
+
+  ViewContainer: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.greyBF,
+    paddingVertical: 5,
+    marginBottom: 1
   } as ViewStyle,
 
-  AddressVerificationAddressLogo: {
-    marginHorizontal: 16,
-  } as ImageStyle,
-
-  AddressVerificationAddressNumber: {
-    color: colors.palette.greyB3,
-    ...FontSizeAndFamily,
-  } as TextStyle,
-
-  AddressVerificationButtonTitle: {
-    ...FontSizeAndFamily,
-    fontSize: 16,
-    color: colors.palette.white,
-  } as TextStyle,
-
-  AddressVerificationButtonWrapper: {
-    backgroundColor: colors.palette.blue04,
-    borderRadius: 5,
-    height: 50,
-    ...middle,
-    marginHorizontal: 15,
-    marginTop: 37,
-  } as ViewStyle,
-
-  AddressVerificationVerificationLogo: {
-    marginHorizontal: 17,
-    alignSelf: 'flex-end',
-  } as ImageStyle,
-
-  AddressVerificationVerificationMark: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    flex: 1,
-  } as ViewStyle,
-
-  AddressVerificationVerificationText: {
-    color: colors.palette.grey61,
-    ...FontSizeAndFamily,
-  } as TextStyle,
-
-  AddressVerificationWrapper: {
-    flexDirection: 'row',
-    borderColor: colors.palette.green22,
-    borderRadius: 8,
-    height: 66,
-    alignItems: 'center',
-    marginVertical: 12,
-    marginHorizontal: 15,
-    borderWidth: 1,
-    backgroundColor: colors.palette.white,
-  } as ViewStyle,
-
-  DocumentTypeButtonBorderChecked: {
-    borderColor: colors.palette.blue04,
-  } as ViewStyle,
-
-  DocumentTypeButtonButtonBorder: {
-    flex: 1,
-    flexDirection: 'row',
-    borderRadius: 6,
-    borderWidth: 1,
-    borderColor: colors.palette.greyA2,
-    ...middle,
-  } as ViewStyle,
-
-  DocumentTypeButtonButtonWrapper: {
-    height: 31,
-    marginLeft: 14,
-  } as ViewStyle,
-
-  DocumentTypeButtonTitle: {
-    color: colors.palette.grey9E,
+  PlaceholderText: {
+    fontFamily: fonts.regular,
     fontSize: 12,
-    fontFamily: fonts.light,
-    marginHorizontal: 8,
+    lineHeight: 17,
+    color: colors.palette.darkGrey
   } as TextStyle,
 
-  DocumentTypeButtonTitleChecked: {
-    color: colors.palette.blue04,
+  InputAndroidPicker: {
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    color: colors.palette.darkGrey,
+    marginBottom: 0,
+    height: 24
   } as TextStyle,
 
-  DocumentTypeButtonWrapper: {
+  InputAndroidContainer: {
+    zIndex: 10,
+    marginRight: 40,
+    borderWidth: 1,
+    borderColor: colors.palette.transparent
+  } as ViewStyle,
+
+  BottomBorder: {
+    borderBottomWidth: 1.5,
+    borderBottomColor: colors.palette.greyDB,
+  } as ViewStyle,
+
+  Placeholder: {
+    fontSize: 12,
+    borderBottomColor: colors.palette.greyBF
+  } as TextStyle,
+
+  UploadDocumentContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    flex: 1.2,
-    marginBottom: 17,
-  } as ViewStyle,
-
-  ImageValidationNoteDescription: {
-    fontSize: 10,
-    color: colors.palette.redD5,
-  } as TextStyle,
-
-  ImageValidationNoteNote: {
-    color: colors.palette.grey9E,
-    ...SubFontSizeAndFamily,
-  } as TextStyle,
-
-  ImageValidationNoteSubDescription: {
-    color: colors.palette.redD5,
-    ...SubFontSizeAndFamily,
-  } as TextStyle,
-
-  ImageValidationNoteWrapper: {
-    alignItems: 'center',
-  } as ViewStyle,
-
-  SelectDocumentDescription: {
-    flex: 1,
-    color: colors.palette.grey61,
-    ...FontSizeAndFamily,
-  } as TextStyle,
-
-  SelectDocumentWrapper: {
+    marginTop: 32,
+    marginBottom: 6,
     marginHorizontal: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
   } as ViewStyle,
 
-  Container: {
-    marginHorizontal: 17,
-    marginVertical: 17,
+  UploadFrontDocument: {
+    flex: 1,
+    marginRight: 15
   } as ViewStyle,
 
   UploadDocumentButton: {
     flex: 1,
+    height: 116,
     backgroundColor: colors.palette.greyF5,
     ...middle,
     borderRadius: 5,
@@ -189,6 +115,16 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     overflow: 'hidden',
   } as ViewStyle,
+
+  UploadDocumentButtonBorder: {
+    borderStyle: 'dashed',
+  },
+
+  UploadDocumentUploadedImage: {
+    resizeMode: 'cover',
+    height: '100%',
+    width: '100%',
+  } as ImageStyle,
 
   UploadDocumentButtonTitle: {
     color: colors.palette.blue04,
@@ -198,18 +134,45 @@ export const styles = StyleSheet.create({
     marginTop: 18,
   } as TextStyle,
 
-  UploadDocumentUploadedImage: {
-    resizeMode: 'cover',
-    height: '100%',
-    width: '100%',
-  } as ImageStyle,
+  ErrorText: {
+    marginTop: 2,
+    fontSize: 10,
+    color: colors.palette.redFF,
+    textAlign: 'center'
+  } as TextStyle,
 
-  UploadDocumentWrapper: {
-    flexDirection: 'row',
+  UploadBackDocument: {
+    flex: 1,
+    marginLeft: 15
+  } as ViewStyle,
+
+  ImageValidationNoteContainer: {
+    alignItems: 'center',
+    paddingHorizontal: 30
+  } as ViewStyle,
+
+  ImageValidationNoteNote: {
+    textAlign: 'center',
+    color: colors.palette.grey9E,
+    ...SubFontSizeAndFamily,
+  } as TextStyle,
+
+  ImageValidationNoteDescription: {
+    fontSize: 10,
+    color: colors.palette.redD5,
+  } as TextStyle,
+
+  VerificationButtonContainer: {
+    marginVertical: 20,
+    marginHorizontal: 15,
+  } as ViewStyle,
+
+  NextButtonContainer: {
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: colors.palette.green22,
     justifyContent: 'center',
-    height: 102,
-    marginVertical: 19,
-    marginHorizontal: 14,
+    alignItems: 'center',
   } as ViewStyle,
 
   VerificationButtonTitle: {
@@ -217,34 +180,45 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.regular,
   } as TextStyle,
-  VerificationButtonWrapper: {
-    marginTop: 20,
-    marginBottom: 16,
+
+  UnderProcessCardView: {
+    backgroundColor: colors.palette.white,
+    borderRadius: 8,
     marginHorizontal: 15,
-    borderRadius: 5,
-    height: 50,
-    backgroundColor: colors.palette.green22,
-    ...middle,
+    marginTop: 15,
+    height: 66,
+    borderColor: colors.palette.goldFB,
+    borderWidth: 1,
+    shadowColor: colors.palette.shadowColor,
   } as ViewStyle,
 
-  Wrapper: {
-    backgroundColor: colors.palette.greyF2,
+  UnderProcessCardContainer: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginHorizontal: 16,
+    flex: 1,
+    justifyContent: 'space-between',
   } as ViewStyle,
-})
 
-export const pickerSelectStyles = StyleSheet.create({
-  inputIOS: {
+  CardIconText: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  CardTextContainer: {
+    lineHeight: 24,
+    marginLeft: 11,
+  } as ViewStyle,
+
+  CardTextOne: {
     fontSize: 12,
-    color: colors.palette.black00,
-    marginVertical: 5,
-    lineHeight: 15,
-    textAlign: "left"
-  },
-  inputAndroid: {
+    fontFamily: fonts.regular,
+    color: colors.palette.grey61,
+  } as TextStyle,
+
+  CardTextTwo: {
     fontSize: 12,
-    color: colors.palette.black00,
-    marginVertical: 5,
-    lineHeight: 15,
-    textAlign: "left"
-  }
+    fontFamily: fonts.regular,
+    color: colors.palette.greyB3,
+  } as TextStyle,
 })

@@ -21,11 +21,25 @@ export class GetKycStatus implements BaseApiHandler {
     const {
       remaining_steps: kycRemainingStep,
       status: kycStepStatus,
-      message
+      document_no: documentNo,
+      message,
+      active_method: activeMethod,
+      address_documents: addressDocuments
     } = result.response?.data[0]
 
+    let transformedDocuments = [{
+      value: 'aadhar',
+      label: 'Aadhar'
+    }]
+    if (addressDocuments) {
+      transformedDocuments = addressDocuments.map((item) => ({
+        value: item.key,
+        label: item.name,
+      }))
+    }
+
     const resultantObject = {
-      kycRemainingStep, kycStepStatus, message
+      kycRemainingStep, kycStepStatus, documentNo, message, activeMethod, addressDocuments: transformedDocuments
     }
     return { ...resultantObject }
   }

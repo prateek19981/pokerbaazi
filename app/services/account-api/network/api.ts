@@ -64,6 +64,10 @@ import { GameLogout } from '../api-invokes/game-logout'
 import { GetKycUrl } from '../api-invokes/get-kyc-url'
 import { PostKycVerifyEmailOtp } from '../api-invokes/post-kyc-verfiy-email-otp'
 import { ForgotPassword } from '../api-invokes/forgot-password'
+import { PostAccountDetails } from '../api-invokes/post-account-details'
+import { PostDocDetails } from '../api-invokes/post-doc-details'
+import { PostUploadDetails } from '../api-invokes/post-upload-details'
+import { PutUploadDocs } from '../api-invokes/put-upload-docs'
 
 /**
  * Manages all requests to the API.
@@ -238,6 +242,34 @@ export class Api {
    */
   static async postProfileDetails(payload) {
     return new PostProfileDetails().invoke(payload)
+  }
+
+  /**
+   * Post user account details using axios
+   */
+  static async postAccountDetails(payload) {
+    return new PostAccountDetails().invoke(payload)
+  }
+
+  /**
+   * Post user account details using axios
+   */
+  static async postDocDetails(payload) {
+    return new PostDocDetails().invoke(payload)
+  }
+
+  /**
+   * Post user account details using axios
+   */
+  static async postUploadDetails(payload) {
+    return new PostUploadDetails().invoke(payload)
+  }
+
+  /**
+   * Post user account details using axios
+   */
+  static async putUploadDocs(payload) {
+    return new PutUploadDocs().invoke(payload)
   }
 
   /**

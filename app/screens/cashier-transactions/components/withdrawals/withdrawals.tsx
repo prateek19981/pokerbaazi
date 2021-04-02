@@ -48,11 +48,13 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   useToaster(ScreenID, rootStore.WalletTransactionStore)
 
   useEffect(() => {
-    if (isRevertSuccessful && isFocused) {
-      setIsRevertLoading(true)
-      fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
-      setIsRevertLoading(false)
-    }
+    (async () => {
+      if (isRevertSuccessful && isFocused) {
+        setIsRevertLoading(true)
+        await fetchTransactions(ScreenID, WalletTransactionTabs.withdrawal)
+        setIsRevertLoading(false)
+      }
+    })()
   }, [isRevertSuccessful])
 
   useEffect(() => {

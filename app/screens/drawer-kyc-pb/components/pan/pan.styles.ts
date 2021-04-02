@@ -2,18 +2,14 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  LoginInput: {
-    marginHorizontal: 15,
-  },
-  LoginInputText: {
-    marginHorizontal: 15,
-    marginTop: 2,
-  },
-  ContentContainer: {
-    flexGrow: 1,
-  },
   Container: {
+    flexGrow: 1,
     backgroundColor: colors.palette.greyF2,
+  } as ViewStyle,
+
+  Loader: {
+    zIndex: 1,
+    ...StyleSheet.absoluteFillObject,
   } as ViewStyle,
 
   PanForm: {
@@ -22,13 +18,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
     marginTop: 15,
     shadowColor: colors.palette.shadowColor,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 4.5,
   } as ViewStyle,
 
   PanTextContainer: {
@@ -49,15 +38,27 @@ export const styles = StyleSheet.create({
     marginTop: 8,
   } as ViewStyle,
 
-  VerifyButtonContainer: {
-    height: 50,
+  LoginInput: {
     marginHorizontal: 15,
-    marginTop: 14,
-    backgroundColor: colors.palette.green22,
-    borderRadius: 5,
-    alignItems: 'center',
-    justifyContent: 'center',
+  } as ViewStyle,
+
+  LoginInputText: {
+    marginHorizontal: 15,
+    marginTop: 2,
+  } as TextStyle,
+
+  VerifyButtonContainer: {
     marginBottom: 27,
+    marginTop: 14,
+    marginHorizontal: 15,
+  } as ViewStyle,
+
+  NextButtonContainer: {
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: colors.palette.green22,
+    justifyContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   VerifyText: {
@@ -75,16 +76,6 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.goldFB,
     borderWidth: 1,
     shadowColor: colors.palette.shadowColor,
-  } as ViewStyle,
-
-  NextButtonContainer: {
-    height: 50,
-    marginHorizontal: 30,
-    marginTop: 37,
-    backgroundColor: colors.palette.blue04,
-    borderRadius: 5,
-    alignItems: 'center',
-    justifyContent: 'center',
   } as ViewStyle,
 
   VerifiedPanCardView: {
@@ -121,6 +112,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.grey61,
   } as TextStyle,
+
   PanTextTwo: {
     fontSize: 12,
     fontFamily: fonts.regular,

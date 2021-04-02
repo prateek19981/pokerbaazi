@@ -52,7 +52,9 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
     personalInformation,
     getProfileDetails,
     postKycVerifyEmailOtp,
-    otpError
+    otpError,
+    getKycRemainingSteps,
+    kycRemainingSteps
   } = rootStore.UserStore
 
   const {
@@ -76,6 +78,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
       (async () => {
         if (String(personalInformation.mobile).length !== 10) {
           setIsLoadingProfileDetails(true)
+          await getKycRemainingSteps(ScreenID)
           await getProfileDetails(ScreenID, ['personal_info'])
           setIsLoadingProfileDetails(false)
         }
@@ -117,7 +120,11 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
   }
 
   const onNavigationHandler = () => {
-    navigation.navigate('DrawerKyc')
+    if (kycRemainingSteps.activeMethod === 'invoid') {
+      navigation.navigate('DrawerKyc')
+    } else if (kycRemainingSteps.activeMethod === 'manual') {
+      navigation.navigate('DrawerKycPb')
+    }
   }
 
   const onOtpSubmitHandler = async (otp) => {

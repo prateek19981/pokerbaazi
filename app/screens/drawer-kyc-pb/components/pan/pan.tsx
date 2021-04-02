@@ -1,23 +1,55 @@
 import * as React from 'react'
-import { useRef, useState } from 'react'
-import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { useEffect, useRef, useState } from 'react'
+import {
+  InteractionManager,
+  Keyboard,
+  KeyboardAvoidingView,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native'
+
+import { useFocusEffect } from '@react-navigation/native'
+import isEmpty from 'lodash/isEmpty'
+import { Button } from 'react-native-elements'
+
+import { BetterInput, CardView, LoadProgress } from '@components'
+import { colors, Icon } from '@theme'
+import { validate } from '@utils'
 
 import { styles } from './pan.styles'
+
 import PanCard from './assets/pan-card.svg'
 import UnderProcess from './assets/under-process.svg'
 
-import { useFocusEffect } from '@react-navigation/native'
-
-import { BetterInput, CardView } from '../../../../components'
-import { colors, Icon } from '@theme'
+import { useStores } from '@models'
 
 export interface PanScreenProps {}
 
+const ScreenID = 'PANNUMBER'
+
+const panNumberConstraints = {
+  panNumber: {
+    format: {
+      pattern: "([A-Z]){5}([0-9]){4}([A-Z]){1}$",
+      message: "^Invalid pan number"
+    }
+  }
+}
+
 export const Pan: React.FunctionComponent<PanScreenProps> = props => {
-  const [pan, setPan] = useState('')
   const panRef = useRef(null)
-  const [underProcessPan, setUnderProcessPan] = useState(false)
-  const [verifiedPan, setVerifiedPan] = useState(false)
+  const [panNumber, setPanNumber] = useState('')
+  const [errorMsgForPan, setErrorMsgForPan] = useState('')
+  const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
+
+  const rootStore = useStores()
+
+  const {
+    postDocDetails, getKycRemainingSteps, kycRemainingSteps, documentNo, getProfileDetails, panCard
+  } = rootStore.UserStore
 
   useFocusEffect(
     React.useCallback(() => {
@@ -29,6 +61,58 @@ export const Pan: React.FunctionComponent<PanScreenProps> = props => {
     }, []),
   )
 
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      (async () => {
+        setIsLoadingProfileDetails(true)
+        await getKycRemainingSteps(ScreenID)
+        setIsLoadingProfileDetails(false)
+      })()
+    })
+    return () => {
+      task.cancel()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (kycRemainingSteps.kycRemainingStep === 1) {
+      (async () => {
+        setIsLoadingProfileDetails(true)
+        await getProfileDetails(ScreenID, ['pan_detail'])
+        setIsLoadingProfileDetails(false)
+      })()
+    }
+  }, [kycRemainingSteps.kycRemainingStep])
+
+  const onSubmit = async () => {
+    Keyboard.dismiss()
+    const error = validate(panNumberConstraints, { panNumber })
+    if (!isEmpty(error)) {
+      if (error.panNumber) {
+        setErrorMsgForPan(error.panNumber[0])
+      }
+      return
+    }
+
+    const payload = {
+      'doc_type': 'pan',
+      'doc_no': panNumber
+    }
+
+    setIsLoading(true)
+    await postDocDetails(ScreenID, payload)
+    await getKycRemainingSteps(ScreenID)
+    setIsLoading(false)
+
+  }
+
+  const handlePanNumberChange = (text) => {
+    if (!/[^a-z0-9]/gi.test(text)) {
+      setPanNumber(text.toUpperCase())
+      setErrorMsgForPan('')
+    }
+  }
+
   let content = (
     <CardView style={styles.PanForm}>
       <View style={styles.PanTextContainer}>
@@ -38,25 +122,36 @@ export const Pan: React.FunctionComponent<PanScreenProps> = props => {
       <View style={styles.InputContainer}>
         <BetterInput
           placeholder={'PAN Number'}
-          value={pan}
+          value={panNumber}
+          maxLength={10}
           returnKeyType={'next'}
           containerStyle={styles.LoginInput}
-          onChangeText={text => {
-            setPan(text)
-          }}
+          onChangeText={handlePanNumberChange}
           ref={panRef}
           descriptiveText={'10 characters PAN number'}
           descriptiveTextStyle={styles.LoginInputText}
+          isError={errorMsgForPan}
+          errorText={errorMsgForPan}
+          editable={!isLoading}
           onSubmitEditing={() => Keyboard.dismiss()}
         />
       </View>
-      <TouchableOpacity onPress={() => {}} style={styles.VerifyButtonContainer}>
-        <Text style={styles.VerifyText}>VERIFY</Text>
-      </TouchableOpacity>
+      <View style={styles.VerifyButtonContainer}>
+        <Button
+          title='VERIFY'
+          type='solid'
+          raised={true}
+          disabled={!panNumber || isLoading}
+          buttonStyle={styles.NextButtonContainer}
+          titleStyle={styles.VerifyText}
+          onPress={onSubmit}
+          loading={isLoading}
+        />
+      </View>
     </CardView>
   )
 
-  if (underProcessPan) {
+  if (kycRemainingSteps.kycRemainingStep === 2 && kycRemainingSteps.kycStepStatus.toLowerCase() === 'review') {
     content = (
       <View>
         <CardView style={styles.UnderProcessPanCardView}>
@@ -65,23 +160,19 @@ export const Pan: React.FunctionComponent<PanScreenProps> = props => {
               <PanCard />
               <View style={styles.PanTextView}>
                 <Text style={styles.PanTextOne}>Your PAN is being verified</Text>
-                <Text style={styles.PanTextTwo}>ANGPT7643R</Text>
+                <Text style={styles.PanTextTwo}>Pan No: {kycRemainingSteps.documentNo}</Text>
               </View>
             </View>
             <UnderProcess />
           </View>
         </CardView>
-        <TouchableOpacity onPress={() => {}} style={styles.NextButtonContainer}>
-          <Text style={styles.VerifyText}>NEXT</Text>
-        </TouchableOpacity>
       </View>
     )
   }
 
-  if (verifiedPan) {
+  if (kycRemainingSteps.kycRemainingStep !== 2) {
     content = (
       <CardView
-        /* eslint-disable-next-line react-native/no-color-literals */
         style={styles.VerifiedPanCardView}
       >
         <View style={styles.UnderProcessVerifiedContainer}>
@@ -89,7 +180,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = props => {
             <PanCard />
             <View style={styles.PanTextView}>
               <Text style={styles.PanTextOne}>Your PAN is verified</Text>
-              <Text style={styles.PanTextTwo}>ANGPT7643R</Text>
+              <Text style={styles.PanTextTwo}>Pan No: {panCard.panNumber}</Text>
             </View>
           </View>
           <Icon name={'checkbox-checked'} size={30} color={colors.palette.green22} />
@@ -99,8 +190,9 @@ export const Pan: React.FunctionComponent<PanScreenProps> = props => {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.ContentContainer} style={styles.Container}>
-      {content}
-    </ScrollView>
+    <KeyboardAvoidingView style={styles.Container}>
+      {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+        : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
+    </KeyboardAvoidingView>
   )
 }

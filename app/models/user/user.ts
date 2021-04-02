@@ -78,7 +78,14 @@ const UserStore = types
     kycRemainingSteps: {
       kycRemainingStep: 0,
       kycStepStatus: '',
-      message: ''
+      documentNo: '',
+      message: '',
+      activeMethod: '',
+      addressDocuments: []
+    },
+    uploadUrls: {
+      frontUrl: '',
+      backUrl: ''
     },
     supportedDocuments: [],
     isLoadingProfileDetails: true,
@@ -274,6 +281,72 @@ const UserStore = types
     })
 
     /**
+     *  Update user account info
+     */
+    const postAcccountDetails = flow(function* (screenId: string, payload: object) {
+      try {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        const data = yield Api.postAccountDetails(payload)
+      } catch (error) {
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.updateAccountDetailsFailed',
+        })
+      }
+    })
+
+    /**
+     *  Update user account info
+     */
+    const postDocDetails = flow(function* (screenId: string, payload: object) {
+      try {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        const data = yield Api.postDocDetails(payload)
+      } catch (error) {
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.updateDocDetailsFailed',
+        })
+      }
+    })
+
+    /**
+     *  Update user account info
+     */
+    const postUploadDetails = flow(function* (screenId: string, payload: object) {
+      try {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        const data = yield Api.postUploadDetails(payload)
+        self.uploadUrls = data.msg
+        return data.msg
+      } catch (error) {
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.updateFileDetailsFailed',
+        })
+      }
+    })
+
+    /**
+     *  Update user account info
+     */
+    const putUploadDocs = flow(function* (screenId: string, payload: object) {
+      try {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+        const data = yield Api.putUploadDocs(payload)
+      } catch (error) {
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.updateFileDetailsFailed',
+        })
+      }
+    })
+
+    /**
      * remove url before each fetch request
      * **/
     const resetUrl = () => {
@@ -302,6 +375,10 @@ const UserStore = types
       getKycUrl,
       updateProfileDetails,
       postKycVerifyEmailOtp,
+      postAcccountDetails,
+      postDocDetails,
+      postUploadDetails,
+      putUploadDocs,
       clearRequests,
       removeRequest,
       resetData,

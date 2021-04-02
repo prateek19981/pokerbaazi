@@ -116,8 +116,11 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     if (personalInformation.emailVerified !== 1) {
       navigation.navigate('CashierVerifyAccount')
     } else {
-      navigation.navigate('DrawerKyc')
-      // navigation.navigate('DrawerKycPb')
+      if (kycRemainingSteps.activeMethod === 'invoid') {
+        navigation.navigate('DrawerKyc')
+      } else if (kycRemainingSteps.activeMethod === 'manual') {
+        navigation.navigate('DrawerKycPb')
+      }
     }
   }
 
