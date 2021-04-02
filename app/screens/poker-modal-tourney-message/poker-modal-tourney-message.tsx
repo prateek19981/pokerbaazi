@@ -10,7 +10,7 @@ interface PokerModalTourneyMessageProps { }
 enum MESSAGE_ID {
  BLINDS_UP = 303,
  HAND_START = 309,
- HAND_FOR_HAND = 313
+ HAND_FOR_HAND = 311
 }
 
 export const PokerModalTourneyMessage = memo(
@@ -22,8 +22,10 @@ export const PokerModalTourneyMessage = memo(
     const hideTimerRef = useRef(null)
     const messageId = useRef<number>(null)
 
-    const hide = useRef((isFinalBubble: boolean|undefined) => {
-      if ((messageId.current === 318 && isFinalBubble) || (messageId.current !== 318 && !isFinalBubble)) {
+    const hide = useRef((isFinalBubble?: boolean | undefined) => {
+      // FIXME: Confirm below logic from BE
+      if (([311, 318].includes(messageId.current) && isFinalBubble) || (![311, 318].includes(messageId.current) && !isFinalBubble)) {
+      // if ((messageId.current === 318 && isFinalBubble) || (messageId.current !== 318 && !isFinalBubble)) {
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'none' })
         tourneyMessageModalRef.current && tourneyMessageModalRef.current.hide()
 

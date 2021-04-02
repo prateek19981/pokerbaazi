@@ -306,8 +306,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-move-chips-update-pot-amounts') {
-      blocks.moveChips.current.currentPots.current = [...params.gamePots]
-      blocks.moveChips.current.currentPotsRit.current = [...params.gamePotsRit]
+      blocks.moveChips.current.currentPots.current = params.gamePots ? [...params.gamePots] : []
+      blocks.moveChips.current.currentPotsRit.current = params.gamePotsRit ? [...params.gamePotsRit] : []
       const pots = params.gamePots ? [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind, gameState.state?.isTourney)) : []
       const potsRit = params.gamePotsRit ? [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind, gameState.state?.isTourney)) : []
 

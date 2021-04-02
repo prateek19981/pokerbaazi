@@ -481,7 +481,6 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
         gameTableMessagesDetails.hideMessage = true
         gameTableMessagesDetails.message = message
-        gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
 
       }
 

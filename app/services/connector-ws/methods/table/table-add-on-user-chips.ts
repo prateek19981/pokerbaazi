@@ -9,7 +9,7 @@ function processAddOnChips(this: TableConnector, response: any) {
     const addOnShowState: any = { }
     const addOnHideState: any = { }
 
-    if (this.parseBool(source.addOn)) {
+    if (this.parseBool(source.addon)) {
       addOnShowState.addOnMessage = 'Add on successful!'
       addOnShowState.gameAddOn = false
     } else {
@@ -31,7 +31,7 @@ function processAddOnChips(this: TableConnector, response: any) {
 
   }
 
-  if (this.parseBool(source.addOn)) {
+  if (this.parseBool(source.addon)) {
     const balanceDetails = {
       betChipsInfo: [{
         balance: this.parseFloat(source.currentTableAmount),
