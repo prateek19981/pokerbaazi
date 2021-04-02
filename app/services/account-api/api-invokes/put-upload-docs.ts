@@ -21,7 +21,6 @@ export class PutUploadDocs implements BaseApiHandler {
       }
     })
 
-
     return null
     // const { data = {}, kind = '' } = result
 
