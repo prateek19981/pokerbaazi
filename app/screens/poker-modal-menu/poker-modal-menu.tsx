@@ -97,14 +97,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     setActiveItems(copyList)
   }
 
-  const onPressNavigateToScreen = (screen = null, params = {}) => {
+  const onPressUserInfo = (screen = null, params = {}) => {
     hide()
     requestAnimationFrame(() => {
-      if (screen && screen === 'goBack') {
-        navigation.goBack()
-      } else {
-        screen && navigation.navigate(screen, params)
-      }
+      navigation.navigate('HomeNavigator', { screen: 'DrawerMyInfo', params: { goBackRoute: 'PokerTableMain' } })
     })
   }
 
@@ -248,7 +244,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   return (
     <View style={styles.Container}>
-      <TouchableOpacity style={styles.UserInfoContainer} activeOpacity={0.6} onPress={() => onPressNavigateToScreen('DrawerMyInfo')}>
+      <TouchableOpacity style={styles.UserInfoContainer} activeOpacity={0.6} onPress={onPressUserInfo}>
         <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
         <View style={styles.UserDetails}>
           <Text style={styles.UserNickname}>{authDetails.userNickname}</Text>

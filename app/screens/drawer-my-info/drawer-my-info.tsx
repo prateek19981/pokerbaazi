@@ -54,7 +54,7 @@ const arrow = <Icon size={16} name={'ios-arrow-forward'} color={colors.palette.g
 
 export interface DrawerMyInfoProps {}
 
-export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer(() => {
+export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer(({ route }) => {
   // Pull in one of our MST stores
   // const { someStore, anotherStore } = useStores()
   // OR
@@ -65,6 +65,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const navigation = useNavigation()
   const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
   const [isUpdatingProfileDetails, setIsUpdatingProfileDetails] = useState(false)
+  const goBackRoute = route.params?.goBackRoute
 
   const {
     personalInformation,
@@ -80,6 +81,9 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   } = rootStore.UserStore
   const { getPasswordStatus, resetData: changePasswordData, passwordStatus } = rootStore.ChangePasswordStore
 
+  const onBackButtonPress = () => {
+    goBackRoute ? navigation.navigate(goBackRoute) : navigation.goBack()
+  }
   /**
      * Will show messages for given key thrown by API call
      * */
@@ -119,7 +123,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
 
   return (
     <SafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} />
+      <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} onBackButtonPress={onBackButtonPress}/>
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
