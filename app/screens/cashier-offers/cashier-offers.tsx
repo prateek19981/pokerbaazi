@@ -146,11 +146,11 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
         <Tab.Navigator
           initialLayout={styles.InitialLayout}
           screenOptions={{
-            indicatorStyle: styles.IndicatorStyle,
-            activeTintColor: colors.palette.blue04,
-            inactiveTintColor: colors.palette.grey9E,
-            labelStyle: styles.LabelStyle,
-            pressColor: colors.palette.transparent,
+            tabBarIndicatorStyle: styles.IndicatorStyle,
+            tabBarActiveTintColor: colors.palette.blue04,
+            tabBarInactiveTintColor: colors.palette.grey9E,
+            tabBarLabelStyle: styles.LabelStyle,
+            tabBarPressColor: colors.palette.transparent,
           }}
         >
           {tabs.map(({ ...el }) => (

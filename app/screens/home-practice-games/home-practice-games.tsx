@@ -132,14 +132,13 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
         <Tab.Navigator
           initialLayout={styles.InitialLayout}
           screenOptions={{
-            style: styles.TabBarStyle,
-            indicatorStyle: styles.IndicatorStyle,
-            showIcon: true,
-            activeTintColor: colors.palette.blue04,
-            inactiveTintColor: colors.palette.grey71,
-            labelStyle: styles.LabelStyle,
-            iconStyle: styles.NavigatorIconStyle,
-            pressColor: colors.palette.transparent,
+            tabBarStyle: styles.TabBarStyle,
+            tabBarIndicatorStyle: styles.IndicatorStyle,
+            tabBarActiveTintColor: colors.palette.blue04,
+            tabBarInactiveTintColor: colors.palette.grey71,
+            tabBarLabelStyle: styles.LabelStyle,
+            tabBarIconStyle: styles.NavigatorIconStyle,
+            tabBarPressColor: colors.palette.transparent,
           }}
           tabBar={ props => <Tabs {...props} />}
           initialRouteName={tab}
