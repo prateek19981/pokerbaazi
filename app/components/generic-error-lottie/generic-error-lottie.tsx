@@ -2,20 +2,8 @@ import * as React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './generic-error-lottie.styles'
 import { CustomImage } from '../custom-image/custom-image'
-import { AnimationObject, LottieView } from '../lottie-view/lottie-view'
-
-export interface GenericErrorLottieStateProps {
-  lottieSource?: string | AnimationObject | { uri: string }
-  onPress?: (...arg) => void,
-  title?: string
-  detail?: string
-  actionText?: string
-  isImage?: boolean
-  isLottie?: boolean
-  style?: any
-  lottieRef?
-  imageRef?
-}
+import { LottieView } from '../lottie-view/lottie-view'
+import { GenericErrorLottieStateProps } from './generic-error-lottie.props'
 
 export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieStateProps> = (
   props,
@@ -27,14 +15,14 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
     onPress,
     isImage = false,
     isLottie = true,
-    style,
+    containerStyle,
     lottieSource = '',
     lottieRef,
     imageRef
   } = props
 
   return (
-    <View style={[styles.Container, style]}>
+    <View style={[styles.Container, containerStyle]}>
       {isLottie && <LottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay loop />}
       {isImage && <CustomImage ref={imageRef} style={styles.LottieView} source={lottieSource} {...props} />}
       {title &&

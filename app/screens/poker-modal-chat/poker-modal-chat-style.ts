@@ -186,6 +186,5 @@ export const styles = StyleSheet.create({
 
   InvertedEmptyListComponent: {
     transform: [{ scaleY: -1 }],
-    marginTop: 300,
   } as ViewStyle,
 })

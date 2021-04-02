@@ -224,7 +224,7 @@ const PokerModalChatComponent = memo(
       )
     }
 
-    const renderItem = ({ item }) => {
+    const renderItem = useRef(({ item }) => {
       const isSelf = item.username === username
 
       return (
@@ -236,7 +236,17 @@ const PokerModalChatComponent = memo(
           </View>
         </View>
       )
-    }
+    }).current
+
+    const listEmptyComponent = useRef(() => (
+      <GenericErrorLottie
+        containerStyle={styles.InvertedEmptyListComponent}
+        detail={translate(`emptyStateMessages.noChatHistoryAvailable`)}
+        lottieSource={noChatsImage}
+        isLottie={false}
+        isImage={true}
+      />
+    )).current
 
     const closeSheet = () => {
       closeActionSheet()
@@ -258,15 +268,8 @@ const PokerModalChatComponent = memo(
           renderItem={renderItem}
           keyExtractor={(item, index) => item.username + index}
           inverted={true}
-          ListEmptyComponent={
-            <GenericErrorLottie
-              style={styles.InvertedEmptyListComponent}
-              detail={translate(`emptyStateMessages.noChatHistoryAvailable`)}
-              lottieSource={noChatsImage}
-              isLottie={false}
-              isImage={true}
-            />
-          }
+          ListEmptyComponent={listEmptyComponent}
+          contentContainerStyle={!chatHistory?.length && { flex: 1 }}
         />
         <View style={styles.ChatActionContainer} onStartShouldSetResponder={() => true} onResponderGrant={closeSheet}>
           <View style={styles.InputContainer}>
