@@ -28,7 +28,7 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 interface TabsInfoRef {
   active: boolean
   visiblity: Animated.Value
-  highlightOpacity: Animated.Value
+  highlightOpacity: Animated.AnimatedInterpolation
   turnIndicatorOpacity: Animated.Value
   cardsOpacity: Animated.Value
   gameId: number
@@ -54,10 +54,11 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   const positionAnimationEnabled = useRef(new Animated.Value(1)).current
   const currentTheme = store.PokerTables.pokerTableSettings.currentTheme?.frontCardType
   const tabCards = new Array(5).fill('')
-  const tabsInfo = useRef<TabsInfoRef[]>(new Array(maximumTabs).fill(0).map((_, i) => ({
+  const tabsRange = new Array(maximumTabs).fill(0).map((_, i) => i)
+  const tabsInfo = useRef<TabsInfoRef[]>(tabsRange.map((tabIndex) => ({
     active: false,
-    visiblity: new Animated.Value(openTables.length > i ? 1 : 0),
-    highlightOpacity: new Animated.Value(0),
+    visiblity: new Animated.Value(openTables.length > tabIndex ? 1 : 0),
+    highlightOpacity: position.interpolate({ inputRange: tabsRange, outputRange: tabsRange.map(i => i === tabIndex ? 1 : 0) }),
     turnIndicatorOpacity: new Animated.Value(0),
     cardsOpacity: new Animated.Value(0),
     tabCardsRef: [],
@@ -75,46 +76,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   const loaderRef = useRef(null)
   const loaderOpacity = useRef(new Animated.Value(0)).current
 
-  const toggleHighlight = useRef((index: number, toValue: number, duration = animationDuration) => {
-    if (index < maximumTabs && tabsInfo[index].active) {
-      if (duration) {
-        Animated.timing(
-          tabsInfo[index].highlightOpacity,
-          {
-            toValue,
-            duration,
-            easing: Easing.linear,
-            useNativeDriver: true
-          }).start()
-      } else {
-        tabsInfo[index].highlightOpacity.setValue(toValue)
-      }
-    }
-  }).current
-
-  const setHighlight = useRef((index: number, duration = animationDuration) => {
-    if (index < maximumTabs && tabsInfo[index].active) {
-      if (duration) {
-        tabsInfo.forEach((tabInfo, i) => {
-          Animated.timing(
-            tabInfo.highlightOpacity,
-            {
-              toValue: index === i ? 1 : 0,
-              duration,
-              easing: Easing.linear,
-              useNativeDriver: true
-            }).start()
-        })
-      } else {
-        tabsInfo[index].highlightOpacity.setValue(1)
-        tabsInfo.forEach((_, i) => tabsInfo[i].highlightOpacity.setValue(index === i ? 1 : 0))
-      }
-    }
-  }).current
-
   const insertButton = useRef((duration = animationDuration) => {
     if (activeTabsCount.current < maximumTabs) {
-      toggleHighlight(activeTabsCount.current, 1)
       if (duration) {
         positionAnimationEnabled.setValue(0)
         Animated.timing(
@@ -153,21 +116,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
         tabsInfo[index].visiblity.setValue(0)
       }
       activeTabsCount.current--
-    }
-  }).current
-
-  const toggleJoinSimilarButton = useRef((toValue: number, duration = animationDuration) => {
-    if (duration) {
-      Animated.timing(
-        joinSimilarInfo.visiblity,
-        {
-          toValue,
-          duration,
-          easing: Easing.linear,
-          useNativeDriver: true
-        }).start()
-    } else {
-      joinSimilarInfo.visiblity.setValue(toValue)
     }
   }).current
 
@@ -263,11 +211,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   useImperativeHandle(ref, () => ({
     insertButton,
     removeButton,
-    toggleHighlight,
-    setHighlight,
-    toggleJoinSimilarButton,
     toggleJoinSimilarHighlight,
-    toggleJoinSimilarLoader,
     toggleTurnTimer,
     showCards,
     hideCards,
@@ -279,6 +223,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     <View style={styles.TableTabs}>
 
       {tabsInfo.map((tabInfo, index: number) => {
+
         return (
           <Animated.View
             key={`tab-${index}`}

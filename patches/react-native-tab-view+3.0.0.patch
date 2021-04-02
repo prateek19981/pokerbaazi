@@ -1,7 +1,14 @@
 diff --git a/node_modules/react-native-tab-view/src/Pager.native.tsx b/node_modules/react-native-tab-view/src/Pager.native.tsx
-index 9d7d192..4db61af 100644
+index 9d7d192..6995d53 100644
 --- a/node_modules/react-native-tab-view/src/Pager.native.tsx
 +++ b/node_modules/react-native-tab-view/src/Pager.native.tsx
+@@ -1,5 +1,5 @@
+ import * as React from 'react';
+-import { Animated, Keyboard, StyleSheet } from 'react-native';
++import { Animated, Keyboard, Platform, StyleSheet } from 'react-native'
+ import ViewPager, {
+   PageScrollStateChangedNativeEvent,
+ } from 'react-native-pager-view';
 @@ -70,9 +70,13 @@ export default function Pager<T extends Route>({
      if (keyboardDismissMode === 'auto') {
        Keyboard.dismiss();
@@ -17,7 +24,7 @@ index 9d7d192..4db61af 100644
 +      }
      }
    }, [keyboardDismissMode, index]);
- 
+
 @@ -125,6 +129,8 @@ export default function Pager<T extends Route>({
          ref={pagerRef}
          style={[styles.container, style]}
@@ -27,6 +34,19 @@ index 9d7d192..4db61af 100644
          keyboardDismissMode={
            keyboardDismissMode === 'auto' ? 'on-drag' : keyboardDismissMode
          }
+@@ -141,6 +147,12 @@ export default function Pager<T extends Route>({
+         )}
+         onPageSelected={(e) => {
+           const index = e.nativeEvent.position;
++          if(Platform.OS === 'ios') {
++            position.setValue(index)
++          } else if (Platform.OS === 'android') {
++            (navigationStateRef?.current?.routes?.length === index && (index - 1) >= 0) ? // routes' length can never be equal to index
++             position.setValue(index - 1) : position.setValue(index)
++          }
+           indexRef.current = index;
+           onIndexChange(index);
+         }}
 diff --git a/node_modules/react-native-tab-view/src/types.tsx b/node_modules/react-native-tab-view/src/types.tsx
 index ab8c9c5..9b22e20 100644
 --- a/node_modules/react-native-tab-view/src/types.tsx
@@ -35,7 +55,7 @@ index ab8c9c5..9b22e20 100644
  import type { Animated } from 'react-native';
 +//@ts-ignore
  import type { ViewPagerProps } from 'react-native-pager-view';
- 
+
  export type Route = {
 @@ -8,6 +9,7 @@ export type Route = {
    accessible?: boolean;
@@ -43,7 +63,7 @@ index ab8c9c5..9b22e20 100644
    testID?: string;
 +  params?: any
  };
- 
+
  export type Event = {
 diff --git a/node_modules/react-native-tab-view/tsconfig.json b/node_modules/react-native-tab-view/tsconfig.json
 new file mode 100644

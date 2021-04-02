@@ -35,7 +35,6 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((prop
       } else {
         tabsRef.current.removeButton(screensCount.current)
       }
-      tabsRef.current.setHighlight(store.PokerTables.getNextActiveTableIndex())
     }
     screensCount.prev = screensCount.current
   }, [openTables.length])
@@ -47,14 +46,6 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((prop
       tabsRef.current.toggleJoinSimilarHighlight(0)
     }
   }, [store.PokerTables.isJoinSimilarInProgress])
-
-  // useEffect(() => {
-  //   const activeIndex = store.PokerTables.openTables.findIndex(table => table === store.PokerTables.activeTable)
-  //   if (activeIndex >= 0) {
-  //     console.log('useEffect', new Date().getMilliseconds())
-  //     tabsRef.current.setHighlight(activeIndex)
-  //   }
-  // }, [store.PokerTables.activeTable])
 
   const showTabCards = useRef((tableIndex: number, tableTabCards: string[]) => {
     tabsRef.current.showCards(tableIndex, tableTabCards, 75)
@@ -73,7 +64,6 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((prop
     hideTabCards,
     toggleTabTimer,
     setTabTimer: tabsRef.current.setTabTimer,
-    setHighlight: tabsRef.current.setHighlight
   }))
 
   return (

@@ -6,7 +6,6 @@ interface TableTabsRef {
   hideTabCards: (tableIndex: number) => void
   toggleTabTimer: (tableIndex: number, showTimer: boolean, time: number) => void
   setTabTimer: (tableIndex: number, time: number) => void,
-  setHighlight: (index: number, duration?: number) => void
 }
 
 export interface TableTabsProps {

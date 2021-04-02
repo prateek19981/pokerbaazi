@@ -23,7 +23,6 @@ interface Tabs {
   showTabCards: (tableIndex: number, showCards: boolean) => void
   hideTabCards: (tableIndex: number) => void
   setTabTimer: (tableIndex: number, time: number|string) => void
-  setHighlight: (index: number, duration: number) => void
 }
 
 export interface SharedComponentsRef {
