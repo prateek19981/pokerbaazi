@@ -37,9 +37,9 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
             }}>
               <Text style = {[styles.Text, activeRoute === 'Tournaments' && styles.ActiveText]} >Tournaments</Text>
             </TouchableOpacity>
-            <TouchableOpacity>
-              <Text style={styles.Text}>OFC</Text>
-            </TouchableOpacity>
+            {/* <TouchableOpacity> */}
+            {/*   <Text style={styles.Text}>OFC</Text> */}
+            {/* </TouchableOpacity> */}
             <TouchableOpacity
               onPress={() => {
                 navigation.goBack()
@@ -54,9 +54,9 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
               }}>
               <Text style={[styles.Text, activeRoute === 'Private Tables' && styles.ActiveText]}>Private Tables</Text>
             </TouchableOpacity>
-            <TouchableOpacity>
-              <Text style={styles.Text}>Sit & Go</Text>
-            </TouchableOpacity>
+            {/* <TouchableOpacity> */}
+            {/*   <Text style={styles.Text}>Sit & Go</Text> */}
+            {/* </TouchableOpacity> */}
           </View>
         </View>
       </TouchableWithoutFeedback>
