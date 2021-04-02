@@ -64,6 +64,7 @@ export const PokerModalBounty = memo(
     const captureAndShareScreenshot = useRef(() => {
       footerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
       captureScreen().then(uri => {
+        footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         const options = {
           title: 'Share Title',
           url: Platform.OS === 'android' ? 'file://' + uri : uri,
@@ -71,11 +72,9 @@ export const PokerModalBounty = memo(
         }
         Share.open(options)
           .then(res => {
-            footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
             console.log(res)
           })
           .catch(err => {
-            footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
             err && console.log(err)
           })
       })
@@ -88,6 +87,7 @@ export const PokerModalBounty = memo(
       }
       footerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
       captureScreen().then(uri => {
+        footerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         const tag = Platform.OS === 'android' ? 'file://' + uri : uri
         CameraRoll.save(tag)
           .then(resp => {
