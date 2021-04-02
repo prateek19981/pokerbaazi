@@ -63,10 +63,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         const amount = store.PokerTables.getFormattedBalance(user.amount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
         return { ...user, amount }
       })
-      const pots = [...blocks.moveChips.current.currentPots.current].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind, gameState.state?.isTourney))
-
+      const potsInfo = {
+        pots: [...blocks.moveChips.current.currentPots.current].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind, gameState.state?.isTourney)),
+        potsRit: [...blocks.moveChips.current.currentPotsRit.current].map(potRit => store.PokerTables.getFormattedBalance(potRit, gameState.state?.gameBigBlind, gameState.state?.isTourney))
+      }
       blocks.moveChips.current.updateTotalPotAmount(store.PokerTables.getFormattedBalance(gameState.state?.gameTotalPotAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney))
-      blocks.moveChips.current.updatePotsAmounts(null, pots)
+      blocks.moveChips.current.updatePotsAmounts(null, potsInfo)
       blocks.moveChips.current.betChips(null, userChips)
     }
 
@@ -137,6 +139,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
       if (blocks.moveChips.current) {
         blocks.moveChips.current.currentPots.current = [...params.gamePots]
+        blocks.moveChips.current.currentPotsRit.current = [...params.gamePotsRit]
         blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]
       }
       blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
@@ -304,6 +307,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-move-chips-update-pot-amounts') {
       blocks.moveChips.current.currentPots.current = [...params.gamePots]
+      blocks.moveChips.current.currentPotsRit.current = [...params.gamePotsRit]
       const pots = params.gamePots ? [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind, gameState.state?.isTourney)) : []
       const potsRit = params.gamePotsRit ? [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind, gameState.state?.isTourney)) : []
 

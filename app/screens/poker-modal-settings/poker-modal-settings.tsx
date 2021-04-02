@@ -109,10 +109,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const handleTableSetting = useRef(() => {
     tableSettingsRef.current = store.PokerTables.pokerTableSettings.currentSettings
 
-    isPLO.current = false
-    if ([CashGameLobbyType['5 PLO'], CashGameLobbyType['PLO']].includes(store.PokerTables.activeTable.gameId)) {
-      isPLO.current = true
-    }
+    isPLO.current = [CashGameLobbyType['5 PLO'], CashGameLobbyType['PLO']].includes(store.PokerTables.activeTable.gameId)
 
     if (tableSettingsRef.current) {
       if (tableSettingsRef.current.settingOptions) {
@@ -206,7 +203,8 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
       <TouchableOpacity
         style={styles.ItemContainer}
         activeOpacity={1}
-        onPress={() => { !item.isDisabled && setValue(index, !settingOptions[index].isSelected) }}
+        disabled={item.isDisabled}
+        onPress={() => setValue(index, !settingOptions[index].isSelected) }
       >
         <Text style={[styles.ItemText, item.isDisabled && { color: colors.palette.white86 }]}>{item.title}</Text>
         <Switch

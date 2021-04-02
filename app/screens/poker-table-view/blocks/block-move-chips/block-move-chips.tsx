@@ -323,6 +323,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     const totalChipsAmounts = useRef(initialChips.map(() => []))
     const potsAmounts = useRef([])
     const currentPots = useRef([])
+    const currentPotsRit = useRef([])
     const currentChipsArr = useRef([])
 
     const metadata = useRef({
@@ -407,6 +408,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
 
     const reset = () => {
       currentPots.current = []
+      currentPotsRit.current = []
       currentChipsArr.current = []
       resetChips()
       resetPots()
@@ -735,6 +737,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
       updateTotalPotAmount,
       reset,
       currentPots,
+      currentPotsRit,
       currentChipsArr,
     }))
 
