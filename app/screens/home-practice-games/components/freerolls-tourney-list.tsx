@@ -77,6 +77,7 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollTourneyListPr
           isImage={true}
         />
         : <TourneyList
+          tabFocused={props.navigation.isFocused()}
           tourneyList={list.slice()}
           onRefresh={onRefresh}
           isRefreshing={isRefreshing}
