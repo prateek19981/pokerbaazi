@@ -1,4 +1,5 @@
 import { TableConnector } from '../../connector'
+import _ from 'lodash'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
 
@@ -20,7 +21,7 @@ function getCardSuit(this: TableConnector, suit: string) {
   else { console.warn('Not found suit in init', suit) }
 }
 
-function getUserCaption(this: TableConnector, user: any) {
+function getUserCaption(this: TableConnector, user: any, flopState: 'preFlop' | 'postFlop') {
   if (this.parseBool(user.isSitOut)) {
     return 'sitOut'
   } else if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
@@ -31,9 +32,9 @@ function getUserCaption(this: TableConnector, user: any) {
     return 'fold'
   } else if (this.parseBool(user.userAction)) {
     return this.parseString(user.userAction).toLowerCase()
-  } else if (this.parseBool(user.sb)) {
+  } else if (this.parseBool(user.sb) && flopState === 'preFlop') {
     return 'sb'
-  } else if (this.parseBool(user.bb)) {
+  } else if (this.parseBool(user.bb) && flopState === 'preFlop') {
     return 'bb'
   } else {
     return 'none'
@@ -69,13 +70,13 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const cards = []
 
-  if (source.timerResponse) {
-    const ritCards = getFormattedCards.call(this, this.parseString(source.timerResponse.dealerCardsRit))
-    const nonRitCards = getFormattedCards.call(this, this.parseString(source.timerResponse.dealerCards))
+  if (source.spectators) {
+    const ritCards = getFormattedCards.call(this, this.parseString(source.spectators?.dealerCardsRit))
+    const nonRitCards = getFormattedCards.call(this, this.parseString(source.spectators?.dealerCards))
     cards.push(...ritCards, ...nonRitCards)
   }
 
-  return cards
+  return _.uniq(cards)
 }
 
 function getFlopStateInfo(this: TableConnector, response: any) {
@@ -105,10 +106,13 @@ function getUserSeatInfo(this: TableConnector, response: any) {
       }
 
       const cards = getFormattedCards.call(this, userCards)
-      const userState = getUserCaption.call(this, user)
+
+      const userState = getUserCaption.call(this, user, flopState)
       const state = flopState === 'postFlop' && ['sb', 'bb'].includes(userState) ? 'none' : userState
+
       const isCity = user.city && user.city !== 'none'
       const location = `${isCity ? user.city : ''}${user.state && user.state !== 'none' ? `${isCity && `, `}${user.state}` : ''}`
+
       result.seats.push({
         seatId,
         userId: this.parseInt(user.userId),
@@ -541,12 +545,12 @@ function getGameStateInfo(this: TableConnector, response: any) {
     sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
     isTourney: this.isTourney,
     anteAmount: this.parseInt(source.ante),
-    isProgressiveBounty,
     isInit: true,
+    gameName: source.tournamentName,
+    isProgressiveBounty,
     gameNumberOfCards,
     gameId,
     isPrivateTable,
-    gameName: source.tournamentName,
   }
 }
 
@@ -588,7 +592,7 @@ function getFinalTableDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { isFinalTable: false }
 
-  if (source.themeEngineObject.backGroundType === 4 && source.themeEngineObject.tableType === 4) {
+  if (source.themeEngineObject?.backGroundType === 4 && source.themeEngineObject?.tableType === 4) {
     result.isFinalTable = true
   }
 
