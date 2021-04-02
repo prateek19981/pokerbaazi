@@ -39,7 +39,9 @@ export interface BlocksCommonValues{
 
 export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
-  const store = useStores()
+  const blocksRef = useRef(null)
+  const blockerVisible = useRef(false)
+  const gameStateRef = useRef(gameState)
 
   const blocksCommonValues = useRef({
     values: {
@@ -54,9 +56,6 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       seatsTaken: new Array(8).fill(0).map(_ => new Animated.Value(0))
     }
   }).current
-
-  const blocksRef = useRef(null)
-  const blockerVisible = useRef(false)
 
   const setCurrentUserSeated = useRef((isSeated: boolean) => {
     if (isSeated !== blocksCommonValues.values.currentUserSeated) {
@@ -99,18 +98,18 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }
 
   const onPlayerImagePress = useCallback(seatId => {
-    const seatInfo = gameState.state.userSeats.find((user: any) => user.seatId === seatId)
+    const seatInfo = gameStateRef.current.state.userSeats.find((user: any) => user.seatId === seatId)
     if (!seatInfo) {
-      if (!table.userSeated && !gameState.state.isTourney) {
-        sharedComponents.buyIn.current.show(gameState, seatId)
+      if (!table.userSeated && !gameStateRef.current.state.isTourney) {
+        sharedComponents.buyIn.current.show(gameStateRef.current, seatId)
       }
     } else {
-      sharedComponents.playerDetails.current.show(seatId, gameState)
+      sharedComponents.playerDetails.current.show(seatId, gameStateRef.current)
     }
   }, [table])
 
   const onCardPress = useCallback(async (seatId: number, showCardDetails: any) => {
-    if (table.userSeated && gameState.state.userSeatId === seatId) {
+    if (table.userSeated && gameStateRef.current.state.userSeatId === seatId) {
       await table.c.setShowCards(showCardDetails)
       return true
     } else {
@@ -118,7 +117,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       return false
     }
 
-  }, [table, gameState?.state])
+  }, [table])
 
   const onBlocksLayout = useCallback(() => {
     blocksRef.current.measure(() => table.setBlocksReady(true))
@@ -154,6 +153,9 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
       }
     })
   }
+  useEffect(() => {
+    gameStateRef.current = gameState
+  }, [gameState?.state])
 
   const cachedBlocks = useMemo(() => {
     return table.pointsReady && (
