@@ -55,7 +55,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.yellowE3,
     fontFamily: fonts.medium,
     textAlign: 'center',
-    fontSize: 18 * Device.tableScale,
+    fontSize: 17 * Device.tableScale,
     zIndex: 5,
   } as TextStyle,
 })

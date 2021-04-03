@@ -32,7 +32,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const navigation = useNavigation()
 
   const { prizeList, prizeAmount, parentTourneyDetails = [] } = store.HomeTourneysDetails
-  const currentUser = prizeList?.find(item => item.userId === 17311)
+  const currentUser = prizeList?.find(item => item.userId === store.AuthDetails.userId)
 
   const onItemPress = useRef(item => {
     navigation.navigate('LobbyWinnersModal', { winnerId: item.userId, userName: item.userName })
