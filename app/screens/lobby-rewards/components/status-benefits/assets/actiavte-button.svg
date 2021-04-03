@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="32" viewBox="0 0 160 32">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.111" x2="1.106" y2="1.257" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ff679b"/>
+      <stop offset="1" stop-color="#9bb3ff"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="-0.256" y1="-0.87" x2="1" y2="1.744" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ffea00"/>
+      <stop offset="1" stop-color="#ffc107"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="2.014" y1="-0.445" x2="-0.632" y2="1.592" xlink:href="#linear-gradient-2">
+      <stop offset="0" stop-color="#ffea00"/>
+      <stop offset="1" stop-color="#ffc107"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-4" x1="0.454" y1="-0.3" x2="0.455" y2="1.366" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#9bb3ff"/>
+      <stop offset="1" stop-color="#ff679b"/>
+    </linearGradient>
+  </defs>
+  <g id="actiavte-button" transform="translate(-6 -395)">
+    <g id="button-bg" transform="translate(6 395)">
+      <rect id="Rewards_BG" width="160" height="32" rx="16" fill="url(#linear-gradient)"/>
+      <rect id="Rewards_BG-2" width="158" height="30" rx="15" transform="translate(1 1)" fill="#fff"/>
+    </g>
+    <path id="power_bolt_icon" d="M5.4,0,0,9H3.6v5.4L9,5.4H5.4Z" transform="translate(14 404)" fill="url(#linear-gradient-2)"/>
+    <path id="Icon_open-bolt" d="M5.4,0,0,9H3.6v5.4L9,5.4H5.4Z" transform="translate(150 404)" fill="url(#linear-gradient-3)"/>
+    <path id="Path_7685" d="M-50.112-8.4H-53.4v.78L-57.024-.96-57.78,0h2.364l.156-.96.48-.96.168-.12h2.328l.084.12v.96l-.4.96h2.28l-.2-.96V-7.62ZM-52.14-7.08l-.06.36V-3.6l-.156.12H-53.8l-.084-.12Zm9.72.66V-8.4h-3.06l-2.16,1.68-1.44,5.04L-47.88,0h3.12l1.2-1.98-1.26.42h-1.5l-.456-.3-.2-.48,1.116-3.84.42-.42.48-.24h1.4Zm6.96,0V-8.4h-5.46l-1.2,1.98,1.32-.42h1.1l.1.12-1.62,5.64L-41.94,0h2.52V-1.08l1.62-5.64.144-.12h1.116Zm3.72-1.98h-2.28v.96L-35.88-.96l-.48.96h2.28V-.96l1.86-6.48Zm7.8,0H-26.3l-.156.96-2.46,4.26-.18.42.06-.42V-7.44l.384-.96h-2.328l.2.96V0h1.62l4.44-7.44Zm4.788,0H-22.44v.78L-26.064-.96-26.82,0h2.364l.156-.96.48-.96.168-.12h2.328l.084.12v.96l-.4.96h2.28l-.2-.96V-7.62ZM-21.18-7.08l-.06.36V-3.6l-.156.12h-1.44l-.084-.12Zm9.6.66V-8.4h-5.46l-1.2,1.98,1.32-.42h1.1l.1.12-1.62,5.64L-18.06,0h2.52V-1.08l1.62-5.64.144-.12h1.116Zm6.3-.18V-8.4h-4.86v.96L-12-.96l-.48.96h4.92l1.2-1.98-1.26.42H-9.864l-.12-.18.576-1.98.156-.12H-8.22l.8.3.576-2.04-.96.3H-8.844l-.084-.12.408-1.44.156-.12h2.1ZM5.46-6.96,4.416-8.4H-.54v.96L-2.4-.96-2.88,0H-.54V-1.2L-.012-3l.156-.12H2.7L4.86-4.8Zm-2.1.66-.276.96-.42.42-.48.24H.588L.5-4.8,1.08-6.84l.156-.12H2.82l.36.24Zm9.5-.54L11.76-8.4H8.64L6.66-6.9,5.136-1.56,6.24,0H9.36l1.98-1.5ZM10.8-6.3,9.624-2.22,9.2-1.8l-.48.24h-.96L7.4-1.8l-.18-.42L8.4-6.3l.42-.42.48-.24h.96l.36.24ZM24.516-8.4H22.2l-.144.96L20.1-4.08l-.2.48.084-.48V-8.4h-1.5L16.02-4.08,15.8-3.6l.1-.48V-7.44l.384-.96H14.016l.2.96V0h1.2l2.736-4.8.2-.42-.06.42V0h1.2l4.26-7.44Zm5.6,1.8V-8.4H25.26v.96L23.4-.96,22.92,0h4.92l1.2-1.98-1.26.42H25.536l-.12-.18.576-1.98.156-.12H27.18l.8.3.576-2.04-.96.3H26.556l-.084-.12.408-1.44.156-.12h2.1Zm7.74-.36L36.816-8.4H31.86v.96L30-.96,29.52,0H31.8V-.96l.624-2.16.144-.12h1.116l.216.12V0h2.124L35.64-1.14V-3.66L37.3-4.92Zm-2.1.66-.276.96-.42.42-.48.24h-1.6L32.9-4.8l.576-2.04.156-.12H35.22l.36.24Zm13.5-2.1H46.98v.96l-1.5,5.22-.42.42-.48.24h-.96l-.36-.24-.18-.42,1.5-5.22.48-.96H42.78v.96L41.3-2.3l-.36.72L42.084,0H45.2l2.1-1.62V-2.3L48.78-7.44Zm7.8,1.44L56.016-8.4H51.06v.96L49.2-.96,48.72,0h2.34V-1.2L51.588-3l.156-.12H54.3L56.46-4.8Zm-2.1.66-.276.96-.42.42-.48.24h-1.6L52.1-4.8l.576-2.04.156-.12H54.42l.36.24Z" transform="translate(86.926 415)" fill="url(#linear-gradient-4)"/>
+  </g>
+</svg>
