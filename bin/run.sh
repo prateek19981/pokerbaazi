@@ -1,0 +1,45 @@
+#!/bin/bash
+
+#Script to run app for
+# - OS          - iOS   | android |
+# - Build type  - debug | staging | release
+# - Environment - test  | prod    |
+
+if [[ $1 == "ios" ]]; then
+  COMMAND="run-ios"
+
+  if [[ $2 == 'release' ]];
+    then SCHEME="Release"
+
+    else
+
+      [[ $2 == 'staging' ]] && BUILD_TYPE='Staging' || BUILD_TYPE='Debug'
+
+      [[ $3 == 'prod' ]] && ENVIRONMENT='Prod' || ENVIRONMENT='Test'
+
+      SCHEME="$BUILD_TYPE$ENVIRONMENT"
+  fi
+
+  COMMAND="${COMMAND} --scheme ${SCHEME} --configuration ${SCHEME}"
+
+elif [[ $1 == "android" ]]; then
+  COMMAND="run-android"
+
+  if [[ $2 == 'release' ]];
+    then VARIANT="release"
+
+    else
+
+      [[ $2 == 'staging' ]] && BUILD_TYPE='staging' || BUILD_TYPE='debug'
+
+      [[ $3 == 'prod' ]] && ENVIRONMENT='Prod' || ENVIRONMENT='Test'
+
+      VARIANT="$BUILD_TYPE$ENVIRONMENT"
+  fi
+
+  COMMAND="${COMMAND} --variant ${VARIANT}"
+
+fi
+
+echo "npx react-native $COMMAND"
+eval "npx react-native $COMMAND"
