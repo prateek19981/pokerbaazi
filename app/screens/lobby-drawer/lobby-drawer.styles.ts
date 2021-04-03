@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   UserInfoContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: 18 + Device.insetTop,
+    paddingTop: 22 + Device.insetTop,
     paddingBottom: 18,
     backgroundColor: colors.palette.black,
   } as ViewStyle,
@@ -78,6 +78,8 @@ export const styles = StyleSheet.create({
     marginLeft: 24,
     marginTop: 16,
     marginBottom: 16,
+    justifyContent: 'flex-start',
+    alignItems: 'center',
   } as ViewStyle,
 
   MenuItemText: {
@@ -85,6 +87,24 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.black,
+  } as TextStyle,
+
+  ComingSoonText: {
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    textAlign: 'center',
+  } as TextStyle,
+
+  ComingSoonContainer: {
+    width: 90,
+    marginLeft: 16,
+    paddingVertical: 3,
+    backgroundColor: colors.palette.green8B,
+    alignItems: 'center',
+    alignContent: 'center',
+    justifyContent: 'center',
+    borderRadius: 4,
   } as TextStyle,
 
   HelpContainer: {
