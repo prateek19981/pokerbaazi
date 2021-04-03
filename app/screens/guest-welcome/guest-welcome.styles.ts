@@ -3,7 +3,7 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 const TOP_CONTAINER_HEIGHT = 80
-const TOP_CONTAINER_EXTRA_MARGIN_TOP = Device.isRelease ? 0 : 50
+const TOP_CONTAINER_EXTRA_MARGIN_TOP = !Device.isDebug ? 0 : 50
 const TOP_CONTAINER_MARGIN_TOP = Device.insetTop ? Device.insetTop + 20 + TOP_CONTAINER_EXTRA_MARGIN_TOP : 40 + TOP_CONTAINER_EXTRA_MARGIN_TOP
 const BOTTOM_CONTAINER_HEIGHT = 100
 const BOTTOM_CONTAINER_MARGIN_BOTTOM = Device.insetBottom ? Device.insetBottom + 10 : 30
