@@ -51,6 +51,10 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   } as TextStyle,
 
+  HeaderTitleTextSmall: {
+    fontSize: 12,
+  } as TextStyle,
+
   TitleText: {
     fontSize: 16,
     fontFamily: fonts.regular,

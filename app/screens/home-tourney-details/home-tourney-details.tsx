@@ -261,8 +261,13 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   )
 
   const getCenterComponent = () => (
-    <View>
-      <Text style={styles.HeaderTitleText}>{item.name}</Text>
+    <View style={{ width: 270 }}>
+      <Text
+        numberOfLines={1}
+        style={[styles.HeaderTitleText, item.name.length > 34 && styles.HeaderTitleTextSmall]}
+      >
+        {item.name}
+      </Text>
     </View>
   )
 
