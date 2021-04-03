@@ -10,6 +10,7 @@ import { useStores } from '@models'
 import { CashLeaderboard } from './components/cash-leaderboard'
 import { TournamentLeaderboard } from './components/tournament-leaderboard'
 import { Tabs } from './components/tabs/tabs'
+import { colors } from '@theme'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -30,7 +31,19 @@ export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = () => {
       <ScreenHeader
         title={'Leaderboards'}
       />
-      <Tab.Navigator screenOptions={{ lazy: true }} initialLayout={{ width: width, height: 100 }} tabBar={props => <Tabs {...props} />}>
+      <Tab.Navigator
+        screenOptions={{
+          lazy: true,
+          tabBarIndicatorStyle: styles.IndicatorStyle,
+          tabBarActiveTintColor: colors.palette.blue04,
+          tabBarInactiveTintColor: colors.palette.grey9E,
+          tabBarLabelStyle: styles.LabelStyle,
+          tabBarPressColor: colors.palette.transparent,
+          tabBarBounces: true,
+          tabBarScrollEnabled: true,
+          tabBarItemStyle: styles.TabBarContentContainerStyle
+        }}
+      >
         <Tab.Screen name="TOURNAMENT" component={TournamentLeaderboard} />
         <Tab.Screen name="CASH" component={CashLeaderboard} />
       </Tab.Navigator>

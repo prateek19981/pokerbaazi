@@ -73,13 +73,23 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
       <ScreenHeader title={'My Transactions'} />
       <View style={styles.NavigationContainer}>
         <Tab.Navigator initialRouteName={tab}
-          screenOptions={{ lazy: true }}
-          initialLayout={styles.InitialLayout}
-          tabBar={props => <Tabs {...props} />}>
+          screenOptions={{
+            lazy: true,
+            tabBarIndicatorStyle: styles.IndicatorStyle,
+            tabBarActiveTintColor: colors.palette.blue04,
+            tabBarInactiveTintColor: colors.palette.grey9E,
+            tabBarLabelStyle: styles.LabelStyle,
+            tabBarPressColor: colors.palette.transparent,
+            tabBarBounces: true,
+            tabBarScrollEnabled: true,
+            tabBarItemStyle: styles.TabBarContentContainerStyle
+          }}
+        >
           <Tab.Screen name="Deposits" component={Deposits} />
           <Tab.Screen name="Withdrawals">
             {() => <Withdrawals onRevert={onRevert} />}
           </Tab.Screen>
+          <Tab.Screen name="Rewards" component={Commissions} />
           <Tab.Screen name="Commission" component={Commissions} />
           <Tab.Screen name="TDS" component={Tds} />
           <Tab.Screen name="Bonus" component={Bonuses} />

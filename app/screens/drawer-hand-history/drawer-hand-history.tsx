@@ -9,6 +9,7 @@ import { Tabs } from './components/tabs/tabs'
 import { CashGameHandHistory } from './components/cash-game/cash-game'
 import { TournamentHandHistory } from './components/tournaments/tournaments'
 import { OFCHandHistory } from './components/ofc/ofc'
+import { styles } from '../drawer-my-career/drawer-my-career.styles'
 
 const Tab = createMaterialTopTabNavigator()
 const ScreenID = 'Drawrer.HandHistory'
@@ -26,7 +27,19 @@ export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = (pro
           </TouchableOpacity>
         }
       />
-      <Tab.Navigator screenOptions={{ lazy: true }} tabBar={ props => <Tabs {...props} />}>
+      <Tab.Navigator
+        screenOptions={{
+          lazy: true,
+          tabBarIndicatorStyle: styles.IndicatorStyle,
+          tabBarActiveTintColor: colors.palette.blue04,
+          tabBarInactiveTintColor: colors.palette.grey9E,
+          tabBarLabelStyle: styles.LabelStyle,
+          tabBarPressColor: colors.palette.transparent,
+          tabBarBounces: true,
+          tabBarScrollEnabled: true,
+          tabBarItemStyle: styles.TabBarContentContainerStyle
+        }}
+      >
         <Tab.Screen name={'CASH GAMES'} component={CashGameHandHistory}/>
         <Tab.Screen name={'TOURNAMENTS'} component={TournamentHandHistory}/>
         {/* Temporarily commented untill finalization */}

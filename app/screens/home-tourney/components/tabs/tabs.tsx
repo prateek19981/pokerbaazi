@@ -7,6 +7,7 @@ import { useStores } from '@models'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 import { CardView, CustomImage } from '@components'
 import { TinyCarousel } from '../../../../components/tiny-carousel/tiny-carousel'
+import AllActiveIcon from '../../assets/all-active-icon.svg'
 
 const windowWidth = Device.screenWidth
 const BUTTON_ACTIVE_OPACITY = 0.6
@@ -50,31 +51,43 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
         case 0:
           return (
             <View style={styles.TabView}>
-              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab1?.imageUri ? tournamentTabsData?.tab1?.imageUri : "" }} />
+              {tournamentTabsData?.tab1?.imageUri
+                ? <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab1?.imageUri }} />
+                : <AllActiveIcon/>
+              }
             </View>
           )
         case 1:
           return (
             <View style={styles.TabView}>
-              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab2?.imageUri ? tournamentTabsData?.tab2?.imageUri : "" }} />
+              {tournamentTabsData?.tab2?.imageUri
+                ? <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab2?.imageUri }} />
+                : <AllActiveIcon/>
+              }
             </View>
           )
         case 2:
           return (
             <View style={styles.TabView}>
-              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab3?.imageUri ? tournamentTabsData?.tab3?.imageUri : "" }} />
+              {tournamentTabsData?.tab3?.imageUri
+                ? <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab3?.imageUri }} />
+                : <AllActiveIcon/>
+              }
             </View>
           )
         case 3:
           return (
             <View style={styles.TabView}>
-              <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab4?.imageUri ? tournamentTabsData?.tab4?.imageUri : "" }} />
+              {tournamentTabsData?.tab4?.imageUri
+                ? <CustomImage style={styles.TabImage} source={{ uri: tournamentTabsData?.tab4?.imageUri }} />
+                : <AllActiveIcon/>
+              }
             </View>
           )
         default:
           return (
             <View style={styles.TabView}>
-              <CustomImage style={styles.TabImage} source={{ uri: "" }} />
+              <AllActiveIcon/>
             </View>
           )
       }

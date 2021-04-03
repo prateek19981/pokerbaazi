@@ -16,6 +16,7 @@ import { OFCLimit } from './components/ofc-limit/ofc-limit'
 import { useEffect, useRef } from 'react'
 import { useStores } from '@models'
 import { DialogStateEnum } from '../../models/constants'
+import { styles } from './responsible-gaming.styles'
 
 const Tab = createMaterialTopTabNavigator()
 const ScreenID = 'ResponsibleGaming'
@@ -47,7 +48,19 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
           </TouchableOpacity>
         }
       />
-      <Tab.Navigator initialLayout={{}} tabBar={ props => <Tabs {...props} />}>
+      <Tab.Navigator
+        screenOptions={{
+          lazy: true,
+          tabBarIndicatorStyle: styles.IndicatorStyle,
+          tabBarActiveTintColor: colors.palette.blue04,
+          tabBarInactiveTintColor: colors.palette.grey9E,
+          tabBarLabelStyle: styles.LabelStyle,
+          tabBarPressColor: colors.palette.transparent,
+          tabBarBounces: true,
+          tabBarScrollEnabled: true,
+          tabBarItemStyle: styles.TabBarContentContainerStyle
+        }}
+      >
         <Tab.Screen key={'DepositLimit'} name={'Deposit Limits'}>
           {props => <DepositLimit {...props}/>}
         </Tab.Screen>

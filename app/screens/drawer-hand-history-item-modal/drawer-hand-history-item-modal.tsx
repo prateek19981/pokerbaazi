@@ -72,7 +72,18 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
           </View>
         </View>
       </View>
-      <Tab.Navigator tabBar={ props => <Tabs {...props} />}>
+      <Tab.Navigator
+        screenOptions={{
+          tabBarIndicatorStyle: styles.IndicatorStyle,
+          tabBarActiveTintColor: colors.palette.blue04,
+          tabBarInactiveTintColor: colors.palette.grey9E,
+          tabBarLabelStyle: styles.LabelStyle,
+          tabBarPressColor: colors.palette.transparent,
+          tabBarBounces: true,
+          tabBarScrollEnabled: true,
+          tabBarItemStyle: styles.TabBarContentContainerStyle
+        }}
+      >
         <Tab.Screen name={'SUMMARY'} component={Summary}/>
         <Tab.Screen name={'DETAILS'} component={Detail}/>
       </Tab.Navigator>

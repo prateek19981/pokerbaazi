@@ -2,7 +2,7 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-const width = Device.screenWidth
+const TAB_WIDTH = 80
 
 export const styles = StyleSheet.create({
   Container: {
@@ -15,35 +15,21 @@ export const styles = StyleSheet.create({
     height: 43,
   } as ViewStyle,
 
-  InitialLayout: {
-    width,
-    height: 100,
+  IndicatorStyle: {
+    backgroundColor: colors.palette.blue04,
+    width: TAB_WIDTH,
   },
 
-  TabBarStyle: {
-    shadowColor: colors.palette.black,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
+  TabBarContentContainerStyle: {
+    width: TAB_WIDTH,
   } as ViewStyle,
 
-  IndicatorStyle: {
-    // height: 20,
-    width: 54,
-    backgroundColor: colors.palette.blue04,
-    marginHorizontal: (width / 4 - 54) / 2,
-  },
-
   LabelStyle: {
-    fontSize: 9,
+    fontSize: 10,
     fontFamily: fonts.regular,
     justifyContent: 'center',
     alignItems: 'center',
-    marginHorizontal: -3,
+    width: TAB_WIDTH,
   },
 
   IconStyle: {
