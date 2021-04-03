@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '../../../../utils/device'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -11,27 +12,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ItemContainer: {
-    paddingLeft: 20,
-    paddingRight: 20,
+    paddingHorizontal: 20,
   } as ViewStyle,
 
   CardContainer: {
     flexDirection: 'row',
-
     backgroundColor: colors.palette.white,
     borderRadius: 6,
     marginBottom: 20,
-    padding: 20,
-
-    // shadowColor: colors.palette.shadowColor,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 4.5,
-
+    paddingVertical: 20,
+    paddingHorizontal: 14,
   } as ViewStyle,
 
   GamesChipIconStyle: {
@@ -47,13 +37,13 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TextPrimary: {
-    fontSize: 16,
-    color: colors.palette.grey4F,
+    fontSize: 15,
+    color: colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimaryBlack: {
-    fontSize: 16,
+    fontSize: 15,
     color: colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
@@ -98,6 +88,39 @@ export const styles = StyleSheet.create({
   TextCaption: {
     fontSize: 12,
     color: colors.palette.grey9D,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  ListFooterContainer: {
+    position: 'absolute',
+    bottom: 10,
+    paddingHorizontal: 20,
+    right: 0,
+    left: 0,
+  } as ViewStyle,
+
+  LinearGradientContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 20,
+    right: 0,
+    bottom: 0,
+    width: Device.screenWidth - 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: 6,
+    paddingVertical: 20,
+    paddingHorizontal: 14,
+  } as ViewStyle,
+
+  LinearGradientFistItemRowContent: {
+    width: 40,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  LinearGradientText: {
+    fontSize: 15,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
   } as TextStyle,
 })

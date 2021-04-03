@@ -28,11 +28,16 @@ export const RankingList: Component<RankingListProps> = memo((props) => {
   }
 
   const renderItems = ({ item }) => {
+    const indexOfReentry = item.userName.indexOf("(")
+    const isHighlight = (
+      (item.userName.toLowerCase() === store.AuthDetails.userNickname.toLowerCase()) ||
+      (indexOfReentry > 0 && item.userName.substring(0, indexOfReentry).toLowerCase() === store.AuthDetails.userNickname.toLowerCase())
+    )
     return (
       <TouchableOpacity style={styles.SubContainer} activeOpacity={1}>
-        <Text style={styles.RankLabel}>{item.rank || '-'}</Text>
-        <Text style={styles.UsernameLabel}>{item.userName || '-'}</Text>
-        <Text style={styles.WalletLabel}>{store.PokerTables.getFormattedBalance(item.walletAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney) || '-'}</Text>
+        <Text style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</Text>
+        <Text style={[styles.UsernameLabel, isHighlight && styles.HighlightText]}>{item.userName || '-'}</Text>
+        <Text style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>{store.PokerTables.getFormattedBalance(item.walletAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney) || '-'}</Text>
         {isBounty && <Text style={styles.BountyLabel}>{item.bountyAmount}</Text>}
       </TouchableOpacity>
     )

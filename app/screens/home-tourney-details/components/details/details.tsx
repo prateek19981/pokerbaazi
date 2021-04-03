@@ -217,7 +217,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                   <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
                 </View>
                 <View style={styles.RowContainerCentered}>
-                  <Text style={styles.TextMinion}>Buy in</Text>
+                  <Text style={styles.TextMinion}>Buy-in</Text>
                   <View>
                     {renderBreakIn()}
                     <CustomImage style={styles.InfoIcon} source={info} />

@@ -67,7 +67,10 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.white,
     textAlign: 'center',
+  } as TextStyle,
 
+  HighlightText: {
+    color: colors.palette.yellow85
   } as TextStyle,
 
   BountyLabel: {

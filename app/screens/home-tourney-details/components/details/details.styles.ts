@@ -40,7 +40,8 @@ export const styles = StyleSheet.create({
   RowContainerSpaced: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 6,
+    marginBottom: 8,
+    alignItems: 'center',
   },
 
   TimeItem: {
@@ -240,7 +241,7 @@ export const styles = StyleSheet.create({
     position: 'relative',
     top: 28,
     left: -5,
-    width: 90,
+    width: 130,
     borderRadius: 5,
     justifyContent: 'flex-end',
     backgroundColor: colors.palette.white,
@@ -262,13 +263,14 @@ export const styles = StyleSheet.create({
   },
 
   ToolTipTextType: {
-    fontSize: 9,
+    fontSize: 11,
     color: colors.palette.grey9D,
     fontFamily: fonts.regular,
   },
   ToolTipTextValue: {
-    fontSize: 9,
+    fontSize: 13,
     fontFamily: fonts.regular,
+    color: colors.palette.black00,
   },
 
   ToolTipArrow: {

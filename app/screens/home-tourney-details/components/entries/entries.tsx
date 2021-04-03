@@ -8,6 +8,9 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { CardView } from '../../../../components'
 import { CustomImage } from '../../../../components/custom-image/custom-image'
 import { useNavigation } from '@react-navigation/core'
+import { ITEM_WIDTH } from '../prize/prize.styles'
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg'
+import { colors } from '@theme'
 
 const gamesChipIcon = images['image_games_chip']
 
@@ -22,7 +25,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
   const navigation = useNavigation()
 
   const { playerEntriesList } = store.HomeTourneysDetails
-  const currentUser = playerEntriesList?.find(item => item.userName === store.AuthDetails.userNickname)
+  const currentUser = playerEntriesList?.find(item => item.userId === store.AuthDetails.userId)
 
   const onItemPress = useRef(item => {
     navigation.navigate('LobbyWinnersModal', { winnerId: item.userId, userName: item.userName })
@@ -65,21 +68,30 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
   }).current
 
   const renderFooter = useCallback(() => (
-    <TouchableOpacity style={styles.ItemContainer} activeOpacity={0.8} onPress={() => onItemPress(currentUser)}>
-      <CardView style={styles.CardContainer}>
+    <TouchableOpacity style={styles.ListFooterContainer} activeOpacity={0.8} onPress={() => onItemPress(currentUser)}>
+      <Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
+        <Defs>
+          <LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+            <Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1" />
+            <Stop offset="1" stopColor={colors.palette.cyan37} stopOpacity="1" />
+          </LinearGradient>
+        </Defs>
+        <Rect rx={5} ry={5} x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
+      </Svg>
+      <View style={styles.LinearGradientContainer}>
         <View style={styles.FistItemRowContent}>
-          <Text style={styles.TextParagraph}>{currentUser.rank}</Text>
+          <Text style={styles.LinearGradientText}>{currentUser.rank}</Text>
         </View>
         <View style={styles.SecondItemRowContent}>
-          <Text style={styles.TextPrimary}>{currentUser.userName || `${'User'} ${currentUser.rank}`} </Text>
+          <Text style={styles.LinearGradientText}>{currentUser.userName}</Text>
         </View>
         <View style={styles.ThirdItemRowContent}>
           <CustomImage source={gamesChipIcon} style={styles.GamesChipIconStyle} />
-          <Text style={styles.TextPrimaryBlack}>
-            {convertNumberToCommasKLC(currentUser.walletAmount, false, false, true)}
+          <Text style={styles.LinearGradientText}>
+            {convertNumberToCommasKLC(currentUser.walletAmount, false, false, true) || ' - '}
           </Text>
         </View>
-      </CardView>
+      </View>
     </TouchableOpacity>
   ), [currentUser])
 

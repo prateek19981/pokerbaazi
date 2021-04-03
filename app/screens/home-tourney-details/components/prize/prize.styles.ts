@@ -39,21 +39,11 @@ export const styles = StyleSheet.create({
 
   CardContainer: {
     flexDirection: 'row',
-
     backgroundColor: colors.palette.white,
     borderRadius: 6,
     marginBottom: 20,
-    padding: 20,
-
-    // shadowColor: colors.palette.shadowColor,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 4.5,
-
+    paddingVertical: 20,
+    paddingHorizontal: 10,
   } as ViewStyle,
 
   FistItemRowContent: {
@@ -77,8 +67,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TextPrimary: {
-    fontSize: 16,
-    color: colors.palette.grey4F,
+    fontSize: 15,
+    color: colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -89,8 +79,15 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TextPrimaryBlack: {
-    fontSize: 16,
+    fontSize: 15,
     color: colors.palette.black27,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  TextPrimaryPercent: {
+    marginLeft: 4,
+    fontSize: 13,
+    color: colors.palette.grey47,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -114,7 +111,7 @@ export const styles = StyleSheet.create({
   MoneyIconStyle: {
     width: 16,
     height: 16,
-    marginRight: 10,
+    marginRight: 4,
   } as ImageStyle,
 
   HeaderContainer: {
@@ -181,14 +178,17 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LinearGradientContainer: {
-    padding: 20,
     position: 'absolute',
     top: 0,
-    left: 0,
+    left: 20,
     right: 0,
     bottom: 0,
-    justifyContent: 'center',
+    width: Device.screenWidth - 40,
+    flexDirection: 'row',
     alignItems: 'center',
+    borderRadius: 6,
+    paddingVertical: 20,
+    paddingHorizontal: 14,
   } as ViewStyle,
 
   LinearGradientContentContainer: {
@@ -197,19 +197,15 @@ export const styles = StyleSheet.create({
     paddingLeft: 40,
   } as ViewStyle,
 
-  LinearGradientId: {
-    width: 20,
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
-  },
-
   LinearGradientText: {
+    fontSize: 15,
     color: colors.palette.white,
     fontFamily: fonts.regular,
   } as TextStyle,
 
-  QueensBoulevardText: {
-    flex: 1,
+  LinearGradientPercent: {
+    fontSize: 12,
+    marginLeft: 4,
     color: colors.palette.white,
     fontFamily: fonts.regular,
   } as TextStyle,
