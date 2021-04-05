@@ -25,7 +25,6 @@ export interface LeaderboardsProps {
 
 export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = () => {
   const width = Device.screenWidth
-  // const { tab } = props.route?.params || {}
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Leaderboards'} />
@@ -42,8 +41,8 @@ export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = () => {
           tabBarItemStyle: styles.TabBarContentContainerStyle
         }}
       >
-        <Tab.Screen name="TournamentLeaderboard" component={TournamentLeaderboard} />
-        <Tab.Screen name="CashLeaderboard" component={CashLeaderboard} />
+        <Tab.Screen name="Tournament" component={TournamentLeaderboard} />
+        <Tab.Screen name="Cash" component={CashLeaderboard} />
       </Tab.Navigator>
     </View>
   )
