@@ -109,6 +109,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, []))
 
   const onWithdraw = async () => {
+    Keyboard.dismiss()
     await updateAmountToWithDraw(withdrawalAmount)
     await postWithdrawAmount(ScreenID)
   }
@@ -162,6 +163,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     navigation.navigate('BrowserView', { uri: URL.TDS_POLICY, title: 'TDS policy' })
   }
 
+  const onCommissionWithdraw = async () => {
+    const customToken = await rootStore.AuthDetails.getFirebaseToken()
+    navigation.navigate('BrowserView', {
+      uri: `${URL.COMMISSION_TRANSACTIONS}&token=${customToken}`,
+      title: 'Commission',
+    })
+  }
+
   const goToBalanceMechanics = () => {
     navigation.navigate('BrowserView', { uri: URL.BALANCE_MECHANICS, title: 'Balance Mechanics' })
   }
@@ -172,7 +181,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       DialogStateEnum.NONE,
       'accountApi.lockedAmountInfoHeader',
       'accountApi.lockedAmountInfoMessage',
-      'accountApi.lockedAmountInfoNote'
+      // 'accountApi.lockedAmountInfoNote'
     )
   }
 
@@ -353,7 +362,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 </View>
               </CardView>
               {tab({
-                onPress: goToTdsPolicy,
+                onPress: onCommissionWithdraw,
                 title: 'Transfer/Withdraw Commission',
                 description: 'Transfer to real money or withdraw to bank account',
                 Icon: CommissionIcon,
@@ -389,6 +398,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           { info: 'Total Withdrawal', value: addCommasToNumber(+withdrawalAmount) },
           { info: 'Amount Eligible Without Tax', value: addCommasToNumber(nonTaxableAmount) },
           { info: 'Taxable Amount', value: addCommasToNumber(taxableAmount) },
+          { info: 'Fee', value: addCommasToNumber(fee) },
           { info: 'TDS - On withdrawing more than 10,000 of winnings', value: addCommasToNumber(tds) },
           { info: '', value: taxableAmount > 0 ? `(30% of ${addCommasToNumber(taxableAmount)})` : '' }
         ]}

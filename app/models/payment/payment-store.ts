@@ -79,7 +79,7 @@ const PaymentStore = types
     selectedCardCvv: types.string,
     paymentUrl: types.string,
     newUPI: types.string,
-    juspayCustomerId: types.string,
+    juspayCustomerId: types.maybeNull(types.string),
     juspayOrderInfo: JuspayOrderInfo,
     cardIcons: types.array(cardIconItem)
   })
@@ -230,7 +230,7 @@ const PaymentStore = types
       self.paymentParameters = { txnid, surl: '', furl: '' }
     }
 
-    const getErrorMessage = (errorCode) => {
+    const getErrorMessage = (errorCode, errorMessage) => {
       switch (errorCode) {
         case 422007: return 'accountApi.addCashTransactionAmountLimitExceeded'
         case 422008: return 'accountApi.addCashDailyTransactionLimitExceeded'
@@ -239,7 +239,7 @@ const PaymentStore = types
         case 422011: return 'accountApi.addCashWeeklyCountLimitExceeded'
         case 422012: return 'accountApi.addCashMonthlyTransactionLimitExceeded'
         case 422013: return 'accountApi.addCashMonthlyCountLimitExceeded'
-        case 422029: return 'accountApi.addCashInvalidOfferCode'
+        case 422029: return errorMessage === 'Code already redeemed' ? 'accountApi.addCashAlredayRedeemedCode' : 'accountApi.addCashInvalidOfferCode'
         default: return 'accountApi.validateDepositAmountFailed'
       }
     }
@@ -293,7 +293,7 @@ const PaymentStore = types
             error: 'accountApi.belongToBannedState'
           }).setDynamicValues({ 'STATE_NAME': state })
         } else {
-          const errorMeesage = getErrorMessage(error.code)
+          const errorMeesage = getErrorMessage(error.code, error.message)
           self.snackbars.put({
             id: screenId,
             status: SnackbarStatusEnum.ERROR,

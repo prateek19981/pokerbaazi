@@ -45,7 +45,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer((pro
       // navigation.goBack()
       paymentThroughUpi()
     } else {
-      setErrorMsgForVPA('Invalid VPA!')
+      setErrorMsgForVPA('Invalid UPI ID!')
     }
   }
 

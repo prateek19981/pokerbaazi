@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { useCallback, useState, useEffect, useRef } from 'react'
 import { Animated, Easing, ScrollView, Text, TouchableOpacity, View, RefreshControl } from 'react-native'
+import { URL } from '../static-screen-urls'
 import { styles } from './cashier-add-cash.styles'
 import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
@@ -77,7 +78,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       DialogStateEnum.NONE,
       'accountApi.withdrawableBalanceInfoHeader',
       'accountApi.withdrawableBalanceInfoMessage',
-      'accountApi.withdrawableBalanceInfoNote',
+      // 'accountApi.withdrawableBalanceInfoNote',
     )
   }
 
@@ -87,7 +88,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       DialogStateEnum.NONE,
       'accountApi.realCashInfoHeader',
       'accountApi.realCashInfoMessage',
-      'accountApi.realCashInfoNote',
+      // 'accountApi.realCashInfoNote',
     )
   }
 
@@ -115,7 +116,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
       DialogStateEnum.NONE,
       'accountApi.lockedAmountInfoHeader',
       'accountApi.lockedAmountInfoMessage',
-      'accountApi.lockedAmountInfoNote'
+      // 'accountApi.lockedAmountInfoNote'
     )
   }
 
@@ -154,9 +155,17 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     }
   }
 
-  const onWithdraw = () => {
+  const onWithdraw = async (isCommission = false) => {
     if (!kycRemainingSteps.kycRemainingStep) {
-      navigation.navigate('CashierWithdrawFunds')
+      if (isCommission) {
+        const customToken = await store.AuthDetails.getFirebaseToken()
+        navigation.navigate('BrowserView', {
+          uri: `${URL.COMMISSION_TRANSACTIONS}&token=${customToken}`,
+          title: 'Commission',
+        })
+      } else {
+        navigation.navigate('CashierWithdrawFunds')
+      }
     } else {
       showDialog(
         ScreenID, DialogStateEnum.FAILURE,
@@ -293,7 +302,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
               <Text style={styles.ButtonText}>ADD CASH</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={onWithdraw}
+              onPress={() => { onWithdraw() }}
               activeOpacity={BUTTON_ACTIVE_OPACITY}
               style={[styles.Button, styles.RightButton]}
             >
@@ -323,7 +332,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
                 <CustomImage style={styles.InfoIcon} source={info} />
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={() => navigation.navigate('CashierWithdrawFunds')}
+                onPress={() => { onWithdraw(true) }}
                 activeOpacity={BUTTON_ACTIVE_OPACITY}
                 style={styles.VerifyButton}
               >
