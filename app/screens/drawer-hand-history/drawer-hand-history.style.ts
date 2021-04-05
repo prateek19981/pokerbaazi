@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 const TAB_WIDTH = Device.screenWidth / 2
 const TAB_INDICATOR_WIDTH = 80
-const TAB_INDICATOR_MARGIN = (TAB_WIDTH - TAB_INDICATOR_WIDTH) /2
+const TAB_INDICATOR_MARGIN = (TAB_WIDTH - TAB_INDICATOR_WIDTH) / 2
 
 export const styles = StyleSheet.create({
 

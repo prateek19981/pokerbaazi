@@ -46,7 +46,7 @@ const customProps = {
   dropDownText4: 'Tutorial',
   dropDownText5: 'How to play tournaments',
   dropDownHeight: 180,
-  dropDownWidth: 180,
+  dropDownWidth: 200,
 }
 
 const dropDownData = [
@@ -65,8 +65,8 @@ const dropDownData = [
   {
     title: 'Leaderboards',
     IconName: 'leader-boards',
-    navigateTo: 'TournamentLeaderboard',
-    navigationParams: { uri: '' },
+    navigateTo: 'Leaderboards',
+    navigationParams: { uri: '', screen: 'TournamentLeaderboard' },
   },
   {
     title: 'How to play poker',

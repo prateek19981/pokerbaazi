@@ -28,9 +28,7 @@ export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = () => {
   // const { tab } = props.route?.params || {}
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        title={'Leaderboards'}
-      />
+      <ScreenHeader title={'Leaderboards'} />
       <Tab.Navigator
         screenOptions={{
           lazy: true,
@@ -44,8 +42,8 @@ export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = () => {
           tabBarItemStyle: styles.TabBarContentContainerStyle
         }}
       >
-        <Tab.Screen name="TOURNAMENT" component={TournamentLeaderboard} />
-        <Tab.Screen name="CASH" component={CashLeaderboard} />
+        <Tab.Screen name="TournamentLeaderboard" component={TournamentLeaderboard} />
+        <Tab.Screen name="CashLeaderboard" component={CashLeaderboard} />
       </Tab.Navigator>
     </View>
   )
