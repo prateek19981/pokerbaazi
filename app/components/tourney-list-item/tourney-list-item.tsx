@@ -40,15 +40,6 @@ const TourneyListItemComponent: Component<TourneyListItemProps> = (
 
   return (
     <View style={styles.Container}>
-      {featured && <View style={styles.GameTypeBadge}>
-        <View style={styles.RibbonLowerPaddings}>
-          <RibbonLower height={22} width={7}/>
-        </View>
-        <RibbonUpper height={34} width={84}/>
-        <Text style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</Text>
-      </View>
-      }
-
       <CardView style={styles.ShadowWrapper} isTouchable={true} onPress={onPress}>
         <View style={styles.UserInfoContainer}>
           <View style={[styles.Content, styles.ContentPadding]}>
@@ -121,6 +112,16 @@ const TourneyListItemComponent: Component<TourneyListItemProps> = (
           </View>
         </View>
       </CardView>
+
+      {featured && <View style={styles.GameTypeBadge}>
+        <View style={styles.RibbonLowerPaddings}>
+          <RibbonLower height={22} width={7}/>
+        </View>
+        <RibbonUpper height={34} width={84}/>
+        <Text style={[styles.Ribbon, styles.FeaturedText]}>FEATURED</Text>
+      </View>
+      }
+
     </View>
   )
 }

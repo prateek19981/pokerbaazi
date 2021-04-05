@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 7,
     left: 1,
-    zIndex: 1,
+    zIndex: 2,
     // shadowColor: '#000',
     // shadowOffset: {
     //   width: 0,

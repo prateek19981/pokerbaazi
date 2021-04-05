@@ -61,7 +61,7 @@ export const makeFirebaseSession = function(customToken: string) {
   return from(getFirebaseInstance().auth().signInWithCustomToken(customToken)).pipe(
     map((session: any) => {
       const { user } = session
-      return { customToken: customToken, status: !!user}
+      return { customToken: customToken, status: !!user }
     }),
   )
 }
