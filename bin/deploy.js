@@ -12,7 +12,8 @@ const historyFile = path.resolve(__dirname, '../app/config/history.json')
 const VERSION_BUMP = 'patch'
 const VERSION_REGEX = /^\d+\.\d+\.\d+\+(testing|staging|release)\.(soft|hard)(\.force)?$/
 const COMMIT_MSG = 'Deploying $VERSION$'
-const APK_URL = 'https://mobile.alphabetabox.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
+const APK_STAGING_URL = 'https://mobile.alphabetabox.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
+const APK_RELEASE_URL = 'https://mobile.pokerbaazi.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
 const IPA_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1513725910'
 
 process.env['VISUAL'] = 'nano'
@@ -196,6 +197,7 @@ async function saveChanges() {
     }
 
     if (config.mode === 'hard') {
+      const APK_URL = config.type === 'release' ? APK_RELEASE_URL : APK_STAGING_URL
       update['ipa_url'] = IPA_URL
       update['apk_url'] = APK_URL.replace('$TYPE$', config.type).replace('$VERSION$', config.version)
     }
