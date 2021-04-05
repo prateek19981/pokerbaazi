@@ -17,6 +17,12 @@ const BottomTabScreens = [
   'HomeTourneyDetails', 'Details', 'Entries', 'Prize', 'Tables' // Tourney Details Tabs
 ]
 
+const NormalScreens = [
+  'HomeCashGames', 'HomeCashGamesItemModal', // Cash Games
+  'HomeTourney', 'TAB1', 'TAB2', 'TAB3', 'TAB4', 'HomeTourneyRegistered', // Tournament Screens
+  'HomePrivateGames'
+]
+
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
 
   const store = useStores()
@@ -38,7 +44,8 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   ).length > 0
 
   const isBottomTab = BottomTabScreens.includes(currentRouteName)
-  const isVisible = activeTablesCount && !isTableFocused
+  const isAllowedScreen = isBottomTab || NormalScreens.includes(currentRouteName)
+  const isVisible = isAllowedScreen && activeTablesCount && !isTableFocused
 
   const screenNavigationEventName = translate(`trackingEventNames.screenNavigation`)
   const buttonClickEventName = translate(`trackingEventNames.buttonClick`)

@@ -35,7 +35,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
 
       if (isTourney) {
         gameNameRef.current.setNativeProps({ text: `${gameName}` })
-        gameInfoRef.current.setNativeProps({ dislay: 'flex', text: `Blinds: ${convertNumberToCommasKLC(gameSmallBlind)}/${convertNumberToCommasKLC(gameBigBlind)} ${anteAmount > 0 ? ` (${anteAmount})` : ''}` })
+        gameInfoRef.current.setNativeProps({ dislay: 'flex', text: `Blinds: ${convertNumberToCommasKLC(gameSmallBlind)}/${convertNumberToCommasKLC(gameBigBlind)} ${anteAmount > 0 ? `(${anteAmount})` : ''}` })
       } else {
         gameInfoRef.current.setNativeProps({ display: 'none' })
         gameNameRef.current.setNativeProps({ text: `${translate(`gameVariants.variant-${gameId}`)} - ${convertNumberToCommasKLC(gameSmallBlind)}/${convertNumberToCommasKLC(gameBigBlind)}${gameRitAllowed ? ' (RIT)' : ''}` })
