@@ -24,7 +24,7 @@ export type signInMfaRequiredType = {
     }
 }
 
-export type SignUpFlowTypes = boolean|{'mfa_flow': "CUSTOM_MFA"|"FIREBASE_MFA", userInfo?: signInMfaRequiredType|ActivateLegacyReponse, legacyUser?: boolean}
+export type SignUpFlowTypes = boolean|{'mfa_flow': "CUSTOM_MFA"|"FIREBASE_MFA", userInfo?: signInMfaRequiredType|ActivateLegacyReponse, legacyUser?: boolean} | {customToken: string, status: boolean}
 
 export type ActivateLegacyUserStatus = boolean|{initStatus: 'INIT_SUCCESS', userInfo: ActivateLegacyReponse}|{'mfa_flow': "CUSTOM_MFA"|"FIREBASE_MFA", userInfo?: ActivateLegacyReponse}
 

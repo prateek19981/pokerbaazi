@@ -18,7 +18,8 @@ export const useRegisterHook = () => {
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      if (typeof apiStatus === 'boolean' && apiStatus) {
+      if (typeof apiStatus === 'object' && 'status' in apiStatus) {
+        await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
         await rootStore.AuthDetails.login()
         if (!unmounted) setIsloading(false)
       } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {

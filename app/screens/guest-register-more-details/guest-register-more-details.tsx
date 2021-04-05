@@ -83,7 +83,8 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      if (typeof apiStatus === 'boolean' && apiStatus) {
+      if (typeof apiStatus === 'object' && 'status' in apiStatus) {
+        await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
         // Sign up success. MFA not required. Redirecting user to dashboard
         await rootStore.AuthDetails.login()
         if (!unmounted) setIsloading(false)

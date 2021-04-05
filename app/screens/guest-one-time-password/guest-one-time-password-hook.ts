@@ -58,7 +58,8 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      if (typeof apiStatus === 'boolean' && apiStatus) {
+      if (typeof apiStatus === 'object' && 'status' in apiStatus) {
+        await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
         // Sign in / sign up opertation success, Redirect user to dashboard
         await rootStore.AuthDetails.login()
         if (flowType === FlowType.SignInCredential) {
