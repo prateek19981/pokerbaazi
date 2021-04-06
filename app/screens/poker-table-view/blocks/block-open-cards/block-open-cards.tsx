@@ -443,8 +443,7 @@ export const BlockOpenCards: React.FunctionComponent<OpenCardsProps> = memo(
               value = STEPS.TURN_END_RIT
             }
           }
-          else
-          {
+          else {
             value = getToValue(oldCardsLength)
           }
 

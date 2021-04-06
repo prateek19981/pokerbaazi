@@ -1,5 +1,4 @@
 import { TableConnector } from '../../connector'
-import _ from 'lodash'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
 
@@ -73,10 +72,16 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
   if (source.spectators) {
     const ritCards = getFormattedCards.call(this, this.parseString(source.spectators?.dealerCardsRit))
     const nonRitCards = getFormattedCards.call(this, this.parseString(source.spectators?.dealerCards))
-    cards.push(...ritCards, ...nonRitCards)
+
+    if (ritCards && nonRitCards && (ritCards.length === nonRitCards.length)) { // Hotfix to add nulls where duplicate cards are present.
+      nonRitCards.forEach((card, index) => {
+        if (nonRitCards[index] === ritCards[index]) { ritCards[index] = null }
+      })
+    }
+    cards.push(...nonRitCards, ...ritCards)
   }
 
-  return _.uniq(cards)
+  return cards
 }
 
 function getFlopStateInfo(this: TableConnector, response: any) {
@@ -252,7 +257,6 @@ function getBountyInfo(this: TableConnector, response: any) {
 
       result.seats.push({
         showBounty: this.parseBool(user.showBountyDetails),
-        // bountyCount: this.parseInt(user.bountyCount),
         bountyAmount: this.parseInt(user.bountyAmount),
         seatId: seatId
       })
@@ -350,7 +354,7 @@ function getGameChipsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = []
 
-  if (source.spectators && source.spectators.details) {
+  if (source?.spectators?.details) {
 
     const userInfo: any = Object.values(source.spectators.details)
 

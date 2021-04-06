@@ -11,11 +11,11 @@ import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 const styles = StyleSheet.create({
   TestButtonsContainer: {
     position: 'absolute',
-    bottom: 140 * Device.tableScale,
+    bottom: 130 * Device.tableScale,
     left: '50%',
     width: 240 * Device.tableScale,
     marginLeft: -120 * Device.tableScale,
-    flexDirection: 'column',
+    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
@@ -23,15 +23,21 @@ const styles = StyleSheet.create({
   TestRoomId: {
     color: palette.whiteFF,
     marginRight: 8 * Device.tableScale,
+    fontSize: 12 * Device.tableScale,
   } as TextStyle,
 
   TestButton: {
-    height: 20 * Device.tableScale,
+    alignItems: 'center',
+    height: 17 * Device.tableScale,
     marginVertical: 5 * Device.tableScale,
     marginHorizontal: 5 * Device.tableScale,
     paddingHorizontal: 5 * Device.tableScale,
     paddingVertical: 0,
   } as ViewStyle,
+
+  TestButtonTitle: {
+    fontSize: 12, textAlign: 'center'
+  } as TextStyle,
 
 })
 
@@ -41,15 +47,15 @@ export const useGameTests = function(table: PokerTableView, points, modals) {
   const store = useStores()
 
   const handleTest = useCallback(async () => {
-    // points.shiftSeats(0, 0, 0)
-    table.replaceTable(103393)
+    points.shiftSeats(0, 0, 0)
+    // table.replaceTable(103393)
   }, [])
 
   const renderButtons = useCallback(() => {
     return Device.isDebug && (
       <>
         <View style={styles.TestButtonsContainer}>
-          <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" />
+          <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" titleStyle={styles.TestButtonTitle}/>
           <Text style={styles.TestRoomId}>Room ID: {table.roomId}</Text>
         </View>
       </>

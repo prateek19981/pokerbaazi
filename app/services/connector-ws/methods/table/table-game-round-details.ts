@@ -74,6 +74,7 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
 
 function processRoundDetails(this: TableConnector, response: any) {
   const source = response.classObj
+
   const gameState: any = { }
   const playerBadge: any = { }
   const advanceAction: any = {}

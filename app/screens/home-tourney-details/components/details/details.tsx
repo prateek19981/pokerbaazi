@@ -27,8 +27,6 @@ const userIcon = images['image_user']
 const alarmClockIcon = images['image_alarm_clock']
 const info = images['image_info']
 
-const buttonActiveOpacity = 0.6
-
 export interface DetailsScreenProps {
   tourneyInfo: any
 }
@@ -211,7 +209,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
           <View style={styles.ContentContainer}>
             {renderTime()}
             <CardView style={styles.FirstCardContainer}>
-              <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo}>
+              <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={0.6}>
                 <View style={styles.RowContainerCentered}>
                   <CustomImage source={moneyIcon} style={styles.IconStyle} />
                   <Text style={styles.TextHeadline}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</Text>
@@ -311,7 +309,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
                     },
                   })
                 }}
-                activeOpacity={buttonActiveOpacity}
+                activeOpacity={0.6}
                 style={styles.FirstBottomButton}
               >
                 <View style={styles.FirstBottomButtonContentContainer}>
@@ -322,7 +320,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer((pr
             ))}
 
             <TouchableOpacity
-              activeOpacity={buttonActiveOpacity}
+              activeOpacity={0.6}
               onPress={() => navigation.navigate('HomeTourneyBlindsModal')}
             >
               <View style={styles.SecondBottomButtonContentContainer}>
