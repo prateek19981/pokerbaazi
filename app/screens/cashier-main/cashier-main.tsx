@@ -7,6 +7,7 @@ import OfferIcon from './assets/offer-icon.svg'
 import LockIcon from './assets/lock-icon.svg'
 import StarIcon from './assets/star-icon.svg'
 import CommissionIcon from './assets/commission-icon.svg'
+import CoinSummary from './assets/coins-summary.svg'
 
 import { CardView, InfoButton, LoadProgress, useToaster } from '../../components'
 
@@ -406,16 +407,16 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
             onFieldAction: onClaimPracticeChips,
             isGreyedOutAction: isPracticeChipsClaimed
           })}
-          {balancesField({
-            title: "Reward Points",
-            infoButtonText: 'STORE',
-            value: CashierStore.rewardPoints,
-            isRealMoney: false,
-            onInfoIconPress: openRewardPointsModal,
-            onFieldAction: () => {},
-            isGreyedOutAction: true,
-            IconSvg: StarIcon
-          })}
+          {/* {balancesField({ */}
+          {/*  title: "Reward Points", */}
+          {/*  infoButtonText: 'STORE', */}
+          {/*  value: CashierStore.rewardPoints, */}
+          {/*  isRealMoney: false, */}
+          {/*  onInfoIconPress: openRewardPointsModal, */}
+          {/*  onFieldAction: () => {}, */}
+          {/*  isGreyedOutAction: true, */}
+          {/*  IconSvg: StarIcon */}
+          {/* })} */}
           {shouldShowLockedAmount && balancesField({
             title: "Locked Amount",
             infoButtonText: 'DETAIL',
@@ -494,6 +495,27 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
     )
   }
 
+  const coinSummaryCard = () => {
+    return (
+      <CardView isTouchable={true}
+        style={styles.SmallCardView}
+        onPress={() => navigation.navigate('CashierCoinSummary')}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <CoinSummary style={styles.CardIconOffset} />
+            <View style={styles.ButtonTextContainer}>
+              <Text style={styles.OtherGreyStaticText}>Coins Summary</Text>
+              <Text style={styles.OtherGreySubText}>For every 20 coins 1 reward point is released</Text>
+            </View>
+          </View>
+          <View style={styles.ArrowContainer}>
+            <View style={styles.Arrow} />
+          </View>
+        </View>
+      </CardView>
+    )
+  }
+
   const renderRightHeaderComponent = () => (
     <TouchableOpacity
       onPress={onAddCash}
@@ -527,6 +549,7 @@ export const CashierMain: React.FunctionComponent<CashierMain> = observer(() => 
             </View>
             {myTransactionsCard()}
             {offersAndPromotionsCard()}
+            {coinSummaryCard()}
             {responsibleGamingCard()}
           </View>
           <View style={styles.PaddingBottom} />

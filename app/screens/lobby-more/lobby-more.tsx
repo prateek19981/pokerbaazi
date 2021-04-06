@@ -57,12 +57,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMore> = observer(() => {
 
         <TouchableOpacity activeOpacity={0.6}
           style={styles.Content}
-          onPress={() => {
-            navigation.navigate('BrowserView', {
-              uri: URL.RESPONSIBLE_GAMING,
-              title: 'Responsible Gaming',
-            })
-          }}>
+          onPress={() => { navigation.navigate('ResponsibleGaming') }}>
           <View style={styles.LabelContainer}>
             <Icon name={'more-responsible'} size={20} />
             <Text style={styles.Label}>Responsible Gaming</Text>

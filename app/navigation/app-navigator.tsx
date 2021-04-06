@@ -33,6 +33,7 @@ import {
   CashierWalletList,
   CashierUpiList,
   CashierAddName,
+  CashierCoinSummary,
   GuestAutoLogout,
   GuestLoginCredentials,
   GuestLoginMobileNumber,
@@ -90,7 +91,7 @@ import {
   SpecialSeriesInfo,
   SpecialSeriesSchedule,
   SpecialSeriesOffers,
-  SpecialSeriesLeaderboard
+  SpecialSeriesLeaderboard,
 } from '../screens'
 
 import { observer } from 'mobx-react-lite'
@@ -287,6 +288,7 @@ const LobbyStackNavigator = observer((props) => {
         <LobbyStack.Screen name="CashierAddName" component={CashierAddName} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="CashierUpiList" component={CashierUpiList} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name="SpecialSeries" component={SpecialSeriesTabsNavigator} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="CashierCoinSummary" component={CashierCoinSummary} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />
