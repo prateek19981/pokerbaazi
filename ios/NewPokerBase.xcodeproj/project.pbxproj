@@ -405,7 +405,6 @@
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
 				);
-				GOOGLE_CLIENT_ID = "845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com";
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
@@ -442,7 +441,6 @@
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FACEBOOK_APP_ID = 500668337563975;
-				GOOGLE_CLIENT_ID = "845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com";
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
@@ -539,7 +537,6 @@
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FACEBOOK_APP_ID = 378086333414385;
-				GOOGLE_CLIENT_ID = "88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com";
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
@@ -773,7 +770,6 @@
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
 				);
-				GOOGLE_CLIENT_ID = "88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com";
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
@@ -870,7 +866,6 @@
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				FACEBOOK_APP_ID = 500668337563975;
-				GOOGLE_CLIENT_ID = "845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com";
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
