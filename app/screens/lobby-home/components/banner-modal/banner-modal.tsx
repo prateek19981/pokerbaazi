@@ -1,23 +1,40 @@
-import React, { FunctionComponent, useState } from 'react'
-import { CustomImage, SwipeModal } from '@components'
-import { styles } from './banner-modal.styles'
-import { Text, TouchableOpacity, View } from 'react-native'
+import React, { FunctionComponent, useRef, useState } from 'react'
+import { TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { deeplinkNavigate } from '@utils'
-import FastImage from 'react-native-fast-image'
 import { observer } from 'mobx-react-lite'
+import { CustomImage, SwipeModal } from '@components'
+import { deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
+import { styles } from './banner-modal.styles'
 
 export const BannerModal: FunctionComponent = observer(() => {
+
   const navigation = useNavigation()
   const store = useStores()
+
   const { homescreenBanner, isVisible } = store.AppBannersStore
   const [imageLoaded, setImageLoaded] = useState(false)
-  const closeBannerModal = () => {
-    store.AppBannersStore.setVisible(false)
-  }
+  const bannerState = useRef({ visible: false }).current
 
-  const onLoad = () => setImageLoaded(true)
+  const onLoad = useRef(() => {
+    setImageLoaded(true)
+  }).current
+
+  const onModalShow = useRef(() => {
+    bannerState.visible = true
+  }).current
+
+  const closeBannerModal = useRef(() => {
+    if (bannerState.visible) {
+      bannerState.visible = false
+      store.AppBannersStore.setVisible(false)
+    }
+  }).current
+
+  const onBannerPress = useRef(() => {
+    closeBannerModal()
+    deeplinkNavigate(navigation, homescreenBanner, true).then(() => {})
+  }).current
 
   if (!homescreenBanner) return null
 
@@ -29,14 +46,12 @@ export const BannerModal: FunctionComponent = observer(() => {
       animationOffset={-150}
       containerStyle={styles.Modal}
       isVisible={isVisible && imageLoaded}
+      onModalShow={onModalShow}
     >
       <TouchableOpacity
         style={styles.Container}
         activeOpacity={0.95}
-        onPress={() => {
-          closeBannerModal()
-          deeplinkNavigate(navigation, homescreenBanner, true).then(() => {})
-        }}
+        onPress={onBannerPress}
       >
         {
             homescreenBanner?.imageUri &&
