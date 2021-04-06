@@ -111,8 +111,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabCardPLO: {
-    width: 15 * Device.tableScale,
-    marginRight: -3.5 * Device.tableScale,
+    width: 14 * Device.tableScale,
+    marginRight: -1.5 * Device.tableScale,
     borderColor: colors.palette.greyDivider,
   } as ViewStyle,
 
