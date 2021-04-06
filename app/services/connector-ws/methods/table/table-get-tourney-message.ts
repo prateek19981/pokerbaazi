@@ -97,9 +97,9 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = message
 
-    } else if (messageId === 311) { // Bubble time or Hand for Hand
+    } else if (messageId === 311) { // Bubble time or Final bubble time or Hand for Hand
 
-      gameState.gameTableMessagesDetails.hideMessage = true
+      gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = message
 
     } else if (messageId === 315) {
@@ -115,11 +115,6 @@ function processTourneyMessage(this: TableConnector, response: any) {
       }
 
       this.fireAnimationEvent('table-emoji-show', emojiState)
-
-    } else if (messageId === 318) { // Final bubble time
-
-      gameState.gameTableMessagesDetails.hideMessage = true
-      gameState.gameTableMessagesDetails.message = message
 
     }
 

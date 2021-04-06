@@ -8,16 +8,14 @@ function processPlayerStateChange(this: TableConnector, response: any) {
   const source = response.classObj
   const result: any = { }
 
-  result.seatId = this.parseInt(source.tableIndex)
   const isCurrentUser = this.parseInt(source.userId) === session.USER_ID
+
+  result.seatId = this.parseInt(source.tableIndex)
 
   if (this.parseInt(source.status) === 2) {
 
     result.status = 'disconnected'
     result.timestamp = source.timestamp
-
-    // Data event
-    // this.fireDataEvent('table-user-disconnect', result)
 
     // Animation events
     this.fireAnimationEvent('table-player-status', result)

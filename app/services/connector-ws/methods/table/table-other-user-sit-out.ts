@@ -31,36 +31,32 @@ function processUserSitAction(this: TableConnector, response: any) {
   userState.status = 'sitOut'
   userState.timestamp = source.timestamp
 
-  // gameState.gamePostBlind = gamePostBlind
-  // gameState.showPostBlindCheckbox = showPostBlindCheckbox
-
-  gameState.timestamp = null
-
   if (this.parseInt(source.userId) === session.USER_ID) {
     gameState.isSitOut = true
     gameState.userInGame = this.isTourney
     gameState.isAutoSitout = this.parseBool(source.autoBurstSitOut)
+    gameState.timestamp = null
 
     // Show/Hide rejoin
     this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
     this.fireAnimationEvent('table-rejoin-show', gameState)
 
     if (!this.isTourney) {
-      if (postBlinds.showPostBlindCheckbox && !this.isTourney) {
+      if (postBlinds.showPostBlindCheckbox) {
         this.fireAnimationEvent('table-post-blinds-show', postBlinds)
       } else {
         this.fireAnimationEvent('table-post-blinds-hide', postBlinds)
       }
     }
 
-    this.fireDataEvent('table-state-update', gameState) // Remove this??
+    this.fireDataEvent('table-state-update', gameState)
 
   }
 
   // Data event
   this.fireDataEvent('table-user-sit-out', userState)
 
-  // Animation events
+  // Animation event
   this.fireAnimationEvent('table-player-status', userState)
 
 }
