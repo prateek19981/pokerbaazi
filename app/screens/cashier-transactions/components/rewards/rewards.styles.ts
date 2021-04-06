@@ -43,17 +43,17 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CardContent: {
+    flexDirection: 'row',
+    flex: 1,
     paddingHorizontal: 15,
     paddingTop: 15,
     paddingBottom: 3,
-    width: '100%',
-    justifyContent: 'flex-start'
+    alignItems: 'center'
   } as ViewStyle,
 
   Content: {
-    flexDirection: 'row',
-    width: '100%',
-    justifyContent: 'space-between'
+    flex: 1,
+    justifyContent: 'center'
   } as ViewStyle,
 
   ActivityIndicator: {

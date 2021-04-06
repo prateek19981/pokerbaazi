@@ -59,7 +59,7 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved') ? 'green22' : 'brown73'
+    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated' || item.status.toLowerCase() === 'order received' || item.status.toLowerCase() === 'processing order' || item.status.toLowerCase() === 'order dispatched') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'order delivered') ? 'green22' : 'brown73'
     return (
       <CardView style={styles.CardContainer}>
         <View style={styles.TextContainer}>
@@ -73,12 +73,9 @@ export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() 
         <View style={styles.CardContent}>
           <View style={styles.Content}>
             <Text style={styles.LeftText}>{item.subType}</Text>
-            <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
+            <Text style={[styles.RightText, { paddingTop: 6, color: colors.palette[statusColor] }]}>{item.status}</Text>
           </View>
-          <View style={styles.Content}>
-            <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
-            <Text style={styles.RightText}>Closing Balance: {'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
-          </View>
+          <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
         </View>
       </CardView>
     )

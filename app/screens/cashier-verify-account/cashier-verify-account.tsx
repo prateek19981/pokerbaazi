@@ -164,7 +164,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
               <Icon name={'checkbox-checked'} size={30} color={colors.palette.green22} style={styles.MobileVerificationVerificationLogo}/>
             </View>
           </View>
-          { !personalInformation?.emailVerified ? <CardView style={styles.VerifyEmailWrapper}>
+          { kycRemainingSteps.kycRemainingStep === 4 ? <CardView style={styles.VerifyEmailWrapper}>
             <View style={styles.VerifyEmailEnvelopeLogoWrapper}>
               <View style={styles.VerifyEmailEnvelopeLogoContainer}>
                 <Envelope/>

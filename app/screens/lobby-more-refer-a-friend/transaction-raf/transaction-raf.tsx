@@ -34,7 +34,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
     state: useState(false),
   }))
   const filterButton = filters.map(() => useRef(null))
-  return useObserver(() => (
+  return (
     <View style={styles.Row}>
       {filters.map((title, index) => {
         const titleColor = buttons[index].value[0].interpolate({
@@ -119,7 +119,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
         )
       })}
     </View>
-  ))
+  )
 })
 
 export const Transactions: React.FunctionComponent<TransactionsProps> = observer(props => {
