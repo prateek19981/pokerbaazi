@@ -1,16 +1,16 @@
 import * as React from 'react'
-import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-native'
+import { useCallback, useEffect, useState } from 'react'
+import { ActivityIndicator, FlatList, Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import moment from 'moment'
 
 import { styles } from './bonuses.styles'
-import { FilterButtons } from '../real-cash/real-cash'
-import { CardView, GenericErrorLottie, LoadProgress } from '../../../../components'
+import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { useCallback, useEffect, useState } from 'react'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { observer } from 'mobx-react-lite'
+
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
-import moment from 'moment'
 import { translate } from '../../../../i18n'
 
 const ITEM_HEIGHT = 89
@@ -34,6 +34,8 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
     resetData,
   } = rootStore.WalletTransactionStore
 
+  useToaster(ScreenID, rootStore.WalletTransactionStore)
+
   useEffect(() => {
     (async () => {
       setIsLoading(true)
@@ -54,7 +56,7 @@ export const Bonuses: React.FunctionComponent<BonusScreenProps> = observer(() =>
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = (item.status === 'Pending' || item.status === 'Initiated') ? 'yellow00' : (item.status === 'Success' || item.status === 'Approved') ? 'green22' : 'brown73'
+    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved') ? 'green22' : 'brown73'
     return (
       <CardView style={[styles.CardContainer, index === 0 && { marginTop: 7 }]}>
         <View style={styles.TextContainer}>

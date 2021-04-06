@@ -2,7 +2,6 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-
   Container: {
     flex: 1,
   } as ViewStyle,
@@ -14,55 +13,14 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  CardsContainer: {
-    marginTop: 20,
-    paddingHorizontal: 10
-  },
-
-  Content: {
-    flexDirection: 'row',
-    width: '100%',
-    justifyContent: 'space-between'
-  },
-  Row: {
-    flexDirection: 'row',
-  },
-  ButtonContainer: {
-    marginLeft: 10,
-    marginTop: 17,
-  } as ViewStyle,
-
-  ButtonBackground: {
-    borderRadius: 6,
-    overflow: 'hidden',
-    backgroundColor: colors.palette.transparent,
-  } as ViewStyle,
-
-  ButtonBackgroundChecked: {
-    borderColor: colors.palette.blue04,
-    backgroundColor: colors.palette.transparent,
-  } as ViewStyle,
-
   CardContainer: {
     paddingVertical: 12,
     marginHorizontal: 15,
     marginTop: 7,
     marginBottom: 10,
-  },
+  } as ViewStyle,
 
-  leftText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.greyFC
-  },
-
-  rightText: {
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    color: colors.palette.greyB3
-  },
-
-  textContainer: {
+  TextContainer: {
     width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -70,7 +28,19 @@ export const styles = StyleSheet.create({
     borderBottomColor: colors.palette.greyF0,
     borderBottomWidth: 1,
     paddingBottom: 12
-  },
+  } as ViewStyle,
+
+  LeftText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyFC
+  } as TextStyle,
+
+  RightText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyB3
+  } as TextStyle,
 
   CardContent: {
     paddingHorizontal: 15,
@@ -78,54 +48,16 @@ export const styles = StyleSheet.create({
     paddingBottom: 3,
     width: '100%',
     justifyContent: 'flex-start'
-    // flexDirection: 'row',
-    // justifyContent: 'space-between',
-  },
+  } as ViewStyle,
 
-  ButtonBorder: {
-    borderWidth: 1,
-    borderRadius: 6.35,
-    borderColor: colors.palette.grey9E,
+  Content: {
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 7,
+    width: '100%',
+    justifyContent: 'space-between'
   } as ViewStyle,
 
-  ButtonBorderChecked: {
-    borderColor: colors.palette.blue04,
-  } as ViewStyle,
-
-  TableButtonTitle: {
-    fontFamily: fonts.regular,
-    color: colors.palette.grey9E,
-    lineHeight: 17,
-    fontSize: 12,
-    marginVertical: 5,
-  } as TextStyle,
-
-  ButtonTitleChecked: {
-    color: colors.palette.blue04,
-  } as TextStyle,
-
-  IconContainer: {
-    width: 16,
-  } as ViewStyle,
-
-  FilterOverlayIconContainer: {
-    width: 16,
-  } as ViewStyle,
-
-  FilterOverlayIcon: {
-    marginRight: 6,
-  } as ViewStyle,
-
-  TableRoundButton: {
-    marginLeft: 0,
-  },
-
-  CashBalanceValue: {
-    flex: 0.5,
-    alignItems: 'flex-end',
+  ActivityIndicator: {
+    marginVertical: 20,
   } as ViewStyle,
 
   BalanceText: {
@@ -134,14 +66,4 @@ export const styles = StyleSheet.create({
     lineHeight: 22,
     fontFamily: fonts.medium,
   } as TextStyle,
-
-  NoDataContainer: {
-    padding: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  ActivityIndicator: {
-    marginVertical: 20,
-  } as ViewStyle,
 })

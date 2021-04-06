@@ -1,17 +1,17 @@
 import * as React from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import moment from 'moment'
+import { observer } from 'mobx-react-lite'
 
 import { styles } from './commissions.styles'
-import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '../../../../components'
-import { FilterButtons } from '../real-cash/real-cash'
+import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
+
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { useIsFocused } from '@react-navigation/native'
-import { useCallback, useEffect, useState } from 'react'
+
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
-import moment from 'moment'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { observer } from 'mobx-react-lite'
 import { translate } from '../../../../i18n'
 
 export interface CommissionsScreenProps {
@@ -36,7 +36,7 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
     resetData,
   } = rootStore.WalletTransactionStore
 
-  useToaster(ScreenID, rootStore.WithDrawStore)
+  useToaster(ScreenID, rootStore.WalletTransactionStore)
 
   useEffect(() => {
     (async () => {
@@ -59,25 +59,25 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = (item.status === 'Pending' || item.status === 'Initiated') ? 'yellow00' : (item.status === 'Success' || item.status === 'Approved') ? 'green22' : 'brown73'
+    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved') ? 'green22' : 'brown73'
     return (
       <CardView style={styles.CardContainer}>
-        <View style={styles.textContainer}>
-          <Text style={styles.leftText}>
+        <View style={styles.TextContainer}>
+          <Text style={styles.LeftText}>
             {item.transId}
           </Text>
-          <Text style={styles.rightText}>
+          <Text style={styles.RightText}>
             {moment(item.date).format('Do MMM, YYYY HH:mm:ss')}
           </Text>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <Text style={styles.leftText}>{item.subType}</Text>
+            <Text style={styles.LeftText}>{item.subType}</Text>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
           <View style={styles.Content}>
-            <Text style={[styles.rightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
-            <Text style={styles.rightText}>Closing Balance:{'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
+            <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
+            <Text style={styles.RightText}>Closing Balance:{'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
           </View>
         </View>
       </CardView>
@@ -126,7 +126,6 @@ export const Commissions: React.FunctionComponent<CommissionsScreenProps> = obse
         </View>
       )
         : <FlatList
-          // item.balance to be removed from keyExtractor
           keyExtractor={item => item.transId}
           data={commissionsTransactions}
           renderItem={renderItem}

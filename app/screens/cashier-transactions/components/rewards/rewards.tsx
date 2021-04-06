@@ -1,70 +1,143 @@
 import * as React from 'react'
-import { ScrollView, Text, Vibration, View } from 'react-native'
-
-import { styles } from './rewards.styles'
-import { FilterButtons } from '../real-cash/real-cash'
-import { CardView, LoadProgress } from '../../../../components'
-import { colors } from '@theme'
+import { useCallback, useEffect, useState } from 'react'
+import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import moment from 'moment'
+
+import { CardView, GenericErrorLottie, LoadProgress, useToaster } from '@components'
+import { styles } from './rewards.styles'
+
+import { colors, Icon } from '@theme'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { useCallback, useEffect } from 'react'
-import { useIsFocused } from '@react-navigation/native'
-import { tryCatch, type } from 'ramda'
-import NetInfo from '@react-native-community/netinfo'
+
+import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
+import { translate } from '../../../../i18n'
 
 export interface RewardsScreenProps {
 }
 
-export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(props => {
+const ScreenID = 'RewardsMyTransaction'
+const ITEM_HEIGHT = 100
+const noResultsImage = images['image_no_results']
+
+export const Rewards: React.FunctionComponent<RewardsScreenProps> = observer(() => {
+
   const rootStore = useStores()
-  const isFocused = useIsFocused()
+  const [isRefreshing, setIsRefreshing] = useState(false)
+  const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+
   const {
-    getSelectedTransactionType,
-    setSelectedIndex,
-    transactionTypes,
+    fetchTransactions,
+    totalPages,
+    transactions,
+    rewardTransactions,
+    resetData,
   } = rootStore.WalletTransactionStore
-  const transactionTypeData = getSelectedTransactionType()
-  const transactionSubTypeData = transactionTypeData.getSelectedSubTransactionType()
-  const { transData, totalPages, isWalletTransactionLoading } = transactionSubTypeData
+
+  useToaster(ScreenID, rootStore.WalletTransactionStore)
 
   useEffect(() => {
-    if (isFocused) {
-      setSelectedIndex('Rewards.setSelectedIndex', 2)
+    (async () => {
+      setIsLoading(true)
+      await fetchTransactions(ScreenID, WalletTransactionTabs.reward)
+      setIsLoading(false)
+    })()
+
+    return () => {
+      // resetData(WalletTransactionTabs.commission, ScreenID)
     }
-  }, [isFocused])
-  const data = transData
+
+  }, [])
+
+  const onRefresh = async () => {
+    if (isRefreshingFromBottom || isRefreshing) return
+    setIsRefreshing(true)
+    await fetchTransactions(ScreenID, WalletTransactionTabs.reward)
+    setIsRefreshing(false)
+  }
 
   const renderItem = useCallback(({ item, index }) => {
+    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved') ? 'green22' : 'brown73'
     return (
-      <CardView key={index} style={styles.CardContainer}>
-        <View style={styles.textContainer}>
-          <Text style={styles.leftText}>12113696100620111259</Text>
-          <Text style={styles.rightText}>{item.date}</Text>
+      <CardView style={styles.CardContainer}>
+        <View style={styles.TextContainer}>
+          <Text style={styles.LeftText}>
+            {item.transId}
+          </Text>
+          <Text style={styles.RightText}>
+            {moment(item.date).format('Do MMM, YYYY HH:mm:ss')}
+          </Text>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.Content}>
-            <Text style={styles.leftText}>Refer A Friend Bonus</Text>
-            <Text style={styles.BalanceText}>{'\u20B9'}{item.amount}</Text>
+            <Text style={styles.LeftText}>{item.subType}</Text>
+            <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
           <View style={styles.Content}>
-            <Text style={[styles.rightText, { color: colors.palette.green22 }]}>{item.status}</Text>
-            <Text style={styles.rightText}>Friend: Baazigar21</Text>
+            <Text style={[styles.RightText, { color: colors.palette[statusColor] }]}>{item.status}</Text>
+            <Text style={styles.RightText}>Closing Balance: {'\u20B9'}{convertNumberToCommasKLC(item.balance, false, true)}</Text>
           </View>
         </View>
       </CardView>
     )
   }, [])
 
+  const onEndReached = async () => {
+    if (isRefreshingFromBottom || isRefreshing) return
+    if (totalPages[ScreenID] > rewardTransactions.length) {
+      setIsRefreshingFromBottom(true)
+      await fetchTransactions(ScreenID, WalletTransactionTabs.reward, 1)
+      setIsRefreshingFromBottom(false)
+    }
+  }
+
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      title={translate(`emptyStateMessages.noDataAvailableGenericHeading`)}
+      detail={translate(`emptyStateMessages.noDataAvailableGenericText`)}
+      lottieSource={noResultsImage}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
+  const listFooterComponent = () => (
+    isRefreshingFromBottom ? (
+      <ActivityIndicator
+        style={styles.ActivityIndicator}
+        hidesWhenStopped={true}
+        color={colors.palette.blue04}
+        size='large'
+      />)
+      : null
+  )
+
   return (
-    <View>
-      <ScrollView style={styles.CardsContainer}>
-        <View style={{ height: 10 }} />
-        {/* {transactionSubTypeData.isWalletTransactionLoading */}
-        {/*  ? (<LoadProgress visible={true} />) */}
-        {/*  : (data ? renderItem() */}
-        {/*    : <Text> No transaction under this section</Text>)} */}
-        <View style={{ height: 40 }} />
-      </ScrollView>
+    <View style={styles.Container}>
+      {isLoading ? (
+        <View style={styles.LoaderContainer}>
+          <LoadProgress visible={true} />
+        </View>
+      )
+        : <FlatList
+          keyExtractor={item => item.transId}
+          data={rewardTransactions}
+          renderItem={renderItem}
+          onEndReached={onEndReached}
+          onEndReachedThreshold={0.7}
+          getItemLayout={getItemLayout}
+          onRefresh={onRefresh}
+          refreshing={isRefreshing}
+          ListEmptyComponent={listEmptyComponent}
+          ListFooterComponent={listFooterComponent}
+        />
+      }
     </View>
   )
 })

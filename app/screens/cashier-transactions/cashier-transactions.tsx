@@ -1,23 +1,22 @@
 import * as React from 'react'
+import { useState, useEffect } from 'react'
 import { View } from 'react-native'
-import { styles } from './cashier-transactions.styles'
+import { observer } from 'mobx-react-lite'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { Bonuses } from './components/bonuses/bonuses'
-import { Commissions } from './components/commissions/commissions'
-import { RealCash } from './components/real-cash/real-cash'
-import { Rewards } from './components/rewards/rewards'
-import { Tds } from './components/tds/tds'
+
+import { Tabs } from './components/tabs/tabs'
 import { Deposits } from './components/deposits/deposits'
 import { Withdrawals } from './components/withdrawals/withdrawals'
-import { colors } from '../../../app/theme'
-import { ScreenHeader } from '../../components/screen-header/screen-header'
-import { Tabs } from './components/tabs/tabs'
-import { useNavigation } from '@react-navigation/native'
-import { OtpModal, useToaster } from '@components'
+import { Rewards } from './components/rewards/rewards'
+import { Commissions } from './components/commissions/commissions'
+import { Tds } from './components/tds/tds'
+import { Bonuses } from './components/bonuses/bonuses'
+
+import { styles } from './cashier-transactions.styles'
+import { colors } from '@theme'
+import { OtpModal, useToaster, ScreenHeader } from '@components'
+
 import { useStores } from '@models'
-import { useState, useEffect } from 'react'
-import { WalletTransactionTabs } from '../../models/wallet-transaction/constant'
-import { observer } from 'mobx-react-lite'
 
 const ScreenID = 'MyTransaction'
 const Tab = createMaterialTopTabNavigator()
@@ -89,7 +88,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
           <Tab.Screen name="Withdrawals">
             {() => <Withdrawals onRevert={onRevert} />}
           </Tab.Screen>
-          <Tab.Screen name="Rewards" component={Commissions} />
+          <Tab.Screen name="Rewards" component={Rewards} />
           <Tab.Screen name="Commission" component={Commissions} />
           <Tab.Screen name="TDS" component={Tds} />
           <Tab.Screen name="Bonus" component={Bonuses} />

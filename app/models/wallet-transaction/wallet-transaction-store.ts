@@ -21,6 +21,7 @@ const WalletTransactionModel = types
     isRevertSuccessful: false,
     depositTransactions: [],
     withdrawalTransactions: [],
+    rewardTransactions: [],
     commissionsTransactions: [],
     tdsTransactions: [],
     bonusTransactions: [],
@@ -86,6 +87,12 @@ const WalletTransactionModel = types
           self.withdrawalTransactions = updatedTrans
         } else {
           self.withdrawalTransactions.push(...updatedTrans)
+        }
+      } else if (type === 'reward' && subType === 'all') {
+        if (self.offset[screenId] === 0) {
+          self.rewardTransactions = updatedTrans
+        } else {
+          self.rewardTransactions.push(...updatedTrans)
         }
       } else if (type === 'commission' && subType === 'all') {
         if (self.offset[screenId] === 0) {

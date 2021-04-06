@@ -1,16 +1,17 @@
 import * as React from 'react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { observer, useObserver } from 'mobx-react-lite'
-import { Animated, ScrollView, Text, TouchableOpacity, View, FlatList, ActivityIndicator } from 'react-native'
+import { useCallback, useEffect, useState } from 'react'
+import { observer } from 'mobx-react-lite'
+import { Text, TouchableOpacity, View, FlatList, ActivityIndicator } from 'react-native'
+import moment from 'moment'
+
 import { styles } from './deposits.styles'
-import { CardView, GenericErrorLottie, InfoButton, LoadProgress, OtpModal, useToaster } from '../../../../components'
+import { CardView, GenericErrorLottie, InfoButton, LoadProgress, OtpModal, useToaster } from '@components'
 import { colors, Icon } from '@theme'
-import { FilterButtonsProps } from '../../../home-tourney-details/components/filter-buttons/filter-buttons.props'
+
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
-import moment from 'moment'
-import { GAME_TYPES } from '../../../drawer-hand-history/constants'
+
 import { translate } from '../../../../i18n'
 
 const ScreenID = 'DepositsMyTransaction'
@@ -32,7 +33,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
     resetData,
   } = rootStore.WalletTransactionStore
 
-  useToaster(ScreenID, rootStore.WithDrawStore)
+  useToaster(ScreenID, rootStore.WalletTransactionStore)
 
   useEffect(() => {
     (async () => {
@@ -55,7 +56,7 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    const statusColor = (item.status === 'Pending' || item.status === 'Initiated') ? 'yellow00' : (item.status === 'Success' || item.status === 'Approved') ? 'green22' : 'brown73'
+    const statusColor = (item.status.toLowerCase() === 'pending' || item.status.toLowerCase() === 'initiated') ? 'yellow00' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved') ? 'green22' : 'brown73'
     return (
       <CardView key={item.transId} style={styles.CardContainer}>
         <View style={styles.TextContainer}>
@@ -118,7 +119,6 @@ export const Deposits: React.FunctionComponent<DepositsScreenProps> = observer(p
         </View>
       )
         : <FlatList
-        // item.balance to be removed from keyExtractor
           keyExtractor={(item) => item.transId}
           data={depositTransactions}
           renderItem={renderItem}
