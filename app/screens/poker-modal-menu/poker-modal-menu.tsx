@@ -176,19 +176,19 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   const exitTableHandler = async () => {
+    const userSeated = gameState?.state?.userSeated
     commonModalRef.current.hide()
     store.PokerTables.activeTable.setExitInProgress(true)
-    !isCommonModalOpened.current && hide()
-    isCommonModalOpened.current && exitTable()
+    !userSeated && hide() // it has already been hidden in case of user seated
+    userSeated && exitTable() // Removing table manully from MST instead of onModalHide
     if (store.PokerTables.openTables.length === 1) {
       goBack()
     }
-    isCommonModalOpened.current = false
   }
 
   const onExitTablePress = async () => {
-    if (gameState?.state?.userSeated) {
-      isCommonModalOpened.current = true
+    const userSeated = gameState?.state?.userSeated
+    if (userSeated) {
       hide()
       commonModalRef.current.show({
         message: translate('tableErrorMessages.exitTableInfoMessage'),
@@ -451,8 +451,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
 
   const [gameState, setGameState] = useState({})
 
-  const exitTableHandler = async () => {
-    const table = store.PokerTables.activeTable
+  const exitTable = async () => {
 
     const tableToExit = store.PokerTables.openTables.find(table => table.exitInProgress)
 
@@ -474,8 +473,9 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   }
 
   const onModalHide = async () => {
+    // Preventing table removing from MST in case of user seated will do it manually from common modal
     if (!gameState?.state?.userSeated) {
-      exitTableHandler()
+      exitTable()
     }
   }
 
@@ -489,8 +489,6 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
-
-  // console.log('PokerModalMenuWrapper Render')
 
   return (
     <SwipeModal
@@ -511,7 +509,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
         themeRef={theme}
         topUpRef={topUp}
         commonModalRef={commonModal}
-        exitTable={exitTableHandler}
+        exitTable={exitTable}
       />
     </SwipeModal>
   )
