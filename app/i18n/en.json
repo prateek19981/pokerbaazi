@@ -188,7 +188,8 @@
     "failedToCreateOrder": "Failed to create order",
     "commissionInfoHeader": "Commission Balance",
     "commissionInfoMessage": "This represents the amount of withdrawable rewards received, subject to 3.75% TDS.\nThis can also be transferred to your cash",
-    "leaderboardFailedToLoad": "Unable to fetch leaderboards"
+    "leaderboardFailedToLoad": "Unable to fetch leaderboards",
+    "updateKycDetailsFailed": "Unable to process kyc. Please try again later!",
   },
   "authApi": {
     "getGameTokenFailed": "Failed to fetch game token",

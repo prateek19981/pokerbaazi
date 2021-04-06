@@ -21,7 +21,7 @@ import Constants from 'expo-constants'
 import * as Permissions from 'expo-permissions'
 
 import { styles } from './address-proof.styles'
-import { BetterInput, CardView, LoadProgress } from '@components'
+import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
 import { colors, fonts, Icon } from '@theme'
 import { validate } from '@utils'
 
@@ -29,6 +29,7 @@ import { useStores } from '@models'
 
 import IdCard from './assets/id-card.svg'
 import UnderProcess from '../pan/assets/under-process.svg'
+import { observer } from 'mobx-react-lite'
 
 export interface AddressProofScreenProps {
   isUnderline?: boolean
@@ -89,7 +90,7 @@ const formReducer = (state, action) => {
   }
 }
 
-export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = props => {
+export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = observer(props => {
   const {
     isUnderline = true,
   } = props
@@ -122,16 +123,26 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
   })
 
   const {
-    getKycRemainingSteps, getProfileDetails, kycRemainingSteps, documentNo, addressProof, postUploadDetails, putUploadDocs, postDocDetails
+    getKycRemainingSteps, getProfileDetails, kycRemainingSteps, documentNo, addressProof, postUploadDetails, putUploadDocs, postDocDetails, processKycDetails
   } = rootStore.UserStore
 
+  /**
+   * Will show messages for given key thrown by API call
+   * */
+  useToaster(ScreenID, rootStore.UserStore)
+
   const pickerItems = kycRemainingSteps.addressDocuments
+
+  const getDetails = async () => {
+    await getProfileDetails(ScreenID, ['address_proof'])
+  }
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        await getKycRemainingSteps(ScreenID)
+        const { kycRemainingStep } = await getKycRemainingSteps(ScreenID)
+        if (kycRemainingStep === 2) await getDetails()
         setIsLoadingProfileDetails(false)
       })()
     })
@@ -139,16 +150,6 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
       task.cancel()
     }
   }, [])
-
-  useEffect(() => {
-    if (kycRemainingSteps.kycRemainingStep === 2) {
-      (async () => {
-        setIsLoadingProfileDetails(true)
-        await getProfileDetails(ScreenID, ['address_proof'])
-        setIsLoadingProfileDetails(false)
-      })()
-    }
-  }, [kycRemainingSteps.kycRemainingStep])
 
   const getPermissionAsync = async () => {
     if (Constants.platform.ios) {
@@ -211,7 +212,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
       return
     }
 
-    if (frontFileSize > 5 || backFileSize > 5 || formState.inputValues.documentType === 'aadhaar') {
+    if (frontFileSize > 5 || backFileSize > 5 || (formState.inputValues.documentType === 'aadhaar' && (!/^\d{12}$/.test(formState.inputValues.documentNumber)))) {
       if (frontFileSize > 5) {
         dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues['frontImageName'], errorMsg: 'File size is greater than 5 MB', input: 'frontImageName' })
       }
@@ -241,36 +242,58 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
     const frontImage = replacedName + '_front_' + formState.inputValues.documentType + '_' + (+new Date()) + '.' + frontImageSource.split('.').pop()
     const backImage = replacedName + '_back_' + formState.inputValues.documentType + '_' + (+new Date()) + '.' + backImageSource.split('.').pop()
 
+    const payload = {
+      urlPayload: {
+        'front_file_name': frontImage,
+        'back_file_name': backImage
+      },
+      frontImagePayload: {
+        uri: frontImageSource,
+      },
+      backImagePayload: {
+        uri: backImageSource,
+      },
+      verifyPayload: {
+        'doc_type': 'address',
+        'doc_sub_type': formState.inputValues.documentType,
+        'doc_no': formState.inputValues.documentNumber,
+        'front_file_name': frontImage,
+        'back_file_name': backImage
+      }
+    }
+
     setIsLoading(true)
-    const urlPayload = {
-      'front_file_name': frontImage,
-      'back_file_name': backImage
-    }
-    const uploadUrls = await postUploadDetails(ScreenID, urlPayload)
-
-    const frontImagePayload = {
-      uri: frontImageSource,
-      uploadUrl: uploadUrls.frontUrl
-    }
-    await putUploadDocs(ScreenID, frontImagePayload)
-
-    const backImagePayload = {
-      uri: backImageSource,
-      uploadUrl: uploadUrls.backUrl
-    }
-    await putUploadDocs(ScreenID, backImagePayload)
-
-    const verifyPayload = {
-      'doc_type': 'address',
-      'doc_sub_type': formState.inputValues.documentType,
-      'doc_no': formState.inputValues.documentNumber,
-      'front_file_name': frontImage,
-      'back_file_name': backImage
-    }
-    await postDocDetails(ScreenID, verifyPayload)
-
-    await getKycRemainingSteps(ScreenID)
+    await processKycDetails(ScreenID, payload)
     setIsLoading(false)
+
+    // const urlPayload = {
+    //   'front_file_name': frontImage,
+    //   'back_file_name': backImage
+    // }
+    // const uploadUrls = await postUploadDetails(ScreenID, urlPayload)
+    //
+    // const frontImagePayload = {
+    //   uri: frontImageSource,
+    //   uploadUrl: uploadUrls.frontUrl
+    // }
+    // await putUploadDocs(ScreenID, frontImagePayload)
+    //
+    // const backImagePayload = {
+    //   uri: backImageSource,
+    //   uploadUrl: uploadUrls.backUrl
+    // }
+    // await putUploadDocs(ScreenID, backImagePayload)
+
+    // const verifyPayload = {
+    //   'doc_type': 'address',
+    //   'doc_sub_type': formState.inputValues.documentType,
+    //   'doc_no': formState.inputValues.documentNumber,
+    //   'front_file_name': frontImage,
+    //   'back_file_name': backImage
+    // }
+    // await postDocDetails(ScreenID, verifyPayload)
+
+    // const { kycRemainingStep } = await getKycRemainingSteps(ScreenID)
 
   }
 
@@ -410,7 +433,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
 
   if (kycRemainingSteps.kycRemainingStep !== 3) {
     content = (
-      <CardView style={styles.UnderProcessCardView}>
+      <CardView style={[styles.UnderProcessCardView, { borderColor: colors.palette.green22 }]}>
         <View style={styles.UnderProcessCardContainer}>
           <View style={styles.CardIconText}>
             <IdCard />
@@ -431,4 +454,4 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = pr
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
     </KeyboardAvoidingView>
   )
-}
+})

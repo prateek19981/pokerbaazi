@@ -155,6 +155,7 @@ const UserStore = types
         self.isLoadingKYCDetails = false
         self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.SUCCESS, error: '' })
         self.kycRemainingSteps = data.msg
+        return data.msg
       } catch (error) {
         self.isLoadingKYCDetails = false
         self.kycStatus = false
@@ -347,6 +348,41 @@ const UserStore = types
     })
 
     /**
+     *  Update kyc info
+     */
+    const processKycDetails = flow(function* (screenId: string, payload: any) {
+      try {
+        self.snackbars.put({ id: screenId, status: SnackbarStatusEnum.REQUESTED, error: '' })
+
+        const uploadUrls = yield postUploadDetails(screenId, payload.urlPayload)
+
+        const frontImagePayload = {
+          uri: payload.frontImagePayload.uri,
+          uploadUrl: uploadUrls.frontUrl
+        }
+
+        yield putUploadDocs(screenId, frontImagePayload)
+
+        const backImagePayload = {
+          uri: payload.backImagePayload.uri,
+          uploadUrl: uploadUrls.backUrl
+        }
+        yield putUploadDocs(screenId, backImagePayload)
+
+        yield postDocDetails(screenId, payload.verifyPayload)
+
+        yield getKycRemainingSteps(screenId)
+
+      } catch (error) {
+        self.snackbars.put({
+          id: screenId,
+          status: SnackbarStatusEnum.ERROR,
+          error: 'accountApi.updateKycDetailsFailed',
+        })
+      }
+    })
+
+    /**
      * remove url before each fetch request
      * **/
     const resetUrl = () => {
@@ -379,6 +415,7 @@ const UserStore = types
       postDocDetails,
       postUploadDetails,
       putUploadDocs,
+      processKycDetails,
       clearRequests,
       removeRequest,
       resetData,

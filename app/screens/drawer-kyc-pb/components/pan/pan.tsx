@@ -14,7 +14,7 @@ import { useFocusEffect } from '@react-navigation/native'
 import isEmpty from 'lodash/isEmpty'
 import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, LoadProgress } from '@components'
+import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 import { validate } from '@utils'
 
@@ -24,6 +24,7 @@ import PanCard from './assets/pan-card.svg'
 import UnderProcess from './assets/under-process.svg'
 
 import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 export interface PanScreenProps {}
 
@@ -38,7 +39,7 @@ const panNumberConstraints = {
   }
 }
 
-export const Pan: React.FunctionComponent<PanScreenProps> = props => {
+export const Pan: React.FunctionComponent<PanScreenProps> = observer(props => {
   const panRef = useRef(null)
   const [panNumber, setPanNumber] = useState('')
   const [errorMsgForPan, setErrorMsgForPan] = useState('')
@@ -51,6 +52,11 @@ export const Pan: React.FunctionComponent<PanScreenProps> = props => {
     postDocDetails, getKycRemainingSteps, kycRemainingSteps, documentNo, getProfileDetails, panCard
   } = rootStore.UserStore
 
+  /**
+   * Will show messages for given key thrown by API call
+   * */
+  useToaster(ScreenID, rootStore.UserStore)
+
   useFocusEffect(
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
@@ -61,11 +67,16 @@ export const Pan: React.FunctionComponent<PanScreenProps> = props => {
     }, []),
   )
 
+  const getDetails = async () => {
+    await getProfileDetails(ScreenID, ['pan_detail'])
+  }
+
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        await getKycRemainingSteps(ScreenID)
+        const { kycRemainingStep } = await getKycRemainingSteps(ScreenID)
+        if (kycRemainingStep === 1) await getDetails()
         setIsLoadingProfileDetails(false)
       })()
     })
@@ -73,16 +84,6 @@ export const Pan: React.FunctionComponent<PanScreenProps> = props => {
       task.cancel()
     }
   }, [])
-
-  useEffect(() => {
-    if (kycRemainingSteps.kycRemainingStep === 1) {
-      (async () => {
-        setIsLoadingProfileDetails(true)
-        await getProfileDetails(ScreenID, ['pan_detail'])
-        setIsLoadingProfileDetails(false)
-      })()
-    }
-  }, [kycRemainingSteps.kycRemainingStep])
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -195,4 +196,4 @@ export const Pan: React.FunctionComponent<PanScreenProps> = props => {
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
     </KeyboardAvoidingView>
   )
-}
+})

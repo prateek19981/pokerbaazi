@@ -52,7 +52,9 @@ const GENDERS = [
 const ScreenID = 'MyProfile'
 const arrow = <Icon size={16} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
 
-export interface DrawerMyInfoProps {}
+export interface DrawerMyInfoProps {
+  route?: any
+}
 
 export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer(({ route }) => {
   // Pull in one of our MST stores

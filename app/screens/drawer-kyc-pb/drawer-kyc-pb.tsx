@@ -11,6 +11,7 @@ import { translate } from '../../i18n'
 import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
 
 import { styles } from './drawer-kyc-pb.styles'
+import { observer } from 'mobx-react-lite'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -18,7 +19,7 @@ export interface DrawerKycPbProps {}
 
 const ScreenID = 'DrawerKycPb'
 
-export const DrawerKycPb: React.FunctionComponent<DrawerKycPbProps> = props => {
+export const DrawerKycPb: React.FunctionComponent<DrawerKycPbProps> = observer(props => {
   const width = Device.screenWidth
   const rootStore = useStores()
 
@@ -50,4 +51,4 @@ export const DrawerKycPb: React.FunctionComponent<DrawerKycPbProps> = props => {
       </Tab.Navigator>
     </View>
   )
-}
+})

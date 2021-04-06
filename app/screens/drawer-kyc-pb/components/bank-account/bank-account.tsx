@@ -11,7 +11,7 @@ import {
 } from 'react-native'
 import { Button } from 'react-native-elements'
 
-import { BetterInput, CardView, LoadProgress } from '@components'
+import { BetterInput, CardView, LoadProgress, useToaster } from '@components'
 import { colors, Icon } from '@theme'
 import { validate } from '@utils'
 
@@ -22,6 +22,7 @@ import UnderProcess from '../pan/assets/under-process.svg'
 import { styles } from './bank-account.styles'
 
 import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 export interface BankAccountScreenProps {}
 
@@ -81,7 +82,7 @@ const formReducer = (state, action) => {
   }
 }
 
-export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = props => {
+export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = observer(props => {
   const rootStore = useStores()
 
   const ifscNumberRef = useRef(null)
@@ -106,11 +107,21 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
     postAcccountDetails, getKycRemainingSteps, kycRemainingSteps, documentNo, getProfileDetails, account
   } = rootStore.UserStore
 
+  /**
+   * Will show messages for given key thrown by API call
+   * */
+  useToaster(ScreenID, rootStore.UserStore)
+
+  const getDetails = async () => {
+    await getProfileDetails(ScreenID, ['account_detail'])
+  }
+
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        await getKycRemainingSteps(ScreenID)
+        const { kycRemainingStep } = await getKycRemainingSteps(ScreenID)
+        if (kycRemainingStep === 0) await getDetails()
         setIsLoadingProfileDetails(false)
       })()
     })
@@ -118,16 +129,6 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
       task.cancel()
     }
   }, [])
-
-  useEffect(() => {
-    if (kycRemainingSteps.kycRemainingStep === 0) {
-      (async () => {
-        setIsLoadingProfileDetails(true)
-        await getProfileDetails(ScreenID, ['account_detail'])
-        setIsLoadingProfileDetails(false)
-      })()
-    }
-  }, [kycRemainingSteps.kycRemainingStep])
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -293,4 +294,4 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = prop
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
     </KeyboardAvoidingView>
   )
-}
+})
