@@ -21,30 +21,32 @@ export const useLoginCredentials = () => {
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      if (typeof apiStatus === 'object' && 'status' in apiStatus) {
-        // Sign in success. MFA not required. Redirecting user to dashboard
-        await rootStore.AuthDetails.login()
-        await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
-        await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
-        if (!unmounted) setIsloading(false)
-      } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {
-        setIsloading(false)
-        navigation.navigate('GuestOneTimePassword', {
-          creds,
-          apiStatus,
-          phoneNo: apiStatus.userInfo?.phno?.number,
-          flowType: FlowType.SignInCredential,
-          mfaType: MfaType.CustomMfa,
-        })
-      } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'FIREBASE_MFA') {
-        setIsloading(false)
-        navigation.navigate('GuestOneTimePassword', {
-          creds,
-          apiStatus,
-          phoneNo: apiStatus.userInfo?.phno?.number,
-          flowType: FlowType.SignInCredential,
-          mfaType: MfaType.CustomMfa,
-        })
+      if (apiStatus && typeof apiStatus === 'object') {
+        if ('status' in apiStatus) {
+          // Sign in success. MFA not required. Redirecting user to dashboard
+          await rootStore.AuthDetails.login()
+          await rootStore.AuthDetails.saveCredentials(creds.userKey, creds.pass)
+          await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
+          if (!unmounted) setIsloading(false)
+        } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
+          setIsloading(false)
+          navigation.navigate('GuestOneTimePassword', {
+            creds,
+            apiStatus,
+            phoneNo: apiStatus.userInfo?.phno?.number,
+            flowType: FlowType.SignInCredential,
+            mfaType: MfaType.CustomMfa,
+          })
+        } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
+          setIsloading(false)
+          navigation.navigate('GuestOneTimePassword', {
+            creds,
+            apiStatus,
+            phoneNo: apiStatus.userInfo?.phno?.number,
+            flowType: FlowType.SignInCredential,
+            mfaType: MfaType.CustomMfa,
+          })
+        }
       }
     })()
     return () => { unmounted = true }

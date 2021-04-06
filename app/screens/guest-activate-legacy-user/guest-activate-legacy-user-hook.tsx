@@ -31,26 +31,27 @@ export const useActivateLegacyUserHook = (creds) => {
     let unmounted = false
     ;(async () => {
       setIsloading(false)
-      if (typeof apiStatus === 'boolean' && apiStatus) {
-      } else if (typeof apiStatus === 'object' && !!apiStatus && 'initStatus' in apiStatus && apiStatus.initStatus === 'INIT_SUCCESS') {
-        setUserInfo(apiStatus.userInfo)
-        setLoadingInit(false)
-      } else if (typeof apiStatus === 'object' && !!apiStatus && 'mfa_flow' in apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {
-        navigation.navigate('GuestOneTimePassword', {
-          flowType: FlowType.ActivateLegacyUser,
-          mfaType: MfaType.CustomMfa,
-          phoneNo: mobile,
-          userInfo,
-          creds
-        })
-      } else if (typeof apiStatus === 'object' && !!apiStatus && 'mfa_flow' in apiStatus && apiStatus.mfa_flow === 'FIREBASE_MFA') {
-        navigation.navigate('GuestOneTimePassword', {
-          flowType: FlowType.ActivateLegacyUser,
-          mfaType: MfaType.FirebaseMfa,
-          phoneNo: mobile,
-          userInfo,
-          creds
-        })
+      if (apiStatus && typeof apiStatus === 'object') {
+        if ('initStatus' in apiStatus && apiStatus.initStatus === 'INIT_SUCCESS') {
+          setUserInfo(apiStatus.userInfo)
+          setLoadingInit(false)
+        } else if ('mfa_flow' in apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {
+          navigation.navigate('GuestOneTimePassword', {
+            flowType: FlowType.ActivateLegacyUser,
+            mfaType: MfaType.CustomMfa,
+            phoneNo: mobile,
+            userInfo,
+            creds
+          })
+        } else if ('mfa_flow' in apiStatus && apiStatus.mfa_flow === 'FIREBASE_MFA') {
+          navigation.navigate('GuestOneTimePassword', {
+            flowType: FlowType.ActivateLegacyUser,
+            mfaType: MfaType.FirebaseMfa,
+            phoneNo: mobile,
+            userInfo,
+            creds
+          })
+        }
       }
     })()
     return () => { unmounted = true }

@@ -46,7 +46,7 @@ export function initActivateLegacyUser(creds: ActivateLegacy): Observable<Activa
   )
 }
 
-export function updateActivateLegacyUser(creds: ActivateUpdate): Observable<boolean> {
+export function updateActivateLegacyUser(creds: ActivateUpdate): Observable<ActivateLegacyUserStatus> {
 
   return ajax({
     url: `${config.AUTH_URL}/oauth/activate/update`,

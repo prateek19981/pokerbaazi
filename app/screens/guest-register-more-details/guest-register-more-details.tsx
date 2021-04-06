@@ -83,27 +83,29 @@ export const GuestRegisterMoreDetails: React.FunctionComponent<GuestVerifyUserDe
   useEffect(() => {
     let unmounted = false
     ;(async () => {
-      if (typeof apiStatus === 'object' && 'status' in apiStatus) {
-        await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
-        // Sign up success. MFA not required. Redirecting user to dashboard
-        await rootStore.AuthDetails.login()
-        if (!unmounted) setIsloading(false)
-      } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {
-        setIsloading(false)
-        navigation.navigate('GuestOneTimePassword', {
-          creds,
-          phoneNo: mobile,
-          flowType: FlowType.SignUpProvider,
-          mfaType: MfaType.CustomMfa,
-        })
-      } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'FIREBASE_MFA') {
-        setIsloading(false)
-        navigation.navigate('GuestOneTimePassword', {
-          creds,
-          phoneNo: mobile,
-          flowType: FlowType.SignUpProvider,
-          mfaType: MfaType.FirebaseMfa,
-        })
+      if (apiStatus && typeof apiStatus === 'object') {
+        if ('status' in apiStatus) {
+          await rootStore.AuthDetails.saveFirebaseToken(apiStatus.customToken)
+          // Sign up success. MFA not required. Redirecting user to dashboard
+          await rootStore.AuthDetails.login()
+          if (!unmounted) setIsloading(false)
+        } else if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
+          setIsloading(false)
+          navigation.navigate('GuestOneTimePassword', {
+            creds,
+            phoneNo: mobile,
+            flowType: FlowType.SignUpProvider,
+            mfaType: MfaType.CustomMfa,
+          })
+        } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
+          setIsloading(false)
+          navigation.navigate('GuestOneTimePassword', {
+            creds,
+            phoneNo: mobile,
+            flowType: FlowType.SignUpProvider,
+            mfaType: MfaType.FirebaseMfa,
+          })
+        }
       }
     })()
     return () => { unmounted = true }

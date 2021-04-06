@@ -30,19 +30,20 @@ export const useLoginMobile = () => {
     let unmounted = false
     ;(async () => {
       setIsloading(false)
-      if (typeof apiStatus === 'boolean' && apiStatus) {
-      } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'CUSTOM_MFA') {
-        navigation.navigate('GuestOneTimePassword', {
-          flowType: FlowType.SignInOtp,
-          mfaType: MfaType.CustomMfa,
-          phoneNo: mobile,
-        })
-      } else if (typeof apiStatus === 'object' && !!apiStatus && apiStatus.mfa_flow === 'FIREBASE_MFA') {
-        navigation.navigate('GuestOneTimePassword', {
-          flowType: FlowType.SignInOtp,
-          mfaType: MfaType.FirebaseMfa,
-          phoneNo: mobile,
-        })
+      if (apiStatus && typeof apiStatus === 'object' && 'mfa_flow' in apiStatus) {
+        if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
+          navigation.navigate('GuestOneTimePassword', {
+            flowType: FlowType.SignInOtp,
+            mfaType: MfaType.CustomMfa,
+            phoneNo: mobile,
+          })
+        } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
+          navigation.navigate('GuestOneTimePassword', {
+            flowType: FlowType.SignInOtp,
+            mfaType: MfaType.FirebaseMfa,
+            phoneNo: mobile,
+          })
+        }
       }
     })()
     return () => { unmounted = true }
