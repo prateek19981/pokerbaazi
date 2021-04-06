@@ -14,9 +14,9 @@ import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar, T
 import isFunction from 'lodash/isFunction'
 import { LOGO_TRANSLATE_Y, styles } from './app-starter.styles'
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
-import { ProgressBar, SwipeModal } from '../../components'
+import { LottieView, ProgressBar, SwipeModal } from '../../components'
 import { Device, images } from '@utils'
-import { Updater } from '@services'
+import { Updater, checkAppMaintenance } from '@services'
 import { config } from '@config'
 import { FlatList } from 'react-native-gesture-handler'
 import { convertFileSize } from '../../services/updater/utils'
@@ -24,6 +24,7 @@ import FastImage from 'react-native-fast-image'
 import RNBootSplash from 'react-native-bootsplash'
 import CodePush from 'react-native-code-push'
 import * as KeepAwake from 'expo-keep-awake'
+import LottieMaintenance from './assets/lottie-maintenance.json'
 
 const splash = images['image_splash']
 const updateAvailable = images['image_update_available']
@@ -80,10 +81,13 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   const [loaded, setLoaded] = useState(false)
   const [showUpdateModal, setShowUpdateModal] = useState(true)
+  const [showMaintenanceModal, setShowMaintenanceModal] = useState(true)
   const [remove, setRemove] = useState(false)
   const [info, setUpdateInfo] = useState<any>(null)
+  const [maintenanceData, setMaintenanceData] = useState<any>(null)
   const [progress, setProgress] = useState<{progress: number, receivedBytes: number, totalBytes: number}>({ progress: 0, receivedBytes: 0, totalBytes: 0 })
   const hasUpdates = !!info
+  const hasMaintenance = !!maintenanceData
   const isForce = hasUpdates && update.force
   const visible = useRef(new Animated.Value(1)).current
   const timeline = useRef(new Animated.Value(0)).current
@@ -213,6 +217,28 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
 
   }, [loaded])
 
+  const checkForMaintenance = useCallback(async () => {
+    let appMaintenance = null
+
+    if (!Device.isDebug) {
+      try {
+        appMaintenance = await checkAppMaintenance()
+      } catch (err) {
+        console.error('Error in fetching maintenance:', err)
+      }
+    }
+
+    if (appMaintenance?.enabled) {
+      timeline.setValue(1)
+      setShowMaintenanceModal(true)
+      setMaintenanceData(appMaintenance)
+      return true
+    } else {
+      return false
+    }
+
+  }, [loaded])
+
   const keyExtractor = useRef((_, i) => `changelog-${i}`).current
 
   const updateInitStatus = useCallback((statusLabel: string) => {
@@ -240,7 +266,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     }, [])
   )
 
-  useImperativeHandle(ref, () => ({ updateInitStatus, disconnect, checkForUpdate, hide }))
+  useImperativeHandle(ref, () => ({ updateInitStatus, disconnect, checkForUpdate, checkForMaintenance, hide }))
 
   const renderChangeLogItem = useCallback(({ item, index = 0 }) => {
     return (
@@ -347,9 +373,38 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     )
   }, [hasUpdates, isForce, showUpdateModal])
 
+  const maintenanceModal = useMemo(() => {
+    return (
+      <SwipeModal
+        isVisible={hasMaintenance && showMaintenanceModal}
+        inOutAnimation={'slide'}
+        enableSwipe={false}
+        showHeader={false}
+        containerStyle={styles.SwipeContentStyle}
+        animatedContainerStyle={styles.AnimatedContainerStyle}
+      >
+        <View style={styles.MaintenanceDialogContainer}>
+          {hasMaintenance && maintenanceData && (
+            <View>
+              <Text style={styles.MaintenanceDialogTitle}>{maintenanceData.messageTitle}</Text>
+              <View style={styles.MaintenanceImageContainer}>
+                <LottieView style={styles.MaintenanceImage} source={LottieMaintenance} autoPlay loop />
+              </View>
+              <Text style={styles.MaintenanceDialogDescription}>{maintenanceData.messageDescription}</Text>
+              <TouchableOpacity activeOpacity={0.6} onPress={() => CodePush.restartApp()}>
+                <Text style={styles.RetryMaintenanceButtonText}> Retry </Text>
+              </TouchableOpacity>
+            </View>
+          )}
+        </View>
+      </SwipeModal>
+    )
+  }, [hasMaintenance, showMaintenanceModal])
+
   return remove ? null : (
     <>
       {headers}
+      {maintenanceModal}
       {updateModal}
       <Animated.View style={[styles.ProgressBarContainer, animation.Progress]}>
         <View style={styles.DownloadProgressContainer}>

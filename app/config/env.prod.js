@@ -144,6 +144,11 @@ module.exports = {
     timesBannerShownKey: 'TIMES_BANNER_SHOWN',
     maxTimesBannerShouldShow: 3,
   },
+  APP_REMOTE_MAINTENANCE: {
+    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    maintenanceFileName: 'app-maintenance.json',
+    timeout: 5000,
+  },
   FIREBASE_CONFIG: {
     defaultTopic: 'pokerbaazi-mobile',
     defaultiOSTopic: 'pokerbaazi-mobile-ios',

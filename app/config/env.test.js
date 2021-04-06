@@ -162,6 +162,11 @@ module.exports = {
     timesBannerShownKey: 'TIMES_BANNER_SHOWN',
     maxTimesBannerShouldShow: 3,
   },
+  APP_REMOTE_MAINTENANCE: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    maintenanceFileName: 'app-maintenance.json',
+    timeout: 5000,
+  },
   FIREBASE_CONFIG: {
     defaultTopic: 'pokerbaazi-mobile-staging',
     defaultiOSTopic: 'pokerbaazi-mobile-staging-ios',

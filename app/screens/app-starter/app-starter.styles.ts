@@ -157,6 +157,59 @@ export const styles = StyleSheet.create({
     paddingTop: 0,
   },
 
+  MaintenanceDialogContainer: {
+    borderRadius: 18,
+    marginHorizontal: 20,
+    maxWidth: 375,
+    height: 500,
+    alignSelf: 'center',
+    overflow: 'hidden',
+    justifyContent: 'flex-start',
+    backgroundColor: colors.palette.white,
+  } as ViewStyle,
+
+  MaintenanceDialogTitle: {
+    fontFamily: fonts.regular,
+    backgroundColor: colors.palette.blue04,
+    fontSize: 16,
+    paddingVertical: 14,
+    color: colors.palette.white,
+    textAlign: 'center',
+  } as TextStyle,
+
+  MaintenanceDialogDescription: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.palette.black40,
+    textAlign: 'center',
+    marginHorizontal: 30,
+  } as TextStyle,
+
+  MaintenanceImageContainer: {
+    paddingVertical: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  MaintenanceImage: {
+    width: 280,
+    height: 280,
+  } as ImageStyle,
+
+  RetryMaintenanceButtonText: {
+    borderRadius: 5,
+    color: colors.palette.blue04,
+    alignSelf: 'center',
+    marginVertical: 20,
+    paddingVertical: 8,
+    paddingHorizontal: 20,
+    textAlign: 'center',
+    backgroundColor: colors.palette.transparent,
+    borderWidth: 1,
+    borderColor: colors.palette.blue04,
+  } as TextStyle,
+
   FailedTitle: {
     fontFamily: fonts.regular,
     fontSize: 14,

@@ -4,7 +4,6 @@ import { deeplinkNavigate } from './deeplink-navigate'
 import { getVersion } from './version'
 import { Device } from './device'
 import analytics from '@react-native-firebase/analytics'
-import axios from 'axios'
 import { config } from '@config'
 import messaging from '@react-native-firebase/messaging'
 import { Storage } from './storage'
@@ -220,7 +219,7 @@ export const loadFirebaseMessagingTokenFromAsync = async () => {
   return ""
 }
 
-export const initFirebase = async () => {
+export const initFirebaseMessaging = async () => {
 
   let subscribtionConfig = config.FIREBASE_CONFIG.defaultTopic
   if (Device.isIOS) subscribtionConfig = config.FIREBASE_CONFIG.defaultiOSTopic

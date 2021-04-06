@@ -10,8 +10,7 @@ import semverParse from 'semver/functions/parse'
 
 const ROOT_STORAGE_KEY = 'UPDATE_VERSION_SKIP'
 
-const instance = axios.create()
-instance.defaults.timeout = 5000
+const instance = axios.create({ timeout: 5000 })
 
 export class Updater {
   public info: UpdaterInfo | null
@@ -90,6 +89,7 @@ export class Updater {
     if (this.driver && this.type !== 'app-store') {
       return this.driver.download(params)
     }
+    return null
   }
 
   public async install() {

@@ -89,6 +89,7 @@ export const API_PATH = {
 
 // Axios config
 export const API_CONFIG = {
+  timeout: 10000,
   headers: {
     common: {
       'Content-Type': 'application/json',

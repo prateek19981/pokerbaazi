@@ -17,7 +17,7 @@ import {
   Device,
   initImages,
   initSounds,
-  initFirebase,
+  initFirebaseMessaging,
   setRootNavigation,
   useBackButtonHandler,
   RootNavigation,
@@ -71,7 +71,7 @@ const App: React.FunctionComponent = observer(() => {
     // As requested by Avneet, we should not wait for the following calls execution.
     // This may or may not lead to race condition issues. E.g. following calls may not
     // finish by the time when we already expect their execution results.
-    initFirebase()
+    initFirebaseMessaging()
     rootStore.AppConfigStore.fetchAppConfig()
     rootStore.AppBannersStore.fetchAppBanners()
 
@@ -97,7 +97,8 @@ const App: React.FunctionComponent = observer(() => {
         await appResetSession()
     }
 
-    await rootStore.validateNavState()
+    // Commenting out as discussed with Bhupendra.
+    // await rootStore.validateNavState()
 
   }
 
@@ -172,20 +173,24 @@ const App: React.FunctionComponent = observer(() => {
       //
       if (starterReady && canRenderApp && !canRenderNav) {
 
-        starterRef.current.updateInitStatus('Checking for updates')
-        const appShouldUpdate = await starterRef.current.checkForUpdate()
+        // Check if app is under maintenance
+        const appMaintenance = await starterRef.current.checkForMaintenance()
+        if (!appMaintenance) {
+          starterRef.current.updateInitStatus('Checking for updates')
+          const appShouldUpdate = await starterRef.current.checkForUpdate()
 
-        if (!appShouldUpdate) {
-          try {
-            starterRef.current.updateInitStatus('Logging you in')
-            await appCheckSession()
+          if (!appShouldUpdate) {
+            try {
+              starterRef.current.updateInitStatus('Logging you in')
+              await appCheckSession()
 
-            starterRef.current.updateInitStatus('')
-            setCanRenderNav(true)
+              starterRef.current.updateInitStatus('')
+              setCanRenderNav(true)
 
-          } catch (err) {
-            console.log('[appCheckSession]', err)
-            starterRef.current.disconnect()
+            } catch (err) {
+              console.log('[appCheckSession]', err)
+              starterRef.current.disconnect()
+            }
           }
         }
 

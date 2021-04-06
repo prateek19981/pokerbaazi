@@ -2,6 +2,8 @@ import firebaseApp from '@react-native-firebase/app'
 import firebaseAuth from '@react-native-firebase/auth'
 import { Platform } from 'react-native'
 
+const CHECK_FIREBASE_USER_TIMEOUT = 10000
+
 const SECONDARY_NAME = "SECONDARY_APP"
 export const isSecondaryFirebase = () => firebaseApp.apps.length > 1
 
@@ -29,11 +31,17 @@ export const getFirebaseCustomClaimsUsername = async (user) => {
 }
 
 export function getFirebaseUser () {
+  let timeout
   return new Promise((resolve, reject) => {
     const unsubscribe = getFirebaseInstance().auth().onAuthStateChanged(() => {
+      clearTimeout(timeout)
       unsubscribe()
       resolve(getFirebaseInstance().auth().currentUser)
     })
+    timeout = setTimeout(() => {
+      unsubscribe()
+      reject(new Error('Timeout expired while checking FireBase user.'))
+    }, CHECK_FIREBASE_USER_TIMEOUT)
   })
 }
 
