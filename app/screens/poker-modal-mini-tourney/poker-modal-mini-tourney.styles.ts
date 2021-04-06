@@ -71,6 +71,11 @@ export const styles = StyleSheet.create({
     flex: 1,
     width: Device.screenWidth * 0.8,
     alignSelf: 'flex-end',
+  } as ViewStyle,
+
+  LottieError: {
+    flex: 1,
+    backgroundColor: colors.palette.black11
   } as ViewStyle
 
 })

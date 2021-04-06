@@ -11,7 +11,7 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { ActivityIndicator, Alert, View } from 'react-native'
 import * as Haptics from 'expo-haptics'
-import { SwipeModal } from '@components'
+import { GenericErrorLottie, SwipeModal } from '@components'
 import { styles } from './poker-modal-mini-tourney.styles'
 import { colors } from '@theme'
 import { TourneyHeader } from './components/tourney-header/tourney-header'
@@ -23,9 +23,11 @@ import { BlindList } from './components/blind-list/blind-list'
 import { PokerModalMiniTourneyComponentProps, PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
 import { PokerTableMiniTourneyModel, PokerTableStakeDetails } from '../poker-table-main/poker-table-main-state.props'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { translate } from '../../i18n'
+import { images } from '@utils'
 
 const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyComponentProps, ref) => {
-  const { data, stakeDetails, onTablePress, onHide, renderContent, loaderContainerRef, loaderRef, setModalOpen } = props
+  const { data, stakeDetails, onTablePress, onHide, renderContent, loaderContainerRef, loaderRef, setModalOpen, error } = props
 
   const pokerMiniTourneyModalRef = useRef(null)
   const mainContainerRef = useRef<View>(null)
@@ -84,33 +86,51 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
       renderContent={renderContent}
     >
       <View style={styles.InsetTopView}/>
-      <View ref={mainContainerRef} style={styles.Container} onLayout={onLayout}>
+      {!error
+        ? <View ref={mainContainerRef} style={styles.Container} onLayout={onLayout}>
 
-        <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable} gameLevel={gameLevel}/>
+          <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable} gameLevel={gameLevel} />
 
-        <View style={styles.BottomContainer}>
-          <CustomisedTabBar
-            onTabPress={onTabPress}
-            state={{
-              routes: [
-                { name: 'Ranking' },
-                { name: 'Prize' },
-                { name: 'Tables' },
-                { name: 'Blinds' },
-              ]
-            }}
-            tabs={[
-              { Tab: RankingList, props: { isBounty: tourneyDetails?.isBounty, playerEntriesList } },
-              { Tab: PrizeList, props: { prizeList, winnerList } },
-              { Tab: TableList, props: { tableList, onTablePress } },
-              { Tab: BlindList, props: { stakeDetails, currentLevel: tourneyDetails?.currentLevel } }
-            ]}
-          />
+          <View style={styles.BottomContainer}>
+            <CustomisedTabBar
+              onTabPress={onTabPress}
+              state={{
+                routes: [
+                  { name: 'Ranking' },
+                  { name: 'Prize' },
+                  { name: 'Tables' },
+                  { name: 'Blinds' },
+                ],
+              }}
+              tabs={[
+                { Tab: RankingList, props: { isBounty: tourneyDetails?.isBounty, playerEntriesList } },
+                { Tab: PrizeList, props: { prizeList, winnerList } },
+                { Tab: TableList, props: { tableList, onTablePress } },
+                { Tab: BlindList, props: { stakeDetails, currentLevel: tourneyDetails?.currentLevel } },
+              ]}
+            />
+          </View>
         </View>
-      </View>
+        : <GenericErrorLottie
+          containerStyle={styles.LottieError}
+          title={translate(`tableErrorMessages.miniTourneyFailed`)}
+          detail={translate(`tableErrorMessages.miniTourneyFailed`)}
+          lottieSource={images['image_no_results']}
+          isLottie={false}
+          isImage={true}
+        />
+      }
     </SwipeModal>
   )
 }))
+
+interface MiniTourneyData {
+  loaded: boolean,
+  error: boolean,
+  gameMiniTourney: PokerTableMiniTourneyModel[],
+  gameTourneyStakeDetails: PokerTableStakeDetails[],
+  roomId: number|null
+}
 
 export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyProps, ref) => {
 
@@ -118,8 +138,8 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   const navigation = useNavigation()
   const gameState = useGameState(store.PokerTables.activeTable?.roomId)
 
-  const [data, setData] = useState<{ loaded: boolean, gameMiniTourney: PokerTableMiniTourneyModel[], gameTourneyStakeDetails: PokerTableStakeDetails[], roomId: number|null }>
-  ({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null })
+  const [data, setData] = useState<MiniTourneyData>
+  ({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null, error: false })
 
   const pokerTableModalRef = useRef(null)
   const miniTourneyRef = useRef(null)
@@ -159,7 +179,6 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
             'Maximum Tables Opened',
             'You are only allowed to open 3 tables at a time',
             [
-              // { text: 'Go to my tables', onPress: () => { navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] }) } },
               { text: 'OK', onPress: () => { } },
             ],
           )
@@ -176,8 +195,12 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
     const { tourneyId, gameType } = table || { }
     const gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
 
-    const { gameTourneyStakeDetails } = gameState.state
-    setData({ loaded: true, gameMiniTourney, gameTourneyStakeDetails, roomId: table.roomId })
+    if (gameMiniTourney.success) {
+      const { gameTourneyStakeDetails } = gameState.state
+      setData({ loaded: true, gameMiniTourney: gameMiniTourney.data, gameTourneyStakeDetails, roomId: table.roomId, error: false })
+    } else {
+      setData({ loaded: true, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: table.roomId, error: true })
+    }
 
     if (isModalOpen.current) {
       loaderHide()
@@ -186,7 +209,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   }).current
 
   const onHide = () => {
-    setData({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null })
+    setData({ loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null, error: false })
     loaderHide()
   }
 
@@ -214,6 +237,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
       stakeDetails={data.gameTourneyStakeDetails}
       onTablePress={onTablePress}
       renderContent={data.loaded}
+      error={data.error}
       onHide={onHide}
       loaderContainerRef={loaderContainerRef}
       loaderRef={loaderRef}

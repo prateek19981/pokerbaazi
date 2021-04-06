@@ -12,6 +12,8 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
     gameLevel: 0
   }
 
+  const result = { data: { }, success: true }
+
   if (source.tournamentPriceList) {
     data.prizeList = source.tournamentPriceList.map(ele => ({
       label: this.parseString(ele.lable),
@@ -101,23 +103,30 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
   data.isAddOnAvailable = this.parseBool(mainTourneyDetails.addonAvailable)
   data.gameLevel = this.parseInt(mainTourneyDetails.level)
 
-  return data
+  result.data = data
+  result.success = true
+
+  return result
 }
 
 async function getTourneyDetails(this: TableConnector, tourneyId: number, gameType: number) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
-    'TournamentDetailsRequest', {
-      tournamentId: tourneyId,
-      gameType: gameType,
-      userId: session.USER_ID,
-      sessionId: session.SESSION_ID
-    }
-  )
+  try {
+    const response: any = await this.emitAsync(
+      'TournamentDetailsRequest', {
+        tournamentId: tourneyId,
+        gameType: gameType,
+        userId: session.USER_ID,
+        sessionId: session.SESSION_ID
+      }
+    )
 
-  return processMainTourneyDetails.call(this, response)
+    return processMainTourneyDetails.call(this, response)
+  } catch {
+    return { success: false }
+  }
 }
 
 export default {

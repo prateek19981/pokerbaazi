@@ -217,5 +217,8 @@
     "noGamesAvailableHeading": "No tables available",
     "noDataAvailableGenericHeading": "No Results",
     "noDataAvailableGenericText": "We couldnt find any data for your request"
+  },
+  "tableErrorMessages": {
+    "miniTourneyFailed": "No data available."
   }
 }

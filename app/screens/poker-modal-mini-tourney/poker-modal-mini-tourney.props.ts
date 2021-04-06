@@ -12,6 +12,7 @@ export interface PokerModalMiniTourneyComponentProps {
   stakeDetails: PokerTableStakeDetails[]
   onTablePress: (arg) => Promise<void>
   renderContent: boolean
+  error: boolean
   onHide: () => void
   setModalOpen: () => void
   loaderContainerRef: MutableRefObject<View>
