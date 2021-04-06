@@ -11,6 +11,7 @@ import { PokerModalHandHistory } from '../../poker-modal-hand-history/poker-moda
 import { PokerModalPlayerDetails } from '../../poker-modal-player-details/poker-modal-player-details'
 import { PokerModalMiniTourney } from '../../poker-modal-mini-tourney/poker-modal-mini-tourney'
 import { TableTabs } from '../components/table-tabs/table-tabs'
+import { PokerModalCommon } from '../../../screens/poker-modal-common/poker-modal-common'
 
 interface Modal {
   show: (arg1?, arg2?, arg3?) => void
@@ -39,6 +40,7 @@ export interface SharedComponentsRef {
   tabs: MutableRefObject<Tabs>
   desk: MutableRefObject<any>
   background: MutableRefObject<any>
+  commonModal: MutableRefObject<any>
 }
 
 export const useGameSharedComponents = function() {
@@ -56,7 +58,8 @@ export const useGameSharedComponents = function() {
     topUp: useRef<Modal>(null),
     tabs: useRef<Tabs>(null),
     desk: useRef(new Array(3).map((_, i) => null)),
-    background: useRef(new Array(3).map((_, i) => null))
+    background: useRef(new Array(3).map((_, i) => null)),
+    commonModal: useRef<Modal>(null)
   }
 
   const modals = useMemo(() => (
@@ -71,6 +74,7 @@ export const useGameSharedComponents = function() {
       {config.ENABLED_MODALS.pokerModalChat && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalBuyIn && <PokerModalBuyIn ref={componentsRef.buyIn} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalTopup && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
+      {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={componentsRef.commonModal}/>}
     </>
   ), [])
 

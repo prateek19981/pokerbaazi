@@ -32,16 +32,13 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const translateY = useRef(new Animated.Value(0)).current
 
   const authDetails = store.AuthDetails
+  const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
   const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
 
   const activeTablesCount = openTables.length
   const isUserTurn = openTables.filter(table => table.userTabTimer).length > 0
   const isTableFocused = currentRouteName?.startsWith('table-')
-
-  const isUserTurnOnInActiveTable = openTables.filter(
-    table => table.userTabTimer && (isTableFocused ? table !== store.PokerTables.activeTable : true)
-  ).length > 0
 
   const isBottomTab = BottomTabScreens.includes(currentRouteName)
   const isAllowedScreen = isBottomTab || NormalScreens.includes(currentRouteName)
@@ -79,10 +76,10 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   }, [isBottomTab])
 
   useEffect(() => {
-    if (isUserTurnOnInActiveTable) {
+    if (isUserTurn && isVibrationSelected) {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).then()
     }
-  }, [isUserTurnOnInActiveTable])
+  }, [isUserTurn])
 
   return useMemo(() => {
     return isVisible ? (

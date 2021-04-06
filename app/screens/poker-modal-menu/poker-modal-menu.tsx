@@ -20,6 +20,7 @@ import { Divider } from 'react-native-elements'
 import { GameListType } from '../../models/constants'
 import { PokerTableState } from '../poker-table-main/poker-table-main-state.props'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+import { translate } from '../../i18n'
 
 interface PokerModalMenuComponentProps {
   gameState
@@ -27,12 +28,14 @@ interface PokerModalMenuComponentProps {
   settingsRef: MutableRefObject<{show: () => void}>
   themeRef: MutableRefObject<{show: () => void}>
   topUpRef: MutableRefObject<{show: (arg?) => void}>
+  commonModalRef: MutableRefObject<{show: (arg?) => void, hide: () => void}>
+  exitTable: () => void
 }
 
 const isOFC = false
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo(props => {
-  const { gameState, hide, settingsRef, themeRef, topUpRef } = props
+  const { gameState, hide, settingsRef, themeRef, topUpRef, commonModalRef, exitTable } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -44,6 +47,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const straddleImageRef = useRef<CustomImageRef>(null)
   const ritImageRef = useRef<CustomImageRef>(null)
+  const isCommonModalOpened = useRef(false)
 
   const tourneyOptionRef = useRef<Array<{view: TouchableOpacity, image: CustomImageRef}>>([1, 2, 3].map(ele => ({
     view: null,
@@ -137,9 +141,17 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   const leaveSeatHandler = async () => {
+    commonModalRef.current.hide()
+    await table.activeTable.c.leaveSeat(gameState.state?.userSeatId)
+  }
+
+  const onLeaveSeatPress = async () => {
     hide()
     requestAnimationFrame(async () => {
-      await table.activeTable.c.leaveSeat(gameState.state?.userSeatId)
+      commonModalRef.current.show({
+        message: translate('tableErrorMessages.leaveSeatInfoMessage'),
+        buttons: [{ label: 'Okay', handler: leaveSeatHandler }, { label: 'Cancel', handler: commonModalRef.current.hide }]
+      })
     })
   }
 
@@ -164,11 +176,26 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   const exitTableHandler = async () => {
+    commonModalRef.current.hide()
     store.PokerTables.activeTable.setExitInProgress(true)
-    hide()
+    !isCommonModalOpened.current && hide()
+    isCommonModalOpened.current && exitTable()
     if (store.PokerTables.openTables.length === 1) {
       goBack()
-      // navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
+    }
+    isCommonModalOpened.current = false
+  }
+
+  const onExitTablePress = async () => {
+    if (gameState?.state?.userSeated) {
+      isCommonModalOpened.current = true
+      hide()
+      commonModalRef.current.show({
+        message: translate('tableErrorMessages.exitTableInfoMessage'),
+        buttons: [{ label: 'Okay', handler: exitTableHandler }, { label: 'Cancel', handler: commonModalRef.current.hide }]
+      })
+    } else {
+      exitTableHandler()
     }
   }
 
@@ -268,7 +295,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         </TouchableOpacity>
 
         {gameState?.state?.userSeated && !gameState?.state?.isTourney ? (
-          <TouchableOpacity onPress={leaveSeatHandler} style={styles.Button} activeOpacity={0.6}>
+          <TouchableOpacity onPress={onLeaveSeatPress} style={styles.Button} activeOpacity={0.6}>
             <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Leave Seat</Text>
           </TouchableOpacity>
@@ -393,7 +420,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         <Divider style={styles.Divider} />
 
-        <TouchableOpacity onPress={exitTableHandler} style={styles.Button} activeOpacity={0.6}>
+        <TouchableOpacity onPress={onExitTablePress} style={styles.Button} activeOpacity={0.6}>
           <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
           <Text style={styles.MenuItemText}>Exit Table</Text>
         </TouchableOpacity>
@@ -419,12 +446,12 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const { settings, theme, topUp } = props.componentsRef || { }
+  const { settings, theme, topUp, commonModal } = props.componentsRef || { }
   const gameMenuModalRef = useRef(null)
 
   const [gameState, setGameState] = useState({})
 
-  const onModalHide = async () => {
+  const exitTableHandler = async () => {
     const table = store.PokerTables.activeTable
 
     const tableToExit = store.PokerTables.openTables.find(table => table.exitInProgress)
@@ -444,7 +471,12 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
     }
 
     setGameState({})
+  }
 
+  const onModalHide = async () => {
+    if (!gameState?.state?.userSeated) {
+      exitTableHandler()
+    }
   }
 
   const show = useRef((currGameState) => {
@@ -478,6 +510,8 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
         settingsRef={settings}
         themeRef={theme}
         topUpRef={topUp}
+        commonModalRef={commonModal}
+        exitTable={exitTableHandler}
       />
     </SwipeModal>
   )

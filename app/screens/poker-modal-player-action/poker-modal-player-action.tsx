@@ -8,6 +8,7 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
+import { translate } from '../../i18n'
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
@@ -55,7 +56,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const onFoldPress = async () => {
       if (actionData?.check) {
         commonModalRef.current.show({
-          message: 'You have an option to check. Are you sure you want to fold?',
+          message: translate('tableErrorMessages.cardFoldingInfoMessage'),
           buttons: [{ label: 'Okay', handler: fold }, { label: 'Cancel', handler: commonModalRef.current.hide }]
         })
         return

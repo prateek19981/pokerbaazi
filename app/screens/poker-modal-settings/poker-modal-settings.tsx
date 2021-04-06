@@ -7,6 +7,8 @@ import { styles } from './poker-modal-settings.styles'
 import { RangeSlider, SwipeModal, Switch } from '@components'
 import { CashGameLobbyType } from '../../models/constants'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+import { SnackbarDuration, SnackbarStatus } from '../../components/toaster/constants'
+import { translate } from '../../i18n'
 
 interface PokerModalSettingsRef {
   show: () => void
@@ -36,6 +38,7 @@ interface PokerModalSettingsProps {
 
 export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, ref) => {
   const store = useStores()
+  const { addSnackbar } = store.ToasterStore
   const tableSettingsRef = useRef(null)
   const settingOptions = useRef<Array<{title: string, isSelected: boolean}>>(initialListSwitchItems).current
 
@@ -143,7 +146,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         if (isPLO.current && isLastItemIndex) {
           value = 'Pot'
           preFlop[lastItemIndex].setNativeProps({
-            pointerEvents: 'none'
+            // pointerEvents: 'none'
           })
         }
         preFlopInputRef[index].setNativeProps({ text: value })
@@ -179,7 +182,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         if (isPLO.current && isLastItemIndex) {
           value = 'Pot'
           betOptions[lastItemIndex].setNativeProps({
-            pointerEvents: 'none'
+            // pointerEvents: 'none'
           })
         }
         betOptionsInputRef[index].setNativeProps({ text: `${value}` })
@@ -230,6 +233,10 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
     hide: settingsRef.current.hide
   }))
 
+  const showPloMessage = useRef(() => {
+    addSnackbar(translate(`tableErrorMessages.ploGameMessage`), SnackbarStatus.ERROR, true, SnackbarDuration.MEDIUM)
+  }).current
+
   // console.log('PokerModalSettings Render')
 
   return (
@@ -278,6 +285,8 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
                 onPress={() => {
                   if (!(isPLO.current && preFlopList.current.length - 1 === index)) {
                     setActiveButton(index, preFlopList.current, 'preFlop')
+                  } else {
+                    showPloMessage()
                   }
                 }}
               >
@@ -329,6 +338,8 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
                 onPress={() => {
                   if (!(isPLO.current && betOptionsList.current.length - 1 === index)) {
                     setActiveButton(index, betOptionsList.current, 'betOptions')
+                  } else {
+                    showPloMessage()
                   }
                 }}
               >
