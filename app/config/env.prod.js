@@ -131,13 +131,13 @@ module.exports = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://mobile.alphabetabox.com/config/',
-    configFileName: 'app-config.json?V=10',
+    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    configFileName: 'app-config.json',
     timeout: 5000,
   },
   APP_REMOTE_BANNERS: {
-    baseUrl: 'https://mobile.alphabetabox.com/config/',
-    bannersFileName: 'app-banners.json?V=10',
+    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    bannersFileName: 'app-banners.json',
     timeout: 5000,
     lastShownBannerTimestampKey: 'LAST_SHOWN_BANNER_TIMESTAMP',
     lastUpdatedBannerTimestampKey: 'LAST_UPDATED_BANNER_TIMESTAMP',

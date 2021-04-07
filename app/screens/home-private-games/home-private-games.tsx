@@ -62,7 +62,7 @@ const dropDownData = [
 export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
-  const privateTablesListBanners = store.AppConfigStore.banners.tournamentList
+  const privateTablesListBanners = store?.AppConfigStore?.banners?.privateTablesList
   const tooltipRef = useRef(null)
   const { isLoading, isFailed, isTimeout, list } = store.HomePrivateGames
 
